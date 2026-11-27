@@ -239,10 +239,15 @@ class Queue:
         return os.path.exists(self.p(name))
 
     def unpin(self, jid, by):
-        """A queued job's needs host:X becomes its "or" need, or cpu: whoever fits takes it."""
+        """A queued job's needs host:X becomes its "or" need, or cpu: whoever fits takes it -- unless
+        no machine but X can run it (stays): that job keeps its pin, and the event says why."""
         for j in self.jobs_in("queue"):
             if j["id"] == jid and j.get("needs", "").startswith("host:"):
                 was = j["needs"]
+                why = stays(self.config(), j)
+                if why:
+                    self.event("job kept", job=jid, on=was[5:], why=why, by=by)
+                    return False
                 j["needs"] = j.pop("or", None) or "cpu"
                 j["moved_from"] = was[5:]
                 path = j.pop("_file")
@@ -333,7 +338,8 @@ class Queue:
                 n += 1
                 # Acknowledging a stranded job passes it on: the pin to its machine comes off and
                 # any lane that fits takes it (Paul, 3 November: "create an acknowledge which
-                # passes it on to the queue").
+                # passes it on to the queue"). A job that stays with its machine is only
+                # acknowledged: it waits for Resume (unpin, stays).
                 if j.get("kind") == "stranded" and not by.startswith("the keeper"):
                     self.unpin((j.get("key") or "")[len("stranded:"):], by)
         if n:
@@ -772,6 +778,41 @@ def lane_file(q, name):
         return {}
 
 
+def stays(cfg, j):
+    """Why a job pinned to its machine (needs host:X) cannot be passed to any other, or "" when it
+    can. A job that names where else it may run ("or") can always move: rehome moves it unasked.
+
+    AN ACKNOWLEDGEMENT PASSED ON WHAT COULD ONLY FAIL ELSEWHERE (26 November). The hold paused
+    calber-cuda and whitewolf-cuda at the room's ceiling, their island segments were flagged
+    stranded, and Acknowledge all at 12:06 unpinned the eight of them to "cpu", which is what the
+    flag said it would do. x-whitewolf-cuda-2959 went to saskatchewan-2, which has no nvcc, failed
+    its build in 2 s, and the four queued behind it failed with it; x-calber-cuda-4129 failed so on
+    macmini, and 4130 behind it. 4128 ran because it fell to calber's own CPU lane, the one machine
+    that holds its island. Nothing of either island was lost, but a segment that had fallen to
+    another machine with a card would have been worse than a failure: the island there is that
+    machine's, so it would have trained that island and been booked as this one's, and the
+    segment lock, finding that machine's own segment holding the island, would have stopped
+    that segment to take its place. So:
+
+      an island segment (kind crucible) runs only where its island.state is kept;
+      a build (kind prepare) is that machine's own, and what waits on it waits on that machine;
+      a job pinned to a lane that takes no CPU work (a card's lane, caps cuda) has no "cpu" to
+        fall back to: a CPU lane is the one kind of lane that cannot run it.
+
+    Every other pinned job keeps Paul's rule of 3 November: acknowledged, it goes to any CPU lane."""
+    if j.get("or"):
+        return ""
+    host = (j.get("needs") or "")[5:]
+    if j.get("kind") == "crucible":
+        return "an island segment runs where its island is kept, on %s" % host
+    if j.get("kind") == "prepare":
+        return "it is %s's own build" % host
+    h = next((h for h in cfg.get("hosts", []) if h["name"] == host), None)
+    if h is not None and "cpu" not in h.get("caps", ["cpu"]):
+        return "%s is a %s lane, and no CPU lane can run its work" % (host, "/".join(h.get("caps") or ["card"]))
+    return ""
+
+
 def rehome(q, cfg):
     """A queued job pinned to a machine (needs host:X) that is paused or no longer in the queue
     waits for nothing that will come. Paul, 3 November: "when a machine is paused or removed the
@@ -799,8 +840,15 @@ def rehome(q, cfg):
             moved += 1
         else:
             stranded.add(j["id"])
-            q.notice("stranded", "%s waits for %s, which is %s: Resume or Add it on the Queue's Fleet page; acknowledge this to let any machine take it; or cancel the job" % (
-                j["id"], host, "paused" if any(h["name"] == host for h in cfg["hosts"]) else "not in the queue"), key="stranded:" + j["id"])
+            is_ = "paused" if any(h["name"] == host for h in cfg["hosts"]) else "not in the queue"
+            why = stays(cfg, j)
+            if why:
+                text = "%s waits for %s, which is %s, and no other machine can run it: %s. Resume or Add it on the Queue's Fleet page, or cancel the job" % (
+                    j["id"], host, is_, why)
+            else:
+                text = "%s waits for %s, which is %s: Resume or Add it on the Queue's Fleet page; acknowledge this to let any machine take it; or cancel the job" % (
+                    j["id"], host, is_)
+            q.notice("stranded", text, key="stranded:" + j["id"])
     # A stranded flag answers itself once the job is no longer stranded (its machine is back, it
     # moved, it ran, or it was cancelled): a flag that outlives its cause is what Paul saw on 3
     # November after Add, Resume and Stop, and it said nothing true any more.

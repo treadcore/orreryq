@@ -6795,6 +6795,39 @@ class Plan:
 
     TIMELINE_H = 6
 
+    def deal(self, jobs, free, dur, future):
+        """The queue dealt to the lanes in its own order, each job to the lane that fits it and is
+        free soonest, at dur(stage) minutes a job: free is each lane's minutes until it is free
+        (None, a lane that takes nothing), and future each lane's forecast, added to in place.
+        Returns which lane each job was dealt to, and when it would start and end there.
+
+        A PAUSED LANE IS DEALT NOTHING (26 November). A pause is "takes nothing new" -- a person's,
+        or the hold's when the room is at its ceiling -- and the lane finishes the job in hand. The
+        forecast counted only an unreachable, stopped or removed lane out, so a paused lane was
+        free at once, and being the freest it was dealt the queue's first jobs: on 26 November
+        whitewolf and columbia, paused by the hold since the morning, drew forecast boxes at "now"
+        on rows with nothing in them, and every lane that would really take those jobs was drawn
+        later than it would be. The job in hand is still drawn, as the lane still runs it; and the
+        lane stays up, for paused is not down. A job pinned to a paused lane is dealt nowhere: it
+        waits for Resume, and a forecast that put it anywhere would be a guess at a person."""
+        hosts = self.qcfg.get("hosts", [])
+        caps = {h["name"]: h.get("caps", ["cpu"]) for h in hosts}
+        held = {h["name"] for h in hosts if h.get("paused")}
+        dealt, dealt_at = {}, {}
+        for j in jobs:
+            need = j.get("needs") or "cpu"
+            pool = [need[5:]] if need.startswith("host:") else [n for n in caps if need in caps[n]]
+            pool = [n for n in pool if free.get(n) is not None and n not in held]
+            if not pool:
+                continue
+            n = min(pool, key=lambda x: free[x])
+            k = self.stage_of(j.get("id", ""), j.get("title", ""))
+            future.setdefault(n, []).append([round(free[n], 1), round(free[n] + dur(k), 1), k])
+            dealt_at[j.get("id", "")] = [round(free[n], 1), round(free[n] + dur(k), 1)]
+            free[n] += dur(k)
+            dealt[j.get("id", "")] = n
+        return dealt, dealt_at
+
     def timeline_view(self, recent, live):
         """Each lane: what it did (from the event log, measured), what it does, and what it would
         do next: the queue dealt to the lanes in its own order at the medians of the last day. THE
@@ -6859,20 +6892,7 @@ class Plan:
                 free[n] = left
                 by = busy.setdefault(n, {})
                 by[k] = round(by.get(k, 0.0) + min(gone, self.TIMELINE_H * 60), 1)
-        cpu = [h["name"] for h in self.qcfg.get("hosts", []) if "cpu" in h.get("caps", ["cpu"]) and free.get(h["name"]) is not None]
-        dealt, dealt_at = {}, {}
-        for j in self.queue_jobs():
-            need = j.get("needs") or "cpu"
-            pool = [need[5:]] if need.startswith("host:") else cpu if need == "cpu" else [n for n in hosts if free.get(n) is not None and need in next(h.get("caps", []) for h in self.qcfg["hosts"] if h["name"] == n)]
-            pool = [n for n in pool if free.get(n) is not None]
-            if not pool:
-                continue
-            n = min(pool, key=lambda x: free[x])
-            k = self.stage_of(j.get("id", ""), j.get("title", ""))
-            future.setdefault(n, []).append([round(free[n], 1), round(free[n] + dur(k), 1), k])
-            dealt_at[j.get("id", "")] = [round(free[n], 1), round(free[n] + dur(k), 1)]
-            free[n] += dur(k)
-            dealt[j.get("id", "")] = n
+        dealt, dealt_at = self.deal(self.queue_jobs(), free, dur, future)
         # Every milestone of three months: the page shows those its zoom reaches.
         marks = self.timeline_marks(now_)
         d = self.state.get("difficulty", {})
