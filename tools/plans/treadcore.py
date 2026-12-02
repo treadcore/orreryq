@@ -2644,7 +2644,10 @@ class Plan:
     #                main moves only when Paul approves (approve RID)
     # Every census is one machine's; a run's censuses go to whichever is free.
     CENSUS_KINDS = ("census", "parts", "switches", "roundrobin")
-    HARNESS_KINDS = ("train", "gauntlet", "clips", "school")
+    # placement: the placement oracle (treadcore LAB-REPORT-DEPLOYABLES 5.2b, D4a; Paul, 2 December:
+    # "yes push to orrery too"): every candidate site of scenarios/placement played, regret against
+    # the optimum; placement.tsv and placement-sites.tsv come back in the job's out.
+    HARNESS_KINDS = ("train", "gauntlet", "clips", "school", "placement")
 
     def runs(self):
         out = []
@@ -3815,7 +3818,7 @@ class Plan:
         self.rsave(rid, st)
         return jobs
 
-    # The learning harness (train, gauntlet, clips, school): one job.
+    # The learning harness (train, gauntlet, clips, school, placement): one job.
     def harness_run(self, rid, kind, p, st):
         if st["status"] != "new":
             jid = st["job"]
@@ -3835,7 +3838,7 @@ class Plan:
                 p = dict(p, start=best["source"])
                 self.flag("league", "%s %s starts from slot %d, %s" % (kind, rid, best["slot"], best["name"]),
                           key="league:%s" % rid, progress=True)
-        env = {"train": "", "gauntlet": "GAUNTLET=1 ", "clips": "CLIPS=1 ", "school": "SCHOOL=1 "}[kind]
+        env = {"train": "", "gauntlet": "GAUNTLET=1 ", "clips": "CLIPS=1 ", "school": "SCHOOL=1 ", "placement": "PLACEMENT=1 "}[kind]
         send = []
         for k in ("start", "check"):
             if p.get(k):
@@ -3843,7 +3846,8 @@ class Plan:
                 send.append({"src": src, "dst": "~/%s/trials/%s.%s.bin" % (self.home, jid, k)})
                 env += "%s=$Q/trials/%s.%s.bin " % (k.upper(), jid, k)
         # The harness's own names, where the Makefile renamed them.
-        alias = {"gauntlet": {"runs": "GAUNTLET_RUNS"}}.get(kind, {})
+        alias = {"gauntlet": {"runs": "GAUNTLET_RUNS"},
+                 "placement": {"runs": "PLACEMENT_RUNS", "grid": "PLACEMENT_GRID", "files": "PLACEMENT_FILES"}}.get(kind, {})
         for k, v in p.items():
             if k not in ("start", "check", "host"):
                 env += "%s=%s " % (alias.get(k, k.upper()), shlex.quote(str(v)))

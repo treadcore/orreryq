@@ -464,6 +464,14 @@ kind in turn, a run active in each of two lanes.
   turn), and record the next 48 seeds.
 - parts, switches, roundrobin and gauntlet run once on each set of
   defaults.
+- **placement** (2 December; treadcore LAB-REPORT-DEPLOYABLES 5.2b) is
+  not in the rotation: it is asked for by hand while D4 tunes the
+  pillbox planner. `fleet-queue.py $Q new placement runs=20 grid=2
+  files=p3` plays every candidate site of treadcore's
+  `scenarios/placement/` files (`files` picks them by the start of their
+  names; one job a file spreads the work), and brings back
+  `placement.tsv` (the planner against the optimum) and
+  `placement-sites.tsv` (every site, for `scripts/fit-siting.py`).
 - Rotation runs share the fleet with the search at normal priority; a run
   asked on the Runs page goes first.
 - A search's result, and a passing census of `@best`, are adopted (step 2).
