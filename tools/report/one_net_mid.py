@@ -91,9 +91,10 @@ ROADMAP = [
         "U0 the spec (186 inputs); U1 one net on GPU and CPU (2.83e-7); U4 crucible reads TCNET2",
         "U2 in Rust: crucible's senses, route, rules and a brain on treadcore's map (16 tests)",
         "Walls: 69 s of 120 pressed on them to 3.3 s on the pac-maze",
-        "The route holds all 24 gauntlet files against main (mean 0.844 against 0.840)"]),
+        "The route holds all 24 gauntlet files against main (mean 0.844 against 0.840)",
+        "Merged to treadcore main (868bb6d); the brain's version 2 declared (SPEC-BRAIN-2.md)"]),
     ("Running", "var(--s4)", [
-        "The film of the route kept, on the pac-maze"]),
+        "The islands' first segments on the new route (from the next dispatch)"]),
     ("Next", "var(--s3)", [
         "Taking the house: the guard first, then the pillbox through the gate",
         "A selector for corners that measures the nets: N4 now measures the route (every net laps 72.5 s)",
@@ -102,7 +103,7 @@ ROADMAP = [
         "U4's rest: crucible writes TCNET2; U5 the election from the two yardsticks' scatter; U6 one line",
         "The reward in the game: a worth ledger, vesting, a city's own win rate"]),
     ("Paul's", "var(--s2)", [
-        "Merge crucible-pac to main (then CLEARANCE trains on the islands; P1 to P3 can join training)",
+        "P1 to P3 into training (crucible/gauntlet)",
         "A NEAR home of its own (71 inputs)",
         "g37's nightly read for treadcore-33 (4 December)"]),
 ]

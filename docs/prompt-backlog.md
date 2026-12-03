@@ -4,7 +4,7 @@ Paul, 3 December 2026: "write to a backlog of prompt . and remove them as we acc
 
 The work still to do, in order, each written as a prompt a session can take up cold. An item is removed when it is done, and the commit that removes it says what was done. The last item is always the lab report.
 
-Where things are: orrery `tools/report/gen_trial.py`, `tools/report/trial/`, `docs/one-net-plan.md`; treadcore branch `crucible-pac` (worktree `~/code/treadcore-pac`, pushed, not main). Never edit `~/code/treadcore` in place: it holds the live queue, and its `crucible/` is shipped to the GPU islands.
+Where things are: orrery `tools/report/gen_trial.py`, `tools/report/trial/`, `docs/one-net-plan.md`; treadcore main (crucible-pac merged 3 December, 868bb6d; the worktree removed: start a fresh `git worktree add` for the next change). Never edit `~/code/treadcore` in place: it holds the live queue, and its `crucible/` is shipped to the GPU islands.
 
 ## Now
 
@@ -22,7 +22,7 @@ Where things are: orrery `tools/report/gen_trial.py`, `tools/report/trial/`, `do
 
 ## Paul's to decide
 
-9. **Merge crucible-pac to main**: ready -- the switches off are main to the bit, and the route on holds every gauntlet file. From then the islands build CLEARANCE, and P1 to P3 can join training (`crucible/gauntlet/`). A NEAR home needs its own start (NIN 74).
+9. **P1 to P3 into training.** crucible-pac is merged (treadcore main 868bb6d); a file in treadcore's `crucible/gauntlet/` is trained on and judged at the planner's next pass, so moving the pac-maze, the pac-mine and the empty gun there is Paul's word. A NEAR home needs its own start (71 inputs).
 10. **The nightly gauntlet reads g37** (treadcore-33's D3a file) about 07:30 on 4 December: send its share to treadcore-33.
 
 ## Last

@@ -4,7 +4,8 @@
     python3 tools/report/gen_trial.py QUEUE trace [--old N] [--new N] [--maps a,b] [--runs R] [--duels D] [--secs S]
     python3 tools/report/gen_trial.py QUEUE film [WORK] [--speed X] [--title T]
 
-    trace also takes --no-yardstick, --crucible DIR (a worktree's crucible/, for a feature not on main) and
+    trace also takes --no-yardstick, --crucible DIR (a worktree's crucible/, for a feature not yet on main; since
+    crucible-pac was merged on 3 December P2 and P3 need none) and
     --flags "R_CLEARANCE=0 R_NEAR=1" (make variables added to the build) and --host NAME (that island only).
 
 Paul, 3 December: "create a video sequence. of the different generations going through the gauntlets. Keeps the
@@ -85,9 +86,13 @@ STAGE = [
 
 
 def yard_patch(src):
-    """crucible.cu with the trial's two patches; each skipped where it is already there."""
+    """crucible.cu with the trial's two patches; each skipped where crucible already has it (both are on treadcore's
+    main since crucible-pac was merged, 3 December: the patch is kept for an older crucible, as a trial of an old
+    commit would build)."""
+    have_yard = '"--trace-yardstick"' in src
+    have_stage = "o[21] = (float)run.stage" in src
     for old, new in YARD + STAGE:
-        if new in src:
+        if new in src or (have_yard and (old, new) in YARD) or (have_stage and (old, new) in STAGE):
             continue
         if src.count(old) != 1:
             raise SystemExit("gen_trial: crucible.cu has moved; the trial's patch did not find: %r" % old[:80])

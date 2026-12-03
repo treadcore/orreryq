@@ -4,7 +4,9 @@
 
 Paul Richeson, treadcore.org; Claude Code (Claude Opus 5.5) as the pair, on the Mac. Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
-Companions: orrery `tools/report/gen_trial.py` (the trials and their films), `tools/report/trial/` (P1 to P3, N4), `tools/report/one_net_mid.py` (this report's numbers and figures, from the trials' traces), `docs/one-net-plan.md` (the plan), `docs/prompt-backlog.md` (what is left, as prompts); treadcore branch `crucible-pac` (crucible's economy, its route and senses, and `treadcore-brain`'s `onenet*.rs`), pushed, not on main. The data: `docs/one-net-mid/data.json`, read at 14:30 on 3 December.
+**Since this report was first published:** the route holds every gauntlet file against main, and the branch is merged to treadcore main (868bb6d) with the brain's version 2 declared (Section IX).
+
+Companions: orrery `tools/report/gen_trial.py` (the trials and their films), `tools/report/trial/` (P1 to P3, N4), `tools/report/one_net_mid.py` (this report's numbers and figures, from the trials' traces), `docs/one-net-plan.md` (the plan), `docs/prompt-backlog.md` (what is left, as prompts); treadcore main 868bb6d (crucible's economy, its route and senses, and `treadcore-brain`'s `onenet*.rs`, merged from the branch `crucible-pac`), and `documentation/SPEC-BRAIN-2.md`. The data: `docs/one-net-mid/data.json`, read at 14:30 on 3 December.
 
 ## Abstract
 
@@ -137,7 +139,7 @@ In order: film the route, which now holds every gauntlet file; teach the house t
 
 ## IX. Paul's to decide
 
-1. **Merge `crucible-pac` to main**: the gauntlet now holds (every file at main's share; the mean 0.844 against 0.840). From then the islands build the new route, and P1 to P3 can join training.
+1. ~~**Merge `crucible-pac` to main.**~~ **Done, 3 December** (Paul: "yes. merge unifity"): treadcore main is 868bb6d, a fast-forward; the Mac's checkout followed, so the islands build the new route from their next segment. With it, **the brain's version 2 is declared** (treadcore `documentation/SPEC-BRAIN-2.md`: one spec, one weights file, two targets held equal by parity tests, one election), and crucible's README and the changelog say what came in. The side folder `treadcore-pac` (a worktree of the same repository, kept apart because `~/code/treadcore` holds the live queue and ships crucible to the islands) is removed. P1 to P3 joining training is the next question.
 2. **A NEAR home**: the 71-input senses matter only to a net that trains with them.
 3. **The reward in the game** (the worth ledger, vesting, a city's win rate) changes treadcore's rules and its game version; the treadcore session's D-phases are the natural home.
 

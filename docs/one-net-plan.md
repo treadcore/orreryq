@@ -48,6 +48,26 @@ They share treadcore's rules by number, not by code, and nothing by weights. The
 
 The planner gains the shared line (`net_line` in plan/state.json), the two yardstick reads as jobs (CPU lanes and CUDA lanes), and the election. The Results gains the scatter. The trial film (`gen_trial.py`) already reads crucible's nets and draws their senses round the hull; with U2 it can draw treadcore's from the same spec.
 
+## The documentation, unified (3 December)
+
+Paul: "tell all progress to now be adapted to the unified process. consider updating documentation. plan that." Each
+document that tells the work, what it must now say, and where it stands; an item is marked done when its words are
+in, and the list goes on in `docs/prompt-backlog.md` once only the long ones are left.
+
+| Document | Must say | State |
+|---|---|---|
+| treadcore `documentation/SPEC-BRAIN-2.md` | the brain's version 2: one spec, one weights file, two targets, one election | done (crucible-pac 868bb6d) |
+| treadcore `crucible/README.md` | the economy, the hull's route, NEAR, `--trace-yardstick`, `TCNET2`, `--parity-net` | done (868bb6d) |
+| treadcore `CHANGELOG.md` | the merge and the version 2 declaration | done (868bb6d, merged to main 3 December) |
+| treadcore `source/treadcore-brain/net-spec.toml` | the spec itself | done (U0) |
+| orrery `docs/one-net-plan.md` | this plan, its phases' state | done (this section) |
+| orrery *Halfway to One Net* | the state at the half, every done item marked | done, kept current |
+| orrery `docs/prompt-backlog.md` | the work left, as prompts | kept current |
+| treadcore `documentation/LAB-REPORT-BRAIN.md` | an LR section for version 2 (the brain's own record) | next: with U3 |
+| treadcore `documentation/ROADMAP.md` | U3 to U6 as the brain's roadmap beside the D-phases | next |
+| orrery `README.md`, the Orreryq guide | the trial films and the one line, where the guide names the GPU's homes | next |
+| treadcore-33's deployables plan | D8 (the DEPLOY senses, the Build head) is now a block of the one spec | next: tell treadcore-33 |
+
 ## Questions for Paul
 
 1. **The base of the spec.** The union of the two sense sets (about 200) is the safe start; a smaller net learns faster. Recommended: the union in U0, then the effective senses only, as the analysis tabs' "listens to" reading shows what each net uses.
