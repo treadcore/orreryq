@@ -143,7 +143,7 @@ def trace(q, old=OLD, new=NEW, maps=None, runs=RUNS, duels=DUELS, secs=SECS, yar
     open(os.path.join(work, "src", "crucible.cu"), "w").write(src)
     # The home's own build, as footage.py makes it, and the planner's rules of the day.
     flags = ("HYBRID=1 " if c.get("hybrid") else "") + ("WORLD=1 " if c.get("world") else "")
-    flags += ("FOREST=1 " if c.get("forest") else "") + ("NAV=1 " if c.get("nav") else "") + "H=%d" % int(c.get("h") or 48)
+    flags += ("FOREST=1 " if c.get("forest") else "") + ("NAV=1 " if c.get("nav") else "") + ("R_NEAR=1 " if c.get("nav") and c.get("near") else "") + "H=%d" % int(c.get("h") or 48)
     rules = ((mt.load(os.path.join(q, "plan", "state.json"), {}) or {}).get("crucible_rules") or {}).get("flags") or ""
     flags = (flags.strip() + " " + rules + " " + (extra or "")).strip()
     steps = int(round(secs / 0.1))

@@ -53,6 +53,7 @@ def gpu_home(q):
     home = "crucible" + ("-world" if c.get("world") else "") + ("-hybrid" if c.get("hybrid") else "")
     home += "-forest" if c.get("world") and c.get("forest") else ""
     home += "-nav" if c.get("world") and c.get("forest") and c.get("nav") else ""
+    home += "-near" if c.get("world") and c.get("forest") and c.get("nav") and c.get("near") else ""
     return home, c
 
 
@@ -78,7 +79,8 @@ def trace_on_island(q, mt, c, mid, path, runs, work):
     hn = os.path.basename(path.split("/milestones/")[0]) if "/milestones/" in path else ""
     flags = ("HYBRID=1 " if "-hybrid" in hn or c.get("hybrid") else "") + ("WORLD=1 " if "-world" in hn or c.get("world") else "")
     flags += "FOREST=1 " if "-forest" in hn else ""
-    flags += "NAV=1 " if hn.endswith("-nav") else ""
+    flags += "NAV=1 " if hn.endswith("-nav") or hn.endswith("-nav-near") else ""
+    flags += "R_NEAR=1 " if hn.endswith("-near") else ""
     flags += "H=%d" % int(c.get("h") or 48)
     rules = ((mt.load(os.path.join(q, "plan", "state.json"), {}) or {}).get("crucible_rules") or {}).get("flags") or ""
     flags = (flags.strip() + " " + rules).strip()

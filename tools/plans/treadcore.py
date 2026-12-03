@@ -4769,12 +4769,17 @@ class Plan:
         return ("crucible" + ("-world" if c.get("world") else "") + ("-hybrid" if c.get("hybrid") else "")
                 + ("-forest" if c.get("world") and c.get("forest") else "")
                 # The maze (6 November): the route sense, the arcs and the memory; 64 inputs, so a home apart.
-                + ("-nav" if c.get("world") and c.get("forest") and c.get("nav") else ""))
+                + ("-nav" if c.get("world") and c.get("forest") and c.get("nav") else "")
+                # THE CLOSEST RADIUS (3 December, the brain's version 2): NEAR's seven senses, 71 inputs, a home apart,
+                # begun from the maze's milestones widened (crucible's R_NEAR=1).
+                + ("-near" if c.get("world") and c.get("forest") and c.get("nav") and c.get("near") else ""))
 
     def crucible_parent(self, home):
         """The home a world home's islands begin from: the same kind without the world. Crucible
         widens a loaded net into the bigger layout with zeros where it had nothing, so the
         population carries everything it learned and meets the world's senses from nothing."""
+        if home.endswith("-near"):
+            return home[:-len("-near")]
         if home.endswith("-nav"):
             return home[:-len("-nav")]
         if self.gpu_home(home):
@@ -5203,7 +5208,7 @@ class Plan:
     @staticmethod
     def gpu_home(home):
         """A home that elects on the CUDA gauntlet: the forest's, and the maze's that grows from it."""
-        return home.endswith("-forest") or home.endswith("-forest-nav")
+        return home.endswith("-forest") or home.endswith("-forest-nav") or home.endswith("-forest-nav-near")
 
     @staticmethod
     def gpu_floor(share, runs):
@@ -5548,6 +5553,10 @@ class Plan:
         nets, one that computes the maze's senses (the route, the arcs, the memory) as the card does?"""
         src = run(["git", "-C", self.tc, "show", "%s:source/treadcore-brain/src/styles.rs" % self.sha()]).stdout
         if self.crucible_home().endswith("-nav") and "fn nav_senses" not in src:
+            return False
+        # A NEAR net (71 inputs) needs its seven senses in the game's Gladiator too; until styles.rs computes them
+        # the bridge waits (treadcore-brain's OneNetBrain plays one, but is not the Gladiator).
+        if self.crucible_home().endswith("-near") and "fn near_senses" not in src:
             return False
         return "fn gladiator_file" in src
 
@@ -6076,6 +6085,180 @@ class Plan:
         "while [ $i -lt \"${k:-1}\" ]; do cp \"$H/gauntlet/$f\" \"$H/tasks/${f%.toml}-$i.toml\"; i=$((i+1)); N=$((N+1)); done; done < $H/in/tasks.txt; fi\n"
         "[ $N -gt 0 ] || cp $H/gauntlet/*.toml $H/tasks/ 2>/dev/null || true\n")
 
+    def crucible_flags(self):
+        """The make variables a segment builds crucible with, a space after each. A world net is wider in its
+        hidden layers too (H 48: 55 inputs and two nets of 48 still fit a Pascal card's 48 KB of shared memory);
+        NEAR's 71 inputs still fit (48,816 bytes)."""
+        c = self.cfg.get("crucible") or {}
+        flag = ("HYBRID=1 " if c.get("hybrid") else "") + ("WORLD=1 " if c.get("world") else "") + ("FOREST=1 " if c.get("world") and c.get("forest") else "")
+        flag += "NAV=1 " if c.get("world") and c.get("forest") and c.get("nav") else ""
+        flag += "R_NEAR=1 " if c.get("world") and c.get("forest") and c.get("nav") and c.get("near") else ""
+        hw = int(c.get("h") or (48 if c.get("world") else 32))
+        flag += "H=%d " % hw if hw != 32 else ""
+        if c.get("world"):
+            flag += self.world_flags() + " "
+        return flag
+
+    # ---- THE VERSION CHANGE --------------------------------------------------------------------------------------
+    # Paul, 3 December: "we are stopping all training at your discretion to create milestone generations where we
+    # stop compute and move to major version type recompile of the fleet task. We want to be able to allow orrery to
+    # communicate availability and arrange this." `fleet-queue.py QUEUE crucible version begin NAME [KEY=VALUE ...]
+    # [pull]` writes plan/version-begin.json; the planner alone keeps plan/version-change.json, and moves it on a
+    # stage a pass:
+    #   drain   the islands' queued segments leave the queue, none is added; the ones in hand finish
+    #   elect   none left: the forced election is asked (plan/crucible-elect); the window's best becomes the old
+    #           version's last generation, or, if none held every floor, the newest milestone stands as it
+    #   switch  treadcore's checkout is brought to origin/main (pull), plan.json's crucible keys are set (near=1 makes
+    #           the NEAR home, 71 inputs, begun from the maze's milestones widened), the version is recorded
+    #   build   each island compiles the new crucible in its new home and plays two generations and a short
+    #           gauntlet from the parent's population, widened: a job each (v-NAME-ISLAND)
+    #   done    the islands train again, in the new home, from that population
+    # Every stage says itself as a flag (kind "version", news) and in the file's "now", which the verb prints with
+    # each machine's availability. `crucible version cancel` before the switch puts everything back as it was;
+    # after it, it only ends the hold. A build that fails holds there: `crucible version go` goes on without it.
+    VERSION_ELECT_WAIT_S = 600
+
+    def version_say(self, v, text):
+        v["now"] = text
+        v.setdefault("log", []).append([time.strftime("%Y-%m-%dT%H:%M:%S"), text])
+        self.flag("version", "version %s: %s" % (v["name"], text), key="version:%s:%s:%d" % (v["name"], v["stage"], len(v["log"])), progress=True)
+
+    def version_withdraw(self):
+        """The islands' segments still waiting in the queue go to stopped/ (a person's stop, never a fault): the
+        cancel verb's own move."""
+        n = 0
+        qd = os.path.join(self.q, "queue")
+        for f in os.listdir(qd):
+            m = re.match(r"\d+-(x-.+-cuda-\d+)\.json$", f)
+            if m:
+                try:
+                    os.rename(os.path.join(qd, f), os.path.join(self.q, "stopped", f))
+                    n += 1
+                except OSError:
+                    pass
+        return n
+
+    def version_change(self):
+        """The version change's stage after this pass ('' when none is under way), and the jobs it adds."""
+        vf, ask = os.path.join(self.pd, "version-change.json"), os.path.join(self.pd, "version-begin.json")
+        v = load(vf, None)
+        under = bool(v) and v.get("stage") not in ("done", "cancelled")
+        jobs = []
+        if os.path.exists(ask):
+            spec = load(ask, None) or {}
+            os.remove(ask)
+            if under:
+                self.flag("version", "version %s was asked while %s is under way (%s): asked again when it is done" % (spec.get("name"), v["name"], v["stage"]), key="version-busy:%s" % spec.get("name"))
+            elif spec.get("name"):
+                v = {"name": spec["name"], "set": spec.get("set") or {}, "pull": bool(spec.get("pull")), "stage": "drain",
+                     "begun": time.strftime("%Y-%m-%dT%H:%M:%S"), "from_home": self.crucible_home(), "from_sha": self.crucible_sha()}
+                under = True
+                self.version_say(v, "begun: the islands finish the segments in hand and take no new ones (%d withdrawn from the queue)" % self.version_withdraw())
+        for word in ("cancel", "go"):
+            f = os.path.join(self.pd, "version-" + word)
+            if os.path.exists(f):
+                os.remove(f)
+                if under and word == "cancel":
+                    v["stage"] = "cancelled"
+                    self.version_say(v, "cancelled by a person: the islands train again in %s" % self.crucible_home())
+                elif under and word == "go" and v["stage"] == "build":
+                    v["go"] = True
+        if not under:
+            if v is not None:
+                save(vf, v)
+            return "", jobs
+        home = v.get("to_home") or v["from_home"]
+        if v["stage"] == "drain":
+            self.version_withdraw()
+            left = sorted(j for j in self.ids("queue", "running") if re.match(r"x-.+-cuda-\d+$", j))
+            v["waiting_on"] = left
+            if not left:
+                lad = self.ladder_state(v["from_home"])
+                v.update({"stage": "elect", "elect_asked": time.time(), "milestones_before": len(lad["milestones"]), "top_before": self.ladder_top(lad), "passes": 0})
+                open(os.path.join(self.pd, "crucible-elect"), "w").close()
+                self.version_say(v, "drained: every island is idle; the window's best is asked to be elected (the old version's last generation)")
+        elif v["stage"] == "elect":
+            lad = self.ladder_state(v["from_home"])
+            v["passes"] = v.get("passes", 0) + 1
+            if len(lad["milestones"]) > v["milestones_before"]:
+                v["milestone"], how = lad["milestones"][-1]["id"], "elected"
+            elif v["passes"] >= 2 and time.time() - v["elect_asked"] > self.VERSION_ELECT_WAIT_S:
+                v["milestone"], how = v["top_before"], "the newest milestone stands (no candidate held every floor with a step forward)"
+            else:
+                how = None
+            if how:
+                try:
+                    os.remove(os.path.join(self.pd, "crucible-elect"))
+                except OSError:
+                    pass
+                v["stage"] = "switch"
+                self.version_say(v, "the old version's last generation is %s: %s" % (v["milestone"], how))
+        if v["stage"] == "switch":
+            if v.get("pull"):
+                repo = run(["git", "-C", self.crucible_src(), "rev-parse", "--show-toplevel"]).stdout.strip()
+                r = run(["git", "-C", repo, "fetch", "-q", "origin"])
+                r = r if r.returncode else run(["git", "-C", repo, "merge", "--ff-only", "-q", "origin/main"])
+                if r.returncode:
+                    self.version_say(v, "the pull of %s to origin/main failed, held here: %s" % (repo, (r.stderr or r.stdout).strip()[:300]))
+                    save(vf, v)
+                    return v["stage"], jobs
+            if v.get("set"):
+                pf = os.path.join(self.q, "plan.json")
+                cfg = load(pf, {})
+                cfg.setdefault("crucible", {}).update(v["set"])
+                save(pf, cfg)
+                self.cfg = cfg
+            self._world_flags = None
+            v.update({"stage": "build", "to_home": self.crucible_home(), "to_sha": self.crucible_sha(), "builds": {}})
+            self.state.setdefault("versions", []).append({k: v.get(k) for k in ("name", "begun", "from_home", "from_sha", "milestone", "to_home", "to_sha", "set")})
+            self.version_say(v, "switched: %s at %s becomes %s at %s%s; each island compiles it now" % (
+                v["from_home"], v["from_sha"], v["to_home"], v["to_sha"], " (%s)" % ", ".join("%s=%s" % kv for kv in sorted(v["set"].items())) if v["set"] else ""))
+        if v["stage"] == "build":
+            done, failed = self.ids("done"), self.ids("failed")
+            for h in self.cuda:
+                if h["name"] not in v["builds"]:
+                    j = self.version_build_job(v, h["name"])
+                    v["builds"][h["name"]] = j["id"]
+                    jobs.append(j)
+            ok = [n for n, j in v["builds"].items() if j in done]
+            bad = [n for n, j in v["builds"].items() if j in failed]
+            if bad and not v.get("go"):
+                if not v.get("said_bad"):
+                    v["said_bad"] = True
+                    self.version_say(v, "the build failed on %s (results/%s): held; `crucible version go` goes on without it" % (", ".join(bad), v["builds"][bad[0]]))
+            elif len(ok) + len(bad) == len(v["builds"]):
+                v.update({"stage": "done", "ended": time.strftime("%Y-%m-%dT%H:%M:%S")})
+                self.version_say(v, "built on %s%s: the islands train again in %s, from %s" % (
+                    ", ".join(ok) or "none", "; not on %s" % ", ".join(bad) if bad else "", v["to_home"], v.get("milestone")))
+        save(vf, v)
+        return ("" if v["stage"] == "done" else v["stage"]), jobs
+
+    def crucible_sha(self):
+        return run(["git", "-C", self.crucible_src(), "rev-parse", "--short", "HEAD"]).stdout.strip() or "?"
+
+    def version_build_job(self, v, name):
+        """THE RECOMPILE, an island's: the new crucible built in its new home with the flags its segments use, then
+        two generations from the parent's population (widened when the net is wider) and eight runs of each
+        gauntlet file. Saves no state: the first segment begins from the parent's, as every new home does."""
+        src, kind = self.crucible_src(), v["to_home"]
+        home, parent = "%s/%s" % (self.home, kind), self.crucible_parent(kind)
+        flag = self.crucible_flags()
+        jid = "v-%s-%s" % (re.sub(r"[^A-Za-z0-9.]+", "-", v["name"]).strip("-"), name)
+        send = [{"src": os.path.join(src, f), "dst": "~/%s/%s" % (home, f)} for f in ("src/crucible.cu", "Makefile")]
+        send += [{"src": f, "dst": "~/%s/gauntlet/%s" % (home, os.path.basename(f))} for f in sorted(glob.glob(os.path.join(src, "gauntlet", "*.toml")))]
+        cmd = ("set -e; H=~/%s; O=~/%s/out/%s; mkdir -p $O\n"
+               "cd $H && F='%s'; [ \"$(cat .flags 2>/dev/null)\" = \"$F\" ] || { rm -f crucible; echo \"$F\" > .flags; }\n"
+               "make -s %sNVCC=${NVCC:-/usr/local/cuda/bin/nvcc} >/dev/null 2>&1 || make %sNVCC=${NVCC:-/usr/local/cuda/bin/nvcc}\n"
+               "L=''; if [ -f $H/island.state ]; then L=\"--load $H/island.state\"; elif [ -n '%s' ] && [ -f ~/%s/island.state ]; then L=\"--load $(echo ~/%s/island.state)\"; fi\n"
+               # The population's own size: a state loads only into a build of its --pop and --cap.
+               "./crucible --pop %d --eps 8 --gens 2 --yard 2 --seed 7 $L --export $O/champ.bin --out $O/gens.tsv "
+               "--gauntlet $H/gauntlet --gauntlet-runs 8 --gauntlet-out $O/gauntlet.tsv 2>&1 | tee $O/console.txt | grep '^#'\n"
+               "[ -s $O/gens.tsv ] && [ -s $O/gauntlet.tsv ]; echo \"# version %s: built and played on %s ($(md5sum crucible | cut -c1-12))\"\n") % (
+            home, self.home, jid, flag.strip(), flag, flag, parent or "", "%s/%s" % (self.home, parent) if parent else "", "%s/%s" % (self.home, parent) if parent else "",
+            int((self.cfg.get("crucible") or {}).get("pop", 2048)), v["name"], name)
+        return {"id": jid, "kind": "crucible", "title": "version %s: the recompile on %s" % (v["name"], name), "needs": "host:" + name,
+                "cmd": cmd, "send": send, "fetch": "%s/out/%s" % (self.home, jid), "timeout_s": 1800}
+
     def crucible_jobs(self):
         src = self.crucible_src()
         if not self.cuda or not os.path.exists(os.path.join(src, "src", "crucible.cu")):
@@ -6114,6 +6297,11 @@ class Plan:
             if isl["failures"] >= 3:
                 self.flag("crucible", "crucible on %s failed three segments in a row: it rests half an hour; see its logs" % h["name"], key="crucible:%s:%d" % (h["name"], isl["seg"]))
         self.crucible_ladder(fresh)
+        vstage, vjobs = self.version_change()
+        if vstage:
+            # A version change under way: no segment is added (drain, elect, switch), only its builds (build).
+            self.crucible_view()
+            return vjobs
         c = self.cfg.get("crucible") or {}
         if c.get("world") and c.get("forest"):
             self.task_leans(self.crucible_home())
@@ -6131,14 +6319,7 @@ class Plan:
                 # even when the home changes while it waits in the queue.
                 self.state.setdefault("crucible_homes", {})[jid] = kind
                 c = self.cfg.get("crucible") or {}
-                # The build's flags. A world net is wider in its hidden layers too (H 48: 55 inputs
-                # and two nets of 48 still fit a Pascal card's 48 KB of shared memory).
-                flag = ("HYBRID=1 " if c.get("hybrid") else "") + ("WORLD=1 " if c.get("world") else "") + ("FOREST=1 " if c.get("world") and c.get("forest") else "")
-                flag += "NAV=1 " if c.get("world") and c.get("forest") and c.get("nav") else ""
-                hw = int(c.get("h") or (48 if c.get("world") else 32))
-                flag += "H=%d " % hw if hw != 32 else ""
-                if c.get("world"):
-                    flag += self.world_flags() + " "
+                flag = self.crucible_flags()
                 parent = self.crucible_parent(kind)
                 send = [{"src": os.path.join(src, f), "dst": "~/%s/%s" % (home, f)} for f in ("src/crucible.cu", "Makefile")]
                 # Read when the keeper dispatches it: the other islands'

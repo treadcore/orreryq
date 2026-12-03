@@ -141,7 +141,8 @@ def home_of(q):
     c = (load(os.path.join(q, "plan.json"), {}) or {}).get("crucible") or {}
     return ("crucible" + ("-world" if c.get("world") else "") + ("-hybrid" if c.get("hybrid") else "")
             + ("-forest" if c.get("world") and c.get("forest") else "")
-            + ("-nav" if c.get("world") and c.get("forest") and c.get("nav") else "")), c
+            + ("-nav" if c.get("world") and c.get("forest") and c.get("nav") else "")
+            + ("-near" if c.get("world") and c.get("forest") and c.get("nav") and c.get("near") else "")), c
 
 
 MS = re.compile(r"^(M\d{4})-(.+)-g(\d+)\.bin$")
@@ -225,6 +226,7 @@ def trace(q, chapters, opps, cfg, duels, seed, want_host, work):
         hosts = [h for h in hosts if h[0] == want_host] or hosts
     flags = ("HYBRID=1 " if cfg.get("hybrid") else "") + ("WORLD=1 " if cfg.get("world") else "") + ("FOREST=1 " if cfg.get("world") and cfg.get("forest") else "")
     flags += "NAV=1 " if cfg.get("world") and cfg.get("forest") and cfg.get("nav") else ""
+    flags += "R_NEAR=1 " if cfg.get("world") and cfg.get("forest") and cfg.get("nav") and cfg.get("near") else ""
     hw = int(cfg.get("h") or (48 if cfg.get("world") else 32))
     flags += "H=%d" % hw if hw != 32 else ""
     if "WORLD=1" not in flags:

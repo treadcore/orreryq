@@ -119,13 +119,130 @@ def lineage(q, argv):
 def crucible(q, argv):
     # `crucible elect`: the forest home elects the window's best at the planner's next pass (the planner's
     # gpu_force reads plan/crucible-elect and removes it): the best candidate since the last GPU generation
-    # that held every floor and the yardstick and stepped forward on the weighed gauntlet. Nothing else.
+    # that held every floor and the yardstick and stepped forward on the weighed gauntlet.
+    # `crucible version ...`: the version change (the planner's version_change): begin, status, cancel, go.
+    if argv[2:3] == ["version"]:
+        version(q, argv[3:])
     if argv[2:3] != ["elect"]:
-        print("crucible elect: the forest home elects its window's best at the next pass")
+        print("crucible elect | crucible version [begin NAME [KEY=VALUE ...] [pull] | cancel | go]")
         sys.exit(2)
     open(os.path.join(q.d, "plan", "crucible-elect"), "w").close()
     print("crucible elect: asked; the next planner pass elects the window's best, if one held every floor")
     sys.exit(0)
+
+
+def version(q, a):
+    """THE VERSION CHANGE (Paul, 3 December: "stopping all training ... to create milestone generations where we stop
+    compute and move to major version type recompile of the fleet task ... allow orrery to communicate availability
+    and arrange this"). `begin NAME [KEY=VALUE ...] [pull]`: the GPU islands drain, the window's best is elected as
+    the old version's last generation, plan.json's crucible keys are set (near=1: the NEAR home) and treadcore's
+    checkout brought to origin/main (pull), each island compiles and plays the new crucible, and they train again.
+    The planner moves it a stage a pass. With no word: where it stands, and who is available to it."""
+    import json
+    pd = os.path.join(q.d, "plan")
+    if a[:1] == ["begin"]:
+        if len(a) < 2 or not re.match(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,40}$", a[1]):
+            print("crucible version begin NAME [KEY=VALUE ...] [pull]: NAME letters, digits, . _ -")
+            sys.exit(2)
+        spec = {"name": a[1], "set": {}, "pull": False}
+        for w in a[2:]:
+            if w == "pull":
+                spec["pull"] = True
+            elif re.match(r"^[a-z_]+=[A-Za-z0-9._-]+$", w):
+                k, x = w.split("=", 1)
+                spec["set"][k] = True if x in ("1", "true", "on") else False if x in ("0", "false", "off") else (float(x) if re.match(r"^-?[0-9.]+$", x) else x)
+            else:
+                print("not a KEY=VALUE or pull: %s" % w)
+                sys.exit(2)
+        tmp = os.path.join(pd, ".version-begin.json.tmp")
+        with open(tmp, "w") as f:
+            json.dump(spec, f, indent=1)
+        os.replace(tmp, os.path.join(pd, "version-begin.json"))
+        print("version %s: asked; the next planner pass begins it (the islands' queued segments leave the queue)" % a[1])
+        sys.exit(0)
+    if a[:1] in (["cancel"], ["go"]):
+        open(os.path.join(pd, "version-" + a[0]), "w").close()
+        print("version %s: asked; the next planner pass reads it" % a[0])
+        sys.exit(0)
+    if a:
+        print("crucible version [begin NAME [KEY=VALUE ...] [pull] | cancel | go]")
+        sys.exit(2)
+    print(availability(q, pd))
+    sys.exit(0)
+
+
+def availability(q, pd):
+    """Where the version change stands, and the fleet as it is to it: each GPU island (its segment in hand, how long
+    it has run, about when it ends, from the island's own last segments), each other machine (busy, idle, paused), the
+    bench (answers or not), and what a person could turn on."""
+    import json
+    import time
+    out = []
+    v = None
+    try:
+        v = json.load(open(os.path.join(pd, "version-change.json")))
+    except (OSError, ValueError):
+        pass
+    if v:
+        out.append("version %s: %s (begun %s)" % (v["name"], v["stage"], v.get("begun", "?")))
+        out.append("  now: %s" % v.get("now", ""))
+        if v.get("waiting_on"):
+            out.append("  waiting on: %s" % ", ".join(v["waiting_on"]))
+        for t, text in (v.get("log") or [])[-8:]:
+            out.append("  %s  %s" % (t[11:16], text))
+    else:
+        out.append("no version change has been begun")
+    cfg = json.load(open(os.path.join(q.d, "config.json")))
+    now = time.time()
+    # Each island's last segments' lengths, from the tail of events.jsonl (its "done" events carry their seconds).
+    took = {}
+    try:
+        with open(os.path.join(q.d, "events.jsonl"), "rb") as f:
+            f.seek(max(0, os.path.getsize(f.name) - 4000000))
+            for line in f.read().decode("utf-8", "replace").splitlines()[1:]:
+                if '"event": "done"' in line and '"kind": "crucible"' in line:
+                    try:
+                        e = json.loads(line)
+                        took.setdefault(e["host"], []).append(float(e["seconds"]))
+                    except (ValueError, KeyError):
+                        pass
+    except OSError:
+        pass
+    out.append("")
+    out.append("the GPU islands:")
+    for h in cfg["hosts"]:
+        if "cuda" not in h.get("caps", []):
+            continue
+        try:
+            lane = json.load(open(os.path.join(q.d, "lanes", h["name"] + ".json")))
+        except (OSError, ValueError):
+            lane = {}
+        seg = sorted(took.get(h["name"], [])[-6:])
+        typ = seg[len(seg) // 2] if seg else None
+        if lane.get("state") == "running" and lane.get("job"):
+            ran = now - float(lane.get("since") or now)
+            out.append("  %-15s %s, %d min in%s" % (h["name"], lane["job"], ran / 60,
+                       ", about %d min left (its segments take %d)" % (max(0, typ - ran) / 60, typ / 60) if typ else ""))
+        else:
+            out.append("  %-15s %s" % (h["name"], "paused" if h.get("paused") else lane.get("state") or "idle"))
+    out.append("")
+    out.append("every other machine:")
+    for h in cfg["hosts"]:
+        if "cuda" in h.get("caps", []) or h.get("lane_of"):
+            continue
+        lanes = [x for x in cfg["hosts"] if x["name"] == h["name"] or x.get("lane_of") == h["name"]]
+        busy = sum(1 for x in lanes if os.path.isdir(os.path.join(q.d, "running", x["name"])) and os.listdir(os.path.join(q.d, "running", x["name"])))
+        out.append("  %-15s %s, %d of %d lanes busy" % (h["name"], "paused" if h.get("paused") else "in the queue", busy, len(lanes)))
+    off = []
+    for h in cfg.get("bench", []):
+        r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=3", h.get("target", h["name"]), "true"], capture_output=True)
+        out.append("  %-15s on the bench, %s" % (h["name"], "answers: `machine %s add` brings it in" % h["name"] if r.returncode == 0 else "does not answer"))
+        if r.returncode:
+            off.append(h["name"])
+    out.append("")
+    out.append("to a person: %s; a new machine (a Raspberry Pi with copal) joins from Machines, Join, then `machine NAME add`" % (
+        "turn on %s" % ", ".join(off) if off else "every known machine is on"))
+    return "\n".join(out)
 
 
 def forget(q, argv):
