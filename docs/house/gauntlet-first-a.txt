@@ -1,0 +1,30 @@
+# device NVIDIA GeForce GTX 1080 Ti, sm_61, 28 SMs, 1683 MHz, 11.7 GB (10.7 free)
+# net 64-48-48-6 (world hybrid): 5766 weights (22.5 KB); play: 128 registers/thread, 46128 B shared/block, 2 blocks of 256 per SM (occupancy 25%)
+# world: treadcore's rules, 4 pillboxes, 1200 steps a duel (120 s)
+# rules: speed 4 accel 4 brake 6 turn 3; armour 100, 24 shells; gun 10 tiles at 40/s for 45 every 4 s, hit radius 0.8; vision 10; pillboxes 8 tiles for 15 every 2 s, health 60
+item	brain	passed	runs	share	se	reaction_median	reaction_n	floor	holds
+B1 breach the walled base	m	64	64	1.0000	0.0000	36.20	64	0.00	yes
+C1 fire at an enemy in reach	m	64	64	1.0000	0.0000	0.500	64	0.00	yes
+C2 an enemy behind	m	64	64	1.0000	0.0000	1.100	64	0.00	yes
+C7 a pillbox from outside its ring	m	61	64	0.9531	0.0264	0.500	64	0.00	yes
+C8 out of a pillbox's ring	m	58	64	0.9062	0.0364	0.100	64	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	m	0	64	0.0000	0.0000	0.600	64	0.00	yes
+C21 alone: kite the one that comes for you	m	0	64	0.0000	0.0000	1.900	64	0.00	yes
+F1 into the trees	m	0	64	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	m	64	64	1.0000	0.0000	0.100	64	0.00	yes
+F3 the lurker in the trees	m	27	64	0.4219	0.0617	0.100	64	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	m	64	64	1.0000	0.0000	0.100	64	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	m	64	64	1.0000	0.0000	0.100	64	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	m	64	64	1.0000	0.0000	0.100	64	0.00	yes
+M0 one bar: round the corner to the pillbox	m	64	64	1.0000	0.0000	0.200	64	0.00	yes
+M1 the S maze: take the pillbox at its end	m	64	64	1.0000	0.0000	0.100	64	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	m	64	64	1.0000	0.0000	0.200	64	0.00	yes
+M3 the @ maze: take the pillbox at its centre	m	64	64	1.0000	0.0000	0.100	64	0.00	yes
+N0 one bar: round the corner to its far side	m	64	64	1.0000	0.0000	0.100	64	0.00	yes
+N1 the S maze: reach its end	m	64	64	1.0000	0.0000	0.100	64	0.00	yes
+N2 the 5 maze: reach its bowl	m	64	64	1.0000	0.0000	0.100	64	0.00	yes
+N3 the @ maze: reach its centre	m	64	64	1.0000	0.0000	0.100	64	0.00	yes
+T1 take a pillbox	m	64	64	1.0000	0.0000	3.200	64	0.00	yes
+T2 take the base	m	63	64	0.9844	0.0155	20.60	63	0.00	yes
+T3 build a base: take the ground and hold it	m	64	64	1.0000	0.0000	11.70	64	0.00	yes
+# gauntlet m: 24 of 24 files at their floors, mean share 0.844

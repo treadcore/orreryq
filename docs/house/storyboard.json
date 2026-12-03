@@ -1,0 +1,538 @@
+{
+ "title": "Taking the House",
+ "subtitle": "shells on the road, the guard fought first, a watchdog on the gate, and a fleet that changes version",
+ "byline": "treadcore and the Orrery fleet  ·  3 December 2026",
+ "slug": "house",
+ "report": "house-lab-report",
+ "drawn_by": "tools/report/house_film.py",
+ "youtube_title": "Taking the House: ammunition, a guard fought first, a watchdog on a neural net's gate, and a fleet that changes version",
+ "blurb": "Orrery is one Mac directing a fleet of computers to improve a game's artificial players. This film follows the lab report of 3 December 2026. On a Pac-Man maze the GPU's tank generations armed at a depot and then stopped short of the house. Crates of shells, a pay for every shell, and a smelter that rearms twice as fast gave them the means; a rule to fight the guard first gave them the order; and a watchdog that shuts the net's gate when it spins the tank on the spot let them get there. Then the fleet itself: how its GPU islands now stop at a milestone, recompile, and start again as a new version. The film has no sound; its narration is in the captions.",
+ "eyebrow": "Orreryq &middot; the GPU islands &middot; 3 December 2026",
+ "lede": "The film of the lab report <a href=\"house-lab-report.html\">Taking the House</a>: what each value changed and why, the trials before and after, the gauntlet that caught the first watchdog, and the version change that recompiles the fleet's task.",
+ "made": "<dt>The pictures</dt><dd>The report's own figures, drawn by <code>tools/report/house.py</code>, and stills of the trial films (<code>tools/report/gen_trial.py</code>), set on the film's ground and photographed at twice their size (<code>house_film.py pictures</code>); each is shown whole and then entered stop by stop.</dd>\n<dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s, drawn from this film's storyboard.</dd>\n<dt>Not done</dt><dd>The film has no sound.</dd>",
+ "closing": [
+  "A tank that cannot turn away",
+  "cannot learn the last stage."
+ ],
+ "credits": [
+  "Orrery  ·  treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Opus 5.5)",
+  "MIT License  ·  Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "siege",
+ "scenes": [
+  {
+   "id": "cold",
+   "kind": "cards",
+   "name": "The house that never fell",
+   "say": "On a Pac-Man maze, twelve generations of the GPU's tank nets armed at a depot, then stopped short of the house. | One of them spun on a single spot for a hundred and fifty seconds. | Now seven of the twelve take the house. | And all twenty-four gauntlet files still hold, after the gauntlet caught the fix breaking one of them, twice.",
+   "head": "3 DECEMBER 2026  ·  TAKING THE HOUSE",
+   "title": "Seven of twelve take the house.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "red",
+       "head": "the house, before",
+       "big": "1 of 12",
+       "words": "M0054, in 2 runs of 8"
+      },
+      {
+       "cue": 0,
+       "col": "red",
+       "head": "M0083 on the empty gun",
+       "big": "150 s",
+       "words": "spinning on one spot, its gate open"
+      },
+      {
+       "cue": 1,
+       "col": "main",
+       "head": "the house, now",
+       "big": "7 of 12",
+       "words": "in 15 runs; the castle's tank dead first in all 15"
+      },
+      {
+       "cue": 2,
+       "col": "line",
+       "head": "gauntlet files held",
+       "big": "24 of 24",
+       "words": "T3 caught twice before the merge"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "Taking the house. Shells on the road, the guard fought first, a watchdog on the gate, and a fleet that changes version."
+  },
+  {
+   "id": "act1",
+   "kind": "act",
+   "name": "Part one: the means",
+   "say": "Part one. The means.",
+   "part": "PART ONE",
+   "big": "THE MEANS",
+   "sub": "shells on the road, a pay for every shell",
+   "col": "cpu"
+  },
+  {
+   "id": "ammo",
+   "kind": "table",
+   "name": "The values: ammunition",
+   "head": "WHAT CHANGED  ·  AND WHY",
+   "say": "A tank with an empty gun far from its depot had one way to arm: the long road back. | So a file may now lay crates of shells on the road, six to a crate, taken within a tile and a fifth when the gun has room. | Every shell gained pays three hundredths. A full load from empty pays seventy-two hundredths, less than one stage, so gathering never pays more than the goal. | And ore brought home is smelted into the depot's stock, so a harvest rearms the tank twice as fast.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "value",
+     "w": 420
+    },
+    {
+     "x": 520,
+     "head": "now",
+     "w": 560
+    },
+    {
+     "x": 1120,
+     "head": "why",
+     "w": 740
+    }
+   ],
+   "rows": [
+    {
+     "cue": -1,
+     "col": "cpu",
+     "cells": [
+      "crates  [[ammo]]",
+      "6 shells, at most 8 crates",
+      "no way to arm but the road back"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "cpu",
+     "cells": [
+      "crate reach",
+      "1.2 tiles, while the gun has room",
+      "driven over, not stopped at"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "main",
+     "cells": [
+      "ammo_pay",
+      "0.03 a shell gained",
+      "a full load, 0.72, under one stage's 1"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "line",
+     "cells": [
+      "smelt",
+      "ore delivered = the depot's stock",
+      "the harvest's pay-off is speed"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "line",
+     "cells": [
+      "the depot's rearm",
+      "2 shells a second with stock, not 1",
+      "as the game's smelter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act2",
+   "kind": "act",
+   "name": "Part two: the order, and the spin",
+   "say": "Part two. The order, and the spin.",
+   "part": "PART TWO",
+   "big": "THE ORDER, AND THE SPIN",
+   "sub": "the guard first; a watchdog on the gate",
+   "col": "line"
+  },
+  {
+   "id": "watchdog",
+   "kind": "zoom",
+   "name": "The gate and its watchdog",
+   "file": "fig-watchdog.png",
+   "size": [
+    1800,
+    820
+   ],
+   "head": "FIG. 2  ·  THE GATE AND ITS WATCHDOG",
+   "say": "The net does not drive alone. The rules answer every step, and the net adds a correction through a gate. | The driver reads the turn as a heading error. Past two radians it pivots where it stands, so a correction held past the pivot holds the tank still forever. | The watchdog counts it: the rules want to go, their own turn would not pivot, the net's does, and the tank makes under a tile a second. After a second and a half, the gate is shut for two, and the rules drive the tank out.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      40,
+      1120,
+      560
+     ],
+     "head": "the gate",
+     "words": "Open: the rules plus the net's correction. Shut: the rules alone.",
+     "col": "main",
+     "pad": 0.04
+    },
+    {
+     "cue": 1,
+     "r": [
+      1240,
+      240,
+      560,
+      220
+     ],
+     "head": "the driver",
+     "words": "Turn x pi is the heading error; past 2 rad, a pivot on the spot.",
+     "col": "red",
+     "pad": 0.05
+    },
+    {
+     "cue": 2,
+     "r": [
+      0,
+      600,
+      1800,
+      260
+     ],
+     "head": "the watchdog",
+     "words": "1.5 s of the net's spin, held shut 2 s; armed after 2 tiles driven.",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "results",
+   "kind": "zoom",
+   "name": "Before and after",
+   "file": "fig-house.png",
+   "size": [
+    1800,
+    720
+   ],
+   "head": "FIG. 4  ·  THE EMPTY GUN AND THE SIEGE",
+   "say": "Here are the same twelve generations, the same starts, before and after the watchdog. | On the empty gun, eight of them armed and went no further. Now every one arms, reaches the refugees and delivers its ore, in every run. | On the siege, one generation took the house. Now seven do, in fifteen runs of ninety-six.",
+   "stops": [
+    {
+     "cue": 1,
+     "r": [
+      0,
+      80,
+      900,
+      640
+     ],
+     "head": "the empty gun",
+     "words": "Every generation: three stages of four, in every run.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      900,
+      80,
+      900,
+      640
+     ],
+     "head": "the siege",
+     "words": "The house: 1 generation, 2 runs, to 7 generations, 15 runs.",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "siege",
+   "kind": "zoom",
+   "name": "Inside the house",
+   "file": "still-siege.png",
+   "size": [
+    1280,
+    720
+   ],
+   "head": "THE SIEGE  ·  M0082, 30 SECONDS LEFT",
+   "say": "This is M0082 at three times speed, thirty seconds left. | It armed at the depot, killed the castle's tank, and is inside the house. In all fifteen runs that took it, the castle's tank was dead first.",
+   "stops": [
+    {
+     "cue": 1,
+     "r": [
+      820,
+      300,
+      320,
+      220
+     ],
+     "head": "the house",
+     "words": "M0082, green: the castle's tank dead, the pillbox its own.",
+     "col": "line",
+     "pad": 0.04
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "guard",
+   "kind": "zoom",
+   "name": "The guard, alone",
+   "file": "fig-guard.png",
+   "size": [
+    1800,
+    720
+   ],
+   "head": "FIG. 7  ·  THE GUARD OFF, AND FIRST",
+   "say": "Is it the guard rule, or the watchdog? Switch the guard off and keep the watchdog. | Three generations take the house, in four runs, and the castle's tank dies in six. | With the guard fought first, seven take it, in fifteen, and the castle's tank dies in fifteen.",
+   "stops": [
+    {
+     "cue": 1,
+     "r": [
+      0,
+      80,
+      900,
+      640
+     ],
+     "head": "the castle's tank",
+     "words": "Died in 6 runs with the guard off; 15 with it first.",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      900,
+      80,
+      900,
+      640
+     ],
+     "head": "the house",
+     "words": "4 runs by 3 generations; 15 by 7.",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "act3",
+   "kind": "act",
+   "name": "Part three: what the gauntlet caught",
+   "say": "Part three. What the gauntlet caught.",
+   "part": "PART THREE",
+   "big": "WHAT THE GAUNTLET CAUGHT",
+   "sub": "T3, twice",
+   "col": "gpu"
+  },
+  {
+   "id": "t3",
+   "kind": "table",
+   "name": "T3, held",
+   "head": "T3  ·  TAKE THE GROUND AND HOLD IT  ·  RUNS OF 8",
+   "say": "Every form of the watchdog was played against main on all twenty-four gauntlet files. The first broke one: T3, from every run to none. | Narrowed to the net's own spin, it still broke T3. The traces told why. These nets turn on their spawn and never fire, and their own pillbox kills the raider. Shut, the rules fired at a raider twenty-five tiles off, and their shells fell short, into their own pillbox. | So the watchdog wakes only once the tank has set out. Armed by speed, a half tile's roll woke it. Armed by two tiles driven, T3 holds eight of eight, and no gauntlet file moves.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "the watchdog",
+     "w": 900
+    },
+    {
+     "x": 1000,
+     "head": "M0082",
+     "w": 300
+    },
+    {
+     "x": 1340,
+     "head": "M0083",
+     "w": 300
+    }
+   ],
+   "rows": [
+    {
+     "cue": -1,
+     "col": "cpu",
+     "cells": [
+      "none",
+      "8",
+      "8"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "red",
+     "cells": [
+      "the first, and the net's own spin only",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "red",
+     "cells": [
+      "armed by speed, 1 tile a second",
+      "7",
+      "7"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "line",
+     "cells": [
+      "armed by 2 tiles driven: merged",
+      "8",
+      "8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act4",
+   "kind": "act",
+   "name": "Part four: a fleet that changes version",
+   "say": "Part four. A fleet that changes version.",
+   "part": "PART FOUR",
+   "big": "A FLEET THAT CHANGES VERSION",
+   "sub": "stop at a milestone, recompile, go on",
+   "col": "main"
+  },
+  {
+   "id": "version",
+   "kind": "zoom",
+   "name": "The version change",
+   "file": "fig-version.png",
+   "size": [
+    1800,
+    520
+   ],
+   "head": "FIG. 3  ·  THE VERSION CHANGE",
+   "say": "Until today a change reached the GPU islands by accident of timing: the next segment rebuilt, while the others still ran the old one. | Now a version waits for its code on main, then drains the islands, and elects the old version's last generation. | It switches the source and the settings, compiles and plays the new one on every island, and lets them train again. And Orrery says which machines are busy, which are idle, and which to turn on.",
+   "stops": [
+    {
+     "cue": 1,
+     "r": [
+      0,
+      20,
+      720,
+      460
+     ],
+     "head": "drain, elect",
+     "words": "Queued segments leave the queue; the window's best becomes a milestone.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      700,
+      20,
+      1100,
+      460
+     ],
+     "head": "switch, build, done",
+     "words": "brain-2: the NEAR home, 71 inputs, built and played on each island.",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "plan",
+   "kind": "zoom",
+   "name": "Where this stands",
+   "file": "fig-plan.png",
+   "size": [
+    2480,
+    880
+   ],
+   "head": "FIG. 1  ·  THE ROAD",
+   "say": "Where does this stand in the whole plan? It is the backlog's first item, taking the house, beside the plan for one net. | Running: brain-2, waiting for the merge. | Paul's to decide: the merge, the machines to turn on, and the trial maps into training.",
+   "stops": [
+    {
+     "cue": 1,
+     "r": [
+      620,
+      40,
+      1240,
+      500
+     ],
+     "head": "running, next",
+     "words": "brain-2 waits for treadcore PR #1; then P3's fourth stage.",
+     "col": "gpu",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      1860,
+      40,
+      620,
+      500
+     ],
+     "head": "Paul's",
+     "words": "Merge PR #1; turn on xinanjiang; the Pis join.",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "ledger",
+   "kind": "ledger2",
+   "name": "Done, and open",
+   "title": "Done, and open",
+   "left": "done",
+   "right": "open",
+   "say": "Done. | Crates, a pay for every shell, the smelter, the guard first, and a watchdog the gauntlet passed. | Open. | The empty gun's fourth stage. Whether a tank's shell should kill its own pillbox. And brain-2, the first version change, which goes on by itself once its code is merged.",
+   "good": [
+    {
+     "cue": 0,
+     "words": "The empty gun: every generation through three stages of four, in every run."
+    },
+    {
+     "cue": 0,
+     "words": "The siege: the house taken by 7 generations of 12, in 15 runs."
+    },
+    {
+     "cue": 0,
+     "words": "24 gauntlet files at main's share; T3 8 of 8."
+    }
+   ],
+   "step": [
+    {
+     "cue": 2,
+     "words": "1. The empty gun's fourth stage: through the gate to the house."
+    },
+    {
+     "cue": 2,
+     "words": "2. Should a tank's shell kill its own pillbox? The game's question."
+    },
+    {
+     "cue": 2,
+     "words": "3. brain-2 goes on once treadcore PR #1 is merged."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "A tank that cannot turn away cannot learn the last stage."
+  }
+ ]
+}

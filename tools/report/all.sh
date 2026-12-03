@@ -71,5 +71,6 @@ known-tree|The Known Tree|Orreryq · Parliament Chess · the book as a B-tree, t
 demonstrations|Three Lineages, One Page|Orreryq · the console · every project's generations drawn one way, and the register of Parliament Chess's demonstrations
 placement-fleet|Read for Another Session|Orreryq · the fleet · fifteen placement reads for a treadcore session over Remote Control, two fits caught out, a default the games seldom reach, and three game versions read by the queue's own families
 one-net-mid|Halfway to One Net|Orreryq · treadcore and crucible · the generations timed, the walls mended, one net on GPU and CPU
+house|Taking the House|Orreryq · treadcore and crucible · shells on the road, the guard first, a watchdog on the gate, and a fleet that changes version
 LIST
 python3 ../tools/report/collect.py

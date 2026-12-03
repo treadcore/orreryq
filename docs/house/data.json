@@ -1,0 +1,2184 @@
+{
+ "trials": {
+  "0010": {
+   "label": "crates, smelter, guard first",
+   "crucible": "/Users/user/code/treadcore-ammo/crucible",
+   "host": "boburner",
+   "maps": {
+    "p3-the-empty-gun": [
+     {
+      "stages": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 1.77,
+      "castle_down": 0,
+      "stuck": 0.0
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.36,
+      "castle_down": 0,
+      "stuck": 8.1
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.5,
+      "castle_down": 0,
+      "stuck": 8.3
+     },
+     {
+      "stages": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 1.61,
+      "castle_down": 0,
+      "stuck": 0.0
+     },
+     {
+      "stages": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 1.57,
+      "castle_down": 0,
+      "stuck": 0.0
+     },
+     {
+      "stages": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 1.61,
+      "castle_down": 0,
+      "stuck": 0.0
+     },
+     {
+      "stages": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 1.61,
+      "castle_down": 0,
+      "stuck": 0.0
+     },
+     {
+      "stages": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 1.72,
+      "castle_down": 0,
+      "stuck": 0.0
+     },
+     {
+      "stages": [
+       1,
+       3,
+       3,
+       1,
+       3,
+       1,
+       3,
+       1
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 4.98,
+      "castle_down": 0,
+      "stuck": 0.0
+     },
+     {
+      "stages": [
+       1,
+       2,
+       2,
+       1,
+       2,
+       2,
+       2,
+       1
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 2.37,
+      "castle_down": 0,
+      "stuck": 0.0
+     },
+     {
+      "stages": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 1.61,
+      "castle_down": 0,
+      "stuck": 0.0
+     },
+     {
+      "stages": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 1.61,
+      "castle_down": 0,
+      "stuck": 0.0
+     }
+    ],
+    "p4-the-siege": [
+     {
+      "stages": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 1.62,
+      "castle_down": 0,
+      "stuck": 0.0
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.59,
+      "castle_down": 0,
+      "stuck": 7.8
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.91,
+      "castle_down": 0,
+      "stuck": 3.9
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       3,
+       2,
+       3,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 2,
+      "pay": 5.6,
+      "castle_down": 2,
+      "stuck": 26.2
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.71,
+      "castle_down": 0,
+      "stuck": 131.7
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.75,
+      "castle_down": 0,
+      "stuck": 19.9
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.73,
+      "castle_down": 0,
+      "stuck": 2.7
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.79,
+      "castle_down": 0,
+      "stuck": 20.1
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.72,
+      "castle_down": 0,
+      "stuck": 151.5
+     },
+     {
+      "stages": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 0.0,
+      "castle_down": 0,
+      "stuck": 0.0
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       0,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.06,
+      "castle_down": 0,
+      "stuck": 20.4
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       0,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.17,
+      "castle_down": 0,
+      "stuck": 1.8
+     }
+    ]
+   }
+  },
+  "0011": {
+   "label": "+ the first watchdog",
+   "crucible": "/Users/user/code/treadcore-ammo/crucible",
+   "host": "boburner",
+   "maps": {
+    "p3-the-empty-gun": [
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.14,
+      "castle_down": 0,
+      "stuck": 76.6
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.36,
+      "castle_down": 0,
+      "stuck": 8.1
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.5,
+      "castle_down": 0,
+      "stuck": 8.3
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.3,
+      "castle_down": 0,
+      "stuck": 2.6
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.18,
+      "castle_down": 0,
+      "stuck": 7.5
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.13,
+      "castle_down": 0,
+      "stuck": 5.8
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 7.45,
+      "castle_down": 0,
+      "stuck": 1.9
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.23,
+      "castle_down": 0,
+      "stuck": 2.0
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.22,
+      "castle_down": 0,
+      "stuck": 2.4
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.36,
+      "castle_down": 0,
+      "stuck": 7.5
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 7.67,
+      "castle_down": 0,
+      "stuck": 1.4
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.17,
+      "castle_down": 0,
+      "stuck": 14.7
+     }
+    ],
+    "p4-the-siege": [
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.58,
+      "castle_down": 0,
+      "stuck": 7.7
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.59,
+      "castle_down": 0,
+      "stuck": 7.8
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.91,
+      "castle_down": 0,
+      "stuck": 3.9
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       3,
+       2,
+       3,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 2,
+      "pay": 5.6,
+      "castle_down": 2,
+      "stuck": 11.1
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       3
+      ],
+      "of": 3,
+      "took": 1,
+      "pay": 5.2,
+      "castle_down": 1,
+      "stuck": 13.3
+     },
+     {
+      "stages": [
+       3,
+       2,
+       3,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 2,
+      "pay": 5.55,
+      "castle_down": 2,
+      "stuck": 15.1
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       3
+      ],
+      "of": 3,
+      "took": 1,
+      "pay": 5.14,
+      "castle_down": 1,
+      "stuck": 10.6
+     },
+     {
+      "stages": [
+       2,
+       3,
+       2,
+       2,
+       2,
+       3,
+       3,
+       2
+      ],
+      "of": 3,
+      "took": 3,
+      "pay": 5.98,
+      "castle_down": 3,
+      "stuck": 14.5
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.78,
+      "castle_down": 0,
+      "stuck": 9.7
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.66,
+      "castle_down": 0,
+      "stuck": 8.2
+     },
+     {
+      "stages": [
+       2,
+       3,
+       3,
+       3,
+       3,
+       2,
+       0,
+       3
+      ],
+      "of": 3,
+      "took": 5,
+      "pay": 6.0,
+      "castle_down": 5,
+      "stuck": 14.7
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       3,
+       2
+      ],
+      "of": 3,
+      "took": 1,
+      "pay": 5.18,
+      "castle_down": 1,
+      "stuck": 9.5
+     }
+    ]
+   }
+  },
+  "0018": {
+   "label": "+ the watchdog as merged",
+   "crucible": "/Users/user/code/treadcore-ammo/crucible",
+   "host": "boburner",
+   "maps": {
+    "p3-the-empty-gun": [
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.14,
+      "castle_down": 0,
+      "stuck": 76.6
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.36,
+      "castle_down": 0,
+      "stuck": 8.1
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.5,
+      "castle_down": 0,
+      "stuck": 8.3
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.3,
+      "castle_down": 0,
+      "stuck": 2.6
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.18,
+      "castle_down": 0,
+      "stuck": 7.5
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.13,
+      "castle_down": 0,
+      "stuck": 5.8
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 7.45,
+      "castle_down": 0,
+      "stuck": 1.9
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.23,
+      "castle_down": 0,
+      "stuck": 2.0
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.22,
+      "castle_down": 0,
+      "stuck": 2.4
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.36,
+      "castle_down": 0,
+      "stuck": 7.5
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 7.67,
+      "castle_down": 0,
+      "stuck": 1.4
+     },
+     {
+      "stages": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "of": 4,
+      "took": 0,
+      "pay": 8.17,
+      "castle_down": 0,
+      "stuck": 14.7
+     }
+    ],
+    "p4-the-siege": [
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.58,
+      "castle_down": 0,
+      "stuck": 7.7
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.59,
+      "castle_down": 0,
+      "stuck": 7.8
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.91,
+      "castle_down": 0,
+      "stuck": 3.9
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       3,
+       2,
+       3,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 2,
+      "pay": 5.6,
+      "castle_down": 2,
+      "stuck": 11.1
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       3
+      ],
+      "of": 3,
+      "took": 1,
+      "pay": 5.2,
+      "castle_down": 1,
+      "stuck": 13.3
+     },
+     {
+      "stages": [
+       3,
+       2,
+       3,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 2,
+      "pay": 5.55,
+      "castle_down": 2,
+      "stuck": 15.1
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       3
+      ],
+      "of": 3,
+      "took": 1,
+      "pay": 5.14,
+      "castle_down": 1,
+      "stuck": 10.6
+     },
+     {
+      "stages": [
+       2,
+       3,
+       2,
+       2,
+       2,
+       3,
+       3,
+       2
+      ],
+      "of": 3,
+      "took": 3,
+      "pay": 5.98,
+      "castle_down": 3,
+      "stuck": 14.5
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.78,
+      "castle_down": 0,
+      "stuck": 9.7
+     },
+     {
+      "stages": [
+       0,
+       0,
+       2,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 1.16,
+      "castle_down": 0,
+      "stuck": 2.0
+     },
+     {
+      "stages": [
+       2,
+       3,
+       3,
+       3,
+       3,
+       2,
+       0,
+       3
+      ],
+      "of": 3,
+      "took": 5,
+      "pay": 6.0,
+      "castle_down": 5,
+      "stuck": 14.7
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       0,
+       2,
+       3,
+       2
+      ],
+      "of": 3,
+      "took": 1,
+      "pay": 4.61,
+      "castle_down": 1,
+      "stuck": 8.5
+     }
+    ]
+   }
+  },
+  "0020": {
+   "label": "the watchdog as merged, the guard off",
+   "crucible": "/Users/user/code/treadcore-ammo/crucible",
+   "host": "boburner",
+   "maps": {
+    "p4-the-siege": [
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.58,
+      "castle_down": 0,
+      "stuck": 4.6
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.59,
+      "castle_down": 0,
+      "stuck": 3.8
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.91,
+      "castle_down": 0,
+      "stuck": 1.4
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.78,
+      "castle_down": 0,
+      "stuck": 4.8
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.78,
+      "castle_down": 1,
+      "stuck": 10.4
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.77,
+      "castle_down": 0,
+      "stuck": 9.0
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       3
+      ],
+      "of": 3,
+      "took": 1,
+      "pay": 5.15,
+      "castle_down": 1,
+      "stuck": 4.6
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.81,
+      "castle_down": 0,
+      "stuck": 8.6
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 4.78,
+      "castle_down": 0,
+      "stuck": 5.1
+     },
+     {
+      "stages": [
+       0,
+       0,
+       2,
+       0,
+       0,
+       0,
+       2,
+       0
+      ],
+      "of": 3,
+      "took": 0,
+      "pay": 1.16,
+      "castle_down": 0,
+      "stuck": 0.9
+     },
+     {
+      "stages": [
+       2,
+       2,
+       3,
+       2,
+       3,
+       2,
+       0,
+       3
+      ],
+      "of": 3,
+      "took": 3,
+      "pay": 5.33,
+      "castle_down": 3,
+      "stuck": 10.1
+     },
+     {
+      "stages": [
+       2,
+       2,
+       2,
+       2,
+       0,
+       2,
+       3,
+       2
+      ],
+      "of": 3,
+      "took": 1,
+      "pay": 4.61,
+      "castle_down": 1,
+      "stuck": 7.6
+     }
+    ]
+   }
+  }
+ },
+ "gens": [
+  {
+   "id": "M0020",
+   "age": "old"
+  },
+  {
+   "id": "M0031",
+   "age": "old"
+  },
+  {
+   "id": "M0043",
+   "age": "old"
+  },
+  {
+   "id": "M0054",
+   "age": "old"
+  },
+  {
+   "id": "M0066",
+   "age": "old"
+  },
+  {
+   "id": "M0077",
+   "age": "old"
+  },
+  {
+   "id": "M0078",
+   "age": "new"
+  },
+  {
+   "id": "M0079",
+   "age": "new"
+  },
+  {
+   "id": "M0080",
+   "age": "new"
+  },
+  {
+   "id": "M0081",
+   "age": "new"
+  },
+  {
+   "id": "M0082",
+   "age": "new"
+  },
+  {
+   "id": "M0083",
+   "age": "new"
+  }
+ ],
+ "t3": {
+  "0015": {
+   "label": "no watchdog",
+   "held": {
+    "M0082": 8,
+    "M0083": 8
+   },
+   "of": 8
+  },
+  "0014": {
+   "label": "the narrowed watchdog",
+   "held": {
+    "M0082": 0,
+    "M0083": 0
+   },
+   "of": 8
+  },
+  "0017": {
+   "label": "armed by speed",
+   "held": {
+    "M0082": 7,
+    "M0083": 7
+   },
+   "of": 8
+  },
+  "0019": {
+   "label": "armed by 2 tiles driven (merged)",
+   "held": {
+    "M0082": 8,
+    "M0083": 8
+   },
+   "of": 8
+  }
+ },
+ "gauntlet": {
+  "guard": {
+   "files": [
+    {
+     "file": "B1 breach the walled base",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "main": 0.0,
+     "branch": 0.0,
+     "se": 0.0
+    },
+    {
+     "file": "C2 an enemy behind",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "main": 0.0,
+     "branch": 0.0,
+     "se": 0.0
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "main": 0.9531,
+     "branch": 0.9531,
+     "se": 0.0528
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "main": 0.9062,
+     "branch": 0.9062,
+     "se": 0.0728
+    },
+    {
+     "file": "F1 into the trees",
+     "main": 0.0,
+     "branch": 0.0,
+     "se": 0.0
+    },
+    {
+     "file": "F2 round the trees",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "main": 0.4219,
+     "branch": 0.4219,
+     "se": 0.1234
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "T1 take a pillbox",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "T2 take the base",
+     "main": 0.9844,
+     "branch": 0.9844,
+     "se": 0.031
+    },
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    }
+   ],
+   "worse": 0,
+   "mean_main": "# gauntlet m: 24 of 24 files at their floors, mean share 0.844",
+   "mean_branch": "# gauntlet m: 24 of 24 files at their floors, mean share 0.844"
+  },
+  "first": {
+   "files": [
+    {
+     "file": "B1 breach the walled base",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "main": 0.0,
+     "branch": 0.0,
+     "se": 0.0
+    },
+    {
+     "file": "C2 an enemy behind",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "main": 0.0,
+     "branch": 0.0,
+     "se": 0.0
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "main": 0.9531,
+     "branch": 0.9531,
+     "se": 0.0528
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "main": 0.9062,
+     "branch": 0.9062,
+     "se": 0.0728
+    },
+    {
+     "file": "F1 into the trees",
+     "main": 0.0,
+     "branch": 0.0,
+     "se": 0.0
+    },
+    {
+     "file": "F2 round the trees",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "main": 0.4219,
+     "branch": 0.4219,
+     "se": 0.1234
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "T1 take a pillbox",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "T2 take the base",
+     "main": 0.9844,
+     "branch": 0.9844,
+     "se": 0.031
+    },
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "main": 1.0,
+     "branch": 0.0,
+     "se": 0.0
+    }
+   ],
+   "worse": 1,
+   "mean_main": "# gauntlet m: 24 of 24 files at their floors, mean share 0.844",
+   "mean_branch": "# gauntlet m: 24 of 24 files at their floors, mean share 0.803"
+  },
+  "narrowed": {
+   "files": [
+    {
+     "file": "B1 breach the walled base",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "main": 0.0,
+     "branch": 0.0,
+     "se": 0.0
+    },
+    {
+     "file": "C2 an enemy behind",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "main": 0.0,
+     "branch": 0.0,
+     "se": 0.0
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "main": 0.9531,
+     "branch": 0.9531,
+     "se": 0.0528
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "main": 0.9062,
+     "branch": 0.9062,
+     "se": 0.0728
+    },
+    {
+     "file": "F1 into the trees",
+     "main": 0.0,
+     "branch": 0.0,
+     "se": 0.0
+    },
+    {
+     "file": "F2 round the trees",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "main": 0.4219,
+     "branch": 0.4219,
+     "se": 0.1234
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "T1 take a pillbox",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "T2 take the base",
+     "main": 0.9844,
+     "branch": 0.9844,
+     "se": 0.031
+    },
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "main": 1.0,
+     "branch": 0.0,
+     "se": 0.0
+    }
+   ],
+   "worse": 1,
+   "mean_main": "# gauntlet m: 24 of 24 files at their floors, mean share 0.844",
+   "mean_branch": "# gauntlet m: 24 of 24 files at their floors, mean share 0.803"
+  },
+  "merged": {
+   "files": [
+    {
+     "file": "B1 breach the walled base",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "main": 0.0,
+     "branch": 0.0,
+     "se": 0.0
+    },
+    {
+     "file": "C2 an enemy behind",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "main": 0.0,
+     "branch": 0.0,
+     "se": 0.0
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "main": 0.9531,
+     "branch": 0.9531,
+     "se": 0.0528
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "main": 0.9062,
+     "branch": 0.9062,
+     "se": 0.0728
+    },
+    {
+     "file": "F1 into the trees",
+     "main": 0.0,
+     "branch": 0.0,
+     "se": 0.0
+    },
+    {
+     "file": "F2 round the trees",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "main": 0.4219,
+     "branch": 0.4219,
+     "se": 0.1234
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "T1 take a pillbox",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    },
+    {
+     "file": "T2 take the base",
+     "main": 0.9844,
+     "branch": 0.9844,
+     "se": 0.031
+    },
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "main": 1.0,
+     "branch": 1.0,
+     "se": 0.0
+    }
+   ],
+   "worse": 0,
+   "mean_main": "# gauntlet m: 24 of 24 files at their floors, mean share 0.844",
+   "mean_branch": "# gauntlet m: 24 of 24 files at their floors, mean share 0.844"
+  }
+ },
+ "version": {
+  "name": "brain-2",
+  "set": {
+   "near": true
+  },
+  "pull": true,
+  "need": "b217fff",
+  "stage": "wait",
+  "begun": "2026-12-03T12:57:44",
+  "from_home": "crucible-world-hybrid-forest-nav",
+  "from_sha": "868bb6d",
+  "now": "begun: it waits for b217fff on origin/main; the islands train on meanwhile",
+  "log": [
+   [
+    "2026-12-03T12:57:44",
+    "begun: it waits for b217fff on origin/main; the islands train on meanwhile"
+   ]
+  ],
+  "fetched": 1796331465.1506538
+ }
+}

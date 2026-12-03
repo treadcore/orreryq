@@ -162,7 +162,7 @@ def version(q, a):
         with open(tmp, "w") as f:
             json.dump(spec, f, indent=1)
         os.replace(tmp, os.path.join(pd, "version-begin.json"))
-        print("version %s: asked; the next planner pass begins it (the islands' queued segments leave the queue)" % a[1])
+        print("version %s: asked; the next planner pass begins it (%s)" % (a[1], "it waits for %s on origin/main, the islands training on" % spec["need"] if spec.get("need") else "the islands' queued segments leave the queue"))
         sys.exit(0)
     if a[:1] in (["cancel"], ["go"]):
         open(os.path.join(pd, "version-" + a[0]), "w").close()

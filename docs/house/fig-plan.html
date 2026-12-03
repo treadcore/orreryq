@@ -1,0 +1,30 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.rm { display: grid; grid-template-columns: repeat(auto-fit, minmax(13em, 1fr)); gap: 14px; margin: 0.6em 0; }
+.rm-col { border-top: 3px solid var(--line); padding-top: 8px; min-width: 0; }
+.rm-head { font: 600 15px var(--cond); color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.rm-n { color: var(--dim); font-weight: 400; }
+.rm ul { margin: 6px 0 0; padding-left: 1.1em; font: 14px/1.45 var(--cond); color: var(--ink); }
+.rm li { margin: 0 0 5px; }
+</style><div class="rm"><div class="rm-col"><div class="rm-head"><i class="sw" style="background:var(--s1)"></i>Done <span class="rm-n">7</span></div><ul><li>Crates of shells ([[ammo]]), ammo_pay for each shell gained, smelt (ore into the depot&#x27;s stock)</li><li>GUARD_FIRST: a seen guard in reach is fought before the goal pillbox; the siege&#x27;s houses 4 to 15 runs</li><li>ANTI_SPIN, the gate&#x27;s watchdog, in both: the empty gun&#x27;s three stages in every run; the siege&#x27;s house by 7 of 12</li><li>The gauntlet: all 24 files at main&#x27;s share; T3 caught twice, 8 of 8 as merged</li><li>P3 given crates and the smelter; P4 the siege, built to be taken</li><li>The version change in orrery (wait, drain, elect, switch, build, done) and the availability it says</li><li>A NEAR home in the planner (71 inputs, begun from the maze&#x27;s milestones widened)</li></ul></div><div class="rm-col"><div class="rm-head"><i class="sw" style="background:var(--s4)"></i>Running <span class="rm-n">1</span></div><ul><li>Version brain-2: waits for crucible-ammo on treadcore main (PR #1), then drains the islands, elects the old version&#x27;s last generation, switches to the NEAR home, builds it on every island, and trains</li></ul></div><div class="rm-col"><div class="rm-head"><i class="sw" style="background:var(--s3)"></i>Next <span class="rm-n">4</span></div><ul><li>P3&#x27;s fourth stage: from the depot through the gate to the house</li><li>U2&#x27;s rest: senses parity fixtures; a champion that fights in the game</li><li>U3 the rules&#x27; parity (and whether a tank&#x27;s shell may kill its own pillbox); U4&#x27;s rest; U5 the scatter&#x27;s election; U6 one line</li><li>The reward in the game: a worth ledger, vesting, a city&#x27;s win rate</li></ul></div><div class="rm-col"><div class="rm-head"><i class="sw" style="background:var(--s2)"></i>Paul&#x27;s <span class="rm-n">4</span></div><ul><li>Merge treadcore PR #1 (crucible-ammo): brain-2 goes on by itself</li><li>Turn on xinanjiang; the Raspberry Pis join from Machines, Join</li><li>P1 to P4 into training (crucible/gauntlet)</li><li>g37&#x27;s nightly read for treadcore-33 (4 December)</li></ul></div></div></div>

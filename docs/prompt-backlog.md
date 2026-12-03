@@ -8,7 +8,7 @@ Where things are: orrery `tools/report/gen_trial.py`, `tools/report/trial/`, `do
 
 ## Now
 
-1. **Taking the house.** Read from trial 0006 (walls fixed): every generation that reaches P1's stage 3 comes within 7 to 9 tiles of the house's pillbox, at the gate, and fires once or twice -- at the castle tank inside, which stands between the gate and the pillbox and takes the shells (its armour to 10 or 55) -- the pillbox stays at 60, the learner falls once and rises, and the 120 s end about 45 s into the stage. Next: the errand's order at a guarded pillbox (the guard first, then the pillbox through the gate), a P1 run longer than 120 s (the file's `seconds` caps a trace), or a house whose castle is a style that can be beaten; each behind a switch and proved off as in 1. BEING TRIED (3 December, Paul: "can the tanks have some way to get resources and ammo ... This is solvable"): treadcore branch `crucible-ammo` (worktree ~/code/treadcore-ammo): crates of shells (`[[ammo]]`), `ammo_pay` for each shell gained, `smelt` (delivered ore rearms the depot twice as fast), and GUARD_FIRST (a seen guard within the gun's reach is fought before the pillbox); P3 given crates and the smelter, and P4 the siege written to be taken; its trace (P3, P4, 180 s) and the gauntlet A/B against main are running.
+1. **Taking the house: the empty gun's fourth stage.** The means and the order are done (*Taking the House*, `docs/house-lab-report.md`; treadcore `crucible-ammo` in PR #1): crates of shells, `ammo_pay`, `smelt`, `GUARD_FIRST`, and the gate's watchdog (`ANTI_SPIN`, armed after 2 tiles driven). On P4, the siege, seven generations of twelve take the house in 15 runs of 96; on P3, the empty gun, every generation arms, reaches the refugees and delivers its ore in every run, and none takes the house. Next: read a P3 trace from the delivery to the end (where does each generation go after stage 3, and what stops it at the gate?), then the same order of work: a change behind a switch, the trial, the 24-file gauntlet A/B against main, T3 traced if a watchdog or the gate is touched.
 
 ## Next
 
@@ -22,7 +22,8 @@ Where things are: orrery `tools/report/gen_trial.py`, `tools/report/trial/`, `do
 
 ## Paul's to decide
 
-9. **P1 to P3 into training.** crucible-pac is merged (treadcore main 868bb6d); a file in treadcore's `crucible/gauntlet/` is trained on and judged at the planner's next pass, so moving the pac-maze, the pac-mine and the empty gun there is Paul's word. A NEAR home needs its own start (71 inputs).
+9. **P1 to P4 into training.** A file in treadcore's `crucible/gauntlet/` is trained on and judged at the planner's next pass, so moving the pac-maze, the pac-mine, the empty gun and the siege there is Paul's word. The NEAR home has its start now: version brain-2 (`crucible version`), waiting on PR #1's merge.
+9a. **Merge treadcore PR #1 (`crucible-ammo`).** Pushing to treadcore main was refused to the session; once merged, version brain-2 drains, elects, switches to the NEAR home, builds and trains by itself.
 10. **The nightly gauntlet reads g37** (treadcore-33's D3a file) about 07:30 on 4 December: send its share to treadcore-33.
 
 ## Last

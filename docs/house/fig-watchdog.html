@@ -1,0 +1,33 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.plf .box { fill: var(--tile); stroke: var(--line); stroke-width: 1.5; }
+.plf .box-on { fill: var(--tile); stroke: var(--s1); stroke-width: 2.5; }
+.plf .box-warn { fill: var(--tile); stroke: var(--s2); stroke-width: 2.5; }
+.plf .box-ok { fill: var(--tile); stroke: var(--s3); stroke-width: 2.5; }
+.plf .arr { stroke: var(--dim); stroke-width: 1.6; fill: none; marker-end: url(#hd); }
+.plf .arr-on { stroke: var(--s1); stroke-width: 2; fill: none; marker-end: url(#hd1); }
+.plf .t-h { font-size: 14px; font-weight: 600; }
+.plf .t-s { font-size: 12px; fill: var(--dim); }
+.plf .t-v { font-family: var(--mono); font-size: 12px; }
+</style><div class="scroll"><svg viewBox="0 0 900 410" role="img" aria-label="The rules and the net feed the gate; the gate feeds the driver; the watchdog reads the driver and holds the gate shut"><defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--dim)"/></marker><marker id="hd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s1)"/></marker></defs><rect x="20" y="30" width="200" height="92" rx="6" class="box"/><text x="32" y="52" class="t-h">The rules</text><text x="32" y="72" class="t-s">the script&#x27;s turn, speed, fire</text><text x="32" y="89" class="t-s">(the yardstick&#x27;s own tank)</text><rect x="20" y="160" width="200" height="92" rx="6" class="box"/><text x="32" y="182" class="t-h">The net</text><text x="32" y="202" class="t-s">71 senses in, 6 out:</text><text x="32" y="219" class="t-s">a correction, and its gate</text><rect x="300" y="95" width="230" height="92" rx="6" class="box-on"/><text x="312" y="117" class="t-h">The gate (out[3] &gt; 0)</text><text x="312" y="137" class="t-s">open: rules + the net&#x27;s correction</text><text x="312" y="154" class="t-s">shut: the rules alone</text><rect x="620" y="95" width="250" height="92" rx="6" class="box"/><text x="632" y="117" class="t-h">The driver</text><text x="632" y="137" class="t-s">turn x pi = the heading error;</text><text x="632" y="154" class="t-s">past 2 rad it pivots where it stands</text><path d="M220,76 C260,76 260,125 298,125" class="arr"/><path d="M220,206 C260,206 260,158 298,158" class="arr"/><path d="M530,141 L618,141" class="arr-on"/><rect x="20" y="270" width="850" height="122" rx="6" class="box-warn"/><text x="32" y="292" class="t-h">The watchdog (ANTI_SPIN, in crucible and in treadcore-brain alike), each step of 0.1 s</text><text x="32" y="312" class="t-v" xml:space="preserve" style="white-space:pre">counts:  gate open, the rules want way (speed &gt; SPIN_GO 0.3), their own turn would not pivot (|turn| &lt;= 0.6),</text><text x="32" y="329" class="t-v" xml:space="preserve" style="white-space:pre">         the net&#x27;s corrected turn &gt; SPIN_TURN 0.6, the tank under SPIN_V 1 tile/s  -&gt;  spin_t += 0.1 s</text><text x="32" y="346" class="t-v" xml:space="preserve" style="white-space:pre">spin_t reaches SPIN_S 1.5 s  -&gt;  the gate is held shut SPIN_HOLD_S 2 s; the rules alone drive the tank out</text><text x="32" y="363" class="t-v" xml:space="preserve" style="white-space:pre">any other step               -&gt;  spin_t = 0          ANTI_SPIN=0: as before</text><path d="M415,268 L415,190" class="arr"/><text x="425" y="236" class="t-s">holds it shut</text><path d="M745,189 C745,230 700,250 700,268" class="arr"/><text x="752" y="236" class="t-s">speed, turn</text></svg></div></div>
