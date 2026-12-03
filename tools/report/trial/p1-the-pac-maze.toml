@@ -1,0 +1,157 @@
+# P1, THE PAC-MAZE (orrery, 3 December 2026; Paul: "can you add something like a pacman map. a deterministic maze
+# with navigation requirements, and an effect like a tower defense, such that the AI and brinz can have advantages
+# to pushing through the maze, routing correctly. and captuing points and refugees. All of these things part of the
+# reward system.")
+#
+# A crucible camp (k1 to k3's format), written within the format as it stands: 12 walls, 4 pillboxes, 4 stages,
+# two tanks. Every position is fixed, so every run, every generation, starts the same maze.
+#
+#   * THE MAZE. A ghost house in the middle with a gate on its south side; a north bar and a south bar with
+#     gaps only at the south-west and the north-east; the refugees in a pocket in the north-west, reached only
+#     round the east end of a shelf. Two routes go there from home in the south-east: the outer road west and
+#     north, or the middle road through the north-east gap past the house.
+#   * THE TOWERS. A pillbox on each route (the tower defence): one on the west road, one over the pocket's
+#     mouth. Each covers its corridor to PB_RANGE (8 tiles); a tank can run the ring, or shoot the tower down.
+#   * THE GHOST. Seat 1 is a scripted Castle, the style that keeps to its own ground, in the house.
+#   * THE REWARDS, in order (the camp's pay: each stage its reward, twice it when done at once, falling to the
+#     reward itself at `quick` seconds):
+#       1. the refugees: reach the pocket (1);
+#       2. bring them home: reach the start again (2);
+#       3. the capture point: take the house's pillbox (3);
+#       4. the last tower: a dormant pillbox rises in the north-east when stage 4 begins; take it (3).
+#     Refugees are a stage pair here (reach them, then home), not yet people who walk: treadcore's D7 builds
+#     settlements and refugees, and crucible has none. When it does, this file's stages 1 and 2 become them.
+#
+# NOT A TRAINING FILE. It lives in orrery's tools/report/trial/ and is played only by gen_trial.py's traces. A
+# file in treadcore's crucible/gauntlet/ is trained on and judged by the islands at the planner's next pass;
+# this one goes there only when Paul says.
+name = "P1 the pac-maze: fetch the refugees through the maze, bring them home, take the house and the last tower"
+needs = "forest"
+reaction = "move"
+floor = 0.0
+seconds = 120
+last_chance = 0.5
+[[tank]]
+seat = 0
+at = "centre"
+offset = [20, 24]
+heading = "any"
+[[tank]]
+seat = 1
+at = "centre"
+offset = [0, 0]
+# The ghost house: walls on three sides and two stubs on the south, a gate 6 tiles wide between them.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-8, 8]
+y = [-6, -5]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-8, -7]
+y = [-6, 6]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [7, 8]
+y = [-6, 6]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-8, -3]
+y = [5, 6]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [3, 8]
+y = [5, 6]
+# The north bar and the south bar; the west bar leaves a gap at the south-west, the east bar one at the
+# north-east.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-20, 20]
+y = [-15, -14]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-20, 20]
+y = [14, 15]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-21, -20]
+y = [-15, 4]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [20, 21]
+y = [-4, 15]
+# The shelf over the refugees' pocket: in from the west wall, so the pocket opens only past its east end.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-32, -16]
+y = [-20, -19]
+# A baffle on the outer south road, so the west route is not a straight run.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-4, -3]
+y = [18, 32]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-4, -3]
+y = [15, 16]
+# Pillbox 0, the capture point, in the house; 1, the west road's tower; 2, the tower over the pocket's mouth;
+# 3, the last tower, dormant in the north-east until stage 4.
+[[pillbox]]
+near = "centre"
+offset = [0, -1]
+owner = 1
+[[pillbox]]
+near = "centre"
+offset = [-27, 8]
+owner = 1
+[[pillbox]]
+near = "centre"
+offset = [-9, -25]
+owner = 1
+[[pillbox]]
+near = "centre"
+offset = [25, -25]
+owner = 1
+dormant = true
+[[stage]]
+goal = "reach"
+at = "centre"
+offset = [-26, -26]
+within = 3
+reward = 1
+quick = 25
+[[stage]]
+goal = "reach"
+at = "centre"
+offset = [20, 24]
+within = 3
+reward = 2
+quick = 55
+[[stage]]
+goal = "take"
+pillbox = 0
+reward = 3
+quick = 85
+[[stage]]
+goal = "take"
+pillbox = 3
+reward = 3
+quick = 115
+spawn = [3]
+[[brain]]
+seat = 0
+kind = "net"
+[[brain]]
+seat = 1
+kind = "castle"

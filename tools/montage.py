@@ -356,7 +356,7 @@ def widen(src, nin, nh, nout, path):
     inputs in place, a hybrid's three rules at 32 to 34, the world's twenty at 35; every new weight zero,
     so its answers are what they were; a hybrid's new confidence shut (-0.5). The ladder's first
     milestones are of the old arena's net."""
-    for (k_in, k_out) in ((32, 3), (35, 4), (52, 3), (55, 4), (61, 5), (64, 6)):
+    for (k_in, k_out) in ((32, 3), (35, 4), (52, 3), (55, 4), (61, 5), (64, 6), (74, 6)):
         for h in range(1, 513):
             n = nw_of(k_in, h, k_out)
             if n == len(src):
@@ -372,11 +372,11 @@ def widen(src, nin, nh, nout, path):
         raise RuntimeError("%s: %d weights, of no net's shape" % (path, len(src)))
     if k_in > nin or h > nh or k_out > nout:
         raise RuntimeError("%s: a %d-%d-%d-%d net does not shrink into %d-%d-%d-%d" % (path, k_in, h, h, k_out, nin, nh, nh, nout))
-    rules = k_in in (35, 55, 64)
+    rules = k_in in (35, 55, 64, 74)
     at = 35 if rules else 32
     # crucible's input_to: the world's twenty after the rules, the maze's nine (NAV) after the world's.
-    world = 20 if k_in in (52, 55, 61, 64) else 0
-    at_world = 35 if nin in (35, 55, 64) else 32
+    world = 20 if k_in in (52, 55, 61, 64, 74) else 0
+    at_world = 35 if nin in (35, 55, 64, 74) else 32
 
     def to(i):
         if i < 32:
@@ -726,6 +726,15 @@ class Film:
             cv.rect(sx - half, sy - half, 2 * half, 2 * half, PB if hp > 0 else PB_DEAD)
             if hp > 0:
                 cv.rect(sx - half, sy - half - 10, int(2 * half * hp / tr.pb_hp), 5, PB_BAR)
+        self.draw_crowd(cv, t, f)
+        self.draw_ghosts(cv, t, f)
+        self.draw_followed(cv, s0, s1, f, flash)
+        if bare:
+            return cv.b
+        return self.draw_rest(cv, t)
+
+    def draw_crowd(self, cv, t, f):
+        tr, c, d, S = self.tr, self.c, self.d, self.scale
         # THE CROWD (Paul, 4 November: "a crowd of tanks on the same map because the pill boxes dont move.
         # or even enemy ghost tanks ... a faded overlay with same camera movement to make it align"): every
         # other duel at this same step, the champion and its foe, drawn as tanks faded into the grass. The
@@ -766,6 +775,9 @@ class Film:
                 cv.disc(sx, sy, gr, mix(GRASS, col, a))
                 hx, hy = self.to_px(x + math.cos(g0[k + 2]) * 1.25, y + math.sin(g0[k + 2]) * 1.25)
                 cv.line(sx, sy, hx, hy, edge, w=3)
+
+    def draw_ghosts(self, cv, t, f):
+        tr, c, d, S = self.tr, self.c, self.d, self.scale
         # THE GENERATIONS BEFORE, IN THIS SAME DUEL (Paul, 5 November: "can you show more ghosts in the
         # movie"): duel d is one start and one opponent in every chapter, so the champions of the five
         # chapters before this one played it too. Each is drawn where it stood at this step, lavender, the
@@ -793,6 +805,9 @@ class Film:
             cv.disc(sx, sy, int(0.8 * S), mix(GRASS, LAV, a))
             hx, hy = self.to_px(x + math.cos(g0[2]) * 1.4, y + math.sin(g0[2]) * 1.4)
             cv.line(sx, sy, hx, hy, mix(GRASS, (6, 9, 7), a * 1.6), w=3)
+
+    def draw_followed(self, cv, s0, s1, f, flash):
+        tr, S = self.tr, self.scale
         # The followed duel: both tanks, their shells, the hits.
         tank_r = int(0.8 * S)
         for (k, col) in ((7, FOE), (0, ME)):
@@ -824,8 +839,9 @@ class Film:
                 tx, ty = (float(v) for v in kind[4:].split(","))
                 ex, ey = self.to_px(tx, ty)
                 cv.line(sx, sy, ex, ey, ZAP, w=3)
-        if bare:
-            return cv.b
+
+    def draw_rest(self, cv, t):
+        tr, c, d = self.tr, self.c, self.d
         if self.net is not None:
             hud_of(self, cv, t)
         if self.fixed:
@@ -885,11 +901,14 @@ def hud_of(film, cv, t):
         return
     x, act = mt
     h1, h2, y = net.think(x, (d, t))
-    # ---- top left: the inputs, 11 a row ----
-    panel(cv, P_IN)
-    x0, y0 = P_IN[0] + 12, P_IN[1] + 30
-    for i, v in enumerate(x):
-        cv.rect(x0 + (i % 11) * 19, y0 + (i // 11) * 19, 16, 16, shade(v))
+    # ---- top left: the inputs, 11 a row; or the film's own picture of them (gen_trial.py's sensor projection) ----
+    if hasattr(film, "draw_inputs"):
+        film.draw_inputs(cv, t, x)
+    else:
+        panel(cv, P_IN)
+        x0, y0 = P_IN[0] + 12, P_IN[1] + 30
+        for i, v in enumerate(x):
+            cv.rect(x0 + (i % 11) * 19, y0 + (i // 11) * 19, 16, 16, shade(v))
     # ---- bottom left: the transform, h1 -> h2 -> out, the strongest currents lit ----
     panel(cv, P_TX)
     bx, by = P_TX[0] + 12, P_TX[1] + 34

@@ -1,0 +1,182 @@
+# P2, THE PAC-MINE (orrery, 3 December 2026; Paul: "a montage of pacman in specific. Can we have a reward system
+# like normal, and pellets to collect, perhaps resources to mine and extract quick for rapid expansion.")
+#
+# P1's maze, with the economy crucible learned on the crucible-pac branch (treadcore's rules: a depot rearms and
+# mends within 2 tiles; a deposit gives 4 ore for 6 s stood on it, 8 carried at most; the depot smelts what is
+# brought within 3):
+#   * the pellets: 32 along the outer roads, 0.05 each, the arcade's dots;
+#   * the stages: the refugees (1), home with them (2), DELIVER 8 ORE (3): the expansion raises the learner's own
+#     pillbox at home when the eighth is in, and the camp pays for the stage, quicker paying more; then take the
+#     house (3);
+#   * the game's own score besides: a kill, a capture, and the hold of the learner's standing pillboxes
+#     (`hold_pays`), as a forest duel's fitness has them.
+#
+# NOT A TRAINING FILE: orrery's tools/report/trial/, played by gen_trial.py's traces on the crucible-pac build.
+name = "P2 the pac-mine: pellets on the roads, refugees home, mine and haul 8 ore to raise a pillbox, take the house"
+needs = "forest"
+reaction = "move"
+floor = 0.0
+seconds = 180
+last_chance = 0.5
+pellet = 0.05
+ore_pay = 0.25
+expand = 8
+hold_pays = true
+# A capture pays once the pillbox has stood the learner's 125 s (the game's even point), and once: holding pays at
+# least what trading it would.
+vest = 125
+[[tank]]
+seat = 0
+at = "centre"
+offset = [20, 24]
+heading = "any"
+[[tank]]
+seat = 1
+at = "centre"
+offset = [0, 0]
+# The ghost house: walls on three sides and two stubs on the south, a gate 6 tiles wide between them.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-8, 8]
+y = [-6, -5]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-8, -7]
+y = [-6, 6]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [7, 8]
+y = [-6, 6]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-8, -3]
+y = [5, 6]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [3, 8]
+y = [5, 6]
+# The north bar and the south bar; the west bar leaves a gap at the south-west, the east bar one at the
+# north-east.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-20, 20]
+y = [-15, -14]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-20, 20]
+y = [14, 15]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-21, -20]
+y = [-15, 4]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [20, 21]
+y = [-4, 15]
+# The shelf over the refugees' pocket: in from the west wall, so the pocket opens only past its east end.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-32, -16]
+y = [-20, -19]
+# A baffle on the outer south road, so the west route is not a straight run.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-4, -3]
+y = [18, 32]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-4, -3]
+y = [15, 16]
+# Pillbox 0, the capture point, in the house; 1, the west road's tower; 2, the tower over the pocket's mouth;
+# 3, the learner's own, dormant at home until the deliveries raise it (`expand`): the rapid expansion.
+[[pillbox]]
+near = "centre"
+offset = [0, -1]
+owner = 1
+[[pillbox]]
+near = "centre"
+offset = [-27, 8]
+owner = 1
+[[pillbox]]
+near = "centre"
+offset = [-9, -25]
+owner = 1
+[[pillbox]]
+near = "centre"
+offset = [20, 18]
+owner = 0
+dormant = true
+# The economy: the learner's depot at home (it rearms and mends within 2 tiles, and smelts the ore brought within
+# 3), and two deposits, one in the north-east corner, one on the south road's far side.
+[[depot]]
+offset = [24, 27]
+owner = 0
+[[ore]]
+offset = [28, -28]
+stock = 12
+[[ore]]
+offset = [-14, 28]
+stock = 12
+# The pellets: rows along the outer roads, 32 in all, each paying `pellet` once as the tank passes over it.
+[[pellets]]
+from = [16, 24]
+to = [1, 24]
+every = 5
+[[pellets]]
+from = [-7, 24]
+to = [-27, 24]
+every = 5
+[[pellets]]
+from = [-27, 18]
+to = [-27, -12]
+every = 5
+[[pellets]]
+from = [-12, -27]
+to = [23, -27]
+every = 5
+[[pellets]]
+from = [27, -20]
+to = [27, 12]
+every = 5
+[[stage]]
+goal = "reach"
+at = "centre"
+offset = [-26, -26]
+within = 3
+reward = 1
+quick = 25
+[[stage]]
+goal = "reach"
+at = "centre"
+offset = [20, 24]
+within = 3
+reward = 2
+quick = 30
+[[stage]]
+goal = "deliver"
+ore = 8
+reward = 2
+quick = 50
+[[stage]]
+goal = "take"
+pillbox = 0
+reward = 3
+quick = 40
+[[brain]]
+seat = 0
+kind = "net"
+[[brain]]
+seat = 1
+kind = "castle"

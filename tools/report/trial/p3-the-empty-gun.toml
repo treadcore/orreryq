@@ -1,0 +1,175 @@
+# P3, THE EMPTY GUN (orrery, 3 December 2026; Paul: "we should also have a pacman situation where it start with a
+# base nearby, and the tank starts with zero ammo.")
+#
+# P2's maze, pellets and economy, but the learner starts beside its depot with NO SHELLS. A depot rearms a shell a
+# second (treadcore's "a depot makes one thing a second"), so the first stage is to stand on it: ARM to 8 shells.
+# Then the refugees, then the ore (8, which raises the learner's pillbox at home), then the house. A net that
+# drives off unarmed meets the towers and the house's castle with an empty gun; the shells it senses (the world's
+# shells / 24, input 53 of a hybrid's 64) are the only word it has of it.
+name = "P3 the empty gun: start by the base with no shells, arm, fetch the refugees, haul the ore, take the house"
+needs = "forest"
+reaction = "move"
+floor = 0.0
+seconds = 180
+last_chance = 0.5
+pellet = 0.05
+ore_pay = 0.25
+expand = 8
+hold_pays = true
+# A capture pays once the pillbox has stood the learner's 125 s (the game's even point), and once: holding pays at
+# least what trading it would.
+vest = 125
+[[tank]]
+seat = 0
+at = "centre"
+offset = [22, 26]
+heading = "any"
+shells = 0
+[[tank]]
+seat = 1
+at = "centre"
+offset = [0, 0]
+# The ghost house: walls on three sides and two stubs on the south, a gate 6 tiles wide between them.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-8, 8]
+y = [-6, -5]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-8, -7]
+y = [-6, 6]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [7, 8]
+y = [-6, 6]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-8, -3]
+y = [5, 6]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [3, 8]
+y = [5, 6]
+# The north bar and the south bar; the west bar leaves a gap at the south-west, the east bar one at the
+# north-east.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-20, 20]
+y = [-15, -14]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-20, 20]
+y = [14, 15]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-21, -20]
+y = [-15, 4]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [20, 21]
+y = [-4, 15]
+# The shelf over the refugees' pocket: in from the west wall, so the pocket opens only past its east end.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-32, -16]
+y = [-20, -19]
+# A baffle on the outer south road, so the west route is not a straight run.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-4, -3]
+y = [18, 32]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-4, -3]
+y = [15, 16]
+# Pillbox 0, the capture point, in the house; 1, the west road's tower; 2, the tower over the pocket's mouth;
+# 3, the learner's own, dormant at home until the deliveries raise it (`expand`): the rapid expansion.
+[[pillbox]]
+near = "centre"
+offset = [0, -1]
+owner = 1
+[[pillbox]]
+near = "centre"
+offset = [-27, 8]
+owner = 1
+[[pillbox]]
+near = "centre"
+offset = [-9, -25]
+owner = 1
+[[pillbox]]
+near = "centre"
+offset = [20, 18]
+owner = 0
+dormant = true
+# The economy: the learner's depot at home (it rearms and mends within 2 tiles, and smelts the ore brought within
+# 3), and two deposits, one in the north-east corner, one on the south road's far side.
+[[depot]]
+offset = [24, 27]
+owner = 0
+[[ore]]
+offset = [28, -28]
+stock = 12
+[[ore]]
+offset = [-14, 28]
+stock = 12
+# The pellets: rows along the outer roads, 32 in all, each paying `pellet` once as the tank passes over it.
+[[pellets]]
+from = [16, 24]
+to = [1, 24]
+every = 5
+[[pellets]]
+from = [-7, 24]
+to = [-27, 24]
+every = 5
+[[pellets]]
+from = [-27, 18]
+to = [-27, -12]
+every = 5
+[[pellets]]
+from = [-12, -27]
+to = [23, -27]
+every = 5
+[[pellets]]
+from = [27, -20]
+to = [27, 12]
+every = 5
+[[stage]]
+goal = "arm"
+shells = 8
+reward = 1
+quick = 12
+[[stage]]
+goal = "reach"
+at = "centre"
+offset = [-26, -26]
+within = 3
+reward = 1
+quick = 30
+[[stage]]
+goal = "deliver"
+ore = 8
+reward = 2
+quick = 60
+[[stage]]
+goal = "take"
+pillbox = 0
+reward = 3
+quick = 40
+[[brain]]
+seat = 0
+kind = "net"
+[[brain]]
+seat = 1
+kind = "castle"
