@@ -9,25 +9,24 @@ Where things are: orrery `tools/report/gen_trial.py`, `tools/report/trial/`, `do
 ## Now
 
 1. **Prove the switches off.** On a GPU island, crucible-pac built with `R_CLEARANCE=0`, and with `R_CLEARANCE=0 R_NEAR=1`, must give every gauntlet file's result and the K3 trace identical to main's (`pac_check.py`). Report the gauntlet of crucible-pac's default build (CLEARANCE on) beside main's, file by file.
-2. **The wall A/B.** Trace the pac-maze (P1, 120 s, the twelve generations) on crucible-pac with CLEARANCE on, and compare with trial 0003 (main): seconds pressed on walls, turning speed, stages reached, and whether any generation now takes the house. Film it at 3x with the sensor projection.
-3. **Film P2 and P3.** The pac-mine (pellets, ore, the expansion, vesting) and the empty gun (no shells beside the depot), 180 s each at 3x, on crucible-pac, with the DOTS and GUN columns and the projection.
-4. **Taking the house.** If no generation takes P1's house with CLEARANCE on, read why from the trace (the errand's goal inside walls, the gate, the castle) and fix the rules' approach, behind a switch, proved off as in 1.
+2. **The wall A/B, the last of it.** Done so far: P1's twelve generations pressed on walls 69.0 s of 120 on main (trial 0003), 41.5 s with the hull's test (0004), 3.3 s with the test asked from where the tank stands and a way out of a corner (0006); stages 1.45, 1.71, 1.67. Still to do: A/B #3 (trial 0007) with the best cell in sight instead of the walk down the field; keep whichever is fewer wall-seconds without losing stages; film the one kept at 3x with the sensor projection.
+3. **Taking the house.** If no generation takes P1's house with CLEARANCE on, read why from the trace (the errand's goal inside walls, the gate, the castle) and fix the rules' approach, behind a switch, proved off as in 1.
 
 ## Next
 
-5. **A selector for corners.** A gauntlet file that only a tank that keeps its speed through corners passes (a winding corridor, a tight `seconds`), and the trial's numbers card ranking turning speed: the way to find bots that navigate without slowing at corners.
-6. **U2, crucible's senses in Rust.** `treadcore-brain`: crucible's rays, world, route and NEAR senses computed from treadcore-sim's Observation and map; a `CrucibleBrain` that runs `onenet` and turns turn, speed and fire into treadcore's commands; fixtures from treadcore-sim against crucible's own senses to 1e-5. The spec is treadcore-pac's `source/treadcore-brain/net-spec.toml` (U0, 186 inputs): decide first how the GPU holds a net that size (only the learner's in shared memory), timing a generation on boburner each way.
-7. **U3, the rules' parity.** A scripted tank's path in crucible and in treadcore-sim on every gauntlet file, within 0.1 tile over 60 s; where they part (crucible halves speed at every wall contact), treadcore's rule decides.
-8. **U4, TCNET2 everywhere.** crucible reads and writes `TCNET2`; the current champions converted; each plays its own gauntlet and census to the seed.
-9. **U5, the election.** Both yardsticks as jobs (CPU lanes, CUDA lanes), each candidate a point on the scatter (x the CPU's yardstick z, y the GPU's), the effective front, the pick (degradation on one axis allowed), the families and floors as guard; a Results page that draws the scatter.
-10. **U6, one line.** Both trainers start from the one champion; two generations elected from the shared line, one from each trainer.
-11. **The reward in the game.** treadcore-sim: a worth ledger (net, gross, city, upgrades), hold income by worth, captures that vest (`vest`, 125 s), a city win rate in the census. A game version; coordinate with the treadcore session's D-phases (D7 settlements, D9 balance).
+4. **A selector for corners.** A gauntlet file that only a tank that keeps its speed through corners passes (a winding corridor, a tight `seconds`), and the trial's numbers card ranking turning speed: the way to find bots that navigate without slowing at corners.
+5. **U2, the rest.** Done on treadcore-pac: crucible's 55 world senses from treadcore's Observation and map (onenet_senses.rs), the maze's nine with the route, arcs, memory and errand (onenet_route.rs), the rules, and OneNetBrain (onenet_brain.rs), 16 tests. Still to do: fixtures from treadcore-sim against crucible's own senses on the same arenas (to 1e-5); and a champion that fights in the game: M0020, M0054 and M0083 play 120 s against the rule bot but go no further than 10 tiles and fire nothing (read the turn from steering to treadcore's Moves: a near waypoint passed between route updates; a turn on the spot too short to turn).
+**U3, the rules' parity.** A scripted tank's path in crucible and in treadcore-sim on every gauntlet file, within 0.1 tile over 60 s; where they part (crucible halves speed at every wall contact), treadcore's rule decides.
+6. **U4, TCNET2 everywhere.** crucible reads and writes `TCNET2`; the current champions converted; each plays its own gauntlet and census to the seed.
+7. **U5, the election.** Both yardsticks as jobs (CPU lanes, CUDA lanes), each candidate a point on the scatter (x the CPU's yardstick z, y the GPU's), the effective front, the pick (degradation on one axis allowed), the families and floors as guard; a Results page that draws the scatter.
+8. **U6, one line.** Both trainers start from the one champion; two generations elected from the shared line, one from each trainer.
+9. **The reward in the game.** treadcore-sim: a worth ledger (net, gross, city, upgrades), hold income by worth, captures that vest (`vest`, 125 s), a city win rate in the census. A game version; coordinate with the treadcore session's D-phases (D7 settlements, D9 balance).
 
 ## Paul's to decide
 
-12. **Merge crucible-pac to main**, after 1 and 2. From then the islands build CLEARANCE, and P1 to P3 can join training (`crucible/gauntlet/`). A NEAR home needs its own start (NIN 74).
-13. **The nightly gauntlet reads g37** (treadcore-33's D3a file) about 07:30 on 4 December: send its share to treadcore-33.
+10. **Merge crucible-pac to main**, after 1 and 2. From then the islands build CLEARANCE, and P1 to P3 can join training (`crucible/gauntlet/`). A NEAR home needs its own start (NIN 74).
+11. **The nightly gauntlet reads g37** (treadcore-33's D3a file) about 07:30 on 4 December: send its share to treadcore-33.
 
 ## Last
 
-14. **The lab report.** Everything above as one report in orrery `docs/` (the house's IEEE form, every number from the data), its film per the film directive, published, and the backlog's remaining items carried into its "Still open".
+12. **The lab report.** Everything above as one report in orrery `docs/` (the house's IEEE form, every number from the data), its film per the film directive, published, and the backlog's remaining items carried into its "Still open".

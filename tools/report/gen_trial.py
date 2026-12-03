@@ -644,7 +644,7 @@ def labels_png(mt, path, title, sub, gens, cols, film, stages, nin, nh, nout):
     a += ["-annotate", "+%d+%d" % (x + 10, y + 20), "GENERATION" + " " * 9 + ("STAGES" if stages else "WON" if title.startswith("Head to head") else "PASSED")]
     a += ["-annotate", "+%d+%d" % (x + w - 74, y + 20), "DONE AT"]
     if film.eco["pellets"]:
-        a += ["-fill", "#ffeca0", "-annotate", "+%d+%d" % (x + 292, y + 20), "DOTS", "-fill", "#9effa8"]
+        a += ["-fill", "#ffeca0", "-annotate", "+%d+%d" % (x + 280, y + 20), "DOTS", "-fill", "#9effa8"]
     if film.eco["depots"]:
         a += ["-fill", "#c88c50", "-annotate", "+%d+%d" % (x + 326, y + 20), "GUN", "-fill", "#9effa8"]
     for c, g in enumerate(gens):
