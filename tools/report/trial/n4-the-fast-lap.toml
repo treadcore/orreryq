@@ -1,50 +1,65 @@
 # N4, THE FAST LAP (orrery, 3 December 2026; Paul: "allow a way to find bots that navigate without slowing down at
-# corners"). A serpentine of four lanes joined by three U-turns: the route from the start in the bottom lane's west
-# end to the goal in the top lane's east end is about 200 tiles (three runs of 52 and three climbs of 12 to 17), 50 s
-# at the tank's full 4 tiles a second, and the lap gives 62: an average of 81% of full speed through six corners. A
-# tank that brakes into every corner (the driver eases off past 0.6 rad of heading error and pivots past 2) loses the
-# seconds it needs; one that lays its line before the corner (NEAR's bend, the
+# corners"). A serpentine of seven lanes, each about 6 tiles wide and 36 long, joined by six tight U-turns (the
+# first version's four wide lanes did not select: every generation that moved lapped in 40 to 41 s at 3.5 to 3.9
+# tiles a second through its turns). The lap's time is set from the best generation's, so that only a tank that
+# keeps its speed through the turns makes it. A tank that brakes into every corner (the driver eases off past 0.6
+# rad of heading error and pivots past 2) loses the seconds it needs; one that lays its line before the corner (NEAR's bend, the
 # hull's room) keeps them. The gauntlet's pass is the lap inside the time; gen_trial's numbers card ranks the
 # turning speed and the seconds on walls beside it.
 #
 # NOT A TRAINING FILE: orrery's tools/report/trial/, played by gen_trial.py's traces.
-name = "N4 the fast lap: four lanes and three U-turns inside 62 s"
+name = "N4 the fast lap: seven lanes and six tight U-turns"
 needs = "forest"
 reaction = "move"
 floor = 0.0
-seconds = 62
+seconds = 90
 [[tank]]
 seat = 0
 at = "centre"
-offset = [-26, 24]
+offset = [-26, 27]
 heading = 0
 [[tank]]
 seat = 1
 at = "centre"
 offset = [30, -30]
-# The lanes' walls: the gaps alternate, east, west, east.
+# The lanes' walls, the gaps alternating east and west: lanes 7 tiles apart, a wall a tile thick.
 [[terrain]]
 near = "centre"
 kind = "wall"
 x = [-32, 20]
-y = [13, 14]
+y = [23, 24]
 [[terrain]]
 near = "centre"
 kind = "wall"
 x = [-20, 32]
-y = [1, 2]
+y = [16, 17]
 [[terrain]]
 near = "centre"
 kind = "wall"
 x = [-32, 20]
-y = [-11, -10]
+y = [9, 10]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-20, 32]
+y = [2, 3]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-32, 20]
+y = [-5, -4]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-20, 32]
+y = [-12, -11]
 [[stage]]
 goal = "reach"
 at = "centre"
-offset = [26, -22]
+offset = [-26, -22]
 within = 3
 reward = 1
-quick = 50
+quick = 70
 [[brain]]
 seat = 0
 kind = "net"
