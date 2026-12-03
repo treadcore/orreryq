@@ -21,6 +21,12 @@
 //! machinery under it -- the keeper, its code, its planning, each commit the
 //! fleet builds -- which is right when nobody has to look, and has a key so
 //! anybody can.
+//!
+//! WHAT A CLICK MEANS IS route.rs's (24 November). This file draws the strip,
+//! the column and the header; the table of pages, the memory of where each
+//! chapter was, and the rule that only a hand moves the console are there. A
+//! tab, a key or a Command digit leaves its ask in `ui.s.go` with its cause,
+//! and the window's navigator takes it after the frame.
 
 use crate::font::F8X13;
 use crate::surface::Sym;
@@ -164,7 +170,7 @@ impl Chapter {
     pub fn story(&self) -> &'static [&'static str] {
         match self {
             Chapter::Machines => &["1. Add a", "computer: probe", "it, set it up,", "join it."],
-            Chapter::Projects => &["2. Give it work:", "treadcore on the", "CPUs, crucible", "on the GPUs."],
+            Chapter::Projects => &["2. Give it work:", "treadcore on the", "CPUs, crucible", "on the GPUs,", "Parliament Chess", "on PHP lanes."],
             Chapter::Queue => &["3. The work runs:", "each machine, the", "line, what waits", "and why."],
             Chapter::Results => &["4. What it found:", "candidates", "promote", "themselves."],
             Chapter::Watch => &["5. Look in: the", "room, and every", "terminal."],
@@ -214,6 +220,9 @@ pub fn column(ui: &mut Ui, at: Rect, keys: &[Key], chapter: Chapter) -> Option<u
         }
         if ui.button_hit(r) && !k.on {
             clicked = Some(i);
+            if let Some(p) = crate::route::column(chapter).get(i) {
+                ui.s.go = Some((crate::route::Ask::To(p.route()), crate::route::By::Key));
+            }
         }
         y += 30;
     }
@@ -226,9 +235,11 @@ pub fn column(ui: &mut Ui, at: Rect, keys: &[Key], chapter: Chapter) -> Option<u
     clicked
 }
 
-/// The chapter's views as column keys, the current one on.
+/// The chapter's column as keys (route.rs's table), the current view's lit. A chapter whose
+/// pages are drawn by one view each needs nothing more; the Queue, the Results and the Settings
+/// pass keys of their own, with their counts and lamps, in the same order.
 pub fn view_keys(current: View) -> Vec<Key> {
-    current.chapter().views().iter().map(|v| Key { label: v.title().to_string(), on: *v == current, lamp: None }).collect()
+    crate::route::column(current.chapter()).iter().map(|p| Key { label: p.key.to_string(), on: p.view == current, lamp: None }).collect()
 }
 
 /// A header's text on the right, in the room the strip leaves: right-aligned
@@ -354,6 +365,8 @@ pub fn strip(ui: &mut Ui, at: Rect, current: View) -> Option<View> {
         }
         if ui.button_hit(tab) && !on {
             chosen = Some(c.views()[0]);
+            // The chapter, not its first page: the navigator opens the page it last showed.
+            ui.s.go = Some((crate::route::Ask::Chapter(*c), crate::route::By::Tab));
         }
         x += w;
     }
@@ -402,8 +415,8 @@ pub fn header(ui: &mut Ui, current: View, chords: bool, right: &str, keys: Optio
         }
     }
     let header = keeper_switch(ui, header, pad);
-    if !right.is_empty() {
-        let sy = header.y + (head_h - F8X13.height as i32) / 2;
+    let sy = header.y + (head_h - F8X13.height as i32) / 2;
+    if !notice(ui, header, pad, sy) && !right.is_empty() {
         header_right(ui, header, pad, sy, right);
     }
     let (col, rest) = rest.cut_left(COLUMN_W);
@@ -413,7 +426,7 @@ pub fn header(ui: &mut Ui, current: View, chords: bool, right: &str, keys: Optio
         None => {
             let k = view_keys(current);
             if let Some(i) = column(ui, col, &k, current.chapter()) {
-                go = Some(current.chapter().views()[i]);
+                go = crate::route::column(current.chapter()).get(i).map(|p| p.view);
             }
         }
     }
@@ -448,14 +461,49 @@ pub fn about_key(current: View, keys: Option<&[Key]>, tab: &str) -> String {
 /// Command-1 on a Mac, Control-1 on a node -- `Mods::toggling` is the same
 /// gesture spelled two ways, which is why the interface asks for the gesture
 /// rather than for a key.
-pub fn chord(ui: &Ui) -> Option<View> {
+pub fn chord(ui: &mut Ui) -> Option<View> {
     for (i, c) in Chapter::ALL.iter().enumerate() {
         let digit = char::from_digit(i as u32 + 1, 10)?;
         if ui.f.chord(Sym::Char(digit)) {
+            ui.s.go = Some((crate::route::Ask::Chapter(*c), crate::route::By::Chord));
             return Some(c.views()[0]);
         }
     }
     None
+}
+
+/// Work that finished while the person was elsewhere (route.rs's Notice), in the header's
+/// readout instead of the page's own words: a lamp, what it says, and pressing it goes there.
+/// Returns whether one was drawn.
+///
+/// A NOTICE, NOT A MOVE. A recipe staged on a thread used to throw the window to Sessions when its
+/// ssh came back, a minute after the click, over whatever was being read. It waits here now.
+pub fn notice(ui: &mut Ui, header: Rect, pad: i32, y: i32) -> bool {
+    let Some((text, to)) = ui.s.notice.clone() else { return false };
+    let t = ui.t;
+    let left = pad + crate::font::F10X20.measure("orrery") as i32 + 14 + width_for(t.metal) + 16;
+    let right = header.right() - pad;
+    if right - left < 80 {
+        return false;
+    }
+    // The words and an arrow: the page's name is in the words, and the room is the readout's.
+    let word = format!("{}  \u{2192}", text);
+    let w = (F8X13.measure(&word) as i32 + 30).min(right - left);
+    let b = rect(right - w, header.y + 7, w, header.h - 14);
+    let hot = ui.is_hot(b);
+    if t.metal {
+        ui.c.well(b.x, b.y, b.w, b.h, t.base, 6);
+    } else {
+        ui.panel(b, if hot { t.tile } else { t.panel });
+        ui.outline(b, t.warn);
+    }
+    ui.light(b.x + 11, b.y + b.h / 2, 4, crate::ui::Light::Full, t.warn);
+    ui.label_in(b.x + 21, y, b.w - 26, &word, &F8X13, if t.metal { t.ink } else { t.warn });
+    ui.tip(b, || vec!["Something you asked for finished while you were on another page.".to_string(), "Press to go there; the console does not move by itself.".to_string()]);
+    if ui.button_hit(b) {
+        ui.s.go = Some((crate::route::Ask::To(to), crate::route::By::Notice));
+    }
+    true
 }
 
 #[cfg(test)]

@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:06.800
+Paul said the screens of Orrery flip by themselves, at odd moments, with no click.
+
+00:00:06.800 --> 00:00:08.400
+The page never moved.
+
+00:00:08.400 --> 00:00:14.000
+The window's log had a hundred and thirty-eight lines, and not one said when.
+
+00:00:14.000 --> 00:00:19.200
+The keeper's status took fifteen to thirty-five seconds, against a limit of twenty.
+
+00:00:19.200 --> 00:00:27.200
+So two answers in five came back without the queue, and every page that reads it drew the same screen.
+
+00:00:29.800 --> 00:00:32.200
+The screen that moved by itself.
+
+00:00:32.200 --> 00:00:39.400
+One table of pages, a navigator only a hand moves, and a queue that is held, not erased.
+
+00:00:42.000 --> 00:00:42.800
+Part one.
+
+00:00:42.800 --> 00:00:43.600
+The flip.
+
+00:00:46.200 --> 00:00:49.000
+Four keys lit in the Results column:
+
+00:00:49.000 --> 00:00:51.000
+Generations, Nets, Videos and Growth.
+
+00:00:51.000 --> 00:00:53.000
+Each drew the same thing:
+
+00:00:53.000 --> 00:00:57.000
+the screen meant for a queue that is not there.
+
+00:00:57.000 --> 00:01:01.000
+None of those four pages reads the queue at all.
+
+00:01:01.000 --> 00:01:05.400
+Half a minute later the next answer put each page back.
+
+00:01:05.400 --> 00:01:07.000
+That was the flip.
+
+00:01:09.600 --> 00:01:15.200
+The pages' document asks the keeper for its status, and gives it twenty seconds.
+
+00:01:15.200 --> 00:01:19.600
+Timed five times, it took twenty-eight, thirty-five, sixteen, sixteen and fifteen.
+
+00:01:19.600 --> 00:01:25.600
+Two in five ran over, and each of those answers came back with no queue.
+
+00:01:25.600 --> 00:01:30.800
+Under a profiler, one status opened three hundred and fifteen thousand job files.
+
+00:01:33.400 --> 00:01:40.200
+The rule now is that an answer which knows less does not erase one that knew more.
+
+00:01:40.200 --> 00:01:44.200
+Here is one saved answer with no queue in it.
+
+00:01:44.200 --> 00:01:47.000
+The old program draws the idle screen.
+
+00:01:47.000 --> 00:01:51.000
+The new one draws the page that was asked for:
+
+00:01:51.000 --> 00:01:51.800
+twenty-three nets.
+
+00:01:54.400 --> 00:02:03.200
+When an answer comes without its queue, the last queue is kept, and the page says how old it is, in amber.
+
+00:02:03.200 --> 00:02:07.200
+And work that finishes elsewhere no longer moves the window.
+
+00:02:07.200 --> 00:02:12.800
+A staged recipe used to throw it to Sessions a minute after the click.
+
+00:02:12.800 --> 00:02:17.200
+Now it waits in the header until a hand presses it.
+
+00:02:19.800 --> 00:02:20.600
+Part two.
+
+00:02:20.600 --> 00:02:21.400
+The hierarchy.
+
+00:02:24.000 --> 00:02:30.000
+The Queue chapter's pages are drawn by two views, and each drew its own column.
+
+00:02:30.000 --> 00:02:38.400
+Before, one had Heat and the other did not, so every key from Board down moved a row under the pointer.
+
+00:02:38.400 --> 00:02:42.000
+Now both come from one table, key for key.
+
+00:02:44.600 --> 00:02:52.200
+The new navigation module keeps one table of thirty-nine pages; the menu and the columns are read from it.
+
+00:02:52.200 --> 00:02:59.800
+A tab opens the page its chapter last showed, and the three views no longer share one page number.
+
+00:02:59.800 --> 00:03:09.000
+Every move names its hand, a tab, a key, a digit or the menu, and is written in the log with its time.
+
+00:03:09.000 --> 00:03:15.000
+And the place survives a restart, so an update opens the window where it was.
+
+00:03:17.600 --> 00:03:18.400
+Part three.
+
+00:03:18.400 --> 00:03:19.200
+The flags.
+
+00:03:21.800 --> 00:03:29.400
+A flag carries the hour in its name, so a lane that is down for a night raises ten.
+
+00:03:29.400 --> 00:03:35.400
+Sixty-three said a lane could not be reached, and twenty-nine that a machine ran hot.
+
+00:03:35.400 --> 00:03:38.200
+Every one of those is over now.
+
+00:03:38.200 --> 00:03:39.000
+Eight stand:
+
+00:03:39.000 --> 00:03:45.800
+the switch for automatic restarts, two disks over their limits, and five segments that wait for calber.
+
+00:03:45.800 --> 00:03:51.800
+A sweep now closes the flags that are over every five minutes, and says why.
+
+00:03:54.400 --> 00:03:56.400
+Should every flag be acknowledged?
+
+00:03:56.400 --> 00:03:56.800
+No.
+
+00:03:56.800 --> 00:04:04.400
+That would move calber's five segments to other cards, and close the restart flag without turning restarts back on.
+
+00:04:04.400 --> 00:04:06.800
+Must a person tend the flags?
+
+00:04:06.800 --> 00:04:08.400
+Only the eight decisions.
+
+00:04:08.400 --> 00:04:10.000
+Must a person promote?
+
+00:04:10.000 --> 00:04:10.400
+No.
+
+00:04:10.400 --> 00:04:17.200
+Auto mode promoted r three forty to main on the twenty-first; nothing has passed the bar since.
+
+00:04:19.800 --> 00:04:20.200
+Done.
+
+00:04:20.200 --> 00:04:24.600
+The navigator and the held queue, four hundred and fifty-one tests.
+
+00:04:24.600 --> 00:04:26.200
+The sweep, fifty claims.
+
+00:04:26.200 --> 00:04:27.800
+The Watch chapter's path.
+
+00:04:27.800 --> 00:04:28.200
+Open.
+
+00:04:28.200 --> 00:04:31.400
+The keeper's status still reads every job file.
+
+00:04:31.400 --> 00:04:35.800
+saskatchewan's two lanes share one checkout and delete each other's census.
+
+00:04:35.800 --> 00:04:41.000
+And a click that only brings the window forward is still a click.
+
+00:04:43.600 --> 00:04:51.200
+An answer that knows less does not erase one that knew more, and only a hand moves the console.

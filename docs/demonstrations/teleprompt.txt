@@ -1,0 +1,52 @@
+Three Lineages, One Page: the narration, at 150 words a minute (6:02)
+
+[0:00] A GENERATION THAT CHANGED NOTHING
+Parliament Chess trained thirty nets in two days, and elected two. One of the thirty, generation sixteen, is the champion's own weights. Its trainer exported the epoch before any training. It played two hundred games against itself, and scored fifty-two and a half percent. The other twenty-four scored forty-nine point eight. Nobody could see any of this, because no screen drew it.
+
+[0:27] TITLE
+Three lineages, one page. Every project's generations drawn one way, and a register of Parliament Chess's demonstrations.
+
+[0:36] PART ONE: ONE PAGE
+Part one. One page.
+
+[0:41] ONE SHAPE OF DOCUMENT
+The grove has three projects, and generation means a different thing in each. So the page knows no project. It reads one document a project, all of one shape. Generations with a value, an error and a bar. Parts, and how far each moved. A net, with what it does on a fixed probe. A number nobody recorded is left out. The page never draws it as a nought.
+
+[1:11] THIRTY VERDICTS
+Thirty generations, each a score against the champion of its day, with its error. The line is one half: no better. Two are filled: generation five, and fifteen, which is chosen here. Under them, each one's z against its own bar. Fifteen clears it at three point seven eight. And six more measures on the same generations: the trainer's own numbers, and how far each net moved.
+
+[1:40] THE COLOUR CHART
+The colour chart. A row is a generation, a column a named block of the net's weights, and a cell is the share of that block that moved. Generations six to fourteen each began from champion five, and moved about the same. From fifteen on the trainer stops early, and they move less. And one row is blank. Generation sixteen moved nothing, and still played its two hundred games.
+
+[2:10] THE NET, LIT
+The net of generation fifteen, run over a hundred and thirteen positions of six classic games. Twelve hundred and three switches come in, pooled here into the blocks a person can name. The attack maps light most. A hundred and sixty units, then forty. Twenty-seven of the first layer never fire on any of these positions. Gold wires lift, blue ones hold down.
+
+[2:38] WHAT CHANGED
+The same cells, switched to the difference from champion five. Orange fires more, blue less. Two hidden units woke that were silent. Six fell silent. Fifty moved by more than a twentieth. This is the improvement a person can look at. Whether it helped is the gauntlet's to say.
+
+[3:00] PART TWO: THE OTHER TWO
+Part two. The other two projects.
+
+[3:05] A SPARSE CHART
+Treadcore's brain is dials, so its chart is nearly empty: a generation moves a handful of seventy-eight. Orange is up, blue is down. Of a hundred and thirty-seven moves, thirty-five belong to generations that never reached main. And ten moves that did reach main were later set back exactly.
+
+[3:28] HALF THE CHART IS TRAVEL
+Crucible's chart has two kinds of row. A milestone that began from its own island's last one moved seven to nine percent of each block. One that had to beat another island's differs from it by a whole norm. Half the chart is the distance between two islands, not learning. The row's label says which, by naming what each was read against.
+
+[3:55] PART THREE: THE DEMONSTRATIONS
+Part three. The demonstrations.
+
+[3:59] A COUNT OUT OF CHECK
+Every one of five thousand eight hundred and twenty-four gauntlet games was scored from its recording. This one ranks first. Black, the challenger, files a Writ for its b-seven pawn. White answers with a check. At the count the pawn is crowned, and the crown leaves the check. The old King is a pawn on h-eight. Nine of the ten best games turn on this. It is the variant's own tactic.
+
+[4:30] THE TREE THAT WAS PLAYED
+The tree of what was played. A slab's height is its share of the games; orange favours White. The gauntlets open with two random plies, so twenty first moves stand nearly level. Beside it, the table as its B-tree is stored: one root, nine interior pages, nine hundred and ninety-three leaves. And seven branch styles, each with the rule a program applies. The Known Tree is their report.
+
+[5:00] THE FILMS
+The films. A montage of the excellent games, seven minutes thirty, and a trailer of forty-four seconds. A slideshow of each project, a slide a generation, drawn from the same documents as the page. The report lists every one, with the four films the chess repository already had. A tool writes that list, so it stays true.
+
+[5:25] DONE, AND OPEN
+Done. The page, for three projects, four hundred and sixty tests. The films and the register. A checker for reports and films. Open. Nobody has watched a film move, or used the page by hand. A second gauntlet before a champion is crowned is Paul's to decide. And the plan ended at generation thirty-one.
+
+[5:50] THE CLOSE, AND THE CREDITS
+A number nobody recorded is not a nought, and a generation that changed nothing is a control.

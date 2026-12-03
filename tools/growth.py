@@ -380,10 +380,10 @@ def machines(q):
     return out
 
 
-def remote(target, cmd, timeout):
+def remote(target, cmd, timeout, stdin=None):
     """A command on a machine, in plain sh whatever its login shell: zsh (macmini's) aborts the
     whole line on a glob that matches nothing, and ~/fleet/rec*/* matches nothing there."""
-    return subprocess.run(SSH + [target, "sh -c %s" % shlex.quote(cmd)], capture_output=True, text=True, timeout=timeout)
+    return subprocess.run(SSH + [target, "sh -c %s" % shlex.quote(cmd)], input=stdin, capture_output=True, text=True, timeout=timeout)
 
 
 def place_from(name, where, lines, disk, limit):
@@ -721,15 +721,21 @@ def purge(q, keep_days, do, kinds=None, by=None):
         paths = [p for p in it["paths"] if re.search(r"/fleet/q-[\w-]+/(c/[0-9a-f]{7}|out/[\w.-]+)$", p)]
         if not paths:
             continue
-        cmd = "rm -rf -- %s" % " ".join(shlex.quote(p) for p in paths)
+        # THE PATHS GO ON STDIN (24 November, docs/navigation-lab-report.md). They were the words of one
+        # `rm -rf -- PATH ...`, and ssh hands a machine its command as one argument to sh -c: 4,509 to
+        # 15,326 folders made it 162 to 570 KB, Linux takes no argument over 128 KB, and the purge said
+        # "outs failed" for every machine that had many, which was every machine but jaguaribe: 42 of
+        # the 46 GB listed were left. xargs -0 reads any number of paths, and takes -0 on all of them.
+        listing = "".join(p + "\0" for p in paths)
+        cmd = "xargs -0 rm -rf --"
         if it["kind"] == "builds":
             # The checkouts were worktrees of the machine's treadcore: git forgets the missing ones.
             cmd += "; git -C ~/code/treadcore worktree prune 2>/dev/null; true"
         try:
             if it.get("target"):
-                r = remote(it["target"], cmd, 900)
+                r = remote(it["target"], cmd, 900, stdin=listing)
             else:
-                r = subprocess.run(["sh", "-c", cmd], capture_output=True, text=True, timeout=900)
+                r = subprocess.run(["sh", "-c", cmd], input=listing, capture_output=True, text=True, timeout=900)
             ok = r.returncode == 0
         except subprocess.TimeoutExpired:
             ok = False

@@ -2,12 +2,16 @@
 //! which (Paul, 28 October: "incorporate orrery and crucible into its second
 //! job. we want to complement and use our fleet").
 //!
-//! Two projects share grove:
+//! Three projects share grove:
 //! - **treadcore**, the tank game's brain, measured by census on the CPUs:
 //!   its queue, its candidates, auto mode;
 //! - **crucible**, a self-learning loop that runs entirely on a GPU
 //!   (`~/code/treadcore/crucible`, a subtree of treadcore since 10 November):
-//!   its runs, read from its `runs/` folder.
+//!   its runs, read from its `runs/` folder;
+//! - **parliament-chess**, a chess variant with elected Kings (`~/code/chess`), whose nets
+//!   are trained in generations: labels on the lanes with PHP, training on a CUDA lane,
+//!   a gauntlet, an election. Its jobs are the `pc-*` kinds; its planner's record is
+//!   the queue's `parliament/` folder (20 November).
 //!
 //! Then a row per machine: its cores and card, and what each project has on
 //! it. NOTHING HERE IS INVENTED: treadcore's lines are the queue's status, and
@@ -88,6 +92,101 @@ pub fn parse_run(name: &str, text: &str) -> CrucibleRun {
     r
 }
 
+/// One decided Parliament Chess generation, from its planner's generations.json.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct ParliamentGen {
+    pub name: String,
+    pub games: i64,
+    pub score: f64,
+    pub se: f64,
+    pub z: f64,
+    pub elected: bool,
+    pub labels: i64,
+    /// Lane-seconds spent labelling, training and in the gauntlet: the generation's timing.
+    pub lane_s: [f64; 3],
+}
+
+/// Parliament Chess as its planner's folder says, read again every 15 s: what is planned
+/// (plan.json) and what was decided (generations.json). ORRERY_PARLIAMENT names the folder;
+/// otherwise it is the queue's own parliament/.
+#[derive(Debug, Clone, Default)]
+pub struct Parliament {
+    pub dir: String,
+    pub found: bool,
+    pub planned: Vec<String>,
+    pub decided: Vec<ParliamentGen>,
+    pub read_at: Option<Instant>,
+}
+
+impl Parliament {
+    pub fn new(queue_dir: Option<&str>) -> Parliament {
+        let dir = std::env::var("ORRERY_PARLIAMENT")
+            .ok()
+            .or_else(|| queue_dir.map(|d| format!("{}/parliament", d.trim_end_matches('/'))))
+            .unwrap_or_default();
+        Parliament { dir, ..Default::default() }
+    }
+
+    pub fn refresh(&mut self) {
+        if self.read_at.map(|t| t.elapsed() < Duration::from_secs(15)).unwrap_or(false) {
+            return;
+        }
+        self.read_at = Some(Instant::now());
+        let plan = std::fs::read_to_string(format!("{}/plan.json", self.dir)).ok();
+        self.found = plan.is_some();
+        self.planned = plan.as_deref().map(parse_planned).unwrap_or_default();
+        self.decided = std::fs::read_to_string(format!("{}/generations.json", self.dir)).map(|t| parse_generations(&t)).unwrap_or_default();
+    }
+
+    /// The first planned generation not yet decided: the one the lanes work on.
+    pub fn current(&self) -> Option<&str> {
+        self.planned.iter().find(|n| !self.decided.iter().any(|g| &&g.name == n)).map(|s| s.as_str())
+    }
+}
+
+/// plan.json's generation names, in order.
+pub fn parse_planned(text: &str) -> Vec<String> {
+    let Ok(v) = crate::json::parse(text) else { return Vec::new() };
+    v.get("generations")
+        .and_then(|g| g.as_array())
+        .map(|a| a.iter().filter_map(|g| g.get("name").and_then(|n| n.as_str()).map(str::to_string)).collect())
+        .unwrap_or_default()
+}
+
+/// generations.json: one object per decided generation.
+pub fn parse_generations(text: &str) -> Vec<ParliamentGen> {
+    let Ok(v) = crate::json::parse(text) else { return Vec::new() };
+    let Some(a) = v.as_array() else { return Vec::new() };
+    a.iter()
+        .map(|g| {
+            let n = |k: &str| g.get(k).and_then(|x| x.as_num()).unwrap_or(0.0);
+            let lane = |k: &str| g.get("laneSeconds").and_then(|l| l.get(k)).and_then(|x| x.as_num()).unwrap_or(0.0);
+            ParliamentGen {
+                name: g.get("name").and_then(|x| x.as_str()).unwrap_or("?").to_string(),
+                games: n("games") as i64,
+                score: n("score"),
+                se: n("se"),
+                z: n("z"),
+                elected: g.get("elected").and_then(|x| x.as_bool()).unwrap_or(false),
+                labels: n("labels") as i64,
+                lane_s: [lane("label"), lane("train"), lane("gauntlet")],
+            }
+        })
+        .collect()
+}
+
+/// Whose a job kind is: crucible's segments, Parliament Chess's pc-* jobs, and treadcore every other kind
+/// (the queue's own rule: the project without kinds takes the rest).
+pub fn project_of_kind(kind: &str) -> &'static str {
+    if kind == "crucible" {
+        "crucible"
+    } else if kind.starts_with("pc-") {
+        "parliament-chess"
+    } else {
+        "treadcore"
+    }
+}
+
 /// What the page asks of the coordinator, and what it last said.
 #[derive(Debug, Clone, Default)]
 pub struct State {
@@ -110,15 +209,23 @@ fn lanes(m: &Model) -> (Vec<String>, usize) {
     (lanes, m.machines.iter().filter(|x| x.gpu.is_some()).count())
 }
 
-pub fn draw(ui: &mut Ui, m: &Model, c: &mut Crucible, st: &mut State) -> Option<nav::View> {
+pub fn draw(ui: &mut Ui, m: &Model, c: &mut Crucible, pc: &mut Parliament, st: &mut State) -> Option<nav::View> {
     let t = ui.t;
     c.refresh();
+    pc.refresh();
+    // Parliament Chess has a card when its planner's folder is there or the queue names it a project.
+    let with_pc = pc.found || m.queue.as_ref().map(|q| q.projects.iter().any(|(n, _)| n == "parliament-chess")).unwrap_or(false);
     let (cuda, gpus) = lanes(m);
     let right = format!("{} machines, {} with a GPU, {} in crucible", m.machines.len(), gpus, cuda.len());
     let (rest, go, _) = nav::header(ui, nav::View::Projects, true, &right, None);
     let body = rest.inset(10);
     let mut y = body.y;
-    ui.label_in(body.x, y, body.w - 330, "Two projects share the fleet: treadcore on the CPUs, crucible on the GPUs.", &F10X20, t.ink);
+    let headline = if with_pc {
+        "Three projects share the fleet: treadcore on the CPUs, crucible on the GPUs, Parliament Chess on the PHP lanes and a GPU."
+    } else {
+        "Two projects share the fleet: treadcore on the CPUs, crucible on the GPUs."
+    };
+    ui.label_in(body.x, y, body.w - 330, headline, &F10X20, t.ink);
     // The button: every GPU machine a crucible lane, or none. Two presses,
     // as the queue's stop: it changes what the fleet runs.
     if st.operator {
@@ -151,9 +258,16 @@ pub fn draw(ui: &mut Ui, m: &Model, c: &mut Crucible, st: &mut State) -> Option<
     y += F8X13.height as i32 + 8;
 
     let card_h = 150;
-    let half = (body.w - 10) / 2;
-    draw_treadcore(ui, rect(body.x, y, half, card_h), m);
-    draw_crucible(ui, rect(body.x + half + 10, y, body.w - half - 10, card_h), m, c);
+    if with_pc {
+        let third = (body.w - 20) / 3;
+        draw_treadcore(ui, rect(body.x, y, third, card_h), m);
+        draw_crucible(ui, rect(body.x + third + 10, y, third, card_h), m, c);
+        draw_parliament(ui, rect(body.x + 2 * third + 20, y, body.w - 2 * third - 20, card_h), m, pc);
+    } else {
+        let half = (body.w - 10) / 2;
+        draw_treadcore(ui, rect(body.x, y, half, card_h), m);
+        draw_crucible(ui, rect(body.x + half + 10, y, body.w - half - 10, card_h), m, c);
+    }
     y += card_h + 14;
 
     let y = match m.queue.as_ref().filter(|q| !q.roster.is_empty()) {
@@ -274,7 +388,10 @@ fn draw_treadcore(ui: &mut Ui, at: Rect, m: &Model) {
         return;
     };
     let mut tot = [0i64; 5];
-    for (_, k) in &q.counts {
+    for (kind, k) in &q.counts {
+        if project_of_kind(kind) == "parliament-chess" {
+            continue; // its own card counts those
+        }
         for i in 0..5 {
             tot[i] += k[i];
         }
@@ -344,6 +461,51 @@ fn draw_crucible(ui: &mut Ui, at: Rect, m: &Model, c: &Crucible) {
     lines(ui, at, y, &rows);
 }
 
+fn draw_parliament(ui: &mut Ui, at: Rect, m: &Model, pc: &Parliament) {
+    let t = ui.t;
+    if !pc.found {
+        let y = card(ui, at, "parliament-chess", (Light::Hollow, t.warn, "no plan"));
+        lines(ui, at, y, &[(format!("expected {}/plan.json (or ORRERY_PARLIAMENT)", pc.dir), t.dim)]);
+        return;
+    }
+    let mut tot = [0i64; 5];
+    if let Some(q) = &m.queue {
+        for (kind, k) in &q.counts {
+            if project_of_kind(kind) == "parliament-chess" {
+                for i in 0..5 {
+                    tot[i] += k[i];
+                }
+            }
+        }
+    }
+    let paused = m.queue.as_ref().map(|q| q.projects.iter().any(|(n, p)| n == "parliament-chess" && *p)).unwrap_or(false);
+    let state = match (paused, pc.current()) {
+        (true, _) => "paused".to_string(),
+        (false, Some(g)) => format!("generation {} in the queue", g),
+        (false, None) => "every planned generation decided".to_string(),
+    };
+    let lamp = if paused || pc.current().is_none() { (Light::Hollow, t.warn, &state[..]) } else if tot[1] > 0 { (Light::Full, t.up, &state[..]) } else { (Light::Half, t.ink, &state[..]) };
+    let y = card(ui, at, "parliament-chess", lamp);
+    let mut rows: Vec<(String, crate::draw::Rgb)> = vec![
+        ("chess with elected Kings: nets labelled on PHP lanes, trained on a CUDA lane".into(), t.dim),
+        (format!("{} queued, {} running, {} done, {} failed", tot[0], tot[1], tot[2], tot[3]), if tot[3] > 0 { t.warn } else { t.ink }),
+    ];
+    for g in pc.decided.iter().rev().take(2) {
+        rows.push((
+            format!("{}: {:.3} +- {:.3} over {} games, z {:+.1}: {}", g.name, g.score, g.se, g.games, g.z, if g.elected { "elected" } else { "not elected" }),
+            if g.elected { t.up } else { t.ink },
+        ));
+    }
+    if let Some(g) = pc.decided.last() {
+        let total: f64 = g.lane_s.iter().sum::<f64>().max(1.0);
+        rows.push((
+            format!("{}: {} labels; lane time {:.0}% label, {:.0}% train, {:.0}% gauntlet", g.name, g.labels, 100.0 * g.lane_s[0] / total, 100.0 * g.lane_s[1] / total, 100.0 * g.lane_s[2] / total),
+            t.dim,
+        ));
+    }
+    lines(ui, at, y, &rows);
+}
+
 /// "NVIDIA GeForce GTX 1080 Ti" -> "1080 Ti".
 fn short_gpu(name: &str) -> String {
     name.rsplit("GTX ").next().or_else(|| name.rsplit("RTX ").next()).unwrap_or(name).trim().to_string()
@@ -360,7 +522,7 @@ fn draw_project_buttons(ui: &mut Ui, at: Rect, q: &crate::training::Queue, st: &
     let mut x = at.x;
     for (name, paused) in &q.projects {
         ui.label(x, at.y + 5, name, &F8X13, if *paused { t.warn } else { t.ink });
-        x += F8X13.measure("treadcore ") as i32 + 6;
+        x += F8X13.measure(&format!("{} ", name)) as i32 + 6;
         let (word, how) = if *paused { ("Resume", "resume") } else { ("Pause", "pause") };
         if ui.button(rect(x, at.y, 70, 22), word, true) {
             st.ctl = Some(format!("project {} {}", name, how));
@@ -400,11 +562,20 @@ fn draw_roster_matrix(ui: &mut Ui, at: Rect, m: &Model, q: &crate::training::Que
     // own buttons begin, since Finish, then out (7 November) made the widest row 160 pixels wider.
     let side = if st.operator { 530 } else { 0 };
     let x_tc = at.x + 300;
-    let x_cr = x_tc + (at.w - 300 - side) / 2;
+    // A column per project the queue names, in the queue's order (treadcore, crucible, parliament-chess).
+    let mut names: Vec<&str> = q.projects.iter().map(|(n, _)| n.as_str()).collect();
+    if names.is_empty() {
+        names = vec!["treadcore", "crucible"];
+    }
+    let span = (at.w - 300 - side).max(names.len() as i32 * 60);
+    let cols: Vec<(&str, i32)> = names.iter().enumerate().map(|(i, n)| (*n, x_tc + span * i as i32 / names.len() as i32)).collect();
     ui.label(at.x, at.y, "Which machine runs which", &F8X13, t.accent);
     let hy = at.y + lh + 6;
-    for (x, s) in [(x_name, "machine"), (x_hw, "CPU, GPU"), (x_tc, "treadcore"), (x_cr, "crucible")] {
+    for (x, s) in [(x_name, "machine"), (x_hw, "CPU, GPU")] {
         ui.label(x, hy, s, &F8X13, t.dim);
+    }
+    for (n, x) in &cols {
+        ui.label(*x, hy, n, &F8X13, t.dim);
     }
     let mut y = hy + lh + 6;
     let mut rows: Vec<&Roster> = q.roster.iter().filter(|r| r.joined).collect();
@@ -427,6 +598,7 @@ fn draw_roster_matrix(ui: &mut Ui, at: Rect, m: &Model, q: &crate::training::Que
                 v.push(format!("Now: {}: {}", k, title));
             }
             v.push("treadcore on CPU lanes can reach the game. crucible on GPU lanes cannot yet: no bridge is built.".to_string());
+            v.push("parliament-chess labels and plays its gauntlets on lanes with PHP, and trains on a CUDA lane.".to_string());
             v
         });
         ui.light(at.x + 10, ty + lh / 2, 4, lamp, c);
@@ -444,12 +616,13 @@ fn draw_roster_matrix(ui: &mut Ui, at: Rect, m: &Model, q: &crate::training::Que
         } else {
             at.right()
         };
-        let lane_w = [x_cr - x_tc - 8, (at.right() - side).min(buttons_x) - x_cr - 8];
-        for (i, (project, x)) in [("treadcore", x_tc), ("crucible", x_cr)].iter().enumerate() {
+        for (i, (project, x)) in cols.iter().enumerate() {
+            let end = cols.get(i + 1).map(|c| c.1).unwrap_or_else(|| (at.right() - side).min(buttons_x));
+            let lane_w = end - *x - 8;
             let on = r.on.iter().find(|(p, _)| p == project).and_then(|(_, v)| *v);
             match on {
                 Some(v) if r.joined => {
-                    let job = r.jobs.iter().find(|(k, _, _)| (*project == "crucible") == (k == "crucible"));
+                    let job = r.jobs.iter().find(|(k, _, _)| project_of_kind(k) == *project);
                     let word = if v { "On" } else { "Off" };
                     if st.operator && ui.button(rect(*x, row.y + 3, 44, row_h - 6), word, true) {
                         st.ctl = Some(format!("assign {} {} {}", r.name, project, if v { "off" } else { "on" }));
@@ -460,7 +633,7 @@ fn draw_roster_matrix(ui: &mut Ui, at: Rect, m: &Model, q: &crate::training::Que
                         None if !st.operator => (word.to_string(), t.dim),
                         None => (String::new(), t.dim),
                     };
-                    ui.label_in(tx, ty, lane_w[i] - (tx - *x), &what, &F8X13, col);
+                    ui.label_in(tx, ty, lane_w - (tx - *x), &what, &F8X13, col);
                 }
                 _ => {
                     ui.label(*x, ty, "-", &F8X13, t.line);
@@ -562,6 +735,29 @@ mod tests {
         assert_eq!(q.roster.len(), 2);
         assert_eq!(q.roster[0].on, vec![("treadcore".to_string(), Some(true))]);
         assert!(q.roster[1].paused);
+    }
+
+    #[test]
+    fn parliament_reads_its_plan_and_its_decided_generations() {
+        let plan = r#"{"throttle":{"queued":2},"generations":[{"name":"g002"},{"name":"g003"}]}"#;
+        assert_eq!(parse_planned(plan), vec!["g002".to_string(), "g003".to_string()]);
+        let gens = r#"[{"name":"g002","gi":0,"games":32,"score":0.4375,"se":0.0889,"z":-0.7,"bar":2,"elected":false,
+            "labels":5612,"laneSeconds":{"label":2400.5,"train":31.2,"gauntlet":700}}]"#;
+        let g = parse_generations(gens);
+        assert_eq!(g.len(), 1);
+        assert_eq!(g[0].name, "g002");
+        assert!(!g[0].elected);
+        assert_eq!(g[0].labels, 5612);
+        assert!((g[0].lane_s[1] - 31.2).abs() < 1e-9);
+        let p = Parliament { found: true, planned: parse_planned(plan), decided: g, ..Default::default() };
+        assert_eq!(p.current(), Some("g003"));
+    }
+
+    #[test]
+    fn a_job_kind_names_its_project() {
+        assert_eq!(project_of_kind("crucible"), "crucible");
+        assert_eq!(project_of_kind("pc-label"), "parliament-chess");
+        assert_eq!(project_of_kind("weights"), "treadcore");
     }
 
     #[test]

@@ -1,0 +1,66 @@
+<style>
+.wsc { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948;
+  --pos: #2a78d6; --neg: #e34948; --good: #0ca30c; --good-ink: #006300; --warn: #9a5b00; --water: #b9d3ea; --grass: #eef0dc; --road: #a89f8c;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wsc { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767;
+  --pos: #3987e5; --neg: #e66767; --good-ink: #7ad67a; --warn: #f0a640; --water: #1c3247; --grass: #1d241a; --road: #5d5749; } }
+:root[data-theme="dark"] .wsc { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767;
+  --pos: #3987e5; --neg: #e66767; --good-ink: #7ad67a; --warn: #f0a640; --water: #1c3247; --grass: #1d241a; --road: #5d5749; }
+.wsc .scroll { overflow-x: auto; max-width: 100%; }
+.wsc svg { display: block; width: 100%; height: auto; }
+.wsc svg.wide { min-width: 860px; }
+.wsc svg.dots { min-width: 720px; }
+.wsc text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.wsc .mono, .wsc text.mono, .wsc tspan.mono { font-family: var(--mono); }
+.wsc .nb { fill: var(--tile); stroke-width: 1.5; }
+.wsc .nb.census { stroke: var(--line); }
+.wsc .hi .nb { stroke-width: 3; }
+.wsc .nt { font-weight: 700; font-size: 13px; letter-spacing: .08em; }
+.wsc .nw, .wsc .lab, .wsc .tick, .wsc .rs, .wsc .dim { fill: var(--dim); }
+.wsc .nw { font-size: 11.5px; } .wsc .lab { font-size: 11.5px; } .wsc .tick { font-size: 11px; } .wsc .rs { font-size: 11px; font-family: var(--mono); }
+.wsc .nl { font-size: 12.5px; } .wsc .nl tspan.mono { font-size: 12px; } .wsc .warnl { fill: var(--warn); font-weight: 600; }
+.wsc .gv { font-family: var(--mono); font-weight: 600; }
+.wsc .arr, .wsc .loop { stroke: var(--dim); stroke-width: 1.5; fill: none; } .wsc .loop { stroke-dasharray: 4 4; }
+.wsc .ahm { fill: var(--dim); }
+.wsc .grid { stroke: var(--line); stroke-width: 1; } .wsc .zero { stroke: var(--dim); stroke-width: 1.5; } .wsc .sep { stroke: var(--line); stroke-dasharray: 3 3; }
+.wsc .rl { font-family: var(--mono); font-size: 12px; }
+.wsc .whisk { stroke-width: 2; stroke-linecap: round; opacity: .55; }
+.wsc .ringed { stroke: var(--tile); stroke-width: 2; } .wsc .hollow { fill: var(--tile); stroke-width: 2.5; }
+.wsc .hit { fill: transparent; } .wsc .mk:hover .whisk { opacity: 1; }
+.wsc .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--step--1); margin: 0 0 8px; }
+.wsc .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.wsc .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex: none; }
+.wsc .c1 { background: var(--s1); } .wsc .c2 { background: var(--s2); } .wsc .c3 { background: var(--s3); } .wsc .c4 { background: var(--s4); }
+.wsc .c5 { background: var(--s5); } .wsc .c6 { background: var(--s6); } .wsc .c7 { background: var(--s7); } .wsc .c8 { background: var(--s8); }
+.wsc table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--step--1); line-height: 1.4; min-width: 640px; }
+.wsc table.w { min-width: 860px; }
+.wsc th { font-family: var(--cond); font-weight: 600; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+.wsc td { padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-variant-numeric: tabular-nums; }
+.wsc td:first-child { font-weight: 400; }
+.wsc td.r, .wsc th.r { text-align: right; }
+.wsc td.g { font-family: var(--mono); white-space: nowrap; border-left: 2px solid var(--base); }
+.wsc .pm, .wsc .sub { color: var(--dim); }
+.wsc .sub { display: block; font-family: var(--cond); font-size: .92em; }
+.wsc .name { font-family: var(--mono); font-weight: 600; }
+.wsc .p3 { background: color-mix(in srgb, var(--pos) 52%, var(--tile)); } .wsc .p2 { background: color-mix(in srgb, var(--pos) 28%, var(--tile)); }
+.wsc .p1 { background: color-mix(in srgb, var(--pos) 13%, var(--tile)); } .wsc .t0 { background: var(--tile); }
+.wsc .n1 { background: color-mix(in srgb, var(--neg) 13%, var(--tile)); } .wsc .n2 { background: color-mix(in srgb, var(--neg) 28%, var(--tile)); }
+.wsc .n3 { background: color-mix(in srgb, var(--neg) 52%, var(--tile)); }
+.wsc .p3 .pm, .wsc .p3 .sub, .wsc .n3 .pm, .wsc .n3 .sub { color: var(--ink); opacity: .75; }
+.wsc tr.v-move td:not(.g) { background: color-mix(in srgb, var(--good) 12%, var(--tile)); }
+.wsc .pill { display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px; border-radius: 999px; font-size: .92em; font-weight: 600; white-space: nowrap; border: 1px solid var(--line); background: var(--tile); }
+.wsc .pill svg { width: 11px; height: 11px; stroke: var(--good); stroke-width: 2.2; fill: none; display: inline; }
+.wsc .pill.good { border-color: var(--good); color: var(--good-ink); }
+.wsc .pill.probe { border-style: dashed; }
+.wsc .pill.quiet { color: var(--dim); border-color: transparent; background: color-mix(in srgb, var(--line) 35%, var(--tile)); }
+.wsc .path { font-family: var(--mono); font-size: .95em; } .wsc .arrow { color: var(--dim); padding: 0 3px; }
+.wsc .grass { fill: var(--grass); } .wsc .water { fill: var(--water); } .wsc .road { stroke: var(--road); stroke-width: 7; stroke-linecap: round; }
+.wsc .reach40 { fill: none; stroke: var(--dim); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.wsc .reach20 { fill: color-mix(in srgb, var(--s6) 12%, transparent); stroke: var(--s6); stroke-width: 2; }
+.wsc .depot { fill: var(--tile); stroke: var(--ink); stroke-width: 1.5; } .wsc .smelter { fill: var(--dim); }
+.wsc .deposit { fill: var(--s4); stroke: var(--ink); stroke-width: 1; } .wsc .tank { fill: var(--ink); }
+.wsc .glab { font-size: 11.5px; } .wsc .strong { font-weight: 600; } .wsc .dim2 { stroke: var(--ink); stroke-width: 1.2; }
+.wsc .key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--step--1); color: var(--dim); margin: 0 0 6px; }
+.wsc .key svg { display: inline; width: 16px; height: 12px; vertical-align: middle; }
+@media (prefers-reduced-motion: no-preference) { .wsc .mk circle { transition: r .12s; } .wsc .mk:hover circle { r: 6.5; } }
+</style><div class="wsc"><div class="legend"><span class="chip"><i class="sw c1"></i>Read the fight</span><span class="chip"><i class="sw c2"></i>Choose a posture</span><span class="chip"><i class="sw c3"></i>Pick a target</span><span class="chip"><i class="sw c4"></i>Drive</span><span class="chip"><i class="sw c5"></i>Stay alive</span><span class="chip"><i class="sw c7"></i>Spend</span><span class="chip"><i class="sw c6"></i>Build and supply</span><span class="chip"><i class="sw c8"></i>Talk</span></div><div class="scroll"><svg class="wide" viewBox="0 0 1040 372" role="img" aria-label="The scripted brain's scalars in eight stages of a tank's think, each with its best move on today's brain"><defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahm"/></marker></defs><path d="M 942 54 C 906 6, 126 6, 92 54" class="loop" marker-end="url(#wa)"/><text x="520" y="42" class="lab" text-anchor="middle">each think, each tank</text><g class=""><rect x="16" y="54" width="152" height="112" rx="6" class="nb" style="stroke:var(--s1)"/><rect x="16" y="54" width="152" height="6" rx="3" style="fill:var(--s1)"/><text x="28" y="80" class="nt">READ THE FIGHT</text><text x="28" y="97" class="nw">odds, who is coming</text><text x="28" y="120" class="nl dim">none wins when moved</text><text x="28" y="137" class="nl dim">1 lose when moved</text></g><line x1="169" y1="110" x2="183" y2="110" class="arr" marker-end="url(#wa)"/><g class=""><rect x="186" y="54" width="152" height="112" rx="6" class="nb" style="stroke:var(--s2)"/><rect x="186" y="54" width="152" height="6" rx="3" style="fill:var(--s2)"/><text x="198" y="80" class="nt">CHOOSE A POSTURE</text><text x="198" y="97" class="nw">posture, the ladder</text><text x="198" y="120" class="nl dim">none wins when moved</text><text x="198" y="137" class="nl dim">1 lose when moved</text></g><line x1="339" y1="110" x2="353" y2="110" class="arr" marker-end="url(#wa)"/><g class=""><rect x="356" y="54" width="152" height="112" rx="6" class="nb" style="stroke:var(--s3)"/><rect x="356" y="54" width="152" height="6" rx="3" style="fill:var(--s3)"/><text x="368" y="80" class="nt">PICK A TARGET</text><text x="368" y="97" class="nw">whom the turret wants</text><text x="368" y="120" class="nl"><tspan class="mono">w_stick ÷2</tspan></text><text x="368" y="137" class="nl"><tspan class="gv">+0.15</tspan> a seat, z 1.8</text><text x="368" y="154" class="nl dim">2 lose when moved</text></g><line x1="509" y1="110" x2="523" y2="110" class="arr" marker-end="url(#wa)"/><g class=""><rect x="526" y="54" width="152" height="112" rx="6" class="nb" style="stroke:var(--s4)"/><rect x="526" y="54" width="152" height="6" rx="3" style="fill:var(--s4)"/><text x="538" y="80" class="nt">DRIVE</text><text x="538" y="97" class="nw">smooth, kite, wingman</text><text x="538" y="120" class="nl"><tspan class="mono">confirm_turret ÷2</tspan></text><text x="538" y="137" class="nl"><tspan class="gv">+0.10</tspan> a seat, z 1.7</text><text x="538" y="154" class="nl dim">5 lose when moved</text></g><line x1="679" y1="110" x2="693" y2="110" class="arr" marker-end="url(#wa)"/><g class=""><rect x="696" y="54" width="152" height="112" rx="6" class="nb" style="stroke:var(--s5)"/><rect x="696" y="54" width="152" height="6" rx="3" style="fill:var(--s5)"/><text x="708" y="80" class="nt">STAY ALIVE</text><text x="708" y="97" class="nw">dodge, duck, go home</text><text x="708" y="120" class="nl"><tspan class="mono">dodge_margin ÷2</tspan></text><text x="708" y="137" class="nl"><tspan class="gv">+0.14</tspan> a seat, z 1.9</text><text x="708" y="154" class="nl dim">1 lose when moved</text></g><line x1="849" y1="110" x2="863" y2="110" class="arr" marker-end="url(#wa)"/><g class=""><rect x="866" y="54" width="152" height="112" rx="6" class="nb" style="stroke:var(--s7)"/><rect x="866" y="54" width="152" height="6" rx="3" style="fill:var(--s7)"/><text x="878" y="80" class="nt">SPEND</text><text x="878" y="97" class="nw">longshots, drones</text><text x="878" y="120" class="nl"><tspan class="mono">longshot_every ×2</tspan></text><text x="878" y="137" class="nl"><tspan class="gv">+0.14</tspan> a seat, z 1.6</text></g><g class=""><rect x="16" y="226" width="300" height="128" rx="6" class="nb" style="stroke:var(--s8)"/><rect x="16" y="226" width="300" height="6" rx="3" style="fill:var(--s8)"/><text x="28" y="252" class="nt">TALK</text><text x="28" y="269" class="nw">pings, roles, brains, patches</text><text x="28" y="292" class="nl"><tspan class="mono">ping_defend_reach ×2</tspan> <tspan class="gv">+0.39</tspan></text><text x="28" y="309" class="nl"><tspan class="mono">ping_warn_reach ÷2</tspan> <tspan class="gv">+0.08</tspan></text><text x="28" y="326" class="nl"><tspan class="mono">crew_reach ×2</tspan> <tspan class="gv">+0.08</tspan></text></g><g class="hi"><rect x="332" y="226" width="340" height="128" rx="6" class="nb" style="stroke:var(--s6)"/><rect x="332" y="226" width="340" height="6" rx="3" style="fill:var(--s6)"/><text x="344" y="252" class="nt">BUILD AND SUPPLY</text><text x="344" y="269" class="nw">ore and oil runs, castle, roads, crews</text><text x="344" y="292" class="nl"><tspan class="mono">ore_reach ÷2</tspan> <tspan class="gv">+0.43 a seat, z 17</tspan></text><text x="344" y="309" class="nl"><tspan class="mono">forest_need ×2</tspan> <tspan class="gv">+0.08</tspan></text><text x="344" y="326" class="nl warnl">held by gauntlet G17 since 16 November</text></g><rect x="688" y="226" width="336" height="128" rx="6" class="nb census"/><text x="700" y="252" class="nt">THE CENSUS</text><text x="700" y="269" class="nw">what every gain here is</text><text x="700" y="292" class="nl">13 maps, 150 seeds a first read, 900 s games</text><text x="700" y="309" class="nl">the trial team&#x27;s score a seat</text><text x="700" y="326" class="nl">less the same seeds on today&#x27;s defaults</text><path d="M 86 226 V 169" class="arr" marker-end="url(#wa)"/><text x="94" y="200" class="lab">pings: calls, warnings</text><path d="M 262 166 V 188 H 500 V 223" class="arr" marker-end="url(#wa)"/><text x="272" y="183" class="lab">Economy, Fortify, Connect send the crews</text><path d="M 942 166 V 223" class="arr" marker-end="url(#wa)"/><text x="934" y="206" class="lab" text-anchor="end">the score at the end</text><line x1="673" y1="290" x2="685" y2="290" class="arr" marker-end="url(#wa)"/></svg></div></div>

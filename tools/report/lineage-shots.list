@@ -1,0 +1,25 @@
+# docs/demonstrations-lab-report.md's pictures: the Lineage page, every tab, each project, from the live documents.
+#   SHOTS=tools/report/lineage-shots.list OUT=docs/demonstrations/live SIZE=1500x920 sh tools/report/double-shots.sh QUEUE
+# ORRERY_FRAME_PROJECT 0 treadcore, 1 crucible, 2 parliament-chess; ORRERY_FRAME_LTAB 0 Timeline, 1 Changes,
+# 2 Net, 3 Games, 4 Tree, 5 Films; ORRERY_FRAME_GEN the generation chosen; ORRERY_FRAME_COMPARE the Net's
+# difference; ORRERY_FRAME_BYROW the chart with each row to its own scale; ORRERY_FRAME_GAME and _PLY the board;
+# ORRERY_FRAME_PATH=0 the tree's first branch entered.
+L="ORRERY_FRAME_PAGE=20"
+shot pc-timeline results $J $L ORRERY_FRAME_PROJECT=2 ORRERY_FRAME_LTAB=0 ORRERY_FRAME_GEN=g015
+shot pc-changes results $J $L ORRERY_FRAME_PROJECT=2 ORRERY_FRAME_LTAB=1 ORRERY_FRAME_GEN=g016
+shot pc-changes-row results $J $L ORRERY_FRAME_PROJECT=2 ORRERY_FRAME_LTAB=1 ORRERY_FRAME_GEN=g015 ORRERY_FRAME_BYROW=1
+shot pc-net results $J $L ORRERY_FRAME_PROJECT=2 ORRERY_FRAME_LTAB=2 ORRERY_FRAME_GEN=g015
+shot pc-net-change results $J $L ORRERY_FRAME_PROJECT=2 ORRERY_FRAME_LTAB=2 ORRERY_FRAME_GEN=g015 ORRERY_FRAME_COMPARE=1
+shot pc-games results $J $L ORRERY_FRAME_PROJECT=2 ORRERY_FRAME_LTAB=3 ORRERY_FRAME_GAME=0 ORRERY_FRAME_PLY=41
+shot pc-tree results $J $L ORRERY_FRAME_PROJECT=2 ORRERY_FRAME_LTAB=4
+shot pc-tree-in results $J $L ORRERY_FRAME_PROJECT=2 ORRERY_FRAME_LTAB=4 ORRERY_FRAME_PATH=7
+shot pc-films results $J $L ORRERY_FRAME_PROJECT=2 ORRERY_FRAME_LTAB=5
+shot tc-timeline results $J $L ORRERY_FRAME_PROJECT=0 ORRERY_FRAME_LTAB=0
+shot tc-changes results $J $L ORRERY_FRAME_PROJECT=0 ORRERY_FRAME_LTAB=1
+shot tc-net results $J $L ORRERY_FRAME_PROJECT=0 ORRERY_FRAME_LTAB=2
+shot tc-films results $J $L ORRERY_FRAME_PROJECT=0 ORRERY_FRAME_LTAB=5
+shot cr-timeline results $J $L ORRERY_FRAME_PROJECT=1 ORRERY_FRAME_LTAB=0
+shot cr-changes results $J $L ORRERY_FRAME_PROJECT=1 ORRERY_FRAME_LTAB=1
+shot cr-net results $J $L ORRERY_FRAME_PROJECT=1 ORRERY_FRAME_LTAB=2 ORRERY_FRAME_GEN=M0022-calber-cuda-g280400
+shot cr-films results $J $L ORRERY_FRAME_PROJECT=1 ORRERY_FRAME_LTAB=5
+shot about results $J $L ORRERY_FRAME_PROJECT=2 ORRERY_FRAME_LTAB=0 ORRERY_FRAME_ABOUT=1

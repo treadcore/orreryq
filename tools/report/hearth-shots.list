@@ -4,7 +4,7 @@
 # JDOC: a saved document of treadcore-view.py's, for when the Mac is busy and the view's read of the
 # queue's status passes its 20 seconds (the document then has no queue, and the picture is the wrong page).
 J=${JDOC:-$J}
-shot ${HN:-hearth-panel} queue $J ORRERY_FRAME_PAGE=20 ORRERY_HEAT=hearth ORRERY_HEARTH=${HQ:-$Q}
+shot ${HN:-hearth-panel} heat $J ORRERY_HEAT=hearth ORRERY_HEARTH=${HQ:-$Q}
 shot ${FN:-fleet-auto} queue $J ORRERY_FRAME_PAGE=0 ORRERY_HEARTH=${HQ:-$Q}
 # The Diagram panel: the heat flow as one picture (ORRERY_HEAT=diagram).
-shot ${DN:-heat-diagram} queue $J ORRERY_FRAME_PAGE=20 ORRERY_HEAT=diagram ORRERY_HEARTH=${HQ:-$Q}
+shot ${DN:-heat-diagram} heat $J ORRERY_HEAT=diagram ORRERY_HEARTH=${HQ:-$Q}

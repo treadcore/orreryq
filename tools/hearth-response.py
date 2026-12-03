@@ -277,7 +277,11 @@ def main(argv):
     os.makedirs(outdir, exist_ok=True)
     stamp = lambda t: time.strftime("%d %b %H:%M", time.localtime(t))
     hm = lambda t: time.strftime("%H:%M", time.localtime(t))
-    obs, _, _ = house.outside(q, "KSEA", False)
+    try:
+        station = json.load(open(os.path.join(q, "hearth", "state.json"))).get("outside_station") or "KBFI"
+    except (OSError, ValueError):
+        station = "KBFI"
+    obs, _, _ = house.outside(q, station, False)
     out = {"t": sorted(obs), "v": [obs[t] for t in sorted(obs)]}
     data, fine = load(q, time.time() - 4 * 86400)
     sk = "saskatchewan"

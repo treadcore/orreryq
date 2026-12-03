@@ -44,7 +44,9 @@ _spec = importlib.util.spec_from_file_location("hearth_regulation_film", os.path
 hr = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(hr)
 
-OUT_DIR = os.path.join(ROOT, "docs", "orreryq")
+# Another report's film is drawn by the same kinds from its own folder (FILM_DIR, set by its NAME_film.py before
+# this module is loaded); its page's eyebrow, lede and "how it is made" come from its storyboard when it gives them.
+OUT_DIR = os.environ.get("FILM_DIR") or os.path.join(ROOT, "docs", "orreryq")
 STORY = json.load(open(os.path.join(OUT_DIR, "storyboard.json")))
 SLUG = STORY["slug"]
 hr.OUT_DIR = OUT_DIR
@@ -224,9 +226,9 @@ def page():
     nav = "".join('<button data-t="%.1f"><span>%s</span>%s</button>' % (s["t0"], clock(s["t0"]), film.esc(s["d"]["name"])) for s in SCENES)
     words = film.captions(TL, lambda sc: sc["d"]["name"], OUT_DIR, STORY["title"])
     p = pf.PAGE
-    body = """<p class="eyebrow">Orreryq &middot; the whole &middot; 19 November 2026</p>
-<h1>The Orrery Q Process</h1>
-<p class="lede">The film of the lab report <a href="orreryq-lab-report.html">The Orrery Q Process</a>, outside in: the orrery turning, the two learning loops, the application, the pages of the window entered one by one, then one CPU generation and one GPU generation followed from the first question to the last verdict, the net around the tank, the yardsticks, the watts and the room, and where to step in. The film is @LEN@ long and has no sound. Its narration, @WORDS@ words, scrolls in the corner at @WPM@ words a minute; the same words are the captions.</p>
+    body = """<p class="eyebrow">@EYEBROW@</p>
+<h1>@TITLE@</h1>
+<p class="lede">@LEDE@ The film is @LEN@ long and has no sound. Its narration, @WORDS@ words, scrolls in the corner at @WPM@ words a minute; the same words are the captions.</p>
 <div class="stage"><video id="film" controls preload="metadata" playsinline poster="@SLUG@/poster.png" src="@SLUG@/film.mp4"><track kind="captions" srclang="en" label="Narration" src="@SLUG@/captions.vtt"></video><nav id="nav">@NAV@</nav></div>
 <p class="how files">The narration as a script with its times: <a href="@SLUG@/teleprompt.txt">teleprompt.txt</a>. As captions: <a href="@SLUG@/captions.vtt">captions.vtt</a>.</p>
 <h2>Every scene, in order</h2>
@@ -235,12 +237,16 @@ def page():
 <h2>How the film is made</h2>
 <p class="how">One file of words and numbers (<a href="@SLUG@/storyboard.json">storyboard.json</a>) drawn by <code>tools/report/film.py</code>, <code>process_film.py</code> (the look, the title, the close, the teleprompt, the kit), <code>hearth-regulation_film.py</code> (cards, tables, calculations) and <code>orreryq_film.py</code> (the camera that enters a picture, and the orrery turning).</p>
 <dl class="made">
-<dt>Outside in</dt><dd>Each picture is shown whole and then entered: the camera travels to the next thing named, on an ease in and out, and rings it while its words stand on a plate below.</dd>
-<dt>The pictures</dt><dd>The report's figures, drawn by <code>orreryq_figs.py</code>, and Orrery's own pages, drawn by the program's <code>--frame</code> renderer from the live queue.</dd>
-<dt>Not done</dt><dd>The film has no sound.</dd>
+@MADE@
 </dl>
 """
     html = (p[:p.index('<p class="eyebrow">')] + body + p[p.index("</main><script>"):]).replace("How the Game Learns", STORY["title"])
+    eyebrow = STORY.get("eyebrow", "Orreryq &middot; the whole &middot; 19 November 2026")
+    lede = STORY.get("lede", "The film of the lab report <a href=\"orreryq-lab-report.html\">The Orrery Q Process</a>, outside in: the orrery turning, the two learning loops, the application, the pages of the window entered one by one, then one CPU generation and one GPU generation followed from the first question to the last verdict, the net around the tank, the yardsticks, the watts and the room, and where to step in.")
+    made = STORY.get("made", "<dt>Outside in</dt><dd>Each picture is shown whole and then entered: the camera travels to the next thing named, on an ease in and out, and rings it while its words stand on a plate below.</dd>\n"
+                     "<dt>The pictures</dt><dd>The report's figures, drawn by <code>orreryq_figs.py</code>, and Orrery's own pages, drawn by the program's <code>--frame</code> renderer from the live queue.</dd>\n"
+                     "<dt>Not done</dt><dd>The film has no sound.</dd>")
+    html = html.replace("@EYEBROW@", eyebrow).replace("@TITLE@", film.esc(STORY["title"])).replace("@LEDE@", lede).replace("@MADE@", made)
     html = html.replace("@NAV@", nav).replace("@CARDS@", cards).replace("@LEN@", clock(LENGTH)).replace("@WPM@", str(TL.wpm)).replace("@WORDS@", format(words, ",")).replace("@SLUG@", SLUG)
     dst = os.path.join(ROOT, "docs", "%s-film.html" % SLUG)
     open(dst, "w").write(html)

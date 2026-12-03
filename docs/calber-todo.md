@@ -89,6 +89,19 @@ The six 480 GB SSDs (serials 18080648001999 … 18080648003316) hold an unmounte
 - [ ] Check that health reads clean, and that the island ran 3342 onward from generation 282,500.
 - [ ] Update both reports with what the BIOS screens showed (the XMP profile, the temperature labels, the PCB revision) and with what was changed.
 
+## 6. The power-off that hangs (26 November)
+
+About one power-off in six leaves calber standing at its power-off screen, deaf to the wake packet: 19 and 23 November by the record, 26 November by eye. The card is idle at every one and the journal ends clean at every one; where it stops is after both. [`calber-poweroff.md`](calber-poweroff.md) is the account.
+
+- [ ] **Arm the trace, once, as root:** `sh tools/fleet-root-round.sh --poweroff-trace calber` (calber's password, in your terminal).
+- [ ] **At the next hang, photograph the screen's last lines before holding the button.** If the last one reads `reboot: Power down`, it is the firmware.
+- [ ] **Then read the trace:** `ssh user@calber sh orrery-recipes/fleet-poweroff-trace.sh status`. The line for the hung stop says firmware, a driver, or systemd-shutdown.
+- [ ] **If it says a driver:** `sudo sh orrery-recipes/fleet-poweroff-trace.sh unload nvidia`, and count sixteen clean power-offs; one hang acquits the card, then `unload mei`.
+- [ ] **If it says the firmware:** the BIOS visit of §1 is still owed, and CSM reads on again since the cut of 8 November. ErP and the power settings are the ones to read.
+- [ ] **Decide** whether the hold may keep powering calber off meanwhile (`hearth.py QUEUE machine calber wol off` has it pause instead). The note recommends leaving it while the trace is armed.
+- [ ] **Read** `/var/crash/linux-modules-nvidia-580-server-7.0.0-44-generic.0.crash` (root): the 25 November update's one install failure. The package is whole now.
+- [ ] **Remove the trace** when the answer is known: `sudo sh orrery-recipes/fleet-poweroff-trace.sh remove`.
+
 ## Done on 7 November
 
 - [x] The analysis and the repair, as two lab reports.

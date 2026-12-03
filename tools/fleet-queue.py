@@ -162,6 +162,8 @@ class Queue:
             os.makedirs(os.path.join(self.d, sub), exist_ok=True)
         self.lock = threading.Lock()
         self.flag_lock = threading.Lock()
+        # A status's own memory of each folder it read (jobs_in, status()): this thread's, for one call.
+        self.memo = threading.local()
         self.restarting = False
         # When the checks after a cut are asked for next (tools/boots.py): soon after a host comes back.
         self.boots_at = None
@@ -199,6 +201,20 @@ class Queue:
             f.write(line + "\n")
 
     def jobs_in(self, sub):
+        # ONE READ OF EACH FOLDER A STATUS (24 November, docs/navigation-lab-report.md). A status asked
+        # for thirteen folders and five were distinct: done/, 75,764 jobs, was opened and parsed three
+        # times, 314,978 files in all and 25.7 of its 27.2 s; it ran past the window's timeout, and the
+        # window drew every page of the Queue, the Results and the Settings without a queue. Inside
+        # status() each folder is read once and handed out as copies; everywhere else -- the keeper,
+        # whose lanes move jobs between folders every few seconds -- reads the disk every time.
+        memo = getattr(self.memo, "jobs", None)
+        if memo is not None:
+            if sub not in memo:
+                memo[sub] = self._jobs_in(sub)
+            return [dict(j) for j in memo[sub]]
+        return self._jobs_in(sub)
+
+    def _jobs_in(self, sub):
         out = []
         base = self.p(sub)
         for root, _, files in os.walk(base):
@@ -2185,6 +2201,15 @@ def roster(q, cfg, pid):
 
 
 def status(q):
+    """The queue as one document; each folder read once (Queue.jobs_in)."""
+    q.memo.jobs = {}
+    try:
+        return _status(q)
+    finally:
+        q.memo.jobs = None
+
+
+def _status(q):
     cfg = q.config()
     lanes = []
     for h in cfg["hosts"]:

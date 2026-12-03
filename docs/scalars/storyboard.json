@@ -1,0 +1,518 @@
+{
+ "title": "Winning Scalars",
+ "subtitle": "the one dial that wins, the test that held it, and the island a migrant emptied",
+ "byline": "treadcore and the Orrery fleet  ·  20 November 2026",
+ "slug": "scalars",
+ "report": "scalars-lab-report",
+ "drawn_by": "tools/report/scalars_film.py",
+ "youtube_title": "Winning Scalars: one dial wins, a test held it 21 times, and a migrant emptied a GPU island",
+ "blurb": "Orrery is one Mac directing ten computers to improve a game's artificial players. This film follows the lab report of 20 November 2026: every census since 26 October read against its own defaults and fitted, so that a dial moved beside another is not credited with its gain; the one scalar that wins on today's brain (ore_reach 40 to 20, +0.59 a seat over 100,402 seeds); the gauntlet test that held all 21 candidates carrying it, and the change that lets it through; then the GPU islands, where a migrant from one card swept another's population and took its best lineage with it, and the rule that now keeps a migrant from carrying away what an island holds. The film has no sound; its narration scrolls in the corner.",
+ "eyebrow": "Orreryq &middot; the search and the islands &middot; 20 November 2026",
+ "lede": "The film of the lab report <a href=\"scalars-lab-report.html\">Winning Scalars</a>: the scalars of the game's brain by where they act, the one that wins on today's brain and the test that held it 21 times, the change that lets it through; then the GPU islands, the migrant that emptied one, and the rule that stops it.",
+ "made": "<dt>The pictures</dt><dd>The report's own figures, drawn by <code>tools/report/scalars.py</code>, set on the film's ground in the dark theme's colours and photographed at twice their size (<code>scalars_film.py pictures</code>); each is shown whole and then entered stop by stop.</dd>\n<dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s and <code>hearth-regulation_film.py</code>'s, drawn from this film's storyboard.</dd>\n<dt>Not done</dt><dd>The film has no sound.</dd>",
+ "closing": [
+  "A dial is credited only with what it does alone,",
+  "and a test is kept only while it tests what it says."
+ ],
+ "credits": [
+  "Orrery  ·  treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Opus 5.5)",
+  "MIT License  ·  Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "islands",
+ "scenes": [
+  {
+   "id": "cold",
+   "kind": "cards",
+   "name": "One dial in four hundred and seventy-four",
+   "say": "Since the twenty-sixth of October a fleet of computers has played fifty-two thousand censuses of a game, to tune its brain's dials. | On today's brain one dial wins: the reach a tank will drive for ore, cut from forty tiles to twenty. | A test held it back twenty-one times. | And for four days, one seed in seven went to asking it again.",
+   "head": "20 NOVEMBER 2026  ·  THE SCALARS THAT WIN",
+   "title": "One dial in four hundred and seventy-four.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "cpu",
+       "head": "censuses read",
+       "big": "52,115",
+       "words": "every one against the defaults of its own commit"
+      },
+      {
+       "cue": 0,
+       "col": "main",
+       "head": "ore_reach 40 → 20",
+       "big": "+0.59",
+       "words": "a seat, ± 0.03, over 100,402 seeds"
+      },
+      {
+       "cue": 1,
+       "col": "red",
+       "head": "held on gauntlet G17",
+       "big": "21 of 21",
+       "words": "every candidate since 16 November that carried it"
+      },
+      {
+       "cue": 2,
+       "col": "line",
+       "head": "seeds spent re-reading it",
+       "big": "15%",
+       "words": "126,333 of 814,718 on today's brain"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "Winning scalars. The one dial that wins, the test that held it, and the island a migrant emptied."
+  },
+  {
+   "id": "act1",
+   "kind": "act",
+   "name": "Part one: the scalars",
+   "say": "Part one. The scalars.",
+   "part": "PART ONE",
+   "big": "THE SCALARS",
+   "sub": "a hundred and sixty-seven dials, and which of them win",
+   "col": "cpu"
+  },
+  {
+   "id": "stages",
+   "kind": "zoom",
+   "name": "Where a scalar acts",
+   "file": "fig-stages.png",
+   "size": [
+    2080,
+    744
+   ],
+   "head": "FIG. 1  ·  WHERE A SCALAR ACTS",
+   "say": "The brain has a hundred and sixty-seven scalars, and each steers one stage of a tank's think. | Read the fight, choose a posture, pick a target, drive, stay alive, spend. Each box shows its stage's best move today, and it is small. | Build and supply holds the one that is not: the reach for ore. | Every gain is the same thing: the trial team's score a seat, less the same seeds on today's defaults.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      32,
+      108,
+      2016,
+      224
+     ],
+     "head": "the think, left to right",
+     "words": "Six stages a tank runs every think; the best move in each is a tenth of a seat or so.",
+     "col": "cpu",
+     "pad": 0.06
+    },
+    {
+     "cue": 1,
+     "r": [
+      664,
+      452,
+      680,
+      256
+     ],
+     "head": "build and supply",
+     "words": "ore_reach halved: +0.43 a seat, z 17. Held by gauntlet G17 since 16 November.",
+     "col": "main",
+     "pad": 0.1
+    },
+    {
+     "cue": 2,
+     "r": [
+      1376,
+      452,
+      672,
+      256
+     ],
+     "head": "the census",
+     "words": "13 maps, 900-second games; the trial team less today's defaults on the same seeds.",
+     "col": "line",
+     "pad": 0.1
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "riders",
+   "kind": "table",
+   "name": "Riding along",
+   "head": "THREE DIALS THAT RODE WITH IT  ·  POOLED READS, A SEAT",
+   "say": "Most trials now move four dials at once, so a dial's raw read credits whatever moved beside it. | Moved beside the ore reach, these three read six tenths of a seat. | Moved without it, they read a hundredth. | So a dial's gain is fitted: every read's gain against all its moves at once, halving and doubling apart, and only past a bar set for four hundred and seventy-four terms.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "dial",
+     "w": 560
+    },
+    {
+     "x": 660,
+     "head": "with ore_reach cut",
+     "w": 560
+    },
+    {
+     "x": 1260,
+     "head": "without it",
+     "w": 600
+    }
+   ],
+   "rows": [
+    {
+     "cue": 0,
+     "col": "main",
+     "cells": [
+      "forest_need 14.1 → 26",
+      "+0.66 ± 0.05  (145 reads)",
+      "+0.011 ± 0.027  (156)"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "main",
+     "cells": [
+      "confirm_turret 3 → 1.5",
+      "+0.59 ± 0.08  (121)",
+      "+0.005 ± 0.056  (212)"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "main",
+     "cells": [
+      "ping_warn_reach 6.25 → 3.12",
+      "+0.68 ± 0.08  (74)",
+      "+0.016 ± 0.050  (192)"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "cpu",
+     "cells": [
+      "the bar for a winner",
+      "z 3.88  (Bonferroni, 474 terms)",
+      "and 0.25 a seat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dots",
+   "kind": "zoom",
+   "name": "Halve it or double it",
+   "file": "fig-dots.png",
+   "size": [
+    1760,
+    1396
+   ],
+   "head": "FIG. 2  ·  HALVE IT OR DOUBLE IT, ON TODAY'S BRAIN",
+   "say": "Here is every scalar with a signal, halved as a dot and doubled as a ring. | One sits well clear of zero: the ore reach, halved, plus forty-three hundredths a step. | Nine more win by a tenth or so, too little to be sure of; each is worth a read alone. | And sixteen lose when they are moved. Ten of them lose both ways: they are at their best now.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      60,
+      1760,
+      64
+     ],
+     "head": "the winner",
+     "words": "ore_reach halved: +0.43 ± 0.03 a step. Doubled: −0.86.",
+     "col": "main",
+     "pad": 0.08
+    },
+    {
+     "cue": 1,
+     "r": [
+      0,
+      116,
+      1760,
+      432
+     ],
+     "head": "read it alone",
+     "words": "w_stick, longshot_every, dodge_margin, w_shooter and five more: 0.15 a step or less.",
+     "col": "line",
+     "pad": 0.05
+    },
+    {
+     "cue": 2,
+     "r": [
+      0,
+      548,
+      1760,
+      780
+     ],
+     "head": "at their best",
+     "words": "wing_greed, kite_in, focus_blend, w_boat ... both ways lose. Don't lower w_smooth or retreat_armor.",
+     "col": "red",
+     "pad": 0.04
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "g17",
+   "kind": "zoom",
+   "name": "The test that held it",
+   "file": "fig-g17.png",
+   "size": [
+    940,
+    600
+   ],
+   "head": "FIG. 3  ·  GAUNTLET G17, THE CHAIN TO THE CITY",
+   "say": "Before a candidate is promoted, the rules play it through the gauntlet. One file held every candidate that carried the ore reach: G17, the chain to the city. | A tank runs ore only from a deposit within its reach of its base. Here the base is the port, and the deposit sat twenty-eight tiles away. | A reach of twenty does not get there. G17 passed seventy-seven percent, against a floor of ninety-five. A test written for a chain of ore, shells and convoys was testing a number the census tunes.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      250,
+      330,
+      380,
+      170
+     ],
+     "head": "28 tiles",
+     "words": "The port, the tank's base, at −20; the deposit at +8.",
+     "col": "line",
+     "pad": 0.12
+    },
+    {
+     "cue": 1,
+     "r": [
+      80,
+      172,
+      424,
+      424
+     ],
+     "head": "a reach of 20",
+     "words": "The deposit lies outside it: G17 at 77% against a floor of 95%.",
+     "col": "red",
+     "pad": 0.08
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "fix",
+   "kind": "table",
+   "name": "The deposit within reach",
+   "head": "THE CHANGE  ·  TREADCORE LR 159  ·  200 RUNS A READING",
+   "say": "So the deposit moved: sixteen tiles from the port, between the tank and the smelter. The chain runs as before. | With a reach of twenty, G17 now passes every run, where it passed three in four. | At forty, as before; every other file, the same run for run, and a hundred and seventy-eight tests pass. | Under fifteen tiles two other files collapse, so twenty is the value to send. The change waits on one push.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "ore_reach",
+     "w": 420
+    },
+    {
+     "x": 520,
+     "head": "G17 before",
+     "w": 440
+    },
+    {
+     "x": 1000,
+     "head": "G17 after",
+     "w": 400
+    },
+    {
+     "x": 1440,
+     "head": "G13 · G14 after",
+     "w": 420
+    }
+   ],
+   "rows": [
+    {
+     "cue": 0,
+     "col": "main",
+     "cells": [
+      "20",
+      "75.5% ± 3.0",
+      "100.0%",
+      "100% · 100%"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "cpu",
+     "cells": [
+      "40, today",
+      "100.0%",
+      "100.0%",
+      "100% · 100%"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "red",
+     "cells": [
+      "12.77",
+      "—",
+      "70.0% ± 3.2",
+      "2% · 3%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act2",
+   "kind": "act",
+   "name": "Part two: the islands",
+   "say": "Part two. The islands.",
+   "part": "PART TWO",
+   "big": "THE ISLANDS",
+   "sub": "three cards, three populations, and the migrants between them",
+   "col": "gpu"
+  },
+  {
+   "id": "islands",
+   "kind": "zoom",
+   "name": "A migrant takes an island",
+   "file": "fig-islands.png",
+   "size": [
+    1800,
+    660
+   ],
+   "head": "FIG. 4  ·  C7, SEGMENT BY SEGMENT, AND THE SWEEPS",
+   "say": "Three cards each evolve a population of two thousand and forty-eight nets, and since the thirteenth each island's best is sent to the others as a migrant. Here is each island's share of one test, a pillbox from outside its ring. | Until the sixteenth, boburner led it. | At four in the morning on the sixteenth, a migrant from calber, which scored nothing on it, took boburner's whole population in one segment, and the lineage was gone. | Today whitewolf is learning it again, and this morning a migrant carried that to calber. The same move can heal an island or empty it.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      110,
+      40,
+      726,
+      540
+     ],
+     "head": "boburner led C7",
+     "words": "Up to 0.34 between 12 and 15 November, over the floor.",
+     "col": "cpu",
+     "pad": 0.06
+    },
+    {
+     "cue": 1,
+     "r": [
+      760,
+      40,
+      160,
+      540
+     ],
+     "head": "16 Nov 04:02, segment 1766",
+     "words": "The champion stepped 1,150 (a step is 35 to 57), landing 22.4 from calber's. C7 0.219 → 0.008.",
+     "col": "red",
+     "pad": 0.25
+    },
+    {
+     "cue": 2,
+     "r": [
+      1460,
+      40,
+      340,
+      540
+     ],
+     "head": "whitewolf, then calber",
+     "words": "whitewolf 0.00 → 0.11 under the lean; a whitewolf migrant took calber to 0.12 at 08:02.",
+     "col": "gpu",
+     "pad": 0.1
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "rule",
+   "kind": "table",
+   "name": "A migrant must not carry it away",
+   "head": "THE RULE  ·  WHAT EACH ISLAND IS SENT NOW",
+   "say": "So a champion now joins an island's population only if it carries away no floor the island holds. Otherwise it is an opponent only. | One that holds a floor the island lost goes in eight times. | Today that sends boburner calber's and whitewolf's champions eight times each, the lineage that is learning the test again. | Boburner's own goes to no one: the game refused its last milestones. Nine claims prove the rule; five fail on the planner before.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "island",
+     "w": 360
+    },
+    {
+     "x": 460,
+     "head": "under a floor now",
+     "w": 420
+    },
+    {
+     "x": 920,
+     "head": "sent as migrants",
+     "w": 940
+    }
+   ],
+   "rows": [
+    {
+     "cue": 1,
+     "col": "cpu",
+     "cells": [
+      "boburner",
+      "C7 0.012 · M3 0.879",
+      "calber ×8 · whitewolf ×8"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "gpu",
+     "cells": [
+      "calber",
+      "C7 0.121",
+      "whitewolf ×1 · boburner: not sent (refused)"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "gpu",
+     "cells": [
+      "whitewolf",
+      "C7 0.113",
+      "calber ×1 · boburner: not sent (refused)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ledger",
+   "kind": "ledger2",
+   "name": "Done, and open",
+   "title": "Done, and open",
+   "left": "done",
+   "right": "open",
+   "say": "Done. | Every census read against its own defaults and fitted. G17's deposit moved and proved, two hundred of two hundred. A migrant rule live since a quarter past eight, with nine claims. | Open. | The G17 change waits on one push to treadcore's main. The six segments each island had queued still carry the old lists, for three to five hours. Whether eight copies are enough for boburner to take the lineage back is not yet seen.",
+   "good": [
+    {
+     "cue": 0,
+     "words": "52,115 censuses read against their own defaults; a fit that credits a dial only with what it does."
+    },
+    {
+     "cue": 0,
+     "words": "G17's deposit 16 tiles from the port: 200 of 200 at ore_reach 20 (75.5% before); every other file unchanged."
+    },
+    {
+     "cue": 0,
+     "words": "A migrant rule, live since 08:17 on 20 November; 9 claims, 5 failing on the planner before."
+    }
+   ],
+   "step": [
+    {
+     "cue": 2,
+     "words": "1. Push treadcore a9f3f55 to main; the guard reads the 20 held candidates again."
+    },
+    {
+     "cue": 2,
+     "words": "2. The queued segments drain in 3 to 5 hours; then the new lists reach each island."
+    },
+    {
+     "cue": 2,
+     "words": "3. Watch boburner's C7: if it does not rise within a day, send it the C7 leader more often."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "A dial is credited only with what it does alone, and a test is kept only while it tests what it says."
+  }
+ ]
+}

@@ -99,9 +99,9 @@ pub struct Net {
 /// loop runs and clears.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct State {
-    /// A Pipeline page clicked in the Queue's column: main moves there.
-    pub pipeline_page: Option<usize>,
     pub zoom: Option<usize>,
+    /// The page's warning while the queue shown is older than the newest answer (feed.rs).
+    pub held: String,
     /// The Algorhythm page's tab and views.
     pub analysis: crate::analysis::State,
     /// The Nets page: its scroll, filter, open card and note field (nets.rs).
@@ -116,6 +116,8 @@ pub struct State {
     pub videos: crate::videos::State,
     /// The Generations page: its tab and each tab's scroll (generations.rs).
     pub generations: crate::generations::State,
+    /// The Lineage page: its project, tab, the generation chosen, the board and the tree (lineage.rs).
+    pub lineage: crate::lineage::State,
     /// "KEY VALUE" for fleet-tune.py, from Settings, Long run, for main to run.
     pub tune: Option<String>,
     pub operator: bool,
@@ -135,7 +137,8 @@ pub struct State {
     /// Collect results and stop now, armed from the menu: the button says
     /// so, and its press runs it.
     pub arm_stop: bool,
-    /// Which page of the queue's view: 0 Fleet, 1 Runs, 2 Found, 3 Net.
+    /// Which page of the view: training.rs's number (route.rs's table says which view has which).
+    /// The window sets it from the navigator before each frame; this file never moves it.
     pub page: usize,
     /// Restart the keeper was pressed once: the next press does it (it runs
     /// the running jobs again).
@@ -385,10 +388,16 @@ pub struct Model {
     pub videos: Option<json::Value>,
     /// The lab report Outgrowing Yourself's numbers, live (generations.rs).
     pub generations: Option<json::Value>,
+    /// Where the lineage documents are and how old (lineage.rs reads the files themselves).
+    pub lineage: Option<json::Value>,
     /// The planner's bridge: the Gladiator shipped and the reads of the world milestones (growth.rs).
     pub bridge: Option<json::Value>,
     pub quality: Option<Quality>,
     pub queue: Option<Queue>,
+    /// When treadcore-view.py wrote the answer ("10:42:13"), and why it has no queue when it has
+    /// none (feed.rs holds the last one and says this beside it).
+    pub at: String,
+    pub queue_why: String,
 }
 
 fn s(v: &json::Value, k: &str) -> String {
@@ -427,6 +436,8 @@ impl Model {
         }
         m.fleet = s(&v, "fleet");
         m.project = s(&v, "project");
+        m.at = s(&v, "at");
+        m.queue_why = s(&v, "queue_why");
         for x in arr(&v, "machines") {
             m.machines.push(Machine {
                 name: s(x, "name"),
@@ -666,6 +677,7 @@ impl Model {
         m.montage = v.get("montage").cloned();
         m.videos = v.get("videos").cloned();
         m.generations = v.get("generations").cloned();
+        m.lineage = v.get("lineage").cloned();
         m.bridge = v.get("bridge").cloned();
         if let Some(x) = v.get("algorhythm").filter(|x| x.get("dials").is_some()) {
             let num = |v: &json::Value, k: &str| v.get(k).and_then(|n| n.as_num()).unwrap_or(0.0);
@@ -765,18 +777,15 @@ fn bar(ui: &mut Ui, r: Rect, frac: f64, c: Rgb) {
     ui.c.rect(r.x + 1, r.y + 1, w, r.h - 2, c);
 }
 
-/// The pages of each chapter this file draws: the Queue's (Fleet, Runs),
-/// the Results' (Candidates, Found, Net, Flags) and the Settings' (Keeper,
-/// Commits), by page number.
-const QUEUE_PAGES: [usize; 3] = [0, 1, 20];
-const RESULTS_PAGES: [usize; 13] = [5, 2, 3, 13, 14, 18, 15, 16, 17, 8, 10, 12, 4];
-const SETTINGS_PAGES: [usize; 5] = [6, 19, 9, 11, 7];
-
+/// Which numbers each view draws, and in what order, is route.rs's table (24 November): the
+/// Queue's were 0, 1 and 20, which put a Heat key in the Queue's column that the Pipeline's column
+/// did not have, so the column changed shape between the chapter's two views. Heat is the Machines'.
+///
 /// (page number, name, what it shows). Candidates came after the rest and
 /// keeps the number 5, so ORRERY_FRAME_PAGE and a saved page mean what they
 /// meant. Personas (10), Ranges (11) and Gauntlet (12) came on 2 November.
 const PAGES: [(usize, &str, &str); 21] = [
-    (20, "Heat", "the hearth (a target for the room, the watts wanted, the ladder) and the fleet's heat as an energy balance: each machine's watts and temperatures against its limits, six hours of them, and what the steps the queue made say of each part: its time constant, degrees a watt, joules a degree"),
+    (20, "Lineage", "every project's generations drawn the same way: the timeline of verdicts, the colour chart of what changed, the net and its activations, the games on a board, the known tree, the films"),
     (19, "After a cut", "after a power cut: when the fleet went quiet and came back, each machine's boot against the one before, the islands' saves, the jobs it cut"),
     (18, "Generations", "the lab report Outgrowing Yourself, live, a tab a figure: the roads to main, the days, every generation's turnaround, what a generation claims and keeps, the GPU's ladder and its elections on the CUDA gauntlet, the hours and what they bought"),
     (15, "Recordings", "the behaviour-cloning recordings: each run's size on its store, its recipe, who reads it; keep, drop, re-record, and a seed read a tank at a time"),
@@ -816,13 +825,7 @@ pub fn draw(ui: &mut Ui, m: &Model, st: &mut State, view: nav::View) -> Option<n
     };
     let results = view == nav::View::Results;
     let settings = view == nav::View::Settings;
-    let pages: &[usize] = if settings {
-        &SETTINGS_PAGES
-    } else if results {
-        &RESULTS_PAGES
-    } else {
-        &QUEUE_PAGES
-    };
+    let pages = crate::route::numbers(view);
     if !pages.contains(&st.page) {
         st.page = pages[0];
     }
@@ -831,10 +834,17 @@ pub fn draw(ui: &mut Ui, m: &Model, st: &mut State, view: nav::View) -> Option<n
     let (flags, found) = m.queue.as_ref().map(|q| (q.flags.len(), q.progress.iter().filter(|p| p.1 == "candidate").count())).unwrap_or((0, 0));
     // The Keeper key's lamp: its worst check, amber or red.
     let worst = m.queue.as_ref().map(|q| q.health.iter().map(|c| level(&c.0)).max().unwrap_or(0)).unwrap_or(0);
-    let keys: Vec<nav::Key> = pages
+    // The chapter's column, from route.rs's table: this view's pages with their counts and lamps,
+    // and (the Queue's) the Pipeline's after them, the same keys in the same rows as the Pipeline
+    // draws them. A click is the navigator's (nav::column), not this file's.
+    let keys: Vec<nav::Key> = crate::route::column(view.chapter())
         .iter()
-        .map(|&p| {
-            let name = PAGES.iter().find(|x| x.0 == p).map(|x| x.1).unwrap_or("");
+        .map(|page| {
+            if page.view != view {
+                return nav::Key { label: page.key.to_string(), on: false, lamp: None };
+            }
+            let p = page.n;
+            let name = page.key;
             let (label, lamp) = match name {
                 "Flags" if flags > 0 => (format!("Flags {}", flags), Some(t.alarm)),
                 "Candidates" if found > 0 => (format!("Candidates {}", found), Some(t.up)),
@@ -848,22 +858,8 @@ pub fn draw(ui: &mut Ui, m: &Model, st: &mut State, view: nav::View) -> Option<n
             nav::Key { label, on: st.page == p, lamp }
         })
         .collect();
-    // The Queue's column goes on into the Pipeline's pages: one chapter, one column, however many
-    // views it takes to draw them. A page nothing can click to is a page nobody finds.
-    let mut keys = keys;
-    if view == nav::View::Queue {
-        keys.extend(crate::pipeline::PAGES.iter().map(|p| nav::Key { label: p.to_string(), on: false, lamp: None }));
-    }
     ui.s.about_tab = if results && st.page == 8 { crate::analysis::TABS[st.analysis.tab.min(crate::analysis::TABS.len() - 1)].to_string() } else { String::new() };
-    let (rest, mut go, clicked) = nav::header(ui, view, true, &right, Some(&keys));
-    if let Some(i) = clicked {
-        if i < pages.len() {
-            st.page = pages[i];
-        } else {
-            st.pipeline_page = Some(i - pages.len());
-            go = Some(nav::View::Pipeline);
-        }
-    }
+    let (rest, mut go, _) = nav::header(ui, view, true, &right, Some(&keys));
     if go == Some(view) {
         go = None;
     }
@@ -914,10 +910,21 @@ pub fn draw(ui: &mut Ui, m: &Model, st: &mut State, view: nav::View) -> Option<n
     };
     ui.label_in(body.x, y, body.w - room, &sentence, &F10X20, t.ink);
     y += F10X20.height as i32 + 8;
+    // A held queue says so, on every page that shows it, in the warning colour: a picture older
+    // than the newest answer must not look current (feed.rs).
+    if !st.held.is_empty() {
+        ui.label_in(body.x, y, body.w, &st.held, &F8X13, t.warn);
+        y += F8X13.height as i32 + 4;
+    }
     if (results || settings) && !st.said.is_empty() {
         ui.label_in(body.x, y, body.w, &st.said, &F8X13, t.warn);
         y += F8X13.height as i32 + 4;
     }
+    // THE PAGE THE COLUMN CHOSE IS THE PAGE DRAWN, queue or none (24 November). Before, a queue
+    // missing from one answer drew every page of the three views as the no-queue screen below,
+    // Nets and Videos and Generations too, which read none of it. Now a page that needs the queue
+    // says it is waiting for one, a page that does not draws, and the no-queue screen is only the
+    // Queue's Fleet page with no queue to read, which is what it was written for.
     if let Some(q) = &m.queue {
         // The queue's band (its controls) on the Queue only; the newest
         // change in one line on both; then the page the column chose.
@@ -927,76 +934,99 @@ pub fn draw(ui: &mut Ui, m: &Model, st: &mut State, view: nav::View) -> Option<n
         if !settings {
             y = draw_latest(ui, rect(body.x, y, body.w, 18), q) + 6;
         }
-        let what = PAGES.iter().find(|p| p.0 == st.page).map(|p| p.2).unwrap_or("");
-        ui.label_in(body.x, y, body.w, what, &F8X13, t.dim);
-        y += F8X13.height as i32 + 8;
-        let page = rect(body.x, y, body.w, body.bottom() - y);
-        match st.page {
-            1 => draw_runs_page(ui, page, q, st),
-            2 => draw_found_page(ui, page, q),
-            4 => draw_flags_page(ui, page, q, st),
-            5 => draw_candidates_page(ui, page, q, st),
-            6 => draw_keeper_page(ui, page, q, st),
-            9 => draw_long_run(ui, page, m, st),
-            10 => draw_personas(ui, page, m),
-            11 => draw_ranges(ui, page, m, st),
-            12 => draw_gauntlet(ui, page, m),
-            20 => {
-                let (operator, said) = (st.operator, st.said.clone());
-                crate::heat::draw(ui, page, m.thermal.as_ref(), operator, &said, &mut st.ctl)
-            }
-            13 => {
-                let operator = st.operator;
-                crate::nets::draw(ui, page, m.nets.as_ref(), &mut st.nets, operator, &mut st.ctl)
-            }
-            14 => {
-                let operator = st.operator;
-                crate::growth::draw(ui, page, m.growth.as_ref(), m.bridge.as_ref(), &mut st.growth, operator, &mut st.ctl)
-            }
-            15 => {
-                let operator = st.operator;
-                crate::recordings::draw(ui, page, m.recordings.as_ref(), &mut st.recordings, operator, &mut st.ctl)
-            }
-            16 => {
-                let operator = st.operator;
-                crate::montage::draw(ui, page, m.montage.as_ref(), &mut st.montage, operator, &mut st.ctl)
-            }
-            17 => crate::videos::draw(ui, page, m.videos.as_ref(), &mut st.videos, &mut st.ctl),
-            18 => crate::generations::draw(ui, page, m.generations.as_ref(), &mut st.generations),
-            19 => {
-                let (operator, said) = (st.operator, st.said.clone());
-                crate::boots::draw(ui, page, m.boots.as_ref(), operator, &said, &mut st.ctl)
-            }
-            7 => draw_commits_page(ui, page, q, st),
-            3 => {
-                if let Some(i) = draw_net(ui, page, m) {
-                    st.zoom = Some(i);
-                }
-            }
-            8 => {
-                st.analysis.operator = st.operator;
-                let rest = crate::analysis::tabs(ui, page, &mut st.analysis);
-                if !crate::analysis::draw(ui, rest, m.analysis.as_ref(), &mut st.analysis) {
-                    draw_algorhythm(ui, rest, m);
-                }
-            }
-            _ => draw_fleet_rows(ui, page, m, st),
-        }
-        return go;
-    } else {
+    } else if !results && !settings && st.page == 0 {
         draw_steps(ui, rect(body.x, y, body.w, 34), m, step);
         y += 34 + 10;
+        // ---- two columns: the machines, and the net ----------------------------
+        let left_w = (body.w * 2 / 5).clamp(300, 460);
+        let left = rect(body.x, y, left_w, body.bottom() - y);
+        let right = rect(body.x + left_w + 14, y, body.w - left_w - 14, body.bottom() - y);
+        draw_machines(ui, left, m);
+        if let Some(i) = draw_net(ui, right, m) {
+            st.zoom = Some(i);
+        }
+        return go;
     }
-
-    // ---- two columns: the machines, and the net ----------------------------
-    let left_w = (body.w * 2 / 5).clamp(300, 460);
-    let left = rect(body.x, y, left_w, body.bottom() - y);
-    let right = rect(body.x + left_w + 14, y, body.w - left_w - 14, body.bottom() - y);
-    draw_machines(ui, left, m);
-    if let Some(i) = draw_net(ui, right, m) {
-        st.zoom = Some(i);
-    }
+    let what = PAGES.iter().find(|p| p.0 == st.page).map(|p| p.2).unwrap_or("");
+    ui.label_in(body.x, y, body.w, what, &F8X13, t.dim);
+    y += F8X13.height as i32 + 8;
+    let page = rect(body.x, y, body.w, body.bottom() - y);
+    draw_page(ui, page, m, st);
     go
+}
+
+/// Pages that read the keeper's status: drawn only with a queue.
+pub const NEEDS_QUEUE: [usize; 7] = [0, 1, 2, 4, 5, 6, 7];
+
+/// The page the column chose.
+fn draw_page(ui: &mut Ui, page: Rect, m: &Model, st: &mut State) {
+    let t = ui.t;
+    let Some(q) = m.queue.as_ref() else {
+        if NEEDS_QUEUE.contains(&st.page) {
+            let why = if m.queue_why.is_empty() { "the keeper's status has not answered yet".to_string() } else { m.queue_why.clone() };
+            ui.label_in(page.x, page.y, page.w, &format!("This page reads the queue, and there is none to read yet: {}.", why), &F8X13, t.warn);
+            ui.label_in(page.x, page.y + F8X13.height as i32 + 4, page.w, "It fills with the next answer that has one; the rest of the column draws meanwhile.", &F8X13, t.dim);
+            return;
+        }
+        draw_unqueued(ui, page, m, st);
+        return;
+    };
+    match st.page {
+        1 => draw_runs_page(ui, page, q, st),
+        2 => draw_found_page(ui, page, q),
+        4 => draw_flags_page(ui, page, q, st),
+        5 => draw_candidates_page(ui, page, q, st),
+        6 => draw_keeper_page(ui, page, q, st),
+        7 => draw_commits_page(ui, page, q, st),
+        0 => draw_fleet_rows(ui, page, m, st),
+        _ => draw_unqueued(ui, page, m, st),
+    }
+}
+
+/// The pages that read their own part of the answer and none of the queue's.
+fn draw_unqueued(ui: &mut Ui, page: Rect, m: &Model, st: &mut State) {
+    match st.page {
+        9 => draw_long_run(ui, page, m, st),
+        10 => draw_personas(ui, page, m),
+        11 => draw_ranges(ui, page, m, st),
+        12 => draw_gauntlet(ui, page, m),
+        13 => {
+            let operator = st.operator;
+            crate::nets::draw(ui, page, m.nets.as_ref(), &mut st.nets, operator, &mut st.ctl)
+        }
+        14 => {
+            let operator = st.operator;
+            crate::growth::draw(ui, page, m.growth.as_ref(), m.bridge.as_ref(), &mut st.growth, operator, &mut st.ctl)
+        }
+        15 => {
+            let operator = st.operator;
+            crate::recordings::draw(ui, page, m.recordings.as_ref(), &mut st.recordings, operator, &mut st.ctl)
+        }
+        16 => {
+            let operator = st.operator;
+            crate::montage::draw(ui, page, m.montage.as_ref(), &mut st.montage, operator, &mut st.ctl)
+        }
+        17 => crate::videos::draw(ui, page, m.videos.as_ref(), &mut st.videos, &mut st.ctl),
+        18 => crate::generations::draw(ui, page, m.generations.as_ref(), &mut st.generations),
+        20 => crate::lineage::draw(ui, page, m.lineage.as_ref(), &mut st.lineage, &mut st.ctl),
+        19 => {
+            let (operator, said) = (st.operator, st.said.clone());
+            crate::boots::draw(ui, page, m.boots.as_ref(), operator, &said, &mut st.ctl)
+        }
+        3 => {
+            if let Some(i) = draw_net(ui, page, m) {
+                st.zoom = Some(i);
+            }
+        }
+        8 => {
+            st.analysis.operator = st.operator;
+            let rest = crate::analysis::tabs(ui, page, &mut st.analysis);
+            if !crate::analysis::draw(ui, rest, m.analysis.as_ref(), &mut st.analysis) {
+                draw_algorhythm(ui, rest, m);
+            }
+        }
+        _ => draw_fleet_rows(ui, page, m, st),
+    }
 }
 
 /// The newest change, in one line: the coefficient, its new value and its

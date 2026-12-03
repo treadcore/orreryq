@@ -100,12 +100,14 @@ def median(xs):
 def outside(q, station, fetch):
     """{observed epoch: degrees C}, the kept history with the airport's last week added."""
     path = os.path.join(q, "hearth", "outside-history.tsv")
-    obs, said = {}, ""
+    obs, said, others = {}, "", []
     try:
         for l in open(path):
             w = l.split("\t")
             if len(w) >= 3 and w[2].strip() == station:
                 obs[int(w[0])] = float(w[1])
+            elif l.strip():
+                others.append(l if l.endswith("\n") else l + "\n")      # another station's: kept as it was
     except OSError:
         pass
     had = len(obs)
@@ -121,6 +123,7 @@ def outside(q, station, fetch):
                         obs[int(datetime.fromisoformat(p["timestamp"].replace("Z", "+00:00")).timestamp())] = float(c)
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path + ".new", "w") as f:
+                f.writelines(others)
                 for t in sorted(obs):
                     f.write("%d\t%.1f\t%s\n" % (t, obs[t], station))
             os.replace(path + ".new", path)
@@ -301,7 +304,7 @@ def main(argv):
         st = json.load(open(os.path.join(q, "hearth", "state.json")))
     except (OSError, ValueError):
         pass
-    station = st.get("outside_station") or "KSEA"
+    station = st.get("outside_station") or "KBFI"
     obs, had, said = outside(q, station, "--no-fetch" not in argv)
     if said:
         print(said)

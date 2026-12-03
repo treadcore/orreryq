@@ -192,6 +192,40 @@ claim(abs(plan["budget"]["w"] - 166) <= 6, "the budget of 06:37 on 18 November (
 told, plan, said = look(27.4, 26.8, fleet(), slope=0.69, since=100.0)
 claim(plan["budget"]["w"] == -600, "the budget of 18:37 on 17 November (room 27.10, rising 0.69) is -853 W, held at -600: %d" % plan["budget"]["w"])
 
+# ---- the week's fit (tools/hearth-fit.py, 27 November): believed and fresh, it is the budget's C and UA
+def look_with_fit(doc, person_ua=None, slope=-0.07):
+    del TOLD[:]
+    q, st, t = scratch(room=26.0, slope=slope)
+    if doc is not None:
+        json.dump(dict(doc, t=t - doc.get("age", 3600)), open(H.hp(q, "fit.json"), "w"))
+    if person_ua:
+        st["set"]["ua"] = person_ua
+    ps = [{"key": "room.a.c", "role": "room", "ok": True, "c": 26.3, "machine": "saskatchewan"},
+          {"key": "room.b.c", "role": "room", "ok": True, "c": 25.7, "machine": "saskatchewan"}]
+    plan = {"outside_c": 8.0, "now_w": float(sum(WATTS.values()))}
+    R.look(H, q, st, t, {}, fleet(), ps, plan, [], True)
+    shutil.rmtree(q)
+    return plan["budget"]
+
+
+WEEK = {"believed": True, "made": "2026-11-27T08:40:00", "hours": 258.0, "station": "KBFI", "c_mj_c": 8.0, "ua_w_c": 90.0, "p0_w": 150.0, "sun_w": 900.0, "tau_h": 24.7}
+b = look_with_fit(WEEK)
+claim(b["c_mj_c"] == 8.0 and b["ua_w_c"] == 90.0 and b["ua_from"].startswith("the week's fit") and b["c_from"].startswith("the week's fit")
+      and b["house"]["p0_w"] == 150 and b["house"]["station"] == "KBFI",
+      "a believed fit of an hour ago is the budget's C and UA, and the plan carries its other heat and station", b)
+claim(abs(b["w"] - (-(90.0 * (26.0 - 26.7) + 8.0e6 * -0.07 / 3600))) <= 1, "and the budget is worked from them: %d W" % b["w"])
+b = look_with_fit(dict(WEEK, believed=False))
+claim(b["c_mj_c"] == R.C_MJ_C and b["ua_w_c"] == R.UA_W_C and b["house"] is None and b["ua_from"] == "the fit of 27 November, in the code",
+      "a fit that is not believed is not taken: the figures in the code are", b)
+b = look_with_fit(dict(WEEK, age=9 * 86400))
+claim(b["c_mj_c"] == R.C_MJ_C and b["house"] is None, "nor one nine days old", b)
+b = look_with_fit(dict(WEEK, c_mj_c=0.2))
+claim(b["c_mj_c"] == R.C_MJ_C, "nor one whose C is not a room's (0.2 MJ/C)", b)
+b = look_with_fit(WEEK, person_ua=75.0)
+claim(b["ua_w_c"] == 75.0 and b["ua_from"] == "set by a person" and b["c_mj_c"] == 8.0, "a person's `set ua` comes before the fit's UA; the fit's C stands", b)
+b = look_with_fit(None)
+claim(b["c_mj_c"] == 6.25 and b["ua_w_c"] == 63.0 and b["ua_measured"], "with no fit at all the figures are 27 November's, 6.25 MJ/C and 63 W/C, and are a measurement", b)
+
 # ---- the house's loss from the steady stretches
 rows = [[0, 7200, 26.0, 26.0 - d, d, 125.0 * d - 1200.0] for d in (14.0, 16.5, 19.0, 21.0)]
 fit = R.steady_fit(rows)
@@ -266,6 +300,60 @@ H.power_note(_q, "jaguaribe", what="on", t=1000.0, state="the wake packet was se
 _o = json.load(open(H.hp(_q, "power.json")))["jaguaribe"]
 shutil.rmtree(_q)
 claim("done" not in _o and _o["t"] == 1000.0, "a new power order starts a new record: an earlier order's finish does not stand on it", _o)
+
+# WHAT BECAME OF A POWER-OFF (26 November). calber's record of 17 to 26 November, as power.log holds it: an
+# `rc 0` is an order taken, not a machine down, and after two of seventeen it answered no packet.
+_q = tempfile.mkdtemp(prefix="hold-check-")
+os.makedirs(os.path.join(_q, "hearth"))
+json.dump({"hosts": [{"name": "bosporus", "target": "user@bosporus"}]}, open(os.path.join(_q, "config.json"), "w"))
+_log = """2026-11-19T09:46:02 calber off: rc 0 
+2026-11-19T10:14:24 calber on: answered in 43 s; calber is in the queue; its lane starts at the keeper's next beat
+2026-11-19T12:18:20 calber off: rc 0 
+2026-11-19T14:42:17 calber on: no answer in 1200 s
+2026-11-19T15:22:12 calber on: no answer in 1200 s
+2026-11-23T13:03:04 calber off: rc 0 
+2026-11-23T14:02:38 calber on: no answer in 1200 s
+2026-11-24T20:30:07 calber off: rc 0 
+2026-11-24T21:55:51 calber on: answered in 38 s; calber is in the queue
+2026-11-25T07:55:45 calber off: rc 1 sudo: a password is required
+2026-11-26T05:47:05 calber off: rc 0 
+2026-11-26T04:32:34 bosporus off: rc 0 
+2026-11-26T06:46:18 bosporus on: no answer in 1200 s
+2026-11-26T07:10:00 bosporus on: answered in 165 s; bosporus is in the queue
+"""
+open(H.hp(_q, "power.log"), "w").write(_log)
+_h = H.power_history(_q)
+_c = H.power_tally(_h["calber"])
+claim([r["outcome"] for r in _h["calber"]] == ["woke", "stranded", "stranded", "woke", "waiting"],
+      "each power-off has its outcome: woke by the packet, stranded (no packet answered before the next), or still waiting; a refused order is none", _h["calber"])
+claim(_c["offs"] == 5 and _c["woke"] == 2 and len(_c["stranded"]) == 2 and _h["calber"][1]["packets"] == 2,
+      "two unanswered packets after one power-off are one stranding, not two", _c)
+claim(_h["bosporus"][0]["outcome"] == "woke" and H.power_words("bosporus", H.power_tally(_h["bosporus"])) == "",
+      "a machine that answered a later packet had gone down: it is not counted stranded, and a clean record says nothing", _h["bosporus"])
+claim("2 left it deaf to the packet" in H.power_words("calber", _c) and "5 power-offs" in H.power_words("calber", _c),
+      "the status says how many of a machine's power-offs left it deaf to its packet, and when", H.power_words("calber", _c))
+# The unanswered packet raises a flag, once an incident. The stand-in ssh answers nothing; wake_wait is no wait.
+json.dump({"set": {"wake_wait": 0.0}}, open(H.hp(_q, "state.json"), "w"))
+json.dump({"hosts": [], "bench": [{"name": "calber", "target": "user@calber", "poweroff": "sudo -n /usr/bin/systemctl poweroff"}]}, open(os.path.join(_q, "config.json"), "w"))
+_ssh, _keep = os.environ.get("HEARTH_SSH"), H.run_ssh
+H.run_ssh = lambda target, script, timeout=60: (255, "no route")
+_flags = lambda: sorted(json.load(open(os.path.join(_q, "flags", f))) for f in os.listdir(os.path.join(_q, "flags")) if f.endswith(".json")) if os.path.isdir(os.path.join(_q, "flags")) else []
+_rc = H.power_wait(_q, "calber", "on")
+_f = [j for j in (json.load(open(os.path.join(_q, "flags", f))) for f in (os.listdir(os.path.join(_q, "flags")) if os.path.isdir(os.path.join(_q, "flags")) else []))]
+claim(_rc == 1 and len(_f) == 1 and _f[0]["kind"] == "power" and _f[0]["key"] == "power:calber:2026-11-26T05:47:05" and _f[0]["ack"] is None,
+      "a machine powered off that does not answer its wake packet raises a flag of kind power, keyed by the power-off", _f)
+claim(_f and "wants its button" in _f[0]["text"] and "third of its 5" in _f[0]["text"],
+      "the flag asks for its button and says how many of its power-offs ended so", _f and _f[0]["text"])
+claim(open(H.hp(_q, "power.log")).read().rstrip().endswith("calber on: no answer in 0 s"), "the order's line is in power.log whoever started it (it was the launcher's redirect before, and an order seen through by hand left none)")
+H.power_wait(_q, "calber", "on")
+claim(len(os.listdir(os.path.join(_q, "flags"))) == 1, "a second unanswered packet in the same incident raises no second flag", os.listdir(os.path.join(_q, "flags")))
+# A packet with no power-off of ours before it (a power cut took the machine down) is not this flag's business.
+open(H.hp(_q, "power.log"), "w").write("")
+shutil.rmtree(os.path.join(_q, "flags"))
+H.power_wait(_q, "calber", "on")
+claim(not os.path.isdir(os.path.join(_q, "flags")) or not os.listdir(os.path.join(_q, "flags")), "an unanswered packet that follows no power-off of the hold's raises none")
+H.run_ssh = _keep
+shutil.rmtree(_q)
 
 told, plan, said = full(fleet(paused=("columbia",), off=("bosporus",)), {"columbia": 3600}, dry=True)
 claim(told == [] and any(w.startswith("would:") for w in plan["full"]["did"]), "a dry pass says what it would do and does nothing", (told, plan["full"]))

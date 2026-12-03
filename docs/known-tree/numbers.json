@@ -1,0 +1,1873 @@
+{
+ "games": 5824,
+ "at": "2026-11-26T10:04",
+ "generations": [
+  "g002",
+  "g031",
+  30
+ ],
+ "results": {
+  "0-1": 2482,
+  "1/2-1/2": 610,
+  "1-0": 2732
+ },
+ "terminations": {
+  "checkmate": 5214,
+  "fifty-move rule": 130,
+  "threefold repetition": 240,
+  "insufficient material": 188,
+  "adjudicated: ply limit": 40,
+  "stalemate": 12
+ },
+ "white_score": 0.5215,
+ "plies_mean": 118.7,
+ "sources_first4": {
+  "rrss": 5824
+ },
+ "writs_ok": 5778,
+ "theory_lines": 30,
+ "theory_edges": 273,
+ "fan": [
+  {
+   "ply": 1,
+   "games": 5824,
+   "paths": 20,
+   "positions": 20,
+   "merged_positions": 0,
+   "games_in_merged": 0,
+   "paths_seen3": 20,
+   "games_alone": 0,
+   "biggest": 330
+  },
+  {
+   "ply": 2,
+   "games": 5824,
+   "paths": 400,
+   "positions": 400,
+   "merged_positions": 0,
+   "games_in_merged": 0,
+   "paths_seen3": 400,
+   "games_alone": 0,
+   "biggest": 29
+  },
+  {
+   "ply": 3,
+   "games": 5824,
+   "paths": 1730,
+   "positions": 1670,
+   "merged_positions": 60,
+   "games_in_merged": 506,
+   "paths_seen3": 787,
+   "games_alone": 624,
+   "biggest": 20
+  },
+  {
+   "ply": 4,
+   "games": 5824,
+   "paths": 3498,
+   "positions": 3219,
+   "merged_positions": 264,
+   "games_in_merged": 991,
+   "paths_seen3": 524,
+   "games_alone": 2313,
+   "biggest": 15
+  },
+  {
+   "ply": 5,
+   "games": 5824,
+   "paths": 4494,
+   "positions": 4199,
+   "merged_positions": 258,
+   "games_in_merged": 794,
+   "paths_seen3": 276,
+   "games_alone": 3683,
+   "biggest": 13
+  },
+  {
+   "ply": 6,
+   "games": 5824,
+   "paths": 5225,
+   "positions": 4938,
+   "merged_positions": 235,
+   "games_in_merged": 608,
+   "paths_seen3": 114,
+   "games_alone": 4789,
+   "biggest": 12
+  },
+  {
+   "ply": 7,
+   "games": 5824,
+   "paths": 5515,
+   "positions": 5306,
+   "merged_positions": 172,
+   "games_in_merged": 407,
+   "paths_seen3": 45,
+   "games_alone": 5278,
+   "biggest": 12
+  },
+  {
+   "ply": 8,
+   "games": 5824,
+   "paths": 5665,
+   "positions": 5535,
+   "merged_positions": 116,
+   "games_in_merged": 256,
+   "paths_seen3": 19,
+   "games_alone": 5533,
+   "biggest": 5
+  },
+  {
+   "ply": 10,
+   "games": 5824,
+   "paths": 5779,
+   "positions": 5726,
+   "merged_positions": 51,
+   "games_in_merged": 106,
+   "paths_seen3": 3,
+   "games_alone": 5739,
+   "biggest": 4
+  },
+  {
+   "ply": 12,
+   "games": 5824,
+   "paths": 5809,
+   "positions": 5790,
+   "merged_positions": 18,
+   "games_in_merged": 37,
+   "paths_seen3": 1,
+   "games_alone": 5796,
+   "biggest": 4
+  },
+  {
+   "ply": 16,
+   "games": 5824,
+   "paths": 5823,
+   "positions": 5819,
+   "merged_positions": 4,
+   "games_in_merged": 8,
+   "paths_seen3": 0,
+   "games_alone": 5822,
+   "biggest": 2
+  },
+  {
+   "ply": 20,
+   "games": 5822,
+   "paths": 5822,
+   "positions": 5821,
+   "merged_positions": 1,
+   "games_in_merged": 2,
+   "paths_seen3": 0,
+   "games_alone": 5822,
+   "biggest": 1
+  },
+  {
+   "ply": 30,
+   "games": 5808,
+   "paths": 5808,
+   "positions": 5807,
+   "merged_positions": 1,
+   "games_in_merged": 2,
+   "paths_seen3": 0,
+   "games_alone": 5808,
+   "biggest": 1
+  }
+ ],
+ "transposition_example": {
+  "fen": "r1bqkbnr/pppp1ppp/2n1p3/8/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq -",
+  "orders": [
+   {
+    "moves": "Nc3 e6 e4 Nc6",
+    "games": 2
+   },
+   {
+    "moves": "e4 e6 Nc3 Nc6",
+    "games": 2
+   },
+   {
+    "moves": "e4 Nc6 Nc3 e6",
+    "games": 1
+   },
+   {
+    "moves": "Nc3 Nc6 e4 e6",
+    "games": 1
+   }
+  ],
+  "games": 6
+ },
+ "theory_follow": [
+  {
+   "ply": 3,
+   "on_theory": 154,
+   "played_theory": 36
+  },
+  {
+   "ply": 4,
+   "on_theory": 36,
+   "played_theory": 16
+  },
+  {
+   "ply": 5,
+   "on_theory": 16,
+   "played_theory": 12
+  },
+  {
+   "ply": 6,
+   "on_theory": 12,
+   "played_theory": 4
+  },
+  {
+   "ply": 7,
+   "on_theory": 4,
+   "played_theory": 3
+  },
+  {
+   "ply": 8,
+   "on_theory": 3,
+   "played_theory": 0
+  }
+ ],
+ "book4_games": 16,
+ "theory_openings": [
+  "Nf3 d5",
+  "c4 e5",
+  "d4 Nf6",
+  "d4 d5",
+  "d4 f5",
+  "e4 c5",
+  "e4 c6",
+  "e4 d5",
+  "e4 d6",
+  "e4 e5",
+  "e4 e6"
+ ],
+ "elected": [
+  "g005",
+  "g015"
+ ],
+ "champion_of": {
+  "g002": "medium",
+  "g003": "medium",
+  "g004": "medium",
+  "g005": "medium",
+  "g006": "g005",
+  "g007": "g005",
+  "g008": "g005",
+  "g009": "g005",
+  "g010": "g005",
+  "g011": "g005",
+  "g012": "g005",
+  "g013": "g005",
+  "g014": "g005",
+  "g015": "g005",
+  "g016": "g015",
+  "g017": "g015",
+  "g018": "g015",
+  "g019": "g015",
+  "g020": "g015",
+  "g021": "g015",
+  "g022": "g015",
+  "g023": "g015",
+  "g024": "g015",
+  "g025": "g015",
+  "g026": "g015",
+  "g027": "g015",
+  "g028": "g015",
+  "g029": "g015",
+  "g030": "g015",
+  "g031": "g015"
+ },
+ "sides": 11648,
+ "early_gens": [
+  "g003",
+  "g012"
+ ],
+ "late_gens": [
+  "g022",
+  "g031"
+ ],
+ "features": [
+  {
+   "key": "trades",
+   "name": "Early trades",
+   "share": 0.1188,
+   "n": 1384,
+   "score_with": 0.5499,
+   "score_without": 0.4933,
+   "diff": 0.0566,
+   "z": 4.22,
+   "white": 0.475,
+   "early": 0.1155,
+   "late": 0.1165,
+   "drift_z": 0.1
+  },
+  {
+   "key": "centre",
+   "name": "Open centre",
+   "share": 0.2277,
+   "n": 2652,
+   "score_with": 0.5387,
+   "score_without": 0.4886,
+   "diff": 0.05,
+   "z": 4.8,
+   "white": 0.593,
+   "early": 0.2118,
+   "late": 0.1935,
+   "drift_z": -1.44
+  },
+  {
+   "key": "castle",
+   "name": "Castled keep",
+   "share": 0.1566,
+   "n": 1824,
+   "score_with": 0.5721,
+   "score_without": 0.4866,
+   "diff": 0.0855,
+   "z": 7.16,
+   "white": 0.531,
+   "early": 0.1441,
+   "late": 0.193,
+   "drift_z": 4.13
+  },
+  {
+   "key": "knights",
+   "name": "Knights first",
+   "share": 0.3047,
+   "n": 3549,
+   "score_with": 0.5114,
+   "score_without": 0.495,
+   "diff": 0.0164,
+   "z": 1.72,
+   "white": 0.509,
+   "early": 0.2912,
+   "late": 0.3,
+   "drift_z": 0.61
+  },
+  {
+   "key": "queen",
+   "name": "Queen raid",
+   "share": 0.2594,
+   "n": 3022,
+   "score_with": 0.4902,
+   "score_without": 0.5034,
+   "diff": -0.0132,
+   "z": -1.32,
+   "white": 0.499,
+   "early": 0.26,
+   "late": 0.2935,
+   "drift_z": 2.36
+  },
+  {
+   "key": "flank",
+   "name": "Flank storm",
+   "share": 0.3278,
+   "n": 3818,
+   "score_with": 0.4783,
+   "score_without": 0.5106,
+   "diff": -0.0323,
+   "z": -3.47,
+   "white": 0.486,
+   "early": 0.3258,
+   "late": 0.326,
+   "drift_z": 0.01
+  },
+  {
+   "key": "kingwalk",
+   "name": "King walk",
+   "share": 0.1272,
+   "n": 1482,
+   "score_with": 0.4744,
+   "score_without": 0.5037,
+   "diff": -0.0294,
+   "z": -2.24,
+   "white": 0.464,
+   "early": 0.137,
+   "late": 0.125,
+   "drift_z": -1.13
+  },
+  {
+   "key": "writ",
+   "name": "Files a Writ",
+   "share": 0.339,
+   "n": 3949,
+   "score_with": 0.3603,
+   "score_without": 0.5716,
+   "diff": -0.2113,
+   "z": -23.72,
+   "white": 0.488,
+   "early": 0.3499,
+   "late": 0.3425,
+   "drift_z": -0.49
+  },
+  {
+   "key": "crown",
+   "name": "Moves the crown",
+   "share": 0.1782,
+   "n": 2076,
+   "score_with": 0.4704,
+   "score_without": 0.5064,
+   "diff": -0.036,
+   "z": -3.17,
+   "white": 0.487,
+   "early": 0.1867,
+   "late": 0.1885,
+   "drift_z": 0.14
+  }
+ ],
+ "by_gen": [
+  {
+   "gen": "g002",
+   "trades": 0.0625,
+   "centre": 0.0625,
+   "castle": 0.1562,
+   "knights": 0.5625,
+   "queen": 0.3125,
+   "flank": 0.1875,
+   "kingwalk": 0.0938,
+   "writ": 0.375,
+   "crown": 0.1562
+  },
+  {
+   "gen": "g003",
+   "trades": 0.05,
+   "centre": 0.145,
+   "castle": 0.11,
+   "knights": 0.44,
+   "queen": 0.235,
+   "flank": 0.33,
+   "kingwalk": 0.11,
+   "writ": 0.365,
+   "crown": 0.195
+  },
+  {
+   "gen": "g004",
+   "trades": 0.15,
+   "centre": 0.225,
+   "castle": 0.105,
+   "knights": 0.23,
+   "queen": 0.27,
+   "flank": 0.355,
+   "kingwalk": 0.115,
+   "writ": 0.3,
+   "crown": 0.165
+  },
+  {
+   "gen": "g005",
+   "trades": 0.17,
+   "centre": 0.29,
+   "castle": 0.1,
+   "knights": 0.23,
+   "queen": 0.24,
+   "flank": 0.27,
+   "kingwalk": 0.12,
+   "writ": 0.4,
+   "crown": 0.22
+  },
+  {
+   "gen": "g006",
+   "trades": 0.1,
+   "centre": 0.26,
+   "castle": 0.13,
+   "knights": 0.27,
+   "queen": 0.27,
+   "flank": 0.37,
+   "kingwalk": 0.135,
+   "writ": 0.415,
+   "crown": 0.23
+  },
+  {
+   "gen": "g007",
+   "trades": 0.12,
+   "centre": 0.19,
+   "castle": 0.14,
+   "knights": 0.345,
+   "queen": 0.325,
+   "flank": 0.385,
+   "kingwalk": 0.17,
+   "writ": 0.365,
+   "crown": 0.165
+  },
+  {
+   "gen": "g008",
+   "trades": 0.095,
+   "centre": 0.215,
+   "castle": 0.16,
+   "knights": 0.36,
+   "queen": 0.165,
+   "flank": 0.355,
+   "kingwalk": 0.145,
+   "writ": 0.335,
+   "crown": 0.175
+  },
+  {
+   "gen": "g009",
+   "trades": 0.12,
+   "centre": 0.15,
+   "castle": 0.165,
+   "knights": 0.215,
+   "queen": 0.245,
+   "flank": 0.335,
+   "kingwalk": 0.14,
+   "writ": 0.35,
+   "crown": 0.17
+  },
+  {
+   "gen": "g010",
+   "trades": 0.135,
+   "centre": 0.23,
+   "castle": 0.185,
+   "knights": 0.26,
+   "queen": 0.26,
+   "flank": 0.305,
+   "kingwalk": 0.145,
+   "writ": 0.31,
+   "crown": 0.195
+  },
+  {
+   "gen": "g011",
+   "trades": 0.1276,
+   "centre": 0.1582,
+   "castle": 0.1684,
+   "knights": 0.2347,
+   "queen": 0.3367,
+   "flank": 0.2806,
+   "kingwalk": 0.1122,
+   "writ": 0.3214,
+   "crown": 0.148
+  },
+  {
+   "gen": "g012",
+   "trades": 0.0867,
+   "centre": 0.2551,
+   "castle": 0.1786,
+   "knights": 0.3265,
+   "queen": 0.2551,
+   "flank": 0.2704,
+   "kingwalk": 0.1786,
+   "writ": 0.3367,
+   "crown": 0.2041
+  },
+  {
+   "gen": "g013",
+   "trades": 0.13,
+   "centre": 0.23,
+   "castle": 0.135,
+   "knights": 0.26,
+   "queen": 0.235,
+   "flank": 0.365,
+   "kingwalk": 0.135,
+   "writ": 0.33,
+   "crown": 0.2
+  },
+  {
+   "gen": "g014",
+   "trades": 0.13,
+   "centre": 0.255,
+   "castle": 0.145,
+   "knights": 0.28,
+   "queen": 0.225,
+   "flank": 0.25,
+   "kingwalk": 0.12,
+   "writ": 0.395,
+   "crown": 0.25
+  },
+  {
+   "gen": "g015",
+   "trades": 0.17,
+   "centre": 0.32,
+   "castle": 0.15,
+   "knights": 0.27,
+   "queen": 0.275,
+   "flank": 0.285,
+   "kingwalk": 0.12,
+   "writ": 0.29,
+   "crown": 0.18
+  },
+  {
+   "gen": "g016",
+   "trades": 0.125,
+   "centre": 0.3,
+   "castle": 0.17,
+   "knights": 0.27,
+   "queen": 0.245,
+   "flank": 0.32,
+   "kingwalk": 0.14,
+   "writ": 0.4,
+   "crown": 0.21
+  },
+  {
+   "gen": "g017",
+   "trades": 0.1,
+   "centre": 0.27,
+   "castle": 0.12,
+   "knights": 0.335,
+   "queen": 0.34,
+   "flank": 0.28,
+   "kingwalk": 0.1,
+   "writ": 0.29,
+   "crown": 0.125
+  },
+  {
+   "gen": "g018",
+   "trades": 0.09,
+   "centre": 0.245,
+   "castle": 0.18,
+   "knights": 0.26,
+   "queen": 0.29,
+   "flank": 0.315,
+   "kingwalk": 0.115,
+   "writ": 0.26,
+   "crown": 0.125
+  },
+  {
+   "gen": "g019",
+   "trades": 0.11,
+   "centre": 0.25,
+   "castle": 0.205,
+   "knights": 0.245,
+   "queen": 0.215,
+   "flank": 0.335,
+   "kingwalk": 0.125,
+   "writ": 0.295,
+   "crown": 0.145
+  },
+  {
+   "gen": "g020",
+   "trades": 0.145,
+   "centre": 0.2,
+   "castle": 0.195,
+   "knights": 0.295,
+   "queen": 0.26,
+   "flank": 0.33,
+   "kingwalk": 0.12,
+   "writ": 0.31,
+   "crown": 0.15
+  },
+  {
+   "gen": "g021",
+   "trades": 0.13,
+   "centre": 0.415,
+   "castle": 0.205,
+   "knights": 0.25,
+   "queen": 0.425,
+   "flank": 0.2,
+   "kingwalk": 0.155,
+   "writ": 0.39,
+   "crown": 0.195
+  },
+  {
+   "gen": "g022",
+   "trades": 0.155,
+   "centre": 0.205,
+   "castle": 0.18,
+   "knights": 0.34,
+   "queen": 0.31,
+   "flank": 0.36,
+   "kingwalk": 0.105,
+   "writ": 0.27,
+   "crown": 0.15
+  },
+  {
+   "gen": "g023",
+   "trades": 0.12,
+   "centre": 0.195,
+   "castle": 0.2,
+   "knights": 0.3,
+   "queen": 0.335,
+   "flank": 0.275,
+   "kingwalk": 0.13,
+   "writ": 0.345,
+   "crown": 0.195
+  },
+  {
+   "gen": "g024",
+   "trades": 0.08,
+   "centre": 0.15,
+   "castle": 0.225,
+   "knights": 0.345,
+   "queen": 0.285,
+   "flank": 0.375,
+   "kingwalk": 0.11,
+   "writ": 0.385,
+   "crown": 0.16
+  },
+  {
+   "gen": "g025",
+   "trades": 0.14,
+   "centre": 0.185,
+   "castle": 0.21,
+   "knights": 0.31,
+   "queen": 0.275,
+   "flank": 0.315,
+   "kingwalk": 0.12,
+   "writ": 0.335,
+   "crown": 0.195
+  },
+  {
+   "gen": "g026",
+   "trades": 0.145,
+   "centre": 0.185,
+   "castle": 0.205,
+   "knights": 0.245,
+   "queen": 0.24,
+   "flank": 0.395,
+   "kingwalk": 0.105,
+   "writ": 0.32,
+   "crown": 0.145
+  },
+  {
+   "gen": "g027",
+   "trades": 0.055,
+   "centre": 0.21,
+   "castle": 0.18,
+   "knights": 0.325,
+   "queen": 0.28,
+   "flank": 0.385,
+   "kingwalk": 0.155,
+   "writ": 0.295,
+   "crown": 0.18
+  },
+  {
+   "gen": "g028",
+   "trades": 0.135,
+   "centre": 0.185,
+   "castle": 0.155,
+   "knights": 0.29,
+   "queen": 0.23,
+   "flank": 0.325,
+   "kingwalk": 0.135,
+   "writ": 0.355,
+   "crown": 0.225
+  },
+  {
+   "gen": "g029",
+   "trades": 0.095,
+   "centre": 0.195,
+   "castle": 0.19,
+   "knights": 0.265,
+   "queen": 0.27,
+   "flank": 0.38,
+   "kingwalk": 0.15,
+   "writ": 0.36,
+   "crown": 0.185
+  },
+  {
+   "gen": "g030",
+   "trades": 0.11,
+   "centre": 0.19,
+   "castle": 0.145,
+   "knights": 0.25,
+   "queen": 0.32,
+   "flank": 0.3,
+   "kingwalk": 0.125,
+   "writ": 0.415,
+   "crown": 0.255
+  },
+  {
+   "gen": "g031",
+   "trades": 0.13,
+   "centre": 0.235,
+   "castle": 0.24,
+   "knights": 0.33,
+   "queen": 0.39,
+   "flank": 0.15,
+   "kingwalk": 0.115,
+   "writ": 0.345,
+   "crown": 0.195
+  }
+ ],
+ "champions": [
+  {
+   "net": "medium",
+   "sides": 632,
+   "score": 0.5103,
+   "trades": 0.1361,
+   "centre": 0.182,
+   "castle": 0.0617,
+   "knights": 0.3703,
+   "queen": 0.3228,
+   "flank": 0.2579,
+   "kingwalk": 0.1234,
+   "writ": 0.2437,
+   "crown": 0.1582
+  },
+  {
+   "net": "g005",
+   "sides": 1992,
+   "score": 0.4772,
+   "trades": 0.1114,
+   "centre": 0.2003,
+   "castle": 0.1611,
+   "knights": 0.3404,
+   "queen": 0.1852,
+   "flank": 0.3589,
+   "kingwalk": 0.119,
+   "writ": 0.3584,
+   "crown": 0.1847
+  },
+  {
+   "net": "g015",
+   "sides": 3200,
+   "score": 0.5078,
+   "trades": 0.1203,
+   "centre": 0.2594,
+   "castle": 0.1516,
+   "knights": 0.2956,
+   "queen": 0.26,
+   "flank": 0.3428,
+   "kingwalk": 0.1297,
+   "writ": 0.3422,
+   "crown": 0.1681
+  },
+  {
+   "net": "every challenger",
+   "sides": 5824,
+   "score": 0.5024,
+   "trades": 0.1186,
+   "centre": 0.2246,
+   "castle": 0.1681,
+   "knights": 0.2904,
+   "queen": 0.2776,
+   "flank": 0.3164,
+   "kingwalk": 0.1291,
+   "writ": 0.341,
+   "crown": 0.1837
+  }
+ ],
+ "branches": 400,
+ "branch_games_median": 14,
+ "styles": [
+  {
+   "key": 0,
+   "name": "Mixed",
+   "code": "\u00b7\u00b7",
+   "what": "No rule below holds under the branch more often than in the whole corpus by two standard errors.",
+   "n": 305,
+   "games": 4372,
+   "score": 0.529,
+   "se": 0.0069,
+   "draw": 0.1048,
+   "writ": 0.5533,
+   "crown": 0.3136,
+   "plies": 119.0,
+   "examples": [
+    "Nc3 a5",
+    "Nc3 c6",
+    "Nc3 e6",
+    "Nc3 Nf6"
+   ]
+  },
+  {
+   "key": 1,
+   "name": "Early trades",
+   "code": "ET",
+   "what": "Three or more of the side's first ten moves are captures.",
+   "n": 12,
+   "games": 172,
+   "score": 0.4302,
+   "se": 0.0349,
+   "draw": 0.1279,
+   "writ": 0.5698,
+   "crown": 0.3605,
+   "plies": 117.4,
+   "examples": [
+    "Nh3 f6",
+    "g4 f5",
+    "d3 b5",
+    "g4 e5"
+   ]
+  },
+  {
+   "key": 2,
+   "name": "Open centre",
+   "code": "OC",
+   "what": "The side moves both its d-pawn and its e-pawn two squares within its first ten moves.",
+   "n": 11,
+   "games": 200,
+   "score": 0.535,
+   "se": 0.0324,
+   "draw": 0.09,
+   "writ": 0.54,
+   "crown": 0.315,
+   "plies": 119.2,
+   "examples": [
+    "f3 a6",
+    "e4 h5",
+    "e4 b6",
+    "f3 Nh6"
+   ]
+  },
+  {
+   "key": 3,
+   "name": "Castled keep",
+   "code": "CK",
+   "what": "The side castles by its fifteenth move.",
+   "n": 3,
+   "games": 40,
+   "score": 0.55,
+   "se": 0.0725,
+   "draw": 0.05,
+   "writ": 0.4,
+   "crown": 0.25,
+   "plies": 109.0,
+   "examples": [
+    "Nc3 e5",
+    "e3 e5",
+    "Nc3 a6"
+   ]
+  },
+  {
+   "key": 4,
+   "name": "Knights first",
+   "code": "KF",
+   "what": "Two of the side's moves 2 to 5 are knight moves.",
+   "n": 25,
+   "games": 377,
+   "score": 0.4801,
+   "se": 0.0236,
+   "draw": 0.1061,
+   "writ": 0.5172,
+   "crown": 0.3077,
+   "plies": 114.6,
+   "examples": [
+    "d4 d5",
+    "a4 d5",
+    "e4 e5",
+    "a4 h6"
+   ]
+  },
+  {
+   "key": 5,
+   "name": "Queen raid",
+   "code": "QR",
+   "what": "The side's Queen leaves its home square in its moves 2 to 6.",
+   "n": 30,
+   "games": 458,
+   "score": 0.524,
+   "se": 0.0214,
+   "draw": 0.1092,
+   "writ": 0.5895,
+   "crown": 0.3428,
+   "plies": 120.9,
+   "examples": [
+    "d4 c5",
+    "e4 d5",
+    "b3 c6",
+    "c4 b5"
+   ]
+  },
+  {
+   "key": 6,
+   "name": "Flank storm",
+   "code": "FS",
+   "what": "Three or more of the side's first ten moves push a pawn on the a, b, g or h file.",
+   "n": 12,
+   "games": 185,
+   "score": 0.4811,
+   "se": 0.0337,
+   "draw": 0.0973,
+   "writ": 0.4811,
+   "crown": 0.2811,
+   "plies": 118.0,
+   "examples": [
+    "b4 g5",
+    "b4 b6",
+    "h3 b6",
+    "h4 b6"
+   ]
+  },
+  {
+   "key": 7,
+   "name": "King walk",
+   "code": "KW",
+   "what": "The side's King steps, without castling, in its moves 2 to 12.",
+   "n": 2,
+   "games": 20,
+   "score": 0.55,
+   "se": 0.1025,
+   "draw": 0.1,
+   "writ": 0.45,
+   "crown": 0.35,
+   "plies": 118.5,
+   "examples": [
+    "a3 f5",
+    "f4 Nc6"
+   ]
+  }
+ ],
+ "named_by_chance": 13.8,
+ "first_moves": [
+  {
+   "san": "f3",
+   "name": "Barnes",
+   "n": 330,
+   "score": 0.4742,
+   "style": "Open centre",
+   "z": 8.05
+  },
+  {
+   "san": "g4",
+   "name": "Grob",
+   "n": 314,
+   "score": 0.4713,
+   "style": "Flank storm",
+   "z": 5.45
+  },
+  {
+   "san": "g3",
+   "name": "King's fianchetto",
+   "n": 313,
+   "score": 0.5319,
+   "style": "Flank storm",
+   "z": 3.39
+  },
+  {
+   "san": "b3",
+   "name": "Nimzowitsch-Larsen",
+   "n": 313,
+   "score": 0.5208,
+   "style": "Mixed",
+   "z": 0.0
+  },
+  {
+   "san": "c3",
+   "name": "Saragossa",
+   "n": 304,
+   "score": 0.4852,
+   "style": "Queen raid",
+   "z": 13.35
+  },
+  {
+   "san": "a4",
+   "name": "Ware",
+   "n": 299,
+   "score": 0.4983,
+   "style": "Knights first",
+   "z": 4.07
+  },
+  {
+   "san": "h4",
+   "name": "K\u00e1das",
+   "n": 298,
+   "score": 0.5201,
+   "style": "Knights first",
+   "z": 3.33
+  },
+  {
+   "san": "d4",
+   "name": "Queen's pawn",
+   "n": 297,
+   "score": 0.5791,
+   "style": "Open centre",
+   "z": 2.91
+  },
+  {
+   "san": "e3",
+   "name": "Van 't Kruijs",
+   "n": 293,
+   "score": 0.5171,
+   "style": "Knights first",
+   "z": 6.05
+  },
+  {
+   "san": "Nh3",
+   "name": "Amar",
+   "n": 292,
+   "score": 0.5377,
+   "style": "Castled keep",
+   "z": 2.68
+  },
+  {
+   "san": "Na3",
+   "name": "Durkin",
+   "n": 291,
+   "score": 0.5447,
+   "style": "Mixed",
+   "z": 0.0
+  },
+  {
+   "san": "Nf3",
+   "name": "R\u00e9ti",
+   "n": 290,
+   "score": 0.4931,
+   "style": "Mixed",
+   "z": 0.0
+  },
+  {
+   "san": "Nc3",
+   "name": "Van Geet",
+   "n": 287,
+   "score": 0.5453,
+   "style": "Castled keep",
+   "z": 4.03
+  },
+  {
+   "san": "b4",
+   "name": "Polish",
+   "n": 286,
+   "score": 0.4493,
+   "style": "Flank storm",
+   "z": 4.86
+  },
+  {
+   "san": "h3",
+   "name": "Clemenz",
+   "n": 283,
+   "score": 0.5724,
+   "style": "Knights first",
+   "z": 4.34
+  },
+  {
+   "san": "f4",
+   "name": "Bird",
+   "n": 276,
+   "score": 0.5543,
+   "style": "Mixed",
+   "z": 0.0
+  },
+  {
+   "san": "c4",
+   "name": "English",
+   "n": 269,
+   "score": 0.5576,
+   "style": "Queen raid",
+   "z": 8.2
+  },
+  {
+   "san": "a3",
+   "name": "Anderssen",
+   "n": 268,
+   "score": 0.5112,
+   "style": "Flank storm",
+   "z": 3.99
+  },
+  {
+   "san": "e4",
+   "name": "King's pawn",
+   "n": 264,
+   "score": 0.6004,
+   "style": "Open centre",
+   "z": 8.59
+  },
+  {
+   "san": "d3",
+   "name": "Mieses",
+   "n": 257,
+   "score": 0.4825,
+   "style": "Mixed",
+   "z": 0.0
+  }
+ ],
+ "writ_games": 3204,
+ "counts": {
+  "coronation": 521,
+  "swap": 912,
+  "failed": 872,
+  "defeat": 2124,
+  "contested": 913,
+  "void": 10
+ },
+ "first_writ_median_ply": 76,
+ "writ_by_ply30": 98,
+ "tablebase_reach": {
+  "m7": {
+   "games": 2299,
+   "ply_median": 109,
+   "both_dead": 0,
+   "one_live": 229,
+   "both_live": 2070,
+   "writ_in_hand_and_a_candidate": 2298,
+   "writs_mean": 2.83
+  },
+  "m5": {
+   "games": 1406,
+   "ply_median": 126,
+   "both_dead": 1,
+   "one_live": 500,
+   "both_live": 905,
+   "writ_in_hand_and_a_candidate": 1401,
+   "writs_mean": 2.8
+  },
+  "end7": {
+   "games": 2299,
+   "both_dead": 434,
+   "one_live": 1286,
+   "both_live": 579,
+   "can_pass": 1808
+  }
+ },
+ "table_classes": [
+  {
+   "class": "K Q v K",
+   "men": 3,
+   "chess": 499968,
+   "here": 499968,
+   "states": 1,
+   "ratio": 1.0
+  },
+  {
+   "class": "K R v K",
+   "men": 3,
+   "chess": 499968,
+   "here": 24498432,
+   "states": 49,
+   "ratio": 49.0
+  },
+  {
+   "class": "K P v K",
+   "men": 3,
+   "chess": 387072,
+   "here": 24498432,
+   "states": 49,
+   "ratio": 63.3
+  },
+  {
+   "class": "K R v K R",
+   "men": 4,
+   "chess": 30498048,
+   "here": 73225813248,
+   "states": 2401,
+   "ratio": 2401.0
+  },
+  {
+   "class": "K R P v K",
+   "men": 4,
+   "chess": 23611392,
+   "here": 5154170112,
+   "states": 169,
+   "ratio": 218.3
+  },
+  {
+   "class": "K P P v K",
+   "men": 4,
+   "chess": 9096192,
+   "here": 2577085056,
+   "states": 169,
+   "ratio": 283.3
+  },
+  {
+   "class": "K R P v K R",
+   "men": 5,
+   "chess": 1416683520,
+   "here": 15153260129280,
+   "states": 8281,
+   "ratio": 10696.3
+  },
+  {
+   "class": "K N P P v K B",
+   "men": 6,
+   "chess": 33273870336,
+   "here": 1208808736289280,
+   "states": 22393,
+   "ratio": 36329.1
+  }
+ ],
+ "table_totals": [
+  {
+   "men": 3,
+   "chess": 4781952,
+   "here": 196995456,
+   "ratio": 41.2,
+   "bytes_here": 196995456
+  },
+  {
+   "men": 4,
+   "chess": 1398370176,
+   "here": 1278248194944,
+   "ratio": 914.1,
+   "bytes_here": 1278248194944
+  },
+  {
+   "men": 5,
+   "chess": 268814802816,
+   "here": 1140853670699904,
+   "ratio": 4244.0,
+   "bytes_here": 1140853670699904
+  },
+  {
+   "men": 6,
+   "chess": 38208616500096,
+   "here": 532868644254006144,
+   "ratio": 13946.3,
+   "bytes_here": 532868644254006144
+  }
+ ],
+ "books": [
+  {
+   "what": "the Mac's own book: theory and the games played in its lobby",
+   "file": "/Users/user/code/chess/data/book/known.sqlite",
+   "file_bytes": 24576,
+   "page_size": 4096,
+   "pages": 6,
+   "positions": 508,
+   "rows": 541,
+   "theory_rows": 273,
+   "visits": 8454,
+   "depth": 2,
+   "interior_pages": 1,
+   "leaf_pages": 4,
+   "rows_per_leaf": 134.5,
+   "bytes_per_row": 22.5,
+   "leaf_fill": 0.839,
+   "root_children": 4,
+   "inner_children": 0,
+   "by_ply": [
+    {
+     "ply": 2,
+     "edges": 2,
+     "playable": 0,
+     "visits": 2
+    },
+    {
+     "ply": 3,
+     "edges": 2,
+     "playable": 0,
+     "visits": 2
+    },
+    {
+     "ply": 4,
+     "edges": 3,
+     "playable": 0,
+     "visits": 3
+    },
+    {
+     "ply": 5,
+     "edges": 3,
+     "playable": 0,
+     "visits": 3
+    },
+    {
+     "ply": 6,
+     "edges": 3,
+     "playable": 0,
+     "visits": 3
+    },
+    {
+     "ply": 7,
+     "edges": 3,
+     "playable": 0,
+     "visits": 3
+    },
+    {
+     "ply": 8,
+     "edges": 3,
+     "playable": 0,
+     "visits": 3
+    },
+    {
+     "ply": 9,
+     "edges": 3,
+     "playable": 0,
+     "visits": 3
+    },
+    {
+     "ply": 10,
+     "edges": 6,
+     "playable": 0,
+     "visits": 6
+    },
+    {
+     "ply": 11,
+     "edges": 7,
+     "playable": 0,
+     "visits": 7
+    },
+    {
+     "ply": 12,
+     "edges": 12,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 13,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 14,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 15,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 16,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 17,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 18,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 19,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 20,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 21,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 22,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 23,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 24,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 25,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 26,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 27,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 28,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    },
+    {
+     "ply": 29,
+     "edges": 13,
+     "playable": 0,
+     "visits": 13
+    }
+   ],
+   "playable_rows": 0,
+   "seen3_rows": 0,
+   "sample": [],
+   "blend_positions": 244
+  },
+  {
+   "what": "theory alone: the thirty lines, as every machine seeds it",
+   "file": "/Users/user/code/treadcore/build/queue/grove/plan/lineage/known-tree/theory/book/known.sqlite",
+   "file_bytes": 16384,
+   "page_size": 4096,
+   "pages": 4,
+   "positions": 244,
+   "rows": 273,
+   "theory_rows": 273,
+   "visits": 8050,
+   "depth": 2,
+   "interior_pages": 1,
+   "leaf_pages": 2,
+   "rows_per_leaf": 136.0,
+   "bytes_per_row": 23.9,
+   "leaf_fill": 0.897,
+   "root_children": 2,
+   "inner_children": 0,
+   "by_ply": [],
+   "playable_rows": 0,
+   "seen3_rows": 0,
+   "sample": [],
+   "blend_positions": 244
+  },
+  {
+   "what": "theory and all 5824 gauntlet games, learned by bin/book.php for this report",
+   "file": "/Users/user/code/treadcore/build/queue/grove/plan/lineage/known-tree/fleet/book/known.sqlite",
+   "file_bytes": 4108288,
+   "page_size": 4096,
+   "pages": 1003,
+   "positions": 147113,
+   "rows": 153774,
+   "theory_rows": 273,
+   "visits": 182692,
+   "depth": 3,
+   "interior_pages": 9,
+   "leaf_pages": 993,
+   "rows_per_leaf": 153.9,
+   "bytes_per_row": 21.0,
+   "leaf_fill": 0.905,
+   "root_children": 8,
+   "inner_children": 124.1,
+   "by_ply": [
+    {
+     "ply": 0,
+     "edges": 16,
+     "playable": 16,
+     "visits": 4704
+    },
+    {
+     "ply": 1,
+     "edges": 389,
+     "playable": 389,
+     "visits": 5670
+    },
+    {
+     "ply": 2,
+     "edges": 1722,
+     "playable": 783,
+     "visits": 5788
+    },
+    {
+     "ply": 3,
+     "edges": 3424,
+     "playable": 540,
+     "visits": 5808
+    },
+    {
+     "ply": 4,
+     "edges": 4330,
+     "playable": 307,
+     "visits": 5804
+    },
+    {
+     "ply": 5,
+     "edges": 5071,
+     "playable": 145,
+     "visits": 5816
+    },
+    {
+     "ply": 6,
+     "edges": 5397,
+     "playable": 64,
+     "visits": 5816
+    },
+    {
+     "ply": 7,
+     "edges": 5581,
+     "playable": 30,
+     "visits": 5823
+    },
+    {
+     "ply": 8,
+     "edges": 5676,
+     "playable": 18,
+     "visits": 5826
+    },
+    {
+     "ply": 9,
+     "edges": 5734,
+     "playable": 7,
+     "visits": 5824
+    },
+    {
+     "ply": 10,
+     "edges": 5767,
+     "playable": 4,
+     "visits": 5827
+    },
+    {
+     "ply": 11,
+     "edges": 5791,
+     "playable": 2,
+     "visits": 5825
+    },
+    {
+     "ply": 12,
+     "edges": 5799,
+     "playable": 1,
+     "visits": 5821
+    },
+    {
+     "ply": 13,
+     "edges": 5809,
+     "playable": 1,
+     "visits": 5822
+    },
+    {
+     "ply": 14,
+     "edges": 5814,
+     "playable": 0,
+     "visits": 5824
+    },
+    {
+     "ply": 15,
+     "edges": 5819,
+     "playable": 0,
+     "visits": 5826
+    },
+    {
+     "ply": 16,
+     "edges": 5821,
+     "playable": 0,
+     "visits": 5828
+    },
+    {
+     "ply": 17,
+     "edges": 5822,
+     "playable": 0,
+     "visits": 5831
+    },
+    {
+     "ply": 18,
+     "edges": 5821,
+     "playable": 0,
+     "visits": 5831
+    },
+    {
+     "ply": 19,
+     "edges": 5819,
+     "playable": 0,
+     "visits": 5828
+    },
+    {
+     "ply": 20,
+     "edges": 5817,
+     "playable": 0,
+     "visits": 5824
+    },
+    {
+     "ply": 21,
+     "edges": 5813,
+     "playable": 0,
+     "visits": 5819
+    },
+    {
+     "ply": 22,
+     "edges": 5810,
+     "playable": 0,
+     "visits": 5818
+    },
+    {
+     "ply": 23,
+     "edges": 5810,
+     "playable": 0,
+     "visits": 5820
+    },
+    {
+     "ply": 24,
+     "edges": 5810,
+     "playable": 0,
+     "visits": 5822
+    },
+    {
+     "ply": 25,
+     "edges": 5811,
+     "playable": 0,
+     "visits": 5821
+    },
+    {
+     "ply": 26,
+     "edges": 5809,
+     "playable": 0,
+     "visits": 5810
+    },
+    {
+     "ply": 27,
+     "edges": 5804,
+     "playable": 0,
+     "visits": 5805
+    },
+    {
+     "ply": 28,
+     "edges": 5797,
+     "playable": 0,
+     "visits": 5798
+    },
+    {
+     "ply": 29,
+     "edges": 5798,
+     "playable": 0,
+     "visits": 5799
+    }
+   ],
+   "playable_rows": 1419,
+   "seen3_rows": 2307,
+   "sample": [
+    [
+     -8861520648105901389,
+     "b1c3",
+     2,
+     0,
+     1,
+     0,
+     2
+    ],
+    [
+     -8861520648105901389,
+     "d2d3",
+     1,
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     -8861520648105901389,
+     "d2d4",
+     5,
+     1,
+     6,
+     0,
+     2
+    ],
+    [
+     -8861520648105901389,
+     "e2e4",
+     6,
+     2,
+     1,
+     0,
+     2
+    ],
+    [
+     -8861478937702242539,
+     "f1c4",
+     0,
+     0,
+     1,
+     0,
+     8
+    ]
+   ],
+   "blend_positions": 1830
+  }
+ ],
+ "learn": {
+  "seconds": 122,
+  "rc": 255,
+  "games": 5824,
+  "plies": 174642,
+  "said": "learned 5824 games, 174642 positions; then PHP Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 2097152 bytes) in src/AI/KnownSpace.php on line 47, KnownSpace->load() called by bin/book.php line 38",
+  "memory_limit_hit": true,
+  "load_peak_mb": 224,
+  "load_seconds": 0.3
+ },
+ "play": [
+  {
+   "level": "easy",
+   "book": "theory",
+   "games": 400,
+   "score": 0.5238,
+   "se": 0.0241,
+   "z": 0.99,
+   "wins": 195,
+   "draws": 29,
+   "losses": 176,
+   "book_moves": 0.81,
+   "last_book_ply": 1.11,
+   "max_book_ply": 5,
+   "plies": 121.8,
+   "as_white": 0.48,
+   "as_black": 0.568
+  },
+  {
+   "level": "easy",
+   "book": "fleet",
+   "games": 400,
+   "score": 0.5075,
+   "se": 0.0237,
+   "z": 0.32,
+   "wins": 182,
+   "draws": 42,
+   "losses": 176,
+   "book_moves": 1.49,
+   "last_book_ply": 2.48,
+   "max_book_ply": 6,
+   "plies": 123.3,
+   "as_white": 0.537,
+   "as_black": 0.477
+  },
+  {
+   "level": "medium",
+   "book": "theory",
+   "games": 160,
+   "score": 0.4844,
+   "se": 0.0375,
+   "z": -0.42,
+   "wins": 69,
+   "draws": 17,
+   "losses": 74,
+   "book_moves": 1.18,
+   "last_book_ply": 1.86,
+   "max_book_ply": 7,
+   "plies": 128.0,
+   "as_white": 0.506,
+   "as_black": 0.463
+  },
+  {
+   "level": "medium",
+   "book": "fleet",
+   "games": 80,
+   "score": 0.525,
+   "se": 0.0518,
+   "z": 0.48,
+   "wins": 36,
+   "draws": 12,
+   "losses": 32,
+   "book_moves": 1.74,
+   "last_book_ply": 2.98,
+   "max_book_ply": 8,
+   "plies": 125.6,
+   "as_white": 0.5,
+   "as_black": 0.55
+  }
+ ],
+ "pass": {
+  "fen": "8/3k4/8/3K4/3P4/8/8/8 w - - 0 40",
+  "writs": {
+   "1": 1,
+   "-1": 1
+  },
+  "canWrit": true,
+  "legal": [
+   "d5e5",
+   "d5c5",
+   "d5e4",
+   "d5c4",
+   "W@d4 (Writ)"
+  ],
+  "lines": [
+   {
+    "elections": true,
+    "moves": "Ke5 Kc8 d5 Kd7 d6 Kd8 Ke6 Ke8 W@d6 Kd8 d7 Kc7 Ke7 Kc6 d8=Q",
+    "status": "playing",
+    "promoted": true
+   },
+   {
+    "elections": false,
+    "moves": "Ke5 Kc8 d5 Kd7 d6 Kd8 Kd5 Kd7 Ke5 Kd8 Kd5 Kd7 Kc5 Kd8 Kd4 Ke8 Ke4 Kd8 Ke5 Kd7 Kd5 Kd8 Kc6 Kc8 Kc5 Kd8 Kc4 Ke8 Kd4 Kd8 Ke5 Kd7 Kd5 Kd8 Kc6 Kc8 d7+ Kd8 Kc5 Kxd7",
+    "status": "draw",
+    "promoted": false
+   }
+  ]
+ }
+}

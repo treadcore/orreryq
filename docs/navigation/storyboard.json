@@ -1,0 +1,558 @@
+{
+ "title": "The Screen That Moved by Itself",
+ "subtitle": "one table of pages, a navigator only a hand moves, and a queue held, not erased",
+ "byline": "treadcore and the Orrery fleet  ·  24 November 2026",
+ "slug": "navigation",
+ "report": "navigation-lab-report",
+ "drawn_by": "tools/report/navigation_film.py",
+ "youtube_title": "The Screen That Moved by Itself: why a console's pages flipped with no click, and the navigator that fixed it",
+ "blurb": "Orrery is one Mac directing ten computers to improve a game's artificial players. This film follows the lab report of 24 November 2026: the screens seemed to flip by themselves; the page never moved, but two answers in five came back without the queue, and every page that reads it drew the same screen. A navigation module now keeps one table of 39 pages, moves only for a hand and logs every move; a missing queue is held and said; and 111 flags turned out to be eight things.",
+ "eyebrow": "Orreryq &middot; the console &middot; 24 November 2026",
+ "lede": "The film of the lab report <a href=\"navigation-lab-report.html\">The Screen That Moved by Itself</a>: why Orrery's pages seemed to flip with no click, the hierarchy that disagreed with itself, the navigator that replaced it, and the 111 flags that were eight things.",
+ "made": "<dt>The pictures</dt><dd>Frames of Orrery drawn by its own <code>--frame</code> renderer, before and after the change, doubled pixel for pixel (<code>navigation_film.py pictures</code>); each is shown whole and then entered stop by stop.</dd>\n<dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s and <code>hearth-regulation_film.py</code>'s, drawn from this film's storyboard.</dd>\n<dt>Not done</dt><dd>The film has no sound.</dd>",
+ "closing": [
+  "An answer that knows less does not erase one that knew more,",
+  "and only a hand moves the console."
+ ],
+ "credits": [
+  "Orrery  ·  treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Opus 5.5)",
+  "MIT License  ·  Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "four",
+ "scenes": [
+  {
+   "id": "cold",
+   "kind": "cards",
+   "name": "The page never moved",
+   "say": "Paul said the screens of Orrery flip by themselves, at odd moments, with no click. | The page never moved. The window's log had a hundred and thirty-eight lines, and not one said when. | The keeper's status took fifteen to thirty-five seconds, against a limit of twenty. | So two answers in five came back without the queue, and every page that reads it drew the same screen.",
+   "head": "24 NOVEMBER 2026  ·  THE SCREEN THAT MOVED",
+   "title": "The page never moved.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": 0,
+       "col": "line",
+       "head": "orrery.log",
+       "big": "138",
+       "words": "lines, every one “window open”, none with a time"
+      },
+      {
+       "cue": 1,
+       "col": "red",
+       "head": "the keeper's status",
+       "big": "15–35 s",
+       "words": "against a timeout of 20 s"
+      },
+      {
+       "cue": 2,
+       "col": "cpu",
+       "head": "pictures of the live window",
+       "big": "36 of 57",
+       "words": "the same screen, whatever page was asked"
+      },
+      {
+       "cue": 2,
+       "col": "main",
+       "head": "open flags",
+       "big": "111",
+       "words": "and only eight things behind them"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "The screen that moved by itself. One table of pages, a navigator only a hand moves, and a queue that is held, not erased."
+  },
+  {
+   "id": "act1",
+   "kind": "act",
+   "name": "Part one: the flip",
+   "say": "Part one. The flip.",
+   "part": "PART ONE",
+   "big": "THE FLIP",
+   "sub": "an answer that knew less, drawn as another screen",
+   "col": "red"
+  },
+  {
+   "id": "four",
+   "kind": "zoom",
+   "name": "Four keys, one screen",
+   "file": "film-four-pages-before.png",
+   "size": [
+    2820,
+    1740
+   ],
+   "head": "FIG. 1  ·  FOUR RESULTS PAGES, ONE ANSWER",
+   "say": "Four keys lit in the Results column: Generations, Nets, Videos and Growth. | Each drew the same thing: the screen meant for a queue that is not there. | None of those four pages reads the queue at all. | Half a minute later the next answer put each page back. That was the flip.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      0,
+      1400,
+      860
+     ],
+     "head": "Results · Generations",
+     "words": "the Generations key is lit; the body is the no-queue screen",
+     "col": "cpu",
+     "pad": 0.04
+    },
+    {
+     "cue": 1,
+     "r": [
+      1420,
+      0,
+      1400,
+      860
+     ],
+     "head": "Results · Nets",
+     "words": "the Nets key is lit; the body is the same screen",
+     "col": "red",
+     "pad": 0.04
+    },
+    {
+     "cue": 2,
+     "r": [
+      0,
+      0,
+      2820,
+      1740
+     ],
+     "head": "four keys, one screen",
+     "words": "Generations, Nets, Videos, Growth: none of them reads the queue",
+     "col": "main",
+     "pad": 0.02
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "timing",
+   "kind": "table",
+   "name": "Twenty seconds",
+   "head": "THE KEEPER'S STATUS, TIMED AS THE WINDOW RUNS IT",
+   "say": "The pages' document asks the keeper for its status, and gives it twenty seconds. | Timed five times, it took twenty-eight, thirty-five, sixteen, sixteen and fifteen. | Two in five ran over, and each of those answers came back with no queue. | Under a profiler, one status opened three hundred and fifteen thousand job files.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "read",
+     "w": 520
+    },
+    {
+     "x": 620,
+     "head": "seconds",
+     "w": 520
+    },
+    {
+     "x": 1180,
+     "head": "against 20 s",
+     "w": 680
+    }
+   ],
+   "rows": [
+    {
+     "cue": 0,
+     "col": "red",
+     "cells": [
+      "1",
+      "28.4",
+      "over: no queue"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "red",
+     "cells": [
+      "2",
+      "34.7",
+      "over: no queue"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "cpu",
+     "cells": [
+      "3, 4, 5",
+      "15.8, 15.6, 15.0",
+      "inside"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "main",
+     "cells": [
+      "one status, profiled",
+      "27.2",
+      "314,978 job files opened"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "kind": "zoom",
+   "name": "The same answer, drawn twice",
+   "file": "film-nets-before-after.png",
+   "size": [
+    3378,
+    1032
+   ],
+   "head": "FIG. 2  ·  ONE ANSWER WITH NO QUEUE, OLD AND NEW",
+   "say": "The rule now is that an answer which knows less does not erase one that knew more. | Here is one saved answer with no queue in it. The old program draws the idle screen. | The new one draws the page that was asked for: twenty-three nets.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      0,
+      1680,
+      1032
+     ],
+     "head": "before",
+     "words": "Results, Nets, drawn as the no-queue screen",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1698,
+      0,
+      1680,
+      1032
+     ],
+     "head": "after",
+     "words": "Results, Nets, drawn as Nets: the register of 23",
+     "col": "main",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "held",
+   "kind": "zoom",
+   "name": "Held, and a notice",
+   "file": "film-held-notice.png",
+   "size": [
+    2800,
+    600
+   ],
+   "head": "FIG. 3  ·  A HELD QUEUE, AND A NOTICE",
+   "say": "When an answer comes without its queue, the last queue is kept, and the page says how old it is, in amber. | And work that finishes elsewhere no longer moves the window. A staged recipe used to throw it to Sessions a minute after the click. Now it waits in the header until a hand presses it.",
+   "stops": [
+    {
+     "cue": -1,
+     "r": [
+      300,
+      180,
+      2000,
+      60
+     ],
+     "head": "held",
+     "words": "the queue as read at 10:41:55, and why the newest had none",
+     "col": "cpu",
+     "pad": 0.25
+    },
+    {
+     "cue": 0,
+     "r": [
+      1630,
+      10,
+      740,
+      60
+     ],
+     "head": "a notice, not a move",
+     "words": "boburner: its command waits in Sessions",
+     "col": "main",
+     "pad": 0.35
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "act2",
+   "kind": "act",
+   "name": "Part two: the hierarchy",
+   "say": "Part two. The hierarchy.",
+   "part": "PART TWO",
+   "big": "THE HIERARCHY",
+   "sub": "four lists that disagreed, and one table",
+   "col": "cpu"
+  },
+  {
+   "id": "columns",
+   "kind": "zoom",
+   "name": "The column that moved",
+   "file": "film-columns.png",
+   "size": [
+    1276,
+    1040
+   ],
+   "head": "FIG. 4  ·  THE QUEUE CHAPTER'S COLUMN, IN ITS TWO VIEWS",
+   "say": "The Queue chapter's pages are drawn by two views, and each drew its own column. | Before, one had Heat and the other did not, so every key from Board down moved a row under the pointer. | Now both come from one table, key for key.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      0,
+      608,
+      1040
+     ],
+     "head": "before",
+     "words": "Queue: Fleet, Runs, Heat, Board. Pipeline: Fleet, Runs, Board.",
+     "col": "red",
+     "pad": 0.05
+    },
+    {
+     "cue": 1,
+     "r": [
+      668,
+      0,
+      608,
+      1040
+     ],
+     "head": "after",
+     "words": "the same ten keys in the same rows",
+     "col": "main",
+     "pad": 0.05
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "navigator",
+   "kind": "cards",
+   "name": "The navigator",
+   "say": "The new navigation module keeps one table of thirty-nine pages; the menu and the columns are read from it. | A tab opens the page its chapter last showed, and the three views no longer share one page number. | Every move names its hand, a tab, a key, a digit or the menu, and is written in the log with its time. | And the place survives a restart, so an update opens the window where it was.",
+   "head": "SRC/ROUTE.RS  ·  ONLY A HAND MOVES THE CONSOLE",
+   "title": "Every move names its hand.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "cpu",
+       "head": "one table",
+       "big": "39",
+       "words": "pages; the columns and the menu read it"
+      },
+      {
+       "cue": 0,
+       "col": "line",
+       "head": "memory",
+       "big": "each",
+       "words": "chapter and view keeps the page it last showed"
+      },
+      {
+       "cue": 1,
+       "col": "main",
+       "head": "the log",
+       "big": "10:34:41",
+       "words": "move Results › Candidates → Generations (column key)"
+      },
+      {
+       "cue": 2,
+       "col": "gpu",
+       "head": "kept",
+       "big": "restart",
+       "words": "an update reopens the window where it was"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act3",
+   "kind": "act",
+   "name": "Part three: the flags",
+   "say": "Part three. The flags.",
+   "part": "PART THREE",
+   "big": "THE FLAGS",
+   "sub": "a hundred and eleven, and eight things",
+   "col": "main"
+  },
+  {
+   "id": "flags",
+   "kind": "table",
+   "name": "Over, and standing",
+   "head": "111 OPEN FLAGS, READ AGAINST THE FLEET NOW",
+   "say": "A flag carries the hour in its name, so a lane that is down for a night raises ten. | Sixty-three said a lane could not be reached, and twenty-nine that a machine ran hot. Every one of those is over now. | Eight stand: the switch for automatic restarts, two disks over their limits, and five segments that wait for calber. | A sweep now closes the flags that are over every five minutes, and says why.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "kind",
+     "w": 380
+    },
+    {
+     "x": 470,
+     "head": "open",
+     "w": 220
+    },
+    {
+     "x": 720,
+     "head": "over",
+     "w": 220
+    },
+    {
+     "x": 970,
+     "head": "what is left",
+     "w": 900
+    }
+   ],
+   "rows": [
+    {
+     "cue": 0,
+     "col": "main",
+     "cells": [
+      "host",
+      "63",
+      "63",
+      "every lane answers or was removed"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "main",
+     "cells": [
+      "heat",
+      "29",
+      "29",
+      "every machine under its limit"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "main",
+     "cells": [
+      "crucible, boot, watch",
+      "10",
+      "10",
+      "islands at no failures; the planner 7 s a pass"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "red",
+     "cells": [
+      "size",
+      "3",
+      "1",
+      "the Mac 33.7 GB, macmini 21.5 GB: purge or raise"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "red",
+     "cells": [
+      "stranded",
+      "5",
+      "0",
+      "calber's island: Add calber, or cancel"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "red",
+     "cells": [
+      "restart",
+      "1",
+      "0",
+      "auto-restart on, after the census fix"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "answers",
+   "kind": "cards",
+   "name": "Three answers",
+   "say": "Should every flag be acknowledged? No. That would move calber's five segments to other cards, and close the restart flag without turning restarts back on. | Must a person tend the flags? Only the eight decisions. | Must a person promote? No. Auto mode promoted r three forty to main on the twenty-first; nothing has passed the bar since.",
+   "head": "WHAT PAUL ASKED",
+   "title": "Three questions, three answers.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "red",
+       "head": "acknowledge all?",
+       "big": "no",
+       "words": "it would unpin calber's five segments and close the restart flag undecided"
+      },
+      {
+       "cue": 0,
+       "col": "cpu",
+       "head": "tend the flags?",
+       "big": "8",
+       "words": "decisions; the sweep closes the rest"
+      },
+      {
+       "cue": 1,
+       "col": "main",
+       "head": "promote by hand?",
+       "big": "no",
+       "words": "auto mode on; r0340 to main on 21 November"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ledger",
+   "kind": "ledger2",
+   "name": "Done, and open",
+   "title": "Done, and open",
+   "left": "done",
+   "right": "open",
+   "say": "Done. | The navigator and the held queue, four hundred and fifty-one tests. The sweep, fifty claims. The Watch chapter's path. | Open. | The keeper's status still reads every job file. saskatchewan's two lanes share one checkout and delete each other's census. And a click that only brings the window forward is still a click.",
+   "good": [
+    {
+     "cue": 0,
+     "words": "src/route.rs and src/feed.rs: one table, a hand for every move, a held queue; 451 tests pass."
+    },
+    {
+     "cue": 0,
+     "words": "tools/flags.py: 103 of 111 flags over; the sweep runs every five minutes; 50 claims."
+    },
+    {
+     "cue": 0,
+     "words": "Watch, Lab: copal's launcher names ~/code/copal; nine machines on the page."
+    }
+   ],
+   "step": [
+    {
+     "cue": 2,
+     "words": "1. Read each job folder once a status: most of 27 s gone, and no answer without its queue."
+    },
+    {
+     "cue": 2,
+     "words": "2. A census folder per job, so saskatchewan's two lanes stop deleting each other's; then auto-restart on."
+    },
+    {
+     "cue": 2,
+     "words": "3. Prove whether the click that only focuses the window presses what is under it."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "An answer that knows less does not erase one that knew more, and only a hand moves the console."
+  }
+ ]
+}

@@ -1040,12 +1040,12 @@
   },
   {
    "key": "Projects",
-   "does": "Says which machine works on what: treadcore or crucible.",
+   "does": "Says which machine works on what: treadcore, crucible or Parliament Chess.",
    "ties": "Sets which lanes feed the dial track and which feed the GPU track.",
    "drawn": "A grid of machines by projects, because that is the only question it answers.",
    "look": "A machine on no project, or a project paused and forgotten.",
    "sim": "Nothing runs here. It chooses who runs what.",
-   "helps": "Directly: CPU lanes on treadcore can reach the game, and GPU lanes on crucible cannot yet."
+   "helps": "Directly: CPU lanes on treadcore can reach the game, and GPU lanes on crucible cannot yet. Parliament Chess trains its nets on the lanes with PHP and a CUDA lane, and never touches the game."
   },
   {
    "key": "Queue/Fleet",
@@ -1370,6 +1370,15 @@
    "look": "The newest film at the top, its length and chapters; the chapter marks under it are the lines to paste into a video site's description.",
    "sim": "Nothing: these are the montage's finished films, crucible's world duels filmed from one start.",
    "helps": "The film leaves the fleet: the generations shown to someone who has not seen the console."
+  },
+  {
+   "key": "Results/Lineage",
+   "does": "Every project's generations drawn the same way, a tab a kind of picture: the timeline of verdicts with each one's z against its own bar and up to six secondary measures; the colour chart of changes, a row a generation and a column a named part; the net of the chosen generation lit by its activations, or by the change from the one it began from; for Parliament Chess the chosen games on a board and the known space as a tree with its branch styles; every film of the project.",
+   "ties": "tools/report/lineage.py writes QUEUE/plan/lineage/PROJECT.json: lineage_pc.py from Parliament's nets and gauntlets in QUEUE/results, lineage_grove.py from treadcore's line and crucible's milestones. The view asks for fresh copies when they are ten minutes old; the page reads the files itself. Games, tree and films are files beside them (parliament_film.py, known_tree.py, lineage_film.py).",
+   "drawn": "One shape of document and no project's name in the code, so a fourth project is a fourth file. A number a project does not keep is absent, never a nought; a tab a project has no file for is not drawn (Paul, 26 November: \"all the analysis we do for generation of the grove to be also applied to Parliament Chess, Crucible, and Treadcore ... a color chart of changes\").",
+   "look": "On the Timeline, whether the kept generations stand clear of the line that means no better, or sit inside its noise. On Changes, a row that is blank (nothing moved: g016 is the champion's own weights and still scored 52.5%) and a column that is always bright. On Net, units that never fire, and what woke or fell silent against the generation before.",
+   "sim": "Nothing. Parliament's nets are run over 113 positions of six classic games by tools/report/lineage_pc.py when a generation is new; every other number is read from files the fleet already wrote.",
+   "helps": "Three learning projects can be read with one habit, and what a generation changed can be seen beside whether it was kept."
   }
  ]
 }

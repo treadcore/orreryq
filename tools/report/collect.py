@@ -67,6 +67,14 @@ CARDS = {
                       "which made each of 38 builds a different application, and a shell script as the bundle's executable, which "
                       "left the bundle with no code on record. Orrery now signs with one self-signed identity of its own and names "
                       "its binary as the executable; a grant given to one build was honoured by the next, with no question asked."),
+    "scalars": ("Search · the scalars that win",
+                "Every census since 26 October read against its own defaults and fitted, so that a dial moved beside another is not credited with its gain. On today's brain one scalar wins: ore_reach 40 to 20, +0.59 a seat over 100,402 seeds. Orrery's guard had held all 21 candidates carrying it on one gauntlet file whose ore deposit sat 28 tiles from the base; the file is changed (treadcore LR 159, not yet pushed). On the GPU, a calber migrant swept boburner's population on 16 November and took the best C7 lineage with it; a champion now joins an island's population only if it carries away no floor the island holds."),
+    "navigation": ("Console · the screen that moved",
+                   "Some screens showed loading errors and the screens flipped with no click. The page never moved: the keeper's "
+                   "status took 15 to 35 s against a 20 s timeout, so two answers in five had no queue, and every Queue, Results and "
+                   "Settings page drew the same no-queue screen until the next. A navigation module now holds one table of 39 pages, "
+                   "moves only for a hand and logs every move with its time and cause; a missing queue is held and said; the 111 "
+                   "open flags were eight things, and a sweep closes the 103 that are over."),
     "orreryq": ("The whole · the Orrery Q process",
                 "Orrery from the outside in: the centre and its orbits, the application as UML, every one of its 39 pages with what it "
                 "is for in a dataset's terms, then one CPU generation and one GPU generation followed from the first question to the "

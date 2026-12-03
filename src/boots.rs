@@ -192,6 +192,11 @@ fn nice(k: &str) -> &str {
         "secure_boot" => "Secure Boot",
         "boot_entry" => "booted from",
         "boot_entries" => "boot entries",
+        // The boot list read by name (boots.py, 26 November): what can start the machine, what is
+        // only plugged in, and the disks that are part of it.
+        "loaders" => "boot loaders",
+        "devices" => "removable devices listed",
+        "disks" => "fixed disks listed",
         "gpu" => "GPU",
         other => other,
     }

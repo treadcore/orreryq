@@ -94,6 +94,12 @@ pub struct UiState {
     pub keeper_press: Option<&'static str>,
     /// Stop was pressed once: the next press stops. Start never asks twice.
     pub keeper_armed: bool,
+    /// Where a hand asked to go this frame, and which hand: a tab, a column key, a Command digit,
+    /// a notice (route.rs). The window's navigator takes it after the frame; nothing else moves it.
+    pub go: Option<(crate::route::Ask, crate::route::By)>,
+    /// A notice waiting in the header for a hand: what it says, and where pressing it goes. The
+    /// loop sets it each frame from the navigator (nav::notice draws it).
+    pub notice: Option<(String, crate::route::Route)>,
     /// What is under the pointer this frame: the thing, and its lines. The last asked wins,
     /// because what is drawn last is on top.
     tip: Option<(Rect, Vec<String>)>,

@@ -278,7 +278,7 @@ mod tests {
         for v in View::ALL {
             match v {
                 View::Queue => keys.extend(["Queue/Fleet", "Queue/Runs"].map(String::from)),
-                View::Pipeline => keys.extend(crate::pipeline::PAGES.iter().map(|p| format!("Pipeline/{}", p))),
+                View::Pipeline => keys.extend(crate::route::numbers(View::Pipeline).iter().filter_map(|n| crate::route::Route { view: View::Pipeline, n: *n }.page()).map(|p| format!("Pipeline/{}", p.key))),
                 View::Results => {
                     keys.extend(["Results/Candidates", "Results/Found", "Results/Net", "Results/Flags", "Results/Growth", "Results/Recordings", "Results/Montage", "Results/Videos"].map(String::from));
                     keys.extend(crate::analysis::TABS.iter().map(|t| format!("Results/Algorhythm/{}", t)));

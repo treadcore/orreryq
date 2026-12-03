@@ -15,7 +15,7 @@ temperature'."
     hearth.py QUEUE mode off|advise|act|full       advise (the default) computes and says; act does;
                                                    full is full tilt: every machine computes and the room is not held
     hearth.py QUEUE set KEY VALUE                  a gain or a rule (`set` alone lists them, with units)
-    hearth.py QUEUE station KSEA                   which weather station's observation is the outside
+    hearth.py QUEUE station KBFI                   which weather station's observation is the outside
     hearth.py QUEUE machine NAME keep on|off | mac AA:BB:.. | broadcast ADDR | port N
                                   | busy_w W | idle_w W | order N | wol on|off   (QUEUE/hearth/machines.json)
     hearth.py QUEUE outside                        fetch the outside temperature now (the airport's observation)
@@ -86,9 +86,12 @@ a machine's lanes all together or a card's lane alone, so "the CPU lanes alone" 
 pause NAME, then resume NAME-cuda.
 
 State is QUEUE/hearth/: probes.json, machines.json, state.json, plan.json, log.jsonl (what was
-done), record.tsv (each pass: time, room, outside, watts, watts wanted), outside.tsv. Nothing
-outside it is written. HEARTH_QUEUE and HEARTH_SSH name stand-in commands, HEARTH_OUTSIDE_URL a
-stand-in observation and HEARTH_NOW a clock, for tools/hearth-check.sh.
+done), record.tsv (each pass: time, room, outside, watts, watts wanted), outside.tsv, power.json and
+power.log (each power order, and what answered). Nothing outside it is written, with one exception:
+a machine powered off that does not answer its wake packet raises a flag in QUEUE/flags (kind
+`power`, once a power-off), because a machine hung at its power-off cannot be woken and wants a hand.
+HEARTH_QUEUE and HEARTH_SSH name stand-in commands, HEARTH_OUTSIDE_URL a stand-in observation and
+HEARTH_NOW a clock, for tools/hearth-check.sh.
 """
 import contextlib
 import io
@@ -159,7 +162,7 @@ def state(q):
     st = load(hp(q, "state.json"), {}) or {}
     st.setdefault("mode", "advise")
     st.setdefault("target_c", None)
-    st.setdefault("outside_station", "KSEA")
+    st.setdefault("outside_station", "KBFI")   # Boeing Field, the nearest ASOS (Paul, 27 November); it was SeaTac
     st.setdefault("set", {})
     st.setdefault("held", {})      # machine -> {"cpu"|"card"|"off": {"t", "w"}}: what this controller did
     st.setdefault("added", {})     # machine -> {"t", "w"}: a resume not yet in the watts read
@@ -319,6 +322,9 @@ def last_outside(q, station):
     return None
 
 
+STATION_PLACES = {"KSEA": "SeaTac airport (KSEA)", "KBFI": "Boeing Field (KBFI)"}
+
+
 def fetch_outside(q, st, t):
     """The station's latest observation, appended to outside.tsv and made a probe. (degrees C or
     None, what to say). THE REQUEST CARRIES NOTHING OF THIS HOUSE: a generic client name, no more.
@@ -341,7 +347,7 @@ def fetch_outside(q, st, t):
     key = "outside.%s.c" % station.lower()
     reg = load(hp(q, "probes.json"), {}) or {}
     if key not in reg:
-        reg[key] = {"machine": "", "place": "SeaTac airport (KSEA)" if station == "KSEA" else pr.get("stationName") or station,
+        reg[key] = {"machine": "", "place": STATION_PLACES.get(station) or pr.get("stationName") or station,
                     "role": "outside", "source": "nws", "station": station}
         save(q, "probes.json", reg)
     return c, "%s: %.1f C (%.1f F), observed %s ago (%s)" % (station, c, f_of(c), ago(max(0, t - obs)), stamp)
@@ -720,6 +726,125 @@ def power_note(q, name, **kv):
     save(q, "power.json", doc)
 
 
+def power_say(q, line):
+    """One line of QUEUE/hearth/power.log, the record `power_history` reads. Written here and not left to
+    whoever redirected this process's output: an order seen through by hand in a terminal is on record too."""
+    with open(hp(q, "power.log"), "a") as f:
+        f.write(line.rstrip("\n") + "\n")
+    if sys.stdout.isatty():
+        print(line)
+
+
+def power_history(q, name=None):
+    """WHAT BECAME OF EACH POWER-OFF, from power.log: {machine: [{off, outcome, packets, took}]}.
+
+    calber, 17 to 26 November: seventeen power-offs, each answered `rc 0`, and after two of them it did not
+    answer a wake packet in ten tries over a day; a third time Paul found its screen standing at the
+    power-off line and held its button. A machine that hangs at its power-off never reaches the state a
+    packet wakes it from, and `rc 0` says only that the order was taken. So the outcome of an order to
+    switch off is not known until the machine is asked back, and it is one of:
+
+        woke       the next packet was answered (the machine had gone down)
+        stranded   no packet was answered before it was next switched off, or since: it wanted a button
+        other      it was back, or switched off again, with no power-on order of this record between: a
+                   person's hand at its button, or a packet sent another way (`wake NAME`, the ladder's
+                   own rung); whether it had gone down is not on record
+        waiting    switched off, and nothing asked of it yet
+    """
+    out = {}
+    try:
+        lines = open(hp(q, "power.log")).read().splitlines()
+    except OSError:
+        lines = []
+    for line in lines:
+        w = line.split(" ", 2)
+        if len(w) < 3 or not (w[2].startswith("on: ") or w[2].startswith("off: ")):
+            continue
+        try:
+            t = time.mktime(time.strptime(w[0][:19], "%Y-%m-%dT%H:%M:%S"))
+        except ValueError:
+            continue
+        recs = out.setdefault(w[1], [])
+        last = recs[-1] if recs else None
+        if w[2].startswith("off: "):
+            if not w[2].startswith("off: rc 0"):
+                continue    # refused: nothing was switched
+            if last and last["outcome"] is None:
+                last["outcome"] = "other"
+            recs.append({"off": t, "outcome": None, "packets": 0, "took": None, "closed": False})
+        elif last and not last["closed"]:
+            last["packets"] += 1
+            if w[2].startswith("on: answered"):
+                last["outcome"], last["closed"] = "woke", True
+                try:
+                    last["took"] = int(w[2].split()[3])
+                except (IndexError, ValueError):
+                    pass
+            else:
+                last["outcome"] = "stranded"
+    for n, recs in out.items():
+        for i, r in enumerate(recs):
+            if i + 1 < len(recs):
+                r["closed"] = True
+        if recs and recs[-1]["outcome"] is None:
+            recs[-1]["outcome"] = "other" if in_queue(q, n) else "waiting"
+    return out if name is None else out.get(name, [])
+
+
+def power_tally(recs):
+    """A machine's power-offs counted by outcome, and when the ones that stranded it were."""
+    day = lambda t: time.strftime("%d %b %H:%M", time.localtime(t)).lstrip("0")
+    return {"offs": len(recs), "woke": sum(r["outcome"] == "woke" for r in recs),
+            "stranded": [day(r["off"]) for r in recs if r["outcome"] == "stranded"],
+            "other": [day(r["off"]) for r in recs if r["outcome"] == "other"]}
+
+
+def power_words(name, tally):
+    """The tally as a sentence, or nothing for a machine no power-off of which left it deaf to its packet."""
+    if not tally["stranded"]:
+        return ""
+    parts = ["%d woke by the packet" % tally["woke"]]
+    if tally["stranded"]:
+        parts.append("%d left it deaf to the packet until a hand brought it back (%s)" % (len(tally["stranded"]), ", ".join(tally["stranded"])))
+    if tally["other"]:
+        parts.append("%d came back another way, a hand or a packet not of this record (%s)" % (len(tally["other"]), ", ".join(tally["other"])))
+    return "%s: %d power-offs on record; %s" % (name, tally["offs"], "; ".join(parts))
+
+
+def power_flag(q, name, off_t, tally):
+    """A FLAG FOR A PERSON, ONCE AN INCIDENT (its key is the power-off it follows): the machine was switched
+    off and did not answer its packet. The hold already leaves such a machine alone for three hours and says
+    so in its own log; nothing told the Flags page, and on 19 and 23 November calber sat for seven hours and
+    for thirty with nobody asked to press its button. In the keeper's form, as tools/boots.py writes its own;
+    tools/flags.py closes it when the machine answers again."""
+    key = "power:%s:%s" % (name, time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(off_t)))
+    d = os.path.join(q, "flags")
+    os.makedirs(d, exist_ok=True)
+    for f in os.listdir(d):
+        if f.endswith("-power.json") and (load(os.path.join(d, f), {}) or {}).get("key") == key:
+            return False
+    n = len(tally["stranded"])
+    text = ("%s was powered off at %s and did not answer its wake packet: it wants its button. A machine that hangs at its power-off never reaches "
+            "the state a packet wakes it from, so look at its screen first%s" % (
+                name, time.strftime("%m-%d %H:%M", time.localtime(off_t)),
+                "" if n < 2 else "; this is the %s of its %d power-offs on record to end so (docs/calber-poweroff.md has what is known and the kit that catches why)" % (
+                    {2: "second", 3: "third", 4: "fourth"}.get(n, "%dth" % n), tally["offs"])))
+    seq = int(time.time() * 1000)
+    while os.path.exists(os.path.join(d, "%d-power.json" % seq)):
+        seq += 1
+    fid = "%d-power" % seq
+    tmp = os.path.join(d, ".%s.%d.tmp" % (fid, os.getpid()))
+    with open(tmp, "w") as f:
+        json.dump({"id": fid, "t": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "power", "text": text, "key": key, "ack": None, "progress": False}, f)
+    os.rename(tmp, os.path.join(d, fid + ".json"))
+    try:
+        with open(os.path.join(q, "events.jsonl"), "a") as f:
+            f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "event": "flag", "kind": "power", "text": text}) + "\n")
+    except OSError:
+        pass
+    return True
+
+
 def in_queue(q, name):
     cfg = load(os.path.join(q, "config.json"), {}) or {}
     return any(h.get("lane_of", h["name"]) == name for h in cfg.get("hosts", []))
@@ -780,7 +905,7 @@ def power_wait(q, name, what):
             time.sleep(20)
         rc, out = run_ssh(target, "nohup sh -c 'sleep 2; %s' >/dev/null 2>&1 &" % rule, timeout=30)
         power_note(q, name, state="out of the queue; its power-off was sent" if rc == 0 else "ITS POWER-OFF WAS REFUSED: %s" % out[-120:], ok=rc == 0, done=now())
-        print("%s %s off: rc %d %s" % (stamp(), name, rc, out[-120:]))
+        power_say(q, "%s %s off: rc %d %s" % (stamp(), name, rc, out[-120:]))
         return 0 if rc == 0 else 1
     wait = setting(state(q), "wake_wait")
     while time.time() - t0 < wait:
@@ -793,11 +918,16 @@ def power_wait(q, name, what):
             ok, said = (True, "it was in the queue already") if in_queue(q, name) else run_queue(q, "machine", name, "add")
             power_note(q, name, state="it answered %s after the packet, and %s" % (ago(took), "is in the queue" if ok else "THE QUEUE WOULD NOT ADD IT: " + said[-120:]),
                        ok=ok, done=now())
-            print("%s %s on: answered in %d s; %s" % (stamp(), name, took, said[-120:]))
+            power_say(q, "%s %s on: answered in %d s; %s" % (stamp(), name, took, said[-120:]))
             return 0 if ok else 1
         time.sleep(15)
     power_note(q, name, state="it did not answer in %s: the packet did not wake it, or its button is wanted" % ago(wait), ok=False, done=now())
-    print("%s %s on: no answer in %d s" % (stamp(), name, wait))
+    power_say(q, "%s %s on: no answer in %d s" % (stamp(), name, wait))
+    # The packet followed a power-off of ours and was not answered: say so where a person looks. The order
+    # itself is unchanged, and so is what the hold does next.
+    recs = power_history(q, name)
+    if recs and recs[-1]["outcome"] == "stranded":
+        power_flag(q, name, recs[-1]["off"], power_tally(recs))
     return 1
 
 
@@ -809,12 +939,14 @@ def power_list(q, ms, ps):
     cfg = load(os.path.join(q, "config.json"), {}) or {}
     names = {h.get("lane_of", h["name"]) for h in cfg.get("hosts", []) + cfg.get("bench", []) if h.get("target", "-") != "-"}
     out = []
+    hist = power_history(q)
     for name in sorted(names):
         m, rec = ms.get(name) or {}, mine.get(name, {})
         queued = bool(m.get("cpu") or m.get("card"))
         out.append({"name": name, "state": "in the queue" if queued else "on, not in the queue" if m.get("fresh") else "off, or not read",
                     "on": bool(queued or m.get("fresh")), "mac": bool(rec.get("mac")), "wol": rec.get("wol"), "boot_s": rec.get("boot_s"),
-                    "carries_probe": name in carriers, "can_off": bool(where(q, name)[1]) and name not in carriers, "order": orders.get(name)})
+                    "carries_probe": name in carriers, "can_off": bool(where(q, name)[1]) and name not in carriers, "order": orders.get(name),
+                    "offs": power_tally(hist.get(name, []))})
     return out
 
 
@@ -1167,6 +1299,11 @@ def status(q):
         print("the ladder:")
         for r in plan.get("ladder", []):
             print("  %-5s %-20s %6s  %-34s %s" % (r["side"], r["id"], "%d W" % r["watts"] if r["watts"] is not None else "?", r["what"], r["state"]))
+    told = [w for w in (power_words(n, power_tally(recs)) for n, recs in sorted(power_history(q).items())) if w]
+    if told:
+        print("power-offs that did not end in a wake by the packet:")
+        for w in told:
+            print("  " + w)
     a = st.get("last_action")
     print("the last action: %s" % ("%s, %s ago (%s)%s" % (a["what"], ago(t - a["t"]), a["at"], "" if a["ok"] else ", which FAILED") if a else "none, ever"))
     return 0
@@ -1362,7 +1499,16 @@ def main(argv):
         st["outside_station"] = a[0].upper()
         st.pop("outside_tried_t", None)
         save(q, "state.json", st)
-        print("the outside is station %s's observation, fetched at the next step or by `outside`" % st["outside_station"])
+        # THE STATION BEFORE LEAVES THE REGISTRY. Two airports' probes are both of role outside and both fresh
+        # for two hours after a change, and the outside would be their mean: neither station's air.
+        reg = load(hp(q, "probes.json"), {}) or {}
+        gone = [k for k, p in reg.items() if p.get("source") == "nws" and p.get("station") != st["outside_station"]]
+        for k in gone:
+            del reg[k]
+        if gone:
+            save(q, "probes.json", reg)
+        print("the outside is station %s's observation, fetched at the next step or by `outside`%s" % (
+            st["outside_station"], "; %s is no longer a probe" % ", ".join(gone) if gone else ""))
     elif cmd == "outside" and not a:
         c, word = fetch_outside(q, st, now())
         st["outside_tried_t"] = now()

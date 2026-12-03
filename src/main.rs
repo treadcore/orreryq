@@ -54,6 +54,8 @@ mod lab;
 mod machines;
 mod media;
 mod nav;
+mod route;
+mod feed;
 #[cfg(target_os = "macos")]
 mod mac;
 mod paint;
@@ -77,6 +79,7 @@ mod heat;
 mod montage;
 mod videos;
 mod generations;
+mod lineage;
 mod recordings;
 mod orchestrate;
 mod pipeline;
@@ -356,7 +359,7 @@ fn main() {
                 jobs_answer(&format!("{} status", machines_cmd(&queue_ctl)))
             };
             Frame::Machines { doc, select: frame_select.clone() }
-        } else if ["training", "jobs", "queue", "results", "projects", "settings"].contains(&frame_view.as_str()) {
+        } else if ["training", "jobs", "queue", "results", "projects", "settings", "heat"].contains(&frame_view.as_str()) {
             // A saved document, or the training command's answer.
             let doc = if !frame_state.is_empty() {
                 std::fs::read_to_string(&frame_state).unwrap_or_else(|e| {
@@ -372,6 +375,8 @@ fn main() {
                 "results" => nav::View::Results,
                 "projects" => nav::View::Projects,
                 "settings" => nav::View::Settings,
+                // Machines, Heat: the only home Heat has since 24 November (route.rs).
+                "heat" => nav::View::Heat,
                 _ => nav::View::Queue,
             };
             Frame::Training { doc, view }
@@ -438,16 +443,20 @@ fn main() {
                     std::process::exit(1);
                 }
             };
+            // With the time, as every line route.rs writes: 138 lines of "window open" with none could
+            // not say when the window had been opened, or how often (24 November).
             eprintln!(
-                "orrery: window open, backing scale {}  posture: {}{}",
+                "orrery {} window open, backing scale {}  posture: {}{}",
+                route::stamp(),
                 win.scale(),
                 if operator.is_empty() { "gallery (read-only)" } else { "operator" },
                 if demo { "  [demo fixture]" } else { "" }
             );
             if let Err(e) = gui_loop(win, theme, fleet, posture, &copal, &ssh_user, demo, &jobs_cmd, &queue_ctl) {
-                eprintln!("orrery: {}", e);
+                eprintln!("orrery {} {}", route::stamp(), e);
                 std::process::exit(1);
             }
+            eprintln!("orrery {} window closed", route::stamp());
             return;
         }
         #[cfg(target_os = "linux")]
@@ -460,16 +469,18 @@ fn main() {
                 }
             };
             eprintln!(
-                "orrery: window open at {}x{}  posture: {}{}",
+                "orrery {} window open at {}x{}  posture: {}{}",
+                route::stamp(),
                 win.width,
                 win.height,
                 if operator.is_empty() { "gallery (read-only)" } else { "operator" },
                 if demo { "  [demo fixture]" } else { "" }
             );
             if let Err(e) = gui_loop(win, theme, fleet, posture, &copal, &ssh_user, demo, &jobs_cmd, &queue_ctl) {
-                eprintln!("orrery: {}", e);
+                eprintln!("orrery {} {}", route::stamp(), e);
                 std::process::exit(1);
             }
+            eprintln!("orrery {} window closed", route::stamp());
             return;
         }
         #[cfg(not(any(target_os = "macos", target_os = "linux")))]
@@ -555,7 +566,12 @@ fn run_said(cmd: String, said: Arc<Mutex<String>>) {
 
 /// The keeper switch's lamp from the Training view's document: None when the document has no queue.
 fn keeper_lamp_of(text: &str, source: &str) -> Option<ui::KeeperLamp> {
-    let m = training::Model::parse(text, source);
+    keeper_lamp_of_model(&training::Model::parse(text, source))
+}
+
+/// The same, from a model already parsed: the window's, whose queue feed.rs holds through an
+/// answer that had none, so the switch no longer leaves every header for one answer in five.
+fn keeper_lamp_of_model(m: &training::Model) -> Option<ui::KeeperLamp> {
     let q = m.queue.as_ref()?;
     let word = match q.state.as_str() {
         "running, adding" => "keeper running",
@@ -850,6 +866,20 @@ fn write_frame(
                     page: std::env::var("ORRERY_FRAME_PAGE").ok().and_then(|v| v.parse().ok()).unwrap_or(0),
                     // ORRERY_FRAME_GTAB=n draws the Generations page's tab n (0 Roads ... 6 Hours), for review.
                     generations: generations::State { tab: std::env::var("ORRERY_FRAME_GTAB").ok().and_then(|v| v.parse().ok()).unwrap_or(0), ..Default::default() },
+                    // The Lineage page (20): ORRERY_FRAME_PROJECT=n (0 treadcore, 1 crucible, 2 parliament-chess), ORRERY_FRAME_LTAB=n its tab
+                    // (0 Timeline ... 5 Films), ORRERY_FRAME_GEN=id the generation chosen, ORRERY_FRAME_COMPARE the Net's difference,
+                    // ORRERY_FRAME_GAME=n and ORRERY_FRAME_PLY=n the board, ORRERY_FRAME_PATH=0,1 the tree's branch; ORRERY_LINEAGE=DIR the documents.
+                    lineage: lineage::State {
+                        project: std::env::var("ORRERY_FRAME_PROJECT").ok().and_then(|v| v.parse().ok()).unwrap_or(0),
+                        tab: std::env::var("ORRERY_FRAME_LTAB").ok().and_then(|v| v.parse().ok()).unwrap_or(0),
+                        sel: std::env::var("ORRERY_FRAME_GEN").ok(),
+                        compare: std::env::var("ORRERY_FRAME_COMPARE").is_ok(),
+                        by_row: std::env::var("ORRERY_FRAME_BYROW").is_ok(),
+                        game: std::env::var("ORRERY_FRAME_GAME").ok().and_then(|v| v.parse().ok()).unwrap_or(0),
+                        ply: std::env::var("ORRERY_FRAME_PLY").ok().and_then(|v| v.parse().ok()).unwrap_or(0),
+                        path: std::env::var("ORRERY_FRAME_PATH").ok().map(|v| v.split(',').filter_map(|x| x.parse().ok()).collect()).unwrap_or_default(),
+                        ..Default::default()
+                    },
                     // ORRERY_FRAME_SCROLL=px scrolls the Nets page (13); ORRERY_FRAME_OPEN=name opens one card tall.
                     nets: nets::State {
                         off: std::env::var("ORRERY_FRAME_SCROLL").ok().and_then(|v| v.parse().ok()).unwrap_or(0),
@@ -858,10 +888,16 @@ fn write_frame(
                         filter: std::env::var("ORRERY_FRAME_FILTER").ok().and_then(|v| v.parse().ok()).unwrap_or(0),
                         ..Default::default()
                     },
+                    // ORRERY_FRAME_HELD="..." draws the line a held queue puts on the page (feed.rs), for review.
+                    held: std::env::var("ORRERY_FRAME_HELD").unwrap_or_default(),
                     ..training::State::default()
                 };
                 let mut ui_state = ui::UiState::default();
                 ui_state.pointer = frame_pointer();
+                // ORRERY_FRAME_NOTICE="..." draws a notice waiting in the header (route.rs), for review.
+                if let Ok(text) = std::env::var("ORRERY_FRAME_NOTICE") {
+                    ui_state.notice = Some((text, route::Route { view: nav::View::Sessions, n: 0 }));
+                }
                 // The header's keeper switch, for an operator's frame; ORRERY_FRAME_KEEPER=down|armed
                 // draws its other two faces, for review.
                 if st.operator {
@@ -875,7 +911,10 @@ fn write_frame(
                 let mut u = ui::Ui::begin(&mut c, *theme, &[], &mut ui_state);
                 if view == nav::View::Projects {
                     let mut ps = projects::State { operator: st.operator, ..Default::default() };
-                    projects::draw(&mut u, &m, &mut projects::Crucible::new(), &mut ps);
+                    projects::draw(&mut u, &m, &mut projects::Crucible::new(), &mut projects::Parliament::new(None), &mut ps);
+                    u.finish();
+                } else if view == nav::View::Heat {
+                    heat::draw_view(&mut u, m.thermal.as_ref(), st.operator, "", &mut None);
                     u.finish();
                 } else {
                     training::draw(&mut u, &m, &mut st, view);
@@ -1101,22 +1140,24 @@ fn gui_loop<S: surface::Surface>(
     // take. With no command the view says how to give it one; there is no
     // fixture, because a picture of training that is not happening is worse
     // than none.
-    let jobs_doc = Arc::new(Mutex::new(String::new()));
-    // The header's keeper switch reads the same document, on the same thread: up or down, in a word
-    // (nav::keeper_switch).
-    let keeper_lamp: Arc<Mutex<Option<ui::KeeperLamp>>> = Arc::new(Mutex::new(None));
+    // EACH ANSWER IS NUMBERED AND TAKEN ONCE (feed.rs): parsed when it is new, not on every frame
+    // of every page that draws from it, and a queue missing from one answer held from the last that
+    // had it, so the pages do not redraw as another screen for one answer in five.
+    let jobs_slot = feed::slot();
     if !jobs_cmd.is_empty() {
-        let jobs_doc = Arc::clone(&jobs_doc);
-        let lamp = Arc::clone(&keeper_lamp);
+        let slot = Arc::clone(&jobs_slot);
         let cmd = jobs_cmd.to_string();
         thread::spawn(move || loop {
-            let text = jobs_answer(&cmd);
-            *lamp.lock().unwrap_or_else(|e| e.into_inner()) = keeper_lamp_of(&text, &cmd);
-            *jobs_doc.lock().unwrap_or_else(|e| e.into_inner()) = text;
+            feed::post(&slot, jobs_answer(&cmd));
             thread::sleep(Duration::from_secs(5));
         });
     }
     let jobs_source = jobs_cmd.to_string();
+    let mut jobs = feed::Feed::new(Arc::clone(&jobs_slot), &jobs_source);
+    // The header's keeper switch reads the same answer: up or down, in a word (nav::keeper_switch);
+    // a press puts "starting..." in it until the next answer says what came of it.
+    let mut keeper_lamp: Option<ui::KeeperLamp> = None;
+    let mut lamp_seen = u64::MAX;
     // The buttons exist only for an operator, and only with a command to run.
     let mut training_state = training::State {
         operator: posture == lab::Posture::Operator && !queue_ctl.is_empty(),
@@ -1290,8 +1331,13 @@ fn gui_loop<S: surface::Surface>(
 
     let mut ui_state = ui::UiState::default();
     let mut lab_state = lab::Lab::new(posture);
-    let mut view = nav::View::default();
+    // WHERE THE CONSOLE IS, AND THE ONLY THING THAT MOVES IT (route.rs): a hand's ask, logged with
+    // its cause; the place kept between runs, so an update that relaunches the window opens it
+    // where it was. The demo keeps nothing.
+    let mut navigator = route::Navigator::kept(if demo_fixture { None } else { route::store() });
+    let mut last_drawn: Option<nav::View> = None;
     let mut crucible = projects::Crucible::new();
+    let mut parliament = projects::Parliament::new(queue_dir_of(queue_ctl).as_deref());
     let mut projects_state = projects::State { operator: posture == lab::Posture::Operator && !queue_ctl.is_empty(), ..Default::default() };
     let projects_said: Arc<Mutex<String>> = Arc::new(Mutex::new(String::new()));
     // The card pane reads files rather than the fleet, so it is opened once
@@ -1312,57 +1358,52 @@ fn gui_loop<S: surface::Surface>(
             let Some((_, _, _, cmd)) = commands::MENU.get(row) else { continue };
             use commands::Cmd;
             match *cmd {
+                // Every menu item that names a place goes there by the navigator, logged as the menu's.
                 Cmd::Go(v) => {
-                    view = v;
-                    if v == nav::View::Media {
-                        media.reload();
-                    }
+                    navigator.go(route::Ask::View(v), route::By::Menu);
                 }
-                Cmd::Page(p) => {
-                    view = match p {
-                        0 | 1 => nav::View::Queue,
-                        6 | 7 => nav::View::Settings,
-                        _ => nav::View::Results,
-                    };
-                    training_state.page = p;
+                Cmd::Chapter(c) => {
+                    navigator.go(route::Ask::Chapter(c), route::By::Menu);
+                }
+                // The view and its number, as route.rs's table has them: no guessing a chapter from a
+                // number, which sent the Settings' After a cut, Long run and Ranges to the Results.
+                Cmd::Page(v, p) => {
+                    navigator.go(route::Ask::To(route::Route { view: v, n: p }), route::By::Menu);
                 }
                 Cmd::Grid => {
-                    view = nav::View::Sessions;
+                    navigator.go(route::Ask::View(nav::View::Sessions), route::By::Menu);
                     if let Some(sv) = sessions_view.as_mut() {
                         sv.big = None;
                         sv.focus = None;
                     }
                 }
                 Cmd::LabKey(c, chord) => {
-                    view = nav::View::Lab;
+                    navigator.go(route::Ask::View(nav::View::Lab), route::By::Menu);
                     let mods = surface::Mods { logo: chord, ..surface::Mods::default() };
                     injected.push(surface::Input::Key { scancode: 0, sym: surface::Sym::Char(c), down: true, mods });
                     injected.push(surface::Input::Key { scancode: 0, sym: surface::Sym::Char(c), down: false, mods });
                 }
                 Cmd::Queue(v) | Cmd::Run(v) => {
-                    view = nav::View::Queue;
-                    training_state.page = if matches!(cmd, Cmd::Run(_)) { 1 } else { 0 };
+                    let n = if matches!(cmd, Cmd::Run(_)) { 1 } else { 0 };
+                    navigator.go(route::Ask::To(route::Route { view: nav::View::Queue, n }), route::By::Menu);
                     if training_state.operator {
                         training_state.ctl = Some(v.to_string());
                     }
                 }
                 Cmd::ArmStop => {
-                    view = nav::View::Queue;
-                    training_state.page = 0;
+                    navigator.go(route::Ask::To(route::Route { view: nav::View::Queue, n: 0 }), route::By::Menu);
                     training_state.arm_stop = true;
                 }
                 Cmd::ArmNow => {
-                    view = nav::View::Results;
-                    training_state.page = 5;
+                    navigator.go(route::Ask::To(route::Route { view: nav::View::Results, n: 5 }), route::By::Menu);
                     training_state.arm_now = true;
                 }
                 Cmd::ArmShutdown => {
-                    view = nav::View::Queue;
-                    training_state.page = 0;
+                    navigator.go(route::Ask::To(route::Route { view: nav::View::Queue, n: 0 }), route::By::Menu);
                     training_state.arm_shutdown = true;
                 }
                 Cmd::Probe | Cmd::ProbeAll => {
-                    view = nav::View::Machines;
+                    navigator.go(route::Ask::View(nav::View::Machines), route::By::Menu);
                     if machines_state.operator {
                         let n = if *cmd == Cmd::ProbeAll { "all".to_string() } else { machines_state.sel.clone() };
                         if !n.is_empty() {
@@ -1371,13 +1412,13 @@ fn gui_loop<S: surface::Surface>(
                     }
                 }
                 Cmd::Join => {
-                    view = nav::View::Machines;
+                    navigator.go(route::Ask::View(nav::View::Machines), route::By::Menu);
                     if machines_state.operator {
                         machines_state.confirm_join();
                     }
                 }
                 Cmd::Apply(r) => {
-                    view = nav::View::Machines;
+                    navigator.go(route::Ask::View(nav::View::Machines), route::By::Menu);
                     if machines_state.operator && !machines_state.sel.is_empty() {
                         let sel = machines_state.sel.clone();
                         machines_state.confirm_apply(r, &sel);
@@ -1470,7 +1511,23 @@ fn gui_loop<S: surface::Surface>(
         let mut close_shell = false;
         let mut close_browser = false;
         let mut close_desktop = false;
-        ui_state.keeper = if training_state.operator { keeper_lamp.lock().unwrap_or_else(|e| e.into_inner()).clone() } else { None };
+        // The queue's newest answer, if there is one, taken once; holding begun or ended goes in
+        // the log with the moves.
+        if let Some(line) = jobs.refresh() {
+            navigator.say(line);
+        }
+        if jobs.taken() != lamp_seen {
+            lamp_seen = jobs.taken();
+            keeper_lamp = keeper_lamp_of_model(&jobs.model);
+        }
+        ui_state.keeper = if training_state.operator { keeper_lamp.clone() } else { None };
+        ui_state.notice = navigator.notice.as_ref().map(|n| (n.text.clone(), n.to));
+        let view = navigator.view();
+        // The cards are files: read again on arriving at Media, however one arrived.
+        if view == nav::View::Media && last_drawn != Some(nav::View::Media) {
+            media.reload();
+        }
+        last_drawn = Some(view);
         {
             let mut c = draw::Canvas::new(s.pixels(), w, h);
             let mut u = ui::Ui::begin(&mut c, theme, &inputs, &mut ui_state);
@@ -1510,9 +1567,8 @@ fn gui_loop<S: surface::Surface>(
                 }
                 (None, nav::View::Lab) => action = lab::draw(&mut u, &model, &mut lab_state),
                 (None, nav::View::Projects) => {
-                    let text = jobs_doc.lock().unwrap_or_else(|e| e.into_inner()).clone();
                     projects_state.said = projects_said.lock().unwrap_or_else(|e| e.into_inner()).clone();
-                    if let Some(v) = projects::draw(&mut u, &training::Model::parse(&text, &jobs_source), &mut crucible, &mut projects_state) {
+                    if let Some(v) = projects::draw(&mut u, &jobs.model, &mut crucible, &mut parliament, &mut projects_state) {
                         action = Some(lab::Action::Go(v));
                     }
                     // A project's or a machine's button: the same command, and
@@ -1548,12 +1604,10 @@ fn gui_loop<S: surface::Surface>(
                 }
                 (None, nav::View::Heat) => {
                     // The queue's document carries thermal.py's; the page is Queue, Heat, under the Machines' keys.
-                    let text = jobs_doc.lock().unwrap_or_else(|e| e.into_inner()).clone();
-                    let model = training::Model::parse(&text, &jobs_source);
                     // The Hearth's buttons are the queue's verbs, run and answered as the Queue's are.
                     let said = queue_said.lock().unwrap_or_else(|e| e.into_inner()).clone();
                     let mut ask = None;
-                    if let Some(v) = heat::draw_view(&mut u, model.thermal.as_ref(), training_state.operator, &said, &mut ask) {
+                    if let Some(v) = heat::draw_view(&mut u, jobs.model.thermal.as_ref(), training_state.operator, &said, &mut ask) {
                         action = Some(lab::Action::Go(v));
                     }
                     if let Some(verb) = ask {
@@ -1562,10 +1616,12 @@ fn gui_loop<S: surface::Surface>(
                     }
                 }
                 (None, v @ (nav::View::Queue | nav::View::Results | nav::View::Settings)) => {
-                    let text = jobs_doc.lock().unwrap_or_else(|e| e.into_inner()).clone();
                     training_state.said = queue_said.lock().unwrap_or_else(|e| e.into_inner()).clone();
                     training_state.analysis.said = regions_said.lock().unwrap_or_else(|e| e.into_inner()).clone();
-                    let go = training::draw(&mut u, &training::Model::parse(&text, &jobs_source), &mut training_state, v);
+                    // Each view its own page, from the navigator: the three no longer share one number.
+                    training_state.page = navigator.page(v);
+                    training_state.held = jobs.held_line();
+                    let go = training::draw(&mut u, &jobs.model, &mut training_state, v);
                     if let Some(ask) = training_state.tune.take() {
                         let cmd = format!("{} {}", tune_cmd(queue_ctl), ask);
                         thread::spawn(move || {
@@ -1584,9 +1640,6 @@ fn gui_loop<S: surface::Surface>(
                             };
                             *said.lock().unwrap_or_else(|e| e.into_inner()) = line;
                         });
-                    }
-                    if let Some(p) = training_state.pipeline_page.take() {
-                        pipeline_state.page = p;
                     }
                     // A control runs on a thread: the queue's commands return at
                     // once, but a window that waits on a process stops drawing.
@@ -1778,16 +1831,9 @@ fn gui_loop<S: surface::Surface>(
                     }
                     pipeline_state.said = pipeline_said.lock().unwrap_or_else(|e| e.into_inner()).clone();
                     pipeline_state.operator = posture == lab::Posture::Operator;
+                    pipeline_state.page = navigator.page(nav::View::Pipeline);
                     let keys = pipeline::column_keys(pipeline_state.page);
-                    let (rest, mut go, clicked) = nav::header(&mut u, nav::View::Pipeline, true, "one process, one brain", Some(&keys));
-                    match clicked {
-                        Some(i) if i < pipeline::QUEUE_KEYS.len() => {
-                            training_state.page = i;
-                            go = Some(nav::View::Queue);
-                        }
-                        Some(i) => pipeline_state.page = i - pipeline::QUEUE_KEYS.len(),
-                        None => {}
-                    }
+                    let (rest, go, _) = nav::header(&mut u, nav::View::Pipeline, true, "one process, one brain", Some(&keys));
                     pipeline::draw(&mut u, rest, &pipeline_model, &mut pipeline_state);
                     if let Some(ask) = pipeline_state.tune.take() {
                         let cmd = format!("{} {}", tune_cmd(queue_ctl), ask);
@@ -1893,21 +1939,32 @@ fn gui_loop<S: surface::Surface>(
         // The header's switch: the queue's verb, its answer where the Queue's buttons put theirs, and
         // the lamp's word until the next status says what came of it.
         if let Some(verb) = ui_state.keeper_press.take() {
-            if let Some(k) = keeper_lamp.lock().unwrap_or_else(|e| e.into_inner()).as_mut() {
+            if let Some(k) = keeper_lamp.as_mut() {
                 k.word = if verb == "resume" { "starting...".into() } else { "stopping...".into() };
             }
             run_said(format!("{} {}", queue_ctl, verb), Arc::clone(&queue_said));
         }
-        // A recipe staged: its command typed into the machine's tile, in front.
+        // A recipe staged: its command typed into the machine's tile, AND A NOTICE, NOT A MOVE. It
+        // used to put Sessions in front whenever the staging's ssh came back -- a minute after the
+        // click, over whatever page the person had gone on to (route.rs).
         if let Some((name, target, command)) = handoff.lock().unwrap_or_else(|e| e.into_inner()).take() {
             sessions_view.get_or_insert_with(|| sessions::Sessions::open(&fleet.fleet)).run(&name, &target, &command);
-            view = nav::View::Sessions;
-        }
-        if let Some(lab::Action::Go(v)) = action {
-            view = v;
-            if v == nav::View::Media {
-                media.reload();
+            if navigator.view() != nav::View::Sessions {
+                navigator.post(route::Notice { text: format!("{}: its command waits in Sessions", name), to: route::Route { view: nav::View::Sessions, n: 0 } });
             }
+        }
+        // A hand's ask -- a tab, a column key, a Command digit, a notice -- with its cause; else a
+        // page's own link, which names a view and opens the page that view last showed.
+        match (ui_state.go.take(), &action) {
+            (Some((ask, by)), _) => {
+                navigator.go(ask, by);
+            }
+            (None, Some(lab::Action::Go(v))) => {
+                navigator.go(route::Ask::View(*v), route::By::Link);
+            }
+            _ => {}
+        }
+        if let Some(lab::Action::Go(_)) = action {
             action = None;
         }
         // A dismissed pane has to be cleared where it is OWNED, or the next

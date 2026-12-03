@@ -1,0 +1,659 @@
+{
+ "title": "The Known Tree",
+ "subtitle": "a book as a B-tree, the tree the nets played, its branches named, and why solved positions are not the way",
+ "byline": "Parliament Chess and the Orrery fleet  ·  26 November 2026",
+ "slug": "known-tree",
+ "report": "known-tree-lab-report",
+ "drawn_by": "tools/report/orreryq_film.py (FILM_DIR=docs/known-tree)",
+ "youtube_title": "The Known Tree: what a chess variant's opening book really holds, and why a tree of solved positions is not how its players get stronger",
+ "blurb": "Parliament Chess is chess with an elected King. Its players keep a book of known positions in a SQLite B-tree. This film follows the lab report of 26 November 2026: the book of 5,824 fleet games is three page reads deep and almost empty of anything seen three times; the games share two plies and then scatter; seven styles of opening are named by rule, and the nets learned one of them, castling; and the tables that solve chess endings are not true of a game where a Writ is a legal pass.",
+ "eyebrow": "Orreryq &middot; Parliament Chess &middot; 26 November 2026",
+ "lede": "The film of the lab report <a href=\"known-tree-lab-report.html\">The Known Tree</a>: the book as a B-tree, the tree the nets actually played, seven styles of branch by rule, and what a table of solved positions would and would not buy.",
+ "made": "<dt>The pictures</dt><dd>The report's own figures, drawn by <code>tools/report/known_tree.py</code> and photographed in the page's dark theme at two pixels a unit (<code>known_tree.py --pictures</code>); each is shown whole and then entered stop by stop.</dd>\n<dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s and <code>hearth-regulation_film.py</code>'s, drawn from this film's storyboard with <code>FILM_DIR=docs/known-tree</code>.</dd>\n<dt>Not done</dt><dd>The film has no sound.</dd>",
+ "closing": [
+  "A book remembers what was played. It does not know what is true,",
+  "and the game is played where nothing is solved."
+ ],
+ "credits": [
+  "Orrery  ·  treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Fable 5.2)",
+  "MIT License  ·  Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "btree",
+ "scenes": [
+  {
+   "id": "cold",
+   "kind": "cards",
+   "name": "A book that knows almost nothing",
+   "head": "26 NOVEMBER 2026  ·  THE KNOWN TREE",
+   "title": "A book of 5,824 games.",
+   "say": "The fleet played five thousand eight hundred and twenty-four games of Parliament Chess. Put them all in the game's opening book, and it holds a hundred and fifty-three thousand moves. | Any one of them is found in three page reads. | And of all those moves, the book saw two thousand three hundred three times. One and a half percent. | So what is a book of known positions good for?",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "line",
+       "head": "every gauntlet game",
+       "big": "153,774",
+       "words": "rows: a position, a move, wins, draws, losses"
+      },
+      {
+       "cue": 0,
+       "col": "gpu",
+       "head": "one probe",
+       "big": "3",
+       "words": "page reads, root to leaf, of 1,003 pages"
+      },
+      {
+       "cue": 1,
+       "col": "red",
+       "head": "seen three times",
+       "big": "1.5%",
+       "words": "2,307 of 153,501 learned moves"
+      },
+      {
+       "cue": 2,
+       "col": "cpu",
+       "head": "book moves played",
+       "big": "0",
+       "words": "of 69,888 opening moves read: random, then search"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "The known tree. A book as a B-tree, the tree the nets played, its branches named, and why solved positions are not the way."
+  },
+  {
+   "id": "act1",
+   "kind": "act",
+   "name": "Part one: the shelf",
+   "say": "Part one. The shelf.",
+   "part": "PART ONE",
+   "big": "THE SHELF",
+   "sub": "the B-tree stores the book; it is not the game",
+   "col": "gpu"
+  },
+  {
+   "id": "btree",
+   "kind": "zoom",
+   "name": "Three page reads",
+   "file": "film-btree.png",
+   "size": [
+    2000,
+    888
+   ],
+   "head": "FIG. 1  ·  THE BOOK AS SQLITE STORES IT",
+   "lede": "",
+   "say": "This is the book as the database keeps it. | One root page, with eight children. | Eight interior pages, each with about a hundred and twenty-four children. | Nine hundred and ninety-three leaves, in key order. The key is the position, then the move. | Open one leaf. Four moves from one position lie side by side, each with its wins, draws and losses. A fourth level would hold three hundred million rows. The shelf is not the limit.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      860,
+      88,
+      280,
+      88
+     ],
+     "head": "the root page",
+     "words": "7 keys, 8 children",
+     "col": "line",
+     "pad": 0.9
+    },
+    {
+     "cue": 1,
+     "r": [
+      134,
+      300,
+      1732,
+      80
+     ],
+     "head": "8 interior pages",
+     "words": "about 124 children each; the lit one is the probe's",
+     "col": "gpu",
+     "pad": 0.06
+    },
+    {
+     "cue": 2,
+     "r": [
+      60,
+      524,
+      1880,
+      68
+     ],
+     "head": "993 leaf pages",
+     "words": "154 rows a page, 21 bytes a row, 90% full",
+     "col": "cpu",
+     "pad": 0.04
+    },
+    {
+     "cue": 3,
+     "r": [
+      660,
+      660,
+      1280,
+      196
+     ],
+     "head": "one leaf, opened",
+     "words": "Nc3, d3, d4 and e4 from one position, then the next key",
+     "col": "main",
+     "pad": 0.08
+    }
+   ]
+  },
+  {
+   "id": "books",
+   "kind": "table",
+   "name": "Three books",
+   "head": "THREE BOOKS, PAGE BY PAGE",
+   "say": "Three books were opened. The Mac's own, grown in its lobby: six pages. | Theory alone, thirty opening lines: four pages. The fleet's three books are exactly this size. They learned nothing. | And the book of every gauntlet game: a thousand and three pages. | Loading it whole took two hundred and twenty-four megabytes, and the game's own learner died on that line.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "book",
+     "w": 640
+    },
+    {
+     "x": 720,
+     "head": "pages, levels",
+     "w": 420
+    },
+    {
+     "x": 1160,
+     "head": "rows",
+     "w": 700
+    }
+   ],
+   "rows": [
+    {
+     "cue": -1,
+     "col": "cpu",
+     "cells": [
+      "the Mac's own",
+      "6 pages, 2 levels",
+      "541: 273 theory, 268 learned, none seen 3 times"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "line",
+     "cells": [
+      "theory alone (and whitewolf, boburner, calber)",
+      "4 pages, 2 levels",
+      "273"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "gpu",
+     "cells": [
+      "all 5,824 gauntlet games",
+      "1,003 pages, 3 levels",
+      "153,774"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "red",
+     "cells": [
+      "read whole into memory",
+      "224 MB, 0.30 s",
+      "over PHP's 128 MB: the learner died"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "act2",
+   "kind": "act",
+   "name": "Part two: the bush",
+   "say": "Part two. The bush.",
+   "part": "PART TWO",
+   "big": "THE BUSH",
+   "sub": "two plies of trunk, then one game a twig",
+   "col": "cpu"
+  },
+  {
+   "id": "icicle",
+   "kind": "zoom",
+   "name": "The tree the nets played",
+   "file": "film-icicle.png",
+   "size": [
+    2000,
+    592
+   ],
+   "head": "FIG. 2  ·  5,824 GAMES, SIX PLIES DEEP",
+   "lede": "",
+   "say": "Here is the tree those games drew. Width is games. | The first two rows are drawn at random: twenty first moves, four hundred replies. | From the third row the nets choose. Blue where White scores more, red where Black does. Already seventeen hundred lines. | By the sixth ply, four thousand seven hundred and eighty-nine games stand on a line no other game shares. The pale mass is everything seen once or twice.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      52,
+      2000,
+      188
+     ],
+     "head": "plies 1 and 2: random",
+     "words": "20 first moves, 400 replies, about 14.6 games each",
+     "col": "line",
+     "pad": 0.02
+    },
+    {
+     "cue": 1,
+     "r": [
+      0,
+      240,
+      2000,
+      76
+     ],
+     "head": "ply 3: the nets choose",
+     "words": "1,730 lines; 787 shared by three games",
+     "col": "gpu",
+     "pad": 0.02
+    },
+    {
+     "cue": 2,
+     "r": [
+      0,
+      316,
+      2000,
+      168
+     ],
+     "head": "plies 4 to 6",
+     "words": "5,225 lines by ply 6; 82% of games alone",
+     "col": "red",
+     "pad": 0.02
+    }
+   ]
+  },
+  {
+   "id": "thin",
+   "kind": "zoom",
+   "name": "The known thins",
+   "file": "film-thin.png",
+   "size": [
+    2000,
+    624
+   ],
+   "head": "FIG. 3  ·  SEEN THREE TIMES OR MORE, BY PLY",
+   "lede": "",
+   "say": "The book plays a learned move only after three games. | At the random plies every move qualifies. At the third ply, under half. | From the ninth ply on, thirty-three moves in all. And the game's own rules begin at move ten.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      140,
+      80,
+      480,
+      460
+     ],
+     "head": "plies 1 to 3",
+     "words": "all, all, then 783 of 1,722",
+     "col": "gpu",
+     "pad": 0.08
+    },
+    {
+     "cue": 1,
+     "r": [
+      1110,
+      80,
+      860,
+      460
+     ],
+     "head": "ply 9 on",
+     "words": "33 moves seen three times, of 127,571 learned",
+     "col": "red",
+     "pad": 0.05
+    }
+   ]
+  },
+  {
+   "id": "act3",
+   "kind": "act",
+   "name": "Part three: styles",
+   "say": "Part three. Styles, each a rule.",
+   "part": "PART THREE",
+   "big": "STYLES",
+   "sub": "a name is one sentence a program applies",
+   "col": "main"
+  },
+  {
+   "id": "rules",
+   "kind": "table",
+   "name": "Seven rules",
+   "head": "THE SIDE THAT FITS A RULE, AND HOW IT SCORES  ·  11,648 SIDES",
+   "say": "Branches that share no moves can still share a manner. Seven rules, each one sentence about a side's moves. | The side that castles by move fifteen scores fifty-seven percent, against forty-nine. Early trades and an open centre score too. | A flank storm and a walking King cost three points. | And the side that files a Writ scores thirty-six percent. The Writ does not lose games. The losing side files.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "style: the rule",
+     "w": 980
+    },
+    {
+     "x": 1060,
+     "head": "sides",
+     "w": 220
+    },
+    {
+     "x": 1300,
+     "head": "scores, with / without",
+     "w": 560
+    }
+   ],
+   "rows": [
+    {
+     "cue": 0,
+     "col": "main",
+     "cells": [
+      "Castled keep: castles by its 15th move",
+      "15.7%",
+      "0.572 / 0.487"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "main",
+     "cells": [
+      "Early trades: 3 captures in its first 10 moves",
+      "11.9%",
+      "0.550 / 0.493"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "main",
+     "cells": [
+      "Open centre: d- and e-pawn two squares",
+      "22.8%",
+      "0.539 / 0.489"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "cpu",
+     "cells": [
+      "Flank storm: 3 pushes on the a, b, g, h files",
+      "32.8%",
+      "0.478 / 0.511"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "cpu",
+     "cells": [
+      "King walk: the King steps, uncastled, by move 12",
+      "12.7%",
+      "0.474 / 0.504"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "red",
+     "cells": [
+      "Files a Writ, at any time in the game",
+      "33.9%",
+      "0.360 / 0.572"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grid",
+   "kind": "zoom",
+   "name": "Four hundred openings",
+   "file": "film-styles.png",
+   "size": [
+    1904,
+    1068
+   ],
+   "head": "FIG. 4  ·  THE 400 OPENINGS, EACH BY ITS STYLE",
+   "lede": "",
+   "say": "Every opening the gauntlets drew, White's first move down, Black's reply across. A branch takes a name only when its rule holds far more often than chance. Ninety-five do. | After c3, the Queen comes out: a row of Queen raids. | After g4, flank storms and early trades. | Three hundred and five openings take no name at all.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      300,
+      1904,
+      52
+     ],
+     "head": "1. c3",
+     "words": "the c-pawn opens the Queen's diagonal: Queen raid",
+     "col": "red",
+     "pad": 0.02
+    },
+    {
+     "cue": 1,
+     "r": [
+      0,
+      696,
+      1904,
+      52
+     ],
+     "head": "1. g4",
+     "words": "flank storms, early trades",
+     "col": "cpu",
+     "pad": 0.02
+    },
+    {
+     "cue": 2,
+     "r": [
+      0,
+      0,
+      1904,
+      1068
+     ],
+     "head": "305 mixed",
+     "words": "a name says the manner, not the winner",
+     "col": "line",
+     "pad": 0.01
+    }
+   ]
+  },
+  {
+   "id": "gens",
+   "kind": "zoom",
+   "name": "What the nets adopted",
+   "file": "film-gens.png",
+   "size": [
+    2064,
+    1044
+   ],
+   "head": "FIG. 5  ·  EACH RULE'S RATE, GENERATION BY GENERATION",
+   "lede": "",
+   "say": "Do later generations adopt a style? Nine panels, twenty-nine generations. Most are flat. | One is not. Plain Medium castled in six percent of its games. The challengers of the last ten generations castle in nineteen. It is the rule with the largest score beside it, and nobody rewarded it.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      1390,
+      50,
+      660,
+      320
+     ],
+     "head": "Castled keep",
+     "words": "14.4% over g003 to g012, 19.3% over g022 to g031: 4.1 errors",
+     "col": "main",
+     "pad": 0.05
+    }
+   ]
+  },
+  {
+   "id": "act4",
+   "kind": "act",
+   "name": "Part four: solved?",
+   "say": "Part four. Solved?",
+   "part": "PART FOUR",
+   "big": "SOLVED?",
+   "sub": "what is exact in chess, and whether it is true here",
+   "col": "red"
+  },
+  {
+   "id": "pass",
+   "kind": "cards",
+   "name": "A Writ is a pass",
+   "head": "A KING AND A PAWN  ·  8/3k4/8/3K4/3P4/8/8/8, WHITE TO MOVE",
+   "title": "Chess draws it. This game wins it.",
+   "say": "Chess has exact tables for seven men or fewer. But this game has one more move. Filing a Writ costs the turn and moves nothing. It is a pass. | King and pawn against King, Black holding the opposition. Chess: a draw. Here White files a Writ for the pawn, Black must move, and the pawn queens. | When games first came down to seven men, somebody could still file in two thousand two hundred and ninety-eight of two thousand two hundred and ninety-nine. | And a table for this game is forty-one times chess's at three men, nine hundred times at four.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "line",
+       "head": "a Writ",
+       "big": "a pass",
+       "words": "costs the whole turn and moves nothing"
+      },
+      {
+       "cue": 0,
+       "col": "main",
+       "head": "elections on",
+       "big": "d8=Q",
+       "words": "Ke6 Ke8 W@d6 Kd8 d7: the Writ is the spare move"
+      },
+      {
+       "cue": 1,
+       "col": "red",
+       "head": "at seven men",
+       "big": "2,298 of 2,299",
+       "words": "Writs in hand: 2.83 of 3 a side"
+      },
+      {
+       "cue": 2,
+       "col": "cpu",
+       "head": "a table for this game",
+       "big": "×41, ×914",
+       "words": "at three men and at four; 1.3 TB loosely counted at four"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "book",
+   "kind": "table",
+   "name": "A book against no book",
+   "head": "THE SAME PLAYER WITH A BOOK, AGAINST ITSELF WITHOUT ONE",
+   "say": "Give a player the book, and play it against itself without one. | Easy, with theory: 52 percent. With the fleet's games: 51 percent. | Medium: 48 percent and 52 percent. None is two errors from even. | The book spoke for one or two moves of a game of a hundred and twenty plies.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "player, book",
+     "w": 760
+    },
+    {
+     "x": 840,
+     "head": "games",
+     "w": 240
+    },
+    {
+     "x": 1100,
+     "head": "the book side's share",
+     "w": 760
+    }
+   ],
+   "rows": [
+    {
+     "cue": 0,
+     "col": "cpu",
+     "cells": [
+      "Easy, theory alone",
+      "400",
+      "0.524 ± 0.024"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "cpu",
+     "cells": [
+      "Easy, all 5,824 gauntlet games",
+      "400",
+      "0.507 ± 0.024"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "gpu",
+     "cells": [
+      "Medium, theory alone",
+      "160",
+      "0.484 ± 0.037"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "gpu",
+     "cells": [
+      "Medium, all 5,824 gauntlet games",
+      "80",
+      "0.525 ± 0.052"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "line",
+     "cells": [
+      "book moves a game",
+      "",
+      "0.8 to 1.7; the last by ply 3.0 on average"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ledger",
+   "kind": "ledger2",
+   "name": "The advice",
+   "title": "The advice",
+   "left": "keep",
+   "right": "do not",
+   "say": "The advice. | Keep the B-tree: as an opening memory for people, as the record these pictures were read from, and for exact endings where they are exact. Read it by key. And let the seven rules be measured in every generation. | Do not build toward a tree of solved positions. Nothing is solved where this game is played, the known does not accumulate, and the chess tables are not true of it. Depth and the net make players stronger.",
+   "good": [
+    {
+     "cue": 0,
+     "words": "The B-tree as memory and record: theory for the lobby, the tree for Orrery's screen."
+    },
+    {
+     "cue": 0,
+     "words": "Read it by key: three page reads, not 224 MB."
+    },
+    {
+     "cue": 0,
+     "words": "The seven rules in every verdict; a three-man table for this game is 0.2 GB."
+    }
+   ],
+   "step": [
+    {
+     "cue": 1,
+     "words": "A tree of solved positions: none exist above seven men."
+    },
+    {
+     "cue": 1,
+     "words": "A book of the fleet's own games as a player: 1.5% of it is known."
+    },
+    {
+     "cue": 1,
+     "words": "Chess tables in positions where a side can still file a Writ."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "A book remembers what was played. It does not know what is true, and the game is played where nothing is solved."
+  }
+ ]
+}

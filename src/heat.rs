@@ -969,9 +969,11 @@ pub fn fleet_switch(ui: &mut Ui, at: Rect, operator: bool, ctl: &mut Option<Stri
 // One balance, the same one tools/hearth_regulator.py works its budget from:
 //     C dT/dt = P + P0 - UA (T - To)
 // P is read (the fleet's watts), T and To are read (the probes, the airport), dT/dt is the last
-// hour's slope. C was measured by a step; UA is a figure in use and NOT a measurement, and is said to
-// be so on the picture. P0, the heat that is not the fleet's, is what is left over: it is drawn as
-// implied, never as read. Zone 2, the rest of the apartment, has no thermometer and says so.
+// hour's slope. C and UA are the week's fit (tools/hearth-fit.py) when the hold has taken it, and the
+// picture says where each is from; a UA that is a figure and not a measurement says so in the warning
+// colour. P0, the heat that is not the fleet's, is what is left over: it is drawn as implied, never as
+// read, with the week's fit of it beside when there is one. Zone 2, the rest of the apartment, has no
+// thermometer and says so.
 
 const SKY: Rgb = 0x58c4dd;
 const SUN: Rgb = 0xf7d96f;
@@ -996,6 +998,28 @@ pub fn flows(plan: &Value) -> Option<Flows> {
     let walls = n(b, "ua_w_c")? * (room - out);
     let soak = n(b, "c_mj_c")? * 1e6 * n(b, "slope_c_h")? / 3600.0;
     Some(Flows { fleet_w: fleet, walls_w: walls, soak_w: soak, other_w: walls + soak - fleet, over_c: room - out })
+}
+
+/// Where the budget's C is from, in the few words the tank has room for.
+pub fn c_source(b: Option<&Value>) -> &'static str {
+    match b.map(|b| s(b, "c_from")).unwrap_or("") {
+        w if w.starts_with("the week's fit") => "the week's fit",
+        w if w.starts_with("the fit of") => "fit of 27 Nov",
+        _ => "measured",
+    }
+}
+
+/// Zone 2's three lines under the other heat: what it is (implied), and what the week's fit makes of
+/// it when the hold has taken one. Without a fit the third line is the old warning: as wrong as UA is.
+pub fn other_words(b: Option<&Value>) -> [String; 3] {
+    match b.and_then(|b| b.get("house")).filter(|h| !matches!(h, Value::Null)) {
+        Some(h) => [
+            "IMPLIED: walls + soak - fleet.".to_string(),
+            format!("The week's fit: {:.0} W", n(h, "p0_w").unwrap_or(0.0)),
+            format!("+ the sun ({:.0} W a clear noon)", n(h, "sun_w").unwrap_or(0.0) * 0.37),
+        ],
+        None => ["IMPLIED, not read:".to_string(), "walls + soak - fleet.".to_string(), "As wrong as UA is.".to_string()],
+    }
 }
 
 /// A machine's line of the diagram: its watts, its CPU and its time constant, its drives and theirs.
@@ -1452,7 +1476,7 @@ fn diagram(ui: &mut Ui, at: Rect, doc: Option<&Value>) {
         let (c_mj, slope, ua) = (bud.and_then(|b| n(b, "c_mj_c")).unwrap_or(0.0), bud.and_then(|b| n(b, "slope_c_h")).unwrap_or(0.0), bud.and_then(|b| n(b, "ua_w_c")).unwrap_or(0.0));
         let word = if f.soak_w > 15.0 { "SOAKING UP" } else if f.soak_w < -15.0 { "GIVING BACK" } else { "HOLDING" };
         tx_in(ui, tank.x + 8 * k, tank.y + 24 * k, tank.w - 14 * k, &format!("{}  {:.0} W", word, f.soak_w.abs()), big, k, EMBER);
-        tx_in(ui, tank.x + 8 * k, tank.y + 47 * k, tank.w - 14 * k, &format!("C {:.1} MJ/C (measured) x {:+.2} C/h", c_mj, slope), &F6X10, k, t.ink);
+        tx_in(ui, tank.x + 8 * k, tank.y + 47 * k, tank.w - 14 * k, &format!("C {:.1} MJ/C ({}) x {:+.2} C/h", c_mj, c_source(bud), slope), &F6X10, k, t.ink);
         tx_in(ui, tank.x + 8 * k, tank.y + 59 * k, tank.w - 14 * k, "walls, floor, furniture", &F6X10, k, t.dim);
         // Through the walls: down out of the tank, across the hatched wall, into the weather.
         let wx0 = tank.x + tank.w / 4;
@@ -1471,8 +1495,9 @@ fn diagram(ui: &mut Ui, at: Rect, doc: Option<&Value>) {
         tx(ui, z2.x + 8 * k, ly + 10 * k, "OTHER HEAT", &F8X13, k, DUSK);
         tx_in(ui, z2.x + 8 * k, ly + 26 * k, z2.w - 14 * k, &format!("{:+.0} W", f.other_w), big, k, DUSK);
         let mut ny = z2.bottom() - 40 * k;
-        for l in ["IMPLIED, not read:", "walls + soak - fleet.", "As wrong as UA is."] {
-            tx_in(ui, z2.x + 8 * k, ny, z2.w - 14 * k, l, &F6X10, k, t.warn);
+        let fitted = bud.and_then(|b| b.get("house")).filter(|h| !matches!(h, Value::Null)).is_some();
+        for l in other_words(bud) {
+            tx_in(ui, z2.x + 8 * k, ny, z2.w - 14 * k, &l, &F6X10, k, if fitted { t.dim } else { t.warn });
             ny += 11 * k;
         }
         let line = format!(
@@ -2115,6 +2140,14 @@ mod tests {
         let f = flows(&json::parse(r#"{"outside_c": 6.0, "now_w": 1400, "budget": {"room_c": 26.0, "ua_w_c": 120, "c_mj_c": 3.6, "slope_c_h": 0.1}}"#).unwrap()).unwrap();
         assert_eq!(f, Flows { fleet_w: 1400.0, walls_w: 2400.0, soak_w: 100.0, other_w: 1100.0, over_c: 20.0 });
         assert_eq!((thick(30.0), thick(700.0), thick(9000.0)), (2, 10, 26));
+        // Where C is from, and zone 2's words, with the week's fit taken and without.
+        let fitted = json::parse(r#"{"c_from": "the week's fit of 2026-11-27", "house": {"p0_w": 154, "sun_w": 1462}}"#).unwrap();
+        assert_eq!(c_source(Some(&fitted)), "the week's fit");
+        assert_eq!(c_source(Some(&json::parse(r#"{"c_from": "the fit of 27 November, in the code"}"#).unwrap())), "fit of 27 Nov");
+        assert_eq!(c_source(None), "measured");
+        assert_eq!(other_words(Some(&fitted))[1], "The week's fit: 154 W");
+        assert_eq!(other_words(Some(&fitted))[2], "+ the sun (541 W a clear noon)");
+        assert_eq!(other_words(Some(&json::parse(r#"{"house": null}"#).unwrap()))[2], "As wrong as UA is.");
         assert_eq!((minutes(64.0), minutes(2595.0), minutes(35776.0)), ("64 s".to_string(), "43 min".to_string(), "9.9 h".to_string()));
     }
 

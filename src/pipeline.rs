@@ -15,15 +15,13 @@ use crate::line;
 use crate::nav;
 use crate::ui::{rect, Rect, Ui};
 
-/// The pages of the line, after the Queue's own keys in one column: order, data, time, why, how hard.
-pub const PAGES: [&str; 8] = ["Board", "Flow", "Timeline", "Queued", "Values", "Blame", "Lineup", "Hit Parade"];
-/// The Queue's own pages, first in the same column.
-pub const QUEUE_KEYS: [&str; 2] = ["Fleet", "Runs"];
-
+/// The Queue chapter's column as the Pipeline draws it: route.rs's table, so it is the column the
+/// Queue draws, key for key and row for row (24 November: the Queue's had a Heat this one had not).
 pub fn column_keys(page: usize) -> Vec<nav::Key> {
-    let mut k: Vec<nav::Key> = QUEUE_KEYS.iter().map(|p| nav::Key { label: p.to_string(), on: false, lamp: None }).collect();
-    k.extend(PAGES.iter().enumerate().map(|(i, p)| nav::Key { label: p.to_string(), on: i == page, lamp: None }));
-    k
+    crate::route::column(nav::Chapter::Queue)
+        .iter()
+        .map(|p| nav::Key { label: p.key.to_string(), on: p.view == nav::View::Pipeline && p.n == page, lamp: None })
+        .collect()
 }
 
 /// What a person has chosen here, across frames.
@@ -3076,10 +3074,13 @@ mod tests {
 
     #[test]
     fn the_columns_keys_are_the_queues_then_the_lines_and_one_is_lit() {
+        // The pages of the line after the Queue's own two, in one column: order, data, time, why,
+        // how hard (route.rs's table holds the words now).
         let k = column_keys(2);
-        assert_eq!(k.len(), QUEUE_KEYS.len() + PAGES.len());
+        assert_eq!(k.len(), 10);
         assert_eq!(k.iter().filter(|x| x.on).count(), 1);
-        assert_eq!(k[QUEUE_KEYS.len() + 2].label, "Timeline");
+        assert_eq!(k[2 + 2].label, "Timeline");
+        assert!(k[4].on);
     }
 
     #[test]

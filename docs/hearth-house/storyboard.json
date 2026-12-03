@@ -1,0 +1,1014 @@
+{
+ "title": "The House, Measured",
+ "subtitle": "ten days of the fleet's heat, the doors and the oven taken out, and the figures the hold now uses",
+ "byline": "treadcore and the Orrery fleet  ·  27 November 2026",
+ "slug": "hearth-house",
+ "report": "hearth-house-lab-report",
+ "drawn_by": "tools/report/hearth-house_film.py",
+ "youtube_title": "The House, Measured: ten days of a computer fleet heating an apartment, and the figures fitted from it",
+ "blurb": "Eight computers have heated an apartment since its own heating was switched off on 16 November 2026, and Orrery holds the room at 80 °F by itself. This film follows the lab report of 27 November. Ten days and eighteen hours of record were fitted by a Kalman filter: the room as one store of heat, warmed by the fleet, by heat nothing reads and by the sun, losing heat through its walls. The doors, the oven and the thermometers' own faults were found and taken out. The new figures: a heat capacity of 6.25 MJ/°C, a loss of 63 W/°C, 154 W of other heat, a time constant of 27.5 hours, and about 33 minutes for the air after a door. Tested on hours they had not seen, they predict the room six hours ahead within 0.76 °C, where the figures in use missed by 1.28 °C. The outside air now comes from Boeing Field. Not settled: how the loss and the hidden heat divide, and a two-degree wander over days. The film has no sound; its narration scrolls in the corner.",
+ "closing": [
+  "The house holds 6.25 MJ a degree and loses 63 W a degree.",
+  "The heat nothing reads is the open question."
+ ],
+ "credits": [
+  "Orrery  ·  treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Opus 5.5)",
+  "MIT License  ·  Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "balance",
+ "scenes": [
+  {
+   "id": "cold1",
+   "kind": "cards",
+   "name": "The figures the room was held by",
+   "say": "Until this morning, the program that holds the room believed three things about the house. | It warms by one degree for four point two megajoules. | It loses sixty-six watts for each degree over the weather. | And it gets thirty-seven watts from everything else. | Twelve hours ahead, those figures said the room would be two degrees colder than it was.",
+   "head": "27 NOVEMBER 2026  ·  WHAT THE HOLD BELIEVED UNTIL 08:36",
+   "title": "Three figures about the house.",
+   "rows": [
+    {
+     "h": 300,
+     "cards": [
+      {
+       "cue": 0,
+       "col": "cpu",
+       "head": "heat capacity",
+       "big": "4.2 MJ/°C",
+       "words": "the joules that warm the room a degree"
+      },
+      {
+       "cue": 1,
+       "col": "gpu",
+       "head": "the loss a degree",
+       "big": "66 W/°C",
+       "words": "through the walls, for each degree over the weather"
+      },
+      {
+       "cue": 2,
+       "col": "violet",
+       "head": "everything else",
+       "big": "37 W",
+       "words": "people, the kitchen, the rest of the flat"
+      }
+     ]
+    }
+   ],
+   "foot": [
+    {
+     "cue": 3,
+     "col": "red",
+     "words": "Twelve hours ahead they put the room 2.1 °C too cold, every time."
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "The House, Measured. Ten days of the fleet's heat, the doors and the oven taken out, and the figures the hold now uses."
+  },
+  {
+   "id": "week",
+   "kind": "picture",
+   "name": "Ten days and eighteen hours",
+   "file": "week.png",
+   "size": [
+    1560,
+    940
+   ],
+   "say": "Since the sixteenth of November the fleet has been the only heater. | Here is the room, ten minutes a point, for ten days and eighteen hours. | The outside, at two airports. | The fleet's watts, which the hold moves up and down to keep the room near eighty. | And the doors. The room falls five degrees in twenty minutes, and is back within the hour.",
+   "head": "THE RECORD  ·  16 NOVEMBER 14:05 TO 27 NOVEMBER 08:35",
+   "marks": [
+    {
+     "n": 1,
+     "cue": 0,
+     "r": [
+      [
+       40,
+       86,
+       1480,
+       314
+      ]
+     ],
+     "head": "the room",
+     "words": "Two thermometers, in two Geiger counters on saskatchewan. 1,552 lines."
+    },
+    {
+     "n": 2,
+     "cue": 1,
+     "r": [
+      [
+       40,
+       416,
+       1480,
+       254
+      ]
+     ],
+     "head": "the outside",
+     "words": "Boeing Field, solid. SeaTac, dashed."
+    },
+    {
+     "n": 3,
+     "cue": 2,
+     "r": [
+      [
+       40,
+       686,
+       1480,
+       234
+      ]
+     ],
+     "head": "the fleet",
+     "words": "185 to 1,383 W by the power model."
+    },
+    {
+     "n": 4,
+     "cue": 3,
+     "r": [
+      [
+       870,
+       150,
+       70,
+       250
+      ],
+      [
+       655,
+       150,
+       70,
+       250
+      ]
+     ],
+     "head": "a door",
+     "words": "Blue: the room fell faster than any balance allows. Orange: it rose."
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "balance",
+   "kind": "balance",
+   "name": "One balance, every term found",
+   "say": "The room is one store of heat. | Its temperature and the weather are read. | So are the fleet's watts, by a model, and the sun, from its height and the airport's cloud. | The heat capacity is fitted: six point two five megajoules a degree. | The loss, sixty-three watts a degree. | The heat nothing reads, one hundred and fifty-four watts. | And the sun, up to five hundred and forty watts at a clear noon.",
+   "head": "ONE BALANCE  ·  EQUATION (1), WITH THE SUN",
+   "formula": [
+    [
+     "C dT/dt",
+     "cpu"
+    ],
+    [
+     "  =  ",
+     "ink"
+    ],
+    [
+     "P",
+     "line"
+    ],
+    [
+     "  +  ",
+     "ink"
+    ],
+    [
+     "P0",
+     "violet"
+    ],
+    [
+     "  +  ",
+     "ink"
+    ],
+    [
+     "S·sun",
+     "main"
+    ],
+    [
+     "  −  ",
+     "ink"
+    ],
+    [
+     "UA (T − To)",
+     "gpu"
+    ]
+   ],
+   "rows": [
+    {
+     "cue": 0,
+     "sym": "T",
+     "col": "cpu",
+     "what": "the room",
+     "unit": "°C",
+     "from": "two probes, a median each ten minutes",
+     "tag": "read"
+    },
+    {
+     "cue": 0,
+     "lag": 1.0,
+     "sym": "To",
+     "col": "gpu",
+     "what": "the outside",
+     "unit": "°C",
+     "from": "Boeing Field's observation (KBFI)",
+     "tag": "read"
+    },
+    {
+     "cue": 1,
+     "sym": "P",
+     "col": "line",
+     "what": "the fleet's watts",
+     "unit": "W",
+     "from": "the power model, each machine",
+     "tag": "read",
+     "lag": 0.0
+    },
+    {
+     "cue": 2,
+     "sym": "C",
+     "col": "cpu",
+     "what": "joules a degree",
+     "unit": "MJ/°C",
+     "from": "6.25, fitted from ten days",
+     "tag": "measured"
+    },
+    {
+     "cue": 3,
+     "sym": "UA",
+     "col": "gpu",
+     "what": "watts lost a degree",
+     "unit": "W/°C",
+     "from": "63.0, fitted; the days say 64 ± 12",
+     "tag": "measured"
+    },
+    {
+     "cue": 4,
+     "sym": "P0",
+     "col": "violet",
+     "what": "the heat nothing reads",
+     "unit": "W",
+     "from": "154, fitted",
+     "tag": "measured"
+    },
+    {
+     "cue": 5,
+     "sym": "S·sun",
+     "col": "main",
+     "what": "the sun, through the windows",
+     "unit": "W",
+     "from": "S 1,456 W × sun: 540 W at a clear noon",
+     "tag": "measured"
+    }
+   ],
+   "foot": [
+    {
+     "cue": 5,
+     "lag": 3.0,
+     "words": "τ = C / UA = 27.5 hours."
+    }
+   ]
+  },
+  {
+   "id": "filter",
+   "kind": "cards",
+   "name": "How the figures are found",
+   "say": "How are they found? | A Kalman filter carries the room from one line to the next by the balance, and compares it with the thermometers. The difference is its surprise. | The four figures are moved until the surprises are smallest. | A surprise beyond one and a half standard deviations counts in proportion, not by its square, so one wild ten minutes cannot drag the figures. | Then every stretch whose surprise passed four is taken out, and the fit is made again.",
+   "head": "THE FIT  ·  tools/hearth-fit.py",
+   "title": "The filter's surprise, made smallest.",
+   "rows": [
+    {
+     "h": 290,
+     "cards": [
+      {
+       "cue": 0,
+       "col": "cpu",
+       "head": "the filter",
+       "big": "predict, then compare",
+       "bigsize": 46,
+       "words": "Ten minutes by the balance; the probes' reading against it is the surprise."
+      },
+      {
+       "cue": 1,
+       "col": "line",
+       "head": "the figures",
+       "big": "least surprise",
+       "bigsize": 46,
+       "words": "C, UA, P0 and S moved until the surprises are smallest."
+      },
+      {
+       "cue": 2,
+       "col": "gpu",
+       "head": "robust",
+       "big": "Huber's loss",
+       "bigsize": 46,
+       "words": "Past 1.5 standard deviations a surprise counts in proportion."
+      }
+     ]
+    },
+    {
+     "h": 200,
+     "cards": [
+      {
+       "cue": 3,
+       "col": "red",
+       "head": "then",
+       "big": "26 stretches out, fitted again",
+       "bigsize": 46,
+       "words": "190 lines of 1,552. The filter carries the room through them by the balance alone."
+      }
+     ]
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "events",
+   "kind": "picture",
+   "name": "Doors in the morning, the kitchen at night",
+   "file": "hours.png",
+   "size": [
+    1400,
+    560
+   ],
+   "say": "Twenty-six stretches the balance cannot describe. | Eighteen cold. Eleven of them begin between seven and ten in the morning. That is the door. | Eight warm. Five begin between five and ten at night. That is the kitchen.",
+   "head": "THE EVENTS  ·  WHEN EACH BEGAN",
+   "marks": [
+    {
+     "n": 1,
+     "cue": 0,
+     "r": [
+      [
+       60,
+       90,
+       1300,
+       420
+      ]
+     ],
+     "head": "26 stretches",
+     "words": "Each a surprise over four robust standard deviations, twenty minutes either side."
+    },
+    {
+     "n": 2,
+     "cue": 1,
+     "r": [
+      [
+       460,
+       160,
+       170,
+       285
+      ]
+     ],
+     "head": "the morning door",
+     "words": "18 cold; 11 begin 07:00 to 10:00. The room down as much as 4.7 °C."
+    },
+    {
+     "n": 3,
+     "cue": 2,
+     "r": [
+      [
+       940,
+       330,
+       250,
+       115
+      ]
+     ],
+     "head": "the kitchen",
+     "words": "8 warm; 5 begin 17:00 to 22:00. A degree and a quarter in an hour and a half."
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "stations",
+   "kind": "picture",
+   "name": "Boeing Field's air",
+   "file": "stations.png",
+   "size": [
+    1400,
+    560
+   ],
+   "say": "Which airport? | Boeing Field and SeaTac stand nearly a degree apart in a given hour, and Boeing Field is warmer in the afternoon. | Fitted on each, the figures hardly change. But on Boeing Field's air the filter is surprised less, by fifty-one in the log likelihood. Paul was right. The hold reads Boeing Field now.",
+   "head": "THE OUTSIDE  ·  BOEING FIELD LESS SEATAC, BY HOUR",
+   "marks": [
+    {
+     "n": 1,
+     "cue": 0,
+     "r": [
+      [
+       60,
+       90,
+       1300,
+       420
+      ]
+     ],
+     "head": "328 hours paired",
+     "words": "0.12 °C apart on average, 0.91 in a given hour, 2.8 at most."
+    },
+    {
+     "n": 2,
+     "cue": 1,
+     "r": [
+      [
+       700,
+       165,
+       245,
+       145
+      ]
+     ],
+     "head": "the afternoon",
+     "words": "Boeing Field up to 0.8 °C warmer, noon to four."
+    },
+    {
+     "n": 3,
+     "cue": 2,
+     "r": [
+      [
+       60,
+       515,
+       1300,
+       40
+      ]
+     ],
+     "head": "the better air",
+     "words": "Same figures within 4%; 51 better in the log likelihood. Fewer events: 26 against 28."
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "figures",
+   "kind": "table",
+   "name": "Before, and now",
+   "say": "Before, and now. | The heat capacity, from four point two to six point two five megajoules a degree. | The loss a degree, sixty-six to sixty-three: hardly changed. | The heat nothing reads, thirty-seven watts to one hundred and fifty-four, and the sun. | The time constant, nine point seven hours to twenty-seven and a half. | And the air alone, after a door, about thirty-three minutes.",
+   "head": "THE FIGURES  ·  UNTIL 08:36 TODAY, AND SINCE",
+   "size": 27,
+   "cols": [
+    {
+     "x": 60,
+     "w": 420,
+     "head": "figure"
+    },
+    {
+     "x": 500,
+     "w": 420,
+     "head": "until today"
+    },
+    {
+     "x": 940,
+     "w": 300,
+     "head": "now"
+    },
+    {
+     "x": 1260,
+     "w": 600,
+     "head": "from"
+    }
+   ],
+   "rows": [
+    {
+     "cue": 0,
+     "col": "cpu",
+     "cells": [
+      "heat capacity C",
+      "4.2 MJ/°C",
+      "6.25 MJ/°C",
+      "a step's first three hours, then ten days"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "gpu",
+     "cells": [
+      "loss a degree UA",
+      "66 W/°C",
+      "63 W/°C",
+      "the still hours' line, then every hour"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "violet",
+     "cells": [
+      "heat nothing reads P0",
+      "37 W",
+      "154 W + the sun",
+      "up to 540 W at a clear noon"
+     ]
+    },
+    {
+     "cue": 3,
+     "col": "main",
+     "cells": [
+      "time constant τ",
+      "9.7 h",
+      "27.5 h",
+      "C / UA"
+     ]
+    },
+    {
+     "cue": 4,
+     "col": "line",
+     "cells": [
+      "the air after a door",
+      "not measured",
+      "about 33 min",
+      "three doors, 31 to 38 min"
+     ]
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "test",
+   "kind": "picture",
+   "name": "Which figures predict the room",
+   "file": "predict.png",
+   "size": [
+    1500,
+    660
+   ],
+   "say": "Are they better? Describing ten days is not predicting the eleventh. | So the record was cut in half. Each half was fitted alone, and made to predict the other, from every hour. | The figures the hold used until today missed by one point two eight degrees at six hours, and always low. | The new figures, on hours they had not seen, by zero point seven six. | The guess in the code until the eighteenth missed by five.",
+   "head": "THE TEST  ·  EACH HALF PREDICTING THE OTHER",
+   "marks": [
+    {
+     "n": 1,
+     "cue": 0,
+     "r": [
+      [
+       50,
+       90,
+       1000,
+       500
+      ]
+     ],
+     "head": "the miss",
+     "words": "Root mean square, 1 to 12 hours ahead, with the watts and weather as they were."
+    },
+    {
+     "n": 2,
+     "cue": 1,
+     "r": [
+      [
+       1040,
+       419,
+       450,
+       44
+      ]
+     ],
+     "head": "the hold's, until today",
+     "words": "1.28 °C at six hours, 2.11 at twelve. The room warmer than said."
+    },
+    {
+     "n": 3,
+     "cue": 2,
+     "r": [
+      [
+       1040,
+       494,
+       450,
+       44
+      ]
+     ],
+     "head": "this fit, unseen hours",
+     "words": "0.76 °C at six hours, 1.21 at twelve. 40% less."
+    },
+    {
+     "n": 4,
+     "cue": 3,
+     "r": [
+      [
+       1040,
+       131,
+       450,
+       44
+      ]
+     ],
+     "head": "the guess",
+     "words": "C 4.2, UA 120, no other heat: 4.9 °C at six hours."
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "wander",
+   "kind": "picture",
+   "name": "What is left: a wander over days",
+   "file": "example.png",
+   "size": [
+    1560,
+    640
+   ],
+   "say": "What is left? | Twelve hours ahead, from every hour. The old figures sit about two degrees too cold. | The new ones sit near nought. | But both lines wander together, two degrees over days. That is heat nothing reads, coming and going. The rest of the flat cooling. The neighbours. It needs a thermometer there, or the flat's own meter.",
+   "head": "TWELVE HOURS AHEAD, FROM EVERY HOUR",
+   "marks": [
+    {
+     "n": 1,
+     "cue": 0,
+     "r": [
+      [
+       110,
+       130,
+       1260,
+       430
+      ]
+     ],
+     "head": "the room less the prediction",
+     "words": "Over nought, the room was warmer than said."
+    },
+    {
+     "n": 2,
+     "cue": 1,
+     "r": [
+      [
+       110,
+       140,
+       600,
+       170
+      ]
+     ],
+     "head": "the figures before",
+     "words": "+1.80 °C on average."
+    },
+    {
+     "n": 3,
+     "cue": 2,
+     "r": [
+      [
+       700,
+       300,
+       600,
+       200
+      ]
+     ],
+     "head": "this fit",
+     "words": "+0.25 °C on average, each half predicting the other."
+    },
+    {
+     "n": 4,
+     "cue": 3,
+     "r": [
+      [
+       700,
+       140,
+       330,
+       380
+      ]
+     ],
+     "head": "together",
+     "words": "Both up on the 17th and 19th, both down on the 22nd: heat that is not read."
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "days",
+   "kind": "picture",
+   "name": "The days' own balance",
+   "file": "days.png",
+   "size": [
+    1500,
+    720
+   ],
+   "say": "A check that needs no filter. Over a whole day the room hardly changes, so the day's watts lie on a line against how far the room stood over the outside. | The slope is the loss: sixty-four watts a degree, give or take twelve. | The step of the seventeenth of November said one hundred and twenty-one. On a cold day the two lines agree. | On the warm days they part, and the days fall on sixty-four.",
+   "head": "THE DAYS' OWN BALANCE  ·  NINE WHOLE DAYS",
+   "marks": [
+    {
+     "n": 1,
+     "cue": 0,
+     "r": [
+      [
+       50,
+       90,
+       1000,
+       560
+      ]
+     ],
+     "head": "a day a point",
+     "words": "The fleet's watts, with what the room stored and the sun brought."
+    },
+    {
+     "n": 2,
+     "cue": 1,
+     "r": [
+      [
+       1060,
+       130,
+       420,
+       50
+      ]
+     ],
+     "head": "the days' line",
+     "words": "UA 63.8 ± 12.4 W/°C, P0 167 ± 225 W."
+    },
+    {
+     "n": 3,
+     "cue": 2,
+     "r": [
+      [
+       560,
+       280,
+       110,
+       90
+      ]
+     ],
+     "head": "17 November",
+     "words": "On both lines: one day cannot tell them apart."
+    },
+    {
+     "n": 4,
+     "cue": 3,
+     "r": [
+      [
+       200,
+       300,
+       330,
+       180
+      ]
+     ],
+     "head": "the warm days",
+     "words": "23 to 26 November, 13 to 16 °C over. Near 64; far from 121."
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "doors",
+   "kind": "picture",
+   "name": "The air's own clock",
+   "file": "doors.png",
+   "size": [
+    1460,
+    640
+   ],
+   "say": "One store has no answer for a door. Six megajoules cannot lose five degrees in twenty minutes. | What falls is the air. What warms it back is the walls and the furniture, which kept their heat. | Measured against where the room would be without the door, the air comes back with a time constant of about thirty-three minutes.",
+   "head": "A DOOR  ·  HOW FAR UNDER THE BALANCE, FROM THE LOWEST LINE",
+   "marks": [
+    {
+     "n": 1,
+     "cue": 0,
+     "r": [
+      [
+       50,
+       90,
+       1000,
+       500
+      ]
+     ],
+     "head": "three doors",
+     "words": "21, 23 and 25 November: down 2.4 to 4.7 °C in 10 to 30 minutes."
+    },
+    {
+     "n": 2,
+     "cue": 1,
+     "r": [
+      [
+       130,
+       130,
+       400,
+       400
+      ]
+     ],
+     "head": "the way back",
+     "words": "An exponential, dashed. The walls warm the air."
+    },
+    {
+     "n": 3,
+     "cue": 2,
+     "r": [
+      [
+       1060,
+       115,
+       390,
+       160
+      ]
+     ],
+     "head": "about 33 minutes",
+     "words": "38, 33 and 31. On a made-up house it reads 26 to 31 for a true 25."
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "calc1",
+   "kind": "calc",
+   "name": "Calculation: the budget at 08:41",
+   "say": "What the hold does now. At eight forty-one this morning the room stood a quarter degree over its target, rising forty-three hundredths of a degree an hour. | The loss term: sixteen watts. | The capacity term: seven hundred and forty-seven. | The budget, minus seven hundred and sixty-three watts, held at six hundred. | With the old capacity it was five hundred and eighteen. A moving room now asks for half as much again.",
+   "head": "CALCULATION  ·  08:41, 27 NOVEMBER",
+   "title": "A budget, on the new figures.",
+   "given": [
+    [
+     "the room",
+     "26.95 °C",
+     "cpu"
+    ],
+    [
+     "the target",
+     "26.70 °C",
+     "main"
+    ],
+    [
+     "the slope",
+     "+0.43 °C/h",
+     "cpu"
+    ]
+   ],
+   "lines": [
+    {
+     "cue": 0,
+     "label": "UA term",
+     "expr": "63.0 × 0.25",
+     "result": "= 16 W",
+     "col": "gpu"
+    },
+    {
+     "cue": 1,
+     "label": "C term",
+     "expr": "6.25×10⁶ × 0.43 / 3600",
+     "result": "= 747 W",
+     "col": "cpu"
+    },
+    {
+     "cue": 2,
+     "label": "budget",
+     "expr": "−(16 + 747)",
+     "result": "= −763 W",
+     "col": "line",
+     "note": "held at −600 W"
+    }
+   ],
+   "foot": [
+    {
+     "cue": 3,
+     "col": "dim",
+     "words": "With C at 4.2 it was −518 W: the hold under-reacted to a moving room."
+    }
+   ]
+  },
+  {
+   "id": "calc2",
+   "kind": "calc",
+   "name": "Calculation: the coldest night it can hold",
+   "say": "How cold can it be outside and the fleet still hold eighty? | At its most, about thirteen hundred and fifty watts, with the other heat of one hundred and fifty-four. | Divided by the loss, sixty-three, that is twenty-three point nine degrees over the weather. | So the fleet holds eighty down to about two point eight degrees outside. On the nights of the twentieth and twenty-first it was one to three, and the room fell to twenty-five.",
+   "head": "CALCULATION  ·  THE COLDEST WEATHER FOR 80 °F",
+   "title": "How cold can it be outside?",
+   "given": [
+    [
+     "the target",
+     "26.7 °C",
+     "main"
+    ],
+    [
+     "the fleet at most",
+     "1,350 W",
+     "line"
+    ],
+    [
+     "other heat",
+     "154 W",
+     "violet"
+    ]
+   ],
+   "lines": [
+    {
+     "cue": 0,
+     "label": "heat in",
+     "expr": "1,350 + 154",
+     "result": "= 1,504 W",
+     "col": "line"
+    },
+    {
+     "cue": 1,
+     "label": "over the weather",
+     "expr": "1,504 / 63.0",
+     "result": "= 23.9 °C",
+     "col": "gpu"
+    },
+    {
+     "cue": 2,
+     "label": "the coldest",
+     "expr": "26.7 − 23.9",
+     "result": "= 2.8 °C",
+     "col": "cpu",
+     "note": "the guess said 6"
+    }
+   ],
+   "foot": [
+    {
+     "cue": 3,
+     "col": "dim",
+     "words": "20 and 21 November, 1 to 3 °C outside: the room fell to 25.0 °C, every machine on."
+    }
+   ]
+  },
+  {
+   "id": "orrery",
+   "kind": "cards",
+   "name": "What changed in Orrery",
+   "say": "What changed in Orrery. | A new tool fits the house, and says whether to believe it. | The hold takes the fit's heat capacity and loss, when the fit is believed and less than eight days old. It took them at eight thirty-six this morning. | The fit runs again once a day. | The outside is Boeing Field. | And the heat diagram says where its figures come from.",
+   "head": "IMPLEMENTED  ·  LIVE SINCE 08:36",
+   "title": "The hold runs on the fitted house.",
+   "rows": [
+    {
+     "h": 250,
+     "cards": [
+      {
+       "cue": 0,
+       "col": "cpu",
+       "head": "the fit",
+       "big": "hearth-fit.py",
+       "bigsize": 44,
+       "words": "Twenty seconds. Believed: four days, sane figures, each half within 1 °C of the other at six hours.",
+       "mono": []
+      },
+      {
+       "cue": 1,
+       "col": "line",
+       "head": "the hold",
+       "big": "C and UA",
+       "bigsize": 44,
+       "words": "From hearth/fit.json when believed and fresh. A person's UA still comes first."
+      }
+     ]
+    },
+    {
+     "h": 230,
+     "cards": [
+      {
+       "cue": 2,
+       "col": "gpu",
+       "head": "every day",
+       "big": "refit",
+       "bigsize": 44,
+       "words": "From the telemetry pull, in the background."
+      },
+      {
+       "cue": 3,
+       "col": "main",
+       "head": "the outside",
+       "big": "KBFI",
+       "bigsize": 44,
+       "words": "Boeing Field, its whole history from the ASOS archive."
+      },
+      {
+       "cue": 4,
+       "col": "violet",
+       "head": "the diagram",
+       "big": "where from",
+       "bigsize": 44,
+       "words": "C from the week's fit; the other heat: 154 W + the sun."
+      }
+     ]
+    }
+   ],
+   "foot": [
+    {
+     "cue": 3,
+     "col": "dim",
+     "words": "Proved: 23 claims on a made-up house, 63 for the hold."
+    }
+   ]
+  },
+  {
+   "id": "ledger",
+   "kind": "ledger",
+   "name": "Done, and not done",
+   "say": "What is done, and what is not. | The house is measured from ten days, and the figures predict hours they have not seen. | The hold runs on them, and reads Boeing Field. | Not done. How the loss and the hidden heat divide: the halves say sixty-nine and ninety. | The wander of two degrees over days. | The sun's term is the sun and the day together. | And the watts are a model, not a meter.",
+   "done": [
+    {
+     "cue": 0,
+     "words": "C 6.25 MJ/°C, UA 63 W/°C, P0 154 W, the sun, τ 27.5 h, the air 33 min: from 258 hours, the doors and the oven out."
+    },
+    {
+     "cue": 0,
+     "lag": 1.8,
+     "words": "On hours they had not seen: 0.76 °C at six hours, where the figures in use missed by 1.28."
+    },
+    {
+     "cue": 1,
+     "words": "The hold uses them since 08:36 and reads Boeing Field; it refits once a day and takes only what passes."
+    }
+   ],
+   "not": [
+    {
+     "cue": 2,
+     "words": "UA against P0: the whole says 63 with 154 W; the halves alone say 69 with 343, and 90 with 565. The flat's meter would decide it."
+    },
+    {
+     "cue": 3,
+     "words": "The wander: two degrees over days, the same in every model. Zone 2 has no thermometer."
+    },
+    {
+     "cue": 4,
+     "words": "The sun's term is the sun and the day's own activity together."
+    },
+    {
+     "cue": 5,
+     "words": "The watts are a model. 10% more watts is 10% more C, UA and P0."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "The house holds six and a quarter megajoules a degree, loses sixty-three watts a degree, and takes a day and three hours to answer. What it gets from things the fleet does not read is the open question."
+  }
+ ]
+}

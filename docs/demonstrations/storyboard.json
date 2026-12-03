@@ -1,0 +1,775 @@
+{
+ "title": "Three Lineages, One Page",
+ "subtitle": "every project's generations drawn one way, and the register of Parliament Chess's demonstrations",
+ "byline": "treadcore and the Orrery fleet  ·  26 November 2026",
+ "slug": "demonstrations",
+ "report": "demonstrations-lab-report",
+ "drawn_by": "tools/report/demonstrations_film.py",
+ "youtube_title": "Three Lineages, One Page: thirty chess nets, a generation that changed nothing, and a console that draws any project's generations",
+ "blurb": "Orrery is one Mac directing ten computers on three learning projects: a tank game's brain, a tank's neural net, and a chess variant with elected Kings. This film follows the lab report of 26 November 2026: one page that draws any project's generations from one shape of document, what it showed (a generation that was the champion's own weights and still scored 52.5%), and the register of Parliament Chess's demonstrations.",
+ "eyebrow": "Orreryq &middot; the console &middot; 26 November 2026",
+ "lede": "The film of the lab report <a href=\"demonstrations-lab-report.html\">Three Lineages, One Page</a>: one page of Orrery that draws treadcore's, crucible's and Parliament Chess's generations the same way, what the pictures said, and the demonstrations rendered beside it.",
+ "made": "<dt>The pictures</dt><dd>Frames of Orrery's new page drawn by its own <code>--frame</code> renderer from the live documents (<code>tools/report/lineage-shots.list</code>), doubled pixel for pixel (<code>demonstrations_film.py pictures</code>); each is shown whole and then entered stop by stop.</dd>\n<dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s, drawn from this film's storyboard.</dd>\n<dt>Not done</dt><dd>The film has no sound, and the chess montage is a film of its own, not cut into this one.</dd>",
+ "closing": [
+  "A number nobody recorded is not a nought,",
+  "and a generation that changed nothing is a control."
+ ],
+ "credits": [
+  "Orrery  ·  treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Fable 5.2)",
+  "MIT License  ·  Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "changes",
+ "scenes": [
+  {
+   "id": "cold",
+   "kind": "cards",
+   "name": "A generation that changed nothing",
+   "head": "26 NOVEMBER 2026  ·  THREE LINEAGES, ONE PAGE",
+   "title": "A generation that changed nothing scored 52.5%.",
+   "say": "Parliament Chess trained thirty nets in two days, and elected two. | One of the thirty, generation sixteen, is the champion's own weights. Its trainer exported the epoch before any training. | It played two hundred games against itself, and scored fifty-two and a half percent. | The other twenty-four scored forty-nine point eight. Nobody could see any of this, because no screen drew it.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "main",
+       "head": "generations",
+       "big": "30",
+       "words": "nets trained, 20 to 22 November; 2 elected"
+      },
+      {
+       "cue": 0,
+       "col": "line",
+       "head": "g016",
+       "big": "0.000",
+       "words": "of its weights moved from the champion's"
+      },
+      {
+       "cue": 1,
+       "col": "red",
+       "head": "and it scored",
+       "big": "0.525",
+       "words": "against itself: the gauntlet's noise"
+      },
+      {
+       "cue": 2,
+       "col": "cpu",
+       "head": "24 others",
+       "big": "0.498",
+       "words": "± 0.007 over 4,800 games: parity"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "Three lineages, one page. Every project's generations drawn one way, and a register of Parliament Chess's demonstrations."
+  },
+  {
+   "id": "act1",
+   "kind": "act",
+   "name": "Part one: one page",
+   "say": "Part one. One page.",
+   "part": "PART ONE",
+   "big": "ONE PAGE",
+   "sub": "one shape of document, three projects",
+   "col": "main"
+  },
+  {
+   "id": "shape",
+   "kind": "table",
+   "name": "One shape of document",
+   "head": "QUEUE/PLAN/LINEAGE/PROJECT.JSON  ·  WHAT IT HOLDS, AND THE TAB THAT DRAWS IT",
+   "say": "The grove has three projects, and generation means a different thing in each. | So the page knows no project. It reads one document a project, all of one shape. | Generations with a value, an error and a bar. Parts, and how far each moved. A net, with what it does on a fixed probe. | A number nobody recorded is left out. The page never draws it as a nought.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "in the document",
+     "w": 460
+    },
+    {
+     "x": 560,
+     "head": "what it is",
+     "w": 760
+    },
+    {
+     "x": 1360,
+     "head": "the tab",
+     "w": 500
+    }
+   ],
+   "rows": [
+    {
+     "cue": 1,
+     "col": "main",
+     "cells": [
+      "gens, series",
+      "a value, its error, its bar, kept or not; six more measures",
+      "Timeline"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "cpu",
+     "cells": [
+      "parts, changes",
+      "a row a generation, a number a named part",
+      "Changes"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "line",
+     "cells": [
+      "net",
+      "layers, activations on a probe, the strongest wires",
+      "Net"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "gpu",
+     "cells": [
+      "games, tree, films",
+      "files beside it, for a project that has them",
+      "Games, Tree, Films"
+     ]
+    },
+    {
+     "cue": 3,
+     "col": "red",
+     "cells": [
+      "a key left out",
+      "not recorded: no mark, and never a nought",
+      "every tab"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "timeline",
+   "kind": "zoom",
+   "name": "Thirty verdicts",
+   "file": "film-pc-timeline.png",
+   "size": [
+    3000,
+    1840
+   ],
+   "head": "FIG. 1  ·  PARLIAMENT CHESS, TIMELINE",
+   "say": "Thirty generations, each a score against the champion of its day, with its error. The line is one half: no better. | Two are filled: generation five, and fifteen, which is chosen here. | Under them, each one's z against its own bar. Fifteen clears it at three point seven eight. | And six more measures on the same generations: the trainer's own numbers, and how far each net moved.",
+   "lede": "",
+   "stops": [
+    {
+     "cue": -1,
+     "r": [
+      320,
+      456,
+      2640,
+      464
+     ],
+     "head": "score against the champion",
+     "words": "0.5 is no better; a whisker is one standard error",
+     "col": "main",
+     "pad": 0.05
+    },
+    {
+     "cue": 1,
+     "r": [
+      1400,
+      456,
+      240,
+      464
+     ],
+     "head": "g015",
+     "words": "0.6175 ± 0.033, the one that stands clear",
+     "col": "line",
+     "pad": 0.6
+    },
+    {
+     "cue": 2,
+     "r": [
+      320,
+      940,
+      2640,
+      224
+     ],
+     "head": "z, against its own bar",
+     "words": "the tick is the bar; green was kept",
+     "col": "cpu",
+     "pad": 0.08
+    },
+    {
+     "cue": 3,
+     "r": [
+      320,
+      1180,
+      2640,
+      524
+     ],
+     "head": "six secondary measures",
+     "words": "nothing here foretold a verdict",
+     "col": "gpu",
+     "pad": 0.04
+    }
+   ]
+  },
+  {
+   "id": "changes",
+   "kind": "zoom",
+   "name": "The colour chart",
+   "file": "film-pc-changes.png",
+   "size": [
+    3000,
+    1840
+   ],
+   "head": "FIG. 2  ·  PARLIAMENT CHESS, CHANGES",
+   "say": "The colour chart. A row is a generation, a column a named block of the net's weights, and a cell is the share of that block that moved. | Generations six to fourteen each began from champion five, and moved about the same. | From fifteen on the trainer stops early, and they move less. | And one row is blank. Generation sixteen moved nothing, and still played its two hundred games.",
+   "lede": "",
+   "stops": [
+    {
+     "cue": -1,
+     "r": [
+      320,
+      430,
+      2640,
+      1320
+     ],
+     "head": "a row a generation, a column a part",
+     "words": "34 named blocks: the first layer by what it listens to, then the heads",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      320,
+      688,
+      2640,
+      380
+     ],
+     "head": "g006 to g014, from g005",
+     "words": "each moved 7 to 8% of the whole net: sixteen epochs each",
+     "col": "cpu",
+     "pad": 0.08
+    },
+    {
+     "cue": 2,
+     "r": [
+      320,
+      1128,
+      2640,
+      584
+     ],
+     "head": "g017 to g031, from g015",
+     "words": "3 to 6%: as many epochs as each ran before it stopped",
+     "col": "gpu",
+     "pad": 0.06
+    },
+    {
+     "cue": 3,
+     "r": [
+      320,
+      1086,
+      2640,
+      44
+     ],
+     "head": "g016",
+     "words": "the champion's own weights: a control nobody planned",
+     "col": "red",
+     "pad": 1.6
+    }
+   ]
+  },
+  {
+   "id": "net",
+   "kind": "zoom",
+   "name": "The net, lit",
+   "file": "film-pc-net.png",
+   "size": [
+    3000,
+    1840
+   ],
+   "head": "FIG. 4  ·  PARLIAMENT CHESS, NET: G015 OVER THE CLASSICS",
+   "say": "The net of generation fifteen, run over a hundred and thirteen positions of six classic games. | Twelve hundred and three switches come in, pooled here into the blocks a person can name. The attack maps light most. | A hundred and sixty units, then forty. Twenty-seven of the first layer never fire on any of these positions. | Gold wires lift, blue ones hold down.",
+   "lede": "",
+   "stops": [
+    {
+     "cue": -1,
+     "r": [
+      720,
+      430,
+      2250,
+      1240
+     ],
+     "head": "g015, as it fires",
+     "words": "a cell is a unit's mean activation over the probe",
+     "col": "main",
+     "pad": 0.04
+    },
+    {
+     "cue": 1,
+     "r": [
+      730,
+      500,
+      500,
+      1160
+     ],
+     "head": "1,203 switches, as 26 blocks",
+     "words": "our and their pieces, attacks, what hangs, the election",
+     "col": "cpu",
+     "pad": 0.06
+    },
+    {
+     "cue": 2,
+     "r": [
+      1280,
+      500,
+      500,
+      960
+     ],
+     "head": "layer 1, 160 units",
+     "words": "27 never fire on the 113 positions",
+     "col": "line",
+     "pad": 0.08
+    },
+    {
+     "cue": 3,
+     "r": [
+      1200,
+      500,
+      1720,
+      840
+     ],
+     "head": "the strongest wires",
+     "words": "gold lifts, blue holds down",
+     "col": "gpu",
+     "pad": 0.04
+    }
+   ]
+  },
+  {
+   "id": "netchange",
+   "kind": "zoom",
+   "name": "What changed",
+   "file": "film-pc-net-change.png",
+   "size": [
+    3000,
+    1840
+   ],
+   "head": "FIG. 5  ·  THE SAME NET, AS THE CHANGE FROM G005",
+   "say": "The same cells, switched to the difference from champion five. Orange fires more, blue less. | Two hidden units woke that were silent. Six fell silent. Fifty moved by more than a twentieth. | This is the improvement a person can look at. Whether it helped is the gauntlet's to say.",
+   "lede": "",
+   "stops": [
+    {
+     "cue": -1,
+     "r": [
+      720,
+      430,
+      2250,
+      1240
+     ],
+     "head": "g015 less g005",
+     "words": "orange fires more, blue less",
+     "col": "main",
+     "pad": 0.04
+    },
+    {
+     "cue": 1,
+     "r": [
+      720,
+      1736,
+      2250,
+      88
+     ],
+     "head": "counted",
+     "words": "2 woke, 6 fell silent, 50 moved by more than 0.05",
+     "col": "line",
+     "pad": 0.3
+    }
+   ]
+  },
+  {
+   "id": "act2",
+   "kind": "act",
+   "name": "Part two: the other two",
+   "say": "Part two. The other two projects.",
+   "part": "PART TWO",
+   "big": "THE OTHER TWO",
+   "sub": "treadcore's dials, crucible's islands",
+   "col": "cpu"
+  },
+  {
+   "id": "treadcore",
+   "kind": "zoom",
+   "name": "A sparse chart",
+   "file": "film-tc-changes.png",
+   "size": [
+    3000,
+    1840
+   ],
+   "head": "FIG. 6  ·  TREADCORE, CHANGES: A DIAL A COLUMN",
+   "say": "Treadcore's brain is dials, so its chart is nearly empty: a generation moves a handful of seventy-eight. Orange is up, blue is down. | Of a hundred and thirty-seven moves, thirty-five belong to generations that never reached main. | And ten moves that did reach main were later set back exactly.",
+   "lede": "",
+   "stops": [
+    {
+     "cue": -1,
+     "r": [
+      320,
+      470,
+      2640,
+      1280
+     ],
+     "head": "51 generations, 78 dials",
+     "words": "a cell is log2(new / old): +1 a doubling",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      320,
+      1400,
+      2640,
+      350
+     ],
+     "head": "the rows without a green dot",
+     "words": "14 generations, 35 moves, never on main",
+     "col": "red",
+     "pad": 0.06
+    },
+    {
+     "cue": 2,
+     "r": [
+      320,
+      560,
+      2640,
+      840
+     ],
+     "head": "on main",
+     "words": "10 of these moves were later set back",
+     "col": "cpu",
+     "pad": 0.04
+    }
+   ]
+  },
+  {
+   "id": "crucible",
+   "kind": "zoom",
+   "name": "Half the chart is travel",
+   "file": "film-cr-changes.png",
+   "size": [
+    3000,
+    1840
+   ],
+   "head": "FIG. 9  ·  CRUCIBLE, CHANGES: SEVENTY-TWO MILESTONES",
+   "say": "Crucible's chart has two kinds of row. | A milestone that began from its own island's last one moved seven to nine percent of each block. | One that had to beat another island's differs from it by a whole norm. Half the chart is the distance between two islands, not learning. | The row's label says which, by naming what each was read against.",
+   "lede": "",
+   "stops": [
+    {
+     "cue": -1,
+     "r": [
+      320,
+      470,
+      2640,
+      1280
+     ],
+     "head": "17 blocks of weights, 72 milestones",
+     "words": "the first layer by sense, the last by head",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      320,
+      470,
+      2640,
+      1280
+     ],
+     "head": "bright rows",
+     "words": "34 of 70: read against another island's milestone",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 3,
+     "r": [
+      320,
+      510,
+      400,
+      1240
+     ],
+     "head": "from",
+     "words": "each row names what it was read against",
+     "col": "line",
+     "pad": 0.1
+    }
+   ]
+  },
+  {
+   "id": "act3",
+   "kind": "act",
+   "name": "Part three: the demonstrations",
+   "say": "Part three. The demonstrations.",
+   "part": "PART THREE",
+   "big": "THE DEMONSTRATIONS",
+   "sub": "excellent games, the tree, and a register that stays true",
+   "col": "line"
+  },
+  {
+   "id": "games",
+   "kind": "zoom",
+   "name": "A count out of check",
+   "file": "film-pc-games.png",
+   "size": [
+    3000,
+    1840
+   ],
+   "head": "FIG. 10  ·  PARLIAMENT CHESS, GAMES",
+   "say": "Every one of five thousand eight hundred and twenty-four gauntlet games was scored from its recording. This one ranks first. | Black, the challenger, files a Writ for its b-seven pawn. White answers with a check. | At the count the pawn is crowned, and the crown leaves the check. The old King is a pawn on h-eight. | Nine of the ten best games turn on this. It is the variant's own tactic.",
+   "lede": "",
+   "stops": [
+    {
+     "cue": -1,
+     "r": [
+      1180,
+      510,
+      1040,
+      1120
+     ],
+     "head": "g009 against champion g005",
+     "words": "the challenger, as Black, mates on move 50",
+     "col": "main",
+     "pad": 0.08
+    },
+    {
+     "cue": 1,
+     "r": [
+      2240,
+      750,
+      730,
+      100
+     ],
+     "head": "move 20: a Writ, then a check",
+     "words": "the campaign is one move long",
+     "col": "cpu",
+     "pad": 0.5
+    },
+    {
+     "cue": 2,
+     "r": [
+      1300,
+      510,
+      600,
+      300
+     ],
+     "head": "the count",
+     "words": "the b7 pawn wears the crown; the check is gone",
+     "col": "line",
+     "pad": 0.3
+    },
+    {
+     "cue": 3,
+     "r": [
+      320,
+      470,
+      790,
+      1320
+     ],
+     "head": "30 games chosen",
+     "words": "the ten best, and the best of every generation",
+     "col": "gpu",
+     "pad": 0.05
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "kind": "zoom",
+   "name": "The tree that was played",
+   "file": "film-pc-tree.png",
+   "size": [
+    3000,
+    1840
+   ],
+   "head": "FIG. 11  ·  PARLIAMENT CHESS, TREE",
+   "say": "The tree of what was played. A slab's height is its share of the games; orange favours White. | The gauntlets open with two random plies, so twenty first moves stand nearly level. | Beside it, the table as its B-tree is stored: one root, nine interior pages, nine hundred and ninety-three leaves. | And seven branch styles, each with the rule a program applies. The Known Tree is their report.",
+   "lede": "",
+   "stops": [
+    {
+     "cue": -1,
+     "r": [
+      320,
+      516,
+      1920,
+      1300
+     ],
+     "head": "5,824 games from the start",
+     "words": "press a slab to enter it",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      590,
+      516,
+      280,
+      1300
+     ],
+     "head": "twenty first moves",
+     "words": "two random plies, then the nets, no book",
+     "col": "cpu",
+     "pad": 0.08
+    },
+    {
+     "cue": 2,
+     "r": [
+      2260,
+      464,
+      700,
+      260
+     ],
+     "head": "the B-tree",
+     "words": "153,774 rows, depth 3: a probe reads three pages",
+     "col": "line",
+     "pad": 0.15
+    },
+    {
+     "cue": 3,
+     "r": [
+      2260,
+      744,
+      700,
+      670
+     ],
+     "head": "seven styles, and Mixed",
+     "words": "a name is never given without its rule",
+     "col": "gpu",
+     "pad": 0.08
+    }
+   ]
+  },
+  {
+   "id": "films",
+   "kind": "table",
+   "name": "The films",
+   "head": "THE DEMONSTRATIONS RENDERED ON 26 NOVEMBER",
+   "say": "The films. | A montage of the excellent games, seven minutes thirty, and a trailer of forty-four seconds. | A slideshow of each project, a slide a generation, drawn from the same documents as the page. | The report lists every one, with the four films the chess repository already had. A tool writes that list, so it stays true.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "film",
+     "w": 760
+    },
+    {
+     "x": 860,
+     "head": "length",
+     "w": 300
+    },
+    {
+     "x": 1200,
+     "head": "made from",
+     "w": 660
+    }
+   ],
+   "rows": [
+    {
+     "cue": 0,
+     "col": "line",
+     "cells": [
+      "The excellent games, montage 1",
+      "7:30",
+      "five games, chosen by kind"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "line",
+     "cells": [
+      "The excellent games, trailer 1",
+      "0:44",
+      "the best moments"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "gpu",
+     "cells": [
+      "A film a generation, g002 to g031",
+      "38:58 joined",
+      "its verdict, then its best game"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "cpu",
+     "cells": [
+      "Three slideshows",
+      "1:48, 2:51, 3:54",
+      "each project's lineage document"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "red",
+     "cells": [
+      "watched in motion",
+      "none yet",
+      "frames were cut and looked at; a checker passed them"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ledger",
+   "kind": "ledger2",
+   "name": "Done, and open",
+   "title": "Done, and open",
+   "left": "done",
+   "right": "open",
+   "say": "Done. | The page, for three projects, four hundred and sixty tests. The films and the register. A checker for reports and films. | Open. | Nobody has watched a film move, or used the page by hand. A second gauntlet before a champion is crowned is Paul's to decide. And the plan ended at generation thirty-one.",
+   "good": [
+    {
+     "cue": 0,
+     "words": "Results, Lineage: six tabs, three projects, one shape of document; 460 tests pass."
+    },
+    {
+     "cue": 0,
+     "words": "A montage, a trailer, thirty reels, three slideshows; the register written from the files."
+    },
+    {
+     "cue": 0,
+     "words": "tools/report/check.py: a report held to its form, a film to what a page needs."
+    }
+   ],
+   "step": [
+    {
+     "cue": 2,
+     "words": "1. Watch the films move, and use the page by hand: neither has been done."
+    },
+    {
+     "cue": 2,
+     "words": "2. A second gauntlet for an elected generation: sixteen lane-minutes against a 2.3% false champion."
+    },
+    {
+     "cue": 2,
+     "words": "3. Refuse a net that is its warm start, or keep it on purpose as the control."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "A number nobody recorded is not a nought, and a generation that changed nothing is a control."
+  }
+ ]
+}

@@ -630,11 +630,17 @@ class Plan:
             # day it joined, 470 first reads pooled as if they were the whole game (1 November).
             "paste() { command paste \"$@\" -; }; export -f paste\n"
             "Q=~/%s; C=%s; mkdir -p $Q/trials; echo %s | base64 -d > $Q/trials/%s.weights\n"
-            "cd $C/wt && export CARGO_TARGET_DIR=$HOME/fleet/target\n"
-            "TRIAL=$Q/trials/%s.weights CENSUS_MODELS=$Q/models CENSUS_PATCHES=$Q/patches SEEDS=%d SEED0=%d SECS=%d MAP=%s RESPAWNS=3 JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu) CENSUS_BIN=$C/census-bin scripts/census.sh 2>&1 | tail -3\n"
-            "d=$(ls -td build/census/*/ | head -1); s=$(basename $d)\n"
-            "rm -rf $Q/out/%s; mkdir -p $Q/out/%s/$s; cp $d/*.txt $d/*.env $d/*.weights $d/g-*.log $Q/out/%s/$s/; rm -rf $d\n"
-        ) % (self.home, self.cdir(), b, out_id, out_id, seeds, seed0, w["secs"], w["map"], out_id, out_id, out_id)
+            # A FOLDER OF ITS OWN (24 November, docs/navigation-lab-report.md VII-B). Two lanes on one
+            # machine share its checkout, and every census went to build/census/STAMP and was read back
+            # as the NEWEST folder there: one lane took and deleted the other's running census ("every
+            # map no seeds"), and two begun in one second shared one folder ("census-bin: Text file
+            # busy"). saskatchewan's two lanes failed 42 jobs so from 18 to 24 November. BUILDDIR is the
+            # job's own, so its census is the only one in it.
+            "cd $C/wt && export CARGO_TARGET_DIR=$HOME/fleet/target; B=build/j/%s; rm -rf $B\n"
+            "BUILDDIR=$B TRIAL=$Q/trials/%s.weights CENSUS_MODELS=$Q/models CENSUS_PATCHES=$Q/patches SEEDS=%d SEED0=%d SECS=%d MAP=%s RESPAWNS=3 JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu) CENSUS_BIN=$C/census-bin scripts/census.sh 2>&1 | tail -3\n"
+            "d=$(ls -td $B/census/*/ | head -1); s=$(basename $d)\n"
+            "rm -rf $Q/out/%s; mkdir -p $Q/out/%s/$s; cp $d/*.txt $d/*.env $d/*.weights $d/g-*.log $Q/out/%s/$s/; rm -rf $B\n"
+        ) % (self.home, self.cdir(), b, out_id, out_id, out_id, seeds, seed0, w["secs"], w["map"], out_id, out_id, out_id)
 
     def census_dirs(self):
         """Every fetched census of the queue: results/ID/fleet/q-NAME/out/ID/STAMP.
@@ -2499,10 +2505,12 @@ class Plan:
         }
         c = n["census"]
         census_one = (
-            "cd $C/wt && export CARGO_TARGET_DIR=$HOME/fleet/target\n"
-            "SEEDS=%d SEED0=%d SECS=%d MAP=%s RESPAWNS=3 JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu) CENSUS_NET=$Q/judge/%03d/%%s.bin CENSUS_BIN=$C/census-bin scripts/census.sh 2>&1 | tail -2\n"
-            "d=$(ls -td build/census/*/ | head -1); mkdir -p $Q/judge/%03d/%%s; cp $d/*.txt $d/*.env $d/g-*.log $Q/judge/%03d/%%s/; rm -rf $d\n"
-        ) % (c["seeds"], c["seed0"], c["secs"], c["map"], r, r, r)
+            # A folder of its own, as census_cmd's (24 November). The job's two censuses, cand's then best's,
+            # run one after the other, so they share the name; it is formatted again with three names below.
+            "cd $C/wt && export CARGO_TARGET_DIR=$HOME/fleet/target; B=build/j/judge-%03d; rm -rf $B\n"
+            "BUILDDIR=$B SEEDS=%d SEED0=%d SECS=%d MAP=%s RESPAWNS=3 JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu) CENSUS_NET=$Q/judge/%03d/%%s.bin CENSUS_BIN=$C/census-bin scripts/census.sh 2>&1 | tail -2\n"
+            "d=$(ls -td $B/census/*/ | head -1); mkdir -p $Q/judge/%03d/%%s; cp $d/*.txt $d/*.env $d/g-*.log $Q/judge/%03d/%%s/; rm -rf $B\n"
+        ) % (r, c["seeds"], c["seed0"], c["secs"], c["map"], r, r, r)
         judge = {
             "id": jid, "kind": "net", "title": "round %d: judge the candidate against the best, a census each" % r,
             "needs": "host:" + self.cfg["census_host"], "after": [tid, self.prep_id(self.cfg["census_host"])],
@@ -3471,11 +3479,12 @@ class Plan:
             "paste() { command paste \"$@\" -; }; export -f paste\n"
             "Q=~/%s; C=%s; mkdir -p $Q/trials\n"
             "echo %s | base64 -d > $Q/trials/%s.trial; echo %s | base64 -d > $Q/trials/%s.base\n"
-            "cd $C/wt && export CARGO_TARGET_DIR=$HOME/fleet/target\n"
-            "%s%s%sSEEDS=%d SEED0=%d SECS=%s MAP=%s RESPAWNS=%s JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu) CENSUS_BIN=$C/census-bin scripts/census.sh 2>&1 | tail -3\n"
-            "d=$(ls -td build/census/*/ | head -1); s=$(basename $d)\n"
-            "rm -rf $Q/out/%s; mkdir -p $Q/out/%s/$s; cp $d/*.txt $d/*.env $d/*.weights $d/g-*.log $Q/out/%s/$s/ 2>/dev/null; rm -rf $d\n"
-        ) % (self.home, self.cdir(), b1, jid, b2, jid,
+            # A folder of its own, as census_cmd's (24 November).
+            "cd $C/wt && export CARGO_TARGET_DIR=$HOME/fleet/target; B=build/j/%s; rm -rf $B\n"
+            "BUILDDIR=$B %s%s%sSEEDS=%d SEED0=%d SECS=%s MAP=%s RESPAWNS=%s JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu) CENSUS_BIN=$C/census-bin scripts/census.sh 2>&1 | tail -3\n"
+            "d=$(ls -td $B/census/*/ | head -1); s=$(basename $d)\n"
+            "rm -rf $Q/out/%s; mkdir -p $Q/out/%s/$s; cp $d/*.txt $d/*.env $d/*.weights $d/g-*.log $Q/out/%s/$s/ 2>/dev/null; rm -rf $B\n"
+        ) % (self.home, self.cdir(), b1, jid, b2, jid, jid,
              "TRIAL=$Q/trials/%s.trial " % jid if trial.strip() else "",
              "BASE=$Q/trials/%s.base " % jid if base.strip() else "", net_env,
              int(seeds), int(seed0), secs, mp, respawns, jid, jid, jid)
@@ -5400,6 +5409,72 @@ class Plan:
                 self.flag("crucible", "%s's champions hold every floor again: its training draws every file evenly" % name,
                           key="task-even:%s:%s" % (name, time.strftime("%Y-%m-%dT%H")), progress=True)
 
+    # A MIGRANT MUST NOT CARRY AWAY WHAT ITS ISLAND HOLDS (20 November; Paul: "is there an Island that needs a
+    # bunch of work. Lets help"). Since 13 November every island's newest champion has gone to every other as a
+    # migrant, into the population, a parent if it ranks. Three times since, one migrant's line took a whole
+    # island in a segment: the champion stepped about 1,150 where a step is 35 to 57, and landed within 23 of
+    # the sender's. The second of these, at 04:02 on 16 November, was calber's champion into boburner. Its last
+    # own champion (x-boburner-cuda-1765) met C7's floor; calber's (3731) scored C7 0.00. From 1766 on,
+    # boburner read C7 0.00 to 0.02, and no island the game had not refused could do C7 any more. So a
+    # champion that falls under a floor on a file where the receiving island's newest champion meets it is
+    # sent as an opponent only (--import), never as a migrant (--migrate). An island under on a file meets
+    # the champions that hold it as migrants, MIGRANT_COPIES times each, so one of them ranks among 2,048
+    # where one copy did not. The net the game ships and the standing top are always migrants, once.
+    MIGRANT_COPIES = 8
+
+    def champion_shares(self, island, home):
+        """{gauntlet name: share} of an island's newest champion's own gauntlet read, from lineage.tsv; {} if none."""
+        try:
+            rows = [l.split("\t") for l in open(self.crucible_dir("lineage.tsv", home=home)).read().splitlines()[1:]]
+        except OSError:
+            return {}
+        for j in [r[1] for r in rows if len(r) > 2 and r[2] == island][::-1]:
+            g = self.gauntlet_read(os.path.join(self.q, "results", j, self.home, "out", j, "gauntlet.tsv"))
+            champ = ((g or {}).get("share") or {}).get("champion") or {}
+            if champ:
+                return champ
+        return {}
+
+    @staticmethod
+    def carried_loss(mine, theirs, floors):
+        """The files a sender's champion is under its floor on where the receiver's meets it: the loss a migrant brings."""
+        return sorted(k for k, fl in floors.items() if fl > 0 and k in mine and k in theirs and mine[k] >= fl and theirs[k] < fl)
+
+    @staticmethod
+    def brought(mine, theirs, floors):
+        """The files the receiver is under its floor on and the sender's champion meets: what a migrant brings back."""
+        return sorted(k for k, fl in floors.items() if fl > 0 and k in mine and k in theirs and mine[k] < fl and theirs[k] >= fl)
+
+    def migrants_for(self, island, home, senders):
+        """(migrants, held, copies) for one island: of the islands it is sent (senders), whose champions join its
+        population and how many times, and whose stay opponents only and why. Recorded in the ladder's state."""
+        lad = self.ladder_state(home)
+        floors = lad.get("floors") or {}
+        mine = self.champion_shares(island, home)
+        k = int((self.cfg.get("crucible") or {}).get("migrant_copies", self.MIGRANT_COPIES))
+        migrants, held, copies = [], {}, {}
+        for o in senders:
+            theirs = self.champion_shares(o, home)
+            loss = self.carried_loss(mine, theirs, floors)
+            if loss:
+                held[o] = loss
+                continue
+            n = k if self.brought(mine, theirs, floors) else 1
+            copies[o] = n
+            migrants += [o] * n
+        was = lad.setdefault("migrants", {}).get(island) or {}
+        lad["migrants"][island] = {"held": held, "copies": copies, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        for o, loss in held.items():
+            if was.get("held", {}).get(o) != loss:
+                self.flag("crucible", "%s is sent %s's champion as an opponent only, not a migrant: it is under its floor on %s, where %s's newest champion meets it" % (
+                    island, o, "; ".join(x.split(" ")[0] for x in loss), island), key="migrant-held:%s:%s:%s" % (island, o, ",".join(loss)), progress=True)
+        for o, n in copies.items():
+            if n > 1 and was.get("copies", {}).get(o) != n:
+                self.flag("crucible", "%s is sent %s's champion %d times as a migrant: it meets the floor on %s, which %s lost" % (
+                    island, o, n, "; ".join(x.split(" ")[0] for x in self.brought(mine, self.champion_shares(o, home), floors)), island),
+                    key="migrant-copies:%s:%s:%s" % (island, o, time.strftime("%Y-%m-%d")), progress=True)
+        return migrants, held, copies
+
     def gpu_force(self, lad, home, top):
         """THE FORCED ELECTION: GPU_FORCE_H hours with no generation, or a person's `crucible elect`
         (plan/crucible-elect): the window's best candidate -- the largest weighed step on the gauntlet
@@ -5953,7 +6028,7 @@ class Plan:
     # milestone every champion is examined against (M0032, the one with C7 at 0.277), it met only as an
     # opponent on the ladder. Now the newest rung, as the ladder stands when the segment starts, joins the
     # migrants, unless it is the shipped net already among them.
-    TOP_SH = "TOP=${R##*,}; case \"$TOP\" in ''|*/SHIPPED_NOW.bin) ;; *) I=\"$I${I:+,}$TOP\";; esac\n"
+    TOP_SH = "TOP=${R##*,}; case \"$TOP\" in ''|*/SHIPPED_NOW.bin) ;; *) I=\"$I${I:+,}$TOP\"; M=\"$M${M:+,}$TOP\";; esac\n"
     # The island's task folder from the list the planner sent (in/tasks.txt: file, copies): each of the
     # gauntlet's files as many times as the list says; every file once if the list names none of them.
     TASKS_SH = (
@@ -6029,12 +6104,16 @@ class Plan:
                 send = [{"src": os.path.join(src, f), "dst": "~/%s/%s" % (home, f)} for f in ("src/crucible.cu", "Makefile")]
                 # Read when the keeper dispatches it: the other islands'
                 # newest champions, and the ladder as it is then.
-                imports = []
+                imports, senders = [], []
                 for o in cr:
                     champ = self.crucible_dir("latest", o + ".bin")
                     if o != name and os.path.exists(champ) and not self.island_refused(o, kind):
                         send.append({"src": champ, "dst": "~/%s/in/%s.bin" % (home, o)})
                         imports.append("$H/in/%s.bin" % o)
+                        senders.append(o)
+                # Every champion sent is an opponent; a migrant only if it brings no loss (migrants_for).
+                mig, _, _ = self.migrants_for(name, kind, senders)
+                migrants = ["$H/in/%s.bin" % o for o in mig]
                 # What the game ships, to every island: the one net the game has credited.
                 shipped = (self.state.get("bridge") or {}).get("shipped") or ""
                 game = self.crucible_dir("milestones", shipped + ".bin", home=kind)
@@ -6042,6 +6121,7 @@ class Plan:
                 if shipped and os.path.exists(game):
                     send.append({"src": game, "dst": "~/%s/in/game.bin" % home})
                     imports.append("$H/in/game.bin")
+                    migrants.append("$H/in/game.bin")
                     sent_game = shipped
                 send += [{"src": self.crucible_dir("ladder", f), "dst": "~/%s/ladder/%s" % (home, f)}
                          for f in ["slot-%d.bin" % i for i in range(self.LADDER_SLOTS)] + ["ladder.txt"]]
@@ -6069,7 +6149,7 @@ class Plan:
                     "L=''; if [ -f $H/island.state ]; then L=\"--load $H/island.state\"; elif [ -n 'PARENT_NOW' ] && [ -f ~/PARENT_NOW/island.state ]; then L=\"--load $(echo ~/PARENT_NOW/island.state)\"; fi\n"
                     # Double quotes: the imports are $H/in/NAME.bin, and in single quotes $H never
                     # expanded -- every import since 28 October was "not a champion of this net".
-                    "I=\"%s\"\n"
+                    "I=\"%s\"; M=\"%s\"\n"
                     # The milestones by name, oldest first, from their slots.
                     "rm -rf $H/rungs; mkdir -p $H/rungs; R=''\n"
                     "while IFS=\"$(printf '\\t')\" read -r s m; do if [ -n \"$m\" ]; then cp $H/ladder/$s $H/rungs/$m.bin; R=\"$R${R:+,}$H/rungs/$m.bin\"; fi; done < $H/ladder/ladder.txt\n"
@@ -6077,11 +6157,12 @@ class Plan:
                     "TASKS_NOW"
                     # THE CARDS GROW ONE NET (Paul, 13 November: "all the cuda need to work together ... they grow the net").
                     # What an island is sent was an opponent only (the hall of fame); now it is a migrant too, in
-                    # the population, a parent if it ranks there. The list is the same: the net the game ships
-                    # and the champions of the islands the game has not refused.
-                    "./crucible --pop %d --eps %d --gens %d --yard %d --seed %d --lad %s --draw %s $L ${I:+--import $I --migrate $I} ${R:+--ladder $R} "
+                    # the population, a parent if it ranks there. The opponents are the net the game ships and the
+                    # champions of the islands the game has not refused; the migrants are those that bring no loss
+                    # (migrants_for, 20 November), the ones that bring back a lost file several times over.
+                    "./crucible --pop %d --eps %d --gens %d --yard %d --seed %d --lad %s --draw %s $L ${I:+--import $I} ${M:+--migrate $M} ${R:+--ladder $R} "
                     "--save $H/island.state --export $O/champ.bin --out $O/gens.tsv --exam $O/exam.tsv GAUNTLET_NOW2>&1 | tee $O/console.txt | grep '^#'\n"
-                ) % (home, self.home, jid, ",".join(imports), opt["pop"], opt["eps"], opt["gens"], opt["yard"], seed, opt["lad"], opt["draw"])
+                ) % (home, self.home, jid, ",".join(imports), ",".join(migrants), opt["pop"], opt["eps"], opt["gens"], opt["yard"], seed, opt["lad"], opt["draw"])
                 # The newest rung is the gauntlet's reference: the champion and it, on the same runs.
                 cmd = cmd.replace("GAUNTLET_NOW", (
                     "--tasks $H/tasks --task-p %s --gauntlet $H/gauntlet --gauntlet-runs %d --gauntlet-out $O/gauntlet.tsv ${R:+--gauntlet-ref ${R##*,}} " % (
@@ -7813,7 +7894,10 @@ def chores(qdir, tools=None):
                                          ("power-samples.jsonl", 300, 120, "power.py", ["sample"]),
                                          # Each machine's temperatures, written there every 5 seconds, brought back
                                          # (Paul, 15 November: "setting up a system in orrery to receive telemetry back").
-                                         ("telemetry.json", 300, 240, "telemetry.py", ["pull"])):
+                                         ("telemetry.json", 300, 240, "telemetry.py", ["pull"]),
+                                         # The flags whose conditions have ended, acknowledged with why; what needs a
+                                         # person stays (Paul, 24 November: "Do I need to routinly address the flags").
+                                         ("flags.json", 300, 120, "flags.py", ["sweep", "--do"])):
         f = os.path.join(pd, doc)
         lock = f + ".lock"
         if age(f) > every and age(lock) > hold:

@@ -146,14 +146,31 @@ def runs():
         return []
 
 
+# How long the keeper's status may take. It was 20 s; on 24 November a status read 314,978 job files
+# and took 15 to 35 s, so two reads in five came back without a queue and Orrery drew every Queue,
+# Results and Settings page as the no-queue screen until the next read (docs/navigation-lab-report.md).
+# 60 s was tried first and a status took 81 s at 10:48 with the Mac's load at 15: a late answer is a
+# fresher queue than a held one, so 120. The window holds the last queue through one that fails.
+STATUS_S = 120
+# Why the queue part is missing, when it is: the console says so beside the read it holds instead.
+QUEUE_WHY = ""
+
+
 def queue():
+    global QUEUE_WHY
     if not QDIR or not os.path.exists(os.path.join(QDIR, "config.json")):
         return None
+    t0 = time.time()
     try:
-        out = subprocess.run([sys.executable, QUEUE_PY, QDIR, "status", "--json"], capture_output=True, text=True, timeout=20).stdout
+        out = subprocess.run([sys.executable, QUEUE_PY, QDIR, "status", "--json"], capture_output=True, text=True, timeout=STATUS_S).stdout
         q = json.loads(out)
-    except (subprocess.TimeoutExpired, ValueError):
+    except subprocess.TimeoutExpired:
+        QUEUE_WHY = "fleet-queue.py status did not answer in %d s" % STATUS_S
         return None
+    except ValueError:
+        QUEUE_WHY = "fleet-queue.py status printed no JSON (after %.0f s)" % (time.time() - t0)
+        return None
+    q["status_s"] = round(time.time() - t0, 1)
     q["name"] = os.path.basename(os.path.abspath(QDIR))
     q.update(ticker())
     q["runs"] = runs()
@@ -430,6 +447,29 @@ def generations():
     return doc
 
 
+def lineage():
+    """Results, Lineage: where the projects' lineage documents are and how old (tools/report/lineage.py
+    writes QUEUE/plan/lineage/PROJECT.json; the page reads the files itself, each tens of thousands of
+    numbers, so this hands over only the folder and the ages). A document missing or ten minutes old is
+    asked for again in the background, at most once in five minutes, as generations() asks for its own."""
+    if not QDIR:
+        return None
+    d = os.path.join(QDIR, "plan", "lineage")
+    ages = {}
+    for name in ("treadcore", "crucible", "parliament-chess"):
+        p = os.path.join(d, name + ".json")
+        ages[name] = round(time.time() - os.path.getmtime(p)) if os.path.exists(p) else None
+    stale = any(a is None or a > 600 for a in ages.values())
+    stamp = os.path.join(d, ".asked")
+    if stale and not (os.path.exists(stamp) and time.time() - os.path.getmtime(stamp) < 300):
+        os.makedirs(d, exist_ok=True)
+        open(stamp, "w").close()
+        tool = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "report", "lineage.py")
+        subprocess.Popen([sys.executable, "-I", tool, QDIR, "all"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
+    return {"dir": d, "age_s": ages}
+
+
 def videos():
     """The films in orrery's output folder (montage.py copies each there with a .txt of its title,
     description and chapter marks): what Results, Videos lists. A list with data, not a player. A
@@ -679,8 +719,8 @@ def gauntlet():
 if __name__ == "__main__":
     run = newest_run()
     qd = queue()
-    doc = {"fleet": FLEET, "queue": qd, "project": "treadcore", "at": time.strftime("%H:%M:%S"),
+    doc = {"fleet": FLEET, "queue": qd, "queue_why": QUEUE_WHY, "project": "treadcore", "at": time.strftime("%H:%M:%S"),
            "machines": machines(run, qd), "run": run, "loop": loop(), "net": net(), "algorhythm": algorhythm(), "analysis": analysis(), "long_run": long_run(), "quality": quality(),
-           "ranges": ranges(), "personas": personas(), "gauntlet": gauntlet(), "nets": nets(), "growth": growth(), "thermal": thermal(), "recordings": recordings(), "montage": montage(), "videos": videos(), "generations": generations(), "bridge": bridge(), "boots": boots(),
+           "ranges": ranges(), "personas": personas(), "gauntlet": gauntlet(), "nets": nets(), "growth": growth(), "thermal": thermal(), "recordings": recordings(), "montage": montage(), "videos": videos(), "generations": generations(), "lineage": lineage(), "bridge": bridge(), "boots": boots(),
            "held": (lambda p: (lambda t: json.loads(t) if t.strip() else {})(read(p)))(os.path.join(QDIR, "hold.json")) if QDIR else {}}
     print(json.dumps(doc))

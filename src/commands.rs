@@ -12,15 +12,18 @@
 //! the button armed, waiting for its second press. A command that needs a
 //! selection (a Lab verb, a machine) acts on what is selected.
 
-use crate::nav::View;
+use crate::nav::{Chapter, View};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Cmd {
-    /// Go to a view.
+    /// Go to a view: the page it last showed.
     Go(View),
-    /// A page of the Queue (0 Fleet, 1 Runs) or the Results (2 Found, 3 Net,
-    /// 4 Flags, 5 Candidates) (training.rs).
-    Page(usize),
+    /// A chapter, as its tab and its Command digit go: the page it last showed.
+    Chapter(Chapter),
+    /// A page: its view and the view's own number, as route.rs's table has them. The view used to
+    /// be guessed from the number ("6 | 7 => Settings, _ => Results"), and only six of the
+    /// twenty-one numbers had an item at all.
+    Page(View, usize),
     /// The Sessions grid (no tile enlarged).
     Grid,
     /// A key for the Lab, as if pressed there: its verbs, and Command-A.
@@ -53,30 +56,64 @@ pub enum Cmd {
 pub const MENU: &[(&str, &str, &str, Cmd)] = &[
     ("Orrery", "Quit Orrery", "q", Cmd::Quit),
     // ---- the screens
-    // The chapters, by their Command digit, then their other pages.
-    ("View", "Machines", "1", Cmd::Go(View::Machines)),
-    ("View", "Projects", "2", Cmd::Go(View::Projects)),
-    ("View", "Queue", "3", Cmd::Go(View::Queue)),
-    ("View", "Results", "4", Cmd::Go(View::Results)),
-    ("View", "Watch: Lab", "5", Cmd::Go(View::Lab)),
-    ("View", "Fleet: Orchestrate", "6", Cmd::Go(View::Fleet)),
-    ("View", "Settings", "7", Cmd::Go(View::Settings)),
+    // The chapters, by their Command digit, then every page, chapter by chapter, in route.rs's
+    // order (24 November: the menu is one of the four lists that disagreed; a test holds it to the
+    // table now).
+    ("View", "Machines", "1", Cmd::Chapter(Chapter::Machines)),
+    ("View", "Projects", "2", Cmd::Chapter(Chapter::Projects)),
+    ("View", "Queue", "3", Cmd::Chapter(Chapter::Queue)),
+    ("View", "Results", "4", Cmd::Chapter(Chapter::Results)),
+    ("View", "Watch", "5", Cmd::Chapter(Chapter::Watch)),
+    ("View", "Fleet", "6", Cmd::Chapter(Chapter::Fleet)),
+    ("View", "Settings", "7", Cmd::Chapter(Chapter::Settings)),
     ("View", "-", "", Cmd::Separator),
-    ("View", "Machines: Media", "", Cmd::Go(View::Media)),
-    ("View", "Machines: Storage", "", Cmd::Go(View::Storage)),
-    ("View", "Machines: Bench", "", Cmd::Go(View::Bench)),
-    ("View", "Machines: Firmware", "", Cmd::Go(View::Firmware)),
-    ("View", "Machines: Heat", "", Cmd::Go(View::Heat)),
-    ("View", "Fleet: Chat", "", Cmd::Go(View::Chat)),
-    ("View", "Queue: Pipeline", "", Cmd::Go(View::Pipeline)),
-    ("View", "Queue: Fleet", "", Cmd::Page(0)),
-    ("View", "Queue: Runs", "", Cmd::Page(1)),
-    ("View", "Results: Candidates", "", Cmd::Page(5)),
-    ("View", "Results: Found", "", Cmd::Page(2)),
-    ("View", "Results: Net", "", Cmd::Page(3)),
-    ("View", "Results: Flags", "", Cmd::Page(4)),
-    ("View", "Watch: Sessions", "", Cmd::Go(View::Sessions)),
+    ("View", "Machines: Machines", "", Cmd::Page(View::Machines, 0)),
+    ("View", "Machines: Media", "", Cmd::Page(View::Media, 0)),
+    ("View", "Machines: Storage", "", Cmd::Page(View::Storage, 0)),
+    ("View", "Machines: Bench", "", Cmd::Page(View::Bench, 0)),
+    ("View", "Machines: Firmware", "", Cmd::Page(View::Firmware, 0)),
+    ("View", "Machines: Heat", "", Cmd::Page(View::Heat, 0)),
+    ("View", "-", "", Cmd::Separator),
+    ("View", "Projects: Projects", "", Cmd::Page(View::Projects, 0)),
+    ("View", "-", "", Cmd::Separator),
+    ("View", "Queue: Fleet", "", Cmd::Page(View::Queue, 0)),
+    ("View", "Queue: Runs", "", Cmd::Page(View::Queue, 1)),
+    ("View", "Queue: Board", "", Cmd::Page(View::Pipeline, 0)),
+    ("View", "Queue: Flow", "", Cmd::Page(View::Pipeline, 1)),
+    ("View", "Queue: Timeline", "", Cmd::Page(View::Pipeline, 2)),
+    ("View", "Queue: Queued", "", Cmd::Page(View::Pipeline, 3)),
+    ("View", "Queue: Values", "", Cmd::Page(View::Pipeline, 4)),
+    ("View", "Queue: Blame", "", Cmd::Page(View::Pipeline, 5)),
+    ("View", "Queue: Lineup", "", Cmd::Page(View::Pipeline, 6)),
+    ("View", "Queue: Hit Parade", "", Cmd::Page(View::Pipeline, 7)),
+    ("View", "-", "", Cmd::Separator),
+    ("View", "Results: Candidates", "", Cmd::Page(View::Results, 5)),
+    ("View", "Results: Found", "", Cmd::Page(View::Results, 2)),
+    ("View", "Results: Net", "", Cmd::Page(View::Results, 3)),
+    ("View", "Results: Nets", "", Cmd::Page(View::Results, 13)),
+    ("View", "Results: Growth", "", Cmd::Page(View::Results, 14)),
+    ("View", "Results: Generations", "", Cmd::Page(View::Results, 18)),
+    ("View", "Results: Lineage", "", Cmd::Page(View::Results, 20)),
+    ("View", "Results: Recordings", "", Cmd::Page(View::Results, 15)),
+    ("View", "Results: Montage", "", Cmd::Page(View::Results, 16)),
+    ("View", "Results: Videos", "", Cmd::Page(View::Results, 17)),
+    ("View", "Results: Algorhythm", "", Cmd::Page(View::Results, 8)),
+    ("View", "Results: Personas", "", Cmd::Page(View::Results, 10)),
+    ("View", "Results: Gauntlet", "", Cmd::Page(View::Results, 12)),
+    ("View", "Results: Flags", "", Cmd::Page(View::Results, 4)),
+    ("View", "-", "", Cmd::Separator),
+    ("View", "Watch: Lab", "", Cmd::Page(View::Lab, 0)),
+    ("View", "Watch: Sessions", "", Cmd::Page(View::Sessions, 0)),
     ("View", "Watch: Sessions Grid", "", Cmd::Grid),
+    ("View", "-", "", Cmd::Separator),
+    ("View", "Fleet: Orchestrate", "", Cmd::Page(View::Fleet, 0)),
+    ("View", "Fleet: Chat", "", Cmd::Page(View::Chat, 0)),
+    ("View", "-", "", Cmd::Separator),
+    ("View", "Settings: Keeper", "", Cmd::Page(View::Settings, 6)),
+    ("View", "Settings: After a cut", "", Cmd::Page(View::Settings, 19)),
+    ("View", "Settings: Long run", "", Cmd::Page(View::Settings, 9)),
+    ("View", "Settings: Ranges", "", Cmd::Page(View::Settings, 11)),
+    ("View", "Settings: Commits", "", Cmd::Page(View::Settings, 7)),
     // ---- the Lab's verbs, on the selected nodes
     ("Lab", "Select All Nodes", "a", Cmd::LabKey('a', true)),
     ("Lab", "-", "", Cmd::Separator),
@@ -166,10 +203,25 @@ mod tests {
     use super::*;
 
     #[test]
-    fn every_view_and_every_run_kind_is_in_the_menus() {
-        for v in View::ALL {
-            assert!(MENU.iter().any(|(_, _, _, c)| *c == Cmd::Go(*v)), "{:?} has no menu item", v);
+    fn every_page_is_in_the_menu_once_under_its_own_name_and_every_chapter_has_its_digit() {
+        for p in crate::route::PAGES {
+            let rows: Vec<&&str> = MENU.iter().filter(|(_, _, _, c)| *c == Cmd::Page(p.view, p.n)).map(|(_, l, _, _)| l).collect();
+            assert_eq!(rows.len(), 1, "{} {}: {} menu items", p.chapter.title(), p.key, rows.len());
+            assert_eq!(*rows[0], format!("{}: {}", p.chapter.title(), p.key));
         }
+        for row in MENU {
+            if let Cmd::Page(v, n) = row.3 {
+                assert!(crate::route::Route { view: v, n }.page().is_some(), "{} is not a page in route.rs", row.1);
+            }
+        }
+        for (i, c) in Chapter::ALL.iter().enumerate() {
+            let digit = (i + 1).to_string();
+            assert!(MENU.iter().any(|(_, _, k, x)| *x == Cmd::Chapter(*c) && *k == digit), "{:?} is not Command-{}", c, digit);
+        }
+    }
+
+    #[test]
+    fn every_run_kind_is_in_the_menus() {
         for kind in ["spsa", "tune", "census", "parts", "switches", "roundrobin", "record", "gauntlet", "train", "school", "clips", "families", "promote"] {
             assert!(
                 MENU.iter().any(|(_, _, _, c)| matches!(c, Cmd::Run(v) if v.split_whitespace().nth(1) == Some(kind))),

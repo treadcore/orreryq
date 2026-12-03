@@ -1,0 +1,7364 @@
+{
+ "at": "2026-11-20T08:20",
+ "main": "81e0df3",
+ "moved_at": "2026-11-15T22:47:00",
+ "n": {
+  "censuses": 52115,
+  "moved_reads": 49541,
+  "cur_reads": 5373,
+  "cur_seeds": 814718,
+  "ore_seeds": 126333,
+  "first": {
+   "intercept": -0.002,
+   "s2": 1.17,
+   "rows": 2258,
+   "terms": 252
+  },
+  "re": {
+   "intercept": 0.005,
+   "s2": 1.04,
+   "rows": 3115,
+   "terms": 222
+  },
+  "single_cur": 873,
+  "four_cur": 3646,
+  "alone_pool": {
+   "d": 0.004,
+   "se": 0.002,
+   "reads": 4720,
+   "seeds": 688385
+  },
+  "move_z": 3.88,
+  "days": [
+   "20261115",
+   "20261120"
+  ],
+  "gens": 36
+ },
+ "dials": [
+  {
+   "dial": "ore_reach",
+   "stage": "build",
+   "now": 40.0,
+   "desc": "ore (game 6): a deposit within this of the base is worth a smelter and a run, tiles",
+   "down": {
+    "b": 0.433,
+    "se": 0.025,
+    "z": 17.08,
+    "first": {
+     "b": 0.513,
+     "se": 0.06,
+     "z": 8.51,
+     "trials": 140
+    },
+    "re": {
+     "b": 0.416,
+     "se": 0.028,
+     "z": 14.66,
+     "trials": 511
+    }
+   },
+   "up": {
+    "b": -0.864,
+    "se": 0.287,
+    "z": -3.01,
+    "first": {
+     "b": -0.864,
+     "se": 0.287,
+     "z": -3.01,
+     "trials": 2
+    },
+    "re": null
+   },
+   "verdict": "move",
+   "try_down": {
+    "d": 0.593,
+    "se": 0.029,
+    "reads": 525,
+    "seeds": 100402,
+    "v": 20.0
+   },
+   "try_up": {
+    "d": -0.67,
+    "se": 0.22,
+    "reads": 1,
+    "seeds": 150,
+    "v": 56.4
+   },
+   "best": 0.433
+  },
+  {
+   "dial": "ping_defend_reach",
+   "stage": "team",
+   "now": 99.2672,
+   "desc": "pings: a call to defend is answered this near, tiles",
+   "down": {
+    "b": -0.092,
+    "se": 0.097,
+    "z": -0.95,
+    "first": {
+     "b": -0.235,
+     "se": 0.128,
+     "z": -1.83,
+     "trials": 35
+    },
+    "re": {
+     "b": 0.099,
+     "se": 0.148,
+     "z": 0.67,
+     "trials": 40
+    }
+   },
+   "up": {
+    "b": 0.386,
+    "se": 0.215,
+    "z": 1.79,
+    "first": {
+     "b": 0.202,
+     "se": 0.339,
+     "z": 0.6,
+     "trials": 26
+    },
+    "re": {
+     "b": 0.511,
+     "se": 0.279,
+     "z": 1.83,
+     "trials": 36
+    }
+   },
+   "verdict": "probe",
+   "try_down": {
+    "d": -0.092,
+    "se": 0.111,
+    "reads": 31,
+    "seeds": 4878,
+    "v": 49.634
+   },
+   "try_up": {
+    "d": -0.032,
+    "se": 0.047,
+    "reads": 31,
+    "seeds": 4473,
+    "v": 128.0
+   },
+   "best": 0.386
+  },
+  {
+   "dial": "w_stick",
+   "stage": "target",
+   "now": 0.322391,
+   "desc": "target: the one already chosen",
+   "down": {
+    "b": 0.148,
+    "se": 0.081,
+    "z": 1.83,
+    "first": {
+     "b": 0.147,
+     "se": 0.132,
+     "z": 1.11,
+     "trials": 66
+    },
+    "re": {
+     "b": 0.149,
+     "se": 0.103,
+     "z": 1.44,
+     "trials": 113
+    }
+   },
+   "up": {
+    "b": -0.225,
+    "se": 0.229,
+    "z": -0.98,
+    "first": {
+     "b": 0.186,
+     "se": 0.318,
+     "z": 0.58,
+     "trials": 11
+    },
+    "re": {
+     "b": -0.667,
+     "se": 0.33,
+     "z": -2.02,
+     "trials": 12
+    }
+   },
+   "verdict": "probe",
+   "try_down": {
+    "d": 0.248,
+    "se": 0.09,
+    "reads": 100,
+    "seeds": 15389,
+    "v": 0.161
+   },
+   "try_up": {
+    "d": -0.46,
+    "se": 0.383,
+    "reads": 6,
+    "seeds": 735,
+    "v": 0.645
+   },
+   "best": 0.148
+  },
+  {
+   "dial": "longshot_every",
+   "stage": "fire",
+   "now": 1.25,
+   "desc": "spending: seconds between a tank's longshots (5 since LR 86, 30 before)",
+   "down": {
+    "b": 0.011,
+    "se": 0.178,
+    "z": 0.06,
+    "first": {
+     "b": 0.058,
+     "se": 0.268,
+     "z": 0.21,
+     "trials": 17
+    },
+    "re": {
+     "b": -0.026,
+     "se": 0.239,
+     "z": -0.11,
+     "trials": 19
+    }
+   },
+   "up": {
+    "b": 0.144,
+    "se": 0.09,
+    "z": 1.6,
+    "first": {
+     "b": 0.075,
+     "se": 0.157,
+     "z": 0.47,
+     "trials": 49
+    },
+    "re": {
+     "b": 0.178,
+     "se": 0.11,
+     "z": 1.61,
+     "trials": 87
+    }
+   },
+   "verdict": "probe",
+   "try_down": {
+    "d": 0.206,
+    "se": 0.204,
+    "reads": 26,
+    "seeds": 3428,
+    "v": 0.625
+   },
+   "try_up": {
+    "d": 0.274,
+    "se": 0.092,
+    "reads": 106,
+    "seeds": 18127,
+    "v": 2.5
+   },
+   "best": 0.144
+  },
+  {
+   "dial": "dodge_margin",
+   "stage": "survive",
+   "now": 0.8,
+   "desc": "dodge: tiles past the splash a shell's landing still counts as on the tank",
+   "down": {
+    "b": 0.14,
+    "se": 0.074,
+    "z": 1.9,
+    "first": {
+     "b": 0.119,
+     "se": 0.126,
+     "z": 0.94,
+     "trials": 61
+    },
+    "re": {
+     "b": 0.151,
+     "se": 0.091,
+     "z": 1.66,
+     "trials": 113
+    }
+   },
+   "up": {
+    "b": -0.141,
+    "se": 0.243,
+    "z": -0.58,
+    "first": {
+     "b": 0.044,
+     "se": 0.322,
+     "z": 0.14,
+     "trials": 5
+    },
+    "re": {
+     "b": -0.385,
+     "se": 0.37,
+     "z": -1.04,
+     "trials": 6
+    }
+   },
+   "verdict": "probe",
+   "try_down": {
+    "d": 0.328,
+    "se": 0.078,
+    "reads": 127,
+    "seeds": 22742,
+    "v": 0.4
+   },
+   "try_up": {
+    "d": -0.399,
+    "se": 0.38,
+    "reads": 7,
+    "seeds": 885,
+    "v": 1.6
+   },
+   "best": 0.14
+  },
+  {
+   "dial": "w_shooter",
+   "stage": "target",
+   "now": 2.0,
+   "desc": "target: the tank that last shot at this one, for ten seconds (LR 142, the gauntlet's G20)",
+   "down": {
+    "b": 0.103,
+    "se": 0.065,
+    "z": 1.57,
+    "first": {
+     "b": 0.211,
+     "se": 0.11,
+     "z": 1.92,
+     "trials": 77
+    },
+    "re": {
+     "b": 0.044,
+     "se": 0.081,
+     "z": 0.54,
+     "trials": 122
+    }
+   },
+   "up": {
+    "b": -0.245,
+    "se": 0.167,
+    "z": -1.47,
+    "first": {
+     "b": -0.305,
+     "se": 0.298,
+     "z": -1.02,
+     "trials": 4
+    },
+    "re": {
+     "b": -0.218,
+     "se": 0.201,
+     "z": -1.08,
+     "trials": 6
+    }
+   },
+   "verdict": "probe",
+   "try_down": {
+    "d": 0.21,
+    "se": 0.089,
+    "reads": 67,
+    "seeds": 10703,
+    "v": 1.0
+   },
+   "try_up": {
+    "d": 0.112,
+    "se": 0.178,
+    "reads": 9,
+    "seeds": 1840,
+    "v": 4.0
+   },
+   "best": 0.103
+  },
+  {
+   "dial": "confirm_turret",
+   "stage": "move",
+   "now": 3.0,
+   "desc": "smooth: picks in a row before the turret changes target (rounded)",
+   "down": {
+    "b": 0.098,
+    "se": 0.059,
+    "z": 1.66,
+    "first": {
+     "b": 0.127,
+     "se": 0.114,
+     "z": 1.11,
+     "trials": 100
+    },
+    "re": {
+     "b": 0.087,
+     "se": 0.069,
+     "z": 1.25,
+     "trials": 214
+    }
+   },
+   "up": {
+    "b": -0.443,
+    "se": 0.271,
+    "z": -1.64,
+    "first": {
+     "b": -0.593,
+     "se": 0.339,
+     "z": -1.75,
+     "trials": 11
+    },
+    "re": {
+     "b": -0.18,
+     "se": 0.45,
+     "z": -0.4,
+     "trials": 8
+    }
+   },
+   "verdict": "probe",
+   "try_down": {
+    "d": 0.291,
+    "se": 0.082,
+    "reads": 131,
+    "seeds": 20520,
+    "v": 1.5
+   },
+   "try_up": {
+    "d": 0.436,
+    "se": 0.42,
+    "reads": 5,
+    "seeds": 750,
+    "v": 3.551
+   },
+   "best": 0.098
+  },
+  {
+   "dial": "ping_warn_reach",
+   "stage": "team",
+   "now": 6.25,
+   "desc": "pings: a warning moves a tank this near it, tiles",
+   "down": {
+    "b": 0.084,
+    "se": 0.05,
+    "z": 1.7,
+    "first": {
+     "b": 0.155,
+     "se": 0.085,
+     "z": 1.82,
+     "trials": 76
+    },
+    "re": {
+     "b": 0.048,
+     "se": 0.061,
+     "z": 0.8,
+     "trials": 170
+    }
+   },
+   "up": {
+    "b": -0.131,
+    "se": 0.16,
+    "z": -0.82,
+    "first": {
+     "b": -0.218,
+     "se": 0.204,
+     "z": -1.07,
+     "trials": 14
+    },
+    "re": {
+     "b": 0.007,
+     "se": 0.256,
+     "z": 0.03,
+     "trials": 6
+    }
+   },
+   "verdict": "probe",
+   "try_down": {
+    "d": 0.283,
+    "se": 0.05,
+    "reads": 191,
+    "seeds": 33259,
+    "v": 3.125
+   },
+   "try_up": {
+    "d": -0.35,
+    "se": 0.238,
+    "reads": 10,
+    "seeds": 1425,
+    "v": 12.5
+   },
+   "best": 0.084
+  },
+  {
+   "dial": "forest_need",
+   "stage": "build",
+   "now": 14.1391,
+   "desc": "island: trees a base will ask for",
+   "down": {
+    "b": -0.178,
+    "se": 0.142,
+    "z": -1.25,
+    "first": {
+     "b": -0.119,
+     "se": 0.165,
+     "z": -0.72,
+     "trials": 10
+    },
+    "re": {
+     "b": -0.351,
+     "se": 0.282,
+     "z": -1.25,
+     "trials": 5
+    }
+   },
+   "up": {
+    "b": 0.083,
+    "se": 0.031,
+    "z": 2.72,
+    "first": {
+     "b": 0.071,
+     "se": 0.058,
+     "z": 1.21,
+     "trials": 89
+    },
+    "re": {
+     "b": 0.088,
+     "se": 0.036,
+     "z": 2.42,
+     "trials": 197
+    }
+   },
+   "verdict": "probe",
+   "try_down": {
+    "d": -0.12,
+    "se": 0.171,
+    "reads": 9,
+    "seeds": 1163,
+    "v": 7.07
+   },
+   "try_up": {
+    "d": 0.115,
+    "se": 0.03,
+    "reads": 110,
+    "seeds": 19375,
+    "v": 28.278
+   },
+   "best": 0.083
+  },
+  {
+   "dial": "crew_reach",
+   "stage": "team",
+   "now": 40.0,
+   "desc": "pings: a crew on a job answers only this near, tiles",
+   "down": {
+    "b": -0.018,
+    "se": 0.108,
+    "z": -0.16,
+    "first": {
+     "b": -0.109,
+     "se": 0.15,
+     "z": -0.73,
+     "trials": 21
+    },
+    "re": {
+     "b": 0.082,
+     "se": 0.157,
+     "z": 0.52,
+     "trials": 27
+    }
+   },
+   "up": {
+    "b": 0.077,
+    "se": 0.048,
+    "z": 1.61,
+    "first": {
+     "b": 0.071,
+     "se": 0.08,
+     "z": 0.89,
+     "trials": 39
+    },
+    "re": {
+     "b": 0.081,
+     "se": 0.06,
+     "z": 1.36,
+     "trials": 55
+    }
+   },
+   "verdict": "probe",
+   "try_down": {
+    "d": -0.115,
+    "se": 0.132,
+    "reads": 22,
+    "seeds": 3523,
+    "v": 20.0
+   },
+   "try_up": {
+    "d": 0.017,
+    "se": 0.005,
+    "reads": 63,
+    "seeds": 9036,
+    "v": 80.0
+   },
+   "best": 0.077
+  },
+  {
+   "dial": "swap_gap",
+   "stage": "move",
+   "now": 0.207136,
+   "desc": "rotation: readiness gap between a hot and a cold point that swaps two tanks",
+   "down": {
+    "b": -0.166,
+    "se": 0.117,
+    "z": -1.41,
+    "first": {
+     "b": -0.054,
+     "se": 0.152,
+     "z": -0.35,
+     "trials": 30
+    },
+    "re": {
+     "b": -0.331,
+     "se": 0.185,
+     "z": -1.79,
+     "trials": 21
+    }
+   },
+   "up": {
+    "b": 0.03,
+    "se": 0.012,
+    "z": 2.6,
+    "first": {
+     "b": 0.024,
+     "se": 0.027,
+     "z": 0.89,
+     "trials": 44
+    },
+    "re": {
+     "b": 0.032,
+     "se": 0.013,
+     "z": 2.51,
+     "trials": 54
+    }
+   },
+   "verdict": "small",
+   "try_down": {
+    "d": -0.332,
+    "se": 0.155,
+    "reads": 20,
+    "seeds": 2700,
+    "v": 0.104
+   },
+   "try_up": {
+    "d": 0.014,
+    "se": 0.005,
+    "reads": 25,
+    "seeds": 3767,
+    "v": 0.414
+   },
+   "best": 0.03
+  },
+  {
+   "dial": "wing_greed",
+   "stage": "move",
+   "now": 31.8307,
+   "desc": "wingman: a pillbox or depot this near the leader is worth taking, tiles",
+   "down": {
+    "b": -0.58,
+    "se": 0.187,
+    "z": -3.1,
+    "first": {
+     "b": -0.678,
+     "se": 0.22,
+     "z": -3.07,
+     "trials": 30
+    },
+    "re": {
+     "b": -0.322,
+     "se": 0.356,
+     "z": -0.9,
+     "trials": 10
+    }
+   },
+   "up": {
+    "b": -0.418,
+    "se": 0.285,
+    "z": -1.46,
+    "first": {
+     "b": -0.676,
+     "se": 0.398,
+     "z": -1.7,
+     "trials": 39
+    },
+    "re": {
+     "b": -0.145,
+     "se": 0.409,
+     "z": -0.36,
+     "trials": 31
+    }
+   },
+   "verdict": "peak",
+   "try_down": {
+    "d": -0.515,
+    "se": 0.254,
+    "reads": 18,
+    "seeds": 2423,
+    "v": 15.915
+   },
+   "try_up": {
+    "d": -0.312,
+    "se": 0.146,
+    "reads": 49,
+    "seeds": 6893,
+    "v": 40.0
+   },
+   "best": -0.418
+  },
+  {
+   "dial": "focus_blend",
+   "stage": "target",
+   "now": 0.25,
+   "desc": "target (LR 117): 0 the near tank in range, 1 the wounded one a teammate is on; 0.5 both as before (each side's terms doubled toward its end)",
+   "down": {
+    "b": -0.323,
+    "se": 0.336,
+    "z": -0.96,
+    "first": {
+     "b": -0.626,
+     "se": 0.45,
+     "z": -1.39,
+     "trials": 16
+    },
+    "re": {
+     "b": 0.06,
+     "se": 0.506,
+     "z": 0.12,
+     "trials": 24
+    }
+   },
+   "up": {
+    "b": -0.333,
+    "se": 0.196,
+    "z": -1.7,
+    "first": {
+     "b": -0.357,
+     "se": 0.251,
+     "z": -1.42,
+     "trials": 66
+    },
+    "re": {
+     "b": -0.296,
+     "se": 0.312,
+     "z": -0.95,
+     "trials": 74
+    }
+   },
+   "verdict": "peak",
+   "try_down": {
+    "d": 0.37,
+    "se": 0.152,
+    "reads": 14,
+    "seeds": 2680,
+    "v": 0.244
+   },
+   "try_up": {
+    "d": -0.648,
+    "se": 0.293,
+    "reads": 13,
+    "seeds": 1688,
+    "v": 0.5
+   },
+   "best": -0.323
+  },
+  {
+   "dial": "w_boat",
+   "stage": "target",
+   "now": 2.0,
+   "desc": "target: afloat, a boat sinks at one hit",
+   "down": {
+    "b": -0.289,
+    "se": 0.276,
+    "z": -1.05,
+    "first": {
+     "b": -0.455,
+     "se": 0.368,
+     "z": -1.24,
+     "trials": 13
+    },
+    "re": {
+     "b": -0.076,
+     "se": 0.417,
+     "z": -0.18,
+     "trials": 26
+    }
+   },
+   "up": {
+    "b": -0.308,
+    "se": 0.169,
+    "z": -1.82,
+    "first": {
+     "b": -0.247,
+     "se": 0.223,
+     "z": -1.11,
+     "trials": 60
+    },
+    "re": {
+     "b": -0.389,
+     "se": 0.258,
+     "z": -1.5,
+     "trials": 63
+    }
+   },
+   "verdict": "peak",
+   "try_down": {
+    "d": 0.606,
+    "se": 0.174,
+    "reads": 9,
+    "seeds": 2510,
+    "v": 1.967
+   },
+   "try_up": {
+    "d": 0.472,
+    "se": 0.325,
+    "reads": 6,
+    "seeds": 1140,
+    "v": 2.305
+   },
+   "best": -0.289
+  },
+  {
+   "dial": "bridge_reach",
+   "stage": "build",
+   "now": 40.0,
+   "desc": "bridge jobs: a teammate this near its next tile takes it, tiles",
+   "down": {
+    "b": -0.253,
+    "se": 0.226,
+    "z": -1.12,
+    "first": {
+     "b": -0.276,
+     "se": 0.258,
+     "z": -1.07,
+     "trials": 24
+    },
+    "re": {
+     "b": -0.18,
+     "se": 0.466,
+     "z": -0.39,
+     "trials": 21
+    }
+   },
+   "up": {
+    "b": -0.252,
+    "se": 0.125,
+    "z": -2.02,
+    "first": {
+     "b": -0.263,
+     "se": 0.138,
+     "z": -1.91,
+     "trials": 52
+    },
+    "re": {
+     "b": -0.203,
+     "se": 0.296,
+     "z": -0.69,
+     "trials": 62
+    }
+   },
+   "verdict": "peak",
+   "try_down": {
+    "d": 0.429,
+    "se": 0.33,
+    "reads": 6,
+    "seeds": 1140,
+    "v": 38.349
+   },
+   "try_up": {
+    "d": 0.167,
+    "se": 0.081,
+    "reads": 8,
+    "seeds": 2110,
+    "v": 41.9
+   },
+   "best": -0.252
+  },
+  {
+   "dial": "kite_in",
+   "stage": "move",
+   "now": 1.125,
+   "desc": "kite: the ring a step in ends on, tiles",
+   "down": {
+    "b": -0.192,
+    "se": 0.15,
+    "z": -1.28,
+    "first": {
+     "b": -0.157,
+     "se": 0.188,
+     "z": -0.83,
+     "trials": 31
+    },
+    "re": {
+     "b": -0.252,
+     "se": 0.247,
+     "z": -1.02,
+     "trials": 22
+    }
+   },
+   "up": {
+    "b": -0.245,
+    "se": 0.115,
+    "z": -2.13,
+    "first": {
+     "b": -0.561,
+     "se": 0.17,
+     "z": -3.3,
+     "trials": 38
+    },
+    "re": {
+     "b": 0.022,
+     "se": 0.156,
+     "z": 0.14,
+     "trials": 22
+    }
+   },
+   "verdict": "peak",
+   "try_down": {
+    "d": -0.126,
+    "se": 0.174,
+    "reads": 32,
+    "seeds": 4127,
+    "v": 0.562
+   },
+   "try_up": {
+    "d": -0.929,
+    "se": 0.247,
+    "reads": 14,
+    "seeds": 1875,
+    "v": 2.25
+   },
+   "best": -0.192
+  },
+  {
+   "dial": "advance_band",
+   "stage": "move",
+   "now": 0.652128,
+   "desc": "smooth: the advance scalar presses above this and falls back below minus this",
+   "down": {
+    "b": -0.351,
+    "se": 0.22,
+    "z": -1.6,
+    "first": {
+     "b": -0.34,
+     "se": 0.265,
+     "z": -1.28,
+     "trials": 34
+    },
+    "re": {
+     "b": -0.376,
+     "se": 0.395,
+     "z": -0.95,
+     "trials": 36
+    }
+   },
+   "up": {
+    "b": -0.121,
+    "se": 0.311,
+    "z": -0.39,
+    "first": {
+     "b": 0.101,
+     "se": 0.446,
+     "z": 0.23,
+     "trials": 26
+    },
+    "re": {
+     "b": -0.332,
+     "se": 0.435,
+     "z": -0.76,
+     "trials": 23
+    }
+   },
+   "verdict": "peak",
+   "try_down": {
+    "d": 0.512,
+    "se": 0.343,
+    "reads": 7,
+    "seeds": 1140,
+    "v": 0.62
+   },
+   "try_up": {
+    "d": -0.064,
+    "se": 0.194,
+    "reads": 27,
+    "seeds": 3325,
+    "v": 0.826
+   },
+   "best": -0.121
+  },
+  {
+   "dial": "w_works",
+   "stage": "build",
+   "now": 0.5,
+   "desc": "improvement: worth of works on a pad by the base",
+   "down": {
+    "b": -0.088,
+    "se": 0.095,
+    "z": -0.92,
+    "first": {
+     "b": -0.178,
+     "se": 0.135,
+     "z": -1.32,
+     "trials": 49
+    },
+    "re": {
+     "b": 0.001,
+     "se": 0.134,
+     "z": 0.01,
+     "trials": 45
+    }
+   },
+   "up": {
+    "b": -0.356,
+    "se": 0.178,
+    "z": -2.0,
+    "first": {
+     "b": -0.463,
+     "se": 0.219,
+     "z": -2.11,
+     "trials": 20
+    },
+    "re": {
+     "b": -0.147,
+     "se": 0.307,
+     "z": -0.48,
+     "trials": 12
+    }
+   },
+   "verdict": "peak",
+   "try_down": {
+    "d": -0.059,
+    "se": 0.115,
+    "reads": 17,
+    "seeds": 2145,
+    "v": 0.25
+   },
+   "try_up": {
+    "d": -0.409,
+    "se": 0.266,
+    "reads": 9,
+    "seeds": 1440,
+    "v": 1.0
+   },
+   "best": -0.088
+  },
+  {
+   "dial": "w_site_forest",
+   "stage": "build",
+   "now": 0.5,
+   "desc": "island: a base site's worth of trees enough",
+   "down": {
+    "b": -0.083,
+    "se": 0.07,
+    "z": -1.18,
+    "first": {
+     "b": -0.034,
+     "se": 0.091,
+     "z": -0.38,
+     "trials": 84
+    },
+    "re": {
+     "b": -0.154,
+     "se": 0.11,
+     "z": -1.4,
+     "trials": 81
+    }
+   },
+   "up": {
+    "b": -0.506,
+    "se": 0.179,
+    "z": -2.83,
+    "first": {
+     "b": -0.572,
+     "se": 0.191,
+     "z": -3.0,
+     "trials": 4
+    },
+    "re": {
+     "b": -0.042,
+     "se": 0.506,
+     "z": -0.08,
+     "trials": 2
+    }
+   },
+   "verdict": "peak",
+   "try_down": {
+    "d": -0.286,
+    "se": 0.166,
+    "reads": 17,
+    "seeds": 2273,
+    "v": 0.25
+   },
+   "try_up": {
+    "d": 0.154,
+    "se": 0.329,
+    "reads": 3,
+    "seeds": 403,
+    "v": 0.54
+   },
+   "best": -0.083
+  },
+  {
+   "dial": "connect_bases",
+   "stage": "build",
+   "now": 0.75,
+   "desc": "connect: a base or castle preferred to a lone pillbox, 0 none, 1 its distance counted at nothing",
+   "down": {
+    "b": -0.058,
+    "se": 0.035,
+    "z": -1.66,
+    "first": {
+     "b": 0.003,
+     "se": 0.048,
+     "z": 0.06,
+     "trials": 32
+    },
+    "re": {
+     "b": -0.127,
+     "se": 0.051,
+     "z": -2.5,
+     "trials": 36
+    }
+   },
+   "up": {
+    "b": -0.083,
+    "se": 0.274,
+    "z": -0.3,
+    "first": {
+     "b": 0.004,
+     "se": 0.372,
+     "z": 0.01,
+     "trials": 26
+    },
+    "re": {
+     "b": -0.187,
+     "se": 0.405,
+     "z": -0.46,
+     "trials": 34
+    }
+   },
+   "verdict": "peak",
+   "try_down": {
+    "d": -0.063,
+    "se": 0.041,
+    "reads": 20,
+    "seeds": 2753,
+    "v": 0.375
+   },
+   "try_up": {
+    "d": -0.042,
+    "se": 0.064,
+    "reads": 53,
+    "seeds": 8084,
+    "v": 0.875
+   },
+   "best": -0.058
+  },
+  {
+   "dial": "w_mine",
+   "stage": "build",
+   "now": 0.677616,
+   "desc": "improvement: worth of a mine on the moat",
+   "down": {
+    "b": -0.696,
+    "se": 0.28,
+    "z": -2.48,
+    "first": {
+     "b": -0.995,
+     "se": 0.336,
+     "z": -2.96,
+     "trials": 6
+    },
+    "re": {
+     "b": -0.01,
+     "se": 0.509,
+     "z": -0.02,
+     "trials": 4
+    }
+   },
+   "up": {
+    "b": -0.009,
+    "se": 0.016,
+    "z": -0.58,
+    "first": {
+     "b": -0.008,
+     "se": 0.016,
+     "z": -0.49,
+     "trials": 72
+    },
+    "re": {
+     "b": -0.043,
+     "se": 0.089,
+     "z": -0.49,
+     "trials": 97
+    }
+   },
+   "verdict": "peak",
+   "try_down": {
+    "d": 0.3,
+    "se": 0.451,
+    "reads": 4,
+    "seeds": 510,
+    "v": 0.67
+   },
+   "try_up": {
+    "d": -0.01,
+    "se": 0.01,
+    "reads": 19,
+    "seeds": 2598,
+    "v": 1.355
+   },
+   "best": -0.009
+  },
+  {
+   "dial": "retreat_armor",
+   "stage": "survive",
+   "now": 100.0,
+   "desc": "survival: armour at or under this goes home (blended from the constant by `w_smooth`, 0.05: at the defaults it barely acts, LR 86)",
+   "down": {
+    "b": -1.086,
+    "se": 0.288,
+    "z": -3.77,
+    "first": {
+     "b": -1.581,
+     "se": 0.35,
+     "z": -4.52,
+     "trials": 4
+    },
+    "re": {
+     "b": -0.04,
+     "se": 0.509,
+     "z": -0.08,
+     "trials": 2
+    }
+   },
+   "up": null,
+   "verdict": "lower",
+   "try_down": {
+    "d": -0.042,
+    "se": 0.627,
+    "reads": 3,
+    "seeds": 338,
+    "v": 95.092
+   },
+   "try_up": null,
+   "best": -1.086
+  },
+  {
+   "dial": "w_pos_fortify",
+   "stage": "decide",
+   "now": 0.024941,
+   "desc": "posture: worth of Fortify's score, the share of the castle not yet built",
+   "down": {
+    "b": 0.005,
+    "se": 0.01,
+    "z": 0.52,
+    "first": {
+     "b": 0.024,
+     "se": 0.031,
+     "z": 0.78,
+     "trials": 70
+    },
+    "re": {
+     "b": 0.003,
+     "se": 0.011,
+     "z": 0.28,
+     "trials": 118
+    }
+   },
+   "up": {
+    "b": -0.147,
+    "se": 0.047,
+    "z": -3.12,
+    "first": {
+     "b": -0.2,
+     "se": 0.14,
+     "z": -1.43,
+     "trials": 4
+    },
+    "re": {
+     "b": -0.14,
+     "se": 0.05,
+     "z": -2.82,
+     "trials": 7
+    }
+   },
+   "verdict": "raise",
+   "try_down": {
+    "d": 0.007,
+    "se": 0.005,
+    "reads": 46,
+    "seeds": 7099,
+    "v": 0.012
+   },
+   "try_up": {
+    "d": -0.599,
+    "se": 0.189,
+    "reads": 5,
+    "seeds": 1750,
+    "v": 0.4
+   },
+   "best": 0.005
+  },
+  {
+   "dial": "w_mend",
+   "stage": "build",
+   "now": 0.5,
+   "desc": "improvement: worth of mending the most hurt pillbox of the base",
+   "down": {
+    "b": 0.017,
+    "se": 0.079,
+    "z": 0.22,
+    "first": {
+     "b": -0.046,
+     "se": 0.114,
+     "z": -0.4,
+     "trials": 58
+    },
+    "re": {
+     "b": 0.075,
+     "se": 0.109,
+     "z": 0.69,
+     "trials": 72
+    }
+   },
+   "up": {
+    "b": -0.697,
+    "se": 0.313,
+    "z": -2.23,
+    "first": {
+     "b": -0.697,
+     "se": 0.313,
+     "z": -2.23,
+     "trials": 3
+    },
+    "re": null
+   },
+   "verdict": "raise",
+   "try_down": {
+    "d": -0.14,
+    "se": 0.144,
+    "reads": 21,
+    "seeds": 3075,
+    "v": 0.25
+   },
+   "try_up": {
+    "d": -1.002,
+    "se": 0.381,
+    "reads": 2,
+    "seeds": 300,
+    "v": 1.0
+   },
+   "best": 0.017
+  },
+  {
+   "dial": "pillbox_worth",
+   "stage": "read",
+   "now": 0.7,
+   "desc": "odds: a hostile pillbox as a share of a tank",
+   "down": {
+    "b": -0.458,
+    "se": 0.246,
+    "z": -1.86,
+    "first": {
+     "b": -0.645,
+     "se": 0.285,
+     "z": -2.26,
+     "trials": 7
+    },
+    "re": {
+     "b": 0.091,
+     "se": 0.489,
+     "z": 0.19,
+     "trials": 4
+    }
+   },
+   "up": {
+    "b": 0.018,
+    "se": 0.102,
+    "z": 0.17,
+    "first": {
+     "b": 0.026,
+     "se": 0.155,
+     "z": 0.17,
+     "trials": 63
+    },
+    "re": {
+     "b": 0.011,
+     "se": 0.136,
+     "z": 0.08,
+     "trials": 99
+    }
+   },
+   "verdict": "lower",
+   "try_down": {
+    "d": 0.37,
+    "se": 0.245,
+    "reads": 5,
+    "seeds": 910,
+    "v": 0.62
+   },
+   "try_up": {
+    "d": -0.088,
+    "se": 0.151,
+    "reads": 21,
+    "seeds": 2798,
+    "v": 1.4
+   },
+   "best": 0.018
+  },
+  {
+   "dial": "w_exposure",
+   "stage": "move",
+   "now": 0.605073,
+   "desc": "stand: cost per gun covering a firing point",
+   "down": {
+    "b": 0.02,
+    "se": 0.019,
+    "z": 1.04,
+    "first": {
+     "b": 0.028,
+     "se": 0.063,
+     "z": 0.45,
+     "trials": 44
+    },
+    "re": {
+     "b": 0.019,
+     "se": 0.02,
+     "z": 0.99,
+     "trials": 66
+    }
+   },
+   "up": {
+    "b": -0.162,
+    "se": 0.076,
+    "z": -2.13,
+    "first": {
+     "b": -0.102,
+     "se": 0.102,
+     "z": -1.0,
+     "trials": 14
+    },
+    "re": {
+     "b": -0.239,
+     "se": 0.115,
+     "z": -2.09,
+     "trials": 22
+    }
+   },
+   "verdict": "raise",
+   "try_down": {
+    "d": -0.016,
+    "se": 0.052,
+    "reads": 36,
+    "seeds": 5398,
+    "v": 0.303
+   },
+   "try_up": {
+    "d": 0.319,
+    "se": 0.276,
+    "reads": 7,
+    "seeds": 1540,
+    "v": 0.837
+   },
+   "best": 0.02
+  },
+  {
+   "dial": "w_smooth",
+   "stage": "move",
+   "now": 0.7625,
+   "desc": "smooth: how much the bot smooths, 0 to 1. The move's desire vector and the retreat thresholds blend by it; the rung's and the turret's confirmation, the stance's advance scalar and resupply by the doctrine alone act above 0.5 (yes or no). 0 is the capability off, 1 on",
+   "down": {
+    "b": -0.928,
+    "se": 0.259,
+    "z": -3.58,
+    "first": {
+     "b": -1.0,
+     "se": 0.438,
+     "z": -2.29,
+     "trials": 4
+    },
+    "re": {
+     "b": -0.889,
+     "se": 0.322,
+     "z": -2.76,
+     "trials": 8
+    }
+   },
+   "up": {
+    "b": 0.137,
+    "se": 0.256,
+    "z": 0.54,
+    "first": {
+     "b": 0.043,
+     "se": 0.406,
+     "z": 0.11,
+     "trials": 71
+    },
+    "re": {
+     "b": 0.199,
+     "se": 0.329,
+     "z": 0.61,
+     "trials": 136
+    }
+   },
+   "verdict": "lower",
+   "try_down": {
+    "d": -0.797,
+    "se": 0.209,
+    "reads": 10,
+    "seeds": 3500,
+    "v": 0.525
+   },
+   "try_up": {
+    "d": 0.262,
+    "se": 0.066,
+    "reads": 203,
+    "seeds": 31965,
+    "v": 0.881
+   },
+   "best": 0.137
+  }
+ ],
+ "switches": [
+  {
+   "dial": "advance_plan",
+   "set": "as_built",
+   "now": "forward",
+   "stage": "decide",
+   "b": -1.682,
+   "se": 0.446,
+   "z": -3.77,
+   "desc": "advance: after taking a pillbox or base (choice: as_built | forward): forward calls for help, chains it, drags it on, cuts wood and lays road back"
+  },
+  {
+   "dial": "crew_stay",
+   "set": "guard_two",
+   "now": "guard",
+   "stage": "build",
+   "b": -0.572,
+   "se": 0.278,
+   "z": -2.06,
+   "desc": "crew: who keeps building while the castle is unfinished, whatever the leader does (choice: none | guard | guard_one | guard_two): crew.rs"
+  },
+  {
+   "dial": "city_plan",
+   "set": "none",
+   "now": "works",
+   "stage": "build",
+   "b": -0.898,
+   "se": 0.453,
+   "z": -1.98,
+   "desc": "city (game 7): how far the base's guard builds the city when quiet (choice: none | camp | town | works | city): a camp is the castle and the cycle; a town adds a harvester; the works the stores, the road to the smelter and a refinery; the city a data centre and a workshop"
+  },
+  {
+   "dial": "ping_style",
+   "set": "help",
+   "now": "warn",
+   "stage": "team",
+   "b": -0.904,
+   "se": 0.474,
+   "z": -1.91,
+   "desc": "pings: what a team calls and answers (choice: as_built | help | warn | defend | all): as built the switch `pings` decides and every call is help; help calls for help when outnumbered and comes when called; warn warns off and takes warnings and cautions; defend calls and comes only for a base under attack; all of them, and it says what it saw"
+  },
+  {
+   "dial": "ladder",
+   "set": "hunt_first",
+   "now": "expand_first",
+   "stage": "decide",
+   "b": -0.493,
+   "se": 0.298,
+   "z": -1.65,
+   "desc": "auto: the ladder's order, defend base first in each (choice: as_built | expand_before_hunt | hunt_first | expand_first): as built, fortify, turrets, hunt, expand, guard (Rung::order)"
+  },
+  {
+   "dial": "city_plan",
+   "set": "town",
+   "now": "works",
+   "stage": "build",
+   "b": -0.727,
+   "se": 0.446,
+   "z": -1.63,
+   "desc": "city (game 7): how far the base's guard builds the city when quiet (choice: none | camp | town | works | city): a camp is the castle and the cycle; a town adds a harvester; the works the stores, the road to the smelter and a refinery; the city a data centre and a workshop"
+  },
+  {
+   "dial": "smooth_supply",
+   "set": "off",
+   "now": "with_w_smooth",
+   "stage": "move",
+   "b": -0.717,
+   "se": 0.479,
+   "z": -1.5,
+   "desc": "smooth, split (LR 157): resupply by the doctrine alone, by itself (choice: with_w_smooth | off | on)"
+  }
+ ],
+ "gens": [
+  {
+   "dial": "w_pos_fortify",
+   "stage": "decide",
+   "path": [
+    "3.0",
+    "6.0",
+    "1.5",
+    "0.75",
+    "0.375",
+    "0.1875",
+    "0.046875",
+    "0.0249411"
+   ],
+   "moves": 7,
+   "credit": 4.43,
+   "desc": "posture: worth of Fortify's score, the share of the castle not yet built",
+   "alone": [
+    {
+     "run": "r0092",
+     "held": 1.06,
+     "se": 0.5,
+     "with": 1,
+     "main": "2026-11-01T20:07"
+    },
+    {
+     "run": "r0110",
+     "held": 1.34,
+     "se": 0.63,
+     "with": 1,
+     "main": "2026-11-01T23:55"
+    }
+   ]
+  },
+  {
+   "dial": "w_smooth",
+   "stage": "move",
+   "path": [
+    "0.05",
+    "0.525",
+    "0.7625"
+   ],
+   "moves": 2,
+   "credit": 4.38,
+   "desc": "smooth: how much the bot smooths, 0 to 1. The move's desire vector and the retreat thresholds blend by it; the rung's and the turret's confirmation, the stance's advance scalar and resupply by the doctrine alone act above 0.5 (yes or no). 0 is the capability off, 1 on",
+   "alone": [
+    {
+     "run": "r0332",
+     "held": 3.46,
+     "se": 0.54,
+     "with": 1,
+     "main": "2026-11-13T13:44"
+    }
+   ]
+  },
+  {
+   "dial": "mine_plan",
+   "stage": "build",
+   "path": [
+    "2.0",
+    "1.0"
+   ],
+   "moves": 1,
+   "credit": 2.05,
+   "desc": "mines: where a squad lays them (choice: as_built | line | raid): as built on the base's approach; line across the battle line's road, front.rs; raid that, and a tank inside an enemy base lays one and runs home",
+   "alone": [
+    {
+     "run": "r0068",
+     "held": 2.05,
+     "se": 0.44,
+     "with": 1,
+     "main": "2026-11-01T07:14"
+    }
+   ]
+  },
+  {
+   "dial": "caps:pings",
+   "stage": "team",
+   "path": [
+    "on",
+    "off"
+   ],
+   "moves": 1,
+   "credit": 1.92,
+   "desc": "",
+   "alone": [
+    {
+     "run": "r0062",
+     "held": 1.92,
+     "se": 0.31,
+     "with": 1,
+     "main": "2026-10-30T13:14"
+    }
+   ]
+  },
+  {
+   "dial": "base_r",
+   "stage": "target",
+   "path": [
+    "16.0",
+    "32.0",
+    "8.0",
+    "6.15272",
+    "4.48349"
+   ],
+   "moves": 4,
+   "credit": 1.2,
+   "desc": "target: the base's reach for w_threat, tiles",
+   "alone": [
+    {
+     "run": "r0099",
+     "held": 0.3,
+     "se": 0.41,
+     "with": 1,
+     "main": "2026-11-01T20:07"
+    },
+    {
+     "run": "r0100",
+     "held": 0.55,
+     "se": 0.5,
+     "with": 1,
+     "main": "2026-11-01T20:07"
+    }
+   ]
+  },
+  {
+   "dial": "alpha",
+   "stage": "move",
+   "path": [
+    "0.4",
+    "0.394583",
+    "0.359064",
+    "0.179532"
+   ],
+   "moves": 3,
+   "credit": 1.11,
+   "desc": "smooth: the move's desire vector, share of the new pull a think",
+   "alone": []
+  },
+  {
+   "dial": "beta",
+   "stage": "move",
+   "path": [
+    "0.3",
+    "0.324887",
+    "0.304865",
+    "0.652432"
+   ],
+   "moves": 3,
+   "credit": 1.07,
+   "desc": "smooth: the advance scalar, share of the new pull a think",
+   "alone": []
+  },
+  {
+   "dial": "w_mine",
+   "stage": "build",
+   "path": [
+    "0.5",
+    "1",
+    "0.860887",
+    "0.677616"
+   ],
+   "moves": 3,
+   "credit": 1.06,
+   "desc": "improvement: worth of a mine on the moat",
+   "alone": []
+  },
+  {
+   "dial": "kite_in",
+   "stage": "move",
+   "path": [
+    "9.0",
+    "4.5",
+    "2.25",
+    "1.125"
+   ],
+   "moves": 3,
+   "credit": 0.97,
+   "desc": "kite: the ring a step in ends on, tiles",
+   "alone": []
+  },
+  {
+   "dial": "kite_margin",
+   "stage": "move",
+   "path": [
+    "1.5",
+    "0.894871"
+   ],
+   "moves": 1,
+   "credit": 0.92,
+   "desc": "kite: the waiting ring past the target's reach, tiles",
+   "alone": []
+  },
+  {
+   "dial": "wing_greed",
+   "stage": "move",
+   "path": [
+    "16",
+    "31.8307"
+   ],
+   "moves": 1,
+   "credit": 0.92,
+   "desc": "wingman: a pillbox or depot this near the leader is worth taking, tiles",
+   "alone": []
+  },
+  {
+   "dial": "bio",
+   "stage": "fire",
+   "path": [
+    "0.0",
+    "3.0",
+    "3"
+   ],
+   "moves": 2,
+   "credit": 0.9,
+   "desc": "intuition: the shape of a tank's slow waves (choice: off | sine | triangle | square | saw): bio.rs",
+   "alone": [
+    {
+     "run": "r0073",
+     "held": 0.39,
+     "se": 0.41,
+     "with": 1,
+     "main": "2026-11-01T20:07"
+    },
+    {
+     "run": "r0179",
+     "held": 0.51,
+     "se": 0.32,
+     "with": 1,
+     "main": "2026-11-05T11:37"
+    }
+   ]
+  },
+  {
+   "dial": "coming_r",
+   "stage": "read",
+   "path": [
+    "45.0",
+    "180.0",
+    "221.036"
+   ],
+   "moves": 2,
+   "credit": 0.7,
+   "desc": "odds: teammates this near are coming, tiles",
+   "alone": []
+  },
+  {
+   "dial": "ping_style",
+   "stage": "team",
+   "path": [
+    "0",
+    "2"
+   ],
+   "moves": 1,
+   "credit": 0.69,
+   "desc": "pings: what a team calls and answers (choice: as_built | help | warn | defend | all): as built the switch `pings` decides and every call is help; help calls for help when outnumbered and comes when called; warn warns off and takes warnings and cautions; defend calls and comes only for a base under attack; all of them, and it says what it saw",
+   "alone": [
+    {
+     "run": "r0186",
+     "held": 0.69,
+     "se": 0.44,
+     "with": 1,
+     "main": "2026-11-05T11:37"
+    }
+   ]
+  },
+  {
+   "dial": "castle_inside",
+   "stage": "build",
+   "path": [
+    "4.0",
+    "8.0",
+    "6.53472"
+   ],
+   "moves": 2,
+   "credit": 0.64,
+   "desc": "castle: pillboxes inside the wall, then it stops filling (rounded)",
+   "alone": []
+  },
+  {
+   "dial": "longshot_every",
+   "stage": "fire",
+   "path": [
+    "5.0",
+    "2.5",
+    "1.25"
+   ],
+   "moves": 2,
+   "credit": 0.64,
+   "desc": "spending: seconds between a tank's longshots (5 since LR 86, 30 before)",
+   "alone": []
+  },
+  {
+   "dial": "ladder",
+   "stage": "decide",
+   "path": [
+    "0",
+    "3"
+   ],
+   "moves": 1,
+   "credit": 0.62,
+   "desc": "auto: the ladder's order, defend base first in each (choice: as_built | expand_before_hunt | hunt_first | expand_first): as built, fortify, turrets, hunt, expand, guard (Rung::order)",
+   "alone": [
+    {
+     "run": "r0337",
+     "held": 0.62,
+     "se": 0.28,
+     "with": 1,
+     "main": "2026-11-15T22:47"
+    }
+   ]
+  },
+  {
+   "dial": "w_in_range",
+   "stage": "target",
+   "path": [
+    "0.7",
+    "1.4",
+    "0.930063",
+    "1.4"
+   ],
+   "moves": 3,
+   "credit": 0.61,
+   "desc": "target: in direct range now",
+   "alone": []
+  },
+  {
+   "dial": "caps:cycle",
+   "stage": "build",
+   "path": [
+    "on",
+    "off",
+    "on"
+   ],
+   "moves": 2,
+   "credit": 0.59,
+   "desc": "",
+   "alone": []
+  },
+  {
+   "dial": "dodge_horizon",
+   "stage": "survive",
+   "path": [
+    "2.0",
+    "1.08307",
+    "1.08151"
+   ],
+   "moves": 2,
+   "credit": 0.57,
+   "desc": "dodge: seconds before a shell lands that the tank starts out from under it",
+   "alone": []
+  },
+  {
+   "dial": "w_near",
+   "stage": "target",
+   "path": [
+    "1.0",
+    "2.0"
+   ],
+   "moves": 1,
+   "credit": 0.45,
+   "desc": "target: worth of nearness, w_near / (1 + d / near_scale)",
+   "alone": []
+  },
+  {
+   "dial": "strikes_max",
+   "stage": "fire",
+   "path": [
+    "3",
+    "3.30238",
+    "4"
+   ],
+   "moves": 2,
+   "credit": 0.45,
+   "desc": "spending: a tank's strike drones out at once (3 since LR 86, 1 before, rounded)",
+   "alone": []
+  },
+  {
+   "dial": "answer_cap",
+   "stage": "team",
+   "path": [
+    "3.0",
+    "2.46205",
+    "1.5176"
+   ],
+   "moves": 2,
+   "credit": 0.41,
+   "desc": "pings: this many nearer teammates answer instead (rounded)",
+   "alone": []
+  },
+  {
+   "dial": "advance_band",
+   "stage": "move",
+   "path": [
+    "0.35",
+    "0.675",
+    "0.652128"
+   ],
+   "moves": 2,
+   "credit": 0.4,
+   "desc": "smooth: the advance scalar presses above this and falls back below minus this",
+   "alone": []
+  },
+  {
+   "dial": "called_for",
+   "stage": "target",
+   "path": [
+    "15",
+    "7.5"
+   ],
+   "moves": 1,
+   "credit": 0.33,
+   "desc": "target: seconds a ping stays a call",
+   "alone": []
+  },
+  {
+   "dial": "confirm",
+   "stage": "move",
+   "path": [
+    "2",
+    "1"
+   ],
+   "moves": 1,
+   "credit": 0.33,
+   "desc": "smooth: thinks in a row a challenger must win (rounded)",
+   "alone": []
+  },
+  {
+   "dial": "connect_tiles",
+   "stage": "build",
+   "path": [
+    "4",
+    "5.12027"
+   ],
+   "moves": 1,
+   "credit": 0.31,
+   "desc": "cycle: road tiles laid on one visit at most",
+   "alone": []
+  },
+  {
+   "dial": "w_boat",
+   "stage": "target",
+   "path": [
+    "1",
+    "2"
+   ],
+   "moves": 1,
+   "credit": 0.31,
+   "desc": "target: afloat, a boat sinks at one hit",
+   "alone": []
+  },
+  {
+   "dial": "w_defend_ground",
+   "stage": "decide",
+   "path": [
+    "1.5",
+    "3"
+   ],
+   "moves": 1,
+   "credit": 0.31,
+   "desc": "posture: hostile worth on our held ground (the board's territory of pillboxes and depots alone) beyond the base's alarm, counted toward Defend at this share, as the base's own threat is (LR 68); 0 the base alone (LR 24)",
+   "alone": []
+  },
+  {
+   "dial": "w_mend",
+   "stage": "build",
+   "path": [
+    "1",
+    "0.5"
+   ],
+   "moves": 1,
+   "credit": 0.31,
+   "desc": "improvement: worth of mending the most hurt pillbox of the base",
+   "alone": []
+  },
+  {
+   "dial": "duck_memory",
+   "stage": "survive",
+   "path": [
+    "5",
+    "2.5"
+   ],
+   "moves": 1,
+   "credit": 0.29,
+   "desc": "duck: seconds a hostile gun seen is remembered where it was, its reload counted down (sight and direct range are both 10 tiles, so a gun at the edge is often unseen)",
+   "alone": []
+  },
+  {
+   "dial": "focus_blend",
+   "stage": "target",
+   "path": [
+    "0.5",
+    "0.25"
+   ],
+   "moves": 1,
+   "credit": 0.29,
+   "desc": "target (LR 117): 0 the near tank in range, 1 the wounded one a teammate is on; 0.5 both as before (each side's terms doubled toward its end)",
+   "alone": []
+  },
+  {
+   "dial": "near_scale",
+   "stage": "target",
+   "path": [
+    "15",
+    "30"
+   ],
+   "moves": 1,
+   "credit": 0.29,
+   "desc": "target: the distance scale of nearness, tiles",
+   "alone": []
+  },
+  {
+   "dial": "ping_defend_reach",
+   "stage": "team",
+   "path": [
+    "90",
+    "99.2672"
+   ],
+   "moves": 1,
+   "credit": 0.24,
+   "desc": "pings: a call to defend is answered this near, tiles",
+   "alone": []
+  },
+  {
+   "dial": "retreat_armor",
+   "stage": "survive",
+   "path": [
+    "50",
+    "100"
+   ],
+   "moves": 1,
+   "credit": 0.24,
+   "desc": "survival: armour at or under this goes home (blended from the constant by `w_smooth`, 0.05: at the defaults it barely acts, LR 86)",
+   "alone": []
+  },
+  {
+   "dial": "w_site_beach",
+   "stage": "build",
+   "path": [
+    "20",
+    "40"
+   ],
+   "moves": 1,
+   "credit": 0.24,
+   "desc": "island: tiles of a boat's run a beach's island is worth per point of its site score (`site_score`, -1 a small bare islet to 1 a large forested island), while the side holds no depot (a naval start); 0 (before LR 62) the beach by its run and danger alone; needs island_site",
+   "alone": []
+  },
+  {
+   "dial": "wing_leash",
+   "stage": "move",
+   "path": [
+    "20",
+    "10"
+   ],
+   "moves": 1,
+   "credit": 0.24,
+   "desc": "wingman: nothing takes it further than this from its leader, tiles",
+   "alone": []
+  },
+  {
+   "dial": "press_odds",
+   "stage": "read",
+   "path": [
+    "2.0",
+    "2.67535",
+    "1.33767"
+   ],
+   "moves": 2,
+   "credit": 0.23,
+   "desc": "odds: above these, close in",
+   "alone": []
+  },
+  {
+   "dial": "bio_amount",
+   "stage": "fire",
+   "path": [
+    "0.25",
+    "0.181252"
+   ],
+   "moves": 1,
+   "credit": 0.2,
+   "desc": "intuition: how far the waves swing how bold a tank is, a share of engage_odds",
+   "alone": []
+  },
+  {
+   "dial": "forest_need",
+   "stage": "build",
+   "path": [
+    "12",
+    "14.1391"
+   ],
+   "moves": 1,
+   "credit": 0.18,
+   "desc": "island: trees a base will ask for",
+   "alone": []
+  },
+  {
+   "dial": "ping_warn_reach",
+   "stage": "team",
+   "path": [
+    "25",
+    "6.25"
+   ],
+   "moves": 1,
+   "credit": 0.18,
+   "desc": "pings: a warning moves a tank this near it, tiles",
+   "alone": []
+  },
+  {
+   "dial": "w_pos_defend",
+   "stage": "decide",
+   "path": [
+    "3",
+    "0.75"
+   ],
+   "moves": 1,
+   "credit": 0.18,
+   "desc": "posture: worth of Defend's score, hostile worth within the base's alarm, half a tank full",
+   "alone": []
+  },
+  {
+   "dial": "post_spacing",
+   "stage": "build",
+   "path": [
+    "10.0",
+    "28.1025",
+    "31.8699"
+   ],
+   "moves": 2,
+   "credit": 0.17,
+   "desc": "posts: tiles between pillboxes on a road between bases",
+   "alone": []
+  },
+  {
+   "dial": "caps:bridges",
+   "stage": "build",
+   "path": [
+    "on",
+    "off"
+   ],
+   "moves": 1,
+   "credit": 0.15,
+   "desc": "",
+   "alone": [
+    {
+     "run": "r0069",
+     "held": 0.15,
+     "se": 0.22,
+     "with": 1,
+     "main": "2026-11-01T20:07"
+    }
+   ]
+  },
+  {
+   "dial": "connect_idle",
+   "stage": "decide",
+   "path": [
+    "1",
+    "0.5"
+   ],
+   "moves": 1,
+   "credit": 0.14,
+   "desc": "posture: how much of Connect's score stands when this tank has no pillbox to bring in: 1 as built, 0 a score only for work that can be done",
+   "alone": []
+  },
+  {
+   "dial": "jitter",
+   "stage": "move",
+   "path": [
+    "3",
+    "2.81069"
+   ],
+   "moves": 1,
+   "credit": 0.14,
+   "desc": "smooth: a moving goal's shift under this is smoothed, over it taken at once, tiles",
+   "alone": []
+  },
+  {
+   "dial": "landfall_wait",
+   "stage": "move",
+   "path": [
+    "10",
+    "10.1954"
+   ],
+   "moves": 1,
+   "credit": 0.14,
+   "desc": "landfall: seconds of a crossing a boat stands off a beach a seen hostile tank covers, out of its reach, before it lands anyway; 0 (before LR 38) lands at once",
+   "alone": []
+  },
+  {
+   "dial": "w_site_forest",
+   "stage": "build",
+   "path": [
+    "1",
+    "0.5"
+   ],
+   "moves": 1,
+   "credit": 0.14,
+   "desc": "island: a base site's worth of trees enough",
+   "alone": []
+  },
+  {
+   "dial": "bridge_keep",
+   "stage": "build",
+   "path": [
+    "180",
+    "90"
+   ],
+   "moves": 1,
+   "credit": 0.13,
+   "desc": "bridge jobs: seconds a part-laid bridge stays on the team board with no tile laid",
+   "alone": []
+  },
+  {
+   "dial": "bridge_soft",
+   "stage": "move",
+   "path": [
+    "6",
+    "24"
+   ],
+   "moves": 1,
+   "credit": 0.12,
+   "desc": "crossing: a bridge this long or shorter costs no extra",
+   "alone": []
+  },
+  {
+   "dial": "oil_low",
+   "stage": "build",
+   "path": [
+    "4",
+    "3.29985"
+   ],
+   "moves": 1,
+   "credit": 0.12,
+   "desc": "oil (game 7): a crew fetches oil when the side's refinery holds less than this; 0 never",
+   "alone": []
+  },
+  {
+   "dial": "tree_material",
+   "stage": "move",
+   "path": [
+    "4",
+    "1"
+   ],
+   "moves": 1,
+   "credit": 0.12,
+   "desc": "crossing: material a tree gives",
+   "alone": []
+  },
+  {
+   "dial": "caps:escort",
+   "stage": "move",
+   "path": [
+    "on",
+    "off"
+   ],
+   "moves": 1,
+   "credit": 0.1,
+   "desc": "",
+   "alone": [
+    {
+     "run": "r0101",
+     "held": 0.1,
+     "se": 0.08,
+     "with": 1,
+     "main": "2026-11-01T20:07"
+    }
+   ]
+  },
+  {
+   "dial": "w_finish",
+   "stage": "target",
+   "path": [
+    "0.8",
+    "0.552896"
+   ],
+   "moves": 1,
+   "credit": 0.04,
+   "desc": "target: one direct shot from dead",
+   "alone": []
+  },
+  {
+   "dial": "w_stick",
+   "stage": "target",
+   "path": [
+    "0.4",
+    "0.322391"
+   ],
+   "moves": 1,
+   "credit": 0.04,
+   "desc": "target: the one already chosen",
+   "alone": []
+  },
+  {
+   "dial": "engage_odds",
+   "stage": "read",
+   "path": [
+    "0.7",
+    "0.353899"
+   ],
+   "moves": 1,
+   "credit": 0.04,
+   "desc": "odds: below these, with help coming, mass",
+   "alone": []
+  },
+  {
+   "dial": "w_exposure",
+   "stage": "move",
+   "path": [
+    "1.0",
+    "0.605073"
+   ],
+   "moves": 1,
+   "credit": 0.04,
+   "desc": "stand: cost per gun covering a firing point",
+   "alone": []
+  },
+  {
+   "dial": "swap_gap",
+   "stage": "move",
+   "path": [
+    "0.3",
+    "0.207136"
+   ],
+   "moves": 1,
+   "credit": 0.04,
+   "desc": "rotation: readiness gap between a hot and a cold point that swaps two tanks",
+   "alone": []
+  },
+  {
+   "dial": "crew_stay",
+   "stage": "build",
+   "path": [
+    "0",
+    "1"
+   ],
+   "moves": 1,
+   "credit": 0,
+   "desc": "crew: who keeps building while the castle is unfinished, whatever the leader does (choice: none | guard | guard_one | guard_two): crew.rs",
+   "alone": []
+  },
+  {
+   "dial": "cycle_all",
+   "stage": "build",
+   "path": [
+    "0",
+    "1"
+   ],
+   "moves": 1,
+   "credit": 0,
+   "desc": "cycle: who gives the base something after filling up (choice: leader_and_guard | every_tank): cycle.rs",
+   "alone": []
+  }
+ ],
+ "bands": [
+  {
+   "d": 0.585,
+   "se": 0.057,
+   "reads": 112,
+   "seeds": 23393,
+   "band": "10 to 15"
+  },
+  {
+   "d": 0.33,
+   "se": 0.214,
+   "reads": 8,
+   "seeds": 1450,
+   "band": "15 to 20"
+  },
+  {
+   "d": 0.593,
+   "se": 0.029,
+   "reads": 525,
+   "seeds": 100402,
+   "band": "20"
+  },
+  {
+   "d": -0.403,
+   "se": 0.217,
+   "reads": 6,
+   "seeds": 788,
+   "band": "20 to 30"
+  },
+  {
+   "d": -0.748,
+   "se": 0.197,
+   "reads": 2,
+   "seeds": 300,
+   "band": "over 40"
+  }
+ ],
+ "hitch": {
+  "forest_need": {
+   "with": {
+    "d": 0.66,
+    "se": 0.051,
+    "reads": 145,
+    "seeds": 30701
+   },
+   "without": {
+    "d": 0.011,
+    "se": 0.027,
+    "reads": 156,
+    "seeds": 22301
+   }
+  },
+  "confirm_turret": {
+   "with": {
+    "d": 0.59,
+    "se": 0.078,
+    "reads": 121,
+    "seeds": 22374
+   },
+   "without": {
+    "d": 0.005,
+    "se": 0.056,
+    "reads": 212,
+    "seeds": 30832
+   }
+  },
+  "ping_warn_reach": {
+   "with": {
+    "d": 0.681,
+    "se": 0.083,
+    "reads": 74,
+    "seeds": 15080
+   },
+   "without": {
+    "d": 0.016,
+    "se": 0.05,
+    "reads": 192,
+    "seeds": 29485
+   }
+  }
+ },
+ "rating": [
+  {
+   "at": "2026-11-19T16:44:42",
+   "today": "81e0df3",
+   "against": "dc3df01",
+   "label": "28 Oct",
+   "lead": 8.246,
+   "se": 0.278,
+   "seeds": 2000,
+   "dials": 42
+  },
+  {
+   "at": "2026-11-19T16:44:42",
+   "today": "81e0df3",
+   "against": "da7e1da",
+   "label": "2 Nov",
+   "lead": 7.436,
+   "se": 0.255,
+   "seeds": 2000,
+   "dials": 29
+  },
+  {
+   "at": "2026-11-19T16:44:42",
+   "today": "81e0df3",
+   "against": "63f2667",
+   "label": "6 Nov",
+   "lead": 5.294,
+   "se": 0.257,
+   "seeds": 2000,
+   "dials": 8
+  }
+ ],
+ "cands": [
+  {
+   "trial": "w22005",
+   "t": "2026-11-16T11:26:52",
+   "held": [
+    0.89
+   ],
+   "moves": {
+    "ore_reach": 20.0
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w22079",
+   "t": "2026-11-16T14:24:32",
+   "held": [
+    0.9
+   ],
+   "moves": {
+    "ore_reach": 20.0,
+    "w_mine": 0.781409
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w22231",
+   "t": "2026-11-16T22:22:09",
+   "held": [
+    0.39,
+    0.3,
+    0.62,
+    0.23,
+    0.5
+   ],
+   "moves": {
+    "forest_need": 28.2782,
+    "kite_margin": 1.78974,
+    "ore_reach": 20.0
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w22392",
+   "t": "2026-11-17T04:18:27",
+   "held": [
+    1.0,
+    1.05,
+    0.88
+   ],
+   "moves": {
+    "kite_margin": 3.57948,
+    "ore_reach": 11.3583
+   },
+   "guard": "refused by its families",
+   "under": []
+  },
+  {
+   "trial": "w22445",
+   "t": "2026-11-17T06:22:46",
+   "held": [
+    0.51,
+    1.12
+   ],
+   "moves": {
+    "bridge_keep": 45.0,
+    "castle_road": 1.0,
+    "ore_reach": 20.0,
+    "w_mend": 0.458521
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w22574",
+   "t": "2026-11-17T10:07:27",
+   "held": [
+    1.39
+   ],
+   "moves": {
+    "c_boat": 6.51302,
+    "dodge_own_route": 0.618964,
+    "ore_reach": 20.0,
+    "ping_warn_reach": 3.125
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w22605",
+   "t": "2026-11-17T10:58:18",
+   "held": [
+    0.97
+   ],
+   "moves": {
+    "ore_reach": 12.7673
+   },
+   "guard": "under",
+   "under": [
+    "G13 1% under 95%",
+    "G14 3% under 95%",
+    "G17 73% under 95%"
+   ]
+  },
+  {
+   "trial": "w22765",
+   "t": "2026-11-17T20:02:49",
+   "held": [
+    0.58,
+    1.02
+   ],
+   "moves": {
+    "ore_reach": 11.5099
+   },
+   "guard": "under",
+   "under": [
+    "G13 1% under 95%",
+    "G14 2% under 95%",
+    "G17 71% under 95%"
+   ]
+  },
+  {
+   "trial": "w22955",
+   "t": "2026-11-18T05:29:32",
+   "held": [
+    0.67,
+    0.34,
+    0.08,
+    1.04,
+    0.65
+   ],
+   "moves": {
+    "ore_reach": 13.0365,
+    "ping_outnumbered": 1.0,
+    "w_boat": 1.967,
+    "w_pos_connect": 1.30898
+   },
+   "guard": "under",
+   "under": [
+    "G13 2% under 95%",
+    "G14 3% under 95%",
+    "G17 73% under 95%"
+   ]
+  },
+  {
+   "trial": "w22947",
+   "t": "2026-11-18T05:39:54",
+   "held": [
+    0.65,
+    0.4,
+    0.06,
+    1.25
+   ],
+   "moves": {
+    "column_past": 8.0,
+    "ore_reach": 10.0,
+    "retreat_shells": 3.47806
+   },
+   "guard": "under",
+   "under": [
+    "G13 0% under 95%",
+    "G14 1% under 95%",
+    "G17 9% under 95%"
+   ]
+  },
+  {
+   "trial": "w23125",
+   "t": "2026-11-18T12:46:20",
+   "held": [
+    0.67,
+    1.17,
+    1.39
+   ],
+   "moves": {
+    "confirm_turret": 1.41051,
+    "ore_reach": 12.7916
+   },
+   "guard": "under",
+   "under": [
+    "G13 1% under 95%",
+    "G14 3% under 95%",
+    "G17 73% under 95%"
+   ]
+  },
+  {
+   "trial": "w23266",
+   "t": "2026-11-18T21:04:43",
+   "held": [
+    0.21,
+    0.15,
+    0.41,
+    0.87
+   ],
+   "moves": {
+    "answer_cap": 1.33254,
+    "site_area": 800.0,
+    "w_mend": 0.303608,
+    "w_up_stores": 0.5
+   },
+   "guard": "holds",
+   "under": []
+  },
+  {
+   "trial": "w23315",
+   "t": "2026-11-18T23:40:15",
+   "held": [
+    0.62,
+    0.53,
+    1.0
+   ],
+   "moves": {
+    "ore_reach": 20.0
+   },
+   "guard": "not read",
+   "under": []
+  },
+  {
+   "trial": "w23529",
+   "t": "2026-11-19T08:19:24",
+   "held": [
+    0.94,
+    1.1,
+    1.61
+   ],
+   "moves": {
+    "confirm_turret": 1.45205,
+    "forest_need": 25.7021,
+    "ore_reach": 13.5848
+   },
+   "guard": "under",
+   "under": [
+    "G13 3% under 95%",
+    "G14 4% under 95%",
+    "G17 73% under 95%"
+   ]
+  },
+  {
+   "trial": "w23593",
+   "t": "2026-11-19T11:33:19",
+   "held": [
+    0.64,
+    0.84
+   ],
+   "moves": {
+    "forest_need": 25.9473,
+    "ore_reach": 20.0
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w23681",
+   "t": "2026-11-19T15:22:31",
+   "held": [
+    0.97
+   ],
+   "moves": {
+    "forest_need": 26.2189,
+    "ore_reach": 20.0
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w23721",
+   "t": "2026-11-19T18:01:55",
+   "held": [
+    1.14,
+    0.77
+   ],
+   "moves": {
+    "column_past": 2.4111,
+    "forget_for": 184.684,
+    "margin": 0.140438,
+    "ore_reach": 20.0
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w23767",
+   "t": "2026-11-19T20:09:27",
+   "held": [
+    0.77,
+    0.57
+   ],
+   "moves": {
+    "forest_need": 25.813,
+    "ore_reach": 20.0
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w23774",
+   "t": "2026-11-19T20:58:39",
+   "held": [
+    0.95,
+    1.37
+   ],
+   "moves": {
+    "ore_reach": 20.0,
+    "t_launch": 4.60717,
+    "w_focus": 0.657336,
+    "w_works": 0.346425
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w23789",
+   "t": "2026-11-19T22:22:42",
+   "held": [
+    0.91,
+    0.01,
+    1.04,
+    0.84,
+    0.87
+   ],
+   "moves": {
+    "confirm_turret": 1.5,
+    "forest_need": 26.2505,
+    "ore_reach": 20.0,
+    "ping_warn_reach": 3.125
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w23830",
+   "t": "2026-11-19T23:44:08",
+   "held": [
+    0.93,
+    1.53
+   ],
+   "moves": {
+    "confirm_turret": 1.5092,
+    "forest_need": 25.574,
+    "ore_reach": 20.0,
+    "ping_warn_reach": 3.125
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w23890",
+   "t": "2026-11-20T01:50:25",
+   "held": [
+    1.4
+   ],
+   "moves": {
+    "escort_distance": 2.36638,
+    "oil_low": 6.5997,
+    "ore_reach": 20.0,
+    "w_shooter": 1.54517
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w23891",
+   "t": "2026-11-20T02:06:45",
+   "held": [
+    0.53,
+    0.83,
+    0.6
+   ],
+   "moves": {
+    "forest_need": 25.3607,
+    "ore_reach": 20.0,
+    "ping_warn_reach": 3.125
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w23909",
+   "t": "2026-11-20T02:52:34",
+   "held": [
+    0.75,
+    0.56
+   ],
+   "moves": {
+    "bridge_keep": 115.313,
+    "fetch_gather": 40.0,
+    "ore_reach": 20.0
+   },
+   "guard": "under",
+   "under": [
+    "G17 77% under 95%"
+   ]
+  },
+  {
+   "trial": "w24025",
+   "t": "2026-11-20T06:58:07",
+   "held": [
+    0.01,
+    0.01,
+    0.03
+   ],
+   "moves": {
+    "crew_reach": 80.0,
+    "ping_defend_hold": 3.0,
+    "swap_gap": 0.216596,
+    "w_pos_fortify": 0.0152505
+   },
+   "guard": "holds",
+   "under": []
+  }
+ ],
+ "logs": [
+  {
+   "t": "2026-11-15T22:47:02",
+   "kind": "resolve",
+   "text": "the local line is on main (81e0df3): resolved"
+  },
+  {
+   "t": "2026-11-15T22:47:05",
+   "kind": "promote",
+   "text": "the line 81e0df3 proved past main: +0.59 +/- 0.14 over 7200 seeds; it is main now"
+  },
+  {
+   "t": "2026-11-16T06:04:40",
+   "kind": "far",
+   "text": "one dial at a time, round 6: each of 128 dials read alone at 2 times today's value and at today's over 2, 256 trials"
+  },
+  {
+   "t": "2026-11-16T14:28:33",
+   "kind": "rating",
+   "text": "the yardstick, 2026-11-16 at 81e0df3: today's defaults read +8.18 +/- 0.27 over main of 28 Oct; +7.44 +/- 0.26 over main of 2 Nov; +5.18 +/- 0.26 over main of 6 Nov"
+  },
+  {
+   "t": "2026-11-17T06:50:55",
+   "kind": "families",
+   "text": "grove/w22392 is refused, as it should be: a duel in the open held 183 of 400 (floor 55.0%)"
+  },
+  {
+   "t": "2026-11-17T15:41:00",
+   "kind": "rating",
+   "text": "the yardstick, 2026-11-17 at 81e0df3: today's defaults read +8.13 +/- 0.27 over main of 28 Oct; +7.33 +/- 0.25 over main of 2 Nov; +5.22 +/- 0.26 over main of 6 Nov"
+  },
+  {
+   "t": "2026-11-18T16:43:59",
+   "kind": "rating",
+   "text": "the yardstick, 2026-11-18 at 81e0df3: today's defaults read +8.22 +/- 0.27 over main of 28 Oct; +7.43 +/- 0.26 over main of 2 Nov; +5.24 +/- 0.26 over main of 6 Nov"
+  },
+  {
+   "t": "2026-11-18T21:09:40",
+   "kind": "promote",
+   "text": "auto: r0338 asked to promote grove/w23266 (held out +0.21 and +0.15 and +0.41 and +0.87)"
+  },
+  {
+   "t": "2026-11-18T21:19:22",
+   "kind": "line",
+   "text": "the line ed1df13 settles first: its proof has read 0 of 9600 seeds; what passes meanwhile waits, and the strongest goes next"
+  },
+  {
+   "t": "2026-11-18T21:19:32",
+   "kind": "far",
+   "text": "one dial at a time, round 7: each of 128 dials read alone at 1.41 times today's value and at today's over 1.41, 256 trials"
+  },
+  {
+   "t": "2026-11-18T23:22:05",
+   "kind": "line",
+   "text": "the line ed1df13 came off: its proof read +0.07 +/- 0.04 over main in 9600 seeds, and with two errors added that is under the 0.25 a generation is worth; r0338 orphaned, and the fleet builds main again"
+  },
+  {
+   "t": "2026-11-19T13:44:48",
+   "kind": "far",
+   "text": "one dial at a time, round 8: each of 128 dials read alone at 2 times today's value and at today's over 2, 256 trials"
+  },
+  {
+   "t": "2026-11-19T17:46:15",
+   "kind": "rating",
+   "text": "the yardstick, 2026-11-19 at 81e0df3: today's defaults read +8.25 +/- 0.28 over main of 28 Oct; +7.44 +/- 0.26 over main of 2 Nov; +5.29 +/- 0.26 over main of 6 Nov"
+  },
+  {
+   "t": "2026-11-20T07:00:29",
+   "kind": "noise",
+   "text": "grove/w24025 waits: it gains +0.02, under the 0.25 a seat that is worth a generation"
+  }
+ ],
+ "g17": {
+  "depots": [
+   [
+    -20.0,
+    0.0
+   ],
+   [
+    -18.0,
+    -30.0
+   ]
+  ],
+  "deposit": [
+   8.0,
+   0.0
+  ],
+  "smelter": [
+   -8.0,
+   0.0
+  ],
+  "tank": [
+   0.0,
+   0.0
+  ],
+  "water": [
+   [
+    -30.0,
+    -22.0
+   ],
+   [
+    -40.0,
+    20.0
+   ]
+  ],
+  "road": [
+   [
+    -18.0,
+    -18.0
+   ],
+   [
+    -30.0,
+    0.0
+   ]
+  ],
+  "floor": 0.95,
+  "base": [
+   -20.0,
+   0.0
+  ],
+  "reach_needed": 28.0,
+  "file": "scenarios/gauntlet/g17-the-chain-to-the-city.toml"
+ },
+ "gpu": {
+  "home": "crucible-world-hybrid-forest-nav",
+  "floors": {
+   "B1 breach the walled base": 0.9375,
+   "C1 fire at an enemy in reach": 0.9375,
+   "C2 an enemy behind": 0.9375,
+   "C7 a pillbox from outside its ring": 0.2148,
+   "C8 out of a pillbox's ring": 0.8281,
+   "C19 two pillboxes, one at a time from outside their rings": 0.0,
+   "C21 alone: kite the one that comes for you": 0.0,
+   "F1 into the trees": 0.0,
+   "F2 round the trees": 0.9375,
+   "F3 the lurker in the trees": 0.2617,
+   "K1 the beacon camp: a beacon, a castle that rises, a second to raze": 0.9375,
+   "K2 the corridors: two beacons, then the castle in the far corner": 0.9375,
+   "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle": 0.9375,
+   "M0 one bar: round the corner to the pillbox": 0.9375,
+   "M1 the S maze: take the pillbox at its end": 0.9375,
+   "M2 the 5 maze: take the pillbox in its bowl": 0.9375,
+   "M3 the @ maze: take the pillbox at its centre": 0.9375,
+   "N0 one bar: round the corner to its far side": 0.9375,
+   "N1 the S maze: reach its end": 0.9375,
+   "N2 the 5 maze: reach its bowl": 0.9375,
+   "N3 the @ maze: reach its centre": 0.9375,
+   "T1 take a pillbox": 0.8789,
+   "T2 take the base": 0.9375,
+   "T3 build a base: take the ground and hold it": 0.7227
+  },
+  "top": "M0032-calber-cuda-g291900",
+  "top_c7": 0.277,
+  "islands": [
+   "boburner-cuda",
+   "calber-cuda",
+   "whitewolf-cuda"
+  ],
+  "segs": {
+   "boburner-cuda": [
+    {
+     "t": "2026-11-12T00:38:30",
+     "c7": 0.0898,
+     "step": null
+    },
+    {
+     "t": "2026-11-12T01:19:43",
+     "c7": 0.0938,
+     "step": 35.0
+    },
+    {
+     "t": "2026-11-12T02:02:20",
+     "c7": 0.0391,
+     "step": 41.9
+    },
+    {
+     "t": "2026-11-12T02:44:17",
+     "c7": 0.0938,
+     "step": 32.1
+    },
+    {
+     "t": "2026-11-12T03:27:05",
+     "c7": 0.1172,
+     "step": 29.0
+    },
+    {
+     "t": "2026-11-12T04:09:14",
+     "c7": 0.0703,
+     "step": 28.4
+    },
+    {
+     "t": "2026-11-12T04:51:01",
+     "c7": 0.1641,
+     "step": 32.0
+    },
+    {
+     "t": "2026-11-12T05:32:51",
+     "c7": 0.1484,
+     "step": 38.2
+    },
+    {
+     "t": "2026-11-12T06:15:15",
+     "c7": 0.1172,
+     "step": 44.5
+    },
+    {
+     "t": "2026-11-12T06:57:42",
+     "c7": 0.0312,
+     "step": 30.1
+    },
+    {
+     "t": "2026-11-12T07:40:16",
+     "c7": 0.1289,
+     "step": 33.2
+    },
+    {
+     "t": "2026-11-12T08:23:33",
+     "c7": 0.207,
+     "step": 38.9
+    },
+    {
+     "t": "2026-11-12T09:06:50",
+     "c7": 0.1094,
+     "step": 27.0
+    },
+    {
+     "t": "2026-11-12T09:49:59",
+     "c7": 0.1445,
+     "step": 45.1
+    },
+    {
+     "t": "2026-11-12T10:33:06",
+     "c7": 0.1758,
+     "step": 34.7
+    },
+    {
+     "t": "2026-11-12T11:16:20",
+     "c7": 0.1562,
+     "step": 24.4
+    },
+    {
+     "t": "2026-11-12T11:58:30",
+     "c7": 0.0195,
+     "step": 58.3
+    },
+    {
+     "t": "2026-11-12T12:41:55",
+     "c7": 0.1641,
+     "step": 33.5
+    },
+    {
+     "t": "2026-11-12T13:23:54",
+     "c7": 0.2109,
+     "step": 74.5
+    },
+    {
+     "t": "2026-11-12T14:05:54",
+     "c7": 0.0938,
+     "step": 34.0
+    },
+    {
+     "t": "2026-11-12T14:48:51",
+     "c7": 0.1211,
+     "step": 87.3
+    },
+    {
+     "t": "2026-11-12T15:31:23",
+     "c7": 0.1602,
+     "step": 40.9
+    },
+    {
+     "t": "2026-11-12T16:15:22",
+     "c7": 0.0898,
+     "step": 28.5
+    },
+    {
+     "t": "2026-11-12T16:57:42",
+     "c7": 0.1523,
+     "step": 39.7
+    },
+    {
+     "t": "2026-11-12T17:40:08",
+     "c7": 0.1016,
+     "step": 47.5
+    },
+    {
+     "t": "2026-11-12T18:24:18",
+     "c7": 0.0352,
+     "step": 42.4
+    },
+    {
+     "t": "2026-11-12T19:06:45",
+     "c7": 0.1328,
+     "step": 23.0
+    },
+    {
+     "t": "2026-11-12T19:49:12",
+     "c7": 0.2539,
+     "step": 71.9
+    },
+    {
+     "t": "2026-11-12T20:31:27",
+     "c7": 0.2031,
+     "step": 42.7
+    },
+    {
+     "t": "2026-11-12T21:13:40",
+     "c7": 0.1758,
+     "step": 52.9
+    },
+    {
+     "t": "2026-11-12T21:56:30",
+     "c7": 0.1328,
+     "step": 28.5
+    },
+    {
+     "t": "2026-11-12T22:39:14",
+     "c7": 0.1445,
+     "step": 69.7
+    },
+    {
+     "t": "2026-11-12T23:22:24",
+     "c7": 0.1836,
+     "step": 40.4
+    },
+    {
+     "t": "2026-11-13T00:05:01",
+     "c7": 0.1406,
+     "step": 50.5
+    },
+    {
+     "t": "2026-11-13T00:46:52",
+     "c7": 0.2031,
+     "step": 35.0
+    },
+    {
+     "t": "2026-11-13T01:32:10",
+     "c7": 0.1992,
+     "step": 43.7
+    },
+    {
+     "t": "2026-11-13T02:13:41",
+     "c7": 0.1094,
+     "step": 39.5
+    },
+    {
+     "t": "2026-11-13T02:56:38",
+     "c7": 0.0625,
+     "step": 26.8
+    },
+    {
+     "t": "2026-11-13T03:39:38",
+     "c7": 0.043,
+     "step": 61.3
+    },
+    {
+     "t": "2026-11-13T04:21:50",
+     "c7": 0.2969,
+     "step": 41.3
+    },
+    {
+     "t": "2026-11-13T05:04:31",
+     "c7": 0.3398,
+     "step": 40.8
+    },
+    {
+     "t": "2026-11-13T05:46:48",
+     "c7": 0.125,
+     "step": 42.5
+    },
+    {
+     "t": "2026-11-13T06:30:05",
+     "c7": 0.1992,
+     "step": 32.5
+    },
+    {
+     "t": "2026-11-13T07:13:09",
+     "c7": 0.1992,
+     "step": 36.6
+    },
+    {
+     "t": "2026-11-13T07:55:31",
+     "c7": 0.0742,
+     "step": 23.6
+    },
+    {
+     "t": "2026-11-13T08:46:43",
+     "c7": 0.0625,
+     "step": 25.0
+    },
+    {
+     "t": "2026-11-13T10:14:44",
+     "c7": 0.2109,
+     "step": 67.3
+    },
+    {
+     "t": "2026-11-13T11:00:58",
+     "c7": 0.1914,
+     "step": 74.0
+    },
+    {
+     "t": "2026-11-13T11:44:03",
+     "c7": 0.1445,
+     "step": 28.2
+    },
+    {
+     "t": "2026-11-13T12:29:40",
+     "c7": 0.1172,
+     "step": 24.1
+    },
+    {
+     "t": "2026-11-13T13:12:26",
+     "c7": 0.1523,
+     "step": 48.9
+    },
+    {
+     "t": "2026-11-13T13:57:12",
+     "c7": 0.1641,
+     "step": 42.6
+    },
+    {
+     "t": "2026-11-13T14:43:20",
+     "c7": 0.1406,
+     "step": 36.1
+    },
+    {
+     "t": "2026-11-13T15:27:00",
+     "c7": 0.168,
+     "step": 48.8
+    },
+    {
+     "t": "2026-11-13T16:11:55",
+     "c7": 0.168,
+     "step": 25.8
+    },
+    {
+     "t": "2026-11-13T16:54:16",
+     "c7": 0.125,
+     "step": 40.0
+    },
+    {
+     "t": "2026-11-13T17:39:36",
+     "c7": 0.1406,
+     "step": 32.4
+    },
+    {
+     "t": "2026-11-13T18:21:51",
+     "c7": 0.1758,
+     "step": 42.7
+    },
+    {
+     "t": "2026-11-13T19:08:49",
+     "c7": 0.1484,
+     "step": 33.3
+    },
+    {
+     "t": "2026-11-13T19:55:49",
+     "c7": 0.1016,
+     "step": 41.7
+    },
+    {
+     "t": "2026-11-13T20:47:03",
+     "c7": 0.1914,
+     "step": 32.6
+    },
+    {
+     "t": "2026-11-13T21:23:11",
+     "c7": 0.1797,
+     "step": 28.2
+    },
+    {
+     "t": "2026-11-13T22:10:08",
+     "c7": 0.1797,
+     "step": 37.7
+    },
+    {
+     "t": "2026-11-13T22:52:27",
+     "c7": 0.1562,
+     "step": 36.2
+    },
+    {
+     "t": "2026-11-13T23:37:41",
+     "c7": 0.1289,
+     "step": 47.6
+    },
+    {
+     "t": "2026-11-14T00:22:54",
+     "c7": 0.1914,
+     "step": 45.0
+    },
+    {
+     "t": "2026-11-14T01:08:23",
+     "c7": 0.1797,
+     "step": 45.4
+    },
+    {
+     "t": "2026-11-14T01:55:46",
+     "c7": 0.1641,
+     "step": 33.2
+    },
+    {
+     "t": "2026-11-14T02:37:58",
+     "c7": 0.2148,
+     "step": 46.1
+    },
+    {
+     "t": "2026-11-14T03:24:59",
+     "c7": 0.0039,
+     "step": 38.4
+    },
+    {
+     "t": "2026-11-14T04:09:32",
+     "c7": 0.2344,
+     "step": 51.8
+    },
+    {
+     "t": "2026-11-14T04:52:29",
+     "c7": 0.168,
+     "step": 39.8
+    },
+    {
+     "t": "2026-11-14T05:38:11",
+     "c7": 0.2383,
+     "step": 51.7
+    },
+    {
+     "t": "2026-11-14T06:21:31",
+     "c7": 0.1914,
+     "step": 60.5
+    },
+    {
+     "t": "2026-11-14T07:07:03",
+     "c7": 0.1992,
+     "step": 29.6
+    },
+    {
+     "t": "2026-11-14T07:53:37",
+     "c7": 0.207,
+     "step": 40.8
+    },
+    {
+     "t": "2026-11-14T08:37:17",
+     "c7": 0.1016,
+     "step": 52.2
+    },
+    {
+     "t": "2026-11-14T09:23:48",
+     "c7": 0.1133,
+     "step": 37.7
+    },
+    {
+     "t": "2026-11-14T10:07:48",
+     "c7": 0.2305,
+     "step": 32.2
+    },
+    {
+     "t": "2026-11-14T10:54:21",
+     "c7": 0.2383,
+     "step": 32.2
+    },
+    {
+     "t": "2026-11-14T11:40:00",
+     "c7": 0.2148,
+     "step": 41.6
+    },
+    {
+     "t": "2026-11-14T12:26:40",
+     "c7": 0.2227,
+     "step": 41.8
+    },
+    {
+     "t": "2026-11-14T13:08:48",
+     "c7": 0.2266,
+     "step": 54.0
+    },
+    {
+     "t": "2026-11-14T13:52:09",
+     "c7": 0.1523,
+     "step": 36.8
+    },
+    {
+     "t": "2026-11-14T14:38:08",
+     "c7": 0.2148,
+     "step": 56.5
+    },
+    {
+     "t": "2026-11-14T15:23:01",
+     "c7": 0.0039,
+     "step": 44.6
+    },
+    {
+     "t": "2026-11-14T16:08:59",
+     "c7": 0.1797,
+     "step": 26.0
+    },
+    {
+     "t": "2026-11-14T16:54:09",
+     "c7": 0.2148,
+     "step": 26.6
+    },
+    {
+     "t": "2026-11-14T17:40:32",
+     "c7": 0.1641,
+     "step": 60.9
+    },
+    {
+     "t": "2026-11-14T18:26:25",
+     "c7": 0.0,
+     "step": 41.8
+    },
+    {
+     "t": "2026-11-15T07:00:07",
+     "c7": 0.2383,
+     "step": 81.8
+    },
+    {
+     "t": "2026-11-15T07:44:52",
+     "c7": 0.207,
+     "step": 44.0
+    },
+    {
+     "t": "2026-11-15T08:29:13",
+     "c7": 0.2148,
+     "step": 27.4
+    },
+    {
+     "t": "2026-11-15T09:15:44",
+     "c7": 0.2305,
+     "step": 36.7
+    },
+    {
+     "t": "2026-11-15T09:57:58",
+     "c7": 0.2422,
+     "step": 27.0
+    },
+    {
+     "t": "2026-11-15T10:41:48",
+     "c7": 0.25,
+     "step": 29.3
+    },
+    {
+     "t": "2026-11-15T11:26:33",
+     "c7": 0.0664,
+     "step": 32.3
+    },
+    {
+     "t": "2026-11-15T12:11:56",
+     "c7": 0.1875,
+     "step": 31.7
+    },
+    {
+     "t": "2026-11-15T13:01:23",
+     "c7": 0.2461,
+     "step": 50.0
+    },
+    {
+     "t": "2026-11-15T13:47:17",
+     "c7": 0.2227,
+     "step": 46.1
+    },
+    {
+     "t": "2026-11-15T15:00:29",
+     "c7": 0.2109,
+     "step": 38.7
+    },
+    {
+     "t": "2026-11-15T15:47:46",
+     "c7": 0.2188,
+     "step": 47.7
+    },
+    {
+     "t": "2026-11-15T16:36:05",
+     "c7": 0.2344,
+     "step": 43.4
+    },
+    {
+     "t": "2026-11-15T17:23:18",
+     "c7": 0.2344,
+     "step": 53.4
+    },
+    {
+     "t": "2026-11-15T18:14:43",
+     "c7": 0.0039,
+     "step": 27.3
+    },
+    {
+     "t": "2026-11-15T19:05:46",
+     "c7": 0.2461,
+     "step": 34.1
+    },
+    {
+     "t": "2026-11-15T19:52:13",
+     "c7": 0.2422,
+     "step": 35.0
+    },
+    {
+     "t": "2026-11-15T20:40:52",
+     "c7": 0.2461,
+     "step": 29.8
+    },
+    {
+     "t": "2026-11-15T21:30:26",
+     "c7": 0.2539,
+     "step": 56.7
+    },
+    {
+     "t": "2026-11-15T22:21:09",
+     "c7": 0.2617,
+     "step": 35.0
+    },
+    {
+     "t": "2026-11-15T23:08:41",
+     "c7": 0.2617,
+     "step": 40.0
+    },
+    {
+     "t": "2026-11-15T23:58:36",
+     "c7": 0.2539,
+     "step": 37.7
+    },
+    {
+     "t": "2026-11-16T00:46:24",
+     "c7": 0.2031,
+     "step": 33.8
+    },
+    {
+     "t": "2026-11-16T01:35:05",
+     "c7": 0.2578,
+     "step": 48.8
+    },
+    {
+     "t": "2026-11-16T02:23:38",
+     "c7": 0.2422,
+     "step": 41.6
+    },
+    {
+     "t": "2026-11-16T03:12:11",
+     "c7": 0.2188,
+     "step": 52.1
+    },
+    {
+     "t": "2026-11-16T04:02:26",
+     "c7": 0.0078,
+     "step": 1149.8
+    },
+    {
+     "t": "2026-11-16T04:49:37",
+     "c7": 0.0,
+     "step": 36.0
+    },
+    {
+     "t": "2026-11-16T05:36:29",
+     "c7": 0.0039,
+     "step": 47.3
+    },
+    {
+     "t": "2026-11-16T06:24:37",
+     "c7": 0.0,
+     "step": 56.6
+    },
+    {
+     "t": "2026-11-16T07:13:10",
+     "c7": 0.0,
+     "step": 45.9
+    },
+    {
+     "t": "2026-11-16T08:00:48",
+     "c7": 0.0156,
+     "step": 49.7
+    },
+    {
+     "t": "2026-11-16T08:49:35",
+     "c7": 0.0,
+     "step": 59.6
+    },
+    {
+     "t": "2026-11-16T09:37:07",
+     "c7": 0.0,
+     "step": 67.8
+    },
+    {
+     "t": "2026-11-16T10:26:10",
+     "c7": 0.0,
+     "step": 74.4
+    },
+    {
+     "t": "2026-11-16T11:13:57",
+     "c7": 0.0,
+     "step": 23.7
+    },
+    {
+     "t": "2026-11-16T12:02:06",
+     "c7": 0.0,
+     "step": 38.2
+    },
+    {
+     "t": "2026-11-16T12:50:23",
+     "c7": 0.0,
+     "step": 25.0
+    },
+    {
+     "t": "2026-11-16T13:41:59",
+     "c7": 0.0,
+     "step": 40.1
+    },
+    {
+     "t": "2026-11-16T14:28:38",
+     "c7": 0.0,
+     "step": 61.5
+    },
+    {
+     "t": "2026-11-16T15:16:26",
+     "c7": 0.0039,
+     "step": 41.8
+    },
+    {
+     "t": "2026-11-16T16:05:30",
+     "c7": 0.0195,
+     "step": 75.9
+    },
+    {
+     "t": "2026-11-16T16:53:53",
+     "c7": 0.0,
+     "step": 82.5
+    },
+    {
+     "t": "2026-11-16T17:41:41",
+     "c7": 0.0,
+     "step": 33.2
+    },
+    {
+     "t": "2026-11-16T18:29:41",
+     "c7": 0.0,
+     "step": 44.3
+    },
+    {
+     "t": "2026-11-16T19:17:46",
+     "c7": 0.0039,
+     "step": 54.7
+    },
+    {
+     "t": "2026-11-16T20:07:54",
+     "c7": 0.0,
+     "step": 56.0
+    },
+    {
+     "t": "2026-11-16T20:54:52",
+     "c7": 0.0,
+     "step": 51.5
+    },
+    {
+     "t": "2026-11-16T21:43:44",
+     "c7": 0.0078,
+     "step": 49.8
+    },
+    {
+     "t": "2026-11-16T22:30:55",
+     "c7": 0.0,
+     "step": 36.5
+    },
+    {
+     "t": "2026-11-16T23:19:41",
+     "c7": 0.0078,
+     "step": 24.5
+    },
+    {
+     "t": "2026-11-17T00:07:04",
+     "c7": 0.0039,
+     "step": 58.2
+    },
+    {
+     "t": "2026-11-17T00:55:28",
+     "c7": 0.0,
+     "step": 36.7
+    },
+    {
+     "t": "2026-11-17T01:44:54",
+     "c7": 0.0039,
+     "step": 59.2
+    },
+    {
+     "t": "2026-11-17T02:33:00",
+     "c7": 0.0,
+     "step": 67.0
+    },
+    {
+     "t": "2026-11-17T03:19:46",
+     "c7": 0.0,
+     "step": 28.0
+    },
+    {
+     "t": "2026-11-17T04:11:32",
+     "c7": 0.0195,
+     "step": 80.0
+    },
+    {
+     "t": "2026-11-17T04:57:35",
+     "c7": 0.0117,
+     "step": 34.5
+    },
+    {
+     "t": "2026-11-17T05:43:14",
+     "c7": 0.0,
+     "step": 47.1
+    },
+    {
+     "t": "2026-11-17T06:33:25",
+     "c7": 0.0078,
+     "step": 32.5
+    },
+    {
+     "t": "2026-11-17T07:19:50",
+     "c7": 0.0,
+     "step": 34.6
+    },
+    {
+     "t": "2026-11-17T08:08:04",
+     "c7": 0.0,
+     "step": 35.1
+    },
+    {
+     "t": "2026-11-17T08:55:54",
+     "c7": 0.0,
+     "step": 64.2
+    },
+    {
+     "t": "2026-11-17T09:44:39",
+     "c7": 0.0078,
+     "step": 29.8
+    },
+    {
+     "t": "2026-11-17T10:31:29",
+     "c7": 0.0,
+     "step": 77.5
+    },
+    {
+     "t": "2026-11-17T11:19:25",
+     "c7": 0.0078,
+     "step": 83.5
+    },
+    {
+     "t": "2026-11-17T12:07:41",
+     "c7": 0.0,
+     "step": 90.1
+    },
+    {
+     "t": "2026-11-17T12:56:11",
+     "c7": 0.0039,
+     "step": 38.0
+    },
+    {
+     "t": "2026-11-17T13:43:11",
+     "c7": 0.0,
+     "step": 30.7
+    },
+    {
+     "t": "2026-11-17T14:32:50",
+     "c7": 0.0078,
+     "step": 49.1
+    },
+    {
+     "t": "2026-11-17T15:21:52",
+     "c7": 0.0078,
+     "step": 32.5
+    },
+    {
+     "t": "2026-11-17T16:11:17",
+     "c7": 0.0039,
+     "step": 43.4
+    },
+    {
+     "t": "2026-11-17T16:59:03",
+     "c7": 0.0039,
+     "step": 29.2
+    },
+    {
+     "t": "2026-11-18T02:42:34",
+     "c7": 0.0039,
+     "step": 74.2
+    },
+    {
+     "t": "2026-11-18T03:31:38",
+     "c7": 0.0,
+     "step": 48.2
+    },
+    {
+     "t": "2026-11-18T04:18:18",
+     "c7": 0.0039,
+     "step": 47.3
+    },
+    {
+     "t": "2026-11-18T05:06:50",
+     "c7": 0.0,
+     "step": 36.2
+    },
+    {
+     "t": "2026-11-18T05:54:38",
+     "c7": 0.0156,
+     "step": 29.8
+    },
+    {
+     "t": "2026-11-18T06:43:17",
+     "c7": 0.0039,
+     "step": 51.0
+    },
+    {
+     "t": "2026-11-18T07:34:10",
+     "c7": 0.0039,
+     "step": 60.8
+    },
+    {
+     "t": "2026-11-18T08:19:09",
+     "c7": 0.0039,
+     "step": 31.8
+    },
+    {
+     "t": "2026-11-18T10:43:21",
+     "c7": 0.0,
+     "step": 29.1
+    },
+    {
+     "t": "2026-11-18T15:23:31",
+     "c7": 0.0,
+     "step": 27.6
+    },
+    {
+     "t": "2026-11-18T17:20:13",
+     "c7": 0.0117,
+     "step": 60.5
+    },
+    {
+     "t": "2026-11-18T18:07:43",
+     "c7": 0.0,
+     "step": 41.2
+    },
+    {
+     "t": "2026-11-18T18:54:37",
+     "c7": 0.0,
+     "step": 38.8
+    },
+    {
+     "t": "2026-11-18T19:39:34",
+     "c7": 0.0,
+     "step": 41.7
+    },
+    {
+     "t": "2026-11-18T20:30:22",
+     "c7": 0.0039,
+     "step": 52.4
+    },
+    {
+     "t": "2026-11-18T21:15:36",
+     "c7": 0.0039,
+     "step": 61.5
+    },
+    {
+     "t": "2026-11-18T22:05:36",
+     "c7": 0.0,
+     "step": 70.5
+    },
+    {
+     "t": "2026-11-18T22:52:10",
+     "c7": 0.0,
+     "step": 30.7
+    },
+    {
+     "t": "2026-11-18T23:40:27",
+     "c7": 0.0,
+     "step": 56.1
+    },
+    {
+     "t": "2026-11-19T00:28:44",
+     "c7": 0.0,
+     "step": 50.6
+    },
+    {
+     "t": "2026-11-19T01:15:46",
+     "c7": 0.0,
+     "step": 60.5
+    },
+    {
+     "t": "2026-11-19T02:03:01",
+     "c7": 0.0,
+     "step": 69.0
+    },
+    {
+     "t": "2026-11-19T02:50:27",
+     "c7": 0.0078,
+     "step": 44.1
+    },
+    {
+     "t": "2026-11-19T03:40:41",
+     "c7": 0.0,
+     "step": 25.2
+    },
+    {
+     "t": "2026-11-19T04:27:20",
+     "c7": 0.0,
+     "step": 23.4
+    },
+    {
+     "t": "2026-11-19T05:16:26",
+     "c7": 0.0117,
+     "step": 48.7
+    },
+    {
+     "t": "2026-11-19T06:02:17",
+     "c7": 0.0,
+     "step": 25.0
+    },
+    {
+     "t": "2026-11-19T06:48:30",
+     "c7": 0.0,
+     "step": 45.8
+    },
+    {
+     "t": "2026-11-19T07:56:46",
+     "c7": 0.0078,
+     "step": 45.3
+    },
+    {
+     "t": "2026-11-19T08:42:21",
+     "c7": 0.0039,
+     "step": 24.9
+    },
+    {
+     "t": "2026-11-19T09:30:32",
+     "c7": 0.0,
+     "step": 36.6
+    },
+    {
+     "t": "2026-11-19T10:19:54",
+     "c7": 0.0,
+     "step": 35.5
+    },
+    {
+     "t": "2026-11-19T11:06:21",
+     "c7": 0.0156,
+     "step": 57.9
+    },
+    {
+     "t": "2026-11-19T11:54:24",
+     "c7": 0.0039,
+     "step": 27.0
+    },
+    {
+     "t": "2026-11-19T12:41:51",
+     "c7": 0.0,
+     "step": 41.8
+    },
+    {
+     "t": "2026-11-19T13:31:23",
+     "c7": 0.0234,
+     "step": 57.7
+    },
+    {
+     "t": "2026-11-19T14:19:43",
+     "c7": 0.0,
+     "step": 65.4
+    },
+    {
+     "t": "2026-11-19T15:07:56",
+     "c7": 0.0,
+     "step": 43.7
+    },
+    {
+     "t": "2026-11-19T15:55:55",
+     "c7": 0.0039,
+     "step": 53.9
+    },
+    {
+     "t": "2026-11-19T16:43:47",
+     "c7": 0.0039,
+     "step": 41.2
+    },
+    {
+     "t": "2026-11-19T17:32:02",
+     "c7": 0.0,
+     "step": 29.7
+    },
+    {
+     "t": "2026-11-19T18:21:11",
+     "c7": 0.0,
+     "step": 44.3
+    },
+    {
+     "t": "2026-11-19T19:09:48",
+     "c7": 0.0039,
+     "step": 35.8
+    },
+    {
+     "t": "2026-11-19T19:57:17",
+     "c7": 0.0,
+     "step": 67.0
+    },
+    {
+     "t": "2026-11-19T20:45:29",
+     "c7": 0.0039,
+     "step": 74.6
+    },
+    {
+     "t": "2026-11-19T21:33:11",
+     "c7": 0.0,
+     "step": 23.0
+    },
+    {
+     "t": "2026-11-19T22:22:51",
+     "c7": 0.0039,
+     "step": 45.6
+    },
+    {
+     "t": "2026-11-19T23:09:48",
+     "c7": 0.0039,
+     "step": 49.5
+    },
+    {
+     "t": "2026-11-19T23:57:15",
+     "c7": 0.0,
+     "step": 58.9
+    },
+    {
+     "t": "2026-11-20T00:47:51",
+     "c7": 0.0,
+     "step": 41.8
+    },
+    {
+     "t": "2026-11-20T01:34:05",
+     "c7": 0.0039,
+     "step": 32.8
+    },
+    {
+     "t": "2026-11-20T02:20:29",
+     "c7": 0.0,
+     "step": 55.9
+    },
+    {
+     "t": "2026-11-20T03:10:34",
+     "c7": 0.0,
+     "step": 64.4
+    },
+    {
+     "t": "2026-11-20T03:57:14",
+     "c7": 0.0117,
+     "step": 75.7
+    },
+    {
+     "t": "2026-11-20T04:42:34",
+     "c7": 0.0156,
+     "step": 34.4
+    },
+    {
+     "t": "2026-11-20T05:32:15",
+     "c7": 0.0117,
+     "step": 57.3
+    },
+    {
+     "t": "2026-11-20T06:16:28",
+     "c7": 0.0195,
+     "step": 45.0
+    },
+    {
+     "t": "2026-11-20T07:00:43",
+     "c7": 0.0195,
+     "step": 73.8
+    },
+    {
+     "t": "2026-11-20T07:47:28",
+     "c7": 0.0117,
+     "step": 43.3
+    }
+   ],
+   "calber-cuda": [
+    {
+     "t": "2026-11-12T00:26:43",
+     "c7": 0.1406,
+     "step": null
+    },
+    {
+     "t": "2026-11-12T00:56:18",
+     "c7": 0.1094,
+     "step": 49.4
+    },
+    {
+     "t": "2026-11-12T01:26:31",
+     "c7": 0.0664,
+     "step": 40.7
+    },
+    {
+     "t": "2026-11-12T01:56:43",
+     "c7": 0.0938,
+     "step": 46.6
+    },
+    {
+     "t": "2026-11-12T02:28:19",
+     "c7": 0.0156,
+     "step": 45.2
+    },
+    {
+     "t": "2026-11-12T02:58:06",
+     "c7": 0.0195,
+     "step": 36.5
+    },
+    {
+     "t": "2026-11-12T03:27:31",
+     "c7": 0.0195,
+     "step": 48.2
+    },
+    {
+     "t": "2026-11-12T03:57:24",
+     "c7": 0.0039,
+     "step": 40.7
+    },
+    {
+     "t": "2026-11-12T04:27:01",
+     "c7": 0.0078,
+     "step": 42.7
+    },
+    {
+     "t": "2026-11-12T04:56:54",
+     "c7": 0.0117,
+     "step": 24.1
+    },
+    {
+     "t": "2026-11-12T05:26:26",
+     "c7": 0.0078,
+     "step": 34.0
+    },
+    {
+     "t": "2026-11-12T05:56:39",
+     "c7": 0.0078,
+     "step": 58.5
+    },
+    {
+     "t": "2026-11-12T06:26:47",
+     "c7": 0.0039,
+     "step": 67.0
+    },
+    {
+     "t": "2026-11-12T06:56:06",
+     "c7": 0.0039,
+     "step": 33.8
+    },
+    {
+     "t": "2026-11-12T07:26:13",
+     "c7": 0.0039,
+     "step": 38.7
+    },
+    {
+     "t": "2026-11-12T07:56:34",
+     "c7": 0.0117,
+     "step": 37.2
+    },
+    {
+     "t": "2026-11-12T08:26:25",
+     "c7": 0.0117,
+     "step": 59.8
+    },
+    {
+     "t": "2026-11-12T08:56:55",
+     "c7": 0.0,
+     "step": 55.6
+    },
+    {
+     "t": "2026-11-12T09:26:37",
+     "c7": 0.0078,
+     "step": 63.6
+    },
+    {
+     "t": "2026-11-12T09:56:05",
+     "c7": 0.0,
+     "step": 54.2
+    },
+    {
+     "t": "2026-11-12T10:26:16",
+     "c7": 0.0,
+     "step": 62.8
+    },
+    {
+     "t": "2026-11-12T10:56:34",
+     "c7": 0.0039,
+     "step": 40.8
+    },
+    {
+     "t": "2026-11-12T11:27:41",
+     "c7": 0.0039,
+     "step": 50.8
+    },
+    {
+     "t": "2026-11-12T11:56:42",
+     "c7": 0.0,
+     "step": 40.6
+    },
+    {
+     "t": "2026-11-12T12:26:32",
+     "c7": 0.0078,
+     "step": 31.9
+    },
+    {
+     "t": "2026-11-12T12:56:36",
+     "c7": 0.0078,
+     "step": 35.0
+    },
+    {
+     "t": "2026-11-12T13:26:29",
+     "c7": 0.0117,
+     "step": 67.2
+    },
+    {
+     "t": "2026-11-12T13:56:55",
+     "c7": 0.0,
+     "step": 34.1
+    },
+    {
+     "t": "2026-11-12T14:27:32",
+     "c7": 0.0039,
+     "step": 60.7
+    },
+    {
+     "t": "2026-11-12T14:56:28",
+     "c7": 0.0039,
+     "step": 68.2
+    },
+    {
+     "t": "2026-11-12T15:26:24",
+     "c7": 0.0039,
+     "step": 46.4
+    },
+    {
+     "t": "2026-11-12T15:57:12",
+     "c7": 0.0,
+     "step": 56.5
+    },
+    {
+     "t": "2026-11-12T16:26:27",
+     "c7": 0.0,
+     "step": 47.0
+    },
+    {
+     "t": "2026-11-12T16:56:56",
+     "c7": 0.0,
+     "step": 43.2
+    },
+    {
+     "t": "2026-11-12T17:26:22",
+     "c7": 0.0,
+     "step": 28.4
+    },
+    {
+     "t": "2026-11-12T17:55:52",
+     "c7": 0.0039,
+     "step": 25.1
+    },
+    {
+     "t": "2026-11-12T18:25:45",
+     "c7": 0.0,
+     "step": 43.6
+    },
+    {
+     "t": "2026-11-12T18:55:50",
+     "c7": 0.0,
+     "step": 41.0
+    },
+    {
+     "t": "2026-11-12T19:25:54",
+     "c7": 0.0,
+     "step": 30.9
+    },
+    {
+     "t": "2026-11-12T19:56:16",
+     "c7": 0.0,
+     "step": 45.8
+    },
+    {
+     "t": "2026-11-12T20:25:37",
+     "c7": 0.0,
+     "step": 37.3
+    },
+    {
+     "t": "2026-11-12T20:56:16",
+     "c7": 0.0,
+     "step": 43.2
+    },
+    {
+     "t": "2026-11-12T21:24:36",
+     "c7": 0.0,
+     "step": 53.2
+    },
+    {
+     "t": "2026-11-12T21:53:50",
+     "c7": 0.0,
+     "step": 62.9
+    },
+    {
+     "t": "2026-11-12T22:24:22",
+     "c7": 0.0,
+     "step": 43.3
+    },
+    {
+     "t": "2026-11-12T22:53:46",
+     "c7": 0.0,
+     "step": 32.0
+    },
+    {
+     "t": "2026-11-12T23:23:45",
+     "c7": 0.0,
+     "step": 42.2
+    },
+    {
+     "t": "2026-11-12T23:53:38",
+     "c7": 0.0,
+     "step": 28.8
+    },
+    {
+     "t": "2026-11-13T00:22:53",
+     "c7": 0.0,
+     "step": 41.7
+    },
+    {
+     "t": "2026-11-13T00:52:34",
+     "c7": 0.0,
+     "step": 30.9
+    },
+    {
+     "t": "2026-11-13T01:22:39",
+     "c7": 0.0,
+     "step": 30.9
+    },
+    {
+     "t": "2026-11-13T01:52:15",
+     "c7": 0.0,
+     "step": 55.0
+    },
+    {
+     "t": "2026-11-13T02:21:28",
+     "c7": 0.0,
+     "step": 62.9
+    },
+    {
+     "t": "2026-11-13T02:50:31",
+     "c7": 0.0,
+     "step": 69.9
+    },
+    {
+     "t": "2026-11-13T03:19:45",
+     "c7": 0.0,
+     "step": 29.0
+    },
+    {
+     "t": "2026-11-13T03:49:49",
+     "c7": 0.0,
+     "step": 83.2
+    },
+    {
+     "t": "2026-11-13T04:19:44",
+     "c7": 0.0,
+     "step": 59.4
+    },
+    {
+     "t": "2026-11-13T04:49:33",
+     "c7": 0.0,
+     "step": 67.7
+    },
+    {
+     "t": "2026-11-13T05:18:49",
+     "c7": 0.0,
+     "step": 70.8
+    },
+    {
+     "t": "2026-11-13T05:48:05",
+     "c7": 0.0039,
+     "step": 28.5
+    },
+    {
+     "t": "2026-11-13T06:17:37",
+     "c7": 0.0,
+     "step": 34.3
+    },
+    {
+     "t": "2026-11-13T06:47:41",
+     "c7": 0.0,
+     "step": 29.8
+    },
+    {
+     "t": "2026-11-13T07:17:28",
+     "c7": 0.0,
+     "step": 48.4
+    },
+    {
+     "t": "2026-11-13T07:46:53",
+     "c7": 0.0,
+     "step": 53.4
+    },
+    {
+     "t": "2026-11-13T08:16:51",
+     "c7": 0.0,
+     "step": 34.2
+    },
+    {
+     "t": "2026-11-13T08:46:43",
+     "c7": 0.0,
+     "step": 58.4
+    },
+    {
+     "t": "2026-11-13T09:18:18",
+     "c7": 0.0,
+     "step": 68.1
+    },
+    {
+     "t": "2026-11-13T09:48:03",
+     "c7": 0.0,
+     "step": 39.7
+    },
+    {
+     "t": "2026-11-13T10:15:58",
+     "c7": 0.0,
+     "step": 31.8
+    },
+    {
+     "t": "2026-11-13T10:45:28",
+     "c7": 0.0,
+     "step": 42.6
+    },
+    {
+     "t": "2026-11-13T11:18:34",
+     "c7": 0.0039,
+     "step": 77.5
+    },
+    {
+     "t": "2026-11-13T11:48:53",
+     "c7": 0.0,
+     "step": 83.9
+    },
+    {
+     "t": "2026-11-13T12:19:53",
+     "c7": 0.0,
+     "step": 41.3
+    },
+    {
+     "t": "2026-11-13T12:50:31",
+     "c7": 0.0,
+     "step": 95.7
+    },
+    {
+     "t": "2026-11-13T13:22:33",
+     "c7": 0.0039,
+     "step": 45.2
+    },
+    {
+     "t": "2026-11-13T13:52:20",
+     "c7": 0.0078,
+     "step": 55.1
+    },
+    {
+     "t": "2026-11-13T14:23:09",
+     "c7": 0.0,
+     "step": 63.1
+    },
+    {
+     "t": "2026-11-13T14:54:54",
+     "c7": 0.0,
+     "step": 38.4
+    },
+    {
+     "t": "2026-11-13T15:27:00",
+     "c7": 0.0,
+     "step": 30.0
+    },
+    {
+     "t": "2026-11-13T16:00:23",
+     "c7": 0.0039,
+     "step": 29.2
+    },
+    {
+     "t": "2026-11-13T16:29:37",
+     "c7": 0.0,
+     "step": 31.4
+    },
+    {
+     "t": "2026-11-13T17:01:51",
+     "c7": 0.0,
+     "step": 28.9
+    },
+    {
+     "t": "2026-11-13T17:32:11",
+     "c7": 0.0,
+     "step": 42.9
+    },
+    {
+     "t": "2026-11-13T18:02:26",
+     "c7": 0.0,
+     "step": 53.8
+    },
+    {
+     "t": "2026-11-13T18:37:37",
+     "c7": 0.0039,
+     "step": 38.4
+    },
+    {
+     "t": "2026-11-13T19:08:49",
+     "c7": 0.0,
+     "step": 69.4
+    },
+    {
+     "t": "2026-11-13T19:40:18",
+     "c7": 0.0,
+     "step": 35.9
+    },
+    {
+     "t": "2026-11-13T20:06:15",
+     "c7": 0.0,
+     "step": 47.3
+    },
+    {
+     "t": "2026-11-13T20:47:03",
+     "c7": 0.0,
+     "step": 41.2
+    },
+    {
+     "t": "2026-11-13T21:13:01",
+     "c7": 0.0,
+     "step": 51.7
+    },
+    {
+     "t": "2026-11-13T21:42:05",
+     "c7": 0.0,
+     "step": 29.4
+    },
+    {
+     "t": "2026-11-13T22:10:08",
+     "c7": 0.0,
+     "step": 47.4
+    },
+    {
+     "t": "2026-11-13T22:40:49",
+     "c7": 0.0,
+     "step": 43.0
+    },
+    {
+     "t": "2026-11-13T23:12:06",
+     "c7": 0.0,
+     "step": 65.2
+    },
+    {
+     "t": "2026-11-13T23:46:32",
+     "c7": 0.0039,
+     "step": 37.2
+    },
+    {
+     "t": "2026-11-14T00:15:31",
+     "c7": 0.0,
+     "step": 79.1
+    },
+    {
+     "t": "2026-11-14T00:46:48",
+     "c7": 0.0,
+     "step": 33.7
+    },
+    {
+     "t": "2026-11-14T01:18:06",
+     "c7": 0.0117,
+     "step": 32.4
+    },
+    {
+     "t": "2026-11-14T01:47:32",
+     "c7": 0.0,
+     "step": 57.0
+    },
+    {
+     "t": "2026-11-14T02:18:01",
+     "c7": 0.0039,
+     "step": 37.9
+    },
+    {
+     "t": "2026-11-14T02:49:15",
+     "c7": 0.0,
+     "step": 49.8
+    },
+    {
+     "t": "2026-11-14T03:22:44",
+     "c7": 0.0,
+     "step": 50.9
+    },
+    {
+     "t": "2026-11-14T03:53:54",
+     "c7": 0.0,
+     "step": 41.0
+    },
+    {
+     "t": "2026-11-14T04:24:11",
+     "c7": 0.0,
+     "step": 36.5
+    },
+    {
+     "t": "2026-11-14T04:55:48",
+     "c7": 0.0,
+     "step": 47.3
+    },
+    {
+     "t": "2026-11-14T05:24:54",
+     "c7": 0.0039,
+     "step": 44.2
+    },
+    {
+     "t": "2026-11-14T05:56:52",
+     "c7": 0.0078,
+     "step": 39.1
+    },
+    {
+     "t": "2026-11-14T06:29:44",
+     "c7": 0.0,
+     "step": 24.0
+    },
+    {
+     "t": "2026-11-14T06:58:04",
+     "c7": 0.0,
+     "step": 52.5
+    },
+    {
+     "t": "2026-11-14T07:30:54",
+     "c7": 0.0,
+     "step": 23.1
+    },
+    {
+     "t": "2026-11-14T08:02:13",
+     "c7": 0.0,
+     "step": 40.3
+    },
+    {
+     "t": "2026-11-14T08:34:50",
+     "c7": 0.0039,
+     "step": 49.0
+    },
+    {
+     "t": "2026-11-14T09:01:20",
+     "c7": 0.0,
+     "step": 35.0
+    },
+    {
+     "t": "2026-11-14T09:35:11",
+     "c7": 0.0,
+     "step": 49.2
+    },
+    {
+     "t": "2026-11-14T10:05:24",
+     "c7": 0.0039,
+     "step": 30.1
+    },
+    {
+     "t": "2026-11-14T10:38:40",
+     "c7": 0.0,
+     "step": 41.0
+    },
+    {
+     "t": "2026-11-14T11:09:16",
+     "c7": 0.0,
+     "step": 38.0
+    },
+    {
+     "t": "2026-11-14T11:40:00",
+     "c7": 0.0,
+     "step": 38.5
+    },
+    {
+     "t": "2026-11-14T12:09:09",
+     "c7": 0.0117,
+     "step": 49.6
+    },
+    {
+     "t": "2026-11-14T12:40:20",
+     "c7": 0.0078,
+     "step": 37.1
+    },
+    {
+     "t": "2026-11-14T13:13:08",
+     "c7": 0.0078,
+     "step": 29.1
+    },
+    {
+     "t": "2026-11-14T13:43:10",
+     "c7": 0.0,
+     "step": 35.4
+    },
+    {
+     "t": "2026-11-14T14:12:21",
+     "c7": 0.0,
+     "step": 47.2
+    },
+    {
+     "t": "2026-11-14T14:43:57",
+     "c7": 0.0117,
+     "step": 57.6
+    },
+    {
+     "t": "2026-11-14T15:17:23",
+     "c7": 0.0,
+     "step": 65.6
+    },
+    {
+     "t": "2026-11-14T15:48:35",
+     "c7": 0.0156,
+     "step": 55.3
+    },
+    {
+     "t": "2026-11-14T16:16:45",
+     "c7": 0.0,
+     "step": 63.8
+    },
+    {
+     "t": "2026-11-14T16:49:17",
+     "c7": 0.0,
+     "step": 44.7
+    },
+    {
+     "t": "2026-11-14T17:20:08",
+     "c7": 0.0,
+     "step": 30.2
+    },
+    {
+     "t": "2026-11-14T17:51:03",
+     "c7": 0.0,
+     "step": 31.7
+    },
+    {
+     "t": "2026-11-14T18:21:21",
+     "c7": 0.0,
+     "step": 31.4
+    },
+    {
+     "t": "2026-11-15T02:40:54",
+     "c7": 0.0,
+     "step": 64.9
+    },
+    {
+     "t": "2026-11-15T03:12:15",
+     "c7": 0.0,
+     "step": 36.3
+    },
+    {
+     "t": "2026-11-15T03:43:17",
+     "c7": 0.0,
+     "step": 39.6
+    },
+    {
+     "t": "2026-11-15T04:13:56",
+     "c7": 0.0,
+     "step": 30.5
+    },
+    {
+     "t": "2026-11-15T04:44:43",
+     "c7": 0.0,
+     "step": 30.3
+    },
+    {
+     "t": "2026-11-15T05:17:41",
+     "c7": 0.0,
+     "step": 69.7
+    },
+    {
+     "t": "2026-11-15T05:48:23",
+     "c7": 0.0,
+     "step": 29.7
+    },
+    {
+     "t": "2026-11-15T06:17:38",
+     "c7": 0.0,
+     "step": 43.4
+    },
+    {
+     "t": "2026-11-15T06:48:18",
+     "c7": 0.0,
+     "step": 53.0
+    },
+    {
+     "t": "2026-11-15T07:20:05",
+     "c7": 0.0,
+     "step": 43.6
+    },
+    {
+     "t": "2026-11-15T07:49:50",
+     "c7": 0.0,
+     "step": 45.5
+    },
+    {
+     "t": "2026-11-15T08:22:14",
+     "c7": 0.0,
+     "step": 55.1
+    },
+    {
+     "t": "2026-11-15T08:52:56",
+     "c7": 0.0039,
+     "step": 46.9
+    },
+    {
+     "t": "2026-11-15T09:24:26",
+     "c7": 0.0117,
+     "step": 38.5
+    },
+    {
+     "t": "2026-11-15T09:54:59",
+     "c7": 0.0039,
+     "step": 38.2
+    },
+    {
+     "t": "2026-11-15T10:28:03",
+     "c7": 0.0039,
+     "step": 69.1
+    },
+    {
+     "t": "2026-11-15T10:58:09",
+     "c7": 0.0,
+     "step": 38.7
+    },
+    {
+     "t": "2026-11-15T11:28:04",
+     "c7": 0.0,
+     "step": 45.0
+    },
+    {
+     "t": "2026-11-15T12:01:35",
+     "c7": 0.0,
+     "step": 52.8
+    },
+    {
+     "t": "2026-11-15T12:30:36",
+     "c7": 0.0,
+     "step": 53.5
+    },
+    {
+     "t": "2026-11-15T13:01:23",
+     "c7": 0.0,
+     "step": 62.7
+    },
+    {
+     "t": "2026-11-15T13:32:43",
+     "c7": 0.0039,
+     "step": 70.3
+    },
+    {
+     "t": "2026-11-15T14:04:52",
+     "c7": 0.0,
+     "step": 31.7
+    },
+    {
+     "t": "2026-11-15T14:35:58",
+     "c7": 0.0039,
+     "step": 44.5
+    },
+    {
+     "t": "2026-11-15T15:07:29",
+     "c7": 0.0,
+     "step": 23.0
+    },
+    {
+     "t": "2026-11-15T15:38:44",
+     "c7": 0.0,
+     "step": 78.6
+    },
+    {
+     "t": "2026-11-15T16:10:21",
+     "c7": 0.0,
+     "step": 42.8
+    },
+    {
+     "t": "2026-11-15T16:41:17",
+     "c7": 0.0117,
+     "step": 39.7
+    },
+    {
+     "t": "2026-11-15T17:11:59",
+     "c7": 0.0156,
+     "step": 54.9
+    },
+    {
+     "t": "2026-11-15T17:41:55",
+     "c7": 0.0,
+     "step": 61.1
+    },
+    {
+     "t": "2026-11-15T18:14:43",
+     "c7": 0.0,
+     "step": 54.1
+    },
+    {
+     "t": "2026-11-15T18:45:03",
+     "c7": 0.0,
+     "step": 54.8
+    },
+    {
+     "t": "2026-11-15T19:13:17",
+     "c7": 0.0,
+     "step": 29.4
+    },
+    {
+     "t": "2026-11-15T19:44:43",
+     "c7": 0.0039,
+     "step": 42.9
+    },
+    {
+     "t": "2026-11-15T20:14:06",
+     "c7": 0.0,
+     "step": 53.0
+    },
+    {
+     "t": "2026-11-15T20:47:36",
+     "c7": 0.0,
+     "step": 42.3
+    },
+    {
+     "t": "2026-11-15T21:20:10",
+     "c7": 0.0,
+     "step": 53.6
+    },
+    {
+     "t": "2026-11-15T21:50:50",
+     "c7": 0.0039,
+     "step": 59.5
+    },
+    {
+     "t": "2026-11-15T22:21:09",
+     "c7": 0.0039,
+     "step": 26.4
+    },
+    {
+     "t": "2026-11-15T22:51:07",
+     "c7": 0.0,
+     "step": 26.0
+    },
+    {
+     "t": "2026-11-15T23:23:06",
+     "c7": 0.0,
+     "step": 45.9
+    },
+    {
+     "t": "2026-11-15T23:51:06",
+     "c7": 0.0,
+     "step": 42.5
+    },
+    {
+     "t": "2026-11-16T00:21:25",
+     "c7": 0.0,
+     "step": 31.9
+    },
+    {
+     "t": "2026-11-16T01:01:50",
+     "c7": 0.0,
+     "step": 37.1
+    },
+    {
+     "t": "2026-11-16T01:32:49",
+     "c7": 0.0078,
+     "step": 46.8
+    },
+    {
+     "t": "2026-11-16T02:04:08",
+     "c7": 0.0039,
+     "step": 35.9
+    },
+    {
+     "t": "2026-11-16T02:34:34",
+     "c7": 0.0078,
+     "step": 47.6
+    },
+    {
+     "t": "2026-11-16T03:05:46",
+     "c7": 0.0,
+     "step": 57.4
+    },
+    {
+     "t": "2026-11-16T03:38:06",
+     "c7": 0.0039,
+     "step": 33.5
+    },
+    {
+     "t": "2026-11-16T04:08:43",
+     "c7": 0.0039,
+     "step": 43.5
+    },
+    {
+     "t": "2026-11-16T04:37:39",
+     "c7": 0.0,
+     "step": 62.3
+    },
+    {
+     "t": "2026-11-16T05:10:07",
+     "c7": 0.0,
+     "step": 39.0
+    },
+    {
+     "t": "2026-11-16T05:40:15",
+     "c7": 0.0,
+     "step": 43.1
+    },
+    {
+     "t": "2026-11-16T06:11:41",
+     "c7": 0.0,
+     "step": 59.7
+    },
+    {
+     "t": "2026-11-16T06:40:10",
+     "c7": 0.0,
+     "step": 22.5
+    },
+    {
+     "t": "2026-11-16T07:11:09",
+     "c7": 0.0,
+     "step": 31.7
+    },
+    {
+     "t": "2026-11-16T07:42:59",
+     "c7": 0.0,
+     "step": 30.3
+    },
+    {
+     "t": "2026-11-16T08:14:31",
+     "c7": 0.0,
+     "step": 49.8
+    },
+    {
+     "t": "2026-11-16T08:44:37",
+     "c7": 0.0,
+     "step": 30.1
+    },
+    {
+     "t": "2026-11-16T09:13:46",
+     "c7": 0.0,
+     "step": 62.0
+    },
+    {
+     "t": "2026-11-16T09:44:52",
+     "c7": 0.0039,
+     "step": 32.0
+    },
+    {
+     "t": "2026-11-16T10:15:29",
+     "c7": 0.0,
+     "step": 44.9
+    },
+    {
+     "t": "2026-11-16T10:46:22",
+     "c7": 0.0,
+     "step": 55.2
+    },
+    {
+     "t": "2026-11-16T11:17:24",
+     "c7": 0.0,
+     "step": 50.1
+    },
+    {
+     "t": "2026-11-16T11:47:18",
+     "c7": 0.0,
+     "step": 40.1
+    },
+    {
+     "t": "2026-11-16T12:17:57",
+     "c7": 0.0,
+     "step": 38.0
+    },
+    {
+     "t": "2026-11-16T12:48:35",
+     "c7": 0.0,
+     "step": 49.9
+    },
+    {
+     "t": "2026-11-16T13:19:47",
+     "c7": 0.0,
+     "step": 40.7
+    },
+    {
+     "t": "2026-11-16T13:52:31",
+     "c7": 0.0,
+     "step": 35.5
+    },
+    {
+     "t": "2026-11-16T14:22:42",
+     "c7": 0.0,
+     "step": 41.1
+    },
+    {
+     "t": "2026-11-16T14:52:17",
+     "c7": 0.0,
+     "step": 52.4
+    },
+    {
+     "t": "2026-11-16T15:23:23",
+     "c7": 0.0078,
+     "step": 66.1
+    },
+    {
+     "t": "2026-11-16T15:54:24",
+     "c7": 0.0156,
+     "step": 40.9
+    },
+    {
+     "t": "2026-11-16T16:25:00",
+     "c7": 0.0117,
+     "step": 50.3
+    },
+    {
+     "t": "2026-11-16T16:55:13",
+     "c7": 0.0078,
+     "step": 59.8
+    },
+    {
+     "t": "2026-11-16T17:25:49",
+     "c7": 0.0117,
+     "step": 51.0
+    },
+    {
+     "t": "2026-11-16T17:55:53",
+     "c7": 0.0039,
+     "step": 27.6
+    },
+    {
+     "t": "2026-11-16T18:26:13",
+     "c7": 0.0,
+     "step": 232.0
+    },
+    {
+     "t": "2026-11-16T18:57:56",
+     "c7": 0.0039,
+     "step": 34.3
+    },
+    {
+     "t": "2026-11-16T19:27:54",
+     "c7": 0.0,
+     "step": 26.3
+    },
+    {
+     "t": "2026-11-16T19:58:53",
+     "c7": 0.0,
+     "step": 47.1
+    },
+    {
+     "t": "2026-11-16T20:29:02",
+     "c7": 0.0,
+     "step": 57.8
+    },
+    {
+     "t": "2026-11-16T21:00:45",
+     "c7": 0.0,
+     "step": 35.2
+    },
+    {
+     "t": "2026-11-16T21:33:02",
+     "c7": 0.0039,
+     "step": 37.7
+    },
+    {
+     "t": "2026-11-16T22:04:31",
+     "c7": 0.0039,
+     "step": 44.6
+    },
+    {
+     "t": "2026-11-16T22:35:03",
+     "c7": 0.0039,
+     "step": 54.8
+    },
+    {
+     "t": "2026-11-16T23:04:43",
+     "c7": 0.0078,
+     "step": 22.7
+    },
+    {
+     "t": "2026-11-16T23:33:11",
+     "c7": 0.0117,
+     "step": 41.5
+    },
+    {
+     "t": "2026-11-17T00:03:56",
+     "c7": 0.0078,
+     "step": 32.0
+    },
+    {
+     "t": "2026-11-17T00:33:59",
+     "c7": 0.0039,
+     "step": 46.7
+    },
+    {
+     "t": "2026-11-17T01:04:43",
+     "c7": 0.0039,
+     "step": 34.8
+    },
+    {
+     "t": "2026-11-17T01:36:44",
+     "c7": 0.0,
+     "step": 34.1
+    },
+    {
+     "t": "2026-11-17T02:08:02",
+     "c7": 0.0078,
+     "step": 35.7
+    },
+    {
+     "t": "2026-11-17T02:39:23",
+     "c7": 0.0078,
+     "step": 23.9
+    },
+    {
+     "t": "2026-11-17T03:08:45",
+     "c7": 0.0,
+     "step": 121.0
+    },
+    {
+     "t": "2026-11-17T03:40:56",
+     "c7": 0.0039,
+     "step": 125.6
+    },
+    {
+     "t": "2026-11-17T04:11:32",
+     "c7": 0.0117,
+     "step": 26.0
+    },
+    {
+     "t": "2026-11-17T04:40:33",
+     "c7": 0.0,
+     "step": 46.0
+    },
+    {
+     "t": "2026-11-17T05:10:44",
+     "c7": 0.0,
+     "step": 56.2
+    },
+    {
+     "t": "2026-11-17T05:41:34",
+     "c7": 0.0,
+     "step": 26.4
+    },
+    {
+     "t": "2026-11-17T06:12:48",
+     "c7": 0.0,
+     "step": 41.7
+    },
+    {
+     "t": "2026-11-17T06:42:19",
+     "c7": 0.0,
+     "step": 48.5
+    },
+    {
+     "t": "2026-11-17T07:16:03",
+     "c7": 0.0,
+     "step": 41.0
+    },
+    {
+     "t": "2026-11-17T07:44:26",
+     "c7": 0.0,
+     "step": 37.9
+    },
+    {
+     "t": "2026-11-17T08:14:17",
+     "c7": 0.0,
+     "step": 41.7
+    },
+    {
+     "t": "2026-11-17T08:45:48",
+     "c7": 0.0039,
+     "step": 43.9
+    },
+    {
+     "t": "2026-11-17T09:16:53",
+     "c7": 0.0,
+     "step": 47.1
+    },
+    {
+     "t": "2026-11-17T09:48:38",
+     "c7": 0.0,
+     "step": 45.2
+    },
+    {
+     "t": "2026-11-17T10:17:10",
+     "c7": 0.0,
+     "step": 36.7
+    },
+    {
+     "t": "2026-11-17T12:15:58",
+     "c7": 0.0,
+     "step": 31.9
+    },
+    {
+     "t": "2026-11-17T12:46:21",
+     "c7": 0.0,
+     "step": 58.0
+    },
+    {
+     "t": "2026-11-17T13:16:55",
+     "c7": 0.0,
+     "step": 37.9
+    },
+    {
+     "t": "2026-11-17T13:47:08",
+     "c7": 0.0,
+     "step": 49.2
+    },
+    {
+     "t": "2026-11-17T17:30:36",
+     "c7": 0.0,
+     "step": 31.2
+    },
+    {
+     "t": "2026-11-17T23:04:20",
+     "c7": 0.0,
+     "step": 43.4
+    },
+    {
+     "t": "2026-11-18T02:16:54",
+     "c7": 0.0,
+     "step": 47.6
+    },
+    {
+     "t": "2026-11-18T02:47:11",
+     "c7": 0.0,
+     "step": 30.2
+    },
+    {
+     "t": "2026-11-18T03:20:06",
+     "c7": 0.0,
+     "step": 44.0
+    },
+    {
+     "t": "2026-11-18T03:50:39",
+     "c7": 0.0,
+     "step": 40.3
+    },
+    {
+     "t": "2026-11-18T04:21:53",
+     "c7": 0.0,
+     "step": 33.4
+    },
+    {
+     "t": "2026-11-18T04:52:50",
+     "c7": 0.0039,
+     "step": 41.3
+    },
+    {
+     "t": "2026-11-18T05:23:06",
+     "c7": 0.0,
+     "step": 55.2
+    },
+    {
+     "t": "2026-11-18T05:54:38",
+     "c7": 0.0,
+     "step": 63.4
+    },
+    {
+     "t": "2026-11-18T06:23:06",
+     "c7": 0.0039,
+     "step": 38.4
+    },
+    {
+     "t": "2026-11-18T06:55:16",
+     "c7": 0.0,
+     "step": 42.5
+    },
+    {
+     "t": "2026-11-18T07:28:01",
+     "c7": 0.0,
+     "step": 40.4
+    },
+    {
+     "t": "2026-11-18T07:58:19",
+     "c7": 0.0,
+     "step": 31.0
+    },
+    {
+     "t": "2026-11-18T09:34:33",
+     "c7": 0.0,
+     "step": 45.9
+    },
+    {
+     "t": "2026-11-18T10:05:28",
+     "c7": 0.0,
+     "step": 55.7
+    },
+    {
+     "t": "2026-11-18T10:36:06",
+     "c7": 0.0,
+     "step": 64.1
+    },
+    {
+     "t": "2026-11-18T14:45:52",
+     "c7": 0.0,
+     "step": 63.4
+    },
+    {
+     "t": "2026-11-18T16:28:16",
+     "c7": 0.0,
+     "step": 70.6
+    },
+    {
+     "t": "2026-11-18T16:58:45",
+     "c7": 0.0,
+     "step": 26.8
+    },
+    {
+     "t": "2026-11-18T17:30:29",
+     "c7": 0.0078,
+     "step": 29.6
+    },
+    {
+     "t": "2026-11-18T18:01:45",
+     "c7": 0.0,
+     "step": 34.6
+    },
+    {
+     "t": "2026-11-18T18:32:35",
+     "c7": 0.0,
+     "step": 43.0
+    },
+    {
+     "t": "2026-11-18T19:04:14",
+     "c7": 0.0,
+     "step": 25.1
+    },
+    {
+     "t": "2026-11-18T19:34:06",
+     "c7": 0.0,
+     "step": 55.4
+    },
+    {
+     "t": "2026-11-18T20:59:02",
+     "c7": 0.0,
+     "step": 33.4
+    },
+    {
+     "t": "2026-11-18T21:30:55",
+     "c7": 0.0,
+     "step": 23.9
+    },
+    {
+     "t": "2026-11-18T22:00:21",
+     "c7": 0.0,
+     "step": 53.4
+    },
+    {
+     "t": "2026-11-18T22:36:21",
+     "c7": 0.0,
+     "step": 56.5
+    },
+    {
+     "t": "2026-11-18T23:06:56",
+     "c7": 0.0,
+     "step": 39.2
+    },
+    {
+     "t": "2026-11-18T23:55:55",
+     "c7": 0.0,
+     "step": 37.1
+    },
+    {
+     "t": "2026-11-19T00:25:40",
+     "c7": 0.0,
+     "step": 55.8
+    },
+    {
+     "t": "2026-11-19T00:57:34",
+     "c7": 0.0,
+     "step": 46.2
+    },
+    {
+     "t": "2026-11-19T01:27:41",
+     "c7": 0.0,
+     "step": 23.7
+    },
+    {
+     "t": "2026-11-19T01:58:45",
+     "c7": 0.0,
+     "step": 56.5
+    },
+    {
+     "t": "2026-11-19T02:29:20",
+     "c7": 0.0,
+     "step": 24.9
+    },
+    {
+     "t": "2026-11-19T03:00:23",
+     "c7": 0.0,
+     "step": 53.0
+    },
+    {
+     "t": "2026-11-19T03:31:37",
+     "c7": 0.0,
+     "step": 30.9
+    },
+    {
+     "t": "2026-11-19T04:03:04",
+     "c7": 0.0,
+     "step": 44.4
+    },
+    {
+     "t": "2026-11-19T04:35:03",
+     "c7": 0.0039,
+     "step": 55.0
+    },
+    {
+     "t": "2026-11-19T05:06:19",
+     "c7": 0.0039,
+     "step": 23.9
+    },
+    {
+     "t": "2026-11-19T05:35:37",
+     "c7": 0.0,
+     "step": 45.2
+    },
+    {
+     "t": "2026-11-19T06:06:29",
+     "c7": 0.0,
+     "step": 46.6
+    },
+    {
+     "t": "2026-11-19T06:38:03",
+     "c7": 0.0,
+     "step": 29.0
+    },
+    {
+     "t": "2026-11-19T07:08:35",
+     "c7": 0.0,
+     "step": 64.3
+    },
+    {
+     "t": "2026-11-19T07:40:54",
+     "c7": 0.0039,
+     "step": 41.6
+    },
+    {
+     "t": "2026-11-19T08:12:10",
+     "c7": 0.0,
+     "step": 64.2
+    },
+    {
+     "t": "2026-11-19T08:43:26",
+     "c7": 0.0,
+     "step": 71.1
+    },
+    {
+     "t": "2026-11-19T09:14:10",
+     "c7": 0.0,
+     "step": 31.0
+    },
+    {
+     "t": "2026-11-19T10:15:09",
+     "c7": 0.0,
+     "step": 37.0
+    },
+    {
+     "t": "2026-11-19T10:47:07",
+     "c7": 0.0,
+     "step": 32.0
+    },
+    {
+     "t": "2026-11-19T11:16:59",
+     "c7": 0.0,
+     "step": 45.5
+    },
+    {
+     "t": "2026-11-19T11:47:34",
+     "c7": 0.0,
+     "step": 44.2
+    },
+    {
+     "t": "2026-11-19T19:39:28",
+     "c7": 0.0,
+     "step": 38.9
+    },
+    {
+     "t": "2026-11-19T20:09:35",
+     "c7": 0.0,
+     "step": 43.3
+    },
+    {
+     "t": "2026-11-19T20:41:53",
+     "c7": 0.0,
+     "step": 70.6
+    },
+    {
+     "t": "2026-11-19T21:12:51",
+     "c7": 0.0,
+     "step": 77.7
+    },
+    {
+     "t": "2026-11-19T21:46:26",
+     "c7": 0.0,
+     "step": 42.1
+    },
+    {
+     "t": "2026-11-19T22:18:31",
+     "c7": 0.0,
+     "step": 52.6
+    },
+    {
+     "t": "2026-11-19T22:47:59",
+     "c7": 0.0,
+     "step": 60.8
+    },
+    {
+     "t": "2026-11-19T23:16:49",
+     "c7": 0.0,
+     "step": 49.6
+    },
+    {
+     "t": "2026-11-19T23:51:08",
+     "c7": 0.0,
+     "step": 58.8
+    },
+    {
+     "t": "2026-11-20T00:18:39",
+     "c7": 0.0,
+     "step": 38.8
+    },
+    {
+     "t": "2026-11-20T00:47:51",
+     "c7": 0.0039,
+     "step": 51.4
+    },
+    {
+     "t": "2026-11-20T01:18:34",
+     "c7": 0.0,
+     "step": 68.3
+    },
+    {
+     "t": "2026-11-20T01:51:12",
+     "c7": 0.0039,
+     "step": 74.9
+    },
+    {
+     "t": "2026-11-20T02:23:25",
+     "c7": 0.0,
+     "step": 71.0
+    },
+    {
+     "t": "2026-11-20T02:54:45",
+     "c7": 0.0,
+     "step": 27.4
+    },
+    {
+     "t": "2026-11-20T03:27:28",
+     "c7": 0.0,
+     "step": 36.2
+    },
+    {
+     "t": "2026-11-20T03:57:14",
+     "c7": 0.0039,
+     "step": 40.5
+    },
+    {
+     "t": "2026-11-20T04:28:07",
+     "c7": 0.0,
+     "step": 51.7
+    },
+    {
+     "t": "2026-11-20T04:59:11",
+     "c7": 0.0,
+     "step": 38.1
+    },
+    {
+     "t": "2026-11-20T05:32:15",
+     "c7": 0.0,
+     "step": 49.9
+    },
+    {
+     "t": "2026-11-20T06:02:01",
+     "c7": 0.0,
+     "step": 33.6
+    },
+    {
+     "t": "2026-11-20T06:31:32",
+     "c7": 0.0,
+     "step": 46.0
+    },
+    {
+     "t": "2026-11-20T07:04:35",
+     "c7": 0.0,
+     "step": 57.1
+    },
+    {
+     "t": "2026-11-20T07:31:41",
+     "c7": 0.0,
+     "step": 27.6
+    },
+    {
+     "t": "2026-11-20T08:02:42",
+     "c7": 0.1211,
+     "step": 321.2
+    },
+    {
+     "t": "2026-11-20T08:34:11",
+     "c7": 0.1133,
+     "step": 30.8
+    }
+   ],
+   "whitewolf-cuda": [
+    {
+     "t": "2026-11-12T00:14:32",
+     "c7": 0.0,
+     "step": null
+    },
+    {
+     "t": "2026-11-12T00:55:45",
+     "c7": 0.0,
+     "step": 47.7
+    },
+    {
+     "t": "2026-11-12T01:34:58",
+     "c7": 0.0,
+     "step": 29.6
+    },
+    {
+     "t": "2026-11-12T02:15:27",
+     "c7": 0.0,
+     "step": 26.0
+    },
+    {
+     "t": "2026-11-12T02:55:40",
+     "c7": 0.0,
+     "step": 29.7
+    },
+    {
+     "t": "2026-11-12T03:34:59",
+     "c7": 0.0,
+     "step": 42.4
+    },
+    {
+     "t": "2026-11-12T04:15:06",
+     "c7": 0.0,
+     "step": 39.9
+    },
+    {
+     "t": "2026-11-12T04:55:05",
+     "c7": 0.0039,
+     "step": 51.0
+    },
+    {
+     "t": "2026-11-12T05:35:03",
+     "c7": 0.0,
+     "step": 55.1
+    },
+    {
+     "t": "2026-11-12T06:15:15",
+     "c7": 0.0,
+     "step": 23.5
+    },
+    {
+     "t": "2026-11-12T06:54:38",
+     "c7": 0.0,
+     "step": 58.6
+    },
+    {
+     "t": "2026-11-12T07:34:57",
+     "c7": 0.0156,
+     "step": 40.0
+    },
+    {
+     "t": "2026-11-12T08:14:43",
+     "c7": 0.0,
+     "step": 51.4
+    },
+    {
+     "t": "2026-11-12T08:54:27",
+     "c7": 0.0,
+     "step": 25.0
+    },
+    {
+     "t": "2026-11-12T09:36:24",
+     "c7": 0.0,
+     "step": 51.1
+    },
+    {
+     "t": "2026-11-12T10:17:04",
+     "c7": 0.0039,
+     "step": 45.8
+    },
+    {
+     "t": "2026-11-12T10:56:34",
+     "c7": 0.0195,
+     "step": 38.8
+    },
+    {
+     "t": "2026-11-12T11:37:53",
+     "c7": 0.0156,
+     "step": 41.7
+    },
+    {
+     "t": "2026-11-12T12:17:39",
+     "c7": 0.0156,
+     "step": 53.8
+    },
+    {
+     "t": "2026-11-12T12:57:56",
+     "c7": 0.0781,
+     "step": 49.8
+    },
+    {
+     "t": "2026-11-12T13:38:14",
+     "c7": 0.0391,
+     "step": 25.1
+    },
+    {
+     "t": "2026-11-12T14:18:33",
+     "c7": 0.0898,
+     "step": 29.0
+    },
+    {
+     "t": "2026-11-12T14:59:10",
+     "c7": 0.0977,
+     "step": 33.5
+    },
+    {
+     "t": "2026-11-12T15:38:17",
+     "c7": 0.0273,
+     "step": 42.8
+    },
+    {
+     "t": "2026-11-12T16:17:37",
+     "c7": 0.1055,
+     "step": 62.9
+    },
+    {
+     "t": "2026-11-12T17:00:27",
+     "c7": 0.0781,
+     "step": 27.5
+    },
+    {
+     "t": "2026-11-12T17:42:03",
+     "c7": 0.0703,
+     "step": 51.3
+    },
+    {
+     "t": "2026-11-12T18:22:28",
+     "c7": 0.0703,
+     "step": 60.6
+    },
+    {
+     "t": "2026-11-12T19:02:41",
+     "c7": 0.0,
+     "step": 68.6
+    },
+    {
+     "t": "2026-11-12T19:43:06",
+     "c7": 0.0039,
+     "step": 42.6
+    },
+    {
+     "t": "2026-11-12T20:24:03",
+     "c7": 0.0508,
+     "step": 40.5
+    },
+    {
+     "t": "2026-11-12T21:03:29",
+     "c7": 0.0,
+     "step": 51.7
+    },
+    {
+     "t": "2026-11-12T21:42:54",
+     "c7": 0.0,
+     "step": 40.5
+    },
+    {
+     "t": "2026-11-12T22:24:22",
+     "c7": 0.0,
+     "step": 48.4
+    },
+    {
+     "t": "2026-11-12T23:03:41",
+     "c7": 0.0039,
+     "step": 33.3
+    },
+    {
+     "t": "2026-11-12T23:44:42",
+     "c7": 0.0039,
+     "step": 32.1
+    },
+    {
+     "t": "2026-11-13T00:24:06",
+     "c7": 0.0,
+     "step": 45.3
+    },
+    {
+     "t": "2026-11-13T01:05:01",
+     "c7": 0.0,
+     "step": 29.7
+    },
+    {
+     "t": "2026-11-13T01:44:50",
+     "c7": 0.0,
+     "step": 29.2
+    },
+    {
+     "t": "2026-11-13T02:24:53",
+     "c7": 0.0,
+     "step": 50.4
+    },
+    {
+     "t": "2026-11-13T03:06:18",
+     "c7": 0.0,
+     "step": 43.5
+    },
+    {
+     "t": "2026-11-13T03:46:26",
+     "c7": 0.0,
+     "step": 38.0
+    },
+    {
+     "t": "2026-11-13T04:25:58",
+     "c7": 0.0,
+     "step": 41.2
+    },
+    {
+     "t": "2026-11-13T05:06:46",
+     "c7": 0.0,
+     "step": 40.0
+    },
+    {
+     "t": "2026-11-13T05:46:48",
+     "c7": 0.0195,
+     "step": 61.3
+    },
+    {
+     "t": "2026-11-13T06:26:16",
+     "c7": 0.043,
+     "step": 30.3
+    },
+    {
+     "t": "2026-11-13T07:05:52",
+     "c7": 0.0,
+     "step": 39.3
+    },
+    {
+     "t": "2026-11-13T07:46:03",
+     "c7": 0.0039,
+     "step": 29.7
+    },
+    {
+     "t": "2026-11-13T08:27:40",
+     "c7": 0.0,
+     "step": 60.8
+    },
+    {
+     "t": "2026-11-13T09:08:13",
+     "c7": 0.0,
+     "step": 28.9
+    },
+    {
+     "t": "2026-11-13T09:48:03",
+     "c7": 0.0156,
+     "step": 60.9
+    },
+    {
+     "t": "2026-11-13T10:28:15",
+     "c7": 0.0,
+     "step": 69.0
+    },
+    {
+     "t": "2026-11-13T11:13:11",
+     "c7": 0.0078,
+     "step": 75.7
+    },
+    {
+     "t": "2026-11-13T11:53:57",
+     "c7": 0.0156,
+     "step": 35.7
+    },
+    {
+     "t": "2026-11-13T12:35:10",
+     "c7": 0.0,
+     "step": 28.6
+    },
+    {
+     "t": "2026-11-13T13:16:23",
+     "c7": 0.0,
+     "step": 43.3
+    },
+    {
+     "t": "2026-11-13T13:57:12",
+     "c7": 0.0156,
+     "step": 52.6
+    },
+    {
+     "t": "2026-11-13T14:43:20",
+     "c7": 0.0156,
+     "step": 62.0
+    },
+    {
+     "t": "2026-11-13T15:24:38",
+     "c7": 0.0,
+     "step": 43.7
+    },
+    {
+     "t": "2026-11-13T16:06:36",
+     "c7": 0.0,
+     "step": 40.3
+    },
+    {
+     "t": "2026-11-13T16:48:40",
+     "c7": 0.0078,
+     "step": 49.7
+    },
+    {
+     "t": "2026-11-13T17:32:11",
+     "c7": 0.0,
+     "step": 28.8
+    },
+    {
+     "t": "2026-11-13T18:16:42",
+     "c7": 0.0078,
+     "step": 33.7
+    },
+    {
+     "t": "2026-11-13T18:58:27",
+     "c7": 0.0,
+     "step": 53.8
+    },
+    {
+     "t": "2026-11-13T19:40:18",
+     "c7": 0.0039,
+     "step": 62.2
+    },
+    {
+     "t": "2026-11-13T20:47:03",
+     "c7": 0.0117,
+     "step": 45.7
+    },
+    {
+     "t": "2026-11-13T21:02:55",
+     "c7": 0.0039,
+     "step": 1179.5
+    },
+    {
+     "t": "2026-11-13T21:44:00",
+     "c7": 0.0078,
+     "step": 37.1
+    },
+    {
+     "t": "2026-11-13T22:25:10",
+     "c7": 0.0,
+     "step": 26.9
+    },
+    {
+     "t": "2026-11-13T23:06:54",
+     "c7": 0.0,
+     "step": 41.9
+    },
+    {
+     "t": "2026-11-13T23:50:51",
+     "c7": 0.0,
+     "step": 52.4
+    },
+    {
+     "t": "2026-11-14T00:33:00",
+     "c7": 0.0039,
+     "step": 26.9
+    },
+    {
+     "t": "2026-11-14T01:14:59",
+     "c7": 0.0078,
+     "step": 49.9
+    },
+    {
+     "t": "2026-11-14T01:55:46",
+     "c7": 0.0039,
+     "step": 50.6
+    },
+    {
+     "t": "2026-11-14T02:38:45",
+     "c7": 0.0,
+     "step": 30.3
+    },
+    {
+     "t": "2026-11-14T03:22:44",
+     "c7": 0.0,
+     "step": 35.7
+    },
+    {
+     "t": "2026-11-14T04:05:56",
+     "c7": 0.0,
+     "step": 48.0
+    },
+    {
+     "t": "2026-11-14T04:46:12",
+     "c7": 0.0195,
+     "step": 54.3
+    },
+    {
+     "t": "2026-11-14T05:32:15",
+     "c7": 0.0,
+     "step": 63.0
+    },
+    {
+     "t": "2026-11-14T06:09:21",
+     "c7": 0.0,
+     "step": 71.0
+    },
+    {
+     "t": "2026-11-14T06:51:39",
+     "c7": 0.0,
+     "step": 31.0
+    },
+    {
+     "t": "2026-11-14T07:32:44",
+     "c7": 0.0,
+     "step": 30.5
+    },
+    {
+     "t": "2026-11-14T08:19:02",
+     "c7": 0.0,
+     "step": 38.8
+    },
+    {
+     "t": "2026-11-14T08:57:46",
+     "c7": 0.0,
+     "step": 35.5
+    },
+    {
+     "t": "2026-11-14T09:39:57",
+     "c7": 0.0,
+     "step": 46.5
+    },
+    {
+     "t": "2026-11-14T10:23:28",
+     "c7": 0.0,
+     "step": 49.4
+    },
+    {
+     "t": "2026-11-14T11:04:12",
+     "c7": 0.0,
+     "step": 44.2
+    },
+    {
+     "t": "2026-11-14T11:50:44",
+     "c7": 0.0,
+     "step": 57.5
+    },
+    {
+     "t": "2026-11-14T12:30:00",
+     "c7": 0.0039,
+     "step": 66.0
+    },
+    {
+     "t": "2026-11-14T13:13:08",
+     "c7": 0.0,
+     "step": 42.6
+    },
+    {
+     "t": "2026-11-14T13:50:50",
+     "c7": 0.0,
+     "step": 79.6
+    },
+    {
+     "t": "2026-11-14T14:31:41",
+     "c7": 0.0078,
+     "step": 57.5
+    },
+    {
+     "t": "2026-11-14T15:17:23",
+     "c7": 0.0,
+     "step": 66.3
+    },
+    {
+     "t": "2026-11-14T15:59:21",
+     "c7": 0.0,
+     "step": 40.2
+    },
+    {
+     "t": "2026-11-14T16:39:36",
+     "c7": 0.0,
+     "step": 41.0
+    },
+    {
+     "t": "2026-11-14T17:25:12",
+     "c7": 0.0,
+     "step": 35.8
+    },
+    {
+     "t": "2026-11-14T18:06:17",
+     "c7": 0.0,
+     "step": 34.2
+    },
+    {
+     "t": "2026-11-15T07:44:52",
+     "c7": 0.0,
+     "step": 56.8
+    },
+    {
+     "t": "2026-11-15T08:27:07",
+     "c7": 0.0,
+     "step": 28.8
+    },
+    {
+     "t": "2026-11-15T09:09:22",
+     "c7": 0.0,
+     "step": 35.5
+    },
+    {
+     "t": "2026-11-15T09:49:51",
+     "c7": 0.0,
+     "step": 24.5
+    },
+    {
+     "t": "2026-11-15T10:45:55",
+     "c7": 0.0039,
+     "step": 28.6
+    },
+    {
+     "t": "2026-11-15T11:28:04",
+     "c7": 0.0,
+     "step": 71.6
+    },
+    {
+     "t": "2026-11-15T12:10:11",
+     "c7": 0.0,
+     "step": 78.4
+    },
+    {
+     "t": "2026-11-15T12:56:28",
+     "c7": 0.0,
+     "step": 236.5
+    },
+    {
+     "t": "2026-11-15T13:34:09",
+     "c7": 0.0,
+     "step": 24.5
+    },
+    {
+     "t": "2026-11-15T15:09:45",
+     "c7": 0.0,
+     "step": 35.5
+    },
+    {
+     "t": "2026-11-15T15:51:38",
+     "c7": 0.0,
+     "step": 30.7
+    },
+    {
+     "t": "2026-11-15T16:36:05",
+     "c7": 0.0,
+     "step": 60.1
+    },
+    {
+     "t": "2026-11-15T17:16:58",
+     "c7": 0.0,
+     "step": 68.1
+    },
+    {
+     "t": "2026-11-15T17:55:12",
+     "c7": 0.0,
+     "step": 43.1
+    },
+    {
+     "t": "2026-11-15T18:39:58",
+     "c7": 0.0,
+     "step": 37.3
+    },
+    {
+     "t": "2026-11-15T19:17:56",
+     "c7": 0.0,
+     "step": 31.1
+    },
+    {
+     "t": "2026-11-15T20:00:08",
+     "c7": 0.0,
+     "step": 25.8
+    },
+    {
+     "t": "2026-11-15T20:40:52",
+     "c7": 0.0039,
+     "step": 57.2
+    },
+    {
+     "t": "2026-11-15T21:25:21",
+     "c7": 0.0,
+     "step": 65.6
+    },
+    {
+     "t": "2026-11-15T22:06:03",
+     "c7": 0.0,
+     "step": 73.9
+    },
+    {
+     "t": "2026-11-15T22:47:12",
+     "c7": 0.0,
+     "step": 80.6
+    },
+    {
+     "t": "2026-11-15T23:28:04",
+     "c7": 0.0,
+     "step": 86.6
+    },
+    {
+     "t": "2026-11-16T00:10:20",
+     "c7": 0.0,
+     "step": 38.3
+    },
+    {
+     "t": "2026-11-16T00:53:14",
+     "c7": 0.0,
+     "step": 37.2
+    },
+    {
+     "t": "2026-11-16T01:35:05",
+     "c7": 0.0,
+     "step": 65.7
+    },
+    {
+     "t": "2026-11-16T02:16:16",
+     "c7": 0.0,
+     "step": 39.7
+    },
+    {
+     "t": "2026-11-16T02:59:05",
+     "c7": 0.0,
+     "step": 51.5
+    },
+    {
+     "t": "2026-11-16T03:41:31",
+     "c7": 0.0,
+     "step": 49.5
+    },
+    {
+     "t": "2026-11-16T04:25:20",
+     "c7": 0.0039,
+     "step": 36.3
+    },
+    {
+     "t": "2026-11-16T05:06:55",
+     "c7": 0.0,
+     "step": 50.5
+    },
+    {
+     "t": "2026-11-16T05:48:34",
+     "c7": 0.0,
+     "step": 36.1
+    },
+    {
+     "t": "2026-11-16T06:29:39",
+     "c7": 0.0,
+     "step": 48.6
+    },
+    {
+     "t": "2026-11-16T07:11:09",
+     "c7": 0.0,
+     "step": 48.6
+    },
+    {
+     "t": "2026-11-16T07:54:01",
+     "c7": 0.0039,
+     "step": 46.4
+    },
+    {
+     "t": "2026-11-16T08:36:26",
+     "c7": 0.0039,
+     "step": 30.6
+    },
+    {
+     "t": "2026-11-16T09:16:39",
+     "c7": 0.0039,
+     "step": 45.6
+    },
+    {
+     "t": "2026-11-16T09:59:34",
+     "c7": 0.0078,
+     "step": 41.4
+    },
+    {
+     "t": "2026-11-16T10:42:39",
+     "c7": 0.0039,
+     "step": 23.7
+    },
+    {
+     "t": "2026-11-16T11:24:47",
+     "c7": 0.0,
+     "step": 32.0
+    },
+    {
+     "t": "2026-11-16T12:07:03",
+     "c7": 0.0,
+     "step": 32.7
+    },
+    {
+     "t": "2026-11-16T12:47:07",
+     "c7": 0.0039,
+     "step": 36.6
+    },
+    {
+     "t": "2026-11-16T13:31:49",
+     "c7": 0.0078,
+     "step": 43.1
+    },
+    {
+     "t": "2026-11-16T14:09:47",
+     "c7": 0.0039,
+     "step": 34.5
+    },
+    {
+     "t": "2026-11-16T14:52:17",
+     "c7": 0.0,
+     "step": 41.1
+    },
+    {
+     "t": "2026-11-16T15:33:21",
+     "c7": 0.0039,
+     "step": 51.7
+    },
+    {
+     "t": "2026-11-16T16:15:20",
+     "c7": 0.0,
+     "step": 40.2
+    },
+    {
+     "t": "2026-11-16T16:58:09",
+     "c7": 0.0,
+     "step": 36.6
+    },
+    {
+     "t": "2026-11-16T17:39:36",
+     "c7": 0.0,
+     "step": 37.2
+    },
+    {
+     "t": "2026-11-16T18:21:27",
+     "c7": 0.0,
+     "step": 26.5
+    },
+    {
+     "t": "2026-11-16T19:01:59",
+     "c7": 0.0,
+     "step": 32.8
+    },
+    {
+     "t": "2026-11-16T19:43:32",
+     "c7": 0.0,
+     "step": 30.1
+    },
+    {
+     "t": "2026-11-16T20:26:32",
+     "c7": 0.0,
+     "step": 50.0
+    },
+    {
+     "t": "2026-11-16T21:06:42",
+     "c7": 0.0,
+     "step": 59.7
+    },
+    {
+     "t": "2026-11-16T21:49:09",
+     "c7": 0.0039,
+     "step": 40.8
+    },
+    {
+     "t": "2026-11-16T22:30:55",
+     "c7": 0.0,
+     "step": 45.9
+    },
+    {
+     "t": "2026-11-16T23:14:16",
+     "c7": 0.0117,
+     "step": 40.7
+    },
+    {
+     "t": "2026-11-17T00:39:01",
+     "c7": 0.0,
+     "step": 29.4
+    },
+    {
+     "t": "2026-11-17T01:19:24",
+     "c7": 0.0,
+     "step": 44.4
+    },
+    {
+     "t": "2026-11-17T02:02:44",
+     "c7": 0.0,
+     "step": 54.9
+    },
+    {
+     "t": "2026-11-17T02:44:37",
+     "c7": 0.0,
+     "step": 32.3
+    },
+    {
+     "t": "2026-11-17T03:28:28",
+     "c7": 0.0,
+     "step": 39.0
+    },
+    {
+     "t": "2026-11-17T04:11:32",
+     "c7": 0.0,
+     "step": 50.6
+    },
+    {
+     "t": "2026-11-17T04:52:28",
+     "c7": 0.0,
+     "step": 46.6
+    },
+    {
+     "t": "2026-11-17T05:34:49",
+     "c7": 0.0,
+     "step": 56.1
+    },
+    {
+     "t": "2026-11-17T06:18:04",
+     "c7": 0.0,
+     "step": 44.7
+    },
+    {
+     "t": "2026-11-17T07:01:21",
+     "c7": 0.0039,
+     "step": 30.5
+    },
+    {
+     "t": "2026-11-17T07:43:28",
+     "c7": 0.0078,
+     "step": 39.1
+    },
+    {
+     "t": "2026-11-17T08:29:16",
+     "c7": 0.0,
+     "step": 39.7
+    },
+    {
+     "t": "2026-11-17T09:11:10",
+     "c7": 0.0,
+     "step": 63.3
+    },
+    {
+     "t": "2026-11-17T09:51:35",
+     "c7": 0.0,
+     "step": 50.2
+    },
+    {
+     "t": "2026-11-17T11:15:24",
+     "c7": 0.0078,
+     "step": 25.9
+    },
+    {
+     "t": "2026-11-17T11:55:06",
+     "c7": 0.0078,
+     "step": 52.9
+    },
+    {
+     "t": "2026-11-17T12:35:27",
+     "c7": 0.0078,
+     "step": 36.1
+    },
+    {
+     "t": "2026-11-17T13:18:16",
+     "c7": 0.0039,
+     "step": 41.9
+    },
+    {
+     "t": "2026-11-17T14:00:56",
+     "c7": 0.0,
+     "step": 57.7
+    },
+    {
+     "t": "2026-11-17T17:43:16",
+     "c7": 0.0,
+     "step": 78.6
+    },
+    {
+     "t": "2026-11-18T02:27:19",
+     "c7": 0.0,
+     "step": 51.9
+    },
+    {
+     "t": "2026-11-18T03:09:33",
+     "c7": 0.0,
+     "step": 63.9
+    },
+    {
+     "t": "2026-11-18T03:50:39",
+     "c7": 0.0,
+     "step": 43.5
+    },
+    {
+     "t": "2026-11-18T04:33:51",
+     "c7": 0.0,
+     "step": 28.0
+    },
+    {
+     "t": "2026-11-18T05:15:05",
+     "c7": 0.0,
+     "step": 61.8
+    },
+    {
+     "t": "2026-11-18T05:56:55",
+     "c7": 0.0,
+     "step": 32.4
+    },
+    {
+     "t": "2026-11-18T06:43:17",
+     "c7": 0.0,
+     "step": 46.0
+    },
+    {
+     "t": "2026-11-18T07:24:17",
+     "c7": 0.0078,
+     "step": 34.1
+    },
+    {
+     "t": "2026-11-18T08:03:22",
+     "c7": 0.0078,
+     "step": 27.9
+    },
+    {
+     "t": "2026-11-18T10:05:28",
+     "c7": 0.0039,
+     "step": 28.4
+    },
+    {
+     "t": "2026-11-18T10:46:16",
+     "c7": 0.0078,
+     "step": 37.1
+    },
+    {
+     "t": "2026-11-18T11:26:01",
+     "c7": 0.0,
+     "step": 34.5
+    },
+    {
+     "t": "2026-11-18T17:10:06",
+     "c7": 0.0078,
+     "step": 62.4
+    },
+    {
+     "t": "2026-11-18T17:52:02",
+     "c7": 0.0,
+     "step": 73.7
+    },
+    {
+     "t": "2026-11-18T18:33:23",
+     "c7": 0.0,
+     "step": 53.3
+    },
+    {
+     "t": "2026-11-18T19:15:42",
+     "c7": 0.0,
+     "step": 30.1
+    },
+    {
+     "t": "2026-11-18T21:15:08",
+     "c7": 0.0,
+     "step": 59.6
+    },
+    {
+     "t": "2026-11-18T22:00:21",
+     "c7": 0.0039,
+     "step": 41.6
+    },
+    {
+     "t": "2026-11-18T22:41:24",
+     "c7": 0.0039,
+     "step": 41.0
+    },
+    {
+     "t": "2026-11-18T23:22:06",
+     "c7": 0.0117,
+     "step": 28.0
+    },
+    {
+     "t": "2026-11-19T00:04:21",
+     "c7": 0.0,
+     "step": 65.6
+    },
+    {
+     "t": "2026-11-19T00:47:18",
+     "c7": 0.0156,
+     "step": 63.5
+    },
+    {
+     "t": "2026-11-19T01:27:41",
+     "c7": 0.0352,
+     "step": 47.7
+    },
+    {
+     "t": "2026-11-19T02:10:40",
+     "c7": 0.0352,
+     "step": 27.6
+    },
+    {
+     "t": "2026-11-19T02:52:45",
+     "c7": 0.0156,
+     "step": 65.3
+    },
+    {
+     "t": "2026-11-19T03:37:02",
+     "c7": 0.0273,
+     "step": 26.8
+    },
+    {
+     "t": "2026-11-19T04:17:42",
+     "c7": 0.0273,
+     "step": 42.1
+    },
+    {
+     "t": "2026-11-19T04:57:09",
+     "c7": 0.0078,
+     "step": 47.1
+    },
+    {
+     "t": "2026-11-19T05:38:39",
+     "c7": 0.0,
+     "step": 24.5
+    },
+    {
+     "t": "2026-11-19T06:21:55",
+     "c7": 0.0078,
+     "step": 38.3
+    },
+    {
+     "t": "2026-11-19T07:01:46",
+     "c7": 0.0,
+     "step": 48.2
+    },
+    {
+     "t": "2026-11-19T07:45:46",
+     "c7": 0.0,
+     "step": 40.3
+    },
+    {
+     "t": "2026-11-19T08:28:00",
+     "c7": 0.0039,
+     "step": 47.0
+    },
+    {
+     "t": "2026-11-19T09:09:15",
+     "c7": 0.0,
+     "step": 24.1
+    },
+    {
+     "t": "2026-11-19T09:50:16",
+     "c7": 0.0039,
+     "step": 45.4
+    },
+    {
+     "t": "2026-11-19T10:29:27",
+     "c7": 0.0,
+     "step": 32.6
+    },
+    {
+     "t": "2026-11-19T11:11:00",
+     "c7": 0.0,
+     "step": 36.5
+    },
+    {
+     "t": "2026-11-19T11:51:56",
+     "c7": 0.0,
+     "step": 50.8
+    },
+    {
+     "t": "2026-11-19T17:12:40",
+     "c7": 0.0,
+     "step": 33.0
+    },
+    {
+     "t": "2026-11-19T17:51:53",
+     "c7": 0.0,
+     "step": 41.9
+    },
+    {
+     "t": "2026-11-19T18:31:11",
+     "c7": 0.0,
+     "step": 30.7
+    },
+    {
+     "t": "2026-11-19T19:14:41",
+     "c7": 0.0,
+     "step": 34.0
+    },
+    {
+     "t": "2026-11-19T19:57:17",
+     "c7": 0.0,
+     "step": 39.6
+    },
+    {
+     "t": "2026-11-19T20:41:53",
+     "c7": 0.0,
+     "step": 76.0
+    },
+    {
+     "t": "2026-11-19T21:22:46",
+     "c7": 0.0,
+     "step": 52.6
+    },
+    {
+     "t": "2026-11-19T22:06:56",
+     "c7": 0.0,
+     "step": 55.2
+    },
+    {
+     "t": "2026-11-19T22:49:35",
+     "c7": 0.0,
+     "step": 63.2
+    },
+    {
+     "t": "2026-11-19T23:33:33",
+     "c7": 0.0,
+     "step": 70.7
+    },
+    {
+     "t": "2026-11-20T00:16:41",
+     "c7": 0.0,
+     "step": 76.8
+    },
+    {
+     "t": "2026-11-20T00:59:29",
+     "c7": 0.0,
+     "step": 82.3
+    },
+    {
+     "t": "2026-11-20T01:42:06",
+     "c7": 0.0,
+     "step": 40.5
+    },
+    {
+     "t": "2026-11-20T02:23:25",
+     "c7": 0.0117,
+     "step": 30.9
+    },
+    {
+     "t": "2026-11-20T03:04:21",
+     "c7": 0.0273,
+     "step": 43.7
+    },
+    {
+     "t": "2026-11-20T03:45:18",
+     "c7": 0.0469,
+     "step": 28.0
+    },
+    {
+     "t": "2026-11-20T04:28:07",
+     "c7": 0.082,
+     "step": 35.5
+    },
+    {
+     "t": "2026-11-20T05:07:33",
+     "c7": 0.0898,
+     "step": 42.0
+    },
+    {
+     "t": "2026-11-20T05:50:19",
+     "c7": 0.1016,
+     "step": 53.5
+    },
+    {
+     "t": "2026-11-20T06:30:49",
+     "c7": 0.1055,
+     "step": 63.0
+    },
+    {
+     "t": "2026-11-20T07:13:23",
+     "c7": 0.1016,
+     "step": 70.7
+    },
+    {
+     "t": "2026-11-20T07:55:55",
+     "c7": 0.1133,
+     "step": 76.6
+    }
+   ]
+  },
+  "sweeps": [
+   {
+    "island": "whitewolf-cuda",
+    "t": "2026-11-13T21:02:55",
+    "job": "x-whitewolf-cuda-2557",
+    "step": 1179,
+    "before_c7": 0.0117,
+    "after_c7": 0.0039,
+    "nearest": {
+     "d": 23.0,
+     "island": "calber-cuda",
+     "job": "x-calber-cuda-3602",
+     "c7": 0.0
+    }
+   },
+   {
+    "island": "boburner-cuda",
+    "t": "2026-11-16T04:02:26",
+    "job": "x-boburner-cuda-1766",
+    "step": 1150,
+    "before_c7": 0.2188,
+    "after_c7": 0.0078,
+    "nearest": {
+     "d": 22.4,
+     "island": "calber-cuda",
+     "job": "x-calber-cuda-3731",
+     "c7": 0.0
+    }
+   },
+   {
+    "island": "calber-cuda",
+    "t": "2026-11-20T08:02:42",
+    "job": "x-calber-cuda-3896",
+    "step": 321,
+    "before_c7": 0.0,
+    "after_c7": 0.1211,
+    "nearest": {
+     "d": 22.5,
+     "island": "whitewolf-cuda",
+     "job": "x-whitewolf-cuda-2764",
+     "c7": 0.1016
+    }
+   }
+  ],
+  "now": {
+   "boburner-cuda": {
+    "c7": 0.0117,
+    "lost": [
+     "C7 a pillbox from outside its ring",
+     "M3 the @ maze: take the pillbox at its centre"
+    ],
+    "shares": {
+     "B1 breach the walled base": 1.0,
+     "C1 fire at an enemy in reach": 1.0,
+     "C2 an enemy behind": 1.0,
+     "C7 a pillbox from outside its ring": 0.012,
+     "C8 out of a pillbox's ring": 0.883,
+     "C19 two pillboxes, one at a time from outside their rings": 0.0,
+     "C21 alone: kite the one that comes for you": 0.0,
+     "F1 into the trees": 0.0,
+     "F2 round the trees": 1.0,
+     "F3 the lurker in the trees": 0.336,
+     "K1 the beacon camp: a beacon, a castle that rises, a second to raze": 1.0,
+     "K2 the corridors: two beacons, then the castle in the far corner": 1.0,
+     "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle": 1.0,
+     "M0 one bar: round the corner to the pillbox": 0.961,
+     "M1 the S maze: take the pillbox at its end": 1.0,
+     "M2 the 5 maze: take the pillbox in its bowl": 1.0,
+     "M3 the @ maze: take the pillbox at its centre": 0.879,
+     "N0 one bar: round the corner to its far side": 1.0,
+     "N1 the S maze: reach its end": 1.0,
+     "N2 the 5 maze: reach its bowl": 1.0,
+     "N3 the @ maze: reach its centre": 1.0,
+     "T1 take a pillbox": 1.0,
+     "T2 take the base": 1.0,
+     "T3 build a base: take the ground and hold it": 0.809
+    },
+    "last": "2026-11-20T07:47:28",
+    "seg_min": 47,
+    "since_lean": 14
+   },
+   "calber-cuda": {
+    "c7": 0.1133,
+    "lost": [
+     "C7 a pillbox from outside its ring"
+    ],
+    "shares": {
+     "B1 breach the walled base": 1.0,
+     "C1 fire at an enemy in reach": 1.0,
+     "C2 an enemy behind": 1.0,
+     "C7 a pillbox from outside its ring": 0.113,
+     "C8 out of a pillbox's ring": 0.852,
+     "C19 two pillboxes, one at a time from outside their rings": 0.0,
+     "C21 alone: kite the one that comes for you": 0.0,
+     "F1 into the trees": 0.0,
+     "F2 round the trees": 1.0,
+     "F3 the lurker in the trees": 0.348,
+     "K1 the beacon camp: a beacon, a castle that rises, a second to raze": 1.0,
+     "K2 the corridors: two beacons, then the castle in the far corner": 1.0,
+     "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle": 1.0,
+     "M0 one bar: round the corner to the pillbox": 1.0,
+     "M1 the S maze: take the pillbox at its end": 1.0,
+     "M2 the 5 maze: take the pillbox in its bowl": 1.0,
+     "M3 the @ maze: take the pillbox at its centre": 1.0,
+     "N0 one bar: round the corner to its far side": 1.0,
+     "N1 the S maze: reach its end": 0.996,
+     "N2 the 5 maze: reach its bowl": 1.0,
+     "N3 the @ maze: reach its centre": 1.0,
+     "T1 take a pillbox": 1.0,
+     "T2 take the base": 0.977,
+     "T3 build a base: take the ground and hold it": 0.75
+    },
+    "last": "2026-11-20T08:34:11",
+    "seg_min": 31,
+    "since_lean": 23
+   },
+   "whitewolf-cuda": {
+    "c7": 0.1133,
+    "lost": [
+     "C7 a pillbox from outside its ring"
+    ],
+    "shares": {
+     "B1 breach the walled base": 1.0,
+     "C1 fire at an enemy in reach": 0.996,
+     "C2 an enemy behind": 1.0,
+     "C7 a pillbox from outside its ring": 0.113,
+     "C8 out of a pillbox's ring": 0.871,
+     "C19 two pillboxes, one at a time from outside their rings": 0.0,
+     "C21 alone: kite the one that comes for you": 0.0,
+     "F1 into the trees": 0.0,
+     "F2 round the trees": 1.0,
+     "F3 the lurker in the trees": 0.34,
+     "K1 the beacon camp: a beacon, a castle that rises, a second to raze": 1.0,
+     "K2 the corridors: two beacons, then the castle in the far corner": 1.0,
+     "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle": 1.0,
+     "M0 one bar: round the corner to the pillbox": 1.0,
+     "M1 the S maze: take the pillbox at its end": 1.0,
+     "M2 the 5 maze: take the pillbox in its bowl": 1.0,
+     "M3 the @ maze: take the pillbox at its centre": 1.0,
+     "N0 one bar: round the corner to its far side": 1.0,
+     "N1 the S maze: reach its end": 1.0,
+     "N2 the 5 maze: reach its bowl": 1.0,
+     "N3 the @ maze: reach its centre": 1.0,
+     "T1 take a pillbox": 1.0,
+     "T2 take the base": 1.0,
+     "T3 build a base: take the ground and hold it": 0.852
+    },
+    "last": "2026-11-20T07:55:55",
+    "seg_min": 43,
+    "since_lean": 16
+   }
+  },
+  "migrants": {
+   "boburner-cuda": {
+    "calber-cuda": {
+     "held": [],
+     "brings": [
+      "M3 the @ maze: take the pillbox at its centre"
+     ],
+     "copies": 8
+    },
+    "whitewolf-cuda": {
+     "held": [],
+     "brings": [
+      "M3 the @ maze: take the pillbox at its centre"
+     ],
+     "copies": 8
+    }
+   },
+   "calber-cuda": {
+    "boburner-cuda": {
+     "refused": true,
+     "held": [],
+     "brings": [],
+     "copies": 0
+    },
+    "whitewolf-cuda": {
+     "held": [],
+     "brings": [],
+     "copies": 1
+    }
+   },
+   "whitewolf-cuda": {
+    "boburner-cuda": {
+     "refused": true,
+     "held": [],
+     "brings": [],
+     "copies": 0
+    },
+    "calber-cuda": {
+     "held": [],
+     "brings": [],
+     "copies": 1
+    }
+   }
+  },
+  "since": "2026-11-12"
+ },
+ "stages": [
+  {
+   "key": "read",
+   "name": "Read the fight",
+   "what": "odds, who is coming",
+   "slot": 1,
+   "families": [
+    "odds",
+    "memory",
+    "front"
+   ]
+  },
+  {
+   "key": "decide",
+   "name": "Choose a posture",
+   "what": "posture, the ladder",
+   "slot": 2,
+   "families": [
+    "posture",
+    "auto",
+    "advance",
+    "score",
+    "intrusion"
+   ]
+  },
+  {
+   "key": "target",
+   "name": "Pick a target",
+   "what": "whom the turret wants",
+   "slot": 3,
+   "families": [
+    "target"
+   ]
+  },
+  {
+   "key": "move",
+   "name": "Drive",
+   "what": "smooth, kite, wingman",
+   "slot": 4,
+   "families": [
+    "smooth",
+    "smooth, split",
+    "stand",
+    "kite",
+    "column",
+    "rotation",
+    "wingman",
+    "escort",
+    "crossing",
+    "landfall"
+   ]
+  },
+  {
+   "key": "survive",
+   "name": "Stay alive",
+   "what": "dodge, duck, go home",
+   "slot": 5,
+   "families": [
+    "dodge",
+    "duck",
+    "survival"
+   ]
+  },
+  {
+   "key": "fire",
+   "name": "Spend",
+   "what": "longshots, drones",
+   "slot": 7,
+   "families": [
+    "spending",
+    "temper",
+    "intuition",
+    "skill"
+   ]
+  },
+  {
+   "key": "build",
+   "name": "Build and supply",
+   "what": "ore and oil runs, castle, roads, crews",
+   "slot": 6,
+   "families": [
+    "castle",
+    "posts",
+    "connect",
+    "cycle",
+    "improvement",
+    "island",
+    "bridge jobs",
+    "ore",
+    "oil",
+    "city",
+    "crew",
+    "mines",
+    "resupply"
+   ]
+  },
+  {
+   "key": "team",
+   "name": "Talk",
+   "what": "pings, roles, brains, patches",
+   "slot": 8,
+   "families": [
+    "pings",
+    "team",
+    "roles",
+    "brain",
+    "patch",
+    "duel"
+   ]
+  }
+ ]
+}

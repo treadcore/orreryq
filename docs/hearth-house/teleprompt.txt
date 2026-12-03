@@ -1,0 +1,52 @@
+The House, Measured: the narration, at 150 words a minute (7:44)
+
+[0:00] THE FIGURES THE ROOM WAS HELD BY
+Until this morning, the program that holds the room believed three things about the house. It warms by one degree for four point two megajoules. It loses sixty-six watts for each degree over the weather. And it gets thirty-seven watts from everything else. Twelve hours ahead, those figures said the room would be two degrees colder than it was.
+
+[0:26] TITLE
+The House, Measured. Ten days of the fleet's heat, the doors and the oven taken out, and the figures the hold now uses.
+
+[0:38] TEN DAYS AND EIGHTEEN HOURS
+Since the sixteenth of November the fleet has been the only heater. Here is the room, ten minutes a point, for ten days and eighteen hours. The outside, at two airports. The fleet's watts, which the hold moves up and down to keep the room near eighty. And the doors. The room falls five degrees in twenty minutes, and is back within the hour.
+
+[1:06] ONE BALANCE, EVERY TERM FOUND
+The room is one store of heat. Its temperature and the weather are read. So are the fleet's watts, by a model, and the sun, from its height and the airport's cloud. The heat capacity is fitted: six point two five megajoules a degree. The loss, sixty-three watts a degree. The heat nothing reads, one hundred and fifty-four watts. And the sun, up to five hundred and forty watts at a clear noon.
+
+[1:38] HOW THE FIGURES ARE FOUND
+How are they found? A Kalman filter carries the room from one line to the next by the balance, and compares it with the thermometers. The difference is its surprise. The four figures are moved until the surprises are smallest. A surprise beyond one and a half standard deviations counts in proportion, not by its square, so one wild ten minutes cannot drag the figures. Then every stretch whose surprise passed four is taken out, and the fit is made again.
+
+[2:13] DOORS IN THE MORNING, THE KITCHEN AT NIGHT
+Twenty-six stretches the balance cannot describe. Eighteen cold. Eleven of them begin between seven and ten in the morning. That is the door. Eight warm. Five begin between five and ten at night. That is the kitchen.
+
+[2:30] BOEING FIELD'S AIR
+Which airport? Boeing Field and SeaTac stand nearly a degree apart in a given hour, and Boeing Field is warmer in the afternoon. Fitted on each, the figures hardly change. But on Boeing Field's air the filter is surprised less, by fifty-one in the log likelihood. Paul was right. The hold reads Boeing Field now.
+
+[2:55] BEFORE, AND NOW
+Before, and now. The heat capacity, from four point two to six point two five megajoules a degree. The loss a degree, sixty-six to sixty-three: hardly changed. The heat nothing reads, thirty-seven watts to one hundred and fifty-four, and the sun. The time constant, nine point seven hours to twenty-seven and a half. And the air alone, after a door, about thirty-three minutes.
+
+[3:22] WHICH FIGURES PREDICT THE ROOM
+Are they better? Describing ten days is not predicting the eleventh. So the record was cut in half. Each half was fitted alone, and made to predict the other, from every hour. The figures the hold used until today missed by one point two eight degrees at six hours, and always low. The new figures, on hours they had not seen, by zero point seven six. The guess in the code until the eighteenth missed by five.
+
+[3:56] WHAT IS LEFT: A WANDER OVER DAYS
+What is left? Twelve hours ahead, from every hour. The old figures sit about two degrees too cold. The new ones sit near nought. But both lines wander together, two degrees over days. That is heat nothing reads, coming and going. The rest of the flat cooling. The neighbours. It needs a thermometer there, or the flat's own meter.
+
+[4:22] THE DAYS' OWN BALANCE
+A check that needs no filter. Over a whole day the room hardly changes, so the day's watts lie on a line against how far the room stood over the outside. The slope is the loss: sixty-four watts a degree, give or take twelve. The step of the seventeenth of November said one hundred and twenty-one. On a cold day the two lines agree. On the warm days they part, and the days fall on sixty-four.
+
+[4:55] THE AIR'S OWN CLOCK
+One store has no answer for a door. Six megajoules cannot lose five degrees in twenty minutes. What falls is the air. What warms it back is the walls and the furniture, which kept their heat. Measured against where the room would be without the door, the air comes back with a time constant of about thirty-three minutes.
+
+[5:21] CALCULATION: THE BUDGET AT 08:41
+What the hold does now. At eight forty-one this morning the room stood a quarter degree over its target, rising forty-three hundredths of a degree an hour. The loss term: sixteen watts. The capacity term: seven hundred and forty-seven. The budget, minus seven hundred and sixty-three watts, held at six hundred. With the old capacity it was five hundred and eighteen. A moving room now asks for half as much again.
+
+[5:52] CALCULATION: THE COLDEST NIGHT IT CAN HOLD
+How cold can it be outside and the fleet still hold eighty? At its most, about thirteen hundred and fifty watts, with the other heat of one hundred and fifty-four. Divided by the loss, sixty-three, that is twenty-three point nine degrees over the weather. So the fleet holds eighty down to about two point eight degrees outside. On the nights of the twentieth and twenty-first it was one to three, and the room fell to twenty-five.
+
+[6:25] WHAT CHANGED IN ORRERY
+What changed in Orrery. A new tool fits the house, and says whether to believe it. The hold takes the fit's heat capacity and loss, when the fit is believed and less than eight days old. It took them at eight thirty-six this morning. The fit runs again once a day. The outside is Boeing Field. And the heat diagram says where its figures come from.
+
+[6:54] DONE, AND NOT DONE
+What is done, and what is not. The house is measured from ten days, and the figures predict hours they have not seen. The hold runs on them, and reads Boeing Field. Not done. How the loss and the hidden heat divide: the halves say sixty-nine and ninety. The wander of two degrees over days. The sun's term is the sun and the day together. And the watts are a model, not a meter.
+
+[7:26] THE CLOSE, AND THE CREDITS
+The house holds six and a quarter megajoules a degree, loses sixty-three watts a degree, and takes a day and three hours to answer. What it gets from things the fleet does not read is the open question.

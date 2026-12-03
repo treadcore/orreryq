@@ -22,6 +22,20 @@ what was, and a change is a sentence ("CSM off -> on"), not a verdict. Kernel an
 updates, shown and not flagged; firmware, the boot list, Secure Boot, CSM and the GPU are flagged, once
 a boot, until Accept says the new boot is the machine's normal.
 
+THE BOOT LIST IS READ BY NAME, NOT COUNTED (26 November). Until then it was a number, and calber's went
+11, 10, 11 over three boots and raised a flag each time, for a USB card reader ("Generic STORAGE DEVICE
+9451") that the firmware lists when it is plugged in. A count cannot tell that from the entry that
+matters going missing, which is what it was put there to catch (8 November: a cleared CMOS leaves two
+entries of eleven). So the list is now three facts. `loaders` is every entry that is not the firmware's
+own word for a device, the operating systems: FLAGGED when it changes, with `booted from`. `devices` is
+every entry that is (BBS, a USB port, a network card), each marked removable when the machine holds a removable or USB disk of that
+name as it is read: a removable device coming or going is SAID (the boot's `explained`) and never
+flagged; a fixed one is shown. And because a disk that has died also leaves the firmware's list, and
+that must not go quiet with it, `disks` is the machine's own fixed disks from /sys/block, model and
+size, FLAGGED when one is gone or new. A boot compared with a record from before the names is judged
+on the count as before, with one inference allowed and written down: a list that GREW by no more than
+the removable devices it now holds, still booting from the same entry, grew by those.
+
 CSM IS READ AS THE LEGACY MP TABLE IN THE KERNEL'S LOG. On calber the table is there with CSM on and
 absent with it off (Friday's F15 report, and this morning); another board may keep one either way,
 which the comparison absorbs, because it compares a machine with itself.
@@ -40,9 +54,12 @@ import time
 
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", "ControlPath=~/.ssh/hk-%C", "-o", "ControlPersist=10m", "-o", "ConnectTimeout=8", "-o", "ServerAliveInterval=15"]
 # Flagged when they change between boots; the rest are shown.
-FLAGGED = ("firmware", "board", "uefi", "csm", "secure_boot", "boot_entry", "boot_entries", "gpu")
+FLAGGED = ("firmware", "board", "uefi", "csm", "secure_boot", "boot_entry", "boot_entries", "loaders", "disks", "gpu")
+SHOWN = ("devices", "kernel", "system")
 NAMES = {"firmware": "firmware", "board": "board", "uefi": "UEFI", "csm": "CSM", "secure_boot": "Secure Boot",
-         "boot_entry": "booted from", "boot_entries": "boot entries", "gpu": "GPU", "kernel": "kernel", "system": "system"}
+         "boot_entry": "booted from", "boot_entries": "boot entries", "loaders": "the loaders in the boot list",
+         "devices": "the devices in the boot list", "disks": "disks", "gpu": "GPU", "kernel": "kernel", "system": "system"}
+REMOVABLE = " (removable)"
 
 # One script, every machine: key=value lines. ONLY_ID=1 stops after the boot's id; ISLANDS=1 reads the
 # crucible homes' island.state (QNAME is the queue's name, the remote home fleet/q-QNAME).
@@ -71,11 +88,44 @@ case "$(mokutil --sb-state 2>/dev/null | head -1)" in
   *enabled*) k secure_boot on ;;
   *disabled*) k secure_boot off ;;
 esac
+# The machine's own disks, as /sys/block has them: fixed ones for `disks` (model and size, a count where
+# several are alike), removable and USB ones by model for marking the firmware's device entries.
+fixed=; rem=
+for d in /sys/block/*; do
+  [ -e "$d/device" ] || continue
+  model=$(cat "$d/device/model" "$d/device/name" 2>/dev/null | head -1 | sed 's/  */ /g; s/^ //; s/ $//')
+  case "$(readlink -f "$d/device" 2>/dev/null)" in */usb[0-9]*) usb=1 ;; *) usb=0 ;; esac
+  if [ "$(cat "$d/removable" 2>/dev/null)" = 1 ] || [ "$usb" = 1 ]; then
+    [ -n "$model" ] && rem="$rem$model
+"
+  else
+    gb=$(awk '{printf "%.0f", $1 * 512 / 1e9}' "$d/size" 2>/dev/null)
+    [ "${gb:-0}" -gt 0 ] && fixed="$fixed${model:-$(basename "$d")} ${gb}GB
+"
+  fi
+done
+[ -n "$fixed" ] && k disks "$(printf '%s' "$fixed" | sort | uniq -c | awk '{n = $1; $1 = ""; sub(/^ /, ""); printf "%s%s%s", (NR > 1 ? "; " : ""), (n > 1 ? n " x " : ""), $0}')"
 if command -v efibootmgr >/dev/null 2>&1; then
-  e=$(efibootmgr 2>/dev/null)
+  e=$(efibootmgr -v 2>/dev/null) || e=$(efibootmgr 2>/dev/null)
+  e=$(printf '%s\n' "$e" | grep -E '^(BootCurrent|Boot[0-9A-Fa-f]{4})')
   cur=$(printf '%s\n' "$e" | sed -n 's/^BootCurrent: //p')
   k boot_entries "$(printf '%s\n' "$e" | grep -c '^Boot[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]')"
   [ -n "$cur" ] && k boot_entry "$(printf '%s\n' "$e" | awk -v c="Boot$cur" 'index($0, c) == 1 { sub(/^Boot[0-9A-Fa-f]+\*? ?/, ""); split($0, a, "\t"); print a[1]; exit }')"
+  # An entry whose path is the firmware's own word for a device (BBS, a USB port, a network card) is a
+  # device; every other is a loader, an operating system, named with its file where the path has one
+  # (whitewolf's Windows and Limine entries are vendor paths with none). A listing without paths (an old
+  # efibootmgr) is not divided: the count stands alone.
+  if printf '%s\n' "$e" | grep -q "$(printf '\t')"; then
+    k loaders "$(printf '%s\n' "$e" | awk -F '\t' 'function dev(p) { return p ~ /^BBS\(/ || (p !~ /File\(/ && p ~ /(USB\(|MAC\(|IPv[46]\()/) }
+      /^Boot[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]/ && !dev($2) { n = $1; sub(/^Boot[0-9A-Fa-f]+\*? ?/, "", n); sub(/ +$/, "", n); f = ""
+        if ($2 ~ /File\(/) { f = $2; sub(/.*File\(/, "", f); sub(/\).*/, "", f); f = " [" f "]" }
+        printf "%s%s%s", (c++ ? "; " : ""), n, f }')"
+    k devices "$(printf '%s\n' "$e" | awk -F '\t' -v rem="$rem" 'function dev(p) { return p ~ /^BBS\(/ || (p !~ /File\(/ && p ~ /(USB\(|MAC\(|IPv[46]\()/) }
+      BEGIN { nr = split(rem, R, "\n") }
+      /^Boot[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]/ && dev($2) { n = $1; sub(/^Boot[0-9A-Fa-f]+\*? ?/, "", n); sub(/ +$/, "", n); r = ""
+        for (i = 1; i <= nr; i++) if (length(R[i]) > 2 && index(n, R[i])) r = " (removable)"
+        printf "%s%s%s", (c++ ? "; " : ""), n, r }')"
+  fi
 fi
 command -v systemd-analyze >/dev/null 2>&1 && k timing "$(systemd-analyze 2>/dev/null | head -1)"
 command -v nvidia-smi >/dev/null 2>&1 && k gpu "$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader 2>&1 | head -4 | tr '\n' ';' | sed 's/;$//')"
@@ -173,14 +223,47 @@ def timing(text):
     return out
 
 
+def devices_of(text):
+    """The firmware's device entries as (fixed, removable), each a sorted list of names; a name stands
+    once for each entry that carries it (calber lists "SATA SSD" six times)."""
+    names = [d for d in (text or "").split("; ") if d]
+    return (sorted(d for d in names if not d.endswith(REMOVABLE)), sorted(d[:-len(REMOVABLE)] for d in names if d.endswith(REMOVABLE)))
+
+
 def changes(before, after):
-    """[key, was, now] for each fact the two boots both read and read differently."""
-    out = []
-    for k in FLAGGED + ("kernel", "system"):
-        a, b = (before or {}).get(k), (after or {}).get(k)
-        if a is not None and b is not None and a != b:
-            out.append([k, a, b])
-    return out
+    """([key, was, now] for each fact the two boots both read and read differently, and the sentences
+    of what changed and is explained: a removable device in the firmware's boot list, come or gone)."""
+    b, a = before or {}, after or {}
+    out, said = [], []
+    named = b.get("loaders") is not None and a.get("loaders") is not None
+    for k in FLAGGED + SHOWN:
+        x, y = b.get(k), a.get(k)
+        if x is None or y is None or x == y:
+            continue
+        if k == "boot_entries":
+            if named:
+                continue    # the names say what the count could only hint at
+            # A record from before the names, read against one with them: THE ONE INFERENCE. A list that
+            # grew by no more than the removable devices it now holds, booting from the same entry, grew
+            # by those. A list that shrank is not explained: what left it has no name on record.
+            _, rem = devices_of(a.get("devices"))
+            try:
+                grew = int(y) - int(x)
+            except ValueError:
+                grew = 0
+            if a.get("loaders") is not None and 0 < grew <= len(rem) and b.get("boot_entry") == a.get("boot_entry"):
+                said.append("boot entries %s -> %s: the list now holds %s, removable, and still boots from %s; the boot before was read as a count only, so this is inferred"
+                            % (x, y, ", ".join(rem), a.get("boot_entry") or "the same entry"))
+                continue
+        if k == "devices":
+            (fx, rx), (fy, ry) = devices_of(x), devices_of(y)
+            came, went = [d for d in ry if d not in rx], [d for d in rx if d not in ry]
+            if came or went:
+                said.append("the boot list's removable devices: %s" % "; ".join(([", ".join(came) + " came"] if came else []) + ([", ".join(went) + " went"] if went else [])))
+            if fx == fy:
+                continue    # only something removable came or went (or was newly known to be removable)
+        out.append([k, x, y])
+    return out, said
 
 
 def island_harm(i):
@@ -411,7 +494,7 @@ def check(qdir, force=False, only=None):
             r["before"] = {k: old.get(k) for k in ("id", "booted", "booted_at", "timing", "facts")}
             r.pop("accepted", None)
         before = r.get("before")
-        boot["changed"] = changes((before or {}).get("facts"), boot["facts"]) if before else []
+        boot["changed"], boot["explained"] = changes((before or {}).get("facts"), boot["facts"]) if before else ([], [])
         r["boot"] = boot
         when = now_iso(boot["booted"])[5:16].replace("T", " ")
         flagged = [c for c in boot["changed"] if c[0] in FLAGGED]

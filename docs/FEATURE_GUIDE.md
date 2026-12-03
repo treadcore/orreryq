@@ -76,8 +76,11 @@ a disk filling up, or a 10 Gb link not plugged in.
 ![Projects](features/live/2-projects.png)
 
 Which machine works on what: treadcore's census on the CPUs, crucible on the
-CUDA cards, with pause, stop and resume per machine and per project. *Look
-for:* a machine on no project, or a project paused and forgotten.
+CUDA cards, and Parliament Chess's net generations (labels on the lanes with
+PHP, training on a CUDA lane), with pause, stop and resume per machine and per
+project. Its planner shares the queue through `tools/plans/multi.py`; its
+record is `~/code/chess/docs/parliament-chess-lab-report.md`. *Look for:* a
+machine on no project, or a project paused and forgotten.
 
 ## 3. Queue
 
@@ -224,6 +227,28 @@ Days, Turnaround, Kept, GPU, Gauntlet and Hours.
 |---|---|
 | ![Generations, GPU](features/live/4-generations-gpu.png) | ![Generations, Gauntlet](features/live/4-generations-gauntlet.png) |
 | **GPU**: each generation's margin over the one before, the exams against the newest world generation, and the yardstick. | **Gauntlet**: each segment's weighed step on crucible's gauntlet against the bar, and why it was or was not elected. |
+
+### Lineage
+
+![Results, Lineage, Parliament Chess's timeline](features/live/4-lineage.png)
+
+Every project's generations drawn the same way: treadcore's promotions on the
+line, crucible's milestones, Parliament Chess's nets. A strip picks the
+project; the tabs are kinds of picture. **Timeline** (above): each
+generation's value and error against the value that means no better, kept
+ones filled, its z against its own bar under it, and up to six secondary
+measures. *Look for:* whether the kept ones stand clear of the line or sit in
+its noise.
+
+| | |
+|---|---|
+| ![Lineage, Changes](features/live/4-lineage-changes.png) | ![Lineage, Net](features/live/4-lineage-net.png) |
+| **Changes**: the colour chart, a row a generation, a column a named part, a cell how much that part moved (a block of weights for a net; a dial for treadcore, where the colour also says which way). *Look for:* a blank row (nothing moved) and a column that is always bright. | **Net**: the chosen generation's layers lit by their activations, the strongest wires between them; switched, the difference from the generation it began from. *Look for:* units that never fire. |
+| ![Lineage, Games](features/live/4-lineage-games.png) | ![Lineage, Tree](features/live/4-lineage-tree.png) |
+| **Games** (Parliament Chess): the chosen games replayed on a board, a Writ and a count named under it. | **Tree** (Parliament Chess): the known space as an icicle, a branch entered by pressing it; its styles with their rules; the table as its B-tree is stored. |
+
+**Films** lists every film of the project with its length and the generations
+it tells; Open plays one. A tab a project has no file for is not drawn.
 
 ### Recordings
 

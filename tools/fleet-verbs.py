@@ -100,6 +100,22 @@ def videos(q, argv):
     sys.exit(0)
 
 
+def lineage(q, argv):
+    # Results, Lineage (tools/report/lineage.py): `lineage [all|PROJECT]` writes the projects' documents again
+    # in the background, a few seconds to a minute; `lineage open|show PROJECT NAME` plays or shows a film one
+    # of PROJECT's documents names, by its file name. The tool looks the name up: no path reaches it.
+    a = argv[2:]
+    tool = os.path.join(HERE, "report", "lineage.py")
+    if a[:1] in (["open"], ["show"]):
+        r = subprocess.run([sys.executable, "-I", tool, q.d] + a, capture_output=True, text=True)
+        sys.stdout.write(r.stdout)
+        sys.stderr.write(r.stderr)
+        sys.exit(r.returncode)
+    background([sys.executable, "-I", tool, q.d] + (a[:1] or ["all"]))
+    print("lineage: the documents are being written again (plan/lineage)")
+    sys.exit(0)
+
+
 def crucible(q, argv):
     # `crucible elect`: the forest home elects the window's best at the planner's next pass (the planner's
     # gpu_force reads plan/crucible-elect and removes it): the best candidate since the last GPU generation
@@ -201,4 +217,4 @@ def hearth(q, argv):
     sys.exit(r.returncode)
 
 
-VERBS = {"hearth": hearth, "boots": boots, "nets": nets, "growth": growth, "recordings": recordings, "bridge": bridge, "montage": montage, "videos": videos, "crucible": crucible, "forget": forget}
+VERBS = {"hearth": hearth, "boots": boots, "nets": nets, "growth": growth, "recordings": recordings, "bridge": bridge, "montage": montage, "videos": videos, "crucible": crucible, "forget": forget, "lineage": lineage}

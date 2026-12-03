@@ -1,0 +1,322 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:06.800
+Until this morning, the program that holds the room believed three things about the house.
+
+00:00:06.800 --> 00:00:10.800
+It warms by one degree for four point two megajoules.
+
+00:00:10.800 --> 00:00:14.800
+It loses sixty-six watts for each degree over the weather.
+
+00:00:14.800 --> 00:00:18.000
+And it gets thirty-seven watts from everything else.
+
+00:00:18.000 --> 00:00:24.400
+Twelve hours ahead, those figures said the room would be two degrees colder than it was.
+
+00:00:27.000 --> 00:00:28.200
+The House, Measured.
+
+00:00:28.200 --> 00:00:36.200
+Ten days of the fleet's heat, the doors and the oven taken out, and the figures the hold now uses.
+
+00:00:38.800 --> 00:00:43.600
+Since the sixteenth of November the fleet has been the only heater.
+
+00:00:43.600 --> 00:00:49.200
+Here is the room, ten minutes a point, for ten days and eighteen hours.
+
+00:00:49.200 --> 00:00:51.200
+The outside, at two airports.
+
+00:00:51.200 --> 00:00:57.600
+The fleet's watts, which the hold moves up and down to keep the room near eighty.
+
+00:00:57.600 --> 00:00:58.800
+And the doors.
+
+00:00:58.800 --> 00:01:04.400
+The room falls five degrees in twenty minutes, and is back within the hour.
+
+00:01:07.000 --> 00:01:09.800
+The room is one store of heat.
+
+00:01:09.800 --> 00:01:12.600
+Its temperature and the weather are read.
+
+00:01:12.600 --> 00:01:19.800
+So are the fleet's watts, by a model, and the sun, from its height and the airport's cloud.
+
+00:01:19.800 --> 00:01:21.800
+The heat capacity is fitted:
+
+00:01:21.800 --> 00:01:24.600
+six point two five megajoules a degree.
+
+00:01:24.600 --> 00:01:27.000
+The loss, sixty-three watts a degree.
+
+00:01:27.000 --> 00:01:30.600
+The heat nothing reads, one hundred and fifty-four watts.
+
+00:01:30.600 --> 00:01:36.200
+And the sun, up to five hundred and forty watts at a clear noon.
+
+00:01:38.800 --> 00:01:40.400
+How are they found?
+
+00:01:40.400 --> 00:01:48.800
+A Kalman filter carries the room from one line to the next by the balance, and compares it with the thermometers.
+
+00:01:48.800 --> 00:01:50.800
+The difference is its surprise.
+
+00:01:50.800 --> 00:01:54.800
+The four figures are moved until the surprises are smallest.
+
+00:01:54.800 --> 00:02:04.800
+A surprise beyond one and a half standard deviations counts in proportion, not by its square, so one wild ten minutes cannot drag the figures.
+
+00:02:04.800 --> 00:02:11.200
+Then every stretch whose surprise passed four is taken out, and the fit is made again.
+
+00:02:13.800 --> 00:02:16.200
+Twenty-six stretches the balance cannot describe.
+
+00:02:16.200 --> 00:02:17.000
+Eighteen cold.
+
+00:02:17.000 --> 00:02:21.400
+Eleven of them begin between seven and ten in the morning.
+
+00:02:21.400 --> 00:02:23.000
+That is the door.
+
+00:02:23.000 --> 00:02:23.800
+Eight warm.
+
+00:02:23.800 --> 00:02:27.000
+Five begin between five and ten at night.
+
+00:02:27.000 --> 00:02:28.600
+That is the kitchen.
+
+00:02:31.200 --> 00:02:32.000
+Which airport?
+
+00:02:32.000 --> 00:02:40.400
+Boeing Field and SeaTac stand nearly a degree apart in a given hour, and Boeing Field is warmer in the afternoon.
+
+00:02:40.400 --> 00:02:43.200
+Fitted on each, the figures hardly change.
+
+00:02:43.200 --> 00:02:49.600
+But on Boeing Field's air the filter is surprised less, by fifty-one in the log likelihood.
+
+00:02:49.600 --> 00:02:50.800
+Paul was right.
+
+00:02:50.800 --> 00:02:53.200
+The hold reads Boeing Field now.
+
+00:02:55.800 --> 00:02:57.000
+Before, and now.
+
+00:02:57.000 --> 00:03:03.000
+The heat capacity, from four point two to six point two five megajoules a degree.
+
+00:03:03.000 --> 00:03:05.800
+The loss a degree, sixty-six to sixty-three:
+
+00:03:05.800 --> 00:03:06.600
+hardly changed.
+
+00:03:06.600 --> 00:03:12.200
+The heat nothing reads, thirty-seven watts to one hundred and fifty-four, and the sun.
+
+00:03:12.200 --> 00:03:17.000
+The time constant, nine point seven hours to twenty-seven and a half.
+
+00:03:17.000 --> 00:03:21.000
+And the air alone, after a door, about thirty-three minutes.
+
+00:03:23.600 --> 00:03:24.800
+Are they better?
+
+00:03:24.800 --> 00:03:28.000
+Describing ten days is not predicting the eleventh.
+
+00:03:28.000 --> 00:03:30.800
+So the record was cut in half.
+
+00:03:30.800 --> 00:03:36.400
+Each half was fitted alone, and made to predict the other, from every hour.
+
+00:03:36.400 --> 00:03:44.400
+The figures the hold used until today missed by one point two eight degrees at six hours, and always low.
+
+00:03:44.400 --> 00:03:50.000
+The new figures, on hours they had not seen, by zero point seven six.
+
+00:03:50.000 --> 00:03:54.400
+The guess in the code until the eighteenth missed by five.
+
+00:03:57.000 --> 00:03:58.200
+What is left?
+
+00:03:58.200 --> 00:04:00.600
+Twelve hours ahead, from every hour.
+
+00:04:00.600 --> 00:04:04.200
+The old figures sit about two degrees too cold.
+
+00:04:04.200 --> 00:04:06.600
+The new ones sit near nought.
+
+00:04:06.600 --> 00:04:10.200
+But both lines wander together, two degrees over days.
+
+00:04:10.200 --> 00:04:13.400
+That is heat nothing reads, coming and going.
+
+00:04:13.400 --> 00:04:15.800
+The rest of the flat cooling.
+
+00:04:15.800 --> 00:04:16.600
+The neighbours.
+
+00:04:16.600 --> 00:04:20.600
+It needs a thermometer there, or the flat's own meter.
+
+00:04:23.200 --> 00:04:25.600
+A check that needs no filter.
+
+00:04:25.600 --> 00:04:35.600
+Over a whole day the room hardly changes, so the day's watts lie on a line against how far the room stood over the outside.
+
+00:04:35.600 --> 00:04:37.600
+The slope is the loss:
+
+00:04:37.600 --> 00:04:40.800
+sixty-four watts a degree, give or take twelve.
+
+00:04:40.800 --> 00:04:45.600
+The step of the seventeenth of November said one hundred and twenty-one.
+
+00:04:45.600 --> 00:04:48.800
+On a cold day the two lines agree.
+
+00:04:48.800 --> 00:04:53.600
+On the warm days they part, and the days fall on sixty-four.
+
+00:04:56.200 --> 00:04:59.400
+One store has no answer for a door.
+
+00:04:59.400 --> 00:05:03.000
+Six megajoules cannot lose five degrees in twenty minutes.
+
+00:05:03.000 --> 00:05:05.000
+What falls is the air.
+
+00:05:05.000 --> 00:05:10.600
+What warms it back is the walls and the furniture, which kept their heat.
+
+00:05:10.600 --> 00:05:19.400
+Measured against where the room would be without the door, the air comes back with a time constant of about thirty-three minutes.
+
+00:05:22.000 --> 00:05:24.000
+What the hold does now.
+
+00:05:24.000 --> 00:05:32.800
+At eight forty-one this morning the room stood a quarter degree over its target, rising forty-three hundredths of a degree an hour.
+
+00:05:32.800 --> 00:05:34.000
+The loss term:
+
+00:05:34.000 --> 00:05:34.800
+sixteen watts.
+
+00:05:34.800 --> 00:05:36.000
+The capacity term:
+
+00:05:36.000 --> 00:05:37.600
+seven hundred and forty-seven.
+
+00:05:37.600 --> 00:05:42.400
+The budget, minus seven hundred and sixty-three watts, held at six hundred.
+
+00:05:42.400 --> 00:05:46.400
+With the old capacity it was five hundred and eighteen.
+
+00:05:46.400 --> 00:05:50.400
+A moving room now asks for half as much again.
+
+00:05:53.000 --> 00:05:57.800
+How cold can it be outside and the fleet still hold eighty?
+
+00:05:57.800 --> 00:06:05.000
+At its most, about thirteen hundred and fifty watts, with the other heat of one hundred and fifty-four.
+
+00:06:05.000 --> 00:06:10.600
+Divided by the loss, sixty-three, that is twenty-three point nine degrees over the weather.
+
+00:06:10.600 --> 00:06:15.800
+So the fleet holds eighty down to about two point eight degrees outside.
+
+00:06:15.800 --> 00:06:23.400
+On the nights of the twentieth and twenty-first it was one to three, and the room fell to twenty-five.
+
+00:06:26.000 --> 00:06:27.600
+What changed in Orrery.
+
+00:06:27.600 --> 00:06:32.400
+A new tool fits the house, and says whether to believe it.
+
+00:06:32.400 --> 00:06:40.400
+The hold takes the fit's heat capacity and loss, when the fit is believed and less than eight days old.
+
+00:06:40.400 --> 00:06:43.600
+It took them at eight thirty-six this morning.
+
+00:06:43.600 --> 00:06:46.400
+The fit runs again once a day.
+
+00:06:46.400 --> 00:06:48.400
+The outside is Boeing Field.
+
+00:06:48.400 --> 00:06:52.400
+And the heat diagram says where its figures come from.
+
+00:06:55.000 --> 00:06:57.800
+What is done, and what is not.
+
+00:06:57.800 --> 00:07:04.200
+The house is measured from ten days, and the figures predict hours they have not seen.
+
+00:07:04.200 --> 00:07:07.800
+The hold runs on them, and reads Boeing Field.
+
+00:07:07.800 --> 00:07:08.600
+Not done.
+
+00:07:08.600 --> 00:07:11.800
+How the loss and the hidden heat divide:
+
+00:07:11.800 --> 00:07:14.200
+the halves say sixty-nine and ninety.
+
+00:07:14.200 --> 00:07:17.000
+The wander of two degrees over days.
+
+00:07:17.000 --> 00:07:21.000
+The sun's term is the sun and the day together.
+
+00:07:21.000 --> 00:07:24.600
+And the watts are a model, not a meter.
+
+00:07:27.200 --> 00:07:36.800
+The house holds six and a quarter megajoules a degree, loses sixty-three watts a degree, and takes a day and three hours to answer.
+
+00:07:36.800 --> 00:07:42.400
+What it gets from things the fleet does not read is the open question.

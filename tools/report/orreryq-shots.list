@@ -13,12 +13,12 @@ shot 1-media media ""
 shot 1-storage storage $T/storage.json
 shot 1-bench bench $T/bench.json
 shot 1-firmware firmware $T/machines.json
-shot 1-heat-machines queue $J ORRERY_FRAME_PAGE=20 ORRERY_HEAT=0 ORRERY_HEARTH=$Q
-shot 1-heat-parts queue $J ORRERY_FRAME_PAGE=20 ORRERY_HEAT=1 ORRERY_HEARTH=$Q
-shot 1-heat-watts queue $J ORRERY_FRAME_PAGE=20 ORRERY_HEAT=2 ORRERY_HEARTH=$Q
-shot 1-heat-steps queue $J ORRERY_FRAME_PAGE=20 ORRERY_HEAT=3 ORRERY_HEARTH=$Q
-shot 1-heat-hearth queue $J ORRERY_FRAME_PAGE=20 ORRERY_HEAT=hearth ORRERY_HEARTH=$Q
-shot 1-heat-diagram queue $J ORRERY_FRAME_PAGE=20 ORRERY_HEAT=diagram ORRERY_HEARTH=$Q
+shot 1-heat-machines heat $J ORRERY_HEAT=0 ORRERY_HEARTH=$Q
+shot 1-heat-parts heat $J ORRERY_HEAT=1 ORRERY_HEARTH=$Q
+shot 1-heat-watts heat $J ORRERY_HEAT=2 ORRERY_HEARTH=$Q
+shot 1-heat-steps heat $J ORRERY_HEAT=3 ORRERY_HEARTH=$Q
+shot 1-heat-hearth heat $J ORRERY_HEAT=hearth ORRERY_HEARTH=$Q
+shot 1-heat-diagram heat $J ORRERY_HEAT=diagram ORRERY_HEARTH=$Q
 # 2 Projects
 shot 2-projects projects $J
 # 3 Queue: Fleet and Runs, then the Pipeline's eight

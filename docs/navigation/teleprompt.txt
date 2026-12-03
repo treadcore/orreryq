@@ -1,0 +1,46 @@
+The Screen That Moved by Itself: the narration, at 150 words a minute (4:54)
+
+[0:00] THE PAGE NEVER MOVED
+Paul said the screens of Orrery flip by themselves, at odd moments, with no click. The page never moved. The window's log had a hundred and thirty-eight lines, and not one said when. The keeper's status took fifteen to thirty-five seconds, against a limit of twenty. So two answers in five came back without the queue, and every page that reads it drew the same screen.
+
+[0:29] TITLE
+The screen that moved by itself. One table of pages, a navigator only a hand moves, and a queue that is held, not erased.
+
+[0:41] PART ONE: THE FLIP
+Part one. The flip.
+
+[0:45] FOUR KEYS, ONE SCREEN
+Four keys lit in the Results column: Generations, Nets, Videos and Growth. Each drew the same thing: the screen meant for a queue that is not there. None of those four pages reads the queue at all. Half a minute later the next answer put each page back. That was the flip.
+
+[1:08] TWENTY SECONDS
+The pages' document asks the keeper for its status, and gives it twenty seconds. Timed five times, it took twenty-eight, thirty-five, sixteen, sixteen and fifteen. Two in five ran over, and each of those answers came back with no queue. Under a profiler, one status opened three hundred and fifteen thousand job files.
+
+[1:32] THE SAME ANSWER, DRAWN TWICE
+The rule now is that an answer which knows less does not erase one that knew more. Here is one saved answer with no queue in it. The old program draws the idle screen. The new one draws the page that was asked for: twenty-three nets.
+
+[1:53] HELD, AND A NOTICE
+When an answer comes without its queue, the last queue is kept, and the page says how old it is, in amber. And work that finishes elsewhere no longer moves the window. A staged recipe used to throw it to Sessions a minute after the click. Now it waits in the header until a hand presses it.
+
+[2:19] PART TWO: THE HIERARCHY
+Part two. The hierarchy.
+
+[2:23] THE COLUMN THAT MOVED
+The Queue chapter's pages are drawn by two views, and each drew its own column. Before, one had Heat and the other did not, so every key from Board down moved a row under the pointer. Now both come from one table, key for key.
+
+[2:43] THE NAVIGATOR
+The new navigation module keeps one table of thirty-nine pages; the menu and the columns are read from it. A tab opens the page its chapter last showed, and the three views no longer share one page number. Every move names its hand, a tab, a key, a digit or the menu, and is written in the log with its time. And the place survives a restart, so an update opens the window where it was.
+
+[3:16] PART THREE: THE FLAGS
+Part three. The flags.
+
+[3:20] OVER, AND STANDING
+A flag carries the hour in its name, so a lane that is down for a night raises ten. Sixty-three said a lane could not be reached, and twenty-nine that a machine ran hot. Every one of those is over now. Eight stand: the switch for automatic restarts, two disks over their limits, and five segments that wait for calber. A sweep now closes the flags that are over every five minutes, and says why.
+
+[3:53] THREE ANSWERS
+Should every flag be acknowledged? No. That would move calber's five segments to other cards, and close the restart flag without turning restarts back on. Must a person tend the flags? Only the eight decisions. Must a person promote? No. Auto mode promoted r three forty to main on the twenty-first; nothing has passed the bar since.
+
+[4:18] DONE, AND OPEN
+Done. The navigator and the held queue, four hundred and fifty-one tests. The sweep, fifty claims. The Watch chapter's path. Open. The keeper's status still reads every job file. saskatchewan's two lanes share one checkout and delete each other's census. And a click that only brings the window forward is still a click.
+
+[4:42] THE CLOSE, AND THE CREDITS
+An answer that knows less does not erase one that knew more, and only a hand moves the console.

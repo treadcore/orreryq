@@ -227,6 +227,16 @@ def main(argv):
             if json.load(open(os.path.join(q, "hearth", "state.json"))).get("mode") in ("advise", "act", "full"):
                 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hearth.py"), q, "step"],
                                capture_output=True, timeout=90)
+                # THE WEEK'S FIT, ONCE A DAY (Paul, 27 November: "Now that we have more longer data, calculate new
+                # updated values, adjust, implement"): the house's figures made again from every hour kept, in the
+                # background so the pull is not held (it reads the whole record: about twenty seconds). The hold
+                # takes what it writes only when it is believed (tools/hearth-fit.py says when).
+                began = os.path.join(q, "hearth", "fit.began")      # one start a day, even when a fit fails or writes nothing
+                if not os.path.exists(began) or time.time() - os.path.getmtime(began) > 86400:
+                    open(began, "w").close()
+                    with open(os.path.join(q, "hearth", "fit.log"), "a") as log:
+                        subprocess.Popen([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hearth-fit.py"), q],
+                                         stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         except (OSError, ValueError, subprocess.SubprocessError):
             pass
     elif argv[2] == "model":

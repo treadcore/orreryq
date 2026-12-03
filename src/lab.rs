@@ -621,6 +621,10 @@ fn draw_header(ui: &mut Ui, l: &Layout, m: &Model) -> Option<nav::View> {
     let sy = l.header.y + (HEADER_H - F8X13.height as i32) / 2;
     // The keeper's switch at the right end, as every view's header has it (nav::keeper_switch).
     let room = nav::keeper_switch(ui, l.header, PAD);
+    // A notice waiting for a hand takes the readout's place, as in every other view's header.
+    if nav::notice(ui, room, PAD, sy) {
+        return go;
+    }
     if t.metal {
         ui.label(x, ty, &m.fleet, &F10X20, t.engrave);
         let word = if m.live { "live".to_string() } else if m.why.is_empty() { "polled, not live".to_string() } else { m.why.clone() };

@@ -17,9 +17,12 @@ THE BUDGET, in watts, is an energy calculation and not a gain:
     watts to move = -( UA x (room - target)  +  C x the room's slope )
 
 the first term what the walls lose more or less of at the target than now, the second what the room is
-storing or giving up as it moves. C is 4.2 MJ/C, measured by the step of 17 November. UA is 120 W/C, the
-middle of what that day's record allows, until `set ua` says better. The slope is a line through the
-last hour's looks. The budget is held within 600 W either way: a probe that reads in tenths cannot
+storing or giving up as it moves. C AND UA ARE THE WEEK'S FIT (tools/hearth-fit.py, QUEUE/hearth/fit.json)
+when it is believed and not eight days old: every hour since the house's heating went off, the doors and
+the oven taken out, each half of the record made to predict the other. Without it they are that fit's
+figures of 27 November, 6.25 MJ/C and 63 W/C (docs/hearth-house-lab-report.md); a person's `set ua`
+comes before both. They were 4.2 MJ/C and 120 W/C until then: the step of 17 November, eleven hours of
+record, and a guess. The slope is a line through the last hour's looks. The budget is held within 600 W either way: a probe that reads in tenths cannot
 justify more.
 
 A MACHINE THAT IS ON COMPUTES. A machine that answers and is not in the queue is put in it, or, if the
@@ -72,7 +75,16 @@ BAND_C, DWELL_S, URGENT_GAP_S, STEADY_S = 0.25, 2400.0, 600.0, 7200.0
 CEILING_NEAR_C = 0.05
 AHEAD_SLOPE, AHEAD_H = 0.15, 0.75     # act on where the room will be in three quarters of an hour, if it is moving this fast
 HASTE_W, HASTE_S = 400.0, 900.0       # a budget this large does not wait forty minutes for its next step: fifteen
-UA_W_C, C_MJ_C, BUDGET_MAX_W = 120.0, 4.2, 600.0
+BUDGET_MAX_W = 600.0
+# THE HOUSE'S FIGURES WHEN THE WEEK'S FIT IS NOT THERE: the fit of 27 November, ten days and eleven hours of
+# record (docs/hearth-house-lab-report.md). They were 4.2 MJ/C and 120 W/C. 4.2 was a step's first eleven
+# hours and is the hour's answer of the air and what it touches; 6.25 is the whole room's, from every hour.
+# Made to predict the room six hours ahead on days they were not fitted to, the old figures missed by 1.0 to
+# 1.5 C and always said too cold, the new by 0.75: the old other heat was 37 W where the house has 150 and
+# more, and the sun.
+UA_W_C, C_MJ_C = 63.0, 6.25
+TAU_H = C_MJ_C * 1e6 / UA_W_C / 3600          # 27.6 hours: the room's time constant, C / UA
+FIT_FRESH_S = 8 * 86400                       # a week's fit older than this is not taken
 OTHER_HEAT_W = 1000.0                 # the most heat this law allows for that nothing here reads: people, the kitchen, the sun, zone 2
 # A MACHINE THAT DID NOT ANSWER ITS PACKET IS NOT ASKED AGAIN FOR THREE HOURS. From 14:42 to 16:51 on 19
 # November calber, switched off by this law at noon, answered none of four packets; it stood first in the
@@ -145,13 +157,15 @@ def seed(H, q, hs, used):
             without_spikes(hs, b * 300.0, byt[b], sum(byt[b].values()) / len(byt[b]), lambda w: None)
 
 
-def lagged(looks, t, tau_h=9.7):
-    """THE WEATHER THE ROOM HAS FELT. A room with a time constant of ten hours does not stand against the
-    weather of this minute but against the weather of the last half day, the newest hours counting most.
+def lagged(looks, t, tau_h=None):
+    """THE WEATHER THE ROOM HAS FELT. A room with a time constant of a day does not stand against the
+    weather of this minute but against the weather of the last day, the newest hours counting most.
     Two stretches of the night of 17 November had the same watts and the same room while the weather went
     from 4.3 to 7.0 C between them: taken at the minute, they said the house lost 58 and then 68 W a
     degree. So the weather for a steady stretch is its mean over the hours before, each weighted
-    exp(-age / tau), tau the room's own (C / UA, 9.7 h at the figure in use). `looks` is (t, weather)."""
+    exp(-age / tau), tau the room's own (C / UA: the week's fit's when it is passed, else TAU_H; it was 9.7 h
+    at the figures before 27 November). `looks` is (t, weather)."""
+    tau_h = tau_h or TAU_H
     num = den = 0.0
     for tt, o in looks:
         if tt <= t and t - tt < 4 * tau_h * 3600:
@@ -170,6 +184,19 @@ def weather_looks(H, q):
     except (OSError, ValueError):
         pass
     return out
+
+
+def house_fit(H, q, t):
+    """The week's fit (tools/hearth-fit.py), when it is believed and fresh; else None."""
+    try:
+        doc = H.load(H.hp(q, "fit.json"), None)
+    except Exception:
+        return None
+    if not doc or not doc.get("believed") or t - doc.get("t", 0) > FIT_FRESH_S:
+        return None
+    if not (1.0 <= doc.get("c_mj_c", 0) <= 40.0 and 20.0 <= doc.get("ua_w_c", 0) <= 400.0):
+        return None
+    return doc
 
 
 def steady_rows(H, q):
@@ -298,27 +325,33 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
     slope = slope_of([r[0] / 3600 for r in hour], [r[1] for r in hour]) if len(hour) >= 4 and hour[-1][0] - hour[0][0] >= 1200 else 0.0
     # THE ROOM'S AIR CANNOT RISE FASTER THAN ITS HEAT CAN WARM IT. With nothing at all leaving through the
     # walls, the room rises (P + P0) / C: the fleet's watts read, and the most other heat there could be,
-    # into 4.2 MJ for each degree. A rise faster than that is the probes, not the room. On 18 November
+    # into C for each degree (4.2 MJ then). A rise faster than that is the probes, not the room. On 18 November
     # saskatchewan restarted at 14:35 and the two counters on it, which are the room's probes, came back
     # reading 23.4 C and climbing ten degrees an hour as they warmed; the law read the climb as the room,
     # projected it over the band and, with the room a degree and more under its target, switched calber
     # off and paused boburner and its card. Only the rise is bounded: a fall faster than the walls allow is
     # a window or a door, and is the room.
-    rise_max = (plan["now_w"] + OTHER_HEAT_W) / (C_MJ_C * 1e6) * 3600
+    hf = house_fit(H, q, t)
+    c_mj, c_from = (hf["c_mj_c"], "the week's fit of %s" % hf["made"][:10]) if hf else (C_MJ_C, "the fit of 27 November, in the code")
+    rise_max = (plan["now_w"] + OTHER_HEAT_W) / (c_mj * 1e6) * 3600
     if slope > rise_max:
         note("the probes rise %.2f C an hour, faster than %.0f W and %.0f W of other heat could warm the room (%.2f at most): taken as the probes warming, and %.2f is used" % (
             slope, plan["now_w"], OTHER_HEAT_W, rise_max, rise_max))
         slope = rise_max
-    # UA: what a person set; else the line through the steady stretches, once there are four of them standing
-    # 3 C apart and it is a house's figure; else the figure in use.
+    # UA: what a person set; else the week's fit; else the line through the steady stretches, once there are
+    # four of them standing 3 C apart and it is a house's figure; else the figure in use. The week's fit comes
+    # before the stretches because it reads every hour and the stretches only the still ones, and because it
+    # was made to predict hours it had not seen; the stretches' line is kept beside it on the plan.
     fit = steady_fit(steady_rows(H, q))
     if st["set"].get("ua"):
         ua, ua_from = st["set"]["ua"], "set by a person"
+    elif hf:
+        ua, ua_from = hf["ua_w_c"], "the week's fit of %s (%.0f days, %s)" % (hf["made"][:10], hf["hours"] / 24, hf["station"])
     elif fit and fit[2] >= 4 and fit[3] >= 3.0 and 40 <= fit[0] <= 400:
         ua, ua_from = fit[0], "%d steady stretches, %.1f C apart" % (fit[2], fit[3])
     else:
-        ua, ua_from = UA_W_C, "a figure in use, not a measurement"
-    c_j = C_MJ_C * 1e6
+        ua, ua_from = UA_W_C, "the fit of 27 November, in the code"
+    c_j = c_mj * 1e6
     need = max(-BUDGET_MAX_W, min(BUDGET_MAX_W, -(ua * (room - tgt) + c_j * slope / 3600)))
     new = not os.path.exists(H.hp(q, "hold.tsv"))
     with open(H.hp(q, "hold.tsv"), "a") as f:
@@ -329,8 +362,10 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
     since = t - hs["last_change_t"]
     note("room %.2f C (%.1f F), target %.1f F, ceiling %.1f F; outside %s, over it by %s; fleet %.0f W; the room moving %+.2f C an hour; budget %+.0f W" % (
         room, f_of(room), f_of(tgt), f_of(ceiling), "%.1f C" % out_c if out_c is not None else "?", "%.1f C" % (room - out_c) if out_c is not None else "?", watts, slope, need))
-    plan.update(budget={"w": round(need), "ua_w_c": ua, "c_mj_c": C_MJ_C, "slope_c_h": round(slope, 3), "room_c": round(room, 2), "ceiling_c": ceiling,
-                        "ua_from": ua_from, "ua_measured": not ua_from.startswith("a figure"),
+    plan.update(budget={"w": round(need), "ua_w_c": ua, "c_mj_c": c_mj, "slope_c_h": round(slope, 3), "room_c": round(room, 2), "ceiling_c": ceiling,
+                        "ua_from": ua_from, "ua_measured": not ua_from.startswith("a figure"), "c_from": c_from,
+                        "house": {"p0_w": round(hf["p0_w"]), "sun_w": round(hf["sun_w"]), "tau_h": hf["tau_h"], "made": hf["made"], "station": hf["station"],
+                                  "door_tau_min": hf.get("door_tau_min")} if hf else None,
                         "fit": {"ua_w_c": round(fit[0]), "p0_w": round(fit[1]), "stretches": fit[2], "spread_c": round(fit[3], 1)} if fit else None,
                         "trend": [r[1] for r in hs["rows"]]},      # the room over the last three hours, for the Diagram panel's strip
                 wanted_w=round(watts + need), diff_w=round(need), temp_c=round(room, 2))
@@ -488,7 +523,7 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
         span = [r for r in hs["rows"] if r[0] >= hs["steady_from"]]
         if len(span) >= 6 and abs(slope_of([r[0] / 3600 for r in span], [r[1] for r in span])) <= 0.1 and max(r[1] for r in span) - min(r[1] for r in span) <= 0.35:
             rm = sum(r[1] for r in span) / len(span)
-            felt = lagged(weather_looks(H, q), (span[0][0] + span[-1][0]) / 2) or out_c       # the weather the room has felt, not this minute's
+            felt = lagged(weather_looks(H, q), (span[0][0] + span[-1][0]) / 2, hf["tau_h"] if hf else None) or out_c       # the weather the room has felt, not this minute's
             with open(H.hp(q, "steady.tsv"), "a") as f:
                 f.write("%d\t%d\t%.2f\t%.1f\t%.2f\t%.0f\n" % (span[0][0], span[-1][0], rm, felt, rm - felt, watts))
             out_c = felt
