@@ -71,7 +71,7 @@ Before the rise, a run's takes stopped at the house: 15 in 96 runs, never two in
 
 *Fig. 4. Eight matches of naval, sixteen bots in three teams, three respawns, eight minutes (treadcore-brain's `crate_count`): crates dropped, takes by the fallen tank's own side and by another, and the shells moved.*
 
-A match kills 28 to 39 tanks and leaves 18 to 29 crates (a tank with nothing aboard leaves none). Most crates go to the fallen tank's own side, 10 to 31 takes a match against 1 to 9 by another side. The likely reason is the revive: an ally drives onto the wreck to mend it and stands on its crate, so the rescuer leaves full and the rescued tank comes back empty and drives home. Whether that is the right price for a revive is the census's question, with `crate_reach = 0` as its control.
+A match kills 28 to 39 tanks and leaves 18 to 29 crates (a tank with nothing aboard leaves none). Most crates go to the fallen tank's own side, 10 to 31 takes a match against 1 to 9 by another side. The likely reason is the revive: an ally drives onto the wreck to mend it and stands on its crate, so the rescuer leaves full and the rescued tank comes back empty and drives home. Paul has decided that this is the rule: first to the wreck gets it. Whether `crate_reach` helps is the census's question, with `crate_reach = 0` as its control (run r0365).
 
 ## VI. What the gauntlet says
 
@@ -81,7 +81,7 @@ crucible's 24 gauntlet files name none of the new switches, and the gauntlet A/B
 
 1. ~~**Merge treadcore PR #1, then PR #2.**~~ **Done, 3 December** (Paul: "do it. merge. in order."): #1 as 9c9cf9a, #2 as 42ba12d; treadcore main is game 13. The planner replayed the CPU line's promotion onto it (ba13ccf); the nine game-12 weights jobs still queued went to `stopped/`; the census `crate_reach = 0` against the defaults is r0365 (55 seeds × 3, 900 s, every map, read only); the families read `defaults@ba13ccf` at the planner's next top-up. Version brain-2 saw b217fff on main and began draining the GPU islands at 14:01.
 2. **P5 into training.** An endless file teaches the islands the loop. It goes in crucible's `gauntlet/` as a training task once brain-2 is running.
-3. **The revive's price.** A revived tank now comes back with nothing. If that is too harsh, the crate could hold a share, and the wreck keep the rest.
+3. ~~**The revive's price.**~~ **Decided, 3 December** (Paul: "first to the wreck gets it."): as built, the first tank to reach the wreck takes its crate, the reviver too, and the revived tank comes back with nothing. Recorded in treadcore's LR 165 and CI-112 (pull request #3, documentation only).
 
 ## References
 
