@@ -1,0 +1,49 @@
+Taking the House: the narration, at 150 words a minute (5:37)
+
+[0:00] THE HOUSE THAT NEVER FELL
+On a Pac-Man maze, twelve generations of the GPU's tank nets armed at a depot, then stopped short of the house. One of them spun on a single spot for a hundred and fifty seconds. Now seven of the twelve take the house. And all twenty-four gauntlet files still hold, after the gauntlet caught the fix breaking one of them, twice.
+
+[0:27] TITLE
+Taking the house. Shells on the road, the guard fought first, a watchdog on the gate, and a fleet that changes version.
+
+[0:38] PART ONE: THE MEANS
+Part one. The means.
+
+[0:42] THE VALUES: AMMUNITION
+A tank with an empty gun far from its depot had one way to arm: the long road back. So a file may now lay crates of shells on the road, six to a crate, taken within a tile and a fifth when the gun has room. Every shell gained pays three hundredths. A full load from empty pays seventy-two hundredths, less than one stage, so gathering never pays more than the goal. And ore brought home is smelted into the depot's stock, so a harvest rearms the tank twice as fast.
+
+[1:22] PART TWO: THE ORDER, AND THE SPIN
+Part two. The order, and the spin.
+
+[1:27] THE GATE AND ITS WATCHDOG
+The net does not drive alone. The rules answer every step, and the net adds a correction through a gate. The driver reads the turn as a heading error. Past two radians it pivots where it stands, so a correction held past the pivot holds the tank still forever. The watchdog counts it: the rules want to go, their own turn would not pivot, the net's does, and the tank makes under a tile a second. After a second and a half, the gate is shut for two, and the rules drive the tank out.
+
+[2:08] BEFORE AND AFTER
+Here are the same twelve generations, the same starts, before and after the watchdog. On the empty gun, eight of them armed and went no further. Now every one arms, reaches the refugees and delivers its ore, in every run. On the siege, one generation took the house. Now seven do, in fifteen runs of ninety-six.
+
+[2:33] INSIDE THE HOUSE
+This is M0082 at three times speed, thirty seconds left. It armed at the depot, killed the castle's tank, and is inside the house. In all fifteen runs that took it, the castle's tank was dead first.
+
+[2:50] THE GUARD, ALONE
+Is it the guard rule, or the watchdog? Switch the guard off and keep the watchdog. Three generations take the house, in four runs, and the castle's tank dies in six. With the guard fought first, seven take it, in fifteen, and the castle's tank dies in fifteen.
+
+[3:12] PART THREE: WHAT THE GAUNTLET CAUGHT
+Part three. What the gauntlet caught.
+
+[3:17] T3, HELD
+Every form of the watchdog was played against main on all twenty-four gauntlet files. The first broke one: T3, from every run to none. Narrowed to the net's own spin, it still broke T3. The traces told why. These nets turn on their spawn and never fire, and their own pillbox kills the raider. Shut, the rules fired at a raider twenty-five tiles off, and their shells fell short, into their own pillbox. So the watchdog wakes only once the tank has set out. Armed by speed, a half tile's roll woke it. Armed by two tiles driven, T3 holds eight of eight, and no gauntlet file moves.
+
+[4:03] PART FOUR: A FLEET THAT CHANGES VERSION
+Part four. A fleet that changes version.
+
+[4:08] THE VERSION CHANGE
+Until today a change reached the GPU islands by accident of timing: the next segment rebuilt, while the others still ran the old one. Now a version waits for its code on main, then drains the islands, and elects the old version's last generation. It switches the source and the settings, compiles and plays the new one on every island, and lets them train again. And Orrery says which machines are busy, which are idle, and which to turn on.
+
+[4:43] WHERE THIS STANDS
+Where does this stand in the whole plan? It is the backlog's first item, taking the house, beside the plan for one net. Running: brain-2, waiting for the merge. Paul's to decide: the merge, the machines to turn on, and the trial maps into training.
+
+[5:03] DONE, AND OPEN
+Done. Crates, a pay for every shell, the smelter, the guard first, and a watchdog the gauntlet passed. Open. The empty gun's fourth stage. Whether a tank's shell should kill its own pillbox. And brain-2, the first version change, which goes on by itself once its code is merged.
+
+[5:25] THE CLOSE, AND THE CREDITS
+A tank that cannot turn away cannot learn the last stage.
