@@ -1,0 +1,33 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.plf .box { fill: var(--tile); stroke: var(--line); stroke-width: 1.5; }
+.plf .box-on { fill: var(--tile); stroke: var(--s1); stroke-width: 2.5; }
+.plf .box-warn { fill: var(--tile); stroke: var(--s2); stroke-width: 2.5; }
+.plf .box-ok { fill: var(--tile); stroke: var(--s3); stroke-width: 2.5; }
+.plf .arr { stroke: var(--dim); stroke-width: 1.6; fill: none; marker-end: url(#hd); }
+.plf .arr-on { stroke: var(--s1); stroke-width: 2; fill: none; marker-end: url(#hd1); }
+.plf .t-h { font-size: 14px; font-weight: 600; }
+.plf .t-s { font-size: 12px; fill: var(--dim); }
+.plf .t-v { font-family: var(--mono); font-size: 12px; }
+</style><div class="scroll"><svg viewBox="0 0 900 380" role="img" aria-label="The endless loop: take, the next rises, a fall leaves a crate, rise and mend, take again"><defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--dim)"/></marker><marker id="hd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s1)"/></marker></defs><rect x="20" y="140" width="170" height="86" rx="6" class="box"/><text x="32" y="162" class="t-h">The stages</text><text x="32" y="182" class="t-s">arm, deliver, take</text><text x="32" y="199" class="t-s">the house (P4&#x27;s)</text><rect x="250" y="30" width="190" height="96" rx="6" class="box-on"/><text x="262" y="52" class="t-h">Take the target</text><text x="262" y="72" class="t-s">it stays the learner&#x27;s</text><text x="262" y="89" class="t-s">and pays take_pay (2)</text><rect x="520" y="30" width="220" height="96" rx="6" class="box"/><text x="532" y="52" class="t-h">The next rises</text><text x="532" y="72" class="t-s">the other side&#x27;s, at the next</text><text x="532" y="89" class="t-s">[[site]], its guard beside it</text><rect x="520" y="250" width="220" height="106" rx="6" class="box-warn"/><text x="532" y="272" class="t-h">A tank falls</text><text x="532" y="292" class="t-s">its crate lies where it fell</text><text x="532" y="309" class="t-s">(DROPS: shells, and ore)</text><rect x="250" y="250" width="190" height="106" rx="6" class="box"/><text x="262" y="272" class="t-h">Rise, and mend</text><text x="262" y="292" class="t-s">the learner rises at its depot;</text><text x="262" y="309" class="t-s">under 40% armour it mends</text><text x="262" y="326" class="t-s">there to 90% first</text><rect x="760" y="140" width="130" height="86" rx="6" class="box"/><text x="772" y="162" class="t-h">Crates</text><text x="772" y="182" class="t-s">taken in passing</text><text x="772" y="199" class="t-s">each shell paid</text><path d="M190,170 C220,170 220,90 248,90" class="arr"/><path d="M440,78 L518,78" class="arr-on"/><path d="M630,126 L630,248" class="arr"/><path d="M518,300 L442,300" class="arr"/><path d="M345,248 L345,128" class="arr-on"/><path d="M740,300 C800,300 825,260 825,228" class="arr"/><text x="372" y="196" class="t-s">and on, to the run's end</text></svg></div></div>

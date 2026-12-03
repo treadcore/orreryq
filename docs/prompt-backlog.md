@@ -23,6 +23,7 @@ Where things are: orrery `tools/report/gen_trial.py`, `tools/report/trial/`, `do
 ## Paul's to decide
 
 9. **P1 to P4 into training.** A file in treadcore's `crucible/gauntlet/` is trained on and judged at the planner's next pass, so moving the pac-maze, the pac-mine, the empty gun and the siege there is Paul's word. The NEAR home has its start now: version brain-2 (`crucible version`), waiting on PR #1's merge.
+9b. **Merge treadcore PR #2 (`crates-endless`, game 13)** after #1: crates in the game (a destroyed tank leaves its shells, material, ore and oil; `crate_reach` 10) and crucible's `endless` and `drops` (P5 the endless siege, orrery trial 0022). Then on the fleet: the census `crate_reach = 0` against the defaults, the families, and stop the old game's queued weights jobs (a rule change: GAME_VERSION 13).
 9a. **Merge treadcore PR #1 (`crucible-ammo`).** Pushing to treadcore main was refused to the session; once merged, version brain-2 drains, elects, switches to the NEAR home, builds and trains by itself.
 10. **The nightly gauntlet reads g37** (treadcore-33's D3a file) about 07:30 on 4 December: send its share to treadcore-33.
 

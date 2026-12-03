@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Endless Siege</title>
+<style>
+:root { --bg:#f6f4ee; --ink:#1b1c1f; --dim:#5d5c57; --line:#d8d5cb; --tile:#fffdf8; --accent:#1c5cab; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e1013; --ink:#ece9e1; --dim:#9a978d; --line:#2a2d33; --tile:#15181d; --accent:#6aa5ee; } }
+:root[data-theme="dark"] { --bg:#0e1013; --ink:#ece9e1; --dim:#9a978d; --line:#2a2d33; --tile:#15181d; --accent:#6aa5ee; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+main { max-width:1180px; margin:0 auto; padding:28px 16px 80px; }
+h1 { font-size:clamp(30px,5vw,52px); line-height:1.08; margin:.2em 0 .25em; text-wrap:balance; }
+.lede { color:var(--dim); max-width:62ch; margin:0 0 22px; }
+.eyebrow { font:600 12px/1 Menlo, monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+.stage { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0 10px; border-bottom:1px solid var(--line); }
+video { display:block; width:100%; max-height:62vh; background:#0e1013; border-radius:10px; }
+nav { display:flex; gap:6px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:thin; }
+nav button, .seek { font:inherit; font-size:13px; white-space:nowrap; color:var(--ink); background:var(--tile); border:1px solid var(--line); border-radius:999px; padding:5px 11px; cursor:pointer; }
+nav button span { font-family:Menlo, monospace; font-size:11px; color:var(--dim); margin-right:7px; }
+nav button.on, nav button:hover, .seek:hover { border-color:var(--accent); color:var(--accent); }
+h2 { font-size:26px; margin:44px 0 6px; }
+.how { color:var(--dim); max-width:70ch; }
+.step { background:var(--tile); border:1px solid var(--line); border-left:5px solid var(--c); border-radius:12px; padding:16px 18px 6px; margin:18px 0; }
+.step header { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; align-items:center; }
+.step h3 { margin:0; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); font-weight:600; }
+.step .path { grid-column:1 / -1; margin:2px 0 10px; font-size:clamp(20px,3vw,28px); line-height:1.2; }
+.step .path i { color:var(--c); font-style:normal; padding:0 .2em; }
+.step .path span { display:inline-block; font-size:14px; border:1px solid var(--c); border-radius:999px; padding:1px 10px; margin-left:8px; vertical-align:middle; color:var(--dim); }
+.step img { display:block; width:100%; height:auto; border-radius:8px; }
+dl { display:grid; grid-template-columns:8.5em 1fr; gap:6px 14px; margin:14px 0 10px; }
+dt { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); font-weight:600; padding-top:4px; }
+dd { margin:0; }
+dl.made { grid-template-columns:10em 1fr; max-width:900px; }
+code { font-family:Menlo, monospace; font-size:.88em; }
+.how a { color:var(--accent); }
+dd.say { font-family:"Iowan Old Style", Palatino, Georgia, serif; font-size:18px; line-height:1.6; color:var(--ink); border-left:3px solid var(--line); padding-left:14px; }
+.files a { color:var(--accent); }
+@media (max-width:640px) { dl { grid-template-columns:1fr; gap:0 0; } dt { padding-top:10px; } }
+</style></head><body><main>
+<p class="eyebrow">Orreryq &middot; treadcore and crucible &middot; 3 December 2026</p>
+<h1>The Endless Siege</h1>
+<p class="lede">The film of the lab report <a href="endless-lab-report.html">The Endless Siege</a>: the endless loop, the values and why, what the rise changed, and crates in the game. The film is 3:03 long and has no sound. Its narration, 377 words, scrolls in the corner at 150 words a minute; the same words are the captions.</p>
+<div class="stage"><video id="film" controls preload="metadata" playsinline poster="endless/poster.png" src="endless/film.mp4"><track kind="captions" srclang="en" label="Narration" src="endless/captions.vtt"></video><nav id="nav"><button data-t="0.0"><span>0:00</span>No second pillbox</button><button data-t="27.0"><span>0:27</span>Title</button><button data-t="36.4"><span>0:36</span>The loop</button><button data-t="64.2"><span>1:04</span>What the rise changed</button><button data-t="84.8"><span>1:24</span>The siege goes on</button><button data-t="97.8"><span>1:37</span>Part two: crates in the game</button><button data-t="102.8"><span>1:42</span>Game 13</button><button data-t="132.6"><span>2:12</span>Crates in eight matches</button><button data-t="155.6"><span>2:35</span>Done, and open</button><button data-t="171.4"><span>2:51</span>The close, and the credits</button></nav></div>
+<p class="how files">The narration as a script with its times: <a href="endless/teleprompt.txt">teleprompt.txt</a>. As captions: <a href="endless/captions.vtt">captions.vtt</a>.</p>
+<h2>Every scene, in order</h2>
+<p class="how">Each card is one scene and what is said over it. The button plays that scene above.</p>
+<article class="step" style="--c:#83c167"><header><button class="seek" data-t="0.0" aria-label="Play this scene in the film">&#9654; 0:00</button><h3>No second pillbox</h3></header><dl><dt>Narration</dt><dd class="say">On the maze, a pillbox taken now rises again somewhere else, with its guard, without end. The first trace: not one run took a second. The tank came out of the house at ten armour, and fell to the next guard. With a rise at its depot and a mend first, the generations took thirty-two, up to four in a run.</dd></dl></article><article class="step" style="--c:#83c167"><header><button class="seek" data-t="27.0" aria-label="Play this scene in the film">&#9654; 0:27</button><h3>Title</h3></header><dl><dt>Narration</dt><dd class="say">The endless siege. Pillboxes that rise again, a learner that rises too, and crates in the game.</dd></dl></article><article class="step" style="--c:#f7d96f"><header><button class="seek" data-t="36.4" aria-label="Play this scene in the film">&#9654; 0:36</button><h3>The loop</h3></header><dl><dt>Narration</dt><dd class="say">Here is the loop. The stages first: arm, deliver, take the house. Then each pillbox taken stays the learner's and pays two, and the next rises at the next site, the other side's, with its guard. When a tank falls, its crate lies where it fell. The learner rises at its depot, mends there if it is under forty percent, and goes on.</dd></dl></article><article class="step" style="--c:#f7d96f"><header><button class="seek" data-t="64.2" aria-label="Play this scene in the film">&#9654; 1:04</button><h3>What the rise changed</h3></header><dl><dt>Narration</dt><dd class="say">Each generation's pillboxes taken in eight runs. Hollow, before the rise: fifteen, never two in a run. Filled, with it: thirty-two. M0054 and M0082 took eight each. The generations that never take the house take nothing after it: the loop begins where the stages end.</dd></dl></article><article class="step" style="--c:#f7d96f"><header><button class="seek" data-t="84.8" aria-label="Play this scene in the film">&#9654; 1:24</button><h3>The siege goes on</h3></header><dl><dt>Narration</dt><dd class="say">The house is the learner's. The next pillbox has risen at a site to the east, its guard beside it, and crates lie where tanks fell.</dd></dl></article><article class="step" style="--c:#83c167"><header><button class="seek" data-t="97.8" aria-label="Play this scene in the film">&#9654; 1:37</button><h3>Part two: crates in the game</h3></header><dl><dt>Narration</dt><dd class="say">Part two. Crates in the game.</dd></dl></article><article class="step" style="--c:#ff8c5a"><header><button class="seek" data-t="102.8" aria-label="Play this scene in the film">&#9654; 1:42</button><h3>Game 13</h3></header><dl><dt>Narration</dt><dd class="say">A tank destroyed on land leaves a crate of its shells, and its squad's material, ore and oil. The wreck keeps nothing, so a revived tank comes back empty. Any tank within a tile and a fifth takes what it has room for, for a minute. The Commander goes for a crate it can see within ten tiles, when no fight is near. Nothing is left at sea.</dd></dl></article><article class="step" style="--c:#f7d96f"><header><button class="seek" data-t="132.6" aria-label="Play this scene in the film">&#9654; 2:12</button><h3>Crates in eight matches</h3></header><dl><dt>Narration</dt><dd class="say">Eight matches of sixteen bots. Eighteen to twenty-nine crates a match, moving a hundred to almost three hundred shells. Most go to the fallen tank's own side. An ally that drives onto a wreck to revive it stands on its crate. Whether that is the right price is the census's question.</dd></dl></article><article class="step" style="--c:#83c167"><header><button class="seek" data-t="155.6" aria-label="Play this scene in the film">&#9654; 2:35</button><h3>Done, and open</h3></header><dl><dt>Narration</dt><dd class="say">Done. The endless file, the rise and the mend, game 13's crates, and every gauntlet file as main's. Open. The two merges, the census of the crates, and the endless siege into training.</dd></dl></article><article class="step" style="--c:#83c167"><header><button class="seek" data-t="171.4" aria-label="Play this scene in the film">&#9654; 2:51</button><h3>The close, and the credits</h3></header><dl><dt>Narration</dt><dd class="say">An endless task needs an endless life.</dd></dl></article>
+<h2>How the film is made</h2>
+<p class="how">One file of words and numbers (<a href="endless/storyboard.json">storyboard.json</a>) drawn by <code>tools/report/film.py</code>, <code>process_film.py</code> (the look, the title, the close, the teleprompt, the kit), <code>hearth-regulation_film.py</code> (cards, tables, calculations) and <code>orreryq_film.py</code> (the camera that enters a picture, and the orrery turning).</p>
+<dl class="made">
+<dt>The pictures</dt><dd>The report's own figures, drawn by <code>tools/report/endless.py</code>, and a still of the trial film, set on the film's ground and photographed at twice their size (<code>endless_film.py pictures</code>).</dd>
+<dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s, drawn from this film's storyboard.</dd>
+<dt>Not done</dt><dd>The film has no sound.</dd>
+</dl>
+</main><script>
+const v = document.getElementById('film'), nav = [...document.querySelectorAll('#nav button')];
+document.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; v.currentTime = +b.dataset.t; v.play(); if (b.classList.contains('seek')) window.scrollTo({top: 0, behavior: 'smooth'}); });
+v.addEventListener('timeupdate', () => { let on = null; for (const b of nav) if (+b.dataset.t <= v.currentTime + .05) on = b; nav.forEach(b => b.classList.toggle('on', b === on)); if (on && !v.paused) on.scrollIntoView({block: 'nearest', inline: 'center'}); });
+</script></body></html>

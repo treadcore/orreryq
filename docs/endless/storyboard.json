@@ -1,0 +1,342 @@
+{
+ "title": "The Endless Siege",
+ "subtitle": "pillboxes that rise again, a learner that rises too, and crates in the game",
+ "byline": "treadcore and the Orrery fleet  ·  3 December 2026",
+ "slug": "endless",
+ "report": "endless-lab-report",
+ "drawn_by": "tools/report/endless_film.py",
+ "youtube_title": "The Endless Siege: pillboxes that rise again, a learner that rises too, and crates in a tank game",
+ "blurb": "Orrery is one Mac directing a fleet of computers to improve a game's artificial players. This film follows the lab report of 3 December 2026. On a Pac-Man maze a pillbox taken now rises again elsewhere with its guard, without end; the first trace showed no tank ever took a second, until a fallen tank rose at its depot and mended first. Then treadcore's game 13: a destroyed tank leaves a crate of what it carried. The film has no sound; its narration is in the captions.",
+ "eyebrow": "Orreryq &middot; treadcore and crucible &middot; 3 December 2026",
+ "lede": "The film of the lab report <a href=\"endless-lab-report.html\">The Endless Siege</a>: the endless loop, the values and why, what the rise changed, and crates in the game.",
+ "made": "<dt>The pictures</dt><dd>The report's own figures, drawn by <code>tools/report/endless.py</code>, and a still of the trial film, set on the film's ground and photographed at twice their size (<code>endless_film.py pictures</code>).</dd>\n<dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s, drawn from this film's storyboard.</dd>\n<dt>Not done</dt><dd>The film has no sound.</dd>",
+ "closing": [
+  "An endless task",
+  "needs an endless life."
+ ],
+ "credits": [
+  "Orrery  ·  treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Opus 5.5)",
+  "MIT License  ·  Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "loop",
+ "scenes": [
+  {
+   "id": "cold",
+   "kind": "cards",
+   "name": "No second pillbox",
+   "head": "3 DECEMBER 2026  ·  THE ENDLESS SIEGE",
+   "title": "An endless task needs an endless life.",
+   "say": "On the maze, a pillbox taken now rises again somewhere else, with its guard, without end. | The first trace: not one run took a second. | The tank came out of the house at ten armour, and fell to the next guard. | With a rise at its depot and a mend first, the generations took thirty-two, up to four in a run.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "main",
+       "head": "a pillbox taken",
+       "big": "the next",
+       "words": "rises at the next site, its guard beside it"
+      },
+      {
+       "cue": 0,
+       "col": "red",
+       "head": "second takes, first trace",
+       "big": "0",
+       "words": "15 takes in 96 runs, none two in a run"
+      },
+      {
+       "cue": 1,
+       "col": "red",
+       "head": "armour leaving the house",
+       "big": "10",
+       "words": "and the next guard fresh"
+      },
+      {
+       "cue": 2,
+       "col": "line",
+       "head": "takes, with the rise",
+       "big": "32",
+       "words": "up to four in a run"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "The endless siege. Pillboxes that rise again, a learner that rises too, and crates in the game."
+  },
+  {
+   "id": "loop",
+   "kind": "zoom",
+   "name": "The loop",
+   "file": "fig-loop.png",
+   "size": [
+    1800,
+    760
+   ],
+   "head": "FIG. 1  ·  THE ENDLESS FILE",
+   "say": "Here is the loop. The stages first: arm, deliver, take the house. | Then each pillbox taken stays the learner's and pays two, and the next rises at the next site, the other side's, with its guard. | When a tank falls, its crate lies where it fell. The learner rises at its depot, mends there if it is under forty percent, and goes on.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      260,
+      400,
+      220
+     ],
+     "head": "the stages",
+     "words": "arm, deliver, take the house: P4's.",
+     "col": "cpu",
+     "pad": 0.05
+    },
+    {
+     "cue": 1,
+     "r": [
+      480,
+      40,
+      1040,
+      240
+     ],
+     "head": "take, and the next",
+     "words": "take_pay 2; the next rises at the next [[site]] with its guard.",
+     "col": "main",
+     "pad": 0.04
+    },
+    {
+     "cue": 2,
+     "r": [
+      480,
+      480,
+      1040,
+      260
+     ],
+     "head": "fall, rise, mend",
+     "words": "its crate lies; the learner rises at its depot, mends under 40%.",
+     "col": "red",
+     "pad": 0.04
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "takes",
+   "kind": "zoom",
+   "name": "What the rise changed",
+   "file": "fig-takes.png",
+   "size": [
+    1280,
+    1120
+   ],
+   "head": "FIG. 2  ·  PILLBOXES TAKEN ON P5",
+   "say": "Each generation's pillboxes taken in eight runs. Hollow, before the rise: fifteen, never two in a run. | Filled, with it: thirty-two. M0054 and M0082 took eight each. | The generations that never take the house take nothing after it: the loop begins where the stages end.",
+   "stops": [
+    {
+     "cue": 1,
+     "r": [
+      0,
+      60,
+      1280,
+      1040
+     ],
+     "head": "with the rise",
+     "words": "15 takes to 32; up to four in a run.",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "still",
+   "kind": "zoom",
+   "name": "The siege goes on",
+   "file": "still-endless.png",
+   "size": [
+    1280,
+    720
+   ],
+   "head": "P5  ·  THE ENDLESS SIEGE",
+   "say": "The house is the learner's. The next pillbox has risen at a site to the east, its guard beside it, and crates lie where tanks fell.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      676,
+      108,
+      584,
+      584
+     ],
+     "head": "the maze",
+     "words": "new pillboxes at their sites; orange crates where tanks fell.",
+     "col": "main",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "act2",
+   "kind": "act",
+   "name": "Part two: crates in the game",
+   "say": "Part two. Crates in the game.",
+   "part": "PART TWO",
+   "big": "CRATES IN THE GAME",
+   "sub": "game 13",
+   "col": "gpu"
+  },
+  {
+   "id": "rule",
+   "kind": "table",
+   "name": "Game 13",
+   "head": "GAME 13  ·  WHAT CHANGED, AND WHY",
+   "say": "A tank destroyed on land leaves a crate of its shells, and its squad's material, ore and oil. | The wreck keeps nothing, so a revived tank comes back empty. Any tank within a tile and a fifth takes what it has room for, for a minute. | The Commander goes for a crate it can see within ten tiles, when no fight is near. Nothing is left at sea.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "value",
+     "w": 460
+    },
+    {
+     "x": 560,
+     "head": "now",
+     "w": 560
+    },
+    {
+     "x": 1160,
+     "head": "why",
+     "w": 700
+    }
+   ],
+   "rows": [
+    {
+     "cue": -1,
+     "col": "cpu",
+     "cells": [
+      "a crate",
+      "shells, material, ore, oil",
+      "\"its resources\""
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "red",
+     "cells": [
+      "the wreck",
+      "keeps nothing",
+      "not in two places"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "main",
+     "cells": [
+      "CRATE_RADIUS, CRATE_TICKS",
+      "1.2 tiles, 60 s",
+      "any side; no clutter"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "line",
+     "cells": [
+      "crate_reach",
+      "10 tiles; 0 never",
+      "either/or as a scalar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crates",
+   "kind": "zoom",
+   "name": "Crates in eight matches",
+   "file": "fig-crates.png",
+   "size": [
+    1720,
+    620
+   ],
+   "head": "FIG. 4  ·  EIGHT MATCHES OF NAVAL",
+   "say": "Eight matches of sixteen bots. Eighteen to twenty-nine crates a match, moving a hundred to almost three hundred shells. | Most go to the fallen tank's own side. An ally that drives onto a wreck to revive it stands on its crate. Whether that is the right price is the census's question.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      40,
+      1720,
+      580
+     ],
+     "head": "crates and takes",
+     "words": "18 to 29 crates; 97 to 278 shells moved a match.",
+     "col": "gpu",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      0,
+      40,
+      1300,
+      580
+     ],
+     "head": "the fallen's own side",
+     "words": "10 to 31 takes a match, against 1 to 9 by another.",
+     "col": "main",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "ledger",
+   "kind": "ledger2",
+   "name": "Done, and open",
+   "title": "Done, and open",
+   "left": "done",
+   "right": "open",
+   "say": "Done. | The endless file, the rise and the mend, game 13's crates, and every gauntlet file as main's. | Open. | The two merges, the census of the crates, and the endless siege into training.",
+   "good": [
+    {
+     "cue": 0,
+     "words": "P5: 15 takes to 32 with the rise; up to four in a run."
+    },
+    {
+     "cue": 0,
+     "words": "Game 13: crates, crate_reach 10; the workspace passes."
+    },
+    {
+     "cue": 0,
+     "words": "24 gauntlet files as main's to the bit."
+    }
+   ],
+   "step": [
+    {
+     "cue": 2,
+     "words": "1. Merge treadcore PR #1, then #2 (game 13)."
+    },
+    {
+     "cue": 2,
+     "words": "2. The census of crate_reach = 0, and the families."
+    },
+    {
+     "cue": 2,
+     "words": "3. P5 into training once brain-2 runs."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "An endless task needs an endless life."
+  }
+ ]
+}
