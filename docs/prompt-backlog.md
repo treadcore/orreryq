@@ -16,14 +16,14 @@ Where things are: orrery `tools/report/gen_trial.py`, `tools/report/trial/`, `do
 3. **A selector for corners.** A gauntlet file that only a tank that keeps its speed through corners passes (a winding corridor, a tight `seconds`), and the trial's numbers card ranking turning speed: the way to find bots that navigate without slowing at corners.
 4. **U2, the rest.** Done on treadcore-pac: crucible's 55 world senses from treadcore's Observation and map (onenet_senses.rs), the maze's nine with the route, arcs, memory and errand (onenet_route.rs), the rules, and OneNetBrain (onenet_brain.rs), 16 tests. Still to do: fixtures from treadcore-sim against crucible's own senses on the same arenas (to 1e-5); and a champion that fights in the game: M0020, M0054 and M0083 play 120 s against the rule bot but go no further than 10 tiles and fire nothing (read the turn from steering to treadcore's Moves: a near waypoint passed between route updates; a turn on the spot too short to turn).
 5. **U3, the rules' parity.** A scripted tank's path in crucible and in treadcore-sim on every gauntlet file, within 0.1 tile over 60 s; where they part (crucible halves speed at every wall contact), treadcore's rule decides.
-6. **U4, TCNET2 everywhere.** crucible reads and writes `TCNET2`; the current champions converted; each plays its own gauntlet and census to the seed.
+6. **U4, the rest.** Done: crucible reads a TCNET2 champion (its header's shape), and M0083 as TCNET2 plays all 24 gauntlet files exactly as the bare file does (calber, 3 December); onenet.rs writes one (`onenet_convert`). Still to do: crucible WRITES TCNET2 for its champions and milestones (a flag, the bare file kept for the islands until the planner reads both), and the planner's line keeps TCNET2.
 7. **U5, the election.** Both yardsticks as jobs (CPU lanes, CUDA lanes), each candidate a point on the scatter (x the CPU's yardstick z, y the GPU's), the effective front, the pick (degradation on one axis allowed), the families and floors as guard; a Results page that draws the scatter.
 8. **U6, one line.** Both trainers start from the one champion; two generations elected from the shared line, one from each trainer.
 9. **The reward in the game.** treadcore-sim: a worth ledger (net, gross, city, upgrades), hold income by worth, captures that vest (`vest`, 125 s), a city win rate in the census. A game version; coordinate with the treadcore session's D-phases (D7 settlements, D9 balance).
 
 ## Paul's to decide
 
-10. **Merge crucible-pac to main**, after 1 and 2. From then the islands build CLEARANCE, and P1 to P3 can join training (`crucible/gauntlet/`). A NEAR home needs its own start (NIN 74).
+10. **Merge crucible-pac to main**, after 1 (and the route's A/B holding every file). From then the islands build CLEARANCE, and P1 to P3 can join training (`crucible/gauntlet/`). A NEAR home needs its own start (NIN 74).
 11. **The nightly gauntlet reads g37** (treadcore-33's D3a file) about 07:30 on 4 December: send its share to treadcore-33.
 
 ## Last
