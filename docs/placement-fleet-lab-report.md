@@ -244,7 +244,7 @@ What a session without a fleet can ask this one for, what is run, and what must 
 
 Not built; in the order they would pay:
 
-1. **A census should print its untouched seeds.** Beside `d ± se`, `table.txt` (and `pooled.txt`) should say how many seeds' three games were one game. A margin of nothing over 54 untouched seeds and a margin of nothing over 54 played seeds are different findings, and today they print the same.
+1. ~~**A census should print its untouched seeds.**~~ **Built on 3 December.** When a census run is done, the planner counts the seeds whose three games differ in the scores (`census_changed` in `tools/plans/treadcore.py`) and prints it beside each margin in `table.txt`, as "changed 52 of 55 seeds". The run's state keeps it as `changed`. It counts r0361, r0363 and r0364 as 2, 1 and 52 of 55, the same as this report's `same_seeds`.
 2. **A census should be able to name its commit.** `commit=` or `base=@main` on a census run, so a read of main's defaults does not need an overlay of hand-copied weights when the line has moved under it.
 3. **A run should be able to ask for the `fast` capability** instead of naming one machine. Then a read is not held by one busy lane, and is not dealt to a Xeon for nine minutes where boburner takes 42 seconds.
 4. **xinanjiang needs a hand at its switch.** It has no wake-on-LAN address.

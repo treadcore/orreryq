@@ -159,6 +159,37 @@ def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
+def census_changed(d):
+    """(seeds, seeds whose games the trial changed) of a census's game logs in directory d, or None.
+
+    A census plays each seed three times, the trial's weights on team 0, 1 and 2 in turn. Where the trial
+    never changes what a tank does, the three games are one game: every team's score line is the same once
+    the "(trial)" mark is taken out. A margin of +0.00 over 55 seeds of which 54 are that says "not
+    played", not "no effect", and the two printed the same until this count stood beside the margin
+    (*Read for Another Session*, orrery, 2 December 2026: place_scored changed 2 of 55 seeds, D3a's alarm
+    52 of 55). Only the "  team N" score lines are compared: the trial team's own lines, the waves and the
+    meter's timings follow the rotation or the clock, not the game."""
+    games = {}
+    for f in glob.glob(os.path.join(d, "g-*.log")):
+        cur = None
+        try:
+            with open(f, errors="replace") as fh:
+                for line in fh:
+                    m = re.match(r"^seed (\S+) on (\S+): trial team \d+", line)
+                    if m:
+                        cur = games.setdefault((m.group(1), m.group(2)), [])
+                        cur.append("")
+                    elif cur is not None and line.startswith("  team "):
+                        cur[-1] += line.replace(" (trial)", "")
+                    elif not line.startswith("  "):
+                        cur = None
+        except OSError:
+            return None
+    if not games:
+        return None
+    return len(games), sum(1 for g in games.values() if any(t != g[0] for t in g))
+
+
 def env_file(p):
     out = {}
     try:
@@ -3599,6 +3630,14 @@ class Plan:
             else:
                 left += 1
         if left == 0:
+            # Beside each margin, how many seeds the trial changed at all (census_changed): read once, when
+            # the run is done, from the game logs fetched with the job.
+            for i, it in enumerate(st["items"]):
+                ds = glob.glob(os.path.join(self.q, "results", it["job"], self.home, "out", it["job"], "*", "pooled.txt"))
+                ch = census_changed(os.path.dirname(ds[0])) if ds else None
+                if ch:
+                    it["changed"] = [ch[1], ch[0]]
+                    rows = [r + "  changed %d of %d seeds" % (ch[1], ch[0]) if r.startswith("%-28s " % it["name"]) else r for r in rows]
             with open(os.path.join(self.rdir(rid), "table.txt"), "w") as f:
                 f.write("%s %s at %s: %s\n" % (kind, rid, st.get("commit"), " ".join("%s=%s" % kv for kv in st["settings"].items())))
                 f.write("%-28s %8s %6s  %-22s %s\n" % ("name", "diff", "se", "verdict", "machine"))
