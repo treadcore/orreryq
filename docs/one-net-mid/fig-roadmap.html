@@ -1,0 +1,30 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.rm { display: grid; grid-template-columns: repeat(auto-fit, minmax(13em, 1fr)); gap: 14px; margin: 0.6em 0; }
+.rm-col { border-top: 3px solid var(--line); padding-top: 8px; min-width: 0; }
+.rm-head { font: 600 15px var(--cond); color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.rm-n { color: var(--dim); font-weight: 400; }
+.rm ul { margin: 6px 0 0; padding-left: 1.1em; font: 14px/1.45 var(--cond); color: var(--ink); }
+.rm li { margin: 0 0 5px; }
+</style><div class="rm"><div class="rm-col"><div class="rm-head"><i class="sw" style="background:var(--s1)"></i>Done <span class="rm-n">8</span></div><ul><li>Trial films: 30 s timed trials, the yardstick head to head, blue / red / green (gen_trial.py)</li><li>P1 to P3: the pac-maze, the pac-mine (pellets, ore, expansion, vesting), the empty gun</li><li>crucible&#x27;s economy: shells, depots, ore, pellets, deliver and arm stages, vest</li><li>The sensor projection in the film and in Orrery&#x27;s Mind player</li><li>The switches off proved: main to the bit on every gauntlet file</li><li>U0 the spec (186 inputs); U1 one net on GPU and CPU (2.83e-7); U4 crucible reads TCNET2</li><li>U2 in Rust: crucible&#x27;s senses, route, rules and a brain on treadcore&#x27;s map (16 tests)</li><li>Walls: 69 s of 120 pressed on them to 3.3 s on the pac-maze</li></ul></div><div class="rm-col"><div class="rm-head"><i class="sw" style="background:var(--s4)"></i>Running <span class="rm-n">1</span></div><ul><li>The route against main on all 24 gauntlet files, with the trees mended (whitewolf)</li></ul></div><div class="rm-col"><div class="rm-head"><i class="sw" style="background:var(--s3)"></i>Next <span class="rm-n">6</span></div><ul><li>Taking the house: the guard first, then the pillbox through the gate</li><li>A selector for corners that measures the nets: N4 now measures the route (every net laps 72.5 s)</li><li>U2&#x27;s rest: senses parity on the same arenas; a champion that fights in the game</li><li>U3 the rules&#x27; parity (wall contact halves speed in crucible)</li><li>U4&#x27;s rest: crucible writes TCNET2; U5 the election from the two yardsticks&#x27; scatter; U6 one line</li><li>The reward in the game: a worth ledger, vesting, a city&#x27;s own win rate</li></ul></div><div class="rm-col"><div class="rm-head"><i class="sw" style="background:var(--s2)"></i>Paul&#x27;s <span class="rm-n">3</span></div><ul><li>Merge crucible-pac to main (then CLEARANCE trains on the islands; P1 to P3 can join training)</li><li>A NEAR home of its own (71 inputs)</li><li>g37&#x27;s nightly read for treadcore-33 (4 December)</li></ul></div></div></div>

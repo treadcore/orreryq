@@ -70,5 +70,6 @@ navigation|The Screen That Moved by Itself|Orreryq · the console · one table o
 known-tree|The Known Tree|Orreryq · Parliament Chess · the book as a B-tree, the tree the nets actually played, its branches named, and what a table of solved positions would and would not buy
 demonstrations|Three Lineages, One Page|Orreryq · the console · every project's generations drawn one way, and the register of Parliament Chess's demonstrations
 placement-fleet|Read for Another Session|Orreryq · the fleet · fifteen placement reads for a treadcore session over Remote Control, two fits caught out, a default the games seldom reach, and three game versions read by the queue's own families
+one-net-mid|Halfway to One Net|Orreryq · treadcore and crucible · the generations timed, the walls mended, one net on GPU and CPU
 LIST
 python3 ../tools/report/collect.py
