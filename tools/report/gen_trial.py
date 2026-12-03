@@ -275,13 +275,15 @@ def econ(path):
             k, v = (x.strip() for x in s_.split("=", 1))
             cur[k] = v.strip('"')
     pair = lambda v: [float(x) for x in v.strip("[]").split(",")]
-    dep, ore, pel = [], [], []
+    dep, ore, pel, ammo = [], [], [], []
     for b in blocks:
         off = pair(b.get("offset", "[0, 0]"))
         if b["kind"] == "depot":
             dep.append((32.0 + off[0], 32.0 + off[1], int(b.get("owner", 0))))
         elif b["kind"] == "ore":
             ore.append((32.0 + off[0], 32.0 + off[1], float(b.get("stock", 24))))
+        elif b["kind"] == "ammo":
+            ammo.append((32.0 + off[0], 32.0 + off[1], float(b.get("shells", 6))))
         elif b["kind"] == "pellet":
             pel.append((32.0 + off[0], 32.0 + off[1]))
         elif b["kind"] == "pellets":
@@ -291,7 +293,7 @@ def econ(path):
             for k in range(n):
                 f = k / float(n - 1) if n > 1 else 0.0
                 pel.append((32.0 + a[0] + f * (z[0] - a[0]), 32.0 + a[1] + f * (z[1] - a[1])))
-    return {"depots": dep, "ores": ore, "pellets": pel[:32]}
+    return {"depots": dep, "ores": ore, "pellets": pel[:32], "ammo": ammo[:8]}
 
 
 def scores(tr):
@@ -354,7 +356,8 @@ def make_film_class(mt):
 
         def setup(self, cols, stages, board, eco=None):
             self.cols, self.stages, self.board = cols, stages, board
-            self.eco = eco or {"depots": [], "ores": [], "pellets": []}
+            self.eco = eco or {"depots": [], "ores": [], "pellets": [], "ammo": []}
+            self.eco.setdefault("ammo", [])
             # The step each generation ate each pellet (as crucible-pac does: alive, within a tile), or never.
             self.ate = []
             for c in range(self.tr.nc):
@@ -398,6 +401,16 @@ def make_film_class(mt):
                     cv.hspan(sx - (r_ - k), sx + (r_ - k), sy - k, (236, 150, 40))
                     cv.hspan(sx - (r_ - k), sx + (r_ - k), sy + k, (236, 150, 40))
                 cv.hspan(sx - r_, sx + r_, sy, (236, 150, 40))
+            # The crates, orange, until the followed tank has driven over one (within 1.2 tiles) with room in its gun.
+            for (x, y, n) in self.eco["ammo"]:
+                taken = any((r_[0] - x) ** 2 + (r_[1] - y) ** 2 <= 1.44 and r_[3] > 0
+                            for r_ in (self.tr.at(self.c, self.d, u) for u in range(0, min(t, self.tr.champs[self.c]["lasted"][self.d] - 1) + 1, 2)))
+                if taken:
+                    continue
+                sx, sy = self.to_px(x, y)
+                h_ = int(0.7 * S)
+                cv.rect(sx - h_ - 1, sy - h_ - 1, 2 * h_ + 2, 2 * h_ + 2, (60, 30, 10))
+                cv.rect(sx - h_, sy - h_, 2 * h_, 2 * h_, (240, 140, 40))
             ate = self.ate[self.c] if self.ate else []
             for k, (x, y) in enumerate(self.eco["pellets"]):
                 if ate and ate[k] is not None and ate[k] <= t:

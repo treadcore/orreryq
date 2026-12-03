@@ -19,6 +19,11 @@ hold_pays = true
 # A capture pays once the pillbox has stood the learner's 125 s (the game's even point), and once: holding pays at
 # least what trading it would.
 vest = 125
+# AMMO (Paul, 3 December: "modify the rewards to also include ammo one at a time ... refilling faster, using
+# harvesting"): each shell gained, from the depot or a crate, pays 0.03; the ore delivered is smelted into the depot's
+# stock, so a harvest makes the depot rearm twice as fast; four crates of 6 shells lie on the routes.
+ammo_pay = 0.03
+smelt = true
 [[tank]]
 seat = 0
 at = "centre"
@@ -124,6 +129,19 @@ stock = 12
 [[ore]]
 offset = [-14, 28]
 stock = 12
+# The crates: by the refugees' pocket, at the two gaps into the middle (the way to the house), and on the south road.
+[[ammo]]
+offset = [-18, -27]
+shells = 6
+[[ammo]]
+offset = [-24, 10]
+shells = 6
+[[ammo]]
+offset = [26, -8]
+shells = 6
+[[ammo]]
+offset = [10, 27]
+shells = 6
 # The pellets: rows along the outer roads, 32 in all, each paying `pellet` once as the tank passes over it.
 [[pellets]]
 from = [16, 24]
