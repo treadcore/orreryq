@@ -126,6 +126,79 @@ pub fn node_hue(i: usize) -> Rgb {
 }
 
 /// A line, dotted when `dots`: a wire that inhibits, the sign a colour can no longer carry.
+/// THE SENSOR PROJECTION (Paul, 3 December 2026: "update orrery visualization of the nets. we had a sensor
+/// projection, update the orientation and sensor grid"): a crucible net's inputs laid round the hull as the
+/// tank has them, its heading up. The twelve rays every 30 degrees clockwise from ahead, each drawn to the free
+/// distance it reads (of crucible's RANGE, the circle), with the enemy (red) and a pillbox (amber) where they
+/// stand on it; a maze net's route waypoint (a white arrow, its length the route's) and its three arcs ahead
+/// (sky, each the share of 1.5 s the hull could drive along it); a NEAR net's five front whiskers (violet, on
+/// the inner circle, 4 tiles) and the route's bend at the arrow's head. The layout is crucible's input_to: the
+/// 32, a hybrid's three rules, the world's twenty (twelve pillbox rays first), the maze's nine, NEAR's seven.
+/// tools/report/gen_trial.py draws the same, turned to the map.
+fn projection(ui: &mut Ui, cx: i32, cy: i32, r: i32, x: &[f32]) {
+    let nin = x.len();
+    if nin < 32 {
+        return;
+    }
+    let rules = matches!(nin, 35 | 55 | 64 | 71);
+    let aw = if rules { 35 } else { 32 };
+    let world = matches!(nin, 52 | 55 | 61 | 64 | 71);
+    let nav = nin >= 61;
+    let near = nin == 71;
+    let rf = r as f32;
+    // Ahead is up; a positive angle turns clockwise, as crucible's does in a world whose y runs down.
+    let at = |th: f32, len: f32| (cx + (th.sin() * len) as i32, cy - (th.cos() * len) as i32);
+    for k in (0..360).step_by(4) {
+        let a = (k as f32).to_radians();
+        ui.c.set(cx + (a.cos() * rf) as i32, cy + (a.sin() * rf) as i32, PHOS_DIM);
+        if near {
+            ui.c.set(cx + (a.cos() * rf * 0.3) as i32, cy + (a.sin() * rf * 0.3) as i32, PHOS_DIM);
+        }
+    }
+    for k in 0..12 {
+        let th = k as f32 * std::f32::consts::PI / 6.0;
+        let free = (1.0 - x[2 * k]).clamp(0.0, 1.0);
+        let end = at(th, rf * free);
+        dashed(ui, (cx, cy), end, crate::draw::mix(SCR, PHOS, (90.0 + 120.0 * (1.0 - free)) as u8), false);
+        ui.c.disc(end.0, end.1, 1, PHOS);
+        if x[2 * k + 1] > 0.0 {
+            let e = at(th, rf * (1.0 - x[2 * k + 1]));
+            ui.c.disc(e.0, e.1, 3, RED);
+        }
+        if world && nin > aw + k && x[aw + k] > 0.0 {
+            let e = at(th, rf * (1.0 - x[aw + k]));
+            ui.c.disc(e.0, e.1, 3, AMBER);
+        }
+    }
+    if nav && nin >= aw + 29 {
+        let an = aw + 20;
+        let rb = x[an].atan2(x[an + 1]);
+        let ln = x[an + 2].clamp(0.15, 1.0);
+        let head = at(rb, rf * ln);
+        dashed(ui, (cx, cy), head, 0xf0f8f0, false);
+        for side in [-0.5f32, 0.5] {
+            let (hx, hy) = (head.0 - ((rb + side).sin() * 6.0) as i32, head.1 + ((rb + side).cos() * 6.0) as i32);
+            dashed(ui, head, (hx, hy), 0xf0f8f0, false);
+        }
+        for (k, off) in [(4usize, -0.45f32), (5, 0.0), (6, 0.45)] {
+            let e = at(off, rf * 0.55 * x[an + k].clamp(0.0, 1.0));
+            dashed(ui, (cx, cy), e, SKY, false);
+        }
+        if near && nin >= an + 16 {
+            let nr = an + 9;
+            for k in 0..5 {
+                let e = at((k as f32 - 2.0) * std::f32::consts::FRAC_PI_4, rf * 0.3 * x[nr + k].clamp(0.0, 1.0));
+                dashed(ui, (cx, cy), e, 0xe278e6, false);
+            }
+            let ba = rb + x[nr + 5] * std::f32::consts::PI;
+            let e = (head.0 + (ba.sin() * 10.0) as i32, head.1 - (ba.cos() * 10.0) as i32);
+            dashed(ui, head, e, 0xe278e6, false);
+        }
+    }
+    ui.c.disc(cx, cy, 3, 0xe6ece6);
+    dashed(ui, (cx, cy), (cx, cy - 9), 0xe6ece6, false);
+}
+
 fn dashed(ui: &mut Ui, (x0, y0): (i32, i32), (x1, y1): (i32, i32), c: Rgb, dots: bool) {
     let (dx, dy) = ((x1 - x0).abs(), -(y1 - y0).abs());
     let (sx, sy) = (if x0 < x1 { 1 } else { -1 }, if y0 < y1 { 1 } else { -1 });
@@ -187,9 +260,17 @@ fn draw_mind(ui: &mut Ui, at: Rect, path: &str, film_n: i64, st: &mut State, now
     for (k, v) in step.x.iter().enumerate() {
         ui.c.rect(ix + (k % 11) as i32 * 13, iy + 14 + (k / 11) as i32 * 13, 11, 11, shade(*v, true));
     }
-    // The transform: h1, h2 and the outputs, the strongest currents between them.
+    // The senses round the hull, forward up (the projection; the trial film draws it turned to the map).
+    if screen.w > 560 {
+        let (px, py) = (screen.x + 190, screen.y + 30);
+        ui.label(px, py, "senses round the hull, ahead up", &F6X10, PHOS_DIM);
+        projection(ui, px + 60, py + 54, 40, &step.x);
+    }
+    // The transform: h1, h2 and the outputs, the strongest currents between them. The net's shape is the
+    // step's own: 55 or 64 inputs (74 with NEAR's), 4 or 6 outputs.
     let (tx, ty) = (screen.x + 10, screen.y + 112);
-    ui.label(tx, ty, "transform  55 > 48 > 48 > 4", &F6X10, PHOS_DIM);
+    let nh = step.h1.len();
+    ui.label(tx, ty, &format!("transform  {} > {} > {} > {}", step.x.len(), nh, step.h2.len(), step.y.len()), &F6X10, PHOS_DIM);
     let g1 = |k: usize| (tx + (k % 8) as i32 * 12 + 5, ty + 16 + (k / 8) as i32 * 12 + 5);
     let g2 = |k: usize| (tx + 150 + (k % 8) as i32 * 12 + 5, ty + 16 + (k / 8) as i32 * 12 + 5);
     let go = |k: usize| (tx + 290 + 8, ty + 16 + k as i32 * 20 + 8);
@@ -199,7 +280,7 @@ fn draw_mind(ui: &mut Ui, at: Rect, path: &str, film_n: i64, st: &mut State, now
     for &(layer, a, b, v) in step.cur.iter().rev() {
         let (p, q) = if layer == 0 { (g1(a), g2(b)) } else { (g2(a), go(b)) };
         let k = ((v.abs() / top).powf(0.8) * 200.0) as u8 + 55;
-        dashed(ui, p, q, crate::draw::mix(SCR, node_hue(a + layer as usize * 48), k), v < 0.0);
+        dashed(ui, p, q, crate::draw::mix(SCR, node_hue(a + layer as usize * nh), k), v < 0.0);
     }
     for (k, v) in step.h1.iter().enumerate() {
         let (cx, cy) = g1(k);
@@ -208,13 +289,13 @@ fn draw_mind(ui: &mut Ui, at: Rect, path: &str, film_n: i64, st: &mut State, now
     }
     for (k, v) in step.h2.iter().enumerate() {
         let (cx, cy) = g2(k);
-        ui.c.rect(cx - 5, cy - 5, 10, 10, node_hue(k + 48));
+        ui.c.rect(cx - 5, cy - 5, 10, 10, node_hue(k + nh));
         ui.c.rect(cx - 4, cy - 4, 8, 8, shade(*v, true));
     }
     for (k, v) in step.y.iter().enumerate() {
         let (cx, cy) = go(k);
         ui.c.rect(cx - 8, cy - 8, 16, 16, shade(*v, true));
-        ui.label(cx + 12, cy - 5, ["turn", "speed", "fire", "gate"].get(k).copied().unwrap_or(""), &F6X10, PHOS_DIM);
+        ui.label(cx + 12, cy - 5, ["turn", "speed", "fire", "gate", "memory", "memory"].get(k).copied().unwrap_or(""), &F6X10, PHOS_DIM);
     }
     // The decisions: the clip's last eight seconds, newest at the right.
     let (dx, dy) = (screen.x + 360, screen.y + 112);

@@ -356,7 +356,7 @@ def widen(src, nin, nh, nout, path):
     inputs in place, a hybrid's three rules at 32 to 34, the world's twenty at 35; every new weight zero,
     so its answers are what they were; a hybrid's new confidence shut (-0.5). The ladder's first
     milestones are of the old arena's net."""
-    for (k_in, k_out) in ((32, 3), (35, 4), (52, 3), (55, 4), (61, 5), (64, 6), (74, 6)):
+    for (k_in, k_out) in ((32, 3), (35, 4), (52, 3), (55, 4), (61, 5), (64, 6), (71, 6)):
         for h in range(1, 513):
             n = nw_of(k_in, h, k_out)
             if n == len(src):
@@ -372,11 +372,11 @@ def widen(src, nin, nh, nout, path):
         raise RuntimeError("%s: %d weights, of no net's shape" % (path, len(src)))
     if k_in > nin or h > nh or k_out > nout:
         raise RuntimeError("%s: a %d-%d-%d-%d net does not shrink into %d-%d-%d-%d" % (path, k_in, h, h, k_out, nin, nh, nh, nout))
-    rules = k_in in (35, 55, 64, 74)
+    rules = k_in in (35, 55, 64, 71)
     at = 35 if rules else 32
     # crucible's input_to: the world's twenty after the rules, the maze's nine (NAV) after the world's.
-    world = 20 if k_in in (52, 55, 61, 64, 74) else 0
-    at_world = 35 if nin in (35, 55, 64, 74) else 32
+    world = 20 if k_in in (52, 55, 61, 64, 71) else 0
+    at_world = 35 if nin in (35, 55, 64, 71) else 32
 
     def to(i):
         if i < 32:

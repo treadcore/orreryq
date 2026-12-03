@@ -5,7 +5,7 @@
     python3 tools/report/gen_trial.py QUEUE film [WORK] [--speed X] [--title T]
 
     trace also takes --no-yardstick, --crucible DIR (a worktree's crucible/, for a feature not on main) and
-    --flags "R_CLEARANCE=0 R_NEAR=1" (make variables added to the build).
+    --flags "R_CLEARANCE=0 R_NEAR=1" (make variables added to the build) and --host NAME (that island only).
 
 Paul, 3 December: "create a video sequence. of the different generations going through the gauntlets. Keeps the
 decision matrix net showing. But do the overlay where old generations are blue, and new generations are red. And
@@ -122,7 +122,7 @@ def next_dir(q):
     return d
 
 
-def trace(q, old=OLD, new=NEW, maps=None, runs=RUNS, duels=DUELS, secs=SECS, yard=True, src_dir=None, extra=""):
+def trace(q, old=OLD, new=NEW, maps=None, runs=RUNS, duels=DUELS, secs=SECS, yard=True, src_dir=None, extra="", host_only=None):
     mt, ft = mods()
     maps = maps or MAPS
     home, c = ft.gpu_home(q)
@@ -156,6 +156,8 @@ def trace(q, old=OLD, new=NEW, maps=None, runs=RUNS, duels=DUELS, secs=SECS, yar
         "d": rdir, "f": flags, "l": "; ".join(loop)}
     said, host = None, None
     for name, target in mt.gpu_hosts(q):
+        if host_only and name != host_only:
+            continue
         ssh = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", target]
         if mt.run(ssh + ["mkdir -p ~/%s/src ~/%s/maps && rm -f ~/%s/t-*.bin ~/%s/g*.bin" % (rdir, rdir, rdir, rdir)], 60).returncode != 0:
             continue
@@ -457,7 +459,7 @@ def make_film_class(mt):
             degrees from the heading, each drawn to the free distance it reads (of RANGE, 40 tiles; the outer
             ring), with the enemy (red) and a pillbox (amber) where they stand on it; the route's waypoint, a
             white arrow, its length the route's; the three arcs ahead (left, straight, right), cyan, each the share
-            of 1.5 s the hull could drive along it; with NEAR, the eight whiskers on the inner ring (4 tiles) and the
+            of 1.5 s the hull could drive along it; with NEAR, the five front whiskers on the inner ring (4 tiles) and the
             route's bend, a turned tick at the arrow's head. Under it the scalars: speed, armour, gun ready, shells,
             reload, the enemy's armour, the pillbox that has you, and the two memory cells."""
             bx, by, bw, bh = mt.P_IN
@@ -500,14 +502,14 @@ def make_film_class(mt):
                     a = head + off
                     L = R * 0.55 * max(0.0, min(1.0, x[an + k]))
                     cv.line(cx, cy, int(cx + math.cos(a) * L), int(cy + math.sin(a) * L), (70, 210, 230), w=2)
-                if len(x) >= an + 9 + 10:
+                if len(x) >= an + 9 + 7:
                     nr = an + 9
-                    for k in range(8):
-                        a = head + k * math.pi / 4.0
+                    for k in range(5):
+                        a = head + (k - 2) * math.pi / 4.0
                         L = R * 0.3 * max(0.0, min(1.0, x[nr + k]))
                         cv.line(cx, cy, int(cx + math.cos(a) * L), int(cy + math.sin(a) * L), (226, 120, 230), w=2)
                     # The bend at the waypoint: the next leg's turn, drawn from the arrow's head.
-                    ba = wa + x[nr + 8] * math.pi
+                    ba = wa + x[nr + 5] * math.pi
                     cv.line(int(wx), int(wy), int(wx + math.cos(ba) * 14), int(wy + math.sin(ba) * 14), (226, 120, 230), w=2)
             # The hull, its heading.
             cv.disc(cx, cy, 5, (230, 236, 230))
@@ -570,7 +572,7 @@ def make_film_class(mt):
 
 def at_world(nin):
     """Where crucible's world senses begin: after the 32, and after a hybrid's three rules."""
-    return 35 if nin in (35, 55, 64, 74) else 32
+    return 35 if nin in (35, 55, 64, 71) else 32
 
 
 def draw_board(mt, cv, film, t):
@@ -822,7 +824,7 @@ def main(a):
     if a[1] == "trace":
         trace(q, int(opt("--old", OLD)), int(opt("--new", NEW)), opt("--maps", ",".join(MAPS)).split(","),
               int(opt("--runs", RUNS)), int(opt("--duels", DUELS)), float(opt("--secs", SECS)),
-              "--no-yardstick" not in a, opt("--crucible", None), opt("--flags", ""))
+              "--no-yardstick" not in a, opt("--crucible", None), opt("--flags", ""), opt("--host", None))
     elif a[1] == "film":
         film(q, a[2] if len(a) > 2 and not a[2].startswith("--") else None, float(opt("--speed", 1.0)), opt("--title", "The generations, timed"))
     else:
