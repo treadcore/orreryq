@@ -1,0 +1,3208 @@
+{
+ "queue": "/Users/user/code/treadcore/build/queue/grove",
+ "read": "2026-12-02T21:47:45",
+ "runs": [
+  {
+   "run": "r0346",
+   "job": "r0346-placement",
+   "asked": "2026-12-02T16:11:59",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p1"
+   },
+   "commit": "dd7bfc4",
+   "host": "boburner",
+   "seconds": 42.5,
+   "rc": 0,
+   "started": "2026-12-02T16:14:45",
+   "done": "2026-12-02T16:15:27",
+   "rows": [
+    {
+     "file": "p1-one-gap",
+     "pillbox": "0",
+     "planned": "2.2800",
+     "planned_se": "0.2213",
+     "best": "2.7000",
+     "best_se": "0.0000",
+     "regret": "0.1556",
+     "planned_rank": "12",
+     "best_in_top3": "false",
+     "sites": "140"
+    }
+   ]
+  },
+  {
+   "run": "r0347",
+   "job": "r0347-placement",
+   "asked": "2026-12-02T16:11:59",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p2"
+   },
+   "commit": "dd7bfc4",
+   "host": "saskatchewan-2",
+   "seconds": 730.6,
+   "rc": 0,
+   "started": "2026-12-02T16:14:59",
+   "done": "2026-12-02T16:27:10",
+   "rows": [
+    {
+     "file": "p2-two-gaps",
+     "pillbox": "0",
+     "planned": "2.0775",
+     "planned_se": "0.2010",
+     "best": "2.7525",
+     "best_se": "0.0164",
+     "regret": "0.2452",
+     "planned_rank": "11",
+     "best_in_top3": "false",
+     "sites": "140"
+    },
+    {
+     "file": "p2-two-gaps",
+     "pillbox": "1",
+     "planned": "2.0775",
+     "planned_se": "0.2010",
+     "best": "3.1200",
+     "best_se": "0.0759",
+     "regret": "0.3341",
+     "planned_rank": "103",
+     "best_in_top3": "false",
+     "sites": "131"
+    }
+   ]
+  },
+  {
+   "run": "r0348",
+   "job": "r0348-placement",
+   "asked": "2026-12-02T16:11:59",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p3"
+   },
+   "commit": "dd7bfc4",
+   "host": "boburner",
+   "seconds": 31.9,
+   "rc": 0,
+   "started": "2026-12-02T16:15:57",
+   "done": "2026-12-02T16:16:29",
+   "rows": [
+    {
+     "file": "p3-two-ways-in",
+     "pillbox": "0",
+     "planned": "2.8350",
+     "planned_se": "0.0103",
+     "best": "2.9850",
+     "best_se": "0.0103",
+     "regret": "0.0503",
+     "planned_rank": "9",
+     "best_in_top3": "false",
+     "sites": "122"
+    }
+   ]
+  },
+  {
+   "run": "r0349",
+   "job": "r0349-placement",
+   "asked": "2026-12-02T16:27:32",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p1"
+   },
+   "commit": "7deb243",
+   "host": "jaguaribe",
+   "seconds": 544.9,
+   "rc": 0,
+   "started": "2026-12-02T16:35:37",
+   "done": "2026-12-02T16:44:41",
+   "rows": [
+    {
+     "file": "p1-one-gap",
+     "pillbox": "0",
+     "planned": "2.2800",
+     "planned_se": "0.2213",
+     "best": "2.7000",
+     "best_se": "0.0000",
+     "regret": "0.1556",
+     "planned_rank": "12",
+     "best_in_top3": "false",
+     "sites": "140"
+    }
+   ]
+  },
+  {
+   "run": "r0350",
+   "job": "r0350-placement",
+   "asked": "2026-12-02T16:27:32",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p2"
+   },
+   "commit": "7deb243",
+   "host": "columbia",
+   "seconds": 1080.2,
+   "rc": 0,
+   "started": "2026-12-02T16:36:00",
+   "done": "2026-12-02T16:54:00",
+   "rows": [
+    {
+     "file": "p2-two-gaps",
+     "pillbox": "0",
+     "planned": "2.4450",
+     "planned_se": "0.2004",
+     "best": "3.5700",
+     "best_se": "0.0138",
+     "regret": "0.3151",
+     "planned_rank": "120",
+     "best_in_top3": "false",
+     "sites": "140"
+    },
+    {
+     "file": "p2-two-gaps",
+     "pillbox": "1",
+     "planned": "2.4450",
+     "planned_se": "0.2004",
+     "best": "3.1200",
+     "best_se": "0.0759",
+     "regret": "0.2163",
+     "planned_rank": "49",
+     "best_in_top3": "true",
+     "sites": "132"
+    }
+   ]
+  },
+  {
+   "run": "r0351",
+   "job": "r0351-placement",
+   "asked": "2026-12-02T16:27:32",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p3"
+   },
+   "commit": "7deb243",
+   "host": "whitewolf",
+   "seconds": 63.8,
+   "rc": 0,
+   "started": "2026-12-02T16:36:59",
+   "done": "2026-12-02T16:38:03",
+   "rows": [
+    {
+     "file": "p3-two-ways-in",
+     "pillbox": "0",
+     "planned": "2.8350",
+     "planned_se": "0.0103",
+     "best": "2.9850",
+     "best_se": "0.0103",
+     "regret": "0.0503",
+     "planned_rank": "9",
+     "best_in_top3": "false",
+     "sites": "122"
+    }
+   ]
+  },
+  {
+   "run": "r0352",
+   "job": "r0352-placement",
+   "asked": "2026-12-02T17:04:40",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p1",
+    "host": "boburner"
+   },
+   "commit": "f7e7fc6",
+   "host": "boburner",
+   "seconds": 42.4,
+   "rc": 0,
+   "started": "2026-12-02T17:14:31",
+   "done": "2026-12-02T17:15:13",
+   "rows": [
+    {
+     "file": "p1-one-gap",
+     "pillbox": "0",
+     "planned": "2.5800",
+     "planned_se": "0.1362",
+     "best": "2.7000",
+     "best_se": "0.0000",
+     "regret": "0.0444",
+     "planned_rank": "3",
+     "best_in_top3": "false",
+     "sites": "140"
+    }
+   ]
+  },
+  {
+   "run": "r0353",
+   "job": "r0353-placement",
+   "asked": "2026-12-02T17:04:40",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p2",
+    "host": "saskatchewan"
+   },
+   "commit": "f7e7fc6",
+   "host": "saskatchewan",
+   "seconds": 786.4,
+   "rc": 0,
+   "started": "2026-12-02T17:11:08",
+   "done": "2026-12-02T17:24:14",
+   "rows": [
+    {
+     "file": "p2-two-gaps",
+     "pillbox": "0",
+     "planned": "2.6325",
+     "planned_se": "0.1164",
+     "best": "3.4950",
+     "best_se": "0.0246",
+     "regret": "0.2468",
+     "planned_rank": "102",
+     "best_in_top3": "false",
+     "sites": "140"
+    },
+    {
+     "file": "p2-two-gaps",
+     "pillbox": "1",
+     "planned": "2.6325",
+     "planned_se": "0.1164",
+     "best": "3.6000",
+     "best_se": "0.0000",
+     "regret": "0.2688",
+     "planned_rank": "98",
+     "best_in_top3": "false",
+     "sites": "132"
+    }
+   ]
+  },
+  {
+   "run": "r0354",
+   "job": "r0354-placement",
+   "asked": "2026-12-02T17:04:40",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p3",
+    "host": "boburner"
+   },
+   "commit": "f7e7fc6",
+   "host": "boburner",
+   "seconds": 31.3,
+   "rc": 0,
+   "started": "2026-12-02T17:15:28",
+   "done": "2026-12-02T17:16:00",
+   "rows": [
+    {
+     "file": "p3-two-ways-in",
+     "pillbox": "0",
+     "planned": "2.8350",
+     "planned_se": "0.0103",
+     "best": "2.9850",
+     "best_se": "0.0103",
+     "regret": "0.0503",
+     "planned_rank": "9",
+     "best_in_top3": "false",
+     "sites": "122"
+    }
+   ]
+  },
+  {
+   "run": "r0355",
+   "job": "r0355-placement",
+   "asked": "2026-12-02T18:19:58",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p1",
+    "host": "boburner"
+   },
+   "commit": "f16926d",
+   "host": "boburner",
+   "seconds": 46.5,
+   "rc": 0,
+   "started": "2026-12-02T18:27:31",
+   "done": "2026-12-02T18:28:18",
+   "rows": [
+    {
+     "file": "p1-one-gap",
+     "pillbox": "0",
+     "planned": "2.5800",
+     "planned_se": "0.1362",
+     "best": "2.7075",
+     "best_se": "0.0203",
+     "regret": "0.0471",
+     "planned_rank": "5",
+     "best_in_top3": "true",
+     "sites": "142"
+    }
+   ]
+  },
+  {
+   "run": "r0356",
+   "job": "r0356-placement",
+   "asked": "2026-12-02T18:19:59",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p2",
+    "host": "saskatchewan"
+   },
+   "commit": "f16926d",
+   "host": "saskatchewan",
+   "seconds": 901.9,
+   "rc": 0,
+   "started": "2026-12-02T18:27:48",
+   "done": "2026-12-02T18:42:50",
+   "rows": [
+    {
+     "file": "p2-two-gaps",
+     "pillbox": "0",
+     "planned": "1.7475",
+     "planned_se": "0.1641",
+     "best": "2.5950",
+     "best_se": "0.1355",
+     "regret": "0.3266",
+     "planned_rank": "116",
+     "best_in_top3": "true",
+     "sites": "135"
+    },
+    {
+     "file": "p2-two-gaps",
+     "pillbox": "1",
+     "planned": "1.7475",
+     "planned_se": "0.1641",
+     "best": "2.6925",
+     "best_se": "0.0611",
+     "regret": "0.3510",
+     "planned_rank": "119",
+     "best_in_top3": "false",
+     "sites": "135"
+    }
+   ]
+  },
+  {
+   "run": "r0357",
+   "job": "r0357-placement",
+   "asked": "2026-12-02T18:19:59",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p3",
+    "host": "boburner"
+   },
+   "commit": "f16926d",
+   "host": "boburner",
+   "seconds": 35.5,
+   "rc": 0,
+   "started": "2026-12-02T18:28:33",
+   "done": "2026-12-02T18:29:08",
+   "rows": [
+    {
+     "file": "p3-two-ways-in",
+     "pillbox": "0",
+     "planned": "2.8350",
+     "planned_se": "0.0103",
+     "best": "2.9850",
+     "best_se": "0.0103",
+     "regret": "0.0503",
+     "planned_rank": "10",
+     "best_in_top3": "false",
+     "sites": "124"
+    }
+   ]
+  },
+  {
+   "run": "r0358",
+   "job": "r0358-placement",
+   "asked": "2026-12-02T18:49:59",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p1",
+    "host": "boburner"
+   },
+   "commit": "f2874f9",
+   "host": "boburner",
+   "seconds": 45.9,
+   "rc": 0,
+   "started": "2026-12-02T18:58:26",
+   "done": "2026-12-02T18:59:12",
+   "rows": [
+    {
+     "file": "p1-one-gap",
+     "pillbox": "0",
+     "planned": "2.5800",
+     "planned_se": "0.1362",
+     "best": "2.7000",
+     "best_se": "0.0000",
+     "regret": "0.0444",
+     "planned_rank": "3",
+     "best_in_top3": "false",
+     "sites": "142"
+    }
+   ]
+  },
+  {
+   "run": "r0359",
+   "job": "r0359-placement",
+   "asked": "2026-12-02T18:49:59",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p2",
+    "host": "saskatchewan"
+   },
+   "commit": "f2874f9",
+   "host": "saskatchewan",
+   "seconds": 815.8,
+   "rc": 0,
+   "started": "2026-12-02T18:59:55",
+   "done": "2026-12-02T19:13:30",
+   "rows": [
+    {
+     "file": "p2-two-gaps",
+     "pillbox": "0",
+     "planned": "2.6325",
+     "planned_se": "0.1164",
+     "best": "3.4950",
+     "best_se": "0.0246",
+     "regret": "0.2468",
+     "planned_rank": "98",
+     "best_in_top3": "false",
+     "sites": "138"
+    },
+    {
+     "file": "p2-two-gaps",
+     "pillbox": "1",
+     "planned": "2.6325",
+     "planned_se": "0.1164",
+     "best": "3.6000",
+     "best_se": "0.0000",
+     "regret": "0.2688",
+     "planned_rank": "99",
+     "best_in_top3": "false",
+     "sites": "134"
+    }
+   ]
+  },
+  {
+   "run": "r0360",
+   "job": "r0360-placement",
+   "asked": "2026-12-02T18:50:00",
+   "params": {
+    "runs": "20",
+    "grid": "2",
+    "files": "p3",
+    "host": "boburner"
+   },
+   "commit": "f2874f9",
+   "host": "boburner",
+   "seconds": 34.5,
+   "rc": 0,
+   "started": "2026-12-02T18:59:55",
+   "done": "2026-12-02T19:00:29",
+   "rows": [
+    {
+     "file": "p3-two-ways-in",
+     "pillbox": "0",
+     "planned": "2.8500",
+     "planned_se": "0.0000",
+     "best": "2.9850",
+     "best_se": "0.0103",
+     "regret": "0.0452",
+     "planned_rank": "4",
+     "best_in_top3": "false",
+     "sites": "124"
+    }
+   ]
+  }
+ ],
+ "fits": [
+  {
+   "commit": "dd7bfc4",
+   "rows": 533,
+   "has_guard": false,
+   "cases": {
+    "p1-one-gap/0": {
+     "today": 0.1556,
+     "fitted": 0.1556,
+     "pick_is_planned": true
+    },
+    "p2-two-gaps/0": {
+     "today": 0.2452,
+     "fitted": 0.2452,
+     "pick_is_planned": true
+    },
+    "p2-two-gaps/1": {
+     "today": 0.3341,
+     "fitted": 0.3341,
+     "pick_is_planned": true
+    },
+    "p3-two-ways-in/0": {
+     "today": 0.0503,
+     "fitted": 0.0503,
+     "pick_is_planned": true
+    }
+   },
+   "fitted": {
+    "support": 0.15,
+    "sight": 0.1,
+    "feed": 0.1,
+    "exposure": 1.0
+   },
+   "fitted_mean": 0.1963,
+   "today_mean": 0.1963,
+   "left_out": {
+    "p1-one-gap": {
+     "regret": 0.1556,
+     "weights": {
+      "support": 0.15,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 1.0
+     }
+    },
+    "p2-two-gaps": {
+     "regret": 0.2897,
+     "weights": {
+      "support": 0.15,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 1.0
+     }
+    },
+    "p3-two-ways-in": {
+     "regret": 0.0503,
+     "weights": {
+      "support": 0.15,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 1.0
+     }
+    }
+   },
+   "value_check_worst": 1e-05
+  },
+  {
+   "commit": "7deb243",
+   "rows": 534,
+   "has_guard": true,
+   "cases": {
+    "p1-one-gap/0": {
+     "today": 0.1556,
+     "fitted": 0.1556,
+     "pick_is_planned": true
+    },
+    "p2-two-gaps/0": {
+     "today": 0.3151,
+     "fitted": 0.3151,
+     "pick_is_planned": true
+    },
+    "p2-two-gaps/1": {
+     "today": 0.2163,
+     "fitted": 0.0,
+     "pick_is_planned": true
+    },
+    "p3-two-ways-in/0": {
+     "today": 0.0503,
+     "fitted": 0.0503,
+     "pick_is_planned": true
+    }
+   },
+   "fitted": {
+    "support": 0.15,
+    "sight": 0.1,
+    "feed": 0.1,
+    "exposure": 2.0,
+    "guard": 0.5
+   },
+   "fitted_mean": 0.1302,
+   "today_mean": 0.1843,
+   "left_out": {
+    "p1-one-gap": {
+     "regret": 0.1556,
+     "weights": {
+      "support": 0.15,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 2.0,
+      "guard": 0.5
+     }
+    },
+    "p2-two-gaps": {
+     "regret": 0.2657,
+     "weights": {
+      "support": 0.15,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 1.0,
+      "guard": 0.5
+     }
+    },
+    "p3-two-ways-in": {
+     "regret": 0.0503,
+     "weights": {
+      "support": 0.15,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 2.0,
+      "guard": 0.5
+     }
+    }
+   },
+   "value_check_worst": 1e-05
+  },
+  {
+   "commit": "f7e7fc6",
+   "rows": 534,
+   "has_guard": true,
+   "cases": {
+    "p1-one-gap/0": {
+     "today": 0.0444,
+     "fitted": 0.0444,
+     "pick_is_planned": true
+    },
+    "p2-two-gaps/0": {
+     "today": 0.2468,
+     "fitted": 0.2468,
+     "pick_is_planned": true
+    },
+    "p2-two-gaps/1": {
+     "today": 0.2688,
+     "fitted": 0.2083,
+     "pick_is_planned": true
+    },
+    "p3-two-ways-in/0": {
+     "today": 0.0503,
+     "fitted": 0.0503,
+     "pick_is_planned": true
+    }
+   },
+   "fitted": {
+    "support": 0.15,
+    "sight": 0.1,
+    "feed": 0.1,
+    "exposure": 2.0,
+    "guard": 0.5
+   },
+   "fitted_mean": 0.1375,
+   "today_mean": 0.1526,
+   "left_out": {
+    "p1-one-gap": {
+     "regret": 0.0444,
+     "weights": {
+      "support": 0.15,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 2.0,
+      "guard": 0.5
+     }
+    },
+    "p2-two-gaps": {
+     "regret": 0.2578,
+     "weights": {
+      "support": 0.15,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 1.0,
+      "guard": 0.5
+     }
+    },
+    "p3-two-ways-in": {
+     "regret": 0.0503,
+     "weights": {
+      "support": 0.15,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 2.0,
+      "guard": 0.5
+     }
+    }
+   },
+   "value_check_worst": 1e-05
+  },
+  {
+   "commit": "f16926d",
+   "rows": 536,
+   "has_guard": true,
+   "cases": {
+    "p1-one-gap/0": {
+     "today": 0.0471,
+     "fitted": 0.0471,
+     "pick_is_planned": true
+    },
+    "p2-two-gaps/0": {
+     "today": 0.1503,
+     "fitted": 0.0289,
+     "pick_is_planned": false
+    },
+    "p2-two-gaps/1": {
+     "today": 0.2535,
+     "fitted": 0.0724,
+     "pick_is_planned": false
+    },
+    "p3-two-ways-in/0": {
+     "today": 0.0503,
+     "fitted": 0.0477,
+     "pick_is_planned": true
+    }
+   },
+   "fitted": {
+    "support": 0.0,
+    "sight": 0.1,
+    "feed": 0.0,
+    "exposure": 3.0,
+    "guard": 0.25
+   },
+   "fitted_mean": 0.049,
+   "today_mean": 0.1253,
+   "left_out": {
+    "p1-one-gap": {
+     "regret": 0.1579,
+     "weights": {
+      "support": 0.15,
+      "sight": 0.1,
+      "feed": 0.0,
+      "exposure": 2.0,
+      "guard": 0.0
+     }
+    },
+    "p2-two-gaps": {
+     "regret": 0.2019,
+     "weights": {
+      "support": 0.15,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 2.0,
+      "guard": 0.5
+     }
+    },
+    "p3-two-ways-in": {
+     "regret": 0.0477,
+     "weights": {
+      "support": 0.0,
+      "sight": 0.1,
+      "feed": 0.0,
+      "exposure": 3.0,
+      "guard": 0.25
+     }
+    }
+   },
+   "value_check_worst": 1e-05
+  },
+  {
+   "commit": "f2874f9",
+   "rows": 538,
+   "has_guard": true,
+   "cases": {
+    "p1-one-gap/0": {
+     "today": 0.0444,
+     "fitted": 0.0444,
+     "pick_is_planned": true
+    },
+    "p2-two-gaps/0": {
+     "today": 0.4077,
+     "fitted": 0.2854,
+     "pick_is_planned": false
+    },
+    "p2-two-gaps/1": {
+     "today": 0.2688,
+     "fitted": 0.2083,
+     "pick_is_planned": true
+    },
+    "p3-two-ways-in/0": {
+     "today": 0.0452,
+     "fitted": 0.0452,
+     "pick_is_planned": true
+    }
+   },
+   "fitted": {
+    "support": 0.0,
+    "sight": 0.1,
+    "feed": 0.1,
+    "exposure": 3.0,
+    "guard": 0.25
+   },
+   "fitted_mean": 0.1459,
+   "today_mean": 0.1915,
+   "left_out": {
+    "p1-one-gap": {
+     "regret": 0.0444,
+     "weights": {
+      "support": 0.0,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 3.0,
+      "guard": 0.25
+     }
+    },
+    "p2-two-gaps": {
+     "regret": 0.3382,
+     "weights": {
+      "support": 0.15,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 1.0,
+      "guard": 0.5
+     }
+    },
+    "p3-two-ways-in": {
+     "regret": 0.0452,
+     "weights": {
+      "support": 0.0,
+      "sight": 0.1,
+      "feed": 0.1,
+      "exposure": 3.0,
+      "guard": 0.25
+     }
+    }
+   },
+   "value_check_worst": 1e-05
+  }
+ ],
+ "censuses": [
+  {
+   "run": "r0361",
+   "params": {
+    "trial": "place_scored = 0",
+    "name": "place_scored_0",
+    "adopt": "no"
+   },
+   "asked": "2026-12-02T19:52:31",
+   "host": "jaguaribe",
+   "seconds": 269.8,
+   "rc": 0,
+   "commit": "5ce3d54",
+   "secs": "900",
+   "seeds": "55",
+   "map": "all",
+   "every": {
+    "map": "every map",
+    "d": -0.01,
+    "se": 0.02,
+    "seeds": 55,
+    "verdict": "inside the noise"
+   },
+   "maps": [
+    {
+     "map": "industry",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 5,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "island",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 6,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "naval",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 6,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "generated",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 4,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "constanine",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 6,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "big-lizard",
+     "d": 0.07,
+     "se": 0.07,
+     "seeds": 4,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "fidos-airstrip",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 4,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "flame-war-modified",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 4,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "fortressisles2",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 4,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "fortressislesx",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 3,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "proving",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 3,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "atlantic",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 3,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "europe",
+     "d": -0.29,
+     "se": 0.29,
+     "seeds": 3,
+     "verdict": "inside the noise"
+    }
+   ],
+   "same": {
+    "industry": {
+     "seeds": 5,
+     "differ": [],
+     "score_differ": []
+    },
+    "island": {
+     "seeds": 6,
+     "differ": [
+      "8d9a568c0"
+     ],
+     "score_differ": []
+    },
+    "naval": {
+     "seeds": 6,
+     "differ": [],
+     "score_differ": []
+    },
+    "generated": {
+     "seeds": 4,
+     "differ": [],
+     "score_differ": []
+    },
+    "constanine": {
+     "seeds": 6,
+     "differ": [],
+     "score_differ": []
+    },
+    "big-lizard": {
+     "seeds": 4,
+     "differ": [
+      "99dda5b4e"
+     ],
+     "score_differ": [
+      "99dda5b4e"
+     ]
+    },
+    "fidos-airstrip": {
+     "seeds": 4,
+     "differ": [],
+     "score_differ": []
+    },
+    "flame-war-modified": {
+     "seeds": 4,
+     "differ": [],
+     "score_differ": []
+    },
+    "fortressisles2": {
+     "seeds": 4,
+     "differ": [],
+     "score_differ": []
+    },
+    "fortressislesx": {
+     "seeds": 3,
+     "differ": [],
+     "score_differ": []
+    },
+    "proving": {
+     "seeds": 3,
+     "differ": [],
+     "score_differ": []
+    },
+    "atlantic": {
+     "seeds": 3,
+     "differ": [],
+     "score_differ": []
+    },
+    "europe": {
+     "seeds": 3,
+     "differ": [
+      "16a0a95763"
+     ],
+     "score_differ": [
+      "16a0a95763"
+     ]
+    }
+   },
+   "trial": "place_scored = 0\n",
+   "base": "caps = baseline\n"
+  },
+  {
+   "run": "r0363",
+   "params": {
+    "trial": "dodge_clear = 2.5;focus_cap = 2;site_poor = 0.5;w_pos_expand = 0.4;place_scored = 0",
+    "base": "dodge_clear = 2.5;focus_cap = 2;site_poor = 0.5;w_pos_expand = 0.4",
+    "name": "place_scored_0_castle",
+    "adopt": "no",
+    "secs": "1800",
+    "seeds": "55",
+    "map": "maps/prior-art/constanine.map,maps/prior-art/flame-war-modified.map,maps/prior-art/fortressisles2.map,maps/prior-art/fortressislesx.map,maps/proving.map"
+   },
+   "asked": "2026-12-02T21:37:02",
+   "host": "boburner",
+   "seconds": 94.9,
+   "rc": 0,
+   "commit": "57829c9",
+   "secs": "1800",
+   "seeds": "55",
+   "map": "maps/prior-art/constanine.map,maps/prior-art/flame-war-modified.map,maps/prior-art/fortressisles2.map,maps/prior-art/fortressislesx.map,maps/proving.map",
+   "every": {
+    "map": "every map",
+    "d": 0.0,
+    "se": 0.0,
+    "seeds": 55,
+    "verdict": "inside the noise"
+   },
+   "maps": [
+    {
+     "map": "constanine",
+     "d": 0.02,
+     "se": 0.02,
+     "seeds": 11,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "flame-war-modified",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 11,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "fortressisles2",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 11,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "fortressislesx",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 11,
+     "verdict": "inside the noise"
+    },
+    {
+     "map": "proving",
+     "d": 0.0,
+     "se": 0.0,
+     "seeds": 11,
+     "verdict": "inside the noise"
+    }
+   ],
+   "same": {
+    "constanine": {
+     "seeds": 11,
+     "differ": [
+      "15df386495"
+     ],
+     "score_differ": [
+      "15df386495"
+     ]
+    },
+    "flame-war-modified": {
+     "seeds": 11,
+     "differ": [],
+     "score_differ": []
+    },
+    "fortressisles2": {
+     "seeds": 11,
+     "differ": [],
+     "score_differ": []
+    },
+    "fortressislesx": {
+     "seeds": 11,
+     "differ": [],
+     "score_differ": []
+    },
+    "proving": {
+     "seeds": 11,
+     "differ": [],
+     "score_differ": []
+    }
+   },
+   "trial": "dodge_clear = 2.5\nfocus_cap = 2\nsite_poor = 0.5\nw_pos_expand = 0.4\nplace_scored = 0\n",
+   "base": "dodge_clear = 2.5\nfocus_cap = 2\nsite_poor = 0.5\nw_pos_expand = 0.4\n"
+  }
+ ],
+ "families": {
+  "5ce3d54": {
+   "verdict": "holds",
+   "job": "f0488",
+   "families": [
+    {
+     "family": "a-duel-in-the-open",
+     "held": 244,
+     "runs": 400,
+     "pct": 61.0,
+     "se": 2.4,
+     "floor": "55.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-naval-start-by-a-bare-islet",
+     "held": 400,
+     "runs": 400,
+     "pct": 100.0,
+     "se": 0.0,
+     "floor": "95.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-raid-on-a-guarded-base",
+     "held": 281,
+     "runs": 400,
+     "pct": 70.2,
+     "se": 2.3,
+     "floor": "65.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-raid-on-the-held-ground",
+     "held": 400,
+     "runs": 400,
+     "pct": 100.0,
+     "se": 0.0,
+     "floor": "95.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-rolling-tank-under-a-shell",
+     "held": 996,
+     "runs": 1000,
+     "pct": 99.6,
+     "se": 0.2,
+     "floor": "99.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-rolling-tank-under-two-shells",
+     "held": 994,
+     "runs": 1000,
+     "pct": 99.4,
+     "se": 0.2,
+     "floor": "99.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-standing-tank-under-a-shell",
+     "held": 1000,
+     "runs": 1000,
+     "pct": 100.0,
+     "se": 0.0,
+     "floor": "99.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-standing-tank-under-two-shells",
+     "held": 999,
+     "runs": 1000,
+     "pct": 99.9,
+     "se": 0.1,
+     "floor": "99.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-tank-under-a-ready-gun",
+     "held": 796,
+     "runs": 1000,
+     "pct": 79.6,
+     "se": 1.3,
+     "floor": "78.0%",
+     "verdict": "holds"
+    }
+   ]
+  },
+  "70561c4": {
+   "verdict": "holds",
+   "job": "f0489",
+   "families": [
+    {
+     "family": "a-duel-in-the-open",
+     "held": 244,
+     "runs": 400,
+     "pct": 61.0,
+     "se": 2.4,
+     "floor": "55.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-naval-start-by-a-bare-islet",
+     "held": 400,
+     "runs": 400,
+     "pct": 100.0,
+     "se": 0.0,
+     "floor": "95.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-raid-on-a-guarded-base",
+     "held": 281,
+     "runs": 400,
+     "pct": 70.2,
+     "se": 2.3,
+     "floor": "65.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-raid-on-the-held-ground",
+     "held": 400,
+     "runs": 400,
+     "pct": 100.0,
+     "se": 0.0,
+     "floor": "95.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-rolling-tank-under-a-shell",
+     "held": 996,
+     "runs": 1000,
+     "pct": 99.6,
+     "se": 0.2,
+     "floor": "99.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-rolling-tank-under-two-shells",
+     "held": 994,
+     "runs": 1000,
+     "pct": 99.4,
+     "se": 0.2,
+     "floor": "99.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-standing-tank-under-a-shell",
+     "held": 1000,
+     "runs": 1000,
+     "pct": 100.0,
+     "se": 0.0,
+     "floor": "99.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-standing-tank-under-two-shells",
+     "held": 999,
+     "runs": 1000,
+     "pct": 99.9,
+     "se": 0.1,
+     "floor": "99.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-tank-under-a-ready-gun",
+     "held": 796,
+     "runs": 1000,
+     "pct": 79.6,
+     "se": 1.3,
+     "floor": "78.0%",
+     "verdict": "holds"
+    }
+   ]
+  },
+  "57829c9": {
+   "verdict": "holds",
+   "job": "f0491",
+   "families": [
+    {
+     "family": "a-duel-in-the-open",
+     "held": 251,
+     "runs": 400,
+     "pct": 62.7,
+     "se": 2.4,
+     "floor": "55.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-naval-start-by-a-bare-islet",
+     "held": 400,
+     "runs": 400,
+     "pct": 100.0,
+     "se": 0.0,
+     "floor": "95.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-raid-on-a-guarded-base",
+     "held": 281,
+     "runs": 400,
+     "pct": 70.2,
+     "se": 2.3,
+     "floor": "65.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-raid-on-the-held-ground",
+     "held": 400,
+     "runs": 400,
+     "pct": 100.0,
+     "se": 0.0,
+     "floor": "95.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-rolling-tank-under-a-shell",
+     "held": 997,
+     "runs": 1000,
+     "pct": 99.7,
+     "se": 0.2,
+     "floor": "99.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-rolling-tank-under-two-shells",
+     "held": 993,
+     "runs": 1000,
+     "pct": 99.3,
+     "se": 0.3,
+     "floor": "99.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-standing-tank-under-a-shell",
+     "held": 1000,
+     "runs": 1000,
+     "pct": 100.0,
+     "se": 0.0,
+     "floor": "99.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-standing-tank-under-two-shells",
+     "held": 997,
+     "runs": 1000,
+     "pct": 99.7,
+     "se": 0.2,
+     "floor": "99.0%",
+     "verdict": "holds"
+    },
+    {
+     "family": "a-tank-under-a-ready-gun",
+     "held": 795,
+     "runs": 1000,
+     "pct": 79.5,
+     "se": 1.3,
+     "floor": "78.0%",
+     "verdict": "holds"
+    }
+   ]
+  }
+ },
+ "machines": {
+  "since": "2026-12-02T16:24",
+  "until": "2026-12-02T21:47:45",
+  "done": {
+   "saskatchewan": 67,
+   "boburner": 100,
+   "columbia": 29,
+   "whitewolf": 33,
+   "saskatchewan-2": 67,
+   "macmini": 143,
+   "jaguaribe": 40,
+   "bosporus": 35,
+   "nasser": 11,
+   "whitewolf-cuda": 8,
+   "boburner-cuda": 7
+  },
+  "hours": {
+   "saskatchewan": 4.8,
+   "boburner": 4.69,
+   "columbia": 4.93,
+   "whitewolf": 4.82,
+   "saskatchewan-2": 4.95,
+   "macmini": 3.85,
+   "jaguaribe": 4.89,
+   "bosporus": 4.91,
+   "nasser": 4.22,
+   "whitewolf-cuda": 5.42,
+   "boburner-cuda": 5.52
+  },
+  "added": [
+   {
+    "host": "jaguaribe",
+    "t": "2026-12-02T13:07:33"
+   },
+   {
+    "host": "jaguaribe",
+    "t": "2026-12-02T16:24:33"
+   },
+   {
+    "host": "nasser",
+    "t": "2026-12-02T16:24:35"
+   },
+   {
+    "host": "bosporus",
+    "t": "2026-12-02T16:26:03"
+   }
+  ],
+  "nasser_holds": 19,
+  "nasser_held_min": 155.0
+ },
+ "p2": {
+  "f7e7fc6": {
+   "0": {
+    "planned": {
+     "file": "p2-two-gaps",
+     "pillbox": "0",
+     "x": 64.5,
+     "y": 68.5,
+     "planned": "1",
+     "value": 1.66875,
+     "worth": 2.6325,
+     "se": 0.1164,
+     "cover": 1.1875,
+     "support": 0.0,
+     "sight": 1.0,
+     "feed": 1.0,
+     "exposure": 0.21875,
+     "guard": 1.0
+    },
+    "best": {
+     "file": "p2-two-gaps",
+     "pillbox": "0",
+     "x": 60.5,
+     "y": 72.5,
+     "planned": "0",
+     "value": 1.29375,
+     "worth": 3.495,
+     "se": 0.0246,
+     "cover": 0.75,
+     "support": 0.0,
+     "sight": 1.0,
+     "feed": 1.0,
+     "exposure": 0.15625,
+     "guard": 1.0
+    },
+    "sites": [
+     [
+      1.66875,
+      2.6325,
+      0.1164,
+      true
+     ],
+     [
+      1.37188,
+      3.15,
+      0.0754,
+      false
+     ],
+     [
+      1.37188,
+      2.205,
+      0.045,
+      false
+     ],
+     [
+      1.35625,
+      2.82,
+      0.1258,
+      false
+     ],
+     [
+      1.29375,
+      2.085,
+      0.0241,
+      false
+     ],
+     [
+      1.29375,
+      3.495,
+      0.0246,
+      false
+     ],
+     [
+      1.29375,
+      2.5875,
+      0.1171,
+      false
+     ],
+     [
+      1.21563,
+      3.345,
+      0.0714,
+      false
+     ],
+     [
+      1.21563,
+      2.3625,
+      0.087,
+      false
+     ],
+     [
+      1.16574,
+      3.45,
+      0.0,
+      false
+     ],
+     [
+      1.16574,
+      2.295,
+      0.0269,
+      false
+     ],
+     [
+      1.16574,
+      3.465,
+      0.0342,
+      false
+     ],
+     [
+      1.16574,
+      2.715,
+      0.1043,
+      false
+     ],
+     [
+      1.10625,
+      2.805,
+      0.0158,
+      false
+     ],
+     [
+      1.10625,
+      2.4525,
+      0.0381,
+      false
+     ],
+     [
+      1.08472,
+      3.33,
+      0.0337,
+      false
+     ],
+     [
+      1.08472,
+      2.0325,
+      0.0277,
+      false
+     ],
+     [
+      1.04375,
+      2.8125,
+      0.0149,
+      false
+     ],
+     [
+      1.04375,
+      2.7375,
+      0.0375,
+      false
+     ],
+     [
+      0.9625,
+      0.2775,
+      0.1106,
+      false
+     ],
+     [
+      0.95972,
+      3.0225,
+      0.1412,
+      false
+     ],
+     [
+      0.95972,
+      2.055,
+      0.031,
+      false
+     ],
+     [
+      0.8875,
+      2.67,
+      0.0233,
+      false
+     ],
+     [
+      0.85938,
+      2.4975,
+      0.1325,
+      false
+     ],
+     [
+      0.85625,
+      2.67,
+      0.0233,
+      false
+     ],
+     [
+      0.85625,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.83594,
+      1.7175,
+      0.2199,
+      false
+     ],
+     [
+      0.825,
+      2.6925,
+      0.0277,
+      false
+     ],
+     [
+      0.825,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.80937,
+      2.6925,
+      0.0255,
+      false
+     ],
+     [
+      0.80937,
+      2.67,
+      0.0233,
+      false
+     ],
+     [
+      0.7625,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.74688,
+      2.4975,
+      0.0197,
+      false
+     ],
+     [
+      0.74688,
+      2.64,
+      0.0169,
+      false
+     ],
+     [
+      0.70625,
+      2.25,
+      0.1731,
+      false
+     ],
+     [
+      0.70625,
+      2.6325,
+      0.0171,
+      false
+     ],
+     [
+      0.69699,
+      2.745,
+      0.022,
+      false
+     ],
+     [
+      0.69699,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.68438,
+      2.58,
+      0.0138,
+      false
+     ],
+     [
+      0.68438,
+      2.6325,
+      0.0171,
+      false
+     ],
+     [
+      0.66875,
+      2.64,
+      0.0169,
+      false
+     ],
+     [
+      0.66406,
+      2.4975,
+      0.1325,
+      false
+     ],
+     [
+      0.66094,
+      1.0725,
+      0.1951,
+      false
+     ],
+     [
+      0.65625,
+      0.69,
+      0.2092,
+      false
+     ],
+     [
+      0.65313,
+      1.575,
+      0.2624,
+      false
+     ],
+     [
+      0.65313,
+      2.6475,
+      0.0164,
+      false
+     ],
+     [
+      0.65313,
+      1.5525,
+      0.1289,
+      false
+     ],
+     [
+      0.65313,
+      2.67,
+      0.0258,
+      false
+     ],
+     [
+      0.6375,
+      2.58,
+      0.0175,
+      false
+     ],
+     [
+      0.6375,
+      2.6625,
+      0.0149,
+      false
+     ],
+     [
+      0.63449,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.63449,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.62969,
+      0.7125,
+      0.1843,
+      false
+     ],
+     [
+      0.62969,
+      2.685,
+      0.0103,
+      false
+     ],
+     [
+      0.62188,
+      0.015,
+      0.0103,
+      false
+     ],
+     [
+      0.62188,
+      2.385,
+      0.0264,
+      false
+     ],
+     [
+      0.62188,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.62188,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.60625,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.60625,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.58438,
+      1.6875,
+      0.1427,
+      false
+     ],
+     [
+      0.58438,
+      2.6325,
+      0.0171,
+      false
+     ],
+     [
+      0.575,
+      2.6775,
+      0.0164,
+      false
+     ],
+     [
+      0.575,
+      2.7,
+      0.0109,
+      false
+     ],
+     [
+      0.52813,
+      0.75,
+      0.2285,
+      false
+     ],
+     [
+      0.52813,
+      2.5425,
+      0.1294,
+      false
+     ],
+     [
+      0.52813,
+      2.7075,
+      0.0132,
+      false
+     ],
+     [
+      0.52813,
+      2.7075,
+      0.0132,
+      false
+     ],
+     [
+      0.5125,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.5125,
+      2.5125,
+      0.0305,
+      false
+     ],
+     [
+      0.42847,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.42847,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.4125,
+      2.475,
+      0.075,
+      false
+     ],
+     [
+      0.4125,
+      2.4075,
+      0.1845,
+      false
+     ],
+     [
+      0.36563,
+      2.67,
+      0.0138,
+      false
+     ],
+     [
+      0.36563,
+      2.6925,
+      0.0075,
+      false
+     ],
+     [
+      0.33472,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.33472,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.25625,
+      2.7,
+      0.0154,
+      false
+     ],
+     [
+      0.25625,
+      2.6925,
+      0.0171,
+      false
+     ],
+     [
+      0.21562,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.21562,
+      2.6925,
+      0.0171,
+      false
+     ],
+     [
+      0.2,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.2,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.2,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.2,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.2,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.2,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.2,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.2,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.2,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.2,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.2,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.16875,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.16875,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.16875,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.15312,
+      0.135,
+      0.0761,
+      false
+     ],
+     [
+      0.12969,
+      2.28,
+      0.1918,
+      false
+     ],
+     [
+      0.10625,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.10625,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.10625,
+      2.6775,
+      0.0164,
+      false
+     ],
+     [
+      0.10625,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.1,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.09063,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.09063,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.075,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.075,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.075,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.02813,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.02813,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      0.01719,
+      0.0975,
+      0.0673,
+      false
+     ],
+     [
+      0.01719,
+      1.965,
+      0.2187,
+      false
+     ],
+     [
+      0.00625,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.00625,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      -0.03437,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      -0.03437,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      -0.04062,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      -0.04062,
+      2.685,
+      0.0103,
+      false
+     ],
+     [
+      -0.1125,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      -0.1125,
+      2.655,
+      0.0158,
+      false
+     ],
+     [
+      -0.225,
+      0.66,
+      0.1433,
+      false
+     ],
+     [
+      -0.25313,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      -0.25313,
+      2.6925,
+      0.0132,
+      false
+     ],
+     [
+      -0.26875,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      -0.26875,
+      2.685,
+      0.0103,
+      false
+     ],
+     [
+      -0.3,
+      0.165,
+      0.0241,
+      false
+     ]
+    ]
+   },
+   "1": {
+    "planned": {
+     "file": "p2-two-gaps",
+     "pillbox": "1",
+     "x": 61.5,
+     "y": 69.5,
+     "planned": "1",
+     "value": 1.00781,
+     "worth": 2.6325,
+     "se": 0.1164,
+     "cover": 0.31094,
+     "support": 0.5,
+     "sight": 1.0,
+     "feed": 1.0,
+     "exposure": 0.07812,
+     "guard": 1.0
+    },
+    "best": {
+     "file": "p2-two-gaps",
+     "pillbox": "1",
+     "x": 60.5,
+     "y": 72.5,
+     "planned": "0",
+     "value": 0.9375,
+     "worth": 3.6,
+     "se": 0.0,
+     "cover": 0.225,
+     "support": 0.5,
+     "sight": 1.0,
+     "feed": 1.0,
+     "exposure": 0.0625,
+     "guard": 1.0
+    },
+    "sites": [
+     [
+      1.00781,
+      2.6325,
+      0.1164,
+      true
+     ],
+     [
+      0.97812,
+      2.2575,
+      0.0939,
+      false
+     ],
+     [
+      0.97812,
+      2.595,
+      0.1355,
+      false
+     ],
+     [
+      0.94844,
+      2.85,
+      0.0,
+      false
+     ],
+     [
+      0.94844,
+      2.85,
+      0.0,
+      false
+     ],
+     [
+      0.9375,
+      3.6,
+      0.0,
+      false
+     ],
+     [
+      0.9375,
+      3.5625,
+      0.0149,
+      false
+     ],
+     [
+      0.87344,
+      2.85,
+      0.0,
+      false
+     ],
+     [
+      0.87344,
+      2.85,
+      0.0,
+      false
+     ],
+     [
+      0.83761,
+      3.6,
+      0.0,
+      false
+     ],
+     [
+      0.83761,
+      3.57,
+      0.0206,
+      false
+     ],
+     [
+      0.81719,
+      2.955,
+      0.0158,
+      false
+     ],
+     [
+      0.81719,
+      2.8875,
+      0.0149,
+      false
+     ],
+     [
+      0.79375,
+      3.0,
+      0.0,
+      false
+     ],
+     [
+      0.78906,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.78906,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.77969,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.77969,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.75625,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.73316,
+      2.145,
+      0.031,
+      false
+     ],
+     [
+      0.73316,
+      2.4075,
+      0.1344,
+      false
+     ],
+     [
+      0.72199,
+      2.85,
+      0.0,
+      false
+     ],
+     [
+      0.72199,
+      2.85,
+      0.0,
+      false
+     ],
+     [
+      0.67379,
+      2.2425,
+      0.0958,
+      false
+     ],
+     [
+      0.67379,
+      2.5125,
+      0.1254,
+      false
+     ],
+     [
+      0.66875,
+      2.5425,
+      0.0352,
+      false
+     ],
+     [
+      0.66574,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.66574,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.64531,
+      2.5575,
+      0.0255,
+      false
+     ],
+     [
+      0.58438,
+      1.755,
+      0.1962,
+      false
+     ],
+     [
+      0.57813,
+      1.6125,
+      0.1928,
+      false
+     ],
+     [
+      0.57187,
+      2.5425,
+      0.0428,
+      false
+     ],
+     [
+      0.56406,
+      2.445,
+      0.1306,
+      false
+     ],
+     [
+      0.53906,
+      2.5575,
+      0.0255,
+      false
+     ],
+     [
+      0.53906,
+      2.55,
+      0.0326,
+      false
+     ],
+     [
+      0.53281,
+      2.28,
+      0.1757,
+      false
+     ],
+     [
+      0.53281,
+      2.4675,
+      0.1353,
+      false
+     ],
+     [
+      0.51094,
+      2.67,
+      0.0138,
+      false
+     ],
+     [
+      0.51094,
+      2.595,
+      0.0363,
+      false
+     ],
+     [
+      0.49844,
+      2.04,
+      0.234,
+      false
+     ],
+     [
+      0.49844,
+      2.5425,
+      0.0132,
+      false
+     ],
+     [
+      0.49219,
+      2.64,
+      0.0169,
+      false
+     ],
+     [
+      0.49219,
+      2.4525,
+      0.1325,
+      false
+     ],
+     [
+      0.475,
+      1.62,
+      0.2271,
+      false
+     ],
+     [
+      0.47344,
+      2.505,
+      0.0423,
+      false
+     ],
+     [
+      0.47031,
+      2.55,
+      0.0243,
+      false
+     ],
+     [
+      0.47031,
+      2.5575,
+      0.0317,
+      false
+     ],
+     [
+      0.46562,
+      2.5575,
+      0.0277,
+      false
+     ],
+     [
+      0.4625,
+      2.55,
+      0.0267,
+      false
+     ],
+     [
+      0.4625,
+      2.55,
+      0.0326,
+      false
+     ],
+     [
+      0.45816,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.45816,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.43004,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.43004,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.39844,
+      2.055,
+      0.2362,
+      false
+     ],
+     [
+      0.39844,
+      2.4,
+      0.1431,
+      false
+     ],
+     [
+      0.37187,
+      2.685,
+      0.0103,
+      false
+     ],
+     [
+      0.37187,
+      2.4,
+      0.184,
+      false
+     ],
+     [
+      0.36406,
+      2.6625,
+      0.0149,
+      false
+     ],
+     [
+      0.36406,
+      2.7075,
+      0.0132,
+      false
+     ],
+     [
+      0.35,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.35,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.34062,
+      2.49,
+      0.0169,
+      false
+     ],
+     [
+      0.34062,
+      2.55,
+      0.0326,
+      false
+     ],
+     [
+      0.31406,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.31406,
+      2.6925,
+      0.0132,
+      false
+     ],
+     [
+      0.31094,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.31094,
+      2.685,
+      0.0103,
+      false
+     ],
+     [
+      0.29375,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.29375,
+      2.6775,
+      0.0225,
+      false
+     ],
+     [
+      0.28281,
+      2.6775,
+      0.0123,
+      false
+     ],
+     [
+      0.28281,
+      2.6925,
+      0.0075,
+      false
+     ],
+     [
+      0.27031,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.27031,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.26719,
+      1.92,
+      0.2549,
+      false
+     ],
+     [
+      0.24375,
+      2.175,
+      0.1896,
+      false
+     ],
+     [
+      0.21719,
+      2.685,
+      0.0103,
+      false
+     ],
+     [
+      0.21719,
+      2.6925,
+      0.0075,
+      false
+     ],
+     [
+      0.20937,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.64,
+      0.0253,
+      false
+     ],
+     [
+      0.2,
+      2.67,
+      0.0206,
+      false
+     ],
+     [
+      0.2,
+      2.64,
+      0.0253,
+      false
+     ],
+     [
+      0.2,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.2,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.2,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.2,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.2,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.7,
+      0.0,
+      false
+     ],
+     [
+      0.2,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.2,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.17188,
+      2.6625,
+      0.0214,
+      false
+     ],
+     [
+      0.17188,
+      2.6925,
+      0.0277,
+      false
+     ],
+     [
+      0.15937,
+      2.6775,
+      0.0164,
+      false
+     ],
+     [
+      0.15937,
+      2.6925,
+      0.0075,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ],
+     [
+      0.1,
+      2.6475,
+      0.025,
+      false
+     ]
+    ]
+   }
+  }
+ },
+ "r0362": {
+  "status": "self-modified",
+  "candidate": "grove/w30318",
+  "changed": [
+   "dodge_clear 2.5 -> 1.25",
+   "focus_cap 2 -> 3.91886",
+   "site_poor 0.5 -> 0.509789",
+   "w_pos_expand 0.4 -> 0.386651"
+  ],
+  "evidence": {
+   "census": [
+    2.34,
+    1.06
+   ],
+   "held": [
+    [
+     1.65,
+     0.63
+    ]
+   ],
+   "families": "holds"
+  },
+  "commit": "57829c9b6937c507fa602abebf96e15ac7a8324d",
+  "approved": "2026-12-02T21:00:51"
+ }
+}

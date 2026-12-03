@@ -1,0 +1,413 @@
+{
+ "title": "Read for Another Session",
+ "subtitle": "fifteen placement reads, two fits caught out, and a default the games seldom reach",
+ "byline": "treadcore and the Orrery fleet  ·  2 December 2026",
+ "slug": "placement-fleet",
+ "report": "placement-fleet-lab-report",
+ "drawn_by": "tools/report/placement_fleet_film.py",
+ "youtube_title": "Read for Another Session: a pillbox planner tuned through the fleet, and a census that read nothing",
+ "blurb": "Orrery is one Mac directing ten computers to improve a game's artificial players. This film follows the lab report of 2 December 2026: a treadcore session on another machine tuned a planner that sites pillboxes, with no fleet of its own, and every measurement went through the Mac. Fifteen reads of a placement oracle on five commits, under a minute a file on the fastest machine; two fits of the planner's weights caught tuning a pick the planner no longer made; why no weight fixes the pair; and two censuses of the new default that read nothing, because in all but one or two seeds of 55 the games never reached it. The film has no sound; its narration is in the captions.",
+ "eyebrow": "Orreryq &middot; the fleet &middot; 2 December 2026",
+ "lede": "The film of the lab report <a href=\"placement-fleet-lab-report.html\">Read for Another Session</a>: fifteen placement reads run on the fleet for a treadcore session, the two checks a fit must pass before it is read, why no weight fixes the pair, and two censuses of a default the games seldom reach.",
+ "made": "<dt>The pictures</dt><dd>The report's own figures, drawn by <code>tools/report/placement_fleet.py</code>, set on the film's ground in the dark theme's colours and photographed at twice their size (<code>placement_fleet_film.py pictures</code>); each is shown whole and then entered stop by stop.</dd>\n<dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s, drawn from this film's storyboard.</dd>\n<dt>Not done</dt><dd>The film has no sound.</dd>",
+ "closing": [
+  "A margin of nothing is a finding",
+  "only when the games were played."
+ ],
+ "credits": [
+  "Orrery  ·  treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Opus 5.5)",
+  "MIT License  ·  Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "census",
+ "scenes": [
+  {
+   "id": "cold",
+   "kind": "cards",
+   "name": "Nothing, twice",
+   "say": "Tonight a treadcore session on another machine tuned a planner that sites pillboxes. It had no fleet of its own, so every measurement went through one Mac. | Fifteen reads of a placement oracle, one file in under a minute on the fastest machine. | Two fits of the planner's weights were caught tuning a pick the planner no longer made. | And a census of the new default read nothing, because in fifty-four seeds of fifty-five the games never reached it.",
+   "head": "2 DECEMBER 2026  ·  READ FOR ANOTHER SESSION",
+   "title": "A default the games seldom reach.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "cpu",
+       "head": "placement reads",
+       "big": "15",
+       "words": "five commits, three files each, every one rc 0"
+      },
+      {
+       "cue": 0,
+       "col": "main",
+       "head": "P1 on boburner",
+       "big": "42 s",
+       "words": "545 s on jaguaribe; over an hour on athabasca"
+      },
+      {
+       "cue": 1,
+       "col": "red",
+       "head": "fits caught out",
+       "big": "2 of 5",
+       "words": "their pick was not the planner's"
+      },
+      {
+       "cue": 2,
+       "col": "line",
+       "head": "castle seeds the trial changed",
+       "big": "1 of 55",
+       "words": "+0.00 ± 0.00 over 1800-second games"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "Read for another session. Fifteen placement reads, two fits caught out, and a default the games seldom reach."
+  },
+  {
+   "id": "act1",
+   "kind": "act",
+   "name": "Part one: the reads",
+   "say": "Part one. The reads.",
+   "part": "PART ONE",
+   "big": "THE READS",
+   "sub": "fifteen placement reads on five commits",
+   "col": "cpu"
+  },
+  {
+   "id": "route",
+   "kind": "table",
+   "name": "One request, one read",
+   "head": "THE ROUTE  ·  ONE REQUEST, ONE READ",
+   "say": "A request arrives as a message from the other session. | On the Mac it becomes a run on the grove queue, and the planner's next pass makes one job a file. | The job waits for its machine to build the commit it names: three to eleven minutes, most of every wait. | Then the oracle plays a pillbox on every site: forty-two seconds on boburner for one file, thirteen minutes on saskatchewan for the pair. The tables come back by message.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "step",
+     "w": 300
+    },
+    {
+     "x": 400,
+     "head": "where",
+     "w": 560
+    },
+    {
+     "x": 1000,
+     "head": "what",
+     "w": 860
+    }
+   ],
+   "rows": [
+    {
+     "cue": -1,
+     "col": "cpu",
+     "cells": [
+      "ask",
+      "the treadcore session",
+      "a message: files, runs, grid, the machine"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "cpu",
+     "cells": [
+      "queue",
+      "the Mac",
+      "fleet-queue.py new placement files=p2 host=..."
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "cpu",
+     "cells": [
+      "plan",
+      "the planner's next pass",
+      "one job a file, on the commit the queue builds"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "red",
+     "cells": [
+      "build",
+      "each machine",
+      "3 to 11 minutes: the commit is minutes old"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "main",
+     "cells": [
+      "play",
+      "boburner, saskatchewan",
+      "P1, P3: 31 to 47 s  ·  P2: 13 to 15 min"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "line",
+     "cells": [
+      "back",
+      "a message",
+      "placement.tsv, the sites table, the fit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regret",
+   "kind": "zoom",
+   "name": "What the reads measured",
+   "file": "fig-regret.png",
+   "size": [
+    1720,
+    660
+   ],
+   "head": "FIG. 1  ·  REGRET ON FIVE COMMITS",
+   "say": "Here is what the reads measured: how far each pick fell short of the best site the oracle found. | One pillbox alone came within five percent, once guard was graded. | The pair did not, on any commit. Planning the pair together made it worse, and the next commit went back.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      300,
+      1720,
+      280
+     ],
+     "head": "one pillbox",
+     "words": "P1: 0.156 to 0.044 when guard was graded. P3 near 0.05 throughout.",
+     "col": "main",
+     "pad": 0.05
+    },
+    {
+     "cue": 1,
+     "r": [
+      0,
+      60,
+      1720,
+      280
+     ],
+     "head": "the pair",
+     "words": "P2 near a quarter on every commit; 0.33 and 0.35 when planned together.",
+     "col": "red",
+     "pad": 0.05
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "act2",
+   "kind": "act",
+   "name": "Part two: the fits",
+   "say": "Part two. The fits.",
+   "part": "PART TWO",
+   "big": "THE FITS",
+   "sub": "two checks before a fit is read",
+   "col": "line"
+  },
+  {
+   "id": "checks",
+   "kind": "table",
+   "name": "Is the fit's pick the planner's?",
+   "head": "CHECK (B)  ·  THE FIT'S PICK AT TODAY'S WEIGHTS IS THE PICK THE ORACLE MEASURED",
+   "say": "Each commit's tables went through treadcore's own fit, which searches five weights for the least regret. | Before a fit is read, its pick at today's weights must be the pick the oracle measured. On three commits it was. | On the commit that planned the pair together, the fit still picked each pillbox alone, and read a planner nobody runs. | On the next, the oracle had written the first pillbox's terms with the second already standing. Both fits were sent back unread.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "commit",
+     "w": 420
+    },
+    {
+     "x": 520,
+     "head": "the oracle's mean",
+     "w": 420
+    },
+    {
+     "x": 980,
+     "head": "the fit's \"today\"",
+     "w": 420
+    },
+    {
+     "x": 1440,
+     "head": "check (b)",
+     "w": 420
+    }
+   ],
+   "rows": [
+    {
+     "cue": 0,
+     "col": "main",
+     "cells": [
+      "dd7bfc4  ·  7deb243  ·  f7e7fc6",
+      "0.196  ·  0.184  ·  0.153",
+      "the same",
+      "holds"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "red",
+     "cells": [
+      "f16926d, the pair together",
+      "0.194",
+      "0.125",
+      "fails: P2 both"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "red",
+     "cells": [
+      "f2874f9, greedy again",
+      "0.151",
+      "0.192",
+      "fails: P2 first"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "kind": "zoom",
+   "name": "Why no weight fixes the pair",
+   "file": "fig-p2.png",
+   "size": [
+    1720,
+    700
+   ],
+   "head": "FIG. 2  ·  P2 ON f7e7fc6, THE PICK AND THE BEST",
+   "say": "Why does no weight fix the pair? Here is every site measured for each pillbox: the planner's value across, what it was worth up. | The pick is rightmost, by construction. The best stands to its left and higher, with less cover: three quarters against one and a fifth. | For exposure alone to rank it first, its weight must pass seven. The grid stops at three. Cover, or a missing term, must change.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      20,
+      880,
+      680
+     ],
+     "head": "the first pillbox",
+     "words": "Best (60.5, 72.5): worth 3.50, cover 0.75. Pick: 2.63, cover 1.19.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      900,
+      20,
+      820,
+      680
+     ],
+     "head": "the second",
+     "words": "The same tile is best again. Exposure would need a weight past 5.5.",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "act3",
+   "kind": "act",
+   "name": "Part three: the default",
+   "say": "Part three. The default.",
+   "part": "PART THREE",
+   "big": "THE DEFAULT",
+   "sub": "a census of the castle's road pillboxes",
+   "col": "gpu"
+  },
+  {
+   "id": "census",
+   "kind": "zoom",
+   "name": "Seeds the trial changed",
+   "file": "fig-census.png",
+   "size": [
+    1720,
+    932
+   ],
+   "head": "FIG. 3  ·  SEEDS WHOSE GAMES THE TRIAL CHANGED",
+   "say": "A census plays each seed three times, the trial on each team in turn. If the trial never changes what a tank does, the three games are one game. | Over every map, turning the new default off read minus a hundredth, and only two seeds of fifty-five played any differently. | On the castle maps, at thirty minutes a game, it read nothing at all. One seed played differently: a win that came eighty-nine seconds later. | So the default does no measurable harm. Whether it helps, these games almost never ask.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      70,
+      1720,
+      580
+     ],
+     "head": "r0361  ·  every map, 900 s",
+     "words": "−0.01 ± 0.02. Two seeds of 55 changed in the score; a third in one stat.",
+     "col": "cpu",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      0,
+      650,
+      1720,
+      220
+     ],
+     "head": "r0363  ·  the castle maps, 1800 s",
+     "words": "+0.00 ± 0.00. One seed of 55: constanine, won 89 s later.",
+     "col": "red",
+     "pad": 0.04
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "ledger",
+   "kind": "ledger2",
+   "name": "Done, and open",
+   "title": "Done, and open",
+   "left": "done",
+   "right": "open",
+   "say": "Done. | Fifteen reads, two fits caught before they misled, and two censuses read with nothing in the queue's modes touched. | Open. | A census should print how many seeds its trial changed, beside its margin. A census run should be able to name its commit. And a read should be able to ask for a fast machine, not name one.",
+   "good": [
+    {
+     "cue": 0,
+     "words": "15 placement reads on 5 commits, every one rc 0; P1 and P3 under a minute on boburner."
+    },
+    {
+     "cue": 0,
+     "words": "2 fits caught by check (b) before they were used."
+    },
+    {
+     "cue": 0,
+     "words": "2 censuses read with no mode, approval or promotion touched; the default stands."
+    }
+   ],
+   "step": [
+    {
+     "cue": 2,
+     "words": "1. A census prints the seeds its trial changed, beside d ± se."
+    },
+    {
+     "cue": 2,
+     "words": "2. A census run can name its commit, or base=@main."
+    },
+    {
+     "cue": 2,
+     "words": "3. A read can ask for the fast capability, not one machine."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "A margin of nothing is a finding only when the games were played."
+  }
+ ]
+}
