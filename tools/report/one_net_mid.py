@@ -90,9 +90,10 @@ ROADMAP = [
         "The switches off proved: main to the bit on every gauntlet file",
         "U0 the spec (186 inputs); U1 one net on GPU and CPU (2.83e-7); U4 crucible reads TCNET2",
         "U2 in Rust: crucible's senses, route, rules and a brain on treadcore's map (16 tests)",
-        "Walls: 69 s of 120 pressed on them to 3.3 s on the pac-maze"]),
+        "Walls: 69 s of 120 pressed on them to 3.3 s on the pac-maze",
+        "The route holds all 24 gauntlet files against main (mean 0.844 against 0.840)"]),
     ("Running", "var(--s4)", [
-        "The route against main on all 24 gauntlet files, with the trees mended (whitewolf)"]),
+        "The film of the route kept, on the pac-maze"]),
     ("Next", "var(--s3)", [
         "Taking the house: the guard first, then the pillbox through the gate",
         "A selector for corners that measures the nets: N4 now measures the route (every net laps 72.5 s)",
