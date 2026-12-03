@@ -124,7 +124,7 @@ def crucible(q, argv):
     if argv[2:3] == ["version"]:
         version(q, argv[3:])
     if argv[2:3] != ["elect"]:
-        print("crucible elect | crucible version [begin NAME [KEY=VALUE ...] [pull] | cancel | go]")
+        print("crucible elect | crucible version [begin NAME [KEY=VALUE ...] [pull] [need=COMMIT] | cancel | go]")
         sys.exit(2)
     open(os.path.join(q.d, "plan", "crucible-elect"), "w").close()
     print("crucible elect: asked; the next planner pass elects the window's best, if one held every floor")
@@ -134,7 +134,8 @@ def crucible(q, argv):
 def version(q, a):
     """THE VERSION CHANGE (Paul, 3 December: "stopping all training ... to create milestone generations where we stop
     compute and move to major version type recompile of the fleet task ... allow orrery to communicate availability
-    and arrange this"). `begin NAME [KEY=VALUE ...] [pull]`: the GPU islands drain, the window's best is elected as
+    and arrange this"). `begin NAME [KEY=VALUE ...] [pull] [need=COMMIT]` (need: it waits, the islands training on,
+    until COMMIT is on origin/main): the GPU islands drain, the window's best is elected as
     the old version's last generation, plan.json's crucible keys are set (near=1: the NEAR home) and treadcore's
     checkout brought to origin/main (pull), each island compiles and plays the new crucible, and they train again.
     The planner moves it a stage a pass. With no word: where it stands, and who is available to it."""
@@ -148,6 +149,9 @@ def version(q, a):
         for w in a[2:]:
             if w == "pull":
                 spec["pull"] = True
+            elif w.startswith("need=") and re.match(r"^need=[0-9a-f]{7,40}$", w):
+                # The version waits, the islands training on, until this commit is on origin/main.
+                spec["need"] = w[5:]
             elif re.match(r"^[a-z_]+=[A-Za-z0-9._-]+$", w):
                 k, x = w.split("=", 1)
                 spec["set"][k] = True if x in ("1", "true", "on") else False if x in ("0", "false", "off") else (float(x) if re.match(r"^-?[0-9.]+$", x) else x)

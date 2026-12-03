@@ -6105,6 +6105,8 @@ class Plan:
     # communicate availability and arrange this." `fleet-queue.py QUEUE crucible version begin NAME [KEY=VALUE ...]
     # [pull]` writes plan/version-begin.json; the planner alone keeps plan/version-change.json, and moves it on a
     # stage a pass:
+    #   wait    (with need=COMMIT) the islands train on until the commit is on origin/main: the version waits for its
+    #           code, not the code for a person to come back and start it
     #   drain   the islands' queued segments leave the queue, none is added; the ones in hand finish
     #   elect   none left: the forced election is asked (plan/crucible-elect); the window's best becomes the old
     #           version's last generation, or, if none held every floor, the newest milestone stands as it
@@ -6150,10 +6152,14 @@ class Plan:
             if under:
                 self.flag("version", "version %s was asked while %s is under way (%s): asked again when it is done" % (spec.get("name"), v["name"], v["stage"]), key="version-busy:%s" % spec.get("name"))
             elif spec.get("name"):
-                v = {"name": spec["name"], "set": spec.get("set") or {}, "pull": bool(spec.get("pull")), "stage": "drain",
+                v = {"name": spec["name"], "set": spec.get("set") or {}, "pull": bool(spec.get("pull")), "need": spec.get("need"),
+                     "stage": "wait" if spec.get("need") else "drain",
                      "begun": time.strftime("%Y-%m-%dT%H:%M:%S"), "from_home": self.crucible_home(), "from_sha": self.crucible_sha()}
                 under = True
-                self.version_say(v, "begun: the islands finish the segments in hand and take no new ones (%d withdrawn from the queue)" % self.version_withdraw())
+                if v["need"]:
+                    self.version_say(v, "begun: it waits for %s on origin/main; the islands train on meanwhile" % v["need"])
+                else:
+                    self.version_say(v, "begun: the islands finish the segments in hand and take no new ones (%d withdrawn from the queue)" % self.version_withdraw())
         for word in ("cancel", "go"):
             f = os.path.join(self.pd, "version-" + word)
             if os.path.exists(f):
@@ -6168,6 +6174,18 @@ class Plan:
                 save(vf, v)
             return "", jobs
         home = v.get("to_home") or v["from_home"]
+        if v["stage"] == "wait":
+            # A fetch at most every five minutes; the commit on origin/main begins the drain.
+            repo = run(["git", "-C", self.crucible_src(), "rev-parse", "--show-toplevel"]).stdout.strip()
+            if time.time() - v.get("fetched", 0) > 300:
+                run(["git", "-C", repo, "fetch", "-q", "origin"])
+                v["fetched"] = time.time()
+            if run(["git", "-C", repo, "merge-base", "--is-ancestor", v["need"], "origin/main"]).returncode == 0:
+                v["stage"] = "drain"
+                self.version_say(v, "%s is on origin/main: the islands finish the segments in hand and take no new ones (%d withdrawn from the queue)" % (v["need"], self.version_withdraw()))
+            else:
+                save(vf, v)
+                return "", jobs
         if v["stage"] == "drain":
             self.version_withdraw()
             left = sorted(j for j in self.ids("queue", "running") if re.match(r"x-.+-cuda-\d+$", j))
