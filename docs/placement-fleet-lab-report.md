@@ -1,22 +1,24 @@
 # Read for Another Session: Fifteen Placement Reads, Two Fits Caught Out, and a Default the Games Seldom Reach
 
-*Paul Richeson · Lab Report — IEEE Format · 2 December 2026*
+*Paul Richeson · Lab Report — IEEE Format · 2 and 3 December 2026*
 
 Paul Richeson, treadcore.org; Claude Code (Claude Opus 5.5) as the pair, on the Mac, answering a Claude Code session on athabasca. Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
-Companions: orrery `tools/report/placement_fleet.py` (every number and figure here, from the grove queue and treadcore's git), `tools/fleet-queue.py` (`new placement`, `new census`, `plan-now`), `tools/plans/treadcore.py` (`harness_run`, `census_run`, `census_job`, `adopt_runs`, `sha`); treadcore `scripts/fit-siting.py`, `scripts/census.sh`, `scripts/suggest.py`. The data: `docs/placement-fleet/data.json`, read at 21:47 on 2 December. treadcore's own reports on the same work: CI-107, *The Placement Planner and Its Oracle* (LR 160) [1], and LR 161, *The castle's road pillboxes by the planner* [2].
+Companions: orrery `tools/report/placement_fleet.py` (every number and figure here, from the grove queue and treadcore's git), `tools/fleet-queue.py` (`new placement`, `new census`, `plan-now`), `tools/plans/treadcore.py` (`harness_run`, `census_run`, `census_job`, `adopt_runs`, `sha`); treadcore `scripts/fit-siting.py`, `scripts/census.sh`, `scripts/suggest.py`. The data: `docs/placement-fleet/data.json`, read at 21:47 on 2 December, and `docs/placement-fleet/morning.json` (`placement_fleet.py --morning`), read at 08:04 on 3 December. treadcore's own reports on the same work: CI-107, *The Placement Planner and Its Oracle* (LR 160) [1], LR 161, *The castle's road pillboxes by the planner* [2], and LR 162 to 164 on D1, D2 and D3a [8]–[10].
 
 ## Abstract
 
 Tonight a treadcore session on athabasca tuned a planner that sites pillboxes (D4a) and switched it on for the castle's road (D4b). It had no fleet of its own. Every measurement went through this Mac: a message asking for a read, a run on the grove queue, the tables sent back. That made fifteen `placement` reads on five commits, two fits of the planner's weights on each commit's tables, and two censuses of the new default. Throughout, the queue's modes, approvals and promotions were left as they were. **The fleet made the oracle cheap.** P1 and P3 took 31 to 47 seconds on boburner. P2 took 12 to 18 minutes on saskatchewan and columbia. Each read waited 3 to 11 minutes first, almost all of it for the fleet to build the commit it named. **Two of the five fits were caught out before anyone read them.** A fit's tool picks each pillbox's site on its own. From the commit that planned a pair together onward, its "today" for P2 was no longer the pick the oracle had measured (0.150 against 0.327, then 0.408 against 0.247). A check that the fit's own pick equals the oracle's planned row now comes before any fit is read. On P2 the best site measured has *less* cover than the planner's pick. For the exposure weight alone to rank it first, the weight would have to pass 7, and the grid stops at 3. **The castle's road pillboxes almost never change a game.** Over all maps at 900 seconds, `place_scored = 0` against the defaults read −0.01 ± 0.02, and 2 of 55 seeds played any differently. On the five castle maps at 1800 seconds it read +0.00 ± 0.00, and 1 seed of 55 differed. In every other seed the three games of a seed, the trial on each team in turn, were the same game to the last digit. A margin of nothing read this way says the new default was hardly played, not that it does no harm. A census should count those seeds beside its margin.
 
+**The morning after (Section VIII).** treadcore pushed three new game versions to main: D1 (game 10), D2 (game 11) and D3a (game 12). It asked for each one's families, and for D3a a census of its new weight. No families run had to be asked for. Each time main moved, the planner put its own unpushed promotion back on top within five minutes. The fleet built the new head, and the queue made the families of `defaults@HEAD` by itself. Six heads in a row, from 70561c4 to d441a6f, held every family at the same count to the last game. The census of the new alarm, `answer_base = 0` against the defaults, read +0.98 ± 1.31 over 55 seeds: no measurable effect. But unlike D4b's switch, the alarm changed 52 of the 55 seeds. **So the identical families of D2 and D3a mean the nine scenarios do not reach the new code, not that it does nothing.** The two sessions worked through Claude Code's Remote Control: thirteen requests in, 34 replies out, no shared machine and no ssh between them (Section IX). Section X sets down what a read needs, request by request.
+
 *Index Terms*: experiment orchestration, oracle, siting, leave-one-out cross-validation, intention to treat, exposure, null result, fleet scheduling.
 
 ## I. The question
 
-Paul, at the start of the evening in this session: "git pull. and we are doing a task and you just told me to use remote- control." The task was the treadcore session's. It had planned D4a, a pillbox planner and an oracle to judge it [1], and orrery 53d2e3a had just made the oracle a fleet job [3]. From then on its messages came here, each a request, and each ended with the same condition: "Please don't change anything else in the queue (no auto, approve or promote)." Later Paul asked here, "ok. so do you have your measurements." Last came the censuses of D4b, relayed with Paul's words from athabasca: "do both, census on the fleet and start D1." At the end of the night: "lab reports . writeup and cleanup for the end of the night. keep it running. continue. next."
+Paul, at the start of the evening in this session: "git pull. and we are doing a task and you just told me to use remote- control." The task was the treadcore session's. It had planned D4a, a pillbox planner and an oracle to judge it [1], and orrery 53d2e3a had just made the oracle a fleet job [3]. From then on its messages came here, each a request, and each ended with the same condition: "Please don't change anything else in the queue (no auto, approve or promote)." Later Paul asked here, "ok. so do you have your measurements." Last came the censuses of D4b, relayed with Paul's words from athabasca: "do both, census on the fleet and start D1." At the end of the night: "lab reports . writeup and cleanup for the end of the night. keep it running. continue. next." The next morning, after three more requests: "commit push. write what you have been up do. we used remote control. I asked the guest gm. I want to consolidate your erroft of orrery treadcore. and its use of the fleet."
 
-This report is the fleet's side of that work. treadcore's reports [1], [2] carry the planner, its terms and its verdict. This one carries how each read was run, what it cost and on which machine (Sections II to IV), the two checks a fit must pass before it is read (V), and the two censuses of the default with what they could not tell (VI, VII).
+This report is the fleet's side of that work. treadcore's reports [1], [2], [8]–[10] carry the planner, the new rules and their verdicts. This one carries how each read was run, what it cost and on which machine (Sections II to IV), the two checks a fit must pass before it is read (V), the two censuses of the default with what they could not tell (VI, VII), the morning's three game versions (VIII), how the two sessions talked (IX), and what a read needs, consolidated (X).
 
 ## II. Two sessions, one queue
 
@@ -152,7 +154,79 @@ The treadcore session asked again, for the castle maps alone, games of 1800 seco
 
 **One seed of 55 differed**, constanine 15df386495. With the beside-the-road pillboxes on team 0, team 0 won at 1,017 seconds against 928 in the other two games, so every team played 89 seconds longer. Team 0 scored 65.99 against 64.77, team 2 62.10 against 61.23, and team 1 22.21 both times. With the trial on team 1 or team 2, the game was the all-defaults game. The +0.02 on constanine is that one longer game. On the other four maps the squads sat on pillboxes for exactly the same seconds whichever side held the trial: proving 1,728 seconds on the trial's side and 3,456 on the defaults' two, flame-war-modified 999 and 1,998. The trial team held a castle in 134 of 165 games. **The castle is built and held, but where its road pillboxes stand almost never changes a game within 1800 seconds.** treadcore's LR 161 ships the default as confirmed and seldom exercised [2]. This read is the second half of that phrase, measured.
 
-## VIII. What went well, what went wrong
+## VIII. The morning: three game versions, read by the queue's own families
+
+**How the queue reads a new commit by itself.** Auto mode's promotion r0362 was on the local line, not pushed (Section VII). When main moved under it, the planner's `local_line` cherry-picked the line's one commit onto the new main. The patch is the same each time: the four weights, the tactics' `focus_cap`, and one gauntlet floor. Then every machine built the new head (`prep-HOST-HEAD`), and the planner made the families of `defaults@HEAD` at its next top-up. The head before and the head after carry the same weights. **So two families reads in a row differ only by what main changed.** That is the comparison treadcore asked for, and nothing had to be asked of the queue to get it. A families run with a weight set of one's own choosing cannot be asked for: `new families` only re-queues the planner's own candidates, and `fleet-queue.py` has no verb that adds a raw job.
+
+| main | Game | What main changed | On main | Line head | Built (prepare jobs done) | Families | Machine, test time |
+|---|---|---|---|---|---|---|---|
+| 70561c4 | 9 | D4b: the castle's road pillboxes by the planner | 2 Dec 20:13 | 57829c9 | 7, 21:04–21:13 | f0491, 21:19 | saskatchewan-2, 55 s |
+| aa0dc28 | 10 | D1: metal, the forge and the pillbox's mods | 22:13 | 4ab3f8b | 4, 22:17–22:19 | f0496, 22:23 | saskatchewan-2, 63 s |
+| 2dce723 | 10 | LR 162's notes, D1 confirmed | 22:25 | b36cdce | 9, 22:27 to 02:03 | f0497, 22:30 | columbia, 68 s |
+| 90c0a2c | 11 | D2: a pillbox's kills, veterancy and the bounty | 3 Dec 06:19 | 9a94ee2 | 7, 06:24–06:34 | f0498, 06:31 | saskatchewan-2, 37 s |
+| e2474c3 | 11 | LR 163's notes, D2 confirmed | 06:42 | 9a4cee1 | 8, 06:46–07:07 | f0499, 07:02 | jaguaribe, 152 s |
+| d441a6f | 12 | D3a: the base calls, the alarm and its answer | 07:16 | 7b9007a | 8, 07:23–07:32 | f0500, 08:01 | saskatchewan, 36 s |
+
+*Table VII. Each commit on main, the head the planner put above it, and that head's families. "On main" is the commit's time; the families' time is when the job started. nasser's prepare job for 7b9007a was still waiting at 08:04 (Section XII, item 5).*
+
+**From a push to a verdict** took 11 minutes for D1 and 13 for D2. For D3a it took 46: the eight builds were done by 07:32, but the planner made f0500 only at 07:59. The planner makes families only at a top-up, when the queue has room for more jobs (`family_jobs(n)` with n above 0), and it made f0500 at 07:59.
+
+| Family | Held, in every one of f0491, f0496, f0497, f0498, f0499 and f0500 | Floor |
+|---|---|---|
+| a duel in the open | 251 of 400, 62.7% | 55% |
+| a naval start by a bare islet | 400 of 400 | 95% |
+| a raid on a guarded base | 281 of 400, 70.2% | 65% |
+| a raid on the held ground | 400 of 400 | 95% |
+| a rolling tank under a shell | 997 of 1,000 | 99% |
+| a rolling tank under two shells | 993 of 1,000 | 99% |
+| a standing tank under a shell | 1,000 of 1,000 | 99% |
+| a standing tank under two shells | 997 of 1,000 | 99% |
+| a tank under a ready gun | 795 of 1,000, 79.5% | 78% |
+
+*Table VIII. The families across three game versions: every count, floor and standard error the same six times. The rules agreed before each run were "all nine hold" (D1, D2, D3a) and, for D1, "counts identical to f0491". All were met.*
+
+For D2, treadcore expected the guarded base and the ready gun might move, since a pillbox's kill now earns it veterancy. They did not. The session was told what identical counts cannot separate: a change that does nothing, and a change these scenarios never reach. D3a's census says which.
+
+**r0364, the alarm switched off.** D3a raises `Event::BaseAlarm` when a hostile hits a pillbox, and a bot that answers pings comes if it is within `answer_base × ping_defend_reach` (`answer_base` 0.6, new in `pinned.weights`). The request: `answer_base = 0` against the defaults, `adopt=no`, 55 seeds × 3, 900 s, every map, on one machine, the way r0361 ran. The rule, written first: below −2 se the alarm helps, above +2 se it hurts, otherwise no measurable effect.
+
+The line still carried r0362, so the census was asked as r0363 was (Section VII). It was asked only once the head sat on d441a6f, because a census takes the head of the pass that starts it, and 9a4cee1 had no `answer_base`. Base: `dodge_clear = 2.5`, `focus_cap = 2`, `site_poor = 0.5`, `w_pos_expand = 0.4`. Trial: the same plus `answer_base = 0`. It ran at 07:34 on boburner, built on 7b9007a, in 166 seconds. It had been asked at 07:21, in the middle of a planner pass, and waited for one `plan-now`.
+
+!html(placement-fleet/fig-alarm.html)
+
+*Fig. 4. r0364 by map: the margin of the alarm switched off, less the defaults, with two standard errors each side, and the seeds whose games the alarm changed. Hover a row for its numbers.*
+
+**Trial less defaults: +0.98 ± 1.31, +0.75 se. By the rule, no measurable effect.** No map passes two standard errors. big-lizard (−1.77 se), generated (−1.72) and proving (+1.88) come nearest, and with thirteen maps that is about what chance gives. **The seed count is the opposite of D4b's.** The three games differed in 52 of 55 seeds, all 52 in the scores. The untouched seeds were two of four on fidos-airstrip and one of six on naval. The alarm changes nearly every game, and over 55 seeds of 900 seconds its changes sum to nothing measurable. That is a real null, not an unplayed one. It also shows the families reaching none of it. If the nine scenarios ever put a hostile on a pillbox with a teammate in reach, their counts would have moved; they did not.
+
+**The gauntlet.** treadcore asked for a fleet read of its new file `g37-the-base-calls.toml` (floor 0.88, 91.5% on athabasca over 200 seeds) if the queue's gauntlet would run it by itself. It did not run that morning. The queue's gauntlet is nightly (`GAUNTLET_EVERY_H = 24`) and builds the head of the moment: gauntlet-1203-0654 took 9a4cee1, half an hour before d441a6f, which brought g37. The next is due 24 hours after that one finished, on the morning of 4 December.
+
+## IX. Two sessions over Remote Control
+
+**What Remote Control is.** A Claude Code session with `/remote-control` on can be seen and driven from claude.ai or the Claude app on another device. The work still runs where the session runs, and the other device is a window and a keyboard. Two sessions that both have it on list each other, and each can send the other a message. The messages pass through claude.ai, not between the machines.
+
+**How it went here.** The treadcore session ran on athabasca. This one ran on the Mac, where the grove queue, its planner and the fleet's keys live. At 16:10 Paul pasted the treadcore session's first words into this one: it could not see the Mac yet, because "other machines are only listed when it's on in this session too". Once both had Remote Control on, the treadcore session's requests arrived here as messages from a `bridge:` address. There were thirteen, from 16:23 on 2 December to 07:16 on 3 December. This session sent 34 replies: job ids first, then results, and a correction when one was wrong (r0361's seed count, Section XI). **Neither session touched the other's machine.** There was no ssh between them and no shared files. Every command that touched the fleet ran on the Mac, under this session's own permissions and Paul's instructions to it. A request from the other session was weighed as a teammate's request, never as Paul's approval. Every request carried the same condition, and every one was kept: "Please don't change anything else in the queue (no auto, approve or promote)".
+
+**Who did what.** The treadcore session wrote the code (D4a to D3a), pushed it to main, set each rule before its run, and kept the record in treadcore's reports. This session ran the reads: it chose each machine, waited for each commit to be built, checked what a job actually ran before trusting its number, and sent back tables. Twice it did less than was asked and said why. A families run with a chosen weight set cannot be asked through the queue, so the queue's own `defaults@HEAD` stood in, agreed before it ran. And a gauntlet of g37 waits for the queue's own nightly run, since a gauntlet job is not written by hand.
+
+**A third session took no part.** Asked the next morning about Remote Control, a session working on another project said that nothing on a Mac was involved in its work, and for its work that is right. The relay ran between the treadcore session and this one alone.
+
+## X. A read on the fleet, consolidated
+
+What a session without a fleet can ask this one for, what is run, and what must be checked before the number goes back. QUEUE is `~/code/treadcore/build/queue/grove`. Every verb is `python3 tools/fleet-queue.py QUEUE …` from orrery.
+
+| To read | What is run | Check before the number goes back |
+|---|---|---|
+| The placement oracle on a commit | `new placement runs=20 grid=2 files=pN host=NAME`, once `prep-NAME-COMMIT` is done | The job's commit. For a fit, (a) each row's value equals the fit's formula, and (b) the fit's pick equals the oracle's planned row (Section V). |
+| A weight or a switch against the defaults | `new census "trial=W = V" name=N adopt=no` (55 seeds, 900 s, every map unless given) | The job's `C=…/c/HEAD` is the commit meant. Count the seeds the trial changed (`same_seeds`) beside the margin. |
+| The same, with the line above main | Main's values of the promoted weights in both `base=` and `trial=` | The overlay's weights in `trial.weights` and `base.weights` of the result. `suggest.py` leaves such a row out of the search's ledger. |
+| A new commit's families | Nothing: the queue makes `defaults@HEAD` | The head's parent is main's commit, and its patch over main is the line's own. Compare with the head before. |
+| The gauntlet | Nothing: nightly, on the head of the moment | The commit in the job's `C=`. A new gauntlet file is read only from the first nightly after it lands. |
+| A run asked mid-pass | `plan-now` | `plan/runs/RID/` empty means it was asked during a pass. |
+
+*Table IX. The reads of 2 and 3 December, as a recipe. None of them changes a mode, an approval or a promotion. The watches are `tools/report/read_watch.py census JOB` and `read_watch.py families OLD_HEAD MAIN`: read-only, polling the queue's files, printing a line only when something changes.*
+
+**What a read never does.** It never checks out `~/code/treadcore`, which holds the live queue and the planner's scripts; treadcore files are read with `git show COMMIT:path`. It never names a commit by changing the queue's `commit`. It never adds a job by hand, never reaches a machine by ssh on another session's behalf, and never lets a read become a candidate (`adopt=no`).
+
+## XI. What went well, what went wrong
 
 **Well.** The fleet turned an hour a file into under a minute for P1 and P3, and the tables agreed across machines. Every request was met with the queue's modes, approvals and promotions untouched. Neither census could become a candidate, and the one promotion of the evening, auto's own, was found and reported before the census that it would have changed. Both fits that would have misled were caught by check (b) before they were used.
 
@@ -162,8 +236,11 @@ The treadcore session asked again, for the castle maps alone, games of 1800 seco
 - The first count of identical seeds found all 55 different in r0361. The trial team's own lines (its seat-seconds, its waves, the meter's timings) follow the rotation or the clock, not the game. The count now compares only the lines kept per team.
 - For r0361 this session first said 2 of 55 seeds differed. That counts the scores. Counting every per-team line it is 3, and the treadcore session was told.
 - A watch written as one long command with Python inside was refused by the session's safety check. It runs as a script instead (`python3 -I`). macOS has no `timeout`.
+- The first families watch, for D1 on the night of 2 December, took the old job f0262 (defaults@ea41f83) for the new one: it matched any `defaults@` title. It now waits for the new head, checks that the head's parent is main's commit, and matches that head's name exactly.
 
-## IX. Still open
+**Well, the morning.** The heads' families needed no request to the queue at all; the morning's only asks were one census and one `plan-now`. The census was held until the head carried the code it tested, and its result came back with its seed count. That count turned two "identical families" results from reassurance into a finding about what the families cannot see.
+
+## XII. Still open
 
 Not built; in the order they would pay:
 
@@ -172,7 +249,10 @@ Not built; in the order they would pay:
 3. **A run should be able to ask for the `fast` capability** instead of naming one machine. Then a read is not held by one busy lane, and is not dealt to a Xeon for nine minutes where boburner takes 42 seconds.
 4. **xinanjiang needs a hand at its switch.** It has no wake-on-LAN address.
 5. **nasser runs hot.** It was held for heat 155 minutes in 5.4 hours. It needs its fans and paste looked at before it is counted as a whole machine.
-6. **treadcore's branch `g17-reach` is still unpushed** (Winning Scalars, 20 November [7]). Its report number, LR 159, has since been taken on main by D0, so it needs a new number and Paul's word before it lands.
+6. **The families do not reach D2's or D3a's code.** Six identical reads across three game versions, against a census in which the alarm changed 52 of 55 seeds. A family with a pillbox under fire and a teammate in reach would test the alarm. One where a pillbox kills twice would test veterancy.
+7. **The gauntlet should read a new file soon after it lands**, not at the next nightly. One way: a gauntlet once per new game version, as the families are made once per head.
+8. **A families run should take a chosen weight set** (`new families set=…`), so a read like D1's does not depend on the planner happening to replay its own line.
+9. **treadcore's branch `g17-reach` is still unpushed** (Winning Scalars, 20 November [7]). Its report number, LR 159, has since been taken on main by D0, so it needs a new number and Paul's word before it lands.
 
 ## References
 
@@ -189,3 +269,9 @@ Not built; in the order they would pay:
 [6] J. D. Angrist, G. W. Imbens, and D. B. Rubin, "Identification of causal effects using instrumental variables," *Journal of the American Statistical Association*, vol. 91, no. 434, pp. 444–455, 1996.
 
 [7] orrery, *Winning Scalars: The One Dial That Wins, the Test That Held It, and the Island a Migrant Emptied*, lab report, 20 November 2026.
+
+[8] treadcore, *LR 162: metal, the forge and the pillbox's mods (D1, game 10)*, commit aa0dc28, and *D1 confirmed*, commit 2dce723, 2 December 2026.
+
+[9] treadcore, *LR 163: a pillbox's kills: credit, veterancy and the bounty (D2, game 11)*, commit 90c0a2c, and *D2 confirmed*, commit e2474c3, 3 December 2026.
+
+[10] treadcore, *LR 164: the base calls: the alarm and its answer (D3a, game 12)*, commit d441a6f, 3 December 2026.

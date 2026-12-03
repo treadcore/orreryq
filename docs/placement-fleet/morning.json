@@ -1,0 +1,1013 @@
+{
+ "read": "2026-12-03T08:03:52",
+ "heads": [
+  {
+   "head": "57829c9",
+   "main": "70561c4",
+   "what": "D4b: the castle's road pillboxes by the planner",
+   "game": 9,
+   "main_at": "2026-12-02T20:13:09",
+   "subject": "LR 161: the castle's road pillboxes by the planner (D4b): confirmed, ships on, seldom exercised",
+   "prep": {
+    "n": 7,
+    "first": "2026-12-02T21:04:05",
+    "last": "2026-12-02T21:13:34",
+    "seconds": [
+     19.4,
+     15.3,
+     47.5,
+     77.9,
+     66.6,
+     29.3,
+     62.9
+    ]
+   },
+   "families": {
+    "job": "f0491",
+    "verdict": "holds",
+    "families": [
+     {
+      "family": "a-duel-in-the-open",
+      "held": 251,
+      "runs": 400,
+      "pct": 62.7,
+      "se": 2.4,
+      "floor": "55.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-naval-start-by-a-bare-islet",
+      "held": 400,
+      "runs": 400,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "95.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-raid-on-a-guarded-base",
+      "held": 281,
+      "runs": 400,
+      "pct": 70.2,
+      "se": 2.3,
+      "floor": "65.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-raid-on-the-held-ground",
+      "held": 400,
+      "runs": 400,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "95.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-rolling-tank-under-a-shell",
+      "held": 997,
+      "runs": 1000,
+      "pct": 99.7,
+      "se": 0.2,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-rolling-tank-under-two-shells",
+      "held": 993,
+      "runs": 1000,
+      "pct": 99.3,
+      "se": 0.3,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-standing-tank-under-a-shell",
+      "held": 1000,
+      "runs": 1000,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-standing-tank-under-two-shells",
+      "held": 997,
+      "runs": 1000,
+      "pct": 99.7,
+      "se": 0.2,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-tank-under-a-ready-gun",
+      "held": 795,
+      "runs": 1000,
+      "pct": 79.5,
+      "se": 1.3,
+      "floor": "78.0%",
+      "verdict": "holds"
+     }
+    ],
+    "started": "2026-12-02T21:19:04",
+    "done": "2026-12-02T21:19:59",
+    "host": "saskatchewan-2",
+    "seconds": 54.6
+   }
+  },
+  {
+   "head": "4ab3f8b",
+   "main": "aa0dc28",
+   "what": "D1: metal, the forge and the pillbox's mods",
+   "game": 10,
+   "main_at": "2026-12-02T22:13:16",
+   "subject": "LR 162: metal, the forge and the pillbox's mods (D1, game 10); the castle census for D4b",
+   "prep": {
+    "n": 4,
+    "first": "2026-12-02T22:17:35",
+    "last": "2026-12-02T22:19:39",
+    "seconds": [
+     15.3,
+     28.0,
+     20.8,
+     21.3
+    ]
+   },
+   "families": {
+    "job": "f0496",
+    "verdict": "holds",
+    "families": [
+     {
+      "family": "a-duel-in-the-open",
+      "held": 251,
+      "runs": 400,
+      "pct": 62.7,
+      "se": 2.4,
+      "floor": "55.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-naval-start-by-a-bare-islet",
+      "held": 400,
+      "runs": 400,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "95.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-raid-on-a-guarded-base",
+      "held": 281,
+      "runs": 400,
+      "pct": 70.2,
+      "se": 2.3,
+      "floor": "65.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-raid-on-the-held-ground",
+      "held": 400,
+      "runs": 400,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "95.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-rolling-tank-under-a-shell",
+      "held": 997,
+      "runs": 1000,
+      "pct": 99.7,
+      "se": 0.2,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-rolling-tank-under-two-shells",
+      "held": 993,
+      "runs": 1000,
+      "pct": 99.3,
+      "se": 0.3,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-standing-tank-under-a-shell",
+      "held": 1000,
+      "runs": 1000,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-standing-tank-under-two-shells",
+      "held": 997,
+      "runs": 1000,
+      "pct": 99.7,
+      "se": 0.2,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-tank-under-a-ready-gun",
+      "held": 795,
+      "runs": 1000,
+      "pct": 79.5,
+      "se": 1.3,
+      "floor": "78.0%",
+      "verdict": "holds"
+     }
+    ],
+    "started": "2026-12-02T22:23:12",
+    "done": "2026-12-02T22:24:16",
+    "host": "saskatchewan-2",
+    "seconds": 63.4
+   }
+  },
+  {
+   "head": "b36cdce",
+   "main": "2dce723",
+   "what": "LR 162's notes (D1 confirmed)",
+   "game": 10,
+   "main_at": "2026-12-02T22:25:07",
+   "subject": "LR 162: D1 confirmed: the families on the D1 commit hold, every count identical",
+   "prep": {
+    "n": 9,
+    "first": "2026-12-02T22:27:47",
+    "last": "2026-12-03T02:03:16",
+    "seconds": [
+     65.0,
+     15.3,
+     20.4,
+     26.4,
+     27.3,
+     214.5,
+     68.9,
+     84.1,
+     22.4
+    ]
+   },
+   "families": {
+    "job": "f0497",
+    "verdict": "holds",
+    "families": [
+     {
+      "family": "a-duel-in-the-open",
+      "held": 251,
+      "runs": 400,
+      "pct": 62.7,
+      "se": 2.4,
+      "floor": "55.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-naval-start-by-a-bare-islet",
+      "held": 400,
+      "runs": 400,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "95.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-raid-on-a-guarded-base",
+      "held": 281,
+      "runs": 400,
+      "pct": 70.2,
+      "se": 2.3,
+      "floor": "65.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-raid-on-the-held-ground",
+      "held": 400,
+      "runs": 400,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "95.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-rolling-tank-under-a-shell",
+      "held": 997,
+      "runs": 1000,
+      "pct": 99.7,
+      "se": 0.2,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-rolling-tank-under-two-shells",
+      "held": 993,
+      "runs": 1000,
+      "pct": 99.3,
+      "se": 0.3,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-standing-tank-under-a-shell",
+      "held": 1000,
+      "runs": 1000,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-standing-tank-under-two-shells",
+      "held": 997,
+      "runs": 1000,
+      "pct": 99.7,
+      "se": 0.2,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-tank-under-a-ready-gun",
+      "held": 795,
+      "runs": 1000,
+      "pct": 79.5,
+      "se": 1.3,
+      "floor": "78.0%",
+      "verdict": "holds"
+     }
+    ],
+    "started": "2026-12-02T22:30:31",
+    "done": "2026-12-02T22:31:39",
+    "host": "columbia",
+    "seconds": 67.5
+   }
+  },
+  {
+   "head": "9a94ee2",
+   "main": "90c0a2c",
+   "what": "D2: a pillbox's kills, veterancy and the bounty",
+   "game": 11,
+   "main_at": "2026-12-03T06:19:00",
+   "subject": "LR 163: a pillbox's kills: credit, veterancy and the bounty (D2, game 11)",
+   "prep": {
+    "n": 7,
+    "first": "2026-12-03T06:24:43",
+    "last": "2026-12-03T06:34:04",
+    "seconds": [
+     15.4,
+     21.4,
+     65.0,
+     20.1,
+     25.1,
+     68.8,
+     29.5
+    ]
+   },
+   "families": {
+    "job": "f0498",
+    "verdict": "holds",
+    "families": [
+     {
+      "family": "a-duel-in-the-open",
+      "held": 251,
+      "runs": 400,
+      "pct": 62.7,
+      "se": 2.4,
+      "floor": "55.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-naval-start-by-a-bare-islet",
+      "held": 400,
+      "runs": 400,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "95.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-raid-on-a-guarded-base",
+      "held": 281,
+      "runs": 400,
+      "pct": 70.2,
+      "se": 2.3,
+      "floor": "65.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-raid-on-the-held-ground",
+      "held": 400,
+      "runs": 400,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "95.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-rolling-tank-under-a-shell",
+      "held": 997,
+      "runs": 1000,
+      "pct": 99.7,
+      "se": 0.2,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-rolling-tank-under-two-shells",
+      "held": 993,
+      "runs": 1000,
+      "pct": 99.3,
+      "se": 0.3,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-standing-tank-under-a-shell",
+      "held": 1000,
+      "runs": 1000,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-standing-tank-under-two-shells",
+      "held": 997,
+      "runs": 1000,
+      "pct": 99.7,
+      "se": 0.2,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-tank-under-a-ready-gun",
+      "held": 795,
+      "runs": 1000,
+      "pct": 79.5,
+      "se": 1.3,
+      "floor": "78.0%",
+      "verdict": "holds"
+     }
+    ],
+    "started": "2026-12-03T06:31:16",
+    "done": "2026-12-03T06:31:52",
+    "host": "saskatchewan-2",
+    "seconds": 36.7
+   }
+  },
+  {
+   "head": "9a4cee1",
+   "main": "e2474c3",
+   "what": "LR 163's notes (D2 confirmed)",
+   "game": 11,
+   "main_at": "2026-12-03T06:42:14",
+   "subject": "LR 163: D2 confirmed: the families on the D2 commit hold, every count identical",
+   "prep": {
+    "n": 8,
+    "first": "2026-12-03T06:46:06",
+    "last": "2026-12-03T07:07:11",
+    "seconds": [
+     20.3,
+     14.6,
+     29.4,
+     65.2,
+     53.0,
+     22.7,
+     65.3,
+     83.6
+    ]
+   },
+   "families": {
+    "job": "f0499",
+    "verdict": "holds",
+    "families": [
+     {
+      "family": "a-duel-in-the-open",
+      "held": 251,
+      "runs": 400,
+      "pct": 62.7,
+      "se": 2.4,
+      "floor": "55.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-naval-start-by-a-bare-islet",
+      "held": 400,
+      "runs": 400,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "95.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-raid-on-a-guarded-base",
+      "held": 281,
+      "runs": 400,
+      "pct": 70.2,
+      "se": 2.3,
+      "floor": "65.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-raid-on-the-held-ground",
+      "held": 400,
+      "runs": 400,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "95.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-rolling-tank-under-a-shell",
+      "held": 997,
+      "runs": 1000,
+      "pct": 99.7,
+      "se": 0.2,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-rolling-tank-under-two-shells",
+      "held": 993,
+      "runs": 1000,
+      "pct": 99.3,
+      "se": 0.3,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-standing-tank-under-a-shell",
+      "held": 1000,
+      "runs": 1000,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-standing-tank-under-two-shells",
+      "held": 997,
+      "runs": 1000,
+      "pct": 99.7,
+      "se": 0.2,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-tank-under-a-ready-gun",
+      "held": 795,
+      "runs": 1000,
+      "pct": 79.5,
+      "se": 1.3,
+      "floor": "78.0%",
+      "verdict": "holds"
+     }
+    ],
+    "started": "2026-12-03T07:02:19",
+    "done": "2026-12-03T07:04:51",
+    "host": "jaguaribe",
+    "seconds": 151.7
+   }
+  },
+  {
+   "head": "7b9007a",
+   "main": "d441a6f",
+   "what": "D3a: the base calls, the alarm and its answer",
+   "game": 12,
+   "main_at": "2026-12-03T07:16:31",
+   "subject": "LR 164: the base calls: the alarm and its answer (D3a, game 12)",
+   "prep": {
+    "n": 8,
+    "first": "2026-12-03T07:23:00",
+    "last": "2026-12-03T07:32:19",
+    "seconds": [
+     15.6,
+     29.5,
+     20.7,
+     21.4,
+     22.5,
+     64.5,
+     78.7,
+     65.0
+    ]
+   },
+   "families": {
+    "job": "f0500",
+    "verdict": "holds",
+    "families": [
+     {
+      "family": "a-duel-in-the-open",
+      "held": 251,
+      "runs": 400,
+      "pct": 62.7,
+      "se": 2.4,
+      "floor": "55.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-naval-start-by-a-bare-islet",
+      "held": 400,
+      "runs": 400,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "95.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-raid-on-a-guarded-base",
+      "held": 281,
+      "runs": 400,
+      "pct": 70.2,
+      "se": 2.3,
+      "floor": "65.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-raid-on-the-held-ground",
+      "held": 400,
+      "runs": 400,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "95.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-rolling-tank-under-a-shell",
+      "held": 997,
+      "runs": 1000,
+      "pct": 99.7,
+      "se": 0.2,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-rolling-tank-under-two-shells",
+      "held": 993,
+      "runs": 1000,
+      "pct": 99.3,
+      "se": 0.3,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-standing-tank-under-a-shell",
+      "held": 1000,
+      "runs": 1000,
+      "pct": 100.0,
+      "se": 0.0,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-standing-tank-under-two-shells",
+      "held": 997,
+      "runs": 1000,
+      "pct": 99.7,
+      "se": 0.2,
+      "floor": "99.0%",
+      "verdict": "holds"
+     },
+     {
+      "family": "a-tank-under-a-ready-gun",
+      "held": 795,
+      "runs": 1000,
+      "pct": 79.5,
+      "se": 1.3,
+      "floor": "78.0%",
+      "verdict": "holds"
+     }
+    ],
+    "started": "2026-12-03T08:01:23",
+    "done": "2026-12-03T08:02:00",
+    "host": "saskatchewan",
+    "seconds": 36.3
+   }
+  }
+ ],
+ "line": {
+  "promotions": [
+   "r0362"
+  ],
+  "commit": "7b9007a9ca9fe6c9826f99e09a56163e952eb35c",
+  "since": "2026-12-02T21:00:51"
+ },
+ "census": {
+  "run": "r0364",
+  "params": {
+   "trial": "dodge_clear = 2.5;focus_cap = 2;site_poor = 0.5;w_pos_expand = 0.4;answer_base = 0",
+   "base": "dodge_clear = 2.5;focus_cap = 2;site_poor = 0.5;w_pos_expand = 0.4",
+   "name": "answer_base_0",
+   "adopt": "no",
+   "seeds": "55",
+   "secs": "900",
+   "map": "all"
+  },
+  "asked": "2026-12-03T07:21:14",
+  "host": "boburner",
+  "seconds": 165.7,
+  "rc": 0,
+  "commit": "7b9007a",
+  "secs": "900",
+  "seeds": "55",
+  "map": "all",
+  "every": {
+   "map": "every map",
+   "d": 0.98,
+   "se": 1.31,
+   "seeds": 55,
+   "verdict": "inside the noise"
+  },
+  "maps": [
+   {
+    "map": "industry",
+    "d": 6.4,
+    "se": 5.05,
+    "seeds": 5,
+    "verdict": "inside the noise"
+   },
+   {
+    "map": "island",
+    "d": 0.45,
+    "se": 3.34,
+    "seeds": 6,
+    "verdict": "inside the noise"
+   },
+   {
+    "map": "naval",
+    "d": -1.1,
+    "se": 2.03,
+    "seeds": 6,
+    "verdict": "inside the noise"
+   },
+   {
+    "map": "big-lizard",
+    "d": -8.83,
+    "se": 5.0,
+    "seeds": 4,
+    "verdict": "inside the noise"
+   },
+   {
+    "map": "generated",
+    "d": -7.57,
+    "se": 4.4,
+    "seeds": 4,
+    "verdict": "inside the noise"
+   },
+   {
+    "map": "constanine",
+    "d": 3.92,
+    "se": 4.03,
+    "seeds": 6,
+    "verdict": "inside the noise"
+   },
+   {
+    "map": "fidos-airstrip",
+    "d": -0.51,
+    "se": 1.65,
+    "seeds": 4,
+    "verdict": "inside the noise"
+   },
+   {
+    "map": "flame-war-modified",
+    "d": -0.48,
+    "se": 3.9,
+    "seeds": 4,
+    "verdict": "inside the noise"
+   },
+   {
+    "map": "fortressisles2",
+    "d": 8.81,
+    "se": 7.96,
+    "seeds": 4,
+    "verdict": "inside the noise"
+   },
+   {
+    "map": "fortressislesx",
+    "d": 0.79,
+    "se": 2.33,
+    "seeds": 3,
+    "verdict": "inside the noise"
+   },
+   {
+    "map": "proving",
+    "d": 2.44,
+    "se": 1.3,
+    "seeds": 3,
+    "verdict": "inside the noise"
+   },
+   {
+    "map": "atlantic",
+    "d": 5.75,
+    "se": 8.72,
+    "seeds": 3,
+    "verdict": "inside the noise"
+   },
+   {
+    "map": "europe",
+    "d": 3.2,
+    "se": 7.62,
+    "seeds": 3,
+    "verdict": "inside the noise"
+   }
+  ],
+  "same": {
+   "industry": {
+    "seeds": 5,
+    "differ": [
+     "7eadc0de",
+     "8767ceebb",
+     "dee3da94267cfdf1",
+     "106f0f9c14",
+     "1864de4bf1"
+    ],
+    "score_differ": [
+     "7eadc0de",
+     "8767ceebb",
+     "dee3da94267cfdf1",
+     "106f0f9c14",
+     "1864de4bf1"
+    ]
+   },
+   "island": {
+    "seeds": 6,
+    "differ": [
+     "e09ab967",
+     "8d9a568c0",
+     "dee3da8c909a485d",
+     "dee3dab564e0b0a2",
+     "10d174165d",
+     "18c606c436"
+    ],
+    "score_differ": [
+     "e09ab967",
+     "8d9a568c0",
+     "dee3da8c909a485d",
+     "dee3dab564e0b0a2",
+     "10d174165d",
+     "18c606c436"
+    ]
+   },
+   "naval": {
+    "seeds": 6,
+    "differ": [
+     "142c333ac",
+     "dee3da7d046165ac",
+     "dee3daa5d84f4db5",
+     "1130bc90e2",
+     "19284fbe7f"
+    ],
+    "score_differ": [
+     "142c333ac",
+     "dee3da7d046165ac",
+     "dee3daa5d84f4db5",
+     "1130bc90e2",
+     "19284fbe7f"
+    ]
+   },
+   "big-lizard": {
+    "seeds": 4,
+    "differ": [
+     "1a40badf5",
+     "99dda5b4e",
+     "1192e5092b",
+     "198bb43884"
+    ],
+    "score_differ": [
+     "1a40badf5",
+     "99dda5b4e",
+     "1192e5092b",
+     "198bb43884"
+    ]
+   },
+   "generated": {
+    "seeds": 4,
+    "differ": [
+     "714347472",
+     "dee3daa3b291e09e",
+     "f0dc723cf",
+     "170291d1a8"
+    ],
+    "score_differ": [
+     "714347472",
+     "dee3daa3b291e09e",
+     "f0dc723cf",
+     "170291d1a8"
+    ]
+   },
+   "constanine": {
+    "seeds": 6,
+    "differ": [
+     "dee3da86bea10797",
+     "dee3daae928f6f9c",
+     "aff02d597",
+     "12f42d8370",
+     "20670263a",
+     "1aedfcb2cd"
+    ],
+    "score_differ": [
+     "dee3da86bea10797",
+     "dee3daae928f6f9c",
+     "aff02d597",
+     "12f42d8370",
+     "20670263a",
+     "1aedfcb2cd"
+    ]
+   },
+   "fidos-airstrip": {
+    "seeds": 4,
+    "differ": [
+     "b614b4fdc",
+     "1b4f252b12"
+    ],
+    "score_differ": [
+     "b614b4fdc",
+     "1b4f252b12"
+    ]
+   },
+   "flame-war-modified": {
+    "seeds": 4,
+    "differ": [
+     "bc0b3c865",
+     "13b842f7fe",
+     "3cbe11a88",
+     "1bb16da55b"
+    ],
+    "score_differ": [
+     "bc0b3c865",
+     "13b842f7fe",
+     "3cbe11a88",
+     "1bb16da55b"
+    ]
+   },
+   "fortressisles2": {
+    "seeds": 4,
+    "differ": [
+     "c22f842aa",
+     "141b8b7007",
+     "42d2994d1",
+     "1c135a1fe0"
+    ],
+    "score_differ": [
+     "c22f842aa",
+     "141b8b7007",
+     "42d2994d1",
+     "1c135a1fe0"
+    ]
+   },
+   "fortressislesx": {
+    "seeds": 3,
+    "differ": [
+     "c84213cf3",
+     "157df3ea4c",
+     "48f160d16"
+    ],
+    "score_differ": [
+     "c84213cf3",
+     "157df3ea4c",
+     "48f160d16"
+    ]
+   },
+   "proving": {
+    "seeds": 3,
+    "differ": [
+     "de669b538",
+     "15df386495",
+     "5f15e875f"
+    ],
+    "score_differ": [
+     "de669b538",
+     "15df386495",
+     "5f15e875f"
+    ]
+   },
+   "atlantic": {
+    "seeds": 3,
+    "differ": [
+     "e48562f41",
+     "164160deda",
+     "6508701e4"
+    ],
+    "score_differ": [
+     "e48562f41",
+     "164160deda",
+     "6508701e4"
+    ]
+   },
+   "europe": {
+    "seeds": 3,
+    "differ": [
+     "eab9ea986",
+     "16a0a95763",
+     "6b2cffa2d"
+    ],
+    "score_differ": [
+     "eab9ea986",
+     "16a0a95763",
+     "6b2cffa2d"
+    ]
+   }
+  },
+  "trial": "dodge_clear = 2.5\nfocus_cap = 2\nsite_poor = 0.5\nw_pos_expand = 0.4\nanswer_base = 0\n",
+  "base": "dodge_clear = 2.5\nfocus_cap = 2\nsite_poor = 0.5\nw_pos_expand = 0.4\n",
+  "started": "2026-12-03T07:34:39",
+  "done": "2026-12-03T07:37:25"
+ },
+ "gauntlet": null
+}

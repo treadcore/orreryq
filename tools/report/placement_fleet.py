@@ -9,6 +9,15 @@ live queue), on the three files' site tables of each commit. Writes OUT/data.jso
 
     python3 tools/report/placement_fleet.py ~/code/treadcore/build/queue/grove docs/placement-fleet
     python3 tools/report/placement_fleet.py --redraw docs/placement-fleet      the figures again from data.json
+    python3 tools/report/placement_fleet.py --morning ~/code/treadcore/build/queue/grove docs/placement-fleet
+                                                  the morning of 3 December: OUT/morning.json and fig-alarm.html
+
+THE MORNING (3 December). treadcore's session pushed D1, D2 and D3a to main, each a new game version, and asked
+for each commit's families, and for D3a a census. The queue's own families are the read: when main moves under
+the line it holds (auto's promotion r0362, not pushed), the planner puts the line back on top of main, and the
+families of `defaults@NEW_HEAD` queue themselves. NEW_HEAD and the head before it carry the same weights, so
+the two families differ only by what main changed. `morning()` follows each head from main's commit to its
+verdict. It is kept apart from `gather()` so the night's numbers (data.json, read at 21:47) stay as written.
 
 A CENSUS'S SEEDS THAT CHANGED NOTHING (`same_seeds`). A census plays each seed three times, the trial's weights
 on team 0, 1 and 2 in turn, the other two on the base. Where the trial's weights never change what a tank
@@ -196,6 +205,62 @@ def census(q, rid):
             "rc": j.get("rc"), "commit": env.get("COMMIT"), "secs": env.get("SECS"), "seeds": env.get("SEEDS"), "map": env.get("MAP"),
             "every": every, "maps": maps, "same": same_seeds(d),
             "trial": open(os.path.join(d, "trial.weights")).read(), "base": open(os.path.join(d, "base.weights")).read()}
+
+
+# The heads the line took on 2 and 3 December, in order: main's commit under it, and what that commit was.
+HEADS = [("57829c9", "D4b: the castle's road pillboxes by the planner", 9),
+         ("4ab3f8b", "D1: metal, the forge and the pillbox's mods", 10),
+         ("b36cdce", "LR 162's notes (D1 confirmed)", 10),
+         ("9a94ee2", "D2: a pillbox's kills, veterancy and the bounty", 11),
+         ("9a4cee1", "LR 163's notes (D2 confirmed)", 11),
+         ("7b9007a", "D3a: the base calls, the alarm and its answer", 12)]
+MORNING_CENSUS = "r0364"
+
+
+def git(*a):
+    return subprocess.run(["git", "-C", TC] + list(a), capture_output=True, text=True).stdout.strip()
+
+
+def morning(q):
+    """The heads the line took on main's commits, each one's prepare jobs and families, and D3a's census."""
+    ev = [json.loads(l) for l in open(os.path.join(q, "events.jsonl")) if l.startswith('{"t": "2026-12-02T2') or l.startswith('{"t": "2026-12-03')]
+    fam = load(os.path.join(q, "plan", "families.json"), {})
+    st = load(os.path.join(q, "plan", "state.json"), {}) or {}
+    M = {"read": ev[-1]["t"], "heads": [], "line": (st.get("local_line") or {}), "census": None, "gauntlet": None}
+    for head, what, game in HEADS:
+        main = git("log", "-1", "--format=%h", head + "^")
+        h = {"head": head, "main": main, "what": what, "game": game, "main_at": git("log", "-1", "--format=%cI", main)[:19],
+             "subject": git("log", "-1", "--format=%s", main)}
+        preps = [x for x in ev if x["event"] == "done" and x.get("job", "").startswith("prep-") and x["job"].endswith("-" + head)]
+        h["prep"] = {"n": len(preps), "first": preps[0]["t"] if preps else None, "last": preps[-1]["t"] if preps else None,
+                     "seconds": [round(x.get("seconds") or 0, 1) for x in preps]}
+        v = fam.get("defaults@" + head) or {}
+        jid = v.get("job")
+        if not jid:
+            for where in ("queue", "running/*"):
+                for f in glob.glob(os.path.join(q, where, "*-f[0-9]*.json")):
+                    if ("defaults@" + head) in (load(f, {}) or {}).get("title", ""):
+                        jid = os.path.basename(f).split("-", 1)[1][:-5]
+        h["families"] = {"job": jid, "verdict": v.get("verdict"), "families": v.get("families"),
+                         "started": next((x["t"] for x in ev if x["event"] == "started" and x.get("job") == jid), None),
+                         "done": next((x["t"] for x in ev if x["event"] == "done" and x.get("job") == jid), None),
+                         "host": next((x["host"] for x in ev if x["event"] == "done" and x.get("job") == jid), None),
+                         "seconds": next((x.get("seconds") for x in ev if x["event"] == "done" and x.get("job") == jid), None)}
+        M["heads"].append(h)
+    c = census(q, MORNING_CENSUS)
+    c["started"] = next((x["t"] for x in ev if x["event"] == "started" and x.get("job") == MORNING_CENSUS + "-00"), None)
+    c["done"] = next((x["t"] for x in ev if x["event"] == "done" and x.get("job") == MORNING_CENSUS + "-00"), None)
+    M["census"] = c
+    g = (st.get("gauntlet") or {})
+    gj = g.get("job")
+    if gj:
+        f = (glob.glob(os.path.join(q, "queue", "*-%s.json" % gj)) + glob.glob(os.path.join(q, "running", "*", "*-%s.json" % gj)) +
+             glob.glob(os.path.join(q, "done", "*-%s.json" % gj)))
+        cmd = (load(f[0], {}) or {}).get("cmd", "") if f else ""
+        m = re.search(r"C=\S+/c/([0-9a-f]+)", cmd)
+        M["gauntlet"] = {"job": gj, "commit": m.group(1) if m else None,
+                         "state": "queued" if f and "/queue/" in f[0] else "running" if f and "/running/" in f[0] else "done" if f else "?"}
+    return M
 
 
 def gather(q):
@@ -400,6 +465,48 @@ def fig_census(D):
     return '<div class="plf">%s%s<div class="scroll">%s</div></div>' % (STYLE, key, svg)
 
 
+def fig_alarm(M):
+    """D3a's census by map: the margin of answer_base = 0 less the defaults, a dot, and two standard errors
+    each side, a line; every map at the top. Beside each, the seeds the alarm changed."""
+    c = M["census"]
+    same = c.get("same") or {}
+    rows = [("every map", c["every"]["d"], c["every"]["se"], c["every"]["seeds"], sum(len(v["score_differ"]) for v in same.values()))]
+    rows += [(m["map"], m["d"], m["se"], m["seeds"], len((same.get(m["map"]) or {}).get("score_differ", [])))
+             for m in sorted(c["maps"], key=lambda m: -m["d"])]
+    L, R, T, RH, W = 150, 250, 54, 24, 860
+    H = T + RH * len(rows) + 46
+    lo, hi = -20, 25
+    pw = W - L - R
+    sx = lambda v: L + pw * (v - lo) / (hi - lo)
+    b = []
+    for v in range(lo, hi + 1, 5):
+        b.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" class="%s"/>' % (sx(v), T - 6, sx(v), T + RH * len(rows) + 4, "zero" if v == 0 else "grid"))
+        b.append('<text x="%.1f" y="%d" class="tick" text-anchor="middle">%+d</text>' % (sx(v), T + RH * len(rows) + 20, v) if v else
+                 '<text x="%.1f" y="%d" class="tick" text-anchor="middle">0</text>' % (sx(v), T + RH * len(rows) + 20))
+    b.append('<text x="%d" y="14" class="lab">answer_base = 0 less the defaults, points a game; the line is two standard errors each side</text>' % L)
+    b.append('<text x="%.1f" y="%d" class="tick" text-anchor="end">the alarm helps ←</text>' % (sx(0) - 6, T - 16))
+    b.append('<text x="%.1f" y="%d" class="tick">→ the alarm hurts</text>' % (sx(0) + 6, T - 16))
+    for i, (mp, d, se, n, nd) in enumerate(rows):
+        y = T + RH * i + 12
+        top = i == 0
+        if i == 1:
+            b.append('<line x1="8" y1="%.1f" x2="%d" y2="%.1f" class="grid"/>' % (y - 12, W - 8, y - 12))
+        b.append('<text x="%d" y="%.1f" text-anchor="end"%s>%s</text>' % (L - 10, y + 4, ' font-weight="600"' if top else "", e(mp)))
+        z = d / se if se else 0
+        tip = "%s: %+.2f ± %.2f over %d seeds (%+.2f se); %d of %d seeds changed in the scores" % (mp, d, se, n, z, nd, n)
+        x0, x1 = max(lo, d - 2 * se), min(hi, d + 2 * se)
+        b.append('<g class="mk"><title>%s</title><rect x="%d" y="%.1f" width="%d" height="%d" class="hit"/>' % (e(tip), L, y - 10, pw, RH))
+        b.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" class="ln" style="stroke: var(--s1); stroke-linecap: round"/>' % (sx(x0), y, sx(x1), y))
+        b.append('<circle cx="%.1f" cy="%.1f" r="%d" class="pt" style="fill: var(--s1)"/></g>' % (sx(d), y, 6 if top else 5))
+        b.append('<text x="%d" y="%.1f" class="tick mono">%+6.2f ± %.2f  %+.1f se</text>' % (W - R + 12, y + 4, d, se, z))
+        b.append('<text x="%d" y="%.1f" class="tick">%d of %d</text>' % (W - 54, y + 4, nd, n))
+    b.append('<text x="%d" y="%d" class="tick" text-anchor="end">seeds changed</text>' % (W - 8, T - 16))
+    b.append('<text x="%d" y="%d" class="tick">%s at %s: 55 seeds of 900 seconds, every map, each seed three games</text>' % (
+        L, H - 8, c["run"], c.get("commit")))
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="Census margin of answer_base = 0 by map, with two standard errors">%s</svg>' % (W, H, "".join(b))
+    return '<div class="plf">%s<div class="scroll">%s</div></div>' % (STYLE, svg)
+
+
 FIGS = {"fig-regret.html": fig_regret, "fig-p2.html": fig_p2, "fig-census.html": fig_census}
 
 
@@ -411,6 +518,14 @@ def draw(D, out):
 def main(a):
     if len(a) == 2 and a[0] == "--redraw":
         draw(json.load(open(os.path.join(a[1], "data.json"))), a[1])
+        mp = os.path.join(a[1], "morning.json")
+        if os.path.exists(mp):
+            open(os.path.join(a[1], "fig-alarm.html"), "w").write(fig_alarm(json.load(open(mp))))
+        return
+    if len(a) == 3 and a[0] == "--morning":
+        M = morning(os.path.expanduser(a[1]))
+        json.dump(M, open(os.path.join(a[2], "morning.json"), "w"), indent=1)
+        open(os.path.join(a[2], "fig-alarm.html"), "w").write(fig_alarm(M))
         return
     if len(a) != 2:
         raise SystemExit(__doc__.split("\n\n")[0])
