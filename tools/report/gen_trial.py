@@ -431,7 +431,7 @@ def make_film_class(mt):
                     elif st[0] in ("arm", "deliver"):
                         continue
                     elif st[1] < len(self.tr.boxes):
-                        x, y = self.tr.boxes[st[1]]
+                        x, y = self.tr.boxes_at(self.tr.at(self.c, self.d, t))[st[1]]
                     else:
                         continue
                     sx, sy = self.to_px(x, y)

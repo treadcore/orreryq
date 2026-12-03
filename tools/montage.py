@@ -277,8 +277,11 @@ class Trace:
         if hdr[0] != 0x63747231:
             raise RuntimeError("not a crucible trace")
         _, self.version, self.nc, self.nd, self.steps, trec, self.npl, self.npb, _ = hdr
-        if trec != TREC:
-            raise RuntimeError("a trace of %d floats a step, not %d" % (trec, TREC))
+        # Version 4's steps are wider (crucible, 3 December, the endless files: 40 floats, the first 22 as ever, then
+        # the pillboxes' places, the crates lying and the endless takes); any trace of TREC or more is read, by its own.
+        if trec < TREC:
+            raise RuntimeError("a trace of %d floats a step, fewer than %d" % (trec, TREC))
+        self.trec = trec
         off = 36
         self.dt, self.arena, self.hp, self.pb_hp, self.gun, self.pb_range = struct.unpack_from("<6f", b, off)
         off += 24
@@ -305,7 +308,7 @@ class Trace:
         self.opp_of = struct.unpack_from("<%di" % self.nd, b, off)
         off += 4 * self.nd
         self.champs = []
-        n = self.nd * self.steps * TREC
+        n = self.nd * self.steps * self.trec
         for _ in range(self.nc):
             out = struct.unpack_from("<%di" % self.nd, b, off); off += 4 * self.nd
             last = struct.unpack_from("<%di" % self.nd, b, off); off += 4 * self.nd
@@ -319,12 +322,25 @@ class Trace:
                 mind.frombytes(b[off:off + 4 * m]); off += 4 * m
             self.champs.append({"outcome": out, "lasted": last, "fit": fit, "rec": rec, "mind": mind})
 
+    def boxes_at(self, s):
+        """The pillboxes' places at step record s: where the step says (version 4, where a pillbox may rise elsewhere),
+        else where the arena put them."""
+        if len(s) >= 30:
+            return [(s[22 + 2 * k], s[23 + 2 * k]) if k < 4 and s[22 + 2 * k] > -500 else self.boxes[k] for k in range(self.npb)]
+        return self.boxes
+
+    def drops_at(self, s):
+        """The crates a fallen tank left, lying at step record s: (x, y, what is in it); none before version 4."""
+        if len(s) < 40:
+            return []
+        return [(s[30 + 3 * k], s[31 + 3 * k], s[32 + 3 * k]) for k in range(3) if s[32 + 3 * k] > 0]
+
     def at(self, c, d, t):
-        """Duel d's step t of champion c, as a tuple of TREC floats; past its end, its last step."""
+        """Duel d's step t of champion c, as a tuple of the trace's floats (TREC or more); past its end, its last step."""
         ch = self.champs[c]
         t = max(0, min(t, ch["lasted"][d] - 1))
-        i = (d * self.steps + t) * TREC
-        return ch["rec"][i:i + TREC]
+        i = (d * self.steps + t) * self.trec
+        return ch["rec"][i:i + self.trec]
 
     def mind(self, c, d, t):
         """What champion c's net read in duel d at step t, and what its tank did: (inputs, actions); None
@@ -718,8 +734,8 @@ class Film:
             ax, ay = self.to_px(wx0, wy0)
             bx_, by_ = self.to_px(wx1, wy1)
             cv.rect(min(ax, bx_), min(ay, by_), max(2, abs(bx_ - ax)), max(2, abs(by_ - ay)), WALL)
-        # The pillboxes, as they stand in the followed duel.
-        for k, (bx, by) in enumerate(tr.boxes):
+        # The pillboxes, as they stand in the followed duel (where they stand now: an endless file raises them elsewhere).
+        for k, (bx, by) in enumerate(tr.boxes_at(s0)):
             sx, sy = self.to_px(bx, by)
             hp = s0[14 + k]
             if hp < -500:
@@ -728,6 +744,12 @@ class Film:
             cv.rect(sx - half, sy - half, 2 * half, 2 * half, PB if hp > 0 else PB_DEAD)
             if hp > 0:
                 cv.rect(sx - half, sy - half - 10, int(2 * half * hp / tr.pb_hp), 5, PB_BAR)
+        # The crates a fallen tank left, orange with a dark edge, as the crates a file lays.
+        for (x, y, n) in tr.drops_at(s0):
+            sx, sy = self.to_px(x, y)
+            h_ = int(0.7 * S)
+            cv.rect(sx - h_ - 1, sy - h_ - 1, 2 * h_ + 2, 2 * h_ + 2, (60, 30, 10))
+            cv.rect(sx - h_, sy - h_, 2 * h_, 2 * h_, (240, 140, 40))
         self.draw_crowd(cv, t, f)
         self.draw_ghosts(cv, t, f)
         self.draw_followed(cv, s0, s1, f, flash)
@@ -981,11 +1003,11 @@ def flashes(tr, c, d, t, f):
             out.append(("hit", s[0], s[1], age))
         if int(s[18]) in (2, 3):
             prev = tr.at(c, d, u - 1)
-            for k, (bx, by) in enumerate(tr.boxes):
+            for k, (bx, by) in enumerate(tr.boxes_at(s)):
                 if s[14 + k] < prev[14 + k]:
                     out.append(("kill" if s[14 + k] <= 0 else "hit", bx, by, age))
         if back < 2:
-            for k, (bx, by) in enumerate(tr.boxes):
+            for k, (bx, by) in enumerate(tr.boxes_at(s)):
                 if s[14 + k] <= 0:
                     continue
                 for (n, tx, ty) in ((int(s[20]), s[0], s[1]), (int(s[21]), s[7], s[8])):

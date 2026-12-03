@@ -1,0 +1,158 @@
+# P5, THE ENDLESS SIEGE (orrery, 3 December 2026; Paul: "when the pillbox is taken down, a second appears somewhere
+# else. infinatly. and at the point, the tank should continue to try to take the pillboxes and colelct crates ...
+# when a tank is killed. its resources are dropped on the map like crates.")
+#
+# P4's maze, depot, deposit and crates, and its three stages (arm, deliver, take the house); then endless: each
+# pillbox taken stays the learner's and pays take_pay, and the next rises at the next of six sites in turn, its
+# guard beside it, risen if it fell. Every tank that falls leaves a crate. 300 s.
+#
+# NOT A TRAINING FILE: orrery's tools/report/trial/, played by gen_trial.py's traces.
+name = "P5 the endless siege: the siege, then a new pillbox and its guard at the next site each time one is taken; fallen tanks leave crates"
+needs = "forest"
+reaction = "move"
+floor = 0.0
+seconds = 300
+last_chance = 0.5
+ore_pay = 0.25
+ammo_pay = 0.03
+smelt = true
+hold_pays = true
+vest = 60
+# ENDLESS: after the stages, each pillbox taken pays take_pay and a new one rises, the castle's, at the next site, with
+# its guard beside it; DROPS: a tank that falls leaves a crate of its shells (and the learner's ore) where it fell.
+endless = true
+drops = true
+take_pay = 2
+[[tank]]
+seat = 0
+at = "centre"
+offset = [8, 24]
+heading = "any"
+shells = 6
+[[tank]]
+seat = 1
+at = "centre"
+offset = [0, 0]
+# The ghost house: walls on three sides and two stubs on the south, a gate 6 tiles wide between them.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-8, 8]
+y = [-6, -5]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-8, -7]
+y = [-6, 6]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [7, 8]
+y = [-6, 6]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-8, -3]
+y = [5, 6]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [3, 8]
+y = [5, 6]
+# The north bar and the south bar; the west bar leaves a gap at the south-west, the east bar one at the
+# north-east.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-20, 20]
+y = [-15, -14]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-20, 20]
+y = [14, 15]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-21, -20]
+y = [-15, 4]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [20, 21]
+y = [-4, 15]
+# The shelf over the refugees' pocket: in from the west wall, so the pocket opens only past its east end.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-32, -16]
+y = [-20, -19]
+# A baffle on the outer south road, so the west route is not a straight run.
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-4, -3]
+y = [18, 32]
+[[terrain]]
+near = "centre"
+kind = "wall"
+x = [-4, -3]
+y = [15, 16]
+# Pillbox 0, the house's; 1, the west road's tower; no others.
+[[pillbox]]
+near = "centre"
+offset = [0, -1]
+owner = 1
+[[pillbox]]
+near = "centre"
+offset = [-27, 8]
+owner = 1
+# The learner's depot, south of the house beyond the south bar; a deposit beside it; three crates on the way in.
+[[depot]]
+offset = [8, 20]
+owner = 0
+[[ore]]
+offset = [14, 24]
+stock = 16
+[[ammo]]
+offset = [-14, 10]
+shells = 8
+[[ammo]]
+offset = [16, 10]
+shells = 8
+[[ammo]]
+offset = [0, 24]
+shells = 6
+[[site]]
+offset = [26, -8]
+[[site]]
+offset = [-18, -27]
+[[site]]
+offset = [10, 27]
+[[site]]
+offset = [-27, 8]
+[[site]]
+offset = [0, -1]
+[[site]]
+offset = [-24, 10]
+[[stage]]
+goal = "arm"
+shells = 12
+reward = 1
+quick = 15
+[[stage]]
+goal = "deliver"
+ore = 4
+reward = 1
+quick = 30
+[[stage]]
+goal = "take"
+pillbox = 0
+reward = 4
+quick = 90
+[[brain]]
+seat = 0
+kind = "net"
+[[brain]]
+seat = 1
+kind = "castle"
