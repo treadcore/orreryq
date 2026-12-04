@@ -74,5 +74,6 @@ one-net-mid|Halfway to One Net|Orreryq · treadcore and crucible · the generati
 house|Taking the House|Orreryq · treadcore and crucible · shells on the road, the guard first, a watchdog on the gate, and a fleet that changes version
 endless|The Endless Siege|Orreryq · treadcore and crucible · pillboxes that rise again, a learner that rises too, and crates in the game
 ready|Ready before the Fight|Orreryq · treadcore and crucible · home to mend and rearm before the fight, and the empty gun's house taken
+attention|Where the Tank Looks|Orreryq · treadcore and crucible · attention for a tank's senses, a generation locked, and a world for every tank
 LIST
 python3 ../tools/report/collect.py

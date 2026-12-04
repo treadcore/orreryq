@@ -1,0 +1,1448 @@
+{
+ "home": "crucible-world-hybrid-forest-nav-near",
+ "milestones": [
+  {
+   "id": "M0001",
+   "made": "2026-10-30T16:23:34",
+   "nin": 35,
+   "weights": 2340,
+   "carried": true,
+   "per": {
+    "rays": 2.29,
+    "body": 2.65,
+    "rules": 2.52
+   }
+  },
+  {
+   "id": "M0002",
+   "made": "2026-11-03T22:58:14",
+   "nin": 35,
+   "weights": 2340,
+   "carried": true,
+   "per": {
+    "rays": 80.4,
+    "body": 90.21,
+    "rules": 85.4
+   }
+  },
+  {
+   "id": "M0003",
+   "made": "2026-11-03T23:03:11",
+   "nin": 35,
+   "weights": 2340,
+   "carried": true,
+   "per": {
+    "rays": 80.33,
+    "body": 90.2,
+    "rules": 85.57
+   }
+  },
+  {
+   "id": "M0004",
+   "made": "2026-11-03T23:18:39",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 80.47,
+    "body": 89.93,
+    "rules": 85.29,
+    "world": 2.11
+   }
+  },
+  {
+   "id": "M0005",
+   "made": "2026-11-03T23:38:51",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 64.41,
+    "body": 65.74,
+    "rules": 71.2,
+    "world": 2.93
+   }
+  },
+  {
+   "id": "M0006",
+   "made": "2026-11-03T23:54:06",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 80.38,
+    "body": 90.06,
+    "rules": 85.46,
+    "world": 4.76
+   }
+  },
+  {
+   "id": "M0007",
+   "made": "2026-11-04T00:14:29",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 48.39,
+    "body": 55.77,
+    "rules": 52.02,
+    "world": 4.2
+   }
+  },
+  {
+   "id": "M0008",
+   "made": "2026-11-04T00:50:01",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 48.48,
+    "body": 55.93,
+    "rules": 52.13,
+    "world": 5.36
+   }
+  },
+  {
+   "id": "M0009",
+   "made": "2026-11-04T01:25:39",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 80.61,
+    "body": 90.4,
+    "rules": 86.33,
+    "world": 8.18
+   }
+  },
+  {
+   "id": "M0010",
+   "made": "2026-11-04T01:52:11",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 80.54,
+    "body": 90.34,
+    "rules": 86.07,
+    "world": 9.25
+   }
+  },
+  {
+   "id": "M0011",
+   "made": "2026-11-04T02:13:36",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 80.47,
+    "body": 90.66,
+    "rules": 86.52,
+    "world": 9.85
+   }
+  },
+  {
+   "id": "M0012",
+   "made": "2026-11-04T02:38:32",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 80.58,
+    "body": 90.64,
+    "rules": 86.32,
+    "world": 10.4
+   }
+  },
+  {
+   "id": "M0013",
+   "made": "2026-11-04T02:55:05",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 80.57,
+    "body": 91.42,
+    "rules": 86.27,
+    "world": 10.77
+   }
+  },
+  {
+   "id": "M0014",
+   "made": "2026-11-04T04:41:08",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 80.94,
+    "body": 91.67,
+    "rules": 87.21,
+    "world": 13.46
+   }
+  },
+  {
+   "id": "M0015",
+   "made": "2026-11-04T05:42:03",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 81.27,
+    "body": 92.59,
+    "rules": 87.47,
+    "world": 14.59
+   }
+  },
+  {
+   "id": "M0016",
+   "made": "2026-11-06T10:29:14",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 88.05,
+    "body": 100.26,
+    "rules": 101.97,
+    "world": 41.2
+   }
+  },
+  {
+   "id": "M0017",
+   "made": "2026-11-06T11:39:30",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 88.18,
+    "body": 100.45,
+    "rules": 101.81,
+    "world": 41.14
+   }
+  },
+  {
+   "id": "M0018",
+   "made": "2026-11-06T12:25:21",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 57.11,
+    "body": 68.14,
+    "rules": 64.83,
+    "world": 34.54
+   }
+  },
+  {
+   "id": "M0019",
+   "made": "2026-11-06T13:45:43",
+   "nin": 55,
+   "weights": 5236,
+   "carried": true,
+   "per": {
+    "rays": 57.06,
+    "body": 68.33,
+    "rules": 64.5,
+    "world": 34.83
+   }
+  },
+  {
+   "id": "M0020",
+   "made": "2026-11-06T18:14:17",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 57.29,
+    "body": 68.67,
+    "rules": 64.7,
+    "world": 34.92,
+    "route": 1.94,
+    "arcs": 2.23,
+    "memory": 2.01
+   }
+  },
+  {
+   "id": "M0021",
+   "made": "2026-11-06T20:03:19",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 57.33,
+    "body": 68.7,
+    "rules": 64.78,
+    "world": 35.09,
+    "route": 3.44,
+    "arcs": 3.64,
+    "memory": 3.81
+   }
+  },
+  {
+   "id": "M0022",
+   "made": "2026-11-06T20:36:31",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 89.54,
+    "body": 101.56,
+    "rules": 102.34,
+    "world": 42.32,
+    "route": 4.79,
+    "arcs": 5.08,
+    "memory": 5.15
+   }
+  },
+  {
+   "id": "M0023",
+   "made": "2026-11-07T00:50:07",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 89.51,
+    "body": 101.34,
+    "rules": 101.56,
+    "world": 42.25,
+    "route": 7.5,
+    "arcs": 7.91,
+    "memory": 7.45
+   }
+  },
+  {
+   "id": "M0024",
+   "made": "2026-11-07T03:51:36",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 89.43,
+    "body": 101.69,
+    "rules": 101.82,
+    "world": 42.7,
+    "route": 9.26,
+    "arcs": 8.83,
+    "memory": 8.35
+   }
+  },
+  {
+   "id": "M0025",
+   "made": "2026-11-07T05:17:31",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 57.76,
+    "body": 69.07,
+    "rules": 65.36,
+    "world": 36.11,
+    "route": 7.21,
+    "arcs": 8.21,
+    "memory": 6.94
+   }
+  },
+  {
+   "id": "M0026",
+   "made": "2026-11-07T11:12:45",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 57.86,
+    "body": 69.22,
+    "rules": 65.12,
+    "world": 36.51,
+    "route": 9.06,
+    "arcs": 9.45,
+    "memory": 8.85
+   }
+  },
+  {
+   "id": "M0027",
+   "made": "2026-11-07T15:29:15",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 58.1,
+    "body": 69.21,
+    "rules": 65.68,
+    "world": 37.04,
+    "route": 10.33,
+    "arcs": 10.33,
+    "memory": 10.25
+   }
+  },
+  {
+   "id": "M0028",
+   "made": "2026-11-08T21:54:33",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 58.9,
+    "body": 70.17,
+    "rules": 65.41,
+    "world": 38.51,
+    "route": 14.48,
+    "arcs": 14.66,
+    "memory": 14.75
+   }
+  },
+  {
+   "id": "M0029",
+   "made": "2026-11-09T16:17:00",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 59.72,
+    "body": 70.84,
+    "rules": 65.88,
+    "world": 39.1,
+    "route": 16.77,
+    "arcs": 16.6,
+    "memory": 16.94
+   }
+  },
+  {
+   "id": "M0030",
+   "made": "2026-11-10T00:25:56",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 91.03,
+    "body": 103.74,
+    "rules": 103.61,
+    "world": 47.74,
+    "route": 22.21,
+    "arcs": 21.5,
+    "memory": 19.83
+   }
+  },
+  {
+   "id": "M0031",
+   "made": "2026-11-10T05:06:36",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 90.72,
+    "body": 104.03,
+    "rules": 103.21,
+    "world": 48.21,
+    "route": 22.61,
+    "arcs": 22.52,
+    "memory": 20.21
+   }
+  },
+  {
+   "id": "M0032",
+   "made": "2026-11-10T07:40:11",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 91.0,
+    "body": 104.39,
+    "rules": 103.26,
+    "world": 48.57,
+    "route": 23.21,
+    "arcs": 23.02,
+    "memory": 20.51
+   }
+  },
+  {
+   "id": "M0033",
+   "made": "2026-11-10T19:38:29",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 61.15,
+    "body": 72.02,
+    "rules": 66.53,
+    "world": 40.81,
+    "route": 20.42,
+    "arcs": 20.68,
+    "memory": 25.04
+   }
+  },
+  {
+   "id": "M0034",
+   "made": "2026-11-12T10:33:06",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 61.91,
+    "body": 72.73,
+    "rules": 67.92,
+    "world": 43.43,
+    "route": 26.09,
+    "arcs": 29.32,
+    "memory": 30.82
+   }
+  },
+  {
+   "id": "M0035",
+   "made": "2026-11-12T13:33:45",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 61.83,
+    "body": 72.85,
+    "rules": 68.35,
+    "world": 43.7,
+    "route": 26.13,
+    "arcs": 29.76,
+    "memory": 30.98
+   }
+  },
+  {
+   "id": "M0036",
+   "made": "2026-11-13T00:46:52",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 62.28,
+    "body": 73.41,
+    "rules": 67.62,
+    "world": 44.32,
+    "route": 27.18,
+    "arcs": 30.96,
+    "memory": 34.22
+   }
+  },
+  {
+   "id": "M0037",
+   "made": "2026-11-13T04:21:50",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 62.58,
+    "body": 73.76,
+    "rules": 67.6,
+    "world": 44.83,
+    "route": 27.28,
+    "arcs": 30.92,
+    "memory": 34.63
+   }
+  },
+  {
+   "id": "M0038",
+   "made": "2026-11-14T04:09:32",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 64.07,
+    "body": 74.39,
+    "rules": 69.61,
+    "world": 46.25,
+    "route": 30.02,
+    "arcs": 32.49,
+    "memory": 36.16
+   }
+  },
+  {
+   "id": "M0039",
+   "made": "2026-11-14T07:07:03",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 64.37,
+    "body": 74.58,
+    "rules": 69.6,
+    "world": 46.35,
+    "route": 30.24,
+    "arcs": 32.73,
+    "memory": 35.71
+   }
+  },
+  {
+   "id": "M0040",
+   "made": "2026-11-14T10:07:48",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 64.68,
+    "body": 74.96,
+    "rules": 69.45,
+    "world": 46.62,
+    "route": 30.69,
+    "arcs": 32.64,
+    "memory": 36.12
+   }
+  },
+  {
+   "id": "M0041",
+   "made": "2026-11-14T13:08:48",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 64.81,
+    "body": 74.99,
+    "rules": 69.59,
+    "world": 47.04,
+    "route": 31.46,
+    "arcs": 32.96,
+    "memory": 35.33
+   }
+  },
+  {
+   "id": "M0042",
+   "made": "2026-11-14T16:08:59",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 65.23,
+    "body": 74.99,
+    "rules": 69.28,
+    "world": 47.05,
+    "route": 32.04,
+    "arcs": 32.98,
+    "memory": 34.62
+   }
+  },
+  {
+   "id": "M0043",
+   "made": "2026-11-14T19:10:11",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 65.24,
+    "body": 75.16,
+    "rules": 69.33,
+    "world": 47.12,
+    "route": 32.35,
+    "arcs": 33.09,
+    "memory": 34.59
+   }
+  },
+  {
+   "id": "M0044",
+   "made": "2026-11-15T07:00:07",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 65.54,
+    "body": 75.37,
+    "rules": 69.54,
+    "world": 47.26,
+    "route": 32.48,
+    "arcs": 33.74,
+    "memory": 34.33
+   }
+  },
+  {
+   "id": "M0045",
+   "made": "2026-11-15T10:00:41",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 65.32,
+    "body": 75.19,
+    "rules": 69.0,
+    "world": 47.45,
+    "route": 32.64,
+    "arcs": 33.49,
+    "memory": 34.69
+   }
+  },
+  {
+   "id": "M0046",
+   "made": "2026-11-15T13:01:23",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 65.25,
+    "body": 75.49,
+    "rules": 69.89,
+    "world": 47.61,
+    "route": 32.82,
+    "arcs": 33.95,
+    "memory": 35.64
+   }
+  },
+  {
+   "id": "M0047",
+   "made": "2026-11-15T16:05:33",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 65.54,
+    "body": 75.25,
+    "rules": 69.87,
+    "world": 48.08,
+    "route": 33.32,
+    "arcs": 34.06,
+    "memory": 35.38
+   }
+  },
+  {
+   "id": "M0048",
+   "made": "2026-11-15T19:05:46",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 65.78,
+    "body": 75.89,
+    "rules": 69.77,
+    "world": 48.38,
+    "route": 34.21,
+    "arcs": 34.4,
+    "memory": 36.37
+   }
+  },
+  {
+   "id": "M0049",
+   "made": "2026-11-15T22:06:03",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 65.96,
+    "body": 75.81,
+    "rules": 70.22,
+    "world": 48.39,
+    "route": 34.1,
+    "arcs": 34.25,
+    "memory": 36.42
+   }
+  },
+  {
+   "id": "M0050",
+   "made": "2026-11-21T14:44:48",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 100.48,
+    "body": 113.33,
+    "rules": 113.68,
+    "world": 64.19,
+    "route": 45.61,
+    "arcs": 52.15,
+    "memory": 42.2
+   }
+  },
+  {
+   "id": "M0051",
+   "made": "2026-11-21T15:45:53",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 100.49,
+    "body": 113.15,
+    "rules": 114.0,
+    "world": 64.38,
+    "route": 45.68,
+    "arcs": 51.68,
+    "memory": 42.23
+   }
+  },
+  {
+   "id": "M0052",
+   "made": "2026-11-22T00:17:50",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.15,
+    "body": 112.9,
+    "rules": 114.76,
+    "world": 64.86,
+    "route": 45.79,
+    "arcs": 52.85,
+    "memory": 42.11
+   }
+  },
+  {
+   "id": "M0053",
+   "made": "2026-11-22T11:09:20",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.34,
+    "body": 114.15,
+    "rules": 113.95,
+    "world": 65.15,
+    "route": 47.14,
+    "arcs": 53.21,
+    "memory": 44.34
+   }
+  },
+  {
+   "id": "M0054",
+   "made": "2026-11-22T14:09:38",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.7,
+    "body": 114.52,
+    "rules": 113.0,
+    "world": 65.26,
+    "route": 46.53,
+    "arcs": 51.77,
+    "memory": 43.23
+   }
+  },
+  {
+   "id": "M0055",
+   "made": "2026-11-22T17:09:44",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.64,
+    "body": 113.66,
+    "rules": 115.2,
+    "world": 65.48,
+    "route": 47.09,
+    "arcs": 52.62,
+    "memory": 44.89
+   }
+  },
+  {
+   "id": "M0056",
+   "made": "2026-11-22T20:10:09",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.93,
+    "body": 113.54,
+    "rules": 114.99,
+    "world": 65.62,
+    "route": 47.23,
+    "arcs": 52.77,
+    "memory": 44.8
+   }
+  },
+  {
+   "id": "M0057",
+   "made": "2026-11-22T23:59:29",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.72,
+    "body": 114.03,
+    "rules": 115.72,
+    "world": 65.94,
+    "route": 48.27,
+    "arcs": 54.04,
+    "memory": 45.48
+   }
+  },
+  {
+   "id": "M0058",
+   "made": "2026-11-23T00:41:05",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.87,
+    "body": 114.35,
+    "rules": 115.58,
+    "world": 65.97,
+    "route": 47.91,
+    "arcs": 53.92,
+    "memory": 45.79
+   }
+  },
+  {
+   "id": "M0059",
+   "made": "2026-11-23T02:51:07",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.93,
+    "body": 114.47,
+    "rules": 115.38,
+    "world": 65.92,
+    "route": 47.9,
+    "arcs": 53.76,
+    "memory": 45.76
+   }
+  },
+  {
+   "id": "M0060",
+   "made": "2026-11-23T05:52:41",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.98,
+    "body": 114.62,
+    "rules": 115.52,
+    "world": 65.91,
+    "route": 47.98,
+    "arcs": 54.03,
+    "memory": 46.01
+   }
+  },
+  {
+   "id": "M0061",
+   "made": "2026-11-23T08:53:08",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.91,
+    "body": 114.56,
+    "rules": 115.35,
+    "world": 65.91,
+    "route": 47.98,
+    "arcs": 53.98,
+    "memory": 46.1
+   }
+  },
+  {
+   "id": "M0062",
+   "made": "2026-11-23T10:32:25",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 102.09,
+    "body": 115.26,
+    "rules": 116.96,
+    "world": 66.4,
+    "route": 48.4,
+    "arcs": 53.98,
+    "memory": 46.23
+   }
+  },
+  {
+   "id": "M0063",
+   "made": "2026-11-23T13:32:54",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.81,
+    "body": 114.53,
+    "rules": 115.64,
+    "world": 66.21,
+    "route": 48.38,
+    "arcs": 55.14,
+    "memory": 47.5
+   }
+  },
+  {
+   "id": "M0064",
+   "made": "2026-11-23T19:31:58",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 102.41,
+    "body": 113.87,
+    "rules": 115.77,
+    "world": 66.3,
+    "route": 49.71,
+    "arcs": 53.69,
+    "memory": 46.24
+   }
+  },
+  {
+   "id": "M0065",
+   "made": "2026-11-24T00:57:45",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 102.66,
+    "body": 113.76,
+    "rules": 115.03,
+    "world": 66.64,
+    "route": 49.45,
+    "arcs": 54.21,
+    "memory": 45.47
+   }
+  },
+  {
+   "id": "M0066",
+   "made": "2026-11-24T04:11:44",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 102.66,
+    "body": 113.65,
+    "rules": 115.84,
+    "world": 66.66,
+    "route": 50.11,
+    "arcs": 54.76,
+    "memory": 45.74
+   }
+  },
+  {
+   "id": "M0067",
+   "made": "2026-11-24T16:18:35",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.71,
+    "body": 115.82,
+    "rules": 116.06,
+    "world": 67.22,
+    "route": 49.71,
+    "arcs": 57.48,
+    "memory": 48.95
+   }
+  },
+  {
+   "id": "M0068",
+   "made": "2026-11-24T19:18:43",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.79,
+    "body": 115.82,
+    "rules": 115.95,
+    "world": 67.35,
+    "route": 50.1,
+    "arcs": 57.74,
+    "memory": 49.26
+   }
+  },
+  {
+   "id": "M0069",
+   "made": "2026-11-25T01:26:27",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.59,
+    "body": 116.07,
+    "rules": 116.6,
+    "world": 67.5,
+    "route": 49.5,
+    "arcs": 57.34,
+    "memory": 49.75
+   }
+  },
+  {
+   "id": "M0070",
+   "made": "2026-11-25T02:26:54",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 101.78,
+    "body": 116.2,
+    "rules": 116.96,
+    "world": 67.71,
+    "route": 50.14,
+    "arcs": 57.12,
+    "memory": 49.73
+   }
+  },
+  {
+   "id": "M0071",
+   "made": "2026-11-25T18:36:58",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 102.38,
+    "body": 116.23,
+    "rules": 116.72,
+    "world": 68.53,
+    "route": 51.47,
+    "arcs": 57.77,
+    "memory": 51.56
+   }
+  },
+  {
+   "id": "M0072",
+   "made": "2026-11-26T04:36:16",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 102.87,
+    "body": 115.85,
+    "rules": 116.63,
+    "world": 68.53,
+    "route": 50.04,
+    "arcs": 59.21,
+    "memory": 50.99
+   }
+  },
+  {
+   "id": "M0073",
+   "made": "2026-11-26T11:50:08",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 102.44,
+    "body": 116.71,
+    "rules": 117.59,
+    "world": 69.19,
+    "route": 51.06,
+    "arcs": 57.67,
+    "memory": 52.11
+   }
+  },
+  {
+   "id": "M0074",
+   "made": "2026-11-26T16:20:42",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 102.58,
+    "body": 116.6,
+    "rules": 117.63,
+    "world": 69.1,
+    "route": 51.83,
+    "arcs": 57.47,
+    "memory": 52.17
+   }
+  },
+  {
+   "id": "M0075",
+   "made": "2026-11-26T19:21:07",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 102.56,
+    "body": 116.51,
+    "rules": 118.41,
+    "world": 69.11,
+    "route": 52.19,
+    "arcs": 57.45,
+    "memory": 52.14
+   }
+  },
+  {
+   "id": "M0076",
+   "made": "2026-11-27T05:56:42",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 102.68,
+    "body": 116.33,
+    "rules": 117.88,
+    "world": 69.9,
+    "route": 52.08,
+    "arcs": 60.6,
+    "memory": 54.2
+   }
+  },
+  {
+   "id": "M0077",
+   "made": "2026-11-27T08:57:32",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 102.74,
+    "body": 116.6,
+    "rules": 118.01,
+    "world": 70.08,
+    "route": 51.98,
+    "arcs": 60.28,
+    "memory": 54.36
+   }
+  },
+  {
+   "id": "M0078",
+   "made": "2026-11-27T10:40:09",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 102.95,
+    "body": 116.64,
+    "rules": 118.26,
+    "world": 70.1,
+    "route": 51.88,
+    "arcs": 60.6,
+    "memory": 54.54
+   }
+  },
+  {
+   "id": "M0079",
+   "made": "2026-11-28T04:52:01",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 103.87,
+    "body": 117.12,
+    "rules": 119.15,
+    "world": 70.69,
+    "route": 55.31,
+    "arcs": 60.12,
+    "memory": 53.73
+   }
+  },
+  {
+   "id": "M0080",
+   "made": "2026-11-28T07:52:35",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 103.92,
+    "body": 117.11,
+    "rules": 119.31,
+    "world": 70.87,
+    "route": 55.3,
+    "arcs": 60.12,
+    "memory": 54.11
+   }
+  },
+  {
+   "id": "M0081",
+   "made": "2026-11-28T21:54:28",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 104.04,
+    "body": 117.02,
+    "rules": 119.41,
+    "world": 71.76,
+    "route": 56.37,
+    "arcs": 60.22,
+    "memory": 55.55
+   }
+  },
+  {
+   "id": "M0082",
+   "made": "2026-11-29T04:01:09",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 104.36,
+    "body": 118.12,
+    "rules": 119.36,
+    "world": 72.25,
+    "route": 51.87,
+    "arcs": 62.94,
+    "memory": 55.64
+   }
+  },
+  {
+   "id": "M0083",
+   "made": "2026-11-30T00:49:44",
+   "nin": 64,
+   "weights": 5766,
+   "carried": true,
+   "per": {
+    "rays": 104.39,
+    "body": 118.09,
+    "rules": 118.54,
+    "world": 72.98,
+    "route": 56.01,
+    "arcs": 60.51,
+    "memory": 58.9
+   }
+  }
+ ],
+ "M0025": [
+  44.6,
+  56.14,
+  70.67,
+  59.16,
+  51.7,
+  51.89,
+  56.68,
+  52.45,
+  45.98,
+  60.89,
+  60.7,
+  65.15,
+  56.4,
+  56.44,
+  53.36,
+  56.18,
+  56.99,
+  77.84,
+  58.83,
+  56.93,
+  63.2,
+  60.15,
+  40.76,
+  60.77,
+  63.21,
+  62.31,
+  94.84,
+  67.44,
+  65.66,
+  62.42,
+  65.81,
+  64.81,
+  64.39,
+  68.59,
+  62.96,
+  34.56,
+  42.21,
+  43.32,
+  33.25,
+  39.52,
+  39.81,
+  29.82,
+  34.95,
+  33.95,
+  33.76,
+  36.09,
+  38.57,
+  33.19,
+  37.45,
+  32.56,
+  30.05,
+  40.8,
+  29.17,
+  33.47,
+  40.98,
+  7.64,
+  7.68,
+  6.93,
+  6.53,
+  8.08,
+  7.53,
+  8.97,
+  7.15,
+  6.72
+ ],
+ "M0083": [
+  107.03,
+  106.64,
+  93.21,
+  105.57,
+  92.3,
+  108.48,
+  94.77,
+  92.91,
+  91.73,
+  104.2,
+  116.66,
+  113.17,
+  107.62,
+  138.4,
+  87.97,
+  107.46,
+  99.37,
+  102.97,
+  97.74,
+  81.86,
+  100.3,
+  125.2,
+  105.46,
+  108.02,
+  97.68,
+  131.46,
+  110.71,
+  121.24,
+  99.88,
+  120.89,
+  134.15,
+  123.3,
+  123.26,
+  123.48,
+  108.25,
+  83.79,
+  58.07,
+  81.66,
+  71.37,
+  69.71,
+  64.52,
+  69.27,
+  68.8,
+  75.44,
+  65.23,
+  86.09,
+  69.93,
+  61.0,
+  70.91,
+  78.05,
+  65.95,
+  65.89,
+  81.15,
+  79.46,
+  84.54,
+  66.25,
+  57.3,
+  45.02,
+  53.38,
+  61.14,
+  58.75,
+  61.6,
+  51.72,
+  65.3
+ ],
+ "costs": {
+  "tokens": 23,
+  "features": 60,
+  "budget": 6144,
+  "designs": [
+   {
+    "key": "mlp",
+    "name": "today: the MLP, 71 senses in fixed slots",
+    "weights": 6102,
+    "madds": 6000,
+    "cache": 2,
+    "note": "the two memories, 2 floats",
+    "fits": true
+   },
+   {
+    "key": "mha",
+    "name": "multi-head attention",
+    "weights": 7478,
+    "madds": 11980,
+    "cache": 512,
+    "note": "keys and values a head, 8 past summaries",
+    "fits": false
+   },
+   {
+    "key": "mqa",
+    "name": "multi-query attention",
+    "weights": 6470,
+    "madds": 9100,
+    "cache": 128,
+    "note": "one key and one value for all heads",
+    "fits": false
+   },
+   {
+    "key": "mla",
+    "name": "latent attention, absorbed (proposed)",
+    "weights": 5370,
+    "madds": 8244,
+    "cache": 64,
+    "note": "one 8-float latent a past summary",
+    "fits": true
+   }
+  ]
+ }
+}
