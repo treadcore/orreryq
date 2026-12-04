@@ -68,10 +68,16 @@ def main(a):
     src = open(os.path.expanduser(a[0])).read()
     think = src[src.index("__device__ void think(const float* __restrict__ w, const float* in, float* out) {"):]
     think = think[:think.index("\n}\n") + 3]
+    # The gene layout sits beside NW at the top of the file (an ATTEND build's NW is ATTEND-plus's), the forward pass
+    # after think(); both are cut, in that order.
+    lay = ""
+    if "#define NW NW_ATT" in src:
+        lay = src[src.index("#if !defined(NAV) || NEAR_IN != 7 || !defined(HYBRID)"):]
+        lay = lay[:lay.index("#define NW NW_ATT")]
     att = src[src.index("#if ATTEND\n// ---- ATTEND"):]
     att = att[len("#if ATTEND\n"):att.index("\n#endif\n", att.index("__device__ void think_attend")) + 1]
     d = tempfile.mkdtemp(prefix="attend-port-")
-    open(os.path.join(d, "h.cpp"), "w").write(STANDINS + think + att + MAIN)
+    open(os.path.join(d, "h.cpp"), "w").write(STANDINS + lay + think + att + MAIN)
     r = subprocess.run(["clang++", "-std=c++17", "-O2", "-ffp-contract=off", "-w", "-o", os.path.join(d, "h"), os.path.join(d, "h.cpp")], capture_output=True, text=True)
     if r.returncode:
         raise SystemExit("the port does not compile:\n" + r.stderr[-3000:])
