@@ -8,7 +8,7 @@ Where things are: orrery `tools/report/gen_trial.py`, `tools/report/trial/`, `do
 
 ## Now
 
-1. **Taking the house: the empty gun's fourth stage.** The means and the order are done (*Taking the House*, `docs/house-lab-report.md`; treadcore `crucible-ammo` in PR #1): crates of shells, `ammo_pay`, `smelt`, `GUARD_FIRST`, and the gate's watchdog (`ANTI_SPIN`, armed after 2 tiles driven). On P4, the siege, seven generations of twelve take the house in 15 runs of 96; on P3, the empty gun, every generation arms, reaches the refugees and delivers its ore in every run, and none takes the house. Next: read a P3 trace from the delivery to the end (where does each generation go after stage 3, and what stops it at the gate?), then the same order of work: a change behind a switch, the trial, the 24-file gauntlet A/B against main, T3 traced if a watchdog or the gate is touched.
+1. **Taking the house: the empty gun's fourth stage.** The means and the order are done (*Taking the House*, `docs/house-lab-report.md`; treadcore `crucible-ammo`, merged 3 December as 9c9cf9a): crates of shells, `ammo_pay`, `smelt`, `GUARD_FIRST`, and the gate's watchdog (`ANTI_SPIN`, armed after 2 tiles driven). On P4, the siege, seven generations of twelve take the house in 15 runs of 96; on P3, the empty gun, every generation arms, reaches the refugees and delivers its ore in every run, and none takes the house. Next: read a P3 trace from the delivery to the end (where does each generation go after stage 3, and what stops it at the gate?), then the same order of work: a change behind a switch, the trial, the 24-file gauntlet A/B against main, T3 traced if a watchdog or the gate is touched.
 
 ## Next
 
@@ -22,9 +22,9 @@ Where things are: orrery `tools/report/gen_trial.py`, `tools/report/trial/`, `do
 
 ## Paul's to decide
 
-9. **P1 to P4 into training.** A file in treadcore's `crucible/gauntlet/` is trained on and judged at the planner's next pass, so moving the pac-maze, the pac-mine, the empty gun and the siege there is Paul's word. The NEAR home has its start now: version brain-2 (`crucible version`), waiting on PR #1's merge.
-9b. **Merge treadcore PR #2 (`crates-endless`, game 13)** after #1: crates in the game (a destroyed tank leaves its shells, material, ore and oil; `crate_reach` 10) and crucible's `endless` and `drops` (P5 the endless siege, orrery trial 0022). Then on the fleet: the census `crate_reach = 0` against the defaults, the families, and stop the old game's queued weights jobs (a rule change: GAME_VERSION 13).
-9a. **Merge treadcore PR #1 (`crucible-ammo`).** Pushing to treadcore main was refused to the session; once merged, version brain-2 drains, elects, switches to the NEAR home, builds and trains by itself.
+9. **P1 to P5 into training.** A file in treadcore's `crucible/gauntlet/` is trained on and judged at the planner's next pass, so moving the pac-maze, the pac-mine, the empty gun, the siege and the endless siege there is Paul's word. The NEAR home is live: version brain-2 finished 3 December 16:02 (M0083 the maze home's last generation; 24 of 24 gauntlet files at their floors on all three islands).
+9c. **`crate_reach`.** Census r0365 read `crate_reach = 0` against 10 at +2.71 ± 1.73 over 55 seeds, inside the noise: no gain shown from the detour. Paul keeps 10, sets 0, or asks a wider census (the six maps outside the noise on more seeds, or 20 against 10).
+9d. **Merge treadcore PR #3** (documentation only): the crate's owner decided, and the census read, in LR 165, CI-112 and the roadmap.
 10. **The nightly gauntlet reads g37** (treadcore-33's D3a file) about 07:30 on 4 December: send its share to treadcore-33.
 
 ## Last
