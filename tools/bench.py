@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""bench.py QUEUE [census NAME [options] | list | show NAME [--json OUT]] -- a short job on one GPU island, between
+segments: the plan's bench (*Where the Tank Looks*, Section XVI; Paul, 4 December: "lets impliment").
+
+A request is a file, QUEUE/plan/bench/NAME.json; the planner (tools/plans/treadcore.py, `bench_jobs`) makes it one
+job, pinned to its island and ahead of the island's standing work, so the island takes it when the segment in hand
+ends. It runs in its own directory (~/fleet/q-grove/bench/NAME), never the island's home, under 30 minutes, one at a
+time an island. Nothing here writes the queue itself, and nothing reaches an island but through the queue.
+
+    census NAME [--island boburner-cuda] [--crucible DIR] [--net PATH] [--as FILE] [--switches A,B,...] [--runs N]
+                [--seed S] [--why TEXT]
+        The sense census (E1 to E3): crucible from DIR (a worktree's crucible/, for the census's switches not yet on
+        main) built with the islands' flags twice, with R_CENSUS=1 and without; the net played through the 24
+        gauntlet files by each (the acceptance test: with no switch the two builds give the same answers), then once
+        for each set of switches, every one on the same seed and paired run for run against the net as it is.
+        The default net is the anchor in the vault; the default switches each group of senses zeroed, the compass
+        masked by sight, a sense held stale a second, and the ray slots turned, mirrored and shuffled.
+    list                    every request and where it stands
+    show NAME [--json OUT]  the acceptance test and each variant's loss, +- its standard error, from the results
+"""
+import json
+import os
+import re
+import sys
+import time
+
+E1 = ["rays:zero", "prays:zero", "body:zero", "compass:zero", "compass:sight", "rules:zero", "slot:zero", "route:zero",
+      "arcs:zero", "memory:zero", "whiskers:zero", "69-70:zero", "rays:stale=10", "route:stale=10"]
+E3 = ["rays:turn=1", "rays:turn=3", "rays:mirror", "rays:shuffle=7"]
+
+
+def anchor(q):
+    v = json.load(open(os.path.join(q, "vault", "vault.json")))
+    for n in v["nets"]:
+        if n.get("role") == "anchor" and n.get("kept"):
+            return n["kept"]
+    sys.exit("bench: no anchor in the vault (tools/nets.py role NAME anchor)")
+
+
+def census(q, name, a):
+    opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
+    if not re.match(r"^[A-Za-z0-9][A-Za-z0-9._-]*$", name):
+        sys.exit("bench: a name of letters, digits, . _ -")
+    d = os.path.join(q, "plan", "bench")
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, name + ".json")
+    if os.path.exists(p):
+        sys.exit("bench: %s is asked already (%s)" % (name, p))
+    net = os.path.expanduser(opt("--net") or anchor(q))
+    switches = opt("--switches")
+    sw = [""] + (switches.split(",") if switches else E1 + E3)
+    src = os.path.expanduser(opt("--crucible", "~/code/treadcore/crucible"))
+    for f in ("src/crucible.cu", "Makefile"):
+        if not os.path.exists(os.path.join(src, f)):
+            sys.exit("bench: %s has no %s" % (src, f))
+    r = {"name": name, "kind": "census", "island": opt("--island", "boburner-cuda"), "crucible": src,
+         "nets": [{"file": net, "as": opt("--as", "net.bin"), "switches": sw}], "runs": int(opt("--runs", 256)),
+         "seed": int(opt("--seed", 20261204)), "why": opt("--why", "the sense census"), "asked": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    with open(p + ".tmp", "w") as f:
+        json.dump(r, f, indent=1)
+    os.replace(p + ".tmp", p)
+    print("asked %s: %s on %s, %d variants of %s, %d runs a file; the planner queues it at its next pass" % (
+        name, r["kind"], r["island"], len(sw) - 1, os.path.basename(net), r["runs"]))
+
+
+def rows(p):
+    out = []
+    for ln in open(p).read().splitlines()[1:]:
+        f = ln.split("\t")
+        if len(f) >= 6:
+            out.append(f)
+    return out
+
+
+def show(q, name, js=None):
+    r = json.load(open(os.path.join(q, "plan", "bench", name + ".json")))
+    jid = r.get("job")
+    base = os.path.join(q, "results", jid or "-", "fleet", "q-grove", "bench", name, "out")
+    state = "refused: " + r["refused"] if r.get("refused") else "not yet queued" if not jid else \
+        "done" if os.path.exists(os.path.join(base, "census.tsv")) else "queued or running (%s)" % jid
+    print("%s: %s" % (name, state))
+    if not os.path.exists(os.path.join(base, "census.tsv")):
+        return None
+    plain = {f[0]: f for f in rows(os.path.join(base, "plain.tsv")) if f[0] != "PAIRED"}
+    cen = rows(os.path.join(base, "census.tsv"))
+    first = [f for f in cen if f[0] != "PAIRED" and "@" not in f[1]]
+    same = [f for f in first if f[0] in plain and f[2] == plain[f[0]][2]]
+    acc = {"files": len(first), "equal": len(same)}
+    print("acceptance: with no switch, %d of %d files the same passes in both builds%s" % (
+        len(same), len(first), "" if len(same) == len(first) else " -- NOT THE SAME"))
+    paired = [f for f in cen if f[0] == "PAIRED"]
+    out = []
+    for f in paired:
+        variant = f[1].split("|")[1]
+        diff, se = float(f[4]), float(f[5])
+        out.append({"variant": variant.split("@", 1)[1] if "@" in variant else variant, "loss": diff, "se": se,
+                    "only_net": int(f[2]), "only_variant": int(f[3])})
+    # Each variant's files: where the loss is (the runs only the net passed, less those only the variant passed).
+    items = {}
+    for f in cen:
+        if f[0] == "PAIRED-ITEM":
+            v = f[1].split("|")[1]
+            v = v.split("@", 1)[1] if "@" in v else v
+            items.setdefault(v, []).append({"file": f[9], "only_net": int(f[2]), "only_variant": int(f[3]), "runs": int(f[7])})
+    for x in out:
+        x["files"] = sorted(items.get(x["variant"], []), key=lambda i: i["only_variant"] - i["only_net"])
+    out.sort(key=lambda x: -x["loss"])
+    print("%-28s %8s %7s %6s  %s" % ("variant", "loss", "se", "z", "where most"))
+    for x in out:
+        z = x["loss"] / x["se"] if x["se"] > 0 else 0.0
+        worst = ", ".join("%s %+d" % (i["file"].split("-")[0].upper(), i["only_variant"] - i["only_net"]) for i in x["files"][:3] if i["only_net"] > i["only_variant"])
+        print("%-28s %+8.4f %7.4f %+6.1f  %s" % (x["variant"], x["loss"], x["se"], z, worst))
+    res = {"name": name, "acceptance": acc, "variants": out, "runs": r["runs"], "seed": r["seed"], "net": os.path.basename(r["nets"][0]["file"])}
+    if js:
+        with open(js, "w") as f:
+            json.dump(res, f, indent=1)
+    return res
+
+
+def main(a):
+    if len(a) < 2:
+        sys.exit(__doc__)
+    q = os.path.abspath(os.path.expanduser(a[0]))
+    if a[1] == "census" and len(a) > 2:
+        census(q, a[2], a[3:])
+    elif a[1] == "list":
+        for p in sorted(os.listdir(os.path.join(q, "plan", "bench")) if os.path.isdir(os.path.join(q, "plan", "bench")) else []):
+            if p.endswith(".json"):
+                r = json.load(open(os.path.join(q, "plan", "bench", p)))
+                print("%-24s %-8s %-16s %s" % (r["name"], r["kind"], r["island"], r.get("refused") or r.get("job") or "asked"))
+    elif a[1] == "show" and len(a) > 2:
+        show(q, a[2], a[a.index("--json") + 1] if "--json" in a else None)
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

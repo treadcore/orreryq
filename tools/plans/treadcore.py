@@ -6162,6 +6162,86 @@ class Plan:
             flag += self.world_flags() + " "
         return flag
 
+    # ---- THE BENCH: A SHORT JOB ON ONE ISLAND, BETWEEN SEGMENTS ---------------------------------------------------
+    # Paul, 4 December ("lets impliment"; the plan of *Where the Tank Looks*: the sense census E1 to E3, ATTEND's
+    # parity and timing, "on one island between segments, never during one"). A request is a file,
+    # plan/bench/NAME.json, written by tools/bench.py, never a job written by hand. Each request becomes one job: pinned
+    # to its island, "priority": "high" so the island's lane takes it as soon as the segment in hand ends (a lane runs
+    # one job at a time, so never beside one), in its own directory (~/HOME/bench/NAME: the island's home and its
+    # island.state are never touched), at most BENCH_MAX_S, and one at a time an island. A census request builds the
+    # request's crucible twice from its own source (a worktree's, for a change not yet on main): with the census's
+    # switches (R_CENSUS=1) and without, both with the islands' flags; plays the first net through the gauntlet with
+    # each (the acceptance test: no switch, the same answers), then every variant of the census on the same seed,
+    # paired against the first. A request that does not check out is said once and left.
+    BENCH_MAX_S = 1800
+
+    def bench_jobs(self):
+        d = os.path.join(self.pd, "bench")
+        if not os.path.isdir(d):
+            return []
+        cuda = {h["name"] for h in (self.cuda or [])}
+        live = set()
+        for st in ("queue", "running"):
+            for f in glob.glob(os.path.join(self.q, st, "*", "*.json")) + glob.glob(os.path.join(self.q, st, "*.json")):
+                try:
+                    j = json.load(open(f))
+                except (OSError, ValueError):
+                    continue
+                if j.get("kind") == "bench":
+                    live.add(j.get("needs", "")[5:])
+        jobs = []
+        for p in sorted(glob.glob(os.path.join(d, "*.json"))):
+            try:
+                r = json.load(open(p))
+            except (OSError, ValueError):
+                continue
+            if r.get("job") or r.get("refused"):
+                continue
+            name, isl = r.get("name", ""), r.get("island", "")
+            why = None
+            if not re.match(r"^[A-Za-z0-9][A-Za-z0-9._-]*$", name) or name + ".json" != os.path.basename(p):
+                why = "its name"
+            elif isl not in cuda:
+                why = "no GPU island %s" % isl
+            elif isl in live:
+                continue                                # one bench at a time an island: asked again next pass
+            elif r.get("kind") != "census":
+                why = "no such kind %s" % r.get("kind")
+            if why:
+                r["refused"] = why
+                save(p, r)
+                self.flag("bench", "bench %s refused: %s" % (name, why), key="bench-refused:%s" % name)
+                continue
+            src = os.path.expanduser(r["crucible"])
+            B = "%s/bench/%s" % (self.home, name)
+            send = [{"src": os.path.join(src, "src", "crucible.cu"), "dst": "~/%s/src/crucible.cu" % B},
+                    {"src": os.path.join(src, "Makefile"), "dst": "~/%s/Makefile" % B}]
+            send += [{"src": f, "dst": "~/%s/gauntlet/%s" % (B, os.path.basename(f))} for f in sorted(glob.glob(os.path.join(src, "gauntlet", "*.toml")))]
+            nets = []
+            for n in r["nets"]:
+                send.append({"src": os.path.expanduser(n["file"]), "dst": "~/%s/nets/%s" % (B, n["as"])})
+                nets += ["$B/nets/%s%s" % (n["as"], "@" + sw if sw else "") for sw in n.get("switches", [""])]
+            flag = self.crucible_flags()
+            runs, seed = int(r.get("runs", 256)), int(r.get("seed", 20261204))
+            mk = "make -s %sNVCC=${NVCC:-/usr/local/cuda/bin/nvcc}" % flag
+            first = "$B/nets/%s" % r["nets"][0]["as"]
+            cmd = ("set -e; B=~/%s; O=$B/out; mkdir -p $O; cd $B\n"
+                   "rm -f crucible crucible-census crucible-plain\n"
+                   "%sR_CENSUS=1 >$O/build.txt 2>&1 || { tail -40 $O/build.txt; exit 1; }; mv crucible crucible-census\n"
+                   "%s >>$O/build.txt 2>&1 || { tail -40 $O/build.txt; exit 1; }; mv crucible crucible-plain\n"
+                   "./crucible-plain --gauntlet $B/gauntlet --champions %s --gauntlet-runs %d --gauntlet-seed %d --gauntlet-out $O/plain.tsv >$O/plain.txt 2>&1\n"
+                   "./crucible-census --gauntlet $B/gauntlet --champions %s --gauntlet-runs %d --gauntlet-seed %d --gauntlet-out $O/census.tsv >$O/census.txt 2>&1\n"
+                   "grep '^#' $O/plain.txt $O/census.txt | tail -40; echo \"# bench %s: done on $(hostname)\"\n") % (
+                B, mk + " ", mk, first, runs, seed, ",".join(nets), runs, seed, name)
+            jid = "b-%s" % name
+            jobs.append({"id": jid, "kind": "bench", "title": "bench %s on %s: %s" % (name, isl, r.get("why", "")[:80]), "needs": "host:" + isl,
+                         "priority": "high", "cmd": cmd, "send": send, "fetch": "%s/out" % B, "timeout_s": min(int(r.get("timeout_s", self.BENCH_MAX_S)), self.BENCH_MAX_S)})
+            r["job"], r["queued"] = jid, time.strftime("%Y-%m-%dT%H:%M:%S")
+            save(p, r)
+            live.add(isl)
+            self.flag("bench", "bench %s queued on %s, after the segment in hand: %s" % (name, isl, r.get("why", "")), key="bench:%s" % name, progress=True)
+        return jobs
+
     # ---- THE VERSION CHANGE --------------------------------------------------------------------------------------
     # Paul, 3 December: "we are stopping all training at your discretion to create milestone generations where we
     # stop compute and move to major version type recompile of the fleet task. We want to be able to allow orrery to
@@ -6554,6 +6634,10 @@ class Plan:
         # treadcore paused: no promotion, no build, no search; crucible goes on.
         if "treadcore" in self.paused_projects:
             jobs = self.crucible_jobs()
+            try:
+                jobs += self.bench_jobs()
+            except Exception as e:  # a bench request that breaks is asked again at the next plan, never the pass
+                print("bench: %s" % e, file=sys.stderr)
             self.keep()
             print(json.dumps(jobs))
             return
@@ -6636,6 +6720,10 @@ class Plan:
         jobs += self.weight_jobs(max(0, want - len(jobs), plain_want))
         # The GPU lanes' own work: it takes no treadcore lane.
         jobs += self.crucible_jobs()
+        try:
+            jobs += self.bench_jobs()
+        except Exception as e:  # a bench request that breaks is asked again at the next plan, never the pass
+            print("bench: %s" % e, file=sys.stderr)
         try:
             self.montage_watch()
         except Exception as e:  # a film missed is asked again at the next plan
