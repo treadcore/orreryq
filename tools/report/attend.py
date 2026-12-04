@@ -39,6 +39,8 @@ made redundant, to be pruned to lean ATTEND later.
     python3 tools/report/attend.py costs                   genes and multiply-adds of every form
     python3 tools/report/attend.py test [QUEUE]            the tests (QUEUE: the expansion test on trial 0028 too)
     python3 tools/report/attend.py report QUEUE OUT.json   the tests' results, for the report's figures
+    python3 tools/report/attend.py fixture OUT.bin [QUEUE] random genes and inputs (or, with QUEUE, M0083 expanded on
+                                                           trial 0028), for crucible's port to be held to
 
 Pure Python, no dependencies, as the house asks of its tools.
 """
@@ -448,6 +450,62 @@ def test_expansion(q, steps_every=1, limit=None):
     return res
 
 
+# ---- the fixture: the CUDA port held to this file ---------------------------------------------------------------
+
+def f32(v):
+    return struct.unpack("<f", struct.pack("<f", v))[0]
+
+
+def varied_inputs(rnd):
+    """Random inputs with the masks exercised: a pillbox, a route or an enemy now and then absent."""
+    x = rand_inputs(rnd)
+    if rnd.random() < 0.3:
+        x[47:53] = [0.0] * 6
+    if rnd.random() < 0.3:
+        x[55], x[56] = 0.0, 0.0
+    if rnd.random() < 0.2:
+        x[27] = 0.0
+    return x
+
+
+def fixture(path, steps=60, seed=11, mlp=None, xs=None):
+    """ATPAR1: magic, u32 version 1, NIN, NOUT, genes, steps, (MLP genes or 0); the genes, the inputs and attend.py's
+    outputs as f32, then the MLP's genes when given. Genes and inputs are rounded to f32 first, so both sides read the
+    same numbers; the memory runs on across the steps."""
+    f = Form(plus=True)
+    rnd = random.Random(seed)
+    g = [f32(v) for v in (expand(mlp, f) if mlp else rand_genes(f, rnd))]
+    xs = [[f32(v) for v in x] for x in (xs or [varied_inputs(rnd) for _ in range(steps)])]
+    mind = Mind()
+    ys = [think(f, g, x, mind) for x in xs]
+    with open(path, "wb") as fh:
+        fh.write(b"ATPAR1\0\0" + struct.pack("<6I", 1, NIN, NOUT, len(g), len(xs), len(mlp) if mlp else 0))
+        fh.write(struct.pack("<%df" % len(g), *g))
+        for x in xs:
+            fh.write(struct.pack("<%df" % NIN, *x))
+        for y in ys:
+            fh.write(struct.pack("<%df" % NOUT, *y))
+        if mlp:
+            fh.write(struct.pack("<%df" % len(mlp), *mlp))
+    return len(xs)
+
+
+def trace_fixture(q, path, net="M0083", limit=300):
+    """The expansion's fixture: M0083 expanded, on the first LIMIT steps of trial 0028's run 0, NEAR's 7 at 0.37."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("montage", os.path.join(HERE, "..", "montage.py"))
+    mt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mt)
+    w = os.path.join(q, "archive", "trials", "0028")
+    info = json.load(open(os.path.join(w, "trial.json")))
+    tr = mt.Trace(os.path.join(w, "t-p4-the-siege.bin"))
+    c = next(i for i, g in enumerate(info["gens"]) if g["id"].startswith(net))
+    raw = open(info["gens"][c]["bin"], "rb").read()
+    mlp = [f32(v) for v in mt.widen(struct.unpack("<%df" % (len(raw) // 4), raw), NIN, NH, NOUT, info["gens"][c]["bin"])]
+    xs = [list(tr.mind(c, 0, t)[0]) + [0.37] * 7 for t in range(min(limit, tr.champs[c]["lasted"][0]))]
+    return fixture(path, mlp=mlp, xs=xs)
+
+
 def run_tests(q=None):
     rnd = random.Random(20261204)
     out = {"unit": [test_order(rnd), test_absorption(rnd), test_rotation(rnd), test_masks(rnd), test_online(rnd), test_memory(rnd)]}
@@ -481,6 +539,10 @@ def main(a):
             json.dump(R, open(a[2], "w"), indent=1)
         if not all(t["pass"] for t in R["unit"]) or any(e["unequal_bits"] for e in R.get("expansion", [])):
             raise SystemExit(1)
+        return
+    if a[:1] == ["fixture"] and len(a) >= 2:
+        n = trace_fixture(os.path.expanduser(a[2]), a[1]) if len(a) > 2 else fixture(a[1])
+        print("%s: %d steps" % (a[1], n))
         return
     raise SystemExit(__doc__.split("\n\n")[0])
 
