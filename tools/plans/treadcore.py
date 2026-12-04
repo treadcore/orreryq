@@ -6168,19 +6168,20 @@ class Plan:
     # plan/bench/NAME.json, written by tools/bench.py, never a job written by hand. Each request becomes one job: pinned
     # to its island, "priority": "high" so the island's lane takes it as soon as the segment in hand ends (a lane runs
     # one job at a time, so never beside one), in its own directory (~/HOME/bench/NAME: the island's home and its
-    # island.state are never touched), at most BENCH_MAX_S, and one at a time an island. A census request builds the
+    # island.state are never touched), at most BENCH_MAX_S, and at most BENCH_AHEAD an island at once (two asked together run in one gap). A census request builds the
     # request's crucible twice from its own source (a worktree's, for a change not yet on main): with the census's
     # switches (R_CENSUS=1) and without, both with the islands' flags; plays the first net through the gauntlet with
     # each (the acceptance test: no switch, the same answers), then every variant of the census on the same seed,
     # paired against the first. A request that does not check out is said once and left.
     BENCH_MAX_S = 1800
+    BENCH_AHEAD = 2                          # benches an island may hold at once, so two asked together run in one gap
 
     def bench_jobs(self):
         d = os.path.join(self.pd, "bench")
         if not os.path.isdir(d):
             return []
         cuda = {h["name"] for h in (self.cuda or [])}
-        live = set()
+        live = {}
         for st in ("queue", "running"):
             for f in glob.glob(os.path.join(self.q, st, "*", "*.json")) + glob.glob(os.path.join(self.q, st, "*.json")):
                 try:
@@ -6188,7 +6189,7 @@ class Plan:
                 except (OSError, ValueError):
                     continue
                 if j.get("kind") == "bench":
-                    live.add(j.get("needs", "")[5:])
+                    live[j.get("needs", "")[5:]] = live.get(j.get("needs", "")[5:], 0) + 1
         jobs = []
         for p in sorted(glob.glob(os.path.join(d, "*.json"))):
             try:
@@ -6203,8 +6204,8 @@ class Plan:
                 why = "its name"
             elif isl not in cuda:
                 why = "no GPU island %s" % isl
-            elif isl in live:
-                continue                                # one bench at a time an island: asked again next pass
+            elif live.get(isl, 0) >= self.BENCH_AHEAD:
+                continue                                # the island holds enough: asked again next pass
             elif r.get("kind") not in ("census", "attend"):
                 why = "no such kind %s" % r.get("kind")
             if why:
@@ -6249,7 +6250,7 @@ class Plan:
                              "priority": "high", "cmd": cmd, "send": send, "fetch": "%s/out" % B, "timeout_s": min(int(r.get("timeout_s", self.BENCH_MAX_S)), self.BENCH_MAX_S)})
                 r["job"], r["queued"] = jid, time.strftime("%Y-%m-%dT%H:%M:%S")
                 save(p, r)
-                live.add(isl)
+                live[isl] = live.get(isl, 0) + 1
                 self.flag("bench", "bench %s queued on %s, after the segment in hand: %s" % (name, isl, r.get("why", "")), key="bench:%s" % name, progress=True)
                 continue
             cmd = ("set -e; B=~/%s; O=$B/out; mkdir -p $O; cd $B\n"
@@ -6265,7 +6266,7 @@ class Plan:
                          "priority": "high", "cmd": cmd, "send": send, "fetch": "%s/out" % B, "timeout_s": min(int(r.get("timeout_s", self.BENCH_MAX_S)), self.BENCH_MAX_S)})
             r["job"], r["queued"] = jid, time.strftime("%Y-%m-%dT%H:%M:%S")
             save(p, r)
-            live.add(isl)
+            live[isl] = live.get(isl, 0) + 1
             self.flag("bench", "bench %s queued on %s, after the segment in hand: %s" % (name, isl, r.get("why", "")), key="bench:%s" % name, progress=True)
         return jobs
 
