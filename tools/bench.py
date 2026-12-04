@@ -22,6 +22,10 @@ time an island. Nothing here writes the queue itself, and nothing reaches an isl
     rescore NAME [--island I] [--crucible DIR] [--seeds A,B]
         Selection's reliability (M5, M6): the island's population scored for one generation on two seeds, as training
         draws its dice and with --crn; the rank correlation of the two scorings, and how many of the parents both pick.
+    compare NAME --crucible DIR [--base DIR] [--island I] [--runs N]
+        A change that must answer as before (a speed change): the base (the pin's source, by default) and DIR's crucible
+        built with the islands' flags; the anchor through the gauntlet by each (file for file the same passes); two
+        generations of each from a copy of the island's state, timed.
     list                    every request and where it stands
     show NAME [--json OUT]  the acceptance test and each variant's loss, +- its standard error, from the results
 """
@@ -156,6 +160,46 @@ def show_rescore(q, r, base):
     return out
 
 
+def compare(q, name, a):
+    """A change that must answer as before (a speed change): the pin's source and a branch's, the anchor through the
+    gauntlet by each (file for file the same passes), two generations of each timed."""
+    opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
+    d = os.path.join(q, "plan", "bench")
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, name + ".json")
+    if os.path.exists(p):
+        sys.exit("bench: %s is asked already" % name)
+    if not opt("--crucible"):
+        sys.exit("bench: compare needs --crucible DIR, the branch's crucible/")
+    r = {"name": name, "kind": "compare", "island": opt("--island", "boburner-cuda"), "crucible": os.path.expanduser(opt("--crucible")),
+         "base": os.path.expanduser(opt("--base")) if opt("--base") else None, "nets": [{"file": os.path.expanduser(opt("--net") or anchor(q)), "as": "anchor-M0083.bin"}],
+         "runs": int(opt("--runs", 256)), "seed": int(opt("--seed", 20261204)), "why": opt("--why", "a change that must answer as before, timed"), "asked": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    with open(p + ".tmp", "w") as f:
+        json.dump(r, f, indent=1)
+    os.replace(p + ".tmp", p)
+    print("asked %s: %s against %s on %s" % (name, r["crucible"], r["base"] or "the pin", r["island"]))
+
+
+def show_compare(q, r, base):
+    sh = lambda p: {f[0]: f[2] for f in rows(p) if not f[0].startswith("PAIRED")} if os.path.exists(p) else {}
+    old, new = sh(os.path.join(base, "old.tsv")), sh(os.path.join(base, "new.tsv"))
+    same = [k for k in old if new.get(k) == old[k]]
+    print("the same answers: %d of %d files pass alike%s" % (len(same), len(old), "" if len(same) == len(old) else " -- NOT THE SAME: the change changed the game"))
+    out = {"files": len(old), "equal": len(same)}
+    tm = {}
+    for k in ("old", "new"):
+        p = os.path.join(base, "gens-%s.tsv" % k)
+        if os.path.exists(p):
+            ls = [ln.split("\t") for ln in open(p).read().splitlines()[1:] if ln and not ln.startswith("#")]
+            secs = [float(f[3]) for f in ls if len(f) > 3]
+            if secs:
+                tm[k] = sum(secs) / len(secs)
+    if tm:
+        print("a generation's play: %s" % ", ".join("%s %.1f s" % kv for kv in tm.items()) + (" (%+.0f%%)" % (100.0 * (tm["new"] / tm["old"] - 1)) if len(tm) == 2 else ""))
+        out["timing"] = tm
+    return out
+
+
 def show_attend(q, r, base):
     import struct
     sh = lambda p: {f[0]: f[2] for f in rows(p) if not f[0].startswith("PAIRED")} if os.path.exists(p) else {}
@@ -204,6 +248,15 @@ def show(q, name, js=None):
     base = os.path.join(q, "results", jid or "-", "fleet", "q-grove", "bench", name, "out")
     state = "refused: " + r["refused"] if r.get("refused") else "not yet queued" if not jid else \
         "done" if os.path.exists(os.path.join(base, "census.tsv")) else "queued or running (%s)" % jid
+    if r.get("kind") == "compare":
+        done = os.path.exists(os.path.join(base, "new.tsv"))
+        print("%s: %s" % (name, state if not jid else "done" if done else "queued or running (%s)" % jid))
+        if done:
+            res = show_compare(q, r, base)
+            if js:
+                json.dump(res, open(js, "w"), indent=1)
+            return res
+        return None
     if r.get("kind") == "rescore":
         done = os.path.exists(os.path.join(base, "fitness.tsv"))
         print("%s: %s" % (name, state if not jid else "done" if done else "queued or running (%s)" % jid))
@@ -267,6 +320,8 @@ def main(a):
     q = os.path.abspath(os.path.expanduser(a[0]))
     if a[1] == "census" and len(a) > 2:
         census(q, a[2], a[3:])
+    elif a[1] == "compare" and len(a) > 2:
+        compare(q, a[2], a[3:])
     elif a[1] == "rescore" and len(a) > 2:
         rescore(q, a[2], a[3:])
     elif a[1] == "attend" and len(a) > 2:

@@ -6206,7 +6206,7 @@ class Plan:
                 why = "no GPU island %s" % isl
             elif live.get(isl, 0) >= self.BENCH_AHEAD:
                 continue                                # the island holds enough: asked again next pass
-            elif r.get("kind") not in ("census", "attend", "rescore"):
+            elif r.get("kind") not in ("census", "attend", "rescore", "compare"):
                 why = "no such kind %s" % r.get("kind")
             if why:
                 r["refused"] = why
@@ -6226,6 +6226,33 @@ class Plan:
             runs, seed = int(r.get("runs", 256)), int(r.get("seed", 20261204))
             mk = "make -s %sNVCC=${NVCC:-/usr/local/cuda/bin/nvcc}" % flag
             first = "$B/nets/%s" % r["nets"][0]["as"] if r.get("nets") else ""
+            if r["kind"] == "compare":
+                # TWO SOURCES, ONE TEST (a speed change must answer as before): the base (the pin, by default) and the
+                # request's source built with the islands' flags; the net through the gauntlet by each, on one seed
+                # (file for file the same passes, or the change changed the game); two generations of each from a
+                # copy of the island's state, timed.
+                base = os.path.expanduser(r.get("base") or os.path.join(self.pd, "crucible-pin", str((self.cfg.get("crucible") or {}).get("pin", ""))))
+                send += [{"src": os.path.join(base, "src", "crucible.cu"), "dst": "~/%s/base/src/crucible.cu" % B},
+                         {"src": os.path.join(base, "Makefile"), "dst": "~/%s/base/Makefile" % B}]
+                state = "~/%s/%s/island.state" % (self.home, self.crucible_home())
+                cmd = ("set -e; B=~/%s; O=$B/out; mkdir -p $O; cd $B\n"
+                       "rm -f crucible crucible-new crucible-old base/crucible\n"
+                       "%s >$O/build.txt 2>&1 || { tail -40 $O/build.txt; exit 1; }; mv crucible crucible-new\n"
+                       "(cd base && %s >>$O/build.txt 2>&1) || { tail -40 $O/build.txt; exit 1; }; mv base/crucible crucible-old\n"
+                       "for k in old new; do ./crucible-$k --gauntlet $B/gauntlet --champions %s --gauntlet-runs %d --gauntlet-seed %d --gauntlet-out $O/$k.tsv >$O/$k.txt 2>&1; done\n"
+                       "if [ -f %s ]; then cp %s $B/island.state; for k in old new; do "
+                       "./crucible-$k --pop 2048 --eps 256 --gens 2 --yard 10 --seed 7 --load $B/island.state --tasks $B/gauntlet --task-p 0.5 "
+                       "--out $O/gens-$k.tsv >$O/gens-$k.txt 2>&1; done; rm -f $B/island.state; fi\n"
+                       "grep '^#' $O/old.txt $O/new.txt $O/gens-*.txt 2>/dev/null | tail -30; echo \"# bench %s: done on $(hostname)\"\n") % (
+                    B, mk, mk, first, runs, seed, state, state, name)
+                jid = "b-%s" % name
+                jobs.append({"id": jid, "kind": "bench", "title": "bench %s on %s: %s" % (name, isl, r.get("why", "")[:80]), "needs": "host:" + isl,
+                             "priority": "high", "cmd": cmd, "send": send, "fetch": "%s/out" % B, "timeout_s": min(int(r.get("timeout_s", self.BENCH_MAX_S)), self.BENCH_MAX_S)})
+                r["job"], r["queued"] = jid, time.strftime("%Y-%m-%dT%H:%M:%S")
+                save(p, r)
+                live[isl] = live.get(isl, 0) + 1
+                self.flag("bench", "bench %s queued on %s, after the segment in hand: %s" % (name, isl, r.get("why", "")), key="bench:%s" % name, progress=True)
+                continue
             if r["kind"] == "rescore":
                 # SELECTION'S RELIABILITY (M5, M6): the island's own population (a copy of its state, and its ladder's
                 # rungs, read and never written) scored for one generation on two seeds, each way: as training draws
