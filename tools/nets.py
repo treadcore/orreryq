@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """nets.py QUEUE [refresh | capture PATH [--as NAME] [--why TEXT] | promote NAME [--slot K]
-                 | demote NAME | expire [--days N] [--do] | note NAME TEXT | forget NAME]
+                 | demote NAME | expire [--days N] [--do] | note NAME TEXT | forget NAME
+                 | tcnet2 SRC OUT | role NAME anchor|challenger|none]
 
 The register of every learned net the fleet has made or keeps -- the .bin files that travel
 from a machine's train run to the queue's results, to treadcore's nets/, to a style's slot, to a
@@ -15,6 +16,13 @@ puts it in a model slot (models/K.bin and models.tsv, the league's form, the pla
 `expire` lists what it would remove -- vault copies that are no milestone, no slot, no style,
 older than N days (14) -- and removes them only with --do. (Paul, 3 November: "a way to save,
 capture, and expire some of these .bin files ... by request only, with promotion abilities".)
+
+THE GPU'S NETS TOO (the lock, L1; Paul, 4 December, D1: "M0083 + calber 4348"). crucible's milestones, M0001 to
+M00xx in every home's milestones/, are registered beside the CPU's TCNET1 nets (held "gpu"; one record a sha, so
+a milestone carried through five homes is one net). `tcnet2` writes a crucible net in treadcore's TCNET2 format
+(eight bytes of magic, the spec's version, NIN, H, NOUT, then the weights unchanged, so the weights' sha is the
+islands' file's), which crucible's read_champion and treadcore-brain's onenet.rs both read. `role` names a vault
+net the anchor (every change is read against it) or the challenger (the duel's reference).
 
 Fast by the standard of a poll: the results tree has twenty thousand directories, and this
 reads only the train and school runs' out directories, never the censuses'. Hashing every net
@@ -150,10 +158,60 @@ def numbers_of(parsed):
     return out
 
 
+# crucible's kinds of net by inputs and outputs (dims_of in crucible.cu, KINDS in onenet.rs).
+KINDS = [(32, 3), (35, 4), (52, 3), (55, 4), (61, 5), (64, 6), (71, 6)]
+
+
+def nw_of(nin, h, nout):
+    return nin * h + h + h * h + h + h * nout + nout
+
+
+def shape_of(count):
+    """A crucible net's shape from its number of floats: the first kind and width that make exactly it."""
+    for nin, nout in KINDS:
+        for h in range(1, 513):
+            n = nw_of(nin, h, nout)
+            if n == count:
+                return nin, h, nout
+            if n > count:
+                break
+    return None
+
+
+def tcnet2_of(path):
+    """A TCNET2 file's header: (spec, NIN, H, NOUT, weights) when the weights that follow agree; else None."""
+    with open(path, "rb") as f:
+        b = f.read()
+    if len(b) < 24 or b[:8] != b"TCNET2\0\0":
+        return None
+    spec, nin, h, nout = struct.unpack_from("<4I", b, 8)
+    n = (len(b) - 24) // 4
+    return (spec, nin, h, nout, n) if n == nw_of(nin, h, nout) else None
+
+
+def to_tcnet2(src, out, spec=1):
+    """A crucible champion's bare floats as TCNET2, the weights byte for byte; their sha is the source's."""
+    raw = open(src, "rb").read()
+    shape = shape_of(len(raw) // 4) if len(raw) % 4 == 0 else None
+    if not shape:
+        sys.exit("tcnet2: %s is %d bytes, of no crucible net's shape" % (src, len(raw)))
+    head = b"TCNET2\0\0" + struct.pack("<4I", spec, *shape)
+    with open(out + ".tmp", "wb") as f:
+        f.write(head + raw)
+    os.replace(out + ".tmp", out)
+    got = open(out, "rb").read()
+    assert got[24:] == raw and tcnet2_of(out)[:4] == (spec,) + shape
+    return shape, hashlib.sha256(raw).hexdigest()[:12]
+
+
 def format_of(path, size):
-    """What a file that is not a TCNET1 net is: a hybrid's raw floats (crucible), a TCP1 patch."""
+    """What a file that is not a TCNET1 net is: a TCNET2 net, a hybrid's raw floats (crucible), a TCP1 patch."""
     with open(path, "rb") as f:
         head = f.read(8)
+    t2 = tcnet2_of(path) if head == b"TCNET2\0\0" else None
+    if t2:
+        return "a TCNET2 net, spec %d: %d-%d-%d-%d, %s weights in crucible's order, read by crucible and treadcore-brain alike" % (
+            t2[0], t2[1], t2[2], t2[2], t2[3], format(t2[4], ","))
     if head[:4] == b"TCP1":
         return "a TCP1 patch: a transform of %d bytes over the rules, not a net of its own (patch.rs)" % size
     if size % 4 == 0:
@@ -283,6 +341,8 @@ def discover(qdir):
         found.append((p, "slot"))
     for p in sorted(glob.glob(os.path.join(vault_dir(qdir), "*.bin"))):
         found.append((p, "vault"))
+    for p in sorted(glob.glob(os.path.join(qdir, "crucible*", "milestones", "M*.bin"))):
+        found.append((p, "gpu"))
     for kind in ("train", "school"):
         for p in sorted(glob.glob(os.path.join(qdir, "results", "r*-%s" % kind, "fleet", "q-grove", "out", "*", "*.bin"))):
             base = os.path.basename(p)
@@ -379,7 +439,7 @@ def refresh(qdir, quiet=False):
             by_sha[n["sha"]] = rec
         rec["copies"].append({"path": n["path"], "held": n["held"], "when": n["when"]})
         # The shipped name wins, then the slot's, then the run's: that is the name people use.
-        rank = {"ships": 0, "slot": 1, "vault": 2, "result": 3}
+        rank = {"ships": 0, "slot": 1, "vault": 2, "result": 3, "gpu": 4}
         if rank[n["held"]] < rank[rec["held"]]:
             rec["name"], rec["path"], rec["held"] = n["name"], n["path"], n["held"]
         for k in ("run", "held_out", "curve", "parent"):
@@ -427,8 +487,14 @@ def why_of(n):
     parts = []
     kind = "a milestone" if n["milestone"] else "a model slot's net" if n["slot"] else "a style's net" if n["style"] and n["style"]["style"] != "(none)" else \
         "a clone of the rules" if os.path.basename(n["path"]).startswith("bc") else "a trained net" if n.get("run") else "a net"
-    where = {"ships": "shipped in treadcore's nets/", "slot": "in the queue's model slots", "vault": "kept in the vault", "result": "in its run's results only"}[n["held"]]
+    where = {"ships": "shipped in treadcore's nets/", "slot": "in the queue's model slots", "vault": "kept in the vault", "result": "in its run's results only",
+             "gpu": "on crucible's world ladder (a GPU milestone)"}[n["held"]]
     parts.append("%s, %s." % (kind[0].upper() + kind[1:], where))
+    role = (n.get("vault") or {}).get("role")
+    if role == "anchor":
+        parts.append("The anchor (D1, Paul, 4 December): every change to the GPU line is read against it, and its gauntlet shares are the floors.")
+    elif role == "challenger":
+        parts.append("The challenger (D1, Paul, 4 December): the reference for the duel, the skill the anchor is beaten at.")
     r = n.get("run")
     if r:
         p = r.get("params", {})
@@ -482,8 +548,8 @@ def capture(qdir, path, name=None, why=""):
         path = os.path.abspath(os.path.expanduser(path))
         if not os.path.isfile(path):
             sys.exit("capture: no such net %s" % path)
-    if not parse_net(path):
-        sys.exit("capture: %s is not a treadcore net" % path)
+    if not parse_net(path) and not tcnet2_of(path):
+        sys.exit("capture: %s is not a treadcore net (TCNET1 or TCNET2)" % path)
     sha = sha_of(path)
     v = vault_load(qdir)
     for n in v["nets"]:
@@ -671,6 +737,27 @@ def main(argv):
         note(qdir, rest[0], " ".join(rest[1:]))
     elif cmd == "forget":
         forget(qdir, rest[0])
+    elif cmd == "tcnet2":
+        if len(rest) != 2:
+            sys.exit("tcnet2 SRC OUT")
+        shape, sha = to_tcnet2(os.path.expanduser(rest[0]), os.path.expanduser(rest[1]))
+        print("%s: TCNET2 spec 1, %d-%d-%d-%d; the weights' sha %s, the source's" % (rest[1], shape[0], shape[1], shape[1], shape[2], sha))
+    elif cmd == "role":
+        if len(rest) != 2 or rest[1] not in ("anchor", "challenger", "none"):
+            sys.exit("role NAME anchor|challenger|none")
+        v = vault_load(qdir)
+        rec = next((n for n in v["nets"] if n["name"] == rest[0] or n["sha"] == rest[0]), None)
+        if rec is None:
+            sys.exit("role: %s is not in the vault" % rest[0])
+        for n in v["nets"]:
+            if rest[1] != "none" and n.get("role") == rest[1] and n is not rec:
+                n["role"] = None
+                n.setdefault("notes", []).append({"at": time.strftime("%Y-%m-%dT%H:%M"), "text": "no longer the %s" % rest[1]})
+        rec["role"] = None if rest[1] == "none" else rest[1]
+        rec.setdefault("notes", []).append({"at": time.strftime("%Y-%m-%dT%H:%M"), "text": "role: %s" % rest[1]})
+        vault_save(qdir, v)
+        refresh(qdir, quiet=True)
+        print("%s: %s" % (rec["name"], rest[1]))
     else:
         sys.exit(__doc__)
 

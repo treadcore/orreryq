@@ -1238,12 +1238,15 @@ A decision takes no time. It is drawn on the first day it can be made.
 
 ## XVII. Paul's to decide
 
-1. M0083 as the anchor and calber 4348 as the challenger, or others (D1).
-2. The 71 senses locked as they are, and whether the enemy's compass (27–29) stays, unseen, in the lock (D2).
-3. Brain-3: a version change that pins `crucible.cu` for the islands (D3).
-4. The ranges for E2's variations and for the new temperature and shrinking genes (D4; only Paul decrees numbers in RANGES).
-5. One island for ATTEND for two weeks: a third of GPU training (D5).
-6. crate_reach: auto mode promoted 2.5 (4993005, 3 December), while the backlog listed it as Paul's.
+Decided on 4 December, after the third edition ("wow. looks like we should start a plan. lets impliment"):
+1. **D1:** M0083 the anchor and calber 4348 the challenger. Both are kept in orrery's vault as `TCNET2`, their weights the islands' bytes exactly (L1, done).
+2. **D2:** the 71 senses locked as they are; the enemy's compass is tested (E4) before anything about it changes. SENSES-71 is written into SPEC-BRAIN-2 (L2, treadcore pull request #6).
+3. **D3:** brain-3, the pin of `crucible.cu` for the islands (L3, next).
+4. **D5:** boburner for ATTEND-plus's trial.
+
+Still Paul's:
+1. **D4:** the ranges for E2's variations and for the new temperature and shrinking genes (only Paul decrees numbers in RANGES).
+2. crate_reach: auto mode promoted 2.5 (4993005, 3 December), while the backlog listed it as Paul's.
 
 ## XVIII. What is not known
 
