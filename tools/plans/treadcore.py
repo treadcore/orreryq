@@ -5051,6 +5051,69 @@ class Plan:
     def crucible_src(self):
         return os.path.expanduser(self.cfg.get("crucible", {}).get("source", "~/code/treadcore/crucible"))
 
+    # ---- BRAIN-3: THE SOURCE PINNED --------------------------------------------------------------------------------
+    # Paul, 4 December (D3 of *Where the Tank Looks*): "Yes, pin it". Until now every segment shipped the live
+    # crucible.cu, so a merge on main reached the islands on their next segment with no version change: READY and the
+    # route's speedup came that way, and so did CLEARANCE's change to what the route senses report, which the lock of
+    # the senses (SENSES-71) cannot allow. With crucible.pin set (plan.json, a version's name), the planner keeps a copy
+    # of src/crucible.cu and the Makefile under plan/crucible-pin/NAME/, made once from the live checkout with their sha
+    # and commit, and every segment and every version build ships the copy. A version change moves the pin by carrying
+    # pin=NAME among its keys: its switch pulls main and sets the key, and the next pass copies the new source. The live
+    # file differing from the pin is said once a sha (news), so a merge that is waiting for a version change is seen.
+    # With no pin key, nothing here runs and the planner ships the live files as before.
+    PIN_FILES = ("src/crucible.cu", "Makefile")
+
+    def crucible_pin(self):
+        """The pin: {name, commit, sha: {file: sha}, dir}, made on first sight of a pin key; None when unpinned."""
+        name = (self.cfg.get("crucible") or {}).get("pin")
+        if not name:
+            return None
+        cached = getattr(self, "_pin", None)
+        if cached and cached["name"] == name:
+            return cached
+        d = os.path.join(self.pd, "crucible-pin", re.sub(r"[^A-Za-z0-9._-]+", "-", str(name)))
+        meta = os.path.join(d, "pin.json")
+        src = self.crucible_src()
+        sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()[:12]
+        if not os.path.exists(meta):
+            os.makedirs(os.path.join(d, "src"), exist_ok=True)
+            shas = {}
+            for f in self.PIN_FILES:
+                shutil.copyfile(os.path.join(src, f), os.path.join(d, f) + ".tmp")
+                os.replace(os.path.join(d, f) + ".tmp", os.path.join(d, f))
+                shas[f] = sha(os.path.join(d, f))
+            commit = run(["git", "-C", src, "rev-parse", "--short", "HEAD"]).stdout.strip() or "?"
+            with open(meta + ".tmp", "w") as fh:
+                json.dump({"name": name, "commit": commit, "sha": shas, "made": time.strftime("%Y-%m-%dT%H:%M:%S")}, fh, indent=1)
+            os.replace(meta + ".tmp", meta)
+            self.flag("version", "the brain's source pinned as %s: crucible.cu %s and the Makefile %s, from treadcore %s; every segment ships "
+                      "these until a version change moves the pin" % (name, shas["src/crucible.cu"], shas["Makefile"], commit), key="pin:%s" % name)
+        pin = json.load(open(meta))
+        pin["dir"] = d
+        for f in self.PIN_FILES:
+            if not os.path.exists(os.path.join(d, f)) or sha(os.path.join(d, f)) != pin["sha"][f]:
+                # A broken pin ships nothing: no segment, no build, until it is mended. A raise here would end the
+                # whole pass and plan nothing for any machine (8 November); a flag and an empty island plan do not.
+                self.flag("version", "the pin %s: %s is missing or changed (not %s): the islands get no segment until it is mended; "
+                          "remove %s to take the pin again from the checkout" % (name, f, pin["sha"][f], d), key="pin-broken:%s:%s" % (name, f))
+                pin["broken"] = f
+        live = sha(os.path.join(src, "src/crucible.cu"))
+        if live != pin["sha"]["src/crucible.cu"]:
+            self.flag("version", "crucible.cu on the checkout (%s) differs from the pin %s (%s): the islands keep the pin; a version change "
+                      "with pin=NAME ships the new source" % (live, name, pin["sha"]["src/crucible.cu"]), key="pin-differs:%s:%s" % (name, live))
+        self._pin = pin
+        return pin
+
+    def crucible_ship(self, f):
+        """Where a segment's or a build's copy of crucible's file F comes from: the pin's copy, or the live checkout.
+        Callers ask crucible_pin() first and plan nothing from a broken pin."""
+        pin = self.crucible_pin()
+        return os.path.join(pin["dir"], f) if pin else os.path.join(self.crucible_src(), f)
+
+    def crucible_pin_broken(self):
+        pin = self.crucible_pin()
+        return bool(pin and pin.get("broken"))
+
     # ---- the gauntlet's floors guard a promotion (treadcore LR 143) --------------------------------
     # Paul, 4 November: "adjust the floors to be what we have now as sucess, so we can create
     # generations from here forwards", and asked whether the floors should guard every promotion: "Yes,
@@ -6234,7 +6297,7 @@ class Plan:
         if v["stage"] == "build":
             done, failed = self.ids("done"), self.ids("failed")
             for h in self.cuda:
-                if h["name"] not in v["builds"]:
+                if h["name"] not in v["builds"] and not self.crucible_pin_broken():
                     j = self.version_build_job(v, h["name"])
                     v["builds"][h["name"]] = j["id"]
                     jobs.append(j)
@@ -6262,7 +6325,7 @@ class Plan:
         home, parent = "%s/%s" % (self.home, kind), self.crucible_parent(kind)
         flag = self.crucible_flags()
         jid = "v-%s-%s" % (re.sub(r"[^A-Za-z0-9.]+", "-", v["name"]).strip("-"), name)
-        send = [{"src": os.path.join(src, f), "dst": "~/%s/%s" % (home, f)} for f in ("src/crucible.cu", "Makefile")]
+        send = [{"src": self.crucible_ship(f), "dst": "~/%s/%s" % (home, f)} for f in ("src/crucible.cu", "Makefile")]
         send += [{"src": f, "dst": "~/%s/gauntlet/%s" % (home, os.path.basename(f))} for f in sorted(glob.glob(os.path.join(src, "gauntlet", "*.toml")))]
         cmd = ("set -e; H=~/%s; O=~/%s/out/%s; mkdir -p $O\n"
                "cd $H && F='%s'; [ \"$(cat .flags 2>/dev/null)\" = \"$F\" ] || { rm -f crucible; echo \"$F\" > .flags; }\n"
@@ -6279,7 +6342,7 @@ class Plan:
 
     def crucible_jobs(self):
         src = self.crucible_src()
-        if not self.cuda or not os.path.exists(os.path.join(src, "src", "crucible.cu")):
+        if not self.cuda or not os.path.exists(os.path.join(src, "src", "crucible.cu")) or self.crucible_pin_broken():
             return []
         opt = dict({"gens": 50, "pop": 2048, "eps": 128, "yard": 10, "ahead": 6, "lad": 0.2, "draw": -1.0}, **self.cfg.get("crucible", {}))
         if not os.path.exists(self.crucible_dir("ladder", "ladder.txt")):
@@ -6339,7 +6402,7 @@ class Plan:
                 c = self.cfg.get("crucible") or {}
                 flag = self.crucible_flags()
                 parent = self.crucible_parent(kind)
-                send = [{"src": os.path.join(src, f), "dst": "~/%s/%s" % (home, f)} for f in ("src/crucible.cu", "Makefile")]
+                send = [{"src": self.crucible_ship(f), "dst": "~/%s/%s" % (home, f)} for f in ("src/crucible.cu", "Makefile")]
                 # Read when the keeper dispatches it: the other islands'
                 # newest champions, and the ladder as it is then.
                 imports, senders = [], []

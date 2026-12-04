@@ -1241,7 +1241,7 @@ A decision takes no time. It is drawn on the first day it can be made.
 Decided on 4 December, after the third edition ("wow. looks like we should start a plan. lets impliment"):
 1. **D1:** M0083 the anchor and calber 4348 the challenger. Both are kept in orrery's vault as `TCNET2`, their weights the islands' bytes exactly (L1, done).
 2. **D2:** the 71 senses locked as they are; the enemy's compass is tested (E4) before anything about it changes. SENSES-71 is written into SPEC-BRAIN-2 (L2, treadcore pull request #6).
-3. **D3:** brain-3, the pin of `crucible.cu` for the islands (L3, next).
+3. **D3:** brain-3, the pin of `crucible.cu` for the islands (L3, done at 12:34): with `crucible.pin` set in the queue's `plan.json`, the planner keeps a copy of `crucible.cu` (sha 80c8dfa6b2f8, treadcore f45bf75, the bytes the islands already ran) and the Makefile, and every new segment and version build ships the copy. A change on main reaches the islands only by a version change carrying `pin=NAME`. The segments queued before 12:34 name the live file, which is the same bytes; they run out within a day.
 4. **D5:** boburner for ATTEND-plus's trial.
 
 Still Paul's:
