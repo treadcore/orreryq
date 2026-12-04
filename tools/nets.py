@@ -162,6 +162,17 @@ def numbers_of(parsed):
 KINDS = [(32, 3), (35, 4), (52, 3), (55, 4), (61, 5), (64, 6), (71, 6)]
 
 
+# ATTEND (orrery's *Where the Tank Looks*, A3; treadcore branch attend): one shape, ATTEND-plus over the 71 senses, H 48,
+# 6 outputs. Its genes are attend.py's Form(plus=True, decisions=True).n; crucible's NW_ATT. Kept by count: no MLP
+# kind makes 8,298 (checked against every kind and width). TCNET2 spec 2 carries it with the MLP's dims (71, 48, 6).
+ATTEND = {8298: ("ATTEND-plus", 71, 48, 6)}
+
+
+def attend_of(count):
+    """An ATTEND net's (name, NIN, H, NOUT) from its number of floats, or None."""
+    return ATTEND.get(count)
+
+
 def nw_of(nin, h, nout):
     return nin * h + h + h * h + h + h * nout + nout
 
@@ -186,13 +197,18 @@ def tcnet2_of(path):
         return None
     spec, nin, h, nout = struct.unpack_from("<4I", b, 8)
     n = (len(b) - 24) // 4
+    if spec == 2 and attend_of(n) and attend_of(n)[1:] == (nin, h, nout):
+        return (spec, nin, h, nout, n)
     return (spec, nin, h, nout, n) if n == nw_of(nin, h, nout) else None
 
 
 def to_tcnet2(src, out, spec=1):
     """A crucible champion's bare floats as TCNET2, the weights byte for byte; their sha is the source's."""
     raw = open(src, "rb").read()
-    shape = shape_of(len(raw) // 4) if len(raw) % 4 == 0 else None
+    att = attend_of(len(raw) // 4) if len(raw) % 4 == 0 else None
+    if att:
+        spec = 2
+    shape = att[1:] if att else shape_of(len(raw) // 4) if len(raw) % 4 == 0 else None
     if not shape:
         sys.exit("tcnet2: %s is %d bytes, of no crucible net's shape" % (src, len(raw)))
     head = b"TCNET2\0\0" + struct.pack("<4I", spec, *shape)
@@ -209,11 +225,16 @@ def format_of(path, size):
     with open(path, "rb") as f:
         head = f.read(8)
     t2 = tcnet2_of(path) if head == b"TCNET2\0\0" else None
+    if t2 and t2[0] == 2:
+        return "a TCNET2 net, spec 2: %s over %d senses (H %d, %d outputs), %s genes, read by an ATTEND build of crucible" % (
+            attend_of(t2[4])[0], t2[1], t2[2], t2[3], format(t2[4], ","))
     if t2:
         return "a TCNET2 net, spec %d: %d-%d-%d-%d, %s weights in crucible's order, read by crucible and treadcore-brain alike" % (
             t2[0], t2[1], t2[2], t2[2], t2[3], format(t2[4], ","))
     if head[:4] == b"TCP1":
         return "a TCP1 patch: a transform of %d bytes over the rules, not a net of its own (patch.rs)" % size
+    if size % 4 == 0 and attend_of(size // 4):
+        return "raw floats, %d of them, no header: an %s net's genes (crucible's ATTEND build)" % (size // 4, attend_of(size // 4)[0])
     if size % 4 == 0:
         return "raw floats, %d of them, no header: a crucible hybrid's weights, read by its own loader" % (size // 4)
     return "not a treadcore net"
@@ -342,6 +363,9 @@ def discover(qdir):
     for p in sorted(glob.glob(os.path.join(vault_dir(qdir), "*.bin"))):
         found.append((p, "vault"))
     for p in sorted(glob.glob(os.path.join(qdir, "crucible*", "milestones", "M*.bin"))):
+        found.append((p, "gpu"))
+    # The ATTEND trial's champions (A7): kept, never elected, so never a milestone.
+    for p in sorted(glob.glob(os.path.join(qdir, "crucible*-attend", "champions", "*.bin"))):
         found.append((p, "gpu"))
     for kind in ("train", "school"):
         for p in sorted(glob.glob(os.path.join(qdir, "results", "r*-%s" % kind, "fleet", "q-grove", "out", "*", "*.bin"))):
