@@ -12,11 +12,28 @@ netcard.py wrote beside each .bin, and the .bin itself) and writes OUT/data.json
     fig-cost.html     multiply-adds a step and floats kept a tank, for each design (computed, not measured)
     fig-worlds.html   one world an episode: 2048 members x 256 episodes, each its own pillboxes and their health
 
-The figures that are diagrams or arithmetic are drawn from the numbers in this file; the two that are data read
-the milestones, so a new milestone redraws them.
+The second edition (Paul, the same day: "more details. more graphs. describe the raining [training] ... add high
+level overviews ... Describe how we can add implimentation. Start a plan about its implmentation gantt chart") adds:
+
+    fig-goal.html     the whole picture: the game, the brain, the trainer, the judges; lock, look, worlds
+    fig-loop.html     one generation as a loop, and the hall of fame, the segment and the election round it
+    fig-growth.html   five weeks of training from every home's growth.tsv: pay, yardstick, pillboxes, seconds
+    fig-ladder.html   the world ladder, a step a milestone, by island
+    fig-elect.html    every election by its head-to-head margin; why the candidates since M0083 were refused
+    fig-switch.html   trial 0028's twelve generations through their own weights: units at +-1, the sums' spread
+    fig-look.html     a sketch of four heads over 31 tokens (not a measurement: ATTEND is not built)
+    fig-perm.html     E3 in a picture: the ray slots turned, mirrored, shuffled
+    fig-code.html     where ATTEND is built, file by file
+    fig-smem.html     the shared memory of each pairing of learner and opponent, against 48 KB
+    fig-gantt.html    the plan (PLAN, scheduled by `schedule`), which also prints Table XIII (--plan-table)
+
+The figures that are diagrams or arithmetic are drawn from the numbers in this file; the ones that are data read
+the queue (the milestones, growth.tsv, elect.tsv, events.jsonl, trial 0028), so a new reading redraws them. A
+redraw keeps the queue's data and takes this file's plan and costs afresh.
 
     python3 tools/report/attention.py ~/code/treadcore/build/queue/grove docs/attention
     python3 tools/report/attention.py --redraw docs/attention
+    python3 tools/report/attention.py --plan-table docs/attention
 """
 import glob
 import html
@@ -63,7 +80,8 @@ def gather(q):
             if b <= nin and g in (c.get("senses") or {}):
                 per[g] = round(c["senses"][g] / math.sqrt(b - a), 2)      # the group's norm per input
         D["milestones"].append({"id": c["id"][:5], "made": c["made"], "nin": nin, "weights": c["shape"]["weights"],
-                                "carried": bool(c.get("carried")), "per": per})
+                                "carried": bool(c.get("carried")), "per": per, "island": c.get("island"),
+                                "generation": c.get("generation")})
     for mid in ("M0025", "M0083"):
         b = glob.glob(os.path.join(d, mid + "-*.bin"))[0]
         nin = next(m["nin"] for m in D["milestones"] if m["id"] == mid)
@@ -365,8 +383,756 @@ def fig_cost(D, pf, hm):
     return hm.frame(pf, svg, key)
 
 
+# ---- the second edition: the training, read from the queue's own tables ---------------------------------------------
+# Paul, 4 December, after the first edition: "more details. more graphs. describe the raining [training]. the last
+# report was not enough. add high level overviews. add more ELI5 description and overall goal. Describe how we can
+# add implimentation. Start a plan about its implmentation gantt chart." What follows reads five weeks of training
+# from the files the planner already keeps (each home's growth.tsv and elect.tsv, the queue's events), recomputes
+# the hidden layers of trial 0028's twelve generations, and draws the plan from one list, so the chart and the
+# table cannot disagree.
+
+HOMES = [("crucible", "duel"), ("crucible-hybrid", "hybrid"), ("crucible-world-hybrid", "world"),
+         ("crucible-world-hybrid-forest", "forest"), ("crucible-world-hybrid-forest-nav", "maze"), (HOME, "NEAR")]
+ISLANDS = ("boburner-cuda", "calber-cuda", "whitewolf-cuda")       # slots 1 to 3, in this order, in every figure
+ISLE_COL = {"boburner-cuda": "var(--s1)", "calber-cuda": "var(--s2)", "whitewolf-cuda": "var(--s3)"}
+TRIAL = "0028"                                                     # the maze home's twelve generations on P4
+
+
+def num(s):
+    try:
+        v = float(s)
+    except (TypeError, ValueError):
+        return None
+    return v if math.isfinite(v) else None
+
+
+def tsv_rows(p):
+    with open(p) as f:
+        head = f.readline().rstrip("\n").split("\t")
+        for line in f:
+            v = line.rstrip("\n").split("\t")
+            if len(v) == len(head):
+                yield dict(zip(head, v))
+
+
+def epoch(s):
+    import datetime as dt
+    return dt.datetime.fromisoformat(s[:19]).timestamp()
+
+
+def iso(t):
+    import datetime as dt
+    return dt.datetime.fromtimestamp(t).isoformat(timespec="minutes")
+
+
+def gather_training(q):
+    """Each home's segments, one point an island a day (the median of its segments that day, at their mean time);
+    each segment's seconds a generation from the queue's events (its wall time over its generations, so the
+    yardstick and the gauntlet it plays at the end are in it); the generations each island played in each home;
+    every election of the forest, maze and NEAR homes, with the floors each refused candidate fell under."""
+    import re
+    import statistics as st
+    secs = {}
+    with open(os.path.join(q, "events.jsonl")) as f:
+        for line in f:
+            if '"done"' in line and "-cuda-" in line:
+                ev = json.loads(line)
+                if ev.get("event") == "done" and ev.get("seconds"):
+                    secs[ev["job"]] = float(ev["seconds"])
+    days, homes, gens = {}, [], {}
+    for hi, (h, short) in enumerate(HOMES):
+        p = os.path.join(q, h, "growth.tsv")
+        if not os.path.exists(p):
+            continue
+        ts = []
+        for r in tsv_rows(p):
+            isl = r["island"]
+            if isl not in ISLANDS:
+                continue
+            t = epoch(r["time"])
+            ts.append(t)
+            g = num(r.get("gens")) or 100.0
+            gens.setdefault(short, {}).setdefault(isl, 0)
+            gens[short][isl] += g
+            d = days.setdefault((hi, isl, r["time"][:10]), {"t": [], "mean": [], "yard": [], "pill": [], "spg": []})
+            d["t"].append(t)
+            for key, col in (("mean", "mean"), ("yard", "yard"), ("pill", "pill_taken")):
+                v = num(r.get(col))
+                if v is not None:
+                    d[key].append(v)
+            s = secs.get(r["job"])
+            if s and g:
+                d["spg"].append(s / g)
+        homes.append({"home": h, "short": short, "from": iso(min(ts)), "to": iso(max(ts)), "segments": len(ts)})
+    med = lambda v: round(st.median(v), 4) if v else None
+    pts = [{"home": hi, "island": isl, "t": iso(sum(d["t"]) / len(d["t"])), "segments": len(d["t"]),
+            "mean": med(d["mean"]), "yard": med(d["yard"]), "pill": med(d["pill"]), "spg": med(d["spg"])}
+           for (hi, isl, _), d in sorted(days.items(), key=lambda kv: (kv[0][0], kv[0][1], kv[0][2]))]
+    floor_re = re.compile(r"\b([A-Z]\d) [^;]*? ([0-9.]+) < ([0-9.]+)")
+    el = []
+    for hi, (h, short) in enumerate(HOMES):
+        p = os.path.join(q, h, "elect.tsv")
+        if not os.path.exists(p) or hi < 3:
+            continue
+        for r in tsv_rows(p):
+            if r["island"] not in ISLANDS:
+                continue
+            res = r["result"]
+            fl = floor_re.findall(res.split("under its floors:", 1)[1]) if "under its floors:" in res else []
+            el.append({"t": r["time"][:16], "island": r["island"], "home": short, "gen": int(r["gen"]),
+                       "zg": num(r["zg"]), "zy": num(r["zy"]), "bar": num(r["bar"]), "se": num(r["margin_se"]),
+                       "made": res.startswith("milestone"), "floors": [f[0] for f in fl],
+                       "against": r["against"][:5], "share": num(r.get("champion_share"))})
+    return {"homes": homes, "points": pts, "gens": gens, "elections": el}
+
+
+def trace_stats(q):
+    """Trial 0028's twelve generations on P4 (the siege, 8 runs each), recomputed through each net's own weights at
+    every fifth step: the share of each hidden layer's units beyond +-0.99, the sums before the first tanh in bins,
+    how often the gate is open; and on M0083's first run, every step, how many first-layer units change sign."""
+    import statistics as st
+    mt = load_mod("montage", os.path.join(HERE, "..", "montage.py"))
+    w = os.path.join(q, "archive", "trials", TRIAL)
+    info = json.load(open(os.path.join(w, "trial.json")))
+    tr = mt.Trace(os.path.join(w, "t-p4-the-siege.bin"))
+    edges = [0, 1, math.atanh(0.99), 5, 10, 20, 50, 100, 200, float("inf")]
+    out = {"trial": TRIAL, "map": "p4-the-siege", "runs": tr.nd, "edges": [round(x, 2) for x in edges[:-1]], "gens": []}
+    for c, g in enumerate(info["gens"]):
+        net = mt.Net(g["bin"], tr.nin, NH, tr.nout)
+        n = s1 = s2 = gate = 0
+        hist = [0] * (len(edges) - 1)
+        us = []
+        for d in range(tr.nd):
+            for t in range(0, tr.champs[c]["lasted"][d], 5):
+                x, _ = tr.mind(c, d, t)
+                u1 = [b + sum(a * v for a, v in zip(r, x)) for r, b in zip(net.w1, net.b1)]
+                h1 = [math.tanh(v) for v in u1]
+                h2 = [math.tanh(b + sum(a * v for a, v in zip(r, h1))) for r, b in zip(net.w2, net.b2)]
+                y = math.tanh(net.b3[3] + sum(a * v for a, v in zip(net.w3[3], h2)))
+                n += 1
+                s1 += sum(abs(v) > 0.99 for v in h1)
+                s2 += sum(abs(v) > 0.99 for v in h2)
+                gate += y > 0
+                for v in u1:
+                    a = abs(v)
+                    us.append(a)
+                    hist[next(k for k in range(len(edges) - 1) if a < edges[k + 1])] += 1
+        out["gens"].append({"id": g["id"][:5], "made": g["made"], "steps": n, "sat1": round(s1 / n / NH, 4),
+                            "sat2": round(s2 / n / NH, 4), "median_u": round(st.median(us), 1),
+                            "gate": round(gate / n, 3), "hist": [round(v / (n * NH), 4) for v in hist]})
+    c = len(info["gens"]) - 1
+    net = mt.Net(info["gens"][c]["bin"], tr.nin, NH, tr.nout)
+    prev, flips, k = None, 0, 0
+    for t in range(tr.champs[c]["lasted"][0]):
+        x, _ = tr.mind(c, 0, t)
+        sg = [b + sum(a * v for a, v in zip(r, x)) > 0 for r, b in zip(net.w1, net.b1)]
+        if prev is not None:
+            flips += sum(p != s for p, s in zip(prev, sg))
+            k += 1
+        prev = sg
+    out["flips"] = round(flips / max(k, 1), 2)
+    out["flip_steps"] = k
+    return out
+
+
+# ---- the plan (Section XIV) as data: the Gantt chart and the table are drawn from this one list ------------------
+# A task starts when the last of what it needs is done and its worker is free. The builder (Claude, each change a
+# pull request Paul merges) does one thing at a time; the bench (one island, between segments, never during one) does
+# one thing at a time; the islands' homes run beside both. A decision of Paul's takes no time, and the chart shows it
+# on the first day it can be made. Days are calendar days and estimates, written before any of it is built.
+PLAN_START = "2026-12-07"
+WHO = {"paul": ("Paul decides", "var(--ink)"), "build": ("built (a pull request)", "var(--s1)"),
+       "bench": ("the bench: one island between segments", "var(--s3)"), "island": ("an island's home trains", "var(--s4)"),
+       "after": ("only if ATTEND wins the trial", "var(--s2)")}
+PLAN = [
+    # id, phase, short (the chart), task (the table), who, days, needs, done when
+    ("D1", "Decide", "anchor M0083, challenger calber 4348", "M0083 the anchor and calber 4348 the challenger, or others", "paul", 0, (), "Paul's word"),
+    ("D2", "Decide", "the 71 senses locked; the compass", "the 71 senses locked as they are, and whether inputs 27-29 (the enemy's compass, unseen) stay", "paul", 0, (), "Paul's word"),
+    ("D3", "Decide", "brain-3: crucible.cu pinned", "brain-3: a version change that pins crucible.cu for the islands", "paul", 0, (), "Paul's word"),
+    ("D4", "Decide", "ranges: E2, temperature, shrink", "the ranges for E2's variations and the new genes (temperature, shrink)", "paul", 0, (), "RANGES has them"),
+    ("D5", "Decide", "one island for ATTEND", "one island for ATTEND for two weeks: a third of GPU training", "paul", 0, (), "Paul's word"),
+    ("L1", "Lock", "register M0083 and 4348", "register M0083 and calber 4348 as TCNET2 files: a hash, the card, an entry in tools/nets.py (which learns M00xx)", "build", 1, ("D1",), "nets.py lists both, hashes match the islands' files"),
+    ("L2", "Lock", "SENSES-71 into SPEC-BRAIN-2", "the table of the 71 senses into treadcore's SPEC-BRAIN-2 as SENSES-71, in a pull request", "build", 1, ("D2",), "the PR merged"),
+    ("L3", "Lock", "brain-3: a segment ships a pinned source", "brain-3: a segment ships the crucible.cu of its version, by hash, not the live file", "build", 1, ("D3",), "two segments' sources hash the same"),
+    ("M1", "Measure", "input switches in crucible", "switches on the inputs in a census build: zero, hold, stale, noise, delay, turn, mirror, shuffle", "build", 2, (), "a switch off plays the anchor's gauntlet to the seed"),
+    ("M2", "Measure", "E1, the sense census", "E1: each group, then each input, zeroed, held and stale, anchor and challenger", "bench", 3, ("M1", "L1"), "a difference +- se for every group"),
+    ("M3", "Measure", "E2, values within ranges", "E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges", "bench", 3, ("M2", "D4"), "the range each sense may be wrong in"),
+    ("M4", "Measure", "E3, turns, mirrors, shuffles", "E3: the ray slots turned, mirrored on mirrored maps, shuffled; the prediction written first", "bench", 2, ("M2",), "the MLP's loss on each, +- se"),
+    ("M5", "Measure", "selection's reliability", "a population scored twice on two seeds; the rank correlation of the two", "build", 1, (), "one number: how reliably selection picks"),
+    ("M6", "Measure", "common random numbers, A/B", "common random numbers behind a switch: one island a week against the others", "island", 7, ("M5",), "the rank correlation, and the gauntlet, with and without"),
+    ("N1", "NEAR's floors", "E1 on 4348: who costs C7, T3", "E1 on calber 4348: which of NEAR's seven senses cost C7 and T3", "bench", 2, ("M2",), "the senses named, +- se"),
+    ("N2", "NEAR's floors", "C7 and T3 won back", "C7 and T3 won back in the NEAR home: task weights or a curriculum from N1", "island", 14, ("N1",), "a NEAR candidate holds every floor"),
+    ("A1", "Build ATTEND", "attend.py, the reference", "tools/report/attend.py: tokens from the 71 inputs, the forward pass, the gene layout; tests of order, masks and absorption", "build", 2, (), "its tests pass; its counts are the cost figure's"),
+    ("A2", "Build ATTEND", "think_attend in crucible.cu", "think_attend under ATTEND=1: online softmax, bearings by recurrence, the memory ring, the tail", "build", 3, ("A1",), "it compiles for sm_61 and sm_86; the static_assert holds"),
+    ("A3", "Build ATTEND", "play(): two shapes", "play() with two shapes: an ATTEND learner against MLP milestones (45,888 bytes)", "build", 2, ("A2",), "an ATTEND net duels M0083"),
+    ("A4", "Build ATTEND", "parity with attend.py", "--parity-net for ATTEND against attend.py", "build", 1, ("A2",), "equal to 1e-5 on 1,000 inputs"),
+    ("A5", "Build ATTEND", "the start: M0083's tail", "the start: M0083's tail transplanted, attention's columns at zero; the temperature genes in Paul's range", "build", 1, ("A3", "D4"), "generation 0 plays; its gate opens"),
+    ("A6", "Build ATTEND", "timed, registers read", "a generation timed and the registers read (-Xptxas -v), between segments", "bench", 1, ("A3",), "seconds a generation, ATTEND against NEAR"),
+    ("A7", "Build ATTEND", "orrery: the ATTEND home", "orrery: the ATTEND home in the planner, its netcard groups, nets.py's shape, the films' forward pass", "build", 2, ("A4",), "a segment runs from the queue"),
+    ("F1", "Films", "every universe's pillboxes", "the films draw every universe: a health bar a run under each pillbox; each run's crates", "build", 2, (), "a trial film with eight bars a pillbox"),
+    ("F2", "Films", "where the tank looks", "where the tank looks: each head's weights drawn round the hull in the trial film", "build", 2, ("A7", "F1"), "a film of ATTEND's generation 0"),
+    ("T1", "Trial", "ATTEND on one island", "ATTEND's home on one island, NEAR's on the other two", "island", 14, ("A5", "A6", "A7", "D5"), "two weeks of generations"),
+    ("T2", "Trial", "the read at equal generations", "the read at equal generations: gauntlet, yardstick, E3, seconds a generation", "build", 1, ("T1", "M4"), "a table, each +- se"),
+    ("G1", "Trial", "continue or stop", "continue or stop: Paul's, on T2", "paul", 0, ("T2",), "Paul's word"),
+    ("R1", "Trial", "its lab report and film", "the trial's lab report and its film", "build", 2, ("T2",), "published"),
+    ("W1", "If ATTEND wins", "AttendNet in treadcore-brain", "AttendNet in treadcore-brain (Rust), TCNET2 spec 2, parity with crucible", "after", 3, ("G1",), "cargo test equal to 1e-5"),
+    ("W2", "If ATTEND wins", "new senses as tokens (E4)", "new senses as tokens (E4): crates, depots, ore", "after", 3, ("G1",), "each new kind's worth +- se"),
+    ("W3", "If ATTEND wins", "E5: senses varied in training", "E5: E2's values and E3's turns drawn afresh in every run", "after", 7, ("W2",), "the gauntlet holds; E3 passes"),
+]
+
+
+def schedule():
+    """Each task's start and end, as days from PLAN_START: a list scheduler in PLAN's order. A task's start is the
+    last of its needs' ends, and, for the builder and the bench, the day its worker is free. `by` is what set the
+    start, so the path to the gate can be read back."""
+    import datetime as dt
+    t0 = dt.date.fromisoformat(PLAN_START)
+    free = {"build": 0, "bench": 0}
+    last = {"build": None, "bench": None}
+    worker = {"build": "build", "bench": "bench", "after": "build"}      # after the gate, the builder again
+    S = {}
+    for tid, phase, short, task, who, days, needs, done in PLAN:
+        start, by = 0, None
+        for n in needs:
+            if by is None or S[n]["end"] > start:
+                start, by = S[n]["end"], n
+        wk = worker.get(who)
+        if wk and free[wk] > start:
+            start, by = free[wk], last[wk]
+        end = start + days
+        if wk:
+            free[wk], last[wk] = end, tid
+        S[tid] = {"id": tid, "phase": phase, "short": short, "task": task, "who": who, "days": days, "needs": list(needs),
+                  "done": done, "start": start, "end": end, "by": by,
+                  "from": (t0 + dt.timedelta(days=start)).isoformat(), "to": (t0 + dt.timedelta(days=end)).isoformat()}
+    path, k = [], "G1"
+    while k:
+        path.append(k)
+        k = S[k]["by"]
+    for k in S:
+        S[k]["path"] = k in path
+    return {"start": PLAN_START, "tasks": [S[p[0]] for p in PLAN], "path": path[::-1]}
+
+
+def plan_table(D):
+    """The plan as the report's Markdown table (printed by --plan-table, pasted into Section XIV)."""
+    import datetime as dt
+    f = lambda s: dt.date.fromisoformat(s).strftime("%-d %b")
+    o = ["| | Task | Who | Needs | Days | When | Done when |", "|---|---|---|---|---|---|---|"]
+    for t in D["plan"]["tasks"]:
+        when = f(t["from"]) if t["days"] == 0 else "%s to %s" % (f(t["from"]), f(t["to"]))
+        who = {"paul": "Paul", "build": "a PR", "bench": "the bench", "island": "an island", "after": "a PR, after G1"}[t["who"]]
+        o.append(("| %s | %s | %s | %s | %s | %s | %s |" % ("**%s**" % t["id"] if t["path"] else t["id"], t["task"], who,
+                                                      ", ".join(t["needs"]) or "—", t["days"] or "—", when, t["done"])).replace("+-", "±"))
+    return "\n".join(o)
+
+
+# ---- the second edition's figures ---------------------------------------------------------------------------------
+
+def time_axis(o, t0, t1, sx, y0, y1, labels=True, ylab=None):
+    """Mondays as faint lines; their dates under the last panel."""
+    import datetime as dt
+    d = dt.date.fromtimestamp(t0)
+    d += dt.timedelta(days=(7 - d.weekday()) % 7)
+    while epoch(d.isoformat()) < t1:
+        x = sx(epoch(d.isoformat()))
+        o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" class="grid" style="stroke-dasharray:2 3"/>' % (x, y0, x, y1))
+        if labels:
+            o.append('<text x="%.1f" y="%d" class="tick" text-anchor="middle">%s</text>' % (x, (ylab or y1) + 14, d.strftime("%-d %b")))
+        d += dt.timedelta(days=7)
+
+
+def fig_growth(D, pf, hm):
+    """Five weeks of training, four panels on one time axis: the population's mean pay at each segment's end, the
+    yardstick's win share, pillboxes taken a run, and seconds a generation. One point an island a day; the line
+    breaks where the home changes, because a home changes what is paid and what is played."""
+    T = D["training"]
+    homes = T["homes"]
+    t0 = epoch(homes[0]["from"]) - 3600 * 6
+    t1 = epoch(homes[-1]["to"]) + 3600 * 12
+    W, L, R = 900, 58, 16
+    sx = lambda t: L + (W - L - R) * (t - t0) / (t1 - t0)
+    panels = [("mean", "the population's mean pay at a segment's end (each home pays its own way)", -1.5, 4.0, (-1, 0, 1, 2, 3, 4)),
+              ("yard", "the yardstick: share of duels won against the fixed scripted tank", 0.0, 1.0, (0, 0.25, 0.5, 0.75, 1.0)),
+              ("pill", "pillboxes taken a run (the world's homes)", 0.0, 0.5, (0, 0.25, 0.5)),
+              ("spg", "seconds a generation (a segment's hours over its generations)", 0.0, 240.0, (0, 60, 120, 180, 240))]
+    PH, GAP, TOP = 120, 46, 74
+    o = []
+    # The homes: a band each, alternately shaded, named across the top.
+    yb = TOP + len(panels) * (PH + GAP) - GAP
+    for k, h in enumerate(homes):
+        a, b = sx(epoch(h["from"])), sx(epoch(h["to"]))
+        if k % 2 == 0:
+            o.append('<rect x="%.1f" y="%d" width="%.1f" height="%d" style="fill:var(--line);opacity:.35"/>' % (a, TOP - 16, max(b - a, 2), yb - TOP + 16))
+        if b - a > 30:
+            o.append('<text x="%.1f" y="%d" class="lab" text-anchor="middle">%s</text>' % ((a + b) / 2, TOP - 24, e(h["short"])))
+        else:
+            o.append('<text x="%.1f" y="%d" class="tick" text-anchor="start">%s</text>' % ((a + b) / 2 + 4, TOP - 40, e(h["short"])))
+            o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" style="stroke:var(--dim);stroke-width:1"/>' % ((a + b) / 2, TOP - 44, (a + b) / 2, TOP - 18))
+    o.append('<text x="%d" y="14" class="lab">the home (what is played and paid) above; one point an island a day, the median of its segments</text>' % L)
+    for pi, (key, title, lo, hi, ticks) in enumerate(panels):
+        y0 = TOP + pi * (PH + GAP)
+        sy = lambda v, y0=y0, lo=lo, hi=hi: y0 + PH - PH * (min(max(v, lo), hi) - lo) / (hi - lo)
+        o.append('<text x="%d" y="%d" class="lab">%s</text>' % (L, y0 - 4 if pi else y0 - 4, e(title)))
+        for v in ticks:
+            o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" class="%s"/>' % (L, sy(v), W - R, sy(v), "zero" if v == 0 else "grid"))
+            o.append('<text x="%d" y="%.1f" class="tick" text-anchor="end">%s</text>' % (L - 6, sy(v) + 4, ("%g" % v)))
+        time_axis(o, t0, t1, sx, y0, y0 + PH, labels=(pi == len(panels) - 1))
+        for isl in ISLANDS:
+            for hi_ in range(len(homes)):
+                pts = [p for p in T["points"] if p["island"] == isl and p["home"] == hi_ and p[key] is not None]
+                if not pts:
+                    continue
+                if len(pts) > 1:
+                    o.append('<polyline points="%s" class="ln" style="stroke:%s;stroke-width:1.6"/>' % (
+                        " ".join("%.1f,%.1f" % (sx(epoch(p["t"])), sy(p[key])) for p in pts), ISLE_COL[isl]))
+                for p in pts:
+                    tip = "%s, %s (%s home): %s %s, the median of %d segment%s" % (
+                        isl.split("-")[0], p["t"][:10], homes[hi_]["short"], key == "spg" and "%.0f s a generation" % p[key] or "%.3f" % p[key],
+                        {"mean": "mean pay", "yard": "of yardstick duels won", "pill": "pillboxes a run", "spg": ""}[key], p["segments"], "" if p["segments"] == 1 else "s")
+                    o.append('<g class="mk"><title>%s</title><circle cx="%.1f" cy="%.1f" r="2.6" style="fill:%s"/><circle cx="%.1f" cy="%.1f" r="7" class="hit"/></g>' % (
+                        e(tip), sx(epoch(p["t"])), sy(p[key]), ISLE_COL[isl], sx(epoch(p["t"])), sy(p[key])))
+    # Pull request #5 on the seconds panel.
+    y0 = TOP + 3 * (PH + GAP)
+    xp = sx(epoch("2026-12-04T08:30"))
+    o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3"/>' % (xp, y0, xp, y0 + PH))
+    o.append('<text x="%.1f" y="%d" class="tick halo" text-anchor="end">PR #5 merged</text>' % (xp - 4, y0 + 12))
+    H = yb + 22
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="Five weeks of training across six homes: mean pay, yardstick wins, pillboxes taken, seconds a generation, per island">%s</svg>' % (W, H, "".join(o))
+    key = pf.legend([(ISLE_COL[i], i.split("-")[0]) for i in ISLANDS])
+    return hm.frame(pf, svg, key)
+
+
+def fig_ladder(D, pf, hm):
+    """The world ladder: every milestone by the day it was made, a step each, coloured by the island that made it;
+    the four days since M0083 marked with the elections they refused."""
+    ms = [m for m in D["milestones"]]
+    T = D["training"]
+    t0 = epoch(ms[0]["made"]) - 86400
+    t1 = epoch(T["homes"][-1]["to"]) + 3600 * 12
+    W, L, R, TOP, PH = 900, 46, 16, 30, 250
+    sx = lambda t: L + (W - L - R) * (t - t0) / (t1 - t0)
+    sy = lambda v: TOP + PH - PH * v / 90.0
+    o = []
+    for v in (0, 20, 40, 60, 80):
+        o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" class="%s"/>' % (L, sy(v), W - R, sy(v), "zero" if v == 0 else "grid"))
+        o.append('<text x="%d" y="%.1f" class="tick" text-anchor="end">%d</text>' % (L - 6, sy(v) + 4, v))
+    time_axis(o, t0, t1, sx, TOP, TOP + PH)
+    pts = []
+    for k, m in enumerate(ms):
+        pts.append((sx(epoch(m["made"])), sy(k + 1)))
+    path = "M%.1f,%.1f" % (sx(t0), sy(0))
+    for x, y in pts:
+        path += " H%.1f V%.1f" % (x, y)
+    path += " H%.1f" % sx(t1)
+    o.append('<path d="%s" style="fill:none;stroke:var(--dim);stroke-width:1.4"/>' % path)
+    for (x, y), m in zip(pts, ms):
+        tip = "%s, made %s by %s at generation %s%s" % (m["id"], m["made"][:16].replace("T", " "), (m["island"] or "?").split("-")[0],
+                                                       format(m["generation"] or 0, ","), " (carried from an older home)" if m["carried"] else "")
+        o.append('<g class="mk"><title>%s</title><circle cx="%.1f" cy="%.1f" r="3.6" class="pt" style="fill:%s"/><circle cx="%.1f" cy="%.1f" r="8" class="hit"/></g>' % (
+            e(tip), x, y, ISLE_COL.get(m["island"], "var(--dim)"), x, y))
+    xm, ym = pts[-1]
+    since = [x for x in T["elections"] if x["t"] > ms[-1]["made"][:16]]
+    o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%d" style="fill:var(--s2);opacity:.10"/>' % (xm, TOP, sx(t1) - xm, PH))
+    o.append('<text x="%.1f" y="%.1f" class="lab" text-anchor="end">M0083, 30 November: %d elections since, none won</text>' % (xm - 8, ym - 10, len(since)))
+    o.append('<text x="%d" y="18" class="lab">milestones on the world ladder, one step each (M0001 to M0083)</text>' % L)
+    H = TOP + PH + 24
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="The world ladder: 83 milestones by date and island; none since 30 November">%s</svg>' % (W, H, "".join(o))
+    key = pf.legend([(ISLE_COL[i], "made on " + i.split("-")[0]) for i in ISLANDS])
+    return hm.frame(pf, svg, key)
+
+
+def fig_elect(D, pf, hm):
+    """Left: every election since the forest home (6 November) by its head-to-head margin over the newest milestone,
+    refused grey and elected blue, NEAR's ringed; the line a candidate must clear (+2 se). Right: why the candidates
+    since M0083 were refused, one bar a floor (a candidate may fall under several), and the rest."""
+    el = D["training"]["elections"]
+    t0, t1 = epoch(el[0]["t"]) - 3600 * 12, epoch(el[-1]["t"]) + 3600 * 12
+    W1, L, TOP, PH = 600, 46, 30, 260
+    lo, hi = -10.0, 40.0
+    sx = lambda t: L + (W1 - L - 10) * (t - t0) / (t1 - t0)
+    sy = lambda v: TOP + PH - PH * (min(max(v, lo), hi) - lo) / (hi - lo)
+    o = ['<text x="%d" y="18" class="lab">each election: head to head against the newest milestone (se); clipped at -10 and +40</text>' % L]
+    for v in (-10, 0, 10, 20, 30, 40):
+        o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" class="%s"/>' % (L, sy(v), W1 - 10, sy(v), "zero" if v == 0 else "grid"))
+        o.append('<text x="%d" y="%.1f" class="tick" text-anchor="end">%+d</text>' % (L - 6, sy(v) + 4, v) if v else '<text x="%d" y="%.1f" class="tick" text-anchor="end">0</text>' % (L - 6, sy(v) + 4))
+    time_axis(o, t0, t1, sx, TOP, TOP + PH)
+    o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3"/>' % (L, sy(2), W1 - 10, sy(2)))
+    for x in sorted(el, key=lambda x: x["made"]):
+        if x["se"] is None:
+            continue
+        cx, cy = sx(epoch(x["t"])), sy(x["se"])
+        why = "elected" if x["made"] else ("refused: under " + ", ".join(x["floors"]) if x["floors"] else "refused: margin or bar")
+        tip = "%s, %s (%s home), generation %s: head to head %+.1f se against %s, yardstick %+.2f z; %s" % (
+            x["t"].replace("T", " "), x["island"].split("-")[0], x["home"], format(x["gen"], ","), x["se"], x["against"], x["zy"] or 0, why)
+        if x["made"]:
+            mark = '<circle cx="%.1f" cy="%.1f" r="4" class="pt" style="fill:var(--s1)"/>' % (cx, cy)
+        elif x["home"] == "NEAR":
+            mark = '<circle cx="%.1f" cy="%.1f" r="5" style="fill:none;stroke:var(--s2);stroke-width:2"/>' % (cx, cy)
+        else:
+            mark = '<circle cx="%.1f" cy="%.1f" r="2.2" style="fill:var(--dim);opacity:.55"/>' % (cx, cy)
+        o.append('<g class="mk"><title>%s</title>%s<circle cx="%.1f" cy="%.1f" r="6" class="hit"/></g>' % (e(tip), mark, cx, cy))
+    near = [x for x in el if x["home"] == "NEAR"]
+    if near:
+        o.append('<text x="%.1f" y="%.1f" class="tick halo" text-anchor="end">the NEAR home: +27 to +33 se, refused</text>' % (sx(epoch(near[0]["t"])) - 10, sy(31) + 4))
+    # Right: the floors since M0083.
+    m83 = D["milestones"][-1]["made"][:16]
+    since = [x for x in el if x["t"] > m83]
+    cnt = {}
+    for x in since:
+        for f in set(x["floors"]):
+            cnt[f] = cnt.get(f, 0) + 1
+    rest = sum(1 for x in since if not x["floors"])
+    names = {"C7": "C7 a pillbox from outside its ring", "T3": "T3 build a base", "M0": "M0 round the corner", "T1": "T1 take ground",
+             "M3": "M3 a maze", "N0": "N0 the narrows", "T2": "T2 hold ground", "M1": "M1 the S maze", "K3": "K3 the unravelling"}
+    bars = sorted(cnt.items(), key=lambda kv: -kv[1])[:8] + [("—", rest)]
+    X0, BW, RH = W1 + 30, 150, 26
+    o.append('<text x="%d" y="18" class="lab">the %d refused since M0083: why</text>' % (X0, len(since)))
+    top = max(v for _, v in bars)
+    for i, (f, v) in enumerate(bars):
+        y = TOP + 6 + i * RH
+        lab = names.get(f, f) if f != "—" else "beat no milestone by 2 se, or the bar"
+        o.append('<text x="%d" y="%d" class="tick">%s</text>' % (X0, y + 2, e(lab)))
+        o.append('<g class="mk"><title>%s</title><rect x="%d" y="%d" width="%.1f" height="9" rx="2" style="fill:%s"/><rect x="%d" y="%d" width="%d" height="%d" class="hit"/></g>' % (
+            e("%s: %d of the %d" % (lab, v, len(since))), X0, y + 6, max(BW * v / top, 1.5), "var(--s2)" if f != "—" else "var(--same)", X0, y - 10, BW + 60, RH))
+        o.append('<text x="%.1f" y="%d" class="tick">%d</text>' % (X0 + BW * v / top + 5, y + 15, v))
+    H = TOP + PH + 24
+    W = X0 + BW + 80
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="Every election by head-to-head margin; why the candidates since M0083 were refused">%s</svg>' % (W, H, "".join(o))
+    key = pf.legend([("var(--s1)", "elected: a milestone"), ("var(--dim)", "refused"), ("var(--s2)", "the NEAR home's candidates (ringed), and the floors"),
+                     ("var(--ink)", "dashed: +2 se ahead, one of the two ways to step forward")])
+    return hm.frame(pf, svg, key)
+
+
+def fig_switch(D, pf, hm):
+    """Left: trial 0028's twelve generations, the share of each layer's units beyond +-0.99 (one scale, 90 to 100%).
+    Right: where M0020's and M0083's first-layer sums fall before the tanh; past 2.65 a unit reads +-0.99."""
+    G = D["trace"]["gens"]
+    W, L, TOP, PH, PW = 900, 50, 34, 220, 380
+    sx = lambda i: L + 14 + (PW - 28) * i / (len(G) - 1)
+    sy = lambda v: TOP + PH - PH * (max(v, 0.9) - 0.9) / 0.1
+    o = ['<text x="%d" y="16" class="lab">units at +-1 (beyond 0.99), each generation of trial %s on P4</text>' % (L, D["trace"]["trial"])]
+    for v in (0.9, 0.925, 0.95, 0.975, 1.0):
+        o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" class="grid"/>' % (L, sy(v), L + PW, sy(v)))
+        o.append('<text x="%d" y="%.1f" class="tick" text-anchor="end">%g%%</text>' % (L - 6, sy(v) + 4, round(v * 100, 1)))
+    for key, col, name in (("sat1", "var(--s1)", "first layer"), ("sat2", "var(--s3)", "second layer")):
+        o.append('<polyline points="%s" class="ln" style="stroke:%s"/>' % (" ".join("%.1f,%.1f" % (sx(i), sy(g[key])) for i, g in enumerate(G)), col))
+        for i, g in enumerate(G):
+            o.append('<g class="mk"><title>%s</title><circle cx="%.1f" cy="%.1f" r="4" class="pt" style="fill:%s"/><circle cx="%.1f" cy="%.1f" r="9" class="hit"/></g>' % (
+                e("%s (%s): %s %.1f%% at +-1; median sum before the tanh %.0f; the gate open %.0f%% of steps; %d steps read" % (
+                    g["id"], g["made"][:10], name, 100 * g[key], g["median_u"], 100 * g["gate"], g["steps"])), sx(i), sy(g[key]), col, sx(i), sy(g[key])))
+        o.append('<text x="%.1f" y="%.1f" class="tick halo" text-anchor="end">%s</text>' % (sx(len(G) - 1) + 4, sy(G[-1][key]) + (16 if key == "sat1" else -9), name))
+    for i, g in enumerate(G):
+        if i in (0, len(G) - 1) or i % 3 == 0:
+            o.append('<text x="%.1f" y="%d" class="tick" text-anchor="middle">%s</text>' % (sx(i), TOP + PH + 16, g["id"]))
+    # Right: the histogram.
+    X0 = L + PW + 70
+    edges = D["trace"]["edges"]
+    labs = ["0-1", "1-2.65", "2.65-5", "5-10", "10-20", "20-50", "50-100", "100-200", "200+"]
+    a, b = G[0]["hist"], G[-1]["hist"]
+    top = 0.4
+    BW = (W - X0 - 10) / len(labs)
+    syh = lambda v: TOP + PH - PH * min(v, top) / top
+    o.append('<text x="%d" y="16" class="lab">|sum before the first tanh|, the share of unit-steps</text>' % X0)
+    for v in (0, 0.1, 0.2, 0.3, 0.4):
+        o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" class="%s"/>' % (X0, syh(v), W - 10, syh(v), "zero" if v == 0 else "grid"))
+        o.append('<text x="%d" y="%.1f" class="tick" text-anchor="end">%d%%</text>' % (X0 - 6, syh(v) + 4, v * 100))
+    for k, lab in enumerate(labs):
+        x = X0 + k * BW
+        for j, (v, col, gid) in enumerate(((a[k], "var(--same)", G[0]["id"]), (b[k], "var(--s1)", G[-1]["id"]))):
+            o.append('<g class="mk"><title>%s</title><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="2" style="fill:%s"/><rect x="%.1f" y="%d" width="%.1f" height="%d" class="hit"/></g>' % (
+                e("%s: %.1f%% of its unit-steps had |sum| in %s" % (gid, 100 * v, lab)), x + 3 + j * (BW / 2 - 2), syh(v), BW / 2 - 4, max(syh(0) - syh(v), 0.5), col, x, TOP, BW, PH))
+        o.append('<text x="%.1f" y="%d" class="tick" text-anchor="middle">%s</text>' % (x + BW / 2, TOP + PH + 16, lab))
+    xs = X0 + 2 * BW
+    o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3"/>' % (xs, TOP, xs, TOP + PH))
+    o.append('<text x="%.1f" y="%d" class="tick halo">a switch past here</text>' % (xs + 4, TOP + 12))
+    H = TOP + PH + 26
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="How switch-like each generation is: units at plus or minus one, and the sums before the tanh">%s</svg>' % (W, H, "".join(o))
+    key = pf.legend([("var(--s1)", "first layer; M0083 (right)"), ("var(--s3)", "second layer"), ("var(--same)", "M0020, 6 November (right)")])
+    return hm.frame(pf, svg, key)
+
+
+def fig_goal(D, pf, hm):
+    """The whole picture for a reader new to it: the game wants a brain, crucible breeds it on the islands, the
+    judges pick, the game gets it back; and the three questions of this report on that loop."""
+    W, H = 900, 500
+    o = [hm.DEFS]
+    o.append(hm.box(20, 20, 200, 120, "1. The game", ["treadcore: tanks, pillboxes,", "bases, ore, a city to win.", "It needs a driver for", "every tank it does not have"]))
+    o.append(hm.box(250, 20, 200, 120, "2. The brain", ["a small net beside", "hand-written rules: it reads", "71 senses, corrects the rules,", "10 times a game-second"]))
+    o.append(hm.box(480, 20, 200, 120, "3. The trainer", ["crucible on three GPUs:", "2,048 brains a generation,", "each in 256 worlds of its own;", "the best breed the next"], "box-on"))
+    o.append(hm.box(710, 20, 170, 120, "4. The judges", ["gauntlet: 24 tests", "yardstick: a fixed bot", "head to head: the", "newest milestone"]))
+    o.append('<path d="M220,80 L248,80" class="arr"/><path d="M450,80 L478,80" class="arr"/><path d="M680,80 L708,80" class="arr"/>')
+    o.append('<path d="M795,140 C795,190 120,190 120,142" class="arr-on"/>')
+    o.append('<text x="458" y="186" class="t-s" text-anchor="middle">a milestone: the brain the game gets back, and the bar the next one must clear</text>')
+    o.append('<text x="20" y="226" class="t-h">This report\'s three questions, on that loop</text>')
+    o.append(hm.box(20, 240, 270, 150, "Lock", ["Can we fix one generation and one", "set of senses, and improve from", "there? Yes: M0083 has held since", "30 November and the 71 senses", "fill the GPU's 48 KB already."], "box-ok"))
+    o.append(hm.box(315, 240, 270, 150, "Look (attention)", ["Let the brain choose, each tenth", "of a second, which senses matter", "now. DeepSeek's compressed form", "fits: 5,370 weights against 6,144.", "How to build it is planned below."], "box-on"))
+    o.append(hm.box(610, 240, 270, 150, "Worlds", ["One world per tank? Already:", "524,288 a generation, none shared.", "The films drew one set of", "pillboxes; they will draw each.", "Fairer dice speed selection."], "box-ok"))
+    o.append(hm.box(20, 410, 860, 72, "The goal", [
+        "a tank that plays treadcore as a good player does: finds its way, takes a pillbox, builds a base, wins a duel;",
+        "learned by the fleet rather than written by hand, and measured at every step against the one before it"], "box-warn"))
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="The whole picture: the game, the brain, the trainer, the judges; lock, look and worlds">%s</svg>' % (W, H, "".join(o))
+    return hm.frame(pf, svg)
+
+
+def fig_loop(D, pf, hm):
+    """One generation as a loop, and the slower loops round it: the hall of fame, the segment, the election."""
+    W, H = 900, 520
+    o = [hm.DEFS]
+    cx, cy, r = 265, 262, 180
+    steps = [("2,048 brains", ["one CUDA block each"]),
+             ("each plays 256 runs", ["128 duels, 128 tasks;", "each run its own world"]),
+             ("a score each", ["the mean pay of", "its 256 runs"]),
+             ("the best quarter", ["512 parents; the best", "16 kept unchanged"]),
+             ("2,032 children", ["a parent's copy plus", "noise on every weight"])]
+    pos = []
+    for k in range(5):
+        a = -math.pi / 2 + 2 * math.pi * k / 5
+        pos.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    for k in range(5):
+        (x1, y1), (x2, y2) = pos[k], pos[(k + 1) % 5]
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        bx, by = mx + (mx - cx) * 0.18, my + (my - cy) * 0.18
+        f = 0.36
+        o.append('<path d="M%.1f,%.1f Q%.1f,%.1f %.1f,%.1f" class="arr-on"/>' % (x1 + (x2 - x1) * f, y1 + (y2 - y1) * f, bx, by, x2 - (x2 - x1) * f, y2 - (y2 - y1) * f))
+    for k, (x, y) in enumerate(pos):
+        head, lines = steps[k]
+        o.append(hm.box(int(x - 80), int(y - 34), 160, 68, head, lines, "box-on" if k == 3 else "box"))
+    o.append('<text x="%d" y="%d" class="t-h" text-anchor="middle">a generation</text>' % (cx, cy - 6))
+    o.append('<text x="%d" y="%d" class="t-s" text-anchor="middle">98 to 144 s on one card</text>' % (cx, cy + 12))
+    o.append('<text x="%d" y="%d" class="t-s" text-anchor="middle">(NEAR, before PR #5)</text>' % (cx, cy + 28))
+    o.append(hm.box(540, 20, 340, 110, "Every 5 generations", ["the champion joins the hall of fame (4,096 kept);", "a member's opponent: 50% a scripted bot,", "20% a ladder milestone, 30% the hall"]))
+    o.append(hm.box(540, 150, 340, 110, "Every 100 generations: a segment", ["3 to 4 hours; it ends with the champion played", "on the gauntlet (24 tests), the yardstick and", "head to head; islands swap their best (migrants)"]))
+    o.append(hm.box(540, 280, 340, 130, "An election: a milestone, or kept", ["hold every gauntlet floor (no skill lost), the", "yardstick -2 z or better, and step forward: the", "gauntlet over the bar, or +2 se head to head.", "3 hours dry: the best that held and stepped", "forward is made one (33 of the 83 so far)"], "box-warn"))
+    o.append(hm.box(540, 430, 340, 72, "The clocks", ["a step 0.1 s of game; a run up to 120 s of game;", "a generation 2 min; a segment 3-4 h; a milestone 9 h"]))
+    o.append('<path d="M538,75 C500,75 480,120 470,166" class="arr"/>')
+    o.append('<path d="M710,130 L710,148" class="arr"/><path d="M710,260 L710,278" class="arr"/>')
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="One generation as a loop of five steps, and the hall of fame, segment and election round it">%s</svg>' % (W, H, "".join(o))
+    return hm.frame(pf, svg)
+
+
+def fig_look(D, pf, hm):
+    """Attention, as a picture: one scene round a tank and the 31 tokens it would make; four heads' weights over them.
+    A sketch: ATTEND is not built, so no head has learned anything; the weights are drawn to show the idea."""
+    W, H = 900, 450
+    o = [hm.DEFS]
+    cx, cy, R = 200, 225, 150
+    o.append('<text x="20" y="20" class="lab">a scene round the tank (a sketch, not a measurement)</text>')
+    o.append('<circle cx="%d" cy="%d" r="%d" style="fill:none;stroke:var(--line);stroke-width:1"/>' % (cx, cy, R))
+    walls = [0.95, 0.55, 0.35, 0.3, 0.6, 1.0, 1.0, 0.8, 0.45, 0.4, 0.7, 1.0]          # the ray's free share, slot r at r x 30 deg
+    for k, f in enumerate(walls):
+        a = -math.pi / 2 + k * math.pi / 6
+        x, y = cx + R * f * math.cos(a), cy + R * f * math.sin(a)
+        o.append('<line x1="%d" y1="%d" x2="%.1f" y2="%.1f" style="stroke:var(--dim);stroke-width:1.2"/>' % (cx, cy, x, y))
+        o.append('<circle cx="%.1f" cy="%.1f" r="2.5" style="fill:var(--dim)"/>' % (x, y))
+        o.append('<text x="%.1f" y="%.1f" class="tick" text-anchor="middle">%d</text>' % (cx + (R + 12) * math.cos(a), cy + (R + 12) * math.sin(a) + 4, k))
+    o.append('<rect x="%d" y="%d" width="16" height="22" rx="3" style="fill:var(--s1)"/>' % (cx - 8, cy - 11))
+    things = [("enemy", 55, 0.75, "var(--s2)"), ("pillbox", 200, 0.62, "var(--ink)"), ("waypoint", -35, 0.45, "var(--s3)")]
+    for name, deg, f, col in things:
+        a = math.radians(deg - 90)
+        x, y = cx + R * f * math.cos(a), cy + R * f * math.sin(a)
+        o.append('<circle cx="%.1f" cy="%.1f" r="7" style="fill:%s"/>' % (x, y, col))
+        o.append('<text x="%.1f" y="%.1f" class="tick halo">%s</text>' % (x + 10, y + 4, name))
+    # Right: the heads' weights over the tokens.
+    toks = ["r%d" % k for k in range(12)] + ["w%d" % k for k in range(5)] + ["aL", "aS", "aR", "E", "P", "W"] + ["m%d" % k for k in range(8)]
+    sketch = {"threat": {"E": .55, "r2": .12, "P": .2, "r1": .05},
+              "the way": {"W": .4, "w1": .12, "w2": .14, "aS": .12, "aL": .08, "r11": .06},
+              "resupply": {"P": .35, "r6": .15, "m2": .2, "m5": .15},
+              "the past": {"m0": .3, "m1": .25, "m3": .15, "E": .1}}
+    X0, Y0, CW, RH = 410, 76, 15, 64
+    o.append('<text x="%d" y="20" class="lab">four heads; a cell a token, darker = more weight (each row sums to 1)</text>' % X0)
+    for j, t in enumerate(toks):
+        o.append('<text x="%.1f" y="%d" class="tick" text-anchor="middle" style="font-size:9px">%s</text>' % (X0 + j * CW + CW / 2, Y0 - 8, t))
+    for i, (head, wts) in enumerate(sketch.items()):
+        y = Y0 + i * RH + 18
+        o.append('<text x="%d" y="%d" class="t-s">head %d, "%s"?</text>' % (X0, y - 5, i + 1, head))
+        rest = (1 - sum(wts.values())) / (len(toks) - len(wts))
+        for j, t in enumerate(toks):
+            v = wts.get(t, rest)
+            o.append('<g class="mk"><title>%s</title><rect x="%.1f" y="%d" width="%d" height="26" rx="2" style="fill:var(--s1);fill-opacity:%.2f;stroke:var(--line);stroke-width:.5"/></g>' % (
+                e("head '%s' on %s: %.2f (a sketch)" % (head, t, v)), X0 + j * CW, y, CW - 2, min(0.06 + 1.6 * v, 1)))
+    for k, l in enumerate(("r rays 0-11, w whiskers, a arcs (left, straight, right), E the enemy,",
+                           "P the pillbox, W the waypoint, m memories (m0 the newest)",
+                           "The names are guesses of what a head might learn: the crucible decides;",
+                           "E3 and the films would show what each head does.")):
+        o.append('<text x="%d" y="%d" class="t-s">%s</text>' % (X0, Y0 + 4 * RH + 30 + 17 * k, e(l)))
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="A sketch of attention: a scene round the tank and four heads\' weights over its 31 tokens">%s</svg>' % (W, H, "".join(o))
+    return hm.frame(pf, svg)
+
+
+def fig_perm(D, pf, hm):
+    """E3 in a picture: the twelve ray slots as the net reads them, as they are, turned by 30 degrees, mirrored and
+    shuffled. The MLP reads slot i with weights of its own; ATTEND reads each ray with its bearing, as a set."""
+    W, H = 900, 300
+    o = [hm.DEFS]
+    vals = [0.95, 0.55, 0.35, 0.3, 0.6, 1.0, 1.0, 0.8, 0.45, 0.4, 0.7, 1.0]
+    rows = [("as it is", list(range(12))), ("turned 30 degrees", [(k - 1) % 12 for k in range(12)]),
+            ("mirrored", [(12 - k) % 12 for k in range(12)]), ("shuffled", [3, 9, 0, 7, 11, 1, 5, 10, 2, 8, 6, 4])]
+    X0, Y0, CW, RH = 150, 40, 30, 52
+    o.append('<text x="20" y="20" class="lab">the twelve ray slots (wall nearness); the number in a cell is the ray it holds</text>')
+    for i, (name, perm) in enumerate(rows):
+        y = Y0 + i * RH
+        o.append('<text x="20" y="%d" class="t-s">%s</text>' % (y + 20, e(name)))
+        for k in range(12):
+            r = perm[k]
+            v = vals[r]
+            o.append('<g class="mk"><title>%s</title><rect x="%d" y="%d" width="%d" height="30" rx="3" style="fill:var(--s1);fill-opacity:%.2f;stroke:var(--line)"/>' % (
+                e("slot %d holds ray %d (bearing %d deg), free share %.2f" % (k, r, r * 30, v)), X0 + k * CW, y, CW - 3, 0.15 + 0.8 * (1 - v)))
+            o.append('<text x="%.1f" y="%d" class="tick" text-anchor="middle">%d</text></g>' % (X0 + k * CW + (CW - 3) / 2, y + 19, r))
+    o.append(hm.box(530, 34, 350, 100, "Today's MLP", ["slot k has 48 weights of its own;", "a turn or a shuffle feeds each slot's weights", "another ray: the answer changes (predicted)"], "box-warn"))
+    o.append(hm.box(530, 150, 350, 120, "ATTEND", ["each ray is a token with its own bearing;", "one shared reader, a sum over tokens:", "a shuffle changes nothing; a turn turns", "the answer with it (tested, E3)"], "box-ok"))
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="The ray slots as they are, turned, mirrored and shuffled; what each net makes of them">%s</svg>' % (W, H, "".join(o))
+    return hm.frame(pf, svg)
+
+
+def fig_code(D, pf, hm):
+    """Where ATTEND is built: the files in each repository and what changes in each; the reference model's fixtures
+    tie the three together."""
+    W, H = 900, 560
+    o = [hm.DEFS]
+    o.append(hm.box(20, 20, 420, 300, "treadcore: crucible/src/crucible.cu (CUDA)", [
+        "ATTEND=1      a build flag; needs NAV and NEAR (71 in)",
+        "NW_ATT        5,370 genes; static_assert: ATT + MLP",
+        "              fit 48 KB (45,888 bytes)",
+        "tokens        23 gathered from in[71]; no new sense",
+        "think_attend  latent, bearing turn, 4 heads,",
+        "              online softmax, memory ring, tail",
+        "play()        an ATTEND learner; an MLP or ATTEND",
+        "              opponent, by its kind",
+        "breed()       unchanged: every gene sigma 0.03",
+        "seed          M0083's tail; attention's columns 0",
+        "parity_think  ATTEND's fixture (TCNET2 spec 2)",
+        "trace_play    each head's weights, followed run"], mono=tuple(range(12))))
+    o.append(hm.box(460, 20, 420, 160, "orrery (Python)", [
+        "tools/report/attend.py  the reference forward pass",
+        "tools/plans/treadcore.py  the ATTEND home, its flags",
+        "tools/report/netcard.py  groups: kinds, heads, tail",
+        "tools/nets.py  M00xx and ATTEND shapes registered",
+        "montage.py, gen_trial.py  head maps round the hull",
+        "                   and every universe's pillboxes"], mono=tuple(range(6))))
+    o.append(hm.box(460, 200, 420, 120, "treadcore-brain (Rust), after the trial", [
+        "onenet.rs     TCNET2 spec 2: ATTEND's layout",
+        "attend.rs     AttendNet::think, the same sums",
+        "onenet_brain  plays either kind by the file",
+        "cargo test    parity with crucible, 1e-5"], "box-warn", mono=(0, 1, 2, 3)))
+    o.append(hm.box(20, 350, 860, 90, "One reference, three targets", [
+        "attend.py writes fixtures (weights, 1,000 inputs, the outputs it computes); crucible's --parity-net and cargo test",
+        "each compute their own and must agree to 1e-5. The films use attend.py itself, so a film shows the net that played."], "box-on"))
+    o.append('<path d="M230,348 L230,322" class="arr-on"/><path d="M670,348 L670,322" class="arr-on"/>')
+    o.append(hm.box(20, 460, 860, 80, "What does not change", [
+        "the senses, the rules, the gate, the worlds, the pay, selection and mutation, the gauntlet and the elections;",
+        "GAME_VERSION (no rule of the game changes); the MLP homes, which go on training on the other islands"], "box-ok"))
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="Where ATTEND is built: crucible.cu, orrery and treadcore-brain, tied by one reference">%s</svg>' % (W, H, "".join(o))
+    return hm.frame(pf, svg)
+
+
+def fig_smem(D, pf, hm):
+    """The 48 KB a block may use: the learner's genes and its opponent's, for each pairing, against 49,152 bytes."""
+    ds = {d["key"]: d for d in D["costs"]["designs"]}
+    pairs = [("today: MLP against MLP", ds["mlp"]["weights"], ds["mlp"]["weights"]),
+             ("ATTEND against the hall (ATTEND)", ds["mla"]["weights"], ds["mla"]["weights"]),
+             ("ATTEND against a milestone (MLP)", ds["mla"]["weights"], ds["mlp"]["weights"]),
+             ("multi-head against itself", ds["mha"]["weights"], ds["mha"]["weights"])]
+    W, L, TOP, RH = 900, 230, 30, 40
+    top = 64000.0
+    sx = lambda b: L + (W - L - 90) * b / top
+    o = ['<text x="%d" y="18" class="lab">bytes of shared memory a block holds: the learner, then its opponent</text>' % L]
+    for v in (0, 16384, 32768, 49152, 65536):
+        if v <= top:
+            o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" class="grid"/>' % (sx(v), TOP - 4, sx(v), TOP + RH * len(pairs)))
+            o.append('<text x="%.1f" y="%d" class="tick" text-anchor="middle">%d KB</text>' % (sx(v), TOP + RH * len(pairs) + 14, v // 1024))
+    for i, (name, a, b) in enumerate(pairs):
+        y = TOP + i * RH + 6
+        o.append('<text x="%d" y="%d" text-anchor="end">%s</text>' % (L - 10, y + 14, e(name)))
+        ab, bb = 4 * a, 4 * b
+        over = ab + bb > 49152
+        o.append('<g class="mk"><title>%s</title>' % e("%s: %s + %s bytes = %s of 49,152%s" % (name, format(ab, ","), format(bb, ","), format(ab + bb, ","), " (does not fit)" if over else "")))
+        o.append('<rect x="%.1f" y="%d" width="%.1f" height="18" rx="3" style="fill:%s"/>' % (sx(0), y, sx(ab) - sx(0) - 1, "var(--s1)" if not over else "var(--s2)"))
+        o.append('<rect x="%.1f" y="%d" width="%.1f" height="18" rx="3" style="fill:var(--same)"/>' % (sx(ab) + 1, y, sx(ab + bb) - sx(ab) - 1))
+        o.append('<rect x="%d" y="%d" width="%d" height="%d" class="hit"/></g>' % (L, y - 8, W - L, RH))
+        o.append('<text x="%.1f" y="%d" class="tick">%s</text>' % (max(sx(ab + bb), sx(49152)) + 6, y + 14, format(ab + bb, ",")))
+    o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" style="stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3"/>' % (sx(49152), TOP - 8, sx(49152), TOP + RH * len(pairs)))
+    o.append('<text x="%.1f" y="%d" class="tick halo" text-anchor="middle">48 KB</text>' % (sx(49152), TOP - 10))
+    H = TOP + RH * len(pairs) + 24
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="Shared memory a block holds for each pairing of learner and opponent, against 48 KB">%s</svg>' % (W, H, "".join(o))
+    key = pf.legend([("var(--s1)", "the learner, fits"), ("var(--s2)", "the learner, does not fit"), ("var(--same)", "its opponent"), ("var(--ink)", "48 KB, a Pascal card's limit")])
+    return hm.frame(pf, svg, key)
+
+
+def fig_gantt(D, pf, hm):
+    """The plan as a Gantt chart: a row a task, grouped by phase, a bar from its start to its end coloured by who does
+    it, Paul's decisions as diamonds; the path to the gate outlined and joined; today marked."""
+    import datetime as dt
+    P = D["plan"]
+    t0 = dt.date.fromisoformat(P["start"])
+    tasks = P["tasks"]
+    span = max(t["end"] for t in tasks) + 3
+    d_from = -3                                         # from Friday 4 December, the day the plan was written
+    W, L, R, TOP, RH, PHH = 900, 290, 14, 46, 19, 22
+    sx = lambda d: L + (W - L - R) * (d - d_from) / (span - d_from)
+    o = []
+    rows, phase = [], None
+    for t in tasks:
+        if t["phase"] != phase:
+            phase = t["phase"]
+            rows.append(("phase", phase))
+        rows.append(("task", t))
+    yb = TOP + sum(PHH if k == "phase" else RH for k, _ in rows)
+    # Weeks: a line each Monday, its date at the top; today.
+    d = d_from
+    while d <= span:
+        day = t0 + dt.timedelta(days=d)
+        if day.weekday() == 0:
+            o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" class="grid"/>' % (sx(d), TOP - 8, sx(d), yb))
+            o.append('<text x="%.1f" y="%d" class="tick" text-anchor="middle">%s</text>' % (sx(d), TOP - 14, day.strftime("%-d %b")))
+        d += 1
+    o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" style="stroke:var(--ink);stroke-width:1.5;stroke-dasharray:2 2"/>' % (sx(-3), TOP - 8, sx(-3), yb))
+    o.append('<text x="%.1f" y="%d" class="tick halo" style="fill:var(--ink)">today</text>' % (sx(-3) + 3, yb + 14))
+    o.append('<text x="%d" y="16" class="lab">from Monday %s; a day is a calendar day, every length an estimate</text>' % (L, t0.strftime("%-d %B")))
+    y = TOP
+    pos = {}
+    for kind, v in rows:
+        if kind == "phase":
+            o.append('<text x="10" y="%d" class="t-h" style="font-size:13px">%s</text>' % (y + 15, e(v)))
+            o.append('<line x1="10" y1="%d" x2="%d" y2="%d" style="stroke:var(--line);stroke-width:1"/>' % (y + PHH - 1, W - R, y + PHH - 1))
+            y += PHH
+            continue
+        t = v
+        name, col = WHO[t["who"]]
+        when = t["from"] if not t["days"] else "%s to %s" % (t["from"], t["to"])
+        tip = "%s %s. %s; %s; %s%s. Done when: %s" % (t["id"], t["task"], name, when, "%d day%s" % (t["days"], "" if t["days"] == 1 else "s") if t["days"] else "a decision",
+                                                     "; needs " + ", ".join(t["needs"]) if t["needs"] else "", t["done"])
+        o.append('<g class="mk"><title>%s</title>' % e(tip))
+        o.append('<text x="18" y="%d" class="tick" style="fill:var(--ink)%s">%s</text>' % (y + 13, ";font-weight:600" if t["path"] else "", e("%s  %s" % (t["id"], t["short"]))))
+        yc = y + RH / 2
+        if t["days"] == 0:
+            x = sx(t["start"])
+            o.append('<path d="M%.1f,%.1f l6,6 l-6,6 l-6,-6 z" style="fill:%s"/>' % (x, yc - 6, col))
+            pos[t["id"]] = (x + 6, x - 6, yc)
+        else:
+            a, b = sx(t["start"]), sx(t["end"])
+            o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="11" rx="3" style="fill:%s%s"/>' % (a + 1, yc - 5.5, max(b - a - 2, 2), col,
+                                                                                               ";stroke:var(--ink);stroke-width:1.6" if t["path"] else ""))
+            pos[t["id"]] = (b - 1, a + 1, yc)
+        o.append('<rect x="0" y="%d" width="%d" height="%d" class="hit"/></g>' % (y, W, RH))
+        y += RH
+    # The path to the gate, joined.
+    path = P["path"]
+    for a, b in zip(path, path[1:]):
+        xa, _, ya = pos[a]
+        _, xb, yb2 = pos[b]
+        o.append('<path d="M%.1f,%.1f H%.1f V%.1f H%.1f" style="fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 2;opacity:.7"/>' % (xa, ya, xa + 3, yb2, xb))
+    H = yb + 22
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="The plan as a Gantt chart: lock, measure, NEAR\'s floors, build ATTEND, the trial, the films, and after">%s</svg>' % (W, H, "".join(o))
+    key = pf.legend([(c, n) for n, c in WHO.values()] + [("var(--ink)", "outlined and joined: the path to the gate G1")])
+    return hm.frame(pf, svg, key)
+
+
 FIGS = (("fig-senses", fig_senses), ("fig-drift", fig_drift), ("fig-today", fig_today), ("fig-attend", fig_attend),
-        ("fig-cost", fig_cost), ("fig-worlds", fig_worlds))
+        ("fig-cost", fig_cost), ("fig-worlds", fig_worlds),
+        ("fig-goal", fig_goal), ("fig-loop", fig_loop), ("fig-growth", fig_growth), ("fig-ladder", fig_ladder),
+        ("fig-elect", fig_elect), ("fig-switch", fig_switch), ("fig-look", fig_look), ("fig-perm", fig_perm),
+        ("fig-code", fig_code), ("fig-smem", fig_smem), ("fig-gantt", fig_gantt))
 
 
 def draw(D, out):
@@ -378,13 +1144,24 @@ def draw(D, out):
 
 def main(a):
     if len(a) == 2 and a[0] == "--redraw":
-        draw(json.load(open(os.path.join(a[1], "data.json"))), a[1])
+        D = json.load(open(os.path.join(a[1], "data.json")))
+        D["plan"] = schedule()                  # the plan is this file's, not the queue's: a redraw takes its edits
+        D["costs"] = costs()
+        json.dump(D, open(os.path.join(a[1], "data.json"), "w"), indent=1)
+        draw(D, a[1])
+        return
+    if len(a) == 2 and a[0] == "--plan-table":
+        print(plan_table(json.load(open(os.path.join(a[1], "data.json")))))
         return
     if len(a) != 2:
         raise SystemExit(__doc__.split("\n\n")[0])
     os.makedirs(a[1], exist_ok=True)
-    D = gather(os.path.expanduser(a[0]))
+    q = os.path.expanduser(a[0])
+    D = gather(q)
     D["costs"] = costs()
+    D["training"] = gather_training(q)
+    D["trace"] = trace_stats(q)
+    D["plan"] = schedule()
     json.dump(D, open(os.path.join(a[1], "data.json"), "w"), indent=1)
     draw(D, a[1])
 

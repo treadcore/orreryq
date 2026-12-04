@@ -1,0 +1,33 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.plf .box { fill: var(--tile); stroke: var(--line); stroke-width: 1.5; }
+.plf .box-on { fill: var(--tile); stroke: var(--s1); stroke-width: 2.5; }
+.plf .box-warn { fill: var(--tile); stroke: var(--s2); stroke-width: 2.5; }
+.plf .box-ok { fill: var(--tile); stroke: var(--s3); stroke-width: 2.5; }
+.plf .arr { stroke: var(--dim); stroke-width: 1.6; fill: none; marker-end: url(#hd); }
+.plf .arr-on { stroke: var(--s1); stroke-width: 2; fill: none; marker-end: url(#hd1); }
+.plf .t-h { font-size: 14px; font-weight: 600; }
+.plf .t-s { font-size: 12px; fill: var(--dim); }
+.plf .t-v { font-family: var(--mono); font-size: 12px; }
+</style><div class="scroll"><svg viewBox="0 0 900 500" role="img" aria-label="The whole picture: the game, the brain, the trainer, the judges; lock, look and worlds"><defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--dim)"/></marker><marker id="hd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s1)"/></marker></defs><rect x="20" y="20" width="200" height="120" rx="6" class="box"/><text x="32" y="42" class="t-h">1. The game</text><text x="32" y="62" class="t-s">treadcore: tanks, pillboxes,</text><text x="32" y="79" class="t-s">bases, ore, a city to win.</text><text x="32" y="96" class="t-s">It needs a driver for</text><text x="32" y="113" class="t-s">every tank it does not have</text><rect x="250" y="20" width="200" height="120" rx="6" class="box"/><text x="262" y="42" class="t-h">2. The brain</text><text x="262" y="62" class="t-s">a small net beside</text><text x="262" y="79" class="t-s">hand-written rules: it reads</text><text x="262" y="96" class="t-s">71 senses, corrects the rules,</text><text x="262" y="113" class="t-s">10 times a game-second</text><rect x="480" y="20" width="200" height="120" rx="6" class="box-on"/><text x="492" y="42" class="t-h">3. The trainer</text><text x="492" y="62" class="t-s">crucible on three GPUs:</text><text x="492" y="79" class="t-s">2,048 brains a generation,</text><text x="492" y="96" class="t-s">each in 256 worlds of its own;</text><text x="492" y="113" class="t-s">the best breed the next</text><rect x="710" y="20" width="170" height="120" rx="6" class="box"/><text x="722" y="42" class="t-h">4. The judges</text><text x="722" y="62" class="t-s">gauntlet: 24 tests</text><text x="722" y="79" class="t-s">yardstick: a fixed bot</text><text x="722" y="96" class="t-s">head to head: the</text><text x="722" y="113" class="t-s">newest milestone</text><path d="M220,80 L248,80" class="arr"/><path d="M450,80 L478,80" class="arr"/><path d="M680,80 L708,80" class="arr"/><path d="M795,140 C795,190 120,190 120,142" class="arr-on"/><text x="458" y="186" class="t-s" text-anchor="middle">a milestone: the brain the game gets back, and the bar the next one must clear</text><text x="20" y="226" class="t-h">This report's three questions, on that loop</text><rect x="20" y="240" width="270" height="150" rx="6" class="box-ok"/><text x="32" y="262" class="t-h">Lock</text><text x="32" y="282" class="t-s">Can we fix one generation and one</text><text x="32" y="299" class="t-s">set of senses, and improve from</text><text x="32" y="316" class="t-s">there? Yes: M0083 has held since</text><text x="32" y="333" class="t-s">30 November and the 71 senses</text><text x="32" y="350" class="t-s">fill the GPU&#x27;s 48 KB already.</text><rect x="315" y="240" width="270" height="150" rx="6" class="box-on"/><text x="327" y="262" class="t-h">Look (attention)</text><text x="327" y="282" class="t-s">Let the brain choose, each tenth</text><text x="327" y="299" class="t-s">of a second, which senses matter</text><text x="327" y="316" class="t-s">now. DeepSeek&#x27;s compressed form</text><text x="327" y="333" class="t-s">fits: 5,370 weights against 6,144.</text><text x="327" y="350" class="t-s">How to build it is planned below.</text><rect x="610" y="240" width="270" height="150" rx="6" class="box-ok"/><text x="622" y="262" class="t-h">Worlds</text><text x="622" y="282" class="t-s">One world per tank? Already:</text><text x="622" y="299" class="t-s">524,288 a generation, none shared.</text><text x="622" y="316" class="t-s">The films drew one set of</text><text x="622" y="333" class="t-s">pillboxes; they will draw each.</text><text x="622" y="350" class="t-s">Fairer dice speed selection.</text><rect x="20" y="410" width="860" height="72" rx="6" class="box-warn"/><text x="32" y="432" class="t-h">The goal</text><text x="32" y="452" class="t-s">a tank that plays treadcore as a good player does: finds its way, takes a pillbox, builds a base, wins a duel;</text><text x="32" y="469" class="t-s">learned by the fleet rather than written by hand, and measured at every step against the one before it</text></svg></div></div>

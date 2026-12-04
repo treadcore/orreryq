@@ -1,0 +1,33 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.plf .box { fill: var(--tile); stroke: var(--line); stroke-width: 1.5; }
+.plf .box-on { fill: var(--tile); stroke: var(--s1); stroke-width: 2.5; }
+.plf .box-warn { fill: var(--tile); stroke: var(--s2); stroke-width: 2.5; }
+.plf .box-ok { fill: var(--tile); stroke: var(--s3); stroke-width: 2.5; }
+.plf .arr { stroke: var(--dim); stroke-width: 1.6; fill: none; marker-end: url(#hd); }
+.plf .arr-on { stroke: var(--s1); stroke-width: 2; fill: none; marker-end: url(#hd1); }
+.plf .t-h { font-size: 14px; font-weight: 600; }
+.plf .t-s { font-size: 12px; fill: var(--dim); }
+.plf .t-v { font-family: var(--mono); font-size: 12px; }
+</style><div class="scroll"><svg viewBox="0 0 900 520" role="img" aria-label="One generation as a loop of five steps, and the hall of fame, segment and election round it"><defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--dim)"/></marker><marker id="hd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s1)"/></marker></defs><path d="M326.6,126.8 Q366.0,123.0 374.6,161.6" class="arr-on"/><path d="M412.7,278.8 Q428.4,315.1 394.3,335.2" class="arr-on"/><path d="M294.6,407.6 Q265.0,433.8 235.4,407.6" class="arr-on"/><path d="M135.7,335.2 Q101.6,315.1 117.3,278.8" class="arr-on"/><path d="M155.4,161.6 Q164.0,123.0 203.4,126.8" class="arr-on"/><rect x="185" y="48" width="160" height="68" rx="6" class="box"/><text x="197" y="70" class="t-h">2,048 brains</text><text x="197" y="90" class="t-s">one CUDA block each</text><rect x="356" y="172" width="160" height="68" rx="6" class="box"/><text x="368" y="194" class="t-h">each plays 256 runs</text><text x="368" y="214" class="t-s">128 duels, 128 tasks;</text><text x="368" y="231" class="t-s">each run its own world</text><rect x="290" y="373" width="160" height="68" rx="6" class="box"/><text x="302" y="395" class="t-h">a score each</text><text x="302" y="415" class="t-s">the mean pay of</text><text x="302" y="432" class="t-s">its 256 runs</text><rect x="79" y="373" width="160" height="68" rx="6" class="box-on"/><text x="91" y="395" class="t-h">the best quarter</text><text x="91" y="415" class="t-s">512 parents; the best</text><text x="91" y="432" class="t-s">16 kept unchanged</text><rect x="13" y="172" width="160" height="68" rx="6" class="box"/><text x="25" y="194" class="t-h">2,032 children</text><text x="25" y="214" class="t-s">a parent&#x27;s copy plus</text><text x="25" y="231" class="t-s">noise on every weight</text><text x="265" y="256" class="t-h" text-anchor="middle">a generation</text><text x="265" y="274" class="t-s" text-anchor="middle">98 to 144 s on one card</text><text x="265" y="290" class="t-s" text-anchor="middle">(NEAR, before PR #5)</text><rect x="540" y="20" width="340" height="110" rx="6" class="box"/><text x="552" y="42" class="t-h">Every 5 generations</text><text x="552" y="62" class="t-s">the champion joins the hall of fame (4,096 kept);</text><text x="552" y="79" class="t-s">a member&#x27;s opponent: 50% a scripted bot,</text><text x="552" y="96" class="t-s">20% a ladder milestone, 30% the hall</text><rect x="540" y="150" width="340" height="110" rx="6" class="box"/><text x="552" y="172" class="t-h">Every 100 generations: a segment</text><text x="552" y="192" class="t-s">3 to 4 hours; it ends with the champion played</text><text x="552" y="209" class="t-s">on the gauntlet (24 tests), the yardstick and</text><text x="552" y="226" class="t-s">head to head; islands swap their best (migrants)</text><rect x="540" y="280" width="340" height="130" rx="6" class="box-warn"/><text x="552" y="302" class="t-h">An election: a milestone, or kept</text><text x="552" y="322" class="t-s">hold every gauntlet floor (no skill lost), the</text><text x="552" y="339" class="t-s">yardstick -2 z or better, and step forward: the</text><text x="552" y="356" class="t-s">gauntlet over the bar, or +2 se head to head.</text><text x="552" y="373" class="t-s">3 hours dry: the best that held and stepped</text><text x="552" y="390" class="t-s">forward is made one (33 of the 83 so far)</text><rect x="540" y="430" width="340" height="72" rx="6" class="box"/><text x="552" y="452" class="t-h">The clocks</text><text x="552" y="472" class="t-s">a step 0.1 s of game; a run up to 120 s of game;</text><text x="552" y="489" class="t-s">a generation 2 min; a segment 3-4 h; a milestone 9 h</text><path d="M538,75 C500,75 480,120 470,166" class="arr"/><path d="M710,130 L710,148" class="arr"/><path d="M710,260 L710,278" class="arr"/></svg></div></div>

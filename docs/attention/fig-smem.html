@@ -1,0 +1,33 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.plf .box { fill: var(--tile); stroke: var(--line); stroke-width: 1.5; }
+.plf .box-on { fill: var(--tile); stroke: var(--s1); stroke-width: 2.5; }
+.plf .box-warn { fill: var(--tile); stroke: var(--s2); stroke-width: 2.5; }
+.plf .box-ok { fill: var(--tile); stroke: var(--s3); stroke-width: 2.5; }
+.plf .arr { stroke: var(--dim); stroke-width: 1.6; fill: none; marker-end: url(#hd); }
+.plf .arr-on { stroke: var(--s1); stroke-width: 2; fill: none; marker-end: url(#hd1); }
+.plf .t-h { font-size: 14px; font-weight: 600; }
+.plf .t-s { font-size: 12px; fill: var(--dim); }
+.plf .t-v { font-family: var(--mono); font-size: 12px; }
+</style><div class="legend"><span class="chip"><i class="sw" style="background:var(--s1)"></i>the learner, fits</span><span class="chip"><i class="sw" style="background:var(--s2)"></i>the learner, does not fit</span><span class="chip"><i class="sw" style="background:var(--same)"></i>its opponent</span><span class="chip"><i class="sw" style="background:var(--ink)"></i>48 KB, a Pascal card&#x27;s limit</span></div><div class="scroll"><svg viewBox="0 0 900 214" role="img" aria-label="Shared memory a block holds for each pairing of learner and opponent, against 48 KB"><text x="230" y="18" class="lab">bytes of shared memory a block holds: the learner, then its opponent</text><line x1="230.0" y1="26" x2="230.0" y2="190" class="grid"/><text x="230.0" y="204" class="tick" text-anchor="middle">0 KB</text><line x1="378.5" y1="26" x2="378.5" y2="190" class="grid"/><text x="378.5" y="204" class="tick" text-anchor="middle">16 KB</text><line x1="527.0" y1="26" x2="527.0" y2="190" class="grid"/><text x="527.0" y="204" class="tick" text-anchor="middle">32 KB</text><line x1="675.4" y1="26" x2="675.4" y2="190" class="grid"/><text x="675.4" y="204" class="tick" text-anchor="middle">48 KB</text><text x="220" y="50" text-anchor="end">today: MLP against MLP</text><g class="mk"><title>today: MLP against MLP: 24,408 + 24,408 bytes = 48,816 of 49,152</title><rect x="230.0" y="36" width="220.2" height="18" rx="3" style="fill:var(--s1)"/><rect x="452.2" y="36" width="220.2" height="18" rx="3" style="fill:var(--same)"/><rect x="230" y="28" width="670" height="40" class="hit"/></g><text x="681.4" y="50" class="tick">48,816</text><text x="220" y="90" text-anchor="end">ATTEND against the hall (ATTEND)</text><g class="mk"><title>ATTEND against the hall (ATTEND): 21,480 + 21,480 bytes = 42,960 of 49,152</title><rect x="230.0" y="76" width="193.7" height="18" rx="3" style="fill:var(--s1)"/><rect x="425.7" y="76" width="193.7" height="18" rx="3" style="fill:var(--same)"/><rect x="230" y="68" width="670" height="40" class="hit"/></g><text x="681.4" y="90" class="tick">42,960</text><text x="220" y="130" text-anchor="end">ATTEND against a milestone (MLP)</text><g class="mk"><title>ATTEND against a milestone (MLP): 21,480 + 24,408 bytes = 45,888 of 49,152</title><rect x="230.0" y="116" width="193.7" height="18" rx="3" style="fill:var(--s1)"/><rect x="425.7" y="116" width="220.2" height="18" rx="3" style="fill:var(--same)"/><rect x="230" y="108" width="670" height="40" class="hit"/></g><text x="681.4" y="130" class="tick">45,888</text><text x="220" y="170" text-anchor="end">multi-head against itself</text><g class="mk"><title>multi-head against itself: 29,912 + 29,912 bytes = 59,824 of 49,152 (does not fit)</title><rect x="230.0" y="156" width="270.1" height="18" rx="3" style="fill:var(--s2)"/><rect x="502.1" y="156" width="270.1" height="18" rx="3" style="fill:var(--same)"/><rect x="230" y="148" width="670" height="40" class="hit"/></g><text x="778.2" y="170" class="tick">59,824</text><line x1="675.4" y1="22" x2="675.4" y2="190" style="stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3"/><text x="675.4" y="20" class="tick halo" text-anchor="middle">48 KB</text></svg></div></div>

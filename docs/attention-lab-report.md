@@ -1,99 +1,274 @@
 # Where the Tank Looks: Attention, a Locked Generation, and a World for Every Tank
 
-*Paul Richeson · Lab Report — IEEE Format · 4 December 2026*
+*Paul Richeson · Lab Report — IEEE Format · 4 December 2026 · second edition*
 
 Paul Richeson, treadcore.org; Claude Code (Claude Opus 5.5) as the pair, on the Mac. Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
-Companions: orrery `tools/report/attention.py` (this report's numbers and figures: every milestone's first layer, a trace's hidden units, and the arithmetic of each design); the data, `docs/attention/data.json`. treadcore at f45bf75, read only; pull requests #3, #4 and #5 were merged this morning. The source Paul gave: Welch Labs, *How DeepSeek Rewrote the Transformer [MLA]* [3]. The reports before it: *Ready before the Fight*, *Taking the House*.
+Companions: orrery `tools/report/attention.py` makes this report's numbers and figures. It reads every milestone's first layer and recomputes a trace's hidden units. It also reads five weeks of training from the queue's own tables (each home's `growth.tsv` and `elect.tsv`, and the queue's `events.jsonl`), does the arithmetic of each design, and draws the plan's chart. The data is in `docs/attention/data.json`.
+
+treadcore is at f45bf75, read only; pull requests #3, #4 and #5 were merged this morning. The source Paul gave is Welch Labs, *How DeepSeek Rewrote the Transformer [MLA]* [3]. The reports before this one are *Ready before the Fight* and *Taking the House*.
 
 ## Abstract
 
-Paul asked three things. Can a generation and its senses be locked, so that work goes into improving them? How do the net's feedback mechanisms adapt, and how would attention change that? And should every tank have a world of its own?
+Paul asked whether a generation and its senses can be locked so that work goes into improving them, how the net's feedback mechanisms adapt and how attention would change them, and whether every tank should have a world of its own. Then he asked for more: the training described, more graphs, plain words and overviews, how the work would be built, and a plan with a Gantt chart.
 
-The newest read of orrery answers the first. The world ladder has stood at M0083 for 4 days 8 hours, and the elections have refused 280 candidates in a row. The NEAR home's candidates beat M0083 head to head by 27 to 33 standard errors and on the yardstick by 4.4 to 5.7 z. Every one of them falls under two of M0083's gauntlet floors, C7 and T3. So a generation is already locked in practice, and so are the senses: the 71 inputs use 6,102 of the 6,144 weights that fit beside a second net in 48 KB of shared memory.
+**Locking.** The world ladder has stood at M0083 since 30 November. By 11:15 on 4 December the elections had refused 281 candidates in a row. The NEAR home's candidates beat M0083 head to head by 27 to 33 standard errors. Every one of them falls under two of M0083's gauntlet floors, C7 and T3. So a generation is already locked in practice. So are the senses: the 71 inputs use 6,102 of the 6,144 weights that fit beside a second net in 48 KB of shared memory.
 
-The net is a 71-48-48-6 perceptron. It corrects scripted rules through a gate and keeps two numbers of memory. Measured on a trace, 97.5% of its first-layer units sit at +1 or −1, and its memory holds two bits. Its weights grew as mutation's random walk predicts, every group of senses by the same amount, so their sizes cannot say what the net uses; taking a sense away and measuring can.
+**The training.** Section V describes it, from five weeks of the queue's tables:
+- 1,357,324 generations in six homes since 28 October.
+- About 130 billion runs in the maze home alone, each run in its own world.
+- 2,357 elections: 35 milestones by the rule, 33 more forced in after three dry hours.
 
-Attention adapted to a tank makes each thing it senses a token with a bearing, and gives each of four heads one query from the tank itself. DeepSeek's latent attention, with its absorbed matrices, fits the bottleneck crucible actually has, which is the shared-memory budget. It needs 5,370 weights and about 8,200 multiply-adds a step, against 6,000 today, and 64 floats of memory a tank. Ordinary multi-head and multi-query attention do not fit.
+The population's pay has stayed level for four weeks while the ladder kept rising. That is the mark of a population whose opponents improve as fast as it does.
 
-Every tank already plays in its own world: 524,288 of them a generation, each with its own pillboxes and their health. The shared pillbox Paul saw is in the films, which draw the followed run's pillboxes under every ghost. Two things the members of a generation do share slow selection, and both can be changed.
+**The net.** It is a 71-48-48-6 perceptron that corrects scripted rules through a gate. It has two bits of memory, and 97.5% of its first layer sits at +1 or −1: it is a bank of switches. Its weights grew as mutation's random walk predicts, so their sizes cannot say which senses it uses. Taking a sense away and measuring the loss can.
 
-*Index Terms*: neuroevolution, attention, multi-head latent attention, permutation invariance, sensor ablation, parallel simulation.
+**Attention.** Applied to a tank, attention makes each thing it senses a token with a bearing, and each of four heads asks one question from the tank's own state. DeepSeek's latent attention, with its absorbed matrices, fits crucible's real bottleneck, the shared-memory budget: 5,370 weights. Section XII says how it would be built, file by file. Section XIII plans it over seven weeks: the lock by 10 December, the measurements by 22 December, ATTEND's trial on one island from 24 December to 7 January, and Paul's decision on 8 January.
+
+**Worlds.** Every tank already plays in its own world, 524,288 of them a generation. The shared pillbox Paul saw is in the films, which draw one run's pillboxes under every ghost.
+
+*Index Terms*: neuroevolution, attention, multi-head latent attention, permutation invariance, sensor ablation, parallel simulation, genetic algorithms.
 
 !html(attention/films.html)
 
+## At a glance
+
+!html(attention/fig-goal.html)
+
+*Fig. 1. The whole picture. The game needs a driver for its tanks. A brain of rules and a small net drives each one. Crucible breeds that net on three GPUs. The judges pick a milestone, and the milestone goes back to the game and becomes the bar for the next one. This report's three questions sit on that loop.*
+
+| Question | Short answer | What it takes |
+|---|---|---|
+| Can we lock a generation? | Yes. M0083 has held through 281 elections since 30 November. Name it the anchor, and calber 4348 (+33.4 se head to head) the challenger | Paul's word (D1); registering both, one day (L1) |
+| Can we lock the senses? | Yes, and they are full: 71 senses, 6,102 of the 6,144 weights that fit | Paul's word (D2, D3); SENSES-71 in the spec, and the source pinned |
+| How do we improve from there? | Measure what each sense is worth by taking it away (E1–E3); win back C7 and T3; try attention on one island | Sections X, XII and XIII |
+| What would attention change? | The net would choose each step which senses matter; one reader would serve all twelve rays; there would be room for new senses | ATTEND: 5,370 weights, about two weeks to build and two to try |
+| Parallel universes? | Already the case: 524,288 worlds a generation. Only the films share a pillbox; they will draw each world's. Shared dice would make selection fairer | F1 (films); M5 and M6 (common random numbers) |
+| When? | From Monday 7 December: the lock in 3 days, the measurements by 22 December, the trial 24 December to 7 January, the decision 8 January | Fig. 17, Table XIII |
+
+*Table I. The report in six lines.*
+
+**The goal.** A tank that plays treadcore the way a good player does. It finds its way round walls and trees, takes a pillbox from outside the pillbox's reach, builds a base, and wins a duel. It learns this on the fleet's GPUs instead of having it written by hand, and every new version is measured against the one before. This report's part of that goal is the senses: fixing what the tank perceives so its worth can be measured, then giving the tank a way to choose, from moment to moment, what to look at.
+
+**How to read it.** Each section opens with a short passage *in plain words*. The detail and the evidence follow. Table II, in Section II, explains the words the rest of the report uses.
+
 ## I. What was asked
 
-Paul, 4 December, after "merge 3 4 5 in order" (done at 08:30: three merge commits, 4da7125, 1d82591 and f45bf75, with the two defaults promotions already on main kept) and "i dont want to undo. i want to progress forward":
-
+Paul, 4 December, after "merge 3 4 5 in order" and "i dont want to undo. i want to progress forward". The merges were done at 08:30: three merge commits, 4da7125, 1d82591 and f45bf75, with the two defaults promotions already on main kept.
 - "write a lab report. about the newest assessment. look at orrery. tell me. at this point. can we lock in a generation. and sensors. and work on improveing them."
 - "Create a lab report. writeup. with explicit details how the feedback mechanisms in our neural net can adapt. how they are chosen to improve in the crucible. in fact. attention is all you need. describe a comparison of the methodologies used currently, with treadcore, neural net, and potential architectural advancements and impliementations."
 - On the Welch Labs video: "Adapt it from word use to our specifc of input sensors. we want to varry the values permutations often and test."
 - "Each tank gets its own world, in the criciple and gautlets and mazes, in those workds, we want to have them all parallel universes, where the turret and pillboxes are all parallel instanced, they do not share common health, but each each their own universe world health in its instance. We are speeding up learning by allowing many instances, rather than have them all compete in the same instance of shared world."
 
-This report changes no code in treadcore. It reads the queue, the milestones, a trace and the source, and it proposes. Section XII lists what is Paul's to decide.
+After the first edition: "next continue. more details. more graphs. describe the raining. the last report was not enough. add high level overviews. add more ELI5 description and overall goal. Describe how we can add implimentation. Start a plan about its implmentation gantt chart."
 
-## II. The newest assessment
+This edition adds:
+- the overview above and Section II's plain words;
+- Section V, the training, with five weeks of its data;
+- Section XII, the build;
+- Section XIII, the plan and its Gantt chart;
+- eleven figures (Figs. 1–5, 7, 10, 13 and 15–17), made by the same script from the queue's own files.
 
-| What | Reading at 09:09, 4 December | Source |
+It changes no code in treadcore and starts nothing on the fleet. Section XIV lists what is Paul's to decide.
+
+## II. The goal, in plain words
+
+**In plain words.** treadcore is a tank game. Its computer players need drivers. Writing a good driver by hand is hard, so we breed one. Thousands of small driving brains play thousands of games each, and the best become the parents of the next batch. That breeding runs on three graphics cards, day and night, in a program called crucible. A brain sees the world through 71 numbers, its *senses*, such as how far the wall is on each of twelve lines round the tank. This report asks three things. Can we freeze one good brain and its senses as a fixed point to improve from? Can the brain learn where to look, the trick behind modern language models? And does every tank get a world of its own while it learns?
+
+| Word | What it means here | Picture it as |
 |---|---|---|
-| the world ladder | M0083 (boburner, generation 177,700), made 30 November 00:49; none since, 4 days 8 hours. 63 milestones came in the 23.3 days before it, 2.7 a day | `elect.tsv`, the milestone cards |
-| elections | 280 in a row kept M0083: 273 in the maze home (30 November to 3 December 15:36), 7 in the NEAR home | both homes' `elect.tsv` |
-| the maze home's candidates | daily mean gauntlet z −4.1 to −6.1, yardstick z about 0; head to head about 93% draws | `elect.tsv` |
-| the NEAR home's candidates | yardstick z +4.35 to +5.66; head to head +27.4 to +33.4 se (win 0.54–0.56, loss 0.08–0.13); gauntlet z −11.4 to −15.6, mean share 0.80–0.81 against M0083's 0.843 | `elect.tsv` |
-| the floors they miss | every one under C7, a pillbox from outside its ring (0.27–0.45 < 0.88), and T3, build a base (0.73–0.83 < 0.94); K3, M1, B1 and F3 now and then | `elect.tsv` |
-| the islands | calber, whitewolf and boburner, in the NEAR home since 16:02 on 3 December; 7 segments finished in about 15 hours; at least 23 failed from 01:49 to 02:55 on the driver mismatch, restarted at 03:09; whitewolf's 3230 took 3 h 52 min of the 4 h limit | `plan/state.json`, the queue's events |
-| a generation's play | 160–194 s before pull request #5, 90–108 s after; the islands take it on their next segment | LR 167 |
-| the CPU line (the game's brain, 160 senses) | 38 promotions on main; 86e4bab and 4993005 on 3 December (census +2.34 ± 1.06 and +2.64 ± 1.00); rated flat against the 6 November main, +5.5 to +5.8 from 28 November to 2 December | treadcore's log, `plan/rating.json` |
-| the trials (the maze home's 12 generations) | P3's house in 80 runs of 96 with READY (none before); P4's in 15; P5's 68 pillboxes against 32; P1 reaches the refugees, never home | *Ready before the Fight* [4] |
+| a sense | one number the brain reads each step: the wall's nearness on one ray, the pillbox's bearing, the shells left | one of 71 gauges on a dashboard |
+| the rules | the hand-written driver: steer along the route to the goal, fire when aimed | a driving instructor |
+| the net, the gate | a small neural net beside the rules; it may correct them, and its gate says whether it does | a learner who can grab the wheel when sure |
+| a weight, a gene | one number inside the net; it has 6,102 | one knob; the brain is its knob settings |
+| a step, a run | 0.1 s of game, the brain reads and answers; a run is one game of up to 2 minutes | a frame; a match |
+| a world | the arena of one run: its walls, pillboxes and their health, crates, ore | a board with its own pieces |
+| a generation | 2,048 brains play 256 runs each; the best quarter have children | one season of a league |
+| mutation | a child is its parent's knobs, each nudged a little at random (σ 0.03) | a copy with small typos, a few of them lucky |
+| selection | only the top quarter by mean pay have children | survival of the fittest |
+| an island | one GPU running its own population: calber, whitewolf, boburner | three villages breeding the same dog, swapping their best now and then |
+| a segment | 100 generations, 3 to 4 hours, one job in the queue | a chapter |
+| the hall of fame | the champion of every fifth generation, kept as an opponent | old rivals you must still beat |
+| a milestone, the ladder | a champion that won an election; M0001 to M0083, in order | the grades of a belt in a martial art |
+| the gauntlet | 24 fixed tests: mazes, pillboxes, bases, trees | an exam with the same questions every time |
+| a floor | the share of a test the reigning milestone passes, which a successor must not fall below | "no grade may drop" |
+| the yardstick | a fixed scripted tank that every champion duels | a tape measure that never stretches |
+| se, z | how many times bigger a difference is than its noise; +2 se is about 95% sure | how loud the signal is over the static |
+| attention | each step, the net decides how much each thing it senses matters now | a spotlight it points |
+| a token, a head | one thing sensed, with its bearing; one question the net asks of all of them | a sticky note ("wall, 3 tiles, 30° left"); a pair of eyes with a job of its own |
 
-*Table I. orrery's state, read without changing anything. The game still ships M0030 as its Gladiator (13 November).*
+*Table II. The words, and an everyday picture of each.*
+
+## III. The newest assessment
+
+**In plain words.** The newest brain to earn a milestone is M0083, on 30 November. Since then 281 challengers have been refused. The newest ones beat M0083 clearly in a straight fight, but each has forgotten two things M0083 can do: shelling a pillbox from outside the pillbox's own reach (C7), and taking ground and holding it (T3). The rules refuse any brain that loses a skill, so M0083 stays.
+
+| What | Reading at 09:09 on 4 December (elections to 11:15) | Source |
+|---|---|---|
+| the world ladder | M0083 (boburner, generation 177,700), made 30 November 00:49. None since. 63 milestones came in the 23.3 days before it, 2.7 a day | `elect.tsv`, the milestone cards |
+| elections | 281 in a row kept M0083: 273 in the maze home (30 November to 3 December 15:36), 8 in the NEAR home | both homes' `elect.tsv` |
+| the maze home's candidates | daily mean gauntlet z −4.1 to −6.1, yardstick z about 0; head to head about 93% draws | `elect.tsv` |
+| the NEAR home's candidates | yardstick z +4.35 to +5.66; head to head +27.3 to +33.4 se (win 0.54–0.56, loss 0.08–0.13); gauntlet z −11.4 to −15.6, mean share 0.80–0.81 against M0083's 0.843 | `elect.tsv` |
+| the floors they miss | every one falls under C7, a pillbox from outside its ring (0.27–0.45 < 0.88), and T3, build a base (0.73–0.83 < 0.94); now and then K3, M1, M2, B1 or F3 | `elect.tsv` |
+| the islands | calber, whitewolf and boburner, in the NEAR home since 16:02 on 3 December; 8 segments finished; at least 23 failed from 01:49 to 02:55 on the driver mismatch, restarted at 03:09; whitewolf's 3230 took 3 h 51 min of the 4 h limit | `plan/state.json`, the queue's events |
+| a generation's time | NEAR segments, wall clock: 98 to 144 s a generation. LR 167's bench (a card shared with a segment): 160–194 s before pull request #5, 90–108 s after. The islands take it on their next segment | the queue's events; LR 167 |
+| the CPU line (the game's brain, 160 senses) | 38 promotions on main; 86e4bab and 4993005 on 3 December (census +2.34 ± 1.06 and +2.64 ± 1.00); rated flat against the 6 November main, +5.5 to +5.8 from 28 November to 2 December | treadcore's log, `plan/rating.json` |
+| the trials (the maze home's 12 generations) | P3's house taken in 80 runs of 96 with READY (none before); P4's in 15; P5's 68 pillboxes against 32; P1 reaches the refugees but never gets home | *Ready before the Fight* [4] |
+
+*Table III. orrery's state, read without changing anything. The game still ships M0030 as its Gladiator (13 November).*
+
+!html(attention/fig-ladder.html)
+
+*Fig. 2. The world ladder. Every milestone by the day it was made, one step each, coloured by the island that made it. It climbed in bursts, 2.7 milestones a day, until M0083. The shaded stretch is the 281 elections since, none won. Hover over a point for its generation.*
+
+!html(attention/fig-elect.html)
+
+*Fig. 3. Left: all 2,357 elections of the forest, maze and NEAR homes, by the candidate's head-to-head margin over the newest milestone. The 37 rows that made a milestone are blue; most of them stepped forward on the gauntlet, not head to head. The NEAR home's eight are ringed, and stand far above the rest. Right: why the 281 since M0083 were refused. A candidate may fall under several floors. C7 and T3 refused most, and every NEAR candidate fell under both.*
 
 The GPU line has not stopped improving. The NEAR home's nets beat M0083 in duels, the thing training pays most for, by about thirty standard errors. What holds the ladder still is the floors. Every NEAR candidate has lost two skills M0083 has: taking a pillbox from outside its ring, and building a base. The floors refuse any loss. Why NEAR's senses cost those two skills is not known. The islands' task files already weight C7 and T3 up to 11 times on calber.
 
-## III. Can we lock a generation, and the senses?
+In the maze home, 38% of the candidates beat the newest milestone by more than 2 se, and only 1.3% were elected. M0083 itself was 0.4 se behind M0082 head to head. It was elected on the gauntlet, +1.48 z against a bar eased to 1.00. The floors and the gauntlet decide more than the duel does.
 
-Yes. In practice both are locked already. What is missing is the paperwork that lets improvement be measured against them.
+## IV. Can we lock a generation, and the senses?
 
-**A generation.** The elections have held M0083 against 280 candidates, so it is the reference whether we name it or not. Locking it means three things:
-1. A file with a hash, in a register. Today a GPU champion is 23,064 bytes of bare floats. `tools/nets.py` registers only the CPU's TCNET1 nets, so no M00xx appears in it.
-2. M0083 named the *anchor*. Its gauntlet shares are already the floors. Its yardstick, its P1–P5 trials and its sense census (Section IX) become the baseline every change is read against.
-3. A *challenger* beside it: the best NEAR candidate, calber's segment 4348 (generation 371,700, yardstick +5.66 z, head to head +33.4 se). It is the reference for the duel, the skill M0083 is beaten at.
+**In plain words.** Yes. M0083 is already the brain everything is compared with, and the 71 senses are already as many as fit. "Locking" means writing that down. Give M0083 a fingerprint and a name, list its senses in the spec, and stop the source code from changing under the islands' feet. Then every improvement is a measured step from a fixed point.
+
+**A generation.** The elections have held M0083 against 281 candidates, so it is the reference whether we name it or not. Locking it means three things:
+1. **A file with a hash, in a register.** Today a GPU champion is 23,064 bytes of bare floats. treadcore's `TCNET2` format exists, and both crucible's `read_champion` and treadcore-brain's `onenet.rs` read it, but the islands still write bare floats. `tools/nets.py` registers only the CPU's TCNET1 nets, so no M00xx appears in it.
+2. **M0083 named the *anchor*.** Its gauntlet shares are already the floors. Its yardstick, its P1–P5 trials and its sense census (Section X) become the baseline every change is read against.
+3. **A *challenger* beside it.** That is the best NEAR candidate, calber's segment 4348: generation 371,700, yardstick +5.66 z, head to head +33.4 se. It is the reference for the duel, the skill M0083 is beaten at.
 
 Locking does not stop training. The islands keep searching, and a successor must still clear the anchor's floors.
 
-**The senses.** The 71 inputs cannot grow under today's design. A `static_assert` requires two nets of 48 hidden units to fit 48 KB of shared memory: 6,144 floats each, and 6,102 are used. Locking them means three things:
-1. The layout of Table III, by index and meaning.
+**The senses.** The 71 inputs cannot grow under today's design. A `static_assert` (`crucible.cu`:173) requires two nets of 48 hidden units to fit in 48 KB of shared memory. That is 6,144 floats each, and 6,102 are used. Locking them means three things:
+1. The layout of Table V, by index and meaning.
 2. The flags whose meanings feed it: CLEARANCE, `NEAR_RANGE` 4, READY and `ROUTE_NEAR_ONLY`.
-3. `crucible.cu` pinned by a version change, brain-3. Each segment ships the live source today. That is how READY and the route's speedup reach the islands this morning without a version change. It is also how CLEARANCE changed what the route senses report on 3 December without changing the layout.
+3. `crucible.cu` pinned by a version change, brain-3. Today each segment ships the live source (orrery `tools/plans/treadcore.py`:6265, 6342). That is how READY and the route's speedup reach the islands this morning without a version change. It is also how CLEARANCE changed what the route senses report on 3 December without changing the layout.
 
 **What stands in the way.**
 1. No NEAR net has held C7 and T3.
 2. The live source ships with every segment.
-3. GPU nets have no versioned file format; TCNET2 is unit U4, not done.
-4. "A generation" means two things: the GPU net has 71 senses and the game's CPU net has 160. They share no election until U2 to U6.
+3. GPU nets are not registered, and the islands do not write TCNET2 (unit U4's conversion is not done).
+4. "A generation" means two things. The GPU net has 71 senses and the game's CPU net has 160. They share no election until U2 to U6.
 5. The islands lost a night to the driver and one segment to the 4-hour limit.
 
 **Two senses worth deciding before the lock.**
 - Inputs 27 to 29 give the enemy's armour and the sine and cosine of its bearing at any range, through walls and trees (`crucible.cu`:945–953). The rays see the enemy only within 10 tiles, and not deep in a forest. The net has a compass to its enemy that the game's player does not.
 - Crates, depots, ore and pellets are not sensed at all. They reach the net only through the route's goal.
 
-**Recommended.** Lock M0083 as the anchor and calber 4348 as the challenger, and the 71 senses as they are, now. Improvement then goes three ways at once: measure what each sense is worth (Section IX), win back C7 and T3 in the NEAR home, and try the attention net on one island (Sections VII–VIII).
+**Recommended.** Lock M0083 as the anchor, calber 4348 as the challenger, and the 71 senses as they are, now. Improvement then goes three ways at once:
+- measure what each sense is worth (Section X);
+- win back C7 and T3 in the NEAR home;
+- try the attention net on one island (Sections VIII, IX, XII and XIII).
 
-## IV. The net as it runs today
+## V. How the crucible trains
+
+**In plain words.** The crucible is a breeding program. Each generation, 2,048 slightly different brains each play 256 games, every game in a world of its own. Their average scores rank them. The best quarter become parents. Each child is a copy of a parent with every one of its 6,102 knobs nudged a little at random. This repeats every two minutes on each of three graphics cards, day and night. No one tells a brain what it did right. It only learns that its score was good enough to have children. Every 100 generations the best brain is examined. If it has lost no skill and is better, on the tests or in a straight fight with the reigning milestone, it becomes the next milestone.
+
+!html(attention/fig-loop.html)
+
+*Fig. 4. One generation as a loop, the inner circle. Round it are the slower loops: the hall of fame every 5 generations, a segment every 100, and an election at the end of each segment. Generation times are the NEAR segments' wall clocks on 3 and 4 December.*
+
+| Step | As built (`crucible.cu`) |
+|---|---|
+| the population | 2,048 nets, one CUDA block each; 256 threads a block, one run each |
+| the runs | 128 duels of up to 1,200 steps, and 4 warps (128 threads) of task runs (`--task-p 0.5`): files of the gauntlet's families on training's own dice, the same file for every member's warp |
+| a member's opponent | one a generation, for all its duels: 50% a scripted bot (aim 0.05–0.6, stand-off 4–9, one of six styles), 20% a ladder milestone (`--lad 0.2`), 30% the hall of fame (half the time one of its newest 16) |
+| the dice | each duel's arena comes from the seed, the generation, the member and the thread; each task warp's file is the same for every member, but its dice are the member's own |
+| a duel's pay | hits given − hits taken + 2 a win − 2 a loss − 1 a draw (`--draw -1`) + 0.5·aim + 1 a kill + 0.25 a pillbox taken + 0.02 a 10 s held |
+| a task's pay | 3 a pass, progress along the route (−1 to 1), hits, captures, holds, kills, stages, ammunition, pellets, ore |
+| a member's fitness | the mean of its 256 runs |
+| the next generation | the 16 best copied as they are (and scored again); every other child has one parent drawn evenly from the best quarter (512), plus Gaussian noise of σ 0.03 on all 6,102 weights; no crossover; σ fixed (`choose` and `breed`, `crucible.cu`:2843–2860) |
+| the hall of fame | the champion every 5 generations, 4,096 kept on the card |
+| a segment | 100 generations, 3 to 4 hours, under a 4-hour limit; it ends with the champion played on the 24 gauntlet files (256 runs each), the yardstick and the ladder |
+| the islands | three cards, each its own population; after each segment an island's newest champion goes to the others as an opponent (`--import`), and as a migrant into the population (`--migrate`, 8 copies) unless it would carry away a floor the receiver holds (20 November) |
+| an election | at a segment's end, the champion against the newest milestone. It is made a milestone if it holds every gauntlet floor (a floor is the milestone's share of a file less 1/√256), reads −2 z or more on the yardstick, and steps forward: the weighed gauntlet or the yardstick over the bar, or more than 2 se ahead head to head with the gauntlet not below zero. The bar starts at 2.0 z, rises 0.25 with each milestone to 3.0, and eases 0.25 for each hour without one, to 1.0 |
+| the forced election | after 3 hours without a milestone, the window's best candidate that held every floor, lost nothing on the yardstick and stepped forward on the gauntlet (z > 0) is made the next one |
+
+*Table IV. One generation, and how a champion becomes a milestone (orrery `tools/plans/treadcore.py`: `gpu_bar`, `gpu_floor`, `gpu_force`, and the election at 4985–5020).*
+
+This is the genetic algorithm Such et al. [18] showed can train deep nets for control: truncation selection, Gaussian mutation, an elite, and no crossover. The only signal is a run's total pay. There is no gradient, and nothing gives credit to a step, a unit or a sense.
+
+**The 24 tests** the gauntlet asks, and training's task warps rehearse, come in seven families:
+- **B**, breach: the walled base.
+- **C**, combat: fire in reach, the enemy behind, a pillbox from outside its ring, out of a pillbox's ring, two pillboxes one at a time, kiting alone.
+- **F**, forest: into the trees, round them, the lurker.
+- **K**, keep: the beacon camp, the corridors, the unravelling.
+- **M**, mazes: one bar, the S, the 5, the @.
+- **N**, the same mazes ending in a pillbox's reach.
+- **T**, territory: take a pillbox, take the base, build a base.
+
+The NEAR candidates' C7 and T3 are two of the 24.
+
+**Five weeks in numbers.**
+
+| Home | From | Built as | Generations (all islands) |
+|---|---|---|---|
+| duel | 28 October | 32-32-32-3, the bare arena | 521,737 |
+| hybrid | 30 October | 35-32-32-4, the rules and a gate | 484,190 |
+| world | 3 November | 55-48-48-4, pillboxes, ore, the depot | 96,565 |
+| forest | 6 November (7 hours) | the same, with trees | 6,300 |
+| maze | 6 November | 64-48-48-6, the route, arcs, memory | 247,632 |
+| NEAR | 3 December 16:02 | 71-48-48-6, whiskers, the bend | 900 |
+| all | 37 days | | 1,357,324 |
+
+*The homes and the generations each played, from 9,471 segments in their `growth.tsv`.*
+
+The maze home alone played 247,632 generations of 524,288 runs: about 130 billion runs, each in a world of its own.
+
+The ladder's 83 milestones came from boburner (40), calber (30) and whitewolf (13), in three ways:
+- 35 by the election's rule, from 2,357 elections in the forest, maze and NEAR homes;
+- 33 by the forced election, after three dry hours. On 15 November, M0045 to M0049 came at three-hour intervals;
+- 15 before the gauntlet's elections began: M0001, and the world home's M0002 to M0015, elected head to head alone.
+
+Since M0083, 66 candidates have held every floor, but none stepped forward on the weighed gauntlet (the best read −0.29 z). So not even the forced election has had anything to elect.
+
+!html(attention/fig-growth.html)
+
+*Fig. 5. Five weeks of training, on one time axis. One point is an island's day: the median of its segments. A line breaks where the home changes, because a home changes what is played and paid. From top: the population's mean pay at a segment's end; the yardstick's share of duels won; pillboxes taken a run; seconds a generation. Hover over a point for its island, day and count.*
+
+**What the curves say.**
+1. **The pay is comparable only within a home.** Each home pays its own way, so the mean pay jumps at every boundary. The hybrid home's islands even disagree in sign. boburner's line ran there on an older pay.
+2. **A level pay is not a stall.** In the maze home the mean pay stayed between 1.8 and 2.4 for four weeks, while the ladder climbed from M0020 to M0083 (Fig. 2). A member is paid against opponents drawn from the hall of fame and the ladder, which improve as the population does. A population that gets better against rivals that get better scores the same. That is the Red Queen of evolution [23]. So the crucible keeps fixed measures beside the pay: the yardstick, the gauntlet, and head to head against frozen milestones.
+3. **The yardstick is spent.** It read 0.58 in the maze home's first days and has read 0.65 since mid-November. A scripted tank that the population beats as often as it can no longer separates candidates. The gauntlet and the ladder carry the evidence now.
+4. **Pillboxes taken fell.** The maze home's runs took 0.3 pillboxes each at first, and 0.05 to 0.07 in its last week. The NEAR home's first day reads 0.15 to 0.3. Why is not known. The pay changed under the homes, and the hall's opponents learned to defend. The counter is not split by duel and task.
+5. **The route made a generation five times dearer.** A generation took 1 to 2 s in the duel home and 17 to 30 s in the maze home. In the NEAR home, with CLEARANCE and the bend, it took 98 to 144 s. An island played about 3,000 maze generations a day, and the NEAR home fewer than 1,000. Pull request #5 takes 44% off on the bench. The islands take it with their next segment.
+
+**The net adapts at three timescales, and the crucible chooses at only one of them.**
+- **Within a step**, today's net adapts by its gate alone. `out[3]` is the one place where what the tank sees decides how its parts combine: the rules alone, or the rules corrected. Every other weight is fixed for the run. The 48 switches of Section VII are the net's whole description of the moment.
+- **Within a run**, it adapts by its loops: two bits of memory, the route's cache, READY's state and the watchdog's timers. Except the memory, these are the rules' loops, written by hand.
+- **Across generations**, the crucible adapts the genes, and this is where a mechanism is *chosen*. A child differs from its parent in all 6,102 weights at once. It survives if the mean of its 256 runs puts it among the best 512 of 2,048. Nothing gives credit to one weight, one unit or one loop. A change to the gate's weights is judged together with the noise in the other 6,101, and on one draw of opponent.
+
+That has a consequence for attention. In ATTEND, each kind of sense is read by one shared projection, used by every token of that kind. A weight that acts in many places each step changes the fitness more each time it mutates. Few, shared weights are what evolution selects well. This is an argument, not a measurement.
+
+**Where the training is weak.** These are the levers Sections X to XIII pull:
+1. **One opponent for all of a member's duels.** A member that drew a weak scripted bot is scored on an easier test than one that drew a hall-of-fame net. Under truncation selection that luck is selected for (Section XI; M5, M6).
+2. **Each member plays on its own dice.** Two members are never compared on the same arenas (Section XI).
+3. **σ is fixed and nothing pulls a weight back.** The weights drift and the units saturate (Section VII). The fix is QK-norm, a temperature gene, and a pull, with ranges set by Paul (D4).
+4. **The pay is a run's total.** Credit reaches the genes only through rank. Shared weights (Section VIII) make each mutation count more.
+5. **A floor refuses any loss.** That keeps skills safe, but a home that trades one skill for another stalls, as NEAR does (N1, N2).
+6. **The route is most of a generation's time.** Pull request #5, and what is left of it in the backlog.
+
+## VI. The net as it runs today
+
+**In plain words.** Every tenth of a second the tank reads its 71 gauges. The scripted rules decide what to do, and the net looks at the gauges and the rules' answer together. Its six outputs are three corrections (turn, throttle, fire), a yes-or-no on whether to apply them, and two numbers it passes to itself for the next tenth of a second, its only memory.
 
 !html(attention/fig-today.html)
 
-*Fig. 1. One step of crucible's NEAR build (0.1 s): 71 senses, two layers of 48, six outputs, the gate, and the loops around it. The saturation figures are measured in Section V.*
+*Fig. 6. One step of crucible's NEAR build (0.1 s): 71 senses, two layers of 48, six outputs, the gate, and the loops around it. The saturation figures are measured in Section VII.*
 
-The net is a multilayer perceptron with no attention, 71 → 48 → 48 → 6, with tanh after every layer (`crucible.cu`:1005–1034). That is 6,102 weights and 6,000 multiply-adds a step.
+The net is a multilayer perceptron with no attention, 71 → 48 → 48 → 6, with tanh after every layer (`think`, `crucible.cu`:1005–1034). That is 6,102 weights and 6,000 multiply-adds a step.
 
-It is *hybrid*. The scripted rules decide first, and their turn, throttle and fire are three of its inputs. The net answers with a correction for each and a gate. If the gate is open (`out[3]` > 0), the tank does clamp(rules + correction). If it is shut, the tank does the rules alone (`crucible.cu`:1282–1311). The turn is a heading error of out·π. The throttle has no reverse. Fire needs a ready gun, no own shell in flight, and a shell.
+It is *hybrid*. The scripted rules decide first, and their turn, throttle and fire are three of its inputs. The net answers with a correction for each, and a gate:
+- If the gate is open (`out[3]` > 0), the tank does clamp(rules + correction).
+- If it is shut, the tank does the rules alone (`crucible.cu`:1282–1311).
+
+The turn is a heading error of out·π. The throttle has no reverse. Fire needs a ready gun, no shell of its own in flight, and a shell.
 
 | Inputs | What | Kind |
 |---|---|---|
 | 0–23 | 12 rays, every 30°: the nearest wall, pillar or tank (to 40 tiles), and the enemy on that ray (within sight, 10) | raw, egocentric |
-| 24–31 | own speed, armour, gun ready; the enemy's armour, the sine and cosine of its bearing (at any range), its shell's nearness; a constant 1 | raw; 27–29 unseen too |
+| 24–31 | own speed, armour, gun ready; the enemy's armour, the sine and cosine of its bearing (at any range), its shell's nearness; a constant 1 | raw; 27–29 also unseen |
 | 32–34 | the rules' turn, throttle and fire | computed: the script or the errand |
 | 35–46 | 12 pillbox rays: a live pillbox not its own, on that ray | raw |
 | 47–54 | the nearest live pillbox: bearing, nearness, its reload, its health, "it has you"; own shells and reload | one fixed slot |
@@ -101,22 +276,34 @@ It is *hybrid*. The scripted rules decide first, and their turn, throttle and fi
 | 62–63 | the two memories, the net's own `out[4..5]` from the step before | the loop |
 | 64–70 | NEAR: five whiskers (the clear share of 4 tiles at −90° to +90°), the route's bend, the waypoint's distance | computed |
 
-*Table III. The 71 senses (`crucible.cu`:918–1001, 1219–1288). There is no variable-size set: one enemy, one pillbox, and rays.*
+*Table V. The 71 senses (`crucible.cu`:918–1001, 1219–1288). There is no variable-size set: one enemy, one pillbox, and rays.*
 
 **The feedback mechanisms around the net**, each step:
 1. **Memory**: `out[4..5]` comes back next step as inputs 62–63, written even while the gate is shut.
 2. **The rules' errand** steers along the route to its goal: the enemy, a pillbox (stopping in the gun's reach to shell it), or a point. Under `GUARD_FIRST`, an enemy that is seen, in reach and in a clear line is fought first.
 3. **The watchdog** (ANTI_SPIN): if a net-made spin holds the tank on the spot for 1.5 s, the gate is held shut for 2 s.
-4. **READY**: low on armour or shells before a standing pillbox, and out of a fight, the route's goal becomes the depot until it is ready again.
+4. **READY**: when the tank is low on armour or shells before a standing pillbox, and out of a fight, the route's goal becomes the depot until it is ready again.
 5. **The route** is cached per tank and rebuilt only when it can have changed.
 
-Treadcore's `OneNetBrain` runs the same net and loops in the game, its forward pass matching the GPU's to 2.83×10⁻⁷. It pads the NEAR inputs with zeros, and its champion "plays but does not yet fight" (SPEC-BRAIN-2).
+Treadcore's `OneNetBrain` runs the same net and loops in the game. Its forward pass matches the GPU's to 2.83×10⁻⁷. It pads the NEAR inputs with zeros, and its champion "plays but does not yet fight" (SPEC-BRAIN-2).
 
-## V. What the net does with its senses
+## VII. What the net does with its senses
 
-Four measurements, all from files on the Mac.
+**In plain words.** A neuron in this net can act like a dimmer, anywhere from off to on, or like a light switch, only off or on. We looked inside M0083 while it played. Almost all its neurons were switches, and older generations were less so. Its memory is just two switches, so four states. The sizes of its knobs grew the way random nudging alone would grow them, so they cannot tell us which gauges it relies on. To find that out, we must cover a gauge and watch what happens.
 
-**The hidden units are switches.** Trial 0028 traced M0083 on P4 for 8 runs. Every fifth step was read, 1,292 steps in all. At those steps, 97.5% of the first layer's 48 units and 98.5% of the second's sat beyond ±0.99, and the median first-layer sum before the tanh was 77. M0020 read 93.4%, 96.2% and 31. On run 0 an average of 1.06 first-layer units changed sign a step. The net works as a threshold net: 48 yes-or-no answers, of which about one changes each tenth of a second.
+Five measurements, all from files on the Mac.
+
+**The hidden units are switches.** Trial 0028 traced the maze home's twelve generations on P4 (the siege), 8 runs each. This edition recomputes every one through its own weights at every fifth step (`trace_stats`).
+
+At those steps, 97.5% of M0083's first-layer units and 98.5% of its second-layer units sat beyond ±0.99, over 1,292 steps. M0020, of 6 November, read 93.4% and 96.2%. The median size of a first-layer sum before the tanh is 66 for M0083 and 26 for M0020. A unit reads ±0.99 once its sum passes 2.65, so M0083's sums are 25 times past the point where a unit becomes a switch.
+
+On M0083's first run, every step, an average of 1.06 first-layer units changed sign (693 steps). The net works as a threshold net: 48 yes-or-no answers, of which about one changes each tenth of a second.
+
+The gate is open in 42% of M0083's steps, 91% of M0081's and 10% of M0020's. How much the net steers has changed more between generations than how switch-like it is.
+
+!html(attention/fig-switch.html)
+
+*Fig. 7. Left: each generation of trial 0028, the share of each hidden layer's units at ±1. Every generation since M0031 has been above 96%. Right: where the first-layer sums fall before the tanh, for M0020 (grey) and M0083 (blue). Past the dashed line a unit is a switch. Hover for the gate's share.*
 
 The check that this is the net that played: the memory it computes at each step equals the memory the trace recorded as the next step's input, to 7×10⁻⁶ over 2,147 steps.
 
@@ -124,47 +311,33 @@ The check that this is the net that played: the memory it computes at each step 
 
 !html(attention/fig-senses.html)
 
-*Fig. 2. Each of M0083's 64 inputs: the norm of the 48 first-layer weights that read it (blue), and M0025's (grey), the first net with all 64. Hover for each input. NEAR's 7 came after M0083, which is widened with zeros for them.*
+*Fig. 8. Each of M0083's 64 inputs: the norm of the 48 first-layer weights that read it (blue), and M0025's (grey), the first net with all 64. Hover for each input. NEAR's 7 came after M0083, which is widened with zeros for them.*
 
 **Every sense's weights are about the same size.** Inside each group the bars are nearly level. Rays, body and rules run about 90 to 135, the world 60 to 85, and route, arcs and memory 45 to 65. The last three groups started at zero at M0025 (7 November).
 
 !html(attention/fig-drift.html)
 
-*Fig. 3. Each group's norm per input at every milestone, M0001 to M0083, by the day it was made (one scale). All seven rise together. The early teeth are milestones of different islands' lines, made hours apart.*
+*Fig. 9. Each group's norm per input at every milestone, M0001 to M0083, by the day it was made (one scale). All seven rise together. The early teeth are milestones of different islands' lines, made hours apart.*
 
-**They grew as mutation alone would grow them.** Mutation adds Gaussian noise of σ 0.03 to every weight of every child, and nothing pulls a weight back. A weight on a child's line of descent therefore wanders as σ√k after k mutations. The route, arc and memory columns started at zero on 7 November. By 30 November they stood at 8.1 to 8.8 per weight. Twenty-three days at about 30 s a generation is some 66,000 generations on one island, and σ√66,000 is 7.7. The parent links do not give an exact count, because a line crosses islands and an elite skips its mutation, so this is the order of the thing, not a fit. The second sign is between milestones. Since M0050, every group has moved by nearly the same amount per weight (the cards' `moved`; M0083 against M0082, 3.56 to 3.84 in every group). Over the 64 milestones with 64 inputs, the median spread between groups is 16%. Selection decides which way a weight goes, but mutation sets how far, and the norms carry only the second.
+**They grew as mutation alone would grow them.** Mutation adds Gaussian noise of σ 0.03 to every weight of every child, and nothing pulls a weight back. A weight on a child's line of descent therefore wanders as σ√k after k mutations.
 
-So nothing in the weights' sizes says which senses M0083 uses. Section IX measures it the way that can: take a sense away and read what is lost. The same finding constrains attention. A dot product of drifting weights grows without bound, and a softmax of large numbers picks one thing and ignores the rest. In an evolved attention net, how sharply a head looks must be a gene of its own, with its keys and queries normalised [12] (Section VII).
+The route, arc and memory columns started at zero on 7 November. By 30 November they stood at 8.1 to 8.8 per weight. Twenty-three days at about 30 s a generation is some 66,000 generations on one island, and σ√66,000 is 7.7. Fig. 5's maze home ran 17 to 30 s a generation, and each island played about 80,000 there. The parent links do not give an exact count, because a line crosses islands and an elite skips its mutation. So this is the order of the thing, not a fit.
 
-## VI. How the crucible chooses
+The second sign is between milestones. Since M0050, every group has moved by nearly the same amount per weight (the cards' `moved`; M0083 against M0082, 3.56 to 3.84 in every group). Over the 64 milestones with 64 inputs, the median spread between groups is 16%. Selection decides which way a weight goes, but mutation sets how far, and the norms carry only the second. Drifting weights make larger sums, and larger sums make switches. Fig. 7's rise from M0020 to M0083 is the same drift seen from inside.
 
-| Step | As built (`crucible.cu`) |
-|---|---|
-| the population | 2,048 nets, one CUDA block each; 256 threads a block, one run each: 128 duels of up to 1,200 steps, and 4 warps (128 threads) of task runs |
-| a member's opponent | one a generation, for all its duels: 50% a scripted bot (aim 0.05–0.6, stand-off 4–9, one of six styles), 20% a ladder milestone (`--lad 0.2`), 30% the hall of fame (half the time one of its newest 16) |
-| the dice | each duel's arena from the seed, the generation, the member and the thread; each task warp's file the same for every member, its dice the member's own |
-| a duel's pay | hits given − hits taken + 2 a win − 2 a loss − 1 a draw (`--draw -1`) + 0.5·aim + 1 a kill + 0.25 a pillbox taken + 0.02 a 10 s held |
-| a task's pay | 3 a pass, progress along the route (−1 to 1), hits, captures, holds, kills, stages, ammunition, pellets, ore |
-| a member's fitness | the mean of its 256 runs |
-| the next generation | the 16 best copied as they are (and scored again); every other child one parent drawn evenly from the best quarter (512), plus Gaussian noise of σ 0.03 on all 6,102 weights; no crossover; σ fixed |
-| the hall of fame | the champion every 5 generations, 4,096 kept; other islands' champions imported and migrated |
-| a milestone | the champion beats the newest milestone by more than 2 se, holds every gauntlet floor, reads −2 or more on the yardstick, and clears the bar on the weighed gauntlet or the yardstick |
+So nothing in the weights' sizes says which senses M0083 uses. Section X measures it the way that can: take a sense away and read what is lost.
 
-*Table IV. One generation, and how a champion becomes a milestone (orrery `tools/plans/treadcore.py`).*
+The same finding constrains attention. A dot product of drifting weights grows without bound, and a softmax of large numbers picks one thing and ignores the rest. In an evolved attention net, how sharply a head looks must be a gene of its own, with its keys and queries normalised [12] (Section VIII).
 
-This is the genetic algorithm Such et al. [18] showed can train deep nets for control: truncation selection, Gaussian mutation, an elite, no crossover.
+## VIII. Attention, in a tank's terms
 
-The net adapts at three timescales, and the crucible chooses at only one of them.
+**In plain words.** Today's net gives each gauge a fixed importance. A pillbox ray counts the same whether the tank is fleeing, repairing or attacking. Attention lets the net point a spotlight. Each tenth of a second it asks a few questions, such as "where is the danger?" or "which way is the route?". It weighs every thing it senses by how well that thing answers, and reads mostly the ones that answer best. The questions are learned. Where the spotlight falls is decided fresh every step by what the tank sees. Language models use the same trick to decide which earlier words matter for the next one.
 
-**Within a step**, today's net adapts by its gate alone. `out[3]` is the one place where what the tank sees decides how its parts combine: the rules alone, or the rules corrected. Every other weight is fixed for the run. The 48 switches of Section V are the net's whole description of the moment.
+!html(attention/fig-look.html)
 
-**Within a run**, it adapts by its loops: two bits of memory, the route's cache, READY's state and the watchdog's timers. Except the memory, these are the rules' loops, written by hand.
+*Fig. 10. A sketch of the idea, not a measurement. ATTEND is not built, so no head has learned anything yet. Left: one scene and the things the tank would sense in it. Right: four heads' weights over the 31 tokens, darker for more. The names are guesses of what heads might come to do.*
 
-**Across generations**, the crucible adapts the genes, and this is where a mechanism is *chosen*. A child differs from its parent in all 6,102 weights at once. It survives if the mean of its 256 runs puts it among the best 512 of 2,048. Nothing gives credit to one weight, one unit or one loop. A change to the gate's weights is judged together with the noise in 6,101 others, and on one draw of opponent. That has a consequence for attention. Each kind of sense is read by one shared projection, used by every token of that kind, and a weight that acts in many places each step changes the fitness more each time it mutates. Few, shared weights are what evolution selects well. This is an argument, not a measurement.
-
-## VII. Attention, in a tank's terms
-
-The video [3] explains attention for words. Table V carries each step over to a tank's senses.
+The video [3] explains attention for words. Table VI carries each step over to a tank's senses.
 
 | In the video (words) | For the tank (senses) |
 |---|---|
@@ -174,32 +347,37 @@ The video [3] explains attention for words. Table V carries each step over to a 
 | queries and keys; their dot products | the tank's own state (11 numbers: armour, shells, the rules' three, the memories, …) makes each head's query; each token is a key |
 | the 9×9 attention pattern, masked to its lower triangle | one row: one tank asking about 31 tokens. The video's KV-cache insight, that only the newest row is needed, is the whole of our case |
 | the mask: no peeking at the next word | a sight mask: a token the tank cannot sense (an enemy beyond 10 tiles or deep in trees, a pillbox that is not there) gets a score of −∞ |
-| ÷√d and the softmax | a temperature a head, as a gene in a range, over normalised queries and keys: drift (Section V) cannot then harden it into an argmax |
+| ÷√d and the softmax | a temperature a head, as a gene in a range, over normalised queries and keys, so drift (Section VII) cannot harden it into an argmax |
 | the values, summed by the pattern | what a head reads: Σ_j a_hj c_j, 8 numbers |
 | heads that specialise (modifiers, repeats) | heads free to specialise: one might track threats, one the way, one the resupply. Whether they do is for the crucible to find |
 | W_O over the stacked heads | the first layer's columns, which read the four heads' 32 numbers |
 | the KV cache | memory: the last 8 summaries, one each 0.5 s, kept as tokens: 4 s of past |
 | multi-query, grouped-query | one key and value projection shared by every head |
 | multi-head latent attention, with absorption | one 8-number latent a token, shared by every head; each head's key up-projection folded into its query, and each value up-projection into the first layer |
-| RoPE, rotary positions (the video's note 5) | rotation by bearing: each pair of a latent turned by θ_j, 2θ_j, 3θ_j or 4θ_j, so a query can mean "something 30° to my left" |
+| RoPE, rotary positions (the video's note 5) [21] | rotation by bearing: each pair of a latent turned by θ_j, 2θ_j, 3θ_j or 4θ_j, so a query can mean "something 30° to my left" |
 
-*Table V. The video's attention carried over to the tank.*
+*Table VI. The video's attention carried over to the tank.*
 
 **The weights come from the data.** The video's phrase for the step that matters is "a neural network where the weights are controlled by the data itself". Today's net weighs a pillbox ray the same whether the tank is fleeing, mending or sieging. The gate alone switches on the situation. Under attention, a head's weights over its tokens are recomputed every step from what the tank sees and what it is: a_hj = softmax_j(t_h q̂_h · ĉ_j). This is the within-step feedback the MLP lacks. The genes decide what a query and a key mean. The scene decides, each tenth of a second, where the tank looks.
 
-**Why the latent, for us.** DeepSeek compressed keys and values into a shared latent to shrink the KV cache. The cache's memory reads were their bottleneck: 4 MB a token for DeepSeek-R1, 70 KB with MLA. Our context is short (31 tokens) and the cache is small either way (Fig. 4). Crucible's bottleneck is the 48 KB of shared memory that holds a member's weights and its opponent's, read by all 256 threads every step. The latent serves that budget. Every head reads one shared latent of 8 per token. Each kind of sense has one projection however many tokens it has. The up-projections cost nothing, because they are absorbed.
+**Why the latent, for us.** DeepSeek compressed keys and values into a shared latent to shrink the KV cache. The cache's memory reads were their bottleneck: 4 MB a token for DeepSeek-R1, 70 KB with MLA. Our context is short (31 tokens), and the cache is small either way (Fig. 11). Crucible's bottleneck is the 48 KB of shared memory that holds a member's weights and its opponent's, read by all 256 threads every step. The latent serves that budget:
+- every head reads one shared latent of 8 per token;
+- each kind of sense has one projection, however many tokens it has;
+- the up-projections cost nothing, because they are absorbed.
 
-**Absorption is free under evolution.** DeepSeek trains the factors and multiplies them once after training: the score q_h·(U_h c_j) = (U_hᵀ q_h)·c_j, so U_hᵀ Q_h is stored as one matrix. Crucible has no gradient, so it never needs the factors. It evolves the absorbed matrix A_h = U_hᵀ Q_h directly, and the first layer's columns stand for W_O·U_v. What DeepSeek saves at inference, a neuroevolved net saves from the start.
+**Absorption is free under evolution.** DeepSeek trains the factors and multiplies them once after training. The score is q_h·(U_h c_j) = (U_hᵀ q_h)·c_j, so U_hᵀ Q_h is stored as one matrix. Crucible has no gradient, so it never needs the factors. It evolves the absorbed matrix A_h = U_hᵀ Q_h directly, and the first layer's columns stand for W_O·U_v. What DeepSeek saves at inference, a neuroevolved net saves from the start.
 
-## VIII. The designs compared
+## IX. The designs compared
+
+**In plain words.** There are several ways to build attention, and the question is which fits on the graphics card. Two brains, a learner and its opponent, must sit together in a 48 KB scratchpad that every game thread reads. Ordinary attention needs too many knobs. DeepSeek's compressed version needs fewer than today's net.
 
 !html(attention/fig-cost.html)
 
-*Fig. 4. Each design for the same 71 senses: weights (against the 6,144 that fit beside a second net), multiply-adds a step, and floats kept a tank. Counted from the shapes, not timed. The latent design includes its normalised queries and keys.*
+*Fig. 11. Each design for the same 71 senses: weights (against the 6,144 that fit beside a second net), multiply-adds a step, and floats kept a tank. Counted from the shapes, not timed. The latent design includes its normalised queries and keys.*
 
 | Design | Order of senses | Weights on data | Memory | Fits 48 KB | Evolved before |
 |---|---|---|---|---|---|
-| today: the MLP, fixed slots | fixed: a slot is a meaning | the gate only | 2 floats (2 bits, Section V) | yes, 6,102 | this crucible |
+| today: the MLP, fixed slots | fixed: a slot is a meaning | the gate only | 2 floats (2 bits, Section VII) | yes, 6,102 | this crucible |
 | Deep Sets [5]: one shared reader, summed | any order | no | none | yes | — |
 | multi-head attention [1] | any order | yes | 512 floats | no, 7,478 | self-attention, yes [8] |
 | multi-query [6] / grouped-query [7] | any order | yes | 128 floats | no, 6,470 | — |
@@ -209,44 +387,52 @@ The video [3] explains attention for words. Table V carries each step over to a 
 | relational and entity nets [11], [13] | any order | yes | recurrent | far larger | gradient |
 | gated transformer memory [14] | any order | yes | long | far larger | gradient |
 
-*Table VI. The methods, today's and the candidates. "Evolved before" means trained without gradients in the work cited.*
+*Table VII. The methods, today's and the candidates. "Evolved before" means trained without gradients in the work cited.*
 
 Tang, Nguyen and Ha [8] evolved a self-attention agent with CMA-ES. Its attention chose which few patches of the screen to look at, and the bottleneck made it small enough to evolve. Tang and Ha [9] gave each sensor input its own copy of a shared neuron and joined them by attention, so the input order could be shuffled during an episode without harm. Both are close to what is proposed here: few weights, shared readers, attention as the bottleneck.
 
-**The proposed net, ATTEND.** These are the equations behind Fig. 5. Every weight is a gene under Table IV's mutation, with no new machinery.
+**The proposed net, ATTEND.** These are the equations behind Fig. 12. Every weight is a gene under Table IV's mutation, with no new machinery.
 
-1. Tokens. A token j of kind κ has features x_j and bearing θ_j: c_j = R(θ_j)(P_κ x_j + e_κ). P_κ is 8 × f_κ, e_κ is 8, and R turns the latent's four pairs by θ, 2θ, 3θ and 4θ. There are six kinds: the ray, with 3 features (wall, enemy, pillbox); the whisker; the arc; the enemy (4); the pillbox (6); and the waypoint (6).
-2. Memory. Every 5 steps, the mean of the heads' reads is pushed into a ring of 8, kept as tokens of a seventh kind, turned by their age.
-3. Queries. Head h: q_h = A_h s + a_h, where s is the tank's 11 own values and A_h is 8 × 11 (absorbed).
-4. Attention. a_hj = softmax_j(t_h q̂_h · ĉ_j) over the 23 sensed tokens and the 8 remembered ones. The hat is unit length. A token not sensed is masked. t_h is a temperature gene a head.
-5. Reads. z_h = Σ_j a_hj c_j.
-6. The tail is today's. h₁ = tanh(W₁[s; z₁; …; z₄] + b₁), with W₁ 48 × 43, then 48, then 6 outputs: turn, throttle and fire corrections, the gate, and two memories.
+1. **Tokens.** A token j of kind κ has features x_j and bearing θ_j: c_j = R(θ_j)(P_κ x_j + e_κ). P_κ is 8 × f_κ, e_κ is 8, and R turns the latent's four pairs by θ, 2θ, 3θ and 4θ. There are six kinds: the ray, with 3 features (wall, enemy, pillbox); the whisker; the arc; the enemy (4); the pillbox (6); and the waypoint (6).
+2. **Memory.** Every 5 steps, the mean of the heads' reads is pushed into a ring of 8, kept as tokens of a seventh kind, turned by their age.
+3. **Queries.** Head h: q_h = A_h s + a_h, where s is the tank's 11 own values and A_h is 8 × 11 (absorbed).
+4. **Attention.** a_hj = softmax_j(t_h q̂_h · ĉ_j) over the 23 sensed tokens and the 8 remembered ones. The hat means unit length. A token not sensed is masked. t_h is a temperature gene, one a head.
+5. **Reads.** z_h = Σ_j a_hj c_j.
+6. **The tail** is today's. h₁ = tanh(W₁[s; z₁; …; z₄] + b₁), with W₁ 48 × 43, then 48, then 6 outputs: turn, throttle and fire corrections, the gate, and two memories.
 
 !html(attention/fig-attend.html)
 
-*Fig. 5. ATTEND: 31 tokens a step, an 8-number latent each, a query a head from the tank itself, and today's tail.*
+*Fig. 12. ATTEND: 31 tokens a step, an 8-number latent each, a query a head from the tank itself, and today's tail.*
 
 What it changes:
-- A ray's lesson is every ray's. One projection reads all twelve, where today 24 ray inputs have 1,152 first-layer weights, each slot learning its own copy of "a wall ahead".
-- The order of the tokens cannot matter: the softmax sums over them. A rotation of the ray slots is a test the MLP must fail and ATTEND cannot (Section IX).
-- A new sense is a new kind of token: crates with 4 features cost 40 weights, not 4 × 48 = 192. The ceiling that froze the senses at 71 lifts by some 770 weights.
-- It costs about 8,200 multiply-adds a step against 6,000. The net's share of a generation's time has never been timed. The bound from LR 167 is that net and world together are at most 55% of it, and the route at least 45%.
+- **A ray's lesson is every ray's.** One projection reads all twelve. Today 24 ray inputs have 1,152 first-layer weights, each slot learning its own copy of "a wall ahead".
+- **The order of the tokens cannot matter**, because the softmax sums over them. A rotation of the ray slots is a test the MLP must fail and ATTEND cannot (Section X).
+- **A new sense is a new kind of token.** Crates with 4 features cost 40 weights, not 4 × 48 = 192. The ceiling that froze the senses at 71 lifts by some 770 weights.
+- **It costs about 8,200 multiply-adds a step**, against 6,000. The net's share of a generation's time has never been timed. The bound from LR 167 is that net and world together are at most 55% of it, and the route at least 45%.
 
-## IX. Senses varied often, and tested
+## X. Senses varied often, and tested
 
-"We want to vary the values, permutations often and test." Every test below reads the locked anchor on the gauntlet and P1–P5, with each variant and the anchor on the same dice, run for run. A difference is reported with its standard error, as the census does. E1 to E4 do not train. They run on one island between segments, never during one: the night of 3 December showed what sharing a card with a segment costs.
+**In plain words.** To learn which gauges matter, cover one and watch the score. To learn how sure the brain is of a gauge, make it lie a little and see when the brain starts to fail. To learn whether the brain understands directions or has only memorised the positions of the gauges, rotate them and see whether it still drives. Each test runs the same games with and without the change, so luck cancels out.
+
+"We want to vary the values, permutations often and test." Every test below reads the locked anchor on the gauntlet and P1–P5. Each variant and the anchor play on the same dice, run for run. A difference is reported with its standard error, as the census does. E1 to E4 do not train. They run on one island between segments, never during one: the night of 3 December showed what sharing a card with a segment costs.
+
+!html(attention/fig-perm.html)
+
+*Fig. 13. E3 in a picture: the twelve ray slots as the net reads them, as they are, turned by 30°, mirrored and shuffled. Each cell is shaded by the wall's nearness on the ray it holds. Today's net reads slot k with weights of its own. ATTEND reads each ray as a token with its bearing.*
 
 | Test | What is varied | What it answers |
 |---|---|---|
-| E1, the sense census | each group, then each input: zeroed; held at its mean over a trace; frozen 1 s stale | what M0083 uses; Section V shows that the weights cannot say |
+| E1, the sense census | each group, then each input: zeroed; held at its mean over a trace; frozen 1 s stale | what M0083 uses; Section VII shows that the weights cannot say |
 | E2, values | noise, scale and offset a group, within ranges Paul sets; a delay of k steps; sight 10 → 8 or 12; NEAR's 4 tiles → 3 or 5 | how far each sense can be wrong before the anchor fails; which ranges matter |
 | E3, permutations | the ray slots turned by 30°·k; left and right mirrored (rays r and 12 − r, whiskers, arcs, sines negated) on mirrored maps; the slots shuffled | prediction, written before the test: the MLP fails a turn and a shuffle, and passes a mirror only if it learned symmetry; ATTEND passes all three by construction |
 | E4, new senses | crates, depots and ore as tokens; the enemy's compass (27–29) masked by sight | what a sense is worth, by adding it |
 | E5, in training | E2's values and E3's permutations drawn afresh in every run [15] | a net that cannot lean on one layout or one calibration |
 
-*Table VII. The tests, in order. E1 to E3, and E4's compass, need nothing built but a switch on the inputs. E4's new senses and E5 need ATTEND: the MLP has no room for another sense.*
+*Table VIII. The tests, in order. E1 to E3, and E4's compass, need nothing built but a switch on the inputs (M1). E4's new senses and E5 need ATTEND, because the MLP has no room for another sense.*
 
-## X. A world for every tank
+## XI. A world for every tank
+
+**In plain words.** You asked for parallel universes, with every tank in its own world and its own pillboxes. That is already how the crucible works: each of the 524,288 games in a generation has its own board. Only our films put many tanks on one board, because they draw every ghost over one game's pillboxes. Something else is shared too little: each tank meets a different opponent on a different board. Making them meet the same ones would make the comparison fairer.
 
 | Place | Each its own world? | Where |
 |---|---|---|
@@ -258,48 +444,237 @@ What it changes:
 | treadcore's game | shared on purpose: one world holds every player and pillbox; it is the multiplayer game | `treadcore-sim` |
 | **the films** | **no: one set of pillboxes, the followed run's, under every ghost** | `montage.py`:31, `gen_trial.py`:409–476 |
 
-*Table VIII. Where tanks share a world.*
+*Table IX. Where tanks share a world.*
 
 !html(attention/fig-worlds.html)
 
-*Fig. 6. Left, a generation as crucible plays it: a block a member, a thread a run, each its own world (six members of 2,048 shown, eight runs of 256). Right, the films: one health bar a pillbox today, and a bar for each universe as proposed.*
+*Fig. 14. Left, a generation as crucible plays it: a block a member, a thread a run, each its own world (six members of 2,048 shown, eight runs of 256). Right, the films: one health bar a pillbox today, and a bar for each universe as proposed.*
 
 The parallel universes Paul asks for are how crucible has always worked. It runs `play<<<2048, 256>>>`: 524,288 worlds a generation, none sharing a pillbox, a crate or a health. After pull request #5 that is about 4,850 runs a second on boburner and 5,800 on whitewolf. It is the same idea as GPU simulators built for learning [16]: many small worlds, one per thread.
 
-The shared pillbox is the films'. `montage.py` says so: "The pillboxes are the followed duel's." It draws the crowd of ghosts, at Paul's request of 4 November, "a crowd of tanks on the same map because the pill boxes dont move", over one run's pillboxes. A ghost's shells change nothing on the screen. When the followed tank takes a crate or a pellet, it vanishes from under every ghost at once.
+The shared pillbox is the films'. `montage.py` says so: "The pillboxes are the followed duel's." It draws the crowd of ghosts over one run's pillboxes, as Paul asked on 4 November: "a crowd of tanks on the same map because the pill boxes dont move". A ghost's shells change nothing on the screen. When the followed tank takes a crate or a pellet, it vanishes from under every ghost at once.
 
 Three changes follow, in the order of their cost:
-1. **The films draw every universe.** Under each pillbox, a thin health bar for each run drawn (Fig. 6, right), and each run's own crates and pellets. Or, for a few runs, a grid of small worlds side by side. This is orrery's work, with no change to training.
-2. **The members compare like with like.** Two things are shared too little. Each member's duels are played on dice of its own. And one opponent is drawn per member per generation, so a member that drew a weak scripted bot is scored against a different test from one that drew a hall-of-fame net. Under truncation selection that luck is selected for. Common random numbers fix both: duel k on the same arena and against the same opponent for every member of a generation, as the task warps already do for their files. The measure first: score one population twice on two seeds, and take the rank correlation of the two scorings. That is how reliably selection picks today, and again with the change. It takes minutes on one card, between segments.
-3. **More universes, or better ones.** A member's fitness is the mean of 256 runs, so its noise falls as 1/√256. Whether 256 runs for 2,048 members beats 128 runs for 4,096 is a question the same rank-correlation measure answers. Faster generations (pull request #5) already bought 44% more of them a day.
+1. **The films draw every universe (F1).** Under each pillbox, a thin health bar for each run drawn (Fig. 14, right), and each run's own crates and pellets. Or, for a few runs, a grid of small worlds side by side. This is orrery's work, with no change to training.
+2. **The members compare like with like (M5, M6).** Two things are shared too little:
+   - Each member's duels are played on dice of its own.
+   - One opponent is drawn per member per generation, so a member that drew a weak scripted bot is scored against a different test from one that drew a hall-of-fame net. Under truncation selection that luck is selected for.
 
-## XI. The plan, in order
+   Common random numbers fix both [22]: duel k on the same arena and against the same opponent for every member of a generation, as the task warps already do for their files. The measure comes first. Score one population twice on two seeds, and take the rank correlation of the two scorings. That says how reliably selection picks today, and the same measure says it again with the change. It takes minutes on one card, between segments.
+3. **More universes, or better ones.** A member's fitness is the mean of 256 runs, so its noise falls as 1/√256. The same rank-correlation measure answers whether 256 runs for 2,048 members beats 128 runs for 4,096. Faster generations (pull request #5) already bought 44% more of them a day.
 
-1. **Lock** (no GPU time). Register M0083 and calber 4348: a hash, the card, and an entry in `tools/nets.py`, which learns GPU milestones. Write the 71 senses of Table III into treadcore's SPEC-BRAIN-2 as "SENSES-71", in a pull request. The version change that pins `crucible.cu` is brain-3.
-2. **Measure the anchor**: E1, then E2 and E3 (Table VII), on one island between segments; each result a difference ± se on the same dice.
-3. **Selection's reliability**: the rank-correlation measure, then common random numbers behind a switch (on by default, as the house's rule asks, once the gauntlet reads the same).
-4. **Win back C7 and T3** in the NEAR home. The islands' task files already weight them; E1 on a NEAR candidate says which of NEAR's 7 senses cost them.
-5. **ATTEND as a home of its own** (`R_ATTEND`, H 48), on one island for a week, against the NEAR home on the others. A new shape cannot start from M0083's weights exactly. It can start from M0083's tail (its second and third layers, and the first layer's columns for the tank's own 11 values), with the attention path's columns at zero. That is how the 55 → 64 widening started at M0025, but with the slot senses dropped it is not byte for byte. Read at equal generations: the gauntlet, the yardstick, E3, and the time a generation takes.
-6. **QK-norm, temperature genes, and a pull on the weights**: a mutation that shrinks weights a little each generation, or a σ per group of genes that itself evolves [17]. These are numbers, so their ranges are Paul's.
-7. **The films**: each universe's pillboxes.
+## XII. How ATTEND would be built
 
-## XII. Paul's to decide
+**In plain words.** ATTEND is a new way of reading the same 71 gauges, not new gauges. On the graphics card, we add a second "think" function that turns the gauges into tokens and points four spotlights, and we let a learner of the new kind fight opponents of the old kind. A small Python model is written first and becomes the answer key: the card's version, the game's version and the films must all agree with it to five decimal places. The new brain starts from M0083's later layers. Everything else stays as it is: the game, the scoring, the breeding and the tests.
 
-1. M0083 as the anchor and calber 4348 as the challenger, or others.
-2. The 71 senses locked as they are; and whether the enemy's compass (27–29) stays, unseen, in the lock.
-3. Brain-3: a version change that pins `crucible.cu` for the islands.
-4. The ranges for E2's variations and for the new temperature and shrinking genes (only Paul decrees numbers in RANGES).
-5. One island for ATTEND for a week: a third of GPU training.
+!html(attention/fig-code.html)
+
+*Fig. 15. Where ATTEND is built: the files in each repository and what changes in each. One reference model ties the three targets together.*
+
+**1. The same senses, regrouped.** ATTEND reads the 71 inputs crucible already computes, so no sense code changes. Its first act is a gather, in Table X's order.
+
+| Kind | Tokens | Features (inputs) | Bearing | Masked when |
+|---|---|---|---|---|
+| ray | 12 | wall `in[2r]`, enemy `in[2r+1]`, pillbox `in[35+r]` | r × 30° | never |
+| whisker | 5 | `in[64+k]` | −90°, −45°, 0°, 45°, 90° | never |
+| arc | 3 | `in[59..61]` | left, ahead, right, a fixed bearing each | never |
+| enemy | 1 | `in[27..30]`: armour, sine, cosine, its shell's nearness | from its sine and cosine | unseen, if Paul decides so (D2) |
+| pillbox | 1 | `in[47..52]` | from its sine and cosine | no live pillbox |
+| waypoint | 1 | `in[55..58]`, `in[69]`, `in[70]` | from its sine and cosine | no route |
+| memory | 8 | the ring's 8 floats | its age × 45° | not yet written |
+| the tank itself: the query | — | `in[24..26, 31..34, 53, 54, 62, 63]`, 11 values | — | — |
+
+*Table X. ATTEND's tokens, gathered from today's inputs (`TOKENS` and `SELF` in `attention.py`).*
+
+**2. The genes.** One flat array, as today's, so `breed` and the files need nothing new:
+
+| Block | Shape | Genes |
+|---|---|---|
+| P_κ, a projection a kind | 8 × (3, 1, 1, 4, 6, 6) | 168 |
+| e_κ, an embedding a kind (and the memory's) | 8 × 7 | 56 |
+| A_h and a_h, each head's query | 4 × (8 × 11 + 8) | 384 |
+| t_h, each head's temperature | 4 | 4 |
+| W₁, b₁ | 48 × 43 + 48 | 2,112 |
+| W₂, b₂ | 48 × 48 + 48 | 2,352 |
+| W₃, b₃ | 6 × 48 + 6 | 294 |
+| **all** | | **5,370** |
+
+*Table XI. ATTEND's genes, in their order in the file. Today's net is 6,102.*
+
+**3. The forward pass, a thread's.** A thread already holds 71 inputs and two hidden layers of 48 in registers. ATTEND must not hold 31 tokens of 8 as well. So each token is made, scored and folded into the heads' sums as it goes. This is the online softmax [19], the device behind FlashAttention [20]. Turning a pair by θ, 2θ, 3θ and 4θ needs no trigonometry, because each multiple's cosine and sine follow from the last by the angle-sum rule.
+
+```cuda
+// ATTEND=1 (with NAV and NEAR): the same 71 senses read as 23 tokens and 8 remembered; today's tail.
+struct Mind { float ring[8][DC]; int n; };              // a run's own memory, 64 floats (local memory)
+
+__device__ void think_attend(const float* __restrict__ w, const float* in, float* out, Mind& m, int step) {
+    float s[SELF];  self_of(in, s);                     // the tank's own 11 values
+    float q[HEADS][DC];                                 // a query a head: A_h s + a_h, then unit length
+    for (int h = 0; h < HEADS; h++) query(w, h, s, q[h]);
+    float mx[HEADS], den[HEADS] = {0}, z[HEADS][DC] = {{0}};
+    for (int h = 0; h < HEADS; h++) mx[h] = -INFINITY;
+    for (int j = 0; j < 23 + 8; j++) {                  // no token is stored: made, scored, folded in
+        float x[6], c[DC], co, si;
+        int kind = token(in, m, j, x, &co, &si);       // its features, and its bearing's cosine and sine
+        if (kind < 0) continue;                         // the sight mask: a token not sensed
+        embed(w, kind, x, c);                           // P_kind x + e_kind
+        turn(c, co, si);                                // pair k by k*theta, by the angle-sum rule
+        float inv = rnorm(c);                           // QK-norm: the key at unit length
+        for (int h = 0; h < HEADS; h++) {
+            float sc = T(w, h) * inv * dot(q[h], c);    // t_h times the cosine, in [-t_h, t_h]
+            float nm = fmaxf(mx[h], sc), a = __expf(mx[h] - nm), b = __expf(sc - nm);
+            den[h] = den[h] * a + b;                    // the online softmax: rescale, then add
+            for (int d = 0; d < DC; d++) z[h][d] = z[h][d] * a + b * c[d];
+            mx[h] = nm;
+        }
+    }
+    for (int h = 0; h < HEADS; h++) for (int d = 0; d < DC; d++) z[h][d] /= den[h];
+    if (step % 5 == 0) remember(m, z);                  // the heads' mean read into the ring
+    tail(w + AT_TAIL, s, z, out);                       // today's think() on [s; z_1..z_4]: 43 -> 48 -> 48 -> 6
+}
+```
+
+*The sketch the build starts from. Names are the proposal's, not code that exists.*
+
+**4. Two shapes in one block.** An ATTEND island's opponents come in two kinds:
+- the hall of fame, which holds its own champions, ATTEND;
+- the ladder, the milestones M0001 to M0083, which are MLPs. The head-to-head of every election is against the newest milestone, so the ladder cannot be dropped.
+
+So `play()` loads the learner's 5,370 genes and the opponent's 5,370 or 6,102, and calls `think_attend` or `think` by the opponent's kind. The kind is the same for a whole block, so no warp diverges on it. The budget changes from "two nets of one shape" to "the larger pairing":
+`static_assert(4 * (NW_ATT + NW_MLP) <= 49152)`, which is 45,888 bytes (Fig. 16). The gauntlet kernel is templated on the kind, so the candidate and the reference rung are each played by their own `think`. The planner sends an ATTEND island no migrants, because a migrant must be of the island's shape. The other islands' champions reach it as opponents only, through the ladder's slots.
+
+!html(attention/fig-smem.html)
+
+*Fig. 16. The shared memory a block holds for each pairing, learner first, against the 48 KB a Pascal card gives a block. ATTEND against a milestone is the tightest of ATTEND's pairings, with 3,264 bytes to spare.*
+
+**5. The start.** A new shape cannot begin as M0083 byte for byte. `read_champion` gains a transplant. M0083's second and third layers, and its first layer's columns for the 11 own values, are copied. The 32 columns that read the heads start at zero. The attention genes start as small Gaussian noise, as `seed_pop` starts a hybrid's. So generation 0 is M0083's tail reading only the tank's own state, with the rules still driving behind the gate. It will play worse than M0083 at first, which is why the trial reads ATTEND against NEAR at equal generations and not on day one.
+
+The house's rule that an either/or becomes a scalar weight is kept here. The heads' columns are the weight, and they start at 0, so the crucible decides how much the tank looks. If the start proves too far back, there is a fallback: fit ATTEND to M0083's recorded choices (imitation, as treadcore's CPU trainer does) before evolution takes over.
+
+**6. Mutation and ranges.** `breed` is unchanged: every gene gets σ 0.03. Three things are new, and their numbers are Paul's (D4):
+- the temperature genes are clamped to a range after each breed;
+- QK-norm keeps a score in [−t_h, t_h] however far the weights drift;
+- a pull, if Paul wants one: a shrink of every gene each generation, or a σ per block that itself evolves [17].
+
+**7. The tests, written before the build.**
+
+| Test | Where | Passes when |
+|---|---|---|
+| order: tokens of a kind shuffled with their bearings | `attend.py` | the outputs equal to 1e-6 |
+| absorption: scores by Q_h and U_h, against A_h | `attend.py` | equal to 1e-6 |
+| masks: a masked token's features set to anything | `attend.py` | the outputs unchanged |
+| counts | `attend.py` | 5,370 genes and 8,244 multiply-adds, as Fig. 11 |
+| parity: crucible's `think_attend` against `attend.py` | `--parity-net`, an ATTEND fixture | 1e-5 on 1,000 inputs and memory states |
+| two shapes | crucible, one island between segments | an ATTEND net's duel with M0083 plays to the seed, twice |
+| the start | the same | generation 0 plays; its gate opens; seconds a generation read |
+| nothing else moves | the 24 gauntlet files, built without ATTEND | main's answers byte for byte |
+
+*Table XII. ATTEND's acceptance tests.*
+
+**8. orrery.**
+- The planner gains an ATTEND home: the NEAR home's flags plus `ATTEND=1`, its own ladder slots, and no migrants in or out.
+- `netcard.py` groups ATTEND's genes by Table XI's blocks and reports each head's temperature.
+- `nets.py` learns the shape from the `TCNET2` header.
+- The films get their forward pass from `attend.py` itself, so a film shows the net that played. They then draw each head's weights round the hull (F2), Fig. 10's sketch made real.
+
+**9. The game, after the trial.** treadcore-brain's `onenet.rs` gains `TCNET2` spec 2, ATTEND's layout, and `attend.rs` its forward pass. `OneNetBrain` plays either kind by the file's header, and keeps a memory ring per tank. `cargo test` holds it to crucible's answers to 1e-5, as U1 does for today's net. This waits for Paul's decision after the trial (G1).
+
+**10. What does not change.** The senses, the rules, the gate, the worlds, the pay, selection and mutation, the gauntlet and the elections. GAME_VERSION does not change, because no rule of the game changes. The MLP homes keep training on the other islands.
+
+**11. What could go wrong.**
+- Generation 0 starts behind. The trial's two weeks may not be enough to catch up. T2 reads the trend as well as the level.
+- The cost: 8,244 multiply-adds against 6,000, and 124 exponentials a step. A6 times it, and the route still dominates.
+- Registers. The ring and the heads' sums may spill to local memory. `-Xptxas -v` (A6) says.
+- Heads that never specialise. A head that looks everywhere at once is Deep Sets [5], which still shares the reader and still ignores order. That is no loss against today's net.
+- The ladder and the hall of fame hold two shapes. A bug there shows as an election that cannot run. Table XII's two-shapes test catches it before the trial.
+
+## XIII. The plan, and its chart
+
+**In plain words.** This is the order of work and the days it should take. It starts with five decisions that are Paul's, which cost no GPU time and unblock everything. Then comes a week of paperwork and measuring, two weeks to build ATTEND, and two weeks of ATTEND training on one card while the other two carry on as today. On 8 January Paul decides from the results whether ATTEND goes on. Each change to the code is a pull request Paul merges, so his merges set the pace.
+
+!html(attention/fig-gantt.html)
+
+*Fig. 17. The plan as a Gantt chart, from Monday 7 December. Each row is a task, grouped by phase, coloured by who does it. Paul's decisions are diamonds. The bold rows, outlined and joined, are the path to the gate G1: any day lost on them moves the gate a day. Hover over a row for what the task needs and when it is done. The same list in `attention.py` draws the chart and Table XIII.*
+
+| | Task | Who | Needs | Days | When | Done when |
+|---|---|---|---|---|---|---|
+| **D1** | M0083 the anchor and calber 4348 the challenger, or others | Paul | — | — | 7 Dec | Paul's word |
+| D2 | the 71 senses locked as they are, and whether inputs 27-29 (the enemy's compass, unseen) stay | Paul | — | — | 7 Dec | Paul's word |
+| D3 | brain-3: a version change that pins crucible.cu for the islands | Paul | — | — | 7 Dec | Paul's word |
+| D4 | the ranges for E2's variations and the new genes (temperature, shrink) | Paul | — | — | 7 Dec | RANGES has them |
+| D5 | one island for ATTEND for two weeks: a third of GPU training | Paul | — | — | 7 Dec | Paul's word |
+| **L1** | register M0083 and calber 4348 as TCNET2 files: a hash, the card, an entry in tools/nets.py (which learns M00xx) | a PR | D1 | 1 | 7 Dec to 8 Dec | nets.py lists both, hashes match the islands' files |
+| **L2** | the table of the 71 senses into treadcore's SPEC-BRAIN-2 as SENSES-71, in a pull request | a PR | D2 | 1 | 8 Dec to 9 Dec | the PR merged |
+| **L3** | brain-3: a segment ships the crucible.cu of its version, by hash, not the live file | a PR | D3 | 1 | 9 Dec to 10 Dec | two segments' sources hash the same |
+| **M1** | switches on the inputs in a census build: zero, hold, stale, noise, delay, turn, mirror, shuffle | a PR | — | 2 | 10 Dec to 12 Dec | a switch off plays the anchor's gauntlet to the seed |
+| M2 | E1: each group, then each input, zeroed, held and stale, anchor and challenger | the bench | M1, L1 | 3 | 12 Dec to 15 Dec | a difference ± se for every group |
+| M3 | E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges | the bench | M2, D4 | 3 | 15 Dec to 18 Dec | the range each sense may be wrong in |
+| M4 | E3: the ray slots turned, mirrored on mirrored maps, shuffled; the prediction written first | the bench | M2 | 2 | 18 Dec to 20 Dec | the MLP's loss on each, ± se |
+| **M5** | a population scored twice on two seeds; the rank correlation of the two | a PR | — | 1 | 12 Dec to 13 Dec | one number: how reliably selection picks |
+| M6 | common random numbers behind a switch: one island a week against the others | an island | M5 | 7 | 13 Dec to 20 Dec | the rank correlation, and the gauntlet, with and without |
+| N1 | E1 on calber 4348: which of NEAR's seven senses cost C7 and T3 | the bench | M2 | 2 | 20 Dec to 22 Dec | the senses named, ± se |
+| N2 | C7 and T3 won back in the NEAR home: task weights or a curriculum from N1 | an island | N1 | 14 | 22 Dec to 5 Jan | a NEAR candidate holds every floor |
+| **A1** | tools/report/attend.py: tokens from the 71 inputs, the forward pass, the gene layout; tests of order, masks and absorption | a PR | — | 2 | 13 Dec to 15 Dec | its tests pass; its counts are the cost figure's |
+| **A2** | think_attend under ATTEND=1: online softmax, bearings by recurrence, the memory ring, the tail | a PR | A1 | 3 | 15 Dec to 18 Dec | it compiles for sm_61 and sm_86; the static_assert holds |
+| **A3** | play() with two shapes: an ATTEND learner against MLP milestones (45,888 bytes) | a PR | A2 | 2 | 18 Dec to 20 Dec | an ATTEND net duels M0083 |
+| **A4** | --parity-net for ATTEND against attend.py | a PR | A2 | 1 | 20 Dec to 21 Dec | equal to 1e-5 on 1,000 inputs |
+| **A5** | the start: M0083's tail transplanted, attention's columns at zero; the temperature genes in Paul's range | a PR | A3, D4 | 1 | 21 Dec to 22 Dec | generation 0 plays; its gate opens |
+| A6 | a generation timed and the registers read (-Xptxas -v), between segments | the bench | A3 | 1 | 22 Dec to 23 Dec | seconds a generation, ATTEND against NEAR |
+| **A7** | orrery: the ATTEND home in the planner, its netcard groups, nets.py's shape, the films' forward pass | a PR | A4 | 2 | 22 Dec to 24 Dec | a segment runs from the queue |
+| F1 | the films draw every universe: a health bar a run under each pillbox; each run's crates | a PR | — | 2 | 24 Dec to 26 Dec | a trial film with eight bars a pillbox |
+| F2 | where the tank looks: each head's weights drawn round the hull in the trial film | a PR | A7, F1 | 2 | 26 Dec to 28 Dec | a film of ATTEND's generation 0 |
+| **T1** | ATTEND's home on one island, NEAR's on the other two | an island | A5, A6, A7, D5 | 14 | 24 Dec to 7 Jan | two weeks of generations |
+| **T2** | the read at equal generations: gauntlet, yardstick, E3, seconds a generation | a PR | T1, M4 | 1 | 7 Jan to 8 Jan | a table, each ± se |
+| **G1** | continue or stop: Paul's, on T2 | Paul | T2 | — | 8 Jan | Paul's word |
+| R1 | the trial's lab report and its film | a PR | T2 | 2 | 8 Jan to 10 Jan | published |
+| W1 | AttendNet in treadcore-brain (Rust), TCNET2 spec 2, parity with crucible | a PR, after G1 | G1 | 3 | 10 Jan to 13 Jan | cargo test equal to 1e-5 |
+| W2 | new senses as tokens (E4): crates, depots, ore | a PR, after G1 | G1 | 3 | 13 Jan to 16 Jan | each new kind's worth ± se |
+| W3 | E5: E2's values and E3's turns drawn afresh in every run | a PR, after G1 | W2 | 7 | 16 Jan to 23 Jan | the gauntlet holds; E3 passes |
+
+*Table XIII. The plan. Bold IDs are on the path to the gate. "The bench" is one island between segments, never during one. Days are calendar days and estimates, written before any of it is built.*
+
+**How the chart is made.** A task starts when the last task it needs is done and its worker is free. There are three workers:
+- the builder, Claude in this pair, one change at a time, each a pull request;
+- the bench;
+- the islands' homes, which run beside both.
+
+A decision takes no time. It is drawn on the first day it can be made.
+
+**What the chart says.**
+1. **The builder is the path.** The longest chain to the gate runs through the builder's work: L1–L3, M1, M5 and A1–A7. The islands and the bench have room to spare. A pull request merged a day late moves the gate a day.
+2. **Paul's five decisions open it.** D1 to D3 start the lock. D4 is needed by E2 (M3) and by ATTEND's start (A5). D5 is needed by 24 December, when the trial wants its island.
+3. **The measurements do not wait for ATTEND.** E1 to E3, selection's reliability and common random numbers all read today's net, and finish by 22 December. Whatever G1 decides, they stand.
+4. **The trial is two weeks on one island**, 24 December to 7 January, with NEAR's home on the other two. The builder makes the films (F1, F2) meanwhile.
+5. **If ATTEND loses at G1**, W1 to W3 are not done. The lock, the census, common random numbers and the films remain, and the NEAR home goes on (N2).
+
+## XIV. Paul's to decide
+
+1. M0083 as the anchor and calber 4348 as the challenger, or others (D1).
+2. The 71 senses locked as they are, and whether the enemy's compass (27–29) stays, unseen, in the lock (D2).
+3. Brain-3: a version change that pins `crucible.cu` for the islands (D3).
+4. The ranges for E2's variations and for the new temperature and shrinking genes (D4; only Paul decrees numbers in RANGES).
+5. One island for ATTEND for two weeks: a third of GPU training (D5).
 6. crate_reach: auto mode promoted 2.5 (4993005, 3 December), while the backlog listed it as Paul's.
 
-## XIII. What is not known
+## XV. What is not known
 
 - What M0083 uses: E1 has not run.
-- Whether ATTEND trains better, faster or at all: nothing here is measured beyond the arithmetic of Fig. 4.
+- Whether ATTEND trains better, faster or at all: nothing here is measured beyond the arithmetic of Fig. 11.
 - The net's share of a generation's time: never timed alone, and at most 55%.
 - Why the NEAR home's nets lose C7 and T3.
 - How reliably selection picks today.
+- Why pillboxes taken a run fell in the maze home (Fig. 5).
 - How each thread's world splits between registers and local memory (`-Xptxas -v` would say).
+
+## Changes in this edition
+
+The second edition was made the same day, at Paul's request.
+- **Corrected (the rule):** the first edition said a milestone must beat the newest by more than 2 se. The planner asks for a step forward, and head to head is one of two ways to make it. The forced election, which made 33 of the 83, was not described.
+- **New:** At a glance (Fig. 1, Table I); Section II, the words; Section V, the training (Figs. 4–5, Table IV extended, the homes); Section VII's recomputation of all twelve generations (Fig. 7); the sketch of attention (Fig. 10); E3 in a picture (Fig. 13); Section XII, the build (Figs. 15–16, Tables X–XII); Section XIII, the plan and its Gantt chart (Fig. 17, Table XIII); the ladder and the elections (Figs. 2–3); a passage in plain words at the head of each section.
+- **Corrected:**
+  - The median first-layer sum before the tanh, recomputed by the published script, is 66 for M0083 and 26 for M0020. The first edition gave 77 and 31, from a computation not kept. The saturation shares, 97.5% and 98.5%, are unchanged.
+  - `TCNET2` exists and both crucible and treadcore-brain read it. What is missing is that the islands write it and the register knows GPU nets. The first edition said the format was not done.
+- **Updated:** the elections since M0083 are 281 (8 in the NEAR home) at 11:15, against 280 at 09:09. Generation times are given from the queue's own clock (98 to 144 s in the NEAR home), beside LR 167's bench.
 
 ## References
 
@@ -338,3 +713,13 @@ Three changes follow, in the order of their cost:
 [17] H.-G. Beyer and H.-P. Schwefel, "Evolution strategies: A comprehensive introduction," *Natural Computing*, vol. 1, pp. 3–52, 2002.
 
 [18] F. P. Such, V. Madhavan, E. Conti, J. Lehman, K. O. Stanley, and J. Clune, "Deep neuroevolution: Genetic algorithms are a competitive alternative for training deep neural networks for reinforcement learning," arXiv:1712.06567, 2017.
+
+[19] M. Milakov and N. Gimelshein, "Online normalizer calculation for softmax," arXiv:1805.02867, 2018.
+
+[20] T. Dao, D. Y. Fu, S. Ermon, A. Rudra, and C. Ré, "FlashAttention: Fast and memory-efficient exact attention with IO-awareness," in *Proc. NeurIPS*, 2022, arXiv:2205.14135.
+
+[21] J. Su, Y. Lu, S. Pan, A. Murtadha, B. Wen, and Y. Liu, "RoFormer: Enhanced transformer with rotary position embedding," arXiv:2104.09864, 2021.
+
+[22] A. M. Law, *Simulation Modeling and Analysis*, 5th ed. New York, NY, USA: McGraw-Hill, 2015, ch. 11 (common random numbers).
+
+[23] L. Van Valen, "A new evolutionary law," *Evolutionary Theory*, vol. 1, pp. 1–30, 1973.
