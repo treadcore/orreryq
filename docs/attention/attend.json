@@ -1,0 +1,452 @@
+{
+ "unit": [
+  {
+   "test": "order: rays shuffled with their bearings",
+   "cases": 50,
+   "worst": 1.880440247958859e-15,
+   "pass": true
+  },
+  {
+   "test": "absorption: (Q s).(U c) = (U^T Q s).c",
+   "cases": 200,
+   "worst": 1.0741702036658246e-14,
+   "pass": true
+  },
+  {
+   "test": "rotation: turn(theta) then turn(phi) = turn(theta + phi)",
+   "cases": 200,
+   "worst": 2.6645352591003757e-15,
+   "pass": true
+  },
+  {
+   "test": "masks: an unsensed pillbox's features ignored",
+   "cases": 50,
+   "worst": 0.0,
+   "pass": true
+  },
+  {
+   "test": "online softmax = two-pass softmax",
+   "cases": 200,
+   "worst": 2.220446049250313e-16,
+   "pass": true
+  },
+  {
+   "test": "memory: 8 moments kept; a different past, a different answer",
+   "cases": 1,
+   "worst": 0.4181445232132697,
+   "pass": true
+  }
+ ],
+ "expansion": [
+  {
+   "net": "M0020",
+   "steps": 943,
+   "unequal_bits": 0,
+   "worst": 0.0,
+   "seconds": 7.2
+  },
+  {
+   "net": "M0031",
+   "steps": 976,
+   "unequal_bits": 0,
+   "worst": 0.0,
+   "seconds": 8.5
+  },
+  {
+   "net": "M0043",
+   "steps": 948,
+   "unequal_bits": 0,
+   "worst": 0.0,
+   "seconds": 6.0
+  },
+  {
+   "net": "M0054",
+   "steps": 955,
+   "unequal_bits": 0,
+   "worst": 0.0,
+   "seconds": 8.0
+  },
+  {
+   "net": "M0066",
+   "steps": 1010,
+   "unequal_bits": 0,
+   "worst": 0.0,
+   "seconds": 8.9
+  },
+  {
+   "net": "M0077",
+   "steps": 1080,
+   "unequal_bits": 0,
+   "worst": 0.0,
+   "seconds": 11.3
+  },
+  {
+   "net": "M0078",
+   "steps": 1007,
+   "unequal_bits": 0,
+   "worst": 0.0,
+   "seconds": 8.1
+  },
+  {
+   "net": "M0079",
+   "steps": 1053,
+   "unequal_bits": 0,
+   "worst": 0.0,
+   "seconds": 7.1
+  },
+  {
+   "net": "M0080",
+   "steps": 931,
+   "unequal_bits": 0,
+   "worst": 0.0,
+   "seconds": 7.3
+  },
+  {
+   "net": "M0081",
+   "steps": 2398,
+   "unequal_bits": 0,
+   "worst": 0.0,
+   "seconds": 15.4
+  },
+  {
+   "net": "M0082",
+   "steps": 1706,
+   "unequal_bits": 0,
+   "worst": 0.0,
+   "seconds": 12.0
+  },
+  {
+   "net": "M0083",
+   "steps": 1292,
+   "unequal_bits": 0,
+   "worst": 0.0,
+   "seconds": 6.9
+  }
+ ],
+ "costs": [
+  {
+   "form": "ATTEND (reads only)",
+   "genes": 5370,
+   "madds": 8244
+  },
+  {
+   "form": "ATTEND",
+   "genes": 5418,
+   "madds": 8253
+  },
+  {
+   "form": "ATTEND-plus",
+   "genes": 8298,
+   "madds": 11133
+  },
+  {
+   "form": "ATTEND + recon",
+   "genes": 5523,
+   "madds": 8303
+  }
+ ],
+ "layout": {
+  "ATTEND-plus": {
+   "P_ray": [
+    0,
+    24
+   ],
+   "P_whisker": [
+    24,
+    8
+   ],
+   "P_arc": [
+    32,
+    8
+   ],
+   "P_enemy": [
+    40,
+    32
+   ],
+   "P_pillbox": [
+    72,
+    48
+   ],
+   "P_waypoint": [
+    120,
+    48
+   ],
+   "e_ray": [
+    168,
+    8
+   ],
+   "e_whisker": [
+    176,
+    8
+   ],
+   "e_arc": [
+    184,
+    8
+   ],
+   "e_enemy": [
+    192,
+    8
+   ],
+   "e_pillbox": [
+    200,
+    8
+   ],
+   "e_waypoint": [
+    208,
+    8
+   ],
+   "e_memory": [
+    216,
+    8
+   ],
+   "P_act": [
+    224,
+    48
+   ],
+   "A": [
+    272,
+    352
+   ],
+   "a": [
+    624,
+    32
+   ],
+   "t": [
+    656,
+    4
+   ],
+   "W1": [
+    660,
+    4944
+   ],
+   "b1": [
+    5604,
+    48
+   ],
+   "W2": [
+    5652,
+    2304
+   ],
+   "b2": [
+    7956,
+    48
+   ],
+   "W3": [
+    8004,
+    288
+   ],
+   "b3": [
+    8292,
+    6
+   ]
+  },
+  "ATTEND": {
+   "P_ray": [
+    0,
+    24
+   ],
+   "P_whisker": [
+    24,
+    8
+   ],
+   "P_arc": [
+    32,
+    8
+   ],
+   "P_enemy": [
+    40,
+    32
+   ],
+   "P_pillbox": [
+    72,
+    48
+   ],
+   "P_waypoint": [
+    120,
+    48
+   ],
+   "e_ray": [
+    168,
+    8
+   ],
+   "e_whisker": [
+    176,
+    8
+   ],
+   "e_arc": [
+    184,
+    8
+   ],
+   "e_enemy": [
+    192,
+    8
+   ],
+   "e_pillbox": [
+    200,
+    8
+   ],
+   "e_waypoint": [
+    208,
+    8
+   ],
+   "e_memory": [
+    216,
+    8
+   ],
+   "P_act": [
+    224,
+    48
+   ],
+   "A": [
+    272,
+    352
+   ],
+   "a": [
+    624,
+    32
+   ],
+   "t": [
+    656,
+    4
+   ],
+   "W1": [
+    660,
+    2064
+   ],
+   "b1": [
+    2724,
+    48
+   ],
+   "W2": [
+    2772,
+    2304
+   ],
+   "b2": [
+    5076,
+    48
+   ],
+   "W3": [
+    5124,
+    288
+   ],
+   "b3": [
+    5412,
+    6
+   ]
+  }
+ },
+ "cache": [
+  {
+   "design": "multi-head",
+   "per_moment": 64,
+   "per_tank": 512,
+   "per_block_kb": 512.0
+  },
+  {
+   "design": "grouped-query, 2 groups",
+   "per_moment": 32,
+   "per_tank": 256,
+   "per_block_kb": 256.0
+  },
+  {
+   "design": "multi-query",
+   "per_moment": 16,
+   "per_tank": 128,
+   "per_block_kb": 128.0
+  },
+  {
+   "design": "latent (MLA)",
+   "per_moment": 8,
+   "per_tank": 64,
+   "per_block_kb": 64.0
+  }
+ ],
+ "shared": [
+  {
+   "pairing": "today: MLP and MLP",
+   "learner": 24408,
+   "opponent": 24408,
+   "bytes": 48816,
+   "fits": true
+  },
+  {
+   "pairing": "ATTEND and an MLP milestone",
+   "learner": 21672,
+   "opponent": 24408,
+   "bytes": 46080,
+   "fits": true
+  },
+  {
+   "pairing": "ATTEND-plus and an MLP milestone",
+   "learner": 33192,
+   "opponent": 24408,
+   "bytes": 57600,
+   "fits": false
+  },
+  {
+   "pairing": "ATTEND-plus, opponent read from global",
+   "learner": 33192,
+   "opponent": 0,
+   "bytes": 33192,
+   "fits": true
+  }
+ ],
+ "widen": [
+  {
+   "home": "duel",
+   "inputs": 32,
+   "hidden": 32,
+   "outputs": 3,
+   "weights": 2211
+  },
+  {
+   "home": "hybrid",
+   "inputs": 35,
+   "hidden": 32,
+   "outputs": 4,
+   "weights": 2340
+  },
+  {
+   "home": "world",
+   "inputs": 55,
+   "hidden": 48,
+   "outputs": 4,
+   "weights": 5236
+  },
+  {
+   "home": "maze",
+   "inputs": 64,
+   "hidden": 48,
+   "outputs": 6,
+   "weights": 5766
+  },
+  {
+   "home": "NEAR",
+   "inputs": 71,
+   "hidden": 48,
+   "outputs": 6,
+   "weights": 6102
+  },
+  {
+   "home": "ATTEND-plus",
+   "inputs": 71,
+   "hidden": 48,
+   "outputs": 6,
+   "weights": 8298
+  },
+  {
+   "home": "ATTEND",
+   "inputs": 71,
+   "hidden": 48,
+   "outputs": 6,
+   "weights": 5418
+  },
+  {
+   "home": "ATTEND + recon",
+   "inputs": 71,
+   "hidden": 48,
+   "outputs": 7,
+   "weights": 5523
+  }
+ ]
+}

@@ -79,9 +79,11 @@ def gather(q):
         for g, a, b in GROUPS:
             if b <= nin and g in (c.get("senses") or {}):
                 per[g] = round(c["senses"][g] / math.sqrt(b - a), 2)      # the group's norm per input
+        mv = c.get("moved") or {}
+        moved = {g: round(mv[g] / math.sqrt((b - a) * NH), 3) for g, a, b in GROUPS if b <= nin and g in mv}
         D["milestones"].append({"id": c["id"][:5], "made": c["made"], "nin": nin, "weights": c["shape"]["weights"],
                                 "carried": bool(c.get("carried")), "per": per, "island": c.get("island"),
-                                "generation": c.get("generation")})
+                                "generation": c.get("generation"), "moved": moved})
     for mid in ("M0025", "M0083"):
         b = glob.glob(os.path.join(d, mid + "-*.bin"))[0]
         nin = next(m["nin"] for m in D["milestones"] if m["id"] == mid)
@@ -532,6 +534,25 @@ def trace_stats(q):
         prev = sg
     out["flips"] = round(flips / max(k, 1), 2)
     out["flip_steps"] = k
+    # A raster for the diagrams: the first layer at every step of run 0, M0020's and M0083's first 120 steps; and
+    # M0083's two memories' sign patterns over every step of every run.
+    out["raster"] = {}
+    for c in (0, len(info["gens"]) - 1):
+        net = mt.Net(info["gens"][c]["bin"], tr.nin, NH, tr.nout)
+        rows = []
+        for t in range(min(120, tr.champs[c]["lasted"][0])):
+            x, _ = tr.mind(c, 0, t)
+            rows.append([round(math.tanh(b + sum(a * v for a, v in zip(r, x))), 2) for r, b in zip(net.w1, net.b1)])
+        out["raster"][info["gens"][c]["id"][:5]] = rows
+    c = len(info["gens"]) - 1
+    pats, sat, n = {"--": 0, "-+": 0, "+-": 0, "++": 0}, 0, 0
+    for d in range(tr.nd):
+        for t in range(tr.champs[c]["lasted"][d]):
+            x, _ = tr.mind(c, d, t)
+            pats[("+" if x[62] > 0 else "-") + ("+" if x[63] > 0 else "-")] += 1
+            sat += abs(x[62]) > 0.99 and abs(x[63]) > 0.99
+            n += 1
+    out["memory"] = {"patterns": pats, "saturated": round(sat / n, 4), "steps": n}
     return out
 
 
@@ -541,7 +562,7 @@ def trace_stats(q):
 # one thing at a time; the islands' homes run beside both. A decision of Paul's takes no time, and the chart shows it
 # on the first day it can be made. Days are calendar days and estimates, written before any of it is built.
 PLAN_START = "2026-12-07"
-WHO = {"paul": ("Paul decides", "var(--ink)"), "build": ("built (a pull request)", "var(--s1)"),
+WHO = {"done": ("done: written and tested", "var(--same)"), "paul": ("Paul decides", "var(--ink)"), "build": ("built (a pull request)", "var(--s1)"),
        "bench": ("the bench: one island between segments", "var(--s3)"), "island": ("an island's home trains", "var(--s4)"),
        "after": ("only if ATTEND wins the trial", "var(--s2)")}
 PLAN = [
@@ -562,11 +583,11 @@ PLAN = [
     ("M6", "Measure", "common random numbers, A/B", "common random numbers behind a switch: one island a week against the others", "island", 7, ("M5",), "the rank correlation, and the gauntlet, with and without"),
     ("N1", "NEAR's floors", "E1 on 4348: who costs C7, T3", "E1 on calber 4348: which of NEAR's seven senses cost C7 and T3", "bench", 2, ("M2",), "the senses named, +- se"),
     ("N2", "NEAR's floors", "C7 and T3 won back", "C7 and T3 won back in the NEAR home: task weights or a curriculum from N1", "island", 14, ("N1",), "a NEAR candidate holds every floor"),
-    ("A1", "Build ATTEND", "attend.py, the reference", "tools/report/attend.py: tokens from the 71 inputs, the forward pass, the gene layout; tests of order, masks and absorption", "build", 2, (), "its tests pass; its counts are the cost figure's"),
-    ("A2", "Build ATTEND", "think_attend in crucible.cu", "think_attend under ATTEND=1: online softmax, bearings by recurrence, the memory ring, the tail", "build", 3, ("A1",), "it compiles for sm_61 and sm_86; the static_assert holds"),
-    ("A3", "Build ATTEND", "play(): two shapes", "play() with two shapes: an ATTEND learner against MLP milestones (45,888 bytes)", "build", 2, ("A2",), "an ATTEND net duels M0083"),
+    ("A1", "Build ATTEND", "attend.py, the reference (done)", "tools/report/attend.py: tokens from the 71 inputs, the latent, the turn, absorbed queries, the online softmax, the cache of moments with their decisions, the expansion; its tests", "done", 0, (), "done 4 December: every test passed; ATTEND-plus is M0083 bit for bit on 14,299 steps"),
+    ("A2", "Build ATTEND", "think_attend in crucible.cu", "think_attend under ATTEND=1, ported from attend.py: online softmax, bearings by recurrence, the moments' latents with their decisions, the tail", "build", 3, ("A1",), "it compiles for sm_61; the static_assert holds"),
+    ("A3", "Build ATTEND", "play(): two shapes", "play() with two shapes: an ATTEND-plus learner in shared memory (33,192 bytes), an MLP opponent through the read-only cache", "build", 2, ("A2",), "an ATTEND-plus net duels M0083"),
     ("A4", "Build ATTEND", "parity with attend.py", "--parity-net for ATTEND against attend.py", "build", 1, ("A2",), "equal to 1e-5 on 1,000 inputs"),
-    ("A5", "Build ATTEND", "the start: M0083's tail", "the start: M0083's tail transplanted, attention's columns at zero; the temperature genes in Paul's range", "build", 1, ("A3", "D4"), "generation 0 plays; its gate opens"),
+    ("A5", "Build ATTEND", "the start: M0083 expanded", "the start: M0083's matrix expanded into ATTEND-plus, the heads' columns at zero; the temperature genes in Paul's range", "build", 1, ("A3", "D4"), "generation 0 plays as M0083, to the seed"),
     ("A6", "Build ATTEND", "timed, registers read", "a generation timed and the registers read (-Xptxas -v), between segments", "bench", 1, ("A3",), "seconds a generation, ATTEND against NEAR"),
     ("A7", "Build ATTEND", "orrery: the ATTEND home", "orrery: the ATTEND home in the planner, its netcard groups, nets.py's shape, the films' forward pass", "build", 2, ("A4",), "a segment runs from the queue"),
     ("F1", "Films", "every universe's pillboxes", "the films draw every universe: a health bar a run under each pillbox; each run's crates", "build", 2, (), "a trial film with eight bars a pillbox"),
@@ -578,6 +599,9 @@ PLAN = [
     ("W1", "If ATTEND wins", "AttendNet in treadcore-brain", "AttendNet in treadcore-brain (Rust), TCNET2 spec 2, parity with crucible", "after", 3, ("G1",), "cargo test equal to 1e-5"),
     ("W2", "If ATTEND wins", "new senses as tokens (E4)", "new senses as tokens (E4): crates, depots, ore", "after", 3, ("G1",), "each new kind's worth +- se"),
     ("W3", "If ATTEND wins", "E5: senses varied in training", "E5: E2's values and E3's turns drawn afresh in every run", "after", 7, ("W2",), "the gauntlet holds; E3 passes"),
+    ("W4", "If ATTEND wins", "a recon drone in crucible's world", "a recon drone in crucible's world by treadcore's rules: 5 tiles/s, 150 s, 20 tiles of sight, a bay (U3's parity)", "after", 5, ("G1",), "its path within 0.1 tile of treadcore-sim's over 60 s"),
+    ("W5", "If ATTEND wins", "send eyes up: output 7, recon tokens", "the seventh output (send eyes up) and the drone's sightings as tokens", "after", 3, ("W4",), "a generation that launches drones, and what they see is read"),
+    ("W6", "If ATTEND wins", "prune ATTEND-plus to lean ATTEND", "E1 on ATTEND-plus; the slot columns attention made redundant set to zero; lean ATTEND when all 60 can go", "after", 7, ("G1", "M2"), "a lean net that holds every floor"),
 ]
 
 
@@ -592,9 +616,13 @@ def schedule():
     worker = {"build": "build", "bench": "bench", "after": "build"}      # after the gate, the builder again
     S = {}
     for tid, phase, short, task, who, days, needs, done in PLAN:
+        if who == "done":                                   # done before the plan begins: drawn on the day it was
+            S[tid] = {"id": tid, "phase": phase, "short": short, "task": task, "who": who, "days": 1, "needs": [], "done": done,
+                      "start": -3, "end": -2, "by": None, "from": (t0 + dt.timedelta(days=-3)).isoformat(), "to": (t0 + dt.timedelta(days=-2)).isoformat()}
+            continue
         start, by = 0, None
         for n in needs:
-            if by is None or S[n]["end"] > start:
+            if (by is None or S[n]["end"] > start) and S[n]["who"] != "done":
                 start, by = S[n]["end"], n
         wk = worker.get(who)
         if wk and free[wk] > start:
@@ -620,8 +648,8 @@ def plan_table(D):
     f = lambda s: dt.date.fromisoformat(s).strftime("%-d %b")
     o = ["| | Task | Who | Needs | Days | When | Done when |", "|---|---|---|---|---|---|---|"]
     for t in D["plan"]["tasks"]:
-        when = f(t["from"]) if t["days"] == 0 else "%s to %s" % (f(t["from"]), f(t["to"]))
-        who = {"paul": "Paul", "build": "a PR", "bench": "the bench", "island": "an island", "after": "a PR, after G1"}[t["who"]]
+        when = "4 Dec" if t["who"] == "done" else f(t["from"]) if t["days"] == 0 else "%s to %s" % (f(t["from"]), f(t["to"]))
+        who = {"done": "done", "paul": "Paul", "build": "a PR", "bench": "the bench", "island": "an island", "after": "a PR, after G1"}[t["who"]]
         o.append(("| %s | %s | %s | %s | %s | %s | %s |" % ("**%s**" % t["id"] if t["path"] else t["id"], t["task"], who,
                                                       ", ".join(t["needs"]) or "—", t["days"] or "—", when, t["done"])).replace("+-", "±"))
     return "\n".join(o)
@@ -997,14 +1025,14 @@ def fig_code(D, pf, hm):
         "tokens        23 gathered from in[71]; no new sense",
         "think_attend  latent, bearing turn, 4 heads,",
         "              online softmax, memory ring, tail",
-        "play()        an ATTEND learner; an MLP or ATTEND",
-        "              opponent, by its kind",
+        "play()        the learner in shared memory; an MLP",
+        "              opponent by __ldg (ATTEND-plus)",
         "breed()       unchanged: every gene sigma 0.03",
-        "seed          M0083's tail; attention's columns 0",
+        "seed          M0083 expanded; heads' columns 0",
         "parity_think  ATTEND's fixture (TCNET2 spec 2)",
         "trace_play    each head's weights, followed run"], mono=tuple(range(12))))
     o.append(hm.box(460, 20, 420, 160, "orrery (Python)", [
-        "tools/report/attend.py  the reference forward pass",
+        "tools/report/attend.py  the reference: written, tested",
         "tools/plans/treadcore.py  the ATTEND home, its flags",
         "tools/report/netcard.py  groups: kinds, heads, tail",
         "tools/nets.py  M00xx and ATTEND shapes registered",
@@ -1029,9 +1057,13 @@ def fig_code(D, pf, hm):
 def fig_smem(D, pf, hm):
     """The 48 KB a block may use: the learner's genes and its opponent's, for each pairing, against 49,152 bytes."""
     ds = {d["key"]: d for d in D["costs"]["designs"]}
+    at = load_mod("attend", os.path.join(HERE, "attend.py"))
+    lean, plus = at.Form(plus=False).n, at.Form(plus=True).n
     pairs = [("today: MLP against MLP", ds["mlp"]["weights"], ds["mlp"]["weights"]),
-             ("ATTEND against the hall (ATTEND)", ds["mla"]["weights"], ds["mla"]["weights"]),
-             ("ATTEND against a milestone (MLP)", ds["mla"]["weights"], ds["mlp"]["weights"]),
+             ("ATTEND against the hall (ATTEND)", lean, lean),
+             ("ATTEND against a milestone (MLP)", lean, ds["mlp"]["weights"]),
+             ("ATTEND-plus against a milestone", plus, ds["mlp"]["weights"]),
+             ("ATTEND-plus, opponent from global", plus, 0),
              ("multi-head against itself", ds["mha"]["weights"], ds["mha"]["weights"])]
     W, L, TOP, RH = 900, 230, 30, 40
     top = 64000.0
