@@ -98,6 +98,13 @@ The islands' first segments in the NEAR home ran 80 minutes and more, against 29
 
 The hull's route, `CLEARANCE`, triples a generation's cost. It asks `hull_clear` along the field's path and over the cells in sight every third step. NEAR adds about a third more, mostly a second `route_from` for the bend. The ammo work and game 13 cost nothing measurable (main without CLEARANCE plays as the old build). *Halfway to One Net* measured what CLEARANCE bought: 69 s of 120 pressed on walls on the pac-maze fell to 7.7. It did not measure what it costs: the islands have trained at about a quarter of the rate since 11:40.
 
+**Fixed, the same night** (Paul: "yes continue. fix the speed"; treadcore pull request #5, LR 167). A counting build showed where the time went: 694 million hull tests a generation, 20.9 billion samples, each sample checked against every obstacle on the map. Now:
+- the hull's test asks each wall, pillar and grove only along its own stretch of the line, and the arena's edge at the ends;
+- the arcs and whiskers ask only what is in their reach;
+- NEAR's bend is worked out again only when it can have changed.
+
+Every answer is main's byte for byte: the 24 gauntlet files, and the pac-maze's and fast lap's traces. One generation of the islands' own run takes 44% less time (boburner 194.3 s to 108.1 s, whitewolf 160.3 s to 90.5 s). A route kept between readings went further, to 81.3 s, but slowed the tanks through the pac-maze's turns (fitness 1.51 to 0.90) and was dropped.
+
 ## IX. What went where
 
 **treadcore**: branch `crucible-ready`, 13e1f07 (READY) and 1649cb9 (the route's cost, in LR 166), in pull request #4, stacked on #3 (the crate's decision and the census, documentation only). It is Paul's to merge, #3 first.
@@ -109,7 +116,7 @@ The hull's route, `CLEARANCE`, triples a generation's cost. It asks `hull_clear`
 1. **Merge treadcore PR #3, then PR #4.** Once #4 is on main, a version change (`crucible version begin brain-3 pull need=13e1f07`) carries READY to the islands the way brain-2 carried the NEAR home. It is not begun.
 2. **P1 to P5 into training.** With READY every trial map can be finished: P3 and P4 end in the house, and P5 goes on. They teach the islands only once they are in crucible's `gauntlet/`.
 3. **The castle that does not mend.** The house falls by attrition because the trial maps' castle has no depot. A guard that mends would need more than READY: two tanks, or a learner that outshoots it.
-4. **The route's cost** (Section VIII). Three ways:
+4. **The route's cost** (Section VIII): fixed in pull request #5, the same answers in 44% less time; merge #3, #4, #5 in order, then the islands' checkout is pulled. The three ways it was weighed:
    - keep it, at a quarter of the generations;
    - make it cheaper, recommended: work the hull's route out again only when the tank has moved to another cell or reached its waypoint, and the bend only when the waypoint changes. That is a crucible change behind a switch, read on the gauntlet and the pac-maze's walls against main;
    - train with `R_CLEARANCE=0` and play with it on, which would teach the nets a route they will not drive.
