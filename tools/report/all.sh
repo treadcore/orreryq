@@ -73,5 +73,6 @@ placement-fleet|Read for Another Session|Orreryq · the fleet · fifteen placeme
 one-net-mid|Halfway to One Net|Orreryq · treadcore and crucible · the generations timed, the walls mended, one net on GPU and CPU
 house|Taking the House|Orreryq · treadcore and crucible · shells on the road, the guard first, a watchdog on the gate, and a fleet that changes version
 endless|The Endless Siege|Orreryq · treadcore and crucible · pillboxes that rise again, a learner that rises too, and crates in the game
+ready|Ready before the Fight|Orreryq · treadcore and crucible · home to mend and rearm before the fight, and the empty gun's house taken
 LIST
 python3 ../tools/report/collect.py

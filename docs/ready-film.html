@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready before the Fight</title>
+<style>
+:root { --bg:#f6f4ee; --ink:#1b1c1f; --dim:#5d5c57; --line:#d8d5cb; --tile:#fffdf8; --accent:#1c5cab; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e1013; --ink:#ece9e1; --dim:#9a978d; --line:#2a2d33; --tile:#15181d; --accent:#6aa5ee; } }
+:root[data-theme="dark"] { --bg:#0e1013; --ink:#ece9e1; --dim:#9a978d; --line:#2a2d33; --tile:#15181d; --accent:#6aa5ee; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+main { max-width:1180px; margin:0 auto; padding:28px 16px 80px; }
+h1 { font-size:clamp(30px,5vw,52px); line-height:1.08; margin:.2em 0 .25em; text-wrap:balance; }
+.lede { color:var(--dim); max-width:62ch; margin:0 0 22px; }
+.eyebrow { font:600 12px/1 Menlo, monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+.stage { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0 10px; border-bottom:1px solid var(--line); }
+video { display:block; width:100%; max-height:62vh; background:#0e1013; border-radius:10px; }
+nav { display:flex; gap:6px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:thin; }
+nav button, .seek { font:inherit; font-size:13px; white-space:nowrap; color:var(--ink); background:var(--tile); border:1px solid var(--line); border-radius:999px; padding:5px 11px; cursor:pointer; }
+nav button span { font-family:Menlo, monospace; font-size:11px; color:var(--dim); margin-right:7px; }
+nav button.on, nav button:hover, .seek:hover { border-color:var(--accent); color:var(--accent); }
+h2 { font-size:26px; margin:44px 0 6px; }
+.how { color:var(--dim); max-width:70ch; }
+.step { background:var(--tile); border:1px solid var(--line); border-left:5px solid var(--c); border-radius:12px; padding:16px 18px 6px; margin:18px 0; }
+.step header { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; align-items:center; }
+.step h3 { margin:0; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); font-weight:600; }
+.step .path { grid-column:1 / -1; margin:2px 0 10px; font-size:clamp(20px,3vw,28px); line-height:1.2; }
+.step .path i { color:var(--c); font-style:normal; padding:0 .2em; }
+.step .path span { display:inline-block; font-size:14px; border:1px solid var(--c); border-radius:999px; padding:1px 10px; margin-left:8px; vertical-align:middle; color:var(--dim); }
+.step img { display:block; width:100%; height:auto; border-radius:8px; }
+dl { display:grid; grid-template-columns:8.5em 1fr; gap:6px 14px; margin:14px 0 10px; }
+dt { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); font-weight:600; padding-top:4px; }
+dd { margin:0; }
+dl.made { grid-template-columns:10em 1fr; max-width:900px; }
+code { font-family:Menlo, monospace; font-size:.88em; }
+.how a { color:var(--accent); }
+dd.say { font-family:"Iowan Old Style", Palatino, Georgia, serif; font-size:18px; line-height:1.6; color:var(--ink); border-left:3px solid var(--line); padding-left:14px; }
+.files a { color:var(--accent); }
+@media (max-width:640px) { dl { grid-template-columns:1fr; gap:0 0; } dt { padding-top:10px; } }
+</style></head><body><main>
+<p class="eyebrow">Orreryq &middot; treadcore and crucible &middot; 3 December 2026</p>
+<h1>Ready before the Fight</h1>
+<p class="lede">The film of the lab report <a href="ready-lab-report.html">Ready before the Fight</a>: why no generation took the empty gun's house, the rule, two forms that failed, and what it changed. The film is 3:33 long and has no sound. Its narration, 452 words, scrolls in the corner at 150 words a minute; the same words are the captions.</p>
+<div class="stage"><video id="film" controls preload="metadata" playsinline poster="ready/poster.png" src="ready/film.mp4"><track kind="captions" srclang="en" label="Narration" src="ready/captions.vtt"></video><nav id="nav"><button data-t="0.0"><span>0:00</span>No house on the empty gun</button><button data-t="22.2"><span>0:22</span>Title</button><button data-t="30.8"><span>0:30</span>Two lives</button><button data-t="72.6"><span>1:12</span>The rule</button><button data-t="100.0"><span>1:40</span>The values</button><button data-t="123.0"><span>2:03</span>Two forms that failed</button><button data-t="158.4"><span>2:38</span>Each generation</button><button data-t="176.2"><span>2:56</span>The house taken</button><button data-t="184.4"><span>3:04</span>Done, and open</button><button data-t="201.8"><span>3:21</span>The close, and the credits</button></nav></div>
+<p class="how files">The narration as a script with its times: <a href="ready/teleprompt.txt">teleprompt.txt</a>. As captions: <a href="ready/captions.vtt">captions.vtt</a>.</p>
+<h2>Every scene, in order</h2>
+<p class="how">Each card is one scene and what is said over it. The button plays that scene above.</p>
+<article class="step" style="--c:#83c167"><header><button class="seek" data-t="0.0" aria-label="Play this scene in the film">&#9654; 0:00</button><h3>No house on the empty gun</h3></header><dl><dt>Narration</dt><dd class="say">On the empty gun, every generation armed, fetched the refugees and delivered its ore. None took the house. The trace: it left the delivery with forty armour. The castle's first shell does forty-five. Going home ready first, eleven generations of twelve take the house, in eighty runs of ninety-six.</dd></dl></article><article class="step" style="--c:#83c167"><header><button class="seek" data-t="22.2" aria-label="Play this scene in the film">&#9654; 0:22</button><h3>Title</h3></header><dl><dt>Narration</dt><dd class="say">Ready before the fight. Home to mend and rearm, and the empty gun's house taken.</dd></dl></article><article class="step" style="--c:#f7d96f"><header><button class="seek" data-t="30.8" aria-label="Play this scene in the film">&#9654; 0:30</button><h3>Two lives</h3></header><dl><dt>Narration</dt><dd class="say">Blue is the learner's armour, orange the castle's. Without the rule, it leaves the delivery at forty and falls at the gate. It rises with no shells, drives back, and falls again. The castle is never touched. With it, the learner goes home first and comes back whole with a full gun. It and the castle trade down to ten each, and it falls. It rises, rearms at home, and comes back. The castle has no depot and has not mended, so it falls to one shell, and the house is taken at a hundred and sixty-three seconds.</dd></dl></article><article class="step" style="--c:#f7d96f"><header><button class="seek" data-t="72.6" aria-label="Play this scene in the film">&#9654; 1:12</button><h3>The rule</h3></header><dl><dt>Narration</dt><dd class="say">Each step the rule asks four questions. Going for a pillbox that stands? In a fight? Low? Low means the living guard's one shell would end it, or four shells or fewer. Then the route goes home to its depot. It goes on with ninety percent of its armour and a full gun. And it never leaves a fight to get ready.</dd></dl></article><article class="step" style="--c:#ff8c5a"><header><button class="seek" data-t="100.0" aria-label="Play this scene in the film">&#9654; 1:40</button><h3>The values</h3></header><dl><dt>Narration</dt><dd class="say">The armour line is one shell of the guard, forty-five. A pillbox's shot is fifteen and does not end a tank. The shells line is treadcore's Commander's own, four. Ready is ninety percent and a full gun. Only the route goes home; the run's progress is still measured to the pillbox.</dd></dl></article><article class="step" style="--c:#f7d96f"><header><button class="seek" data-t="123.0" aria-label="Play this scene in the film">&#9654; 2:03</button><h3>Two forms that failed</h3></header><dl><dt>Narration</dt><dd class="say">The first form went home whenever low. On the siege it turned at the castle's first shell, before it fired back, and the house fell in no run, against fifteen. The second never left a fight, but went home from rubble it had made, with four shells, and fell on the way: twelve. As built, the rule acts only while the pillbox stands. The siege keeps its fifteen, the empty gun has eighty, and the endless siege takes sixty-eight pillboxes against thirty-two.</dd></dl></article><article class="step" style="--c:#f7d96f"><header><button class="seek" data-t="158.4" aria-label="Play this scene in the film">&#9654; 2:38</button><h3>Each generation</h3></header><dl><dt>Narration</dt><dd class="say">Every generation, before and after. Eleven take the house, most in seven or eight runs of eight. M0054 delivers at a hundred and thirty-eight seconds, and is still rearming for its second trip when the three minutes end.</dd></dl></article><article class="step" style="--c:#f7d96f"><header><button class="seek" data-t="176.2" aria-label="Play this scene in the film">&#9654; 2:56</button><h3>The house taken</h3></header><dl><dt>Narration</dt><dd class="say">The trial film at four times: the learners inside the house, the stages full.</dd></dl></article><article class="step" style="--c:#83c167"><header><button class="seek" data-t="184.4" aria-label="Play this scene in the film">&#9654; 3:04</button><h3>Done, and open</h3></header><dl><dt>Narration</dt><dd class="say">Done: the trace, the rule, the trials, and the gauntlet, every file as main's to the bit. Open, and Paul's: merge treadcore's pull requests three and four, the trial maps into training, and a castle that mends.</dd></dl></article><article class="step" style="--c:#83c167"><header><button class="seek" data-t="201.8" aria-label="Play this scene in the film">&#9654; 3:21</button><h3>The close, and the credits</h3></header><dl><dt>Narration</dt><dd class="say">Ready is decided before the fight.</dd></dl></article>
+<h2>How the film is made</h2>
+<p class="how">One file of words and numbers (<a href="ready/storyboard.json">storyboard.json</a>) drawn by <code>tools/report/film.py</code>, <code>process_film.py</code> (the look, the title, the close, the teleprompt, the kit), <code>hearth-regulation_film.py</code> (cards, tables, calculations) and <code>orreryq_film.py</code> (the camera that enters a picture, and the orrery turning).</p>
+<dl class="made">
+<dt>The pictures</dt><dd>The report's own figures, drawn by <code>tools/report/ready.py</code>, and a still of the trial film, set on the film's ground and photographed at twice their size (<code>ready_film.py pictures</code>).</dd>
+<dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s, drawn from this film's storyboard.</dd>
+<dt>Not done</dt><dd>The film has no sound.</dd>
+</dl>
+</main><script>
+const v = document.getElementById('film'), nav = [...document.querySelectorAll('#nav button')];
+document.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; v.currentTime = +b.dataset.t; v.play(); if (b.classList.contains('seek')) window.scrollTo({top: 0, behavior: 'smooth'}); });
+v.addEventListener('timeupdate', () => { let on = null; for (const b of nav) if (+b.dataset.t <= v.currentTime + .05) on = b; nav.forEach(b => b.classList.toggle('on', b === on)); if (on && !v.paused) on.scrollIntoView({block: 'nearest', inline: 'center'}); });
+</script></body></html>

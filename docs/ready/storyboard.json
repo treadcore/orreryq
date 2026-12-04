@@ -1,0 +1,386 @@
+{
+ "title": "Ready before the Fight",
+ "subtitle": "home to mend and rearm before the fight, and the empty gun's house taken",
+ "byline": "treadcore and the Orrery fleet  ·  3 December 2026",
+ "slug": "ready",
+ "report": "ready-lab-report",
+ "drawn_by": "tools/report/ready_film.py",
+ "youtube_title": "Ready before the Fight: why no tank took the house, and the rule that let eleven generations take it",
+ "blurb": "Orrery is one Mac directing a fleet of computers to improve a game's artificial players. This film follows the lab report of 3 December 2026. On a Pac-Man maze every generation of tank armed, fetched the refugees and delivered its ore, and none took the house: a trace showed it left with 40 armour and fell to the castle's first shell, then rose with an empty gun. A rule to go home ready before the fight, and never from one, took two failed forms to find. Built, eleven of twelve generations take the house. The film has no sound; its narration is in the captions.",
+ "eyebrow": "Orreryq &middot; treadcore and crucible &middot; 3 December 2026",
+ "lede": "The film of the lab report <a href=\"ready-lab-report.html\">Ready before the Fight</a>: why no generation took the empty gun's house, the rule, two forms that failed, and what it changed.",
+ "made": "<dt>The pictures</dt><dd>The report's own figures, drawn by <code>tools/report/ready.py</code>, and a still of the trial film, set on the film's ground and photographed at twice their size (<code>ready_film.py pictures</code>).</dd>\n<dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s, drawn from this film's storyboard.</dd>\n<dt>Not done</dt><dd>The film has no sound.</dd>",
+ "closing": [
+  "Ready is decided",
+  "before the fight."
+ ],
+ "credits": [
+  "Orrery  ·  treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Opus 5.5)",
+  "MIT License  ·  Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "lives",
+ "scenes": [
+  {
+   "id": "cold",
+   "kind": "cards",
+   "name": "No house on the empty gun",
+   "head": "3 DECEMBER 2026  ·  READY BEFORE THE FIGHT",
+   "title": "Ready is decided before the fight.",
+   "say": "On the empty gun, every generation armed, fetched the refugees and delivered its ore. None took the house. | The trace: it left the delivery with forty armour. | The castle's first shell does forty-five. | Going home ready first, eleven generations of twelve take the house, in eighty runs of ninety-six.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "red",
+       "head": "runs that took the house",
+       "big": "0",
+       "words": "of 96, twelve generations"
+      },
+      {
+       "cue": 0,
+       "col": "red",
+       "head": "armour leaving the delivery",
+       "big": "40",
+       "words": "in 87 runs of 96"
+      },
+      {
+       "cue": 1,
+       "col": "red",
+       "head": "the castle's shell",
+       "big": "45",
+       "words": "one shot, before it fired"
+      },
+      {
+       "cue": 2,
+       "col": "line",
+       "head": "with READY",
+       "big": "80",
+       "words": "runs of 96 took the house"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "Ready before the fight. Home to mend and rearm, and the empty gun's house taken."
+  },
+  {
+   "id": "lives",
+   "kind": "zoom",
+   "name": "Two lives",
+   "file": "fig-lives.png",
+   "size": [
+    1800,
+    1044
+   ],
+   "head": "FIG. 1  ·  M0082 ON P3, FROM ITS DELIVERY",
+   "say": "Blue is the learner's armour, orange the castle's. Without the rule, it leaves the delivery at forty and falls at the gate. It rises with no shells, drives back, and falls again. The castle is never touched. | With it, the learner goes home first and comes back whole with a full gun. It and the castle trade down to ten each, and it falls. | It rises, rearms at home, and comes back. The castle has no depot and has not mended, so it falls to one shell, and the house is taken at a hundred and sixty-three seconds.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      60,
+      1800,
+      470
+     ],
+     "head": "READY off",
+     "words": "falls at 95 s; rises empty; the run ends at 134 s.",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      0,
+      572,
+      1800,
+      470
+     ],
+     "head": "READY as built",
+     "words": "home first; the trade at the gate.",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      900,
+      572,
+      900,
+      470
+     ],
+     "head": "the second life",
+     "words": "rearmed, it finishes the castle; the house at 163 s.",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "rule",
+   "kind": "zoom",
+   "name": "The rule",
+   "file": "fig-rule.png",
+   "size": [
+    1800,
+    800
+   ],
+   "head": "FIG. 2  ·  THE RULE, EACH STEP",
+   "say": "Each step the rule asks four questions. Going for a pillbox that stands? In a fight? Low? | Low means the living guard's one shell would end it, or four shells or fewer. Then the route goes home to its depot. | It goes on with ninety percent of its armour and a full gun. And it never leaves a fight to get ready.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      0,
+      1800,
+      240
+     ],
+     "head": "four questions",
+     "words": "a standing pillbox; a fight; low.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1260,
+      0,
+      540,
+      540
+     ],
+     "head": "home first",
+     "words": "armour 45 or under, or 4 shells or fewer.",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      0,
+      580,
+      1800,
+      220
+     ],
+     "head": "why each question",
+     "words": "two forms that failed.",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "values",
+   "kind": "table",
+   "name": "The values",
+   "head": "READY  ·  THE VALUES, AND WHY",
+   "say": "The armour line is one shell of the guard, forty-five. A pillbox's shot is fifteen and does not end a tank. | The shells line is treadcore's Commander's own, four. | Ready is ninety percent and a full gun. Only the route goes home; the run's progress is still measured to the pillbox.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "value",
+     "w": 460
+    },
+    {
+     "x": 560,
+     "head": "now",
+     "w": 560
+    },
+    {
+     "x": 1160,
+     "head": "why",
+     "w": 700
+    }
+   ],
+   "rows": [
+    {
+     "cue": -1,
+     "col": "red",
+     "cells": [
+      "armour",
+      "45 or under, guard alive",
+      "one shell of the guard"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "cpu",
+     "cells": [
+      "shells",
+      "4 or fewer",
+      "the Commander's LOW_SHELLS"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "line",
+     "cells": [
+      "ready",
+      "90% and a full gun, 24",
+      "MEND_FULL; a full gun"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "main",
+     "cells": [
+      "what goes home",
+      "the route only",
+      "progress paid to the pillbox"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forms",
+   "kind": "zoom",
+   "name": "Two forms that failed",
+   "file": "fig-forms.png",
+   "size": [
+    1804,
+    296
+   ],
+   "head": "FIG. 3  ·  EACH FORM OF THE RULE",
+   "say": "The first form went home whenever low. On the siege it turned at the castle's first shell, before it fired back, and the house fell in no run, against fifteen. | The second never left a fight, but went home from rubble it had made, with four shells, and fell on the way: twelve. | As built, the rule acts only while the pillbox stands. The siege keeps its fifteen, the empty gun has eighty, and the endless siege takes sixty-eight pillboxes against thirty-two.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      604,
+      0,
+      600,
+      296
+     ],
+     "head": "P4, the siege",
+     "words": "15 to 0, then 12, then the same 15.",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      0,
+      0,
+      1804,
+      296
+     ],
+     "head": "as built",
+     "words": "P3 80; P4 15; P5 68.",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "gens",
+   "kind": "zoom",
+   "name": "Each generation",
+   "file": "fig-gens.png",
+   "size": [
+    860,
+    676
+   ],
+   "head": "FIG. 4  ·  P3, RUNS OF 8 THAT TOOK THE HOUSE",
+   "say": "Every generation, before and after. Eleven take the house, most in seven or eight runs of eight. | M0054 delivers at a hundred and thirty-eight seconds, and is still rearming for its second trip when the three minutes end.",
+   "stops": [
+    {
+     "cue": 1,
+     "r": [
+      0,
+      160,
+      860,
+      80
+     ],
+     "head": "M0054",
+     "words": "out of time, not out of luck.",
+     "col": "red",
+     "pad": 0.05
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "still",
+   "kind": "zoom",
+   "name": "The house taken",
+   "file": "still-house.png",
+   "size": [
+    1280,
+    720
+   ],
+   "head": "P3  ·  THE EMPTY GUN, WITH READY",
+   "say": "The trial film at four times: the learners inside the house, the stages full.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      676,
+      108,
+      584,
+      584
+     ],
+     "head": "the maze",
+     "words": "the house is the learner's.",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "ledger",
+   "kind": "ledger2",
+   "name": "Done, and open",
+   "title": "Done, and open",
+   "left": "done",
+   "right": "open",
+   "say": "Done: the trace, the rule, the trials, and the gauntlet, every file as main's to the bit. | Open, and Paul's: merge treadcore's pull requests three and four, the trial maps into training, and a castle that mends.",
+   "good": [
+    {
+     "cue": 0,
+     "words": "P3: the house in 80 runs of 96, none before."
+    },
+    {
+     "cue": 0,
+     "words": "P4 the same 15; P5 68 pillboxes, 32 before."
+    },
+    {
+     "cue": 0,
+     "words": "24 gauntlet files as main's to the bit."
+    }
+   ],
+   "step": [
+    {
+     "cue": 1,
+     "words": "1. Merge treadcore PR #3, then #4."
+    },
+    {
+     "cue": 1,
+     "words": "2. P1 to P5 into training."
+    },
+    {
+     "cue": 1,
+     "words": "3. A castle that mends needs more than READY."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "Ready is decided before the fight."
+  }
+ ]
+}

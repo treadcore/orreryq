@@ -1,0 +1,33 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.plf .box { fill: var(--tile); stroke: var(--line); stroke-width: 1.5; }
+.plf .box-on { fill: var(--tile); stroke: var(--s1); stroke-width: 2.5; }
+.plf .box-warn { fill: var(--tile); stroke: var(--s2); stroke-width: 2.5; }
+.plf .box-ok { fill: var(--tile); stroke: var(--s3); stroke-width: 2.5; }
+.plf .arr { stroke: var(--dim); stroke-width: 1.6; fill: none; marker-end: url(#hd); }
+.plf .arr-on { stroke: var(--s1); stroke-width: 2; fill: none; marker-end: url(#hd1); }
+.plf .t-h { font-size: 14px; font-weight: 600; }
+.plf .t-s { font-size: 12px; fill: var(--dim); }
+.plf .t-v { font-family: var(--mono); font-size: 12px; }
+</style><div class="scroll"><svg viewBox="0 0 900 400" role="img" aria-label="The READY rule: going for a standing pillbox, not in a fight, low: home until ready"><defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--dim)"/></marker><marker id="hd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s1)"/></marker></defs><rect x="20" y="20" width="250" height="92" rx="6" class="box"/><text x="32" y="42" class="t-h">Going for a pillbox?</text><text x="32" y="62" class="t-s">a take or destroy stage, or an</text><text x="32" y="79" class="t-s">endless file&#x27;s next; it stands</text><rect x="330" y="20" width="250" height="92" rx="6" class="box"/><text x="342" y="42" class="t-h">In a fight?</text><text x="342" y="62" class="t-s">the guard alive, in the gun&#x27;s</text><text x="342" y="79" class="t-s">reach, seen, in a clear line</text><rect x="640" y="20" width="240" height="92" rx="6" class="box"/><text x="652" y="42" class="t-h">Low?</text><text x="652" y="62" class="t-s">the living guard&#x27;s one shell</text><text x="652" y="79" class="t-s">would end it (armour &lt;= 45),</text><text x="652" y="96" class="t-s">or 4 shells or fewer</text><rect x="640" y="170" width="240" height="92" rx="6" class="box-on"/><text x="652" y="192" class="t-h">Home first</text><text x="652" y="212" class="t-s">the route goes to its depot:</text><text x="652" y="229" class="t-s">4 armour a half second,</text><text x="652" y="246" class="t-s">a shell a second (two with stock)</text><rect x="330" y="170" width="250" height="92" rx="6" class="box"/><text x="342" y="192" class="t-h">Ready?</text><text x="342" y="212" class="t-s">90% of its armour (while the</text><text x="342" y="229" class="t-s">guard lives) and a full gun, 24</text><rect x="20" y="170" width="250" height="92" rx="6" class="box-ok"/><text x="32" y="192" class="t-h">To the pillbox</text><text x="32" y="212" class="t-s">the rules&#x27; errand, as before;</text><text x="32" y="229" class="t-s">the guard first (GUARD_FIRST)</text><path d="M270,66 L328,66" class="arr"/><text x="282" y="58" class="t-s">yes</text><path d="M580,66 L638,66" class="arr"/><text x="592" y="58" class="t-s">no</text><path d="M760,112 L760,168" class="arr-on"/><text x="768" y="146" class="t-s">yes</text><path d="M638,216 L582,216" class="arr"/><text x="610" y="236" class="t-s" text-anchor="middle">until</text><path d="M328,216 L272,216" class="arr"/><text x="286" y="208" class="t-s">yes</text><path d="M455,112 C455,152 145,148 145,168" class="arr"/><text x="300" y="132" class="t-s" text-anchor="middle">yes: it stays in the fight</text><path d="M70,112 L70,168" class="arr"/><text x="78" y="146" class="t-s">no: as before</text><path d="M690,112 C690,160 240,150 228,168" class="arr"/><text x="672" y="146" class="t-s" text-anchor="end">no</text><rect x="20" y="300" width="860" height="82" rx="6" class="box-warn"/><text x="32" y="322" class="t-h">Why each question is there</text><text x="32" y="342" class="t-v" xml:space="preserve" style="white-space:pre">in a fight:  the first form turned home at the castle&#x27;s first shell, before it fired back  (P4: 15 runs to 0)</text><text x="32" y="359" class="t-v" xml:space="preserve" style="white-space:pre">it stands:   the second went home from rubble it had made, with 4 shells, before driving onto it  (P4: 15 to 12)</text></svg></div></div>

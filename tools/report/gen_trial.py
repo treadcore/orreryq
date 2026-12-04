@@ -6,7 +6,9 @@
 
     trace also takes --no-yardstick, --crucible DIR (a worktree's crucible/, for a feature not yet on main; since
     crucible-pac was merged on 3 December P2 and P3 need none) and
-    --flags "R_CLEARANCE=0 R_NEAR=1" (make variables added to the build) and --host NAME (that island only).
+    --flags "R_CLEARANCE=0 R_NEAR=1" (make variables added to the build) and --host NAME (that island only) and
+    --home NAME (that home's generations and build, not the planner's home of the day: after a version change the
+    new home has none of its own yet; e.g. crucible-world-hybrid-forest-nav).
 
 Paul, 3 December: "create a video sequence. of the different generations going through the gauntlets. Keeps the
 decision matrix net showing. But do the overlay where old generations are blue, and new generations are red. And
@@ -127,10 +129,13 @@ def next_dir(q):
     return d
 
 
-def trace(q, old=OLD, new=NEW, maps=None, runs=RUNS, duels=DUELS, secs=SECS, yard=True, src_dir=None, extra="", host_only=None):
+def trace(q, old=OLD, new=NEW, maps=None, runs=RUNS, duels=DUELS, secs=SECS, yard=True, src_dir=None, extra="", host_only=None, home_as=None):
     mt, ft = mods()
     maps = maps or MAPS
     home, c = ft.gpu_home(q)
+    if home_as:
+        # Another home's: its name says its build (the planner's flags of the day otherwise).
+        home, c = home_as, dict(c, near=home_as.endswith("-near"), nav="-nav" in home_as)
     gens = ft.new_generations(q, home)
     o_gens, n_gens = choose(gens, old, new)
     who = [(g, "old") for g in o_gens] + [(g, "new") for g in n_gens]
@@ -842,7 +847,7 @@ def main(a):
     if a[1] == "trace":
         trace(q, int(opt("--old", OLD)), int(opt("--new", NEW)), opt("--maps", ",".join(MAPS)).split(","),
               int(opt("--runs", RUNS)), int(opt("--duels", DUELS)), float(opt("--secs", SECS)),
-              "--no-yardstick" not in a, opt("--crucible", None), opt("--flags", ""), opt("--host", None))
+              "--no-yardstick" not in a, opt("--crucible", None), opt("--flags", ""), opt("--host", None), opt("--home", None))
     elif a[1] == "film":
         film(q, a[2] if len(a) > 2 and not a[2].startswith("--") else None, float(opt("--speed", 1.0)), opt("--title", "The generations, timed"))
     else:
