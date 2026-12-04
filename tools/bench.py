@@ -15,6 +15,10 @@ time an island. Nothing here writes the queue itself, and nothing reaches an isl
         for each set of switches, every one on the same seed and paired run for run against the net as it is.
         The default net is the anchor in the vault; the default switches each group of senses zeroed, the compass
         masked by sight, a sense held stale a second, and the ray slots turned, mirrored and shuffled.
+    attend NAME [--island I] [--crucible DIR] [--runs N]
+        ATTEND on the card (A4, A5, A6): the attend branch built with R_ATTEND=1 and without; the anchor through the
+        gauntlet by each (expanded into ATTEND-plus it must pass as it did, file by file); attend.py's random fixture
+        through --parity-attend (within 1e-5); two generations of each from a copy of the island's state, timed.
     list                    every request and where it stands
     show NAME [--json OUT]  the acceptance test and each variant's loss, +- its standard error, from the results
 """
@@ -63,6 +67,61 @@ def census(q, name, a):
         name, r["kind"], r["island"], len(sw) - 1, os.path.basename(net), r["runs"]))
 
 
+def attend(q, name, a):
+    """ATTEND on the card: the attend branch's crucible built with R_ATTEND=1 and without; the anchor through the
+    gauntlet by each (expanded, it must pass as it did); attend.py's random fixture through --parity-attend; two
+    generations of each from a copy of the island's state, timed."""
+    import subprocess
+    opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
+    d = os.path.join(q, "plan", "bench")
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, name + ".json")
+    if os.path.exists(p):
+        sys.exit("bench: %s is asked already" % name)
+    fx = os.path.join(d, name + ".fixture.bin")
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "report", "attend.py"), "fixture", fx], check=True, capture_output=True)
+    r = {"name": name, "kind": "attend", "island": opt("--island", "boburner-cuda"), "crucible": os.path.expanduser(opt("--crucible", "~/code/treadcore-attend/crucible")),
+         "fixture": fx, "nets": [{"file": os.path.expanduser(opt("--net") or anchor(q)), "as": "anchor-M0083.bin"}], "runs": int(opt("--runs", 256)),
+         "seed": int(opt("--seed", 20261204)), "why": opt("--why", "ATTEND on the card: A4, A5, A6"), "asked": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    with open(p + ".tmp", "w") as f:
+        json.dump(r, f, indent=1)
+    os.replace(p + ".tmp", p)
+    print("asked %s: ATTEND on %s (the gauntlet both ways, the parity, two generations timed)" % (name, r["island"]))
+
+
+def show_attend(q, r, base):
+    import struct
+    sh = lambda p: {f[0]: f[2] for f in rows(p) if not f[0].startswith("PAIRED")} if os.path.exists(p) else {}
+    plain, att = sh(os.path.join(base, "plain.tsv")), sh(os.path.join(base, "attend.tsv"))
+    same = [k for k in plain if att.get(k) == plain[k]]
+    print("A5, the start: the anchor expanded into ATTEND-plus passes as it did on %d of %d files%s" % (len(same), len(plain), "" if len(same) == len(plain) else " -- NOT THE SAME"))
+    out = {"start": {"files": len(plain), "equal": len(same)}}
+    pb = os.path.join(base, "parity.bin")
+    if os.path.exists(pb):
+        b = open(r["fixture"], "rb").read()
+        hd = struct.unpack_from("<6I", b, 8)
+        ng, steps = hd[3], hd[4]
+        at = 32 + 4 * ng + 4 * steps * 71
+        ys = struct.unpack_from("<%df" % (steps * 6), b, at)
+        gp = struct.unpack("<%df" % (steps * 6), open(pb, "rb").read())
+        worst = max(abs(x - y) for x, y in zip(ys, gp))
+        print("A4, the parity: the card's think_attend against attend.py, %d steps, worst %.2e%s" % (steps, worst, "" if worst < 1e-5 else " -- OVER 1e-5"))
+        out["parity"] = {"steps": steps, "worst": worst}
+    tm = {}
+    for k in ("plain", "attend"):
+        p = os.path.join(base, "gens-%s.tsv" % k)
+        if os.path.exists(p):
+            ls = [ln.split("\t") for ln in open(p).read().splitlines()[1:] if ln and not ln.startswith("#")]
+            secs = [float(f[3]) for f in ls if len(f) > 3]
+            if secs:
+                tm[k] = sum(secs) / len(secs)
+    if tm:
+        print("A6, the cost: a generation's play %s" % ", ".join("%s %.1f s" % kv for kv in tm.items()) + (
+            " (ATTEND %.2fx)" % (tm["attend"] / tm["plain"]) if len(tm) == 2 else ""))
+        out["timing"] = tm
+    return out
+
+
 def rows(p):
     out = []
     for ln in open(p).read().splitlines()[1:]:
@@ -78,6 +137,15 @@ def show(q, name, js=None):
     base = os.path.join(q, "results", jid or "-", "fleet", "q-grove", "bench", name, "out")
     state = "refused: " + r["refused"] if r.get("refused") else "not yet queued" if not jid else \
         "done" if os.path.exists(os.path.join(base, "census.tsv")) else "queued or running (%s)" % jid
+    if r.get("kind") == "attend":
+        state = state if not jid else "done" if os.path.exists(os.path.join(base, "attend.tsv")) else "queued or running (%s)" % jid
+        print("%s: %s" % (name, state))
+        if os.path.exists(os.path.join(base, "plain.tsv")):
+            res = show_attend(q, r, base)
+            if js:
+                json.dump(res, open(js, "w"), indent=1)
+            return res
+        return None
     print("%s: %s" % (name, state))
     if not os.path.exists(os.path.join(base, "census.tsv")):
         return None
@@ -123,6 +191,8 @@ def main(a):
     q = os.path.abspath(os.path.expanduser(a[0]))
     if a[1] == "census" and len(a) > 2:
         census(q, a[2], a[3:])
+    elif a[1] == "attend" and len(a) > 2:
+        attend(q, a[2], a[3:])
     elif a[1] == "list":
         for p in sorted(os.listdir(os.path.join(q, "plan", "bench")) if os.path.isdir(os.path.join(q, "plan", "bench")) else []):
             if p.endswith(".json"):

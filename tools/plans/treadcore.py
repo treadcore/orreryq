@@ -6205,7 +6205,7 @@ class Plan:
                 why = "no GPU island %s" % isl
             elif isl in live:
                 continue                                # one bench at a time an island: asked again next pass
-            elif r.get("kind") != "census":
+            elif r.get("kind") not in ("census", "attend"):
                 why = "no such kind %s" % r.get("kind")
             if why:
                 r["refused"] = why
@@ -6225,6 +6225,33 @@ class Plan:
             runs, seed = int(r.get("runs", 256)), int(r.get("seed", 20261204))
             mk = "make -s %sNVCC=${NVCC:-/usr/local/cuda/bin/nvcc}" % flag
             first = "$B/nets/%s" % r["nets"][0]["as"]
+            if r["kind"] == "attend":
+                # ATTEND on the card (A4, A5, A6): built with R_ATTEND=1 and without, from the request's source; the net
+                # through the gauntlet by each (expanded into ATTEND-plus it must pass as it did, file by file); the
+                # fixture through --parity-attend; two generations of each from a copy of the island's own state (read,
+                # never written), timed.
+                send.append({"src": os.path.expanduser(r["fixture"]), "dst": "~/%s/fixture.bin" % B})
+                state = "~/%s/%s/island.state" % (self.home, self.crucible_home())
+                cmd = ("set -e; B=~/%s; O=$B/out; mkdir -p $O; cd $B\n"
+                       "rm -f crucible crucible-attend crucible-plain\n"
+                       "%sR_ATTEND=1 >$O/build.txt 2>&1 || { tail -40 $O/build.txt; exit 1; }; mv crucible crucible-attend\n"
+                       "%s >>$O/build.txt 2>&1 || { tail -40 $O/build.txt; exit 1; }; mv crucible crucible-plain\n"
+                       "./crucible-plain --gauntlet $B/gauntlet --champions %s --gauntlet-runs %d --gauntlet-seed %d --gauntlet-out $O/plain.tsv >$O/plain.txt 2>&1\n"
+                       "./crucible-attend --gauntlet $B/gauntlet --champions %s --gauntlet-runs %d --gauntlet-seed %d --gauntlet-out $O/attend.tsv >$O/attend.txt 2>&1\n"
+                       "./crucible-attend --parity-attend $B/fixture.bin $O/parity.bin >$O/parity.txt 2>&1\n"
+                       "if [ -f %s ]; then cp %s $B/island.state; for k in plain attend; do "
+                       "./crucible-$k --pop 2048 --eps 256 --gens 2 --yard 10 --seed 7 --load $B/island.state --tasks $B/gauntlet --task-p 0.5 "
+                       "--out $O/gens-$k.tsv >$O/gens-$k.txt 2>&1; done; rm -f $B/island.state; fi\n"
+                       "grep '^#' $O/plain.txt $O/attend.txt $O/parity.txt $O/gens-*.txt 2>/dev/null | tail -40; echo \"# bench %s: done on $(hostname)\"\n") % (
+                    B, mk + " ", mk, first, runs, seed, first, runs, seed, state, state, name)
+                jid = "b-%s" % name
+                jobs.append({"id": jid, "kind": "bench", "title": "bench %s on %s: %s" % (name, isl, r.get("why", "")[:80]), "needs": "host:" + isl,
+                             "priority": "high", "cmd": cmd, "send": send, "fetch": "%s/out" % B, "timeout_s": min(int(r.get("timeout_s", self.BENCH_MAX_S)), self.BENCH_MAX_S)})
+                r["job"], r["queued"] = jid, time.strftime("%Y-%m-%dT%H:%M:%S")
+                save(p, r)
+                live.add(isl)
+                self.flag("bench", "bench %s queued on %s, after the segment in hand: %s" % (name, isl, r.get("why", "")), key="bench:%s" % name, progress=True)
+                continue
             cmd = ("set -e; B=~/%s; O=$B/out; mkdir -p $O; cd $B\n"
                    "rm -f crucible crucible-census crucible-plain\n"
                    "%sR_CENSUS=1 >$O/build.txt 2>&1 || { tail -40 $O/build.txt; exit 1; }; mv crucible crucible-census\n"
