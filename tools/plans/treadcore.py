@@ -4941,6 +4941,9 @@ class Plan:
         for n, j in fresh:
             by.setdefault(homes.pop(j, None) or self.segment_home(j), []).append((n, j))
         for home, these in sorted(by.items()):
+            if home.endswith(self.ATTEND_SUFFIX):
+                self.attend_keep(these, home)
+                continue
             self.crucible_ladder_home(these, home)
         home = self.crucible_home()
         if self.gpu_home(home):
@@ -5063,17 +5066,18 @@ class Plan:
     # With no pin key, nothing here runs and the planner ships the live files as before.
     PIN_FILES = ("src/crucible.cu", "Makefile")
 
-    def crucible_pin(self):
-        """The pin: {name, commit, sha: {file: sha}, dir}, made on first sight of a pin key; None when unpinned."""
-        name = (self.cfg.get("crucible") or {}).get("pin")
+    def crucible_pin(self, name=None, src=None, slot="_pin"):
+        """The pin: {name, commit, sha: {file: sha}, dir}, made on first sight of a pin key; None when unpinned.
+        With NAME and SRC, another source's pin (the ATTEND trial's, attend_pin()), kept in its own slot."""
+        name = name or (self.cfg.get("crucible") or {}).get("pin")
         if not name:
             return None
-        cached = getattr(self, "_pin", None)
+        cached = getattr(self, slot, None)
         if cached and cached["name"] == name:
             return cached
         d = os.path.join(self.pd, "crucible-pin", re.sub(r"[^A-Za-z0-9._-]+", "-", str(name)))
         meta = os.path.join(d, "pin.json")
-        src = self.crucible_src()
+        src = src or self.crucible_src()
         sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()[:12]
         if not os.path.exists(meta):
             os.makedirs(os.path.join(d, "src"), exist_ok=True)
@@ -5097,11 +5101,11 @@ class Plan:
                 self.flag("version", "the pin %s: %s is missing or changed (not %s): the islands get no segment until it is mended; "
                           "remove %s to take the pin again from the checkout" % (name, f, pin["sha"][f], d), key="pin-broken:%s:%s" % (name, f))
                 pin["broken"] = f
-        live = sha(os.path.join(src, "src/crucible.cu"))
+        live = sha(os.path.join(src, "src/crucible.cu")) if os.path.exists(os.path.join(src, "src/crucible.cu")) else pin["sha"]["src/crucible.cu"]
         if live != pin["sha"]["src/crucible.cu"]:
             self.flag("version", "crucible.cu on the checkout (%s) differs from the pin %s (%s): the islands keep the pin; a version change "
                       "with pin=NAME ships the new source" % (live, name, pin["sha"]["src/crucible.cu"]), key="pin-differs:%s:%s" % (name, live))
-        self._pin = pin
+        setattr(self, slot, pin)
         return pin
 
     def crucible_ship(self, f):
@@ -5109,6 +5113,64 @@ class Plan:
         Callers ask crucible_pin() first and plan nothing from a broken pin."""
         pin = self.crucible_pin()
         return os.path.join(pin["dir"], f) if pin else os.path.join(self.crucible_src(), f)
+
+    # ---- A7: THE ATTEND TRIAL'S ISLAND -------------------------------------------------------------------------------
+    # Paul, 4 December (D5: "boburner"; *Where the Tank Looks*, the plan's A7 and T1). crucible.attend =
+    # {"islands": ["boburner-cuda"], "pin": "attend-1", "src": "~/code/treadcore-attend/crucible"} trains those islands
+    # with R_ATTEND=1 from that source, pinned on first sight like the islands' own. Homes are global in this planner
+    # (crucible_home: the ladder, the elections, the imports), so the trial is not a home: the island runs in a
+    # directory of its own beside the home's (HOME-attend, so its ATTEND state never meets the NEAR build when the
+    # trial ends), begins from its own NEAR state (ATTEND expands every MLP it reads, exactly), and still takes the
+    # other islands' champions, the ladder and the game's net. Its champions are kept in the queue's HOME-attend and
+    # read (plan/attend-trial.json: the gauntlet and the yardstick, segment by segment) but never elected and never
+    # sent to the MLP islands, which cannot read them. Off unless set; the trial needs NAV and NEAR (71 senses).
+    ATTEND_SUFFIX = "-attend"
+
+    def attend_cfg(self):
+        a = (self.cfg.get("crucible") or {}).get("attend") or {}
+        if not a.get("islands") or not a.get("pin") or not self.crucible_home().endswith("-near"):
+            return None
+        return a
+
+    def attend_island(self, name):
+        a = self.attend_cfg()
+        return bool(a and name in a["islands"])
+
+    def attend_pin(self):
+        """The trial's pinned source; None (and a flag) if it cannot be read, so the trial's island gets no segment."""
+        a = self.attend_cfg()
+        if not a:
+            return None
+        try:
+            pin = self.crucible_pin(a["pin"], os.path.expanduser(a.get("src") or ""), slot="_attend_pin")
+        except OSError as ex:
+            self.flag("version", "the ATTEND trial's pin %s cannot be made from %s (%s): its island gets no segment" % (a["pin"], a.get("src"), ex),
+                      key="attend-pin:%s" % a["pin"])
+            return None
+        if pin.get("broken"):
+            return None
+        return pin
+
+    def attend_keep(self, fresh, home):
+        """The trial's finished segments: each champion kept in HOME-attend and read, never elected."""
+        path = os.path.join(self.pd, "attend-trial.json")
+        rec = load(path, {}) or {}
+        rows = rec.setdefault("segments", [])
+        for n, j in fresh:
+            r = self.crucible_exam(n, j, home=home)
+            if not r:
+                continue
+            g = r.get("gauntlet") or {}
+            sh = g.get("share") or {}
+            first = sorted(sh)[0] if sh else None
+            mean = (sum(sh[first].values()) / len(sh[first])) if first and sh[first] else None
+            rows.append({"job": j, "island": n, "gen": r.get("gen"), "yard": r.get("yard"), "against": r.get("against"),
+                         "margin_se": r.get("margin_se"), "gauntlet_mean": mean, "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
+            self.flag("crucible", "the ATTEND trial: %s on %s kept, gauntlet mean %s, yardstick %s (never elected)" % (
+                j, n, "%.3f" % mean if mean is not None else "-", "%.3f" % r["yard"] if r.get("yard") is not None else "-"),
+                key="attend-seg:%s" % j, progress=True)
+        rec["home"] = home
+        save(path, rec)
 
     def crucible_pin_broken(self):
         pin = self.crucible_pin()
@@ -6554,20 +6616,28 @@ class Plan:
                 jid = "x-%s-%04d" % (name, isl["next"])
                 isl["next"] += 1
                 kind = self.crucible_home()
-                home = "%s/%s" % (self.home, kind)
+                att = self.attend_island(name)
+                apin = self.attend_pin() if att else None
+                if att and not apin:
+                    isl["next"] -= 1
+                    break
+                where = kind + self.ATTEND_SUFFIX if att else kind
+                home = "%s/%s" % (self.home, where)
                 # The segment is booked to the home it runs in, so its champion and exam go there
                 # even when the home changes while it waits in the queue.
-                self.state.setdefault("crucible_homes", {})[jid] = kind
+                self.state.setdefault("crucible_homes", {})[jid] = where
                 c = self.cfg.get("crucible") or {}
-                flag = self.crucible_flags()
-                parent = self.crucible_parent(kind)
-                send = [{"src": self.crucible_ship(f), "dst": "~/%s/%s" % (home, f)} for f in ("src/crucible.cu", "Makefile")]
+                flag = self.crucible_flags() + ("R_ATTEND=1 " if att else "")
+                # The trial's island begins from its own NEAR state, read and expanded by the ATTEND build.
+                parent = kind if att else self.crucible_parent(kind)
+                send = [{"src": os.path.join(apin["dir"], f) if att else self.crucible_ship(f), "dst": "~/%s/%s" % (home, f)} for f in ("src/crucible.cu", "Makefile")]
                 # Read when the keeper dispatches it: the other islands'
                 # newest champions, and the ladder as it is then.
                 imports, senders = [], []
                 for o in cr:
                     champ = self.crucible_dir("latest", o + ".bin")
-                    if o != name and os.path.exists(champ) and not self.island_refused(o, kind):
+                    # A trial island's champion in the home's latest/ is its last MLP one, from before the trial: no one takes it.
+                    if o != name and os.path.exists(champ) and not self.island_refused(o, kind) and not self.attend_island(o):
                         send.append({"src": champ, "dst": "~/%s/in/%s.bin" % (home, o)})
                         imports.append("$H/in/%s.bin" % o)
                         senders.append(o)
@@ -6630,7 +6700,7 @@ class Plan:
                 cmd = cmd.replace("TOP_NOW", self.TOP_SH.replace("SHIPPED_NOW", sent_game)).replace("TASKS_NOW", self.TASKS_SH if forest else "")
                 cmd = cmd.replace("FLAGS_NOW ", flag).replace("'FLAGS_NOW'", "'%s'" % flag.strip())
                 cmd = cmd.replace("PARENT_NOW", "%s/%s" % (self.home, parent) if parent else "")
-                job = {"id": jid, "kind": "crucible", "title": "crucible island %s, segment %d" % (name, isl["next"] - 1),
+                job = {"id": jid, "kind": "crucible", "title": "crucible island %s, segment %d%s" % (name, isl["next"] - 1, " (the ATTEND trial)" if att else ""),
                        "needs": "host:" + name, "cmd": cmd, "send": send, "fetch": "%s/out/%s" % (self.home, jid), "timeout_s": 4 * 3600}
                 if isl["queued"]:
                     job["after"] = [isl["queued"][-1]]
