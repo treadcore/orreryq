@@ -6206,7 +6206,7 @@ class Plan:
                 why = "no GPU island %s" % isl
             elif live.get(isl, 0) >= self.BENCH_AHEAD:
                 continue                                # the island holds enough: asked again next pass
-            elif r.get("kind") not in ("census", "attend"):
+            elif r.get("kind") not in ("census", "attend", "rescore"):
                 why = "no such kind %s" % r.get("kind")
             if why:
                 r["refused"] = why
@@ -6225,7 +6225,31 @@ class Plan:
             flag = self.crucible_flags()
             runs, seed = int(r.get("runs", 256)), int(r.get("seed", 20261204))
             mk = "make -s %sNVCC=${NVCC:-/usr/local/cuda/bin/nvcc}" % flag
-            first = "$B/nets/%s" % r["nets"][0]["as"]
+            first = "$B/nets/%s" % r["nets"][0]["as"] if r.get("nets") else ""
+            if r["kind"] == "rescore":
+                # SELECTION'S RELIABILITY (M5, M6): the island's own population (a copy of its state, and its ladder's
+                # rungs, read and never written) scored for one generation on two seeds, each way: as training draws
+                # its dice today, and with common random numbers (--crn). Every member's fitness is written in member
+                # order (--fitness-out), so orrery ranks the population twice and compares the rankings.
+                H = "~/%s/%s" % (self.home, self.crucible_home())
+                seeds = r.get("seeds", [11, 12])
+                cmd = ("set -e; B=~/%s; O=$B/out; mkdir -p $O; cd $B; H=%s\n"
+                       "rm -f crucible $O/fitness.tsv\n"
+                       "%s >$O/build.txt 2>&1 || { tail -40 $O/build.txt; exit 1; }\n"
+                       "[ -f $H/island.state ] || { echo '# no island state to score'; exit 1; }; cp $H/island.state $B/island.state\n"
+                       "R=$(ls -1 $H/rungs/*.bin 2>/dev/null | paste -sd, -)\n"
+                       "for c in 0 1; do for s in %s; do ./crucible --pop 2048 --eps 256 --gens 1 --yard 10 --seed $s $([ $c = 1 ] && echo --crn) "
+                       "--load $B/island.state ${R:+--ladder $R} --tasks $B/gauntlet --task-p 0.5 --fitness-out $O/fitness.tsv --out $O/gens-$c-$s.tsv "
+                       ">$O/run-$c-$s.txt 2>&1; done; done\n"
+                       "rm -f $B/island.state; wc -l $O/fitness.tsv; echo \"# bench %s: done on $(hostname)\"\n") % (B, H, mk, " ".join(str(x) for x in seeds), name)
+                jid = "b-%s" % name
+                jobs.append({"id": jid, "kind": "bench", "title": "bench %s on %s: %s" % (name, isl, r.get("why", "")[:80]), "needs": "host:" + isl,
+                             "priority": "high", "cmd": cmd, "send": send, "fetch": "%s/out" % B, "timeout_s": min(int(r.get("timeout_s", self.BENCH_MAX_S)), self.BENCH_MAX_S)})
+                r["job"], r["queued"] = jid, time.strftime("%Y-%m-%dT%H:%M:%S")
+                save(p, r)
+                live[isl] = live.get(isl, 0) + 1
+                self.flag("bench", "bench %s queued on %s, after the segment in hand: %s" % (name, isl, r.get("why", "")), key="bench:%s" % name, progress=True)
+                continue
             if r["kind"] == "attend":
                 # ATTEND on the card (A4, A5, A6): built with R_ATTEND=1 and without, from the request's source; the net
                 # through the gauntlet by each (expanded into ATTEND-plus it must pass as it did, file by file); the

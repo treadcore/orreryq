@@ -19,6 +19,9 @@ time an island. Nothing here writes the queue itself, and nothing reaches an isl
         ATTEND on the card (A4, A5, A6): the attend branch built with R_ATTEND=1 and without; the anchor through the
         gauntlet by each (expanded into ATTEND-plus it must pass as it did, file by file); attend.py's random fixture
         through --parity-attend (within 1e-5); two generations of each from a copy of the island's state, timed.
+    rescore NAME [--island I] [--crucible DIR] [--seeds A,B]
+        Selection's reliability (M5, M6): the island's population scored for one generation on two seeds, as training
+        draws its dice and with --crn; the rank correlation of the two scorings, and how many of the parents both pick.
     list                    every request and where it stands
     show NAME [--json OUT]  the acceptance test and each variant's loss, +- its standard error, from the results
 """
@@ -89,6 +92,70 @@ def attend(q, name, a):
     print("asked %s: ATTEND on %s (the gauntlet both ways, the parity, two generations timed)" % (name, r["island"]))
 
 
+def rescore(q, name, a):
+    """Selection's reliability (M5, M6): the island's population scored for one generation on two seeds, as training
+    draws its dice and with common random numbers; the two rankings compared."""
+    opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
+    d = os.path.join(q, "plan", "bench")
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, name + ".json")
+    if os.path.exists(p):
+        sys.exit("bench: %s is asked already" % name)
+    r = {"name": name, "kind": "rescore", "island": opt("--island", "boburner-cuda"), "crucible": os.path.expanduser(opt("--crucible", "~/code/treadcore-rescore/crucible")),
+         "nets": [], "seeds": [int(x) for x in opt("--seeds", "11,12").split(",")], "why": opt("--why", "selection's reliability, with and without common random numbers"),
+         "asked": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    with open(p + ".tmp", "w") as f:
+        json.dump(r, f, indent=1)
+    os.replace(p + ".tmp", p)
+    print("asked %s: the island's population scored on seeds %s, with and without --crn" % (name, r["seeds"]))
+
+
+def ranks(v):
+    order = sorted(range(len(v)), key=lambda i: v[i])
+    rk = [0.0] * len(v)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and v[order[j + 1]] == v[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            rk[order[k]] = (i + j) / 2.0 + 1
+        i = j + 1
+    return rk
+
+
+def spearman(a, b):
+    ra, rb = ranks(a), ranks(b)
+    n = len(a)
+    ma, mb = sum(ra) / n, sum(rb) / n
+    cov = sum((x - ma) * (y - mb) for x, y in zip(ra, rb))
+    va = sum((x - ma) ** 2 for x in ra) ** 0.5
+    vb = sum((y - mb) ** 2 for y in rb) ** 0.5
+    return cov / (va * vb) if va and vb else 0.0
+
+
+def show_rescore(q, r, base):
+    rowsf = [ln.split("\t") for ln in open(os.path.join(base, "fitness.tsv")).read().splitlines() if ln]
+    by = {}
+    for f in rowsf:
+        by.setdefault(int(f[2]), []).append([float(x) for x in f[3:]])
+    out = {}
+    for crn, vs in sorted(by.items()):
+        if len(vs) < 2:
+            continue
+        a, b = vs[0], vs[1]
+        rho = spearman(a, b)
+        top = len(a) // 4
+        ta = set(sorted(range(len(a)), key=lambda i: -a[i])[:top])
+        tb = set(sorted(range(len(b)), key=lambda i: -b[i])[:top])
+        both = len(ta & tb)
+        label = "with common random numbers" if crn else "as training draws its dice"
+        print("%-30s rank correlation %.3f; of the %d parents each picks, %d are the same (%.0f%%; %.0f%% by chance)" % (
+            label, rho, top, both, 100.0 * both / top, 100.0 * top / len(a)))
+        out["crn" if crn else "today"] = {"spearman": rho, "parents": top, "same": both}
+    return out
+
+
 def show_attend(q, r, base):
     import struct
     sh = lambda p: {f[0]: f[2] for f in rows(p) if not f[0].startswith("PAIRED")} if os.path.exists(p) else {}
@@ -137,6 +204,15 @@ def show(q, name, js=None):
     base = os.path.join(q, "results", jid or "-", "fleet", "q-grove", "bench", name, "out")
     state = "refused: " + r["refused"] if r.get("refused") else "not yet queued" if not jid else \
         "done" if os.path.exists(os.path.join(base, "census.tsv")) else "queued or running (%s)" % jid
+    if r.get("kind") == "rescore":
+        done = os.path.exists(os.path.join(base, "fitness.tsv"))
+        print("%s: %s" % (name, state if not jid else "done" if done else "queued or running (%s)" % jid))
+        if done:
+            res = show_rescore(q, r, base)
+            if js:
+                json.dump(res, open(js, "w"), indent=1)
+            return res
+        return None
     if r.get("kind") == "attend":
         state = state if not jid else "done" if os.path.exists(os.path.join(base, "attend.tsv")) else "queued or running (%s)" % jid
         print("%s: %s" % (name, state))
@@ -191,6 +267,8 @@ def main(a):
     q = os.path.abspath(os.path.expanduser(a[0]))
     if a[1] == "census" and len(a) > 2:
         census(q, a[2], a[3:])
+    elif a[1] == "rescore" and len(a) > 2:
+        rescore(q, a[2], a[3:])
     elif a[1] == "attend" and len(a) > 2:
         attend(q, a[2], a[3:])
     elif a[1] == "list":
