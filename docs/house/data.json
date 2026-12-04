@@ -2168,17 +2168,51 @@
   },
   "pull": true,
   "need": "b217fff",
-  "stage": "wait",
+  "stage": "done",
   "begun": "2026-12-03T12:57:44",
   "from_home": "crucible-world-hybrid-forest-nav",
   "from_sha": "868bb6d",
-  "now": "begun: it waits for b217fff on origin/main; the islands train on meanwhile",
+  "now": "built on whitewolf-cuda, boburner-cuda, calber-cuda: the islands train again in crucible-world-hybrid-forest-nav-near, from M0083-boburner-cuda-g177700",
   "log": [
    [
     "2026-12-03T12:57:44",
     "begun: it waits for b217fff on origin/main; the islands train on meanwhile"
+   ],
+   [
+    "2026-12-03T14:01:33",
+    "b217fff is on origin/main: the islands finish the segments in hand and take no new ones (15 withdrawn from the queue)"
+   ],
+   [
+    "2026-12-03T15:36:16",
+    "drained: every island is idle; the window's best is asked to be elected (the old version's last generation)"
+   ],
+   [
+    "2026-12-03T15:48:49",
+    "the old version's last generation is M0083-boburner-cuda-g177700: the newest milestone stands (no candidate held every floor with a step forward)"
+   ],
+   [
+    "2026-12-03T15:48:50",
+    "switched: crucible-world-hybrid-forest-nav at 868bb6d becomes crucible-world-hybrid-forest-nav-near at 42ba12d (near=True); each island compiles it now"
+   ],
+   [
+    "2026-12-03T16:02:12",
+    "built on whitewolf-cuda, boburner-cuda, calber-cuda: the islands train again in crucible-world-hybrid-forest-nav-near, from M0083-boburner-cuda-g177700"
    ]
   ],
-  "fetched": 1796331465.1506538
+  "fetched": 1796335165.88274,
+  "waiting_on": [],
+  "elect_asked": 1796340976.028537,
+  "milestones_before": 83,
+  "top_before": "M0083-boburner-cuda-g177700",
+  "passes": 4,
+  "milestone": "M0083-boburner-cuda-g177700",
+  "to_home": "crucible-world-hybrid-forest-nav-near",
+  "to_sha": "42ba12d",
+  "builds": {
+   "whitewolf-cuda": "v-brain-2-whitewolf-cuda",
+   "boburner-cuda": "v-brain-2-boburner-cuda",
+   "calber-cuda": "v-brain-2-calber-cuda"
+  },
+  "ended": "2026-12-03T16:02:12"
  }
 }

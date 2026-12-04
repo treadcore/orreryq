@@ -158,16 +158,18 @@ Each form of the watchdog was played against main on all 24 gauntlet files, 256 
 
 **brain-2, live.** Begun at 12:57 with `crucible version begin brain-2 near=1 pull need=b217fff`. Pushing to treadcore's main is a person's word (Orrery's auto mode refused it), so `crucible-ammo` waits in treadcore's pull request #1, and the version gained a stage for it: **wait**, in which the islands train on as before and the planner looks for the commit on origin/main every five minutes. Once it is merged, the passes that follow drain the islands, elect the maze home's last generation, switch to the NEAR home (71 inputs: the maze's 64 and NEAR's seven, widened with zeros so the population plays as it did), build and play it on whitewolf, boburner and calber, and let them train, with no one starting it. Its record is drawn under Fig. 3 as it stands when this page was built.
 
+**brain-2, done.** Paul merged pull request #1 at 14:01, and the passes did the rest. The drain took until 15:36: whitewolf's and boburner's last segments ran long, sharing their cards with this report's test runs. No candidate held every floor with a step forward, so the newest milestone, M0083-boburner-cuda-g177700, stood as the maze home's last generation (15:48). The switch fast-forwarded treadcore to 42ba12d and made the NEAR home. The builds took 404 to 592 s an island, and each champion held all 24 gauntlet files at their floors, with mean shares of 0.823 (calber), 0.839 (boburner) and 0.844 (whitewolf). At 16:02 the islands trained again in `crucible-world-hybrid-forest-nav-near`, the first segments in hand by 16:07. No one touched it between the merge and the first segment.
+
 ## VIII. What went to main
 
 **orrery** (on main): ee1daaa (P3's crates, P4, the crates in the trial film), de8107b (the version change, the NEAR home, the availability), b137ac8 (the wait for a commit), and this report with its figures, film and `tools/report/house.py`.
 
-**treadcore**: the branch `crucible-ammo`, 1245996 (crates, `ammo_pay`, `smelt`, `GUARD_FIRST`) and b217fff (`ANTI_SPIN`, the README and the changelog), is a fast-forward of main and waits in pull request #1 for Paul's merge. treadcore-brain's 202 tests pass on it.
+**treadcore**: the branch `crucible-ammo`, 1245996 (crates, `ammo_pay`, `smelt`, `GUARD_FIRST`) and b217fff (`ANTI_SPIN`, the README and the changelog), was a fast-forward of main; Paul merged pull request #1 on 3 December as 9c9cf9a. treadcore-brain's 202 tests passed on it.
 
 ## IX. Paul's to decide
 
 1. **xinanjiang**: on the bench and silent. Turned on, `machine xinanjiang add` brings it back; the Raspberry Pis join the same way (Machines, Join, then add) once their cards boot.
-2. **P1 to P4 into training**: the trial maps teach the house only if the islands train on them (crucible's `gauntlet/`). Recommended once brain-2's first generations hold the gauntlet.
+2. **P1 to P4 into training**: the trial maps teach the house only if the islands train on them (crucible's `gauntlet/`). brain-2 is running; recommended once its first generations hold the gauntlet.
 3. **The reward in the game**: the worth ledger, vesting and the city's win rate change treadcore's rules and its game version.
 
 ## References
