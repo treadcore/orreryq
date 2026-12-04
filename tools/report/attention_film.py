@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 SCALE = 2
-FIGS = ("fig-today", "fig-senses", "fig-drift", "fig-attend", "fig-cost", "fig-worlds")
+FIGS = ("fig-today", "fig-senses", "fig-drift", "fig-attend", "fig-cost", "fig-worlds", "fig-goal", "fig-loop", "fig-growth", "fig-elect", "fig-code", "fig-gantt", "d-046", "d-072", "d-091", "d-094", "d-008")
 # Figures that are not one SVG, photographed whole at this size.
 WHOLE = {}
 # Stills of the trial films, by the film, the second and the name: (path from ROOT, seconds, file).

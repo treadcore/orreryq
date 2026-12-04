@@ -1,34 +1,67 @@
-Where the Tank Looks: the narration, at 150 words a minute (3:44)
+Where the Tank Looks: the narration, at 150 words a minute (8:53)
 
 [0:00] WHERE THINGS STAND
-The ladder has refused two hundred and eighty candidates in a row. The newest nets beat its champion in the duel by thirty-three standard errors, and lose two skills it has. Inside, the champion's net is a bank of switches. And every tank already fights in a world of its own.
+The ladder has refused two hundred and eighty-two candidates in a row. The newest nets beat its champion in the duel by thirty-three standard errors, and lose two skills it has. Inside, the champion's net is a bank of switches. And every tank already fights in a world of its own.
 
 [0:23] TITLE
 Where the tank looks. Attention, a locked generation, and a world for every tank.
 
-[0:31] THE NET TODAY
+[0:31] THE WHOLE PICTURE
+The whole picture. The game needs a driver for its tanks. Crucible breeds one on three graphics cards, and the judges pick a milestone that goes back to the game. This report asks three questions on that loop: can we lock, where should the tank look, and does every tank get a world of its own. The goal: a tank that plays treadcore as a good player does, learned rather than written by hand.
+
+[1:03] HOW THE CRUCIBLE TRAINS
+One generation: two thousand and forty-eight brains each play two hundred and fifty-six games, each in a world of its own. The best quarter become parents, and every child is a parent's copy with every knob nudged at random. Every fifth generation the champion joins the hall of fame, an opponent for the rest. Every hundred generations, three to four hours, a segment ends and its champion is examined. It becomes a milestone if it loses no skill and steps forward. After three dry hours, the best that did is forced in.
+
+[1:42] FIVE WEEKS OF TRAINING
+Five weeks of training: one million, three hundred and fifty-seven thousand generations in six homes. The pay stayed level for four weeks while the ladder climbed, because the opponents improve as fast as the population. The yardstick is spent: it has read sixty-five percent since mid-November. Pillboxes taken a run fell, and why is not known. The route made a generation five times dearer. Pull request five takes forty-four percent off.
+
+[2:13] THE ELECTIONS
+Two thousand three hundred and fifty-seven elections. Thirty-seven made a milestone, most by stepping forward on the gauntlet, and thirty-three more were forced in after three dry hours. Since M0083, two hundred and eighty-one refused: C7 and T3 most of all, and every NEAR candidate under both.
+
+[2:35] THE NET TODAY
 Today's net reads seventy-one senses, each in a fixed slot. Two layers of forty-eight. It corrects the scripted rules through a gate, and keeps two numbers of memory. Around it are the loops: the rules' errand, the watchdog, READY, and the route.
 
-[0:50] WHAT THE NET DOES
+[2:54] THE SENSOR LEVEL
+Before any net, there are instruments. Twelve rays leave the hull every thirty degrees, cast to forty tiles. Each ray gives three numbers: the nearest obstacle, the enemy on it within ten tiles, and a pillbox on it. The net never sees the arena, only these numbers.
+
+[3:16] WHAT THE NET DOES
 Measured on a trace of M0083: ninety-seven and a half percent of its first layer sits at plus or minus one. A bank of switches. Its memory is two bits. And its weights grew as mutation's random walk grows them, every group alike. Their size cannot say what it uses. Taking a sense away can.
 
-[1:15] EACH INPUT'S WEIGHTS
+[3:40] EACH INPUT'S WEIGHTS
 One bar an input: the size of the weights that read it. Inside each group the bars are level. The route, the arcs and the memory began at zero on the seventh of November, and grew as noise alone would grow them.
 
-[1:34] WORDS TO SENSES
+[4:00] GROWING THE MATRIX
+Every sense since October was added as a column of zeros, so the net answered exactly as before. ATTEND-plus does it once more: M0083's matrix is kept whole. Thirty-two columns for the heads are added, at zero. So generation zero is M0083, bit for bit: fourteen thousand two hundred and ninety-nine recorded steps, and not one output differs.
+
+[4:25] WORDS TO SENSES
 The video explains attention for words. For a tank, a token is a thing sensed, with its bearing. The query is the tank itself, and the pattern is one row: the KV cache's insight is our whole case. The mask is sight, and the cache is four seconds of the past. DeepSeek's latent, with its absorbed matrices, is what lets it fit.
 
-[2:02] THE PROPOSED NET
+[4:53] THE PROPOSED NET
 Thirty-one tokens a step, each an eight-number latent, turned by its bearing. Each of four heads asks one question from the tank's own state, and its weights come from what the tank sees. The tail is today's. A ray's lesson becomes every ray's, and a new sense costs forty weights, not a hundred and ninety-two.
 
-[2:26] WHAT FITS
+[5:17] THE CACHE OF MOMENTS
+Every half second, the moment is compressed into one latent of eight numbers: what the heads read, and what the tank decided. The eight newest are kept, each turned by its age, and the heads read them beside the senses: the decision a second ago can steer the decision now.
+
+[5:40] VISION BOTS
+A tank sees ten tiles. The game's recon drone sees twenty, for a hundred and fifty seconds. A seventh output sends one up. What it sees comes back as tokens; attention reads any number of them, so no slot is added.
+
+[5:59] WHAT FITS
 Two nets must share forty-eight kilobytes of shared memory: six thousand one hundred and forty-four weights each. Multi-head and multi-query attention do not fit. The latent design does: five thousand three hundred and seventy weights, about eight thousand two hundred multiply-adds a step against six thousand, and sixty-four floats of memory a tank.
 
-[2:50] A WORLD FOR EVERY TANK
+[6:23] A WORLD FOR EVERY TANK
 Every tank already has its own world: two thousand and forty-eight members, two hundred and fifty-six runs each, five hundred and twenty-four thousand worlds a generation. The shared pillbox is the films': one set, the followed run's, under every ghost. Drawn as it should be, each universe gets its own health bar.
 
-[3:13] DONE, AND NEXT
-Done: the merges, the assessment, the net measured, and the design. Next: lock the anchor and its senses, measure what each sense is worth, make selection compare like with like, win back two floors, and give attention an island.
+[6:46] ATTEND, WRITTEN
+ATTEND is written: attend dot p y, the answer key the card's code, the game's code and the films must match. Every test passes. And ATTEND-plus, made from M0083 by growing its matrix, is M0083 bit for bit on the recorded trial.
 
-[3:32] THE CLOSE, AND THE CREDITS
+[7:06] HOW IT WOULD BE BUILT
+How it would be built. On the card, a second think function: the same seventy-one senses gathered into tokens, four heads with an online softmax, and today's tail. A learner of the new kind fights milestones of the old in the same block. In orrery, a home of its own, and films that draw where each head looks. The game's copy waits for the trial. One small Python model is the answer key: all three must agree with it to five decimal places. Everything else stays: the senses, the rules, the pay, selection and the tests.
+
+[7:47] THE PLAN
+The plan, from Monday the seventh of December. Five decisions are Paul's, and the lock takes three days. The measurements read today's net, and finish by the twenty-second. ATTEND's reference is written; the port runs alongside, and the bench's measurements are the path to the gate. The trial runs two weeks on one island from the twenty-third of December, and Paul decides on the seventh of January.
+
+[8:16] DONE, AND NEXT
+Done: the merges, the assessment, five weeks of training read, the net measured, ATTEND designed and written, and ATTEND-plus proven to be M0083 bit for bit. Next: the lock by the tenth of December, the measurements by the twenty-second, ATTEND-plus tried for two weeks from the twenty-third, and Paul's decision on the seventh of January.
+
+[8:41] THE CLOSE, AND THE CREDITS
 Lock what holds. Measure what it uses.

@@ -1,7 +1,7 @@
 WEBVTT
 
 00:00:00.800 --> 00:00:05.600
-The ladder has refused two hundred and eighty candidates in a row.
+The ladder has refused two hundred and eighty-two candidates in a row.
 
 00:00:05.600 --> 00:00:13.200
 The newest nets beat its champion in the duel by thirty-three standard errors, and lose two skills it has.
@@ -18,128 +18,320 @@ Where the tank looks.
 00:00:25.400 --> 00:00:29.400
 Attention, a locked generation, and a world for every tank.
 
-00:00:32.000 --> 00:00:36.000
+00:00:32.000 --> 00:00:33.200
+The whole picture.
+
+00:00:33.200 --> 00:00:36.400
+The game needs a driver for its tanks.
+
+00:00:36.400 --> 00:00:44.000
+Crucible breeds one on three graphics cards, and the judges pick a milestone that goes back to the game.
+
+00:00:44.000 --> 00:00:47.200
+This report asks three questions on that loop:
+
+00:00:47.200 --> 00:00:54.400
+can we lock, where should the tank look, and does every tank get a world of its own.
+
+00:00:54.400 --> 00:00:55.200
+The goal:
+
+00:00:55.200 --> 00:01:01.600
+a tank that plays treadcore as a good player does, learned rather than written by hand.
+
+00:01:04.200 --> 00:01:05.000
+One generation:
+
+00:01:05.000 --> 00:01:12.600
+two thousand and forty-eight brains each play two hundred and fifty-six games, each in a world of its own.
+
+00:01:12.600 --> 00:01:19.800
+The best quarter become parents, and every child is a parent's copy with every knob nudged at random.
+
+00:01:19.800 --> 00:01:25.800
+Every fifth generation the champion joins the hall of fame, an opponent for the rest.
+
+00:01:25.800 --> 00:01:31.800
+Every hundred generations, three to four hours, a segment ends and its champion is examined.
+
+00:01:31.800 --> 00:01:36.600
+It becomes a milestone if it loses no skill and steps forward.
+
+00:01:36.600 --> 00:01:41.000
+After three dry hours, the best that did is forced in.
+
+00:01:43.600 --> 00:01:45.200
+Five weeks of training:
+
+00:01:45.200 --> 00:01:49.600
+one million, three hundred and fifty-seven thousand generations in six homes.
+
+00:01:49.600 --> 00:01:57.600
+The pay stayed level for four weeks while the ladder climbed, because the opponents improve as fast as the population.
+
+00:01:57.600 --> 00:01:59.200
+The yardstick is spent:
+
+00:01:59.200 --> 00:02:02.000
+it has read sixty-five percent since mid-November.
+
+00:02:02.000 --> 00:02:06.000
+Pillboxes taken a run fell, and why is not known.
+
+00:02:06.000 --> 00:02:09.200
+The route made a generation five times dearer.
+
+00:02:09.200 --> 00:02:12.000
+Pull request five takes forty-four percent off.
+
+00:02:14.600 --> 00:02:17.400
+Two thousand three hundred and fifty-seven elections.
+
+00:02:17.400 --> 00:02:25.800
+Thirty-seven made a milestone, most by stepping forward on the gauntlet, and thirty-three more were forced in after three dry hours.
+
+00:02:25.800 --> 00:02:28.600
+Since M0083, two hundred and eighty-one refused:
+
+00:02:28.600 --> 00:02:33.400
+C7 and T3 most of all, and every NEAR candidate under both.
+
+00:02:36.000 --> 00:02:40.000
 Today's net reads seventy-one senses, each in a fixed slot.
 
-00:00:36.000 --> 00:00:37.600
+00:02:40.000 --> 00:02:41.600
 Two layers of forty-eight.
 
-00:00:37.600 --> 00:00:43.200
+00:02:41.600 --> 00:02:47.200
 It corrects the scripted rules through a gate, and keeps two numbers of memory.
 
-00:00:43.200 --> 00:00:45.200
+00:02:47.200 --> 00:02:49.200
 Around it are the loops:
 
-00:00:45.200 --> 00:00:48.800
+00:02:49.200 --> 00:02:52.800
 the rules' errand, the watchdog, READY, and the route.
 
-00:00:51.400 --> 00:00:53.800
+00:02:55.400 --> 00:02:57.800
+Before any net, there are instruments.
+
+00:02:57.800 --> 00:03:02.600
+Twelve rays leave the hull every thirty degrees, cast to forty tiles.
+
+00:03:02.600 --> 00:03:04.600
+Each ray gives three numbers:
+
+00:03:04.600 --> 00:03:10.600
+the nearest obstacle, the enemy on it within ten tiles, and a pillbox on it.
+
+00:03:10.600 --> 00:03:14.200
+The net never sees the arena, only these numbers.
+
+00:03:16.800 --> 00:03:19.200
 Measured on a trace of M0083:
 
-00:00:53.800 --> 00:00:59.800
+00:03:19.200 --> 00:03:25.200
 ninety-seven and a half percent of its first layer sits at plus or minus one.
 
-00:00:59.800 --> 00:01:01.400
+00:03:25.200 --> 00:03:26.800
 A bank of switches.
 
-00:01:01.400 --> 00:01:03.400
+00:03:26.800 --> 00:03:28.800
 Its memory is two bits.
 
-00:01:03.400 --> 00:01:08.600
+00:03:28.800 --> 00:03:34.000
 And its weights grew as mutation's random walk grows them, every group alike.
 
-00:01:08.600 --> 00:01:11.400
+00:03:34.000 --> 00:03:36.800
 Their size cannot say what it uses.
 
-00:01:11.400 --> 00:01:13.400
+00:03:36.800 --> 00:03:38.800
 Taking a sense away can.
 
-00:01:16.000 --> 00:01:17.600
+00:03:41.400 --> 00:03:43.000
 One bar an input:
 
-00:01:17.600 --> 00:01:20.800
+00:03:43.000 --> 00:03:46.200
 the size of the weights that read it.
 
-00:01:20.800 --> 00:01:23.600
+00:03:46.200 --> 00:03:49.000
 Inside each group the bars are level.
 
-00:01:23.600 --> 00:01:32.800
+00:03:49.000 --> 00:03:58.200
 The route, the arcs and the memory began at zero on the seventh of November, and grew as noise alone would grow them.
 
-00:01:35.400 --> 00:01:37.800
+00:04:00.800 --> 00:04:08.000
+Every sense since October was added as a column of zeros, so the net answered exactly as before.
+
+00:04:08.000 --> 00:04:10.000
+ATTEND-plus does it once more:
+
+00:04:10.000 --> 00:04:12.000
+M0083's matrix is kept whole.
+
+00:04:12.000 --> 00:04:15.600
+Thirty-two columns for the heads are added, at zero.
+
+00:04:15.600 --> 00:04:18.800
+So generation zero is M0083, bit for bit:
+
+00:04:18.800 --> 00:04:24.000
+fourteen thousand two hundred and ninety-nine recorded steps, and not one output differs.
+
+00:04:26.600 --> 00:04:29.000
 The video explains attention for words.
 
-00:01:37.800 --> 00:01:42.600
+00:04:29.000 --> 00:04:33.800
 For a tank, a token is a thing sensed, with its bearing.
 
-00:01:42.600 --> 00:01:47.400
+00:04:33.800 --> 00:04:38.600
 The query is the tank itself, and the pattern is one row:
 
-00:01:47.400 --> 00:01:50.600
+00:04:38.600 --> 00:04:41.800
 the KV cache's insight is our whole case.
 
-00:01:50.600 --> 00:01:55.800
+00:04:41.800 --> 00:04:47.000
 The mask is sight, and the cache is four seconds of the past.
 
-00:01:55.800 --> 00:02:00.200
+00:04:47.000 --> 00:04:51.400
 DeepSeek's latent, with its absorbed matrices, is what lets it fit.
 
-00:02:02.800 --> 00:02:07.600
+00:04:54.000 --> 00:04:58.800
 Thirty-one tokens a step, each an eight-number latent, turned by its bearing.
 
-00:02:07.600 --> 00:02:16.000
+00:04:58.800 --> 00:05:07.200
 Each of four heads asks one question from the tank's own state, and its weights come from what the tank sees.
 
-00:02:16.000 --> 00:02:17.600
+00:05:07.200 --> 00:05:08.800
 The tail is today's.
 
-00:02:17.600 --> 00:02:24.800
+00:05:08.800 --> 00:05:16.000
 A ray's lesson becomes every ray's, and a new sense costs forty weights, not a hundred and ninety-two.
 
-00:02:27.400 --> 00:02:31.000
+00:05:18.600 --> 00:05:23.800
+Every half second, the moment is compressed into one latent of eight numbers:
+
+00:05:23.800 --> 00:05:27.400
+what the heads read, and what the tank decided.
+
+00:05:27.400 --> 00:05:34.600
+The eight newest are kept, each turned by its age, and the heads read them beside the senses:
+
+00:05:34.600 --> 00:05:38.600
+the decision a second ago can steer the decision now.
+
+00:05:41.200 --> 00:05:43.200
+A tank sees ten tiles.
+
+00:05:43.200 --> 00:05:48.000
+The game's recon drone sees twenty, for a hundred and fifty seconds.
+
+00:05:48.000 --> 00:05:50.400
+A seventh output sends one up.
+
+00:05:50.400 --> 00:05:57.600
+What it sees comes back as tokens; attention reads any number of them, so no slot is added.
+
+00:06:00.200 --> 00:06:03.800
 Two nets must share forty-eight kilobytes of shared memory:
 
-00:02:31.000 --> 00:02:34.200
+00:06:03.800 --> 00:06:07.000
 six thousand one hundred and forty-four weights each.
 
-00:02:34.200 --> 00:02:37.000
+00:06:07.000 --> 00:06:09.800
 Multi-head and multi-query attention do not fit.
 
-00:02:37.000 --> 00:02:38.600
+00:06:09.800 --> 00:06:11.400
 The latent design does:
 
-00:02:38.600 --> 00:02:48.600
+00:06:11.400 --> 00:06:21.400
 five thousand three hundred and seventy weights, about eight thousand two hundred multiply-adds a step against six thousand, and sixty-four floats of memory a tank.
 
-00:02:51.200 --> 00:02:54.000
+00:06:24.000 --> 00:06:26.800
 Every tank already has its own world:
 
-00:02:54.000 --> 00:03:01.600
+00:06:26.800 --> 00:06:34.400
 two thousand and forty-eight members, two hundred and fifty-six runs each, five hundred and twenty-four thousand worlds a generation.
 
-00:03:01.600 --> 00:03:04.000
+00:06:34.400 --> 00:06:36.800
 The shared pillbox is the films':
 
-00:03:04.000 --> 00:03:07.200
+00:06:36.800 --> 00:06:40.000
 one set, the followed run's, under every ghost.
 
-00:03:07.200 --> 00:03:12.000
+00:06:40.000 --> 00:06:44.800
 Drawn as it should be, each universe gets its own health bar.
 
-00:03:14.600 --> 00:03:15.000
+00:06:47.400 --> 00:06:48.600
+ATTEND is written:
+
+00:06:48.600 --> 00:06:55.800
+attend dot p y, the answer key the card's code, the game's code and the films must match.
+
+00:06:55.800 --> 00:06:57.000
+Every test passes.
+
+00:06:57.000 --> 00:07:04.200
+And ATTEND-plus, made from M0083 by growing its matrix, is M0083 bit for bit on the recorded trial.
+
+00:07:06.800 --> 00:07:08.800
+How it would be built.
+
+00:07:08.800 --> 00:07:11.600
+On the card, a second think function:
+
+00:07:11.600 --> 00:07:18.000
+the same seventy-one senses gathered into tokens, four heads with an online softmax, and today's tail.
+
+00:07:18.000 --> 00:07:24.000
+A learner of the new kind fights milestones of the old in the same block.
+
+00:07:24.000 --> 00:07:30.000
+In orrery, a home of its own, and films that draw where each head looks.
+
+00:07:30.000 --> 00:07:32.800
+The game's copy waits for the trial.
+
+00:07:32.800 --> 00:07:36.000
+One small Python model is the answer key:
+
+00:07:36.000 --> 00:07:40.000
+all three must agree with it to five decimal places.
+
+00:07:40.000 --> 00:07:41.200
+Everything else stays:
+
+00:07:41.200 --> 00:07:45.200
+the senses, the rules, the pay, selection and the tests.
+
+00:07:47.800 --> 00:07:51.000
+The plan, from Monday the seventh of December.
+
+00:07:51.000 --> 00:07:55.000
+Five decisions are Paul's, and the lock takes three days.
+
+00:07:55.000 --> 00:07:59.000
+The measurements read today's net, and finish by the twenty-second.
+
+00:07:59.000 --> 00:08:06.200
+ATTEND's reference is written; the port runs alongside, and the bench's measurements are the path to the gate.
+
+00:08:06.200 --> 00:08:14.600
+The trial runs two weeks on one island from the twenty-third of December, and Paul decides on the seventh of January.
+
+00:08:17.200 --> 00:08:17.600
 Done:
 
-00:03:15.000 --> 00:03:19.000
-the merges, the assessment, the net measured, and the design.
+00:08:17.600 --> 00:08:27.600
+the merges, the assessment, five weeks of training read, the net measured, ATTEND designed and written, and ATTEND-plus proven to be M0083 bit for bit.
 
-00:03:19.000 --> 00:03:19.400
+00:08:27.600 --> 00:08:28.000
 Next:
 
-00:03:19.400 --> 00:03:30.200
-lock the anchor and its senses, measure what each sense is worth, make selection compare like with like, win back two floors, and give attention an island.
+00:08:28.000 --> 00:08:39.200
+the lock by the tenth of December, the measurements by the twenty-second, ATTEND-plus tried for two weeks from the twenty-third, and Paul's decision on the seventh of January.
 
-00:03:32.800 --> 00:03:34.000
+00:08:41.800 --> 00:08:43.000
 Lock what holds.
 
-00:03:34.000 --> 00:03:35.600
+00:08:43.000 --> 00:08:44.600
 Measure what it uses.

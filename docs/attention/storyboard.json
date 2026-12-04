@@ -1,14 +1,14 @@
 {
  "title": "Where the Tank Looks",
  "subtitle": "attention for a tank's senses, a generation locked, and a world for every tank",
- "byline": "treadcore and the Orrery fleet  ·  4 December 2026",
+ "byline": "treadcore and the Orrery fleet  ·  4 December 2026  ·  third edition",
  "slug": "attention",
  "report": "attention-lab-report",
  "drawn_by": "tools/report/attention_film.py",
  "youtube_title": "Where the Tank Looks: attention for an evolved tank's senses, a generation locked, and a world for every tank",
- "blurb": "Orrery is one Mac directing a fleet of computers to improve a game's artificial players. This film follows the lab report of 4 December 2026. The ladder has held one champion against 280 candidates; inside, its net is a bank of switches whose weights grew as mutation's noise grows them. The film carries the attention of the Transformer, and DeepSeek's latent attention, over to a tank's senses: a token for each thing it senses, a query from the tank itself, and a design that fits the 48 KB the GPU gives two nets. And every tank already fights in a world of its own: 524,288 a generation.",
+ "blurb": "Orrery is one Mac directing a fleet of computers to improve a game's artificial players. This film follows the lab report of 4 December 2026. The ladder has held one champion against 282 candidates; inside, its net is a bank of switches whose weights grew as mutation's noise grows them. The film carries the attention of the Transformer, and DeepSeek's latent attention, over to a tank's senses: a token for each thing it senses, a query from the tank itself, and a design that fits the 48 KB the GPU gives two nets. And every tank already fights in a world of its own: 524,288 a generation.",
  "eyebrow": "Orreryq &middot; treadcore and crucible &middot; 4 December 2026",
- "lede": "The film of the lab report <a href=\"attention-lab-report.html\">Where the Tank Looks</a>: the newest assessment, the net measured, attention carried over to a tank's senses, and a world for every tank.",
+ "lede": "The film of the lab report <a href=\"attention-lab-report.html\">Where the Tank Looks</a>, third edition: the whole picture, how the crucible trains, the newest assessment, the net measured, attention carried over to a tank's senses, a world for every tank, the senses at the sensor level, the matrix grown, the cache of moments, the recon drone, ATTEND written and proven, and the plan.",
  "made": "<dt>The pictures</dt><dd>The report's own figures, drawn by <code>tools/report/attention.py</code>, set on the film's ground and photographed at twice their size (<code>attention_film.py pictures</code>).</dd>\n<dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s kinds, drawn from <code>docs/attention/storyboard.json</code>.</dd>",
  "closing": [
   "Lock what holds.",
@@ -29,7 +29,7 @@
    "name": "Where things stand",
    "head": "4 DECEMBER 2026  ·  WHERE THE TANK LOOKS",
    "title": "Lock what holds. Measure what it uses.",
-   "say": "The ladder has refused two hundred and eighty candidates in a row. | The newest nets beat its champion in the duel by thirty-three standard errors, and lose two skills it has. | Inside, the champion's net is a bank of switches. | And every tank already fights in a world of its own.",
+   "say": "The ladder has refused two hundred and eighty-two candidates in a row. | The newest nets beat its champion in the duel by thirty-three standard errors, and lose two skills it has. | Inside, the champion's net is a bank of switches. | And every tank already fights in a world of its own.",
    "rows": [
     {
      "h": 330,
@@ -38,7 +38,7 @@
        "cue": -1,
        "col": "red",
        "head": "elections that kept M0083",
-       "big": "280",
+       "big": "282",
        "words": "in a row, since 30 November"
       },
       {
@@ -73,6 +73,235 @@
    "say": "Where the tank looks. Attention, a locked generation, and a world for every tank."
   },
   {
+   "id": "goal",
+   "kind": "zoom",
+   "name": "The whole picture",
+   "file": "fig-goal.png",
+   "size": [
+    1800,
+    1000
+   ],
+   "head": "FIG. 1  ·  THE WHOLE PICTURE",
+   "say": "The whole picture. The game needs a driver for its tanks. Crucible breeds one on three graphics cards, and the judges pick a milestone that goes back to the game. | This report asks three questions on that loop: can we lock, where should the tank look, and does every tank get a world of its own. | The goal: a tank that plays treadcore as a good player does, learned rather than written by hand.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      40,
+      40,
+      1720,
+      440
+     ],
+     "head": "the loop",
+     "words": "game, brain, trainer, judges.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      40,
+      470,
+      1720,
+      330
+     ],
+     "head": "three questions",
+     "words": "lock, look, worlds.",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      40,
+      810,
+      1720,
+      170
+     ],
+     "head": "the goal",
+     "words": "learned, and measured each step.",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "loop",
+   "kind": "zoom",
+   "name": "How the crucible trains",
+   "file": "fig-loop.png",
+   "size": [
+    1800,
+    1040
+   ],
+   "head": "FIG. 4  ·  HOW THE CRUCIBLE TRAINS",
+   "say": "One generation: two thousand and forty-eight brains each play two hundred and fifty-six games, each in a world of its own. The best quarter become parents, and every child is a parent's copy with every knob nudged at random. | Every fifth generation the champion joins the hall of fame, an opponent for the rest. | Every hundred generations, three to four hours, a segment ends and its champion is examined. | It becomes a milestone if it loses no skill and steps forward. After three dry hours, the best that did is forced in.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      20,
+      120,
+      1080,
+      900
+     ],
+     "head": "a generation",
+     "words": "the best quarter breed.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1080,
+      40,
+      680,
+      240
+     ],
+     "head": "every 5",
+     "words": "the hall of fame.",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      1080,
+      300,
+      680,
+      240
+     ],
+     "head": "every 100",
+     "words": "a segment.",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 3,
+     "r": [
+      1080,
+      560,
+      680,
+      260
+     ],
+     "head": "an election",
+     "words": "no skill lost, a step forward.",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "growth",
+   "kind": "zoom",
+   "name": "Five weeks of training",
+   "file": "fig-growth.png",
+   "size": [
+    1800,
+    1428
+   ],
+   "head": "FIG. 5  ·  FIVE WEEKS OF TRAINING",
+   "say": "Five weeks of training: one million, three hundred and fifty-seven thousand generations in six homes. The pay stayed level for four weeks while the ladder climbed, because the opponents improve as fast as the population. | The yardstick is spent: it has read sixty-five percent since mid-November. | Pillboxes taken a run fell, and why is not known. | The route made a generation five times dearer. Pull request five takes forty-four percent off.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      20,
+      118,
+      1770,
+      290
+     ],
+     "head": "the pay",
+     "words": "level: the Red Queen.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      20,
+      450,
+      1770,
+      290
+     ],
+     "head": "the yardstick",
+     "words": "spent since mid-November.",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      20,
+      782,
+      1770,
+      290
+     ],
+     "head": "pillboxes taken",
+     "words": "fell; not known why.",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 3,
+     "r": [
+      20,
+      1114,
+      1770,
+      300
+     ],
+     "head": "seconds a generation",
+     "words": "the route's cost.",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "elect",
+   "kind": "zoom",
+   "name": "The elections",
+   "file": "fig-elect.png",
+   "size": [
+    1720,
+    628
+   ],
+   "head": "FIG. 3  ·  2,357 ELECTIONS",
+   "say": "Two thousand three hundred and fifty-seven elections. Thirty-seven made a milestone, most by stepping forward on the gauntlet, and thirty-three more were forced in after three dry hours. | Since M0083, two hundred and eighty-one refused: C7 and T3 most of all, and every NEAR candidate under both.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      80,
+      40,
+      1140,
+      580
+     ],
+     "head": "every election",
+     "words": "NEAR's eight far above.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1240,
+      20,
+      470,
+      600
+     ],
+     "head": "why refused",
+     "words": "C7 and T3.",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
    "id": "today",
    "kind": "zoom",
    "name": "The net today",
@@ -81,7 +310,7 @@
     1800,
     940
    ],
-   "head": "FIG. 1  ·  THE NET AS IT RUNS TODAY",
+   "head": "FIG. 6  ·  THE NET AS IT RUNS TODAY",
    "say": "Today's net reads seventy-one senses, each in a fixed slot. | Two layers of forty-eight. | It corrects the scripted rules through a gate, and keeps two numbers of memory. | Around it are the loops: the rules' errand, the watchdog, READY, and the route.",
    "stops": [
     {
@@ -140,6 +369,47 @@
    "lede": ""
   },
   {
+   "id": "sensors",
+   "kind": "zoom",
+   "name": "The sensor level",
+   "file": "d-046.png",
+   "size": [
+    1800,
+    400
+   ],
+   "head": "SECTION VII  ·  THE SENSES, AT THE SENSOR LEVEL",
+   "say": "Before any net, there are instruments. Twelve rays leave the hull every thirty degrees, cast to forty tiles. | Each ray gives three numbers: the nearest obstacle, the enemy on it within ten tiles, and a pillbox on it. The net never sees the arena, only these numbers.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      430,
+      20,
+      600,
+      380
+     ],
+     "head": "twelve rays",
+     "words": "1 - t/40 to the nearest.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1110,
+      20,
+      670,
+      340
+     ],
+     "head": "three numbers a ray",
+     "words": "obstacle, enemy, pillbox.",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
    "id": "switches",
    "kind": "cards",
    "name": "What the net does",
@@ -184,7 +454,7 @@
     1800,
     624
    ],
-   "head": "FIG. 2  ·  THE WEIGHTS THAT READ EACH INPUT",
+   "head": "FIG. 8  ·  THE WEIGHTS THAT READ EACH INPUT",
    "say": "One bar an input: the size of the weights that read it. Inside each group the bars are level. | The route, the arcs and the memory began at zero on the seventh of November, and grew as noise alone would grow them.",
    "stops": [
     {
@@ -212,6 +482,60 @@
      "words": "route, arcs, memory: 8 a weight.",
      "col": "red",
      "pad": 0.04
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "grow",
+   "kind": "zoom",
+   "name": "Growing the matrix",
+   "file": "d-072.png",
+   "size": [
+    1800,
+    392
+   ],
+   "head": "SECTION IX  ·  GROWING THE MATRIX",
+   "say": "Every sense since October was added as a column of zeros, so the net answered exactly as before. ATTEND-plus does it once more: M0083's matrix is kept whole. | Thirty-two columns for the heads are added, at zero. | So generation zero is M0083, bit for bit: fourteen thousand two hundred and ninety-nine recorded steps, and not one output differs.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      430,
+      40,
+      360,
+      300
+     ],
+     "head": "M0083 kept whole",
+     "words": "48 by 71.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      860,
+      30,
+      540,
+      310
+     ],
+     "head": "32 columns at zero",
+     "words": "for the heads.",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      420,
+      330,
+      1100,
+      56
+     ],
+     "head": "bit for bit",
+     "words": "14,299 steps.",
+     "col": "red",
+     "pad": 0.03
     }
    ],
    "lede": ""
@@ -302,7 +626,7 @@
     1800,
     1040
    ],
-   "head": "FIG. 5  ·  ATTEND",
+   "head": "FIG. 12  ·  ATTEND",
    "say": "Thirty-one tokens a step, each an eight-number latent, turned by its bearing. | Each of four heads asks one question from the tank's own state, and its weights come from what the tank sees. | The tail is today's. | A ray's lesson becomes every ray's, and a new sense costs forty weights, not a hundred and ninety-two.",
    "stops": [
     {
@@ -361,6 +685,88 @@
    "lede": ""
   },
   {
+   "id": "memory",
+   "kind": "zoom",
+   "name": "The cache of moments",
+   "file": "d-091.png",
+   "size": [
+    1800,
+    372
+   ],
+   "head": "SECTION XII  ·  THE PAST AS CONTEXT",
+   "say": "Every half second, the moment is compressed into one latent of eight numbers: what the heads read, and what the tank decided. | The eight newest are kept, each turned by its age, and the heads read them beside the senses: the decision a second ago can steer the decision now.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      430,
+      40,
+      1380,
+      240
+     ],
+     "head": "a cache of moments",
+     "words": "reads and decisions.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      420,
+      280,
+      1300,
+      80
+     ],
+     "head": "attended now",
+     "words": "8 kept, 4 s of past.",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "recon",
+   "kind": "zoom",
+   "name": "Vision bots",
+   "file": "d-094.png",
+   "size": [
+    1800,
+    412
+   ],
+   "head": "SECTION XII  ·  EYES A TANK CAN ASK FOR",
+   "say": "A tank sees ten tiles. The game's recon drone sees twenty, for a hundred and fifty seconds. | A seventh output sends one up. What it sees comes back as tokens; attention reads any number of them, so no slot is added.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      430,
+      20,
+      840,
+      380
+     ],
+     "head": "send eyes up",
+     "words": "20 tiles against 10.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1270,
+      30,
+      510,
+      280
+     ],
+     "head": "recon tokens",
+     "words": "no new slot.",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
    "id": "cost",
    "kind": "zoom",
    "name": "What fits",
@@ -369,7 +775,7 @@
     1804,
     320
    ],
-   "head": "FIG. 4  ·  WHAT FITS IN 48 KB",
+   "head": "FIG. 11  ·  WHAT FITS IN 48 KB",
    "say": "Two nets must share forty-eight kilobytes of shared memory: six thousand one hundred and forty-four weights each. | Multi-head and multi-query attention do not fit. | The latent design does: five thousand three hundred and seventy weights, about eight thousand two hundred multiply-adds a step against six thousand, and sixty-four floats of memory a tank.",
    "stops": [
     {
@@ -423,7 +829,7 @@
     1800,
     760
    ],
-   "head": "FIG. 6  ·  A WORLD FOR EVERY TANK",
+   "head": "FIG. 14  ·  A WORLD FOR EVERY TANK",
    "say": "Every tank already has its own world: two thousand and forty-eight members, two hundred and fifty-six runs each, five hundred and twenty-four thousand worlds a generation. | The shared pillbox is the films': one set, the followed run's, under every ghost. | Drawn as it should be, each universe gets its own health bar.",
    "stops": [
     {
@@ -469,13 +875,188 @@
    "lede": ""
   },
   {
+   "id": "impl",
+   "kind": "zoom",
+   "name": "ATTEND, written",
+   "file": "d-008.png",
+   "size": [
+    1800,
+    380
+   ],
+   "head": "SECTION XV  ·  THE IMPLEMENTATION",
+   "say": "ATTEND is written: attend dot p y, the answer key the card's code, the game's code and the films must match. Every test passes. | And ATTEND-plus, made from M0083 by growing its matrix, is M0083 bit for bit on the recorded trial.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      430,
+      30,
+      800,
+      330
+     ],
+     "head": "attend.py",
+     "words": "every test passed.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1270,
+      30,
+      510,
+      200
+     ],
+     "head": "ATTEND-plus = M0083",
+     "words": "bit for bit.",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "code",
+   "kind": "zoom",
+   "name": "How it would be built",
+   "file": "fig-code.png",
+   "size": [
+    1800,
+    1120
+   ],
+   "head": "FIG. 15  ·  HOW ATTEND WOULD BE BUILT",
+   "say": "How it would be built. On the card, a second think function: the same seventy-one senses gathered into tokens, four heads with an online softmax, and today's tail. A learner of the new kind fights milestones of the old in the same block. | In orrery, a home of its own, and films that draw where each head looks. The game's copy waits for the trial. | One small Python model is the answer key: all three must agree with it to five decimal places. | Everything else stays: the senses, the rules, the pay, selection and the tests.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      40,
+      40,
+      860,
+      620
+     ],
+     "head": "crucible.cu",
+     "words": "a second think; two shapes.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      920,
+      40,
+      840,
+      620
+     ],
+     "head": "orrery, the game",
+     "words": "the home, the films; Rust later.",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      40,
+      690,
+      1720,
+      180
+     ],
+     "head": "one reference",
+     "words": "to five decimal places.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 3,
+     "r": [
+      40,
+      910,
+      1720,
+      170
+     ],
+     "head": "unchanged",
+     "words": "the rest of the crucible.",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "gantt",
+   "kind": "zoom",
+   "name": "The plan",
+   "file": "fig-gantt.png",
+   "size": [
+    1800,
+    1704
+   ],
+   "head": "FIG. 17  ·  THE PLAN",
+   "say": "The plan, from Monday the seventh of December. Five decisions are Paul's, and the lock takes three days. | The measurements read today's net, and finish by the twenty-second. | ATTEND's reference is written; the port runs alongside, and the bench's measurements are the path to the gate. | The trial runs two weeks on one island from the twenty-third of December, and Paul decides on the seventh of January.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      20,
+      60,
+      1760,
+      440
+     ],
+     "head": "decide, then lock",
+     "words": "three days.",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      20,
+      470,
+      1760,
+      420
+     ],
+     "head": "measure",
+     "words": "by 22 December.",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      20,
+      870,
+      1760,
+      440
+     ],
+     "head": "build ATTEND",
+     "words": "the port, alongside.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 3,
+     "r": [
+      20,
+      1300,
+      1760,
+      380
+     ],
+     "head": "the trial",
+     "words": "23 December to 7 January.",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
    "id": "ledger",
    "kind": "ledger2",
    "name": "Done, and next",
    "title": "Done, and next",
    "left": "done",
    "right": "next",
-   "say": "Done: the merges, the assessment, the net measured, and the design. | Next: lock the anchor and its senses, measure what each sense is worth, make selection compare like with like, win back two floors, and give attention an island.",
+   "say": "Done: the merges, the assessment, five weeks of training read, the net measured, ATTEND designed and written, and ATTEND-plus proven to be M0083 bit for bit. | Next: the lock by the tenth of December, the measurements by the twenty-second, ATTEND-plus tried for two weeks from the twenty-third, and Paul's decision on the seventh of January.",
    "good": [
     {
      "cue": 0,
@@ -483,37 +1064,41 @@
     },
     {
      "cue": 0,
-     "words": "The ladder read: M0083, 280 kept."
+     "words": "The ladder read: M0083, 282 kept."
     },
     {
      "cue": 0,
-     "words": "The net measured: switches, 2 bits."
+     "words": "Five weeks of training read."
     },
     {
      "cue": 0,
-     "words": "ATTEND: 5,370 weights, it fits."
+     "words": "attend.py: every test passed."
+    },
+    {
+     "cue": 0,
+     "words": "ATTEND-plus = M0083, bit for bit."
     }
    ],
    "step": [
     {
      "cue": 1,
-     "words": "1. Lock M0083 and the 71 senses."
+     "words": "1. Lock: by 10 December."
     },
     {
      "cue": 1,
-     "words": "2. E1, the sense census."
+     "words": "2. Measure: E1-E3 by 22 December."
     },
     {
      "cue": 1,
-     "words": "3. Common random numbers."
+     "words": "3. Port ATTEND to crucible.cu."
     },
     {
      "cue": 1,
-     "words": "4. C7 and T3 in the NEAR home."
+     "words": "4. Trial: 23 December - 6 January."
     },
     {
      "cue": 1,
-     "words": "5. ATTEND on one island: Paul's."
+     "words": "5. Paul decides: 7 January."
     }
    ]
   },
