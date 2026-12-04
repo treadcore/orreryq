@@ -425,7 +425,7 @@ def d_day(c, D, A):
 def d_asks2(c, D, A):
     rows = [("\"more details. more graphs\"", "17 figures, and these diagrams"), ("\"describe the raining\"", "Section V, from five weeks of tables"),
             ("\"high level overviews ... ELI5\"", "At a glance; Section II's words"), ("\"how we can add implimentation\"", "Section XV, file by file"),
-            ("\"a plan ... gantt chart\"", "Section XVI, Fig. 17, Table XIII")]
+            ("\"a plan ... gantt chart\"", "Section XVI, Fig. 18, Table XIII")]
     for i, (a, b) in enumerate(rows):
         y = 12 + i * 34
         c.box(X0, y, 260, 26, None)

@@ -54317,49 +54317,49 @@
    {
     "id": "D1",
     "phase": "Decide",
-    "short": "anchor M0083, challenger calber 4348",
+    "short": "anchor M0083, challenger calber 4348 (done)",
     "task": "M0083 the anchor and calber 4348 the challenger, or others",
-    "who": "paul",
-    "days": 0,
+    "who": "done",
+    "days": 1,
     "needs": [],
-    "done": "Paul's word",
-    "start": 0,
-    "end": 0,
+    "done": "Paul, 4 December: M0083 + calber 4348",
+    "start": -3,
+    "end": -2,
     "by": null,
-    "from": "2026-12-07",
-    "to": "2026-12-07",
-    "path": true
+    "from": "2026-12-04",
+    "to": "2026-12-05",
+    "path": false
    },
    {
     "id": "D2",
     "phase": "Decide",
-    "short": "the 71 senses locked; the compass",
+    "short": "the 71 senses locked; the compass (done)",
     "task": "the 71 senses locked as they are, and whether inputs 27-29 (the enemy's compass, unseen) stay",
-    "who": "paul",
-    "days": 0,
+    "who": "done",
+    "days": 1,
     "needs": [],
-    "done": "Paul's word",
-    "start": 0,
-    "end": 0,
+    "done": "Paul, 4 December: lock as is; test the compass",
+    "start": -3,
+    "end": -2,
     "by": null,
-    "from": "2026-12-07",
-    "to": "2026-12-07",
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
     "id": "D3",
     "phase": "Decide",
-    "short": "brain-3: crucible.cu pinned",
+    "short": "brain-3: crucible.cu pinned (done)",
     "task": "brain-3: a version change that pins crucible.cu for the islands",
-    "who": "paul",
-    "days": 0,
+    "who": "done",
+    "days": 1,
     "needs": [],
-    "done": "Paul's word",
-    "start": 0,
-    "end": 0,
+    "done": "Paul, 4 December: pin it",
+    "start": -3,
+    "end": -2,
     "by": null,
-    "from": "2026-12-07",
-    "to": "2026-12-07",
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
@@ -54381,36 +54381,34 @@
    {
     "id": "D5",
     "phase": "Decide",
-    "short": "one island for ATTEND",
+    "short": "one island for ATTEND (done)",
     "task": "one island for ATTEND for two weeks: a third of GPU training",
-    "who": "paul",
-    "days": 0,
+    "who": "done",
+    "days": 1,
     "needs": [],
-    "done": "Paul's word",
-    "start": 0,
-    "end": 0,
+    "done": "Paul, 4 December: boburner",
+    "start": -3,
+    "end": -2,
     "by": null,
-    "from": "2026-12-07",
-    "to": "2026-12-07",
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
     "id": "L1",
     "phase": "Lock",
-    "short": "register M0083 and 4348",
+    "short": "register M0083 and 4348 (done)",
     "task": "register M0083 and calber 4348 as TCNET2 files: a hash, the card, an entry in tools/nets.py (which learns M00xx)",
-    "who": "build",
+    "who": "done",
     "days": 1,
-    "needs": [
-     "D1"
-    ],
-    "done": "nets.py lists both, hashes match the islands' files",
-    "start": 0,
-    "end": 1,
-    "by": "D1",
-    "from": "2026-12-07",
-    "to": "2026-12-08",
-    "path": true
+    "needs": [],
+    "done": "done 4 December: the vault holds both, weights sha e51b1df9edd0 and be09dbdeca9a",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
+    "path": false
    },
    {
     "id": "L2",
@@ -54423,46 +54421,44 @@
      "D2"
     ],
     "done": "the PR merged",
-    "start": 1,
-    "end": 2,
-    "by": "L1",
-    "from": "2026-12-08",
-    "to": "2026-12-09",
-    "path": true
+    "start": 0,
+    "end": 1,
+    "by": null,
+    "from": "2026-12-07",
+    "to": "2026-12-08",
+    "path": false
    },
    {
     "id": "L3",
     "phase": "Lock",
-    "short": "brain-3: a segment ships a pinned source",
+    "short": "brain-3: a segment ships a pinned source (done)",
     "task": "brain-3: a segment ships the crucible.cu of its version, by hash, not the live file",
-    "who": "build",
+    "who": "done",
     "days": 1,
-    "needs": [
-     "D3"
-    ],
-    "done": "two segments' sources hash the same",
-    "start": 2,
-    "end": 3,
-    "by": "L2",
-    "from": "2026-12-09",
-    "to": "2026-12-10",
-    "path": true
+    "needs": [],
+    "done": "done 4 December: plan.json pins brain-3 (crucible.cu 80c8dfa6b2f8); the keeper took it at 12:34",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
+    "path": false
    },
    {
     "id": "M1",
     "phase": "Measure",
-    "short": "input switches in crucible",
+    "short": "input switches in crucible (done)",
     "task": "switches on the inputs in a census build: zero, hold, stale, noise, delay, turn, mirror, shuffle",
-    "who": "build",
-    "days": 2,
+    "who": "done",
+    "days": 1,
     "needs": [],
-    "done": "a switch off plays the anchor's gauntlet to the seed",
-    "start": 3,
-    "end": 5,
-    "by": "L3",
-    "from": "2026-12-10",
-    "to": "2026-12-12",
-    "path": true
+    "done": "done 4 December (treadcore PR #7): no switch, 24 of 24 files as the training build, on boburner",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
+    "path": false
    },
    {
     "id": "M2",
@@ -54476,11 +54472,11 @@
      "L1"
     ],
     "done": "a difference +- se for every group",
-    "start": 5,
-    "end": 8,
-    "by": "M1",
-    "from": "2026-12-12",
-    "to": "2026-12-15",
+    "start": 0,
+    "end": 3,
+    "by": null,
+    "from": "2026-12-07",
+    "to": "2026-12-10",
     "path": true
    },
    {
@@ -54495,11 +54491,11 @@
      "D4"
     ],
     "done": "the range each sense may be wrong in",
-    "start": 8,
-    "end": 11,
+    "start": 3,
+    "end": 6,
     "by": "M2",
-    "from": "2026-12-15",
-    "to": "2026-12-18",
+    "from": "2026-12-10",
+    "to": "2026-12-13",
     "path": true
    },
    {
@@ -54513,11 +54509,11 @@
      "M2"
     ],
     "done": "the MLP's loss on each, +- se",
-    "start": 11,
-    "end": 13,
+    "start": 6,
+    "end": 8,
     "by": "M3",
-    "from": "2026-12-18",
-    "to": "2026-12-20",
+    "from": "2026-12-13",
+    "to": "2026-12-15",
     "path": true
    },
    {
@@ -54529,11 +54525,11 @@
     "days": 1,
     "needs": [],
     "done": "one number: how reliably selection picks",
-    "start": 5,
-    "end": 6,
-    "by": "M1",
-    "from": "2026-12-12",
-    "to": "2026-12-13",
+    "start": 1,
+    "end": 2,
+    "by": "L2",
+    "from": "2026-12-08",
+    "to": "2026-12-09",
     "path": false
    },
    {
@@ -54547,11 +54543,11 @@
      "M5"
     ],
     "done": "the rank correlation, and the gauntlet, with and without",
-    "start": 6,
-    "end": 13,
+    "start": 2,
+    "end": 9,
     "by": "M5",
-    "from": "2026-12-13",
-    "to": "2026-12-20",
+    "from": "2026-12-09",
+    "to": "2026-12-16",
     "path": false
    },
    {
@@ -54565,11 +54561,11 @@
      "M2"
     ],
     "done": "the senses named, +- se",
-    "start": 13,
-    "end": 15,
+    "start": 8,
+    "end": 10,
     "by": "M4",
-    "from": "2026-12-20",
-    "to": "2026-12-22",
+    "from": "2026-12-15",
+    "to": "2026-12-17",
     "path": true
    },
    {
@@ -54583,11 +54579,11 @@
      "N1"
     ],
     "done": "a NEAR candidate holds every floor",
-    "start": 15,
-    "end": 29,
+    "start": 10,
+    "end": 24,
     "by": "N1",
-    "from": "2026-12-22",
-    "to": "2027-01-05",
+    "from": "2026-12-17",
+    "to": "2026-12-31",
     "path": false
    },
    {
@@ -54617,11 +54613,11 @@
      "A1"
     ],
     "done": "it compiles for sm_61; the static_assert holds",
-    "start": 6,
-    "end": 9,
+    "start": 2,
+    "end": 5,
     "by": "M5",
-    "from": "2026-12-13",
-    "to": "2026-12-16",
+    "from": "2026-12-09",
+    "to": "2026-12-12",
     "path": false
    },
    {
@@ -54635,11 +54631,11 @@
      "A2"
     ],
     "done": "an ATTEND-plus net duels M0083",
-    "start": 9,
-    "end": 11,
+    "start": 5,
+    "end": 7,
     "by": "A2",
-    "from": "2026-12-16",
-    "to": "2026-12-18",
+    "from": "2026-12-12",
+    "to": "2026-12-14",
     "path": false
    },
    {
@@ -54653,11 +54649,11 @@
      "A2"
     ],
     "done": "equal to 1e-5 on 1,000 inputs",
-    "start": 11,
-    "end": 12,
+    "start": 7,
+    "end": 8,
     "by": "A3",
-    "from": "2026-12-18",
-    "to": "2026-12-19",
+    "from": "2026-12-14",
+    "to": "2026-12-15",
     "path": false
    },
    {
@@ -54672,11 +54668,11 @@
      "D4"
     ],
     "done": "generation 0 plays as M0083, to the seed",
-    "start": 12,
-    "end": 13,
+    "start": 8,
+    "end": 9,
     "by": "A4",
-    "from": "2026-12-19",
-    "to": "2026-12-20",
+    "from": "2026-12-15",
+    "to": "2026-12-16",
     "path": false
    },
    {
@@ -54690,11 +54686,11 @@
      "A3"
     ],
     "done": "seconds a generation, ATTEND against NEAR",
-    "start": 15,
-    "end": 16,
+    "start": 10,
+    "end": 11,
     "by": "N1",
-    "from": "2026-12-22",
-    "to": "2026-12-23",
+    "from": "2026-12-17",
+    "to": "2026-12-18",
     "path": true
    },
    {
@@ -54708,27 +54704,27 @@
      "A4"
     ],
     "done": "a segment runs from the queue",
-    "start": 13,
-    "end": 15,
+    "start": 9,
+    "end": 11,
     "by": "A5",
-    "from": "2026-12-20",
-    "to": "2026-12-22",
+    "from": "2026-12-16",
+    "to": "2026-12-18",
     "path": false
    },
    {
     "id": "F1",
     "phase": "Films",
-    "short": "every universe's pillboxes",
+    "short": "every universe's pillboxes (done)",
     "task": "the films draw every universe: a health bar a run under each pillbox; each run's crates",
-    "who": "build",
-    "days": 2,
+    "who": "done",
+    "days": 1,
     "needs": [],
-    "done": "a trial film with eight bars a pillbox",
-    "start": 15,
-    "end": 17,
-    "by": "A7",
-    "from": "2026-12-22",
-    "to": "2026-12-24",
+    "done": "done 4 December: a cell a world under each pillbox, in montage and the trial film",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
@@ -54743,11 +54739,11 @@
      "F1"
     ],
     "done": "a film of ATTEND's generation 0",
-    "start": 17,
-    "end": 19,
-    "by": "F1",
-    "from": "2026-12-24",
-    "to": "2026-12-26",
+    "start": 11,
+    "end": 13,
+    "by": "A7",
+    "from": "2026-12-18",
+    "to": "2026-12-20",
     "path": false
    },
    {
@@ -54764,11 +54760,11 @@
      "D5"
     ],
     "done": "two weeks of generations",
-    "start": 16,
-    "end": 30,
+    "start": 11,
+    "end": 25,
     "by": "A6",
-    "from": "2026-12-23",
-    "to": "2027-01-06",
+    "from": "2026-12-18",
+    "to": "2027-01-01",
     "path": true
    },
    {
@@ -54783,11 +54779,11 @@
      "M4"
     ],
     "done": "a table, each +- se",
-    "start": 30,
-    "end": 31,
+    "start": 25,
+    "end": 26,
     "by": "T1",
-    "from": "2027-01-06",
-    "to": "2027-01-07",
+    "from": "2027-01-01",
+    "to": "2027-01-02",
     "path": true
    },
    {
@@ -54801,11 +54797,11 @@
      "T2"
     ],
     "done": "Paul's word",
-    "start": 31,
-    "end": 31,
+    "start": 26,
+    "end": 26,
     "by": "T2",
-    "from": "2027-01-07",
-    "to": "2027-01-07",
+    "from": "2027-01-02",
+    "to": "2027-01-02",
     "path": true
    },
    {
@@ -54819,11 +54815,11 @@
      "T2"
     ],
     "done": "published",
-    "start": 31,
-    "end": 33,
+    "start": 26,
+    "end": 28,
     "by": "T2",
-    "from": "2027-01-07",
-    "to": "2027-01-09",
+    "from": "2027-01-02",
+    "to": "2027-01-04",
     "path": false
    },
    {
@@ -54837,11 +54833,11 @@
      "G1"
     ],
     "done": "cargo test equal to 1e-5",
-    "start": 33,
-    "end": 36,
+    "start": 28,
+    "end": 31,
     "by": "R1",
-    "from": "2027-01-09",
-    "to": "2027-01-12",
+    "from": "2027-01-04",
+    "to": "2027-01-07",
     "path": false
    },
    {
@@ -54855,11 +54851,11 @@
      "G1"
     ],
     "done": "each new kind's worth +- se",
-    "start": 36,
-    "end": 39,
+    "start": 31,
+    "end": 34,
     "by": "W1",
-    "from": "2027-01-12",
-    "to": "2027-01-15",
+    "from": "2027-01-07",
+    "to": "2027-01-10",
     "path": false
    },
    {
@@ -54873,11 +54869,11 @@
      "W2"
     ],
     "done": "the gauntlet holds; E3 passes",
-    "start": 39,
-    "end": 46,
+    "start": 34,
+    "end": 41,
     "by": "W2",
-    "from": "2027-01-15",
-    "to": "2027-01-22",
+    "from": "2027-01-10",
+    "to": "2027-01-17",
     "path": false
    },
    {
@@ -54891,11 +54887,11 @@
      "G1"
     ],
     "done": "its path within 0.1 tile of treadcore-sim's over 60 s",
-    "start": 46,
-    "end": 51,
+    "start": 41,
+    "end": 46,
     "by": "W3",
-    "from": "2027-01-22",
-    "to": "2027-01-27",
+    "from": "2027-01-17",
+    "to": "2027-01-22",
     "path": false
    },
    {
@@ -54909,11 +54905,11 @@
      "W4"
     ],
     "done": "a generation that launches drones, and what they see is read",
-    "start": 51,
-    "end": 54,
+    "start": 46,
+    "end": 49,
     "by": "W4",
-    "from": "2027-01-27",
-    "to": "2027-01-30",
+    "from": "2027-01-22",
+    "to": "2027-01-25",
     "path": false
    },
    {
@@ -54928,20 +54924,15 @@
      "M2"
     ],
     "done": "a lean net that holds every floor",
-    "start": 54,
-    "end": 61,
+    "start": 49,
+    "end": 56,
     "by": "W5",
-    "from": "2027-01-30",
-    "to": "2027-02-06",
+    "from": "2027-01-25",
+    "to": "2027-02-01",
     "path": false
    }
   ],
   "path": [
-   "D1",
-   "L1",
-   "L2",
-   "L3",
-   "M1",
    "M2",
    "M3",
    "M4",
