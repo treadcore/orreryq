@@ -744,6 +744,7 @@ class Film:
             cv.rect(sx - half, sy - half, 2 * half, 2 * half, PB if hp > 0 else PB_DEAD)
             if hp > 0:
                 cv.rect(sx - half, sy - half - 10, int(2 * half * hp / tr.pb_hp), 5, PB_BAR)
+            self.draw_universes(cv, k, t, sx, sy, half)
         # The crates a fallen tank left, orange with a dark edge, as the crates a file lays.
         for (x, y, n) in tr.drops_at(s0):
             sx, sy = self.to_px(x, y)
@@ -756,6 +757,41 @@ class Film:
         if bare:
             return cv.b
         return self.draw_rest(cv, t)
+
+    # EVERY UNIVERSE'S PILLBOXES (Paul, 4 December: "the turret and pillboxes are all parallel instanced, they do not
+    # share common health, but each each their own universe world health in its instance"). Every run crucible plays
+    # is a world of its own, with its own pillboxes and their health; the film drew only the followed run's, so the
+    # crowd of other runs looked as if it shared them. Under each pillbox a strip, a cell for every other world drawn
+    # (up to 64), bright with the health that pillbox has there, dark red where it has fallen, absent where it has not
+    # risen. The crowd's worlds are the champion's other duels (universes); the trial film's, the other generations'
+    # runs from the same start (gen_trial.py overrides it).
+    UNIVERSES_MAX = 64
+
+    def universes(self, t):
+        tr, c, d = self.tr, self.c, self.d
+        out = []
+        for e in range(tr.nd):
+            if e != d:
+                out.append((tr.at(c, e, min(t, tr.champs[c]["lasted"][e] - 1)), PB_BAR))
+        return out
+
+    def draw_universes(self, cv, k, t, sx, sy, half):
+        us = self.universes(t)
+        if not us:
+            return
+        if len(us) > self.UNIVERSES_MAX:
+            step = len(us) / float(self.UNIVERSES_MAX)
+            us = [us[int(i * step)] for i in range(self.UNIVERSES_MAX)]
+        cw = 4 if len(us) <= 16 else 3 if len(us) <= 40 else 2
+        w = len(us) * cw
+        x0, y0 = sx - w // 2, sy + half + 4
+        cv.rect(x0 - 1, y0 - 1, w + 2, 7, (10, 12, 10))
+        for i, (s, col) in enumerate(us):
+            hp = s[14 + k]
+            if hp < -500:
+                continue
+            fill = mix((34, 36, 34), col, 0.3 + 0.7 * min(1.0, hp / self.tr.pb_hp)) if hp > 0 else (96, 28, 24)
+            cv.rect(x0 + i * cw, y0, max(1, cw - 1), 5, fill)
 
     def draw_crowd(self, cv, t, f):
         tr, c, d, S = self.tr, self.c, self.d, self.scale

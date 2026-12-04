@@ -444,6 +444,12 @@ def make_film_class(mt):
                     cv.ring(sx, sy, int((st[2] if st[0] == "reach" else 2.0 if st[0] in ("arm", "deliver") else 1.2) * S), col, 2)
                     seg7(cv, sx - 3, sy - 6, 12, str(k + 1), col)
 
+        def universes(self, t):
+            """The other generations' worlds: each generation's run from this same start, its own pillboxes and their
+            health, in that generation's colour (montage's strip draws them under each pillbox)."""
+            tr, d = self.tr, self.d
+            return [(tr.at(c, d, min(t, tr.champs[c]["lasted"][d] - 1)), self.cols[c]) for c in range(tr.nc) if c != self.c]
+
         def draw_ghosts(self, cv, t, f):
             tr, d, S = self.tr, self.d, self.scale
             r = max(4, int(0.7 * S))
