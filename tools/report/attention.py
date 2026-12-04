@@ -570,18 +570,18 @@ PLAN = [
     ('D1', 'Decide', 'anchor M0083, challenger calber 4348 (done)', 'M0083 the anchor and calber 4348 the challenger, or others', 'done', 0, (), 'Paul, 4 December: M0083 + calber 4348'),
     ('D2', 'Decide', 'the 71 senses locked; the compass (done)', "the 71 senses locked as they are, and whether inputs 27-29 (the enemy's compass, unseen) stay", 'done', 0, (), 'Paul, 4 December: lock as is; test the compass'),
     ('D3', 'Decide', 'brain-3: crucible.cu pinned (done)', 'brain-3: a version change that pins crucible.cu for the islands', 'done', 0, (), 'Paul, 4 December: pin it'),
-    ("D4", "Decide", "ranges: E2, temperature, shrink", "the ranges for E2's variations and the new genes (temperature, shrink)", "paul", 0, (), "RANGES has them"),
+    ('D4', 'Decide', 'ranges: E2, temperature, shrink (done)', "the ranges for E2's variations and the new genes (temperature, shrink)", 'done', 0, (), 'Paul, 4 December: temperatures 1 to 16 from 4; E2 moderate'),
     ('D5', 'Decide', 'one island for ATTEND (done)', 'one island for ATTEND for two weeks: a third of GPU training', 'done', 0, (), 'Paul, 4 December: boburner'),
     ('L1', 'Lock', 'register M0083 and 4348 (done)', 'register M0083 and calber 4348 as TCNET2 files: a hash, the card, an entry in tools/nets.py (which learns M00xx)', 'done', 0, ('D1',), 'done 4 December: the vault holds both, weights sha e51b1df9edd0 and be09dbdeca9a'),
     ("L2", "Lock", "SENSES-71 into SPEC-BRAIN-2", "the table of the 71 senses into treadcore's SPEC-BRAIN-2 as SENSES-71, in a pull request", "build", 1, ("D2",), "the PR merged"),
     ('L3', 'Lock', 'brain-3: a segment ships a pinned source (done)', 'brain-3: a segment ships the crucible.cu of its version, by hash, not the live file', 'done', 0, ('D3',), 'done 4 December: plan.json pins brain-3 (crucible.cu 80c8dfa6b2f8); the keeper took it at 12:34'),
     ('M1', 'Measure', 'input switches in crucible (done)', 'switches on the inputs in a census build: zero, hold, stale, noise, delay, turn, mirror, shuffle', 'done', 0, (), 'done 4 December (treadcore PR #7): no switch, 24 of 24 files as the training build, on boburner'),
-    ("M2", "Measure", "E1, the sense census", "E1: each group, then each input, zeroed, held and stale, anchor and challenger", "bench", 3, ("M1", "L1"), "a difference +- se for every group"),
+    ('M2', 'Measure', 'E1, the sense census (done)', 'E1: each group, then each input, zeroed, held and stale, anchor and challenger', 'done', 0, ('M1', 'L1'), 'done 4 December: the anchor (Fig. 14) and the challenger (Fig. 16), each group +- se'),
     ("M3", "Measure", "E2, values within ranges", "E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges", "bench", 3, ("M2", "D4"), "the range each sense may be wrong in"),
-    ("M4", "Measure", "E3, turns, mirrors, shuffles", "E3: the ray slots turned, mirrored on mirrored maps, shuffled; the prediction written first", "bench", 2, ("M2",), "the MLP's loss on each, +- se"),
+    ('M4', 'Measure', 'E3, turns, mirrors, shuffles (done)', 'E3: the ray slots turned, mirrored on mirrored maps, shuffled; the prediction written first', 'done', 0, ('M2',), 'done 4 December (first read): turned 30 deg 0.064, 90 deg 0.104, shuffled 0.075, mirrored 0.044 (B1 only)'),
     ("M5", "Measure", "selection's reliability", "a population scored twice on two seeds; the rank correlation of the two", "build", 1, (), "one number: how reliably selection picks"),
     ("M6", "Measure", "common random numbers, A/B", "common random numbers behind a switch: one island a week against the others", "island", 7, ("M5",), "the rank correlation, and the gauntlet, with and without"),
-    ("N1", "NEAR's floors", "E1 on 4348: who costs C7, T3", "E1 on calber 4348: which of NEAR's seven senses cost C7 and T3", "bench", 2, ("M2",), "the senses named, +- se"),
+    ('N1', "NEAR's floors", 'E1 on 4348: who costs C7, T3 (done)', "E1 on calber 4348: which of NEAR's seven senses cost C7 and T3", 'done', 0, ('M2',), "done 4 December: NEAR's senses are not what costs C7 (0.37) and T3 (0.79); whiskers away lose 29 more C7 runs"),
     ("N2", "NEAR's floors", "C7 and T3 won back", "C7 and T3 won back in the NEAR home: task weights or a curriculum from N1", "island", 14, ("N1",), "a NEAR candidate holds every floor"),
     ("A1", "Build ATTEND", "attend.py, the reference (done)", "tools/report/attend.py: tokens from the 71 inputs, the latent, the turn, absorbed queries, the online softmax, the cache of moments with their decisions, the expansion; its tests", "done", 0, (), "done 4 December: every test passed; ATTEND-plus is M0083 bit for bit on 14,299 steps"),
     ('A2', 'Build ATTEND', 'think_attend in crucible.cu (done)', "think_attend under ATTEND=1, ported from attend.py: online softmax, bearings by recurrence, the moments' latents with their decisions, the tail", 'done', 0, ('A1',), 'done 4 December (treadcore PR #8): built for sm_61 on boburner; the static_assert holds'),
@@ -589,7 +589,7 @@ PLAN = [
     ('A4', 'Build ATTEND', 'parity with attend.py (done)', '--parity-net for ATTEND against attend.py', 'done', 0, ('A2',), 'done 4 December: the card within 1.92e-6 of attend.py over 60 recorded steps'),
     ('A5', 'Build ATTEND', 'the start: M0083 expanded (done)', "the start: M0083's matrix expanded into ATTEND-plus, the heads' columns at zero; the temperature genes in Paul's range", 'done', 0, ('A3', 'D4'), 'done 4 December: M0083 expanded, 24 of 24 files the same passes; the temperatures wait for D4 (T1)'),
     ('A6', 'Build ATTEND', 'timed, registers read (done)', 'a generation timed and the registers read (-Xptxas -v), between segments', 'done', 0, ('A3',), 'done 4 December: 85.4 s a generation against 62.4 s (1.37x); 128 registers, occupancy as before'),
-    ('A7', 'Build ATTEND', 'orrery: the ATTEND home (planner built, off)', "orrery: the ATTEND home in the planner (built 4 December, off until crucible.attend is set; nets.py knows the shape); left: the netcard's groups and the films' forward pass", 'build', 1, ('A4',), 'a segment runs from the queue'),
+    ('A7', 'Build ATTEND', 'orrery: the ATTEND home (done)', "orrery: the ATTEND home in the planner (built 4 December, off until crucible.attend is set; nets.py knows the shape); left: the netcard's groups and the films' forward pass", 'done', 0, ('A4',), 'done 4 December: crucible.attend set for boburner at 14:01; its segments follow six NEAR ones'),
     ('F1', 'Films', "every universe's pillboxes (done)", "the films draw every universe: a health bar a run under each pillbox; each run's crates", 'done', 0, (), 'done 4 December: a cell a world under each pillbox, in montage and the trial film'),
     ("F2", "Films", "where the tank looks", "where the tank looks: each head's weights drawn round the hull in the trial film", "build", 2, ("A7", "F1"), "a film of ATTEND's generation 0"),
     ('T1', 'Trial', 'ATTEND on one island', "ATTEND's home on one island, NEAR's on the other two", 'island', 14, ('A7', 'D4', 'D5'), 'two weeks of generations'),
@@ -1164,6 +1164,120 @@ GROUP_IDX = {"body": "24-31", "memory": "62-63", "rays": "0-23", "arcs": "59-61"
              "compass": "27-29", "slot": "47-54", "prays": "35-46", "whiskers": "64-68", "near": "64-70"}
 
 
+def census_rows(name):
+    return json.load(open(os.path.join(HERE, "..", "..", "docs", "attention", name + ".json")))
+
+
+def variant_name(v):
+    g, op = v.split(":", 1)
+    words = {"zero": "zeroed", "sight": "by sight", "mirror": "mirrored"}
+    if op in words:
+        w = words[op]
+    elif op.startswith("turn="):
+        w = "turned %d deg" % (30 * int(op[5:]))
+    elif op.startswith("shuffle="):
+        w = "shuffled"
+    elif op.startswith("stale="):
+        k = int(op[6:])
+        w = "%.1f s late" % (0.1 * k)
+    else:
+        w = op
+    return "%s %s" % (g, w)
+
+
+def fig_census_e3(D, pf, hm):
+    """E3's first read and the body group split: M0083 with its rays turned, shuffled, mirrored or late, and the
+    body's own three senses and the shell's nearness taken away (the bench's census-anchor-2)."""
+    R = census_rows("census-anchor-2")
+    V = sorted(R["variants"], key=lambda v: -v["loss"])
+    W, RH, T, L, BW = 900, 30, 52, 230, 330
+    H = T + RH * len(V) + 58
+    vmax = 0.25
+    o = [hm.DEFS]
+    o.append('<text x="20" y="22" class="t-h">M0083 with its rays turned, shuffled, mirrored or late: the share it loses</text>')
+    o.append('<text x="20" y="40" class="lab">the same paired design as Fig. 14; 24 files x 256 runs; the whisker two standard errors</text>')
+    sx = lambda v: L + BW * v / vmax
+    for k in range(6):
+        v = 0.05 * k
+        o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" style="stroke:var(--line);stroke-width:1"/>' % (sx(v), T - 4, sx(v), T + RH * len(V)))
+        o.append('<text x="%.1f" y="%d" class="tick" text-anchor="middle">%.2f</text>' % (sx(v), T + RH * len(V) + 16, v))
+    o.append('<text x="%.1f" y="%d" class="lab" text-anchor="middle">loss in mean share</text>' % (sx(0.125), T + RH * len(V) + 34))
+    for i, v in enumerate(V):
+        y = T + i * RH
+        g = v["variant"].split(":")[0]
+        col = "var(--dim)" if v["loss"] == 0 else "var(--s2)" if g == "rays" or g == "route" else "var(--s1)"
+        name = variant_name(v["variant"]).replace("24-26 zeroed", "speed, armour, gun zeroed").replace("30 zeroed", "shell's nearness zeroed")
+        o.append('<text x="%d" y="%d" class="t-s" text-anchor="end">%s</text>' % (L - 10, y + 15, e(name)))
+        files = ", ".join("%s %d" % (f["file"].split()[0], f["only_net"] - f["only_variant"]) for f in v["files"][:3] if f["only_net"] > f["only_variant"])
+        o.append('<g class="mk"><title>%s: loss %.4f, se %.4f; %s</title><rect x="%d" y="%d" width="%.1f" height="%d" rx="3" style="fill:%s"/></g>' % (
+            e(name), v["loss"], v["se"], e(files or "no run changed"), L, y + 5, max(sx(v["loss"]) - L, 1.5), RH - 12, col))
+        if v["se"] > 0:
+            o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" style="stroke:var(--ink);stroke-width:1.5"/>' % (
+                sx(v["loss"] - 2 * v["se"]), y + RH / 2 - 1, sx(v["loss"] + 2 * v["se"]), y + RH / 2 - 1))
+        o.append('<text x="%.1f" y="%d" class="tick">%s</text>' % (sx(max(v["loss"] + 2 * v["se"], 0)) + 8, y + 15,
+                 e("%.3f" % v["loss"] + (" \u00b7 runs lost most: " + files if files else " \u00b7 no run changed"))))
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="E3 on M0083: rays turned 90 degrees cost 0.10, shuffled 0.075, turned 30 degrees 0.064, mirrored 0.044, a second late 0.038; its own speed, armour and gun 0.22; the shell nearness nothing">%s</svg>' % (W, H, "".join(o))
+    return hm.frame(pf, svg)
+
+
+def fig_census_n1(D, pf, hm):
+    """N1: the same groups taken away from the anchor (M0083) and from the challenger (calber 4348, the NEAR home's),
+    side by side; and the two nets' own shares on C7 and T3, the floors NEAR fails."""
+    A = {v["variant"]: v for v in census_rows("census-anchor-1")["variants"] + census_rows("census-anchor-2")["variants"]}
+    C = {v["variant"]: v for v in census_rows("census-challenger-1")["variants"]}
+    keys = [k for k in ("24-26:zero", "rays:zero", "memory:zero", "arcs:zero", "rules:zero", "route:zero", "compass:zero", "slot:zero",
+                        "compass:sight", "prays:zero", "whiskers:zero", "69-70:zero") if k in A and k in C]
+    W, RH, T, L, BW = 900, 34, 64, 200, 300
+    H = T + RH * len(keys) + 60
+    vmax = 0.25
+    o = [hm.DEFS]
+    o.append('<text x="20" y="22" class="t-h">The anchor and the challenger, each with one group taken away</text>')
+    o.append('<rect x="20" y="34" width="12" height="10" rx="2" style="fill:var(--s1)"/><text x="38" y="43" class="lab">M0083, the anchor (64 senses, widened)</text>')
+    o.append('<rect x="290" y="34" width="12" height="10" rx="2" style="fill:var(--s3)"/><text x="308" y="43" class="lab">calber 4348, the challenger (the NEAR home)</text>')
+    sx = lambda v: L + BW * v / vmax
+    for k in range(6):
+        v = 0.05 * k
+        o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" style="stroke:var(--line);stroke-width:1"/>' % (sx(v), T - 4, sx(v), T + RH * len(keys)))
+        o.append('<text x="%.1f" y="%d" class="tick" text-anchor="middle">%.2f</text>' % (sx(v), T + RH * len(keys) + 16, v))
+    o.append('<text x="%.1f" y="%d" class="lab" text-anchor="middle">loss in mean share</text>' % (sx(0.125), T + RH * len(keys) + 34))
+    for i, k in enumerate(keys):
+        y = T + i * RH
+        name = variant_name(k).replace("24-26 zeroed", "speed, armour, gun zeroed")
+        o.append('<text x="%d" y="%d" class="t-s" text-anchor="end">%s</text>' % (L - 10, y + 19, e(name)))
+        for j, (src, col) in enumerate(((A, "var(--s1)"), (C, "var(--s3)"))):
+            v = src[k]
+            yy = y + 4 + j * 13
+            ww = min(sx(v["loss"]), sx(vmax)) - L
+            o.append('<g class="mk"><title>%s, %s: loss %.4f, se %.4f</title><rect x="%d" y="%d" width="%.1f" height="11" rx="2" style="fill:%s"/></g>' % (
+                "the anchor" if j == 0 else "the challenger", e(name), v["loss"], v["se"], L, yy, max(ww, 1.5), col))
+            o.append('<text x="%.1f" y="%d" class="tick">%.3f</text>' % (L + max(ww, 1.5) + 6, yy + 10, v["loss"]))
+    # The floors the NEAR home fails: each net's own share
+    bx = 640
+    o.append('<text x="%d" y="%d" class="t-h">Their own shares</text>' % (bx, T + 4))
+    sh = {"anchor": {"C7": 0.9336, "T3": 0.9961}, "challenger": {"C7": 0.3711, "T3": 0.7891}}
+    try:
+        for who, nm in (("anchor", "census-anchor-1"), ("challenger", "census-challenger-1")):
+            f = os.path.join(os.path.expanduser("~/code/treadcore/build/queue/grove"), "results", "b-" + nm, "fleet", "q-grove", "bench", nm, "out", "plain.tsv")
+            for ln in open(f).read().splitlines()[1:]:
+                r = ln.split("\t")
+                if r[0][:2] in ("C7", "T3") and r[0][2] == " ":
+                    sh[who][r[0][:2]] = float(r[4])
+    except OSError:
+        pass
+    for i, fl in enumerate(("C7", "T3")):
+        y = T + 24 + i * 70
+        o.append('<text x="%d" y="%d" class="t-s">%s</text>' % (bx, y + 12, "C7 a pillbox from outside its ring" if fl == "C7" else "T3 build a base"))
+        for j, (who, col) in enumerate((("anchor", "var(--s1)"), ("challenger", "var(--s3)"))):
+            v = sh[who][fl]
+            o.append('<rect x="%d" y="%d" width="%.1f" height="12" rx="2" style="fill:%s"/>' % (bx, y + 20 + j * 16, 170 * v, col))
+            o.append('<text x="%.1f" y="%d" class="tick">%.2f</text>' % (bx + 170 * v + 6, y + 30 + j * 16, v))
+    o.append('<text x="%d" y="%d" class="lab">taking NEAR&#8217;s whiskers away</text>' % (bx, T + 186))
+    o.append('<text x="%d" y="%d" class="lab">loses the challenger 29 more C7 runs:</text>' % (bx, T + 202))
+    o.append('<text x="%d" y="%d" class="lab">its new senses are not what costs it</text>' % (bx, T + 218))
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="N1: the challenger leans on its arcs (0.12) and far less on its memory than the anchor; NEAR&#8217;s whiskers and bend carry almost nothing; its C7 is 0.37 and T3 0.79 against the anchor&#8217;s 0.93 and 1.00">%s</svg>' % (W, H, "".join(o))
+    return hm.frame(pf, svg)
+
+
 def fig_census(D, pf, hm):
     """E1's first read: each group of M0083's senses taken away in turn, the mean share it costs on the gauntlet,
     paired run for run (the bench's census-anchor-1, read by tools/bench.py show). Bars with two standard errors; the
@@ -1210,7 +1324,8 @@ FIGS = (("fig-senses", fig_senses), ("fig-drift", fig_drift), ("fig-today", fig_
         ("fig-cost", fig_cost), ("fig-worlds", fig_worlds),
         ("fig-goal", fig_goal), ("fig-loop", fig_loop), ("fig-growth", fig_growth), ("fig-ladder", fig_ladder),
         ("fig-elect", fig_elect), ("fig-switch", fig_switch), ("fig-look", fig_look), ("fig-perm", fig_perm),
-        ("fig-code", fig_code), ("fig-smem", fig_smem), ("fig-gantt", fig_gantt), ("fig-census", fig_census))
+        ("fig-code", fig_code), ("fig-smem", fig_smem), ("fig-gantt", fig_gantt), ("fig-census", fig_census),
+        ("fig-census-e3", fig_census_e3), ("fig-census-n1", fig_census_n1))
 
 
 def draw(D, out):

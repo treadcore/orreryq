@@ -1,0 +1,2001 @@
+{
+ "name": "census-challenger-1",
+ "acceptance": {
+  "files": 24,
+  "equal": 24
+ },
+ "variants": [
+  {
+   "variant": "arcs:zero",
+   "loss": 0.1242,
+   "se": 0.0044,
+   "only_net": 792,
+   "only_variant": 29,
+   "files": [
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 200,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 191,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 130,
+     "only_variant": 4,
+     "runs": 256
+    },
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 105,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 85,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 39,
+     "only_variant": 1,
+     "runs": 256
+    },
+    {
+     "file": "T2 take the base",
+     "only_net": 20,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 21,
+     "only_variant": 20,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 1,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 0,
+     "only_variant": 2,
+     "runs": 256
+    }
+   ]
+  },
+  {
+   "variant": "route:zero",
+   "loss": 0.0636,
+   "se": 0.0033,
+   "only_net": 414,
+   "only_variant": 23,
+   "files": [
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 201,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 100,
+     "only_variant": 1,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 41,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 31,
+     "only_variant": 1,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 23,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 6,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 1,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T2 take the base",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 11,
+     "only_variant": 12,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 0,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 0,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 0,
+     "only_variant": 5,
+     "runs": 256
+    }
+   ]
+  },
+  {
+   "variant": "rays:zero",
+   "loss": 0.0635,
+   "se": 0.0034,
+   "only_net": 429,
+   "only_variant": 39,
+   "files": [
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 202,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 90,
+     "only_variant": 3,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 80,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 10,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 24,
+     "only_variant": 18,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 15,
+     "only_variant": 9,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 4,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 3,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T2 take the base",
+     "only_net": 1,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 0,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 0,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 0,
+     "only_variant": 5,
+     "runs": 256
+    }
+   ]
+  },
+  {
+   "variant": "24-26:zero",
+   "loss": 0.0609,
+   "se": 0.0034,
+   "only_net": 411,
+   "only_variant": 37,
+   "files": [
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 202,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 95,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T2 take the base",
+     "only_net": 36,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 35,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 18,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 18,
+     "only_variant": 10,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 7,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 0,
+     "only_variant": 5,
+     "runs": 256
+    },
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 0,
+     "only_variant": 18,
+     "runs": 256
+    }
+   ]
+  },
+  {
+   "variant": "slot:zero",
+   "loss": 0.0513,
+   "se": 0.0031,
+   "only_net": 352,
+   "only_variant": 37,
+   "files": [
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 202,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 88,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T2 take the base",
+     "only_net": 23,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 18,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 6,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 12,
+     "only_variant": 10,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 2,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 1,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 0,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 0,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 0,
+     "only_variant": 5,
+     "runs": 256
+    },
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 0,
+     "only_variant": 18,
+     "runs": 256
+    }
+   ]
+  },
+  {
+   "variant": "compass:zero",
+   "loss": 0.0511,
+   "se": 0.0031,
+   "only_net": 348,
+   "only_variant": 34,
+   "files": [
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 201,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 95,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 25,
+     "only_variant": 1,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 24,
+     "only_variant": 8,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 3,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T2 take the base",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 0,
+     "only_variant": 5,
+     "runs": 256
+    },
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 0,
+     "only_variant": 18,
+     "runs": 256
+    }
+   ]
+  },
+  {
+   "variant": "rules:zero",
+   "loss": 0.0509,
+   "se": 0.0032,
+   "only_net": 359,
+   "only_variant": 46,
+   "files": [
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 202,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 93,
+     "only_variant": 8,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 38,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T2 take the base",
+     "only_net": 10,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 3,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 12,
+     "only_variant": 11,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 1,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 0,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 0,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 0,
+     "only_variant": 5,
+     "runs": 256
+    },
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 0,
+     "only_variant": 18,
+     "runs": 256
+    }
+   ]
+  },
+  {
+   "variant": "compass:sight",
+   "loss": 0.0438,
+   "se": 0.003,
+   "only_net": 307,
+   "only_variant": 38,
+   "files": [
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 201,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 95,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 2,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T2 take the base",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 0,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 9,
+     "only_variant": 11,
+     "runs": 256
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 0,
+     "only_variant": 5,
+     "runs": 256
+    },
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 0,
+     "only_variant": 18,
+     "runs": 256
+    }
+   ]
+  },
+  {
+   "variant": "memory:zero",
+   "loss": 0.0415,
+   "se": 0.0031,
+   "only_net": 315,
+   "only_variant": 60,
+   "files": [
+    {
+     "file": "T2 take the base",
+     "only_net": 83,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 73,
+     "only_variant": 5,
+     "runs": 256
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 51,
+     "only_variant": 5,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 30,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 33,
+     "only_variant": 5,
+     "runs": 256
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 30,
+     "only_variant": 27,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 15,
+     "only_variant": 15,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 0,
+     "only_variant": 1,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 0,
+     "only_variant": 2,
+     "runs": 256
+    }
+   ]
+  },
+  {
+   "variant": "prays:zero",
+   "loss": 0.0269,
+   "se": 0.0022,
+   "only_net": 174,
+   "only_variant": 9,
+   "files": [
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 107,
+     "only_variant": 7,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 38,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 27,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 1,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T2 take the base",
+     "only_net": 1,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    }
+   ]
+  },
+  {
+   "variant": "69-70:zero",
+   "loss": 0.0046,
+   "se": 0.0012,
+   "only_net": 42,
+   "only_variant": 14,
+   "files": [
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 20,
+     "only_variant": 3,
+     "runs": 256
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 6,
+     "only_variant": 1,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 6,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 8,
+     "only_variant": 5,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 2,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T2 take the base",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 0,
+     "only_variant": 3,
+     "runs": 256
+    }
+   ]
+  },
+  {
+   "variant": "whiskers:zero",
+   "loss": 0.0024,
+   "se": 0.0016,
+   "only_net": 57,
+   "only_variant": 42,
+   "files": [
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 33,
+     "only_variant": 4,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 17,
+     "only_variant": 5,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 2,
+     "only_variant": 1,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T2 take the base",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 1,
+     "only_variant": 2,
+     "runs": 256
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 2,
+     "only_variant": 5,
+     "runs": 256
+    },
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 2,
+     "only_variant": 7,
+     "runs": 256
+    },
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 0,
+     "only_variant": 18,
+     "runs": 256
+    }
+   ]
+  },
+  {
+   "variant": "30:zero",
+   "loss": 0.0,
+   "se": 0.0,
+   "only_net": 0,
+   "only_variant": 0,
+   "files": [
+    {
+     "file": "B1 breach the walled base",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C1 fire at an enemy in reach",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C2 an enemy behind",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C7 a pillbox from outside its ring",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C8 out of a pillbox's ring",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C19 two pillboxes, one at a time from outside their rings",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "C21 alone: kite the one that comes for you",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F1 into the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F2 round the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "F3 the lurker in the trees",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K1 the beacon camp: a beacon, a castle that rises, a second to raze",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K2 the corridors: two beacons, then the castle in the far corner",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M0 one bar: round the corner to the pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M1 the S maze: take the pillbox at its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M2 the 5 maze: take the pillbox in its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "M3 the @ maze: take the pillbox at its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N0 one bar: round the corner to its far side",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N1 the S maze: reach its end",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N2 the 5 maze: reach its bowl",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "N3 the @ maze: reach its centre",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T1 take a pillbox",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T2 take the base",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    },
+    {
+     "file": "T3 build a base: take the ground and hold it",
+     "only_net": 0,
+     "only_variant": 0,
+     "runs": 256
+    }
+   ]
+  }
+ ],
+ "runs": 256,
+ "seed": 20261204,
+ "net": "challenger-calber-4348-43121ef771ee.bin"
+}

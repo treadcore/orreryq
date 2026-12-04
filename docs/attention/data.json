@@ -54365,17 +54365,17 @@
    {
     "id": "D4",
     "phase": "Decide",
-    "short": "ranges: E2, temperature, shrink",
+    "short": "ranges: E2, temperature, shrink (done)",
     "task": "the ranges for E2's variations and the new genes (temperature, shrink)",
-    "who": "paul",
-    "days": 0,
+    "who": "done",
+    "days": 1,
     "needs": [],
-    "done": "RANGES has them",
-    "start": 0,
-    "end": 0,
+    "done": "Paul, 4 December: temperatures 1 to 16 from 4; E2 moderate",
+    "start": -3,
+    "end": -2,
     "by": null,
-    "from": "2026-12-07",
-    "to": "2026-12-07",
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
@@ -54426,7 +54426,7 @@
     "by": null,
     "from": "2026-12-07",
     "to": "2026-12-08",
-    "path": true
+    "path": false
    },
    {
     "id": "L3",
@@ -54463,20 +54463,17 @@
    {
     "id": "M2",
     "phase": "Measure",
-    "short": "E1, the sense census",
+    "short": "E1, the sense census (done)",
     "task": "E1: each group, then each input, zeroed, held and stale, anchor and challenger",
-    "who": "bench",
-    "days": 3,
-    "needs": [
-     "M1",
-     "L1"
-    ],
-    "done": "a difference +- se for every group",
-    "start": 0,
-    "end": 3,
+    "who": "done",
+    "days": 1,
+    "needs": [],
+    "done": "done 4 December: the anchor (Fig. 14) and the challenger (Fig. 16), each group +- se",
+    "start": -3,
+    "end": -2,
     "by": null,
-    "from": "2026-12-07",
-    "to": "2026-12-10",
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
@@ -54491,29 +54488,27 @@
      "D4"
     ],
     "done": "the range each sense may be wrong in",
-    "start": 3,
-    "end": 6,
-    "by": "M2",
-    "from": "2026-12-10",
-    "to": "2026-12-13",
+    "start": 0,
+    "end": 3,
+    "by": null,
+    "from": "2026-12-07",
+    "to": "2026-12-10",
     "path": false
    },
    {
     "id": "M4",
     "phase": "Measure",
-    "short": "E3, turns, mirrors, shuffles",
+    "short": "E3, turns, mirrors, shuffles (done)",
     "task": "E3: the ray slots turned, mirrored on mirrored maps, shuffled; the prediction written first",
-    "who": "bench",
-    "days": 2,
-    "needs": [
-     "M2"
-    ],
-    "done": "the MLP's loss on each, +- se",
-    "start": 6,
-    "end": 8,
-    "by": "M3",
-    "from": "2026-12-13",
-    "to": "2026-12-15",
+    "who": "done",
+    "days": 1,
+    "needs": [],
+    "done": "done 4 December (first read): turned 30 deg 0.064, 90 deg 0.104, shuffled 0.075, mirrored 0.044 (B1 only)",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
@@ -54530,7 +54525,7 @@
     "by": "L2",
     "from": "2026-12-08",
     "to": "2026-12-09",
-    "path": true
+    "path": false
    },
    {
     "id": "M6",
@@ -54553,19 +54548,17 @@
    {
     "id": "N1",
     "phase": "NEAR's floors",
-    "short": "E1 on 4348: who costs C7, T3",
+    "short": "E1 on 4348: who costs C7, T3 (done)",
     "task": "E1 on calber 4348: which of NEAR's seven senses cost C7 and T3",
-    "who": "bench",
-    "days": 2,
-    "needs": [
-     "M2"
-    ],
-    "done": "the senses named, +- se",
-    "start": 8,
-    "end": 10,
-    "by": "M4",
-    "from": "2026-12-15",
-    "to": "2026-12-17",
+    "who": "done",
+    "days": 1,
+    "needs": [],
+    "done": "done 4 December: NEAR's senses are not what costs C7 (0.37) and T3 (0.79); whiskers away lose 29 more C7 runs",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
@@ -54579,11 +54572,11 @@
      "N1"
     ],
     "done": "a NEAR candidate holds every floor",
-    "start": 10,
-    "end": 24,
-    "by": "N1",
-    "from": "2026-12-17",
-    "to": "2026-12-31",
+    "start": 0,
+    "end": 14,
+    "by": null,
+    "from": "2026-12-07",
+    "to": "2026-12-21",
     "path": false
    },
    {
@@ -54685,20 +54678,18 @@
    {
     "id": "A7",
     "phase": "Build ATTEND",
-    "short": "orrery: the ATTEND home (planner built, off)",
+    "short": "orrery: the ATTEND home (done)",
     "task": "orrery: the ATTEND home in the planner (built 4 December, off until crucible.attend is set; nets.py knows the shape); left: the netcard's groups and the films' forward pass",
-    "who": "build",
+    "who": "done",
     "days": 1,
-    "needs": [
-     "A4"
-    ],
-    "done": "a segment runs from the queue",
-    "start": 2,
-    "end": 3,
-    "by": "M5",
-    "from": "2026-12-09",
-    "to": "2026-12-10",
-    "path": true
+    "needs": [],
+    "done": "done 4 December: crucible.attend set for boburner at 14:01; its segments follow six NEAR ones",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
+    "path": false
    },
    {
     "id": "F1",
@@ -54728,11 +54719,11 @@
      "F1"
     ],
     "done": "a film of ATTEND's generation 0",
-    "start": 3,
-    "end": 5,
-    "by": "A7",
-    "from": "2026-12-10",
-    "to": "2026-12-12",
+    "start": 2,
+    "end": 4,
+    "by": "M5",
+    "from": "2026-12-09",
+    "to": "2026-12-11",
     "path": false
    },
    {
@@ -54748,11 +54739,11 @@
      "D5"
     ],
     "done": "two weeks of generations",
-    "start": 3,
-    "end": 17,
-    "by": "A7",
-    "from": "2026-12-10",
-    "to": "2026-12-24",
+    "start": 0,
+    "end": 14,
+    "by": null,
+    "from": "2026-12-07",
+    "to": "2026-12-21",
     "path": true
    },
    {
@@ -54767,11 +54758,11 @@
      "M4"
     ],
     "done": "a table, each +- se",
-    "start": 17,
-    "end": 18,
+    "start": 14,
+    "end": 15,
     "by": "T1",
-    "from": "2026-12-24",
-    "to": "2026-12-25",
+    "from": "2026-12-21",
+    "to": "2026-12-22",
     "path": true
    },
    {
@@ -54785,11 +54776,11 @@
      "T2"
     ],
     "done": "Paul's word",
-    "start": 18,
-    "end": 18,
+    "start": 15,
+    "end": 15,
     "by": "T2",
-    "from": "2026-12-25",
-    "to": "2026-12-25",
+    "from": "2026-12-22",
+    "to": "2026-12-22",
     "path": true
    },
    {
@@ -54803,11 +54794,11 @@
      "T2"
     ],
     "done": "published",
-    "start": 18,
-    "end": 20,
+    "start": 15,
+    "end": 17,
     "by": "T2",
-    "from": "2026-12-25",
-    "to": "2026-12-27",
+    "from": "2026-12-22",
+    "to": "2026-12-24",
     "path": false
    },
    {
@@ -54821,11 +54812,11 @@
      "G1"
     ],
     "done": "cargo test equal to 1e-5",
-    "start": 20,
-    "end": 23,
+    "start": 17,
+    "end": 20,
     "by": "R1",
-    "from": "2026-12-27",
-    "to": "2026-12-30",
+    "from": "2026-12-24",
+    "to": "2026-12-27",
     "path": false
    },
    {
@@ -54839,11 +54830,11 @@
      "G1"
     ],
     "done": "each new kind's worth +- se",
-    "start": 23,
-    "end": 26,
+    "start": 20,
+    "end": 23,
     "by": "W1",
-    "from": "2026-12-30",
-    "to": "2027-01-02",
+    "from": "2026-12-27",
+    "to": "2026-12-30",
     "path": false
    },
    {
@@ -54857,11 +54848,11 @@
      "W2"
     ],
     "done": "the gauntlet holds; E3 passes",
-    "start": 26,
-    "end": 33,
+    "start": 23,
+    "end": 30,
     "by": "W2",
-    "from": "2027-01-02",
-    "to": "2027-01-09",
+    "from": "2026-12-30",
+    "to": "2027-01-06",
     "path": false
    },
    {
@@ -54875,11 +54866,11 @@
      "G1"
     ],
     "done": "its path within 0.1 tile of treadcore-sim's over 60 s",
-    "start": 33,
-    "end": 38,
+    "start": 30,
+    "end": 35,
     "by": "W3",
-    "from": "2027-01-09",
-    "to": "2027-01-14",
+    "from": "2027-01-06",
+    "to": "2027-01-11",
     "path": false
    },
    {
@@ -54893,11 +54884,11 @@
      "W4"
     ],
     "done": "a generation that launches drones, and what they see is read",
-    "start": 38,
-    "end": 41,
+    "start": 35,
+    "end": 38,
     "by": "W4",
-    "from": "2027-01-14",
-    "to": "2027-01-17",
+    "from": "2027-01-11",
+    "to": "2027-01-14",
     "path": false
    },
    {
@@ -54912,18 +54903,15 @@
      "M2"
     ],
     "done": "a lean net that holds every floor",
-    "start": 41,
-    "end": 48,
+    "start": 38,
+    "end": 45,
     "by": "W5",
-    "from": "2027-01-17",
-    "to": "2027-01-24",
+    "from": "2027-01-14",
+    "to": "2027-01-21",
     "path": false
    }
   ],
   "path": [
-   "L2",
-   "M5",
-   "A7",
    "T1",
    "T2",
    "G1"

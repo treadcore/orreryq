@@ -84,7 +84,7 @@ The population's pay has stayed level for four weeks while the ladder kept risin
 | Can attention keep what M0083 knows? | Yes, by growing the matrix as every sense was grown: ATTEND-plus keeps M0083's first layer whole and adds the heads' columns at zero. It is M0083 bit for bit on 14,299 recorded steps | `attend.py`, written and tested; the opponent read from global memory (A3) |
 | Can a tank ask for vision? | Yes: a seventh output sends up the game's recon drone (20 tiles of sight against 10), and what it sees comes in as tokens | after the gate (W4, W5) |
 | Parallel universes? | Already the case: 524,288 worlds a generation. Only the films share a pillbox; they will draw each world's. Shared dice would make selection fairer | F1 (films); M5 and M6 (common random numbers) |
-| When? | Begun 4 December: the lock, the census and ATTEND built and proven on the card, waiting on merges; the measurements by 17 December; the trial 10 to 24 December once Paul sets D4; the decision 25 December | Fig. 18, Table XIII |
+| When? | Begun 4 December: the lock, the census and ATTEND built and proven on the card, waiting on merges; the trial started (Paul, 4 December), its first segment after boburner's queued ones, read about 21 December; the decision 22 December | Fig. 20, Table XIII |
 
 *Table I. The report in eight lines.*
 
@@ -941,7 +941,27 @@ What it says, and what it does not:
 3. **T3, build a base, breaks under almost any change.** Seven of the groups each cost it 255 runs of 256. The anchor's base-building is a brittle sequence, not a skill tied to one sense. N2's floors and ATTEND's trial should both read T3 with that in mind.
 4. **The memories matter as much as the rays.** Zeroing the two numbers the net writes for itself (62–63) costs 0.18, mostly on T2, T3 and M3: the tasks with more than one stage. ATTEND's cache of moments is the same idea, given room.
 
-Still to read: the challenger's census (N1, asked); the rays turned, mirrored and shuffled, and the senses made stale (E3, asked); E2, when Paul sets its ranges (D4).
+### The second census, and the challenger's (E3 and N1)
+
+**In plain words.** Two more tests, the same afternoon. First, the anchor's twelve rays were turned, shuffled, flipped left for right, or made a second late. It lost every time, as we predicted it would, because each ray has its own weights. Second, the same gauges were covered on the challenger, a tank from the NEAR line, which fails two tests the anchor passes. Covering its new gauges did not help it. So those gauges are not why it fails.
+
+!html(attention/fig-census-e3.html)
+
+*Fig. 15. E3's first read and the body group split (the bench's census-anchor-2 on boburner; the acceptance again 24 of 24). A turn moves each ray's reading to the slot 30° or 90° round; a shuffle mixes the slots; a mirror flips every left-right sense, then flips the net's turn back; late is ten steps behind. Hover over a bar for its numbers.*
+
+1. **The prediction held for the turn and the shuffle.** Table VIII said, before the test, that the MLP fails a turn and a shuffle. It loses 0.064 with the rays turned 30°, 0.104 at 90°, and 0.075 shuffled. Each slot has its own 48 weights, so a ray read in another slot is read as something else.
+2. **The mirror is nearly passed.** The switch flips every left-right sense together: the rays, the pillbox rays, every bearing's sine, the rules' turn, the arcs, the whiskers and the bend. A net that learned the world's symmetry would play exactly as itself. M0083 loses 0.044, and all 256 lost runs are on one file, B1, breaching the walled base. Everywhere else it has learned left as right.
+3. **The body group splits.** Its own speed, armour and gun (24–26) cost 0.216 of the group's 0.337; the compass 0.093; the enemy shell's nearness (30) changed no run at all.
+4. **A second late costs less than a slot moved.** The rays ten steps stale cost 0.038; the route 0.030.
+
+!html(attention/fig-census-n1.html)
+
+*Fig. 16. N1: the same groups taken from the anchor and from the challenger (the bench's census-challenger-1, acceptance 24 of 24), and each net's own share on the two files the NEAR home fails.*
+
+5. **NEAR's senses are not what costs C7 and T3.** The challenger holds C7 in 0.37 of its runs against the anchor's 0.93, and T3 in 0.79 against 1.00. Taking its whiskers away loses it 29 more C7 runs, and its route's bend and the waypoint's distance (69–70) a few more. So removing NEAR's senses does not win the floors back. N2 should go after them with task weights or a curriculum, not by taking senses away.
+6. **The challenger leans on no single group as the anchor does.** Every loss but the arcs' is smaller: its own body 0.061 against 0.216, its memory 0.042 against 0.183. Its arcs (0.124) matter most, the three numbers that say how far it can drive turning each way.
+
+Still to read: E2's values, within Paul's moderate ranges (D4, decided 4 December: noise sd 0.05–0.3, scale 0.5–1.5, offset ±0.2, a delay of 1–10 steps), asked as five benches on calber and whitewolf.
 
 ## XIV. A world for every tank
 
@@ -965,7 +985,7 @@ Still to read: the challenger's census (N1, asked); the rays turned, mirrored an
 
 !html(attention/fig-worlds.html)
 
-*Fig. 15. Left, a generation as crucible plays it: a block a member, a thread a run, each its own world (six members of 2,048 shown, eight runs of 256). Right, the films: one health bar a pillbox today, and a bar for each universe as proposed.*
+*Fig. 17. Left, a generation as crucible plays it: a block a member, a thread a run, each its own world (six members of 2,048 shown, eight runs of 256). Right, the films: one health bar a pillbox today, and a bar for each universe as proposed.*
 
 The parallel universes Paul asks for are how crucible has always worked. It runs `play<<<2048, 256>>>`: 524,288 worlds a generation, none sharing a pillbox, a crate or a health. After pull request #5 that is about 4,850 runs a second on boburner and 5,800 on whitewolf. It is the same idea as GPU simulators built for learning [16]: many small worlds, one per thread.
 
@@ -980,7 +1000,7 @@ The shared pillbox is the films'. `montage.py` says so: "The pillboxes are the f
 *Diagram 101. Why the films show one pillbox set: the pipeline from the trace to the film.*
 
 Three changes follow, in the order of their cost:
-1. **The films draw every universe (F1).** Under each pillbox, a thin health bar for each run drawn (Fig. 15, right), and each run's own crates and pellets. Or, for a few runs, a grid of small worlds side by side. This is orrery's work, with no change to training. *Done 4 December: a cell for every world under each pillbox, in montage and in the trial film.*
+1. **The films draw every universe (F1).** Under each pillbox, a thin health bar for each run drawn (Fig. 17, right), and each run's own crates and pellets. Or, for a few runs, a grid of small worlds side by side. This is orrery's work, with no change to training. *Done 4 December: a cell for every world under each pillbox, in montage and in the trial film.*
 2. **The members compare like with like (M5, M6).** Two things are shared too little:
    - Each member's duels are played on dice of its own.
    - One opponent is drawn per member per generation, so a member that drew a weak scripted bot is scored against a different test from one that drew a hall-of-fame net. Under truncation selection that luck is selected for.
@@ -1008,7 +1028,7 @@ Three changes follow, in the order of their cost:
 
 !html(attention/fig-code.html)
 
-*Fig. 16. Where ATTEND is built: the files in each repository and what changes in each. One reference model ties the three targets together.*
+*Fig. 18. Where ATTEND is built: the files in each repository and what changes in each. One reference model ties the three targets together.*
 
 **1. The same senses, regrouped.** ATTEND reads the 71 inputs crucible already computes, so no sense code changes. Its first act is a gather, in Table X's order.
 
@@ -1101,11 +1121,11 @@ So `play()` loads the learner's genes and the opponent's, and calls `think_atten
 
 *Diagram 109. The ATTEND island: other islands' champions arrive as opponents only; no migrants either way.*
 
-`static_assert(4 * (NW_ATT + NW_MLP) <= 49152)`, which is 45,888 bytes (Fig. 17). The gauntlet kernel is templated on the kind, so the candidate and the reference rung are each played by their own `think`. The planner sends an ATTEND island no migrants, because a migrant must be of the island's shape. The other islands' champions reach it as opponents only, through the ladder's slots.
+`static_assert(4 * (NW_ATT + NW_MLP) <= 49152)`, which is 45,888 bytes (Fig. 19). The gauntlet kernel is templated on the kind, so the candidate and the reference rung are each played by their own `think`. The planner sends an ATTEND island no migrants, because a migrant must be of the island's shape. The other islands' champions reach it as opponents only, through the ladder's slots.
 
 !html(attention/fig-smem.html)
 
-*Fig. 17. The shared memory a block holds for each pairing, learner first, against the 48 KB a Pascal card gives a block. ATTEND against a milestone is the tightest of ATTEND's pairings, with 3,264 bytes to spare.*
+*Fig. 19. The shared memory a block holds for each pairing, learner first, against the 48 KB a Pascal card gives a block. ATTEND against a milestone is the tightest of ATTEND's pairings, with 3,264 bytes to spare.*
 
 **5. The start: the matrix expanded.** The second edition proposed a transplant: M0083's tail reading only the tank's own state, worse than M0083 at first. The third edition starts better, by growing the matrix as every sense was grown (Section IX). `read_champion` gains an expansion. M0083's first layer is kept whole, its other layers are copied, and the 32 columns that read the heads start at zero. The attention genes start as small Gaussian noise, as `seed_pop` starts a hybrid's, and they move nothing until selection grows the columns. So generation 0 is M0083 exactly, which `attend.py` shows bit for bit on trial 0028. The trial then reads, at equal generations, what attention adds to a net that already knows what M0083 knows. The transplant remains for lean ATTEND after pruning.
 
@@ -1203,7 +1223,7 @@ The extra third is mostly the heads' work and the spills it brings: the play ker
 
 ## XVI. The plan, and its chart
 
-**In plain words.** This is the order of work and the days it should take. It starts with five decisions that are Paul's, which cost no GPU time and unblock everything. Then come two weeks of paperwork and measuring, with ATTEND's build alongside; its reference is already written. Then ATTEND-plus trains for two weeks on one card while the other two carry on as today. On 25 December Paul decides from the results whether it goes on. Each change to the code is a pull request Paul merges, and each measurement waits for a gap between segments, so those two set the pace.
+**In plain words.** This is the order of work and the days it should take. It starts with five decisions that are Paul's, which cost no GPU time and unblock everything. Then come two weeks of paperwork and measuring, with ATTEND's build alongside; its reference is already written. Then ATTEND-plus trains for two weeks on one card while the other two carry on as today. On 22 December Paul decides from the results whether it goes on. Each change to the code is a pull request Paul merges, and each measurement waits for a gap between segments, so those two set the pace.
 
 !html(attention/d-118.html)
 
@@ -1211,45 +1231,45 @@ The extra third is mostly the heads' work and the spills it brings: the play ker
 
 !html(attention/fig-gantt.html)
 
-*Fig. 18. The plan as a Gantt chart, from Monday 7 December; what was done on 4 December is drawn before it. Each row is a task, grouped by phase, coloured by who does it. Paul's decisions are diamonds. The bold rows, outlined and joined, are the path to the gate G1: any day lost on them moves the gate a day. Hover over a row for what the task needs and when it is done. The same list in `attention.py` draws the chart and Table XIII.*
+*Fig. 20. The plan as a Gantt chart, from Monday 7 December; what was done on 4 December is drawn before it. Each row is a task, grouped by phase, coloured by who does it. Paul's decisions are diamonds. The bold rows, outlined and joined, are the path to the gate G1: any day lost on them moves the gate a day. Hover over a row for what the task needs and when it is done. The same list in `attention.py` draws the chart and Table XIII.*
 
 | | Task | Who | Needs | Days | When | Done when |
 |---|---|---|---|---|---|---|
 | D1 | M0083 the anchor and calber 4348 the challenger, or others | done | — | — | 4 Dec | Paul, 4 December: M0083 + calber 4348 |
 | D2 | the 71 senses locked as they are, and whether inputs 27-29 (the enemy's compass, unseen) stay | done | — | — | 4 Dec | Paul, 4 December: lock as is; test the compass |
 | D3 | brain-3: a version change that pins crucible.cu for the islands | done | — | — | 4 Dec | Paul, 4 December: pin it |
-| D4 | the ranges for E2's variations and the new genes (temperature, shrink) | Paul | — | — | 7 Dec | RANGES has them |
+| D4 | the ranges for E2's variations and the new genes (temperature, shrink) | done | — | — | 4 Dec | Paul, 4 December: temperatures 1 to 16 from 4; E2 moderate |
 | D5 | one island for ATTEND for two weeks: a third of GPU training | done | — | — | 4 Dec | Paul, 4 December: boburner |
 | L1 | register M0083 and calber 4348 as TCNET2 files: a hash, the card, an entry in tools/nets.py (which learns M00xx) | done | — | — | 4 Dec | done 4 December: the vault holds both, weights sha e51b1df9edd0 and be09dbdeca9a |
-| **L2** | the table of the 71 senses into treadcore's SPEC-BRAIN-2 as SENSES-71, in a pull request | a PR | D2 | 1 | 7 Dec to 8 Dec | the PR merged |
+| L2 | the table of the 71 senses into treadcore's SPEC-BRAIN-2 as SENSES-71, in a pull request | a PR | D2 | 1 | 7 Dec to 8 Dec | the PR merged |
 | L3 | brain-3: a segment ships the crucible.cu of its version, by hash, not the live file | done | — | — | 4 Dec | done 4 December: plan.json pins brain-3 (crucible.cu 80c8dfa6b2f8); the keeper took it at 12:34 |
 | M1 | switches on the inputs in a census build: zero, hold, stale, noise, delay, turn, mirror, shuffle | done | — | — | 4 Dec | done 4 December (treadcore PR #7): no switch, 24 of 24 files as the training build, on boburner |
-| M2 | E1: each group, then each input, zeroed, held and stale, anchor and challenger | the bench | M1, L1 | 3 | 7 Dec to 10 Dec | a difference ± se for every group |
-| M3 | E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges | the bench | M2, D4 | 3 | 10 Dec to 13 Dec | the range each sense may be wrong in |
-| M4 | E3: the ray slots turned, mirrored on mirrored maps, shuffled; the prediction written first | the bench | M2 | 2 | 13 Dec to 15 Dec | the MLP's loss on each, ± se |
-| **M5** | a population scored twice on two seeds; the rank correlation of the two | a PR | — | 1 | 8 Dec to 9 Dec | one number: how reliably selection picks |
+| M2 | E1: each group, then each input, zeroed, held and stale, anchor and challenger | done | — | — | 4 Dec | done 4 December: the anchor (Fig. 14) and the challenger (Fig. 16), each group ± se |
+| M3 | E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges | the bench | M2, D4 | 3 | 7 Dec to 10 Dec | the range each sense may be wrong in |
+| M4 | E3: the ray slots turned, mirrored on mirrored maps, shuffled; the prediction written first | done | — | — | 4 Dec | done 4 December (first read): turned 30 deg 0.064, 90 deg 0.104, shuffled 0.075, mirrored 0.044 (B1 only) |
+| M5 | a population scored twice on two seeds; the rank correlation of the two | a PR | — | 1 | 8 Dec to 9 Dec | one number: how reliably selection picks |
 | M6 | common random numbers behind a switch: one island a week against the others | an island | M5 | 7 | 9 Dec to 16 Dec | the rank correlation, and the gauntlet, with and without |
-| N1 | E1 on calber 4348: which of NEAR's seven senses cost C7 and T3 | the bench | M2 | 2 | 15 Dec to 17 Dec | the senses named, ± se |
-| N2 | C7 and T3 won back in the NEAR home: task weights or a curriculum from N1 | an island | N1 | 14 | 17 Dec to 31 Dec | a NEAR candidate holds every floor |
+| N1 | E1 on calber 4348: which of NEAR's seven senses cost C7 and T3 | done | — | — | 4 Dec | done 4 December: NEAR's senses are not what costs C7 (0.37) and T3 (0.79); whiskers away lose 29 more C7 runs |
+| N2 | C7 and T3 won back in the NEAR home: task weights or a curriculum from N1 | an island | N1 | 14 | 7 Dec to 21 Dec | a NEAR candidate holds every floor |
 | A1 | tools/report/attend.py: tokens from the 71 inputs, the latent, the turn, absorbed queries, the online softmax, the cache of moments with their decisions, the expansion; its tests | done | — | — | 4 Dec | done 4 December: every test passed; ATTEND-plus is M0083 bit for bit on 14,299 steps |
 | A2 | think_attend under ATTEND=1, ported from attend.py: online softmax, bearings by recurrence, the moments' latents with their decisions, the tail | done | — | — | 4 Dec | done 4 December (treadcore PR #8): built for sm_61 on boburner; the static_assert holds |
 | A3 | play() with two shapes: an ATTEND-plus learner in shared memory (33,192 bytes), an MLP opponent through the read-only cache | done | — | — | 4 Dec | done 4 December: ATTEND learners against MLP opponents, two generations on boburner's card |
 | A4 | --parity-net for ATTEND against attend.py | done | — | — | 4 Dec | done 4 December: the card within 1.92e-6 of attend.py over 60 recorded steps |
 | A5 | the start: M0083's matrix expanded into ATTEND-plus, the heads' columns at zero; the temperature genes in Paul's range | done | — | — | 4 Dec | done 4 December: M0083 expanded, 24 of 24 files the same passes; the temperatures wait for D4 (T1) |
 | A6 | a generation timed and the registers read (-Xptxas -v), between segments | done | — | — | 4 Dec | done 4 December: 85.4 s a generation against 62.4 s (1.37x); 128 registers, occupancy as before |
-| **A7** | orrery: the ATTEND home in the planner (built 4 December, off until crucible.attend is set; nets.py knows the shape); left: the netcard's groups and the films' forward pass | a PR | A4 | 1 | 9 Dec to 10 Dec | a segment runs from the queue |
+| A7 | orrery: the ATTEND home in the planner (built 4 December, off until crucible.attend is set; nets.py knows the shape); left: the netcard's groups and the films' forward pass | done | — | — | 4 Dec | done 4 December: crucible.attend set for boburner at 14:01; its segments follow six NEAR ones |
 | F1 | the films draw every universe: a health bar a run under each pillbox; each run's crates | done | — | — | 4 Dec | done 4 December: a cell a world under each pillbox, in montage and the trial film |
-| F2 | where the tank looks: each head's weights drawn round the hull in the trial film | a PR | A7, F1 | 2 | 10 Dec to 12 Dec | a film of ATTEND's generation 0 |
-| **T1** | ATTEND's home on one island, NEAR's on the other two | an island | A7, D4, D5 | 14 | 10 Dec to 24 Dec | two weeks of generations |
-| **T2** | the read at equal generations: gauntlet, yardstick, E3, seconds a generation | a PR | T1, M4 | 1 | 24 Dec to 25 Dec | a table, each ± se |
-| **G1** | continue or stop: Paul's, on T2 | Paul | T2 | — | 25 Dec | Paul's word |
-| R1 | the trial's lab report and its film | a PR | T2 | 2 | 25 Dec to 27 Dec | published |
-| W1 | AttendNet in treadcore-brain (Rust), TCNET2 spec 2, parity with crucible | a PR, after G1 | G1 | 3 | 27 Dec to 30 Dec | cargo test equal to 1e-5 |
-| W2 | new senses as tokens (E4): crates, depots, ore | a PR, after G1 | G1 | 3 | 30 Dec to 2 Jan | each new kind's worth ± se |
-| W3 | E5: E2's values and E3's turns drawn afresh in every run | a PR, after G1 | W2 | 7 | 2 Jan to 9 Jan | the gauntlet holds; E3 passes |
-| W4 | a recon drone in crucible's world by treadcore's rules: 5 tiles/s, 150 s, 20 tiles of sight, a bay (U3's parity) | a PR, after G1 | G1 | 5 | 9 Jan to 14 Jan | its path within 0.1 tile of treadcore-sim's over 60 s |
-| W5 | the seventh output (send eyes up) and the drone's sightings as tokens | a PR, after G1 | W4 | 3 | 14 Jan to 17 Jan | a generation that launches drones, and what they see is read |
-| W6 | E1 on ATTEND-plus; the slot columns attention made redundant set to zero; lean ATTEND when all 60 can go | a PR, after G1 | G1, M2 | 7 | 17 Jan to 24 Jan | a lean net that holds every floor |
+| F2 | where the tank looks: each head's weights drawn round the hull in the trial film | a PR | A7, F1 | 2 | 9 Dec to 11 Dec | a film of ATTEND's generation 0 |
+| **T1** | ATTEND's home on one island, NEAR's on the other two | an island | A7, D4, D5 | 14 | 7 Dec to 21 Dec | two weeks of generations |
+| **T2** | the read at equal generations: gauntlet, yardstick, E3, seconds a generation | a PR | T1, M4 | 1 | 21 Dec to 22 Dec | a table, each ± se |
+| **G1** | continue or stop: Paul's, on T2 | Paul | T2 | — | 22 Dec | Paul's word |
+| R1 | the trial's lab report and its film | a PR | T2 | 2 | 22 Dec to 24 Dec | published |
+| W1 | AttendNet in treadcore-brain (Rust), TCNET2 spec 2, parity with crucible | a PR, after G1 | G1 | 3 | 24 Dec to 27 Dec | cargo test equal to 1e-5 |
+| W2 | new senses as tokens (E4): crates, depots, ore | a PR, after G1 | G1 | 3 | 27 Dec to 30 Dec | each new kind's worth ± se |
+| W3 | E5: E2's values and E3's turns drawn afresh in every run | a PR, after G1 | W2 | 7 | 30 Dec to 6 Jan | the gauntlet holds; E3 passes |
+| W4 | a recon drone in crucible's world by treadcore's rules: 5 tiles/s, 150 s, 20 tiles of sight, a bay (U3's parity) | a PR, after G1 | G1 | 5 | 6 Jan to 11 Jan | its path within 0.1 tile of treadcore-sim's over 60 s |
+| W5 | the seventh output (send eyes up) and the drone's sightings as tokens | a PR, after G1 | W4 | 3 | 11 Jan to 14 Jan | a generation that launches drones, and what they see is read |
+| W6 | E1 on ATTEND-plus; the slot columns attention made redundant set to zero; lean ATTEND when all 60 can go | a PR, after G1 | G1, M2 | 7 | 14 Jan to 21 Jan | a lean net that holds every floor |
 
 *Table XIII. The plan. Bold IDs are on the path to the gate. "The bench" is one island between segments, never during one. Days are calendar days and estimates, written before any of it is built.*
 
@@ -1265,10 +1285,10 @@ The extra third is mostly the heads' work and the spills it brings: the play ker
 A decision takes no time. It is drawn on the first day it can be made.
 
 **What the chart says.**
-1. **The builder is the path again.** ATTEND was built and proven on boburner's card on 4 December (A2–A6). The longest chain now runs through the pull requests (L2's merge, M5, A7's last pieces) and then the trial itself. The bench's measurements (E1 to E3, then N1) run beside it and finish by 17 December. A pull request merged a day late moves the gate a day.
-2. **Four of Paul's five decisions are made.** D1 to D3 opened the lock. D4 is needed by E2 (M3), and now by the trial itself (T1): the heads' temperatures need their range before they train. D5 is decided: boburner, from 10 December.
+1. **The trial is the path.** Everything before it was done on 4 December: the lock, the switches, the census on both nets, E3's first read, ATTEND's build and proof on the card, the trial's island, and Paul's decisions. What is left on the way to the gate is two weeks of generations on boburner (T1) and their read (T2). The pull requests (#6 to #8) and E2 run beside it.
+2. **All five of Paul's decisions are made.** D1 to D3 opened the lock; D4 set the heads' temperatures (1 to 16, from 4) and E2's ranges (moderate); D5 named boburner, and the trial was started the same day.
 3. **The measurements do not wait for ATTEND.** E1 to E3, selection's reliability and common random numbers all read today's net, and finish by 17 December. Whatever G1 decides, they stand.
-4. **The trial is two weeks on one island**, 10 to 24 December, once Paul sets D4 and names the island in the planner, with NEAR's home on the other two. The builder makes the films (F1, F2) meanwhile.
+4. **The trial is two weeks on one island**, from its first segment (after the six NEAR segments boburner already had queued on 4 December), with NEAR's home on the other two. The builder makes the films (F1, F2) meanwhile.
 5. **If ATTEND loses at G1**, W1 to W3 are not done. The lock, the census, common random numbers and the films remain, and the NEAR home goes on (N2).
 
 !html(attention/d-120.html)
@@ -1306,9 +1326,10 @@ The second and third editions were made the same day, at Paul's request.
 *Diagram 121. The editions of 4 December, in order.*
 
 The first results, the same afternoon (the third edition, updated):
+- **New:** Section XIII's second census and the challenger's (Figs. 15 and 16): E3's turn and shuffle cost the MLP as predicted; the mirror is nearly passed (B1 aside); NEAR's senses are not what costs C7 and T3 (N1).
 - **New:** Section XIII's first census (Fig. 14), read on boburner through orrery's bench: the census build's acceptance, 24 of 24 files, then twelve groups of M0083's senses taken away.
 - **New:** Section XV, ATTEND on the card (Table XIIb): A2 to A6 passed on boburner.
-- **Updated:** the plan (Fig. 18, Table XIII). Four of Paul's decisions, the vault (L1), the pin (L3), the switches (M1), the films' universes (F1) and ATTEND's build and proof (A2 to A6) are done. The gate moves from 7 January to 25 December; the trial waits only on D4 and Paul's word. The figures after Fig. 13 are renumbered.
+- **Updated:** the plan (Fig. 20, Table XIII). Four of Paul's decisions, the vault (L1), the pin (L3), the switches (M1), the films' universes (F1) and ATTEND's build and proof (A2 to A6) are done. The gate moves from 7 January to 22 December: Paul set D4 and started the trial on 4 December. The figures after Fig. 13 are renumbered.
 
 The third edition:
 - **New:** a diagram beside nearly every paragraph, each with the system drawn outward in (`attention_diagrams.py`); Section VII, the senses at the sensor level; Section IX, growing the matrix; Section XII, the future architecture, with the memory of inputs and decisions and the recon drone; the implementation, `attend.py`, and its results in Table XII; the plan with A1 done and the expansion start (A5), the opponent from global memory (A3), the recon drone (W4, W5) and the pruning (W6).
@@ -1316,7 +1337,7 @@ The third edition:
 
 The second edition:
 - **Corrected (the rule):** the first edition said a milestone must beat the newest by more than 2 se. The planner asks for a step forward, and head to head is one of two ways to make it. The forced election, which made 33 of the 83, was not described.
-- **New:** At a glance (Fig. 1, Table I); Section II, the words; Section V, the training (Figs. 4–5, Table IV extended, the homes); Section VIII's recomputation of all twelve generations (Fig. 7); the sketch of attention (Fig. 10); E3 in a picture (Fig. 13); Section XV, the build (Figs. 15–16, Tables X–XII); Section XVI, the plan and its Gantt chart (Fig. 18, Table XIII); the ladder and the elections (Figs. 2–3); a passage in plain words at the head of each section.
+- **New:** At a glance (Fig. 1, Table I); Section II, the words; Section V, the training (Figs. 4–5, Table IV extended, the homes); Section VIII's recomputation of all twelve generations (Fig. 7); the sketch of attention (Fig. 10); E3 in a picture (Fig. 13); Section XV, the build (Figs. 15–16, Tables X–XII); Section XVI, the plan and its Gantt chart (Fig. 20, Table XIII); the ladder and the elections (Figs. 2–3); a passage in plain words at the head of each section.
 - **Corrected:**
   - The median first-layer sum before the tanh, recomputed by the published script, is 66 for M0083 and 26 for M0020. The first edition gave 77 and 31, from a computation not kept. The saturation shares, 97.5% and 98.5%, are unchanged.
   - `TCNET2` exists and both crucible and treadcore-brain read it. What is missing is that the islands write it and the register knows GPU nets. The first edition said the format was not done.
