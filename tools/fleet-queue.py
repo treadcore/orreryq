@@ -230,7 +230,30 @@ class Queue:
         return out
 
     def ids_in(self, sub):
-        return {j["id"] for j in self.jobs_in(sub)}
+        # THE IDS BY THE FILES' NAMES (4 December). Every add asks known(), and known() parsed every job in
+        # done/ (92,332 of them, 96,228 in the five folders: 35 s on the Mac), so a pass's jobs went into the
+        # queue one each half minute, the keeper's beat waited on them, and a bench asked at 14:03 was still
+        # not queued at 14:06. A job's file is SEQ-ID.json (add() names it so, and every move keeps the name:
+        # all 96,228 agreed on 4 December), so the id is read from the name; a name not of that form is
+        # opened, as before. Inside status() the memo's copies serve, as jobs_in's do.
+        memo = getattr(self.memo, "jobs", None)
+        if memo is not None and sub in memo:
+            return {j["id"] for j in memo[sub]}
+        out = set()
+        for root, _, files in os.walk(self.p(sub)):
+            for fn in files:
+                if not fn.endswith(".json"):
+                    continue
+                seq, dash, jid = fn[:-5].partition("-")
+                if dash and seq.isdigit() and jid:
+                    out.add(jid)
+                    continue
+                try:
+                    with open(os.path.join(root, fn)) as f:
+                        out.add(json.load(f)["id"])
+                except (OSError, ValueError, KeyError, TypeError):
+                    pass
+        return out
 
     def known(self):
         return set().union(*(self.ids_in(s) for s in ("queue", "running", "done", "failed", "stopped")))
