@@ -1,0 +1,34 @@
+Where the Tank Looks: the narration, at 150 words a minute (3:44)
+
+[0:00] WHERE THINGS STAND
+The ladder has refused two hundred and eighty candidates in a row. The newest nets beat its champion in the duel by thirty-three standard errors, and lose two skills it has. Inside, the champion's net is a bank of switches. And every tank already fights in a world of its own.
+
+[0:23] TITLE
+Where the tank looks. Attention, a locked generation, and a world for every tank.
+
+[0:31] THE NET TODAY
+Today's net reads seventy-one senses, each in a fixed slot. Two layers of forty-eight. It corrects the scripted rules through a gate, and keeps two numbers of memory. Around it are the loops: the rules' errand, the watchdog, READY, and the route.
+
+[0:50] WHAT THE NET DOES
+Measured on a trace of M0083: ninety-seven and a half percent of its first layer sits at plus or minus one. A bank of switches. Its memory is two bits. And its weights grew as mutation's random walk grows them, every group alike. Their size cannot say what it uses. Taking a sense away can.
+
+[1:15] EACH INPUT'S WEIGHTS
+One bar an input: the size of the weights that read it. Inside each group the bars are level. The route, the arcs and the memory began at zero on the seventh of November, and grew as noise alone would grow them.
+
+[1:34] WORDS TO SENSES
+The video explains attention for words. For a tank, a token is a thing sensed, with its bearing. The query is the tank itself, and the pattern is one row: the KV cache's insight is our whole case. The mask is sight, and the cache is four seconds of the past. DeepSeek's latent, with its absorbed matrices, is what lets it fit.
+
+[2:02] THE PROPOSED NET
+Thirty-one tokens a step, each an eight-number latent, turned by its bearing. Each of four heads asks one question from the tank's own state, and its weights come from what the tank sees. The tail is today's. A ray's lesson becomes every ray's, and a new sense costs forty weights, not a hundred and ninety-two.
+
+[2:26] WHAT FITS
+Two nets must share forty-eight kilobytes of shared memory: six thousand one hundred and forty-four weights each. Multi-head and multi-query attention do not fit. The latent design does: five thousand three hundred and seventy weights, about eight thousand two hundred multiply-adds a step against six thousand, and sixty-four floats of memory a tank.
+
+[2:50] A WORLD FOR EVERY TANK
+Every tank already has its own world: two thousand and forty-eight members, two hundred and fifty-six runs each, five hundred and twenty-four thousand worlds a generation. The shared pillbox is the films': one set, the followed run's, under every ghost. Drawn as it should be, each universe gets its own health bar.
+
+[3:13] DONE, AND NEXT
+Done: the merges, the assessment, the net measured, and the design. Next: lock the anchor and its senses, measure what each sense is worth, make selection compare like with like, win back two floors, and give attention an island.
+
+[3:32] THE CLOSE, AND THE CREDITS
+Lock what holds. Measure what it uses.

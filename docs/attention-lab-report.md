@@ -20,6 +20,8 @@ Every tank already plays in its own world: 524,288 of them a generation, each wi
 
 *Index Terms*: neuroevolution, attention, multi-head latent attention, permutation invariance, sensor ablation, parallel simulation.
 
+!html(attention/films.html)
+
 ## I. What was asked
 
 Paul, 4 December, after "merge 3 4 5 in order" (done at 08:30: three merge commits, 4da7125, 1d82591 and f45bf75, with the two defaults promotions already on main kept) and "i dont want to undo. i want to progress forward":

@@ -1,0 +1,527 @@
+{
+ "title": "Where the Tank Looks",
+ "subtitle": "attention for a tank's senses, a generation locked, and a world for every tank",
+ "byline": "treadcore and the Orrery fleet  ·  4 December 2026",
+ "slug": "attention",
+ "report": "attention-lab-report",
+ "drawn_by": "tools/report/attention_film.py",
+ "youtube_title": "Where the Tank Looks: attention for an evolved tank's senses, a generation locked, and a world for every tank",
+ "blurb": "Orrery is one Mac directing a fleet of computers to improve a game's artificial players. This film follows the lab report of 4 December 2026. The ladder has held one champion against 280 candidates; inside, its net is a bank of switches whose weights grew as mutation's noise grows them. The film carries the attention of the Transformer, and DeepSeek's latent attention, over to a tank's senses: a token for each thing it senses, a query from the tank itself, and a design that fits the 48 KB the GPU gives two nets. And every tank already fights in a world of its own: 524,288 a generation.",
+ "eyebrow": "Orreryq &middot; treadcore and crucible &middot; 4 December 2026",
+ "lede": "The film of the lab report <a href=\"attention-lab-report.html\">Where the Tank Looks</a>: the newest assessment, the net measured, attention carried over to a tank's senses, and a world for every tank.",
+ "made": "<dt>The pictures</dt><dd>The report's own figures, drawn by <code>tools/report/attention.py</code>, set on the film's ground and photographed at twice their size (<code>attention_film.py pictures</code>).</dd>\n<dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s kinds, drawn from <code>docs/attention/storyboard.json</code>.</dd>",
+ "closing": [
+  "Lock what holds.",
+  "Measure what it uses."
+ ],
+ "credits": [
+  "Orrery  ·  treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Opus 5.5)",
+  "MIT License  ·  Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "attend",
+ "scenes": [
+  {
+   "id": "cold",
+   "kind": "cards",
+   "name": "Where things stand",
+   "head": "4 DECEMBER 2026  ·  WHERE THE TANK LOOKS",
+   "title": "Lock what holds. Measure what it uses.",
+   "say": "The ladder has refused two hundred and eighty candidates in a row. | The newest nets beat its champion in the duel by thirty-three standard errors, and lose two skills it has. | Inside, the champion's net is a bank of switches. | And every tank already fights in a world of its own.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "red",
+       "head": "elections that kept M0083",
+       "big": "280",
+       "words": "in a row, since 30 November"
+      },
+      {
+       "cue": 0,
+       "col": "main",
+       "head": "a NEAR net, head to head",
+       "big": "+33",
+       "words": "standard errors; under C7 and T3"
+      },
+      {
+       "cue": 1,
+       "col": "red",
+       "head": "M0083's first layer at ±1",
+       "big": "97.5%",
+       "words": "48 switches, about one flips a step"
+      },
+      {
+       "cue": 2,
+       "col": "line",
+       "head": "worlds a generation",
+       "big": "524,288",
+       "words": "each its own pillboxes and health"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "Where the tank looks. Attention, a locked generation, and a world for every tank."
+  },
+  {
+   "id": "today",
+   "kind": "zoom",
+   "name": "The net today",
+   "file": "fig-today.png",
+   "size": [
+    1800,
+    940
+   ],
+   "head": "FIG. 1  ·  THE NET AS IT RUNS TODAY",
+   "say": "Today's net reads seventy-one senses, each in a fixed slot. | Two layers of forty-eight. | It corrects the scripted rules through a gate, and keeps two numbers of memory. | Around it are the loops: the rules' errand, the watchdog, READY, and the route.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      40,
+      40,
+      500,
+      500
+     ],
+     "head": "71 senses",
+     "words": "one slot, one meaning.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      660,
+      140,
+      300,
+      424
+     ],
+     "head": "48 and 48",
+     "words": "tanh after each.",
+     "col": "main",
+     "pad": 0.04
+    },
+    {
+     "cue": 2,
+     "r": [
+      1080,
+      40,
+      680,
+      500
+     ],
+     "head": "the gate",
+     "words": "rules alone, or rules corrected.",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 3,
+     "r": [
+      40,
+      620,
+      1720,
+      280
+     ],
+     "head": "the loops",
+     "words": "written by hand, but the memory.",
+     "col": "red",
+     "pad": 0.02
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "switches",
+   "kind": "cards",
+   "name": "What the net does",
+   "head": "MEASURED  ·  M0083 ON P4, TRIAL 0028",
+   "title": "A bank of switches.",
+   "say": "Measured on a trace of M0083: ninety-seven and a half percent of its first layer sits at plus or minus one. A bank of switches. | Its memory is two bits. | And its weights grew as mutation's random walk grows them, every group alike. Their size cannot say what it uses. Taking a sense away can.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "main",
+       "head": "first layer at ±1",
+       "big": "97.5%",
+       "words": "the second 98.5%"
+      },
+      {
+       "cue": 0,
+       "col": "line",
+       "head": "the memory",
+       "big": "2 bits",
+       "words": "at ±1 in 98.6% of steps"
+      },
+      {
+       "cue": 1,
+       "col": "red",
+       "head": "groups' move, spread",
+       "big": "16%",
+       "words": "mutation moves every weight alike"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "senses",
+   "kind": "zoom",
+   "name": "Each input's weights",
+   "file": "fig-senses.png",
+   "size": [
+    1800,
+    624
+   ],
+   "head": "FIG. 2  ·  THE WEIGHTS THAT READ EACH INPUT",
+   "say": "One bar an input: the size of the weights that read it. Inside each group the bars are level. | The route, the arcs and the memory began at zero on the seventh of November, and grew as noise alone would grow them.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      96,
+      40,
+      600,
+      560
+     ],
+     "head": "the rays",
+     "words": "level: no ray favoured.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1500,
+      40,
+      290,
+      580
+     ],
+     "head": "from zero",
+     "words": "route, arcs, memory: 8 a weight.",
+     "col": "red",
+     "pad": 0.04
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "words",
+   "kind": "table",
+   "name": "Words to senses",
+   "head": "ATTENTION  ·  FROM WORDS TO A TANK'S SENSES",
+   "say": "The video explains attention for words. For a tank, a token is a thing sensed, with its bearing. | The query is the tank itself, and the pattern is one row: the KV cache's insight is our whole case. | The mask is sight, and the cache is four seconds of the past. | DeepSeek's latent, with its absorbed matrices, is what lets it fit.",
+   "cols": [
+    {
+     "x": 60,
+     "head": "in the video",
+     "w": 700
+    },
+    {
+     "x": 820,
+     "head": "for the tank",
+     "w": 1040
+    }
+   ],
+   "rows": [
+    {
+     "cue": -1,
+     "col": "main",
+     "cells": [
+      "a token, a word",
+      "a thing sensed, with its bearing"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "cpu",
+     "cells": [
+      "queries, keys",
+      "the tank's own state asks; each token answers"
+     ]
+    },
+    {
+     "cue": 0,
+     "col": "cpu",
+     "cells": [
+      "the 9 by 9 pattern",
+      "one row: one tank, 31 tokens"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "line",
+     "cells": [
+      "the mask",
+      "sight: what it cannot sense is out"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "line",
+     "cells": [
+      "the KV cache",
+      "8 summaries, one each half second"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "red",
+     "cells": [
+      "latent, absorbed",
+      "one latent of 8; folded matrices"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "red",
+     "cells": [
+      "rotary positions",
+      "each token turned by its bearing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "attend",
+   "kind": "zoom",
+   "name": "The proposed net",
+   "file": "fig-attend.png",
+   "size": [
+    1800,
+    1040
+   ],
+   "head": "FIG. 5  ·  ATTEND",
+   "say": "Thirty-one tokens a step, each an eight-number latent, turned by its bearing. | Each of four heads asks one question from the tank's own state, and its weights come from what the tank sees. | The tail is today's. | A ray's lesson becomes every ray's, and a new sense costs forty weights, not a hundred and ninety-two.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      40,
+      40,
+      1100,
+      460
+     ],
+     "head": "tokens",
+     "words": "a latent each, turned by bearing.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1260,
+      40,
+      500,
+      460
+     ],
+     "head": "four heads",
+     "words": "the scene decides where to look.",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      640,
+      580,
+      1120,
+      200
+     ],
+     "head": "today's tail",
+     "words": "43 in, 48, 48, 6.",
+     "col": "cpu",
+     "pad": 0.03
+    },
+    {
+     "cue": 3,
+     "r": [
+      40,
+      820,
+      1720,
+      184
+     ],
+     "head": "what changes",
+     "words": "shared readers; order free.",
+     "col": "line",
+     "pad": 0.02
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "cost",
+   "kind": "zoom",
+   "name": "What fits",
+   "file": "fig-cost.png",
+   "size": [
+    1804,
+    320
+   ],
+   "head": "FIG. 4  ·  WHAT FITS IN 48 KB",
+   "say": "Two nets must share forty-eight kilobytes of shared memory: six thousand one hundred and forty-four weights each. | Multi-head and multi-query attention do not fit. | The latent design does: five thousand three hundred and seventy weights, about eight thousand two hundred multiply-adds a step against six thousand, and sixty-four floats of memory a tank.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      0,
+      0,
+      600,
+      320
+     ],
+     "head": "the budget",
+     "words": "6,144 weights a net.",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      0,
+      100,
+      600,
+      140
+     ],
+     "head": "too many",
+     "words": "7,478 and 6,470.",
+     "col": "red",
+     "pad": 0.04
+    },
+    {
+     "cue": 2,
+     "r": [
+      612,
+      0,
+      1192,
+      320
+     ],
+     "head": "latent, absorbed",
+     "words": "fits, at about a third more work.",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "worlds",
+   "kind": "zoom",
+   "name": "A world for every tank",
+   "file": "fig-worlds.png",
+   "size": [
+    1800,
+    760
+   ],
+   "head": "FIG. 6  ·  A WORLD FOR EVERY TANK",
+   "say": "Every tank already has its own world: two thousand and forty-eight members, two hundred and fifty-six runs each, five hundred and twenty-four thousand worlds a generation. | The shared pillbox is the films': one set, the followed run's, under every ghost. | Drawn as it should be, each universe gets its own health bar.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      40,
+      60,
+      780,
+      700
+     ],
+     "head": "524,288 worlds",
+     "words": "none sharing a pillbox.",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      940,
+      140,
+      440,
+      330
+     ],
+     "head": "the films today",
+     "words": "the followed run's pillboxes.",
+     "col": "red",
+     "pad": 0.04
+    },
+    {
+     "cue": 2,
+     "r": [
+      1400,
+      140,
+      400,
+      330
+     ],
+     "head": "each its own",
+     "words": "a bar a universe.",
+     "col": "main",
+     "pad": 0.04
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "ledger",
+   "kind": "ledger2",
+   "name": "Done, and next",
+   "title": "Done, and next",
+   "left": "done",
+   "right": "next",
+   "say": "Done: the merges, the assessment, the net measured, and the design. | Next: lock the anchor and its senses, measure what each sense is worth, make selection compare like with like, win back two floors, and give attention an island.",
+   "good": [
+    {
+     "cue": 0,
+     "words": "Treadcore PRs #3, #4, #5 merged."
+    },
+    {
+     "cue": 0,
+     "words": "The ladder read: M0083, 280 kept."
+    },
+    {
+     "cue": 0,
+     "words": "The net measured: switches, 2 bits."
+    },
+    {
+     "cue": 0,
+     "words": "ATTEND: 5,370 weights, it fits."
+    }
+   ],
+   "step": [
+    {
+     "cue": 1,
+     "words": "1. Lock M0083 and the 71 senses."
+    },
+    {
+     "cue": 1,
+     "words": "2. E1, the sense census."
+    },
+    {
+     "cue": 1,
+     "words": "3. Common random numbers."
+    },
+    {
+     "cue": 1,
+     "words": "4. C7 and T3 in the NEAR home."
+    },
+    {
+     "cue": 1,
+     "words": "5. ATTEND on one island: Paul's."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "Lock what holds. Measure what it uses."
+  }
+ ]
+}
