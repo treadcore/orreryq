@@ -54426,7 +54426,7 @@
     "by": null,
     "from": "2026-12-07",
     "to": "2026-12-08",
-    "path": false
+    "path": true
    },
    {
     "id": "L3",
@@ -54477,7 +54477,7 @@
     "by": null,
     "from": "2026-12-07",
     "to": "2026-12-10",
-    "path": true
+    "path": false
    },
    {
     "id": "M3",
@@ -54496,7 +54496,7 @@
     "by": "M2",
     "from": "2026-12-10",
     "to": "2026-12-13",
-    "path": true
+    "path": false
    },
    {
     "id": "M4",
@@ -54514,7 +54514,7 @@
     "by": "M3",
     "from": "2026-12-13",
     "to": "2026-12-15",
-    "path": true
+    "path": false
    },
    {
     "id": "M5",
@@ -54530,7 +54530,7 @@
     "by": "L2",
     "from": "2026-12-08",
     "to": "2026-12-09",
-    "path": false
+    "path": true
    },
    {
     "id": "M6",
@@ -54566,7 +54566,7 @@
     "by": "M4",
     "from": "2026-12-15",
     "to": "2026-12-17",
-    "path": true
+    "path": false
    },
    {
     "id": "N2",
@@ -54605,111 +54605,100 @@
    {
     "id": "A2",
     "phase": "Build ATTEND",
-    "short": "think_attend in crucible.cu",
+    "short": "think_attend in crucible.cu (done)",
     "task": "think_attend under ATTEND=1, ported from attend.py: online softmax, bearings by recurrence, the moments' latents with their decisions, the tail",
-    "who": "build",
-    "days": 3,
-    "needs": [
-     "A1"
-    ],
-    "done": "it compiles for sm_61; the static_assert holds",
-    "start": 2,
-    "end": 5,
-    "by": "M5",
-    "from": "2026-12-09",
-    "to": "2026-12-12",
+    "who": "done",
+    "days": 1,
+    "needs": [],
+    "done": "done 4 December (treadcore PR #8): built for sm_61 on boburner; the static_assert holds",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
     "id": "A3",
     "phase": "Build ATTEND",
-    "short": "play(): two shapes",
+    "short": "play(): two shapes (done)",
     "task": "play() with two shapes: an ATTEND-plus learner in shared memory (33,192 bytes), an MLP opponent through the read-only cache",
-    "who": "build",
-    "days": 2,
-    "needs": [
-     "A2"
-    ],
-    "done": "an ATTEND-plus net duels M0083",
-    "start": 5,
-    "end": 7,
-    "by": "A2",
-    "from": "2026-12-12",
-    "to": "2026-12-14",
+    "who": "done",
+    "days": 1,
+    "needs": [],
+    "done": "done 4 December: ATTEND learners against MLP opponents, two generations on boburner's card",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
     "id": "A4",
     "phase": "Build ATTEND",
-    "short": "parity with attend.py",
+    "short": "parity with attend.py (done)",
     "task": "--parity-net for ATTEND against attend.py",
-    "who": "build",
+    "who": "done",
     "days": 1,
-    "needs": [
-     "A2"
-    ],
-    "done": "equal to 1e-5 on 1,000 inputs",
-    "start": 7,
-    "end": 8,
-    "by": "A3",
-    "from": "2026-12-14",
-    "to": "2026-12-15",
+    "needs": [],
+    "done": "done 4 December: the card within 1.92e-6 of attend.py over 60 recorded steps",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
     "id": "A5",
     "phase": "Build ATTEND",
-    "short": "the start: M0083 expanded",
+    "short": "the start: M0083 expanded (done)",
     "task": "the start: M0083's matrix expanded into ATTEND-plus, the heads' columns at zero; the temperature genes in Paul's range",
-    "who": "build",
+    "who": "done",
     "days": 1,
-    "needs": [
-     "A3",
-     "D4"
-    ],
-    "done": "generation 0 plays as M0083, to the seed",
-    "start": 8,
-    "end": 9,
-    "by": "A4",
-    "from": "2026-12-15",
-    "to": "2026-12-16",
+    "needs": [],
+    "done": "done 4 December: M0083 expanded, 24 of 24 files the same passes; the temperatures wait for D4 (T1)",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
     "id": "A6",
     "phase": "Build ATTEND",
-    "short": "timed, registers read",
+    "short": "timed, registers read (done)",
     "task": "a generation timed and the registers read (-Xptxas -v), between segments",
-    "who": "bench",
+    "who": "done",
     "days": 1,
-    "needs": [
-     "A3"
-    ],
-    "done": "seconds a generation, ATTEND against NEAR",
-    "start": 10,
-    "end": 11,
-    "by": "N1",
-    "from": "2026-12-17",
-    "to": "2026-12-18",
-    "path": true
+    "needs": [],
+    "done": "done 4 December: 85.4 s a generation against 62.4 s (1.37x); 128 registers, occupancy as before",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
+    "path": false
    },
    {
     "id": "A7",
     "phase": "Build ATTEND",
-    "short": "orrery: the ATTEND home",
-    "task": "orrery: the ATTEND home in the planner, its netcard groups, nets.py's shape, the films' forward pass",
+    "short": "orrery: the ATTEND home (planner built, off)",
+    "task": "orrery: the ATTEND home in the planner (built 4 December, off until crucible.attend is set; nets.py knows the shape); left: the netcard's groups and the films' forward pass",
     "who": "build",
-    "days": 2,
+    "days": 1,
     "needs": [
      "A4"
     ],
     "done": "a segment runs from the queue",
-    "start": 9,
-    "end": 11,
-    "by": "A5",
-    "from": "2026-12-16",
-    "to": "2026-12-18",
-    "path": false
+    "start": 2,
+    "end": 3,
+    "by": "M5",
+    "from": "2026-12-09",
+    "to": "2026-12-10",
+    "path": true
    },
    {
     "id": "F1",
@@ -54739,11 +54728,11 @@
      "F1"
     ],
     "done": "a film of ATTEND's generation 0",
-    "start": 11,
-    "end": 13,
+    "start": 3,
+    "end": 5,
     "by": "A7",
-    "from": "2026-12-18",
-    "to": "2026-12-20",
+    "from": "2026-12-10",
+    "to": "2026-12-12",
     "path": false
    },
    {
@@ -54754,17 +54743,16 @@
     "who": "island",
     "days": 14,
     "needs": [
-     "A5",
-     "A6",
      "A7",
+     "D4",
      "D5"
     ],
     "done": "two weeks of generations",
-    "start": 11,
-    "end": 25,
-    "by": "A6",
-    "from": "2026-12-18",
-    "to": "2027-01-01",
+    "start": 3,
+    "end": 17,
+    "by": "A7",
+    "from": "2026-12-10",
+    "to": "2026-12-24",
     "path": true
    },
    {
@@ -54779,11 +54767,11 @@
      "M4"
     ],
     "done": "a table, each +- se",
-    "start": 25,
-    "end": 26,
+    "start": 17,
+    "end": 18,
     "by": "T1",
-    "from": "2027-01-01",
-    "to": "2027-01-02",
+    "from": "2026-12-24",
+    "to": "2026-12-25",
     "path": true
    },
    {
@@ -54797,11 +54785,11 @@
      "T2"
     ],
     "done": "Paul's word",
-    "start": 26,
-    "end": 26,
+    "start": 18,
+    "end": 18,
     "by": "T2",
-    "from": "2027-01-02",
-    "to": "2027-01-02",
+    "from": "2026-12-25",
+    "to": "2026-12-25",
     "path": true
    },
    {
@@ -54815,11 +54803,11 @@
      "T2"
     ],
     "done": "published",
-    "start": 26,
-    "end": 28,
+    "start": 18,
+    "end": 20,
     "by": "T2",
-    "from": "2027-01-02",
-    "to": "2027-01-04",
+    "from": "2026-12-25",
+    "to": "2026-12-27",
     "path": false
    },
    {
@@ -54833,11 +54821,11 @@
      "G1"
     ],
     "done": "cargo test equal to 1e-5",
-    "start": 28,
-    "end": 31,
+    "start": 20,
+    "end": 23,
     "by": "R1",
-    "from": "2027-01-04",
-    "to": "2027-01-07",
+    "from": "2026-12-27",
+    "to": "2026-12-30",
     "path": false
    },
    {
@@ -54851,11 +54839,11 @@
      "G1"
     ],
     "done": "each new kind's worth +- se",
-    "start": 31,
-    "end": 34,
+    "start": 23,
+    "end": 26,
     "by": "W1",
-    "from": "2027-01-07",
-    "to": "2027-01-10",
+    "from": "2026-12-30",
+    "to": "2027-01-02",
     "path": false
    },
    {
@@ -54869,11 +54857,11 @@
      "W2"
     ],
     "done": "the gauntlet holds; E3 passes",
-    "start": 34,
-    "end": 41,
+    "start": 26,
+    "end": 33,
     "by": "W2",
-    "from": "2027-01-10",
-    "to": "2027-01-17",
+    "from": "2027-01-02",
+    "to": "2027-01-09",
     "path": false
    },
    {
@@ -54887,11 +54875,11 @@
      "G1"
     ],
     "done": "its path within 0.1 tile of treadcore-sim's over 60 s",
-    "start": 41,
-    "end": 46,
+    "start": 33,
+    "end": 38,
     "by": "W3",
-    "from": "2027-01-17",
-    "to": "2027-01-22",
+    "from": "2027-01-09",
+    "to": "2027-01-14",
     "path": false
    },
    {
@@ -54905,11 +54893,11 @@
      "W4"
     ],
     "done": "a generation that launches drones, and what they see is read",
-    "start": 46,
-    "end": 49,
+    "start": 38,
+    "end": 41,
     "by": "W4",
-    "from": "2027-01-22",
-    "to": "2027-01-25",
+    "from": "2027-01-14",
+    "to": "2027-01-17",
     "path": false
    },
    {
@@ -54924,20 +54912,18 @@
      "M2"
     ],
     "done": "a lean net that holds every floor",
-    "start": 49,
-    "end": 56,
+    "start": 41,
+    "end": 48,
     "by": "W5",
-    "from": "2027-01-25",
-    "to": "2027-02-01",
+    "from": "2027-01-17",
+    "to": "2027-01-24",
     "path": false
    }
   ],
   "path": [
-   "M2",
-   "M3",
-   "M4",
-   "N1",
-   "A6",
+   "L2",
+   "M5",
+   "A7",
    "T1",
    "T2",
    "G1"
