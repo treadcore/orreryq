@@ -393,16 +393,16 @@ That is 100 variants in five benches, each paired against the anchor as in E1.
 3. **NEAR's seven senses:** five whiskers, the route's bend and the waypoint's distance, trained in their own home.
 4. **The lock and the pin:** M0083 the anchor and calber 4348 the challenger, in the vault as TCNET2; brain-3 pins `crucible.cu` for the islands; SENSES-71 written into the brain's spec (PR #6).
 5. **The census tools:** switches in a census build (PR #7), the bench on one island between segments, and a second card that answers the same.
-6. **ATTEND-plus:** written as a reference in orrery (`attend.py`), ported to the card, proved, and set to trial on boburner (PR #8). The trial waits for boburner to be resumed.
+6. **ATTEND-plus:** written as a reference in orrery (`attend.py`), ported to the card, proved, and merged (PR #8). Its trial began on boburner at 19:54 on 4 December (segment 2337, after Paul dropped the five NEAR segments ahead of it).
 
 **Next, and the test that asks for it:**
 
 | Change | The test that asks for it | What it would show |
 |---|---|---|
 | E5: E2's errors drawn afresh in every training run | E2 (84 of 100 errors cost); the memory's noise (helps T2) | a net that tolerates calibration error; the noise T2 likes and T3 survives |
-| M6: common random numbers for selection | M5 (−0.05 today, 0.45 with common dice) | parents chosen for their nets, not their dice; the gauntlet with and without |
+| M6: common random numbers for selection (by hand on saskatchewan, from 20:00, 4 December) | M5 (−0.05 today, 0.45 with common dice) | parents chosen for their nets, not their dice; the gauntlet with and without |
 | N2: C7 and T3 by task weights or a curriculum | N1 (not NEAR's senses); E1 (T3 needs almost everything) | a NEAR candidate that holds every floor, and an election again |
-| T1: the ATTEND trial | A4 to A6 (it plays as M0083, at 1.36 times); E3 (the MLP fails a turn) | at equal generations, the gauntlet, the yardstick and E3 for attention against the MLP |
+| T1: the ATTEND trial (running since 19:54, 4 December) | A4 to A6 (it plays as M0083, at 1.36 times); E3 (the MLP fails a turn) | at equal generations, the gauntlet, the yardstick and E3 for attention against the MLP |
 
 *Table III. What to change next, and the evidence for each.*
 
@@ -422,7 +422,7 @@ The motion is CSS inside each figure (`tests_diagrams.py`'s `MOTION`). It needs 
 ## VII. What Is Not Known
 
 - How fast the 4060 Ti trains: a timed generation from an island's state (the plan's SK2b).
-- Whether ATTEND trains better, faster or at all: T1 has not made a generation, because boburner is paused.
+- Whether ATTEND trains better, faster or at all: T1 began at 19:54 on 4 December, and T2 reads it at equal generations.
 - Whether common random numbers make better parents, not only steadier rankings: M6.
 - What wins C7 and T3 back in the NEAR home: N2.
 - Whether noise in training cures E2's brittleness without costing T3: E5, after the gate.

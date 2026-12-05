@@ -1,0 +1,622 @@
+{
+ "title": "Every Test, and the Nets",
+ "subtitle": "the compilers, the card, the census and the training, each test drawn",
+ "byline": "treadcore and the Orrery fleet  ·  4 December 2026",
+ "slug": "tests",
+ "report": "tests-lab-report",
+ "drawn_by": "tools/report/tests_film.py",
+ "youtube_title": "Every Test, and What It Says About the Nets: two compilers, a new card, a census of the senses, and how selection picks",
+ "blurb": "Orrery is one Mac directing a fleet of computers to improve a game's artificial players. This film follows the lab report of 4 December 2026: why NVIDIA's compilers took three minutes on a new card, how the tank's net is built and trained, and what twelve tests say about it.",
+ "eyebrow": "Orreryq &middot; treadcore and crucible &middot; 4 December 2026",
+ "lede": "The film of the lab report <a href=\"tests-lab-report.html\">Every Test, and What It Says About the Nets</a>: the compilers, the net, and the tests one by one.",
+ "made": "<dt>The pictures</dt><dd>The report's own diagrams, drawn by <code>tools/report/tests_diagrams.py</code>, set on the film's ground and photographed at twice their size (<code>tests_film.py pictures</code>).</dd><dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s, drawn from this film's storyboard.</dd><dt>Not done</dt><dd>The film has no sound.</dd>",
+ "closing": [
+  "Every test is a question",
+  "the nets answer by playing."
+ ],
+ "credits": [
+  "Orrery  ·  treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Opus 5.5)",
+  "MIT License  ·  Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "net",
+ "scenes": [
+  {
+   "id": "cold",
+   "kind": "cards",
+   "name": "Two minutes of one compiler",
+   "head": "4 DECEMBER 2026  ·  EVERY TEST, AND THE NETS",
+   "title": "Two minutes of one compiler.",
+   "say": "On saskatchewan's text screen, one program ran for two minutes. It was cicc. | It is NVIDIA's compiler. It turns crucible's code for the card into PTX, a portable assembly. | Then ptxas turned the PTX into the card's own instructions, in thirty-two seconds. | Together they are nearly all of a three-minute build.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "red",
+       "head": "cicc",
+       "big": "137 s",
+       "words": "one thread, C++ to PTX"
+      },
+      {
+       "cue": 0,
+       "col": "line",
+       "head": "crucible.cu",
+       "big": "4,064",
+       "words": "lines, eight kernels"
+      },
+      {
+       "cue": 1,
+       "col": "red",
+       "head": "ptxas",
+       "big": "32 s",
+       "words": "PTX to the card's code"
+      },
+      {
+       "cue": 2,
+       "col": "main",
+       "head": "the whole build",
+       "big": "173 s",
+       "words": "98% of it those two"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "Every test, and what it says about the nets."
+  },
+  {
+   "id": "nvcc",
+   "kind": "zoom",
+   "name": "The compilers",
+   "file": "d-002.png",
+   "size": [
+    1800,
+    452
+   ],
+   "head": "DIAGRAM 2  ·  NVCC'S STAGES ON SASKATCHEWAN",
+   "say": "nvcc, NVIDIA's compiler driver, runs six stages in turn, all inside the sandbox. | cudafe++ splits the file into the computer's part and the card's part. cicc compiles the card's part, and ptxas fits it into the card's registers, a hundred and twenty-eight a thread. | On the bar, cicc is the long orange span, and ptxas the short one. | Why so long: the play kernel holds a whole world in one function, and cicc works on it with one thread. The same programs run on the Ubuntu cards. Only the folder differs.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      436,
+      60,
+      1344,
+      180
+     ],
+     "head": "the stages",
+     "words": "split, compile, assemble, link",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      436,
+      240,
+      1344,
+      110
+     ],
+     "head": "the time",
+     "words": "cicc 137 s, ptxas 32 s",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      436,
+      340,
+      1344,
+      100
+     ],
+     "head": "why",
+     "words": "one function, one thread",
+     "col": "main",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "net",
+   "kind": "zoom",
+   "name": "The net",
+   "file": "d-003.png",
+   "size": [
+    1800,
+    544
+   ],
+   "head": "DIAGRAM 3  ·  THE NET, ONE STEP",
+   "say": "The tank's brain. Every tenth of a second it reads seventy-one numbers. | Twelve feelers round the hull, its own speed, armour and gun, the enemy's bearing, the route, and two numbers it remembered. | Two layers of forty-eight units. Nearly all of them end fully on or fully off, so the net works as a set of switches. | Six answers: turn, speed, fire, a gate, and two numbers to remember. With the gate open, the net's turn, speed and fire are added to the rules'. Shut, the rules drive alone. | The two memories come back as the next step's senses. Six thousand one hundred and two weights in all.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      436,
+      20,
+      300,
+      524
+     ],
+     "head": "71 senses",
+     "words": "in nine groups",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      840,
+      20,
+      300,
+      490
+     ],
+     "head": "two layers of 48",
+     "words": "tanh: switches, not dials",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      1260,
+      0,
+      520,
+      350
+     ],
+     "head": "six outputs",
+     "words": "the gate decides who drives",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 3,
+     "r": [
+      436,
+      380,
+      1344,
+      164
+     ],
+     "head": "the memory",
+     "words": "two numbers, back next step",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "train",
+   "kind": "zoom",
+   "name": "How it learns",
+   "file": "d-004.png",
+   "size": [
+    1800,
+    476
+   ],
+   "head": "DIAGRAM 4  ·  A GENERATION ON AN ISLAND",
+   "say": "How it learns: evolution, on a graphics card. | Two thousand and forty-eight nets each play two hundred and fifty-six duels. The best quarter become parents, and their copies are nudged at random. A generation takes about a minute. | The planner elects a champion only if it holds every gauntlet floor and steps forward on the yardstick. M0083 has held since the thirtieth of November.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      436,
+      30,
+      1344,
+      260
+     ],
+     "head": "a generation",
+     "words": "2,048 members, 256 duels each",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      436,
+      300,
+      1344,
+      170
+     ],
+     "head": "the election",
+     "words": "floors and the yardstick",
+     "col": "main",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "memfill",
+   "kind": "zoom",
+   "name": "The whole card",
+   "file": "d-006.png",
+   "size": [
+    1800,
+    464
+   ],
+   "head": "DIAGRAM 6  ·  MEMFILL ON THE RTX 4060 TI",
+   "say": "The tests begin with the card. A small CUDA program added a million pairs on it, with none wrong. | Then the whole card: fifteen gibibytes, ninety-six percent of it. | Every word gets a pattern from its own address, and the pattern changes each pass. Four hundred and seventy-three passes in a minute. | Nearly two trillion words checked, and none wrong.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      436,
+      30,
+      1344,
+      130
+     ],
+     "head": "15.18 GiB",
+     "words": "96% of the card",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      436,
+      170,
+      1344,
+      240
+     ],
+     "head": "a pass",
+     "words": "write, read, compare",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      436,
+      400,
+      1344,
+      64
+     ],
+     "head": "the minute",
+     "words": "0 words wrong; 245 and 269 GB/s",
+     "col": "main",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "twocards",
+   "kind": "zoom",
+   "name": "Two cards, one answer",
+   "file": "d-007.png",
+   "size": [
+    1800,
+    500
+   ],
+   "head": "DIAGRAM 7  ·  THE SAME CENSUS ON TWO CARDS",
+   "say": "Can this card's answers stand beside the islands'? The same census ran on two cards. | Boburner's Pascal card under Ubuntu, and saskatchewan's under Alpine, compared row by row. The anchor played all twenty-four files the same on both. | The census agrees to a tenth of its error. The new card can do treadcore's tests.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      436,
+      10,
+      1344,
+      290
+     ],
+     "head": "row by row",
+     "words": "24 of 24 identical",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      436,
+      310,
+      1100,
+      190
+     ],
+     "head": "the census",
+     "words": "0.3374 against 0.3372",
+     "col": "main",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "census",
+   "kind": "zoom",
+   "name": "What the net uses",
+   "file": "d-009.png",
+   "size": [
+    1800,
+    456
+   ],
+   "head": "DIAGRAM 9  ·  E1, A GROUP TAKEN AWAY",
+   "say": "The census asks what the net uses. One group of senses is taken away, and every run is replayed on the same dice. | Its body costs the most, a third of a share. Then its memory, then its rays. | The whiskers it never had cost exactly nothing, as they must.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      436,
+      40,
+      900,
+      200
+     ],
+     "head": "what it leans on",
+     "words": "body, memory, rays",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      436,
+      380,
+      900,
+      76
+     ],
+     "head": "the control",
+     "words": "never had them: zero",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "e2",
+   "kind": "zoom",
+   "name": "A sense made wrong",
+   "file": "d-010.png",
+   "size": [
+    1800,
+    464
+   ],
+   "head": "DIAGRAM 10  ·  E2, ERRORS IN A SENSE",
+   "say": "E2 makes a sense wrong instead: shaky, too big or too small, shifted, or late. | Eighty-four errors of a hundred cost the anchor. Too big or too small costs the most, and the losses land on the two hard files, T3 and C7. | A net trained on exact senses is brittle. The cure is in training, with errors like these in every run.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      436,
+      30,
+      1344,
+      220
+     ],
+     "head": "four kinds of wrong",
+     "words": "noise, scale, offset, late",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      436,
+      250,
+      1344,
+      160
+     ],
+     "head": "the cost",
+     "words": "84 of 100",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "e3",
+   "kind": "zoom",
+   "name": "The feelers moved",
+   "file": "d-011.png",
+   "size": [
+    1800,
+    452
+   ],
+   "head": "DIAGRAM 11  ·  E3, THE RAYS MOVED",
+   "say": "E3 moves the feelers. | Turned by one slot, it loses six percent. By three slots, ten. Shuffled, seven and a half. | Each slot has its own weights, so a ray read in another slot means something else. That was predicted before the test. Attention reads a sense by what it is, not by where it arrives.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      880,
+      50,
+      900,
+      330
+     ],
+     "head": "turned and shuffled",
+     "words": "0.064, 0.104, 0.075",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      436,
+      40,
+      420,
+      410
+     ],
+     "head": "twelve slots",
+     "words": "48 weights each",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "m5",
+   "kind": "zoom",
+   "name": "How selection picks",
+   "file": "d-013.png",
+   "size": [
+    1800,
+    516
+   ],
+   "head": "DIAGRAM 13  ·  M5, TWO SCORINGS OF ONE POPULATION",
+   "say": "M5 asks how reliably selection picks. One population was scored twice, on two sets of dice. | Today the two rankings have nothing in common. The parents picked are no better than chance. | With the same dice for every tank, the rankings agree in part. That is the case for trying them on one island.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      436,
+      20,
+      640,
+      470
+     ],
+     "head": "today",
+     "words": "rank correlation -0.05",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1200,
+      20,
+      580,
+      470
+     ],
+     "head": "common dice",
+     "words": "rank correlation 0.45",
+     "col": "main",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "attend",
+   "kind": "zoom",
+   "name": "Attention on the card",
+   "file": "d-014.png",
+   "size": [
+    1800,
+    424
+   ],
+   "head": "DIAGRAM 14  ·  ATTEND ON THE CARD",
+   "say": "Attention is the improvement on trial. | M0083's matrix is expanded, so the new net starts as M0083, and four heads each learn which senses to read. | On the card it played all twenty-four files exactly as M0083 did, matched the reference to two millionths, and costs a third more time a generation.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      436,
+      10,
+      1344,
+      200
+     ],
+     "head": "ATTEND-plus",
+     "words": "M0083, expanded",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      436,
+      250,
+      1344,
+      160
+     ],
+     "head": "proved",
+     "words": "24 of 24; 1.92e-6; 1.36x",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "memnoise",
+   "kind": "zoom",
+   "name": "The memory, shaken",
+   "file": "d-016.png",
+   "size": [
+    1800,
+    384
+   ],
+   "head": "DIAGRAM 16  ·  THE MEMORY'S NOISE, BY HAND",
+   "say": "One result was asked again, by hand, on the new card: a little noise on the memory helped. | At five hundredths it helps, almost all of it on T2. | At a tenth, T3 breaks: six hundred and forty-five runs lost. Training with noise could find the amount T2 likes and T3 survives.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      436,
+      50,
+      1030,
+      320
+     ],
+     "head": "sd 0.05",
+     "words": "helps T2",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1120,
+      50,
+      340,
+      320
+     ],
+     "head": "sd 0.1",
+     "words": "T3 -645",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "ledger",
+   "kind": "ledger2",
+   "name": "Done, and next",
+   "title": "Done, and next",
+   "left": "done",
+   "right": "next",
+   "say": "Done since the third of December: the route forty-four percent cheaper, ready before the fight, NEAR's senses, the lock and the pin, the census tools, and attention built. | Next, and the test that asks for it: noise in training, from E2. Common dice, from M5. A curriculum for C7 and T3, from N1. And the attention trial, which began tonight on boburner.",
+   "good": [
+    {
+     "cue": -1,
+     "words": "The route 44% cheaper; READY; NEAR's 7 senses."
+    },
+    {
+     "cue": -1,
+     "words": "The lock and the pin; the census tools."
+    },
+    {
+     "cue": -1,
+     "words": "ATTEND-plus built and proved on a card."
+    }
+   ],
+   "step": [
+    {
+     "cue": 0,
+     "words": "1. E5: noise in training (E2, the memory)."
+    },
+    {
+     "cue": 0,
+     "words": "2. M6: common dice (M5)."
+    },
+    {
+     "cue": 0,
+     "words": "3. N2: C7 and T3 (N1); 4. T1: the trial, begun."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "Every test is a question the nets answer by playing."
+  }
+ ]
+}

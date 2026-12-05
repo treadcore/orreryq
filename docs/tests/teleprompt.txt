@@ -1,0 +1,46 @@
+Every Test, and the Nets: the narration, at 150 words a minute (6:18)
+
+[0:00] TWO MINUTES OF ONE COMPILER
+On saskatchewan's text screen, one program ran for two minutes. It was cicc. It is NVIDIA's compiler. It turns crucible's code for the card into PTX, a portable assembly. Then ptxas turned the PTX into the card's own instructions, in thirty-two seconds. Together they are nearly all of a three-minute build.
+
+[0:23] TITLE
+Every test, and what it says about the nets.
+
+[0:29] THE COMPILERS
+nvcc, NVIDIA's compiler driver, runs six stages in turn, all inside the sandbox. cudafe++ splits the file into the computer's part and the card's part. cicc compiles the card's part, and ptxas fits it into the card's registers, a hundred and twenty-eight a thread. On the bar, cicc is the long orange span, and ptxas the short one. Why so long: the play kernel holds a whole world in one function, and cicc works on it with one thread. The same programs run on the Ubuntu cards. Only the folder differs.
+
+[1:08] THE NET
+The tank's brain. Every tenth of a second it reads seventy-one numbers. Twelve feelers round the hull, its own speed, armour and gun, the enemy's bearing, the route, and two numbers it remembered. Two layers of forty-eight units. Nearly all of them end fully on or fully off, so the net works as a set of switches. Six answers: turn, speed, fire, a gate, and two numbers to remember. With the gate open, the net's turn, speed and fire are added to the rules'. Shut, the rules drive alone. The two memories come back as the next step's senses. Six thousand one hundred and two weights in all.
+
+[1:53] HOW IT LEARNS
+How it learns: evolution, on a graphics card. Two thousand and forty-eight nets each play two hundred and fifty-six duels. The best quarter become parents, and their copies are nudged at random. A generation takes about a minute. The planner elects a champion only if it holds every gauntlet floor and steps forward on the yardstick. M0083 has held since the thirtieth of November.
+
+[2:22] THE WHOLE CARD
+The tests begin with the card. A small CUDA program added a million pairs on it, with none wrong. Then the whole card: fifteen gibibytes, ninety-six percent of it. Every word gets a pattern from its own address, and the pattern changes each pass. Four hundred and seventy-three passes in a minute. Nearly two trillion words checked, and none wrong.
+
+[2:48] TWO CARDS, ONE ANSWER
+Can this card's answers stand beside the islands'? The same census ran on two cards. Boburner's Pascal card under Ubuntu, and saskatchewan's under Alpine, compared row by row. The anchor played all twenty-four files the same on both. The census agrees to a tenth of its error. The new card can do treadcore's tests.
+
+[3:13] WHAT THE NET USES
+The census asks what the net uses. One group of senses is taken away, and every run is replayed on the same dice. Its body costs the most, a third of a share. Then its memory, then its rays. The whiskers it never had cost exactly nothing, as they must.
+
+[3:35] A SENSE MADE WRONG
+E2 makes a sense wrong instead: shaky, too big or too small, shifted, or late. Eighty-four errors of a hundred cost the anchor. Too big or too small costs the most, and the losses land on the two hard files, T3 and C7. A net trained on exact senses is brittle. The cure is in training, with errors like these in every run.
+
+[4:03] THE FEELERS MOVED
+E3 moves the feelers. Turned by one slot, it loses six percent. By three slots, ten. Shuffled, seven and a half. Each slot has its own weights, so a ray read in another slot means something else. That was predicted before the test. Attention reads a sense by what it is, not by where it arrives.
+
+[4:28] HOW SELECTION PICKS
+M5 asks how reliably selection picks. One population was scored twice, on two sets of dice. Today the two rankings have nothing in common. The parents picked are no better than chance. With the same dice for every tank, the rankings agree in part. That is the case for trying them on one island.
+
+[4:52] ATTENTION ON THE CARD
+Attention is the improvement on trial. M0083's matrix is expanded, so the new net starts as M0083, and four heads each learn which senses to read. On the card it played all twenty-four files exactly as M0083 did, matched the reference to two millionths, and costs a third more time a generation.
+
+[5:15] THE MEMORY, SHAKEN
+One result was asked again, by hand, on the new card: a little noise on the memory helped. At five hundredths it helps, almost all of it on T2. At a tenth, T3 breaks: six hundred and forty-five runs lost. Training with noise could find the amount T2 likes and T3 survives.
+
+[5:39] DONE, AND NEXT
+Done since the third of December: the route forty-four percent cheaper, ready before the fight, NEAR's senses, the lock and the pin, the census tools, and attention built. Next, and the test that asks for it: noise in training, from E2. Common dice, from M5. A curriculum for C7 and T3, from N1. And the attention trial, which began tonight on boburner.
+
+[6:06] THE CLOSE, AND THE CREDITS
+Every test is a question the nets answer by playing.

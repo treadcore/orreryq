@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:04.800
+On saskatchewan's text screen, one program ran for two minutes.
+
+00:00:04.800 --> 00:00:06.000
+It was cicc.
+
+00:00:06.000 --> 00:00:07.600
+It is NVIDIA's compiler.
+
+00:00:07.600 --> 00:00:12.400
+It turns crucible's code for the card into PTX, a portable assembly.
+
+00:00:12.400 --> 00:00:17.600
+Then ptxas turned the PTX into the card's own instructions, in thirty-two seconds.
+
+00:00:17.600 --> 00:00:21.200
+Together they are nearly all of a three-minute build.
+
+00:00:23.800 --> 00:00:27.400
+Every test, and what it says about the nets.
+
+00:00:30.000 --> 00:00:35.200
+nvcc, NVIDIA's compiler driver, runs six stages in turn, all inside the sandbox.
+
+00:00:35.200 --> 00:00:40.000
+cudafe++ splits the file into the computer's part and the card's part.
+
+00:00:40.000 --> 00:00:47.600
+cicc compiles the card's part, and ptxas fits it into the card's registers, a hundred and twenty-eight a thread.
+
+00:00:47.600 --> 00:00:53.200
+On the bar, cicc is the long orange span, and ptxas the short one.
+
+00:00:53.200 --> 00:00:54.400
+Why so long:
+
+00:00:54.400 --> 00:01:01.600
+the play kernel holds a whole world in one function, and cicc works on it with one thread.
+
+00:01:01.600 --> 00:01:04.800
+The same programs run on the Ubuntu cards.
+
+00:01:04.800 --> 00:01:06.400
+Only the folder differs.
+
+00:01:09.000 --> 00:01:10.200
+The tank's brain.
+
+00:01:10.200 --> 00:01:13.800
+Every tenth of a second it reads seventy-one numbers.
+
+00:01:13.800 --> 00:01:22.200
+Twelve feelers round the hull, its own speed, armour and gun, the enemy's bearing, the route, and two numbers it remembered.
+
+00:01:22.200 --> 00:01:24.200
+Two layers of forty-eight units.
+
+00:01:24.200 --> 00:01:31.800
+Nearly all of them end fully on or fully off, so the net works as a set of switches.
+
+00:01:31.800 --> 00:01:32.600
+Six answers:
+
+00:01:32.600 --> 00:01:36.600
+turn, speed, fire, a gate, and two numbers to remember.
+
+00:01:36.600 --> 00:01:42.600
+With the gate open, the net's turn, speed and fire are added to the rules'.
+
+00:01:42.600 --> 00:01:44.600
+Shut, the rules drive alone.
+
+00:01:44.600 --> 00:01:48.600
+The two memories come back as the next step's senses.
+
+00:01:48.600 --> 00:01:52.200
+Six thousand one hundred and two weights in all.
+
+00:01:54.800 --> 00:01:56.000
+How it learns:
+
+00:01:56.000 --> 00:01:58.000
+evolution, on a graphics card.
+
+00:01:58.000 --> 00:02:02.800
+Two thousand and forty-eight nets each play two hundred and fifty-six duels.
+
+00:02:02.800 --> 00:02:07.600
+The best quarter become parents, and their copies are nudged at random.
+
+00:02:07.600 --> 00:02:10.000
+A generation takes about a minute.
+
+00:02:10.000 --> 00:02:17.200
+The planner elects a champion only if it holds every gauntlet floor and steps forward on the yardstick.
+
+00:02:17.200 --> 00:02:20.400
+M0083 has held since the thirtieth of November.
+
+00:02:23.000 --> 00:02:25.400
+The tests begin with the card.
+
+00:02:25.400 --> 00:02:30.600
+A small CUDA program added a million pairs on it, with none wrong.
+
+00:02:30.600 --> 00:02:32.200
+Then the whole card:
+
+00:02:32.200 --> 00:02:34.600
+fifteen gibibytes, ninety-six percent of it.
+
+00:02:34.600 --> 00:02:40.600
+Every word gets a pattern from its own address, and the pattern changes each pass.
+
+00:02:40.600 --> 00:02:43.800
+Four hundred and seventy-three passes in a minute.
+
+00:02:43.800 --> 00:02:47.000
+Nearly two trillion words checked, and none wrong.
+
+00:02:49.600 --> 00:02:52.800
+Can this card's answers stand beside the islands'?
+
+00:02:52.800 --> 00:02:55.600
+The same census ran on two cards.
+
+00:02:55.600 --> 00:03:00.800
+Boburner's Pascal card under Ubuntu, and saskatchewan's under Alpine, compared row by row.
+
+00:03:00.800 --> 00:03:04.800
+The anchor played all twenty-four files the same on both.
+
+00:03:04.800 --> 00:03:08.400
+The census agrees to a tenth of its error.
+
+00:03:08.400 --> 00:03:11.200
+The new card can do treadcore's tests.
+
+00:03:13.800 --> 00:03:16.600
+The census asks what the net uses.
+
+00:03:16.600 --> 00:03:23.000
+One group of senses is taken away, and every run is replayed on the same dice.
+
+00:03:23.000 --> 00:03:27.000
+Its body costs the most, a third of a share.
+
+00:03:27.000 --> 00:03:29.400
+Then its memory, then its rays.
+
+00:03:29.400 --> 00:03:33.800
+The whiskers it never had cost exactly nothing, as they must.
+
+00:03:36.400 --> 00:03:38.800
+E2 makes a sense wrong instead:
+
+00:03:38.800 --> 00:03:42.400
+shaky, too big or too small, shifted, or late.
+
+00:03:42.400 --> 00:03:45.600
+Eighty-four errors of a hundred cost the anchor.
+
+00:03:45.600 --> 00:03:53.600
+Too big or too small costs the most, and the losses land on the two hard files, T3 and C7.
+
+00:03:53.600 --> 00:03:56.800
+A net trained on exact senses is brittle.
+
+00:03:56.800 --> 00:04:01.600
+The cure is in training, with errors like these in every run.
+
+00:04:04.200 --> 00:04:05.800
+E3 moves the feelers.
+
+00:04:05.800 --> 00:04:09.000
+Turned by one slot, it loses six percent.
+
+00:04:09.000 --> 00:04:10.600
+By three slots, ten.
+
+00:04:10.600 --> 00:04:12.600
+Shuffled, seven and a half.
+
+00:04:12.600 --> 00:04:19.000
+Each slot has its own weights, so a ray read in another slot means something else.
+
+00:04:19.000 --> 00:04:21.400
+That was predicted before the test.
+
+00:04:21.400 --> 00:04:26.600
+Attention reads a sense by what it is, not by where it arrives.
+
+00:04:29.200 --> 00:04:31.600
+M5 asks how reliably selection picks.
+
+00:04:31.600 --> 00:04:35.600
+One population was scored twice, on two sets of dice.
+
+00:04:35.600 --> 00:04:38.800
+Today the two rankings have nothing in common.
+
+00:04:38.800 --> 00:04:42.000
+The parents picked are no better than chance.
+
+00:04:42.000 --> 00:04:46.800
+With the same dice for every tank, the rankings agree in part.
+
+00:04:46.800 --> 00:04:50.800
+That is the case for trying them on one island.
+
+00:04:53.400 --> 00:04:55.800
+Attention is the improvement on trial.
+
+00:04:55.800 --> 00:05:03.800
+M0083's matrix is expanded, so the new net starts as M0083, and four heads each learn which senses to read.
+
+00:05:03.800 --> 00:05:14.200
+On the card it played all twenty-four files exactly as M0083 did, matched the reference to two millionths, and costs a third more time a generation.
+
+00:05:16.800 --> 00:05:21.200
+One result was asked again, by hand, on the new card:
+
+00:05:21.200 --> 00:05:24.000
+a little noise on the memory helped.
+
+00:05:24.000 --> 00:05:28.400
+At five hundredths it helps, almost all of it on T2.
+
+00:05:28.400 --> 00:05:30.400
+At a tenth, T3 breaks:
+
+00:05:30.400 --> 00:05:32.800
+six hundred and forty-five runs lost.
+
+00:05:32.800 --> 00:05:37.600
+Training with noise could find the amount T2 likes and T3 survives.
+
+00:05:40.200 --> 00:05:42.600
+Done since the third of December:
+
+00:05:42.600 --> 00:05:51.400
+the route forty-four percent cheaper, ready before the fight, NEAR's senses, the lock and the pin, the census tools, and attention built.
+
+00:05:51.400 --> 00:05:54.600
+Next, and the test that asks for it:
+
+00:05:54.600 --> 00:05:56.600
+noise in training, from E2.
+
+00:05:56.600 --> 00:05:58.200
+Common dice, from M5.
+
+00:05:58.200 --> 00:06:01.400
+A curriculum for C7 and T3, from N1.
+
+00:06:01.400 --> 00:06:05.000
+And the attention trial, which began tonight on boburner.
+
+00:06:07.600 --> 00:06:11.600
+Every test is a question the nets answer by playing.
