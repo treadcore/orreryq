@@ -36,7 +36,7 @@ Paul, 4 December 2026: "lets plan resuming and contining on with all knowedge an
 - **Unreachable:** nasser and jaguaribe.
 
 **Health's other lines (18:38):**
-- **BAD, certificate:** the grove queue's operator certificate expired at 10:28. Every button and the chat room fail until it is renewed (Fleet → Renew).
+- **Certificate:** the grove queue's operator certificate expired at 10:28. Paul renewed it at 18:46 (Fleet → Renew, then Install): good until 3 January 2027 18:46, signed by the grove CA, for `fleet-operator` and `fleet-human`; the machines' host certificates were renewed with it (until 4 March 2027). saskatchewan and columbia answered `facts` with it at 18:52.
 - **LOOK, boots:** boburner and whitewolf came back with NVIDIA driver 580.196.07 (from 580.178.04). Health asks for this to be accepted once it is meant (Settings → After a cut).
 - **LOOK, boots:** columbia has kernel 6.18.66 installed and runs 6.18.65; it waits for a restart.
 - The keeper (pid 2061, since 16:14) runs the code on disk; a planner pass takes 10 s.
@@ -85,7 +85,6 @@ Everything here needs Paul's hands, his password, his money or his word. They ar
 
 ### Keys: hands, passwords and purchases
 
-- **K1. Renew the operator certificate** (Fleet → Renew). It expired at 10:28 on 4 December, and every button and the chat room fail until it is renewed.
 - **K2. Bring the fleet back.** Unblocks the ATTEND trial, e2-3, the NEAR home and calber's island.
   - Accept the new drivers on boburner and whitewolf (Settings → After a cut).
   - Resume boburner, whitewolf and columbia.
