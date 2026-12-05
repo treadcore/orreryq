@@ -85,12 +85,7 @@ Everything here needs Paul's hands, his password, his money or his word. They ar
 
 ### Keys: hands, passwords and purchases
 
-- **K2. Bring the fleet back.** Unblocks the ATTEND trial, e2-3, the NEAR home and calber's island.
-  - Accept the new drivers on boburner and whitewolf (Settings → After a cut).
-  - Resume boburner, whitewolf and columbia.
-  - Add calber once it is cool. It ran at 88 °C today; CB2's power limit is the lasting answer.
-  - Restart columbia for its kernel, from the Queue page.
-- **K4. Merge treadcore's pull requests #6, then #7, then #8**, in that order, on GitHub. Unblocks: L2 is done, and treadcore's main carries the lock, the census build and ATTEND (off by default).
+- **K2 and K4, done (4 December, 19:53 to 20:00, on Paul's word: "You resume all three", "Merge #6, #7, #8 now").** The new drivers accepted on boburner and whitewolf; boburner, whitewolf and calber resumed. treadcore PR #6 merged (5e9eeea), #7 (d11739f), #8 (24e3501, after main was merged into `attend` in a separate worktree: one CHANGELOG conflict, crucible/ unchanged); `~/code/treadcore` fast-forwarded to 24e3501. Left: columbia's restart for its kernel, and calber's heat (CB2).
 - **K5. Root on calber** (calber's password, in Paul's own terminal). Unblocks CB1 and CB2.
   - NVMe and SATA health: `sudo nvme smart-log /dev/nvme0 && sudo nvme smart-log /dev/nvme1`; `for d in /dev/sd[a-f]; do sudo smartctl -H -A $d; done`.
   - The CPU's real watts under the census: `f=/sys/class/powercap/intel-rapl:0/energy_uj; a=$(sudo cat $f); sleep 10; b=$(sudo cat $f); echo $(( (b - a) / 10000000 )) W`.
@@ -123,8 +118,8 @@ Everything here needs Paul's hands, his password, his money or his word. They ar
 
 Each says what is recommended. Until Paul answers, the work goes ahead on the recommendation where the plan allows it, and waits where the decision is a change to the queue or to RANGES.
 - **D6. crate_reach.** Auto mode promoted 2.5 on 3 December (4993005, census +2.64 ± 1.00). Paul can confirm 2.5, keep 10, set 0, or ask a wider census. *Recommended: confirm 2.5; it passed the census and the held-out read.*
-- **D7. boburner's six queued NEAR segments (2331 to 2336).** Dropping them starts the ATTEND trial sooner by the six segments' time (about 11 hours, as estimated on 4 December). *Recommended: drop them, since the NEAR home goes on on the other two islands.*
-- **D8. M6, common random numbers on one island for a week.** M5 makes the case (0.45 against −0.05). It needs the `rescore` branch as a pull request, then an island. *Recommended: yes, on whitewolf, after the trial's first week.*
+- **D7, decided and done (19:53): "Drop them, start ATTEND".** Segments 2332 to 2336 stopped; the planner made the pin `plan/crucible-pin/attend-1/` (crucible.cu e66f8d9e7443, attend 5e4f2db) at 19:54:41, and **the ATTEND trial's first segment, x-boburner-cuda-2337, started at 19:54:53.**
+- **D8, decided: "Common dice, by hand".** M6 runs on saskatchewan's card, outside the queue: two training runs from the same copy of the NEAR home's state (whitewolf's island.state, sha 31bc8e6497a20e4c), the NEAR segment's own script, the `rescore` branch's source; A as training draws its dice, B with `--crn`. A 10-generation pilot started at 20:00 (~/fleet-sk2/m6). A queue island for it is a later decision.
 - **D9. P1 to P5 into training.** This moves the five trial files (the pac-maze, the pac-mine, the empty gun, the siege, the endless siege) into `crucible/gauntlet/`. *Recommended: after G1, so the trial's read is not moved under it.*
 - **D10. DECIDED (4 December, 19:25): tests by hand.** Paul chose "Tests by hand (Recommended)": saskatchewan stays out of the queue. Once SK2's census is back, the waiting tests run on it directly, outside the queue: e2-3 first (queued behind calber; the queue's copy is left as it is, a Pascal cross-check when calber returns), then the next ATTEND and attention benches. Adding it to the queue as a lane is a later decision, after reading what the planner would do with a fourth card.
 - **D11. The one net's three questions** (from the one-net plan of 3 December), each going ahead on its recommendation:
@@ -145,7 +140,6 @@ The pair's work, in the order it should be taken. IDs from *Where the Tank Looks
 - **The tests' film** (*Every Test, and What It Says About the Nets*, published 4 December, https://claude.ai/artifact/7Y3tr4fLp61nih9htLJu7U): its storyboard from the report's twelve tests and its two animated diagrams, stills first, by the film directive.
 - **The attention film:** re-cut with E2's scene and the memory's T2 effect (`tools/report/attention_film.py`; the film directive). E2 is complete, and its one helpful cell was asked again by hand on saskatchewan: it helps T2 alone, and T3 sets the limit (the report's finding 6).
 - **E2b. Sight and NEAR's range.** Sight 8 and 12, and NEAR 3 and 5, need a build flag the bench does not yet vary: a census build option, then a bench.
-- **A8. Rebase `attend` onto `census-switches` 7fa4a7c**, only after `plan/crucible-pin/attend-1/` exists. Until then, a tree mid-rebase would ship crucible.cu without ATTEND to the trial.
 - **T1. The trial.** Read `plan/attend-trial.json` each day: a row a segment, with its generation, its yardstick and the gauntlet's mean. ATTEND makes about three quarters of NEAR's generations in the same time (1.36x).
 - **T2. The read at equal generations**, about 21 December: the gauntlet, the yardstick, E3, and the seconds a generation, each ± se.
 - **G1.** Paul's, on T2 (D12).
