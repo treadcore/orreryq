@@ -1,6 +1,6 @@
 # Alpine CUDA Mode: an RTX 4060 Ti under Copal's Alpine, NVIDIA's Open Module Compiled on the Machine, CUDA 12.9 in a glibc Sandbox
 
-*Paul Richeson (@Micro) · Lab Report — IEEE Format · 4 December 2026*
+*Paul Richeson (@Micro) · Lab Report — IEEE Format · 4 December 2026 · second edition (the first install)*
 
 Paul Richeson, treadcore.org; Claude Code (Claude Opus 5.5) as the pair, on the Mac. Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
 
@@ -20,7 +20,9 @@ The approach splits the work in two. The kernel's half is NVIDIA's open kernel m
 
 **While the mode is on, saskatchewan's screen is text only** (Section IV). Everything else keeps working: ssh, the queue's lanes and the services.
 
-By the time of writing, the module is built, 595.45.04 for 6.18.66-0-lts. It came after two failures that this report explains: a masked package, and a build aimed at the wrong kernel. The script that does the rest is written and staged on the machine. It is also a recipe on Orrery's Machines screen, with the warning shown before Apply. Its read-only check found the card, the kernel, the headers and the built module, and named what is missing: the firmware, the sandbox and the wrapper. Section IX lists what has not run yet: the install itself, the boot into CUDA mode, the test, a census against the Pascal cards, and the queue lane, which is Paul's to add.
+By the time of writing, the module is built, 595.45.04 for 6.18.66-0-lts. It came after two failures that this report explains: a masked package, and a build aimed at the wrong kernel. The script that does the rest is written and staged on the machine. It is also a recipe on Orrery's Machines screen, with the warning shown before Apply. Its read-only check found the card, the kernel, the headers and the built module, and named what is missing: the firmware, the sandbox and the wrapper. Section IX lists what has not run yet: the boot into CUDA mode, the test, a census against the Pascal cards, and the queue lane, which is Paul's to add.
+
+**The first install (second edition).** Paul ran the install at 18:55. The kernel's half finished: NVIDIA's 420 MB package was downloaded and its sha256 checked, the archive was unpacked (110 files), and the GSP firmware was put in place. The user's half stopped at its first `apt-get update`, with every Ubuntu repository reported as "not signed". The cause was not missing certificates. It was the sandbox's `/tmp`. bubblewrap makes a fresh `/tmp` that only root can write to, while apt checks each repository's signature as its own user, `_apt`, through a temporary file in `/tmp`. One flag fixes it, proved on the machine's own bubblewrap (Step 5). A second run picks up where the first stopped.
 
 ## I. Why a Fourth Card, and Why Alpine First
 
@@ -140,11 +142,58 @@ $ sh alpine-cuda.sh check
 
 Everything the kernel's half needs is there except the firmware, and none of the user's half exists yet. This is the state Step 5 starts from.
 
-**Step 5, the install (to run).** As root, on the machine:
+**Step 5, the first install: the kernel's half done, apt stopped.** Paul ran it at 18:55 (02:55 UTC):
+
+```
+$ cd ~/orrery-recipes
+$ sudo sh alpine-cuda.sh
+doas (user@saskatchewan) password:
+==> The kernel's half: NVIDIA's open module, built for 6.18.66-0-lts
+    $ apk add linux-lts-dev akms nvidia-src@testing
+OK: 17.0 GiB in 2967 packages
+    nvidia 595.45.04 is built for 6.18.66-0-lts
+    downloading NVIDIA's driver package, about 420 MB
+    NVIDIA-Linux-x86_64-595.45.04.run: sha256 cd496549…8f5e, checked
+    the .run's archive starts at line 1019
+    unpacked: 110 files in /var/cache/alpine-cuda/nvidia-595.45.04
+    firmware /lib/firmware/nvidia/595.45.04: gsp_ga10x.bin gsp_tu10x.bin
+==> The user's half: /opt/cuda-root (Ubuntu 24.04.5 base, CUDA 12.9)
+    ubuntu-base-24.04.5-base-amd64.tar.gz: sha256 e77b6f10…0c86, checked
+    Ubuntu 24.04.5 LTS in /opt/cuda-root
+    [sandbox] $ apt-get update -q
+Get:2 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+Err:2 http://archive.ubuntu.com/ubuntu noble InRelease
+  Couldn't create temporary file /tmp/apt.conf.rdTfGN for passing config to apt-key
+E: The repository 'http://archive.ubuntu.com/ubuntu noble InRelease' is not signed.
+```
+
+The same two lines came for all four repositories: noble, noble-updates, noble-backports and noble-security. `sudo` on Copal is `doas`, which asked for the password.
+
+1. **Everything before apt worked as designed.** The package and the base image matched their pinned sha256s. The `.run` was cut at line 1019, as found by hand in Step 3. The firmware for the GSP (the card's own processor, which the open module needs) is in place.
+2. **The downloads worked too.** Every `Get:` line fetched its file. What failed was the step after it, the signature check.
+3. **The cause.** apt does not check a signature as root: it hands the work to its own unprivileged user, `_apt`, and passes the check its settings in a temporary file in `/tmp`. The script's sandbox (`inside()`) mounts a fresh `/tmp` with `bwrap --tmpfs /tmp`, and bubblewrap makes that mode 0755, root's. `_apt` cannot write there, so the check never ran, and a repository whose signature was never checked is reported as "not signed". Paul's first reading was missing CA certificates. Those are not involved yet: Ubuntu's repositories are read over plain http and trusted by their GPG signatures. `ca-certificates` comes in with the first install, before NVIDIA's https repository is added.
+4. **The fix.** `--perms 1777 --tmpfs /tmp`: the sandbox's `/tmp` gets the mode every `/tmp` has, writable by all and sticky. Proved on the machine's own bubblewrap (0.12.0), as the user:
+
+```
+$ bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp stat -c "%a %U" /tmp
+755 user
+$ bwrap --ro-bind / / --dev /dev --proc /proc --perms 1777 --tmpfs /tmp stat -c "%a %U" /tmp
+1777 user
+```
+
+The base image's own `/tmp` is 1777 too, so the sandbox now matches the image it was made from. orrery 2c11b45; the staged copy was replaced and its sha256 checked against orrery's (9ec21b8d…).
+5. **A second run picks up where the first stopped.**
+   - The package, the base image and the firmware are kept, and checked rather than downloaded again.
+   - The base is not unpacked again (`/opt/cuda-root/etc/os-release` is there).
+   - The first thing it runs is the same `apt-get update`.
+
+   Nothing of CUDA mode was switched on: nouveau, the desktop and the boot are as they were.
+
+**Step 6, the install again (to run).** As root, on the machine:
 
 ```
 cd ~/orrery-recipes
-sudo sh alpine-cuda.sh          # module (and firmware), sandbox, wrap, switch
+sudo sh alpine-cuda.sh          # resumes: apt, CUDA 12.9, the driver's libraries, cuda-run, then CUDA mode on
 sudo reboot                     # CUDA mode starts: the screen comes back text only
 sudo sh ~/orrery-recipes/alpine-cuda.sh test
 ```
@@ -193,12 +242,16 @@ A recipe now carries a `warning`. The confirmation shows it in full, in red, abo
 
 ## IX. What Is Not Done Yet
 
-- **The install, the boot and the test have not run.** Step 5 is staged and waiting for Paul. Expected: the `.run` (about 420 MB) and Ubuntu's base, then apt's packages, roughly a gigabyte in all; then the warning box and "Boot to take it up". After the boot, `alpine-cuda.sh test` should print the card through nvidia-smi, "NVIDIA GeForce RTX 4060 Ti, sm_89, 34 SMs, 16.0 GiB; driver CUDA 13.x, runtime 12.9", and "0 of 1048576 sums wrong", then crucible's `make which` saying `card sm_89, CUDA 12`. None of that is measured until it runs, and the GSP firmware load (`dmesg | grep NVRM`) is the step most likely to need a second look.
+- **The rest of the install, the boot and the test have not run.** Step 6 is staged and waiting for Paul. The `.run` and Ubuntu's base are already downloaded and checked (Step 5). Expected: apt's packages, the compiler and CUDA 12.9's nvcc and runtime; then the warning box and "Boot to take it up". After the boot, `alpine-cuda.sh test` should print the card through nvidia-smi, "NVIDIA GeForce RTX 4060 Ti, sm_89, 34 SMs, 16.0 GiB; driver CUDA 13.x, runtime 12.9", and "0 of 1048576 sums wrong", then crucible's `make which` saying `card sm_89, CUDA 12`. None of that is measured until it runs, and the GSP firmware load (`dmesg | grep NVRM`) is the step most likely to need a second look.
 - **A census against the Pascal cards** has not been asked. The same net on the same seed through the gauntlet on saskatchewan and on calber, `census-anchor-1`'s switches at seed 20261204 with 256 runs, would show whether sm_89 answers what sm_61 answers. Different hardware can round differently and so take a different path. Nobody knows yet whether crucible's answers are bit-for-bit across architectures, and the census is how to find out.
 - **The lane is not added.** `cuda-lanes add saskatchewan` is Paul's decision. The trial stays on boburner, and calber and boburner keep their places. How the planner starts a fourth island's first segment is to be read in `tools/plans/treadcore.py` before the lane is added, not assumed.
 - **The desktop in CUDA mode** (a compositor in the sandbox, or software rendering on simpledrm) was considered and not built.
 - **The AKMBUILD fix** (`SYSSRC="$kernel_srcdir"`) has not been sent to Alpine's aports. The boot service makes it unnecessary here.
 - **If it fails**, the fallback is Ubuntu 26.04 from Copal's boot menu with `tools/cuda-node.sh`, the 595 server branch and CUDA 13.4 [6], as that script already describes for a Turing-or-later card.
+
+## Changes in this edition
+
+- **Second edition (4 December, 19:10):** Step 5 is the first install. The kernel's half finished; apt stopped at its signature check, because the sandbox's `/tmp` was root's. Its cause, the one-flag fix proved on the machine, and why a second run resumes. The install to run is now Step 6. The abstract and Section IX are changed to match.
 
 ## References
 
