@@ -22,7 +22,7 @@ The approach splits the work in two. The kernel's half is NVIDIA's open kernel m
 
 By the time of writing, the module is built, 595.45.04 for 6.18.66-0-lts. It came after two failures that this report explains: a masked package, and a build aimed at the wrong kernel. The script that does the rest is written and staged on the machine. It is also a recipe on Orrery's Machines screen, with the warning shown before Apply. Its read-only check found the card, the kernel, the headers and the built module, and named what is missing: the firmware, the sandbox and the wrapper. Section IX lists what has not run yet: the boot into CUDA mode, the test, a census against the Pascal cards, and the queue lane, which is Paul's to add.
 
-**The install (second and third editions).** Paul ran the install at 18:55. The kernel's half finished: NVIDIA's 420 MB package was downloaded and its sha256 checked, the archive was unpacked (110 files), and the GSP firmware was put in place. The user's half stopped at its first `apt-get update`, with every Ubuntu repository reported as "not signed". The cause was not missing certificates. It was the sandbox's `/tmp`. bubblewrap makes a fresh `/tmp` that only root can write to, while apt checks each repository's signature as its own user, `_apt`, through a temporary file in `/tmp`. One flag fixes it, proved on the machine's own bubblewrap (Step 5). The third run went through apt: 68 new packages and 5 upgraded, CUDA 12.9 among them, into the sandbox. It stopped on a second bug of the same kind: a link apt made, tested from Alpine's side, where it points at nothing (Step 6). The fourth run, at 19:01, installed CUDA mode (Step 7). Section III explains how Debian's apt comes to run on Alpine at all, and why the sandbox is encapsulation, not emulation (Table I). **At 19:06 saskatchewan booted into CUDA mode, and the card answers** (Step 8): NVIDIA's open module took it, a CUDA program compiled in the sandbox ran on it without an error, and crucible's island build compiled for sm_89 in 175 s. tty1 starts copal-tm, the task manager, in place of the desktop (Step 9). A job the size of the card filled 15.18 GiB of it, 96% of its 16 GB, and checked nearly two trillion words in a minute with none wrong, at 245 GB/s written and 269 GB/s read (Step 10). **And it answers as a Pascal card does** (Step 11): census-anchor-1, run on it by hand, gives the anchor's 24 gauntlet files exactly as boburner's GTX 1070 Ti did, and its census within the noise.
+**The install (second and third editions).** Paul ran the install at 18:55. The kernel's half finished: NVIDIA's 420 MB package was downloaded and its sha256 checked, the archive was unpacked (110 files), and the GSP firmware was put in place. The user's half stopped at its first `apt-get update`, with every Ubuntu repository reported as "not signed". The cause was not missing certificates. It was the sandbox's `/tmp`. bubblewrap makes a fresh `/tmp` that only root can write to, while apt checks each repository's signature as its own user, `_apt`, through a temporary file in `/tmp`. One flag fixes it, proved on the machine's own bubblewrap (Step 5). The third run went through apt: 68 new packages and 5 upgraded, CUDA 12.9 among them, into the sandbox. It stopped on a second bug of the same kind: a link apt made, tested from Alpine's side, where it points at nothing (Step 6). The fourth run, at 19:01, installed CUDA mode (Step 7). Section III explains how Debian's apt comes to run on Alpine at all, and why the sandbox is encapsulation, not emulation (Table I). **At 19:06 saskatchewan booted into CUDA mode, and the card answers** (Step 8): NVIDIA's open module took it, a CUDA program compiled in the sandbox ran on it without an error, and crucible's island build compiled for sm_89 in 175 s. tty1 starts copal-tm, the task manager, in place of the desktop, and it was on the screen after the next boot (Step 9). A job the size of the card filled 15.18 GiB of it, 96% of its 16 GB, and checked nearly two trillion words in a minute with none wrong, at 245 GB/s written and 269 GB/s read (Step 10). **And it answers as a Pascal card does** (Step 11): census-anchor-1, run on it by hand, gives the anchor's 24 gauntlet files exactly as boburner's GTX 1070 Ti did, and its census within the noise.
 
 ## I. Why a Fourth Card, and Why Alpine First
 
@@ -174,6 +174,9 @@ Every run of the script as root writes to `/var/log/alpine-cuda.log` on the mach
 | boot | 03:06:29; 19:06 | the alpine-cuda service: "nvidia 595.45.04 loaded on 6.18.66-0-lts, 1 card(s)"; tty1 a text login | finished | — |
 | test | 03:07:51 | over ssh, as the user (`docs/alpine-cuda/logs/test-1.txt`): nvidia-smi, a CUDA program on the card, `make which` | crucible's plain `make`: `PILLBOXES is undefined` | the test builds as the islands do |
 | build | 03:09 | crucible as the islands build it, through `cuda-run` (`docs/alpine-cuda/logs/build-1.txt`) | finished, 175 s | — |
+| switch, test | 03:25 | Paul, as root: the boot record, the copal-tm hook; the test logged to `/var/lib/alpine-cuda/` | the reboot at 03:27, mid-build (Paul's) | — |
+| boot | 03:27:55 | `boot.log`'s first line; copal-tm on tty1 | finished | — |
+| test | 03:28:20 | the test again, as the user (`test-2.txt`) | finished: "The card answers through cuda-run" | — |
 | census | 03:16:59 | census-anchor-1's own commands, by hand (SK2; `sk2-census-anchor-1.txt`) | finished, 321 s: the anchor 24 of 24 files identical to boburner's | — |
 | memfill | 03:15:01 | 15.18 GiB filled and checked for a minute (`memfill-1.txt`, `memfill-1-smi.csv`) | finished: 0 words wrong | — |
 
@@ -431,14 +434,26 @@ crucible [--pop N] [--eps N] [--steps N] [--gens N] [--elite N] [--every K] [--c
    - a second login shell does not start it again;
    - a Ctrl-C ends the countdown, and the login files go on.
 
-**Step 9, the console and the test's record (to run).** As root, on the machine:
+**Step 9, the console and the test's record.** Paul ran both as root at 19:25:
+- **`switch`** left the service as it was ("the alpine-cuda service is in default already"). It rewrote the boot script with its own record, and wrote `/etc/profile.d/Z99-alpine-cuda-tm.sh`.
+- **`test`** logged to the new `/var/lib/alpine-cuda/alpine-cuda.log`, and passed nvidia-smi, the CUDA program and `make which` again.
+- **The reboot.** Paul rebooted during the crucible build to see the console (Paul: "i rebooted saskatchewan. copal-tm is up on the screen. it works."). Read afterwards:
 
 ```
-sudo sh ~/orrery-recipes/alpine-cuda.sh switch   # rewrites the boot script (its own log) and adds the copal-tm hook
-sudo sh ~/orrery-recipes/alpine-cuda.sh test     # the test as root: its record kept in /var/lib/alpine-cuda/
+$ cat /var/lib/alpine-cuda/boot.log
+2026-12-05T03:27:55Z nvidia 595.45.04 loaded on 6.18.66-0-lts, 1 card(s)
+$ ps -eo pid,tty,etime,args | grep tty1
+ 4603 tty1           00:13 /bin/login -f user
+ 4610 tty1           00:13 -bash
+ 4630 tty1           00:10 /home/user/.local/bin/copal-tm
+$ cuda-run nvidia-smi --query-gpu=pstate,power.draw,utilization.gpu,memory.used --format=csv,noheader
+P8, 5.02 W, 0 %, 22 MiB
 ```
 
-`switch` run again leaves the service as it is: it is in the default runlevel already. The hook acts at the next login on tty1: log out there, or reboot. Then press Add for saskatchewan on the Machines page.
+1. **Each boot is on record now, and kept.** The first line in `boot.log` is this boot's.
+2. **The screen shows the machine.** tty1 logged itself in at 19:27:55, the hook counted three seconds, and copal-tm started. It is the screen's view now, the card's load and memory with the rest.
+3. **copal-tm costs the idle card nothing.** It asks nvidia-smi once a second through `cuda-run`, and the card stays in P8, its lowest power state, at 5 W, as it did before copal-tm ran.
+4. **The test's record is whole.** The reboot cut Paul's test off in the middle of the build, so the pair ran it again as the user (`docs/alpine-cuda/logs/test-2.txt`): every step passed, the island build included, ending "The card answers through cuda-run", exit 0.
 
 **Step 10, a job the size of the card.** Paul: "can we see some example output from cuda. can we have a large job to fill its full memory. maybe even 16GB?" `tools/cuda/memfill.cu` (new, about 120 lines):
 - asks the card what is free and keeps 256 MiB back for the driver;
@@ -540,7 +555,7 @@ A recipe now carries a `warning`. The confirmation shows it in full, in red, abo
 
 ## IX. What Is Not Done Yet
 
-- **Step 9 is Paul's:** `switch` again (the boot script's own log, the copal-tm hook) and the test as root, for a record that survives a boot. The kernel's own lines about the card (`dmesg | grep NVRM`) need root and are not yet read; nothing pointed at a problem.
+- **The kernel's own lines about the card** (`dmesg | grep NVRM`) need root and are not yet read. Nothing has pointed at a problem.
 - **The memory's small noise, asked again here by hand** for *Where the Tank Looks* (`memnoise-1.txt`), is that report's to read.
 - **How fast the card trains is not measured.** A generation on the 4060 Ti against the Pascal cards' times is Table I's last unmeasured row.
 - **A census against the Pascal cards** has not been asked. The same net on the same seed through the gauntlet on saskatchewan and on calber, `census-anchor-1`'s switches at seed 20261204 with 256 runs, would show whether sm_89 answers what sm_61 answers. Different hardware can round differently and so take a different path. Nobody knows yet whether crucible's answers are bit-for-bit across architectures, and the census is how to find out.
@@ -557,7 +572,7 @@ A recipe now carries a `warning`. The confirmation shows it in full, in red, abo
   - Step 11, the same answers as a Pascal card (Table IV).
   - Copal's `/var/log` is in memory, so the log moved to `/var/lib/alpine-cuda/`.
   - The test builds crucible as the islands do.
-  - copal-tm on tty1, and Step 9.
+  - copal-tm on tty1, and Step 9: on the screen after the next boot, and the card idle at 5 W under it.
   - Section III's encapsulation, not emulation, with Table I, each stage and what the sandbox adds, measured.
   - Table II gains the boot, the test and the build; the logs `test-1.txt` and `build-1.txt` are kept beside the install's.
 - **Third edition (4 December, 19:20):**

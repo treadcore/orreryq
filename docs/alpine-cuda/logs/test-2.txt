@@ -1,0 +1,90 @@
+P8, 5.02 W, 0 %, 22 MiB, 44
+2026-12-05T03:28:20Z
+
+==> The test: the card through cuda-run
+    $ /usr/local/bin/cuda-run nvidia-smi
+Sat Dec  5 03:28:20 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.45.04              Driver Version: 595.45.04      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 Ti     Off |   00000000:01:00.0  On |                  N/A |
+|  0%   44C    P8              5W /  165W |      22MiB /  16380MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+    the card's compute capability: sm_89
+    $ /usr/local/bin/cuda-run nvcc -O2 -arch=sm_89 -o hello hello.cu
+    $ /usr/local/bin/cuda-run ./hello
+NVIDIA GeForce RTX 4060 Ti, sm_89, 34 SMs, 15.6 GiB; driver CUDA 13.2, runtime 12.9
+0 of 1048576 sums wrong
+    $ /usr/local/bin/cuda-run make -s which
+card sm_89, CUDA 12 (/usr/local/cuda/bin/nvcc), H=32, MINB=2
+    $ /usr/local/bin/cuda-run make -s HYBRID=1 WORLD=1 FOREST=1 NAV=1 R_NEAR=1 H=48
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, used 0 barriers, 376 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 48 bytes smem, 381 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 48 bytes smem, 450 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 48 bytes smem, 385 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 48 bytes smem, 381 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 48 bytes smem, 414 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 48 bytes smem, 381 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 68 registers, used 1 barriers, 28160 bytes smem, 429 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 27 registers, used 1 barriers, 2336 bytes smem, 360 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 4096 bytes smem, 385 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 33856 bytes smem, 401 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 69 registers, used 1 barriers, 28160 bytes smem, 429 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 27 registers, used 1 barriers, 2336 bytes smem, 360 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 4096 bytes smem, 385 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 33856 bytes smem, 401 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers, 352 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers, 372 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers, 400 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers, 384 bytes cmem[0]
+    4320 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 4320 bytes cumulative stack size, 400 bytes cmem[0], 12 bytes cmem[2]
+    4320 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 0 barriers, 4320 bytes cumulative stack size, 432 bytes cmem[0], 12 bytes cmem[2]
+    7600 bytes stack frame, 24 bytes spill stores, 24 bytes spill loads
+ptxas info    : Used 255 registers, used 0 barriers, 7600 bytes cumulative stack size, 448 bytes cmem[0]
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+    9728 bytes stack frame, 1524 bytes spill stores, 1508 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 9728 bytes cumulative stack size, 32 bytes smem, 464 bytes cmem[0], 12 bytes cmem[2]
+    0 bytes stack frame, 24 bytes spill stores, 48 bytes spill loads
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 380 bytes cmem[0]
+    -rwxr-xr-x 1 user user 6354552 Dec  4 19:31 crucible
+    crucible [--pop N] [--eps N] [--steps N] [--gens N] [--elite N] [--every K] [--cap N] ...
+
+==> The card answers through cuda-run
+exit 0
+2026-12-05T03:31:15Z
+P8, 5.10 W, 0 %, 22 MiB, 43

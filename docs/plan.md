@@ -74,7 +74,7 @@ Paul, 4 December 2026: "lets plan resuming and contining on with all knowedge an
 **saskatchewan (Alpine CUDA mode):**
 - Everything is built and pushed (orrery bc93f9a): `tools/alpine-cuda.sh`, three Machines recipes, and the queue's `wrap`.
 - The open module (595.45.04) is built for the running kernel 6.18.66.
-- **Alpine CUDA mode is on and the card answers** (19:06). NVIDIA's open module 595.45.04 took the card; a CUDA program compiled in the sandbox ran on it; crucible's island build compiled for sm_89 in 175 s; a job filled 15.18 GiB (96% of the card) and checked two trillion words with none wrong. Copal holds `/var/log` in memory, so the script's log moved to `/var/lib/alpine-cuda/`. Every log is kept in `docs/alpine-cuda/logs/` (its README is the index).
+- **Alpine CUDA mode is on and the card answers** (19:06). copal-tm is the screen's view after every boot (19:27), and each boot is recorded in `/var/lib/alpine-cuda/boot.log`. NVIDIA's open module 595.45.04 took the card; a CUDA program compiled in the sandbox ran on it; crucible's island build compiled for sm_89 in 175 s; a job filled 15.18 GiB (96% of the card) and checked two trillion words with none wrong. Copal holds `/var/log` in memory, so the script's log moved to `/var/lib/alpine-cuda/`. Every log is kept in `docs/alpine-cuda/logs/` (its README is the index).
 - The lab report is at its fourth edition: https://claude.ai/artifact/GiSyZbyCKXi9MqE25Paa8c. Its Table II records every run.
 
 ---
@@ -90,12 +90,6 @@ Everything here needs Paul's hands, his password, his money or his word. They ar
   - Resume boburner, whitewolf and columbia.
   - Add calber once it is cool. It ran at 88 °C today; CB2's power limit is the lasting answer.
   - Restart columbia for its kernel, from the Queue page.
-- **K3. saskatchewan: the console and the test's record** (the boot and the test are done: the card answers, 19:06). Two commands as root:
-  ```sh
-  sudo sh ~/orrery-recipes/alpine-cuda.sh switch   # the boot script's own log, and tty1 starting copal-tm
-  sudo sh ~/orrery-recipes/alpine-cuda.sh test     # the test as root, its record kept in /var/lib/alpine-cuda/
-  ```
-  Then log out on tty1 (or reboot) to see copal-tm come up. Whether saskatchewan goes back into the queue, and how, is D10.
 - **K4. Merge treadcore's pull requests #6, then #7, then #8**, in that order, on GitHub. Unblocks: L2 is done, and treadcore's main carries the lock, the census build and ATTEND (off by default).
 - **K5. Root on calber** (calber's password, in Paul's own terminal). Unblocks CB1 and CB2.
   - NVMe and SATA health: `sudo nvme smart-log /dev/nvme0 && sudo nvme smart-log /dev/nvme1`; `for d in /dev/sd[a-f]; do sudo smartctl -H -A $d; done`.
@@ -229,7 +223,7 @@ Paul, 3 December: "consolidate the features between treadcore and the crucibles 
 
 ### 3C. saskatchewan: Alpine CUDA mode
 
-Everything here waits for K3.
+The card answers, copal-tm is the screen's view, and SK2 is done (4 December).
 - **SK2b. A timed generation on the 4060 Ti.** SK2 is done (4 December, 19:22): census-anchor-1 by hand on saskatchewan gives the anchor's 24 files exactly as boburner did, and the census within the noise (the Alpine report's Table IV). What is not known is how fast it trains. It needs an island's state to play from, as the attend benches use boburner's: a copy of one, or a short fresh run on both a Pascal card and this one.
 - **SK3. The report's film,** by the film directive.
 - **SK4. The lane, on D10:** `python3 tools/machines.py cuda-lanes add saskatchewan`. It sets the host's `wrap` to `/usr/local/bin/cuda-run`, so its jobs run as `cuda-run bash -c JOB`.
