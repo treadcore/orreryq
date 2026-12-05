@@ -86,6 +86,7 @@ Everything here needs Paul's hands, his password, his money or his word. They ar
 ### Keys: hands, passwords and purchases
 
 - **K2 and K4, done (4 December, 19:53 to 20:00, on Paul's word: "You resume all three", "Merge #6, #7, #8 now").** The new drivers accepted on boburner and whitewolf; boburner, whitewolf and calber resumed. treadcore PR #6 merged (5e9eeea), #7 (d11739f), #8 (24e3501, after main was merged into `attend` in a separate worktree: one CHANGELOG conflict, crucible/ unchanged); `~/code/treadcore` fast-forwarded to 24e3501. Left: columbia's restart for its kernel, and calber's heat (CB2).
+- **FULL TILT, on Paul's word (4 December, 20:08: "lets get all things going. Full Tilt. lets get these machines added back").** `hearth.py QUEUE mode full` (from act): columbia and whitewolf's CPU lane resumed; saskatchewan, saskatchewan-2, bosporus and xinanjiang put back in the queue; saskatchewan's lanes took jobs at 20:08:13. bosporus woken by its packet (`hearth.py QUEUE power-on bosporus`); jaguaribe sent the packet (never yet proven to wake by it). The misspelled `xianjiang` (a bench entry for xinanjiang that never answered) was moved back to the bench. Left for Paul: **xinanjiang** has no address on record, so it wakes only by its power button (then `hearth.py QUEUE learn-macs` while it is on); **jaguaribe**, if the packet did not wake it, the same; **columbia**'s restart for its kernel; whether to delete `xianjiang` from the bench. Full tilt ends with `hearth.py QUEUE mode act`.
 - **K5. Root on calber** (calber's password, in Paul's own terminal). Unblocks CB1 and CB2.
   - NVMe and SATA health: `sudo nvme smart-log /dev/nvme0 && sudo nvme smart-log /dev/nvme1`; `for d in /dev/sd[a-f]; do sudo smartctl -H -A $d; done`.
   - The CPU's real watts under the census: `f=/sys/class/powercap/intel-rapl:0/energy_uj; a=$(sudo cat $f); sleep 10; b=$(sudo cat $f); echo $(( (b - a) / 10000000 )) W`.
@@ -284,6 +285,7 @@ The house fit is done (27 November, `tools/hearth-fit.py`: C 6.25 MJ/°C, UA 63 
 - **HT6. The films:**
   - the hearth film leaves out finding counters across the fleet (its report's §III.C);
   - the regulation film predates its report's last corrections (that report's §XIX says so).
+- **HT8. Full tilt's account leaves out the machines it adds.** On 4 December it put saskatchewan, bosporus and xinanjiang in the queue at 20:08, and its printed account and `plan.json`'s `full.did` named only the two lanes it resumed, so it read as if it had done nothing for them. List every add and wake in `did`.
 - **HT7. saskatchewan's radbeeper:** built with the minus-nought fix on 17 November; whether the service was restarted is not confirmed. Not urgent: `hearth-house.py` discards those readings.
 - **Known limit, not a task:** the fleet cannot hold 80 °F below about 6 °C outside.
 
