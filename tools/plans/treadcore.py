@@ -5162,8 +5162,11 @@ class Plan:
                 continue
             g = r.get("gauntlet") or {}
             sh = g.get("share") or {}
-            first = sorted(sh)[0] if sh else None
-            mean = (sum(sh[first].values()) / len(sh[first])) if first and sh[first] else None
+            # The trial's own champion. The share also holds the brain it is set against (M0083-...), and
+            # that name sorts before "champion": the first sorted name was the reference's mean, 0.843
+            # every segment (5 December), not the trial's.
+            mine = "champion" if "champion" in sh else None
+            mean = (sum(sh[mine].values()) / len(sh[mine])) if mine and sh[mine] else None
             rows.append({"job": j, "island": n, "gen": r.get("gen"), "yard": r.get("yard"), "against": r.get("against"),
                          "margin_se": r.get("margin_se"), "gauntlet_mean": mean, "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
             self.flag("crucible", "the ATTEND trial: %s on %s kept, gauntlet mean %s, yardstick %s (never elected)" % (
