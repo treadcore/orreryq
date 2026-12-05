@@ -148,7 +148,7 @@ The pair's work, in the order it should be taken. IDs from *Where the Tank Looks
 
 ### 3A. The GPU line: attention, the census, the trial
 
-- **M3 follow-up: the memory's small noise, again, by hand on saskatchewan.** E2 is complete (e2-3 ran on calber at 18:58; 84 of 100 errors cost the anchor, 15 tolerated; Table VIIIb). One cell is not yet read as a finding: noise of sd 0.05 on the memory *helped* (−0.0028 ± 0.0007, z −4.0). Ask `memory:noise=0.05` again on saskatchewan's card (D10, by hand), paired against the anchor on the same card. Then re-cut the attention film with E2's scene (`tools/report/attention_film.py`; the film directive).
+- **The attention film:** re-cut with E2's scene and the memory's T2 effect (`tools/report/attention_film.py`; the film directive). E2 is complete, and its one helpful cell was asked again by hand on saskatchewan: it helps T2 alone, and T3 sets the limit (the report's finding 6).
 - **E2b. Sight and NEAR's range.** Sight 8 and 12, and NEAR 3 and 5, need a build flag the bench does not yet vary: a census build option, then a bench.
 - **A8. Rebase `attend` onto `census-switches` 7fa4a7c**, only after `plan/crucible-pin/attend-1/` exists. Until then, a tree mid-rebase would ship crucible.cu without ATTEND to the trial.
 - **T1. The trial.** Read `plan/attend-trial.json` each day: a row a segment, with its generation, its yardstick and the gauntlet's mean. ATTEND makes about three quarters of NEAR's generations in the same time (1.36x).
@@ -230,7 +230,7 @@ Paul, 3 December: "consolidate the features between treadcore and the crucibles 
 ### 3C. saskatchewan: Alpine CUDA mode
 
 Everything here waits for K3.
-- **SK2. The census on the 4060 Ti (running since 19:21, 4 December):** census-anchor-1's own commands and files (the anchor, its 12 groups, 256 runs, seed 20261204), run on saskatchewan through `cuda-run`, outside the queue, against boburner's run of the same bench. Equal file for file, or within the noise, is the bar for D10. Then a timed generation: Table I's last row in the Alpine report.
+- **SK2b. A timed generation on the 4060 Ti.** SK2 is done (4 December, 19:22): census-anchor-1 by hand on saskatchewan gives the anchor's 24 files exactly as boburner did, and the census within the noise (the Alpine report's Table IV). What is not known is how fast it trains. It needs an island's state to play from, as the attend benches use boburner's: a copy of one, or a short fresh run on both a Pascal card and this one.
 - **SK3. The report's film,** by the film directive.
 - **SK4. The lane, on D10:** `python3 tools/machines.py cuda-lanes add saskatchewan`. It sets the host's `wrap` to `/usr/local/bin/cuda-run`, so its jobs run as `cuda-run bash -c JOB`.
 - **SK5. Orrery.app rebuilt and reinstalled,** so the Machines screen shows the recipe's warning in red. The recipes themselves come from `machines.py` and are live already.

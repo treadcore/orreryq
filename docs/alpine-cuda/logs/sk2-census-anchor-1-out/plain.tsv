@@ -1,0 +1,25 @@
+item	brain	passed	runs	share	se	reaction_median	reaction_n	floor	holds
+B1 breach the walled base	anchor-M0083	256	256	1.0000	0.0000	35.50	256	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083	256	256	1.0000	0.0000	0.500	256	0.00	yes
+C2 an enemy behind	anchor-M0083	256	256	1.0000	0.0000	1.100	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083	239	256	0.9336	0.0156	0.500	254	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083	226	256	0.8828	0.0201	0.100	254	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083	0	256	0.0000	0.0000	0.500	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083	0	256	0.0000	0.0000	1.900	256	0.00	yes
+F1 into the trees	anchor-M0083	0	256	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+F3 the lurker in the trees	anchor-M0083	86	256	0.3359	0.0295	0.100	256	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083	254	256	0.9922	0.0055	0.200	254	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+T1 take a pillbox	anchor-M0083	256	256	1.0000	0.0000	3.000	256	0.00	yes
+T2 take the base	anchor-M0083	248	256	0.9688	0.0109	20.70	248	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083	255	256	0.9961	0.0039	11.70	256	0.00	yes

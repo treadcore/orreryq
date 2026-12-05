@@ -1,0 +1,14 @@
+# device NVIDIA GeForce RTX 4060 Ti, sm_89, 34 SMs, 2610 MHz, 16.7 GB (16.6 free)
+# net 71-48-48-6 (world hybrid): 6102 weights (23.8 KB); play: 128 registers/thread, 48816 B shared/block, 2 blocks of 256 per SM (occupancy 33%)
+# world: treadcore's rules, 4 pillboxes, 1200 steps a duel (120 s)
+# rules: speed 4 accel 4 brake 6 turn 3; armour 100, 24 shells; gun 10 tiles at 40/s for 45 every 4 s, hit radius 0.8; vision 10; pillboxes 8 tiles for 15 every 2 s, health 60
+# gauntlet anchor-M0083: 24 of 24 files at their floors, mean share 0.839
+# census: memory:noise=0.02, 1 switch
+# gauntlet anchor-M0083@memory:noise=0.02: 24 of 24 files at their floors, mean share 0.839
+# gauntlet paired: anchor-M0083 over anchor-M0083@memory:noise=0.02 +0.0001 +/- 0.0003 (24576 runs: 25 only anchor-M0083, 23 only anchor-M0083@memory:noise=0.02)
+# census: memory:noise=0.05, 1 switch
+# gauntlet anchor-M0083@memory:noise=0.05: 24 of 24 files at their floors, mean share 0.840
+# gauntlet paired: anchor-M0083 over anchor-M0083@memory:noise=0.05 -0.0009 +/- 0.0003 (24576 runs: 15 only anchor-M0083, 37 only anchor-M0083@memory:noise=0.05)
+# census: memory:noise=0.1, 1 switch
+# gauntlet anchor-M0083@memory:noise=0.1: 24 of 24 files at their floors, mean share 0.812
+# gauntlet paired: anchor-M0083 over anchor-M0083@memory:noise=0.1 +0.0265 +/- 0.0011 (24576 runs: 694 only anchor-M0083, 42 only anchor-M0083@memory:noise=0.1)

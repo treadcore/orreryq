@@ -1018,7 +1018,21 @@ Each of the ten groups was given each of the ten errors: 100 variants in five be
    The shell's nearness (input 30) reads the same way. It is 0 whenever no enemy shell is near, which is nearly always, so scaled or late it costs exactly nothing; shifted or noised, it costs.
 
    So the anchor reads its arcs mostly as a constant. That is why scaling or shifting them costs (0.066 at half) and delaying them does not. Read as tolerance, the arcs' zeros say more about the gauntlet than about the arcs. *Replay: `python3 tools/report/late_senses.py QUEUE TRIAL FILE [NET] [GROUP] [K,...]`, for any recorded trial and any group (it reads the trial's trace through montage's `Trace` and `Net`).*
-6. **A little noise on the memory helped,** −0.0028 ± 0.0007 (z −4.0): the anchor lost no runs anywhere and gained a few. One bench is not enough to call it useful. It is asked again on a second card, saskatchewan's RTX 4060 Ti, run by hand outside the queue (Paul, 4 December: "Tests by hand"), before it is read.
+6. **A little noise on the memory helps T2, and only T2.** In e2-5, noise of sd 0.05 on the memory cells *gained* the anchor runs: −0.0028 ± 0.0007 (z −4.0), with none lost anywhere. One bench is not enough, so it was asked again (`docs/alpine-cuda/logs/memnoise-1.txt`):
+   - on a second card, saskatchewan's RTX 4060 Ti, run by hand (Paul's D10: "Tests by hand");
+   - on a new seed, 20261205;
+   - with four times the runs, 1,024 a file.
+
+   | Noise on the memory | Loss | Runs only the anchor won | Runs only the noisy one won | Where |
+   |---|---|---|---|---|
+   | sd 0.02 | +0.0001 ± 0.0003 | 25 | 23 | T2 +8, C7 −6, M0 −4 |
+   | sd 0.05 | −0.0009 ± 0.0003 (z −3.0) | 15 | 37 | T2 +14, M0 +4, M3 +2 |
+   | sd 0.1 | +0.0265 ± 0.0011 | 694 | 42 | T2 +14, T3 −645 |
+
+   - **The gain is real but small,** a third of e2-5's, and it is almost all T2 (take the base): 8 to 14 runs of 1,024 at every noise level.
+   - **T3 sets the limit.** It loses 645 runs at sd 0.1.
+   - **So the memory sometimes holds T2 in a state it would do better to leave,** and a little shaking frees it.
+   - **This is an argument for E5 (W3), not a change to make by hand.** Noise in training lets selection find the amount T2 likes and T3 survives.
 
 **What E2 means for the plan.** A net trained on exact senses is brittle to their calibration. E5 (W3 in the plan), with E2's values drawn afresh in every run, is the way to make one tolerate errors. Until then, any change to how a sense is measured is a change to the net, and it goes through the gauntlet like one.
 
@@ -1399,7 +1413,6 @@ Still Paul's:
 - The net's share of a generation's time: never timed alone, and at most 55%.
 - Why the NEAR home's nets lose C7 and T3. N1 says it is not NEAR's senses; E2 says the anchor holds them only with its senses exact.
 - Whether common random numbers make better parents, not only steadier rankings (M6).
-- Whether the memory's small noise helps on a second card.
 - Why pillboxes taken a run fell in the maze home (Fig. 5).
 - How each thread's world splits between registers and local memory (`-Xptxas -v` would say).
 
@@ -1413,6 +1426,7 @@ The second and third editions were made the same day, at Paul's request.
 
 The fourth edition, the evening of 4 December (Paul: "Do all your previous assignments in a well documented fashion"):
 - **New:** Section XIII's E2, all ten groups of ten errors (Table VIIIb; e2-3 came in at 19:07): almost nothing is tolerated, calibration costs the most, and the losses land on T3 and C7. The arcs' delays, which cost exactly nothing, were checked against recorded trials before they were read: the switch is sound, and the gauntlet hardly exercises the arcs.
+- **New:** the memory's small noise asked again on saskatchewan's card (finding 6): it helps T2 alone, and T3 sets the limit.
 - **New:** selection's reliability (M5, Table VIIIc): today the two scorings rank-correlate at −0.05, so the parents are picked no better than chance; with common random numbers, 0.45.
 - **New:** attend-2 and attend-off-1 in Section XV: the clamped build matches attend-1, and the `attend` branch costs nothing while ATTEND is off.
 - **Updated:** the plan (M3 and M5 done), Paul's decisions (D4 recorded as decided), and what is not known.

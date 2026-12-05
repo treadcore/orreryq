@@ -1,0 +1,41 @@
+# device NVIDIA GeForce RTX 4060 Ti, sm_89, 34 SMs, 2610 MHz, 16.7 GB (16.6 free)
+# net 71-48-48-6 (world hybrid): 6102 weights (23.8 KB); play: 128 registers/thread, 48816 B shared/block, 2 blocks of 256 per SM (occupancy 33%)
+# world: treadcore's rules, 4 pillboxes, 1200 steps a duel (120 s)
+# rules: speed 4 accel 4 brake 6 turn 3; armour 100, 24 shells; gun 10 tiles at 40/s for 45 every 4 s, hit radius 0.8; vision 10; pillboxes 8 tiles for 15 every 2 s, health 60
+# gauntlet anchor-M0083: 24 of 24 files at their floors, mean share 0.838
+# census: rays:zero, 1 switch
+# gauntlet anchor-M0083@rays:zero: 24 of 24 files at their floors, mean share 0.685
+# gauntlet paired: anchor-M0083 over anchor-M0083@rays:zero +0.1530 +/- 0.0047 (6144 runs: 954 only anchor-M0083, 14 only anchor-M0083@rays:zero)
+# census: prays:zero, 1 switch
+# gauntlet anchor-M0083@prays:zero: 24 of 24 files at their floors, mean share 0.812
+# gauntlet paired: anchor-M0083 over anchor-M0083@prays:zero +0.0257 +/- 0.0022 (6144 runs: 172 only anchor-M0083, 14 only anchor-M0083@prays:zero)
+# census: body:zero, 1 switch
+# gauntlet anchor-M0083@body:zero: 24 of 24 files at their floors, mean share 0.500
+# gauntlet paired: anchor-M0083 over anchor-M0083@body:zero +0.3374 +/- 0.0061 (6144 runs: 2078 only anchor-M0083, 5 only anchor-M0083@body:zero)
+# census: compass:zero, 1 switch
+# gauntlet anchor-M0083@compass:zero: 24 of 24 files at their floors, mean share 0.745
+# gauntlet paired: anchor-M0083 over anchor-M0083@compass:zero +0.0929 +/- 0.0039 (6144 runs: 596 only anchor-M0083, 25 only anchor-M0083@compass:zero)
+# census: compass:sight, 1 switch
+# gauntlet anchor-M0083@compass:sight: 24 of 24 files at their floors, mean share 0.755
+# gauntlet paired: anchor-M0083 over anchor-M0083@compass:sight +0.0828 +/- 0.0037 (6144 runs: 534 only anchor-M0083, 25 only anchor-M0083@compass:sight)
+# census: rules:zero, 1 switch
+# gauntlet anchor-M0083@rules:zero: 24 of 24 files at their floors, mean share 0.738
+# gauntlet paired: anchor-M0083 over anchor-M0083@rules:zero +0.1003 +/- 0.0039 (6144 runs: 630 only anchor-M0083, 14 only anchor-M0083@rules:zero)
+# census: slot:zero, 1 switch
+# gauntlet anchor-M0083@slot:zero: 24 of 24 files at their floors, mean share 0.750
+# gauntlet paired: anchor-M0083 over anchor-M0083@slot:zero +0.0882 +/- 0.0038 (6144 runs: 564 only anchor-M0083, 22 only anchor-M0083@slot:zero)
+# census: route:zero, 1 switch
+# gauntlet anchor-M0083@route:zero: 24 of 24 files at their floors, mean share 0.740
+# gauntlet paired: anchor-M0083 over anchor-M0083@route:zero +0.0975 +/- 0.0039 (6144 runs: 616 only anchor-M0083, 17 only anchor-M0083@route:zero)
+# census: arcs:zero, 1 switch
+# gauntlet anchor-M0083@arcs:zero: 24 of 24 files at their floors, mean share 0.736
+# gauntlet paired: anchor-M0083 over anchor-M0083@arcs:zero +0.1017 +/- 0.0039 (6144 runs: 636 only anchor-M0083, 11 only anchor-M0083@arcs:zero)
+# census: memory:zero, 1 switch
+# gauntlet anchor-M0083@memory:zero: 24 of 24 files at their floors, mean share 0.655
+# gauntlet paired: anchor-M0083 over anchor-M0083@memory:zero +0.1831 +/- 0.0050 (6144 runs: 1132 only anchor-M0083, 7 only anchor-M0083@memory:zero)
+# census: whiskers:zero, 1 switch
+# gauntlet anchor-M0083@whiskers:zero: 24 of 24 files at their floors, mean share 0.838
+# gauntlet paired: anchor-M0083 over anchor-M0083@whiskers:zero +0.0000 +/- 0.0000 (6144 runs: 0 only anchor-M0083, 0 only anchor-M0083@whiskers:zero)
+# census: 69-70:zero, 1 switch
+# gauntlet anchor-M0083@69-70:zero: 24 of 24 files at their floors, mean share 0.838
+# gauntlet paired: anchor-M0083 over anchor-M0083@69-70:zero +0.0000 +/- 0.0000 (6144 runs: 0 only anchor-M0083, 0 only anchor-M0083@69-70:zero)

@@ -1,0 +1,613 @@
+item	brain	passed	runs	share	se	reaction_median	reaction_n	floor	holds
+B1 breach the walled base	anchor-M0083	256	256	1.0000	0.0000	35.50	256	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083	256	256	1.0000	0.0000	0.500	256	0.00	yes
+C2 an enemy behind	anchor-M0083	256	256	1.0000	0.0000	1.100	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083	239	256	0.9336	0.0156	0.500	254	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083	226	256	0.8828	0.0201	0.100	254	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083	0	256	0.0000	0.0000	0.500	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083	0	256	0.0000	0.0000	1.900	256	0.00	yes
+F1 into the trees	anchor-M0083	0	256	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+F3 the lurker in the trees	anchor-M0083	86	256	0.3359	0.0295	0.100	256	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083	254	256	0.9922	0.0055	0.200	254	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083	256	256	1.0000	0.0000	0.100	256	0.00	yes
+T1 take a pillbox	anchor-M0083	256	256	1.0000	0.0000	3.000	256	0.00	yes
+T2 take the base	anchor-M0083	248	256	0.9688	0.0109	20.70	248	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083	255	256	0.9961	0.0039	11.70	256	0.00	yes
+B1 breach the walled base	anchor-M0083@rays:zero	186	256	0.7266	0.0279	41.90	256	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083@rays:zero	256	256	1.0000	0.0000	0.500	256	0.00	yes
+C2 an enemy behind	anchor-M0083@rays:zero	256	256	1.0000	0.0000	1.100	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083@rays:zero	23	256	0.0898	0.0179	0.500	254	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083@rays:zero	228	256	0.8906	0.0195	0.100	256	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083@rays:zero	0	256	0.0000	0.0000	0.500	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083@rays:zero	0	256	0.0000	0.0000	1.900	256	0.00	yes
+F1 into the trees	anchor-M0083@rays:zero	0	256	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	anchor-M0083@rays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+F3 the lurker in the trees	anchor-M0083@rays:zero	85	256	0.3320	0.0294	0.100	256	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083@rays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083@rays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083@rays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083@rays:zero	82	256	0.3203	0.0292	0.300	256	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083@rays:zero	62	256	0.2422	0.0268	0.200	256	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083@rays:zero	255	256	0.9961	0.0039	0.200	255	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083@rays:zero	216	256	0.8438	0.0227	0.300	256	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083@rays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083@rays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083@rays:zero	256	256	1.0000	0.0000	0.200	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083@rays:zero	256	256	1.0000	0.0000	0.200	256	0.00	yes
+T1 take a pillbox	anchor-M0083@rays:zero	256	256	1.0000	0.0000	1.200	256	0.00	yes
+T2 take the base	anchor-M0083@rays:zero	255	256	0.9961	0.0039	19.20	255	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083@rays:zero	0	256	0.0000	0.0000	0.900	256	0.00	yes
+PAIRED	anchor-M0083|anchor-M0083@rays:zero	954	14	0.1530	0.0047	-	6144	-	-
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	70	0	-	-	-	256	-	B1 breach the walled base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	C1 fire at an enemy in reach
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	C2 an enemy behind
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	217	1	-	-	-	256	-	C7 a pillbox from outside its ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	1	3	-	-	-	256	-	C8 out of a pillbox's ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	C19 two pillboxes, one at a time from outside their rings
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	C21 alone: kite the one that comes for you
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	F1 into the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	F2 round the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	1	0	-	-	-	256	-	F3 the lurker in the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	K1 the beacon camp: a beacon, a castle that rises, a second to raze
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	K2 the corridors: two beacons, then the castle in the far corner
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	174	0	-	-	-	256	-	M0 one bar: round the corner to the pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	194	0	-	-	-	256	-	M1 the S maze: take the pillbox at its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	1	0	-	-	-	256	-	M2 the 5 maze: take the pillbox in its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	40	2	-	-	-	256	-	M3 the @ maze: take the pillbox at its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	N0 one bar: round the corner to its far side
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	N1 the S maze: reach its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	N2 the 5 maze: reach its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	N3 the @ maze: reach its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	0	0	-	-	-	256	-	T1 take a pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	1	8	-	-	-	256	-	T2 take the base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rays:zero	255	0	-	-	-	256	-	T3 build a base: take the ground and hold it
+B1 breach the walled base	anchor-M0083@prays:zero	256	256	1.0000	0.0000	35.50	256	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083@prays:zero	256	256	1.0000	0.0000	0.500	256	0.00	yes
+C2 an enemy behind	anchor-M0083@prays:zero	256	256	1.0000	0.0000	1.100	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083@prays:zero	102	256	0.3984	0.0306	0.500	256	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083@prays:zero	224	256	0.8750	0.0207	0.100	254	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083@prays:zero	0	256	0.0000	0.0000	0.500	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083@prays:zero	0	256	0.0000	0.0000	1.900	256	0.00	yes
+F1 into the trees	anchor-M0083@prays:zero	0	256	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	anchor-M0083@prays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+F3 the lurker in the trees	anchor-M0083@prays:zero	86	256	0.3359	0.0295	0.100	256	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083@prays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083@prays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083@prays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083@prays:zero	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083@prays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083@prays:zero	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083@prays:zero	254	256	0.9922	0.0055	0.200	254	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083@prays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083@prays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083@prays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083@prays:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+T1 take a pillbox	anchor-M0083@prays:zero	255	256	0.9961	0.0039	4.400	255	0.00	yes
+T2 take the base	anchor-M0083@prays:zero	256	256	1.0000	0.0000	20.80	256	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083@prays:zero	229	256	0.8945	0.0192	11.70	256	0.00	yes
+PAIRED	anchor-M0083|anchor-M0083@prays:zero	172	14	0.0257	0.0022	-	6144	-	-
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	B1 breach the walled base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	C1 fire at an enemy in reach
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	C2 an enemy behind
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	139	2	-	-	-	256	-	C7 a pillbox from outside its ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	5	3	-	-	-	256	-	C8 out of a pillbox's ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	C19 two pillboxes, one at a time from outside their rings
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	C21 alone: kite the one that comes for you
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	F1 into the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	F2 round the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	F3 the lurker in the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	K1 the beacon camp: a beacon, a castle that rises, a second to raze
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	K2 the corridors: two beacons, then the castle in the far corner
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	M0 one bar: round the corner to the pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	M1 the S maze: take the pillbox at its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	M2 the 5 maze: take the pillbox in its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	M3 the @ maze: take the pillbox at its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	N0 one bar: round the corner to its far side
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	N1 the S maze: reach its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	N2 the 5 maze: reach its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	0	-	-	-	256	-	N3 the @ maze: reach its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	1	0	-	-	-	256	-	T1 take a pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	0	8	-	-	-	256	-	T2 take the base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@prays:zero	27	1	-	-	-	256	-	T3 build a base: take the ground and hold it
+B1 breach the walled base	anchor-M0083@body:zero	184	256	0.7188	0.0281	2.400	256	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083@body:zero	103	256	0.4023	0.0306	0.600	112	0.00	yes
+C2 an enemy behind	anchor-M0083@body:zero	0	256	0.0000	0.0000	-	0	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083@body:zero	1	256	0.0039	0.0039	0.500	184	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083@body:zero	213	256	0.8320	0.0234	0.100	252	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083@body:zero	0	256	0.0000	0.0000	0.600	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083@body:zero	0	256	0.0000	0.0000	1.900	226	0.00	yes
+F1 into the trees	anchor-M0083@body:zero	0	256	0.0000	0.0000	0.100	30	0.00	yes
+F2 round the trees	anchor-M0083@body:zero	183	256	0.7148	0.0282	0.100	255	0.00	yes
+F3 the lurker in the trees	anchor-M0083@body:zero	18	256	0.0703	0.0160	0.100	248	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083@body:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083@body:zero	27	256	0.1055	0.0192	0.200	256	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083@body:zero	236	256	0.9219	0.0168	0.200	256	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083@body:zero	129	256	0.5039	0.0312	0.100	253	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083@body:zero	244	256	0.9531	0.0132	0.100	255	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083@body:zero	63	256	0.2461	0.0269	0.100	255	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083@body:zero	236	256	0.9219	0.0168	0.200	255	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083@body:zero	221	256	0.8633	0.0215	0.100	254	0.00	yes
+N1 the S maze: reach its end	anchor-M0083@body:zero	253	256	0.9883	0.0067	0.200	256	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083@body:zero	243	256	0.9492	0.0137	0.200	247	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083@body:zero	254	256	0.9922	0.0055	0.200	256	0.00	yes
+T1 take a pillbox	anchor-M0083@body:zero	48	256	0.1875	0.0244	1.100	218	0.00	yes
+T2 take the base	anchor-M0083@body:zero	28	256	0.1094	0.0195	2.000	229	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083@body:zero	135	256	0.5273	0.0312	0.600	256	0.00	yes
+PAIRED	anchor-M0083|anchor-M0083@body:zero	2078	5	0.3374	0.0061	-	6144	-	-
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	72	0	-	-	-	256	-	B1 breach the walled base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	153	0	-	-	-	256	-	C1 fire at an enemy in reach
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	256	0	-	-	-	256	-	C2 an enemy behind
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	238	0	-	-	-	256	-	C7 a pillbox from outside its ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	16	3	-	-	-	256	-	C8 out of a pillbox's ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	0	0	-	-	-	256	-	C19 two pillboxes, one at a time from outside their rings
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	0	0	-	-	-	256	-	C21 alone: kite the one that comes for you
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	0	0	-	-	-	256	-	F1 into the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	73	0	-	-	-	256	-	F2 round the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	68	0	-	-	-	256	-	F3 the lurker in the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	0	0	-	-	-	256	-	K1 the beacon camp: a beacon, a castle that rises, a second to raze
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	229	0	-	-	-	256	-	K2 the corridors: two beacons, then the castle in the far corner
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	20	0	-	-	-	256	-	K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	127	0	-	-	-	256	-	M0 one bar: round the corner to the pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	12	0	-	-	-	256	-	M1 the S maze: take the pillbox at its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	193	0	-	-	-	256	-	M2 the 5 maze: take the pillbox in its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	20	2	-	-	-	256	-	M3 the @ maze: take the pillbox at its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	35	0	-	-	-	256	-	N0 one bar: round the corner to its far side
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	3	0	-	-	-	256	-	N1 the S maze: reach its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	13	0	-	-	-	256	-	N2 the 5 maze: reach its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	2	0	-	-	-	256	-	N3 the @ maze: reach its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	208	0	-	-	-	256	-	T1 take a pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	220	0	-	-	-	256	-	T2 take the base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@body:zero	120	0	-	-	-	256	-	T3 build a base: take the ground and hold it
+B1 breach the walled base	anchor-M0083@compass:zero	256	256	1.0000	0.0000	2.100	256	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083@compass:zero	157	256	0.6133	0.0304	0.400	157	0.00	yes
+C2 an enemy behind	anchor-M0083@compass:zero	256	256	1.0000	0.0000	1.200	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083@compass:zero	181	256	0.7070	0.0284	0.500	256	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083@compass:zero	229	256	0.8945	0.0192	0.100	256	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083@compass:zero	0	256	0.0000	0.0000	0.500	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083@compass:zero	0	256	0.0000	0.0000	1.900	196	0.00	yes
+F1 into the trees	anchor-M0083@compass:zero	0	256	0.0000	0.0000	0.100	2	0.00	yes
+F2 round the trees	anchor-M0083@compass:zero	246	256	0.9609	0.0121	0.100	256	0.00	yes
+F3 the lurker in the trees	anchor-M0083@compass:zero	51	256	0.1992	0.0250	0.100	256	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083@compass:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083@compass:zero	251	256	0.9805	0.0086	0.100	254	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083@compass:zero	249	256	0.9727	0.0102	0.100	249	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083@compass:zero	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083@compass:zero	217	256	0.8477	0.0225	0.100	256	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083@compass:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083@compass:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083@compass:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083@compass:zero	180	256	0.7031	0.0286	0.200	249	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083@compass:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083@compass:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+T1 take a pillbox	anchor-M0083@compass:zero	256	256	1.0000	0.0000	6.400	256	0.00	yes
+T2 take the base	anchor-M0083@compass:zero	256	256	1.0000	0.0000	13.50	256	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083@compass:zero	0	256	0.0000	0.0000	0.800	256	0.00	yes
+PAIRED	anchor-M0083|anchor-M0083@compass:zero	596	25	0.0929	0.0039	-	6144	-	-
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	0	-	-	-	256	-	B1 breach the walled base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	99	0	-	-	-	256	-	C1 fire at an enemy in reach
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	0	-	-	-	256	-	C2 an enemy behind
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	69	11	-	-	-	256	-	C7 a pillbox from outside its ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	3	-	-	-	256	-	C8 out of a pillbox's ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	0	-	-	-	256	-	C19 two pillboxes, one at a time from outside their rings
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	0	-	-	-	256	-	C21 alone: kite the one that comes for you
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	0	-	-	-	256	-	F1 into the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	10	0	-	-	-	256	-	F2 round the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	36	1	-	-	-	256	-	F3 the lurker in the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	0	-	-	-	256	-	K1 the beacon camp: a beacon, a castle that rises, a second to raze
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	5	0	-	-	-	256	-	K2 the corridors: two beacons, then the castle in the far corner
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	7	0	-	-	-	256	-	K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	0	-	-	-	256	-	M0 one bar: round the corner to the pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	39	0	-	-	-	256	-	M1 the S maze: take the pillbox at its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	0	-	-	-	256	-	M2 the 5 maze: take the pillbox in its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	2	-	-	-	256	-	M3 the @ maze: take the pillbox at its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	0	-	-	-	256	-	N0 one bar: round the corner to its far side
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	76	0	-	-	-	256	-	N1 the S maze: reach its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	0	-	-	-	256	-	N2 the 5 maze: reach its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	0	-	-	-	256	-	N3 the @ maze: reach its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	0	-	-	-	256	-	T1 take a pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	0	8	-	-	-	256	-	T2 take the base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:zero	255	0	-	-	-	256	-	T3 build a base: take the ground and hold it
+B1 breach the walled base	anchor-M0083@compass:sight	256	256	1.0000	0.0000	2.100	256	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083@compass:sight	192	256	0.7500	0.0271	0.500	192	0.00	yes
+C2 an enemy behind	anchor-M0083@compass:sight	256	256	1.0000	0.0000	1.200	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083@compass:sight	181	256	0.7070	0.0284	0.500	256	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083@compass:sight	229	256	0.8945	0.0192	0.100	256	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083@compass:sight	0	256	0.0000	0.0000	0.500	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083@compass:sight	0	256	0.0000	0.0000	1.900	256	0.00	yes
+F1 into the trees	anchor-M0083@compass:sight	0	256	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	anchor-M0083@compass:sight	256	256	1.0000	0.0000	0.100	256	0.00	yes
+F3 the lurker in the trees	anchor-M0083@compass:sight	68	256	0.2656	0.0276	0.100	256	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083@compass:sight	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083@compass:sight	251	256	0.9805	0.0086	0.100	254	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083@compass:sight	249	256	0.9727	0.0102	0.100	249	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083@compass:sight	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083@compass:sight	217	256	0.8477	0.0225	0.100	256	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083@compass:sight	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083@compass:sight	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083@compass:sight	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083@compass:sight	180	256	0.7031	0.0286	0.200	249	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083@compass:sight	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083@compass:sight	256	256	1.0000	0.0000	0.100	256	0.00	yes
+T1 take a pillbox	anchor-M0083@compass:sight	256	256	1.0000	0.0000	6.400	256	0.00	yes
+T2 take the base	anchor-M0083@compass:sight	256	256	1.0000	0.0000	13.50	256	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083@compass:sight	0	256	0.0000	0.0000	0.800	256	0.00	yes
+PAIRED	anchor-M0083|anchor-M0083@compass:sight	534	25	0.0828	0.0037	-	6144	-	-
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	B1 breach the walled base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	64	0	-	-	-	256	-	C1 fire at an enemy in reach
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	C2 an enemy behind
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	69	11	-	-	-	256	-	C7 a pillbox from outside its ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	3	-	-	-	256	-	C8 out of a pillbox's ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	C19 two pillboxes, one at a time from outside their rings
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	C21 alone: kite the one that comes for you
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	F1 into the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	F2 round the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	19	1	-	-	-	256	-	F3 the lurker in the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	K1 the beacon camp: a beacon, a castle that rises, a second to raze
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	5	0	-	-	-	256	-	K2 the corridors: two beacons, then the castle in the far corner
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	7	0	-	-	-	256	-	K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	M0 one bar: round the corner to the pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	39	0	-	-	-	256	-	M1 the S maze: take the pillbox at its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	M2 the 5 maze: take the pillbox in its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	2	-	-	-	256	-	M3 the @ maze: take the pillbox at its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	N0 one bar: round the corner to its far side
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	76	0	-	-	-	256	-	N1 the S maze: reach its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	N2 the 5 maze: reach its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	N3 the @ maze: reach its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	0	-	-	-	256	-	T1 take a pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	0	8	-	-	-	256	-	T2 take the base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@compass:sight	255	0	-	-	-	256	-	T3 build a base: take the ground and hold it
+B1 breach the walled base	anchor-M0083@rules:zero	255	256	0.9961	0.0039	2.000	255	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083@rules:zero	254	256	0.9922	0.0055	0.500	254	0.00	yes
+C2 an enemy behind	anchor-M0083@rules:zero	256	256	1.0000	0.0000	1.100	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083@rules:zero	0	256	0.0000	0.0000	0.500	186	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083@rules:zero	228	256	0.8906	0.0195	0.100	256	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083@rules:zero	0	256	0.0000	0.0000	0.600	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083@rules:zero	0	256	0.0000	0.0000	1.900	256	0.00	yes
+F1 into the trees	anchor-M0083@rules:zero	0	256	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	anchor-M0083@rules:zero	254	256	0.9922	0.0055	0.100	255	0.00	yes
+F3 the lurker in the trees	anchor-M0083@rules:zero	79	256	0.3086	0.0289	0.100	256	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083@rules:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083@rules:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083@rules:zero	255	256	0.9961	0.0039	0.100	255	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083@rules:zero	194	256	0.7578	0.0268	0.100	246	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083@rules:zero	250	256	0.9766	0.0095	0.100	250	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083@rules:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083@rules:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083@rules:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083@rules:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083@rules:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083@rules:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+T1 take a pillbox	anchor-M0083@rules:zero	250	256	0.9766	0.0095	1.000	250	0.00	yes
+T2 take the base	anchor-M0083@rules:zero	209	256	0.8164	0.0242	1.600	252	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083@rules:zero	0	256	0.0000	0.0000	0.500	256	0.00	yes
+PAIRED	anchor-M0083|anchor-M0083@rules:zero	630	14	0.1003	0.0039	-	6144	-	-
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	1	0	-	-	-	256	-	B1 breach the walled base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	2	0	-	-	-	256	-	C1 fire at an enemy in reach
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	0	0	-	-	-	256	-	C2 an enemy behind
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	239	0	-	-	-	256	-	C7 a pillbox from outside its ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	1	3	-	-	-	256	-	C8 out of a pillbox's ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	0	0	-	-	-	256	-	C19 two pillboxes, one at a time from outside their rings
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	0	0	-	-	-	256	-	C21 alone: kite the one that comes for you
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	0	0	-	-	-	256	-	F1 into the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	2	0	-	-	-	256	-	F2 round the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	8	1	-	-	-	256	-	F3 the lurker in the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	0	0	-	-	-	256	-	K1 the beacon camp: a beacon, a castle that rises, a second to raze
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	0	0	-	-	-	256	-	K2 the corridors: two beacons, then the castle in the far corner
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	1	0	-	-	-	256	-	K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	62	0	-	-	-	256	-	M0 one bar: round the corner to the pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	6	0	-	-	-	256	-	M1 the S maze: take the pillbox at its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	0	0	-	-	-	256	-	M2 the 5 maze: take the pillbox in its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	0	2	-	-	-	256	-	M3 the @ maze: take the pillbox at its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	0	0	-	-	-	256	-	N0 one bar: round the corner to its far side
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	0	0	-	-	-	256	-	N1 the S maze: reach its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	0	0	-	-	-	256	-	N2 the 5 maze: reach its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	0	0	-	-	-	256	-	N3 the @ maze: reach its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	6	0	-	-	-	256	-	T1 take a pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	47	8	-	-	-	256	-	T2 take the base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@rules:zero	255	0	-	-	-	256	-	T3 build a base: take the ground and hold it
+B1 breach the walled base	anchor-M0083@slot:zero	256	256	1.0000	0.0000	2.400	256	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083@slot:zero	256	256	1.0000	0.0000	0.500	256	0.00	yes
+C2 an enemy behind	anchor-M0083@slot:zero	256	256	1.0000	0.0000	1.100	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083@slot:zero	36	256	0.1406	0.0217	0.500	221	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083@slot:zero	207	256	0.8086	0.0246	0.100	249	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083@slot:zero	0	256	0.0000	0.0000	0.500	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083@slot:zero	0	256	0.0000	0.0000	1.900	256	0.00	yes
+F1 into the trees	anchor-M0083@slot:zero	0	256	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	anchor-M0083@slot:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+F3 the lurker in the trees	anchor-M0083@slot:zero	78	256	0.3047	0.0288	0.200	256	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083@slot:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083@slot:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083@slot:zero	210	256	0.8203	0.0240	0.100	256	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083@slot:zero	248	256	0.9688	0.0109	0.200	256	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083@slot:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083@slot:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083@slot:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083@slot:zero	250	256	0.9766	0.0095	0.200	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083@slot:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083@slot:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083@slot:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+T1 take a pillbox	anchor-M0083@slot:zero	256	256	1.0000	0.0000	1.100	256	0.00	yes
+T2 take the base	anchor-M0083@slot:zero	249	256	0.9727	0.0102	1.700	256	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083@slot:zero	0	256	0.0000	0.0000	0.500	256	0.00	yes
+PAIRED	anchor-M0083|anchor-M0083@slot:zero	564	22	0.0882	0.0038	-	6144	-	-
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	B1 breach the walled base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	C1 fire at an enemy in reach
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	C2 an enemy behind
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	208	5	-	-	-	256	-	C7 a pillbox from outside its ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	22	3	-	-	-	256	-	C8 out of a pillbox's ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	C19 two pillboxes, one at a time from outside their rings
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	C21 alone: kite the one that comes for you
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	F1 into the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	F2 round the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	12	4	-	-	-	256	-	F3 the lurker in the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	K1 the beacon camp: a beacon, a castle that rises, a second to raze
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	K2 the corridors: two beacons, then the castle in the far corner
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	46	0	-	-	-	256	-	K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	8	0	-	-	-	256	-	M0 one bar: round the corner to the pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	M1 the S maze: take the pillbox at its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	M2 the 5 maze: take the pillbox in its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	2	-	-	-	256	-	M3 the @ maze: take the pillbox at its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	6	0	-	-	-	256	-	N0 one bar: round the corner to its far side
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	N1 the S maze: reach its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	N2 the 5 maze: reach its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	N3 the @ maze: reach its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	0	0	-	-	-	256	-	T1 take a pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	7	8	-	-	-	256	-	T2 take the base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@slot:zero	255	0	-	-	-	256	-	T3 build a base: take the ground and hold it
+B1 breach the walled base	anchor-M0083@route:zero	256	256	1.0000	0.0000	2.600	256	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083@route:zero	256	256	1.0000	0.0000	0.500	256	0.00	yes
+C2 an enemy behind	anchor-M0083@route:zero	256	256	1.0000	0.0000	1.100	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083@route:zero	58	256	0.2266	0.0262	0.500	253	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083@route:zero	229	256	0.8945	0.0192	0.100	256	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083@route:zero	0	256	0.0000	0.0000	0.500	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083@route:zero	0	256	0.0000	0.0000	1.900	256	0.00	yes
+F1 into the trees	anchor-M0083@route:zero	0	256	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	anchor-M0083@route:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+F3 the lurker in the trees	anchor-M0083@route:zero	85	256	0.3320	0.0294	0.100	256	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083@route:zero	230	256	0.8984	0.0189	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083@route:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083@route:zero	255	256	0.9961	0.0039	0.100	255	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083@route:zero	246	256	0.9609	0.0121	0.100	256	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083@route:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083@route:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083@route:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083@route:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083@route:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083@route:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083@route:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+T1 take a pillbox	anchor-M0083@route:zero	118	256	0.4609	0.0312	12.60	165	0.00	yes
+T2 take the base	anchor-M0083@route:zero	256	256	1.0000	0.0000	20.50	256	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083@route:zero	0	256	0.0000	0.0000	3.600	256	0.00	yes
+PAIRED	anchor-M0083|anchor-M0083@route:zero	616	17	0.0975	0.0039	-	6144	-	-
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	B1 breach the walled base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	C1 fire at an enemy in reach
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	C2 an enemy behind
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	185	4	-	-	-	256	-	C7 a pillbox from outside its ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	3	-	-	-	256	-	C8 out of a pillbox's ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	C19 two pillboxes, one at a time from outside their rings
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	C21 alone: kite the one that comes for you
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	F1 into the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	F2 round the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	1	0	-	-	-	256	-	F3 the lurker in the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	26	0	-	-	-	256	-	K1 the beacon camp: a beacon, a castle that rises, a second to raze
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	K2 the corridors: two beacons, then the castle in the far corner
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	1	0	-	-	-	256	-	K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	10	0	-	-	-	256	-	M0 one bar: round the corner to the pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	M1 the S maze: take the pillbox at its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	M2 the 5 maze: take the pillbox in its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	2	-	-	-	256	-	M3 the @ maze: take the pillbox at its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	N0 one bar: round the corner to its far side
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	N1 the S maze: reach its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	N2 the 5 maze: reach its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	0	-	-	-	256	-	N3 the @ maze: reach its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	138	0	-	-	-	256	-	T1 take a pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	0	8	-	-	-	256	-	T2 take the base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@route:zero	255	0	-	-	-	256	-	T3 build a base: take the ground and hold it
+B1 breach the walled base	anchor-M0083@arcs:zero	252	256	0.9844	0.0078	39.20	252	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083@arcs:zero	255	256	0.9961	0.0039	0.500	255	0.00	yes
+C2 an enemy behind	anchor-M0083@arcs:zero	256	256	1.0000	0.0000	1.200	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083@arcs:zero	1	256	0.0039	0.0039	0.500	227	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083@arcs:zero	228	256	0.8906	0.0195	0.100	256	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083@arcs:zero	0	256	0.0000	0.0000	0.500	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083@arcs:zero	0	256	0.0000	0.0000	1.900	256	0.00	yes
+F1 into the trees	anchor-M0083@arcs:zero	0	256	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	anchor-M0083@arcs:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+F3 the lurker in the trees	anchor-M0083@arcs:zero	84	256	0.3281	0.0293	0.100	255	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083@arcs:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083@arcs:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083@arcs:zero	247	256	0.9648	0.0115	0.100	256	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083@arcs:zero	217	256	0.8477	0.0225	0.200	241	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083@arcs:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083@arcs:zero	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083@arcs:zero	256	256	1.0000	0.0000	0.200	256	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083@arcs:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083@arcs:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083@arcs:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083@arcs:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+T1 take a pillbox	anchor-M0083@arcs:zero	135	256	0.5273	0.0312	1.200	135	0.00	yes
+T2 take the base	anchor-M0083@arcs:zero	209	256	0.8164	0.0242	31.10	229	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083@arcs:zero	79	256	0.3086	0.0289	4.300	256	0.00	yes
+PAIRED	anchor-M0083|anchor-M0083@arcs:zero	636	11	0.1017	0.0039	-	6144	-	-
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	4	0	-	-	-	256	-	B1 breach the walled base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	1	0	-	-	-	256	-	C1 fire at an enemy in reach
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	C2 an enemy behind
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	238	0	-	-	-	256	-	C7 a pillbox from outside its ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	1	3	-	-	-	256	-	C8 out of a pillbox's ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	C19 two pillboxes, one at a time from outside their rings
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	C21 alone: kite the one that comes for you
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	F1 into the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	F2 round the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	2	0	-	-	-	256	-	F3 the lurker in the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	K1 the beacon camp: a beacon, a castle that rises, a second to raze
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	K2 the corridors: two beacons, then the castle in the far corner
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	9	0	-	-	-	256	-	K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	39	0	-	-	-	256	-	M0 one bar: round the corner to the pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	M1 the S maze: take the pillbox at its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	M2 the 5 maze: take the pillbox in its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	2	-	-	-	256	-	M3 the @ maze: take the pillbox at its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	N0 one bar: round the corner to its far side
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	N1 the S maze: reach its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	N2 the 5 maze: reach its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	0	0	-	-	-	256	-	N3 the @ maze: reach its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	121	0	-	-	-	256	-	T1 take a pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	45	6	-	-	-	256	-	T2 take the base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@arcs:zero	176	0	-	-	-	256	-	T3 build a base: take the ground and hold it
+B1 breach the walled base	anchor-M0083@memory:zero	256	256	1.0000	0.0000	29.60	256	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083@memory:zero	256	256	1.0000	0.0000	0.500	256	0.00	yes
+C2 an enemy behind	anchor-M0083@memory:zero	256	256	1.0000	0.0000	1.100	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083@memory:zero	18	256	0.0703	0.0160	0.500	240	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083@memory:zero	228	256	0.8906	0.0195	0.100	256	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083@memory:zero	0	256	0.0000	0.0000	0.500	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083@memory:zero	0	256	0.0000	0.0000	1.900	256	0.00	yes
+F1 into the trees	anchor-M0083@memory:zero	0	256	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	anchor-M0083@memory:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+F3 the lurker in the trees	anchor-M0083@memory:zero	82	256	0.3203	0.0292	0.100	256	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083@memory:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083@memory:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083@memory:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083@memory:zero	60	256	0.2344	0.0265	0.200	211	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083@memory:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083@memory:zero	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083@memory:zero	29	256	0.1133	0.0198	0.100	197	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083@memory:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083@memory:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083@memory:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083@memory:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+T1 take a pillbox	anchor-M0083@memory:zero	246	256	0.9609	0.0121	4.300	252	0.00	yes
+T2 take the base	anchor-M0083@memory:zero	15	256	0.0586	0.0147	17.40	15	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083@memory:zero	17	256	0.0664	0.0156	3.600	239	0.00	yes
+PAIRED	anchor-M0083|anchor-M0083@memory:zero	1132	7	0.1831	0.0050	-	6144	-	-
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	B1 breach the walled base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	C1 fire at an enemy in reach
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	C2 an enemy behind
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	221	0	-	-	-	256	-	C7 a pillbox from outside its ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	1	3	-	-	-	256	-	C8 out of a pillbox's ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	C19 two pillboxes, one at a time from outside their rings
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	C21 alone: kite the one that comes for you
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	F1 into the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	F2 round the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	4	0	-	-	-	256	-	F3 the lurker in the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	K1 the beacon camp: a beacon, a castle that rises, a second to raze
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	K2 the corridors: two beacons, then the castle in the far corner
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	196	0	-	-	-	256	-	M0 one bar: round the corner to the pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	M1 the S maze: take the pillbox at its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	M2 the 5 maze: take the pillbox in its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	227	2	-	-	-	256	-	M3 the @ maze: take the pillbox at its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	N0 one bar: round the corner to its far side
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	N1 the S maze: reach its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	N2 the 5 maze: reach its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	0	0	-	-	-	256	-	N3 the @ maze: reach its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	10	0	-	-	-	256	-	T1 take a pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	235	2	-	-	-	256	-	T2 take the base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@memory:zero	238	0	-	-	-	256	-	T3 build a base: take the ground and hold it
+B1 breach the walled base	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	35.50	256	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	0.500	256	0.00	yes
+C2 an enemy behind	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	1.100	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083@whiskers:zero	239	256	0.9336	0.0156	0.500	254	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083@whiskers:zero	226	256	0.8828	0.0201	0.100	254	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083@whiskers:zero	0	256	0.0000	0.0000	0.500	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083@whiskers:zero	0	256	0.0000	0.0000	1.900	256	0.00	yes
+F1 into the trees	anchor-M0083@whiskers:zero	0	256	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+F3 the lurker in the trees	anchor-M0083@whiskers:zero	86	256	0.3359	0.0295	0.100	256	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083@whiskers:zero	254	256	0.9922	0.0055	0.200	254	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+T1 take a pillbox	anchor-M0083@whiskers:zero	256	256	1.0000	0.0000	3.000	256	0.00	yes
+T2 take the base	anchor-M0083@whiskers:zero	248	256	0.9688	0.0109	20.70	248	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083@whiskers:zero	255	256	0.9961	0.0039	11.70	256	0.00	yes
+PAIRED	anchor-M0083|anchor-M0083@whiskers:zero	0	0	0.0000	0.0000	-	6144	-	-
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	B1 breach the walled base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	C1 fire at an enemy in reach
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	C2 an enemy behind
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	C7 a pillbox from outside its ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	C8 out of a pillbox's ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	C19 two pillboxes, one at a time from outside their rings
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	C21 alone: kite the one that comes for you
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	F1 into the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	F2 round the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	F3 the lurker in the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	K1 the beacon camp: a beacon, a castle that rises, a second to raze
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	K2 the corridors: two beacons, then the castle in the far corner
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	M0 one bar: round the corner to the pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	M1 the S maze: take the pillbox at its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	M2 the 5 maze: take the pillbox in its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	M3 the @ maze: take the pillbox at its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	N0 one bar: round the corner to its far side
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	N1 the S maze: reach its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	N2 the 5 maze: reach its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	N3 the @ maze: reach its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	T1 take a pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	T2 take the base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@whiskers:zero	0	0	-	-	-	256	-	T3 build a base: take the ground and hold it
+B1 breach the walled base	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	35.50	256	0.00	yes
+C1 fire at an enemy in reach	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	0.500	256	0.00	yes
+C2 an enemy behind	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	1.100	256	0.00	yes
+C7 a pillbox from outside its ring	anchor-M0083@69-70:zero	239	256	0.9336	0.0156	0.500	254	0.00	yes
+C8 out of a pillbox's ring	anchor-M0083@69-70:zero	226	256	0.8828	0.0201	0.100	254	0.00	yes
+C19 two pillboxes, one at a time from outside their rings	anchor-M0083@69-70:zero	0	256	0.0000	0.0000	0.500	256	0.00	yes
+C21 alone: kite the one that comes for you	anchor-M0083@69-70:zero	0	256	0.0000	0.0000	1.900	256	0.00	yes
+F1 into the trees	anchor-M0083@69-70:zero	0	256	0.0000	0.0000	-	0	0.00	yes
+F2 round the trees	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+F3 the lurker in the trees	anchor-M0083@69-70:zero	86	256	0.3359	0.0295	0.100	256	0.00	yes
+K1 the beacon camp: a beacon, a castle that rises, a second to raze	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K2 the corridors: two beacons, then the castle in the far corner	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M0 one bar: round the corner to the pillbox	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M1 the S maze: take the pillbox at its end	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+M2 the 5 maze: take the pillbox in its bowl	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	0.200	256	0.00	yes
+M3 the @ maze: take the pillbox at its centre	anchor-M0083@69-70:zero	254	256	0.9922	0.0055	0.200	254	0.00	yes
+N0 one bar: round the corner to its far side	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N1 the S maze: reach its end	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N2 the 5 maze: reach its bowl	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+N3 the @ maze: reach its centre	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	0.100	256	0.00	yes
+T1 take a pillbox	anchor-M0083@69-70:zero	256	256	1.0000	0.0000	3.000	256	0.00	yes
+T2 take the base	anchor-M0083@69-70:zero	248	256	0.9688	0.0109	20.70	248	0.00	yes
+T3 build a base: take the ground and hold it	anchor-M0083@69-70:zero	255	256	0.9961	0.0039	11.70	256	0.00	yes
+PAIRED	anchor-M0083|anchor-M0083@69-70:zero	0	0	0.0000	0.0000	-	6144	-	-
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	B1 breach the walled base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	C1 fire at an enemy in reach
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	C2 an enemy behind
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	C7 a pillbox from outside its ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	C8 out of a pillbox's ring
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	C19 two pillboxes, one at a time from outside their rings
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	C21 alone: kite the one that comes for you
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	F1 into the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	F2 round the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	F3 the lurker in the trees
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	K1 the beacon camp: a beacon, a castle that rises, a second to raze
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	K2 the corridors: two beacons, then the castle in the far corner
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	K3 the unravelling: round a bar to the beacon, then breach the ring and take its castle
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	M0 one bar: round the corner to the pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	M1 the S maze: take the pillbox at its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	M2 the 5 maze: take the pillbox in its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	M3 the @ maze: take the pillbox at its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	N0 one bar: round the corner to its far side
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	N1 the S maze: reach its end
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	N2 the 5 maze: reach its bowl
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	N3 the @ maze: reach its centre
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	T1 take a pillbox
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	T2 take the base
+PAIRED-ITEM	anchor-M0083|anchor-M0083@69-70:zero	0	0	-	-	-	256	-	T3 build a base: take the ground and hold it

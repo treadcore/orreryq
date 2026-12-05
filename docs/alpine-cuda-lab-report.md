@@ -22,7 +22,7 @@ The approach splits the work in two. The kernel's half is NVIDIA's open kernel m
 
 By the time of writing, the module is built, 595.45.04 for 6.18.66-0-lts. It came after two failures that this report explains: a masked package, and a build aimed at the wrong kernel. The script that does the rest is written and staged on the machine. It is also a recipe on Orrery's Machines screen, with the warning shown before Apply. Its read-only check found the card, the kernel, the headers and the built module, and named what is missing: the firmware, the sandbox and the wrapper. Section IX lists what has not run yet: the boot into CUDA mode, the test, a census against the Pascal cards, and the queue lane, which is Paul's to add.
 
-**The install (second and third editions).** Paul ran the install at 18:55. The kernel's half finished: NVIDIA's 420 MB package was downloaded and its sha256 checked, the archive was unpacked (110 files), and the GSP firmware was put in place. The user's half stopped at its first `apt-get update`, with every Ubuntu repository reported as "not signed". The cause was not missing certificates. It was the sandbox's `/tmp`. bubblewrap makes a fresh `/tmp` that only root can write to, while apt checks each repository's signature as its own user, `_apt`, through a temporary file in `/tmp`. One flag fixes it, proved on the machine's own bubblewrap (Step 5). The third run went through apt: 68 new packages and 5 upgraded, CUDA 12.9 among them, into the sandbox. It stopped on a second bug of the same kind: a link apt made, tested from Alpine's side, where it points at nothing (Step 6). The fourth run, at 19:01, installed CUDA mode (Step 7). Section III explains how Debian's apt comes to run on Alpine at all, and why the sandbox is encapsulation, not emulation (Table I). **At 19:06 saskatchewan booted into CUDA mode, and the card answers** (Step 8): NVIDIA's open module took it, a CUDA program compiled in the sandbox ran on it without an error, and crucible's island build compiled for sm_89 in 175 s. tty1 starts copal-tm, the task manager, in place of the desktop (Step 9). A job the size of the card filled 15.18 GiB of it, 96% of its 16 GB, and checked nearly two trillion words in a minute with none wrong, at 245 GB/s written and 269 GB/s read (Step 10).
+**The install (second and third editions).** Paul ran the install at 18:55. The kernel's half finished: NVIDIA's 420 MB package was downloaded and its sha256 checked, the archive was unpacked (110 files), and the GSP firmware was put in place. The user's half stopped at its first `apt-get update`, with every Ubuntu repository reported as "not signed". The cause was not missing certificates. It was the sandbox's `/tmp`. bubblewrap makes a fresh `/tmp` that only root can write to, while apt checks each repository's signature as its own user, `_apt`, through a temporary file in `/tmp`. One flag fixes it, proved on the machine's own bubblewrap (Step 5). The third run went through apt: 68 new packages and 5 upgraded, CUDA 12.9 among them, into the sandbox. It stopped on a second bug of the same kind: a link apt made, tested from Alpine's side, where it points at nothing (Step 6). The fourth run, at 19:01, installed CUDA mode (Step 7). Section III explains how Debian's apt comes to run on Alpine at all, and why the sandbox is encapsulation, not emulation (Table I). **At 19:06 saskatchewan booted into CUDA mode, and the card answers** (Step 8): NVIDIA's open module took it, a CUDA program compiled in the sandbox ran on it without an error, and crucible's island build compiled for sm_89 in 175 s. tty1 starts copal-tm, the task manager, in place of the desktop (Step 9). A job the size of the card filled 15.18 GiB of it, 96% of its 16 GB, and checked nearly two trillion words in a minute with none wrong, at 245 GB/s written and 269 GB/s read (Step 10). **And it answers as a Pascal card does** (Step 11): census-anchor-1, run on it by hand, gives the anchor's 24 gauntlet files exactly as boburner's GTX 1070 Ti did, and its census within the noise.
 
 ## I. Why a Fourth Card, and Why Alpine First
 
@@ -174,6 +174,7 @@ Every run of the script as root writes to `/var/log/alpine-cuda.log` on the mach
 | boot | 03:06:29; 19:06 | the alpine-cuda service: "nvidia 595.45.04 loaded on 6.18.66-0-lts, 1 card(s)"; tty1 a text login | finished | — |
 | test | 03:07:51 | over ssh, as the user (`docs/alpine-cuda/logs/test-1.txt`): nvidia-smi, a CUDA program on the card, `make which` | crucible's plain `make`: `PILLBOXES is undefined` | the test builds as the islands do |
 | build | 03:09 | crucible as the islands build it, through `cuda-run` (`docs/alpine-cuda/logs/build-1.txt`) | finished, 175 s | — |
+| census | 03:16:59 | census-anchor-1's own commands, by hand (SK2; `sk2-census-anchor-1.txt`) | finished, 321 s: the anchor 24 of 24 files identical to boburner's | — |
 | memfill | 03:15:01 | 15.18 GiB filled and checked for a minute (`memfill-1.txt`, `memfill-1-smi.csv`) | finished: 0 words wrong | — |
 
 *Table II. The install's runs on saskatchewan, 4 December. Each run resumed where the one before stopped: what was downloaded or installed is checked, not done again.*
@@ -475,6 +476,28 @@ done: 473 passes in 60.0 s; 15.4 TB moved; 1927062241280 words checked, 0 wrong;
 2. **Its bandwidth is near what NVIDIA rates.** It wrote at 245 GB/s and read at 269 GB/s, against the 288 GB/s rated for the 4060 Ti's 128-bit GDDR6. That is 85% and 93%, from inside the sandbox. Encapsulation costs the card nothing (Table I).
 3. **It ran warm, not hot.** 117 W of its 165 W limit, 66 °C, with the fan at 36% after a minute and the SM clock at 2,760 to 2,775 MHz throughout.
 
+**Step 11, the same answers as a Pascal card (SK2).** The first test of the card for treadcore's own work. Paul chose how it is used ("Tests by hand (Recommended)"): saskatchewan stays out of the queue, and tests run on it directly. Its first is the bench boburner ran at 13:27: **census-anchor-1**.
+- **Its own commands and its own files:** census-switches' `crucible.cu`, the Makefile, the 24 gauntlet files, and the anchor M0083 (sha256 c13855600bba, the vault's).
+- **Built and run on saskatchewan through `cuda-run`** (`docs/alpine-cuda/logs/sk2-census-anchor-1.txt`, and its tables in `sk2-census-anchor-1-out/`).
+- **Compared row by row** with boburner's tables of the same bench:
+
+| Table | Rows (net × file) | Identical in every column | Different |
+|---|---|---|---|
+| `plain.tsv`: the anchor by the training build | 24 | **24** | 0 |
+| `census.tsv`: the anchor and 13 variants by the census build, and the paired rows | 336 | 324 | 12, each by 1 or 2 runs of 256 |
+
+*Table IV. census-anchor-1 on the RTX 4060 Ti (sm_89, Alpine CUDA mode) against the GTX 1070 Ti (sm_61, Ubuntu), the same seed (20261204) and 256 runs a file.*
+
+1. **The anchor plays every gauntlet file exactly as it does on a Pascal card.** That holds on all 24 files: the same passes and the same median reactions.
+2. **The census reads the same within its noise.** The 12 rows that differ are variants with a sense taken away, and each differs by a run or two. The paired losses agree to a tenth of their standard error:
+   - the body 0.3374 against boburner's 0.3372;
+   - the memory 0.1831 against 0.1833;
+   - the rules 0.1003 against 0.0999;
+   - each ± about 0.004.
+
+   A different architecture rounds some steps differently, and an altered net that is near a decision takes the other branch now and then. The bar for D10 was "the same within the noise", and it is met.
+3. **The job took 321 s against boburner's 629 s.** Almost all of that is the two builds: the census build at 19:19:25, the plain one at 19:22:19. Both gauntlets, 86,016 duels, took about a second. The card's speed at training is still Table I's last row.
+
 ## VI. The Script: tools/alpine-cuda.sh
 
 One POSIX shell script that busybox's `sh` runs. Every step checks before it acts, so a second run is safe. A run after `apk upgrade` is the upgrade. With no step named, it runs check, module, sandbox, wrap and switch, then test if the module is already loaded.
@@ -518,6 +541,7 @@ A recipe now carries a `warning`. The confirmation shows it in full, in red, abo
 ## IX. What Is Not Done Yet
 
 - **Step 9 is Paul's:** `switch` again (the boot script's own log, the copal-tm hook) and the test as root, for a record that survives a boot. The kernel's own lines about the card (`dmesg | grep NVRM`) need root and are not yet read; nothing pointed at a problem.
+- **The memory's small noise, asked again here by hand** for *Where the Tank Looks* (`memnoise-1.txt`), is that report's to read.
 - **How fast the card trains is not measured.** A generation on the 4060 Ti against the Pascal cards' times is Table I's last unmeasured row.
 - **A census against the Pascal cards** has not been asked. The same net on the same seed through the gauntlet on saskatchewan and on calber, `census-anchor-1`'s switches at seed 20261204 with 256 runs, would show whether sm_89 answers what sm_61 answers. Different hardware can round differently and so take a different path. Nobody knows yet whether crucible's answers are bit-for-bit across architectures, and the census is how to find out.
 - **The lane is not added.** `cuda-lanes add saskatchewan` is Paul's decision. The trial stays on boburner, and calber and boburner keep their places. How the planner starts a fourth island's first segment is to be read in `tools/plans/treadcore.py` before the lane is added, not assumed.
@@ -530,6 +554,7 @@ A recipe now carries a `warning`. The confirmation shows it in full, in red, abo
 - **Fourth edition (4 December, 19:30):**
   - Step 8, the boot and the test: the card answers.
   - Step 10, a job the size of the card (`tools/cuda/memfill.cu`, Table III).
+  - Step 11, the same answers as a Pascal card (Table IV).
   - Copal's `/var/log` is in memory, so the log moved to `/var/lib/alpine-cuda/`.
   - The test builds crucible as the islands do.
   - copal-tm on tty1, and Step 9.
