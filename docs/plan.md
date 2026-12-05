@@ -58,8 +58,8 @@ Paul, 4 December 2026: "lets plan resuming and contining on with all knowedge an
 - **E1, the census:** M0083 leans on its body (0.34), its memory (0.18) and its rays (0.15).
 - **E3:** rays turned 30° cost 0.064, 90° cost 0.104, shuffled 0.075, mirrored 0.044 (B1 only).
 - **N1:** NEAR's senses are not what costs the challenger C7 and T3.
-- **E2, four benches of five:**
-  - Of 80 errors, 71 cost the anchor. Only noise of sd 0.05 passes, and only on four groups.
+- **E2, all five benches:**
+  - Of 100 errors, 84 cost the anchor and 15 are tolerated, mostly the smallest noise. The rules' three tolerate nothing.
   - Calibration costs the most: slot ×1.5 costs 0.173, the rays at half 0.147.
   - The losses land on T3 and C7.
   - The arcs' delays cost exactly nothing, and were proved not a fault: the gauntlet hardly exercises the arcs.
@@ -132,7 +132,7 @@ Each says what is recommended. Until Paul answers, the work goes ahead on the re
 - **D7. boburner's six queued NEAR segments (2331 to 2336).** Dropping them starts the ATTEND trial sooner by the six segments' time (about 11 hours, as estimated on 4 December). *Recommended: drop them, since the NEAR home goes on on the other two islands.*
 - **D8. M6, common random numbers on one island for a week.** M5 makes the case (0.45 against −0.05). It needs the `rescore` branch as a pull request, then an island. *Recommended: yes, on whitewolf, after the trial's first week.*
 - **D9. P1 to P5 into training.** This moves the five trial files (the pac-maze, the pac-mine, the empty gun, the siege, the endless siege) into `crucible/gauntlet/`. *Recommended: after G1, so the trial's read is not moved under it.*
-- **D10. The saskatchewan-cuda lane,** after SK2's census against boburner's run of the same bench (running since 19:21, 4 December). Paul, that evening: "perhaps treadcore can use the same cuda program and we got more GPU on treadcore and its attention, transformers. the new addition, we had things to test." *Recommended: yes, if its census matches within the noise. Its first work would be the benches waiting for calber (e2-3) and the next ATTEND benches, not an island of its own yet.*
+- **D10. DECIDED (4 December, 19:25): tests by hand.** Paul chose "Tests by hand (Recommended)": saskatchewan stays out of the queue. Once SK2's census is back, the waiting tests run on it directly, outside the queue: e2-3 first (queued behind calber; the queue's copy is left as it is, a Pascal cross-check when calber returns), then the next ATTEND and attention benches. Adding it to the queue as a lane is a later decision, after reading what the planner would do with a fourth card.
 - **D11. The one net's three questions** (from the one-net plan of 3 December), each going ahead on its recommendation:
   - the spec's base: the union of both sense sets, then the effective ones;
   - the hybrid gate everywhere: yes;
@@ -148,12 +148,7 @@ The pair's work, in the order it should be taken. IDs from *Where the Tank Looks
 
 ### 3A. The GPU line: attention, the census, the trial
 
-- **M3. E2's last bench.** Needs K2: e2-3 (the shell's nearness, input 30, and the rules' three, 32 to 34) is queued on calber-cuda.
-  - Read it with `python3 tools/bench.py QUEUE show e2-3`.
-  - Add its rows to Table VIIIb.
-  - Ask `memory:noise=0.05` again on a second bench before it is read as a finding.
-  - Republish the attention report as edition five.
-  - Re-cut its film with the E2 scene (`tools/report/attention_film.py`; the film directive).
+- **M3 follow-up: the memory's small noise, again, by hand on saskatchewan.** E2 is complete (e2-3 ran on calber at 18:58; 84 of 100 errors cost the anchor, 15 tolerated; Table VIIIb). One cell is not yet read as a finding: noise of sd 0.05 on the memory *helped* (−0.0028 ± 0.0007, z −4.0). Ask `memory:noise=0.05` again on saskatchewan's card (D10, by hand), paired against the anchor on the same card. Then re-cut the attention film with E2's scene (`tools/report/attention_film.py`; the film directive).
 - **E2b. Sight and NEAR's range.** Sight 8 and 12, and NEAR 3 and 5, need a build flag the bench does not yet vary: a census build option, then a bench.
 - **A8. Rebase `attend` onto `census-switches` 7fa4a7c**, only after `plan/crucible-pin/attend-1/` exists. Until then, a tree mid-rebase would ship crucible.cu without ATTEND to the trial.
 - **T1. The trial.** Read `plan/attend-trial.json` each day: a row a segment, with its generation, its yardstick and the gauntlet's mean. ATTEND makes about three quarters of NEAR's generations in the same time (1.36x).

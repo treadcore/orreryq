@@ -961,7 +961,7 @@ What it says, and what it does not:
 5. **NEAR's senses are not what costs C7 and T3.** The challenger holds C7 in 0.37 of its runs against the anchor's 0.93, and T3 in 0.79 against 1.00. Taking its whiskers away loses it 29 more C7 runs, and its route's bend and the waypoint's distance (69–70) a few more. So removing NEAR's senses does not win the floors back. N2 should go after them with task weights or a curriculum, not by taking senses away.
 6. **The challenger leans on no single group as the anchor does.** Every loss but the arcs' is smaller: its own body 0.061 against 0.216, its memory 0.042 against 0.183. Its arcs (0.124) matter most, the three numbers that say how far it can drive turning each way.
 
-### E2: how wrong each sense may be (four benches of five, 4 December evening)
+### E2: how wrong each sense may be (five benches, 4 December evening)
 
 **In plain words.** We fed the anchor readings that were a little wrong, one group of gauges at a time. A reading could be shaky (noise), too big or too small (scale), shifted (offset), or late (stale). The anchor tolerates almost none of it. Only the smallest shake passes, and only on four groups. Readings that are too big or too small hurt the most. As in every test so far, the two hard files, T3 and C7, are where it fails.
 
@@ -974,7 +974,7 @@ The ranges are Paul's (D4, "moderate", 4 December):
 Each of the ten groups was given each of the ten errors: 100 variants in five benches (e2-1 to e2-5), each played through the 24 gauntlet files, 256 runs a file, on the anchor's own dice (seed 20261204). Each bench's acceptance, the census build with no switch against the training build, passed 24 of 24 files.
 - The loss is the drop in the mean pass share against the unaltered anchor, ± its paired standard error.
 - An error is **tolerated** if its loss lies within 2 se of zero.
-- e2-3, the shell's nearness (30) and the rules' three (32–34), is still queued on calber; eight groups are read here.
+- e2-3, the shell's nearness (30) and the rules' three (32–34), ran last, on calber at 18:58, when Paul brought it back.
 
 | Group (inputs) | Tolerated | The smallest loss | The largest loss |
 |---|---|---|---|
@@ -986,13 +986,20 @@ Each of the ten groups was given each of the ten errors: 100 variants in five be
 | route (55–58) | noise 0.05 (−0.0007 ± 0.0009) | noise 0.1, +0.0031 ± 0.0013 | scale 0.5, +0.0832 ± 0.0037 |
 | arcs (59–61) | noise 0.05 and 0.1; late 1, 3 and 10 steps (exactly 0) | offset +0.2, +0.0067 ± 0.0014 | scale 0.5, +0.0656 ± 0.0033 |
 | memory (62–63) | noise 0.05 *helped*: −0.0028 ± 0.0007 (z −4.0) | late 1 step, +0.0031 ± 0.0010 | scale 0.5, +0.1211 ± 0.0043 |
+| the shell's nearness (30) | noise 0.05 and 0.1; scale 0.5 and 1.5, late 1, 3 and 10 steps (all five exactly 0) | offset −0.2, +0.0072 ± 0.0016 | noise 0.3, +0.0321 ± 0.0025 |
+| the rules' turn, speed and fire (32–34) | none | noise 0.05, +0.0314 ± 0.0025 | scale 1.5, +0.0959 ± 0.0038 |
 
-*Table VIIIb. E2 on M0083, eight groups of ten. `python3 tools/bench.py QUEUE show e2-N` prints each bench's rows in full, with the files that lost the most.*
+*Table VIIIb. E2 on M0083, ten groups of ten. `python3 tools/bench.py QUEUE show e2-N` prints each bench's rows in full, with the files that lost the most.*
 
 1. **Almost no error is tolerated.**
-   - Of the 80 variants, 71 cost the anchor at 2 se or more, and 8 are within 2 se of zero.
+   - Of the 100 variants, 84 cost the anchor at 2 se or more, and 15 are within 2 se of zero.
    - One, the smallest noise on the memory, helped.
-   - The tolerated eight are noise of sd 0.05 on the body's own three, the compass, the route and the arcs, noise of 0.1 on the arcs, and the arcs' three delays.
+   - The tolerated fifteen:
+     - noise of sd 0.05 on the body's own three, the compass, the route, the arcs and the shell's nearness;
+     - noise of 0.1 on the arcs and the shell's nearness;
+     - the arcs' three delays;
+     - the shell's nearness scaled or delayed.
+   - The rules' answer is read the most exactly of all. Its smallest noise costs 0.031, the largest loss any group takes from noise of sd 0.05.
 2. **Calibration costs the most.** Scale and offset errors are the dearest in every group:
    - the slot read 1.5 times too big, 0.173;
    - its own speed, armour and gun 1.5 times, 0.162;
@@ -1002,14 +1009,16 @@ Each of the ten groups was given each of the ten errors: 100 variants in five be
 
    The net is saturated (Section VIII: 97.5% of hidden units past |tanh| 0.99), so it reads levels, not differences. A reading 50% off moves units across the point where they switch. This bears on the one net (U2). A sense measured differently in treadcore and in crucible is a different sense to this net, and the parity tolerance of 1e-5 is the right one.
 3. **Late costs less than wrong, but the rays and the slot pay even a step late.** One step (0.1 s) costs the slot 0.011, the memory 0.003 and the body 0.0015, and puts the rays on the line. Ten steps cost the pillbox rays 0.053, the compass 0.045 and the slot 0.041.
-4. **The losses land on T3 and C7.** In 66 of the 71 costly variants, the file that lost the most runs is T3 (take the ground and hold it) or C7 (a pillbox from outside its ring). These are the same two floors the NEAR home fails (Section XIII, N1). The anchor holds them only while its senses are exactly as trained.
+4. **The losses land on T3 and C7.** In 78 of the 84 costly variants, the file that lost the most runs is T3 (take the ground and hold it) or C7 (a pillbox from outside its ring). These are the same two floors the NEAR home fails (Section XIII, N1). The anchor holds them only while its senses are exactly as trained.
 5. **The arcs a second late cost exactly nothing, and it is not a fault.** The arcs' three rows are equal to the anchor's in every file: the same passes and the same median reaction. That looked like a switch that never reached its inputs, so it was checked before being read.
    - **The switch is sound.** `census_in` runs after the senses are written and before `think()` (`crucible.cu`:1369). It keeps the last 11 steps of every input. The census build's log shows each switch parsed.
    - **The net does react to late arcs.** Recorded trials were replayed through M0083 with the arcs delayed. On the siege (trial 0028, P4, not a gauntlet file), the tank's command changes on 73 of 2,069 steps at one step late and 401 at ten.
    - **The gauntlet hardly exercises them.** On B1 (trial 0001), M0083's arcs read 1.0 at every step, because nothing stands within 1.5 s of its path. On T3 (trial 0019) they read 1.0 throughout. A late 1.0 is a 1.0. On M3, the @ maze, the arcs read below 1.0 on 396 of 900 steps and change on 72, but late arcs change the tank's command on only 3 to 27 steps. That is too few to change a pass or a median reaction time.
 
+   The shell's nearness (input 30) reads the same way. It is 0 whenever no enemy shell is near, which is nearly always, so scaled or late it costs exactly nothing; shifted or noised, it costs.
+
    So the anchor reads its arcs mostly as a constant. That is why scaling or shifting them costs (0.066 at half) and delaying them does not. Read as tolerance, the arcs' zeros say more about the gauntlet than about the arcs. *Replay: `python3 tools/report/late_senses.py QUEUE TRIAL FILE [NET] [GROUP] [K,...]`, for any recorded trial and any group (it reads the trial's trace through montage's `Trace` and `Net`).*
-6. **A little noise on the memory helped,** −0.0028 ± 0.0007 (z −4.0): the anchor lost no runs anywhere and gained a few. One bench is not enough to call it useful. It is asked again with e2-3's results before it is read.
+6. **A little noise on the memory helped,** −0.0028 ± 0.0007 (z −4.0): the anchor lost no runs anywhere and gained a few. One bench is not enough to call it useful. It is asked again on a second card, saskatchewan's RTX 4060 Ti, run by hand outside the queue (Paul, 4 December: "Tests by hand"), before it is read.
 
 **What E2 means for the plan.** A net trained on exact senses is brittle to their calibration. E5 (W3 in the plan), with E2's values drawn afresh in every run, is the way to make one tolerate errors. Until then, any change to how a sense is measured is a change to the net, and it goes through the gauntlet like one.
 
@@ -1319,7 +1328,7 @@ The trial's own segments start after boburner's six queued NEAR segments (2331 t
 | L3 | brain-3: a segment ships the crucible.cu of its version, by hash, not the live file | done | — | — | 4 Dec | done 4 December: plan.json pins brain-3 (crucible.cu 80c8dfa6b2f8); the keeper took it at 12:34 |
 | M1 | switches on the inputs in a census build: zero, hold, stale, noise, delay, turn, mirror, shuffle | done | — | — | 4 Dec | done 4 December (treadcore PR #7): no switch, 24 of 24 files as the training build, on boburner |
 | M2 | E1: each group, then each input, zeroed, held and stale, anchor and challenger | done | — | — | 4 Dec | done 4 December: the anchor (Fig. 14) and the challenger (Fig. 16), each group ± se |
-| M3 | E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges (4 December: eight groups of ten read, Table VIIIb; e2-3, the shell and the rules, queued; sight and NEAR's range need E2b's build flag) | the bench | M2, D4 | 3 | 7 Dec to 10 Dec | the range each sense may be wrong in |
+| M3 | E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges | done | — | — | 4 Dec | done 4 December (e2-1..e2-5): 84 of 100 errors cost the anchor, 15 tolerated; calibration costs most (Table VIIIb); sight and NEAR's range wait for E2b |
 | M4 | E3: the ray slots turned, mirrored on mirrored maps, shuffled; the prediction written first | done | — | — | 4 Dec | done 4 December (first read): turned 30 deg 0.064, 90 deg 0.104, shuffled 0.075, mirrored 0.044 (B1 only) |
 | M5 | a population scored twice on two seeds; the rank correlation of the two | done | — | — | 4 Dec | done 4 December (rescore-1): today -0.05, the parents no better than chance; with common random numbers 0.45 |
 | M6 | common random numbers behind a switch: one island a week against the others | an island | M5 | 7 | 7 Dec to 14 Dec | the rank correlation, and the gauntlet, with and without |
@@ -1390,7 +1399,7 @@ Still Paul's:
 - The net's share of a generation's time: never timed alone, and at most 55%.
 - Why the NEAR home's nets lose C7 and T3. N1 says it is not NEAR's senses; E2 says the anchor holds them only with its senses exact.
 - Whether common random numbers make better parents, not only steadier rankings (M6).
-- The shell's nearness and the rules' errors (e2-3), and whether the memory's small noise helps on a second bench.
+- Whether the memory's small noise helps on a second card.
 - Why pillboxes taken a run fell in the maze home (Fig. 5).
 - How each thread's world splits between registers and local memory (`-Xptxas -v` would say).
 
@@ -1403,10 +1412,10 @@ The second and third editions were made the same day, at Paul's request.
 *Diagram 121. The editions of 4 December, in order.*
 
 The fourth edition, the evening of 4 December (Paul: "Do all your previous assignments in a well documented fashion"):
-- **New:** Section XIII's E2, eight groups of ten errors (Table VIIIb): almost nothing is tolerated, calibration costs the most, and the losses land on T3 and C7. The arcs' delays, which cost exactly nothing, were checked against recorded trials before they were read: the switch is sound, and the gauntlet hardly exercises the arcs.
+- **New:** Section XIII's E2, all ten groups of ten errors (Table VIIIb; e2-3 came in at 19:07): almost nothing is tolerated, calibration costs the most, and the losses land on T3 and C7. The arcs' delays, which cost exactly nothing, were checked against recorded trials before they were read: the switch is sound, and the gauntlet hardly exercises the arcs.
 - **New:** selection's reliability (M5, Table VIIIc): today the two scorings rank-correlate at −0.05, so the parents are picked no better than chance; with common random numbers, 0.45.
 - **New:** attend-2 and attend-off-1 in Section XV: the clamped build matches attend-1, and the `attend` branch costs nothing while ATTEND is off.
-- **Updated:** the plan (M5 done, M3 eight of ten), Paul's decisions (D4 recorded as decided), and what is not known.
+- **Updated:** the plan (M3 and M5 done), Paul's decisions (D4 recorded as decided), and what is not known.
 
 The first results, the same afternoon (the third edition, updated):
 - **New:** Section XIII's second census and the challenger's (Figs. 15 and 16): E3's turn and shuffle cost the MLP as predicted; the mirror is nearly passed (B1 aside); NEAR's senses are not what costs C7 and T3 (N1).

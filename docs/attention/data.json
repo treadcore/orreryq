@@ -54479,20 +54479,17 @@
    {
     "id": "M3",
     "phase": "Measure",
-    "short": "E2, values within ranges (8 of 10 read)",
-    "task": "E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges (4 December: eight groups of ten read, Table VIIIb; e2-3, the shell and the rules, queued; sight and NEAR's range need E2b's build flag)",
-    "who": "bench",
-    "days": 3,
-    "needs": [
-     "M2",
-     "D4"
-    ],
-    "done": "the range each sense may be wrong in",
-    "start": 0,
-    "end": 3,
+    "short": "E2, values within ranges (done)",
+    "task": "E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges",
+    "who": "done",
+    "days": 1,
+    "needs": [],
+    "done": "done 4 December (e2-1..e2-5): 84 of 100 errors cost the anchor, 15 tolerated; calibration costs most (Table VIIIb); sight and NEAR's range wait for E2b",
+    "start": -3,
+    "end": -2,
     "by": null,
-    "from": "2026-12-07",
-    "to": "2026-12-10",
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
