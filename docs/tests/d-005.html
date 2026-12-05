@@ -1,0 +1,43 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.plf .box { fill: var(--tile); stroke: var(--line); stroke-width: 1.5; }
+.plf .box-on { fill: var(--tile); stroke: var(--s1); stroke-width: 2.5; }
+.plf .box-warn { fill: var(--tile); stroke: var(--s2); stroke-width: 2.5; }
+.plf .box-ok { fill: var(--tile); stroke: var(--s3); stroke-width: 2.5; }
+.plf .arr { stroke: var(--dim); stroke-width: 1.6; fill: none; marker-end: url(#hd); }
+.plf .arr-on { stroke: var(--s1); stroke-width: 2; fill: none; marker-end: url(#hd1); }
+.plf .t-h { font-size: 14px; font-weight: 600; }
+.plf .t-s { font-size: 12px; fill: var(--dim); }
+.plf .t-v { font-family: var(--mono); font-size: 12px; }
+</style><style>
+@keyframes tdl-wave { 0%, 100% { opacity: .25; } 12% { opacity: 1; } 40% { opacity: .25; } }
+@keyframes tdl-flow { 0% { stroke-dashoffset: 24; } 100% { stroke-dashoffset: 0; } }
+@keyframes tdl-dim { 0%, 30% { opacity: 1; } 45%, 85% { opacity: .12; } 100% { opacity: 1; } }
+@keyframes tdl-grow { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.plf .tdl-wave { animation: tdl-wave 4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .tdl-flow { stroke-dasharray: 4 8; animation: tdl-flow 1s linear infinite; }
+.plf .tdl-dim { animation: tdl-dim 6s ease-in-out infinite; }
+.plf .tdl-grow { animation: tdl-grow 3s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) { .plf .tdl-wave, .plf .tdl-flow, .plf .tdl-dim, .plf .tdl-grow { animation: none; opacity: 1; transform: none; } }
+</style><div class="scroll"><svg viewBox="0 0 900 220" role="img" aria-label="The first test: a million pairs added on the card and checked on the host, none wrong."><defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--dim)"/></marker><marker id="hd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s1)"/></marker></defs><rect x="6" y="8" width="192" height="204" rx="5" style="fill:var(--tile);stroke:var(--line);stroke-width:1"/><text x="11" y="20" style="font-size:10.5px;fill:var(--dim);font-weight:400">the game</text><rect x="17" y="25" width="170" height="183" rx="5" style="fill:none;stroke:var(--s1);stroke-width:2.2"/><text x="22" y="37" style="font-size:10.5px;fill:var(--ink);font-weight:650">the fleet</text><rect x="28" y="42" width="148" height="162" rx="5" style="fill:none;stroke:var(--line);stroke-width:1"/><text x="33" y="54" style="font-size:10.5px;fill:var(--dim);font-weight:400">an island</text><rect x="39" y="59" width="126" height="141" rx="5" style="fill:none;stroke:var(--line);stroke-width:1"/><text x="44" y="71" style="font-size:10.5px;fill:var(--dim);font-weight:400">a generation</text><rect x="50" y="76" width="104" height="120" rx="5" style="fill:none;stroke:var(--line);stroke-width:1"/><text x="55" y="88" style="font-size:10.5px;fill:var(--dim);font-weight:400">a run</text><rect x="61" y="93" width="82" height="99" rx="5" style="fill:none;stroke:var(--line);stroke-width:1"/><text x="66" y="105" style="font-size:10.5px;fill:var(--dim);font-weight:400">a step</text><rect x="72" y="110" width="60" height="78" rx="5" style="fill:none;stroke:var(--line);stroke-width:1"/><text x="77" y="122" style="font-size:10.5px;fill:var(--dim);font-weight:400">the net</text><line x1="208" y1="8" x2="208" y2="212" style="stroke:var(--line);stroke-width:1;stroke-dasharray:2 4"/><rect x="218.0" y="30.0" width="145.5" height="88.0" rx="6" class="box"/><text x="227.0" y="47.0" text-anchor="start" class="" style="font-size:12.5px;fill:var(--ink);font-weight:600">the host</text><text x="227.0" y="63.0" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400">1,048,576 pairs:</text><text x="227.0" y="77.5" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400">a[i] = i, b[i] = 2i</text><rect x="393.5" y="30.0" width="145.5" height="88.0" rx="6" class="box"/><text x="402.5" y="47.0" text-anchor="start" class="" style="font-size:12.5px;fill:var(--ink);font-weight:600">the card&#x27;s memory</text><text x="402.5" y="63.0" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400">cudaMallocManaged:</text><text x="402.5" y="77.5" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400">one address space</text><path d="M365.5,74.0 L391.5,74.0" class="arr"/><text x="378.5" y="69.0" text-anchor="middle" class="halo" style="font-size:10.5px;fill:var(--dim);font-weight:400">copy</text><rect x="569.0" y="30.0" width="145.5" height="88.0" rx="6" class="box"/><text x="578.0" y="47.0" text-anchor="start" class="" style="font-size:12.5px;fill:var(--ink);font-weight:600">add, on 34 SMs</text><text x="578.0" y="63.0" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400">4,096 blocks</text><text x="578.0" y="77.5" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400">of 256 threads</text><path d="M541.0,74.0 L567.0,74.0" class="arr"/><text x="554.0" y="69.0" text-anchor="middle" class="halo" style="font-size:10.5px;fill:var(--dim);font-weight:400">launch</text><rect x="744.5" y="30.0" width="145.5" height="88.0" rx="6" class="box"/><text x="753.5" y="47.0" text-anchor="start" class="" style="font-size:12.5px;fill:var(--ink);font-weight:600">the host checks</text><text x="753.5" y="63.0" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400">c[i] == 3i,</text><text x="753.5" y="77.5" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400">every one</text><path d="M716.5,74.0 L742.5,74.0" class="arr"/><text x="729.5" y="69.0" text-anchor="middle" class="halo" style="font-size:10.5px;fill:var(--dim);font-weight:400">back</text><rect x="218.0" y="146.0" width="200.0" height="64.0" rx="6" class="box-ok"/><text x="318.0" y="179.0" text-anchor="middle" class="" style="font-size:15px;fill:var(--ink);font-weight:700">0 wrong</text><text x="318.0" y="195.0" text-anchor="middle" class="" style="font-size:10.5px;fill:var(--dim);font-weight:400">of 1,048,576 sums</text><rect x="438.0" y="146.0" width="200.0" height="64.0" rx="6" class="box-on"/><text x="538.0" y="179.0" text-anchor="middle" class="" style="font-size:15px;fill:var(--ink);font-weight:700">sm_89</text><text x="538.0" y="195.0" text-anchor="middle" class="" style="font-size:10.5px;fill:var(--dim);font-weight:400">compiled for the card</text><rect x="658.0" y="146.0" width="232.0" height="64.0" rx="6" class="box"/><text x="774.0" y="179.0" text-anchor="middle" class="" style="font-size:15px;fill:var(--ink);font-weight:700">13.2 / 12.9</text><text x="774.0" y="195.0" text-anchor="middle" class="" style="font-size:10.5px;fill:var(--dim);font-weight:400">driver CUDA / runtime</text></svg></div></div>

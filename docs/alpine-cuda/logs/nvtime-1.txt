@@ -1,0 +1,37 @@
+4064 src/crucible.cu
+8
+built in 173 s
+source file name , phase name , phase input files , phase output file , arch , tool, metric , unit
+src/crucible.cu , gcc (preprocessing 4) , src/crucible.cu  , /tmp/tmpxft_00001c54_00000000-5_crucible.cpp4.ii ,  , nvcc , 295.2750 , ms
+src/crucible.cu , cudafe++ , /tmp/tmpxft_00001c54_00000000-5_crucible.cpp4.ii  , /tmp/tmpxft_00001c54_00000000-6_crucible.cudafe1.cpp , compute_89 , nvcc , 1153.1000 , ms
+src/crucible.cu , gcc (preprocessing 1) , src/crucible.cu  , /tmp/tmpxft_00001c54_00000000-9_crucible.cpp1.ii , compute_89 , nvcc , 292.3560 , ms
+src/crucible.cu , cicc ,  /tmp/tmpxft_00001c54_00000000-9_crucible.cpp1.ii  , /tmp/tmpxft_00001c54_00000000-6_crucible.ptx , compute_89 , nvcc , 136780.6562 , ms
+src/crucible.cu , ptxas , /tmp/tmpxft_00001c54_00000000-6_crucible.ptx  , /tmp/tmpxft_00001c54_00000000-10_crucible.cubin , sm_89 , nvcc , 32233.0098 , ms
+src/crucible.cu , fatbinary , /tmp/tmpxft_00001c54_00000000-10_crucible.cubin  , /tmp/tmpxft_00001c54_00000000-3_crucible.fatbin ,  , nvcc , 69.8590 , ms
+src/crucible.cu , gcc (compiling) ,   , /tmp/tmpxft_00001c54_00000000-11_crucible.o , compute_89 , nvcc , 2859.5229 , ms
+src/crucible.cu  , nvlink , /tmp/tmpxft_00001c54_00000000-11_crucible.o  , /tmp/tmpxft_00001c54_00000000-12_crucible_dlink.cubin , sm_89 , nvcc , 4.8660 , ms
+src/crucible.cu  , fatbinary , /tmp/tmpxft_00001c54_00000000-12_crucible_dlink.cubin  , /tmp/tmpxft_00001c54_00000000-8_crucible_dlink.fatbin ,  , nvcc , 1.2490 , ms
+src/crucible.cu  , gcc (compiling) , /usr/local/cuda/bin/crt/link.stub  , /tmp/tmpxft_00001c54_00000000-13_crucible_dlink.o ,  , nvcc , 7.1400 , ms
+src/crucible.cu  , gcc (linking) , /tmp/tmpxft_00001c54_00000000-13_crucible_dlink.o /tmp/tmpxft_00001c54_00000000-11_crucible.o  , crucible ,  , nvcc , 42.8590 , ms
+ , nvcc (driver) ,  , crucible ,  , nvcc , 0.4531 , ms
+_NVVM_BRANCH_=nvvm
+_SPACE_=
+_CUDART_=cudart
+bin
+bin
+_TARGET_SIZE_=
+_TARGET_DIR_=
+x86_64-linux
+..
+bin
+libdevice
+lib
+bin
+include"
+LIBRARIES=
+CUDAFE_FLAGS=
+PTXAS_FLAGS=
+gcc
+cudafe++
+gcc
+0

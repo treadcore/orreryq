@@ -142,6 +142,7 @@ The pair's work, in the order it should be taken. IDs from *Where the Tank Looks
 
 ### 3A. The GPU line: attention, the census, the trial
 
+- **The tests' film** (*Every Test, and What It Says About the Nets*, published 4 December, https://claude.ai/artifact/7Y3tr4fLp61nih9htLJu7U): its storyboard from the report's twelve tests and its two animated diagrams, stills first, by the film directive.
 - **The attention film:** re-cut with E2's scene and the memory's T2 effect (`tools/report/attention_film.py`; the film directive). E2 is complete, and its one helpful cell was asked again by hand on saskatchewan: it helps T2 alone, and T3 sets the limit (the report's finding 6).
 - **E2b. Sight and NEAR's range.** Sight 8 and 12, and NEAR 3 and 5, need a build flag the bench does not yet vary: a census build option, then a bench.
 - **A8. Rebase `attend` onto `census-switches` 7fa4a7c**, only after `plan/crucible-pin/attend-1/` exists. Until then, a tree mid-rebase would ship crucible.cu without ATTEND to the trial.

@@ -1,0 +1,43 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.plf .box { fill: var(--tile); stroke: var(--line); stroke-width: 1.5; }
+.plf .box-on { fill: var(--tile); stroke: var(--s1); stroke-width: 2.5; }
+.plf .box-warn { fill: var(--tile); stroke: var(--s2); stroke-width: 2.5; }
+.plf .box-ok { fill: var(--tile); stroke: var(--s3); stroke-width: 2.5; }
+.plf .arr { stroke: var(--dim); stroke-width: 1.6; fill: none; marker-end: url(#hd); }
+.plf .arr-on { stroke: var(--s1); stroke-width: 2; fill: none; marker-end: url(#hd1); }
+.plf .t-h { font-size: 14px; font-weight: 600; }
+.plf .t-s { font-size: 12px; fill: var(--dim); }
+.plf .t-v { font-family: var(--mono); font-size: 12px; }
+</style><style>
+@keyframes tdl-wave { 0%, 100% { opacity: .25; } 12% { opacity: 1; } 40% { opacity: .25; } }
+@keyframes tdl-flow { 0% { stroke-dashoffset: 24; } 100% { stroke-dashoffset: 0; } }
+@keyframes tdl-dim { 0%, 30% { opacity: 1; } 45%, 85% { opacity: .12; } 100% { opacity: 1; } }
+@keyframes tdl-grow { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.plf .tdl-wave { animation: tdl-wave 4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .tdl-flow { stroke-dasharray: 4 8; animation: tdl-flow 1s linear infinite; }
+.plf .tdl-dim { animation: tdl-dim 6s ease-in-out infinite; }
+.plf .tdl-grow { animation: tdl-grow 3s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) { .plf .tdl-wave, .plf .tdl-flow, .plf .tdl-dim, .plf .tdl-grow { animation: none; opacity: 1; transform: none; } }
+</style><div class="scroll"><svg viewBox="0 0 900 190" role="img" aria-label="The two compare benches: route-sight answers the same but slower, and is dropped; the attend branch off costs nothing."><defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--dim)"/></marker><marker id="hd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s1)"/></marker></defs><rect x="6" y="8" width="192" height="174" rx="5" style="fill:var(--tile);stroke:var(--line);stroke-width:1"/><text x="11" y="20" style="font-size:10.5px;fill:var(--dim);font-weight:400">the game</text><rect x="17" y="25" width="170" height="153" rx="5" style="fill:none;stroke:var(--line);stroke-width:1"/><text x="22" y="37" style="font-size:10.5px;fill:var(--dim);font-weight:400">the fleet</text><rect x="28" y="42" width="148" height="132" rx="5" style="fill:none;stroke:var(--line);stroke-width:1"/><text x="33" y="54" style="font-size:10.5px;fill:var(--dim);font-weight:400">an island</text><rect x="39" y="59" width="126" height="111" rx="5" style="fill:none;stroke:var(--s1);stroke-width:2.2"/><text x="44" y="71" style="font-size:10.5px;fill:var(--ink);font-weight:650">a generation</text><rect x="50" y="76" width="104" height="90" rx="5" style="fill:none;stroke:var(--line);stroke-width:1"/><text x="55" y="88" style="font-size:10.5px;fill:var(--dim);font-weight:400">a run</text><rect x="61" y="93" width="82" height="69" rx="5" style="fill:none;stroke:var(--line);stroke-width:1"/><text x="66" y="105" style="font-size:10.5px;fill:var(--dim);font-weight:400">a step</text><rect x="72" y="110" width="60" height="48" rx="5" style="fill:none;stroke:var(--line);stroke-width:1"/><text x="77" y="122" style="font-size:10.5px;fill:var(--dim);font-weight:400">the net</text><line x1="208" y1="8" x2="208" y2="182" style="stroke:var(--line);stroke-width:1;stroke-dasharray:2 4"/><rect x="218.0" y="20.0" width="326.0" height="110.0" rx="6" class="box-warn"/><text x="227.0" y="37.0" text-anchor="start" class="" style="font-size:12.5px;fill:var(--ink);font-weight:600">route-1: route-sight (best-first)</text><text x="227.0" y="53.0" text-anchor="start" class="" style="font-size:10.5px;fill:var(--dim);font-weight:400">60% fewer hull tests, on the Mac</text><text x="227.0" y="67.0" text-anchor="start" class="" style="font-size:10.5px;fill:var(--dim);font-weight:400">the same answers, 24 of 24 files</text><text x="227.0" y="81.0" text-anchor="start" class="" style="font-size:10.5px;fill:var(--dim);font-weight:400">62.5 s a generation to 71.3 s: +14%</text><text x="227.0" y="95.0" text-anchor="start" class="" style="font-size:10.5px;fill:var(--dim);font-weight:400">dropped</text><rect x="564.0" y="20.0" width="326.0" height="110.0" rx="6" class="box-ok"/><text x="573.0" y="37.0" text-anchor="start" class="" style="font-size:12.5px;fill:var(--ink);font-weight:600">attend-off-1: the attend branch, off</text><text x="573.0" y="53.0" text-anchor="start" class="" style="font-size:10.5px;fill:var(--dim);font-weight:400">built without ATTEND, against the pin</text><text x="573.0" y="67.0" text-anchor="start" class="" style="font-size:10.5px;fill:var(--dim);font-weight:400">the same answers, 24 of 24 files</text><text x="573.0" y="81.0" text-anchor="start" class="" style="font-size:10.5px;fill:var(--dim);font-weight:400">62.4 s and 62.4 s</text><text x="573.0" y="95.0" text-anchor="start" class="" style="font-size:10.5px;fill:var(--dim);font-weight:400">safe to merge</text><text x="218.0" y="160.0" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400">A compare bench builds two sources, plays the anchor through the gauntlet with each, and times two generations.</text><text x="218.0" y="178.0" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400">A change that is only for speed must answer exactly as before; then the clock decides.</text></svg></div></div>
