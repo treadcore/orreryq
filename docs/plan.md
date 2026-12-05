@@ -74,8 +74,8 @@ Paul, 4 December 2026: "lets plan resuming and contining on with all knowedge an
 **saskatchewan (Alpine CUDA mode):**
 - Everything is built and pushed (orrery bc93f9a): `tools/alpine-cuda.sh`, three Machines recipes, and the queue's `wrap`.
 - The open module (595.45.04) is built for the running kernel 6.18.66.
-- **The install ran** on Paul's hand, four times between 18:55 and 19:01. Two bugs of the script's were found and fixed on the way: the sandbox's `/tmp` (2c11b45), and a link read from Alpine's side. CUDA mode is installed: CUDA 12.9 in `/opt/cuda-root`, driver 595.45.04's libraries, `cuda-run`, nouveau blocked, and the boot service. The boot and the test are next. The log is kept in `docs/alpine-cuda/logs/alpine-cuda.log`.
-- The lab report is at its third edition: https://claude.ai/artifact/GiSyZbyCKXi9MqE25Paa8c. Its Table I records every run.
+- **Alpine CUDA mode is on and the card answers** (19:06). NVIDIA's open module 595.45.04 took the card; a CUDA program compiled in the sandbox ran on it; crucible's island build compiled for sm_89 in 175 s; a job filled 15.18 GiB (96% of the card) and checked two trillion words with none wrong. Copal holds `/var/log` in memory, so the script's log moved to `/var/lib/alpine-cuda/`. Every log is kept in `docs/alpine-cuda/logs/` (its README is the index).
+- The lab report is at its fourth edition: https://claude.ai/artifact/GiSyZbyCKXi9MqE25Paa8c. Its Table II records every run.
 
 ---
 
@@ -90,12 +90,12 @@ Everything here needs Paul's hands, his password, his money or his word. They ar
   - Resume boburner, whitewolf and columbia.
   - Add calber once it is cool. It ran at 88 °C today; CB2's power limit is the lasting answer.
   - Restart columbia for its kernel, from the Queue page.
-- **K3. saskatchewan into Alpine CUDA mode: the boot and the test.** Unblocks SK1 to SK5. Finish, then out and the install are done (18:54 and 19:01).
+- **K3. saskatchewan: the console and the test's record** (the boot and the test are done: the card answers, 19:06). Two commands as root:
   ```sh
-  sudo reboot                                  # the screen comes back TEXT ONLY: CUDA mode
-  sudo sh ~/orrery-recipes/alpine-cuda.sh test # after the boot
+  sudo sh ~/orrery-recipes/alpine-cuda.sh switch   # the boot script's own log, and tty1 starting copal-tm
+  sudo sh ~/orrery-recipes/alpine-cuda.sh test     # the test as root, its record kept in /var/lib/alpine-cuda/
   ```
-  Then press **Add** for saskatchewan. Nothing needs pasting: everything goes to `/var/log/alpine-cuda.log`, which the pair reads over ssh. To go back: `sudo sh ~/orrery-recipes/alpine-cuda.sh revert`, then reboot.
+  Then log out on tty1 (or reboot) to see copal-tm come up. Whether saskatchewan goes back into the queue, and how, is D10.
 - **K4. Merge treadcore's pull requests #6, then #7, then #8**, in that order, on GitHub. Unblocks: L2 is done, and treadcore's main carries the lock, the census build and ATTEND (off by default).
 - **K5. Root on calber** (calber's password, in Paul's own terminal). Unblocks CB1 and CB2.
   - NVMe and SATA health: `sudo nvme smart-log /dev/nvme0 && sudo nvme smart-log /dev/nvme1`; `for d in /dev/sd[a-f]; do sudo smartctl -H -A $d; done`.
@@ -132,7 +132,7 @@ Each says what is recommended. Until Paul answers, the work goes ahead on the re
 - **D7. boburner's six queued NEAR segments (2331 to 2336).** Dropping them starts the ATTEND trial sooner by the six segments' time (about 11 hours, as estimated on 4 December). *Recommended: drop them, since the NEAR home goes on on the other two islands.*
 - **D8. M6, common random numbers on one island for a week.** M5 makes the case (0.45 against −0.05). It needs the `rescore` branch as a pull request, then an island. *Recommended: yes, on whitewolf, after the trial's first week.*
 - **D9. P1 to P5 into training.** This moves the five trial files (the pac-maze, the pac-mine, the empty gun, the siege, the endless siege) into `crucible/gauntlet/`. *Recommended: after G1, so the trial's read is not moved under it.*
-- **D10. The saskatchewan-cuda lane,** after SK2's census against calber. *Recommended: yes, if its census matches calber's within the noise.*
+- **D10. The saskatchewan-cuda lane,** after SK2's census against boburner's run of the same bench (running since 19:21, 4 December). Paul, that evening: "perhaps treadcore can use the same cuda program and we got more GPU on treadcore and its attention, transformers. the new addition, we had things to test." *Recommended: yes, if its census matches within the noise. Its first work would be the benches waiting for calber (e2-3) and the next ATTEND benches, not an island of its own yet.*
 - **D11. The one net's three questions** (from the one-net plan of 3 December), each going ahead on its recommendation:
   - the spec's base: the union of both sense sets, then the effective ones;
   - the hybrid gate everywhere: yes;
@@ -235,12 +235,7 @@ Paul, 3 December: "consolidate the features between treadcore and the crucibles 
 ### 3C. saskatchewan: Alpine CUDA mode
 
 Everything here waits for K3.
-- **SK1. Read the install.**
-  - Read `/var/log/alpine-cuda.log` over ssh; it is readable without root.
-  - If the card is not up, `dmesg | grep NVRM`.
-  - Write the report's Steps 5 and 6 and Section IX from the log.
-  - Rebuild the page (`tools/report/all.sh`, the `alpine-cuda` line) and republish it to the same artifact.
-- **SK2. A census against calber:** census-anchor-1 (the anchor, its groups, 256 runs, seed 20261204), run through `cuda-run`, against calber's own. Equal within the noise is the bar for D10.
+- **SK2. The census on the 4060 Ti (running since 19:21, 4 December):** census-anchor-1's own commands and files (the anchor, its 12 groups, 256 runs, seed 20261204), run on saskatchewan through `cuda-run`, outside the queue, against boburner's run of the same bench. Equal file for file, or within the noise, is the bar for D10. Then a timed generation: Table I's last row in the Alpine report.
 - **SK3. The report's film,** by the film directive.
 - **SK4. The lane, on D10:** `python3 tools/machines.py cuda-lanes add saskatchewan`. It sets the host's `wrap` to `/usr/local/bin/cuda-run`, so its jobs run as `cuda-run bash -c JOB`.
 - **SK5. Orrery.app rebuilt and reinstalled,** so the Machines screen shows the recipe's warning in red. The recipes themselves come from `machines.py` and are live already.
@@ -268,6 +263,7 @@ Everything here waits for K3.
   - `think_every` and `think_order`;
   - a learned target pick;
   - `waypoint`, then the danger price.
+- **Q9. crucible's plain `make` fails on every card** at treadcore f45bf75: `PILLBOXES` is used outside the `WORLD` build (`crucible.cu`:1797). No island builds it that way, but `make` with no flags should build or say why. A treadcore pull request.
 - **Q8. treadcore-33's relay:** G37's nightly read (gauntlet-1204-0734) is kept for that session. Give it when that session or Paul asks.
 
 ### 3E. calber

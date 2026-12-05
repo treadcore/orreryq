@@ -1,0 +1,44 @@
+2026-12-05T03:15:01Z
+NVIDIA GeForce RTX 4060 Ti, sm_89, 34 SMs, memory bus 128 bits; driver CUDA 13.2, runtime 12.9
+the card: 15.57 GiB in all, 15.43 GiB free; 256 MiB kept back for the driver
+  piece  1: 1.00 GiB,   1.00 GiB taken
+  piece  2: 1.00 GiB,   2.00 GiB taken
+  piece  3: 1.00 GiB,   3.00 GiB taken
+  piece  4: 1.00 GiB,   4.00 GiB taken
+  piece  5: 1.00 GiB,   5.00 GiB taken
+  piece  6: 1.00 GiB,   6.00 GiB taken
+  piece  7: 1.00 GiB,   7.00 GiB taken
+  piece  8: 1.00 GiB,   8.00 GiB taken
+  piece  9: 1.00 GiB,   9.00 GiB taken
+  piece 10: 1.00 GiB,  10.00 GiB taken
+  piece 11: 1.00 GiB,  11.00 GiB taken
+  piece 12: 1.00 GiB,  12.00 GiB taken
+  piece 13: 1.00 GiB,  13.00 GiB taken
+  piece 14: 1.00 GiB,  14.00 GiB taken
+  piece 15: 1.00 GiB,  15.00 GiB taken
+  piece 16: 0.18 GiB,  15.18 GiB taken
+taken: 15.18 GiB in 16 pieces, 4074127360 words; the card has 256 MiB left
+pass    1: wrote 15.18 GiB in 0.067 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass    2: wrote 15.18 GiB in 0.067 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass    3: wrote 15.18 GiB in 0.067 s (245 GB/s), read and checked in 0.061 s (268 GB/s): 0 words wrong
+pass   25: wrote 15.18 GiB in 0.066 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass   50: wrote 15.18 GiB in 0.066 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass   75: wrote 15.18 GiB in 0.066 s (246 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  100: wrote 15.18 GiB in 0.066 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  125: wrote 15.18 GiB in 0.066 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  150: wrote 15.18 GiB in 0.066 s (246 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  175: wrote 15.18 GiB in 0.067 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  200: wrote 15.18 GiB in 0.067 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  225: wrote 15.18 GiB in 0.066 s (246 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  250: wrote 15.18 GiB in 0.066 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  275: wrote 15.18 GiB in 0.066 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  300: wrote 15.18 GiB in 0.066 s (246 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  325: wrote 15.18 GiB in 0.066 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  350: wrote 15.18 GiB in 0.066 s (246 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  375: wrote 15.18 GiB in 0.067 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  400: wrote 15.18 GiB in 0.066 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  425: wrote 15.18 GiB in 0.066 s (246 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  450: wrote 15.18 GiB in 0.066 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+done: 473 passes in 60.0 s; 15.4 TB moved; 1927062241280 words checked, 0 wrong; best write 247 GB/s, best read 269 GB/s
+exit 0
+2026-12-05T03:16:01Z

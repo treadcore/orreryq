@@ -55,18 +55,23 @@
 #   wrap      /usr/local/bin/cuda-run, and nvidia-smi on the machine's own PATH through it
 #   switch    CUDA MODE ON, from the next boot: nouveau blocked, the desktop autostart set
 #             aside, the boot service (alpine-cuda) that builds the module for a new kernel,
-#             loads it and makes /dev/nvidia*
+#             loads it and makes /dev/nvidia*; and the console step
+#   console   tty1's automatic login starts copal-tm, the task manager, instead of the desktop
+#             (/etc/profile.d/Z99-alpine-cuda-tm.sh; Ctrl-C or quitting it gives the shell)
 #   test      once the module is loaded: nvidia-smi, a CUDA program compiled for the card and
-#             run, and crucible built for the card
+#             run, and crucible built for the card as the islands build it
 #   upgrade   apt's upgrade inside the sandbox; then module and sandbox again (a new driver
 #             from apk brings its own .run, firmware and libraries)
 #   revert    CUDA mode off from the next boot: nouveau and the desktop back. The module, the
 #             firmware and the sandbox are kept (revert --all removes them too)
 #
-# Everything it prints also goes to /var/log/alpine-cuda.log, which the lab report quotes.
+# Everything it prints as root also goes to /var/lib/alpine-cuda/alpine-cuda.log, which the lab report
+# quotes. NOT /var/log: Copal holds /var/log in memory (a tmpfs), so a boot empties it, and the
+# first install's record went with the boot that took CUDA mode up (saskatchewan, 4 December 2026).
 set -eu
 
-LOG=/var/log/alpine-cuda.log
+STATE=/var/lib/alpine-cuda
+LOG=$STATE/alpine-cuda.log
 R=/opt/cuda-root
 CACHE=/var/cache/alpine-cuda
 CONF=/etc/alpine-cuda.conf
@@ -74,6 +79,7 @@ MODPROBE=/etc/modprobe.d/alpine-cuda.conf
 AUTOSTART=/etc/copal/autostart-desktop
 BOOT=/usr/local/sbin/alpine-cuda-boot
 SERVICE=/etc/init.d/alpine-cuda
+TM=/etc/profile.d/Z99-alpine-cuda-tm.sh
 
 # Ubuntu 24.04.5's base image, as cdimage.ubuntu.com's SHA256SUMS gives it.
 BASE=ubuntu-base-24.04.5-base-amd64.tar.gz
@@ -174,6 +180,7 @@ check() {
     else
         note "CUDA mode   off: nouveau drives the screen"
     fi
+    note "console     $( [ -f "$TM" ] && echo "tty1 starts copal-tm ($TM)" || echo "no copal-tm hook")"
     note "boot        $(rc-update show default 2>/dev/null | grep -q ' alpine-cuda ' && echo 'the alpine-cuda service in default' || echo 'no alpine-cuda service')"
     ls -l /dev/nvidia* 2>/dev/null | sed 's/^/    /' || true
 }
@@ -429,10 +436,12 @@ EOF
 K=$(uname -r)
 CONSOLE=firmware
 [ -f /etc/alpine-cuda.conf ] && . /etc/alpine-cuda.conf
-log() { echo "alpine-cuda-boot: $*"; logger -t alpine-cuda "$*" 2>/dev/null; }
+# Each boot's lines are kept in /var/lib/alpine-cuda/boot.log: syslog's /var/log is in memory on Copal.
+mkdir -p /var/lib/alpine-cuda
+log() { echo "alpine-cuda-boot: $*"; echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $*" >> /var/lib/alpine-cuda/boot.log; logger -t alpine-cuda "$*" 2>/dev/null; }
 if ! modinfo -k "$K" nvidia >/dev/null 2>&1; then
     log "no nvidia module for $K: akms install all"
-    akms install all >> /var/log/alpine-cuda.log 2>&1 || { log "akms failed for $K (/var/log/alpine-cuda.log)"; exit 1; }
+    akms install all >> /var/lib/alpine-cuda/boot.log 2>&1 || { log "akms failed for $K (/var/lib/alpine-cuda/boot.log)"; exit 1; }
 fi
 modprobe nvidia || { log "modprobe nvidia failed: dmesg | grep -i nvrm"; exit 1; }
 modprobe nvidia-uvm || log "modprobe nvidia-uvm failed"
@@ -465,7 +474,13 @@ start() {
 }
 EOF
     chmod 755 "$SERVICE"
-    run rc-update add alpine-cuda default
+    # Once only: switch is run again to take up a newer boot script or the console hook.
+    if rc-update show default 2>/dev/null | grep -q ' alpine-cuda '; then
+        note "the alpine-cuda service is in default already"
+    else
+        run rc-update add alpine-cuda default
+    fi
+    console_tm
     warning
     note "Boot to take it up:  sudo reboot"
 }
@@ -473,7 +488,7 @@ EOF
 revert() {
     need_root revert
     say "CUDA mode OFF, from the next boot"
-    rm -f "$MODPROBE"
+    rm -f "$MODPROBE" "$TM"
     [ -f "$AUTOSTART.before-cuda" ] && run mv "$AUTOSTART.before-cuda" "$AUTOSTART"
     rc-update del alpine-cuda default 2>/dev/null || true
     note "nouveau and Copal's desktop return at the next boot"
@@ -483,6 +498,43 @@ revert() {
         run apk del nvidia-src akms
         note "the module, the firmware and the sandbox removed"
     fi
+}
+
+# THE TEXT SCREEN SHOWS THE MACHINE (Paul, 4 December 2026, the first boot in CUDA mode: "it
+# booted in text mode. yay. it sits there at a prompt, already logged in. perhaps we can start
+# copal-tm"). Copal logs tty1 in by itself and starts the desktop only while
+# /etc/copal/autostart-desktop is there, which switch sets aside. A login hook in /etc/profile.d,
+# read by every login shell and acting on tty1 alone, starts copal-tm there instead: the task
+# manager, with the card's load through nvidia-smi. Three seconds first, and Ctrl-C keeps the
+# shell; quitting copal-tm gives the shell too. The trap is the shell's own, so a Ctrl-C ends the
+# countdown and not the reading of the login files. Not ~/.profile: Copal rewrites its block there.
+console_tm() {
+    cat > "$TM" <<'EOF'
+# alpine-cuda.sh switch (orrery): in Alpine CUDA mode the screen is text only, so tty1's automatic
+# login starts copal-tm, the task manager, instead of the desktop. Ctrl-C in the countdown keeps
+# the shell; quitting copal-tm gives the shell. `alpine-cuda.sh revert` removes this file.
+if [ -f /etc/modprobe.d/alpine-cuda.conf ] && [ "$(tty 2>/dev/null)" = /dev/tty1 ] \
+   && [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && [ -z "${ALPINE_CUDA_TM:-}" ]; then
+    export ALPINE_CUDA_TM=1
+    _tm=
+    for _c in "$(command -v copal-tm 2>/dev/null)" "$HOME/.local/bin/copal-tm" /usr/local/bin/copal-tm /usr/bin/copal-tm; do
+        if [ -n "$_c" ] && [ -x "$_c" ]; then _tm=$_c; break; fi
+    done
+    if [ -n "$_tm" ]; then
+        printf '\n  Alpine CUDA mode: the screen is text only.\n'
+        printf '  copal-tm in 3 seconds. Ctrl-C now for a shell; quit it (q) for a shell later.\n\n'
+        _go=1
+        trap '_go=' INT
+        sleep 3 || _go=
+        trap - INT
+        [ -n "$_go" ] && "$_tm"
+        unset _go
+    fi
+    unset _tm _c
+fi
+EOF
+    chmod 644 "$TM"
+    note "$TM: tty1 starts copal-tm"
 }
 
 # ---- the proof --------------------------------------------------------------------------------
@@ -528,8 +580,13 @@ EOF
         cp -r "$c" "$t/crucible"
         cd "$t/crucible"
         run /usr/local/bin/cuda-run make -s which
-        run /usr/local/bin/cuda-run make -s
+        # AS THE ISLANDS BUILD IT (the NEAR home's flags, from the planner's crucible_flags; its RANGES
+        # numbers have their defaults in crucible.cu). A plain `make` is no build anyone runs: at
+        # treadcore f45bf75 it fails on every card, PILLBOXES being used outside WORLD (the first
+        # test on saskatchewan, 4 December 2026).
+        run /usr/local/bin/cuda-run make -s HYBRID=1 WORLD=1 FOREST=1 NAV=1 R_NEAR=1 H=48
         ls -l crucible | sed 's/^/    /'
+        note "$(/usr/local/bin/cuda-run ./crucible --help 2>&1 | head -n1 | cut -c1-90) ..."
     else
         note "no $c: crucible's build skipped"
     fi
@@ -553,6 +610,7 @@ upgrade() {
 # Everything into the log as well, the step's own exit status kept.
 if [ -z "${ALPINE_CUDA_LOGGED:-}" ] && [ "$(id -u)" = 0 ]; then
     export ALPINE_CUDA_LOGGED=1
+    mkdir -p "$STATE"
     rc=$(mktemp)
     { sh "$0" "$@" 2>&1; echo $? > "$rc"; } | tee -a "$LOG"
     s=$(cat "$rc"); rm -f "$rc"
@@ -567,6 +625,7 @@ case "$step" in
     sandbox) sandbox ;;
     wrap)    wrap ;;
     switch)  switch ;;
+    console) need_root console; console_tm ;;
     test)    test_ ;;
     upgrade) upgrade ;;
     revert)  revert "$@" ;;
@@ -574,7 +633,7 @@ case "$step" in
     all)
         need_root
         check; module; sandbox; wrap
-        if mode_on; then note "CUDA mode is already on"; else switch; fi
+        if mode_on; then note "CUDA mode is already on"; [ -f "$TM" ] || console_tm; else switch; fi
         if [ -n "$(loaded_version)" ]; then test_; else
             say "Next: boot into CUDA mode (sudo reboot), then: sudo sh $0 test"
         fi ;;

@@ -1,0 +1,37 @@
+2026-12-05T03:07:51Z
+
+==> The test: the card through cuda-run
+    $ /usr/local/bin/cuda-run nvidia-smi
+Sat Dec  5 03:07:51 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.45.04              Driver Version: 595.45.04      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 Ti     Off |   00000000:01:00.0  On |                  N/A |
+|  0%   46C    P8              4W /  165W |      22MiB /  16380MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+    the card's compute capability: sm_89
+    $ /usr/local/bin/cuda-run nvcc -O2 -arch=sm_89 -o hello hello.cu
+    $ /usr/local/bin/cuda-run ./hello
+NVIDIA GeForce RTX 4060 Ti, sm_89, 34 SMs, 15.6 GiB; driver CUDA 13.2, runtime 12.9
+0 of 1048576 sums wrong
+    $ /usr/local/bin/cuda-run make -s which
+card sm_89, CUDA 12 (/usr/local/cuda/bin/nvcc), H=32, MINB=2
+    $ /usr/local/bin/cuda-run make -s
+src/crucible.cu(1797): error: identifier "PILLBOXES" is undefined
+1 error detected in the compilation of "src/crucible.cu".
+make: *** [Makefile:49: crucible] Error 1
+exit 2
+2026-12-05T03:07:53Z

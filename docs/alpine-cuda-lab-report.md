@@ -1,6 +1,6 @@
 # Alpine CUDA Mode: an RTX 4060 Ti under Copal's Alpine, NVIDIA's Open Module Compiled on the Machine, CUDA 12.9 in a glibc Sandbox
 
-*Paul Richeson (@Micro) · Lab Report — IEEE Format · 4 December 2026 · second edition (the first install)*
+*Paul Richeson (@Micro) · Lab Report — IEEE Format · 4 December 2026 · fourth edition (the card answers)*
 
 Paul Richeson, treadcore.org; Claude Code (Claude Opus 5.5) as the pair, on the Mac. Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
 
@@ -22,7 +22,7 @@ The approach splits the work in two. The kernel's half is NVIDIA's open kernel m
 
 By the time of writing, the module is built, 595.45.04 for 6.18.66-0-lts. It came after two failures that this report explains: a masked package, and a build aimed at the wrong kernel. The script that does the rest is written and staged on the machine. It is also a recipe on Orrery's Machines screen, with the warning shown before Apply. Its read-only check found the card, the kernel, the headers and the built module, and named what is missing: the firmware, the sandbox and the wrapper. Section IX lists what has not run yet: the boot into CUDA mode, the test, a census against the Pascal cards, and the queue lane, which is Paul's to add.
 
-**The install (second and third editions).** Paul ran the install at 18:55. The kernel's half finished: NVIDIA's 420 MB package was downloaded and its sha256 checked, the archive was unpacked (110 files), and the GSP firmware was put in place. The user's half stopped at its first `apt-get update`, with every Ubuntu repository reported as "not signed". The cause was not missing certificates. It was the sandbox's `/tmp`. bubblewrap makes a fresh `/tmp` that only root can write to, while apt checks each repository's signature as its own user, `_apt`, through a temporary file in `/tmp`. One flag fixes it, proved on the machine's own bubblewrap (Step 5). The third run went through apt: 68 new packages and 5 upgraded, CUDA 12.9 among them, into the sandbox. It stopped on a second bug of the same kind: a link apt made, tested from Alpine's side, where it points at nothing (Step 6). The fourth run, at 19:01, installed CUDA mode (Step 7). Section III explains how Debian's apt comes to run on Alpine at all. The boot and the test are next (Step 8).
+**The install (second and third editions).** Paul ran the install at 18:55. The kernel's half finished: NVIDIA's 420 MB package was downloaded and its sha256 checked, the archive was unpacked (110 files), and the GSP firmware was put in place. The user's half stopped at its first `apt-get update`, with every Ubuntu repository reported as "not signed". The cause was not missing certificates. It was the sandbox's `/tmp`. bubblewrap makes a fresh `/tmp` that only root can write to, while apt checks each repository's signature as its own user, `_apt`, through a temporary file in `/tmp`. One flag fixes it, proved on the machine's own bubblewrap (Step 5). The third run went through apt: 68 new packages and 5 upgraded, CUDA 12.9 among them, into the sandbox. It stopped on a second bug of the same kind: a link apt made, tested from Alpine's side, where it points at nothing (Step 6). The fourth run, at 19:01, installed CUDA mode (Step 7). Section III explains how Debian's apt comes to run on Alpine at all, and why the sandbox is encapsulation, not emulation (Table I). **At 19:06 saskatchewan booted into CUDA mode, and the card answers** (Step 8): NVIDIA's open module took it, a CUDA program compiled in the sandbox ran on it without an error, and crucible's island build compiled for sm_89 in 175 s. tty1 starts copal-tm, the task manager, in place of the desktop (Step 9). A job the size of the card filled 15.18 GiB of it, 96% of its 16 GB, and checked nearly two trillion words in a minute with none wrong, at 245 GB/s written and 269 GB/s read (Step 10).
 
 ## I. Why a Fourth Card, and Why Alpine First
 
@@ -110,6 +110,37 @@ From Alpine, the file cannot start. It asks for glibc's loader, and Alpine has m
 - **Disk:** `/opt/cuda-root` is 1.5 GB, of which CUDA 12.9 is 344 MB. `/var/cache/alpine-cuda` keeps 2.0 GB (NVIDIA's `.run` and what was unpacked from it, and Ubuntu's base) so a later run need not download them again.
 - **Two sets of updates:** apk's for the machine, and apt's inside the sandbox. `alpine-cuda.sh upgrade` runs both (Section VIII).
 
+### Does the sandbox slow anything? Encapsulation, not emulation
+
+Paul, once the card answered: "this process that we are using for cuda. what stages would it slow down. is this emulation / enumeration. encapsulization".
+
+**It is encapsulation.**
+- **Nothing is emulated.** Every instruction in the sandbox is the machine's own x86-64, run by the same CPU (an i7-13700F) under the same kernel. Every kernel that crucible launches runs on the card itself.
+- **Nothing is enumerated by the sandbox.** The kernel finds the card on the PCI bus at boot, as it finds any device. NVIDIA's module takes it, and the boot service makes its device files.
+- **What the sandbox changes is only what a program sees as `/`.** That is a table in the kernel, read when a path is opened, not a layer that every operation passes through.
+
+The stages, and what each costs:
+
+| Stage | Where it runs | What the sandbox adds | Measured |
+|---|---|---|---|
+| A queue job starting (`cuda-run bash -c JOB`) | bubblewrap makes the namespaces and the bind mounts, then runs the job | once, at the start | 3.4 ms a start, against 0.8 ms for a plain program: 2.6 ms more, once a job |
+| The job's CPU work: bash, make, crucible's host side | the CPU, natively; glibc 2.39 in place of musl | nothing | — |
+| Its files: the build, the nets, the results | the machine's own `/home` and `/tmp`, bind-mounted: the same disk and page cache, no copy | nothing | — |
+| Compiling crucible (nvcc, g++ 13) | the CPU, natively | nothing | the islands' build in 175 s (Step 8) |
+| The card: crucible's generations | libcuda → an ioctl on `/dev/nvidia0` → NVIDIA's module → the card, the same path as on Ubuntu | nothing | not measured yet (SK2) |
+| `nvidia-smi` (orrery's probe, copal-tm) | a short program through `cuda-run` | the same 2.6 ms | 18 ms for `nvidia-smi -L` in all |
+| The boot | the service loads the module and makes the device files | about a second (19:06:29) | — |
+| A kernel upgrade | akms builds the module for the new kernel at the first boot on it | once, minutes | not yet seen |
+
+*Table I. Each stage of a CUDA job on saskatchewan, and what the sandbox adds to it. Measured on 4 December, after the boot.*
+
+**What it does cost:**
+- The glibc libraries are loaded beside the machine's musl ones, a few megabytes a job.
+- The 3.5 GB on disk listed above.
+- The second set of updates.
+
+**What could make the card slower than a Pascal card's crucible is not the sandbox.** It would be the card itself (Ada, 34 SMs), the open kernel module (NVIDIA's recommended one for Turing and later; the Pascal cards run the proprietary 580), or a different compiler target (sm_89). SK2's census and a timed generation will say, and Table I's last unmeasured rows will be filled from them.
+
 ## IV. The Warning: a Text-Only Screen
 
 Paul asked for it to be clear, so it is printed by the script, written into the modprobe file, shown in red on the Machines screen and in the confirmation (Figs. 1 and 2), and here:
@@ -132,7 +163,7 @@ The reason is the same split as Section III, now on the graphics side. A Wayland
 
 ## V. The Steps, the Commands and What They Said
 
-Every run of the script as root writes to `/var/log/alpine-cuda.log` on the machine. A copy, taken after the fourth run, is kept with this report: `docs/alpine-cuda/logs/alpine-cuda.log` (826 lines, all four runs, with the full apt output). It is copied again after the test. The runs, in order:
+Every run of the script as root writes to `/var/log/alpine-cuda.log` on the machine. A copy, taken after the fourth run and before the boot, is kept with this report: `docs/alpine-cuda/logs/alpine-cuda.log` (826 lines, all four runs, with the full apt output). **It is the only copy.** Copal holds `/var/log` in memory, so the boot emptied it (Step 8). The script now logs to `/var/lib/alpine-cuda/`, which a boot keeps. The runs, in order:
 
 | Run | Began (UTC; local) | What it did | Where it stopped | Fixed by |
 |---|---|---|---|---|
@@ -140,8 +171,12 @@ Every run of the script as root writes to `/var/log/alpine-cuda.log` on the mach
 | 2 | 02:58:32 | the same checks; `apt-get update` began | cut off after 5 s, during the update | — |
 | 3 | 02:58:37 | `apt-get update`, 33.9 MB; 47 packages new and 4 upgraded (77.8 MB); NVIDIA's keyring and repository; CUDA 12.9's nvcc and runtime (22 packages, 96.1 MB) | `ln`: `/usr/local/cuda` "File exists" | a link seen as a link (`-L`), this edition |
 | 4 | 03:01:35 | nvcc 12.9.86; driver 595.45.04's libraries; `cuda-run`; CUDA mode on | finished: "Boot to take it up" | — |
+| boot | 03:06:29; 19:06 | the alpine-cuda service: "nvidia 595.45.04 loaded on 6.18.66-0-lts, 1 card(s)"; tty1 a text login | finished | — |
+| test | 03:07:51 | over ssh, as the user (`docs/alpine-cuda/logs/test-1.txt`): nvidia-smi, a CUDA program on the card, `make which` | crucible's plain `make`: `PILLBOXES is undefined` | the test builds as the islands do |
+| build | 03:09 | crucible as the islands build it, through `cuda-run` (`docs/alpine-cuda/logs/build-1.txt`) | finished, 175 s | — |
+| memfill | 03:15:01 | 15.18 GiB filled and checked for a minute (`memfill-1.txt`, `memfill-1-smi.csv`) | finished: 0 words wrong | — |
 
-*Table I. The install's runs on saskatchewan, 4 December. Each run resumed where the one before stopped: what was downloaded or installed is checked, not done again.*
+*Table II. The install's runs on saskatchewan, 4 December. Each run resumed where the one before stopped: what was downloaded or installed is checked, not done again.*
 
 
 **Step 1, the package is masked.** Paul ran:
@@ -286,7 +321,7 @@ ln: failed to create symbolic link '/opt/cuda-root/usr/local/cuda': File exists
 3. **The stop was the script's, not apt's.** NVIDIA's packages make `/usr/local/cuda` through `update-alternatives`: a link to `/etc/alternatives/cuda`, which is absolute. The script then tested the link from Alpine's side (`[ -e /opt/cuda-root/usr/local/cuda ]`). From there `/etc/alternatives/cuda` is Alpine's, which does not exist, so the test said no. `ln` then refused, because the link it was told to make was already there. **The fix:** a link of either kind counts (`-e` or `-L`), and is left as it is. Tested on the machine against the real link before Paul ran it again. The other places where the script tests a path in the sandbox from outside were read for the same trap: each names a real file, or a link whose target is relative and resolves from either side.
 4. **The next step was read before it ran.** The script copies eight of the driver's libraries by name. NVIDIA's 595.45.04 package has seven of them; `libnvidia-nvvm70` is not in it. The copy skips a missing library, but with `[ -f ] && cp` under `set -e`, it skipped safely only because the last name happened to be present. It is an `if` now, which does not depend on the order.
 
-**Step 7, the fourth run: CUDA mode installed.** At 03:01:35 (19:01 local), the run resumed at `/usr/local/cuda`, as Table I says:
+**Step 7, the fourth run: CUDA mode installed.** At 03:01:35 (19:01 local), the run resumed at `/usr/local/cuda`, as Table II says:
 
 ```
 ==> The user's half: /opt/cuda-root (Ubuntu 24.04.5 base, CUDA 12.9)
@@ -317,14 +352,128 @@ Nothing of CUDA mode runs until the boot.
 
 The queue had already let saskatchewan go: Paul pressed Finish, then out, and it left at 18:54:40, after its last job ended (w31591). So no job ran while the machine changed, and none is lost at the reboot.
 
-**Step 8, the boot and the test (to run).** As root, on the machine:
+**Step 8, the boot and the test: the card answers.** Paul rebooted at about 19:06 (Paul: "rebooted. test done. check it. also it booted in text mode. yay. it sits there at a prompt, already logged in."). Read over ssh, as the user:
 
 ```
-sudo reboot                     # CUDA mode starts: the screen comes back text only
-sudo sh ~/orrery-recipes/alpine-cuda.sh test
+$ uptime
+ 19:07:20 up 1 min,  0 users,  load average: 0.23, 0.11, 0.04
+$ lsmod | grep -E '^(nvidia|nouveau)'
+nvidia_uvm           1961984  0
+nvidia_drm            143360  0
+nvidia_modeset       2166784  1 nvidia_drm
+nvidia              16252928  2 nvidia_uvm,nvidia_modeset
+$ cat /sys/module/nvidia/version
+595.45.04
+$ ls -l /dev/nvidia*
+crw-rw-rw- 1 root root 234,   0 Dec  4 19:06 /dev/nvidia-uvm
+crw-rw-rw- 1 root root 234,   1 Dec  4 19:06 /dev/nvidia-uvm-tools
+crw-rw-rw- 1 root root 195,   0 Dec  4 19:06 /dev/nvidia0
+crw-rw-rw- 1 root root 195, 255 Dec  4 19:06 /dev/nvidiactl
+$ grep alpine-cuda /var/log/messages
+Dec  4 19:06:29 saskatchewan user.notice alpine-cuda: nvidia 595.45.04 loaded on 6.18.66-0-lts, 1 card(s)
 ```
 
-Then press Add for saskatchewan on the Machines page. Section IX says what the test is expected to print. Its output goes to `/var/log/alpine-cuda.log`, where this report will read it.
+1. **The open module took the card.**
+   - nouveau never loaded.
+   - NVIDIA's four modules are in.
+   - The GSP firmware was found: the module would have refused the card without it.
+   - The boot service made the four device files.
+   - tty1 came up as a text login, already logged in, as Section IV warned.
+2. **The install's log was gone.** `/var/log/alpine-cuda.log` did not exist after the boot, because Copal mounts `/var/log` as a 32 MB tmpfs (`tmpfs on /var/log type tmpfs (rw,noatime,size=32768k)`). The copy taken before the boot (Table II) is therefore the only record of the four runs. Paul's test run left no log either: nothing records a run except that file. **Fixed:**
+   - the script logs to `/var/lib/alpine-cuda/alpine-cuda.log`;
+   - the boot service keeps each boot's lines in `/var/lib/alpine-cuda/boot.log`;
+   - both survive a boot.
+3. **The test, run again by the pair** over ssh, as the user (it needs no root; `docs/alpine-cuda/logs/test-1.txt`):
+
+```
+==> The test: the card through cuda-run
+    $ /usr/local/bin/cuda-run nvidia-smi
+| NVIDIA-SMI 595.45.04              Driver Version: 595.45.04      CUDA Version: 13.2     |
+|   0  NVIDIA GeForce RTX 4060 Ti     Off |   00000000:01:00.0  On |                  N/A |
+|  0%   46C    P8              4W /  165W |      22MiB /  16380MiB |      0%      Default |
+    the card's compute capability: sm_89
+    $ /usr/local/bin/cuda-run nvcc -O2 -arch=sm_89 -o hello hello.cu
+    $ /usr/local/bin/cuda-run ./hello
+NVIDIA GeForce RTX 4060 Ti, sm_89, 34 SMs, 15.6 GiB; driver CUDA 13.2, runtime 12.9
+0 of 1048576 sums wrong
+    $ /usr/local/bin/cuda-run make -s which
+card sm_89, CUDA 12 (/usr/local/cuda/bin/nvcc), H=32, MINB=2
+    $ /usr/local/bin/cuda-run make -s
+src/crucible.cu(1797): error: identifier "PILLBOXES" is undefined
+```
+
+   **The card answers through CUDA.**
+   - A program compiled in the sandbox for sm_89 ran on the card and added a million pairs without an error.
+   - The driver speaks CUDA 13.2 and the runtime is 12.9, the same toolkit as the Pascal cards.
+   - The card has 15.6 GiB usable of its 16.
+4. **The plain `make` was the test's mistake, not Alpine's.** crucible at treadcore f45bf75 uses `PILLBOXES` outside the `WORLD` build, so a plain `make` fails on every card. No island ever builds one. The planner builds every segment with the NEAR home's flags. Built that way, through `cuda-run`, as the user (`docs/alpine-cuda/logs/build-1.txt`):
+
+```
+$ cuda-run make -s HYBRID=1 WORLD=1 FOREST=1 NAV=1 R_NEAR=1 H=48
+ptxas info    : Used 128 registers, used 1 barriers, 33856 bytes smem, 401 bytes cmem[0]
+built in 175 s
+-rwxr-xr-x 1 user user 6354552 Dec  4 19:11 crucible
+crucible [--pop N] [--eps N] [--steps N] [--gens N] [--elite N] [--every K] [--cap N]
+```
+
+   The play kernel holds 128 registers, as on the Pascal cards, and the binary runs. The test now builds this way. The plain build's failure is a treadcore item (the plan's Q9).
+5. **The screen has something to show: copal-tm.** Paul: "perhaps we can start copal-tm". copal-tm is Copal's terminal task manager, already built on the machine. It reads the card through `nvidia-smi`, which is now `cuda-run nvidia-smi`, so it sees the card with no change to copal-tm. One frame of it, rendered over ssh (`copal-tm --frame 150x44 --charset ascii`), shows the GPU tile:
+
+```
+ |◉ GPU                         0.0%|
+ |0.0/16 GB · 5 W · 45°             |
+```
+
+   **tty1 now starts it.** A login hook, `/etc/profile.d/Z99-alpine-cuda-tm.sh`, is written by the script's `switch` step, or by its new `console` step alone. On tty1, in CUDA mode, it shows a three-second countdown and then runs copal-tm. Ctrl-C during the countdown keeps the shell, and quitting copal-tm gives the shell. Ssh logins and other ttys are untouched. `revert` removes the hook with the rest. It goes in `/etc/profile.d`, not `~/.profile`, because Copal rewrites its own block there. Before it reached the machine, it was tested:
+   - under bash on the Mac and under BusyBox `sh` on saskatchewan;
+   - left alone, it runs copal-tm;
+   - a second login shell does not start it again;
+   - a Ctrl-C ends the countdown, and the login files go on.
+
+**Step 9, the console and the test's record (to run).** As root, on the machine:
+
+```
+sudo sh ~/orrery-recipes/alpine-cuda.sh switch   # rewrites the boot script (its own log) and adds the copal-tm hook
+sudo sh ~/orrery-recipes/alpine-cuda.sh test     # the test as root: its record kept in /var/lib/alpine-cuda/
+```
+
+`switch` run again leaves the service as it is: it is in the default runlevel already. The hook acts at the next login on tty1: log out there, or reboot. Then press Add for saskatchewan on the Machines page.
+
+**Step 10, a job the size of the card.** Paul: "can we see some example output from cuda. can we have a large job to fill its full memory. maybe even 16GB?" `tools/cuda/memfill.cu` (new, about 120 lines):
+- asks the card what is free and keeps 256 MiB back for the driver;
+- takes the rest in 1 GiB pieces;
+- then, pass after pass for a minute, writes every 32-bit word with a pattern made from its address and the pass, reads every word back, and counts the words that differ.
+
+It was compiled in the sandbox in 1 s and run as the user through `cuda-run`. A second ssh session sampled `nvidia-smi` every 5 s (`docs/alpine-cuda/logs/memfill-1.txt`, `memfill-1-smi.csv`):
+
+```
+$ cuda-run nvcc -O3 -arch=sm_89 -o memfill memfill.cu && cuda-run ./memfill 60
+NVIDIA GeForce RTX 4060 Ti, sm_89, 34 SMs, memory bus 128 bits; driver CUDA 13.2, runtime 12.9
+the card: 15.57 GiB in all, 15.43 GiB free; 256 MiB kept back for the driver
+  piece  1: 1.00 GiB,   1.00 GiB taken
+  ...
+  piece 16: 0.18 GiB,  15.18 GiB taken
+taken: 15.18 GiB in 16 pieces, 4074127360 words; the card has 256 MiB left
+pass    1: wrote 15.18 GiB in 0.067 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+pass  450: wrote 15.18 GiB in 0.066 s (245 GB/s), read and checked in 0.061 s (269 GB/s): 0 words wrong
+done: 473 passes in 60.0 s; 15.4 TB moved; 1927062241280 words checked, 0 wrong; best write 247 GB/s, best read 269 GB/s
+```
+
+| Sampled (UTC) | Memory used | GPU, memory controller | Power | Temperature | Fan |
+|---|---|---|---|---|---|
+| 03:15:03 | 15,694 of 16,380 MiB | 100%, 100% | 109 W | 55 °C | 0% |
+| 03:15:33 | 15,694 MiB | 100%, 100% | 115 W | 63 °C | 33% |
+| 03:15:58 | 15,694 MiB | 100%, 100% | 117 W | 66 °C | 36% |
+| 03:16:08 (after) | 22 MiB | 0%, 1% | 12 W | 54 °C | 37% |
+
+*Table III. The card under memfill: every word of 15.18 GiB written and checked 473 times in a minute.*
+
+1. **The card's memory is all usable, and all sound.**
+   - 15,694 of the card's 16,380 MiB were in use for the whole minute: 96%.
+   - The rest is the driver's and the GSP firmware's, taken before any program asks.
+   - Nearly two trillion words were checked, and not one was wrong.
+2. **Its bandwidth is near what NVIDIA rates.** It wrote at 245 GB/s and read at 269 GB/s, against the 288 GB/s rated for the 4060 Ti's 128-bit GDDR6. That is 85% and 93%, from inside the sandbox. Encapsulation costs the card nothing (Table I).
+3. **It ran warm, not hot.** 117 W of its 165 W limit, 66 °C, with the fan at 36% after a minute and the SM clock at 2,760 to 2,775 MHz throughout.
 
 ## VI. The Script: tools/alpine-cuda.sh
 
@@ -368,7 +517,8 @@ A recipe now carries a `warning`. The confirmation shows it in full, in red, abo
 
 ## IX. What Is Not Done Yet
 
-- **The boot and the test have not run.** The install finished at 19:01 (Step 7); Step 8 is Paul's. Expected: the warning box and "Boot to take it up". After the boot, `alpine-cuda.sh test` should print the card through nvidia-smi, "NVIDIA GeForce RTX 4060 Ti, sm_89, 34 SMs, 16.0 GiB; driver CUDA 13.x, runtime 12.9", and "0 of 1048576 sums wrong", then crucible's `make which` saying `card sm_89, CUDA 12`. None of that is measured until it runs, and the GSP firmware load (`dmesg | grep NVRM`) is the step most likely to need a second look.
+- **Step 9 is Paul's:** `switch` again (the boot script's own log, the copal-tm hook) and the test as root, for a record that survives a boot. The kernel's own lines about the card (`dmesg | grep NVRM`) need root and are not yet read; nothing pointed at a problem.
+- **How fast the card trains is not measured.** A generation on the 4060 Ti against the Pascal cards' times is Table I's last unmeasured row.
 - **A census against the Pascal cards** has not been asked. The same net on the same seed through the gauntlet on saskatchewan and on calber, `census-anchor-1`'s switches at seed 20261204 with 256 runs, would show whether sm_89 answers what sm_61 answers. Different hardware can round differently and so take a different path. Nobody knows yet whether crucible's answers are bit-for-bit across architectures, and the census is how to find out.
 - **The lane is not added.** `cuda-lanes add saskatchewan` is Paul's decision. The trial stays on boburner, and calber and boburner keep their places. How the planner starts a fourth island's first segment is to be read in `tools/plans/treadcore.py` before the lane is added, not assumed.
 - **The desktop in CUDA mode** (a compositor in the sandbox, or software rendering on simpledrm) was considered and not built.
@@ -377,9 +527,17 @@ A recipe now carries a `warning`. The confirmation shows it in full, in red, abo
 
 ## Changes in this edition
 
+- **Fourth edition (4 December, 19:30):**
+  - Step 8, the boot and the test: the card answers.
+  - Step 10, a job the size of the card (`tools/cuda/memfill.cu`, Table III).
+  - Copal's `/var/log` is in memory, so the log moved to `/var/lib/alpine-cuda/`.
+  - The test builds crucible as the islands do.
+  - copal-tm on tty1, and Step 9.
+  - Section III's encapsulation, not emulation, with Table I, each stage and what the sandbox adds, measured.
+  - Table II gains the boot, the test and the build; the logs `test-1.txt` and `build-1.txt` are kept beside the install's.
 - **Third edition (4 December, 19:20):**
   - Section III's "Debian's apt on Alpine": two distributions on one kernel, the same `nvcc` failing from Alpine's side and running through the sandbox, and Diagram 2.
-  - Section V's Table I, every run with what it did and where it stopped, and the full log kept beside the report (`docs/alpine-cuda/logs/alpine-cuda.log`).
+  - Section V's Table II, every run with what it did and where it stopped, and the full log kept beside the report (`docs/alpine-cuda/logs/alpine-cuda.log`).
   - Step 6, the third run (apt through, then the `/usr/local/cuda` link); Step 7, the fourth run, with CUDA mode installed; Step 8, the boot and the test.
   - The script's two fixes in this edition: a link seen as a link, and the libraries' copy made independent of their order.
 - **Second edition (4 December, 19:10):** Step 5 is the first install. The kernel's half finished; apt stopped at its signature check, because the sandbox's `/tmp` was root's. Its cause, the one-flag fix proved on the machine, and why a second run resumes. The install to run is now Step 6. The abstract and Section IX are changed to match.
