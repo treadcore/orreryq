@@ -1,0 +1,43 @@
+Two Worlds on One Kernel: the narration, at 150 words a minute (4:47)
+
+[0:00] A COMPILER THAT CANNOT START
+On saskatchewan, Alpine Linux, NVIDIA's compiler cannot even start. It asks for glibc's loader, and Alpine has none. So Ubuntu's glibc went into a folder, and the compiler runs there, on Alpine's own kernel. By the evening the card trained a generation in twenty-two seconds. And it checked nearly two trillion words of its memory, without one wrong.
+
+[0:25] TITLE
+Two worlds on one kernel. CUDA on Alpine, and what it is for.
+
+[0:33] OUTSIDE IN
+Start from the outside. A fleet of computers, directed by one Mac. One of them, saskatchewan, with two worlds inside it on one kernel. Inside it the card, then one of its thirty-four multiprocessors, then one thread playing one duel. And at the centre, one step of the net: a weight times a sense, added up, six thousand times a step.
+
+[1:00] THE GOAL
+What is it all for? A trained net. Tank brains play each other on the islands, the best become parents, and the planner elects a champion when it holds every floor. Today's champion is a plain net of matrices. On trial, since this evening, is attention. And this card is now the lab beside them.
+
+[1:25] TWO WORLDS
+Two families in one house. Alpine speaks musl. NVIDIA's tools speak glibc and will not start there. So Ubuntu lives in a folder, kept by its own package manager. bubblewrap makes the folder the root for one program at a time. Both share one kernel, Alpine's, and through it the card. Nothing is emulated.
+
+[1:49] THE KERNEL'S HALF
+The kernel's half was built on the machine. NVIDIA's open module, compiled by Alpine's own compiler for Alpine's own kernel. The card's small processor needs its own firmware, cut from NVIDIA's package. A boot service loads the module and makes the card's device files.
+
+[2:09] A CALL CROSSES
+Follow one call. Crucible asks the driver's library, in the Ubuntu world. The library speaks through one door, a system call on the card's device file. On the other side, Alpine's kernel takes it, the card's firmware hands it on, and four thousand cores go to work.
+
+[2:31] GETTING THERE
+It took four tries. The first stopped because the folder's scratch space belonged to root. The third, because a link inside the folder pointed at nothing from outside it. Both were fixed in a line. Then one boot, one test, and the card answered.
+
+[2:51] THE FASTEST CARD
+How fast? A generation is two thousand and forty-eight nets, each playing two hundred and fifty-six duels. The fleet's three older cards take from thirty-eight to sixty-three seconds. The new one takes twenty-two. On the same population, two and a half times the pace of a GTX 1080.
+
+[3:13] THE WHOLE CARD
+Is it sound? A job took fifteen gibibytes, ninety-six percent of the card. It wrote and read every word four hundred and seventy-three times in a minute. Nearly two trillion words, and not one wrong.
+
+[3:29] THE MATRIX MATH
+The net itself is matrix math. Seventy-one senses meet a table of weights, one row at a time. Each row gives one number, squashed between minus one and one. Forty-eight of them, then forty-eight again, then six answers. Six thousand multiply-adds a step, and the card does twenty-three million steps a second.
+
+[3:53] ATTENTION
+The new feature is attention. The senses become tokens, and four heads each ask what matters now: the enemy, the wall, the route, the shell. Each head weighs the tokens and reads a mix. Attention starts as the champion itself, and its trial began this evening on boburner.
+
+[4:14] WHY IT MATTERS
+Why it matters. The fastest card joined without reinstalling its machine, and it gives the same answers as the others. It runs tests beside the line, its processors are back in the queue, and the same trick works for any machine of its kind.
+
+[4:35] THE CLOSE, AND THE CREDITS
+Two worlds, one kernel, and the fastest card in the fleet.

@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:04.400
+On saskatchewan, Alpine Linux, NVIDIA's compiler cannot even start.
+
+00:00:04.400 --> 00:00:08.000
+It asks for glibc's loader, and Alpine has none.
+
+00:00:08.000 --> 00:00:14.400
+So Ubuntu's glibc went into a folder, and the compiler runs there, on Alpine's own kernel.
+
+00:00:14.400 --> 00:00:18.800
+By the evening the card trained a generation in twenty-two seconds.
+
+00:00:18.800 --> 00:00:24.000
+And it checked nearly two trillion words of its memory, without one wrong.
+
+00:00:26.600 --> 00:00:28.600
+Two worlds on one kernel.
+
+00:00:28.600 --> 00:00:31.800
+CUDA on Alpine, and what it is for.
+
+00:00:34.400 --> 00:00:36.000
+Start from the outside.
+
+00:00:36.000 --> 00:00:39.200
+A fleet of computers, directed by one Mac.
+
+00:00:39.200 --> 00:00:44.000
+One of them, saskatchewan, with two worlds inside it on one kernel.
+
+00:00:44.000 --> 00:00:50.400
+Inside it the card, then one of its thirty-four multiprocessors, then one thread playing one duel.
+
+00:00:50.400 --> 00:00:54.000
+And at the centre, one step of the net:
+
+00:00:54.000 --> 00:00:58.800
+a weight times a sense, added up, six thousand times a step.
+
+00:01:01.400 --> 00:01:03.400
+What is it all for?
+
+00:01:03.400 --> 00:01:04.600
+A trained net.
+
+00:01:04.600 --> 00:01:13.800
+Tank brains play each other on the islands, the best become parents, and the planner elects a champion when it holds every floor.
+
+00:01:13.800 --> 00:01:17.000
+Today's champion is a plain net of matrices.
+
+00:01:17.000 --> 00:01:19.800
+On trial, since this evening, is attention.
+
+00:01:19.800 --> 00:01:23.400
+And this card is now the lab beside them.
+
+00:01:26.000 --> 00:01:28.000
+Two families in one house.
+
+00:01:28.000 --> 00:01:29.200
+Alpine speaks musl.
+
+00:01:29.200 --> 00:01:32.800
+NVIDIA's tools speak glibc and will not start there.
+
+00:01:32.800 --> 00:01:37.600
+So Ubuntu lives in a folder, kept by its own package manager.
+
+00:01:37.600 --> 00:01:42.400
+bubblewrap makes the folder the root for one program at a time.
+
+00:01:42.400 --> 00:01:46.400
+Both share one kernel, Alpine's, and through it the card.
+
+00:01:46.400 --> 00:01:47.600
+Nothing is emulated.
+
+00:01:50.200 --> 00:01:53.400
+The kernel's half was built on the machine.
+
+00:01:53.400 --> 00:01:58.200
+NVIDIA's open module, compiled by Alpine's own compiler for Alpine's own kernel.
+
+00:01:58.200 --> 00:02:03.000
+The card's small processor needs its own firmware, cut from NVIDIA's package.
+
+00:02:03.000 --> 00:02:07.800
+A boot service loads the module and makes the card's device files.
+
+00:02:10.400 --> 00:02:11.600
+Follow one call.
+
+00:02:11.600 --> 00:02:15.200
+Crucible asks the driver's library, in the Ubuntu world.
+
+00:02:15.200 --> 00:02:20.800
+The library speaks through one door, a system call on the card's device file.
+
+00:02:20.800 --> 00:02:29.200
+On the other side, Alpine's kernel takes it, the card's firmware hands it on, and four thousand cores go to work.
+
+00:02:31.800 --> 00:02:33.400
+It took four tries.
+
+00:02:33.400 --> 00:02:37.800
+The first stopped because the folder's scratch space belonged to root.
+
+00:02:37.800 --> 00:02:43.400
+The third, because a link inside the folder pointed at nothing from outside it.
+
+00:02:43.400 --> 00:02:45.800
+Both were fixed in a line.
+
+00:02:45.800 --> 00:02:49.400
+Then one boot, one test, and the card answered.
+
+00:02:52.000 --> 00:02:52.800
+How fast?
+
+00:02:52.800 --> 00:02:58.800
+A generation is two thousand and forty-eight nets, each playing two hundred and fifty-six duels.
+
+00:02:58.800 --> 00:03:03.200
+The fleet's three older cards take from thirty-eight to sixty-three seconds.
+
+00:03:03.200 --> 00:03:05.200
+The new one takes twenty-two.
+
+00:03:05.200 --> 00:03:11.200
+On the same population, two and a half times the pace of a GTX 1080.
+
+00:03:13.800 --> 00:03:15.000
+Is it sound?
+
+00:03:15.000 --> 00:03:19.000
+A job took fifteen gibibytes, ninety-six percent of the card.
+
+00:03:19.000 --> 00:03:24.600
+It wrote and read every word four hundred and seventy-three times in a minute.
+
+00:03:24.600 --> 00:03:27.800
+Nearly two trillion words, and not one wrong.
+
+00:03:30.400 --> 00:03:32.800
+The net itself is matrix math.
+
+00:03:32.800 --> 00:03:37.600
+Seventy-one senses meet a table of weights, one row at a time.
+
+00:03:37.600 --> 00:03:42.000
+Each row gives one number, squashed between minus one and one.
+
+00:03:42.000 --> 00:03:45.600
+Forty-eight of them, then forty-eight again, then six answers.
+
+00:03:45.600 --> 00:03:51.200
+Six thousand multiply-adds a step, and the card does twenty-three million steps a second.
+
+00:03:53.800 --> 00:03:55.800
+The new feature is attention.
+
+00:03:55.800 --> 00:04:00.600
+The senses become tokens, and four heads each ask what matters now:
+
+00:04:00.600 --> 00:04:03.800
+the enemy, the wall, the route, the shell.
+
+00:04:03.800 --> 00:04:07.400
+Each head weighs the tokens and reads a mix.
+
+00:04:07.400 --> 00:04:13.000
+Attention starts as the champion itself, and its trial began this evening on boburner.
+
+00:04:15.600 --> 00:04:16.800
+Why it matters.
+
+00:04:16.800 --> 00:04:23.600
+The fastest card joined without reinstalling its machine, and it gives the same answers as the others.
+
+00:04:23.600 --> 00:04:33.200
+It runs tests beside the line, its processors are back in the queue, and the same trick works for any machine of its kind.
+
+00:04:35.800 --> 00:04:40.200
+Two worlds, one kernel, and the fastest card in the fleet.
