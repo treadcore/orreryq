@@ -878,7 +878,9 @@ class Machines:
         take a crucible lane."""
         out = []
         for h in self.cfg.get("hosts", []):
-            if "cuda" in h.get("caps", []):
+            # A machine's second CPU lane (saskatchewan-2) is not a second machine:
+            # its card is the first lane's, and one card takes one crucible lane.
+            if "cuda" in h.get("caps", []) or h.get("lane_of"):
                 continue
             f = (self.reg.get(h["name"]) or {}).get("facts") or {}
             why = "" if f.get("nvidia_smi") and (f.get("cuda") or f.get("cuda_run")) else (
@@ -888,6 +890,11 @@ class Machines:
                 else "no CUDA yet: apply cuda-node")
             out.append((h["name"], why))
         return out
+
+    def has_cuda_lane(self, name):
+        """Whether NAME has a crucible lane: a lane of it with the cuda cap,
+        not any lane of it (saskatchewan-2 is a CPU lane of saskatchewan)."""
+        return any(h.get("lane_of") == name and "cuda" in h.get("caps", []) for h in self.cfg.get("hosts", []))
 
     def cuda_lanes(self, how, which="all"):
         cfg = load(os.path.join(self.q, "config.json"), {})
@@ -931,7 +938,7 @@ class Machines:
                          "probed": m.get("probed", ""), "error": m.get("probe_error", ""), "facts": f,
                          "firmware": firmware(f),
                          "recipes": self.recipe_states(name), "log": m.get("log", [])[-5:],
-                         "cuda_lane": any(h.get("lane_of") == name for h in self.cfg.get("hosts", []))})
+                         "cuda_lane": self.has_cuda_lane(name)})
         ready = [n for n, why in self.cuda_ready() if not why]
         lanes = [h["name"] for h in self.cfg.get("hosts", []) if "cuda" in h.get("caps", [])]
         return {"fleet": self.fleet, "machines": out, "cuda_ready": ready, "cuda_lanes": lanes}
@@ -981,7 +988,7 @@ def main(argv):
         how = argv[3] if len(argv) > 3 else "list"
         if how == "list":
             for n, why in ms.cuda_ready():
-                lane = any(h.get("lane_of") == n for h in ms.cfg.get("hosts", []))
+                lane = ms.has_cuda_lane(n)
                 print("%-13s %s" % (n, "crucible lane" if lane else (why or "ready for a crucible lane")))
         else:
             done = ms.cuda_lanes(how, argv[4] if len(argv) > 4 else "all")

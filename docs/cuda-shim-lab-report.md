@@ -271,7 +271,7 @@ Paul asked why it is not busy all the time. The card does its work in rounds. Be
   - The build is cicc 136.8 s and ptxas 32.2 s of 173 s (`nvtime-1.txt`). cicc is single-threaded.
 - **Two remedies, neither yet applied to the queue:**
   1. **Build once per machine.** B2 was given A2's compiled program at 20:19:59, as soon as A2 started training, so it skips its compile.
-  2. **Let the lab's CPU work win over the queue's.** A `nice -n 10` wrap on saskatchewan's two CPU lanes would do it; the queue already supports a host's `wrap` (Paul's to decide).
+  2. **Leave the compile a core of its own.** The first edition offered a `nice -n 10` wrap on saskatchewan's two CPU lanes. That was wrong: the queue already runs every lane at nice 10 (a host's `"nice": 10` in `config.json`, `renice` at the job's start; `ps` shows the lanes' processes at NI 10 and the lab's crucible at 0), and the 7 minute 14 second compile happened with it in force. nice divides the CPU's time; it does not divide what two threads on one core share. With 47 runnable tasks on 24 threads, cicc's core had its other thread busy, and it may have been placed on one of the i7-13700F's slower E-cores. What would help is fewer queue processes on the machine while a build runs (Paul's to decide), or building once (remedy 1).
 
   The Pascal islands have the same three phases. A segment is 100 generations, so its build and save are a smaller share.
 
@@ -349,7 +349,7 @@ Because a token carries its bearing, a ray read in a different slot means the sa
 - **ATTEND's result.** T1 began at 19:54; T2 reads it.
 - **saskatchewan as a fourth island.** It waits on Paul's word (D10), after reading what the planner would do with a fourth card.
 - **The kernel's own lines about the card** (`dmesg | grep NVRM`) are unread; they need root.
-- **The `nice` wrap for saskatchewan's CPU lanes** (Section IX) is Paul's decision.
+- **A slow compile under load** (Section IX): the lanes are already at nice 10, so the remedy left is fewer queue processes during a build, Paul's decision.
 
 **Where it is posted.** This report and the evening's others are posted to orreryq.com (orrery's site, from `docs/`) and to treadcore.org (treadcore's `reports/`), as Paul asked:
 - *Alpine CUDA Mode*;
