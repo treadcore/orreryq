@@ -275,8 +275,11 @@ firmware() {
 # ---- the user's half --------------------------------------------------------------------------
 
 # A command run as root inside the sandbox's own root, writable (apt and dpkg need that).
+# /tmp IS 1777, AS EVERY /tmp IS: bwrap makes a --tmpfs 0755 and root's, and apt checks each
+# repository's signature as its own user, _apt, through a temporary file in /tmp. Without the
+# --perms, every repository read "is not signed" (saskatchewan, 4 December 2026, the first install).
 inside() {
-    bwrap --bind "$R" / --dev /dev --proc /proc --tmpfs /tmp \
+    bwrap --bind "$R" / --dev /dev --proc /proc --perms 1777 --tmpfs /tmp \
         --ro-bind /etc/resolv.conf /etc/resolv.conf --bind "$CACHE" /var/cache/alpine-cuda \
         --setenv PATH /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
         --setenv DEBIAN_FRONTEND noninteractive --setenv HOME /root --setenv LANG C.UTF-8 \
