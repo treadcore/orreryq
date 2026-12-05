@@ -22,7 +22,7 @@ The approach splits the work in two. The kernel's half is NVIDIA's open kernel m
 
 By the time of writing, the module is built, 595.45.04 for 6.18.66-0-lts. It came after two failures that this report explains: a masked package, and a build aimed at the wrong kernel. The script that does the rest is written and staged on the machine. It is also a recipe on Orrery's Machines screen, with the warning shown before Apply. Its read-only check found the card, the kernel, the headers and the built module, and named what is missing: the firmware, the sandbox and the wrapper. Section IX lists what has not run yet: the boot into CUDA mode, the test, a census against the Pascal cards, and the queue lane, which is Paul's to add.
 
-**The first install (second edition).** Paul ran the install at 18:55. The kernel's half finished: NVIDIA's 420 MB package was downloaded and its sha256 checked, the archive was unpacked (110 files), and the GSP firmware was put in place. The user's half stopped at its first `apt-get update`, with every Ubuntu repository reported as "not signed". The cause was not missing certificates. It was the sandbox's `/tmp`. bubblewrap makes a fresh `/tmp` that only root can write to, while apt checks each repository's signature as its own user, `_apt`, through a temporary file in `/tmp`. One flag fixes it, proved on the machine's own bubblewrap (Step 5). A second run picks up where the first stopped.
+**The install (second and third editions).** Paul ran the install at 18:55. The kernel's half finished: NVIDIA's 420 MB package was downloaded and its sha256 checked, the archive was unpacked (110 files), and the GSP firmware was put in place. The user's half stopped at its first `apt-get update`, with every Ubuntu repository reported as "not signed". The cause was not missing certificates. It was the sandbox's `/tmp`. bubblewrap makes a fresh `/tmp` that only root can write to, while apt checks each repository's signature as its own user, `_apt`, through a temporary file in `/tmp`. One flag fixes it, proved on the machine's own bubblewrap (Step 5). The third run went through apt: 68 new packages and 5 upgraded, CUDA 12.9 among them, into the sandbox. It stopped on a second bug of the same kind: a link apt made, tested from Alpine's side, where it points at nothing (Step 6). The fourth run, at 19:01, installed CUDA mode (Step 7). Section III explains how Debian's apt comes to run on Alpine at all. The boot and the test are next (Step 8).
 
 ## I. Why a Fourth Card, and Why Alpine First
 
@@ -60,6 +60,56 @@ The split follows what each half needs. Diagram 1 shows it.
 
 **`cuda-run COMMAND`** is a short shell script. It runs `bwrap` with the sandbox read-only as `/`. It binds in the machine's `/home`, `/tmp`, `/mnt`, `/var/tmp`, `/dev`, `/proc` and `/sys`, plus its `resolv.conf`, `hosts`, `passwd` and `group`. It sets `PATH` and `LD_LIBRARY_PATH` to the toolkit and the driver folder, and uses `--die-with-parent`. It makes no new session and no PID namespace, so the queue's process-group kill still reaches every process in a job. A `nvidia-smi` on the machine's own PATH calls it, so orrery's probe, copal-tm and the login banner read the card as they do on Ubuntu.
 
+### Debian's apt on Alpine: two distributions, one kernel
+
+Paul, watching the second install: "yes we get apt with massive install nice. its magic. so is this alpine with debian apt-get strange. explain this setup in the write up."
+
+**It is not as strange as it looks.**
+- **A distribution is mostly files and the tool that keeps them.** Alpine's are musl, BusyBox and `apk`. Ubuntu's are glibc, GNU's tools, and Debian's `dpkg` and `apt`; Ubuntu is built from Debian, which is why its package tool is `apt-get`.
+- **The kernel is shared, not part of either.** Linux runs whatever programs it is given, whichever distribution's files they came from. saskatchewan has one kernel, linux-lts 6.18.66, and it is Alpine's.
+- **`/opt/cuda-root` is a whole Ubuntu userland kept in one directory.** It is not a virtual machine: there is no second kernel and no emulation, so programs in it run on the same CPU and reach the same card at full speed. Nor is it a container system: there is no daemon, no image store, and no network of its own.
+- **bubblewrap [4] makes that directory `/` for one process.** It uses the kernel's mount namespaces. apt, run that way (the script's `inside()`), installs into `/opt/cuda-root` and believes it is keeping a whole Ubuntu machine. Ubuntu's `update-alternatives`, `ldconfig` and the packages' own scripts all run there too.
+- **Neither package manager can see the other's files.** apk keeps Alpine's root, including the kernel and NVIDIA's module. apt keeps `/opt/cuda-root`, with glibc, g++ 13 and CUDA 12.9.
+- **Only a few things cross the edge:**
+  - the kernel itself;
+  - the device files `/dev/nvidia*`, through which Ubuntu's libcuda talks to Alpine's module;
+  - and, for `cuda-run`, the machine's `/home`, `/tmp`, `/mnt` and network, so a job reads and writes where it would on Ubuntu.
+
+The same arrangement is common elsewhere:
+- **Flatpak** runs every desktop application this way, through bubblewrap, on a runtime that brings its own libc.
+- **Steam's Linux runtime** runs games through bubblewrap the same way.
+- **distrobox** puts one distribution's userland on another's machine.
+
+What is unusual here is only which half lives where. The kernel's half is native, compiled on the machine for the kernel it runs, and the user's half is borrowed from the distribution NVIDIA builds for.
+
+!html(alpine-cuda/d-002.html)
+
+**The same file, from each side.** Before the reboot, the user's half was checked without root:
+
+```
+$ /opt/cuda-root/usr/local/cuda-12.9/bin/nvcc --version
+bash: /opt/cuda-root/usr/local/cuda-12.9/bin/nvcc: cannot execute: required file not found
+$ readelf -l /opt/cuda-root/usr/local/cuda-12.9/bin/nvcc | grep interpreter
+      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
+$ ls /lib64/ld-linux-x86-64.so.2
+ls: cannot access '/lib64/ld-linux-x86-64.so.2': No such file or directory
+$ bwrap --ro-bind /opt/cuda-root / --proc /proc --dev /dev --perms 1777 --tmpfs /tmp /usr/local/cuda/bin/nvcc --version
+Cuda compilation tools, release 12.9, V12.9.86
+$ bwrap --ro-bind /opt/cuda-root / --proc /proc --dev /dev sh -c 'ldd --version | head -1; readlink -f /usr/local/cuda'
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+/usr/local/cuda-12.9
+```
+
+From Alpine, the file cannot start. It asks for glibc's loader, and Alpine has musl's. Through the sandbox, it runs, finds Ubuntu's glibc 2.39, and `/usr/local/cuda` resolves to CUDA 12.9.
+
+**The two install failures were both of this kind:** something right on one side of the edge and wrong across it.
+1. The sandbox's fresh `/tmp` is bubblewrap's, not the image's, and was root's (Step 5).
+2. A link apt made absolute is right inside and points at nothing from Alpine's side (Step 6, Diagram 2).
+
+**What it costs:**
+- **Disk:** `/opt/cuda-root` is 1.5 GB, of which CUDA 12.9 is 344 MB. `/var/cache/alpine-cuda` keeps 2.0 GB (NVIDIA's `.run` and what was unpacked from it, and Ubuntu's base) so a later run need not download them again.
+- **Two sets of updates:** apk's for the machine, and apt's inside the sandbox. `alpine-cuda.sh upgrade` runs both (Section VIII).
+
 ## IV. The Warning: a Text-Only Screen
 
 Paul asked for it to be clear, so it is printed by the script, written into the modprobe file, shown in red on the Machines screen and in the confirmation (Figs. 1 and 2), and here:
@@ -81,6 +131,18 @@ Paul asked for it to be clear, so it is printed by the script, written into the 
 The reason is the same split as Section III, now on the graphics side. A Wayland compositor needs the card's GBM and EGL libraries, and NVIDIA's are glibc libraries loaded into the compositor's own process. A compositor sandboxed beside them was considered and not built: Paul's permission covers it, but the fleet asks saskatchewan for computation, not pictures. The console stays on the framebuffer the firmware set up (`simpledrm`), and `nvidia-drm` is not loaded. `/etc/alpine-cuda.conf` has a second choice, `CONSOLE=nvidia`. It loads `nvidia-drm modeset=1 fbdev=1`, which gives a text console at the card's full resolution and is still text only. Copal's autostart is moved to `/etc/copal/autostart-desktop.before-cuda`, so a login on tty1 is a shell, not a desktop failing to start. `revert` puts it back.
 
 ## V. The Steps, the Commands and What They Said
+
+Every run of the script as root writes to `/var/log/alpine-cuda.log` on the machine. A copy, taken after the fourth run, is kept with this report: `docs/alpine-cuda/logs/alpine-cuda.log` (826 lines, all four runs, with the full apt output). It is copied again after the test. The runs, in order:
+
+| Run | Began (UTC; local) | What it did | Where it stopped | Fixed by |
+|---|---|---|---|---|
+| 1 | 02:55:12; 18:55 | the module checked; NVIDIA's `.run` (about 420 MB) and Ubuntu's base downloaded and checked by sha256; the GSP firmware put in place | `apt-get update`: every repository "not signed" | the sandbox's `/tmp` made 1777 (2c11b45) |
+| 2 | 02:58:32 | the same checks; `apt-get update` began | cut off after 5 s, during the update | — |
+| 3 | 02:58:37 | `apt-get update`, 33.9 MB; 47 packages new and 4 upgraded (77.8 MB); NVIDIA's keyring and repository; CUDA 12.9's nvcc and runtime (22 packages, 96.1 MB) | `ln`: `/usr/local/cuda` "File exists" | a link seen as a link (`-L`), this edition |
+| 4 | 03:01:35 | nvcc 12.9.86; driver 595.45.04's libraries; `cuda-run`; CUDA mode on | finished: "Boot to take it up" | — |
+
+*Table I. The install's runs on saskatchewan, 4 December. Each run resumed where the one before stopped: what was downloaded or installed is checked, not done again.*
+
 
 **Step 1, the package is masked.** Paul ran:
 
@@ -189,16 +251,80 @@ The base image's own `/tmp` is 1777 too, so the sandbox now matches the image it
 
    Nothing of CUDA mode was switched on: nouveau, the desktop and the boot are as they were.
 
-**Step 6, the install again (to run).** As root, on the machine:
+**Step 6, the second and third runs: apt works, CUDA 12.9 in, a link read from the wrong side.** With the fixed `/tmp`, Paul ran it again. A run at 02:58:32 was cut off five seconds in, during `apt-get update`. The one at 02:58:37 went through apt (snippets; the full output is in the kept log):
 
 ```
-cd ~/orrery-recipes
-sudo sh alpine-cuda.sh          # resumes: apt, CUDA 12.9, the driver's libraries, cuda-run, then CUDA mode on
+    [sandbox] $ apt-get update -q
+Fetched 33.9 MB in 6s (6092 kB/s)
+    [sandbox] $ apt-get install -y -q --no-install-recommends ca-certificates g++ make xz-utils zstd
+4 upgraded, 47 newly installed, 0 to remove and 16 not upgraded.
+Need to get 77.8 MB of archives.
+After this operation, 252 MB of additional disk space will be used.
+Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+112 added, 0 removed; done.
+Setting up g++ (4:13.2.0-7ubuntu1) ...
+    $ curl -fsSL -o /var/cache/alpine-cuda/cuda-keyring_1.1-1_all.deb https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
+    [sandbox] $ dpkg -i /var/cache/alpine-cuda/cuda-keyring_1.1-1_all.deb
+Setting up cuda-keyring (1.1-1) ...
+    [sandbox] $ apt-get update -q
+Get:1 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64  InRelease [1578 B]
+    [sandbox] $ apt-get install -y -q --no-install-recommends cuda-nvcc-12-9 cuda-cudart-dev-12-9
+1 upgraded, 21 newly installed, 0 to remove and 15 not upgraded.
+Need to get 96.1 MB of archives.
+After this operation, 412 MB of additional disk space will be used.
+update-alternatives: using /usr/local/cuda-12.9 to provide /usr/local/cuda (cuda) in auto mode
+Setting up cuda-nvcc-12-9 (12.9.86-1) ...
+ln: failed to create symbolic link '/opt/cuda-root/usr/local/cuda': File exists
+```
+
+1. **apt worked, and quickly.**
+   - The indexes downloaded in 6 s.
+   - The compiler came as 47 new packages and 4 upgraded ones from Ubuntu's own updates, including glibc itself (`libc6` 2.39-0ubuntu8.8 to 8.12): the sandbox's glibc is kept current by apt, as any Ubuntu machine's is.
+   - CUDA 12.9 came as 10 packages from NVIDIA's repository. The two named, `cuda-nvcc-12-9` 12.9.86 and `cuda-cudart-dev-12-9` 12.9.79, brought in the rest themselves: the CUDA C++ library, the runtime and NVVM.
+   - 11 of Ubuntu's came with them, perl, `build-essential` and `dpkg-dev` among them, because NVIDIA's packages depend on them. Packages that are only recommended were left out (`--no-install-recommends`).
+2. **The certificates came here, where they were needed.** `ca-certificates` (112 certificates) was installed with the compiler, and the next thing fetched was NVIDIA's repository over https. That is the first time the sandbox needed them. Paul's guess at the first stop was right in kind, one step early.
+3. **The stop was the script's, not apt's.** NVIDIA's packages make `/usr/local/cuda` through `update-alternatives`: a link to `/etc/alternatives/cuda`, which is absolute. The script then tested the link from Alpine's side (`[ -e /opt/cuda-root/usr/local/cuda ]`). From there `/etc/alternatives/cuda` is Alpine's, which does not exist, so the test said no. `ln` then refused, because the link it was told to make was already there. **The fix:** a link of either kind counts (`-e` or `-L`), and is left as it is. Tested on the machine against the real link before Paul ran it again. The other places where the script tests a path in the sandbox from outside were read for the same trap: each names a real file, or a link whose target is relative and resolves from either side.
+4. **The next step was read before it ran.** The script copies eight of the driver's libraries by name. NVIDIA's 595.45.04 package has seven of them; `libnvidia-nvvm70` is not in it. The copy skips a missing library, but with `[ -f ] && cp` under `set -e`, it skipped safely only because the last name happened to be present. It is an `if` now, which does not depend on the order.
+
+**Step 7, the fourth run: CUDA mode installed.** At 03:01:35 (19:01 local), the run resumed at `/usr/local/cuda`, as Table I says:
+
+```
+==> The user's half: /opt/cuda-root (Ubuntu 24.04.5 base, CUDA 12.9)
+    Ubuntu 24.04.5 LTS in /opt/cuda-root
+    Cuda compilation tools, release 12.9, V12.9.86
+    driver 595.45.04's user space: libcuda.so libcuda.so.1 libcuda.so.595.45.04 libnvidia-cfg.so.1 … libnvidia-ptxjitcompiler.so.595.45.04
+==> cuda-run: a command in the sandbox, as the user who runs it
+    /usr/local/bin/cuda-run
+    /usr/local/bin/nvidia-smi (through cuda-run)
+==> CUDA mode ON, from the next boot
+    /etc/modprobe.d/alpine-cuda.conf: nouveau blocked
+    $ mv /etc/copal/autostart-desktop /etc/copal/autostart-desktop.before-cuda
+    Copal's desktop autostart set aside: tty1 is a text login
+    $ rc-update add alpine-cuda default
+ * service alpine-cuda added to runlevel default
+  |  WARNING: ALPINE CUDA MODE MAKES THIS MACHINE'S SCREEN TEXT ONLY.            |
+    Boot to take it up:  sudo reboot
+```
+
+Read afterwards over ssh, as the user:
+- the modprobe file holds its three lines (blacklist, `modeset=0`, `install nouveau /bin/false`);
+- `alpine-cuda` is in the default runlevel;
+- `/etc/init.d/alpine-cuda`, `/usr/local/sbin/alpine-cuda-boot`, `cuda-run` and the `nvidia-smi` shim are in place;
+- the desktop's autostart is set aside;
+- `/opt/cuda-root/opt/nvidia/` holds one folder, `595.45.04`.
+
+Nothing of CUDA mode runs until the boot.
+
+The queue had already let saskatchewan go: Paul pressed Finish, then out, and it left at 18:54:40, after its last job ended (w31591). So no job ran while the machine changed, and none is lost at the reboot.
+
+**Step 8, the boot and the test (to run).** As root, on the machine:
+
+```
 sudo reboot                     # CUDA mode starts: the screen comes back text only
 sudo sh ~/orrery-recipes/alpine-cuda.sh test
 ```
 
-Section IX says what each is expected to print. Its output goes to `/var/log/alpine-cuda.log`, where this report will read it.
+Then press Add for saskatchewan on the Machines page. Section IX says what the test is expected to print. Its output goes to `/var/log/alpine-cuda.log`, where this report will read it.
 
 ## VI. The Script: tools/alpine-cuda.sh
 
@@ -242,7 +368,7 @@ A recipe now carries a `warning`. The confirmation shows it in full, in red, abo
 
 ## IX. What Is Not Done Yet
 
-- **The rest of the install, the boot and the test have not run.** Step 6 is staged and waiting for Paul. The `.run` and Ubuntu's base are already downloaded and checked (Step 5). Expected: apt's packages, the compiler and CUDA 12.9's nvcc and runtime; then the warning box and "Boot to take it up". After the boot, `alpine-cuda.sh test` should print the card through nvidia-smi, "NVIDIA GeForce RTX 4060 Ti, sm_89, 34 SMs, 16.0 GiB; driver CUDA 13.x, runtime 12.9", and "0 of 1048576 sums wrong", then crucible's `make which` saying `card sm_89, CUDA 12`. None of that is measured until it runs, and the GSP firmware load (`dmesg | grep NVRM`) is the step most likely to need a second look.
+- **The boot and the test have not run.** The install finished at 19:01 (Step 7); Step 8 is Paul's. Expected: the warning box and "Boot to take it up". After the boot, `alpine-cuda.sh test` should print the card through nvidia-smi, "NVIDIA GeForce RTX 4060 Ti, sm_89, 34 SMs, 16.0 GiB; driver CUDA 13.x, runtime 12.9", and "0 of 1048576 sums wrong", then crucible's `make which` saying `card sm_89, CUDA 12`. None of that is measured until it runs, and the GSP firmware load (`dmesg | grep NVRM`) is the step most likely to need a second look.
 - **A census against the Pascal cards** has not been asked. The same net on the same seed through the gauntlet on saskatchewan and on calber, `census-anchor-1`'s switches at seed 20261204 with 256 runs, would show whether sm_89 answers what sm_61 answers. Different hardware can round differently and so take a different path. Nobody knows yet whether crucible's answers are bit-for-bit across architectures, and the census is how to find out.
 - **The lane is not added.** `cuda-lanes add saskatchewan` is Paul's decision. The trial stays on boburner, and calber and boburner keep their places. How the planner starts a fourth island's first segment is to be read in `tools/plans/treadcore.py` before the lane is added, not assumed.
 - **The desktop in CUDA mode** (a compositor in the sandbox, or software rendering on simpledrm) was considered and not built.
@@ -251,6 +377,11 @@ A recipe now carries a `warning`. The confirmation shows it in full, in red, abo
 
 ## Changes in this edition
 
+- **Third edition (4 December, 19:20):**
+  - Section III's "Debian's apt on Alpine": two distributions on one kernel, the same `nvcc` failing from Alpine's side and running through the sandbox, and Diagram 2.
+  - Section V's Table I, every run with what it did and where it stopped, and the full log kept beside the report (`docs/alpine-cuda/logs/alpine-cuda.log`).
+  - Step 6, the third run (apt through, then the `/usr/local/cuda` link); Step 7, the fourth run, with CUDA mode installed; Step 8, the boot and the test.
+  - The script's two fixes in this edition: a link seen as a link, and the libraries' copy made independent of their order.
 - **Second edition (4 December, 19:10):** Step 5 is the first install. The kernel's half finished; apt stopped at its signature check, because the sandbox's `/tmp` was root's. Its cause, the one-flag fix proved on the machine, and why a second run resumes. The install to run is now Step 6. The abstract and Section IX are changed to match.
 
 ## References

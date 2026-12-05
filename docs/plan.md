@@ -74,8 +74,8 @@ Paul, 4 December 2026: "lets plan resuming and contining on with all knowedge an
 **saskatchewan (Alpine CUDA mode):**
 - Everything is built and pushed (orrery bc93f9a): `tools/alpine-cuda.sh`, three Machines recipes, and the queue's `wrap`.
 - The open module (595.45.04) is built for the running kernel 6.18.66.
-- The script is staged in `~/orrery-recipes`. It has **not been run**: at 18:29 there was no `/var/log/alpine-cuda.log`, nouveau was loaded, and there was no `/dev/nvidia*`.
-- The lab report is at its first version: https://claude.ai/artifact/GiSyZbyCKXi9MqE25Paa8c.
+- **The install ran** on Paul's hand, four times between 18:55 and 19:01. Two bugs of the script's were found and fixed on the way: the sandbox's `/tmp` (2c11b45), and a link read from Alpine's side. CUDA mode is installed: CUDA 12.9 in `/opt/cuda-root`, driver 595.45.04's libraries, `cuda-run`, nouveau blocked, and the boot service. The boot and the test are next. The log is kept in `docs/alpine-cuda/logs/alpine-cuda.log`.
+- The lab report is at its third edition: https://claude.ai/artifact/GiSyZbyCKXi9MqE25Paa8c. Its Table I records every run.
 
 ---
 
@@ -90,18 +90,12 @@ Everything here needs Paul's hands, his password, his money or his word. They ar
   - Resume boburner, whitewolf and columbia.
   - Add calber once it is cool. It ran at 88 °C today; CB2's power limit is the lasting answer.
   - Restart columbia for its kernel, from the Queue page.
-- **K3. saskatchewan into Alpine CUDA mode.** Unblocks SK1 to SK5.
-  1. On the Machines page, press **Finish, then out** for saskatchewan, so its two CPU lanes end the jobs in hand.
-  2. At saskatchewan:
-     ```sh
-     cd ~/orrery-recipes
-     sudo sh alpine-cuda.sh                       # installs the mode: the screen becomes TEXT ONLY at the next boot
-     sudo reboot                                  # or the Queue page's Restart
-     sudo sh ~/orrery-recipes/alpine-cuda.sh test # after the boot
-     ```
-  3. Press **Add** for saskatchewan when the test has run.
-
-  Nothing needs pasting: everything goes to `/var/log/alpine-cuda.log`, which the pair reads over ssh. To go back: `sudo sh ~/orrery-recipes/alpine-cuda.sh revert`, then reboot.
+- **K3. saskatchewan into Alpine CUDA mode: the boot and the test.** Unblocks SK1 to SK5. Finish, then out and the install are done (18:54 and 19:01).
+  ```sh
+  sudo reboot                                  # the screen comes back TEXT ONLY: CUDA mode
+  sudo sh ~/orrery-recipes/alpine-cuda.sh test # after the boot
+  ```
+  Then press **Add** for saskatchewan. Nothing needs pasting: everything goes to `/var/log/alpine-cuda.log`, which the pair reads over ssh. To go back: `sudo sh ~/orrery-recipes/alpine-cuda.sh revert`, then reboot.
 - **K4. Merge treadcore's pull requests #6, then #7, then #8**, in that order, on GitHub. Unblocks: L2 is done, and treadcore's main carries the lock, the census build and ATTEND (off by default).
 - **K5. Root on calber** (calber's password, in Paul's own terminal). Unblocks CB1 and CB2.
   - NVMe and SATA health: `sudo nvme smart-log /dev/nvme0 && sudo nvme smart-log /dev/nvme1`; `for d in /dev/sd[a-f]; do sudo smartctl -H -A $d; done`.

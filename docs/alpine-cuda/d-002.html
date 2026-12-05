@@ -1,0 +1,50 @@
+<figure class="acx"><style>
+.acx { margin: 1.2em 0 .5em; }
+.acx .scroll { overflow-x: auto; max-width: 100%; }
+.acx svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.acx text { font-family: var(--cond, sans-serif); fill: currentColor; font-size: 13px; }
+.acx .mono { font-family: var(--mono, monospace); font-size: 12px; }
+.acx .dim { fill: var(--dim, #777); }
+.acx .head { font-weight: 600; font-size: 14px; }
+.acx .box { fill: none; stroke: currentColor; stroke-width: 1.5; rx: 8; }
+.acx .ln { stroke: currentColor; stroke-width: 1.5; fill: none; }
+.acx .warn { fill: #d95926; font-weight: 600; }
+.acx .good { font-weight: 600; }
+</style>
+<div class="scroll">
+<svg viewBox="0 0 960 440" role="img" aria-label="One kernel and one disk, read from two roots. Alpine's root is kept by apk; /opt/cuda-root is kept by apt, and bubblewrap makes it the root for one process. The link apt made, /usr/local/cuda to /etc/alternatives/cuda, is absolute: inside the sandbox it reaches CUDA 12.9; read from Alpine's root it points at nothing, which is where the third run stopped.">
+<defs><marker id="acx-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<!-- Alpine's view -->
+<rect class="box" x="20" y="20" width="420" height="280"/>
+<text class="head" x="36" y="46">Alpine's view: / is the machine's root</text>
+<text class="dim" x="36" y="66">apk keeps it: musl, the kernel, NVIDIA's module</text>
+<text class="mono" x="36" y="110">/opt/cuda-root/usr/local/cuda</text>
+<text class="mono" x="36" y="138">  → /etc/alternatives/cuda</text>
+<text class="mono" x="36" y="166">  → Alpine's /etc/alternatives/</text>
+<text class="mono dim" x="36" y="194">    (no cuda in it)</text>
+<text class="warn" x="36" y="240">the link points at nothing:</text>
+<text class="warn" x="36" y="260">[ -e ] says no, ln says it exists</text>
+<!-- the sandbox's view -->
+<rect class="box" x="520" y="20" width="420" height="280"/>
+<text class="head" x="536" y="46">The sandbox's view: / is /opt/cuda-root</text>
+<text class="dim" x="536" y="66">apt keeps it: glibc 2.39, g++ 13, CUDA 12.9</text>
+<text class="mono" x="536" y="110">/usr/local/cuda</text>
+<text class="mono" x="536" y="138">  → /etc/alternatives/cuda</text>
+<text class="mono" x="536" y="166">  → /usr/local/cuda-12.9</text>
+<text class="mono dim" x="536" y="194">    (nvcc 12.9.86 runs)</text>
+<text class="good" x="536" y="240">the link resolves:</text>
+<text class="good" x="536" y="260">nvcc and the runtime, as on Ubuntu</text>
+<!-- bwrap between them -->
+<line class="ln" x1="440" y1="152" x2="516" y2="152" marker-end="url(#acx-a)"/>
+<text x="478" y="142" class="dim" text-anchor="middle">bwrap</text>
+<!-- the disk -->
+<rect class="box" x="20" y="340" width="920" height="80"/>
+<text class="head" x="36" y="366">The disk: one set of files, one kernel (linux-lts 6.18.66)</text>
+<text class="mono" x="36" y="398">/opt/cuda-root/usr/local/cuda → /etc/alternatives/cuda   (made by apt's update-alternatives: an absolute link)</text>
+<line class="ln" x1="230" y1="340" x2="230" y2="304" marker-end="url(#acx-a)"/>
+<text x="244" y="328" class="dim">read from Alpine's root</text>
+<line class="ln" x1="730" y1="340" x2="730" y2="304" marker-end="url(#acx-a)"/>
+<text x="744" y="328" class="dim">read from the sandbox's root</text>
+</svg></div>
+<figcaption>Diagram 2. One kernel and one disk, read from two roots. apk keeps Alpine's root; apt keeps <code>/opt/cuda-root</code>, and bubblewrap makes it <code>/</code> for one process at a time. The link apt made is absolute, so it reaches CUDA 12.9 inside the sandbox and points at nothing from Alpine's side. That is where the third run stopped.</figcaption>
+</figure>

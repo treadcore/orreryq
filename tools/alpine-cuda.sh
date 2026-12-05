@@ -320,7 +320,11 @@ sandbox() {
         # By name, nothing else from NVIDIA's repository: no driver package can come in this way.
         in_run apt-get install -y -q --no-install-recommends cuda-nvcc-$CUDA cuda-cudart-dev-$CUDA
     fi
-    [ -e "$R/usr/local/cuda" ] || ln -s "cuda-$CUDA_DOT" "$R/usr/local/cuda"
+    # -L AS WELL AS -e: NVIDIA's packages make /usr/local/cuda through update-alternatives, a link
+    # to /etc/alternatives/cuda, which is absolute and so resolves only inside the sandbox. Seen from
+    # the machine it points at nothing, -e says no, and ln fails on the link that is there
+    # (saskatchewan, 4 December 2026, the second install). A link of either kind is left as it is.
+    [ -e "$R/usr/local/cuda" ] || [ -L "$R/usr/local/cuda" ] || ln -s "cuda-$CUDA_DOT" "$R/usr/local/cuda"
     note "$(inside /usr/local/cuda/bin/nvcc --version | tail -n2 | head -n1)"
     # The driver's libraries for every version that may be loaded: the source's (the next boot's)
     # and the one loaded now.
@@ -338,8 +342,10 @@ userspace() {
     unpack_run "$V"
     n=$CACHE/nvidia-$V
     rm -rf "$u.part"; mkdir -p "$u.part/lib" "$u.part/bin"
+    # A library a version does not ship is skipped (595.45.04 has no libnvidia-nvvm70). An if, not
+    # `[ -f ] && cp`: under set -e the loop would otherwise end false whenever the LAST name is absent.
     for l in $NV_LIBS; do
-        [ -f "$n/$l.so.$V" ] && cp "$n/$l.so.$V" "$u.part/lib/"
+        if [ -f "$n/$l.so.$V" ]; then cp "$n/$l.so.$V" "$u.part/lib/"; fi
     done
     cp "$n/nvidia-smi" "$u.part/bin/"
     [ -f "$u.part/lib/libcuda.so.$V" ] || die "no libcuda.so.$V in the .run"
