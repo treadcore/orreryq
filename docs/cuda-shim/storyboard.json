@@ -1,0 +1,585 @@
+{
+ "title": "Two Worlds on One Kernel",
+ "subtitle": "CUDA 12.9 on Alpine Linux, through an Ubuntu shim of glibc",
+ "byline": "treadcore and the Orrery fleet  ·  4 December 2026",
+ "slug": "cuda-shim",
+ "report": "cuda-shim-lab-report",
+ "drawn_by": "tools/report/cuda_shim_film.py",
+ "youtube_title": "Two Worlds on One Kernel: CUDA 12.9 on Alpine Linux through an Ubuntu shim of glibc, for training tank brains",
+ "blurb": "Orrery is one Mac directing a fleet of computers to improve a game's artificial players. This film follows the lab report of 4 December 2026: how an RTX 4060 Ti began training under Alpine Linux, which CUDA does not support, by running Ubuntu's glibc in a folder on Alpine's own kernel; and what it is for: a trained net, its matrix math, and attention.",
+ "eyebrow": "Orreryq &middot; the fleet &middot; 4 December 2026",
+ "lede": "The film of the lab report <a href=\"cuda-shim-lab-report.html\">Two Worlds on One Kernel</a>: CUDA on Alpine, outside in.",
+ "made": "<dt>The pictures</dt><dd>The report's own drawings, by <code>tools/report/shim_diagrams.py</code>, set on the film's ground and photographed at twice their size (<code>cuda_shim_film.py pictures</code>). The page animates five of them; the film's motion is its camera.</dd><dt>The kinds</dt><dd>The scenes are <code>orreryq_film.py</code>'s, drawn from this film's storyboard.</dd><dt>Not done</dt><dd>The film has no sound.</dd>",
+ "closing": [
+  "Two worlds, one kernel,",
+  "and the fastest card in the fleet."
+ ],
+ "credits": [
+  "Orrery  ·  treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Opus 5.5)",
+  "MIT License  ·  Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "zoom",
+ "scenes": [
+  {
+   "id": "cold",
+   "kind": "cards",
+   "name": "A compiler that cannot start",
+   "head": "4 DECEMBER 2026  ·  TWO WORLDS ON ONE KERNEL",
+   "title": "NVIDIA's compiler cannot start on Alpine.",
+   "say": "On saskatchewan, Alpine Linux, NVIDIA's compiler cannot even start. It asks for glibc's loader, and Alpine has none. | So Ubuntu's glibc went into a folder, and the compiler runs there, on Alpine's own kernel. | By the evening the card trained a generation in twenty-two seconds. | And it checked nearly two trillion words of its memory, without one wrong.",
+   "rows": [
+    {
+     "h": 330,
+     "cards": [
+      {
+       "cue": -1,
+       "col": "red",
+       "head": "nvcc on Alpine",
+       "big": "no loader",
+       "words": "cannot execute"
+      },
+      {
+       "cue": 0,
+       "col": "line",
+       "head": "the shim",
+       "big": "glibc 2.39",
+       "words": "Ubuntu, in a folder"
+      },
+      {
+       "cue": 1,
+       "col": "main",
+       "head": "a generation",
+       "big": "21.9 s",
+       "words": "against 37.7 to 63.2"
+      },
+      {
+       "cue": 2,
+       "col": "line",
+       "head": "memfill",
+       "big": "0 wrong",
+       "words": "of 1.93 trillion words"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "Two worlds on one kernel. CUDA on Alpine, and what it is for."
+  },
+  {
+   "id": "zoom",
+   "kind": "zoom",
+   "name": "Outside in",
+   "file": "d-001.png",
+   "size": [
+    1800,
+    940
+   ],
+   "head": "PICTURE 1  ·  OUTSIDE IN",
+   "say": "Start from the outside. A fleet of computers, directed by one Mac. | One of them, saskatchewan, with two worlds inside it on one kernel. | Inside it the card, then one of its thirty-four multiprocessors, then one thread playing one duel. | And at the centre, one step of the net: a weight times a sense, added up, six thousand times a step.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      84,
+      72,
+      1632,
+      796
+     ],
+     "head": "saskatchewan",
+     "words": "i7-13700F, 63 GB, Alpine",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      172,
+      176,
+      1456,
+      588
+     ],
+     "head": "the card",
+     "words": "RTX 4060 Ti, 16 GB, 34 SMs",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      348,
+      384,
+      1104,
+      172
+     ],
+     "head": "one multiply-add",
+     "words": "6,000 a step",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "goal",
+   "kind": "zoom",
+   "name": "The goal",
+   "file": "d-011.png",
+   "size": [
+    1800,
+    504
+   ],
+   "head": "PICTURE 2  ·  THE GOAL: A TRAINED NET",
+   "say": "What is it all for? A trained net. | Tank brains play each other on the islands, the best become parents, and the planner elects a champion when it holds every floor. | Today's champion is a plain net of matrices. On trial, since this evening, is attention. And this card is now the lab beside them.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      40,
+      40,
+      1720,
+      168
+     ],
+     "head": "the line",
+     "words": "game, fleet, election, champion",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      40,
+      256,
+      1720,
+      224
+     ],
+     "head": "now and next",
+     "words": "the MLP; attention; the lab card",
+     "col": "main",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "worlds",
+   "kind": "zoom",
+   "name": "Two worlds",
+   "file": "d-002.png",
+   "size": [
+    1800,
+    624
+   ],
+   "head": "PICTURE 3  ·  TWO WORLDS ON ONE KERNEL",
+   "say": "Two families in one house. | Alpine speaks musl. NVIDIA's tools speak glibc and will not start there. | So Ubuntu lives in a folder, kept by its own package manager. bubblewrap makes the folder the root for one program at a time. | Both share one kernel, Alpine's, and through it the card. Nothing is emulated.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      60,
+      40,
+      760,
+      410
+     ],
+     "head": "Alpine",
+     "words": "musl, apk, the kernel",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1000,
+      40,
+      760,
+      410
+     ],
+     "head": "Ubuntu in a folder",
+     "words": "glibc 2.39, CUDA 12.9",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      40,
+      460,
+      1720,
+      140
+     ],
+     "head": "one kernel",
+     "words": "linux-lts 6.18.66",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "kernel",
+   "kind": "zoom",
+   "name": "The kernel's half",
+   "file": "d-003.png",
+   "size": [
+    1800,
+    552
+   ],
+   "head": "PICTURE 4  ·  THE KERNEL'S HALF",
+   "say": "The kernel's half was built on the machine. | NVIDIA's open module, compiled by Alpine's own compiler for Alpine's own kernel. | The card's small processor needs its own firmware, cut from NVIDIA's package. A boot service loads the module and makes the card's device files.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      140,
+      20,
+      1480,
+      200
+     ],
+     "head": "the module",
+     "words": "595.45.04, built by akms",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      140,
+      220,
+      1480,
+      330
+     ],
+     "head": "firmware and devices",
+     "words": "GSP; /dev/nvidia0",
+     "col": "main",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "call",
+   "kind": "zoom",
+   "name": "A call crosses",
+   "file": "d-004.png",
+   "size": [
+    1800,
+    624
+   ],
+   "head": "PICTURE 5  ·  A CALL CROSSES",
+   "say": "Follow one call. | Crucible asks the driver's library, in the Ubuntu world. | The library speaks through one door, a system call on the card's device file. | On the other side, Alpine's kernel takes it, the card's firmware hands it on, and four thousand cores go to work.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      400,
+      20,
+      900,
+      180
+     ],
+     "head": "the glibc world",
+     "words": "crucible and libcuda",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      400,
+      200,
+      900,
+      110
+     ],
+     "head": "the one door",
+     "words": "an ioctl on /dev/nvidia0",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      400,
+      300,
+      900,
+      300
+     ],
+     "head": "the kernel and the card",
+     "words": "nvidia.ko, GSP, 34 SMs",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "timeline",
+   "kind": "zoom",
+   "name": "Getting there",
+   "file": "d-005.png",
+   "size": [
+    1800,
+    392
+   ],
+   "head": "PICTURE 6  ·  FOUR RUNS, TWO BUGS, ONE BOOT",
+   "say": "It took four tries. | The first stopped because the folder's scratch space belonged to root. The third, because a link inside the folder pointed at nothing from outside it. | Both were fixed in a line. Then one boot, one test, and the card answered.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      40,
+      0,
+      900,
+      392
+     ],
+     "head": "two bugs",
+     "words": "/tmp's mode; a link read from outside",
+     "col": "red",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      860,
+      0,
+      900,
+      392
+     ],
+     "head": "the card answers",
+     "words": "boot, test, full card, full tilt",
+     "col": "main",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "speed",
+   "kind": "zoom",
+   "name": "The fastest card",
+   "file": "d-006.png",
+   "size": [
+    1800,
+    452
+   ],
+   "head": "PICTURE 7  ·  A GENERATION ON EACH CARD",
+   "say": "How fast? A generation is two thousand and forty-eight nets, each playing two hundred and fifty-six duels. | The fleet's three older cards take from thirty-eight to sixty-three seconds. | The new one takes twenty-two. On the same population, two and a half times the pace of a GTX 1080.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      40,
+      60,
+      1720,
+      260
+     ],
+     "head": "three Pascal cards",
+     "words": "37.7 to 63.2 s",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      40,
+      260,
+      1100,
+      90
+     ],
+     "head": "the RTX 4060 Ti",
+     "words": "21.9 s",
+     "col": "main",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "memory",
+   "kind": "zoom",
+   "name": "The whole card",
+   "file": "d-007.png",
+   "size": [
+    1800,
+    364
+   ],
+   "head": "PICTURE 8  ·  THE WHOLE MEMORY",
+   "say": "Is it sound? | A job took fifteen gibibytes, ninety-six percent of the card. | It wrote and read every word four hundred and seventy-three times in a minute. Nearly two trillion words, and not one wrong.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      40,
+      40,
+      1720,
+      100
+     ],
+     "head": "15.18 GiB",
+     "words": "96% of the card",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      40,
+      200,
+      1720,
+      150
+     ],
+     "head": "the minute",
+     "words": "0 wrong; 245 and 269 GB/s",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "matrix",
+   "kind": "zoom",
+   "name": "The matrix math",
+   "file": "d-008.png",
+   "size": [
+    1800,
+    600
+   ],
+   "head": "PICTURE 10  ·  A MATRIX TIMES A VECTOR",
+   "say": "The net itself is matrix math. | Seventy-one senses meet a table of weights, one row at a time. Each row gives one number, squashed between minus one and one. | Forty-eight of them, then forty-eight again, then six answers. | Six thousand multiply-adds a step, and the card does twenty-three million steps a second.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      560,
+      60,
+      600,
+      340
+     ],
+     "head": "W times x",
+     "words": "a row meets the senses",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      1100,
+      60,
+      660,
+      340
+     ],
+     "head": "y",
+     "words": "48 units, tanh",
+     "col": "line",
+     "pad": 0.03
+    },
+    {
+     "cue": 2,
+     "r": [
+      40,
+      480,
+      1720,
+      120
+     ],
+     "head": "per step",
+     "words": "6,000 multiply-adds",
+     "col": "red",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "attention",
+   "kind": "zoom",
+   "name": "Attention",
+   "file": "d-009.png",
+   "size": [
+    1800,
+    580
+   ],
+   "head": "PICTURE 11  ·  WHERE THE TANK LOOKS",
+   "say": "The new feature is attention. | The senses become tokens, and four heads each ask what matters now: the enemy, the wall, the route, the shell. | Each head weighs the tokens and reads a mix. Attention starts as the champion itself, and its trial began this evening on boburner.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      40,
+      20,
+      760,
+      560
+     ],
+     "head": "four heads",
+     "words": "each weighs the senses",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      840,
+      20,
+      920,
+      560
+     ],
+     "head": "ATTEND-plus",
+     "words": "8,298 genes; 1.36x",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "matters",
+   "kind": "zoom",
+   "name": "Why it matters",
+   "file": "d-012.png",
+   "size": [
+    1800,
+    444
+   ],
+   "head": "PICTURE 12  ·  WHY IT MATTERS",
+   "say": "Why it matters. | The fastest card joined without reinstalling its machine, and it gives the same answers as the others. | It runs tests beside the line, its processors are back in the queue, and the same trick works for any machine of its kind.",
+   "stops": [
+    {
+     "cue": 0,
+     "r": [
+      40,
+      20,
+      1720,
+      200
+     ],
+     "head": "a fourth card",
+     "words": "the fastest; nothing reinstalled",
+     "col": "main",
+     "pad": 0.03
+    },
+    {
+     "cue": 1,
+     "r": [
+      40,
+      220,
+      1720,
+      200
+     ],
+     "head": "a lab, and a pattern",
+     "words": "M6 by hand; any musl machine",
+     "col": "line",
+     "pad": 0.03
+    }
+   ],
+   "lede": ""
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "Two worlds, one kernel, and the fastest card in the fleet."
+  }
+ ]
+}

@@ -13,6 +13,7 @@ done <<'LIST'
 appkit-gui|From Cargo to AppKit|Rust · AppKit · no crates
 mac-app|Mac Applications|Orreryq · the app · bundles and signatures
 cuda-node|A CUDA Node|Orreryq · the fleet · CUDA
+cuda-shim|Two Worlds on One Kernel|Orreryq · the fleet · CUDA 12.9 on Alpine through an Ubuntu shim of glibc, outside in, three passes
 tests|Every Test, and What It Says About the Nets|Orreryq · treadcore and crucible · the compilers, the card, the census and the training, each test drawn
 alpine-cuda|Alpine CUDA Mode|Orreryq · the fleet · an RTX 4060 Ti under Copal's Alpine, CUDA in a glibc sandbox
 pascal-versions|Held Back on Purpose|Orreryq · the fleet · CUDA versions
