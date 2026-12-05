@@ -90,6 +90,35 @@ RECIPES = [
               "the CUDA 12.9 toolkit, and its PATH for every login",
               "the check: nvidia-smi and a CUDA program compiled for the card",
               "tmux, and copal-tm for the user"]},
+    # Paul, 4 December: "orrery whould have a fleet mangement screen where we can install the
+    # things to make this cuda." A Copal machine with a Turing-or-later card (saskatchewan's RTX
+    # 4060 Ti): NVIDIA's open module compiled there, CUDA's glibc half in a sandbox. The screen
+    # goes TEXT ONLY: "warning" is shown before the command is typed.
+    {"id": "alpine-cuda", "title": "Alpine CUDA mode: NVIDIA's module, CUDA 12.9 in a sandbox",
+     "os": ["alpine"], "needs": "nvidia-open",
+     "files": ["alpine-cuda.sh"], "run": "sh alpine-cuda.sh",
+     "warning": ("THE SCREEN BECOMES TEXT ONLY at the next boot: nouveau is blocked, NVIDIA's own module drives the card, "
+                 "and no desktop can use it (NVIDIA's graphics libraries are glibc, Alpine is musl). Copal's desktop "
+                 "autostart is set aside. ssh, the lanes and the services keep working. 'CUDA mode off' gives the desktop back."),
+     "does": ["linux-lts-dev, akms and nvidia-src@testing; NVIDIA's open module compiled for the running kernel",
+              "NVIDIA's driver package for that version (sha256 checked): its GSP firmware into /lib/firmware/nvidia/VERSION",
+              "/opt/cuda-root: Ubuntu 24.04.5's base (sha256 pinned), g++, make, CUDA 12.9's nvcc and runtime",
+              "the driver's CUDA libraries and nvidia-smi for that version, in /opt/cuda-root/opt/nvidia/VERSION",
+              "/usr/local/bin/cuda-run (a command in the sandbox, through bubblewrap) and nvidia-smi through it",
+              "CUDA mode from the next boot: nouveau blocked, the alpine-cuda boot service (builds the module for a new kernel, loads it, makes /dev/nvidia*)",
+              "nothing is restarted: the boot is yours; then 'Test Alpine CUDA'"]},
+    {"id": "alpine-cuda-test", "title": "Test Alpine CUDA: nvidia-smi, a CUDA program, crucible",
+     "os": ["alpine"], "needs": "nvidia-open", "errand": True,
+     "files": ["alpine-cuda.sh"], "run": "sh alpine-cuda.sh test",
+     "does": ["nvidia-smi through cuda-run",
+              "a CUDA program compiled for the card's architecture and run: its properties, a million sums checked",
+              "crucible built for the card from ~/code/treadcore/crucible"]},
+    {"id": "alpine-cuda-off", "title": "Alpine CUDA mode off (the desktop back)",
+     "os": ["alpine"], "needs": "nvidia-open", "errand": True,
+     "files": ["alpine-cuda.sh"], "run": "sh alpine-cuda.sh revert",
+     "does": ["nouveau unblocked and Copal's desktop autostart put back, from the next boot",
+              "the module, the firmware and the sandbox kept (alpine-cuda.sh revert --all removes them)",
+              "take its CUDA lane away first (Remove lane), or its jobs fail and go back to the queue"]},
     {"id": "fleet-login", "title": "The login banner (topnotch)",
      "os": ["ubuntu"],
      "files": ["fleet-login.sh", "topnotch.sh"], "run": "bash fleet-login.sh --role {role}",
@@ -173,6 +202,12 @@ k gpu "$(command -v lspci >/dev/null && lspci 2>/dev/null | grep -iE 'vga|3d' | 
 k nvidia_driver "$(sed -n 's/.*Kernel Module *\([0-9.]*\).*/\1/p' /proc/driver/nvidia/version 2>/dev/null | head -n1)"
 k nvidia_smi "$(command -v nvidia-smi >/dev/null && nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -n1)"
 k cuda "$(ls -d /usr/local/cuda-*/bin/nvcc 2>/dev/null | sed 's|/usr/local/cuda-\([^/]*\)/.*|\1|' | awk '{print length($0), $0}' | sort -n | tail -n1 | cut -d' ' -f2)"
+# Alpine CUDA mode (alpine-cuda.sh): the card's device id (open modules serve Turing, 0x1e00, and
+# later), whether the mode is on, the sandbox's CUDA, and cuda-run, through which a lane runs.
+k nvidia_dev "$( [ -n "$g" ] && cat /sys/bus/pci/devices/$g/device 2>/dev/null)"
+k cuda_mode "$( [ -f /etc/modprobe.d/alpine-cuda.conf ] && echo on)"
+k cuda_root "$(ls -d /opt/cuda-root/usr/local/cuda-*/bin/nvcc 2>/dev/null | sed 's|.*/cuda-\([^/]*\)/.*|\1|' | tail -n1)"
+k cuda_run "$( [ -x /usr/local/bin/cuda-run ] && echo /usr/local/bin/cuda-run)"
 k cargo "$( ( [ -x ~/.cargo/bin/cargo ] && ~/.cargo/bin/cargo --version ) || ( command -v cargo >/dev/null && cargo --version ) )"
 k php "$(php -r 'echo PHP_VERSION;' 2>/dev/null)"
 k php_sqlite "$(php -r 'echo class_exists("PDO") && in_array("sqlite", PDO::getAvailableDrivers(), true) ? "yes" : "";' 2>/dev/null)"
@@ -614,8 +649,14 @@ class Machines:
         sysname = self.system(f)
         if not any(sysname == o or sysname.startswith(o + " ") or f.get("os_id") == o for o in r["os"]):
             return False, "for %s; this is %s" % (" or ".join(r["os"]), f.get("pretty") or sysname)
-        if r.get("needs") == "nvidia" and not f.get("nvidia_pci"):
+        if r.get("needs") in ("nvidia", "nvidia-open") and not f.get("nvidia_pci"):
             return False, "needs an NVIDIA card; none on the PCI bus"
+        if r.get("needs") == "nvidia-open" and f.get("nvidia_dev"):
+            try:
+                if int(f["nvidia_dev"], 16) < 0x1e00:
+                    return False, "a card older than Turing: NVIDIA's open modules do not serve it (Ubuntu and cuda-node do)"
+            except ValueError:
+                pass
         if r.get("needs") == "x86" and f.get("arch") not in ("x86_64", "i686", "i386"):
             return False, "for an x86 CPU; this is %s" % (f.get("arch") or "not known")
         return True, ""
@@ -635,6 +676,9 @@ class Machines:
             "microcode": bool(f.get("ucode_boot")) or ("microcode" in f.get("ucode_pkg", "") and f.get("os_id") != "alpine"),
             "copal-node": bool(f.get("cargo") and f.get("treadcore") and f.get("tmux") and f.get("poweroff")),
             "cuda-node": bool(f.get("nvidia_smi") and f.get("cuda") and f.get("tmux") and f.get("copal_tm")),
+            # Applied when the mode is on and its halves are there; the card answering (nvidia_smi)
+            # waits for the boot, and is what the lane asks.
+            "alpine-cuda": bool(f.get("cuda_mode") and f.get("cuda_root") and f.get("cuda_run")),
             "php-node": php_ok(f),
         }
         have["fleet-node"] = bool(f.get("cargo") and f.get("treadcore") and f.get("tmux") and f.get("copal_tm")
@@ -650,7 +694,7 @@ class Machines:
                      else "not applied" if ok else "not for it")
             # Everything the confirmation shows, so it needs no second call.
             out.append({"id": r["id"], "title": r["title"], "state": state, "why": why, "root": True,
-                        "command": self.command(r, name), "does": r["does"],
+                        "command": self.command(r, name), "does": r["does"], "warning": r.get("warning", ""),
                         "files": [{"name": fn, "sha256": self.sha(fn)} for fn in r["files"]]})
         return out
 
@@ -681,7 +725,7 @@ class Machines:
         return {"recipe": rid, "title": r["title"], "machine": name, "target": m["target"],
                 "system": f.get("pretty", "not probed"), "gpu": f.get("gpu") or f.get("nvidia_smi") or "",
                 "applies": ok, "why": why, "state": "applied" if self.applied(rid, f) else "not applied",
-                "does": r["does"], "files": files, "to": "~/orrery-recipes/",
+                "does": r["does"], "warning": r.get("warning", ""), "files": files, "to": "~/orrery-recipes/",
                 "command": self.command(r, name), "root": self.root_cmd(f)}
 
     def stage(self, rid, name):
@@ -837,7 +881,11 @@ class Machines:
             if "cuda" in h.get("caps", []):
                 continue
             f = (self.reg.get(h["name"]) or {}).get("facts") or {}
-            why = "" if f.get("nvidia_smi") and f.get("cuda") else ("no NVIDIA card" if not f.get("nvidia_pci") else "no CUDA yet: apply cuda-node")
+            why = "" if f.get("nvidia_smi") and (f.get("cuda") or f.get("cuda_run")) else (
+                "no NVIDIA card" if not f.get("nvidia_pci")
+                else "Alpine CUDA mode is on: boot, then Probe" if f.get("cuda_mode") and f.get("cuda_run")
+                else "no CUDA yet: apply Alpine CUDA mode" if f.get("os_id") == "alpine"
+                else "no CUDA yet: apply cuda-node")
             out.append((h["name"], why))
         return out
 
@@ -851,7 +899,12 @@ class Machines:
                 if why or (which != "all" and name != which) or name + "-cuda" in have:
                     continue
                 me = next(h for h in hosts if h["name"] == name)
-                hosts.append({"name": name + "-cuda", "target": me["target"], "caps": ["cuda"], "nice": 10, "lane_of": name})
+                lane = {"name": name + "-cuda", "target": me["target"], "caps": ["cuda"], "nice": 10, "lane_of": name}
+                # Alpine CUDA mode: the job's command runs in the glibc sandbox (fleet-queue's "wrap").
+                f = (self.reg.get(name) or {}).get("facts") or {}
+                if f.get("cuda_run") and not f.get("cuda"):
+                    lane["wrap"] = f["cuda_run"]
+                hosts.append(lane)
                 done.append(name + "-cuda")
         elif how == "remove":
             keep = [h for h in hosts if not ("cuda" in h.get("caps", []) and (which == "all" or h.get("lane_of") == which))]

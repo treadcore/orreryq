@@ -469,6 +469,11 @@ def run_job(q, host, job, log, t0=None, adopted=None):
     "gone" when an adopted job turns out not to be this process's child."""
     jid = job["id"]
     body = job["cmd"]
+    # A host's "wrap" (config.json) runs the job's command through it: Alpine CUDA mode's
+    # cuda-run (tools/alpine-cuda.sh), a glibc sandbox with CUDA in it, on a musl machine. Bash
+    # there, as here; the process group, the pid file and stop-now as for any job.
+    if host.get("wrap"):
+        body = "%s bash -c %s" % (host["wrap"], shlex.quote(body))
     t0 = t0 or now()
     deadline = t0 + job.get("timeout_s", 4 * 3600)
     # A host's "nice" (config.json) lowers the whole job, its children too.

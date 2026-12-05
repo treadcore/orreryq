@@ -1,0 +1,63 @@
+<figure class="acd"><style>
+.acd { margin: 1.2em 0 .5em; }
+.acd .scroll { overflow-x: auto; max-width: 100%; }
+.acd svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.acd text { font-family: var(--cond, sans-serif); fill: currentColor; font-size: 13px; }
+.acd .mono { font-family: var(--mono, monospace); font-size: 12px; }
+.acd .dim { fill: var(--dim, #777); }
+.acd .head { font-weight: 600; font-size: 14px; }
+.acd .box { fill: none; stroke: currentColor; stroke-width: 1.5; rx: 8; }
+.acd .part { fill: none; stroke: var(--dim, #888); stroke-width: 1; rx: 6; }
+.acd .ln { stroke: currentColor; stroke-width: 1.5; fill: none; }
+.acd .lock { stroke: #d95926; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+.acd .warn { fill: #d95926; font-weight: 600; }
+.acd .lockt { fill: #d95926; }
+</style>
+<div class="scroll">
+<svg viewBox="0 0 960 470" role="img" aria-label="Alpine CUDA mode in two halves: the musl machine keeps the kernel's half (NVIDIA's open module built by akms, its GSP firmware, the device files, a text-only screen); a glibc sandbox at /opt/cuda-root holds CUDA 12.9 and the driver's libraries; the queue's job enters the sandbox through cuda-run, and the one place the halves must agree is libcuda's version against the module's.">
+<defs><marker id="acd-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<!-- the machine -->
+<rect class="box" x="20" y="30" width="410" height="420"/>
+<text class="head" x="36" y="56">saskatchewan: Alpine 3.24, musl</text>
+<text class="dim" x="36" y="74">the host: nothing of glibc is installed here</text>
+<rect class="part" x="40" y="92" width="370" height="64"/>
+<text x="56" y="116">the queue's lane (saskatchewan-cuda)</text>
+<text class="mono dim" x="56" y="138">ssh → bash → cuda-run bash -c JOB</text>
+<rect class="part" x="40" y="250" width="370" height="180"/>
+<text class="head" x="56" y="274">kernel: linux-lts 6.18.66</text>
+<text class="mono" x="56" y="300">nvidia.ko 595.45.04</text>
+<text class="dim" x="210" y="300">open modules, built by akms</text>
+<text class="mono" x="56" y="326">/lib/firmware/nvidia/595.45.04/</text>
+<text class="dim" x="56" y="344">GSP firmware, from NVIDIA's .run</text>
+<text class="mono" x="56" y="370">/dev/nvidiactl  /dev/nvidia0  /dev/nvidia-uvm</text>
+<text class="dim" x="56" y="388">made at boot by the alpine-cuda service</text>
+<text class="warn" x="56" y="416">screen: text only (nouveau blocked)</text>
+<!-- the sandbox -->
+<rect class="box" x="530" y="30" width="410" height="420"/>
+<text class="head" x="546" y="56">/opt/cuda-root: Ubuntu 24.04.5, glibc</text>
+<text class="dim" x="546" y="74">read-only through cuda-run; apt runs only from alpine-cuda.sh</text>
+<rect class="part" x="550" y="92" width="370" height="64"/>
+<text x="566" y="116">bash, make, g++ 13</text>
+<text class="dim" x="566" y="138">the machine's /home, /tmp, /mnt, /dev bound in</text>
+<rect class="part" x="550" y="170" width="370" height="64"/>
+<text class="mono" x="566" y="194">/usr/local/cuda-12.9</text>
+<text class="dim" x="566" y="216">nvcc and cudart, NVIDIA's apt repository</text>
+<rect class="part" x="550" y="250" width="370" height="96"/>
+<text class="mono" x="566" y="274">/opt/nvidia/595.45.04</text>
+<text class="dim" x="566" y="296">libcuda, ptxjitcompiler, nvvm, nvidia-ml,</text>
+<text class="dim" x="566" y="314">nvidia-smi: from the same .run as the firmware</text>
+<text class="dim" x="566" y="334">one folder per version; cuda-run picks the loaded one</text>
+<rect class="part" x="550" y="362" width="370" height="68"/>
+<text x="566" y="388">crucible, built for sm_89</text>
+<text class="dim" x="566" y="410">the same crucible.cu as the three Pascal cards</text>
+<!-- the arrows -->
+<line class="ln" x1="410" y1="124" x2="546" y2="124" marker-end="url(#acd-a)"/>
+<text x="480" y="114" class="dim" text-anchor="middle">bubblewrap</text>
+<line class="ln" x1="546" y1="396" x2="414" y2="372" marker-end="url(#acd-a)"/>
+<text x="484" y="404" class="dim" text-anchor="middle">ioctl</text>
+<path class="lock" d="M 548 280 C 490 280, 470 298, 412 298"/>
+<text x="400" y="222" class="lockt" text-anchor="end">libcuda and the module:</text>
+<text x="400" y="240" class="lockt" text-anchor="end">versions must match exactly</text>
+</svg></div>
+<figcaption>Diagram 1. Alpine CUDA mode in two halves. The machine keeps the kernel's half; a glibc sandbox holds CUDA's. A job crosses into the sandbox through cuda-run and reaches the card through the device files. The halves must agree in one place, and exactly: libcuda's version against the module's.</figcaption>
+</figure>

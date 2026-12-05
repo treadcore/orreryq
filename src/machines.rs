@@ -32,6 +32,9 @@ pub struct Recipe {
     pub command: String,
     pub does: Vec<String>,
     pub files: Vec<(String, String)>,
+    /// What the recipe costs the machine, said before it is applied (Alpine CUDA mode: the
+    /// screen becomes text only). Empty for most.
+    pub warning: String,
 }
 
 /// A part's firmware against what is known to be out (machines.py's
@@ -117,6 +120,7 @@ impl Model {
                         command: s(r, "command"),
                         does: arr(r, "does").iter().filter_map(|x| x.as_str().map(|x| x.to_string())).collect(),
                         files: arr(r, "files").iter().map(|f| (s(f, "name"), s(f, "sha256"))).collect(),
+                        warning: s(r, "warning"),
                     })
                     .collect(),
                 log: arr(m, "log")
@@ -296,7 +300,15 @@ pub fn draw(ui: &mut Ui, m: &Model, st: &mut State) -> Option<nav::View> {
         } else if x.fact("gpu").is_empty() && x.fact("nvidia_pci").is_empty() {
             "none".into()
         } else {
-            format!("{} · driver {} · CUDA {}", x.fact("gpu"), or(x.fact("nvidia_driver"), "none"), or(x.fact("cuda"), "none"))
+            // Alpine CUDA mode's toolkit is in its sandbox, and the mode is said beside it.
+            let cuda = if !x.fact("cuda").is_empty() {
+                x.fact("cuda").to_string()
+            } else if !x.fact("cuda_root").is_empty() {
+                format!("{} in the sandbox{}", x.fact("cuda_root"), if x.fact("cuda_mode") == "on" { " · CUDA mode on (text-only screen)" } else { "" })
+            } else {
+                "none".to_string()
+            };
+            format!("{} · driver {} · CUDA {}", x.fact("gpu"), or(x.fact("nvidia_driver"), "none"), cuda)
         }),
         ("disk, net", format!("{} on / · {}", x.fact("disk"), x.fact("addrs").trim_end_matches(';').replace(';', ", "))),
         ("fleet tools", format!("Rust {} · treadcore {} · tmux {} · copal-tm {}", or(x.fact("cargo").split_whitespace().nth(1).unwrap_or(""), "no"), or(x.fact("treadcore"), "no"), yes(x.fact("tmux")), yes(x.fact("copal_tm")))),
@@ -375,6 +387,12 @@ pub fn draw(ui: &mut Ui, m: &Model, st: &mut State) -> Option<nav::View> {
             st.typed.clear();
         }
         y += lh;
+        // Its cost in one line under it (the whole of it in the confirmation): up to the first colon.
+        if !r.warning.is_empty() && r.state != "not for it" {
+            let short = r.warning.split(':').next().unwrap_or("");
+            ui.label_in(rx + 12, y - 4, rw - 12, &format!("WARNING: {}", short.to_lowercase()), &F8X13, t.alarm);
+            y += lh - 4;
+        }
     }
     if !x.log.is_empty() {
         y += 8;
@@ -410,7 +428,10 @@ pub fn draw(ui: &mut Ui, m: &Model, st: &mut State) -> Option<nav::View> {
                 lines.push(("".into(), false));
                 lines.push(("It will:".into(), true));
                 for d in &r.does {
-                    lines.push((format!("  - {}", d), false));
+                    // A long one wraps under itself rather than running off the pane.
+                    for (i, l) in crate::line::wrap(d, &F8X13, iw - 40).into_iter().enumerate() {
+                        lines.push((format!("{}{}", if i == 0 { "  - " } else { "    " }, l), false));
+                    }
                 }
                 lines.push(("".into(), false));
                 lines.push(("Copied to ~/orrery-recipes/ on the machine, checked there by sha256:".into(), true));
@@ -437,6 +458,17 @@ pub fn draw(ui: &mut Ui, m: &Model, st: &mut State) -> Option<nav::View> {
         }
         ui.label_in(ix, y, iw, &title, &F10X20, t.ink);
         y += F10X20.height as i32 + 10;
+        let warning = match &what {
+            Confirm::Apply(rid) => x.recipes.iter().find(|r| &r.id == rid).map(|r| r.warning.clone()).unwrap_or_default(),
+            Confirm::Join => String::new(),
+        };
+        if !warning.is_empty() {
+            for l in crate::line::wrap(&format!("WARNING: {}", warning), &F8X13, iw) {
+                ui.label_in(ix, y, iw, &l, &F8X13, t.alarm);
+                y += lh - 4;
+            }
+            y += 8;
+        }
         for (l, bold) in &lines {
             ui.label_in(ix, y, iw, l, &F8X13, if *bold { t.ink } else { t.dim });
             y += lh - 4;
@@ -505,6 +537,21 @@ mod tests {
         assert_eq!(x.recipes[0].command, "cd ~/orrery-recipes && sudo bash fleet-node.sh");
         assert_eq!(x.recipes[0].files, vec![("fleet-node.sh".to_string(), "ab".to_string())]);
         assert_eq!(x.log, vec!["2026-10-28 15:01:00 joined the fleet".to_string()]);
+    }
+
+    #[test]
+    fn a_recipe_carries_its_warning_and_most_have_none() {
+        let doc = r#"{"fleet": "grove", "machines": [{"name": "saskatchewan", "target": "user@saskatchewan", "joined": true,
+            "facts": {"pretty": "Alpine Linux v3.24", "nvidia_dev": "0x2805"},
+            "recipes": [{"id": "alpine-cuda", "title": "Alpine CUDA mode", "state": "not applied", "why": "",
+            "command": "cd ~/orrery-recipes && doas sh alpine-cuda.sh", "does": ["the module"], "files": [],
+            "warning": "THE SCREEN BECOMES TEXT ONLY at the next boot: nouveau is blocked"},
+            {"id": "update", "title": "Update", "state": "ready to run", "why": "", "command": "x", "does": [], "files": []}]}]}"#;
+        let m = Model::parse(doc);
+        let x = &m.machines[0];
+        assert!(x.recipes[0].warning.starts_with("THE SCREEN BECOMES TEXT ONLY"));
+        assert_eq!(x.recipes[1].warning, "");
+        assert_eq!(x.fact("nvidia_dev"), "0x2805");
     }
 
     #[test]

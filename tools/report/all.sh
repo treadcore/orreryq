@@ -13,6 +13,7 @@ done <<'LIST'
 appkit-gui|From Cargo to AppKit|Rust · AppKit · no crates
 mac-app|Mac Applications|Orreryq · the app · bundles and signatures
 cuda-node|A CUDA Node|Orreryq · the fleet · CUDA
+alpine-cuda|Alpine CUDA Mode|Orreryq · the fleet · an RTX 4060 Ti under Copal's Alpine, CUDA in a glibc sandbox
 pascal-versions|Held Back on Purpose|Orreryq · the fleet · CUDA versions
 cuda-hybrid|One Source, Two CUDAs|Orreryq · crucible · CUDA 12 and 13
 difficulty|Promotion Difficulty|Orreryq · the search · promotions
