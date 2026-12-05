@@ -95,10 +95,4 @@ The ladder, the controller's first law (a slow PI over lanes, then power), is st
 
 ## 6. Not done
 
-- jaguaribe has not been woken by a packet.
-- The panel's On and Off buttons were drawn and tested as code; neither has been pressed in the app. The orders behind them have run from the command line: `power-off` and `power-on` on calber (down at 12:12, back 32 seconds after the packet at 12:14).
-- **The hold as a law has no proof of its own.** It was tried on a copy of the live queue at four targets (too warm: bosporus off first; too cold: whitewolf's card lane first) and has run live since 16:44 with the room on target and nothing to do. The script it came from made eight changes on the 17th. `tools/hearth-check.sh` proves the ladder, not this.
-- The budget's UA is a guess.
-- The watts the efficiency order rests on are a model for the two Supermicros.
-- No other machine of the fleet has its card armed except calber. boburner's and whitewolf's default route is a 10 GbE card, which may not wake its machine at all.
-- A power cut: what a machine does when power returns is its BIOS's "Restore on AC Power Loss", not looked at.
+What is not done is items HT1, HT4 and HT5 of [`plan.md`](plan.md), the one plan (4 December 2026).

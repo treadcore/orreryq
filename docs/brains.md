@@ -192,23 +192,7 @@ read is a model no one can judge.
 
 ## 7. Order of work
 
-*30 October:* a switch can now be promoted (`docs/brain-versions-lab-report.md`); rewritten functions as choices
-are designed there, §V, and not built. Training starts from the best slot (`best_slot`).
-
-1. ~~Choices, the ladder, A/B for every switch and choice~~ (built).
-2. ~~`roles` (3a)~~ (built, `b02f1fe`). One choice for the team's mix;
-   per-role ladders and switches are the next step of it.
-3. ~~Model slots and the `model` choice (6.1–6.2)~~ (built, `37b6b65`).
-   Still open: a promoted model plays in the census only. The game's bots
-   and the families gauntlet still deal the rules, so a model's families
-   "hold" without testing it. Slot 1 (`bc2` then) read −10.3 a seat
-   against the rules over 2 seeds: the first generation is far behind, as
-   expected.
-4. Sense ablation on the Net page (4).
-5. `think_every` and `think_order` (3b, 3c).
-6. A learned target pick (5).
-7. The crucible bridge and the league (6.3–6.5).
-8. `waypoint` (3d), then the brain's danger price (3e).
+What is left of this design's order of work is item Q7 of [`plan.md`](plan.md), the one plan (4 December 2026). Built so far: the choices, the ladder and A/B for every switch and choice; `roles`; the model slots and the `model` choice.
 
 ## References
 

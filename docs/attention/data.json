@@ -54479,8 +54479,8 @@
    {
     "id": "M3",
     "phase": "Measure",
-    "short": "E2, values within ranges",
-    "task": "E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges",
+    "short": "E2, values within ranges (8 of 10 read)",
+    "task": "E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges (4 December: eight groups of ten read, Table VIIIb; e2-3, the shell and the rules, queued; sight and NEAR's range need E2b's build flag)",
     "who": "bench",
     "days": 3,
     "needs": [
@@ -54514,17 +54514,17 @@
    {
     "id": "M5",
     "phase": "Measure",
-    "short": "selection's reliability",
+    "short": "selection's reliability (done)",
     "task": "a population scored twice on two seeds; the rank correlation of the two",
-    "who": "build",
+    "who": "done",
     "days": 1,
     "needs": [],
-    "done": "one number: how reliably selection picks",
-    "start": 1,
-    "end": 2,
-    "by": "L2",
-    "from": "2026-12-08",
-    "to": "2026-12-09",
+    "done": "done 4 December (rescore-1): today -0.05, the parents no better than chance; with common random numbers 0.45",
+    "start": -3,
+    "end": -2,
+    "by": null,
+    "from": "2026-12-04",
+    "to": "2026-12-05",
     "path": false
    },
    {
@@ -54538,11 +54538,11 @@
      "M5"
     ],
     "done": "the rank correlation, and the gauntlet, with and without",
-    "start": 2,
-    "end": 9,
-    "by": "M5",
-    "from": "2026-12-09",
-    "to": "2026-12-16",
+    "start": 0,
+    "end": 7,
+    "by": null,
+    "from": "2026-12-07",
+    "to": "2026-12-14",
     "path": false
    },
    {
@@ -54719,11 +54719,11 @@
      "F1"
     ],
     "done": "a film of ATTEND's generation 0",
-    "start": 2,
-    "end": 4,
-    "by": "M5",
-    "from": "2026-12-09",
-    "to": "2026-12-11",
+    "start": 1,
+    "end": 3,
+    "by": "L2",
+    "from": "2026-12-08",
+    "to": "2026-12-10",
     "path": false
    },
    {

@@ -1,524 +1,416 @@
-# The implementation plan
+# The Plan: Where Everything Stands, and What Comes Next
 
-*Eleven phases, what each one touches, what proves it, and the order — which is
-chosen so that the riskiest thing is found out early and the useful thing is
-usable long before the end.*
+*Paul Richeson · the one plan for orrery, the fleet, crucible's line and the one net · written 4 December 2026, evening · kept current by removing what is done*
 
-Read [`console.md`](console.md), [`surface.md`](surface.md),
-[`wire.md`](wire.md) and [`media.md`](media.md) first; this is the schedule, not
-the design. The node's half is
-[`fleet-control.md`](../../copal-alpine-linux/docs/fleet-control.md).
+Paul Richeson, treadcore.org; Claude Code (Claude Opus 5.5) as the pair, on the Mac. Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
----
+Paul, 4 December 2026: "lets plan resuming and contining on with all knowedge and plan written out. whats out plan of impilmentation. what document do I read to continue all these todos and improvements and unification. Do all your previous assignments in a well documented fashion . read applicatable plans. and remove them after writing about them."
 
-## The board
+**This is the document to read to continue.** It replaces every backlog, to-do list and plan that was spread across `docs/` and the pair's notes (Section 9 names each one, what became of its items, and how to read it again from git). There is one plan now, and it is this file.
 
-**Every phase is done, and one of them is done by being refused.** The table
-below is where each one's state is kept; it is left in place rather than
-deleted, because a plan that erases its own history is a plan nobody can check. A plan whose
-status lives in prose is a plan nobody can read at a glance, and a phase that
-is neither done nor listed is a phase that quietly stops existing. Each heading
-below carries the same word as its row here; if the two ever disagree, this
-table is wrong and the heading is right, because the heading sits next to the
-work.
-
-| | phase | state | what it delivers | what it unblocks |
-|---|---|---|---|---|
-| 0 | The seams | **done** | `surface.rs`, the `Surface` trait, `Offscreen` | everything |
-| 1 | Input, and the toolkit | **done** | `wl.rs` seat, `keymap.rs`, `ui.rs` | every click and keystroke |
-| 2 | The Mac backend | **done** | `mac.rs`, AppKit through the Objective-C runtime | developing on the machine this is written on |
-| 3 | The museum interface | **done** | `lab.rs`, `nav.rs`, the verb bar | the console people stand in front of |
-| 4 | `crypto.rs` | **done** | the primitives, 35 vector tests | phases 5–8, all of them |
-| 5 | `ssh.rs` and Terminal | **done** | the transport, the CA check, a shell in a pane | Terminal; phase 6 rides the same connection |
-| 6 | `sftp.rs`, Exchange and Send | **done** | SFTP v3, the file browser, fan-out send | Exchange, Send |
-| 7 | `tls.rs`, `x509.rs` | **done** | TLS 1.3 client, ChaCha only (R4); the certificate reader | phase 8 |
-| 8 | `rdp.rs`, Control | **done** | the RDP client, and a node's desktop in a pane | Control |
-| 8b | Observe | **refused** | — | phase 10 decided against a capture daemon; `fleet-control.md` §9 |
-| 9 | The media pane | **done** | `media.rs`, `pty.rs`, the card ledger | writing SD cards from the console |
-| 10 | The `copal-alpine-linux` side | **done** | the node's verbs and readings, and the crypto profile written into it | Message; the node enforcing what the console speaks |
-| 11 | The truth pass | **done** | the README rewritten, `refactor.md`, `writeup.html` | shipping without a lie in the documentation |
-
-**Backlog means chosen and not started, not "maybe".** Nothing on this list is
-optional to the design; what is optional is stopping — after 3 the console
-works, after 6 it has a shell and file transfer, and only 7–8 depend on
-anything unverified. Message stays absent past the end of this plan because it
-needs a node-side verb that does not exist; `console.md` says so and phase 10
-is where that would be decided.
+**How it is kept.** It follows the rule Paul set for the prompt backlog on 3 December: "write to a backlog of prompt . and remove them as we accomplish them, final step is a lab report writeup."
+- Each item has an ID and is written so that a session can take it up cold.
+- When an item is done, it is removed from this file, and the commit that removes it says what was done and where the result is written down (a lab report, a pull request, a measurement).
+- New work comes in as a new item, in the section it belongs to, never as a new plan file.
+- An item that waits on Paul says so, and says what it unblocks.
 
 ---
 
-## The size of it, stated up front
+## 0. Starting a session
 
-| | today | added | after |
-|---|---|---|---|
-| orrery, lines of Rust | 7,224 | **~11,400** | ~18,600 |
-| of which, protocol and crypto | 903 (`rfb.rs`) | ~7,300 | ~8,200 |
-| `copal-prep.sh` | 1.6 MB | ~450 lines | — |
-| `tools/`, `Makefile`, `bin/` | — | ~350 lines | — |
-| binary, release, stripped | 471 KB | ~900 KB est. | ~1.4 MB |
-| resident, serving | 1.1 MB | + one framebuffer per open session | — |
-
-**This is between two and three times the program that exists**, and most of the
-new weight is §4–§8 — the wire. That is worth seeing before agreeing to it. The
-interface itself, phases 1–3, is about 2,600 lines and is the part that makes
-the console usable; everything after it makes a button work that is otherwise
-absent.
-
-The phases are ordered so that **stopping after phase 3 leaves a working
-console**, stopping after 6 leaves one with a shell and file transfer, and only
-phases 7–8 depend on anything unverified.
+1. **Health first.** `python3 tools/fleet-queue.py ~/code/treadcore/build/queue/grove health`. A `BAD` line comes before anything else in this plan.
+2. **Read Section 1** (how things stood when this was last written) and compare it with what health says now.
+3. **Take Paul's items (Section 2) to him first**, because most of the work waits on one of them.
+4. **Then take Section 3 top-down**, unless Paul says otherwise.
+5. **Keep the rules of Section 6.** They are not suggestions; each one was set by Paul, or written after something went wrong.
 
 ---
 
-## Phase 0 · The seams — **done**
+## 1. Where things stand (4 December 2026, 18:40)
 
-No behaviour changes. This is the refactor that makes the rest additive rather
-than invasive.
+**The fleet is mostly stopped, by Paul's hand.** He said so at the end of the afternoon ("ok. everything ok. we stopped."), and the queue's events agree:
+- **Paused:** whitewolf-cuda at 14:59, boburner-cuda at 15:17, and the CPU lanes of boburner, columbia and whitewolf.
+- **Removed:** calber at 16:41, by "Finish, then out" (asked at 15:55), after it ran hot at 15:41 (CPU 88 °C against its limit of 86).
+- **Kept aside for calber-cuda:** 6 jobs, among them its island segment `x-calber-cuda-4358` and the bench `b-e2-3`. They run when Add brings calber back.
+- **Running:** 3 of 11 lanes. saskatchewan's two CPU lanes and the Mac mini are working through `h2831`.
+- **Unreachable:** nasser and jaguaribe.
 
-| | |
-|---|---|
-| touches | `src/wl.rs`, `src/main.rs`, new `src/surface.rs` |
-| adds | ~150 lines |
-| does | extract `trait Surface`; `wl::Window` implements it; `Changes` becomes `Vec<Input>` with `Resized` and `Closed`; `--frame` renders through the same path |
-| proves | every existing test still passes, `--frame` output is byte-identical to before |
+**Health's other lines (18:38):**
+- **BAD, certificate:** the grove queue's operator certificate expired at 10:28. Every button and the chat room fail until it is renewed (Fleet → Renew).
+- **LOOK, boots:** boburner and whitewolf came back with NVIDIA driver 580.196.07 (from 580.178.04). Health asks for this to be accepted once it is meant (Settings → After a cut).
+- **LOOK, boots:** columbia has kernel 6.18.66 installed and runs 6.18.65; it waits for a restart.
+- The keeper (pid 2061, since 16:14) runs the code on disk; a planner pass takes 10 s.
 
-Byte-identical `--frame` output is the whole acceptance test for this phase, and
-it is a good one: the specimen exercises every primitive in `draw.rs`, so an
-unchanged PPM means the canvas survived the seam.
+**The repositories:**
+- **orrery:** `main`, pushed. Tonight's commit carries this plan and the attention report's fourth edition.
+- **treadcore:** `main` at f45bf75 (pull requests #1 to #5 merged). Three pull requests are open, stacked, and Paul's to merge in order: **#6** the lock (SENSES-71, LR 168), **#7** the census (LR 169), **#8** ATTEND (LR 170).
+- **treadcore worktrees** (never edit `~/code/treadcore` itself): `treadcore-senses71` (#6), `treadcore-census` (#7, 7fa4a7c), `treadcore-attend` (#8, 5e4f2db), `treadcore-rescore` (e468e41, no PR yet), `treadcore-route` (18f7e4f, dropped: see RT1), and the merged `treadcore-ammo`, `-crates`, `-ready`, `-speed` (removable).
 
----
+**The GPU line (crucible's islands):**
+- The world ladder has stood at M0083 since 30 November. M0083 is the anchor and calber's segment 4348 the challenger (Paul's D1).
+- `crucible.pin` = brain-3: every segment ships `plan/crucible-pin/brain-3/` (crucible.cu 80c8dfa6b2f8), not the live file.
+- **The ATTEND trial (T1)** was started on boburner at 14:01. Nothing of it has run yet:
+  - boburner-cuda is paused;
+  - six NEAR segments (2331 to 2336) go before the first ATTEND segment;
+  - its pin `plan/crucible-pin/attend-1/` does not exist yet. It is made when the first ATTEND segment is planned.
 
-## Phase 1 · Input, and the toolkit — **done**
+**Measured on 4 December** (all in *Where the Tank Looks*, fourth edition, https://claude.ai/artifact/RoS3gAs642ThKgCXTYYbSM):
+- **E1, the census:** M0083 leans on its body (0.34), its memory (0.18) and its rays (0.15).
+- **E3:** rays turned 30° cost 0.064, 90° cost 0.104, shuffled 0.075, mirrored 0.044 (B1 only).
+- **N1:** NEAR's senses are not what costs the challenger C7 and T3.
+- **E2, four benches of five:**
+  - Of 80 errors, 71 cost the anchor. Only noise of sd 0.05 passes, and only on four groups.
+  - Calibration costs the most: slot ×1.5 costs 0.173, the rays at half 0.147.
+  - The losses land on T3 and C7.
+  - The arcs' delays cost exactly nothing, and were proved not a fault: the gauntlet hardly exercises the arcs.
+- **M5:** selection's two scorings rank-correlate at −0.05 today, so parents are picked no better than chance. With common random numbers they correlate at 0.45.
+- **ATTEND (attend-1, attend-2):**
+  - the anchor expanded plays 24 of 24 files as itself;
+  - the card matches `attend.py` to 1.92e-6;
+  - a generation takes 1.36x as long;
+  - the `attend` branch costs nothing while ATTEND is off (attend-off-1).
+- **route-1:** the route-sight branch answers the same but plays 14% slower (62.5 → 71.3 s), so it is dropped.
 
-| | |
-|---|---|
-| touches | `src/wl.rs` |
-| adds | `src/ui.rs` ~700, `src/keymap.rs` ~400 (generated), `tools/mkkeymap.py` ~200, `wl.rs` +300 |
-| does | `wl_seat`/`wl_pointer`/`wl_keyboard`; `Args::fixed()`; key repeat; the immediate-mode widgets of [surface.md](surface.md) §6 |
-| proves | `tools/wl-check.sh` gains input tests driving a second client under weston headless; `ui.rs` has unit tests over synthetic `Input` streams with no compositor at all |
-
-`ui.rs` being testable without a window is the point of immediate mode: a frame
-is a pure function of (canvas, theme, inputs, state), so a button press is a
-three-line test.
-
-**Watch for:** `wl_fixed` read as an integer (see surface.md §3). It looks like
-a broken compositor.
-
----
-
-## Phase 2 · The Mac backend — **done**
-
-| | |
-|---|---|
-| touches | `src/main.rs`. **`Cargo.toml` does not change**: the frameworks are named with `#[link(name = "AppKit", kind = "framework")]` attributes in `mac.rs` itself, so the dependency list stays empty |
-| adds | `src/mac.rs` ~800 |
-| does | `Surface` over AppKit through the Objective-C runtime, no runtime class creation; `--scale`; Retina backing factor |
-| proves | `--gui` opens on the Mac and draws the specimen; `--frame` still works on both; a screenshot of the Mac window beside the PPM |
-
-This is the phase that lets the rest of the work be *looked at* on the machine
-it is being written on, which is why it comes before the interface rather than
-after. Writing phases 3–9 against a Wayland-only target means a container round
-trip for every visual change.
-
-**Watch for:** the three from [surface.md](surface.md) §4 — `objc_msgSend`
-signatures, the CGImage byte-order flags, and the main thread.
+**saskatchewan (Alpine CUDA mode):**
+- Everything is built and pushed (orrery bc93f9a): `tools/alpine-cuda.sh`, three Machines recipes, and the queue's `wrap`.
+- The open module (595.45.04) is built for the running kernel 6.18.66.
+- The script is staged in `~/orrery-recipes`. It has **not been run**: at 18:29 there was no `/var/log/alpine-cuda.log`, nouveau was loaded, and there was no `/dev/nvidia*`.
+- The lab report is at its first version: https://claude.ai/artifact/GiSyZbyCKXi9MqE25Paa8c.
 
 ---
 
-## Phase 3 · The museum interface — **done**
+## 2. Paul's items
 
-**The first phase that is worth having on its own.**
+Everything here needs Paul's hands, his password, his money or his word. They are ordered by how much each one unblocks.
 
-| | |
-|---|---|
-| touches | `src/main.rs` (`--gui` stops being a specimen), `src/fleet.rs` (a refresh thread) |
-| adds | `src/lab.rs` ~1,100 |
-| does | header, rail, tiles, selection, verb bar, results pane — with only the verbs that already exist: Run, Scene, Power, Snapshot, Notify |
-| proves | `--frame-state FILE --frame-select a,b` renders every screen in [console.md](console.md) §2 to a PPM, committed, diffed on change |
+### Keys: hands, passwords and purchases
 
-At the end of this phase there is a native fleet console on a Mac and on a node,
-driving the CLI, with a selection model and per-node results. Observe, Control,
-Terminal, Exchange, Send and Message are absent — not greyed — because their
-transports do not exist yet.
+- **K1. Renew the operator certificate** (Fleet → Renew). It expired at 10:28 on 4 December, and every button and the chat room fail until it is renewed.
+- **K2. Bring the fleet back.** Unblocks the ATTEND trial, e2-3, the NEAR home and calber's island.
+  - Accept the new drivers on boburner and whitewolf (Settings → After a cut).
+  - Resume boburner, whitewolf and columbia.
+  - Add calber once it is cool. It ran at 88 °C today; CB2's power limit is the lasting answer.
+  - Restart columbia for its kernel, from the Queue page.
+- **K3. saskatchewan into Alpine CUDA mode.** Unblocks SK1 to SK5.
+  1. On the Machines page, press **Finish, then out** for saskatchewan, so its two CPU lanes end the jobs in hand.
+  2. At saskatchewan:
+     ```sh
+     cd ~/orrery-recipes
+     sudo sh alpine-cuda.sh                       # installs the mode: the screen becomes TEXT ONLY at the next boot
+     sudo reboot                                  # or the Queue page's Restart
+     sudo sh ~/orrery-recipes/alpine-cuda.sh test # after the boot
+     ```
+  3. Press **Add** for saskatchewan when the test has run.
 
-**Gate:** the demo fixture must drive the whole interface. `--demo --gui` with
-no fleet at all is how this is developed.
+  Nothing needs pasting: everything goes to `/var/log/alpine-cuda.log`, which the pair reads over ssh. To go back: `sudo sh ~/orrery-recipes/alpine-cuda.sh revert`, then reboot.
+- **K4. Merge treadcore's pull requests #6, then #7, then #8**, in that order, on GitHub. Unblocks: L2 is done, and treadcore's main carries the lock, the census build and ATTEND (off by default).
+- **K5. Root on calber** (calber's password, in Paul's own terminal). Unblocks CB1 and CB2.
+  - NVMe and SATA health: `sudo nvme smart-log /dev/nvme0 && sudo nvme smart-log /dev/nvme1`; `for d in /dev/sd[a-f]; do sudo smartctl -H -A $d; done`.
+  - The CPU's real watts under the census: `f=/sys/class/powercap/intel-rapl:0/energy_uj; a=$(sudo cat $f); sleep 10; b=$(sudo cat $f); echo $(( (b - a) / 10000000 )) W`.
+  - Wake-on-LAN: `sudo ethtool eno1 | grep -i wake`.
+  - Read the 25 November crash report: `/var/crash/linux-modules-nvidia-580-server-7.0.0-44-generic.0.crash`.
+- **K6. Root round on the other machines:** `sh tools/fleet-root-round.sh columbia jaguaribe bosporus boburner` (one password each). It re-applies the daily update with SMART, and the microcode recipe on columbia, jaguaribe and bosporus. boburner's fwupd service fails to start (1.9.27; 2.0.20 is pending).
+- **K7. At the machines, each after Finish, then out:**
+  - **calber's BIOS, what is left:**
+    - confirm AC BACK;
+    - read Smart Fan 5's temperature labels (the sensor at 85 to 91 °C under load, `gigabyte_wmi` temp5);
+    - read the PCB revision off the board;
+    - F11, save the profile and export it to USB;
+    - tape a strip beside CLR_CMOS.
+  - **Firmware behind on 9 November** (check the Firmware page first, since some may be done):
+    - saskatchewan: BIOS B.D3 → B.DA; its 980 PRO 2B2QGXA7 → 5B2QGXA7; its Crucial P3 P9CR30A → P9CR30D;
+    - boburner: BIOS F52h → F55d; its Crucial P3 P9CR30A → P9CR30D;
+    - bosporus: BIOS 2.1 → 2.2;
+    - whitewolf: 950 PRO 1B0QBXX7 → 2B0QBXX7.
+  - **Not yet checked:** jaguaribe's ConnectX-2 (needs `mstflint query`), columbia's MINIX BIOS, calber's USB reader.
+- **K8. Buy and measure:**
+  - **a UPS for calber:** line-interactive, pure sine wave, about 900 W class, then nut or apcupsd so it shuts down on battery;
+  - **a plug-in watt meter**, an hour on each box, to correct `power.json`;
+  - **a room thermometer** beside the radbeeper counters, once, to record their offsets;
+  - **a probe in zone 2;**
+  - **the utility meter** read at 22:00 and 06:00 one night;
+  - **a SATA port for the Blu-ray writer** on calber, either the JMicron card back in or the writer on USB.
+- **K9. Media:** the `make answers` interview, run through the wizard to the end (the answers are Paul's).
 
----
+### Decisions
 
-## Phase 4 · `crypto.rs` — **done**
-
-| | |
-|---|---|
-| adds | `src/crypto.rs` 2,971 lines, 35 tests |
-| does | SHA-256, SHA-512, HMAC, HKDF (+ TLS 1.3's Expand-Label), X25519, Ed25519 (sign + verify), ChaCha20-Poly1305 in both the IETF and the OpenSSH nonce layouts, AES-256-GCM bitsliced, base64, a DER writer and reader |
-| proves | RFC 7748 §5.2 and §6.1, RFC 8032 §7.1, RFC 8439 §2.4.2/§2.5.2/§2.8.2, FIPS 180-4, FIPS 197 C.3, NIST GCM cases 13/14/16, RFC 4231, RFC 5869 |
-
-**The lowest-risk phase in the plan, and the largest.** Every function had a
-published answer before it was written. That held: the three bugs the vectors
-caught were a hash whose buffer count reset when a call ended mid-block, an
-HKDF counter that overflowed on its last legal block, and two test vectors
-transcribed from the wrong section of their own RFC.
-
-Two things that are easy to get wrong, and are each now a named test: the
-all-zero / small-order X25519 output (`a_small_order_point_is_refused_rather_than_agreed_with`,
-five points including both spellings of the identity), and Ed25519's
-canonical-`S` check (`a_second_spelling_of_a_signature_is_refused`, which
-builds S+L and watches it be turned away).
-
-**What was planned and deliberately not built: P-256 verify and RSA-PSS
-verify.** `profile.rs` arrived after this plan did, and it names neither —
-`nothing_weak_is_on_any_list` fails the build on `ecdsa` and `ssh-rsa`. Code
-for an algorithm the profile forbids is code that can only ever be reached by
-a bug, so the two rows came out.
-
-**Discipline:** no secret-dependent branch, no secret-dependent index. The AES
-S-box is a circuit rather than a table for exactly that reason, and the bill
-for it is measured in the file — 0.5 MB/s against ChaCha's 186. See the note
-in §6 of `wire.md`: that number is a constraint on phase 7, not a footnote.
-
----
-
-## Phase 5 · `ssh.rs` and Terminal — **done**
-
-| | |
-|---|---|
-| adds | `src/ssh.rs` 2,000 lines with `ssh::fake` inside it, `tools/ssh-check.sh`, `media.rs` +150, `main.rs` +80 |
-| does | transport, curve25519 kex, CA host-certificate verification, publickey auth with the operator certificate, a session channel with a pty and a shell, `exec`, window management, rekey |
-| proves | `ssh::fake` on a real socket — including four ways a host certificate can lie — **and a real `sshd` in an Alpine container**, which is the row that matters |
-
-**Terminal is `built: true`.** The verb bar went from six absent verbs to five,
-and the pane it opens is the pane the card writer already had: `media::Job` now
-holds either a `Pty` or an `ssh::Session`, because a card write and a shell are
-the same picture — a thing that prints, sometimes asks, and eventually stops.
-`pty.rs` said this was coming two phases before there was a socket to make it
-true.
-
-**What the container run proved that the fake could not.** `tools/ssh-check.sh`
-builds the fleet shape `copal-prep.sh` builds — a CA, a host certificate for
-`museum-01`, an operator certificate carrying `fleet-operator` and
-`fleet-human`, a principals file — and points a real `sshd` at the output of
-`orrery --profile-sshd`. It logged:
-
-    Accepted certificate ID "operator" (serial 0) signed by ED25519 CA ...
-    Starting session: shell on pts/0 for copal
-
-and it found a bug nothing else would have: **`GSSAPIAuthentication no` is an
-unsupported option on Alpine**, whose OpenSSH is built without GSSAPI, so every
-connection logged a complaint about the node's own configuration. The line is
-gone and `profile.rs` has a test that it stays gone.
-
-**The narrowing, stated once more because this is where it becomes real.** The
-client offers ChaCha alone although the profile accepts AES too — in SSH the
-client's preference decides, so this is the same session against any node in
-the fleet and a refusal against a server that lacks it, which is the right
-answer given R4. The host key must be a certificate: there is no
-trust-on-first-use path, no prompt, and no bare-key branch to fall back to.
+Each says what is recommended. Until Paul answers, the work goes ahead on the recommendation where the plan allows it, and waits where the decision is a change to the queue or to RANGES.
+- **D6. crate_reach.** Auto mode promoted 2.5 on 3 December (4993005, census +2.64 ± 1.00). Paul can confirm 2.5, keep 10, set 0, or ask a wider census. *Recommended: confirm 2.5; it passed the census and the held-out read.*
+- **D7. boburner's six queued NEAR segments (2331 to 2336).** Dropping them starts the ATTEND trial sooner by the six segments' time (about 11 hours, as estimated on 4 December). *Recommended: drop them, since the NEAR home goes on on the other two islands.*
+- **D8. M6, common random numbers on one island for a week.** M5 makes the case (0.45 against −0.05). It needs the `rescore` branch as a pull request, then an island. *Recommended: yes, on whitewolf, after the trial's first week.*
+- **D9. P1 to P5 into training.** This moves the five trial files (the pac-maze, the pac-mine, the empty gun, the siege, the endless siege) into `crucible/gauntlet/`. *Recommended: after G1, so the trial's read is not moved under it.*
+- **D10. The saskatchewan-cuda lane,** after SK2's census against calber. *Recommended: yes, if its census matches calber's within the noise.*
+- **D11. The one net's three questions** (from the one-net plan of 3 December), each going ahead on its recommendation:
+  - the spec's base: the union of both sense sets, then the effective ones;
+  - the hybrid gate everywhere: yes;
+  - the decision rate: 0.1 s.
+- **D12. G1, 22 December:** continue or stop ATTEND, on T2's table.
+- **D13. calber's CPU power limit** (CB2), once K5 has read its watts. *Recommended: about 95 W, the middle between Intel's 65 W and today's unlimited setting.*
 
 ---
 
-## Phase 6 · `sftp.rs`, Exchange and Send — **done**
+## 3. The work, in order
 
-| | |
-|---|---|
-| adds | `src/sftp.rs` 900, `src/files.rs` 800, `font.rs` +2 glyphs, `ssh.rs` +15, `main.rs` +60 |
-| does | SFTP v3, pipelined eight deep; the two-pane browser; Send fanned out with per-node results; `--frame-view files` |
-| proves | **OpenSSH's own `sftp-server` over a pipe — no fake at all**, ten tests, on the Mac and in the container |
+The pair's work, in the order it should be taken. IDs from *Where the Tank Looks* (its Table XIII) are kept as they are there.
 
-**There is no fake server in this phase and there should not be.** `rfb.rs` and
-`ssh.rs` each carry one because there was no way to run the real thing in a
-unit test; here the binary is sitting on both machines this is developed on
-(`/usr/libexec/sftp-server` on a Mac, `/usr/lib/ssh/sftp-server` on Alpine),
-and it is the same binary a node runs. So the transport is a trait: an
-`ssh::Session` against a node, a pair of pipes in the tests.
+### 3A. The GPU line: attention, the census, the trial
 
-**Exchange and Send are one pane aimed differently.** Exchange is one node and
-two directions; Send is many nodes and one. With several nodes the right-hand
-column lists the machines rather than a directory, because there is no single
-directory to browse when there are five of them, and each row fills in with
-its own result as the fan-out reaches it. The fan-out is sequential for the
-reason `fleet.rs` gives about `verb_each`: eight parallel transfers over one
-switch arrive at the same time as eight sequential ones, except that a failure
-halfway leaves seven half-written files and no account of which.
+- **M3. E2's last bench.** Needs K2: e2-3 (the shell's nearness, input 30, and the rules' three, 32 to 34) is queued on calber-cuda.
+  - Read it with `python3 tools/bench.py QUEUE show e2-3`.
+  - Add its rows to Table VIIIb.
+  - Ask `memory:noise=0.05` again on a second bench before it is read as a finding.
+  - Republish the attention report as edition five.
+  - Re-cut its film with the E2 scene (`tools/report/attention_film.py`; the film directive).
+- **E2b. Sight and NEAR's range.** Sight 8 and 12, and NEAR 3 and 5, need a build flag the bench does not yet vary: a census build option, then a bench.
+- **A8. Rebase `attend` onto `census-switches` 7fa4a7c**, only after `plan/crucible-pin/attend-1/` exists. Until then, a tree mid-rebase would ship crucible.cu without ATTEND to the trial.
+- **T1. The trial.** Read `plan/attend-trial.json` each day: a row a segment, with its generation, its yardstick and the gauntlet's mean. ATTEND makes about three quarters of NEAR's generations in the same time (1.36x).
+- **T2. The read at equal generations**, about 21 December: the gauntlet, the yardstick, E3, and the seconds a generation, each ± se.
+- **G1.** Paul's, on T2 (D12).
+- **R1. The trial's lab report and its film.**
+- **M6.** On D8: rebase `rescore` onto `census-switches`, open its pull request, then run common random numbers on one island for a week against the other two.
+- **N2. C7 and T3 won back in the NEAR home,** by task weights or a curriculum, not by taking senses away (N1). E2 adds that the anchor holds those two files only while its senses are exact.
+- **F2. Where the tank looks:** each head's weights drawn round the hull in the trial film, from ATTEND's first generation.
+- **R2. Today's measurements into treadcore's records** (the records rule: an LR section, the roadmap, the changelog, a journal entry, a check-in quoting Paul's prompt). This covers E2, M5 (rescore-1), attend-2, attend-off-1 and route-1, on the open branches:
+  - E2 on `census-switches` (#7);
+  - attend-2 and attend-off-1 on `attend` (#8);
+  - M5 on `rescore`, with its pull request.
+- **RT1. The route's cost, the rest.**
+  - PR #5 cut a GPU generation by 44%.
+  - route-sight (best-first, 60% fewer hull tests on the Mac) answers the same, but is 14% slower on the card. It is dropped, and its worktree `treadcore-route` can go.
+  - A generation still takes 90.5 s against 49.6 s without `CLEARANCE` on whitewolf. Any further cut must answer as main does: the gauntlet and the pac-maze's traces byte for byte. A kept route was tried and slowed the tanks through turns.
+- **RT2. A selector for corners that measures the nets.** N4 (the fast lap) times every generation alike, 72.5 to 73 s, because navigating, the nets keep their gates shut and the rules drive. It needs a NEAR home whose nets steer, then N4 with its time set from the best lap.
+- **W1 to W6, only if ATTEND wins G1:**
+  - **W1:** AttendNet in treadcore-brain;
+  - **W2:** new senses as tokens;
+  - **W3 (E5):** E2's values drawn afresh in every run, the cure for the brittleness E2 found;
+  - **W4:** a recon drone in crucible's world;
+  - **W5:** send eyes up;
+  - **W6:** pruning to lean ATTEND.
 
-**Pipelining is the whole of the transfer speed.** A 32 KB read that waits for
-its answer moves one chunk per round trip; eight are kept in flight, answers
-are matched to offsets by request id, and the file is written by seeking
-rather than appending — because the answers are allowed to arrive in any
-order. A short read puts the rest of its chunk back on the queue instead of
-being quietly lost, which is how a transfer ends one block short and corrupt.
+### 3B. The one net: unification
 
-**Two bugs the rendered frame caught that no test would have.** `--frame-view
-files` was added for exactly this and paid for itself twice in one sitting:
-`Rect::cut_bottom` returns the piece it took FIRST, the opposite of `cut_top`,
-which drew the entire browser inside a forty-pixel strip; and the gutter
-between the columns was never painted, so it showed the canvas's own zeroes as
-a black hole down the middle. **And a third:** the button labelled `← copy`
-drew as `copy`, because `font.rs` bakes U+2192 and not U+2190 and a missing
-glyph is a blank cell rather than a panic. The arrow and the em dash are baked
-now, and `every_character_the_interface_draws_has_a_glyph` fails the build if
-the interface reaches for another one.
+Paul, 3 December: "consolidate the features between treadcore and the crucibles net. we want to unify them, to use the same data. to run in a GPU environemnt or CPU ... one weights for both, they both update ... compared vs the scatterplot of effective. we allow degration, we still pick from the effective on the yardstick."
 
-**Verb bar: three not built.** Observe and Control are waiting for phases 7–8.
-Message is waiting for a node-side verb that does not exist.
+**The design (kept here whole; it was `docs/one-net-plan.md`).**
+- **One spec.** The senses, the actions and the net's shape are written once, as data, in treadcore's `source/treadcore-brain/net-spec.toml`. Each target implements the spec: Rust in `treadcore-brain`, CUDA in crucible. The zero-dependency rule rules out one source compiled to both, so **parity is held by tests, not by a shared file**.
+- **Golden fixtures.** treadcore-sim writes world states with their senses and outputs. crucible computes its own from the same states, and the two must agree to 1e-5. *E2 (4 December) shows why the bar is that tight: the anchor fails at a 5% calibration error on almost every sense.*
+- **One weights file**, `TCNET2`. Both targets load it and widen an older spec's file with zeros.
+- **Two trainers, one line.** crucible's islands evolve candidates on the GPU, and treadcore improves the same champion on CPUs. Every candidate is read on both yardsticks.
+- **The election: the scatter of effectiveness.**
+  - Each candidate is a point: x its yardstick z on the CPU, y its yardstick z on the GPU.
+  - The effective front is the candidates that no other candidate beats on both axes.
+  - A step may lose on one axis, so long as it stands on the front and has the best sum on it.
+  - The families and the gauntlet floors still guard the choice.
 
----
+**State of the phases:**
 
-## Phase 7 · `tls.rs` and `x509.rs` — **done**
-
-| | |
-|---|---|
-| adds | `src/tls.rs` 1,034, `src/x509.rs` 845, `tools/tls-check.sh` |
-| does | TLS 1.3 client, one version, one group, one suite, one signature algorithm; certificate chain verification; **mutual TLS**; key update; alerts as sentences |
-| proves | **`openssl s_server -tls1_3` in a container** — eight tests, including the AES-only server being refused and the client certificate being demanded |
-
-**`x509.rs` was not in this plan and had to be.** The fleet's CA is an SSH CA
-and `ssh.rs` reads its certificates in ninety lines; TLS will not accept those,
-so a node's RDP server presents X.509 and this console has to read one. The
-parser is the dangerous part of any TLS client, and the mitigation is the one
-the rest of the program uses: one signature algorithm, one public-key
-algorithm, definite lengths only, no RSA, no ECDSA, no wildcards, no name
-constraints, no OCSP. Every one of those is a feature the fleet does not use
-and a parser somebody has had a CVE in.
-
-**The AES refusal is R4 as a test.** `tools/tls-check.sh` runs a third server
-with `-ciphersuites TLS_AES_256_GCM_SHA384`, and the console refuses it rather
-than crawling to it at half a megabyte a second. That is the whole argument of
-R4 turned into something that fails the build if somebody widens the offer.
-
-**Mutual TLS works, against a real server that demands it.** `s_server -Verify 1`
-with the fleet CA lets the console in with its operator certificate and turns
-it away without one — which is `docs/lockdown.md` §3's control, working: mstsc
-has no fleet certificate and cannot be given one.
-
-**Two bugs worth recording.** The application traffic secrets are derived from
-the transcript up to the server's `Finished` **and nothing after it**; working
-that point out by arithmetic at the end of the handshake was right when the
-client sent only a `Finished` and silently wrong the moment it also sent a
-certificate — a handshake that completes and then cannot decrypt a byte. And a
-certificate date before 1970 wrapped through `as u64` into the year 584
-billion, which reads as a certificate that is permanently not valid yet.
-
----
-
-## Phase 8 · `rdp.rs` and Control — **done**; Observe — **backlog**
-
-| | |
-|---|---|
-| adds | `src/rdp.rs` 1,500, `src/screen.rs` 230, `tools/rdp-check.sh`, `ui.rs` +30 |
-| does | TPKT/X.224 with `PROTOCOL_SSL` alone, MCS and the T.124 conference, the capability exchange, bitmap updates, interleaved RLE, fast-path input, and the desktop in a pane |
-| proves | **xrdp in a container** — a server written by other people — 17 tests, of which three are a live session |
-
-**The plan said "hypr-rdp on a node, and nothing else", and that was wrong.**
-There is no node here and there may never be one during this build, but there
-*is* a third-party server that speaks the same MS-RDPBCGR, and a client proved
-against somebody else's implementation is worth far more than a client proved
-against a fake of its own assumptions. The live session reported **1024×768,
-137 rectangles, 137 of them compressed** — which means the RLE decoder is
-exercised by a real server rather than only by tests written from the same
-reading of the specification that produced it.
-
-**FreeRDP's sample server was the first choice and cannot be used**: it refuses
-to complete a TLS handshake with an Ed25519 certificate. That is R5 in
-`wire.md`, and it is a finding about the fleet rather than about this code.
-
-**Control is built; Observe is not, and for a reason that is not a transport.**
-`console.md` §5 says Observe enlarges tiles and shows the read model's `thumb`
-field — and the read model has no such field. It is waiting on the node's half,
-which is phase 10. A verb waiting on somebody else's work is still absent from
-the bar, and the bar now says **2 not built**.
-
-**One capability set is doing the real work.** The order capability advertises
-support for not one drawing order, which obliges the server to send bitmaps
-rather than drawing commands. That is the same trade `rfb.rs` made in asking
-for Raw: a drawing-order interpreter is a second rendering engine to keep
-correct, and the fleet's screens are a desktop rather than a video.
-
----
-
-## Phase 9 · The media pane — **done**
-
-| | |
-|---|---|
-| adds | `src/media.rs` ~600 |
-| does | the card ledger, the sequence checks, the three targets, the manifest — [media.md](media.md) |
-| needs | the `copal` side of phase 10, so they land together |
-| proves | against a scratch fleet: prepare, write to an image rather than a card, and read back a manifest with three rows |
-
----
-
-## Phase 10 · The `copal-alpine-linux` side — **done**
-
-| | |
-|---|---|
-| touches | `copal-prep.sh` (+330), `tools/copal-fleet-view`, `tools/copal-answers.sh`, `tools/copal-media.sh` **(new)**, `Makefile`, `bin/gui.sh` **(new)**; and in orrery `ui.rs` +130, `verbs.rs` +60, `lab.rs` +90 |
-| does | the `session` and `remote` readings, the `remote` and `message` verbs, `copal-remote`, `copal-notify`, `fleet_remote_rdp()`, two answers keys, the manifest tool, `make fleet-gui`, `make sync-profile` — **and the crypto profile, written into the node** |
-| proves | `make lint`, which now also fails when the whitelist has drifted between the two repositories |
-
-**The whitelist is one list again.** `orrery --profile-sshd` prints
-`profile.rs`'s P1 and `fleet_sshd_policy()` writes exactly that into the node's
-`sshd_config`; `make lint` compares them and `make sync-profile` is the fix.
-That is the sentence `profile.rs` has carried since phase 3 — *"a whitelist
-that exists in a Rust file and again in a shell heredoc is two whitelists"* —
-finally being true rather than intended.
-
-**Message is built, at both ends.** The node grew a `message` verb bounded by
-length, an allow-list charset and `exec` with the text as one argument; the
-console grew `ui::Field` and a bar that becomes the question. That last piece
-unblocked **Run and Scene too**, which had been drawn but undispatchable since
-phase 3 with a comment in `main.rs` admitting it. The verb bar now says **1 not
-built**.
-
-**One promise was refused rather than kept.** `console.md` said Observe draws
-the read model's `thumb` field; nothing produces a thumbnail, and this phase
-decided not to add one — a node capturing its screen every few seconds is a
-capture daemon on every machine in the museum, running whether or not anybody
-is looking, and it cannot be bounded by a deadline the way `remote start` is.
-The decision and the shape that would fit instead are written up in
-`fleet-control.md` §9.
-
-**Two things the node found out.** A `(` inside a `case` pattern does not parse
-under dash, so the banner's charset is six marks of punctuation rather than
-ten — caught by `make lint`, which checks the embedded scripts under the shell
-they will actually run on. And `copal-remote` reports what is **running**
-rather than what is installed, because "there is an x11vnc on this machine" and
-"an x11vnc is listening right now" are different claims and a tile that offers
-Control for a screen nobody is serving is a tile that lies.
-
----
-
-## Phase 11 · The truth pass — **done**
-
-| | |
-|---|---|
-| touches | `README.md` (rewritten), `docs/console.md`, `docs/wire.md`, `docs/README.md`, and this board |
-| does | every "not built", "unresolved" and "cannot" re-read against what is now there |
-| proves | nothing, and that is the point — this is the phase that makes the other ten honest |
-
-**The README said four things that had stopped being true.** Terminal was "not
-a console decision" — it was built in phase 5. Nothing on a node could start
-`x11vnc` — phase 10 gave the forced command a `remote` verb. `--gui` and the
-seat's Control "want opposite session types, unresolved" — the session word
-resolved it. And the measurements were the ones from before the seat existed.
-
-**Two claims in the architectural rule were retired deliberately rather than
-quietly.** `copal-fleet-console.py`'s test was that the console opens no socket
-and holds no credential; the seat opens one and the museum interface holds the
-operator's certificate. What is intact is the half that mattered — how the
-console *learns* things — and the README now says which two changed and why,
-instead of repeating a rule it no longer follows.
-
-**One promise became a refusal.** Observe's row on the board reads **refused**,
-not backlog, and `console.md` carries the argument rather than a note saying it
-is coming.
-
-Also written: [`refactor.md`](refactor.md), five things worth doing with a
-price on each and three that look like refactors and are not; and
-[`writeup.html`](writeup.html), the account of the whole build.
-
----|---|
-| *"Terminal is a fleet decision, not a console one."* | it was a console one; the node built the door in stage 16 — [fleet-control.md](../../copal-alpine-linux/docs/fleet-control.md) §1 |
-| *"the GUI and the seat's Control want opposite session types. Unresolved."* | resolved: the session word selects the server — §2, ibid. |
-| *"Nothing on a node can start `x11vnc`."* | the `remote` verb, bounded four ways — §4, ibid. |
-| *"It does not proxy VNC … a console that tunnelled pixel traffic would put itself in the exhibit's frame budget."* | still true for the **web** console; the native one is the operator's own machine and carries one session, which is §III-B's asymmetry unchanged |
-| §12 of `fleet-plan.md`: three faces, the third *"served by the warden, read-mostly"* | four, and the new one is neither served nor read-mostly |
-
-That last row is a change to the plan's own architecture table and should be
-made deliberately rather than absorbed. **A native console on the operator's Mac
-is not served by the warden, which means it does not disappear when the warden
-does** — which is, as it happens, the answer to another of the README's open
-items.
-
----
-
-## Risks, ranked
-
-| | risk | if it lands |
+| Phase | What it builds | State |
 |---|---|---|
-| **R1** | hypr-rdp will not send bitmap updates to a client with no H.264 | Control over RDP does not happen; `wayvnc` + `rfb.rs` instead. Phase 8 is designed to fail here cheaply, and finds out before writing 2,200 lines. |
-| **R2** | hypr-rdp cannot be obtained or built at all | same fallback, found in the first hour of phase 8 |
-| **R3** | hand-written crypto has a subtle flaw | mitigated by test vectors and by narrowness — one algorithm per slot, verify-only where possible. Not eliminated. Anything holding this credential on a LAN is a different risk posture from a public service, and that is the argument, not "it is correct". |
-| **R4** | `mac.rs` `objc_msgSend` ABI mistakes | mitigated by there being ~25 distinct call signatures and no runtime class creation. Crashes loudly rather than silently. |
-| **R5** | the baked US keymap is wrong for the operator | known, stated, `--keymap` takes one value. A real limitation, not a bug. |
-| **R6** | 11,400 lines is a lot of program for one person to hold | the phase boundaries are the mitigation: 0–3 is a console, 4–6 is a console with a shell, 7–8 is the part that can be cut. |
-| **R7** | the binary triples and a Zero 2 has 512 MB | 1.4 MB resident against 22 MB for the Python prototype is still the argument. Measure on `saskatchewan` at phases 3, 6 and 9 rather than at the end. |
+| U0 | `net-spec.toml`, the union of the two sense sets | done (treadcore main, 868bb6d) |
+| U1 | the forward pass in both | proved: 2.83e-7 at worst over 1,000 inputs (bar 1e-5) |
+| U2 | the senses in both, block by block | built: `onenet_senses.rs`, `onenet_route.rs`, `onenet_brain.rs`, 16 tests; fixtures not yet |
+| U3 | the rules crucible keeps, against treadcore-sim | not started |
+| U4 | `TCNET2` in both | crucible reads it; `onenet.rs` writes it; crucible does not write it yet |
+| U5 | both yardsticks, the scatter, the election | not started |
+| U6 | both trainers on one line | not started |
+
+**The items:**
+- **U2. The rest.**
+  - Golden fixtures from treadcore-sim against crucible's own senses on the same arenas, to 1e-5.
+  - A GPU champion that fights in the game. M0020, M0054 and M0083 play 120 s against the rule bot, but go no farther than 10 tiles and fire nothing. Read the turn from steering into treadcore's moves: a near waypoint passed between route updates, and a turn on the spot too short to turn.
+- **U3. The rules' parity.** A scripted tank's path in crucible and in treadcore-sim, on every gauntlet file, within 0.1 tile over 60 s. Where they part (crucible halves speed at every wall contact), treadcore's rule decides.
+- **U4. The rest.** crucible **writes** `TCNET2` for its champions and milestones, behind a flag; the bare file is kept for the islands until the planner reads both. The planner's line keeps `TCNET2`.
+- **U5. The election.**
+  - Both yardsticks as jobs, on CPU lanes and CUDA lanes.
+  - Each candidate a point on the scatter, the effective front, and the pick.
+  - The families and floors as the guard.
+  - A Results page that draws the scatter.
+- **U6. One line.** Both trainers start from the one champion, and two generations are elected from the shared line, one from each trainer.
+- **U7. The reward in the game.** treadcore-sim gets:
+  - a worth ledger (net, gross, city, upgrades);
+  - hold income by worth;
+  - captures that vest (`vest`, 125 s);
+  - a city win rate in the census.
+
+  It is a game version, coordinated with treadcore's own D-phases (D7 settlements, D9 balance; treadcore's `documentation/ROADMAP.md`).
+- **UD. The documentation, unified.** What is left of the table of 3 December:
+  - treadcore's `LAB-REPORT-BRAIN.md` gets an LR for version 2, with U3;
+  - treadcore's `ROADMAP.md` carries U3 to U6 as the brain's roadmap, beside the D-phases;
+  - orrery's README and the Orreryq guide name the trial films and the one line;
+  - treadcore-33 is told that its D8 (the DEPLOY senses and the Build head) is now a block of the one spec.
+
+### 3C. saskatchewan: Alpine CUDA mode
+
+Everything here waits for K3.
+- **SK1. Read the install.**
+  - Read `/var/log/alpine-cuda.log` over ssh; it is readable without root.
+  - If the card is not up, `dmesg | grep NVRM`.
+  - Write the report's Steps 5 and 6 and Section IX from the log.
+  - Rebuild the page (`tools/report/all.sh`, the `alpine-cuda` line) and republish it to the same artifact.
+- **SK2. A census against calber:** census-anchor-1 (the anchor, its groups, 256 runs, seed 20261204), run through `cuda-run`, against calber's own. Equal within the noise is the bar for D10.
+- **SK3. The report's film,** by the film directive.
+- **SK4. The lane, on D10:** `python3 tools/machines.py cuda-lanes add saskatchewan`. It sets the host's `wrap` to `/usr/local/bin/cuda-run`, so its jobs run as `cuda-run bash -c JOB`.
+- **SK5. Orrery.app rebuilt and reinstalled,** so the Machines screen shows the recipe's warning in red. The recipes themselves come from `machines.py` and are live already.
+- **If it fails:** the fallback is Ubuntu 26.04 and `cuda-node.sh`, as on the other cards.
+
+### 3D. The fleet and the queue
+
+- **Q1. `tools/plans/board-check.py` fails at line 954.** `chores()` also returns telemetry and flags now, so its timeline and blame claims are never reached. Fix the check, then run it.
+- **Q2. "host unreachable" requeues, the second cause.** The Mac closes the jobs' `cm-` masters itself. Check whether that survives a reboot (`tools/mac-ssh-watch.py`).
+- **Q3. The timeline: "sent back" drawn apart from "failed".** Give it its own colour, with the reason in the tooltip ("sent back: host unreachable"), so a power cut no longer reads as a crash (`src/pipeline.rs` draws both red today). Then the tooltip's clock: keep the planner's seconds and round, so 07:13:08 reads 07:13.
+- **Q4. Machines: probe on a schedule,** so firmware, kernels and drivers are read without a press.
+- **Q5. crucible saves `island.state` atomically:** a temporary file, fsync, rename, and the previous state kept as `.prev`. A cut in the half minute after a save would otherwise lose an island's only copy, about 14 hours of a card's work. This is a treadcore change, in a pull request. Then a daily copy of each island's state to the Mac.
+- **Q6. What is still open from the 29 October backlog** (check each before starting; some may have been done in passing):
+  - storage:
+    - boburner's `/Hexamir` NFS share and its mount on whitewolf, measured with and without `nconnect`;
+    - jaguaribe's 10 Gb ConnectX cabled (eth2);
+    - the idle btrfs sets on whitewolf looked at;
+    - Ceph with cephadm on the Ubuntu nodes, once three NVMe are added;
+    - the Asustor mirror;
+    - Samba on boburner for the Mac;
+  - the Storage view: a root survey of filesystems on Copal disks, Samba and CephFS rows in the patch bay, mount health.
+- **Q7. The CPU brain's own list** (`docs/brains.md` §7 until today). It is now under the one net, so take only what U5 and U6 need:
+  - a promoted model plays in the game and the families, not only the census;
+  - sense ablation on the Net page;
+  - `think_every` and `think_order`;
+  - a learned target pick;
+  - `waypoint`, then the danger price.
+- **Q8. treadcore-33's relay:** G37's nightly read (gauntlet-1204-0734) is kept for that session. Give it when that session or Paul asks.
+
+### 3E. calber
+
+- **CB1. After K5:** write the SMART and NVMe readings into `docs/calber-bios-recovery-lab-report.md`.
+  - Expect `unsafe_shutdowns` up and `media_errors` 0.
+  - Expect Reallocated, Pending and Uncorrectable at 0.
+- **CB2. The power limit (D13).** It ran at 88 °C on 4 December and set its own heat flag. Write the limit with RAPL or in the BIOS, then measure a day of jobs against the day before.
+- **CB3. The memory change in the fleet's own jobs:** `python3 tools/job-speed.py ~/code/treadcore/build/queue/grove calber 2026-11-07T08:36 2026-11-07T09:31 <Add time>`. The baseline is 4.24 s a seed before the cut.
+- **CB4. The power-off that hangs** (`docs/calber-poweroff.md` is the account). Paul armed the trace on 26 November at 16:34: unloading nothing, the `efi_pstore` backend, the kernel dump on. No stop line had been read by 4 December.
+  1. Read its status first: `ssh user@calber sh orrery-recipes/fleet-poweroff-trace.sh status`. It says firmware, a driver, or systemd-shutdown for each stop since it was armed.
+  2. At the next hang, photograph the screen before holding the button, then read the status again.
+  3. If a driver: `unload nvidia`, then count sixteen clean power-offs. One hang acquits the card; then `unload mei`.
+  4. If the firmware: ErP and the power settings, at the BIOS.
+  5. Remove the trace when the answer is known.
+
+  Meanwhile the hold may keep powering calber off (`hearth.py QUEUE machine calber wol off` has it pause instead). The note recommends leaving it while the trace is armed.
+- **CB5. An unattended boot's startup time:** after a plain `sudo reboot`, `systemd-analyze` should read about 12 s, as before the cut.
+- **CB7. The idle card's watts.** calber's GTX card draws 63 to 67 W at 0% load on most days and 21 W on two (26 November's record). That is 42 W for every idle hour. Find what holds it up (persistence mode, the P-state, a display), from the telemetry first and then on the machine.
+- **CB6. Optional:** the cut's thirteen empty leftover files, `rm -r ~/fleet/q-grove/c/fd7b36d/wt/build/census/20261107-152643 ~/fleet/q-grove/trials/e12793.weights`.
+
+### 3F. Hearth: the fleet as the house's heat
+
+The house fit is done (27 November, `tools/hearth-fit.py`: C 6.25 MJ/°C, UA 63 W/°C, P0 154 W plus the sun, τ 27.5 h), and the hold adopts `hearth/fit.json` daily. What was left of the measurement plan and the controller's list:
+- **HT1. The model's inputs from K8:** the watt meter's figures into `power.json`; fixed watts for this Mac, the Mac mini, the switches and the monitors; the counters' offsets; the night's utility meter (which settles P0).
+- **HT2. The law takes a 10 W lane** (columbia) when that is all its preferred class has left. Skip a step under about 15% of the budget.
+- **HT3. `thermal.json` is sometimes left as the short document,** with no parts or steps, so Diagram tiles read "tau ?" until the next full heat page. Write it whole every time.
+- **HT4. Waking and power:**
+  - jaguaribe has never been woken by a packet;
+  - the Hearth panel's On and Off buttons have never been pressed in the app;
+  - no card but calber's is armed, and boburner's and whitewolf's 10 GbE route may not wake its machine;
+  - each machine's "Restore on AC Power Loss" has not been looked at.
+- **HT5. The hold as a law has no proof of its own.** `tools/hearth-check.sh` proves the ladder, not the law. Write the law's check: the four targets tried on a copy of the queue, as claims.
+- **HT6. The films:**
+  - the hearth film leaves out finding counters across the fleet (its report's §III.C);
+  - the regulation film predates its report's last corrections (that report's §XIX says so).
+- **HT7. saskatchewan's radbeeper:** built with the minus-nought fix on 17 November; whether the service was restarted is not confirmed. Not urgent: `hearth-house.py` discards those readings.
+- **Known limit, not a task:** the fleet cannot hold 80 °F below about 6 °C outside.
+
+### 3G. Orrery's own code
+
+The five refactors written at the end of the eleven phases (`docs/refactor.md` until today), none built as of 4 December. Ranked by value over risk:
+- **O1. One SSH connection per node, not one per verb.** `sftp::Sftp::open` opens a second TCP connection and repeats the whole handshake. Split `ssh::Session` into `Conn` (the socket, dispatching by channel id) and `Channel` (a window and a buffer), about 150 lines moved and 60 written. The fake server and the real `sshd` already speak the multi-channel protocol, so the tests exist. The only item a person would notice.
+- **O2. Blit rows, not pixels:** a row slice on `Canvas` for the remote desktop, which draws a million `set` calls a frame at 1280×720. About thirty lines, and the frame tests cover it.
+- **O3. One writer, not three:** `ssh::Buf`, `tls::W` and `rdp::W` become one `Bytes` type, with each protocol keeping its own length-prefix helpers. The counter-argument is real: each writer reads like its protocol.
+- **O4. One pane lifecycle:** `trait Pane { pump, draw, close }`, one `Option<Box<dyn Pane>>`, one `open_on_thread`. It makes the next pane easier, and nothing better.
+- **O5. One fixture script for the container checks:** `tools/fleet-fixture.sh`, sourced by `ssh-check.sh`, `tls-check.sh` and `rdp-check.sh`.
+- **O6. Observe,** phase 8's view-only desktop, left in the backlog when Control was built.
+
+Three that look like refactors and are not, kept so nobody does them:
+- `lab.rs`'s 1,300 lines: the layout is the argument. Only the parse, about 90 lines, could leave.
+- `crypto.rs`'s 3,000 lines: one subject, and the profile test must see all of it.
+- The two certificate readers: they share an idea, not code.
 
 ---
 
-## The order, and why it is this one
+## 4. The last item: the lab report
 
-- **The riskiest thing is phase 8, and it is late** — not because risk should be
-  deferred, but because its *investigation* is cheap and its *implementation* is
-  expensive. The investigation can be done during any earlier phase; the plan
-  says so explicitly. If it fails, nine phases of work are unaffected.
-- **The most useful thing is phase 3, and it is early.** A native fleet console
-  driving the existing CLI verbs is most of the value, and it is 2,600 lines.
-- **The Mac backend is before the interface**, so the interface can be seen
-  while it is written.
-- **`crypto.rs` is before either protocol**, because writing it twice is the
-  actual failure mode of not planning this.
-- **Documentation is last and is a correction pass**, because three of this
-  repository's honest "still open" entries stop being true and a README that
-  keeps them is a README nobody trusts.
+When Sections 3A and 3B are done, or at G1, whichever comes first:
+- everything done since 3 December goes into one report in orrery's `docs/` (the house's IEEE form, every number from the data), with its film by the film directive, published;
+- what is still open goes into its "Still open" section, and from there back into this file.
 
 ---
 
-## What would make this plan wrong
+## 5. Where things are
 
-Worth writing down, so it can be checked rather than defended:
-
-- If hypr-rdp turns out to speak something close enough to RFB, or to offer a
-  raw framebuffer mode, phases 7 and 8 collapse into a day and `tls.rs` is not
-  needed. **Find out first.**
-- If a shell on a node turns out to be unwanted — if the operator's actual
-  workflow is `copal fleet run` and never a prompt — phases 5 and 6 are 2,400
-  lines serving a button nobody presses. The way to test that is phase 3:
-  use the console for a week with only the CLI verbs, and see what is missed.
-- If the Mac is not where the operator stands, phase 2 is 800 lines of AppKit
-  for nothing. It is here because `answers.txt`, the CA, the token ledger and
-  the card reader are all there — but that is an inference from the repository,
-  not something anyone said.
+| What | Where |
+|---|---|
+| The live queue | `~/code/treadcore/build/queue/grove` (`plan.json`, `plan/`, `events.jsonl`, `results/`) |
+| The keeper and the planner | `tools/fleet-queue.py`, `tools/plans/treadcore.py`. Both are live: edit a copy, test it, then copy it in |
+| The bench (one island, between segments) | `tools/bench.py QUEUE census/attend/rescore/compare/show NAME`; results in `QUEUE/results/b-NAME/` |
+| The nets and the vault | `tools/nets.py`; the anchor and challenger as `TCNET2` |
+| Machines and recipes | `tools/machines.py` (probe, recipes, `cuda-lanes`); `src/machines.rs` |
+| Alpine CUDA mode | `tools/alpine-cuda.sh`; `docs/alpine-cuda-lab-report.md` |
+| The attention report | `docs/attention-lab-report.md`; `tools/report/attention.py` (its plan is `PLAN`, drawn as Fig. 20 and Table XIII); `attend.py`, `attend_port.py`; `late_senses.py` (a recorded trial replayed with a group of senses late) |
+| Report pages | `tools/report/all.sh` (one line a report) → `build.py`; `tools/report/check.py report NAME` |
+| Films | `docs/film-directive.md`; `tools/report/process_film.py`; kits in `output/youtube/NAME/` |
+| treadcore's own plan | `documentation/ROADMAP.md` (kept in treadcore by its records rule; changed only by pull request) |
+| The pair's notes | `~/.claude/projects/-Users-user-code-orrery/memory/` (`MEMORY.md` is the index) |
 
 ---
 
-## Backlog after 29 October
+## 6. The rules every item keeps
 
-All of the phases above are done. The work since has been the fleet, the
-brain's search and the machines, and it stopped here for a restart of the
-Mac. Next, in order:
+- **Never edit `~/code/treadcore` in place.** It is the live queue's checkout, and its `crucible/` ships to the islands. Every change goes in a worktree (`git worktree add`), and reaches `main` only by a GitHub pull request that Paul merges.
+- **treadcore's records rule:** each change carries an LR section, a ROADMAP item, a CHANGELOG entry, a journal entry, and an IEEE check-in quoting Paul's prompt word for word.
+- **A change to the game's rules bumps GAME_VERSION.** Numbers live in RANGES, and only Paul decrees them.
+- **Features are on by default.** ATTEND is off by default, because it is Paul's to decide.
+- **The live planner and keeper:** edit a copy, test it, copy it in. A planner pass must never raise, because a raise kills the whole pass.
+- **The bench runs on one island, between segments, never during one.**
+- **Root is Paul's.** The pair writes the commands, and Paul runs `sudo` or `doas` himself.
+- **Reboots, queue changes and mode changes are Paul's word.** In the relay for treadcore-33, his words were: "Please don't change anything else in the queue (no auto, approve or promote)", "No mode changes", "no hand-written jobs and no ssh", and "Leave r0362 to the queue's rules".
+- **After every lab report, attempt its film:** 720p, under 15 MB, with the YouTube kit in `output/youtube/NAME/`.
+- **Private things stay private:** no names, addresses or personal details in anything sent outside.
 
-1. **Storage** (`docs/storage-lab-report.md` §VII):
-   - run the staged NFS share of boburner's `/Hexamir`, and its mount on
-     whitewolf; measure it with fio, with and without `nconnect`;
-   - cable jaguaribe's 10 Gb ConnectX (eth2);
-   - mount and look at the idle btrfs sets on calber and whitewolf;
-   - add three NVMe and deploy Ceph with cephadm on the Ubuntu nodes, the
-     Copal machines as clients; Ceph buttons in the Storage view after
-     that;
-   - the Asustor mirror (rsync from a ZFS snapshot), and Samba on boburner
-     for the Mac.
-2. **Brains** (`docs/brains.md` §7):
-   - a promoted model should play in the game and the families, not only
-     the census;
-   - training runs should start from the best model slot (the league's
-     loop);
-   - sense ablation on the Net page;
-   - `think_every` and `think_order`;
-   - a learned target pick;
-   - the crucible bridge.
-3. **Media:** the `make answers` interview, run through the wizard to the
-   end.
-4. **Storage view:**
-   - a root survey for filesystems on Copal disks;
-   - Samba and CephFS rows in the patch bay;
-   - mount health.
-5. **Machines:** probe on a schedule, and act on "a newer kernel waits for
-   the next boot".
-6. **The keeper:** a restarted keeper should take back the jobs already
-   running, so long jobs no longer hold it on old code.
-7. **A flaky test:** `sftp::tests::a_directory_lists_with_sizes_and_kinds_and_no_dot_entries`
-   uses a fixed temp directory.
-8. **calber, after the power cut of 7 November:** the BIOS visit, the
-   SMART checks, the memory speed, a UPS, and four decisions on code (an
-   atomic island checkpoint first). Kept as a checklist in
-   [`calber-todo.md`](calber-todo.md).
+---
+
+## 7. What Paul has decided, and is not to be asked again
+
+- **D1:** M0083 the anchor, calber 4348 the challenger.
+- **D2:** the 71 senses locked as they are; the enemy's compass is tested before it changes.
+- **D3:** brain-3 pins crucible.cu.
+- **D4:** the heads' temperatures 1 to 16, from 4; E2's ranges moderate.
+- **D5:** boburner for the ATTEND trial, and "Start now".
+- **The ATTEND trial stays on boburner** ("Keep it on boburner"). The saskatchewan lane is added on top of calber and boburner, never in their place ("Add it, keep calber + boburner").
+- **Alpine CUDA mode:** glibc is allowed, the screen is text only while the mode is on (said loudly everywhere), and Ubuntu is the fallback.
+
+## 8. Not known
+
+- Whether ATTEND trains better, faster or at all (T1, T2).
+- Whether common random numbers make better parents, not only steadier rankings (M6).
+- Why the NEAR home's nets lose C7 and T3 (N2).
+- Whether the RTX 4060 Ti runs crucible under Alpine as the Pascal cards do under Ubuntu (SK1, SK2).
+- What stops calber at power-off (CB4).
+
+---
+
+## 9. What this plan replaced
+
+Each of these held a list of work. Every open item in them is above, under the ID named; what was done was left out. A removed file can be read again with `git show HASH:PATH`.
+
+| File | What it held | Last commit | Its open items now |
+|---|---|---|---|
+| `docs/prompt-backlog.md` | the GPU line's backlog since 3 December, as prompts | 368feb4 | Sections 1, 2 (D6 to D9), 3A, 3B (U2 to U7), 4 |
+| `docs/one-net-plan.md` | the unification: one spec, two targets, one weights file, one election; U0 to U6 | 8097901 | 3B, whole; D11 |
+| `docs/calber-todo.md` | calber after the power cut of 7 November: the BIOS, the checks, the decisions, the UPS, the power-off hang | 67c1829 | K5, K7, K8, D13, CB1 to CB6, Q3, Q5 |
+| `docs/hearth-measure-plan.md` | measuring the house (UA, τ, the steady temperature) | a8626e2 | done by the house fit; what was left is HT1, HT6, HT7, K8 |
+| `docs/refactor.md` | five refactors and three non-refactors | 1739281 | 3G, whole |
+| `docs/plan.md` (this file's old text) | the eleven phases (all done) and the backlog of 29 October | 5b69778 | Q4, Q6, Q7, K9, O6 |
+| `docs/brains.md` §7 | the CPU brain's order of work | 959b4be | Q7 (the rest of `brains.md` is design and stays) |
+| `docs/hearth-power.md` §6 | waking and powering off, not done | c2a4c6a | HT1, HT4, HT5 (the procedure stays) |
+| `docs/calber-poweroff.md`, "Not done" | the trace kit's state, the idle card's watts | 67c1829 | K5, CB4, CB7 (the account stays) |
+| the pair's notes `orrery-backlog`, `todo-9nov` | the backlog of 29 October; the morning list of 9 November | (not in git) | K6, K7, Q6 |
+
+**Not removed, on purpose:**
+- **treadcore's `ROADMAP.md` and `AI-BRAINZ-PLAN.md`.** Treadcore's records rule keeps its roadmap, and a change there is a pull request with Paul's word. This plan points at them (U7, UD) and does not copy them.
+- **The lab reports' own "Still open" sections.** They are records of their day. Their open items are here.
+- **`PLAN` in `tools/report/attention.py`.** It draws the attention report's Gantt chart and Table XIII. Section 3A keeps the same IDs, so the two agree.
+- **The reports that name a removed file** (for example, "a checklist in `calber-todo.md`"). They name it as it was on their day; this table says where each one went.

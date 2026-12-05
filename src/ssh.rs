@@ -1602,7 +1602,7 @@ impl Drop for Session {
 // WHAT IT DOES NOT PROVE is what a real `sshd` does that this does not: option
 // parsing, `ForceCommand`, principals files, and the dozen places OpenSSH is
 // stricter than the RFC. `tools/ssh-check.sh` runs the same tests against a
-// real `sshd` in a container, and that is the row in `docs/plan.md` that
+// real `sshd` in a container, and that is the row of the phase plan (`git show 5b69778:docs/plan.md`) that
 // matters.
 
 #[cfg(test)]

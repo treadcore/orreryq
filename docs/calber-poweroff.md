@@ -83,7 +83,4 @@ calber's standing flag of this morning, "boot entries 10 -> 11", was its third i
 
 ## Not done
 
-- The kit is not installed: it needs root, and root is Paul's.
-- Nothing here was tested by powering calber off. The trace's hook and its reading at boot are proved on a stand-in tree (`tools/fleet-poweroff-trace-check.sh`, run on calber's own shell as the user: PASSED); `arm` and `remove` are read, not run.
-- The idle card draws 63 to 67 W at 0 % on most days and 21 W on two. It did not separate the hangs, and it is 42 W for every idle hour: its own question.
-- The crash report in `/var/crash` is unread.
+What is not done is items K5, CB4 and CB7 of [`plan.md`](plan.md), the one plan (4 December 2026).

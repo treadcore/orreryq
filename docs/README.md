@@ -6,8 +6,9 @@ of machines you select from, with verbs that act on the selection, on a Mac and
 on a node.
 
 **All eleven phases are done.** [writeup.html](writeup.html) is the account of
-what was built, what proved it, and what running it found;
-[plan.md](plan.md)'s board is the phase-by-phase state.
+what was built, what proved it, and what running it found. **[plan.md](plan.md)
+is the one plan:** where everything stands, Paul's items, and the work in order.
+Read it first to continue.
 
 Read in this order.
 
@@ -18,10 +19,9 @@ Read in this order.
 | **[wire.md](wire.md)** | The credential rule, rewritten. `crypto.rs`, SSH, SFTP, TLS 1.3, RDP — and the one place "no dependencies" genuinely breaks. |
 | **[lockdown.md](lockdown.md)** | One list, in one place, with a number on it. The crypto profile, why a standard RDP client cannot reach a node, and what "synchronise the credentials" is allowed to mean. |
 | **[media.md](media.md)** | Cards, images and machines. The front end to `copal-prep.sh`, the card ledger, and the manifest. |
-| **[refactor.md](refactor.md)** | What to refactor and what to leave alone, with a price on each — written from inside the finished code rather than from the plan. |
 | **[writeup.html](writeup.html)** | The end of it: eleven phases, the five things running it found, and the absences that are the design. |
 | **[phase4.html](phase4.html)** | Phase 4's brief, kept: `crypto.rs`, why it was the largest module in the plan and the least likely to go wrong. |
-| **[plan.md](plan.md)** | The schedule. Eleven phases, what proves each one, the risks ranked, and what would make the plan wrong. |
+| **[plan.md](plan.md)** | The one plan, kept current: where things stand, what is Paul's, the work in order, the rules, and what it replaced (the eleven phases' schedule and the refactor list among them; `git show 5b69778:docs/plan.md` reads the old schedule). |
 | **[fleet-control.md](../../copal-alpine-linux/docs/fleet-control.md)** | The node's half. What `copal-prep.sh` grows, and the one thing that turns out to need no change at all. |
 
 ---

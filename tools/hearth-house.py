@@ -354,7 +354,7 @@ def main(argv):
         for p in (0, 250, 500, 750, 1000, 1250):
             print("    the fleet at %4d W, the outside at %.0f C: the room settles at %.1f C" % (p, o, o + (p + best["p0_w"]) / best["ua_w_c"]))
     else:
-        print("nothing is adopted. UA waits for the hours and for a step in the fleet's watts; see docs/hearth-measure-plan.md")
+        print("nothing is adopted. UA waits for the hours and for a step in the fleet's watts; see docs/hearth-auto-lab-report.md, section XI")
     return 0
 
 

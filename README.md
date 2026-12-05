@@ -456,7 +456,7 @@ from `cargo new` to the app, with a 602-line example to start from
 | `tools/*-check.sh` | the suites against a compositor, an sshd, openssl and xrdp |
 | `assets/wall.html` | the page — one file, no CDN, no build step |
 | `index.html` · `docs/site/` | orreryq.com: the landing page, its pictures and the guide's diagrams |
-| `docs/` | the design set; `docs/plan.md` is the board, `docs/writeup.html` is the account of the build, `docs/refactor.md` is what to do next |
+| `docs/` | the design set and the lab reports; `docs/plan.md` is the one plan (what stands, what is next, Paul's items), `docs/writeup.html` is the account of the build |
 
 ### What it does not do, deliberately
 

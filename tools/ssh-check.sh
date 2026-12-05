@@ -4,7 +4,7 @@
 # The tests in src/ssh.rs prove the client against `ssh::fake`, which is
 # useful and is not the same thing: a hand-written server agrees with the
 # hand-written client's reading of the RFC, including wherever that reading is
-# wrong. THIS IS THE ROW IN docs/plan.md THAT MATTERS -- sshd is stricter than
+# wrong. THIS IS THE ROW OF THE PHASE PLAN THAT MATTERS (git show 5b69778:docs/plan.md) -- sshd is stricter than
 # the specification in a dozen places, and the fleet's nodes run sshd.
 #
 #   docker run --rm --platform linux/arm64 -v "$PWD":/w -w /w \

@@ -1,6 +1,6 @@
 # Where the Tank Looks: Attention, a Locked Generation, and a World for Every Tank
 
-*Paul Richeson · Lab Report — IEEE Format · 4 December 2026 · third edition*
+*Paul Richeson · Lab Report — IEEE Format · 4 December 2026 · fourth edition*
 
 Paul Richeson, treadcore.org; Claude Code (Claude Opus 5.5) as the pair, on the Mac. Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
@@ -961,7 +961,75 @@ What it says, and what it does not:
 5. **NEAR's senses are not what costs C7 and T3.** The challenger holds C7 in 0.37 of its runs against the anchor's 0.93, and T3 in 0.79 against 1.00. Taking its whiskers away loses it 29 more C7 runs, and its route's bend and the waypoint's distance (69–70) a few more. So removing NEAR's senses does not win the floors back. N2 should go after them with task weights or a curriculum, not by taking senses away.
 6. **The challenger leans on no single group as the anchor does.** Every loss but the arcs' is smaller: its own body 0.061 against 0.216, its memory 0.042 against 0.183. Its arcs (0.124) matter most, the three numbers that say how far it can drive turning each way.
 
-Still to read: E2's values, within Paul's moderate ranges (D4, decided 4 December: noise sd 0.05–0.3, scale 0.5–1.5, offset ±0.2, a delay of 1–10 steps), asked as five benches on calber and whitewolf.
+### E2: how wrong each sense may be (four benches of five, 4 December evening)
+
+**In plain words.** We fed the anchor readings that were a little wrong, one group of gauges at a time. A reading could be shaky (noise), too big or too small (scale), shifted (offset), or late (stale). The anchor tolerates almost none of it. Only the smallest shake passes, and only on four groups. Readings that are too big or too small hurt the most. As in every test so far, the two hard files, T3 and C7, are where it fails.
+
+The ranges are Paul's (D4, "moderate", 4 December):
+- noise of sd 0.05, 0.1 and 0.3;
+- scale 0.5 and 1.5;
+- offset ±0.2;
+- a delay of 1, 3 and 10 steps (0.1 to 1 s).
+
+Each of the ten groups was given each of the ten errors: 100 variants in five benches (e2-1 to e2-5), each played through the 24 gauntlet files, 256 runs a file, on the anchor's own dice (seed 20261204). Each bench's acceptance, the census build with no switch against the training build, passed 24 of 24 files.
+- The loss is the drop in the mean pass share against the unaltered anchor, ± its paired standard error.
+- An error is **tolerated** if its loss lies within 2 se of zero.
+- e2-3, the shell's nearness (30) and the rules' three (32–34), is still queued on calber; eight groups are read here.
+
+| Group (inputs) | Tolerated | The smallest loss | The largest loss |
+|---|---|---|---|
+| rays (0–23) | none; a step late +0.0026 ± 0.0013 is on the line (z 2.0) | late 3 steps, +0.0117 ± 0.0018 | scale 0.5, +0.1465 ± 0.0046 |
+| pillbox rays (35–46) | none | scale 1.5, +0.0046 ± 0.0011 | offset +0.2, +0.1079 ± 0.0041 |
+| own speed, armour, gun (24–26) | noise 0.05 (−0.0003 ± 0.0010) | late 1 step, +0.0015 ± 0.0007 | scale 1.5, +0.1623 ± 0.0048 |
+| the enemy's compass (27–29) | noise 0.05 (−0.0005 ± 0.0010) | noise 0.1, +0.0189 ± 0.0020 | scale 1.5, +0.0858 ± 0.0037 |
+| slot (47–54) | none | late 1 step, +0.0107 ± 0.0016 | scale 1.5, +0.1725 ± 0.0049 |
+| route (55–58) | noise 0.05 (−0.0007 ± 0.0009) | noise 0.1, +0.0031 ± 0.0013 | scale 0.5, +0.0832 ± 0.0037 |
+| arcs (59–61) | noise 0.05 and 0.1; late 1, 3 and 10 steps (exactly 0) | offset +0.2, +0.0067 ± 0.0014 | scale 0.5, +0.0656 ± 0.0033 |
+| memory (62–63) | noise 0.05 *helped*: −0.0028 ± 0.0007 (z −4.0) | late 1 step, +0.0031 ± 0.0010 | scale 0.5, +0.1211 ± 0.0043 |
+
+*Table VIIIb. E2 on M0083, eight groups of ten. `python3 tools/bench.py QUEUE show e2-N` prints each bench's rows in full, with the files that lost the most.*
+
+1. **Almost no error is tolerated.**
+   - Of the 80 variants, 71 cost the anchor at 2 se or more, and 8 are within 2 se of zero.
+   - One, the smallest noise on the memory, helped.
+   - The tolerated eight are noise of sd 0.05 on the body's own three, the compass, the route and the arcs, noise of 0.1 on the arcs, and the arcs' three delays.
+2. **Calibration costs the most.** Scale and offset errors are the dearest in every group:
+   - the slot read 1.5 times too big, 0.173;
+   - its own speed, armour and gun 1.5 times, 0.162;
+   - the rays at half, 0.147;
+   - the body at half, 0.127;
+   - the memory at half, 0.121.
+
+   The net is saturated (Section VIII: 97.5% of hidden units past |tanh| 0.99), so it reads levels, not differences. A reading 50% off moves units across the point where they switch. This bears on the one net (U2). A sense measured differently in treadcore and in crucible is a different sense to this net, and the parity tolerance of 1e-5 is the right one.
+3. **Late costs less than wrong, but the rays and the slot pay even a step late.** One step (0.1 s) costs the slot 0.011, the memory 0.003 and the body 0.0015, and puts the rays on the line. Ten steps cost the pillbox rays 0.053, the compass 0.045 and the slot 0.041.
+4. **The losses land on T3 and C7.** In 66 of the 71 costly variants, the file that lost the most runs is T3 (take the ground and hold it) or C7 (a pillbox from outside its ring). These are the same two floors the NEAR home fails (Section XIII, N1). The anchor holds them only while its senses are exactly as trained.
+5. **The arcs a second late cost exactly nothing, and it is not a fault.** The arcs' three rows are equal to the anchor's in every file: the same passes and the same median reaction. That looked like a switch that never reached its inputs, so it was checked before being read.
+   - **The switch is sound.** `census_in` runs after the senses are written and before `think()` (`crucible.cu`:1369). It keeps the last 11 steps of every input. The census build's log shows each switch parsed.
+   - **The net does react to late arcs.** Recorded trials were replayed through M0083 with the arcs delayed. On the siege (trial 0028, P4, not a gauntlet file), the tank's command changes on 73 of 2,069 steps at one step late and 401 at ten.
+   - **The gauntlet hardly exercises them.** On B1 (trial 0001), M0083's arcs read 1.0 at every step, because nothing stands within 1.5 s of its path. On T3 (trial 0019) they read 1.0 throughout. A late 1.0 is a 1.0. On M3, the @ maze, the arcs read below 1.0 on 396 of 900 steps and change on 72, but late arcs change the tank's command on only 3 to 27 steps. That is too few to change a pass or a median reaction time.
+
+   So the anchor reads its arcs mostly as a constant. That is why scaling or shifting them costs (0.066 at half) and delaying them does not. Read as tolerance, the arcs' zeros say more about the gauntlet than about the arcs. *Replay: `python3 tools/report/late_senses.py QUEUE TRIAL FILE [NET] [GROUP] [K,...]`, for any recorded trial and any group (it reads the trial's trace through montage's `Trace` and `Net`).*
+6. **A little noise on the memory helped,** −0.0028 ± 0.0007 (z −4.0): the anchor lost no runs anywhere and gained a few. One bench is not enough to call it useful. It is asked again with e2-3's results before it is read.
+
+**What E2 means for the plan.** A net trained on exact senses is brittle to their calibration. E5 (W3 in the plan), with E2's values drawn afresh in every run, is the way to make one tolerate errors. Until then, any change to how a sense is measured is a change to the net, and it goes through the gauntlet like one.
+
+### How reliably selection picks (M5, 4 December)
+
+**In plain words.** We scored the same 2,048 tanks twice, each time with a different set of dice, and compared the two rankings. Scored as training scores them today, the two rankings had nothing in common. The quarter picked as parents overlapped no more than chance would make it. With the same dice for every tank (common random numbers), the two rankings agreed in part.
+
+| Scored | Rank correlation of the two scorings | Parents (the top quarter) picked by both | By chance |
+|---|---|---|---|
+| as training draws its dice today | −0.050 | 117 of 512 (23%) | 25% |
+| with common random numbers | 0.454 | 198 of 512 (39%) | 25% |
+
+*Table VIIIc. The bench's rescore-1, on boburner: the island's own population (the NEAR home), one generation scored on seeds 11 and 12 by treadcore's `rescore` branch (`--fitness-out`, `--crn`). The rank correlation of 2,048 has a standard error of about 0.022.*
+
+1. **Today, selection picks parents as a coin would.**
+   - The members of a home are near copies, each a small mutation (σ 0.03) of the same parents. Their true differences are smaller than the noise of their dice and their one opponent, so the dice decide the ranking.
+   - This agrees with Section V. The weights' norms move as mutation's random walk, and the elections have refused 282 candidates in a row.
+   - −0.050 is about 2 se from zero, and on the side of no signal at all.
+2. **Common random numbers make the differences visible.** At 0.454, the same 198 parents are picked on both seeds, 60% more than chance. That is the case for M6: common random numbers on one island for a week against the other two, read by the gauntlet and the yardstick. M6 needs the `rescore` branch as a pull request and an island, so it is Paul's word.
+3. **What it does not say.** This is one population, one generation and two seeds. More runs a member (Section XIV's third change) would also lift the correlation, at a cost in time. This bench does not say which buys more per second. The same bench, asked at 128 and 512 runs, would.
 
 ## XIV. A world for every tank
 
@@ -1221,6 +1289,12 @@ The house's rule that an either/or becomes a scalar weight is kept here. The hea
 
 The extra third is mostly the heads' work and the spills it brings: the play kernel is held to 128 registers, as before, so it keeps its occupancy and spills a little more. Two of step 11's risks are now measured. The opponent read from global memory and the spills are both inside the 1.37. A two-week trial will therefore make about three quarters of the generations NEAR makes in that time. T2 compares the two at equal generations for that reason. The code is treadcore PR #8, stacked on the census (#7) and the lock (#6).
 
+Two more benches the same evening proved the build the trial runs:
+- **attend-2, with the heads' temperatures clamped to Paul's 1 to 16 (from 4).** It gave the same as attend-1: A5 24 of 24 files; A4 worst 1.92e-6; A6 85.2 s a generation against 62.4 s (1.36x).
+- **attend-off-1, the `attend` branch built without ATTEND, against the pinned brain-3.** The same passes on 24 of 24 files, and 62.4 s a generation for both. The branch costs nothing while ATTEND is off.
+
+The trial's own segments start after boburner's six queued NEAR segments (2331 to 2336). Its pin, `plan/crucible-pin/attend-1/`, is made when the first of them is planned, and it did not yet exist at 18:30 on 4 December.
+
 ## XVI. The plan, and its chart
 
 **In plain words.** This is the order of work and the days it should take. It starts with five decisions that are Paul's, which cost no GPU time and unblock everything. Then come two weeks of paperwork and measuring, with ATTEND's build alongside; its reference is already written. Then ATTEND-plus trains for two weeks on one card while the other two carry on as today. On 22 December Paul decides from the results whether it goes on. Each change to the code is a pull request Paul merges, and each measurement waits for a gap between segments, so those two set the pace.
@@ -1245,10 +1319,10 @@ The extra third is mostly the heads' work and the spills it brings: the play ker
 | L3 | brain-3: a segment ships the crucible.cu of its version, by hash, not the live file | done | — | — | 4 Dec | done 4 December: plan.json pins brain-3 (crucible.cu 80c8dfa6b2f8); the keeper took it at 12:34 |
 | M1 | switches on the inputs in a census build: zero, hold, stale, noise, delay, turn, mirror, shuffle | done | — | — | 4 Dec | done 4 December (treadcore PR #7): no switch, 24 of 24 files as the training build, on boburner |
 | M2 | E1: each group, then each input, zeroed, held and stale, anchor and challenger | done | — | — | 4 Dec | done 4 December: the anchor (Fig. 14) and the challenger (Fig. 16), each group ± se |
-| M3 | E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges | the bench | M2, D4 | 3 | 7 Dec to 10 Dec | the range each sense may be wrong in |
+| M3 | E2: noise, scale, offset, delay, sight and NEAR's range, within Paul's ranges (4 December: eight groups of ten read, Table VIIIb; e2-3, the shell and the rules, queued; sight and NEAR's range need E2b's build flag) | the bench | M2, D4 | 3 | 7 Dec to 10 Dec | the range each sense may be wrong in |
 | M4 | E3: the ray slots turned, mirrored on mirrored maps, shuffled; the prediction written first | done | — | — | 4 Dec | done 4 December (first read): turned 30 deg 0.064, 90 deg 0.104, shuffled 0.075, mirrored 0.044 (B1 only) |
-| M5 | a population scored twice on two seeds; the rank correlation of the two | a PR | — | 1 | 8 Dec to 9 Dec | one number: how reliably selection picks |
-| M6 | common random numbers behind a switch: one island a week against the others | an island | M5 | 7 | 9 Dec to 16 Dec | the rank correlation, and the gauntlet, with and without |
+| M5 | a population scored twice on two seeds; the rank correlation of the two | done | — | — | 4 Dec | done 4 December (rescore-1): today -0.05, the parents no better than chance; with common random numbers 0.45 |
+| M6 | common random numbers behind a switch: one island a week against the others | an island | M5 | 7 | 7 Dec to 14 Dec | the rank correlation, and the gauntlet, with and without |
 | N1 | E1 on calber 4348: which of NEAR's seven senses cost C7 and T3 | done | — | — | 4 Dec | done 4 December: NEAR's senses are not what costs C7 (0.37) and T3 (0.79); whiskers away lose 29 more C7 runs |
 | N2 | C7 and T3 won back in the NEAR home: task weights or a curriculum from N1 | an island | N1 | 14 | 7 Dec to 21 Dec | a NEAR candidate holds every floor |
 | A1 | tools/report/attend.py: tokens from the 71 inputs, the latent, the turn, absorbed queries, the online softmax, the cache of moments with their decisions, the expansion; its tests | done | — | — | 4 Dec | done 4 December: every test passed; ATTEND-plus is M0083 bit for bit on 14,299 steps |
@@ -1259,7 +1333,7 @@ The extra third is mostly the heads' work and the spills it brings: the play ker
 | A6 | a generation timed and the registers read (-Xptxas -v), between segments | done | — | — | 4 Dec | done 4 December: 85.4 s a generation against 62.4 s (1.37x); 128 registers, occupancy as before |
 | A7 | orrery: the ATTEND home in the planner (built 4 December, off until crucible.attend is set; nets.py knows the shape); left: the netcard's groups and the films' forward pass | done | — | — | 4 Dec | done 4 December: crucible.attend set for boburner at 14:01; its segments follow six NEAR ones |
 | F1 | the films draw every universe: a health bar a run under each pillbox; each run's crates | done | — | — | 4 Dec | done 4 December: a cell a world under each pillbox, in montage and the trial film |
-| F2 | where the tank looks: each head's weights drawn round the hull in the trial film | a PR | A7, F1 | 2 | 9 Dec to 11 Dec | a film of ATTEND's generation 0 |
+| F2 | where the tank looks: each head's weights drawn round the hull in the trial film | a PR | A7, F1 | 2 | 8 Dec to 10 Dec | a film of ATTEND's generation 0 |
 | **T1** | ATTEND's home on one island, NEAR's on the other two | an island | A7, D4, D5 | 14 | 7 Dec to 21 Dec | two weeks of generations |
 | **T2** | the read at equal generations: gauntlet, yardstick, E3, seconds a generation | a PR | T1, M4 | 1 | 21 Dec to 22 Dec | a table, each ± se |
 | **G1** | continue or stop: Paul's, on T2 | Paul | T2 | — | 22 Dec | Paul's word |
@@ -1302,18 +1376,21 @@ Decided on 4 December, after the third edition ("wow. looks like we should start
 2. **D2:** the 71 senses locked as they are; the enemy's compass is tested (E4) before anything about it changes. SENSES-71 is written into SPEC-BRAIN-2 (L2, treadcore pull request #6).
 3. **D3:** brain-3, the pin of `crucible.cu` for the islands (L3, done at 12:34): with `crucible.pin` set in the queue's `plan.json`, the planner keeps a copy of `crucible.cu` (sha 80c8dfa6b2f8, treadcore f45bf75, the bytes the islands already ran) and the Makefile, and every new segment and version build ships the copy. A change on main reaches the islands only by a version change carrying `pin=NAME`. The segments queued before 12:34 name the live file, which is the same bytes; they run out within a day.
 4. **D5:** boburner for ATTEND-plus's trial.
+5. **D4** (the same afternoon): the heads' temperatures 1 to 16, from 4; E2's ranges moderate. The trial (T1) was started on boburner at 14:01.
 
 Still Paul's:
-1. **D4:** the ranges for E2's variations and for the new temperature and shrinking genes (only Paul decrees numbers in RANGES).
-2. crate_reach: auto mode promoted 2.5 (4993005, 3 December), while the backlog listed it as Paul's.
+1. Merging treadcore's pull requests in order, #6 (SENSES-71), then #7 (the census), then #8 (ATTEND).
+2. crate_reach: auto mode promoted 2.5 (4993005, 3 December), while the backlog listed it as Paul's. Confirm 2.5, keep 10, set 0, or ask a wider census.
+3. M6: common random numbers on one island for a week (Table VIIIc makes the case), which needs the `rescore` branch as a pull request.
+4. Whether to drop boburner's six queued NEAR segments (2331 to 2336) so the trial starts sooner: a change to the queue, so his word.
 
 ## XVIII. What is not known
 
-- What M0083 uses: E1 has not run.
-- Whether ATTEND trains better, faster or at all: nothing here is measured beyond the arithmetic of Fig. 11.
+- Whether ATTEND trains better, faster or at all: the trial (T1) has not produced a generation yet.
 - The net's share of a generation's time: never timed alone, and at most 55%.
-- Why the NEAR home's nets lose C7 and T3.
-- How reliably selection picks today.
+- Why the NEAR home's nets lose C7 and T3. N1 says it is not NEAR's senses; E2 says the anchor holds them only with its senses exact.
+- Whether common random numbers make better parents, not only steadier rankings (M6).
+- The shell's nearness and the rules' errors (e2-3), and whether the memory's small noise helps on a second bench.
 - Why pillboxes taken a run fell in the maze home (Fig. 5).
 - How each thread's world splits between registers and local memory (`-Xptxas -v` would say).
 
@@ -1324,6 +1401,12 @@ The second and third editions were made the same day, at Paul's request.
 !html(attention/d-121.html)
 
 *Diagram 121. The editions of 4 December, in order.*
+
+The fourth edition, the evening of 4 December (Paul: "Do all your previous assignments in a well documented fashion"):
+- **New:** Section XIII's E2, eight groups of ten errors (Table VIIIb): almost nothing is tolerated, calibration costs the most, and the losses land on T3 and C7. The arcs' delays, which cost exactly nothing, were checked against recorded trials before they were read: the switch is sound, and the gauntlet hardly exercises the arcs.
+- **New:** selection's reliability (M5, Table VIIIc): today the two scorings rank-correlate at −0.05, so the parents are picked no better than chance; with common random numbers, 0.45.
+- **New:** attend-2 and attend-off-1 in Section XV: the clamped build matches attend-1, and the `attend` branch costs nothing while ATTEND is off.
+- **Updated:** the plan (M5 done, M3 eight of ten), Paul's decisions (D4 recorded as decided), and what is not known.
 
 The first results, the same afternoon (the third edition, updated):
 - **New:** Section XIII's second census and the challenger's (Figs. 15 and 16): E3's turn and shuffle cost the MLP as predicted; the mirror is nearly passed (B1 aside); NEAR's senses are not what costs C7 and T3 (N1).
