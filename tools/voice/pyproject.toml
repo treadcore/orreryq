@@ -1,0 +1,18 @@
+[project]
+name = "orrery-voice"
+version = "0.1.0"
+description = "Orrery's narrator: the films' words spoken on the Mac's GPU, for every YouTube kit (tools/voice/voice.py)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mlx-audio>=0.6.9",
+    "misaki[en]>=0.9.4",
+    "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+    "phonemizer-fork>=3.3.2",
+    "onnxruntime>=1.32.0",
+    "soundfile>=0.14.0",
+    "numpy>=2.5",
+    "huggingface-hub>=1.0",
+]
+
+[tool.uv]
+package = false

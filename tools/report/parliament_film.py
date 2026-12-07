@@ -9,6 +9,7 @@ a montage of them, a trailer, and a reel for every generation.
     python3 -I tools/report/parliament_film.py QUEUE trailer            output/parliament-trailer-NNNN.mp4, about 45 s
     python3 -I tools/report/parliament_film.py QUEUE reels [gNNN ...]   archive/parliament/gens/gNNN.mp4, then output/parliament-generations.mp4
     python3 -I tools/report/parliament_film.py QUEUE films              plan/lineage/parliament-chess.films.json: every film there is
+    python3 -I tools/report/parliament_film.py calls RECORDING.json     every ply's call, as the voice will say it: read them before a render
 
 Paul, 26 November: "We want the generational videos, slideshow, montage, recordings of all these ... to keep track of
 the Parliament Chess demonstrations. We want to see a montage of excellent chess games."
@@ -37,6 +38,17 @@ EVERY FRAME IS A FUNCTION OF ITS TIME (film.py's rule), SVG rasterised by librsv
 still between moves, so most frames of a game are the same picture: `render` draws each DISTINCT frame once and names
 the rest after it, which is the difference between an hour and a few minutes. Lengths come from words: a caption
 holds as long as it takes to read at READ_WPM, a move as long as MOVE_S.
+
+THE VOICE (Paul, 6 December 2026: "for Parliament Chess too (and use voices to call the moves, fully annotated)"). A
+film that goes to output/ is spoken, in three voices from the rotation (film.voices; docs/voices.json keeps who read
+what): the NARRATOR reads every card and every caption, and WHITE'S CALLER and BLACK'S call every move of their side in
+full (`call`): the move number on White's turn, the piece -- a crowned one by what it was born, a dethroned King as
+what it is now --, from and to, what it takes, en passant, a promotion, check or mate, and a Writ by its candidate. A
+move holds as long as its call, as a scene holds as long as its narration: a film is laid out once to learn what it
+will say, every line is spoken and measured (tools/voice, cached), and it is laid out again (`laid_out`). The trailer
+calls only the moves it names. The archive's film.mp4 and its 720p copy stay silent; the copy in output/ carries the
+voice, and narration.wav and narration.json are kept in the film's archive folder. Without `make voice` nothing is
+rendered for output/: a film for YouTube is not made silent.
 
 This file reads the queue and writes films. It asks the fleet for nothing and changes no game.
 """
@@ -639,6 +651,119 @@ def king_sq(b, white):
     return None if i < 0 else (7 - i // 8) * 8 + i % 8
 
 
+# ---- the voice: who says what, how long it takes, and a move said in full --------------------------------------------
+
+CALL_GAP = 0.25      # the quiet after a line before the next move
+CARD_LEAD = 0.6      # a card's words begin this long after it does
+
+
+class Voices:
+    """The film's three voices and how long each line takes them. Not cast, the film is silent and every length is
+    what it was before the voice: a still, a film for a page, a film made where the narrator is not set up."""
+
+    def __init__(self):
+        self.roles, self.secs, self.asked = {}, {}, set()
+
+    @property
+    def on(self):
+        return bool(self.roles)
+
+    def cast(self, name):
+        n, w, b = film.voices(name, 3)
+        self.roles = {"narrator": n, 1: w, -1: b}
+
+    def need(self, role, words):
+        """Seconds to say it: measured once it has been spoken, estimated (and asked for) until then; 0 when silent."""
+        if not self.on or not words:
+            return 0.0
+        key = (self.roles[role], words)
+        if key in self.secs:
+            return self.secs[key]
+        self.asked.add(key)
+        return len(words.split()) * 60.0 / READ_WPM + 0.3
+
+    def measure(self, scratch):
+        ask = sorted(self.asked)
+        if ask:
+            got = film.spoken_seconds([{"id": str(i), "voice": v, "text": w} for i, (v, w) in enumerate(ask)], scratch)
+            for i, key in enumerate(ask):
+                self.secs[key] = got[str(i)]
+        self.asked = set()
+
+
+VOICES = Voices()
+
+
+def cast(home, name):
+    """A film for output/ is spoken: the narrator ready, and the film's three voices from the rotation."""
+    film.voice_ready()
+    VOICES.cast(name)
+    os.makedirs(home, exist_ok=True)
+
+
+def laid_out(build, home):
+    """build() once to learn every line it will say, speak and measure them, build() again: every length then fits."""
+    got = build()
+    if VOICES.on and VOICES.asked:
+        VOICES.measure(os.path.join(home, "voice"))
+        got = build()
+    return got
+
+
+def speak(parts, film_p, out_p, home):
+    """The film for output/ with its voice: every part's lines at their seconds in the joined film (a part as long as
+    its file), recorded in the archive as narration.wav and narration.json. Not cast, a plain copy, as before."""
+    if not VOICES.on:
+        shutil.copy(film_p, out_p)
+        return None
+    lines, t = [], 0.0
+    for path, F in parts:
+        lines += F.spoken(t)
+        t += seconds(path) or F.length
+    return film.voiced(film_p, out_p, os.path.basename(home), lines=lines, keep=os.path.join(home, "narration"))
+
+
+def call(g, k):
+    """Ply k as a caller says it, in full. "Twelve. White, Knight g1 to f3, takes the Bishop, check." A crowned piece
+    is named by what it was born ("the crowned Bishop"), a dethroned King as what it is now; a Writ by its candidate."""
+    e, before = g.log[k - 1], g.boards[k - 1]
+    side = "White" if e["by"] == 1 else "Black"
+    num = "%d. " % ((k + 1) // 2) if e["by"] == 1 else ""
+    san = e["san"]
+    if e["writ"]:
+        return "%s%s files a Writ for the %s %s." % (num, side, sq_name(e["to"]), NAMES[before[at(e["to"])].lower()])
+    if san.startswith("O-O-O"):
+        body = "castles queen side"
+    elif san.startswith("O-O"):
+        body = "castles king side"
+    else:
+        p = before[at(e["from"])].lower()
+        born = g.born[k - 1][e["by"]]
+        who = ("the crowned %s" % NAMES[born]) if p == "k" and born != "k" else "the dethroned King" if e["from"] in g.pret[k - 1] else NAMES[p]
+        body = "%s %s to %s" % (who, sq_name(e["from"]), sq_name(e["to"]))
+        took = before[at(e["to"])]
+        if took != ".":
+            body += ", takes the %s" % NAMES[took.lower()]
+        elif p == "p" and e["from"] % 8 != e["to"] % 8:
+            body += ", takes the pawn en passant"
+        if len(e["uci"]) > 4:
+            body += ", and promotes to a %s" % NAMES[e["uci"][4].lower()]
+    tail = ", checkmate." if san.endswith("#") else ", check." if san.endswith("+") else "."
+    return "%s%s, %s%s" % (num, side, body, tail)
+
+
+def plain(s):
+    """A card's words as a person reads them: the dots between fields a stop, "v" said "versus", capitals not shouted."""
+    s = re.sub(r"\s*\u00b7\s*", ". ", s).replace(" v ", " versus ")
+    return s.lower() if s.upper() == s else s
+
+
+def voiced_card(dur, draw, words, lead=CARD_LEAD):
+    """A card read aloud holds until its words are said, and a breath. Silent, it is as long as it was."""
+    draw.said = words
+    return (max(dur, lead + VOICES.need("narrator", words) + 1.0) if VOICES.on else dur), draw
+
+
 # ---- a game as a film: the beats, the panel, the frame -------------------------------------------------------------
 
 PACES = {
@@ -672,6 +797,7 @@ class Show:
             self.caps[g.n] = "Checkmate: %s wins on move %d" % (self.names[wn], (g.n + 1) // 2)
         self.counts = {m["ply"]: m for m in g.marks if m["kind"] == "count"} if counts else {}
         self.quiet = not counts
+        self.calls_all = pace != "trailer"       # the trailer calls only the moves it names
         # What the film runs through: a long game's plies far from anything named.
         keys = sorted(set(self.caps) | set(range(max(1, g.n - 15), g.n + 1)))
         self.run = set()
@@ -694,17 +820,46 @@ class Show:
                 d = max(d, 1.0)
             if k == g.n:
                 d = max(d, self.P["mate"])
+            d = max(d, sum(VOICES.need(role, words) + CALL_GAP for role, words in self.lines(k)))
             self.beats.append((t, t + d, "move", k))
             t += d
             if k in self.counts:
                 c = e["count"]
-                d = self.count_times(c, self.caps[k])[-1]
+                ct = self.count_times(c, self.caps[k])
+                d = max(ct[-1], (ct[2] + VOICES.need("narrator", self.caps[k]) + 0.4) if VOICES.on else 0.0)
                 self.beats.append((t, t + d, "count", k))
                 t += d
         if end and last == g.n:
             self.beats.append((t, t + self.P["end"], "end", g.n))
             t += self.P["end"]
         self.length = t
+
+    def lines(self, k):
+        """What is said over ply k's move, in order: [(role, words)]. The side's call (every move, or in the trailer the
+        named ones), then the narrator's caption if the move shows one -- a Writ's caption is its call already."""
+        if not VOICES.on:
+            return []
+        e, out = self.g.log[k - 1], []
+        if self.calls_all or k in self.caps or k == self.g.n:
+            out.append((e["by"], call(self.g, k)))
+        if k in self.caps and k not in self.counts and not (self.quiet and k != self.g.n) and not e["writ"]:
+            out.append(("narrator", self.caps[k]))
+        return out
+
+    def spoken(self, t):
+        """Every line said over the game, at its second from `t`: calls and captions on their moves, a count's verdict as
+        the board turns."""
+        out = []
+        for b0, _, kind, k in self.beats:
+            if kind == "move":
+                at_ = t + b0 + 0.05
+                for role, words in self.lines(k):
+                    out.append({"at": round(at_, 3), "voice": VOICES.roles[role], "text": words})
+                    at_ += VOICES.need(role, words) + CALL_GAP
+            elif kind == "count" and VOICES.on:
+                flip = self.count_times(self.g.log[k - 1]["count"], self.caps[k])[2]
+                out.append({"at": round(t + b0 + flip, 3), "voice": VOICES.roles["narrator"], "text": self.caps[k]})
+        return out
 
     def count_times(self, c, words):
         """A count's own clock: when the lines begin, when the tally shows, when the board turns, when it ends."""
@@ -1042,7 +1197,7 @@ def verdict_card(rows, champ, name):
         o += card_lines(said, zx, 372, 29, v, 1040, start=1.4, each=2.0)
         o += gen_timeline(rows, name, 110, 600, 1700, 400)
         return o
-    return dur, draw
+    return voiced_card(dur, draw, "Generation %s. %s. %s %s" % (name, "Elected" if ok else "Not elected", r.get("why", ""), " ".join(said)))
 
 
 def game_card(sh, small, row):
@@ -1058,7 +1213,7 @@ def game_card(sh, small, row):
         o += T(110, 420, "WHY THIS GAME", 20, YELLOW, weight=700, spacing=5, op=out((v - 1.1) / 0.4))
         o += card_lines(lines, 110, 492, 44, v, 1650, start=1.2)
         return o
-    return dur, draw
+    return voiced_card(dur, draw, "%s. %s. %s" % (plain(small), plain(sh.title), " ".join(lines)))
 
 
 def cold_card(lines, small="PARLIAMENT CHESS"):
@@ -1066,7 +1221,7 @@ def cold_card(lines, small="PARLIAMENT CHESS"):
 
     def draw(v):
         return T(110, 140, small, 22, DIM, weight=700, spacing=6) + card_lines(lines, 110, 400, 62, v, 1650, start=0.5)
-    return dur, draw
+    return voiced_card(dur, draw, " ".join(lines), lead=0.5)
 
 
 def title_card(big, sub, sub2="", dur=4.2):
@@ -1077,7 +1232,7 @@ def title_card(big, sub, sub2="", dur=4.2):
         o += T(W / 2, 690, sub2, 28, DIM, "middle", op=out((v - 1.3) / 0.5))
         o += T(W / 2, 980, "Every move FIDE. Every crown elected.", 26, DIM, "middle", family=SERIF, op=out((v - 1.6) / 0.5))
         return o
-    return dur, draw
+    return voiced_card(dur, draw, " ".join(plain(x) + "." for x in ("Parliament Chess", big, sub, sub2) if x) + " Every move FIDE. Every crown elected.", lead=0.3)
 
 
 def howto_card():
@@ -1107,7 +1262,7 @@ def howto_card():
             o += ring(L, 2, GOLD, clamp(1 - (v - flip) / 1.2), width=12) + ring(L, 2, GOLD)
         o += card_lines(lines, 960, 300, 36, v, 880, start=0.8, each=each)
         return o
-    return dur, draw
+    return voiced_card(dur, draw, "How to read the board. " + " ".join(lines))
 
 
 def close_card(title, lines, listing=()):
@@ -1122,7 +1277,7 @@ def close_card(title, lines, listing=()):
         for i, ln in enumerate(CREDITS):
             o += T(W / 2, 860 + i * 44, ln, 30 if i == 0 else 26, INK if i < 3 else DIM, "middle", 600 if i == 0 else 400, op=out((v - 3.0 - i * 0.3) / 0.6))
         return o
-    return dur, draw
+    return voiced_card(dur, draw, "%s. %s %s" % (plain(title), " ".join(lines), " ".join(plain(c) + "." for c in CREDITS)))
 
 
 # ---- a film: segments in time, drawn once each, encoded for keeping ---------------------------------------------------
@@ -1131,15 +1286,29 @@ class Film:
     def __init__(self):
         self.segs = []          # (t0, dur, draw, chapter title or None)
         self.length = 0.0
+        self.said = []          # (t0, what is said over it: a card's words, a Show, or None)
 
     def add(self, dur_draw, title=None):
         dur, draw = dur_draw
+        self.said.append((self.length, getattr(draw, "said", None)))
         self.segs.append((self.length, dur, draw, title))
         self.length += dur
         return self
 
     def show(self, sh, title=None):
-        return self.add((sh.length, sh.frame), title)
+        self.add((sh.length, sh.frame), title)
+        self.said[-1] = (self.said[-1][0], sh)
+        return self
+
+    def spoken(self, t=0.0):
+        """Every line said over the film, at its second from `t`: [{"at", "voice", "text"}] for tools/voice."""
+        out = []
+        for t0, what in self.said:
+            if isinstance(what, Show):
+                out += what.spoken(t + t0)
+            elif what and VOICES.on:
+                out.append({"at": round(t + t0 + CARD_LEAD, 3), "voice": VOICES.roles["narrator"], "text": what})
+        return out
 
     def at(self, t):
         for t0, dur, draw, _ in self.segs:
@@ -1324,6 +1493,23 @@ def next_number(q, kind):
     return n
 
 
+def fresh(seg_dir):
+    """A montage's segments laid out for other voices, or for none, cannot be reused: their moves hold for other words.
+    They are moved aside into seg/old-N/, not deleted, and drawn again."""
+    stamp = os.path.join(seg_dir, "voices.json")
+    want = [VOICES.roles.get("narrator"), VOICES.roles.get(1), VOICES.roles.get(-1)]
+    have = json.load(open(stamp)) if os.path.exists(stamp) else None
+    old = sorted(glob.glob(os.path.join(seg_dir, "*.mp4")))
+    if have != want and old:
+        k = 1
+        while os.path.exists(os.path.join(seg_dir, "old-%d" % k)):
+            k += 1
+        os.makedirs(os.path.join(seg_dir, "old-%d" % k))
+        for f in old:
+            os.replace(f, os.path.join(seg_dir, "old-%d" % k, os.path.basename(f)))
+    json.dump(want, open(stamp, "w"))
+
+
 def montage(q, number=None, stills_only=False):
     grows, champ = generations(q)
     byname = {r["name"]: r for r in grows}
@@ -1332,23 +1518,29 @@ def montage(q, number=None, stills_only=False):
     home = arch(q, "montage-%04d" % n)
     os.makedirs(os.path.join(home, "seg"), exist_ok=True)
     scanned = len(scan(q))
-    parts = []       # (file, [(offset, chapter)], film)
-    cold = ["%d generations of Parliament Chess nets played %s games against the champion of their day." % (len(grows), format(scanned, ",")),
-            "The verdicts read who won. Nobody watched a game.",
-            "These are %d worth watching, picked by a written rule." % len(picked)]
-    F = Film().add(cold_card(cold), "A cold open").add(title_card("The Excellent Games", "montage %d  ·  %d games from %d generations" % (n, len(picked), len(grows)),
-                   "%s to %s, decided %s to %s" % (grows[0]["name"], grows[-1]["name"], grows[0]["decided"][:10], grows[-1]["decided"][:10])), "Title").add(howto_card(), "How to read the board")
-    parts.append((os.path.join(home, "seg", "00-open.mp4"), F))
-    shows = []
-    for i, r in enumerate(picked):
-        sh = load_show(q, r, champ, "montage", "MONTAGE %d  ·  GAME %d OF %d" % (n, i + 1, len(picked)))
-        shows.append((r, sh))
-        F = Film().add(game_card(sh, "GAME %d OF %d  ·  FROM THE GAUNTLET OF GENERATION %s" % (i + 1, len(picked), sh.g.gen.upper()), byname.get(sh.g.gen)),
-                       "Game %d: %s, %s" % (i + 1, sh.title, r["f"].get("crown_outcome") and "an election" or "a sacrifice")).show(sh)
-        parts.append((os.path.join(home, "seg", "%02d-%s.mp4" % (i + 1, sh.g.id)), F))
-    listing = ["%d  %-26s score %5.2f  %s" % (i + 1, sh.title, r["score"], sh.why[1] if len(sh.why) > 1 else "") for i, (r, sh) in enumerate(shows)]
-    F = Film().add(close_card("HOW THEY WERE CHOSEN", [HOW], listing), "How they were chosen, and the credits")
-    parts.append((os.path.join(home, "seg", "99-close.mp4"), F))
+    if not stills_only:
+        cast(home, "parliament-montage-%04d" % n)
+        fresh(os.path.join(home, "seg"))
+    def build():
+        parts = []       # (file, film)
+        cold = ["%d generations of Parliament Chess nets played %s games against the champion of their day." % (len(grows), format(scanned, ",")),
+                "The verdicts read who won. Nobody watched a game.",
+                "These are %d worth watching, picked by a written rule." % len(picked)]
+        F = Film().add(cold_card(cold), "A cold open").add(title_card("The Excellent Games", "montage %d  ·  %d games from %d generations" % (n, len(picked), len(grows)),
+                       "%s to %s, decided %s to %s" % (grows[0]["name"], grows[-1]["name"], grows[0]["decided"][:10], grows[-1]["decided"][:10])), "Title").add(howto_card(), "How to read the board")
+        parts.append((os.path.join(home, "seg", "00-open.mp4"), F))
+        shows = []
+        for i, r in enumerate(picked):
+            sh = load_show(q, r, champ, "montage", "MONTAGE %d  ·  GAME %d OF %d" % (n, i + 1, len(picked)))
+            shows.append((r, sh))
+            F = Film().add(game_card(sh, "GAME %d OF %d  ·  FROM THE GAUNTLET OF GENERATION %s" % (i + 1, len(picked), sh.g.gen.upper()), byname.get(sh.g.gen)),
+                           "Game %d: %s, %s" % (i + 1, sh.title, r["f"].get("crown_outcome") and "an election" or "a sacrifice")).show(sh)
+            parts.append((os.path.join(home, "seg", "%02d-%s.mp4" % (i + 1, sh.g.id)), F))
+        listing = ["%d  %-26s score %5.2f  %s" % (i + 1, sh.title, r["score"], sh.why[1] if len(sh.why) > 1 else "") for i, (r, sh) in enumerate(shows)]
+        F = Film().add(close_card("HOW THEY WERE CHOSEN", [HOW], listing), "How they were chosen, and the credits")
+        parts.append((os.path.join(home, "seg", "99-close.mp4"), F))
+        return parts, shows
+    parts, shows = laid_out(build, home)
     if stills_only:
         return parts
     marks, t = [], 0.0
@@ -1366,14 +1558,16 @@ def montage(q, number=None, stills_only=False):
               "clip": parts[i + 1][0], "recording": r["path"]} for i, (r, sh) in enumerate(shows)]
     json.dump({"n": n, "made": time.strftime("%Y-%m-%dT%H:%M"), "seconds": total, "how": HOW, "scanned": scanned, "quota": QUOTA,
                "chapters": [{"t": round(a, 2), "title": b} for a, b in marks], "marks": ["%s %s" % (clock(a), b) for a, b in marks], "games": games,
-               "encode": "1920x1080, 24 fps, libx264 preset slow, tune animation, crf 18, yuv420p, faststart; film-720.mp4 is the page copy at crf 24"},
+               "encode": "1920x1080, 24 fps, libx264 preset slow, tune animation, crf 18, yuv420p, faststart; film-720.mp4 is the page copy at crf 24",
+               "voices": {"narrator": VOICES.roles.get("narrator"), "white": VOICES.roles.get(1), "black": VOICES.roles.get(-1)}},
               open(os.path.join(home, "summary.json"), "w"), indent=1)
     out_p = os.path.join(outdir(), "parliament-montage-%04d.mp4" % n)
-    shutil.copy(film_p, out_p)
+    rec = speak(parts, film_p, out_p, home)
     describe(out_p, "Parliament Chess: the excellent games, montage %d, generations %s to %s" % (n, grows[0]["name"], grows[-1]["name"]),
              "%d games from the gauntlets of %d generations of Parliament Chess nets (chess with elected Kings: a side may file a Writ, its own pieces vote, and the crown can move to another piece). "
              "Each game is a new net against the champion of its day, chosen from %s recordings by a written rule: %s A gold crown marks an elected King, drawn as the piece it was born; at a count, gold lines back "
-             "the candidate and blue lines the King." % (len(picked), len(grows), format(scanned, ","), HOW), marks)
+             "the candidate and blue lines the King." % (len(picked), len(grows), format(scanned, ","), HOW), marks,
+             (film.voice_credit(rec) + "\n\n") if rec else "")
     say("montage %d: %s, %s" % (n, clock(total), out_p))
     return film_p
 
@@ -1386,24 +1580,30 @@ def trailer(q, number=None, stills_only=False):
     home = arch(q, "trailer-%04d" % n)
     os.makedirs(home, exist_ok=True)
     scanned = len(scan(q))
-    F = Film().add(cold_card(["%s games. %d generations. One written rule." % (format(scanned, ","), len(grows))]), "Title")
-    r = picked[0]
-    full = load_show(q, r, champ, "trailer", "")
-    cp = r["f"].get("crown_ply")
-    if cp:
-        sh = load_show(q, r, champ, "trailer", "THE ELECTION", first=max(1, cp - 5), last=cp + 1, end=False)
-        F.show(sh, "An election: %s" % full.title)
-    for i, r in enumerate(picked[:4]):
-        sh = load_show(q, r, champ, "trailer", "THE MATE  ·  %d OF 4" % (i + 1), first=None, tail=6, counts=False)
-        F.show(sh, "A mate: %s" % sh.title)
+    if not stills_only:
+        cast(home, "parliament-trailer-%04d" % n)
+    def build():
+        F = Film().add(cold_card(["%s games. %d generations. One written rule." % (format(scanned, ","), len(grows))]), "Title")
+        r = picked[0]
+        full = load_show(q, r, champ, "trailer", "")
+        cp = r["f"].get("crown_ply")
+        if cp:
+            sh = load_show(q, r, champ, "trailer", "THE ELECTION", first=max(1, cp - 5), last=cp + 1, end=False)
+            F.show(sh, "An election: %s" % full.title)
+        for i, r in enumerate(picked[:4]):
+            sh = load_show(q, r, champ, "trailer", "THE MATE  ·  %d OF 4" % (i + 1), first=None, tail=6, counts=False)
+            F.show(sh, "A mate: %s" % sh.title)
 
-    def last(v):
-        o = T(W / 2, 470, "Parliament Chess", 110, INK, "middle", 600, SERIF, out(v / 0.5))
-        o += T(W / 2, 560, "The excellent games: the montage, and a reel for every generation", 36, YELLOW, "middle", op=out((v - 0.5) / 0.5))
-        for i, ln in enumerate(CREDITS):
-            o += T(W / 2, 760 + i * 40, ln, 24, INK if i < 3 else DIM, "middle", op=out((v - 0.9 - i * 0.15) / 0.5))
-        return o
-    F.add((5.0, last), "Credits")
+        def last(v):
+            o = T(W / 2, 470, "Parliament Chess", 110, INK, "middle", 600, SERIF, out(v / 0.5))
+            o += T(W / 2, 560, "The excellent games: the montage, and a reel for every generation", 36, YELLOW, "middle", op=out((v - 0.5) / 0.5))
+            for i, ln in enumerate(CREDITS):
+                o += T(W / 2, 760 + i * 40, ln, 24, INK if i < 3 else DIM, "middle", op=out((v - 0.9 - i * 0.15) / 0.5))
+            return o
+        last.said = "Parliament Chess. The excellent games: the montage, and a reel for every generation."
+        F.add(voiced_card(5.0, last, last.said, lead=0.3), "Credits")
+        return F
+    F = laid_out(build, home)
     if stills_only:
         return F
     film_p = os.path.join(home, "film.mp4")
@@ -1412,10 +1612,10 @@ def trailer(q, number=None, stills_only=False):
     json.dump({"n": n, "made": time.strftime("%Y-%m-%dT%H:%M"), "seconds": seconds(film_p), "marks": ["%s %s" % (clock(a), b) for a, b in marks],
                "games": [r["id"] for r in picked[:4]]}, open(os.path.join(home, "summary.json"), "w"), indent=1)
     out_p = os.path.join(outdir(), "parliament-trailer-%04d.mp4" % n)
-    shutil.copy(film_p, out_p)
+    rec = speak([(film_p, F)], film_p, out_p, home)
     describe(out_p, "Parliament Chess: the excellent games, trailer %d" % n,
              "One election and four mates from the gauntlets of %d generations of Parliament Chess nets, chess with elected Kings. The games were chosen from %s recordings by a written rule; "
-             "the montage plays them whole." % (len(grows), format(scanned, ",")), marks)
+             "the montage plays them whole." % (len(grows), format(scanned, ",")), marks, (film.voice_credit(rec) + "\n\n") if rec else "")
     say("trailer %d: %s, %s" % (n, clock(seconds(film_p) or 0), out_p))
     return film_p
 
@@ -1437,37 +1637,45 @@ def reels(q, names=None, force=False, join_only=False):
         best.setdefault(r["gen"], r)
     home = arch(q, "gens")
     os.makedirs(home, exist_ok=True)
+    cast(home, "parliament-generations")
+    want = [VOICES.roles["narrator"], VOICES.roles[1], VOICES.roles[-1]]
+    stale = lambda path: not os.path.exists(path) or (json.load(open(os.path.splitext(path)[0] + ".json")).get("voices") if os.path.exists(os.path.splitext(path)[0] + ".json") else None) != want
     todo = [r["name"] for r in grows if r["name"] in best and (not names or r["name"] in names)]
     for name in todo:
         path = os.path.join(home, name + ".mp4")
-        if join_only or (os.path.exists(path) and not force):
+        if join_only or not (force or stale(path)):
             continue
-        F, sh = reel_film(q, name, grows, champ, best)
+        F, sh = laid_out(lambda: reel_film(q, name, grows, champ, best), home)
         render(F, path, said=say, poster=F.segs[0][1] - 0.5)
         json.dump({"gen": name, "made": time.strftime("%Y-%m-%dT%H:%M"), "seconds": seconds(path), "game": sh.g.id, "score": best[name]["score"], "why": sh.why,
-                   "recording": best[name]["path"]}, open(os.path.join(home, name + ".json"), "w"), indent=1)
+                   "recording": best[name]["path"], "voices": want}, open(os.path.join(home, name + ".json"), "w"), indent=1)
     if names:
         return
     have = [r["name"] for r in grows if os.path.exists(os.path.join(home, r["name"] + ".mp4"))]
     if not have:
         return
     opener, closer = os.path.join(home, "00-open.mp4"), os.path.join(home, "99-close.mp4")
-    if force or not os.path.exists(opener):
-        render(Film().add(title_card("Every Generation", "%d generations, each one's verdict and its best game" % len(have),
-                                     "%s to %s  ·  the best game is chosen by a written rule, not by who won" % (have[0], have[-1])), "Title").add(howto_card(), "How to read the board"), opener, said=say)
-    if force or not os.path.exists(closer):
-        render(Film().add(close_card("HOW EACH GENERATION'S GAME WAS CHOSEN", [HOW]), "Credits"), closer, said=say)
-    marks, t = [(0.0, "Title"), ((Film().add(title_card("", "")).length), "How to read the board")], seconds(opener) or 0
+    open_f = laid_out(lambda: Film().add(title_card("Every Generation", "%d generations, each one's verdict and its best game" % len(have),
+                                                    "%s to %s  ·  the best game is chosen by a written rule, not by who won" % (have[0], have[-1])), "Title").add(howto_card(), "How to read the board"), home)
+    close_f = laid_out(lambda: Film().add(close_card("HOW EACH GENERATION'S GAME WAS CHOSEN", [HOW]), "Credits"), home)
+    for path, F in ((opener, open_f), (closer, close_f)):
+        if force or stale(path):
+            render(F, path, said=say)
+            json.dump({"made": time.strftime("%Y-%m-%dT%H:%M"), "seconds": seconds(path), "voices": want}, open(os.path.splitext(path)[0] + ".json", "w"), indent=1)
+    marks, t = [(0.0, "Title"), (open_f.segs[1][0], "How to read the board")], seconds(opener) or 0
     for name in have:
         row = next(x for x in grows if x["name"] == name)
         marks.append((t, "%s: score %.3f, z %+.2f, %s" % (name, row["score"], row["z"], "elected" if row.get("elected") else "not elected")))
         t += seconds(os.path.join(home, name + ".mp4")) or 0
     marks.append((t, "How each game was chosen, and the credits"))
     out_p = os.path.join(outdir(), "parliament-generations.mp4")
-    join([opener] + [os.path.join(home, nm + ".mp4") for nm in have] + [closer], out_p)
+    whole = os.path.join(home, "generations.mp4")
+    join([opener] + [os.path.join(home, nm + ".mp4") for nm in have] + [closer], whole)
+    parts = [(opener, open_f)] + [(os.path.join(home, nm + ".mp4"), laid_out(lambda: reel_film(q, nm, grows, champ, best), home)[0]) for nm in have] + [(closer, close_f)]
+    rec = speak(parts, whole, out_p, home)
     describe(out_p, "Parliament Chess: every generation, %s to %s" % (have[0], have[-1]),
              "A chapter a generation of Parliament Chess nets (chess with elected Kings): the generation's verdict against the champion of its day over its gauntlet, then the best game of that gauntlet by a written "
-             "rule. %s Green marks an elected generation." % HOW, marks)
+             "rule. %s Green marks an elected generation." % HOW, marks, (film.voice_credit(rec) + "\n\n") if rec else "")
     json.dump({"made": time.strftime("%Y-%m-%dT%H:%M"), "seconds": seconds(out_p), "gens": have, "marks": ["%s %s" % (clock(a), b) for a, b in marks]},
               open(os.path.join(home, "summary.json"), "w"), indent=1)
     say("every generation: %s, %s" % (clock(seconds(out_p) or 0), out_p))
@@ -1523,6 +1731,12 @@ def films(q):
 
 
 def main(a):
+    if a[:1] == ["calls"] and len(a) == 2:
+        VOICES.roles = {"narrator": "", 1: "", -1: ""}        # cast in name only: calls need no voice to be written
+        g = Game(json.load(open(a[1])), a[1])
+        for k in range(1, g.n + 1):
+            print("%4d  %-8s %s" % (k, g.log[k - 1]["san"], call(g, k)))
+        return
     if len(a) < 2:
         sys.exit(__doc__)
     q, cmd, rest = a[0], a[1], a[2:]

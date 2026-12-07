@@ -21,9 +21,15 @@ creating animations ... describe the timing, pacing, and introduction outside in
    lit, so no part is seen out of its context.
 6. THE TELEPROMPT (`teleprompter`) scrolls the narration in a corner at the same WPM, the spoken word lit;
    `captions` writes the same words as WebVTT and as a timed script.
+7. EVERY FILM THAT LEAVES FOR YOUTUBE IS SPOKEN (Paul, 6 December: "Make its use part of the directive: we follow
+   the procedure for all YouTube export videos"). `youtube` voices the kit's film from the captions it has just
+   written, each caption from its own second, in the film's voice from the rotation; `voiced` does the same for
+   any film from timed lines. The narrator is tools/voice/ (its own Python, `make voice`); this file asks it
+   through tools/voice/run and stays plain. A kit is not made without its voice. The page films stay silent.
 
 Frames are SVG, rasterised by librsvg (`rsvg-convert`) a core each, joined by FFmpeg. Plain Python.
 """
+import json
 import math
 import os
 import shutil
@@ -139,7 +145,13 @@ def youtube(tl, chapters, out_dir, slug, title, blurb, credits, master=None, pos
     """WHAT A PERSON TAKES TO YOUTUBE, in its own folder outside the repository (output/ is not GitHub's): the
     film, its title, its description with the chapters as YouTube reads them (a time and a name a line, the
     first at 0:00), the credits and the licence, its captions (SubRip), its thumbnail, and the narration as a
-    script. `chapters` is [(seconds, name)]. Nothing is uploaded from here: a person does that."""
+    script. `chapters` is [(seconds, name)]. Nothing is uploaded from here: a person does that.
+
+    THE FILM IN THE KIT IS SPOKEN: its captions read in the film's voice (`voiced`), the recording kept beside it
+    as narration.wav and narration.json, and the description says whose voice it is and that it is synthetic. A
+    narrator that is not set up stops the kit before anything is written (`make voice`)."""
+    if master and os.path.exists(master):
+        voice_ready()
     os.makedirs(out_dir, exist_ok=True)
     seen, lines = set(), []
     for t, name in chapters:
@@ -161,12 +173,84 @@ def youtube(tl, chapters, out_dir, slug, title, blurb, credits, master=None, pos
         ["%s: the narration, at %d words a minute (%s)" % (title, tl.wpm, clock(tl.t)), ""] + [l for sc in tl.scenes for l in ("[%s]" % clock(sc["t0"]), " ".join(sc["words"]), "")]))
     made = ["description.txt", "title.txt", "captions.srt", "teleprompt.txt"]
     if master and os.path.exists(master):
-        shutil.copy(master, os.path.join(out_dir, slug + ".mp4"))
-        made.append(slug + ".mp4")
+        rec = voiced(master, os.path.join(out_dir, slug + ".mp4"), slug, captions=os.path.join(out_dir, "captions.srt"))
+        made += [slug + ".mp4", "narration.wav", "narration.json"]
+        with open(os.path.join(out_dir, "description.txt"), "a") as f:
+            f.write(voice_credit(rec) + "\n")
     if poster and os.path.exists(poster):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", poster, "-vf", "scale=1280:720:flags=lanczos", os.path.join(out_dir, "thumbnail.png")], check=True)
         made.append("thumbnail.png")
     return made
+
+
+# ---- THE VOICE -------------------------------------------------------------------------------------------------------
+# Paul, 6 December 2026: "It would be nice to have these recorded and use a rotation of voices ... Make its use part
+# of the directive: we follow the procedure for all YouTube export videos." The narrator is tools/voice/voice.py, in
+# its own Python with MLX and the models; THIS file stays on the standard library and only runs tools/voice/run. The
+# rules are the directive's ("The voice") and voice.py's: the words are the film's, one voice a film in rotation, said
+# as a person says it, recorded beside the film, the same every time. A film for a page is not voiced.
+
+VOICE_RUN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "voice", "run")
+
+
+def voice(*args):
+    """tools/voice/run VERB ARGS: what it printed. Its own progress goes to our stderr as it comes."""
+    r = subprocess.run([VOICE_RUN] + [str(a) for a in args], stdout=subprocess.PIPE, text=True)
+    if r.returncode:
+        raise SystemExit("voice: tools/voice/run %s failed (%d)" % (args[0], r.returncode))
+    return r.stdout.strip()
+
+
+def voice_ready():
+    """A YouTube film is not made without its voice. Stop here, before anything is written, if the narrator is not set up."""
+    r = subprocess.run([VOICE_RUN, "check"], capture_output=True, text=True) if os.path.exists(VOICE_RUN) else None
+    if r is None or r.returncode:
+        raise SystemExit("A film for YouTube is spoken, and the narrator is not ready on this machine:\n  %s\n"
+                         "Set it up once with:  make voice   (docs/film-directive.md, 'The voice')" % (r.stderr.strip() if r else "tools/voice/ is missing"))
+
+
+def voices(name, n=1):
+    """The voice(s) a film is read in: given once, from the rotation, and kept (docs/voices.json)."""
+    return voice("pick", name, "--voices", n).split()
+
+
+def spoken_seconds(lines, scratch):
+    """{id: seconds} for [{"id", "text", "voice"}]: each line spoken now (and cached), so a film of moves can hold
+    each move as long as its call before a frame is drawn."""
+    src, dst = os.path.join(scratch, "lines.json"), os.path.join(scratch, "lines-seconds.json")
+    os.makedirs(scratch, exist_ok=True)
+    json.dump(lines, open(src, "w"))
+    voice("lines", src, dst)
+    return json.load(open(dst))
+
+
+def seconds_of(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                         capture_output=True, text=True, check=True).stdout
+    return float(out.strip())
+
+
+def voiced(master, out, name, captions=None, lines=None, keep=None):
+    """`master` with its voice, written as `out`. Either `captions` (a .vtt or .srt: each caption spoken from its own
+    second, in the film's voice) or `lines` ([{"at", "text", "voice"}]: each placed at its second, as a film of moves
+    wants). The recording is kept as KEEP.wav and KEEP.json (narration.* beside `out` by default): the voice, the model
+    and its revision, every line's time, speed and lateness. The picture is not encoded again. Returns the record."""
+    voice_ready()
+    keep = keep or os.path.join(os.path.dirname(os.path.abspath(out)), "narration")
+    length = seconds_of(master)
+    if captions:
+        voice("narrate", captions, keep + ".wav", "--name", name, "--length", "%.3f" % length)
+    else:
+        json.dump(lines, open(keep + ".lines.json", "w"), indent=0)
+        voice("track", keep + ".lines.json", keep + ".wav", "--length", "%.3f" % length)
+    voice("mux", master, keep + ".wav", out)
+    return json.load(open(keep + ".json"))
+
+
+def voice_credit(rec):
+    """The line the description carries: whose voice, and that it is made, not recorded from a person."""
+    vs = [rec["voice"]] if rec.get("voice") else rec.get("voices", [])
+    return "Narration: a synthetic voice (%s), made on this Mac by orrery's narrator, tools/voice. No person spoke it." % ", ".join(vs)
 
 
 # ---- the teleprompt ----------------------------------------------------------------------------------------------

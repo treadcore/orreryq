@@ -69,6 +69,8 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(HERE, "report"))
+import film as voicing  # noqa: E402  (tools/report/film.py: the voice every film for YouTube is spoken in)
 CRUCIBLE = os.path.expanduser("~/code/treadcore/crucible")
 
 
@@ -1285,6 +1287,11 @@ def plate(work, field, eyebrow, line1, line2, wire, seg_out):
     return seg_out, frames / 10.0
 
 
+HOW_TO_READ_SAID = ("How to read the film. In the corners, the champion's net, thinking: top left, what it senses; bottom left, its two "
+                    "hidden layers; bottom right, its decisions; top right, the generation. The faded tanks are the other duels at the "
+                    "same moment. The lavender ones are the champions before it.")
+
+
 def how_to_read(work, frame_png):
     """A card that names the four corners on a real frame of the film."""
     out = os.path.join(work, "how.png")
@@ -1901,7 +1908,53 @@ def line_only(q, out):
 
 # ---- the film --------------------------------------------------------------------------------
 
+# ---- THE VOICE (Paul, 6 December 2026: "Make its use part of the directive: we follow the procedure for all YouTube
+# export videos"; docs/film-directive.md, "The voice"). The narrator reads the film's words where they stand: the title,
+# how to read it, every caption on a card or a clip, each chapter's generation and record, the last card, and every
+# chapter mark the line's act makes. A CARD HOLDS UNTIL ITS WORDS ARE SAID, as a scene does in a lab report's film; a
+# clip is footage and keeps its length, so what is said over it is its short caption. The archive's montage.mp4 stays
+# silent; the copy in output/ is spoken, and narration.wav and narration.json are kept beside the archive's film. The
+# narrator is asked first, before the lock and before any island is: a film for YouTube is not made silent, and a
+# narrator that is not set up costs nothing but the message saying so.
+
+class Narrator:
+    """One film's narrator: its voice from the rotation (docs/voices.json), and the lines it says, at their seconds."""
+
+    def __init__(self, name, work):
+        self.name, self.work, self.voice, self.lines = name, work, voicing.voices(name)[0], []
+
+    def hold(self, words, least):
+        """How long a card must stand for its words to be said, and a breath: never less than it stood before."""
+        got = voicing.spoken_seconds([{"id": "0", "voice": self.voice, "text": words}], os.path.join(self.work, "voice"))
+        return max(least, 0.4 + got["0"] + 0.8)
+
+    def at(self, t, words):
+        if words:
+            self.lines.append({"at": round(t + 0.4, 3), "voice": self.voice, "text": words})
+
+    def export(self, mp4, out, keep):
+        """The film for output/, spoken. A fault leaves the archive's film whole and no copy in output/: never a silent one."""
+        try:
+            return voicing.voiced(mp4, out, self.name, lines=self.lines, keep=keep), None
+        except (SystemExit, Exception) as e:  # noqa: BLE001
+            if os.path.exists(out):
+                os.remove(out)
+            return None, "the voice failed, so nothing was put in output/: %s" % str(e)[:300]
+
+
+def narrator_ready(q):
+    try:
+        voicing.voice_ready()
+        return True
+    except SystemExit as e:
+        state(q, state="failed", said=str(e)[:400])
+        print(e)
+        return False
+
+
 def make(q, most=12, duels=128, host=None, seed=7, since=None):
+    if not narrator_ready(q):
+        return 1
     lock = os.path.join(q, "plan", "montage.lock")
     if os.path.exists(lock) and time.time() - os.path.getmtime(lock) < 3 * 3600:
         print("a montage is being made (plan/montage.json says where it is)")
@@ -1953,14 +2006,17 @@ def _make(q, most, duels, host, seed, work, since=None):
     seg_n = [0]
     clock = [0.0]
     marks = []
+    nar = Narrator("treadcore-montage-%04d" % n, work)
 
     def seg_path():
         seg_n[0] += 1
         return os.path.join(work, "seg-%04d.mp4" % seg_n[0])
 
-    def add(path, seconds, mark=None):
+    def add(path, seconds, mark=None, say=None):
+        """A piece of the film, its chapter mark, and what the narrator says over it (its mark, unless told otherwise)."""
         if mark:
             marks.append((clock[0], mark))
+        nar.at(clock[0], say if say is not None else mark)
         segs.append(path)
         clock[0] += seconds
 
@@ -1975,7 +2031,7 @@ def _make(q, most, duels, host, seed, work, since=None):
     with open(field, "wb") as f:
         f.write(b"P6\n%d %d\n255\n" % (W, H) + bytes(Film(tr, 0, d0).frame(0, 0.0, [], bare=True)))
     tseg, tsec = title_sequence(work, n, chapters, tr, homename, field, seg_path())
-    add(tseg, tsec, "Title")
+    add(tseg, tsec, "Title", say="Crucible, montage %d. Generations %s to %s." % (n, format(chapters[0]["gen"], ","), format(chapters[-1]["gen"], ",")))
     title = os.path.join(work, "t-%02d.png" % 35)
     labels = hud_labels(work)
     if nets[0] is not None:
@@ -1984,7 +2040,9 @@ def _make(q, most, duels, host, seed, work, since=None):
             f.write(b"P6\n%d %d\n255\n" % (W, H) + bytes(f0.frame(t_show, 0.0, flashes(tr, 0, f0.d, t_show, 0.0))))
         shown_png = os.path.join(work, "shown.png")
         magick([shown, labels, "-composite", shown_png])
-        add(still(how_to_read(work, shown_png), 6.0, seg_path()), 6.0, "How to read the film")
+        said = HOW_TO_READ_SAID
+        hold = nar.hold(said, 6.0)
+        add(still(how_to_read(work, shown_png), hold, seg_path()), hold, "How to read the film", say=said)
     story = [("pipeline", "pipeline", {"ORRERY_FRAME_PAGE": "1"}, "The flowchart: where a generation goes"),
              ("growth", "results", {"ORRERY_FRAME_PAGE": "14"}, "The history: every island's generations (Growth)"),
              ("terrain", "results", {"ORRERY_FRAME_PAGE": "8", "ORRERY_FRAME_TAB": "1"}, "The terrain: the census reads as a landscape over two dials"),
@@ -1998,7 +2056,8 @@ def _make(q, most, duels, host, seed, work, since=None):
         label_png(lab, cap, 32)
         comp = os.path.join(work, name + "-card.png")
         magick([png, lab, "-gravity", "south", "-geometry", "+0+24", "-composite", comp])
-        add(still(comp, 2.5, seg_path()), 2.5, cap.split(":")[0] if name == "pipeline" else None)
+        hold = nar.hold(cap, 2.5)
+        add(still(comp, hold, seg_path()), hold, cap.split(":")[0] if name == "pipeline" else None, say=cap)
     # ---- the line: the game's brain, the last generations committed, each from its question to its commit ----
     state(q, state="rendering", progress=0.12, said="the line's generations")
     try:
@@ -2032,7 +2091,9 @@ def _make(q, most, duels, host, seed, work, since=None):
         gpng = orrery_frame(work, status, "g%02d" % ci, "results", {"ORRERY_FRAME_PAGE": "14", "ORRERY_FRAME_GEN": str(ch["gen"]), "ORRERY_FRAME_ISLAND": ch["island"]})
         slide = card(work, "chapter-%02d" % ci, gpng, "Generation %s" % format(ch["gen"], ","),
                      "%s · %s" % (ch["name"] if ch["name"] != "now" else "the newest champion", ch["island"].replace("-cuda", "")), facts)
-        add(still(slide, 3.0, seg_path()), 3.0, "Generation %s (%s)" % (format(ch["gen"], ","), ch["name"] if ch["name"] != "now" else "the newest"))
+        said = "Generation %s%s. %d won, %d lost." % (format(ch["gen"], ","), ", the newest" if ch["name"] == "now" else "", w_, l_)
+        hold = nar.hold(said, 3.0)
+        add(still(slide, hold, seg_path()), hold, "Generation %s (%s)" % (format(ch["gen"], ","), ch["name"] if ch["name"] != "now" else "the newest"), say=said)
         ttl = os.path.join(work, "ttl-%02d.png" % ci)
         label_png(ttl, "Generation %s · %s" % (format(ch["gen"], ","), ch["name"] if ch["name"] != "now" else "now"), 48)
         gen = gen_png(work, ci, ch, len(chapters))
@@ -2047,7 +2108,7 @@ def _make(q, most, duels, host, seed, work, since=None):
             nfr, steps, pp = render_clip(tr, ci, cd, clip, what, nets[ci], opps, labels, gen, ttl if k == 0 and hud else None, out, preview,
                                          sub_n, tiles, mind, hud, poster=k == 0 and mind)
             poster_ppm = pp or poster_ppm
-            add(out, nfr / float(FPS))
+            add(out, nfr / float(FPS), say=what)
             if mind:
                 minds.append({"what": what, "duel": cd, "from": clip["from"], "to": clip["to"], "steps": steps})
             return nfr
@@ -2075,7 +2136,9 @@ def _make(q, most, duels, host, seed, work, since=None):
     end = card(work, "end", None, "%d duels from one start, every chapter" % tr.nd,
                "the same opponents each time: %d milestones, and sparring partners of five styles" % len(opps), rows,
                *((26, 38) if len(rows) > 10 else (32, 48)))
-    add(still(end, 5.0, seg_path()), 5.0, "Every chapter's duels")
+    said = "%d duels from one start, every chapter, against the same opponents." % tr.nd
+    hold = nar.hold(said, 5.0)
+    add(still(end, hold, seg_path()), hold, "Every chapter's duels", say=said)
     # ---- one film ----
     state(q, state="encoding", progress=0.93, said="joining %d pieces" % len(segs))
     lst = os.path.join(work, "list.txt")
@@ -2110,7 +2173,10 @@ def _make(q, most, duels, host, seed, work, since=None):
     try:
         os.makedirs(OUTPUT, exist_ok=True)
         base = os.path.join(OUTPUT, "treadcore-montage-%04d" % n)
-        shutil.copy2(mp4, base + ".mp4")
+        rec, fault = nar.export(mp4, base + ".mp4", os.path.join(md, "narration"))
+        if fault:
+            raise OSError(fault)
+        doc["voice"] = {"voice": nar.voice, "lines": len(nar.lines), "narration": os.path.relpath(os.path.join(md, "narration.wav"), q)}
         with open(base + ".txt", "w") as f:
             f.write("Treadcore: crucible montage %d, %s\n\n" % (n, "generations %s to %s" % (format(chapters[0]["gen"], ","), format(chapters[-1]["gen"], ","))))
             if story:
@@ -2132,7 +2198,7 @@ def _make(q, most, duels, host, seed, work, since=None):
                     "its decisions over the last eight seconds, and the generation.\n\n" % (tr.nd, SPREAD))
             for a, m in marks:
                 f.write("%s %s\n" % (stamp(a), m))
-            f.write("\nMIT licensed: https://treadcore.org  Made by orrery (tools/montage.py) on %s.\n" % now()[:10])
+            f.write("\n%s\nMIT licensed: https://treadcore.org  Made by orrery (tools/montage.py) on %s.\n" % (voicing.voice_credit(rec), now()[:10]))
         doc["output"] = base + ".mp4"
     except OSError as e:
         doc["output_error"] = str(e)
@@ -2174,6 +2240,8 @@ TRAILER_MOST = 3     # generations one trailer tells; more since the last film, 
 def trailer(q, gens=None, duels=64, host=None, seed=7):
     global STATE
     STATE = "trailer.json"
+    if not narrator_ready(q):
+        return 1
     # The montage's lock: both trace in the same folder on the GPU island, and one would delete the other's.
     lock = os.path.join(q, "plan", "montage.lock")
     if os.path.exists(lock) and time.time() - os.path.getmtime(lock) < 3 * 3600:
@@ -2215,14 +2283,16 @@ def _trailer(q, gens, duels, host, seed, work):
     n = len(idx["trailers"]) + 1
     preview = os.path.join(q, "plan", "trailer-preview.ppm")
     segs, marks, clock, seg_n = [], [], [0.0], [0]
+    nar = Narrator("treadcore-trailer-%04d" % n, work)
 
     def seg_path():
         seg_n[0] += 1
         return os.path.join(work, "seg-%04d.mp4" % seg_n[0])
 
-    def add(path, seconds, mark=None):
+    def add(path, seconds, mark=None, say=None):
         if mark:
             marks.append((clock[0], mark))
+        nar.at(clock[0], say if say is not None else mark)
         segs.append(path)
         clock[0] += seconds
     # ---- the duel's trace first: the plate stands on its field ----
@@ -2325,7 +2395,10 @@ def _trailer(q, gens, duels, host, seed, work):
     try:
         os.makedirs(OUTPUT, exist_ok=True)
         base = os.path.join(OUTPUT, "treadcore-trailer-%04d" % n)
-        shutil.copy2(mp4, base + ".mp4")
+        rec, fault = nar.export(mp4, base + ".mp4", os.path.join(md, "narration"))
+        if fault:
+            raise OSError(fault)
+        doc["voice"] = {"voice": nar.voice, "lines": len(nar.lines)}
         with open(base + ".txt", "w") as f:
             f.write("Treadcore: the line, trailer %d, %s\n\n" % (n, ", ".join(doc["trials"])))
             f.write("The game's own brain, the %s orrery's line committed since the last film: each chain of jobs from its "
@@ -2340,7 +2413,7 @@ def _trailer(q, gens, duels, host, seed, work):
             f.write("\n")
             for a, m_ in marks:
                 f.write("%s %s\n" % (stamp(a), m_))
-            f.write("\nMIT licensed: https://treadcore.org  Made by orrery (tools/montage.py trailer) on %s.\n" % now()[:10])
+            f.write("\n%s\nMIT licensed: https://treadcore.org  Made by orrery (tools/montage.py trailer) on %s.\n" % (voicing.voice_credit(rec), now()[:10]))
         doc["output"] = base + ".mp4"
     except OSError as e:
         doc["output_error"] = str(e)

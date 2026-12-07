@@ -1,0 +1,11 @@
+# How orrery's own words are said. A word, a tab, what the narrator says. Matched whole and in any case; first
+# match wins, so a longer phrase goes above a shorter one. Add a line when `tools/voice/run hear` shows a word lost.
+# The engines read ordinary English, numbers and chess squares (g1, f3) well enough already.
+treadcore.org	tread core dot org
+treadcore	tread core
+orreryq	orrery queue
+cuda	kooda
+wpm	words a minute
+LUFS	loudness units
+FIDE	fee day
+FFmpeg	F F M peg

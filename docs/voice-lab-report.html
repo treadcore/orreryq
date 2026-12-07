@@ -1,0 +1,259 @@
+<meta charset="utf-8">
+<title>A Voice for Every Film</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: a lab report on orrery's paper -- a sticky bar of section
+   numerals, a masthead, then numbered sections at a reading measure, with
+   code and diagrams set dark like a terminal. Palette: orrery's draw.rs
+   LIGHT and DARK, as the user guide. */
+:root {
+  --base: #fce2ab; --panel: #f7d79a; --tile: #fff2d4; --ink: #121212;
+  --dim: #6b5836; --line: #c4a870; --accent: #87704f; --up: #4a7c4e;
+  --term-bg: #1c1a16; --term-ink: #f0e3c4; --term-dim: #8a7d63;
+  --rule: color-mix(in srgb, var(--line) 70%, transparent);
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --cond: "IBM Plex Sans Condensed", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --measure: 68ch;
+  --step--1: clamp(.78rem, .76rem + .1vw, .84rem);
+  --step-0: clamp(1rem, .97rem + .16vw, 1.08rem);
+  --step-1: clamp(1.18rem, 1.12rem + .3vw, 1.36rem);
+  --step-2: clamp(1.45rem, 1.32rem + .6vw, 1.9rem);
+  --step-3: clamp(1.9rem, 1.6rem + 1.3vw, 2.8rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --base: #181818; --panel: #121212; --tile: #1f1f1f; --ink: #d0daed;
+    --dim: #a08a66; --line: #3a3a3a; --accent: #fccf8a; --up: #8fbf7a;
+    --term-bg: #0e0e0e; --term-ink: #d0daed; --term-dim: #7c705c;
+    --rule: color-mix(in srgb, var(--line) 100%, transparent);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --base: #181818; --panel: #121212; --tile: #1f1f1f; --ink: #d0daed;
+  --dim: #a08a66; --line: #3a3a3a; --accent: #fccf8a; --up: #8fbf7a;
+  --term-bg: #0e0e0e; --term-ink: #d0daed; --term-dim: #7c705c;
+  --rule: color-mix(in srgb, var(--line) 100%, transparent);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--base); color: var(--ink);
+  font-family: var(--serif); font-size: var(--step-0); line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--base); }
+.wrap { max-width: 980px; margin: 0 auto; }
+
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--base) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+}
+.bar-in {
+  max-width: 980px; margin: 0 auto; padding-block: 9px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
+  font-family: var(--cond); font-size: var(--step--1);
+}
+.bar-in strong { letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-right: auto; }
+.bar-in a { color: var(--dim); text-decoration: none; border-bottom: 1px solid transparent; }
+.bar-in a:hover, .bar-in a:focus-visible { color: var(--ink); border-bottom-color: var(--accent); }
+
+header.mast { padding-block: clamp(36px, 6vw, 72px) clamp(24px, 4vw, 40px); }
+.eyebrow { font-family: var(--mono); font-size: var(--step--1); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+h1 { font-family: var(--cond); font-weight: 700; font-size: var(--step-3); line-height: 1.05; letter-spacing: -.015em; text-wrap: balance; margin: 0 0 18px; max-width: 22ch; }
+.front p, .front li { font-size: var(--step--1); color: var(--dim); }
+.front p.note { font-family: var(--mono); letter-spacing: .04em; color: var(--accent); }
+.front ul { margin: 0; }
+
+nav.toc { border-top: 1px solid var(--rule); padding-block: 22px 30px; }
+nav.toc h2 { font-size: var(--step--1); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-family: var(--mono); font-weight: 500; margin: 0 0 10px; }
+nav.toc ol { list-style: none; padding: 0; margin: 0; columns: 2 18rem; column-gap: 32px; }
+nav.toc li { break-inside: avoid; padding: 3px 0; font-family: var(--cond); }
+nav.toc a { color: var(--ink); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { text-decoration: underline; text-decoration-color: var(--accent); }
+
+section { padding-block: clamp(28px, 4vw, 48px); border-top: 1px solid var(--rule); scroll-margin-top: 48px; }
+h2 { font-family: var(--cond); font-weight: 700; font-size: var(--step-2); line-height: 1.12; text-wrap: balance; margin: 0 0 18px; }
+h3 { font-family: var(--cond); font-weight: 600; font-size: var(--step-1); line-height: 1.25; text-wrap: balance; margin: 30px 0 10px; scroll-margin-top: 48px; }
+p, ul, ol, blockquote { max-width: var(--measure); }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0 0 1em; padding-left: 1.3em; }
+li { margin-bottom: .35em; }
+li > ul, li > ol { margin: .35em 0 .2em; }
+li::marker { color: var(--accent); }
+p.note { font-size: var(--step--1); color: var(--dim); }
+strong { font-weight: 600; }
+a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--accent); }
+code { font-family: var(--mono); font-size: .86em; }
+p code, li code, td code, th code { color: var(--accent); word-break: break-word; }
+blockquote { margin: 0 0 1.2em; padding: 12px 18px; border-left: 3px solid var(--accent); background: var(--tile); font-family: var(--mono); font-size: var(--step--1); line-height: 1.6; }
+blockquote p { margin: 0; }
+
+.code { position: relative; margin: 0 0 1.3em; background: var(--term-bg); border-radius: 4px; overflow-x: auto; max-width: 100%; }
+.code pre { margin: 0; padding: 16px 18px; color: var(--term-ink); font-family: var(--mono); font-size: .8rem; line-height: 1.55; tab-size: 4; }
+.code code { font-size: inherit; color: inherit; }
+.code .lang { position: absolute; top: 6px; right: 10px; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--term-dim); }
+.code.diagram { background: var(--tile); border: 1px solid var(--rule); }
+.code.diagram pre { color: var(--ink); }
+
+.table { overflow-x: auto; max-width: 100%; margin: 0 0 1.4em; }
+table { border-collapse: collapse; font-size: var(--step--1); line-height: 1.5; min-width: 30rem; }
+th { font-family: var(--cond); font-weight: 600; text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: none; }
+td:first-child { font-weight: 600; font-family: var(--cond); }
+
+figure { margin: 0 0 1.4em; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
+figcaption { margin-top: 8px; font-size: var(--step--1); color: var(--dim); max-width: var(--measure); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size: var(--step--1); color: var(--dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* READ ALONG (tools/report/page.html's teleprompt): the button in the bar, and the reading line while it plays. */
+.tele { font: inherit; color: var(--dim); background: none; border: 1px solid var(--line); border-radius: 4px; padding: 1px 8px; cursor: pointer; }
+.tele:hover, .tele[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
+.tele-line { position: fixed; left: 0; right: 0; height: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); pointer-events: none; z-index: 15; }
+.tele-line[hidden] { display: none; }
+</style>
+
+<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#six">IX</a><a href="#sx">X</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Scroll at reading speed; each film plays when it reaches you. Esc, the wheel or a touch stops it.">Read along</button></div></div>
+<div class="tele-line" id="tele-line" hidden></div>
+<div class="wrap">
+  <header class="mast">
+    <p class="eyebrow">Orreryq · the films · a narrator on the Mac&#x27;s GPU</p>
+    <h1>A Voice for Every Film: Three Small Engines on an M1, Captions Spoken at Their Own Seconds, Moves Called in Full, and a Dependency for Every Export</h1>
+    <div class="front"><p class="note">Paul Richeson · Lab Report — IEEE Format · 6 December 2026</p><p>Paul Richeson, treadcore.org: producer, animator, writer, coder, implementer, developer, founder; Claude Code (Claude Opus 5.5) as the team pair. Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.</p><p>Companions: orrery <code>tools/voice/voice.py</code> (the narrator), <code>tools/voice/setup.sh</code> and <code>tools/voice/run</code> (<code>make voice</code>, and how the plain scripts reach it), <code>tools/voice/pyproject.toml</code> and <code>uv.lock</code> (its own Python), <code>tools/voice/lexicon.tsv</code> (how orrery's words are said); <code>tools/report/film.py</code> (<code>voiced</code>, and every lab report's kit spoken), <code>tools/report/parliament_film.py</code> (the moves called), <code>tools/montage.py</code> (the crucible montage and trailer narrated); <code>docs/voices.json</code> (the rotation's ledger); the directive, <code>docs/film-directive.md</code>, "The voice" and "A montage".</p></div>
+  </header>
+  <nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#abstract">Abstract</a></li><li><a href="#si">I. What was asked, in order</a></li><li><a href="#sii">II. The engines, measured on an M1</a></li><li><a href="#siii">III. The pace: 110, 150, and what a viewer hears</a></li><li><a href="#siv">IV. The narrator</a></li><li><a href="#sv">V. A lab report's kit, spoken</a></li><li><a href="#svi">VI. Parliament Chess: every move called</a></li><li><a href="#svii">VII. A montage, narrated</a></li><li><a href="#sviii">VIII. The read-along, spoken</a></li><li><a href="#six">IX. The dependency, and the setup</a></li><li><a href="#sx">X. What it costs, and what is open</a></li><li><a href="#references">References</a></li></ol></nav>
+  <main>
+  <section id="abstract"><h2>Abstract</h2><p>Every film orrery has made was silent ("Sound. There is none," says the report that set the films going [10]). Nineteen lab-report films, the crucible montages and trailers, Parliament Chess's montage, trailer and generation reels: each one's narration scrolls in a corner for whoever reads it aloud, and nobody did. On 6 December Paul asked for a small text-to-speech model on the Mac's GPU, heard four of them, and then asked for them in the films: "It would be nice to have these recorded and use a rotation of voices", for every export to YouTube, "for Parliament Chess too (and use voices to call the moves, fully annotated)". This report sets down what was measured and what was built. <strong>Three engines are used</strong>, chosen by measurement on the M1: Kokoro-82M and KittenTTS nano run on the GPU through MLX, at 8 and 14 times real time once warm, and tiny-voca-english, which CoreML cannot compile, runs on the CPU at 55 times real time. <strong>A film keeps its lengths</strong>: each caption is spoken from its own second, and a voice is sped up or eased to fit the room before the next one. A card is the other way round and holds until its words are said, as does a move in Parliament Chess, whose calls are spoken and measured before a frame is drawn. <strong>The voice is a dependency, not an option</strong>: <code>make voice</code> sets it up once, every export asks for it before it starts, and nothing is put in <code>output/</code> silent. <strong>The read-along speaks too</strong>: a report's page is read aloud block by block in its report's voice, and the scroll waits for the words. The page films stay silent, under their 15 MB.</p></section><section id="si"><h2>I. What was asked, in order</h2><p><strong>The request grew in six steps, and each one changed the design.</strong></p><div class="table"><table><thead><tr><th>Paul</th><th>What it became</th></tr></thead><tbody><tr><td>"A GPU-accelerated M1 Mac with a recent mini TTS speech file. For example ... KittenTTS ... or maybe tiny-voca-english ... What can you install to get this, and accelerated?"</td><td>three engines installed and measured (Section II); the accelerated road turned out not to be the obvious one</td></tr><tr><td>"Can you get it, and do a test?"</td><td>a test sentence through each engine, transcribed back by Whisper</td></tr><tr><td>"Say the alphabet spelled as a word."</td><td>Kokoro said nearly nothing: a word it cannot find is dropped in silence (Section V)</td></tr><tr><td>"I like the voices. They all sound nice. Give me some Tibetan wisdom: one sentence each, with a pause between."</td><td>four sayings in four voices from three engines: the rotation's first draft</td></tr><tr><td>"In the orrery ... Can we apply this speaking? The text of the video, I believe, runs at 110 wpm ... The text scrolls like a teleprompter. Also, it would be nice to have these recorded and use a rotation of voices."</td><td>the films' paces read from the code (Section III); the narrator (Section IV)</td></tr><tr><td>"Write a lab report and modify the directive for how to create a montage video ... Make it a build dependency, and add the configuration steps to the setup ... all YouTube export videos, for Parliament Chess too (and use voices to call the moves, fully annotated)."</td><td>this report; the directive's "The voice" and "A montage"; <code>make voice</code>; the calls (Section VI)</td></tr><tr><td>"Play the endless kit, and make the read-along with voices, please."</td><td>the page's read-along spoken in its report's voice (Section VIII)</td></tr></tbody></table></div></section><section id="sii"><h2>II. The engines, measured on an M1</h2><p><strong>On a model this small the GPU is not the fast road; on a model of 82 million weights it is the only one.</strong> The machine is an M1 with 16 GB and macOS 26.7. Kokoro-82M [1] and KittenTTS [4] run through mlx-audio [2] on Apple's MLX [3]; tiny-voca-english [5] runs through ONNX Runtime. Each engine read the same sentence, warm, with the first call (which compiles Metal kernels) measured apart.</p><div class="table"><table><thead><tr><th>Engine</th><th>Size</th><th>Runs on</th><th>First call</th><th>Warm</th><th>Speed</th></tr></thead><tbody><tr><td>tiny-voca-english (ONNX)</td><td>4.5 M weights</td><td>CPU</td><td>0.38 s</td><td>178 ms for 9.8 s of speech</td><td>55× real time</td></tr><tr><td>KittenTTS nano 0.8 (MLX)</td><td>15 M</td><td>GPU</td><td>2.2 s</td><td>897 ms for 12.7 s</td><td>14×</td></tr><tr><td>KittenTTS mini 0.8 (MLX)</td><td>80 M</td><td>GPU</td><td>3.7 s</td><td>2.3 s for 11.2 s</td><td>5×</td></tr><tr><td>Kokoro-82M (MLX, bf16)</td><td>82 M</td><td>GPU</td><td>6.5 s</td><td>1.1 s for 9.2 s</td><td>8×</td></tr></tbody></table></div><p><strong>tiny-voca has no GPU road.</strong> ONNX Runtime 1.32 on macOS ships the CoreML execution provider [6], and it refused the model on every compute unit (GPU, Neural Engine, all), each with the same <code>narrowing_error</code>: the graph's attention and prosody stacks have unbounded dimensions, and CoreML's compiler will not take an unbounded dimension. It does not need one. Its card claims 322× on four threads of some other machine; the M1 gives 43× to 59× depending on threads, and 34× on one.</p><p><strong>MLX does run on the GPU, and it is the whole of the speed.</strong> KittenTTS nano, told to use MLX's CPU device, did not finish one sentence in five minutes, and the run was stopped before Kokoro's turn; on the GPU the sentence takes about a second. A first call in a fresh environment took 34 s once (the Metal kernels compiling) and about 6 s in every new process after, which is why the narrator speaks a whole film in one process and caches every line.</p><p><strong>Every engine reads chess squares and ordinary numbers; none reads a code.</strong> Each read five sentences, and Whisper base [7] wrote down what it heard:</p><div class="table"><table><thead><tr><th>Said</th><th>Kokoro</th><th>tiny-voca</th><th>KittenTTS</th></tr></thead><tbody><tr><td>"M0083 scored 0.843 against the champion."</td><td>"M83 scored 0.843 …"</td><td>"M0083 scored 0.843 …"</td><td>"MZN 83 scored 0.843 …"</td></tr><tr><td>"The knight on g1 goes to f3, check."</td><td>"… on G1 goes to F3, check."</td><td>the same</td><td>the same</td></tr><tr><td>"abcdefghijklmnopqrstuvwxyz."</td><td>2.5 s of something else</td><td>a confident paragraph of nonsense</td><td>eight invented words</td></tr></tbody></table></div><p>The first row is the narrator's rule 3 (Section IV): a code is spelled before an engine sees it.</p></section><section id="siii"><h2>III. The pace: 110, 150, and what a viewer hears</h2><p><strong>Nothing in orrery runs at 110 words a minute.</strong> Paul remembered 110; the code says three paces, each with its reason.</p><div class="table"><table><thead><tr><th>Pace</th><th>Where it is set</th><th>What it times</th></tr></thead><tbody><tr><td>150</td><td><code>film.py</code> <code>Timeline(wpm=150)</code>; all 19 storyboards' <code>&quot;wpm&quot;: 150</code></td><td>a lab report's narration: a scene is its words at 150, a breath of 0.8 s before and 1.8 s after</td></tr><tr><td>170</td><td><code>parliament_film.py</code> <code>READ_WPM</code></td><td>Parliament Chess's captions, "read, not heard"</td></tr><tr><td>180</td><td><code>page.html</code> <code>WPM</code>; <code>teleprompt.py --wpm</code></td><td>the page's read-along and the page films</td></tr></tbody></table></div><p><strong>What a viewer of a lab report's film gets is 124 to 136 words a minute</strong>, words divided by length, because of the breaths and the scenes held longer for their pictures: <em>endless</em> 377 words in 3:03 (124), <em>process</em> 1,671 in 12:44 (131), <em>hearth-house</em> 1,050 in 7:44 (136). That is the number nearest the 110 remembered, and it is the one the voice has to live in.</p><p><strong>The voices' own paces bracket 150</strong>, which is why a film keeps its lengths. On the 56 words of <em>process</em>'s cold open: Kokoro's English woman 198 words a minute, its American woman 181, its English man 177, its American man 166; tiny-voca's assistant and newsreader 155, its storytellers 148 and 123; KittenTTS 132 to 135. The slowest needs 1.22 times to keep up, the fastest leaves silence.</p></section><section id="siv"><h2>IV. The narrator</h2><p><strong>It lives in its own Python so that <code>tools/</code> does not.</strong> The film scripts are plain Python on the standard library, run by whatever <code>python3</code> is first; MLX, ONNX Runtime and the phonemizers are 1.4 GB. So <code>tools/voice/</code> is a uv project with a lockfile, and the scripts reach it through <code>tools/voice/run</code>, a shell line that runs <code>voice.py</code> in that environment from anywhere. <code>film.py</code> knows only the verbs.</p><p><strong>Its rules are five, and they are at the head of <code>voice.py</code>:</strong></p><ol><li><strong>The words are the film's.</strong> It reads the captions the film already wrote, or a card's words, or a move. There is never a second script.</li><li><strong>One voice a film, in rotation.</strong> Ten voices from three engines, a woman and a man by turns. A film takes the next when it is first voiced and keeps it; <code>docs/voices.json</code> is the ledger. Parliament Chess takes three.</li><li><strong>Said as a person says it.</strong> Cue marks and Markdown are removed, a project word is replaced from <code>lexicon.tsv</code>, and a code is spelled: <code>M0083</code> becomes "M zero zero eight three", <code>g012</code> "G zero one two".</li><li><strong>Recorded.</strong> <code>narration.wav</code> and <code>narration.json</code> beside every voiced film: the voice, the model and its revision, every line's second, speed and lateness.</li><li><strong>The same every time.</strong> Each model is pinned to a revision, downloaded by <code>make voice</code> and read offline after; a line is cached by its voice, revision, speed and words.</li></ol><p><strong>A caption is fitted to its room</strong>, the seconds from its start to the next caption's:</p><div class="code"><span class="lang">python</span><pre><code>def fitted(vid, text, room):
+    &quot;&quot;&quot;A line spoken to fit `room` seconds if it can: sped up to MAX_SPEED, or eased down to MIN_SPEED to fill.&quot;&quot;&quot;
+    a = clip(vid, text)
+    said = a.size / SR
+    target = max(room, 0.3) * 0.94
+    speed = min(MAX_SPEED, max(MIN_SPEED, said / target))
+    if abs(speed - 1.0) &lt; 0.04:
+        return a, 1.0
+    return clip(vid, text, speed), speed</code></pre></div><p>A line that still does not fit starts late rather than over the next, and the record says by how much. The track is leveled to -16 LUFS by FFmpeg's EBU R 128 filter [8], its peaks held under -2 dBFS by a limiter, and joined to the picture as AAC at 48 kHz without encoding the picture again.</p><p><strong><code>hear</code> is the still of the sound track.</strong> Kokoro dropped "M0083"'s zeros and the alphabet without a sound, and a narration cannot be checked by watching a film at speed. So Whisper listens to each line's stretch of the track and the words it writes are scored against the words given, numbers said either way.</p></section><section id="sv"><h2>V. A lab report's kit, spoken</h2><p><strong>Every lab report's kit is spoken through one function.</strong> <code>film.youtube</code> writes the kit's captions as before, then <code>voiced</code> reads them back into the film: <code>voice_ready</code> first (nothing is written if the narrator is missing), <code>narrate</code>, <code>mux</code>, and a line in the description saying whose voice it is and that no person spoke it. Every <code>NAME_film.py</code> reaches <code>film.youtube</code>, so each of the eighteen kits in <code>output/youtube/</code> is spoken the next time it is made.</p><p><strong>The first was <em>endless</em>, 3:03</strong>, read by Kokoro's American woman, the first in the rotation:</p><div class="table"><table><tbody><tr><td>Captions</td><td>40</td></tr><tr><td>Spoken</td><td>138 s of a 183 s film</td></tr><tr><td>Sped up / eased</td><td>17 / 18</td></tr><tr><td>Latest start</td><td>1.85 s late, one caption</td></tr><tr><td>Loudness</td><td>-16.6 LUFS integrated, peak -4.4 dBFS</td></tr><tr><td>Made in</td><td>40 s the first time; 8 s again, every line cached</td></tr><tr><td>Heard</td><td>5.3 % of words wrong overall; three lines over a quarter</td></tr></tbody></table></div><p>The three were short titles: "the endless siege" heard as "the nlicage", "the stages first" as "the state is first", "the first trace" as "the first race". The first is a fault worth a lexicon line or a new word; the other two are Whisper base on two seconds of speech.</p></section><section id="svi"><h2>VI. Parliament Chess: every move called</h2><p><strong>A move is said in full</strong>, from the recording alone (<code>call</code>): the move number on White's turn, the side, the piece — a crowned one named by what it was born, a dethroned King as what it is now —, from and to, what it takes, en passant, a promotion, check or mate, and a Writ by its candidate. From a gauntlet game of the first generation, as <code>parliament_film.py calls</code> prints it:</p><div class="code"><span class="lang">text</span><pre><code>  29  Qxc3     15. White, Queen c4 to c3, takes the pawn.
+  30  W@Ng8    Black files a Writ for the g8 Knight.
+  32  Kf8      Black, the crowned Knight g8 to f8.
+  50  Kc8      Black, the crowned pawn b7 to c8.
+  53  Qc8#     27. White, Queen c6 to c8, checkmate.</code></pre></div><p><strong>Three voices</strong>: the narrator reads every card and caption and each count's verdict as the board turns; White's caller and Black's call their own side's moves. A viewer learns the voices as they learn the colors.</p><p><strong>A move holds as long as its call.</strong> The film is laid out once to learn every line it will say; the lines are spoken and measured in one batch (<code>Voices.measure</code>, cached); the film is laid out again with each beat as long as its words, and only then drawn. Seven plies of that game around its election, with a cold card, made a test film:</p><div class="table"><table><thead><tr><th>Beat</th><th>Length</th><th>Said</th></tr></thead><tbody><tr><td>ply 28</td><td>2.80 s</td><td>"Black, King c8 to b8."</td></tr><tr><td>ply 29</td><td>4.22 s</td><td>"15. White, Queen c4 to c3, takes the pawn."</td></tr><tr><td>ply 30</td><td>3.02 s</td><td>"Black files a Writ for the g8 Knight."</td></tr><tr><td>the count</td><td>10.52 s</td><td>"Contested Coronation: the g8 Knight is King; White gains a Writ"</td></tr><tr><td>ply 32</td><td>3.44 s</td><td>"Black, the crowned Knight g8 to f8."</td></tr></tbody></table></div><p>43.5 s in all, 1,043 frames drawn in 34 s, nine lines placed in three voices with none late, and Whisper heard 6.6 % of the words wrong: "Knight" as "night" and "pawn d" as "pondy".</p><p><strong>The cost is length.</strong> The montage's pace held a quiet move 0.80 s and ran long games' dull stretches at 0.30 s; called in full, a move is 2.5 to 4 s. A game of 60 plies that ran in about a minute now takes three or four. The trailer is the exception: a teaser of forty-five seconds, it calls only the moves it names. The archive keeps the silent master, and a reel laid out for other voices is drawn again rather than spoken out of time.</p></section><section id="svii"><h2>VII. A montage, narrated</h2><p><strong>A card holds until its words are said; a clip keeps its length.</strong> The crucible montage is footage cut to its moments and cards between them. Its <code>add</code> already kept a running clock for the chapter marks, so it now keeps what is said there too: the title, how to read the film, each card and clip caption, each chapter's generation and record. A still's hold is measured from its words before it is encoded: a chapter card that stood 3.0 s stands 8.2 s ("Generation 12,345, the newest. 96 won, 30 lost."), the how-to-read card 20 s instead of 6, after its words were cut from 34 s. The narrator is asked first, before the lock and before any GPU island is asked for a trace, so a Mac without it costs a message and not an evening of the fleet.</p><p><strong>Tested on montage 6, not made again.</strong> A new montage traces its duels on a GPU island, which this report did not take. The narrator was run instead on the existing <code>treadcore-montage-0006.mp4</code> with its fourteen chapter marks as lines: 14 lines, none late, the film's 156.9 s unchanged and its voice joined.</p></section><section id="sviii"><h2>VIII. The read-along, spoken</h2><p><strong>The page waits for the voice.</strong> A report page's Read along button scrolls it at 180 words a minute, holds each figure for a look and plays each film; <code>teleprompt.py</code> films the same timeline from one photograph of the page. Spoken, it asks the page for that timeline and for each read block's words beside it (<code>READS</code>, found as the page's own <code>blocks()</code> finds them, and held to it by count and by where each read ends: if the page changes, the read-along stops rather than read out of step). Each block is spoken and measured, and its stretch of scroll is made as long as its words take, never shorter than the page's pace; the scroll moves through the block as it is read. It is read in the report's voice, the ledger's entry under the report's name, so the page and its film share one.</p><p><strong>What a person would not read aloud is left to the eye</strong>: tables, code, the companions and license lines under the title, the references. A citation mark is dropped, "Fig." is said "Figure", a path is said as its words ("tools voice run"), a middle dot or a dash is a pause, <code>−9.4</code> is "minus 9.4", <code>900 s</code> is "900 seconds". <code>teleprompt.py PAGE --lines</code> prints every block as it will be said before anything is rendered. <strong>A film on the page plays with its own voice</strong>: where the report's kit was spoken and is the film's length, its <code>narration.wav</code> is laid under the film where the page plays it.</p><p><strong>The first was <em>endless</em>:</strong> 35 blocks, 26 of them spoken (1,166 words), the page's two films played (the report's film in its own narration), 16:46 at 1280 × 720 and 15 frames a second, 23 MB, read by Kokoro's American woman; no line late. Whisper heard 5.6 % of the words wrong, and one line over a quarter: the heading "Paul's to decide", heard as "pals to decide". The first render sat silent for 16 s on the references at the page's end; a spoken read-along now stops three seconds after the scroll can go no further and nothing is left to say. <code>check.py</code> also reported the trial film's stretch as frozen for 20 s: it is playing, its clock counting down, but small on the page and slow, under the checker's threshold. And its sound measured +1.0 dB at its truest peak after AAC, louder than the -1.5 that <code>loudnorm</code> aims at in one pass, so every mux now ends in a limiter at -2 dBFS: both <em>endless</em> films measure -4.4.</p><p><strong>This was the first read-along, and it was not the last.</strong> Later the same day Paul saw it and asked for the film on the page to be zoomed to full screen, and for everything to be read; the read-along became the standard every report gets. What it reads now, how it zooms, and the read-along of the report that argues it are <em>Everything Read</em> [11].</p></section><section id="six"><h2>IX. The dependency, and the setup</h2><p><strong><code>make voice</code> is the configure step.</strong> It refuses anything but an Apple-silicon Mac, installs espeak-ng [9] (the phonemizer KittenTTS and Kokoro fall back on), ffmpeg and uv from Homebrew where they are missing, makes the narrator's Python from the lockfile, downloads the four models at their pinned revisions (Kokoro 372 MB, Whisper base 141 MB, tiny-voca 73 MB, KittenTTS nano 59 MB), and has every engine speak. With the models already present it takes 55 s. <code>make voice-check</code> and every exporter ask the same question; the answer names what is missing.</p><p><strong>The game is not touched.</strong> The Makefile's first line still holds: cargo builds orrery with no dependencies. The voice is a dependency of the films, and the Makefile, the README's "The voice: once a Mac" and the directive now say so.</p></section><section id="sx"><h2>X. What it costs, and what is open</h2><ul><li><strong>Not rendered here: a real Parliament Chess montage, and a new crucible montage.</strong> The Parliament queue with its 5,824 recordings is not on this Mac, and a crucible montage needs a GPU island. Both were tested in parts: the calls and a 43.5 s film from a recording of the chess repository's own; the narrator on montage 6.</li><li><strong>Not yet spoken: the footage reels, the trials, the lineage slideshows and the screen montages.</strong> The directive lists them as not to be taken to YouTube until they are; each is one <code>film.voiced</code> call where its film is copied to <code>output/</code>.</li><li><strong>The read-along's bundle is still silent.</strong> <code>--bundle</code> writes the page as tiles and a small player for a browser; it does not yet play the narration with them.</li><li><strong>Chess films are three to four times longer</strong> with every move called. If that is too long for a montage, the words are what change (a shorter call in the long games' run), not the hold.</li><li><strong>Kokoro drops a word it cannot find without a sound.</strong> <code>hear</code> finds it; <code>lexicon.tsv</code> fixes it. Whisper base mishears homophones ("night", "race"), so a line it flags is listened to before it is believed.</li><li><strong>The live planner starts montages itself.</strong> It now gets a one-line failure, in the montage's own state, on a Mac without the narrator; on this Mac it is ready.</li><li><strong>This report's own film</strong> is attempted later, by the directive; its narration will be the first written to be heard.</li></ul></section><section id="references"><h2>References</h2><p>[1] hexgrad, "Kokoro-82M," Hugging Face, 2025. Available: https://huggingface.co/hexgrad/Kokoro-82M; converted for MLX as mlx-community/Kokoro-82M-bf16.</p><p>[2] P. Canuma and contributors, "mlx-audio: text-to-speech, speech-to-text and speech-to-speech on Apple silicon with MLX," GitHub, 2025–2026. Available: https://github.com/Blaizzy/mlx-audio</p><p>[3] Apple Machine Learning Research, "MLX: an array framework for Apple silicon," GitHub, 2023–2026. Available: https://github.com/ml-explore/mlx</p><p>[4] KittenML, "KittenTTS," GitHub, 2025–2026. Available: https://github.com/KittenML/KittenTTS</p><p>[5] oddadmix, "tiny-voca-english: a 4.54M-parameter eight-voice English text-to-speech model," Hugging Face, 2026. Available: https://huggingface.co/oddadmix/tiny-voca-english; after M. Nazeem, "tiny-voca" and "dizione."</p><p>[6] Microsoft, "CoreML Execution Provider," ONNX Runtime documentation. Available: https://onnxruntime.ai/docs/execution-providers/CoreML-ExecutionProvider.html</p><p>[7] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever, "Robust speech recognition via large-scale weak supervision," in <em>Proc. ICML</em>, 2023.</p><p>[8] EBU, "Loudness normalisation and permitted maximum level of audio signals," EBU R 128, 2020; applied by FFmpeg's <code>loudnorm</code> filter.</p><p>[9] eSpeak NG contributors, "eSpeak NG," GitHub. Available: https://github.com/espeak-ng/espeak-ng</p><p>[10] P. Richeson and Claude Code, "A Film Beside Every Report," orrery <code>docs/film-lab-report.md</code>, 13 November 2026.</p><p>[11] P. Richeson and Claude Code, "Everything Read," orrery <code>docs/everything-read-lab-report.md</code>, 6 December 2026.</p></section>
+  </main>
+  <footer>
+    <p>Paul Richeson, 6 December 2026. MIT licensed. The Markdown original: <code>voice-lab-report.md</code>.</p>
+  </footer>
+</div>
+
+<script>
+/* READ ALONG (Paul, 6 November: "scrolls the webpage with enough reading time, which then it starts the animation
+   when its in view, stops scrolling to view it, then continues scrolling ... like a teleprompt"). One timeline,
+   made from the page itself: each block read at WPM past a reading line a third of the way down, each figure
+   held for a look its caption and size set, each film held and played to its end. The button plays it here;
+   tools/report/teleprompt.py asks the same function in headless Chrome and films it, so the page and its video
+   keep the same pace. window.teleprompt = {timeline, play, stop}. */
+(function () {
+  var WPM = 180, LINE = 0.33, SPEED = 700;
+  function words(el) { return ((el.innerText || el.textContent || "").trim().split(/\s+/).filter(Boolean)).length; }
+  function blocks() {
+    var sel = ".mast h1, .mast .front p, main h2, main h3, main p, main li, main table, main pre, main blockquote, main figure, main video, main svg, main img";
+    var all = Array.prototype.slice.call(document.querySelectorAll(sel)), out = [];
+    all.forEach(function (el) {
+      for (var a = el.parentElement; a; a = a.parentElement) if (all.indexOf(a) >= 0 && a.tagName !== "LI") return;
+      if (el.tagName === "LI" && el.querySelector("li")) { /* a list item with its own list: read its first line only */ }
+      if (el.closest("figure") && el.tagName !== "FIGURE" && el.closest("figure") !== el) return;
+      out.push(el);
+    });
+    return out;
+  }
+  function timeline(opt) {
+    opt = opt || {};
+    var wpm = opt.wpm || WPM, vh = opt.height || window.innerHeight, line = vh * LINE, top0 = opt.top || 0;
+    var segs = [], t = 0, y = 0, films = [];
+    function go(to, dur, kind, extra) {
+      to = Math.max(0, Math.round(to));
+      var dy = Math.abs(to - y);
+      if (dy > 2) { var d = Math.max(0.4, dy / SPEED); segs.push({t0: t, t1: t + d, y0: y, y1: to, kind: "move"}); t += d; y = to; }
+      if (dur > 0) { var s = {t0: t, t1: t + dur, y0: y, y1: y, kind: kind}; for (var k in (extra || {})) s[k] = extra[k]; segs.push(s); t += dur; }
+    }
+    blocks().forEach(function (el) {
+      var r = el.getBoundingClientRect(), top = r.top + window.scrollY - top0, h = r.height;
+      if (h < 2) return;
+      var video = el.tagName === "VIDEO" ? el : (el.querySelector ? el.querySelector("video") : null);
+      var cap = el.tagName === "FIGURE" && el.querySelector("figcaption") ? words(el.querySelector("figcaption")) : 0;
+      var next = el.nextElementSibling;
+      if (!cap && next && next.tagName === "P" && /^<em>Fig\./.test(next.innerHTML.trim())) cap = 0;
+      var visual = video || el.tagName === "FIGURE" || el.tagName === "SVG" || el.tagName === "svg" || el.tagName === "IMG" || (el.querySelector && el.querySelector("svg, img"));
+      if (video) {
+        var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : parseFloat(video.getAttribute("data-duration") || "10");
+        var vr = video.getBoundingClientRect();
+        films.push({src: video.getAttribute("src"), x: vr.left, y: vr.top + window.scrollY - top0, w: vr.width, h: vr.height, dur: dur});
+        go(top + h / 2 - vh / 2, 0.6 + dur + cap * 60 / wpm, "film", {film: films.length - 1});
+      } else if (visual) {
+        var look = Math.min(14, 3 + cap * 60 / wpm + h / 250);
+        if (h > vh * 0.85) { go(top - 40, 0.5, "look"); var d2 = Math.max(look, (h - vh + 80) / 60); segs.push({t0: t, t1: t + d2, y0: y, y1: Math.round(top + h - vh + 40), kind: "look"}); t += d2; y = Math.round(top + h - vh + 40); }
+        else go(top + h / 2 - vh / 2, look, "look");
+      } else {
+        var n = words(el), read = Math.max(el.tagName.charAt(0) === "H" ? 1.2 : 1.0, n * 60 / wpm * (el.tagName === "TABLE" ? 1.25 : el.tagName === "PRE" ? 1.5 : 1));
+        go(top - line, 0, "read");
+        segs.push({t0: t, t1: t + read, y0: y, y1: Math.max(0, Math.round(top + h - line)), kind: "read"});
+        t += read; y = Math.max(0, Math.round(top + h - line));
+      }
+    });
+    return {wpm: wpm, height: vh, width: opt.width || window.innerWidth, line: Math.round(line), duration: t, segments: segs, films: films,
+            page: Math.round(document.documentElement.scrollHeight - top0)};
+  }
+  function yAt(tl, t) {
+    for (var i = 0; i < tl.segments.length; i++) { var s = tl.segments[i]; if (t < s.t1) return s.y0 + (s.y1 - s.y0) * Math.max(0, (t - s.t0) / (s.t1 - s.t0)); }
+    return tl.segments.length ? tl.segments[tl.segments.length - 1].y1 : 0;
+  }
+  var raf = 0, playing = null;
+  function stop() {
+    if (!playing) return;
+    cancelAnimationFrame(raf); playing = null;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read along"; }
+    var l = document.getElementById("tele-line"); if (l) l.hidden = true;
+    removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", key);
+  }
+  function key(e) { if (e.key === "Escape") stop(); }
+  function play(opt) {
+    stop();
+    var tl = timeline(opt), vids = Array.prototype.slice.call(document.querySelectorAll("main video")), started = performance.now(), held = 0, cur = -1;
+    playing = tl;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "Stop"; }
+    var l = document.getElementById("tele-line"); if (l) { l.style.top = tl.line + "px"; l.hidden = false; }
+    addEventListener("wheel", stop, {passive: true}); addEventListener("touchstart", stop, {passive: true}); addEventListener("keydown", key);
+    function step(now) {
+      if (!playing) return;
+      var t = (now - started) / 1000 - held, i = 0;
+      while (i < tl.segments.length && t >= tl.segments[i].t1) i++;
+      if (i >= tl.segments.length) { stop(); return; }
+      var s = tl.segments[i];
+      if (i !== cur) {
+        cur = i;
+        if (s.kind === "film") { var f = tl.films[s.film], v = vids.filter(function (x) { return x.getAttribute("src") === f.src; })[0];
+          if (v) { v.muted = true; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); s.v = v; } }
+      }
+      /* A film that has not reached its end holds the clock: the page waits for it. */
+      if (s.kind === "film" && s.v && !s.v.ended && t > s.t1 - 0.2) { held += 1 / 60; }
+      window.scrollTo(0, yAt(tl, Math.min(t, s.t1)));
+      raf = requestAnimationFrame(step);
+    }
+    raf = requestAnimationFrame(step);
+    return tl;
+  }
+  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt};
+  var b = document.getElementById("tele");
+  if (b) b.addEventListener("click", function () { if (playing) stop(); else play(); });
+})();
+</script>

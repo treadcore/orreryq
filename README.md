@@ -167,7 +167,7 @@ reports, one question each and IEEE in form, are collected at
 [docs/reports.html](https://orreryq.com/docs/reports.html); every report page
 has a **Read along** button that scrolls it at reading speed and plays each
 film as it comes into view, and `tools/report/teleprompt.py` turns the same
-page into a small video.
+page into a small video, read aloud in its report's voice (`make voice`).
 
 ## The console underneath
 
@@ -424,6 +424,27 @@ signature allows; `docs/appkit-gui-lab-report.md` teaches the window itself,
 from `cargo new` to the app, with a 602-line example to start from
 (`docs/appkit-example/`).
 
+#### The voice: once a Mac, before any film is made for YouTube
+
+The game needs nothing past cargo. **The films do**: every film that leaves for
+YouTube is spoken (the lab reports' kits, the montages and trailers, Parliament
+Chess with its moves called in full), and none is made silent.
+
+```sh
+make voice          # espeak-ng and uv (Homebrew), the narrator's own Python
+                    # (tools/voice/uv.lock), the models at pinned revisions
+                    # (650 MB in ~/.cache/huggingface), and a test of each engine
+make voice-check    # ready or not; every kit builder asks this first
+tools/voice/run roster                        # the rotation, and who read what
+tools/voice/run say "The gain was zero." --play   # hear the next voice
+```
+
+It needs an Apple-silicon Mac: Kokoro-82M and KittenTTS run on its GPU through
+MLX, tiny-voca-english on its CPU through ONNX Runtime. The narrator lives in
+its own Python so that `tools/` stays on the standard library; the film scripts
+call it through `tools/voice/run`. `docs/voice-lab-report.md` is how it was
+built and measured; `docs/film-directive.md`, "The voice", is the procedure.
+
 ### Layout
 
 | | |
@@ -452,6 +473,7 @@ from `cargo new` to the app, with a 602-line example to start from
 | `src/machines.rs` · `src/projects.rs` · `src/storage.rs` · `src/sessions.rs` · `src/orchestrate.rs` | a fresh node, the projects, the disks, the terminals, the fleet as commanders |
 | `tools/fleet-queue.py` · `tools/plans/treadcore.py` | the keeper, and the planner it asks each pass |
 | `tools/report/` | footage, net cards, the montage, the lab reports and the read-along |
+| `tools/voice/` | the narrator: every film for YouTube spoken, in a rotation of voices, on the Mac's GPU (`make voice`) |
 | `tools/mkfont.py` | turns an X11 PCF font into `src/font.rs` |
 | `tools/*-check.sh` | the suites against a compositor, an sshd, openssl and xrdp |
 | `assets/wall.html` | the page — one file, no CDN, no build step |

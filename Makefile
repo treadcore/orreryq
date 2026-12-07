@@ -12,18 +12,25 @@
 #                                identity (tools/mac-sign.sh), so that what
 #                                macOS granted it survives the next install
 #   make build / make test
+#   make voice                   the narrator every film for YouTube is spoken
+#                                in (tools/voice/setup.sh): espeak-ng, its own
+#                                Python (1.4 GB), the models (650 MB), a test.
+#   make voice-check             is it ready; the kit builders ask the same
+#
+# The game needs nothing: cargo builds it. The FILMS need the voice: no kit for
+# YouTube is made without it (docs/film-directive.md, "The voice").
 
 PREFIX  ?= $(HOME)/.local
 CARGO   ?= cargo
 OPTIONS ?=
 GUARD    = $(shell [ "$$(uname -s)" = Darwin ] && echo "sh tools/mem-guard.sh")
 
-.PHONY: all build test install uninstall sign-check help
+.PHONY: all build test install uninstall sign-check voice voice-check help
 
 all: build
 
 help:
-	@sed -n '1,16p' Makefile
+	@sed -n '1,21p' Makefile
 
 build:
 	$(GUARD) $(CARGO) build --release
@@ -49,3 +56,9 @@ uninstall:
 
 sign-check:
 	@sh tools/mac-sign.sh prove && sh tools/mac-sign.sh check
+
+voice:
+	@sh tools/voice/setup.sh
+
+voice-check:
+	@tools/voice/run check

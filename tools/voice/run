@@ -1,0 +1,10 @@
+#!/bin/sh
+# tools/voice/run VERB ... -- voice.py in its own Python (tools/voice/pyproject.toml, uv.lock), from anywhere.
+# The film scripts stay on the standard library and call this; `make voice` sets it up.
+DIR=$(cd "$(dirname "$0")" && pwd)
+UV=$(command -v uv || echo /opt/homebrew/bin/uv)
+if [ ! -x "$UV" ]; then
+	echo "voice: NOT READY -- uv is not installed: run make voice" >&2
+	exit 3
+fi
+exec "$UV" run --quiet --frozen --project "$DIR" python -I "$DIR/voice.py" "$@"

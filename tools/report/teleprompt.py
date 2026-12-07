@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""teleprompt.py PAGE.html OUT.mp4 [--wpm 180] [--size 1280x720] [--fps 15] [--dark] [--av1] [--bundle DIR]
+"""teleprompt.py PAGE.html OUT.mp4 [--wpm 180] [--size 1280x720] [--fps 15] [--dark] [--av1] [--bundle DIR] [--silent]
+teleprompt.py PAGE.html --lines        what the voice will say, block by block, and what it leaves to the eye
 
-A lab report's page read aloud without a voice: scrolled at reading speed, each figure held for a look, each
+A lab report's page read aloud: scrolled at reading speed, each figure held for a look, each
 film held and played to its end, as the page's own Read along button does (Paul, 6 November: "scrolls the
 webpage with enough reading time, which then it starts the animation when its in view, stops scrolling to
 view it, then continues ... add that special something to the process which helps doing this repeatedly
@@ -19,9 +20,26 @@ THE SPECIAL SOMETHING, three things:
     block of it in the frame before (a motion vector, no residual), and a held frame costs nearly nothing.
     x264 at a long GOP, or AV1 (--av1, SVT-AV1 with its screen-content tools) for less.
 
+THE VOICE (Paul, 6 December: "Make the read-along with voices, please"; docs/film-directive.md, "The read-along").
+  The read-along is read aloud in its report's voice (the rotation's ledger, docs/voices.json, under the report's
+  NAME, so the page and its film share one), block by block, and THE PAGE WAITS FOR IT: each block's stretch of
+  scroll lasts as long as its words take to say, never less than the page's own pace. EVERYTHING IS READ: the title
+  and byline, every paragraph and heading, a table row by row under its column headings, each figure's caption, each
+  film's caption, the references without their addresses. Only code and the companions' list of files are left to
+  the eye, at the page's pace.
+  A FILM IS ZOOMED TO (Paul, 6 December: "zoom in ... to be full screen ... then back to normal, continuing like it
+  does"): its caption is said with the page in view, the view closes on it until it fills the frame (one perspective
+  move, eased, at subpixel steps), the film plays at its own size with its own voice (its kit's narration, or the
+  sound it carries), holds its last frame, and the view opens back onto the page. The crossfades between the film on
+  the page and the film at full size happen only while the view is still, so nothing doubles.
+  The recording is kept beside the film (OUT.narration.wav, .json) with a line for the description (OUT.txt).
+  --silent makes the old, unvoiced film at the page's pace (a page's own copy; never one for YouTube). --lines says
+  what would be spoken, for reading before a render, as a still is looked at before a film.
+
 --bundle DIR also writes the smallest form of all: the page as WebP tiles, the timeline, the films, and a
 player (index.html) that slides and plays them in any browser, a few hundred bytes of script.
 """
+import html as htmlmod
 import json
 import math
 import os
@@ -30,6 +48,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import film as voicing  # noqa: E402  (the narrator's door: voice_ready, voices, spoken_seconds, voiced)
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 HIDE = "<style>.bar,.tele-line{display:none!important} html{scroll-behavior:auto!important}</style>"
@@ -60,6 +83,7 @@ def prepared(page, dark, extra=""):
         d = probe(os.path.join(base, src.group(1))) if src else 10.0
         return tag.replace("<video", '<video data-duration="%.3f"' % d, 1)
     html = re.sub(r"<video\b[^>]*>", dur, html)
+    html = re.sub(r"(<video\b[^>]*?)\s+autoplay\b", r"\1", html)   # an animated diagram plays when zoomed to, not before
     html = html.replace("</head>", HIDE + "</head>", 1) if "</head>" in html else HIDE + html
     if dark:
         html = '<script>document.documentElement.setAttribute("data-theme","dark")</script>' + html
@@ -72,9 +96,32 @@ def write_beside(page, html, tag):
     return p
 
 
-def timeline(page, w, h, wpm, dark):
-    dump = ('<script>addEventListener("load",function(){setTimeout(function(){var t=window.teleprompt.timeline({wpm:%d,width:%d,height:%d});'
-            'var p=document.createElement("pre");p.id="tele-dump";p.textContent=JSON.stringify(t);document.body.appendChild(p);},300);});</script>') % (wpm, w, h)
+# The blocks the voice reads, found as the page's blocks() finds them (tools/report/page.html keeps it private), in the
+# same order; `aligned` holds the two to each other by count and by where each read ends, and stops if they part.
+READS = """var line=%(h)d*0.33,sel=".mast h1, .mast .front p, main h2, main h3, main p, main li, main table, main pre, main blockquote, main figure, main video, main svg, main img",
+all=Array.prototype.slice.call(document.querySelectorAll(sel)),reads=[],looks=[],refs=false;
+all.forEach(function(el){
+ for(var a=el.parentElement;a;a=a.parentElement)if(all.indexOf(a)>=0&&a.tagName!=="LI")return;
+ if(el.closest("figure")&&el.tagName!=="FIGURE"&&el.closest("figure")!==el)return;
+ var r=el.getBoundingClientRect();if(r.height<2)return;
+ if(el.tagName==="VIDEO"||el.querySelector("video"))return;
+ if(el.tagName==="FIGURE"||/^svg$/i.test(el.tagName)||el.tagName==="IMG"||el.querySelector("svg, img")){var fc=el.tagName==="FIGURE"?el.querySelector("figcaption"):null;
+  looks.push({cap:fc?(fc.innerText||""):"",tall:r.height>%(h)d*0.85});return;}
+ if(el.tagName==="H2")refs=/^references$/i.test(el.textContent.trim());
+ reads.push({tag:el.tagName,cls:String(el.className||""),text:el.innerText||el.textContent||"",refs:refs,mast:!!el.closest(".mast"),
+  head:el.tagName==="TABLE"&&!!(el.tHead&&(el.tHead.innerText||"").trim()),
+  rows:el.tagName==="TABLE"?Array.prototype.map.call(el.rows,function(row){return Array.prototype.map.call(row.cells,function(c){return (c.innerText||"").trim()})}):null,
+  y1:Math.max(0,Math.round(r.top+window.scrollY+r.height-line))});
+});
+t.reads=reads;t.looks=looks;t.caps={};
+Array.prototype.forEach.call(document.querySelectorAll("main video"),function(v){var f=v.closest("figure"),c=f&&f.querySelector("figcaption");
+ t.caps[v.getAttribute("src")]=c?(c.innerText||""):"";});"""
+
+
+def timeline(page, w, h, wpm, dark, reads=False):
+    dump = ('<script>addEventListener("load",function(){setTimeout(function(){var t=window.teleprompt.timeline({wpm:%d,width:%d,height:%d});' % (wpm, w, h)
+            + (READS % {"h": h} if reads else "")
+            + 'var p=document.createElement("pre");p.id="tele-dump";p.textContent=JSON.stringify(t);document.body.appendChild(p);},300);});</script>')
     p = write_beside(page, prepared(page, dark, dump), "t")
     try:
         r = chrome(["--window-size=%d,%d" % (w, h), "--virtual-time-budget=6000", "--dump-dom", "file://" + p])
@@ -83,7 +130,177 @@ def timeline(page, w, h, wpm, dark):
     m = re.search(r'<pre id="tele-dump">(.*?)</pre>', r.stdout, re.S)
     if not m:
         raise SystemExit("no timeline from the page (is it built from tools/report/page.html?): %s" % r.stderr[-300:])
-    return json.loads(m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
+    return json.loads(htmlmod.unescape(m.group(1)))
+
+
+# ---- the voice ---------------------------------------------------------------------------------------------------
+
+LEAD, TAIL = 0.25, 0.5          # a block has arrived at the reading line before it is read; a breath after it
+SAID = [(r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a citation is for the eye
+        (r"\s*\[\d+(?:\s*[,\u2013-]\s*\d+)+\]", ""),            # [2, 3]
+        (r"\bFigs\.\s*", "Figures "), (r"\bFig\.\s*", "Figure "),
+        (r"\s*[\u00b7\u2014]\s*", ", "),                           # a middle dot or an em dash is a pause
+        (r"~~", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "),           # struck-through, PR #2, -9.4
+        (r"(\d)\s*\u00d7\s*(\d)", r"\1 by \2"), (r"(\d)\s*\u00d7", r"\1 times"), (r"\s*\u00d7\s*", " times "), (r"\b(\d+)x\b", r"\1 times"),
+        (r"(\d) s\b", r"\1 seconds"), (r"(\d) ms\b", r"\1 milliseconds"),
+        (r"\bTL;DR\b", "T L D R"),
+        # A formula, as an engineer reads one aloud (the reports now carry them: ~/.claude/CLAUDE.md)
+        (r"\bmax\(", "the larger of ("), (r"\bmin\(", "the smaller of ("), (r"(\w)\u00b2", r"\1 squared"),
+        (r"\s*(?<![<>!=])=(?!=)\s*", " equals "), (r"\)\s*/\s*", ") over "),
+        (r"\u2248\s*", "about "), (r"\s*\u2192\s*", " to "), (r"\u00b1\s*", "plus or minus "),
+        (r"\u2265\s*", "at least "), (r"\u2264\s*", "at most "),
+        (r"\s*Available:\s*\S+", ""), (r"https?://\S+", ""), (r"~/", ""), (r"(?<!\w)--(?=\w)", ""),
+        (r"(?<=\w)/(?=[\w.])", " "),                                    # tools/voice/run: "tools voice run"
+        (r"(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b", r" dot \1")]
+
+
+def table_said(rows, has_head=True):
+    """A table as a person reads one aloud: row by row, the row's name, then each cell after its column's heading. A
+    table without headings (a list of names and values) is read a row at a time as "name: value"."""
+    if not has_head:
+        rows = [r for r in rows if any(c.strip() for c in r)]
+        return " ".join((": ".join(" ".join(c.split()) for c in r if c.strip())).rstrip(".") + "." for r in rows)
+    head, out = rows[0], []
+    for row in rows[1:]:
+        cells = [" ".join(c.split()) for c in row]
+        if not any(cells):
+            continue
+        parts = [cells[0]] + [("%s: %s" % (h, c) if h else c) for h, c in zip(head[1:], cells[1:]) if c]
+        out.append(", ".join(x for x in parts if x).rstrip(".") + ".")
+    return " ".join(out)
+
+
+def said(r):
+    """What the voice says for one block of the page: EVERYTHING but what no one reads aloud, which is left to the
+    eye: code, and the companions' list of files. A table is read row by row; a reference without its address.
+    Codes and project words are the narrator's business (tools/voice/lexicon.tsv); here only what a page has and a
+    caption does not: paths, citations, marks."""
+    tag, t = r["tag"], " ".join(r["text"].split())
+    if not t or tag == "PRE" or (r["mast"] and t.startswith("Companions")):
+        return ""
+    if tag == "TABLE":
+        t = table_said(r["rows"] or [], r.get("head", True))
+    if tag in ("H2", "H3"):
+        t = re.sub(r"^[IVXLC]+\.\s+", "", t)
+    if r["refs"]:
+        t = re.sub(r"^\[(\d+)\]\s*", r"\1. ", t)
+    for pat, rep_ in SAID:
+        t = re.sub(pat, rep_, t)
+    return " ".join(t.split())
+
+
+def aligned(tl):
+    """The read blocks, one for each of the page timeline's reads, or a stop: never a voice out of step."""
+    reads, segs = tl.pop("reads"), [s for s in tl["segments"] if s["kind"] == "read"]
+    if len(reads) != len(segs) or any(abs(r["y1"] - s["y1"]) > 1 for r, s in zip(reads, segs)):
+        raise SystemExit("teleprompt: the page's timeline has %d reads and the voice found %d blocks: has blocks() in "
+                         "tools/report/page.html changed? Bring READS here into step with it." % (len(segs), len(reads)))
+    looks = sum(1 for s in tl["segments"] if s["kind"] == "look")
+    if looks != sum(2 if v["tall"] else 1 for v in tl.get("looks", [])):
+        raise SystemExit("teleprompt: the page's timeline has %d looks and the voice found %d figures: has timeline() in "
+                         "tools/report/page.html changed?" % (looks, len(tl.get("looks", []))))
+    return reads
+
+
+def description(page, reads, credit):
+    """The YouTube description: the title, the report's TL;DR, Question and Summary when it has them (the form every
+    video's report takes, ~/.claude/CLAUDE.md), what the video is, and whose voice reads it."""
+    title = re.search(r"<title>(.*?)</title>", open(page).read(), re.S)
+    up = [" ".join(r["text"].split()) for r in reads
+          if re.match(r"(TL;DR|Question|Summary)\.", " ".join(r["text"].split()))]
+    return "%s: read along\n\n%s%s\n\n%s\n" % (
+        htmlmod.unescape(title.group(1).strip()) if title else page_name(page), "".join(u + "\n\n" for u in up),
+        "The lab report's page, scrolled as it is read aloud: every figure held while its caption is read, every film "
+        "zoomed to full screen and played in its own voice.", credit)
+
+
+def page_name(page):
+    """docs/NAME-lab-report.html -> NAME: the read-along is read in its report's voice."""
+    base = os.path.basename(page)
+    return base[:-len("-lab-report.html")] if base.endswith("-lab-report.html") else os.path.splitext(base)[0]
+
+
+def film_voice(src, path, dur, scratch):
+    """A page film's own voice: its kit's narration if the kit was spoken and is the film's length (a report's film is
+    silent on the page and spoken on YouTube), or else the sound the file itself carries (an excerpt of a spoken film)."""
+    keep = os.path.join(os.environ.get("ORRERY_OUTPUT", os.path.join(ROOT, "output")), "youtube",
+                        os.path.basename(os.path.dirname(src)), "narration")
+    if (os.path.basename(src) == "film.mp4" and os.path.exists(keep + ".wav") and os.path.exists(keep + ".json")
+            and abs(voicing.seconds_of(keep + ".wav") - dur) <= 1.5):
+        return keep + ".wav", json.load(open(keep + ".json")).get("voice", "")
+    has = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", path],
+                         capture_output=True, text=True).stdout.strip()
+    if not has:
+        return None
+    wav = os.path.join(scratch, "own-%s.wav" % re.sub(r"\W", "-", src))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vn", "-ac", "1", "-ar", "24000", wav], check=True)
+    return wav, "recorded"
+
+
+ZOOM, XF, HOLD = 0.9, 0.3, 0.4  # the zoom in and out; the crossfade to the film at its own size; the last frame held
+
+
+def film_said(cap):
+    """A film's caption as said before it plays: what the page says of it, less what is true only on the page."""
+    return re.sub(r"\s*\((?:no sound|silent)[^)]*\)", "", " ".join(cap.split()))
+
+
+def spoken_timeline(tl, reads, vid, scratch, base):
+    """The page's timeline with each read block as long as its words take to say (never shorter than the page's own
+    pace), and the lines to say: [{"at", "text", "voice"}], plus a film's own voice where one plays. A FILM IS ZOOMED
+    TO: its caption is said with the page in view, the view closes on the film until it fills the frame, the film plays
+    at its own size with its own voice, holds its last frame, and the view opens back onto the page."""
+    says = [said(r) for r in reads]
+    caps = {src: film_said(c) for src, c in tl.get("caps", {}).items()}
+    lines = [{"id": str(i), "text": t, "voice": vid} for i, t in enumerate(says) if t]
+    lines += [{"id": "cap:" + src, "text": c, "voice": vid} for src, c in caps.items() if c]
+    figs, firsts = [said({"tag": "FIGCAPTION", "text": v["cap"], "refs": False, "mast": False, "cls": "", "rows": None})
+                    for v in tl.get("looks", [])], []
+    for v in tl.get("looks", []):
+        firsts += [True, False] if v["tall"] else [True]
+    lines += [{"id": "fig:%d" % i, "text": c, "voice": vid} for i, c in enumerate(figs) if c]
+    secs = voicing.spoken_seconds(lines, scratch)
+    segs, rows, t, k, lk, fig = [], [], 0.0, 0, 0, -1
+    for s in tl["segments"]:
+        d, s = s["t1"] - s["t0"], dict(s)
+        if s["kind"] == "look":
+            if firsts[lk]:
+                fig += 1
+                if figs[fig]:                      # a figure that carries its caption: held while it is read
+                    d = max(d, LEAD + secs["fig:%d" % fig] + TAIL)
+                    rows.append({"at": round(t + LEAD, 3), "text": figs[fig], "voice": vid})
+            lk += 1
+        elif s["kind"] == "read":
+            if says[k]:
+                d = max(d, LEAD + secs[str(k)] + TAIL)
+                rows.append({"at": round(t + LEAD, 3), "text": says[k], "voice": vid})
+            k += 1
+        elif s["kind"] == "film":
+            fl = tl["films"][s["film"]]
+            eye = max(0.0, d - 0.6 - fl["dur"])        # what the page gave the caption, read by the eye after the film
+            a, cap = t + LEAD, caps.get(fl["src"], "")
+            if cap:
+                rows.append({"at": round(a, 3), "text": cap, "voice": vid})
+                a += secs["cap:" + fl["src"]] + 0.3
+                eye = 0.0
+            start = a + ZOOM                           # the view has landed: the crossfade happens with nothing moving
+            out = start + fl["dur"] + HOLD
+            s["zoom"] = {"in": round(a, 3), "start": round(start, 3), "out": round(out, 3)}
+            own = film_voice(fl["src"], os.path.join(base, fl["src"]), fl["dur"], scratch)
+            if own:
+                rows.append({"at": round(start, 3), "wav": own[0], "voice": own[1], "text": ""})
+            d = out + ZOOM + 0.5 + eye - t
+        s["t0"], s["t1"] = round(t, 3), round(t + d, 3)
+        t += d
+        segs.append(s)
+    # The end: once the scroll can go no further and nothing is left to say, hold three seconds and stop, rather than
+    # sit silent on the references for as long as the page would give a reader's eye.
+    bottom, last = tl["page"] - tl["height"], max([r["at"] for r in rows] or [0.0])
+    for i, s in enumerate(segs):
+        if s["y0"] >= bottom and s["t0"] > last:
+            segs, t = segs[:i] + [{"t0": s["t0"], "t1": round(s["t0"] + 3.0, 3), "y0": bottom, "y1": bottom, "kind": "look"}], s["t0"] + 3.0
+            break
+    return dict(tl, segments=segs, duration=t), rows
 
 
 def photograph(page, w, total, dark, out, chunk=8000):
@@ -137,18 +354,49 @@ def film(page, tl, shot, out, fps, av1):
     base = os.path.dirname(os.path.abspath(page))
     ins = ["-loop", "1", "-framerate", str(fps), "-i", shot]
     fc = ["[0:v]sendcmd=f=%s,crop=%d:%d:0:%d[s0]" % (cmds.replace(":", "\\:"), w, h, ys[0] if ys else 0)]
-    cur, k = "s0", 0
+    cur, k, zooms = "s0", 0, []
     for s in tl["segments"]:
         if s["kind"] != "film":
             continue
-        fl = tl["films"][s["film"]]
-        t0 = s["t0"] + 0.3
+        fl, z = tl["films"][s["film"]], s.get("zoom")
+        t0 = z["start"] if z else s["t0"] + 0.3
+        until = z["out"] + ZOOM if z else t0 + fl["dur"]
         ins += ["-itsoffset", "%.3f" % t0, "-i", os.path.join(base, fl["src"])]
         k += 1
-        top = fl["y"] - s["y0"]
-        fc.append("[%d:v]scale=%d:%d,fps=%d[f%d]" % (k, int(fl["w"]) // 2 * 2, int(fl["h"]) // 2 * 2, fps, k))
-        fc.append("[%s][f%d]overlay=%d:%d:eof_action=pass:enable='between(t,%.3f,%.3f)'[s%d]" % (cur, k, int(fl["x"]), int(top), t0, t0 + fl["dur"], k))
+        fw, fh, x, top = int(fl["w"]) // 2 * 2, int(fl["h"]) // 2 * 2, int(fl["x"]), int(fl["y"] - s["y0"])
+        if z:
+            # The film twice: at its place on the page, which the view closes on, and at the frame's size, faded in
+            # as the view lands so the film plays sharp; its last frame held through the opening out.
+            fc.append("[%d:v]fps=%d,tpad=stop_mode=clone:stop_duration=%.3f,split[a%d][b%d]" % (k, fps, until - t0 - fl["dur"] + 1, k, k))
+            fc.append("[a%d]scale=%d:%d[f%d]" % (k, fw, fh, k))
+            fc.append("[b%d]scale=%d:%d:force_original_aspect_ratio=decrease,pad=%d:%d:(ow-iw)/2:(oh-ih)/2,format=yuva420p,"
+                      "fade=t=in:st=%.3f:d=%.3f:alpha=1,fade=t=out:st=%.3f:d=%.3f:alpha=1[g%d]" % (k, w, h, w, h, t0, XF, z["out"] - XF, XF, k))
+            cx, cy = x + fw / 2.0, top + fh / 2.0
+            rw, rh = (fw, fw * h / float(w)) if fw * h > fh * w else (fh * w / float(h), fh)
+            zooms.append((k, z, cx - rw / 2, cy - rh / 2, rw, rh, t0))
+        else:
+            fc.append("[%d:v]scale=%d:%d,fps=%d[f%d]" % (k, fw, fh, fps, k))
+        fc.append("[%s][f%d]overlay=%d:%d:eof_action=pass:enable='between(t,%.3f,%.3f)'[s%d]" % (cur, k, x, top, t0, until, k))
         cur = "s%d" % k
+    if zooms:
+        # One move of the view for all the films: e(t), eased from 0 (the page) to 1 (the film's rectangle fills the
+        # frame) and back; the corners of the source that land on the frame's corners, at subpixel steps (no jitter).
+        T = "(in/%d)" % fps
+        es = []
+        for _, z, rx, ry, rw, rh, _ in zooms:
+            u = "min(clip((%s-%.3f)/%.3f,0,1),clip((%.3f-%s)/%.3f,0,1))" % (T, z["in"], ZOOM, z["out"] + ZOOM, T, ZOOM)
+            es.append(("(%s*%s*(3-2*%s))" % (u, u, u), rx, ry, rw, rh))
+        sx0 = "+".join("%s*%.2f" % (e, rx) for e, rx, ry, rw, rh in es)
+        sy0 = "+".join("%s*%.2f" % (e, ry) for e, rx, ry, rw, rh in es)
+        sx1 = "%d+" % w + "+".join("%s*%.2f" % (e, rx + rw - w) for e, rx, ry, rw, rh in es)
+        sy2 = "%d+" % h + "+".join("%s*%.2f" % (e, ry + rh - h) for e, rx, ry, rw, rh in es)
+        on = "+".join("between(t,%.3f,%.3f)" % (z["in"] - 0.1, z["out"] + ZOOM + 0.1) for _, z, *_ in zooms)
+        fc.append("[%s]perspective=x0='%s':y0='%s':x1='%s':y1='%s':x2='%s':y2='%s':x3='%s':y3='%s':sense=source:eval=frame:"
+                  "interpolation=linear:enable='%s'[zz]" % (cur, sx0, sy0, sx1, sy0, sx0, sy2, sx1, sy2, on))
+        cur = "zz"
+        for k, z, *_ , t0 in zooms:
+            fc.append("[%s][g%d]overlay=0:0:eof_action=pass:enable='between(t,%.3f,%.3f)'[o%d]" % (cur, k, t0, z["out"], k))
+            cur = "o%d" % k
     enc = (["-c:v", "libsvtav1", "-crf", "42", "-preset", "6", "-svtav1-params", "scm=1:tune=0", "-g", str(fps * 20)] if av1
            else ["-c:v", "libx264", "-preset", "veryslow", "-crf", "27", "-tune", "animation", "-g", str(fps * 20), "-bf", "4"])
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", ";".join(fc), "-map", "[%s]" % cur,
@@ -208,20 +456,49 @@ def main(a):
     if len(a) < 2:
         print(__doc__)
         sys.exit(2)
-    opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
+    opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d  # noqa: E731
     page, out = a[0], a[1]
     w, h = (int(x) for x in opt("--size", "1280x720").split("x"))
     fps, wpm, dark, av1 = int(opt("--fps", 15)), int(opt("--wpm", 180)), "--dark" in a, "--av1" in a
-    tl = timeline(page, w, h, wpm, dark)
+    if out == "--lines":
+        tl = timeline(page, w, h, wpm, dark, reads=True)
+        reads = aligned(tl)
+        for r in reads:
+            t = said(r)
+            print("%-10s %s" % (r["tag"], t if t else "(to the eye) " + " ".join(r["text"].split())[:90]))
+        for src, c in tl.get("caps", {}).items():
+            print("%-10s %s" % ("FILM", "%s, then zoomed to: %s" % (film_said(c) or "(no caption)", src)))
+        n = sum(len(said(r).split()) for r in reads)
+        print("%d blocks, %d spoken, %d words to say" % (len(reads), sum(1 for r in reads if said(r)), n))
+        return
+    spoken = "--silent" not in a
+    if spoken:
+        voicing.voice_ready()                      # before Chrome, before a frame: no voice, no film
+    tl = timeline(page, w, h, wpm, dark, reads=spoken)
+    work = tempfile.mkdtemp(prefix="tele-voice-")
+    rows, name = [], page_name(page)
+    if spoken:
+        vid = voicing.voices(name)[0]
+        reads = aligned(tl)
+        tl, rows = spoken_timeline(tl, reads, vid, work, os.path.dirname(os.path.abspath(page)))
     shot = os.path.splitext(out)[0] + "-page.png"
     photograph(page, w, tl["page"], dark, shot)
-    film(page, tl, shot, out, fps, av1)
+    master = os.path.join(work, "silent.mp4") if spoken else out
+    film(page, tl, shot, master, fps, av1)
     if opt("--bundle"):
         bundle(page, tl, shot, opt("--bundle"))
-    films = sum(1 for s in tl["segments"] if s["kind"] == "film")
-    print("%s: %d:%02d, %d films played, %d KB (the page %d px, %d words a minute)" % (
-        out, tl["duration"] // 60, tl["duration"] % 60, films, os.path.getsize(out) // 1024, tl["page"], wpm))
     os.remove(shot)
+    voiced = ""
+    if spoken:
+        keep = os.path.splitext(out)[0] + ".narration"
+        rec = voicing.voiced(master, out, name, lines=rows, keep=keep)
+        open(os.path.splitext(out)[0] + ".txt", "w").write(description(page, reads, voicing.voice_credit({"voice": vid})))
+        said_rows = [r for r in rec["lines"] if r.get("text")]
+        voiced = ", read by %s: %d blocks spoken, latest %.2fs late" % (vid, len(said_rows), rec["latest"])
+    shutil.rmtree(work, ignore_errors=True)
+    films = sum(1 for s in tl["segments"] if s["kind"] == "film")
+    print("%s: %d:%02d, %d films played, %d KB (the page %d px, %d words a minute%s)" % (
+        out, tl["duration"] // 60, tl["duration"] % 60, films, os.path.getsize(out) // 1024, tl["page"], wpm, voiced))
 
 
 if __name__ == "__main__":
