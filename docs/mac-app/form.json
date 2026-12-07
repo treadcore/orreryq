@@ -1,0 +1,507 @@
+{
+ "name": "mac-app",
+ "category": "the-app",
+ "series_title": "Orrery and copal-tm as Mac Applications",
+ "one_line": "How two command-line programs became Mac applications with their own icons and an ad-hoc signature, and how far that signature reaches.",
+ "prereqs": [],
+ "keywords": [
+  "macOS application bundle",
+  "Info.plist",
+  "ad-hoc code signing",
+  "codesign",
+  "Gatekeeper",
+  "iconutil",
+  "Launch Services",
+  "case-insensitive APFS"
+ ],
+ "tldr": "orrery and copal-tm, two command-line programs with no dependencies, are now Mac applications in ~/Applications, Orrery.app, 1.4 megabytes, and Copal TM.app, 968 kilobytes, each with its own copy of the program, a launcher, a drawn icon and an ad-hoc signature that codesign verifies. Gatekeeper rejects both, as it rejects every bundle without a Developer ID: they are signed for this Mac, not yet for another person's.",
+ "question": "How do orrery and copal-tm, two command-line programs with no dependencies, become signed Mac applications that open from Finder, and how far does their signature reach?",
+ "summary": "orrery and copal-tm were command-line programs on the Mac that coordinates the fleet, an Apple M1 iMac on macOS 26.6.2; each was started from a terminal, orrery with a command line five options long. Both are now Mac applications in ~/Applications, opened from Finder, Launchpad, Spotlight and the Dock. Each bundle carries its own copy of the program, a small launcher named launch, an Info.plist, an icon drawn at 1,024 pixels by a short Python program and made into an icon file by sips and iconutil, and an ad-hoc signature; neither project gained a dependency. Orrery.app, 1.4 megabytes, runs orrery's AppKit window with the grove console's options written into its launcher, PATH put back and its output in ~/Library/Logs/orrery.log; Copal TM.app, 968 kilobytes, has Terminal open a window running copal-tm. codesign's deep verification passes both; Gatekeeper's assessment, spctl, rejects both, as it rejects every bundle without a Developer ID. Two faults were fixed: on the case-insensitive disk, a launcher named Orrery overwrote the binary orrery, so both launchers are now named launch; and proc_pidinfo refused an unprivileged reader 221 of 558 processes, so Copal TM lists root's processes through sysctl and draws a dash for the CPU and memory it cannot read. Handing either app to another person's Mac takes a Developer ID, and that is Paul's decision.",
+ "passes": [
+  {
+   "text": "Paul has two helper programs on his Mac. One, orrery, keeps watch over a room full of computers; the other, copal-tm, shows how hard a computer is working. Before, he had to type a long line of words to start them. Now each lives in a box in the Mac's Applications folder, with a picture on the front, and one click opens it. In each box are the program itself, a little note that says how to start it, a label that tells the Mac what is inside, and a picture drawn by a short program. Each box is sealed, so the Mac can tell if anyone changes what is inside. The seal is homemade: Paul's Mac opens the box, but if he mailed it to a friend, the friend's Mac would refuse it unless told to trust it. A seal that every Mac accepts needs a paid membership with Apple, and that is Paul's choice.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From a typed command to a click",
+     "caption": "The big picture: a program once typed in a terminal, packed in a box with a picture and a seal, opens with a click.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "Started by typing"
+      },
+      {
+       "icon": "box",
+       "label": "Packed in a box"
+      },
+      {
+       "icon": "sun",
+       "label": "A picture on the front"
+      },
+      {
+       "icon": "seal",
+       "label": "Sealed by Paul's Mac"
+      },
+      {
+       "icon": "computer",
+       "label": "A click opens it"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "How far a homemade seal reaches",
+     "caption": "A second picture: the homemade seal opens on Paul's Mac; a mailed copy is refused, until Apple's own seal.",
+     "panels": [
+      {
+       "icon": "seal",
+       "label": "A homemade seal"
+      },
+      {
+       "icon": "check",
+       "label": "Paul's Mac opens it"
+      },
+      {
+       "icon": "mail",
+       "label": "Mailed to a friend"
+      },
+      {
+       "icon": "cross",
+       "label": "Their Mac refuses it"
+      },
+      {
+       "icon": "key",
+       "label": "Apple's seal: no warning"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties use the two applications. Paul makes them, with one script for orrery, tools/mac-app.sh, and make install for copal-tm, and opens them from Finder, Launchpad, Spotlight or the Dock; Launch Services registers each bundle so the Mac can find it; Terminal gives copal-tm its window; and Gatekeeper judges a bundle that came from elsewhere. The script builds the release binary, writes Orrery.app.new with a copy of the binary, a launcher and an Info.plist, draws the icon, signs the binary and then the bundle, moves the new bundle over the old and registers it; a failure leaves the working app in place. Orrery's launcher puts PATH back, because Finder starts an app with a bare one, sends orrery's output to a log and opens the window; Copal TM's launcher asks Terminal to open copal-tm, then exits. The signature is ad hoc: enough for this Mac, and rejected by Gatekeeper.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the two applications, and for what",
+     "caption": "UML use cases, the outside: Paul, Launch Services, Terminal and Gatekeeper, and what each uses the applications for.",
+     "system": "Orrery.app and Copal TM.app",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "ls",
+       "label": "Launch Services",
+       "side": "right"
+      },
+      {
+       "id": "term",
+       "label": "Terminal",
+       "side": "right"
+      },
+      {
+       "id": "gk",
+       "label": "Gatekeeper",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "make",
+       "label": "Make the bundle"
+      },
+      {
+       "id": "open",
+       "label": "Open from Finder or Dock"
+      },
+      {
+       "id": "log",
+       "label": "Read orrery.log"
+      },
+      {
+       "id": "reg",
+       "label": "Register the bundle"
+      },
+      {
+       "id": "run",
+       "label": "Run copal-tm in a window"
+      },
+      {
+       "id": "judge",
+       "label": "Assess the signature"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "make"
+      ],
+      [
+       "paul",
+       "open"
+      ],
+      [
+       "paul",
+       "log"
+      ],
+      [
+       "ls",
+       "reg"
+      ],
+      [
+       "term",
+       "run"
+      ],
+      [
+       "gk",
+       "judge"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "How tools/mac-app.sh makes Orrery.app",
+     "caption": "UML activity, one level in: build, write the new bundle, sign it, and replace the old app only if every step passed.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "tools/mac-app.sh",
+       "kind": "start"
+      },
+      {
+       "id": "build",
+       "label": "cargo build --release",
+       "kind": "action"
+      },
+      {
+       "id": "write",
+       "label": "Write Orrery.app.new",
+       "sub": "launch, Info.plist, icon",
+       "kind": "action"
+      },
+      {
+       "id": "sign",
+       "label": "Sign binary, then bundle",
+       "sub": "codesign --sign -",
+       "kind": "action"
+      },
+      {
+       "id": "ok",
+       "label": "Every step passed?",
+       "kind": "decision"
+      },
+      {
+       "id": "swap",
+       "label": "Replace, then register",
+       "kind": "action",
+       "sub": "lsregister"
+      },
+      {
+       "id": "keep",
+       "label": "Old app kept working",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "An app that opens",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "build"
+      },
+      {
+       "from": "build",
+       "to": "write"
+      },
+      {
+       "from": "write",
+       "to": "sign"
+      },
+      {
+       "from": "sign",
+       "to": "ok"
+      },
+      {
+       "from": "ok",
+       "to": "swap",
+       "label": "yes"
+      },
+      {
+       "from": "ok",
+       "to": "keep",
+       "label": "no"
+      },
+      {
+       "from": "swap",
+       "to": "e"
+      },
+      {
+       "from": "keep",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Inside mac-app.sh, cargo builds the binary and the bundle is written as Orrery.app.new. tools/mac-icon.py draws the icon on N = 1,024 pixels a side, giving each pixel the cover α = min(1, max(0, 0.5 − d)), where d is the distance in pixels from the pixel's center to the shape's edge, positive outside, so edges are smooth without supersampling; zlib writes the RGBA PNG, sips scales it to the ten iconset sizes, and iconutil makes the icon file. codesign signs the binary, then the bundle, and seals a hash of every file: codesign's verification passes only while H(fᵢ) = hᵢ for every file i, where H is the hash, fᵢ the file's bytes now and hᵢ its hash at signing. On the case-insensitive disk, names a and b are one file when lower(a) = lower(b): the first build's launcher, Orrery, replaced the binary, orrery, and codesign refused the bundle. Gatekeeper accepts a downloaded bundle only with a Developer ID and notarization.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts that make Orrery.app",
+     "caption": "UML components, two levels in: the script, the compiler, the icon tools and codesign, and what each hands the bundle.",
+     "system": "Making Orrery.app",
+     "parts": [
+      {
+       "id": "script",
+       "label": "mac-app.sh",
+       "sub": "tools/"
+      },
+      {
+       "id": "cargo",
+       "label": "cargo",
+       "sub": "build --release"
+      },
+      {
+       "id": "icon",
+       "label": "mac-icon.py",
+       "sub": "1,024 px RGBA PNG"
+      },
+      {
+       "id": "codesign",
+       "label": "codesign",
+       "sub": "--sign -"
+      },
+      {
+       "id": "iconutil",
+       "label": "sips, iconutil",
+       "sub": "orrery.icns"
+      },
+      {
+       "id": "bundle",
+       "label": "Orrery.app",
+       "sub": "~/Applications"
+      },
+      {
+       "id": "ls",
+       "label": "Launch Services",
+       "sub": "lsregister"
+      }
+     ],
+     "links": [
+      {
+       "from": "script",
+       "to": "cargo",
+       "label": "build"
+      },
+      {
+       "from": "script",
+       "to": "icon",
+       "label": "draw"
+      },
+      {
+       "from": "cargo",
+       "to": "codesign",
+       "label": "binary"
+      },
+      {
+       "from": "icon",
+       "to": "iconutil",
+       "label": "PNG"
+      },
+      {
+       "from": "codesign",
+       "to": "bundle",
+       "label": "signs"
+      },
+      {
+       "from": "iconutil",
+       "to": "bundle",
+       "label": "icns"
+      },
+      {
+       "from": "bundle",
+       "to": "ls"
+      }
+     ],
+     "formulas": [
+      [
+       "α = min(1, max(0, 0.5 − d))",
+       "a pixel's cover, d pixels outside the edge"
+      ],
+      [
+       "N² = 1,024² pixels in 16.5 s",
+       "the icon, drawn in plain Python"
+      ],
+      [
+       "one file when lower(a) = lower(b)",
+       "names on a case-insensitive disk"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Three levels of signature, and a broken seal",
+     "caption": "UML states, the innermost level: from the written bundle to ad hoc, where these stand, then Developer ID and notarized.",
+     "states": [
+      {
+       "id": "written",
+       "label": "Bundle written",
+       "initial": true
+      },
+      {
+       "id": "adhoc",
+       "label": "Ad hoc, sealed"
+      },
+      {
+       "id": "broken",
+       "label": "Seal broken"
+      },
+      {
+       "id": "devid",
+       "label": "Developer ID"
+      },
+      {
+       "id": "notar",
+       "label": "Notarized",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "written",
+       "to": "adhoc",
+       "label": "codesign"
+      },
+      {
+       "from": "adhoc",
+       "to": "broken",
+       "label": "a file changes"
+      },
+      {
+       "from": "broken",
+       "to": "adhoc",
+       "label": "made again"
+      },
+      {
+       "from": "adhoc",
+       "to": "devid",
+       "label": "an identity"
+      },
+      {
+       "from": "devid",
+       "to": "notar",
+       "label": "notarytool, stapler"
+      }
+     ],
+     "formulas": [
+      [
+       "valid only while H(fᵢ) = hᵢ for every i",
+       "the seal: no file changed since signing"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything was checked on the one Mac that made the bundles, the M1 iMac on macOS 26.6.2, with its case-insensitive APFS disk. Each bundle was checked with codesign, for its seal, its identifier and its kind of signature, and with spctl, for Gatekeeper's verdict, then opened with open: for Orrery.app, the window, the line in ~/Library/Logs/orrery.log and the process's command line were read; for Copal TM.app, the Terminal window and the process running copal-tm. The icon's drawing and the bundle's build were timed, and the files' sizes read. copal-tm's process reads were counted the same day, while its macOS back end was written. Nothing was tried on a second Mac: what happens there is Apple's documented behavior, not a measurement.",
+  "table": {
+   "head": [
+    "Measure",
+    "Orrery.app",
+    "Copal TM.app"
+   ],
+   "rows": [
+    [
+     "Bundle size",
+     "1.4 MB",
+     "968 KB"
+    ],
+    [
+     "Icon file",
+     "486,037 bytes",
+     "178,554 bytes"
+    ],
+    [
+     "Icon drawing, 1,024² pixels in Python",
+     "16.5 s",
+     "about the same"
+    ],
+    [
+     "Bundle build after the binary",
+     "under a minute, mostly the icon",
+     "the same"
+    ],
+    [
+     "Seal (codesign, deep check)",
+     "passes",
+     "passes"
+    ],
+    [
+     "Gatekeeper's verdict (spctl)",
+     "rejected",
+     "rejected"
+    ],
+    [
+     "The first launcher, after it overwrote the binary",
+     "a single 409-byte file",
+     "not reported"
+    ],
+    [
+     "Processes proc_pidinfo refused",
+     "not measured",
+     "221 of 558"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Root's processes, read by an unprivileged user",
+    "caption": "Test data: of 558 processes, proc_pidinfo refused 221 to an unprivileged reader; sysctl listed all 558.",
+    "unit": "processes",
+    "bars": [
+     {
+      "label": "Processes on the Mac",
+      "value": 558
+     },
+     {
+      "label": "Refused by proc_pidinfo",
+      "value": 221,
+      "note": "PROC_PIDTBSDINFO"
+     },
+     {
+      "label": "Listed by sysctl",
+      "value": 558,
+      "note": "KERN_PROC_ALL"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The two icon files",
+    "caption": "Test data: the size of each application's icon file, made by iconutil from a drawing 1,024 pixels square.",
+    "unit": "bytes",
+    "bars": [
+     {
+      "label": "orrery.icns",
+      "value": 486037,
+      "note": "sun and three orbits"
+     },
+     {
+      "label": "copal-tm.icns",
+      "value": 178554,
+      "note": "CPU trace and meters"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the process counts in the table above, and Fig. T2 a replay of its two icon sizes. The report runs no model forward; what it computes is the icon itself, each of its 1,024² pixels given its cover from its distance to an edge (Pass 3)."
+ }
+}

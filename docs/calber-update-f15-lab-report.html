@@ -124,9 +124,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 .tele:hover, .tele[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
 .tele-line { position: fixed; left: 0; right: 0; height: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); pointer-events: none; z-index: 15; }
 .tele-line[hidden] { display: none; }
+.tele-now { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 3px; }
 </style>
 
-<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#six">IX</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Scroll at reading speed; each film plays when it reaches you. Esc, the wheel or a touch stops it.">Read along</button></div></div>
+<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#six">IX</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Read the page aloud as it scrolls: the report in one voice, the tables in a second, the figures in a third; each film plays when it reaches you. Esc, the wheel or a touch stops it. Shift-click scrolls at reading pace without the voice.">Read aloud</button></div></div>
 <div class="tele-line" id="tele-line" hidden></div>
 <div class="wrap">
   <header class="mast">
@@ -139,7 +140,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   <section id="abstract"><h2>Abstract</h2><p>calber ran BIOS F15a, a beta from November 2019. Gigabyte lists two releases after it:</p><ul><li><strong>F15b</strong> (March 2021) adds only Resizable BAR, which the GTX 1080 Ti cannot use;</li><li><strong>F15</strong> (November 2021) carries "major vulnerabilities updates" and cannot be rolled back.</li></ul><p>F15 looks older than F15a, but it is two years newer: on Gigabyte's lists a letter marks a beta or interim build, and the plain number is the finished release.</p><p>F15 was downloaded from Gigabyte's own server, its image checked by hash, and flashed with Q-Flash from a USB stick on 7 November. The flash changed three things:</p><div class="table"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>BIOS</td><td>F15a, 11/28/2019</td><td><strong>F15, 11/13/2021</strong></td></tr><tr><td>Microcode built into the BIOS</td><td>0xCA</td><td>0xEA</td></tr><tr><td>Intel ME firmware</td><td>11.8.70.3626</td><td><strong>11.8.81.3807</strong></td></tr></tbody></table></div><p>The ME update came inside the BIOS image, so no separate ME update is needed. XMP Profile 1, set again after the flash, still runs the memory at 3200 MT/s (27,714 MB/s triad, 58.7 ns).</p><p>With CSM then turned off, the boot list fell from ten entries to two, and the legacy table left the kernel log. No errors were logged at boot. Every drive, the network and the GPU came up.</p><p>Afterwards nothing is left to update:</p><ul><li>fwupd, as user and as root, offers nothing for the drives or the TPM;</li><li>the CPU microcode (0x104), the kernel and every package are current.</li></ul><p>The UEFI revocation list that fwupd offered before the flash is moot now: the flash left Secure Boot in Setup Mode with no keys at all, and Secure Boot is off. One measurement is still owed: how long an unattended boot spends in firmware.</p></section><section id="si"><h2>I. Introduction</h2><p>The memory report's firmware survey (§VI) left the BIOS as the one open item. A third-party index had shown F15a as the board's last release; another copy showed an F15 from 2021. Gigabyte's own page refused automated reads (HTTP 403), so Paul read it himself and pasted it: "i present this". He had downloaded the F15b zip. Then he asked: "What do you want F15, is that a downgrade." And: "wow. confusing."</p><p>The work this report records:</p><ol><li>read the list correctly, and choose a version;</li><li>get the file and prove it is the file;</li><li>flash it, set calber up again, and check every claim from Linux;</li><li>answer "is there any more firmware to update".</li></ol></section><section id="sii"><h2>II. Gigabyte's List, Read Correctly</h2><p>Two things on Gigabyte's BIOS list mislead.</p><p><strong>On the page, each release's notes stand above its version line, not below it.</strong> A reader who expects a version's notes to follow it pins each paragraph on the wrong release. They belong to the version below them: F12's notes, for example, match the F12 entry in an independent copy.</p><p><strong>The names do not sort by date.</strong> A letter after the number marks a beta or interim build. The plain number is the release.</p><div class="table"><table><thead><tr><th>Version</th><th>Date</th><th>Gigabyte's notes</th><th>For calber</th></tr></thead><tbody><tr><td>F15a</td><td>Nov 28, 2019</td><td>"Workaround beta BIOS to improve Kingston DDR4-2666 stability … Add NTFS format support for Q-Flash"</td><td>what it ran</td></tr><tr><td>F15b</td><td>Mar 23, 2021</td><td>"Enable Resizable Base-Address Register (Resizable-BAR) option to enhance GPU performance"</td><td>nothing: Pascal cards cannot use Resizable BAR</td></tr><tr><td><strong>F15</strong></td><td><strong>Nov 29, 2021</strong></td><td>"Major vulnerabilities updates … Credits to Assaf Carlsbad and Itai Liba from SentinelOne. Introduce capsule BIOS support starting this version. Customers will NOT be able to reverse to previous BIOS version." Checksum 1683</td><td><strong>the one to flash</strong></td></tr></tbody></table></div><p>Three things agree that F15 is the newest:</p><ul><li><strong>its date</strong>;</li><li><strong>its place at the top of a list that runs newest first</strong>;</li><li><strong>its note that there is no way back.</strong></li></ul><p>That note only makes sense for the latest release. <strong>Go by the dates, not the letters.</strong></p><p>The third-party index cited in the recovery report had shown F15a as the last. It was wrong, and that report now says so.</p></section><section id="siii"><h2>III. Method</h2><h3 id="a-the-file">A. The file</h3><div class="table"><table><tbody><tr><td>Source</td><td><code>download.gigabyte.com/FileList/BIOS/mb_bios_z370-aorus-gaming-wifi_f15.zip</code>, Gigabyte's own file server, which answered where its web page refused</td></tr><tr><td>Zip</td><td>6,740,356 bytes (the page says 6.43 MB), Last-Modified 6 December 2021; sha256 <code>1038a5ac…ba85e6</code></td></tr><tr><td>Inside</td><td><code>Z370AOGW.F15</code> (16,777,216 bytes, 6 Dec 2021), <code>Efiflash.exe</code> and <code>autoexec.bat</code> (a DOS flasher, for a legacy boot stick), <code>readme.txt</code> (the flasher's switches, among them <code>/DB</code>, "update both main &amp; backup BIOS")</td></tr><tr><td>Image</td><td>sha256 <code>ca83dfd1fab52d33720ad496ad2a1c89a6400b986aa377e459a78db1bdd8c5aa</code></td></tr></tbody></table></div><p>Only the image and the readme were taken out of the zip, into their own folder (<code>~/Downloads/z370-bios-f15/</code>). Q-Flash, in the BIOS, needs only the image. Paul's earlier F15b download is the same server's file: its size matched the server's to the byte.</p><h3 id="b-onto-something-q-flash-can-read">B. Onto something Q-Flash can read</h3><p>The Mac has only USB-C and calber's ports are USB-A, so the stick went into calber, and everything after was done there. A careful check found it first. calber's six SATA SSDs, <code>sda</code> to <code>sdf</code>, hold an unmounted btrfs raid10 array, and nothing may write to them. The stick was the 7.5 GB "UDisk" at <code>/dev/sdh</code>, removable, on USB. It was already FAT32 on an MBR table, so nothing was erased:</p><ul><li>the image was copied to its top level and its hash checked there;</li><li>at Paul's asking, the music already on the stick (MIDI style folders and macOS's hidden <code>._*</code>, <code>.fseventsd</code> and <code>.Spotlight-V100</code>) was moved into <code>MUSIC/</code>, leaving the image alone at the top.</li></ul><p><strong>The first time, Q-Flash did not list the stick.</strong> It listed two other disks: the FAT32 EFI partitions of the two NVMe drives. So the image was copied to the top of both, hash checked, with <code>sudo cp</code>:</p><ul><li><code>nvme1n1p1</code>, the EX950 boot drive's, mounted at <code>/boot/efi</code>;</li><li><code>nvme0n1p1</code>, the EX900's, which also holds another system's Limine boot loader.</li></ul><p><strong>The second time, the stick was listed,</strong> and Paul flashed from it. Why it was missing the first time is not known. <strong>Q-Flash reads a FAT32 EFI partition as readily as a stick</strong>: a fallback worth remembering when a stick does not show. The copies stay where they are (Paul: "no cleanup needed"). A file at the top of an EFI partition does not affect booting.</p><h3 id="c-after-the-flash">C. After the flash</h3><p>Paul set XMP Profile 1 and the boot order (ubuntu on the 2 TB drive first). After a check from Linux showed CSM was still on, he went back and set:</p><ul><li>CSM Support <strong>Disabled</strong>;</li><li>Full Screen LOGO Show off;</li><li>AC BACK;</li><li>Network Stack (PXE) off;</li><li>a settings profile saved as "F15".</li></ul><p>Each claim in Section IV was then read from calber over SSH, without root, or from Paul's <code>sudo dmidecode</code>.</p></section><section id="siv"><h2>IV. Results</h2><div class="table"><table><thead><tr><th></th><th>F15a, before</th><th>F15, after</th><th>Read from</th></tr></thead><tbody><tr><td>BIOS</td><td>F15a 11/28/2019</td><td><strong>F15 11/13/2021</strong> (built two weeks before Gigabyte posted it)</td><td>kernel <code>DMI:</code> line, <code>/sys/class/dmi/id</code></td></tr><tr><td>Microcode inside the BIOS</td><td>0xCA</td><td>0xEA</td><td>dmidecode type 221; kernel "Updated early from"</td></tr><tr><td>Microcode running</td><td>0x104</td><td>0x104 (Ubuntu's <code>intel-microcode</code>, loaded over the BIOS's)</td><td><code>/proc/cpuinfo</code></td></tr><tr><td><strong>Intel ME firmware</strong></td><td>11.8.70.3626</td><td><strong>11.8.81.3807</strong></td><td><code>/sys/class/mei/mei0/fw_ver</code>; dmidecode type 221</td></tr><tr><td>Memory</td><td>3200 MT/s, triad 27,686 MB/s, 61.5 ns</td><td>3200 MT/s, <strong>triad 27,714 MB/s, 58.7 ns</strong></td><td>dmidecode; <code>ram-bench</code>'s programs</td></tr><tr><td>Boot entries</td><td>10, among them old named entries (Windows, Qubes, debian, endeavouros, XCP-ng, Commodore) and, with CSM on, legacy entries for every disk</td><td><strong>2</strong>: <code>ubuntu</code> (current, first) and the EX900's <code>UEFI OS</code></td><td><code>efibootmgr</code></td></tr><tr><td>CSM</td><td>on (the legacy MP table in the kernel log)</td><td><strong>off</strong> (no MP table)</td><td>kernel log</td></tr><tr><td>Firmware TPM</td><td>on</td><td>on (F15's default; fwupd lists it, 303.12.0.0)</td><td>ACPI TPM2 table; fwupd</td></tr><tr><td>Secure Boot</td><td>off</td><td>off, and in <strong>Setup Mode with no keys</strong>: no PK, KEK, db or dbx</td><td><code>mokutil --sb-state</code>; efivars</td></tr><tr><td>Errors this boot</td><td>none of note</td><td>none (only the usual "SGX disabled" notice)</td><td><code>journalctl -p err</code></td></tr><tr><td>Hardware</td><td></td><td>six SATA SSDs, both NVMe, network up, GPU at PCIe gen 3 ×16, no GPU errors</td><td><code>lsblk</code>, <code>ip</code>, <code>nvidia-smi</code>, kernel log</td></tr></tbody></table></div><p>The flash wiped the boot list of its old entries, and turning CSM off removed the legacy ones: the two changes are separate. In dmidecode, the board's version string changed from <code>x.x</code> to <code>Default string</code>, so the PCB revision still has to be read off the board.</p><p><strong>Not measured yet:</strong> how long a normal boot spends in firmware. The first boot after the flash read 2 min 40 s, and the one after the CSM change 8 min 4 s, each including Paul's time in setup. Before the power cut, with CSM off, it was 11.8 s. After the clear, with CSM on, 31.6 s.</p></section><section id="sv"><h2>V. Nothing Left to Update</h2><div class="table"><table><thead><tr><th>What</th><th>Now</th><th>Updates</th></tr></thead><tbody><tr><td>BIOS</td><td>F15, Gigabyte's newest</td><td>none. Gigabyte does not publish to fwupd: future BIOSes come through Q-Flash</td></tr><tr><td>Intel ME</td><td>11.8.81.3807</td><td>none needed; it came with F15</td></tr><tr><td>CPU microcode</td><td>0x104</td><td><code>intel-microcode</code> is current</td></tr><tr><td>Kernel</td><td>7.0.0-42</td><td>current</td></tr><tr><td>Ubuntu packages</td><td></td><td>none. Paul applied the one waiting (<code>libsqlite3-0</code> 2.8 → 2.9) at 11:36</td></tr><tr><td>NVMe drives (EX900 R0802E0, EX950 42A0S63C), six SATA SSDs (SBFM61.2), TPM</td><td></td><td>none: <code>fwupdmgr get-updates</code> and <code>sudo fwupdtool get-updates</code> both say so</td></tr><tr><td>UEFI dbx</td><td>none: Secure Boot has no keys</td><td>moot while Secure Boot is off</td></tr><tr><td>NVIDIA driver</td><td>580.178.04</td><td>held on purpose for the Pascal card</td></tr></tbody></table></div><p><code>sudo fwupdtool get-updates</code> printed three warnings, all harmless:</p><ul><li><strong>The capsule plugin "failed to get screen size"</strong> because the NVIDIA driver provides no <code>/dev/dri/card0</code>. It wants the size only to draw a picture during a capsule update.</li><li><strong><code>/dev/sdg</code>, "No medium found",</strong> twice: the empty USB card reader.</li></ul><p><strong>If Secure Boot is ever wanted:</strong> install the factory default keys in the BIOS first. Then <code>sudo fwupdmgr refresh --force &amp;&amp; sudo fwupdmgr update</code> brings the revocation list up to date.</p><p><strong>Routine checks, as admin:</strong></p><p>sudo fwupdmgr refresh --force fwupdmgr get-updates sudo apt update &amp;&amp; sudo apt upgrade</p><p><code>sudo fwupdmgr update</code> only when <code>get-updates</code> lists something.</p></section><section id="svi"><h2>VI. CSM, and Why It Is Off</h2><p>The Compatibility Support Module makes UEFI firmware act as an old PC BIOS. It is there for things made before UEFI:</p><ul><li><strong>video cards with only a legacy video BIOS</strong> (roughly those from before 2012). With CSM off, such a card shows nothing until the operating system's driver loads;</li><li><strong>disk and network controllers whose boot code is legacy only</strong>;</li><li><strong>old operating systems and DOS tools</strong>, such as the <code>Efiflash.exe</code> in Gigabyte's own zip.</li></ul><p>calber needs none of it. Ubuntu boots the UEFI way (<code>\EFI\UBUNTU\SHIMX64.EFI</code>). The 1080 Ti carries a UEFI graphics driver (GOP), as every GeForce 10-series card does. And CSM was off before the power cut, with nothing missing.</p><p>Leaving it on cost four things:</p><ul><li><strong>time</strong>: 11.8 s of firmware before the cut against 31.6 s after the clear turned it on;</li><li><strong>a boot list</strong> padded with a legacy entry for every disk;</li><li><strong>more startup code to stall in</strong>, which is how the power cut's hang happened;</li><li><strong>Secure Boot and Resizable BAR are blocked</strong>, though calber uses neither.</li></ul><p>Paul: "alright you convinced me."</p></section><section id="svii"><h2>VII. Discussion</h2><ol><li><strong>Read a vendor's list by its dates, and check which line a note belongs to.</strong> Both of Gigabyte's habits, notes above versions and lettered betas that sort after their release, point the eye the wrong way. The safe readings are the date and the vendor's own remark that there is no way back.</li><li><strong>Take the file from the vendor's server and record its hash.</strong> The page refused a script while the file server answered. The size and the date on the page confirm the file. The hash proves that the stick, the two EFI partitions and the download all held the same bytes.</li><li><strong>A BIOS flash is a reset of everything kept in NVRAM:</strong> the settings (XMP included), the boot list, and here the Secure Boot keys too. The settings were set again by hand and saved as a profile, "F15". The boot list rebuilt itself from the drives. Nothing used the keys.</li><li><strong>The ME came inside the BIOS.</strong> The third-party list's separate ME 12 file was, as far as I know, for Z390-class chips. Following it would have meant flashing the wrong ME for this chipset. Reading the version before and after (<code>/sys/class/mei</code>) settled that no separate update was needed.</li><li><strong>Q-Flash can read a FAT32 EFI partition</strong> when it does not see a stick.</li></ol></section><section id="sviii"><h2>VIII. What Is Left</h2><ul><li>[ ] An unattended reboot (<code>sudo reboot</code>, calber is out of the queue), then <code>systemd-analyze</code>: the firmware time with CSM off on F15, expected near 12 s.</li><li>[ ] Add calber back to the queue in Orrery. Its island resumes at generation 282,500. Then <code>tools/job-speed.py</code> after a day, for the memory report.</li><li>[ ] Optional: the thermal log (<code>sh tools/thermal-log.sh calber install</code>), for the liquid loop's heat soak.</li></ul></section><section id="six"><h2>IX. Limitations</h2><ul><li>Why Q-Flash missed the stick the first time is unknown. It may have been the port or the timing.</li><li>AC BACK, the logo and PXE cannot be read from Linux. That they are set is Paul's report.</li><li>Gigabyte publishes one paragraph of notes for F15. What else changed inside it beyond the microcode and the ME is not known.</li><li>The ME reading is a version number. Which advisories 11.8.81 closes is not checked here.</li></ul></section><section id="references"><h2>References</h2><p>[1] Gigabyte, "Z370 AORUS GAMING WIFI (Rev. 1.0), Support, BIOS" (F1 to F15). [Online]. Available: https://www.gigabyte.com/Motherboard/Z370-AORUS-GAMING-WIFI-rev-10/support#Support-Bios</p><p>[2] Gigabyte, F15 BIOS archive. [Online]. Available: https://download.gigabyte.com/FileList/BIOS/mb_bios_z370-aorus-gaming-wifi_f15.zip</p><p>[3] Station-Drivers, "Z370 AORUS GAMING WIFI" (a third-party copy of Gigabyte's list). [Online]. Available: https://www.station-drivers.com/index.php/en/bios-news/13-gigabyte-bios-drivers/234-intel-z370-serie-300/1975-z370-aorus-gaming-wifi</p></section>
   </main>
   <footer>
-    <p>Paul Richeson, 28 October 2026. MIT licensed, as orrery. The Markdown original and the example's source are in orrery: <code>docs/appkit-gui-lab-report.md</code> and <code>docs/appkit-example/</code>.</p>
+    <p>Paul Richeson, 7 November 2026. MIT licensed. The Markdown original: <code>calber-update-f15-lab-report.md</code>.</p>
   </footer>
 </div>
 
@@ -209,7 +210,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   function stop() {
     if (!playing) return;
     cancelAnimationFrame(raf); playing = null;
-    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read along"; }
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
     var l = document.getElementById("tele-line"); if (l) l.hidden = true;
     removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", key);
   }
@@ -240,8 +241,147 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
     raf = requestAnimationFrame(step);
     return tl;
   }
-  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt};
+  /* READ ALOUD (Paul, 7 December: "each lab report can be auto read when clicking the read aloud and scroll button
+     ... different voices for tables, and figure descriptions, from main content"). The same blocks in the same order
+     as the timeline, said by the browser's own voices: the report in one, a table in a second, a figure's caption in a
+     third. THE PAGE WAITS FOR THE VOICE: a block scrolls through the reading line as its sentences are said, a film is
+     played to its end, and only then does the next block come. What is said is what tools/report/teleprompt.py says
+     (said(), table_said()): code and the companions are left to the eye. */
+  var SAID = [[/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
+    [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/#(?=\d)/g, "number "],
+    [/−\s*/g, "minus "], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
+    [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
+    [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],
+    [/(\d)\s?GiB\b/g, "$1 gibibytes"], [/(\d)\s?MiB\b/g, "$1 mebibytes"], [/(\d)\s?KiB\b/g, "$1 kibibytes"], [/\bkWh\b/g, "kilowatt hours"], [/(\d)\s?°C\b/g, "$1 degrees Celsius"], [/(\d)\s?°F\b/g, "$1 degrees Fahrenheit"], [/(\d) s\b/g, "$1 seconds"], [/(\d) ms\b/g, "$1 milliseconds"], [/\bTL;DR\b/g, "T L D R"],
+    [/\bmax\(/g, "the larger of ("], [/\bmin\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
+    [/\s*(?<![<>!=])=(?!=)\s*/g, " equals "], [/\)\s*\/\s*/g, ") over "], [/≈\s*/g, "about "], [/\s*→\s*/g, " to "],
+    [/±\s*/g, "plus or minus "], [/≥\s*/g, "at least "], [/≤\s*/g, "at most "], [/\s*Available:\s*\S+/g, ""],
+    [/Δ/g, "delta "], [/\s*÷\s*/g, " divided by "], [/√\s*/g, "the square root of "], [/[∑Σ]/g, "the sum of "],
+    [/μ/g, "mu "], [/σ/g, "sigma "], [/τ/g, "tau "], [/α/g, "alpha "], [/β/g, "beta "], [/γ/g, "gamma "], [/λ/g, "lambda "],
+    [/θ/g, "theta "], [/ε/g, "epsilon "], [/π/g, "pi "], [/ρ/g, "rho "], [/ω/g, "omega "], [/δ/g, "delta "], [/η/g, "eta "],
+    [/≠\s*/g, "is not "], [/∝\s*/g, "is proportional to "], [/(\w)³/g, "$1 cubed"], [/₀/g, " zero"], [/₁/g, " one"],
+    [/₂/g, " two"], [/₃/g, " three"], [/ₙ/g, " n"], [/ᵢ/g, " i"], [/ₜ/g, " t"],
+    [/https?:\/\/\S+/g, ""], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
+    [/(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b/g, " dot $1"]];
+  function clean(t) { t = (t || "").replace(/\s+/g, " ").trim(); SAID.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, " ").trim(); }
+  function cells(row) { return Array.prototype.map.call(row.cells, function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); }); }
+  function tableSaid(el) {
+    var rows = Array.prototype.map.call(el.rows, cells), head = el.tHead && (el.tHead.innerText || "").trim();
+    if (!rows.length) return "";
+    if (!head) return rows.filter(function (r) { return r.some(Boolean); }).map(function (r) { return r.filter(Boolean).join(": ").replace(/\.$/, "") + "."; }).join(" ");
+    var h = rows[0];
+    return rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
+      var parts = [r[0]];
+      for (var i = 1; i < r.length; i++) if (r[i]) parts.push((h[i] ? h[i] + ": " + r[i] : r[i]).replace(/\.$/, ""));
+      return parts.filter(Boolean).join(", ").replace(/\.$/, "") + ".";
+    }).join(" ");
+  }
+  function saidOf(el) {
+    var t = el.tagName;
+    if (t === "PRE") return "";
+    if (el.closest(".mast") && /^Companions/.test((el.innerText || "").trim())) return "";
+    var s = t === "TABLE" ? tableSaid(el) : (el.innerText || el.textContent || "");
+    if (t === "LI" && el.querySelector("ul, ol")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol"), function (x) { x.remove(); }); s = cl.textContent; }
+    if (t === "H2" || t === "H3") s = s.replace(/^[IVXLC]+\.\s+/, "");
+    var h2 = el.closest("section") && el.closest("section").querySelector("h2");
+    if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
+    return clean(s);
+  }
+  var VOICES = null;
+  function voices() {
+    if (VOICES) return VOICES;
+    var all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); });
+    var good = /Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Alex|Daniel|Karen|Moira|Serena|Arthur|Martha|Google US English|Google UK English|Aria|Jenny|Guy|Natural|Premium|Enhanced/i;
+    all.sort(function (a, b) { return (good.test(b.name) - good.test(a.name)) || (b.localService - a.localService); });
+    var pick = [], seen = {};
+    all.forEach(function (v) { if (pick.length < 3 && !seen[v.name]) { seen[v.name] = 1; pick.push(v); } });
+    VOICES = {body: pick[0] || null, table: pick[1] || pick[0] || null, figure: pick[2] || pick[1] || pick[0] || null,
+              pitch: pick.length < 2 ? {body: 1, table: 0.85, figure: 1.2} : {body: 1, table: 1, figure: 1}};
+    return VOICES;
+  }
+  function sentences(s) { return (s.match(/[^.!?;:]+[.!?;:]*\s*|[^.!?;:]+$/g) || [s]).reduce(function (a, x) {
+    if (a.length && (a[a.length - 1] + x).length < 180) a[a.length - 1] += x; else a.push(x); return a; }, []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var talk = null;
+  function speak(text, role, onPart, done) {
+    var parts = sentences(text), k = 0, V = voices();
+    function next() {
+      if (!talk || talk.dead) return;
+      if (k >= parts.length) { done(); return; }
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (V[role]) u.voice = V[role];
+      u.pitch = V.pitch[role]; u.rate = 1.0;
+      u.onend = function () { k++; onPart(k / parts.length); next(); };
+      u.onerror = function () { k++; next(); };
+      speechSynthesis.speak(u);
+    }
+    onPart(0); next();
+  }
+  function scrollTo(y, ms) {
+    var y0 = window.scrollY, t0 = performance.now();
+    (function step(now) { if (!talk || talk.dead) return; var p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+      window.scrollTo(0, y0 + (y - y0) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  function aloud() {
+    stop(); if (talk) { talk.dead = true; }
+    if (!window.speechSynthesis) { play(); return; }
+    speechSynthesis.cancel();
+    var els = blocks().filter(function (el) { return el.getBoundingClientRect().height >= 2; }), i = 0, vh = window.innerHeight, line = vh * LINE, me = {dead: false};
+    talk = me;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "Stop"; }
+    var l = document.getElementById("tele-line"); if (l) { l.style.top = Math.round(line) + "px"; l.hidden = false; }
+    addEventListener("wheel", quiet, {passive: true}); addEventListener("touchstart", quiet, {passive: true}); addEventListener("keydown", qkey);
+    var lit = null;
+    function mark(el) { if (lit) lit.classList.remove("tele-now"); lit = el; if (el) el.classList.add("tele-now"); }
+    function top(el) { return el.getBoundingClientRect().top + window.scrollY; }
+    function next() {
+      if (me.dead) return;
+      if (i >= els.length) { quiet(); return; }
+      var el = els[i++], r = el.getBoundingClientRect(), h = r.height, y = top(el);
+      var video = el.tagName === "VIDEO" ? el : el.querySelector("video");
+      var visual = video || el.tagName === "FIGURE" || /^svg$/i.test(el.tagName) || el.tagName === "IMG" || el.querySelector("svg, img");
+      if (visual) {
+        mark(el);
+        scrollTo(Math.max(0, y + h / 2 - vh / 2), 600);
+        var fc = el.tagName === "FIGURE" ? el.querySelector("figcaption") : (video && video.closest("figure") ? video.closest("figure").querySelector("figcaption") : null);
+        var cap = fc ? clean(fc.innerText).replace(/\s*\((?:no sound|silent)[^)]*\)/g, "") : "";
+        var after = function () {
+          if (!video) { setTimeout(next, cap ? 300 : 1800); return; }
+          video.muted = true; video.loop = false; video.currentTime = 0;
+          var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+          var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8, gone = false;
+          var go = function () { if (gone) return; gone = true; if (video.hasAttribute("loop")) video.loop = true; setTimeout(next, 400); };
+          video.onended = go; setTimeout(go, (dur + 1.5) * 1000);
+        };
+        setTimeout(function () { if (cap) speak(cap, "figure", function () {}, after); else after(); }, 650);
+        return;
+      }
+      var text = saidOf(el);
+      if (!text) { setTimeout(next, el.tagName === "PRE" ? 1200 : 0); return; }
+      mark(el);
+      scrollTo(Math.max(0, y - line), 450);
+      var role = el.tagName === "TABLE" ? "table" : "body";
+      setTimeout(function () {
+        speak(text, role, function (p) { if (h > vh * 0.3 && p > 0) scrollTo(Math.max(0, y - line + (h - 40) * p), 700); }, next);
+      }, 480);
+    }
+    function quiet() {
+      me.dead = true; if (talk === me) talk = null; speechSynthesis.cancel(); mark(null);
+      var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
+      var l = document.getElementById("tele-line"); if (l) l.hidden = true;
+      removeEventListener("wheel", quiet); removeEventListener("touchstart", quiet); removeEventListener("keydown", qkey);
+    }
+    function qkey(e) { if (e.key === "Escape") quiet(); }
+    me.quiet = quiet;
+    if (speechSynthesis.getVoices().length) next(); else { speechSynthesis.onvoiceschanged = function () { VOICES = null; speechSynthesis.onvoiceschanged = null; next(); }; setTimeout(function () { if (i === 0) next(); }, 1200); }
+  }
+  var plain = play;
+  play = function (opt) { if (opt && opt.voice) { aloud(); return null; } return plain(opt); };
+  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt, aloud: aloud, said: saidOf};
   var b = document.getElementById("tele");
-  if (b) b.addEventListener("click", function () { if (playing) stop(); else play(); });
+  if (b) b.addEventListener("click", function (e) {
+    if (talk) { talk.quiet(); return; }
+    if (playing) { stop(); return; }
+    if (e.shiftKey || !window.speechSynthesis) plain(); else aloud();
+  });
 })();
 </script>

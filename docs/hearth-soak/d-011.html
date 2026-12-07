@@ -1,0 +1,66 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.plf .box { fill: var(--tile); stroke: var(--line); stroke-width: 1.5; }
+.plf .box-on { fill: var(--tile); stroke: var(--s1); stroke-width: 2.5; }
+.plf .box-warn { fill: var(--tile); stroke: var(--s2); stroke-width: 2.5; }
+.plf .box-ok { fill: var(--tile); stroke: var(--s3); stroke-width: 2.5; }
+.plf .arr { stroke: var(--dim); stroke-width: 1.6; fill: none; marker-end: url(#hd); }
+.plf .arr-on { stroke: var(--s1); stroke-width: 2; fill: none; marker-end: url(#hd1); }
+.plf .t-h { font-size: 14px; font-weight: 600; }
+.plf .t-s { font-size: 12px; fill: var(--dim); }
+.plf .t-v { font-family: var(--mono); font-size: 12px; }
+</style><style>
+@keyframes sk-draw { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes sk-go { 0% { transform: translate(0px, 0px); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } }
+@keyframes sk-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes sk-lit { 0%, 100% { opacity: .25; } 5%, 30% { opacity: 1; } 36% { opacity: .25; } }
+@keyframes sk-grow { 0% { transform: scaleX(0); } 35%, 100% { transform: scaleX(1); } }
+@keyframes sk-rise { 0% { transform: scaleY(0); } 35%, 100% { transform: scaleY(1); } }
+@keyframes sk-level { 0%, 100% { transform: scaleY(var(--a, 1)); } 50% { transform: scaleY(var(--b, 1)); } }
+@keyframes sk-march { to { stroke-dashoffset: -24; } }
+.plf .sk-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sk-draw var(--dur, 10s) linear infinite; animation-delay: var(--d, 0s); }
+.plf .sk-go { animation: sk-go var(--dur, 3s) linear infinite; animation-delay: var(--d, 0s); }
+.plf .sk-pulse { animation: sk-pulse var(--dur, 2.4s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-lit { animation: sk-lit var(--dur, 12s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-grow { transform-box: fill-box; transform-origin: left center; animation: sk-grow var(--dur, 7s) ease-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-rise { transform-box: fill-box; transform-origin: center bottom; animation: sk-rise var(--dur, 7s) ease-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-level { transform-box: fill-box; transform-origin: center bottom; animation: sk-level var(--dur, 8s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-march { stroke-dasharray: 6 6; animation: sk-march var(--dur, 1.2s) linear infinite; }
+.plf .sk-march.back { animation-direction: reverse; }
+.plf g.col rect { fill: transparent; } .plf g.col:hover rect { fill: var(--ink); opacity: .07; }
+@keyframes sk-slot2 { 0%, 49.99% { opacity: 1; } 50.00%, 100% { opacity: 0; } }
+.plf .sk-slot2 { animation: sk-slot2 var(--dur, 12s) step-end infinite; animation-delay: var(--d, 0s); }
+@keyframes sk-slot4 { 0%, 24.99% { opacity: 1; } 25.00%, 100% { opacity: 0; } }
+.plf .sk-slot4 { animation: sk-slot4 var(--dur, 12s) step-end infinite; animation-delay: var(--d, 0s); }
+@keyframes sk-slot6 { 0%, 16.66% { opacity: 1; } 16.67%, 100% { opacity: 0; } }
+.plf .sk-slot6 { animation: sk-slot6 var(--dur, 12s) step-end infinite; animation-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  .plf .sk-draw { animation: none; stroke-dashoffset: 0; }
+  .plf .sk-go { animation: none; opacity: 0; }
+  .plf .sk-pulse, .plf .sk-lit { animation: none; opacity: 1; }
+  .plf .sk-grow, .plf .sk-rise, .plf .sk-level, .plf .sk-march { animation: none; transform: none; }
+  .plf .sk-slot2, .plf .sk-slot4, .plf .sk-slot6 { animation: none; opacity: 0; }
+  .plf .sk-slot2.keep, .plf .sk-slot4.keep, .plf .sk-slot6.keep { opacity: 1; }
+}
+</style><div class="scroll"><svg viewBox="0 0 900 424" role="img" aria-label="The ledger of the night and of the morning, animated: the heat in, the heat out, and the apparent heat capacity."><defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--dim)"/></marker><marker id="hd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s1)"/></marker></defs><text x="20.0" y="22.0" text-anchor="start" class="halo " style="font-size:13px;fill:var(--ink);font-weight:700;">Last night, 20:10 to 06:50 (10.5 h): the room fell 2.30 °C</text><text x="240.0" y="45.0" text-anchor="end" class="halo " style="font-size:11px;fill:var(--ink);font-weight:400;">in: the fleet</text><rect class="sk-grow" x="600.0" y="34.0" width="155.4" height="14" rx="3" style="fill:var(--s2);--d:0.0s;"/><text x="761.4" y="45.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">+23.5 MJ</text><text x="240.0" y="65.0" text-anchor="end" class="halo " style="font-size:11px;fill:var(--ink);font-weight:400;">in: the other heat, P0</text><rect class="sk-grow" x="600.0" y="54.0" width="43.0" height="14" rx="3" style="fill:var(--s2);--d:0.3s;"/><text x="649.0" y="65.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">+6.5 MJ</text><text x="240.0" y="85.0" text-anchor="end" class="halo " style="font-size:11px;fill:var(--ink);font-weight:400;">out: through the walls, UA (T − To)</text><rect class="sk-grow" x="245.6" y="74.0" width="354.4" height="14" rx="3" style="fill:var(--s1);--d:0.6s;transform-origin:right center;"/><text x="606.0" y="85.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">-53.7 MJ</text><text x="240.0" y="105.0" text-anchor="end" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">what the house gave up (−) or kept (+)</text><rect class="sk-grow" x="443.9" y="94.0" width="156.1" height="14" rx="3" style="fill:var(--ink);--d:0.9s;transform-origin:right center;opacity:.8"/><text x="606.0" y="105.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">-23.6 MJ</text><line x1="600.0" y1="30.0" x2="600.0" y2="114.0" class="" style="stroke:var(--ink);stroke-width:1.2;"/><text x="20.0" y="124.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--dim);font-weight:400;">one store of 6.85 MJ/°C for -2.30 °C says -15.8 MJ, so -7.9 MJ are not explained by it.</text><text x="20.0" y="146.0" text-anchor="start" class="halo " style="font-size:11.5px;fill:var(--ink);font-weight:650;">apparent heat capacity = -23.6 MJ / -2.30 °C =</text><rect class="sk-grow" x="300.0" y="135.0" width="185.1" height="14" rx="3" style="fill:var(--s1);--d:1.4s"/><text x="491.1" y="146.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">10.3 MJ/°C, the night</text><rect class="sk-grow" x="300.0" y="153.0" width="123.3" height="14" rx="3" style="fill:var(--dim);--d:1.7s"/><text x="429.3" y="164.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">6.85 MJ/°C, Orrery&#x27;s</text><text x="20.0" y="228.0" text-anchor="start" class="halo " style="font-size:13px;fill:var(--ink);font-weight:700;">This morning, 06:40 to 11:40 (4.8 h): the room rose 0.85 °C</text><text x="240.0" y="251.0" text-anchor="end" class="halo " style="font-size:11px;fill:var(--ink);font-weight:400;">in: the fleet</text><rect class="sk-grow" x="600.0" y="240.0" width="131.1" height="14" rx="3" style="fill:var(--s2);--d:0.0s;"/><text x="737.1" y="251.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">+19.9 MJ</text><text x="240.0" y="271.0" text-anchor="end" class="halo " style="font-size:11px;fill:var(--ink);font-weight:400;">in: the other heat, P0</text><rect class="sk-grow" x="600.0" y="260.0" width="19.8" height="14" rx="3" style="fill:var(--s2);--d:0.3s;"/><text x="625.8" y="271.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">+3.0 MJ</text><text x="240.0" y="291.0" text-anchor="end" class="halo " style="font-size:11px;fill:var(--ink);font-weight:400;">in: the sun</text><rect class="sk-grow" x="600.0" y="280.0" width="22.3" height="14" rx="3" style="fill:var(--s4);--d:0.6s;"/><text x="628.3" y="291.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">+3.4 MJ</text><text x="240.0" y="311.0" text-anchor="end" class="halo " style="font-size:11px;fill:var(--ink);font-weight:400;">out: through the walls, UA (T − To)</text><rect class="sk-grow" x="436.3" y="300.0" width="163.7" height="14" rx="3" style="fill:var(--s1);--d:0.9s;transform-origin:right center;"/><text x="606.0" y="311.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">-24.8 MJ</text><text x="240.0" y="331.0" text-anchor="end" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">what the house gave up (−) or kept (+)</text><rect class="sk-grow" x="600.0" y="320.0" width="9.5" height="14" rx="3" style="fill:var(--ink);--d:1.2s;opacity:.8"/><text x="615.5" y="331.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">+1.4 MJ</text><line x1="600.0" y1="236.0" x2="600.0" y2="340.0" class="" style="stroke:var(--ink);stroke-width:1.2;"/><text x="20.0" y="350.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--dim);font-weight:400;">one store of 6.85 MJ/°C for +0.85 °C says +5.8 MJ, so -4.4 MJ are not explained by it.</text><text x="20.0" y="372.0" text-anchor="start" class="halo " style="font-size:11.5px;fill:var(--ink);font-weight:650;">apparent heat capacity = 1.4 MJ / 0.85 °C =</text><rect class="sk-grow" x="300.0" y="361.0" width="30.4" height="14" rx="3" style="fill:var(--s3);--d:1.4s"/><text x="336.4" y="372.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">1.7 MJ/°C, the morning</text><rect class="sk-grow" x="300.0" y="379.0" width="123.3" height="14" rx="3" style="fill:var(--dim);--d:1.7s"/><text x="429.3" y="390.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">6.85 MJ/°C, Orrery&#x27;s</text></svg></div></div>

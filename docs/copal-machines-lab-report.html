@@ -124,9 +124,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 .tele:hover, .tele[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
 .tele-line { position: fixed; left: 0; right: 0; height: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); pointer-events: none; z-index: 15; }
 .tele-line[hidden] { display: none; }
+.tele-now { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 3px; }
 </style>
 
-<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#six">IX</a><a href="#sx">X</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Scroll at reading speed; each film plays when it reaches you. Esc, the wheel or a touch stops it.">Read along</button></div></div>
+<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#six">IX</a><a href="#sx">X</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Read the page aloud as it scrolls: the report in one voice, the tables in a second, the figures in a third; each film plays when it reaches you. Esc, the wheel or a touch stops it. Shift-click scrolls at reading pace without the voice.">Read aloud</button></div></div>
 <div class="tele-line" id="tele-line" hidden></div>
 <div class="wrap">
   <header class="mast">
@@ -139,7 +140,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   <section id="abstract"><h2>Abstract</h2><p>Two machines with Copal's full install were added to the fleet:</p><ul><li><strong>xinanjiang</strong> (192.168.8.217): an i5-7200U laptop, 4 threads, 7 GB;</li><li><strong>jaguaribe</strong> (192.168.8.245): two Xeon X5670s, 24 threads, 47 GB.</li></ul><p>Copal is locked down to SSH keys, and only saskatchewan's key was on them. Paul's own key reached them through saskatchewan, with no private key needing to move. Both joined the queue as CPU lanes. jaguaribe now reads 961 seeds an hour, about 18% more for the whole fleet.</p><p>Joining exposed three faults in orrery:</p><ol><li><strong>Every setup recipe was Ubuntu's.</strong> A Copal machine had no button but power-off, and Join sent it to a recipe marked "not for it".</li><li><strong>The queue knew one machine's power-off command, whitewolf's.</strong> Join had copied each command once. A rule applied after joining was never seen, so a fleet shutdown would have left five machines running.</li><li><strong>The Media pane stopped at "the card ledger cannot be read"</strong> when <code>answers.txt</code> described a standalone machine, with no way forward.</li></ol><p>Each is fixed. There is a Copal setup recipe, two errands on every machine (update the packages, pull every project), and a recipe that keeps a machine up to date by itself, daily and at boot. The probe now keeps the power-off command current, and the Media pane walks through the steps. All eight Linux machines are now set to update daily and have a working power-off command.</p></section><section id="si"><h2>I. Objective</h2><ol><li>Let Paul's Mac log into the two new machines.</li><li>Make them fleet nodes and join them to the queue.</li><li>Give a Copal machine the same setup buttons an Ubuntu machine has, and make every button in the Machines view lead somewhere.</li><li>Add errands for every machine: update the packages, pull the projects.</li><li>Keep every machine up to date by itself, daily and after a boot.</li><li>Turn the Media pane's dead end into steps a person can follow.</li></ol></section><section id="sii"><h2>II. Materials</h2><div class="table"><table><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody><tr><td>New machines</td><td>xinanjiang, i5-7200U, 4 threads, 7 GB; jaguaribe, 2 × Xeon X5670, 24 threads, 47 GB, 438 GB disk; both Alpine 3.24 (Copal's full install), Rust 1.96.1, git, tmux, doas</td></tr><tr><td>The fleet</td><td>saskatchewan, columbia, nasser (Copal); boburner, calber, whitewolf (Ubuntu 24.04, NVIDIA, CUDA 12.9, driver 580); the Mac (the coordinator)</td></tr><tr><td>Test beds</td><td>colima on the Mac: <code>alpine:3.22</code> with OpenRC, <code>ubuntu:24.04</code> with systemd</td></tr><tr><td>The app</td><td>orrery's Machines view (<code>machines.rs</code>) and Media pane (<code>media.rs</code>); frames rendered with <code>--frame</code></td></tr></tbody></table></div></section><section id="siii"><h2>III. The key, through the one machine that was let in</h2><p>The new machines trusted saskatchewan's key only. The method used sends the Mac's <strong>public</strong> key along that trusted path:</p><div class="code" class="diagram"><pre><code>ssh user@192.168.8.235 &quot;ssh user@192.168.8.217 &#x27;cat &gt;&gt; ~/.ssh/authorized_keys&#x27;&quot; &lt; ~/.ssh/id_ed25519.pub</code></pre></div><p>The Mac pipes its public key to saskatchewan. Saskatchewan logs into the new machine with its own key and appends what it was given. After that the Mac logs in directly.</p><p>Three attempts failed before this one, each on how a command was typed, not on the lockdown:</p><ul><li>the loop was run on saskatchewan, so it tried to log into itself;</li><li>a pasted line broke after <code>cat &gt;&gt;</code>, so the remote shell received an unfinished command;</li><li>the two addresses were swapped, so the outer hop went to the machine that did not yet know the key.</li></ul><p>One attempt did succeed unintentionally: the Mac's private key was copied to saskatchewan as <code>~/.ssh/id_mac</code>. That copy is not needed, and it should be removed (<code>ssh user@192.168.8.235 &#x27;rm ~/.ssh/id_mac&#x27;</code>).</p><p><strong>The lesson for the instructions:</strong> commands pasted from a wrapped message pick up line breaks. The working forms were one line, and short: <code>ssh -t user@192.168.8.$h doas sh orrery-recipes/fleet-auto-update.sh</code>.</p></section><section id="siv"><h2>IV. Making a Copal machine a node</h2><p><strong>What a node needs.</strong> Rust, git, tmux, the treadcore checkout, <code>~/fleet</code> and the power-off rule. Copal's full install has all of these but the checkout, <code>~/fleet</code> and the rule. For this first pair the checkout was cloned by hand, and the two joined at once.</p><p><strong>The recipe</strong> <code>copal-node.sh</code> (<strong>Make it a fleet node (Copal)</strong>) does the same on any Copal machine. Each step is checked first, so running it again is safe:</p><ol><li>it installs the build tools missing from Alpine's own repositories;</li><li>as the user, it clones treadcore over HTTPS and makes <code>~/fleet</code>;</li><li>it adds the power-off rule.</li></ol><p>It changes nothing else: no service, firewall or SSH setting, so Copal's lockdown stays as it is. On both new machines it reported "the build tools are there", found the checkout, and wrote the rule.</p><p><strong>Join's advice</strong> now names the recipe that fits the machine's system: <code>copal-node</code> on Alpine, <code>fleet-node</code> on Ubuntu.</p></section><section id="sv"><h2>V. The power-off command, which only one machine had</h2><p>A fleet shutdown (<code>shutdown-now</code>) powers each machine off by the command in that machine's <code>config.json</code> entry. It leaves a machine without one running, and says so.</p><p>Join copied the command into that entry at the moment of joining, from the probe's reading. A rule applied after joining was never copied. When every machine was probed on 29 October, the queue held a command for whitewolf alone. Saskatchewan, boburner, columbia, calber and nasser all had working rules, and the queue would have left every one of them running.</p><p><strong>The fix</strong> (<code>sync_poweroff</code>): every probe writes the command the machine's rule allows into its entry, and removes it if the rule is gone. After one probe of all machines, every machine but the Mac has its command.</p></section><section id="svi"><h2>VI. Errands: update the packages, pull the projects</h2><div class="table"><table><thead><tr><th>Button</th><th>Script</th><th>Root</th><th>What it does</th></tr></thead><tbody><tr><td>Update the system's packages, <strong>Run…</strong></td><td><code>fleet-update.sh</code></td><td>yes, typed in the machine's Sessions tile</td><td><code>apk update</code> and <code>apk upgrade</code>, or <code>apt-get update</code> and <code>upgrade</code></td></tr><tr><td><strong>Pull projects</strong></td><td><code>fleet-pull.sh</code>, fed over ssh on stdin</td><td>no</td><td>every git checkout in the home, fast-forward only</td></tr></tbody></table></div><p><strong>An errand is not a state.</strong> It has no "applied", only a last run, so the recipe's state reads "ready to run" and its button says <strong>Run…</strong>, not <strong>Apply…</strong>.</p><p><strong>Pull never merges, rebases, stashes or resets.</strong> A checkout with changes of its own, no upstream, or a branch that has diverged is left as it is, and its line says so. The script is sent on stdin, so nothing is left on the machine. Its lines go into the machine's log under "Done here". jaguaribe's first pull: <code>code/treadcore: up to date (37b6b65)</code>.</p><p><strong>Neither restarts anything.</strong> A new kernel waits for the next boot, and the output says so.</p></section><section id="svii"><h2>VII. Up to date by itself, daily and at boot</h2><p><code>fleet-auto-update.sh</code> (<strong>Update daily and at boot</strong>) is run once as root. It installs <code>fleet-update.sh --auto</code> at <code>/usr/local/sbin</code> and schedules it:</p><div class="table"><table><thead><tr><th>System</th><th>Daily</th><th>After a boot</th></tr></thead><tbody><tr><td>Alpine (Copal)</td><td>busybox crond's <code>/etc/periodic/daily</code>, at 2:00; the root crontab is given Alpine's daily line if it lacks one</td><td>OpenRC's <code>local</code> service, <code>/etc/local.d/fleet-update.start</code>, after 2 minutes, in the background</td></tr><tr><td>Ubuntu</td><td>a systemd timer at 3:00, spread over an hour</td><td>the same timer, 5 minutes after the boot; a day missed while off is made up (<code>Persistent</code>)</td></tr></tbody></table></div><p><strong>The automatic runs hold back the NVIDIA driver and CUDA on Ubuntu.</strong> A driver upgraded under a running machine leaves its library out of step with the module loaded. Every CUDA program then fails until the boot, with "Driver/library version mismatch". Crucible's lanes would stop overnight for an update no one chose that day. The packages are held for the run and released after it. A package held before the run stays held. A by-hand Run upgrades everything.</p><p><strong>Each run leaves one line</strong> in <code>/var/log/fleet-update.log</code>. The probe shows it as <strong>updated</strong>, and the daily job as <strong>daily update</strong>. <code>--undo</code> takes it all away.</p><h3 id="tests">Tests</h3><p>In containers on the Mac, before any machine ran it:</p><div class="table"><table><thead><tr><th>Test</th><th>Alpine 3.22</th><th>Ubuntu 24.04</th></tr></thead><tbody><tr><td>install</td><td>the files written, <code>local</code> in the default runlevel</td><td>the units pass <code>systemd-analyze verify</code></td></tr><tr><td>an automatic run, a by-hand run</td><td>both up to date, both lines logged</td><td>up to date, logged</td></tr><tr><td>install again</td><td>the same files, no change</td><td>—</td></tr><tr><td>a root crontab with no daily line</td><td>Alpine's line added, once</td><td>—</td></tr><tr><td><code>--undo</code></td><td>every file gone, the log kept</td><td>—</td></tr><tr><td>the NVIDIA hold</td><td>—</td><td>a stand-in <code>nvidia-dummy-580</code> held during the run and released; a <code>libc6</code> held before stayed held</td></tr></tbody></table></div><p><strong>The first test caught a fault.</strong> Busybox's <code>install</code> does not create a missing directory, and <code>/usr/local/sbin</code> did not exist. That turned out to be true on Copal too (saskatchewan and jaguaribe have none). Without the test the recipe would have failed on every Copal machine. It now makes the directory.</p><p><strong>On the machines:</strong> all five Copal machines reported the daily job and the boot run, and all three Ubuntu machines enabled their timers. The Ubuntu timers fired at once, since each machine had been up longer than five minutes. Each reported "apt up to date", with the NVIDIA packages held back (65 on boburner, 49 on calber and whitewolf) and released. calber's card still reports driver 580.178.04. The Copal machines' first run is at 2:00.</p></section><section id="sviii"><h2>VIII. Media: the steps where there was a dead end</h2><p><code>answers.txt</code> in <code>~/code/copal-alpine-linux</code> had <code>COPAL_FLEET</code> empty: it described one standalone machine. The pane read that as "the card ledger cannot be read" and stopped.</p><p>It now shows the five steps, the one to take now lit:</p><ol><li>the checkout (done);</li><li><strong><code>make answers</code></strong>, the interview naming the fleet;</li><li>the image (<code>make img-BOARD</code>);</li><li>writing card 1 (<code>make sd-BOARD</code>, <code>ERASE</code> typed twice);</li><li>the next card (<code>make answers-node N=2</code>).</li></ol><p><strong>Start the interview</strong> runs <code>make answers</code> in the pane's own terminal, the one <code>ERASE</code> already reaches. So the questions are answered by the operator, typed there, and nothing is answered on their behalf. <strong>Show what is on file</strong> runs <code>make answers-show</code> first, so a standalone answers file is seen before the interview replaces it. Once a fleet is named, the card table and its existing buttons take steps 3 to 5.</p><p>Rendered with <code>--frame</code>, the first version cut off three lines at the right edge (the fault <code>docs/</code> calls the drawing traps), and they were shortened. The interview itself has not yet been run through to the end: its answers are the operator's to type.</p></section><section id="six"><h2>IX. Results</h2><div class="table"><table><thead><tr><th>Machine</th><th>Daily and at boot</th><th>Power-off in the queue</th><th>Recipes left</th></tr></thead><tbody><tr><td>saskatchewan</td><td>yes</td><td><code>doas -n /sbin/poweroff</code></td><td>none</td></tr><tr><td>columbia</td><td>yes</td><td><code>doas -n /sbin/poweroff</code></td><td>none</td></tr><tr><td>nasser</td><td>yes</td><td><code>doas -n /sbin/poweroff</code></td><td>none</td></tr><tr><td>xinanjiang</td><td>yes</td><td><code>doas -n /sbin/poweroff</code></td><td>none</td></tr><tr><td>jaguaribe</td><td>yes</td><td><code>doas -n /sbin/poweroff</code></td><td>none</td></tr><tr><td>boburner</td><td>yes</td><td><code>sudo -n /usr/bin/systemctl poweroff</code></td><td>none</td></tr><tr><td>calber</td><td>yes</td><td><code>sudo -n /usr/bin/systemctl poweroff</code></td><td>none</td></tr><tr><td>whitewolf</td><td>yes</td><td><code>sudo -n /usr/bin/systemctl poweroff</code></td><td>none</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody><tr><td>Lanes in the queue</td><td>12, all running (9 CPU, 3 CUDA)</td></tr><tr><td>jaguaribe's census rate</td><td>961 seeds an hour (saskatchewan 2,158), about 18% of the fleet's before it</td></tr><tr><td>xinanjiang</td><td>built treadcore in 98 s; no census finished yet</td></tr><tr><td>orrery's tests</td><td>352 pass</td></tr></tbody></table></div></section><section id="sx"><h2>X. Discussion</h2><p><strong>A button that is absent is only honest if its absence has a way forward.</strong> The Machines view draws no button for a recipe that does not fit, and that is right: a greyed button is a promise it cannot keep. But a Copal machine then had nothing to press, and Join's own error sent the operator to a recipe the view had just said was "not for it". The fault was not the absent button. It was that no recipe fitted. Every system the fleet runs now has one.</p><p><strong>A copy taken once is a copy that goes stale.</strong> Join copied the power-off command as a convenience, and nothing ever looked at it again. The cost stayed invisible until a shutdown would have left five machines on. The probe already read the truth every time it ran. The fix was to keep the copy in step with it, not to read it more carefully once.</p><p><strong>An automatic update is a change no one chose that day.</strong> So the automatic runs do less than a person pressing Run. They never restart anything, and they leave alone the one package set whose upgrade breaks a running GPU. The by-hand run does everything, because a person running it is there to restart.</p><p><strong>Still open:</strong></p><ul><li><strong>Kernel modules on Alpine.</strong> An Alpine kernel upgrade replaces the running kernel's modules. Until the boot, a module not already loaded (a USB device plugged in later) cannot load. The log says a boot is due. The fleet does not yet act on that line.</li><li><strong>Probe on a schedule.</strong> The Machines view shows the last update only as of its last probe, and nothing probes on a schedule yet.</li><li><strong>The copied private key</strong> <code>~/.ssh/id_mac</code> on saskatchewan should be removed.</li></ul></section><section id="references"><h2>References</h2><p>[1] Alpine Linux wiki, "Alpine Linux package management" (<code>apk update</code>, <code>apk upgrade</code>) and "cron" (busybox crond, <code>/etc/periodic</code>).</p><p>[2] OpenRC, "local" service: <code>/etc/local.d/*.start</code> at boot.</p><p>[3] systemd, <code>systemd.timer(5)</code>: <code>OnCalendar</code>, <code>OnBootSec</code>, <code>RandomizedDelaySec</code>, <code>Persistent</code>.</p><p>[4] Debian, <code>apt-mark(8)</code>: <code>hold</code>, <code>unhold</code>, <code>showhold</code>.</p><p>[5] NVIDIA, "Driver/library version mismatch": the NVML error after a driver upgrade without a reboot.</p><p>[6] orrery <code>docs/fleet-train.md</code>, the machines' bullets: Copal nodes, errands, daily updates, the power-off command.</p></section>
   </main>
   <footer>
-    <p>Paul Richeson, 28 October 2026. MIT licensed, as orrery. The Markdown original and the example's source are in orrery: <code>docs/appkit-gui-lab-report.md</code> and <code>docs/appkit-example/</code>.</p>
+    <p>Paul Richeson, 29 October 2026. MIT licensed. The Markdown original: <code>copal-machines-lab-report.md</code>.</p>
   </footer>
 </div>
 
@@ -209,7 +210,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   function stop() {
     if (!playing) return;
     cancelAnimationFrame(raf); playing = null;
-    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read along"; }
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
     var l = document.getElementById("tele-line"); if (l) l.hidden = true;
     removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", key);
   }
@@ -240,8 +241,147 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
     raf = requestAnimationFrame(step);
     return tl;
   }
-  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt};
+  /* READ ALOUD (Paul, 7 December: "each lab report can be auto read when clicking the read aloud and scroll button
+     ... different voices for tables, and figure descriptions, from main content"). The same blocks in the same order
+     as the timeline, said by the browser's own voices: the report in one, a table in a second, a figure's caption in a
+     third. THE PAGE WAITS FOR THE VOICE: a block scrolls through the reading line as its sentences are said, a film is
+     played to its end, and only then does the next block come. What is said is what tools/report/teleprompt.py says
+     (said(), table_said()): code and the companions are left to the eye. */
+  var SAID = [[/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
+    [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/#(?=\d)/g, "number "],
+    [/−\s*/g, "minus "], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
+    [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
+    [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],
+    [/(\d)\s?GiB\b/g, "$1 gibibytes"], [/(\d)\s?MiB\b/g, "$1 mebibytes"], [/(\d)\s?KiB\b/g, "$1 kibibytes"], [/\bkWh\b/g, "kilowatt hours"], [/(\d)\s?°C\b/g, "$1 degrees Celsius"], [/(\d)\s?°F\b/g, "$1 degrees Fahrenheit"], [/(\d) s\b/g, "$1 seconds"], [/(\d) ms\b/g, "$1 milliseconds"], [/\bTL;DR\b/g, "T L D R"],
+    [/\bmax\(/g, "the larger of ("], [/\bmin\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
+    [/\s*(?<![<>!=])=(?!=)\s*/g, " equals "], [/\)\s*\/\s*/g, ") over "], [/≈\s*/g, "about "], [/\s*→\s*/g, " to "],
+    [/±\s*/g, "plus or minus "], [/≥\s*/g, "at least "], [/≤\s*/g, "at most "], [/\s*Available:\s*\S+/g, ""],
+    [/Δ/g, "delta "], [/\s*÷\s*/g, " divided by "], [/√\s*/g, "the square root of "], [/[∑Σ]/g, "the sum of "],
+    [/μ/g, "mu "], [/σ/g, "sigma "], [/τ/g, "tau "], [/α/g, "alpha "], [/β/g, "beta "], [/γ/g, "gamma "], [/λ/g, "lambda "],
+    [/θ/g, "theta "], [/ε/g, "epsilon "], [/π/g, "pi "], [/ρ/g, "rho "], [/ω/g, "omega "], [/δ/g, "delta "], [/η/g, "eta "],
+    [/≠\s*/g, "is not "], [/∝\s*/g, "is proportional to "], [/(\w)³/g, "$1 cubed"], [/₀/g, " zero"], [/₁/g, " one"],
+    [/₂/g, " two"], [/₃/g, " three"], [/ₙ/g, " n"], [/ᵢ/g, " i"], [/ₜ/g, " t"],
+    [/https?:\/\/\S+/g, ""], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
+    [/(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b/g, " dot $1"]];
+  function clean(t) { t = (t || "").replace(/\s+/g, " ").trim(); SAID.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, " ").trim(); }
+  function cells(row) { return Array.prototype.map.call(row.cells, function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); }); }
+  function tableSaid(el) {
+    var rows = Array.prototype.map.call(el.rows, cells), head = el.tHead && (el.tHead.innerText || "").trim();
+    if (!rows.length) return "";
+    if (!head) return rows.filter(function (r) { return r.some(Boolean); }).map(function (r) { return r.filter(Boolean).join(": ").replace(/\.$/, "") + "."; }).join(" ");
+    var h = rows[0];
+    return rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
+      var parts = [r[0]];
+      for (var i = 1; i < r.length; i++) if (r[i]) parts.push((h[i] ? h[i] + ": " + r[i] : r[i]).replace(/\.$/, ""));
+      return parts.filter(Boolean).join(", ").replace(/\.$/, "") + ".";
+    }).join(" ");
+  }
+  function saidOf(el) {
+    var t = el.tagName;
+    if (t === "PRE") return "";
+    if (el.closest(".mast") && /^Companions/.test((el.innerText || "").trim())) return "";
+    var s = t === "TABLE" ? tableSaid(el) : (el.innerText || el.textContent || "");
+    if (t === "LI" && el.querySelector("ul, ol")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol"), function (x) { x.remove(); }); s = cl.textContent; }
+    if (t === "H2" || t === "H3") s = s.replace(/^[IVXLC]+\.\s+/, "");
+    var h2 = el.closest("section") && el.closest("section").querySelector("h2");
+    if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
+    return clean(s);
+  }
+  var VOICES = null;
+  function voices() {
+    if (VOICES) return VOICES;
+    var all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); });
+    var good = /Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Alex|Daniel|Karen|Moira|Serena|Arthur|Martha|Google US English|Google UK English|Aria|Jenny|Guy|Natural|Premium|Enhanced/i;
+    all.sort(function (a, b) { return (good.test(b.name) - good.test(a.name)) || (b.localService - a.localService); });
+    var pick = [], seen = {};
+    all.forEach(function (v) { if (pick.length < 3 && !seen[v.name]) { seen[v.name] = 1; pick.push(v); } });
+    VOICES = {body: pick[0] || null, table: pick[1] || pick[0] || null, figure: pick[2] || pick[1] || pick[0] || null,
+              pitch: pick.length < 2 ? {body: 1, table: 0.85, figure: 1.2} : {body: 1, table: 1, figure: 1}};
+    return VOICES;
+  }
+  function sentences(s) { return (s.match(/[^.!?;:]+[.!?;:]*\s*|[^.!?;:]+$/g) || [s]).reduce(function (a, x) {
+    if (a.length && (a[a.length - 1] + x).length < 180) a[a.length - 1] += x; else a.push(x); return a; }, []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var talk = null;
+  function speak(text, role, onPart, done) {
+    var parts = sentences(text), k = 0, V = voices();
+    function next() {
+      if (!talk || talk.dead) return;
+      if (k >= parts.length) { done(); return; }
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (V[role]) u.voice = V[role];
+      u.pitch = V.pitch[role]; u.rate = 1.0;
+      u.onend = function () { k++; onPart(k / parts.length); next(); };
+      u.onerror = function () { k++; next(); };
+      speechSynthesis.speak(u);
+    }
+    onPart(0); next();
+  }
+  function scrollTo(y, ms) {
+    var y0 = window.scrollY, t0 = performance.now();
+    (function step(now) { if (!talk || talk.dead) return; var p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+      window.scrollTo(0, y0 + (y - y0) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  function aloud() {
+    stop(); if (talk) { talk.dead = true; }
+    if (!window.speechSynthesis) { play(); return; }
+    speechSynthesis.cancel();
+    var els = blocks().filter(function (el) { return el.getBoundingClientRect().height >= 2; }), i = 0, vh = window.innerHeight, line = vh * LINE, me = {dead: false};
+    talk = me;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "Stop"; }
+    var l = document.getElementById("tele-line"); if (l) { l.style.top = Math.round(line) + "px"; l.hidden = false; }
+    addEventListener("wheel", quiet, {passive: true}); addEventListener("touchstart", quiet, {passive: true}); addEventListener("keydown", qkey);
+    var lit = null;
+    function mark(el) { if (lit) lit.classList.remove("tele-now"); lit = el; if (el) el.classList.add("tele-now"); }
+    function top(el) { return el.getBoundingClientRect().top + window.scrollY; }
+    function next() {
+      if (me.dead) return;
+      if (i >= els.length) { quiet(); return; }
+      var el = els[i++], r = el.getBoundingClientRect(), h = r.height, y = top(el);
+      var video = el.tagName === "VIDEO" ? el : el.querySelector("video");
+      var visual = video || el.tagName === "FIGURE" || /^svg$/i.test(el.tagName) || el.tagName === "IMG" || el.querySelector("svg, img");
+      if (visual) {
+        mark(el);
+        scrollTo(Math.max(0, y + h / 2 - vh / 2), 600);
+        var fc = el.tagName === "FIGURE" ? el.querySelector("figcaption") : (video && video.closest("figure") ? video.closest("figure").querySelector("figcaption") : null);
+        var cap = fc ? clean(fc.innerText).replace(/\s*\((?:no sound|silent)[^)]*\)/g, "") : "";
+        var after = function () {
+          if (!video) { setTimeout(next, cap ? 300 : 1800); return; }
+          video.muted = true; video.loop = false; video.currentTime = 0;
+          var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+          var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8, gone = false;
+          var go = function () { if (gone) return; gone = true; if (video.hasAttribute("loop")) video.loop = true; setTimeout(next, 400); };
+          video.onended = go; setTimeout(go, (dur + 1.5) * 1000);
+        };
+        setTimeout(function () { if (cap) speak(cap, "figure", function () {}, after); else after(); }, 650);
+        return;
+      }
+      var text = saidOf(el);
+      if (!text) { setTimeout(next, el.tagName === "PRE" ? 1200 : 0); return; }
+      mark(el);
+      scrollTo(Math.max(0, y - line), 450);
+      var role = el.tagName === "TABLE" ? "table" : "body";
+      setTimeout(function () {
+        speak(text, role, function (p) { if (h > vh * 0.3 && p > 0) scrollTo(Math.max(0, y - line + (h - 40) * p), 700); }, next);
+      }, 480);
+    }
+    function quiet() {
+      me.dead = true; if (talk === me) talk = null; speechSynthesis.cancel(); mark(null);
+      var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
+      var l = document.getElementById("tele-line"); if (l) l.hidden = true;
+      removeEventListener("wheel", quiet); removeEventListener("touchstart", quiet); removeEventListener("keydown", qkey);
+    }
+    function qkey(e) { if (e.key === "Escape") quiet(); }
+    me.quiet = quiet;
+    if (speechSynthesis.getVoices().length) next(); else { speechSynthesis.onvoiceschanged = function () { VOICES = null; speechSynthesis.onvoiceschanged = null; next(); }; setTimeout(function () { if (i === 0) next(); }, 1200); }
+  }
+  var plain = play;
+  play = function (opt) { if (opt && opt.voice) { aloud(); return null; } return plain(opt); };
+  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt, aloud: aloud, said: saidOf};
   var b = document.getElementById("tele");
-  if (b) b.addEventListener("click", function () { if (playing) stop(); else play(); });
+  if (b) b.addEventListener("click", function (e) {
+    if (talk) { talk.quiet(); return; }
+    if (playing) { stop(); return; }
+    if (e.shiftKey || !window.speechSynthesis) plain(); else aloud();
+  });
 })();
 </script>

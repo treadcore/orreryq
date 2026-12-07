@@ -124,9 +124,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 .tele:hover, .tele[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
 .tele-line { position: fixed; left: 0; right: 0; height: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); pointer-events: none; z-index: 15; }
 .tele-line[hidden] { display: none; }
+.tele-now { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 3px; }
 </style>
 
-<div class="bar"><div class="bar-in"><strong><a href="../../reports.html">lab reports</a> · <a href="../../index.html">Orreryq</a></strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Scroll at reading speed; each film plays when it reaches you. Esc, the wheel or a touch stops it.">Read along</button></div></div>
+<div class="bar"><div class="bar-in"><strong><a href="../../reports.html">lab reports</a> · <a href="../../index.html">Orreryq</a></strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Read the page aloud as it scrolls: the report in one voice, the tables in a second, the figures in a third; each film plays when it reaches you. Esc, the wheel or a touch stops it. Shift-click scrolls at reading pace without the voice.">Read aloud</button></div></div>
 <div class="tele-line" id="tele-line" hidden></div>
 <div class="wrap">
   <header class="mast">
@@ -139,7 +140,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   <section id="abstract"><h2>Abstract</h2><p>A week of automated training (25 October to 2 November) was read a report at a time and written up as a book: the project, the goals rewritten, Paul's directives in plain words, the week, how the line works, what the numbers said, the lessons, a register of 380 open entries, and a plan in seven chapters with 106 references in IEEE form. The plan's first step was built the same day: every distance, time and count of the brain has a range set by the simulator; the wingman's five constants are weights; eight named personas join the roster; three escort gauntlets measure a wingman's station. The scripted wingman reads 29 of 30 covering its leader, 30 of 30 coming back after a shell, and holds eight tiles for 57 to 59% of a keep-station run. The brain's 151 tests and the simulator's 59 pass; no default moved.</p></section><section id="si"><h2>I. Intent</h2><p>Paul's prompt, word for word, as typed:</p><blockquote><p>we are on max fix mode. Where we read all the lab reports one section at a time. during the reading of the lab reports we write the super long mega chapter post mortum. We are done with about a week of training. We are adding playing ability of Brinz and AI Nets and want to make this game playable by a human and AI bots. The AI bots have toggles to switch between goals and personalities. We need a testing plan and ways to assign fleet messages and ally bot play. Read all the goals of Orrery and Treadcore. We have many past reports of how we did it. Look into unfinished tasks and incorporate them correctly with much consideration and GUI components to make all features of the application somehow have an interface element. Again we are on max effort and you longest thinking model, Please read the code, find the goals of the project. rewrite the entire goals and asiprations and how to linking back to past lab reports. Do not edit past lab reports unless necesary. Write code, adjsut parameters, write lab reports HTML with diagrams. We want less specifics, and more overview of the process. We want summaries of prompts and goals and directives, spell corrected and simplified. Analyize all the past logs and current data set, to setup tests and training to fix what needs to be fixed. We want to use the topography of local maxima to differentiate different named personas (perhpas use the civiziliations of CivV and make them like the historic cultures according to their strengths. Again. looking at the weights, I want a wingman trained, such that The wingman following my moves, like an escort mission. We need training gauntlets to help converge the data to all these abiliites. We might need to increase the size of the transform matrix, or to make it longer with multiple layers. Please only use proven generational developent technique citing offical sources, Prefer referencing IEEE reports and preset in IEEE format. Write final output in markdown, and convert it to chaptered html linked from index.html for treadcore. Also create a Lab-Reports section for treadcore. and in this we our defination of design, we have implimentatin of design, we training of Weights on Brainz Programmed, We have training of transforms matrix to become a neural net player. We then combine both training, and write a new program called Orrery to orchestrate the depdencies and the order of seeds, and the promotion and values and organizing the work to conerge into a well defined player. Right now, we are fighting optimzing training of values which were suspoed to be physical contraints, so we start this process by locking physical contraints into a range of values. Also, physical values, we have a range of artillerty, we ahve a range of direct fire, we have ranges of interceptor and long range drones, Can we set their values to be reasonable for a distance. And also the lag time in the air, would be for the scale we are at. Alrhough some maps are biger than other, we need to come up with a scale system so we can get ballistic arcs and drone speed . We also want to setup increase bonuses for economy like Refineries, and Smelter, and Wood collection harvesters. We want a funn zero sum economy, where all minerals (except growing trees) are limited in resource. We want to add a logisitic level, where each Base has a agent worker type which will do the work (remmemebr bases rechage empty supplies) . And same with pillbox. Except each time a pillbox gets hit. it looses its ammo supplies, they all go boom. And then the pillbox only has its newly created ammo. Please describe how citiez develop, and refiineries are built. Perhaps we can add more AI, to have one teammate stay back and constantly issue the city buildig commands (while defendig and fighting). We shoud have training data to be that like the map rule game of.</p></blockquote><p>followed by a pasted description of a trade economy (ports with ports, factories with factories, payouts by distance and alliance, embargoes on attack). Later the same morning: "continue when the readers finish. move to design.. what background process. can you work only in this agent. no background agents. finish. i paused something." The work from then on was done in one session, with no agents.</p></section><section id="sii"><h2>II. Decision log</h2><div class="table"><table><thead><tr><th>Decision</th><th>Cause</th></tr></thead><tbody><tr><td>The book is written at the altitude of the process, with the detail linked, not repeated; prompts are given in plain spell-corrected words with the originals cited</td><td>the prompt: "less specifics, and more overview ... summaries of prompts ... spell corrected"</td></tr><tr><td>The plan's first step is ranges, not decrees; three decree candidates are named for Paul (<code>tree_material</code> 4, <code>strikes_max</code> at the bay's 3, <code>coming_r</code>); <code>bio_period</code> is written as a decree because Paul said "that's perfect" on 1 November</td><td>CLAUDE.md: only Paul decrees; the prompt: "we start this process by locking physical constraints into a range of values"</td></tr><tr><td>The wingman's five constants become weights with their constants as defaults</td><td>nothing plays differently; a person, a persona and the search gain the dials at once</td></tr><tr><td>Personas take slots 8 to 15 and leave 0 to 7 as they are</td><td>a slot once given keeps its meaning (<code>bot_style</code> is a choice)</td></tr><tr><td>Each persona stands on a measured hill or a measured style where it can and says "unread" where it cannot; its census is its certificate</td><td>the terrain is thin (58 of 77 maxima unsettled on 1 November) and a persona with no read is a hypothesis</td></tr><tr><td>G10's bar is set where the scripted wingman stands (a half), with the 57% written in the file</td><td>a gauntlet nothing passes is no floor; a gauntlet the scripted brain fails is a finding, kept</td></tr><tr><td>The economy, the logistics, the scale header, the fleet messages and the game-side slot are designed with their first step named, not built</td><td>each is a rule or wire change (a <code>GAME_VERSION</code>, the evidence anew) or a day's work; the prompt asked for the design and the plan</td></tr><tr><td>The reading agents were stopped and the rest done in one session</td><td>Paul: "no background agents. finish."</td></tr><tr><td>References were found and verified by web search before any was cited; two themes came back thin (one source each) and the chapters say so</td><td>the prompt: "only use proven ... techniques citing official sources ... IEEE"</td></tr></tbody></table></div></section><section id="siii"><h2>III. Methods</h2><ol><li>Twenty-eight orrery reports and design documents read section by section into structured summaries (question, prompts, built, measured, decisions, open, lessons); treadcore's roadmap, brain report, check-ins, journal, code and the week's data read directly.</li><li>The weights classified by kind (physical 57, share 31, worth 33, choice or switch 14) and each physical one given a range from the simulator's constants; every default checked against its range by the brain's test <code>every_range_reads_and_holds_its_own_default</code>.</li><li><code>fly_wing</code> reads the five numbers from <code>Settings</code>; the constants stay as the defaults.</li><li>Personas as <code>profiles/persona-*.weights</code>, <code>styles.rs</code> ROSTER 8 to 16, the <code>bot_style</code> choice list extended; the roster's tests widened.</li><li><code>scenario.rs</code>: <code>goal = &quot;escort:N&quot;</code>; <code>Outcome.station</code>; <code>[expect] station</code> and <code>[reward] station</code>; <code>learn::REWARDS</code> extended; three gauntlet files.</li><li><code>rules::physical()</code> and its test; the Lab Reports page and the book built by <code>tools/report/chapters.py</code>; every relative link checked.</li><li>The scripted wingman read on G10 to G12 by <code>scenario_many</code>, thirty seeds from 1, the net seat made a Commander.</li></ol></section><section id="siv"><h2>IV. Results</h2><ul><li>Tests: treadcore-sim 59 of 59; treadcore-brain 151 of 151 (15 ignored), including the roster, RANGES and course tests.</li><li>Gauntlets, scripted wingman, 30 seeds: G10 0 of 30 at a 0.7 bar (within 8 tiles 57 to 59% of the run on every seed), 30 of 30 at 0.5; G11 29 of 30; G12 30 of 30.</li><li>Ranges added: 57 physical, 24 shares, 1 decree (<code>bio_period</code>); defaults all inside.</li><li>Personas: 8, read at 400 seeds the same afternoon (score a seat; built a team): Rome −5.13 ± 0.58 (+5.96 built), China −5.17 ± 0.67 (+4.53), Mongolia −0.30 ± 0.65 (+3.53), Shoshone −7.15 ± 0.63 (kills less deaths −0.49 ± 0.07), Venice +0.39 ± 0.54, Japan −0.63 ± 0.61, Polynesia −0.36 ± 0.45, Assyria −0.96 ± 0.63 (+5.32 built). The builders build and the score, which pays for the walk, punishes it; Shoshone's pair of dials loses fights. Read again under game 5.</li><li>The book: 16 chapters, 106 references (36 IEEE), 29 reports on the Lab Reports page.</li><li>From the same morning, in orrery (84ce3b4): the trade guard; replayed over the sixteen candidates since the evening before, it would have held eleven; <code>cycle</code> off read +0.33 ± 0.49 on score and −5.03 ± 0.39 built, −4.14 ± 0.27 road, −0.66 ± 0.07 kills less deaths a seat at 400 seeds.</li></ul></section><section id="sv"><h2>V. Discussion</h2><p>The week's numbers set the plan's order. The search had moved numbers that were constants in all but name; ranges stop that at no cost to play. The wingman asked for exists in the scripted brain and nobody could touch it; five weights fix that today, and the gauntlets say where it stands: it covers and it returns, and it is slow to close because it is a follower, not a formation. That is the design of chapter 11, and the trained wingman's first number to beat. The personas are honest about the terrain: three hills on six dials. The economy is the large thing and is staged behind game versions, because every version starts the evidence anew. What is still Paul's: the three decree candidates, the reward for going forward, the persona names, and whether a person's ping is always a call.</p></section><section id="svi"><h2>VI. What is left</h2><p>In the book's order: the economy's stage 1 (a hit pillbox loses its stock); the game-side slot and the <code>patch</code> row's refusal; fleet messages and a wingman stance as elements; the shape watch; the pinned-test lint; the persona reads and their rows on the Lab Reports page; a playtest afternoon.</p></section>
   </main>
   <footer>
-    <p>Paul Richeson, 28 October 2026. MIT licensed, as orrery. The Markdown original and the example's source are in orrery: <code>docs/appkit-gui-lab-report.md</code> and <code>docs/appkit-example/</code>.</p>
+    <p>MIT licensed. The Markdown original: <a href="https://github.com/treadcore/treadcore/blob/main/documentation/checkins/CI-084-2026-11-02-the-post-mortem-and-the-plan.md">documentation/checkins/CI-084-2026-11-02-the-post-mortem-and-the-plan.md</a>.</p>
   </footer>
 </div>
 
@@ -209,7 +210,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   function stop() {
     if (!playing) return;
     cancelAnimationFrame(raf); playing = null;
-    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read along"; }
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
     var l = document.getElementById("tele-line"); if (l) l.hidden = true;
     removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", key);
   }
@@ -240,8 +241,147 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
     raf = requestAnimationFrame(step);
     return tl;
   }
-  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt};
+  /* READ ALOUD (Paul, 7 December: "each lab report can be auto read when clicking the read aloud and scroll button
+     ... different voices for tables, and figure descriptions, from main content"). The same blocks in the same order
+     as the timeline, said by the browser's own voices: the report in one, a table in a second, a figure's caption in a
+     third. THE PAGE WAITS FOR THE VOICE: a block scrolls through the reading line as its sentences are said, a film is
+     played to its end, and only then does the next block come. What is said is what tools/report/teleprompt.py says
+     (said(), table_said()): code and the companions are left to the eye. */
+  var SAID = [[/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
+    [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/#(?=\d)/g, "number "],
+    [/−\s*/g, "minus "], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
+    [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
+    [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],
+    [/(\d)\s?GiB\b/g, "$1 gibibytes"], [/(\d)\s?MiB\b/g, "$1 mebibytes"], [/(\d)\s?KiB\b/g, "$1 kibibytes"], [/\bkWh\b/g, "kilowatt hours"], [/(\d)\s?°C\b/g, "$1 degrees Celsius"], [/(\d)\s?°F\b/g, "$1 degrees Fahrenheit"], [/(\d) s\b/g, "$1 seconds"], [/(\d) ms\b/g, "$1 milliseconds"], [/\bTL;DR\b/g, "T L D R"],
+    [/\bmax\(/g, "the larger of ("], [/\bmin\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
+    [/\s*(?<![<>!=])=(?!=)\s*/g, " equals "], [/\)\s*\/\s*/g, ") over "], [/≈\s*/g, "about "], [/\s*→\s*/g, " to "],
+    [/±\s*/g, "plus or minus "], [/≥\s*/g, "at least "], [/≤\s*/g, "at most "], [/\s*Available:\s*\S+/g, ""],
+    [/Δ/g, "delta "], [/\s*÷\s*/g, " divided by "], [/√\s*/g, "the square root of "], [/[∑Σ]/g, "the sum of "],
+    [/μ/g, "mu "], [/σ/g, "sigma "], [/τ/g, "tau "], [/α/g, "alpha "], [/β/g, "beta "], [/γ/g, "gamma "], [/λ/g, "lambda "],
+    [/θ/g, "theta "], [/ε/g, "epsilon "], [/π/g, "pi "], [/ρ/g, "rho "], [/ω/g, "omega "], [/δ/g, "delta "], [/η/g, "eta "],
+    [/≠\s*/g, "is not "], [/∝\s*/g, "is proportional to "], [/(\w)³/g, "$1 cubed"], [/₀/g, " zero"], [/₁/g, " one"],
+    [/₂/g, " two"], [/₃/g, " three"], [/ₙ/g, " n"], [/ᵢ/g, " i"], [/ₜ/g, " t"],
+    [/https?:\/\/\S+/g, ""], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
+    [/(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b/g, " dot $1"]];
+  function clean(t) { t = (t || "").replace(/\s+/g, " ").trim(); SAID.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, " ").trim(); }
+  function cells(row) { return Array.prototype.map.call(row.cells, function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); }); }
+  function tableSaid(el) {
+    var rows = Array.prototype.map.call(el.rows, cells), head = el.tHead && (el.tHead.innerText || "").trim();
+    if (!rows.length) return "";
+    if (!head) return rows.filter(function (r) { return r.some(Boolean); }).map(function (r) { return r.filter(Boolean).join(": ").replace(/\.$/, "") + "."; }).join(" ");
+    var h = rows[0];
+    return rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
+      var parts = [r[0]];
+      for (var i = 1; i < r.length; i++) if (r[i]) parts.push((h[i] ? h[i] + ": " + r[i] : r[i]).replace(/\.$/, ""));
+      return parts.filter(Boolean).join(", ").replace(/\.$/, "") + ".";
+    }).join(" ");
+  }
+  function saidOf(el) {
+    var t = el.tagName;
+    if (t === "PRE") return "";
+    if (el.closest(".mast") && /^Companions/.test((el.innerText || "").trim())) return "";
+    var s = t === "TABLE" ? tableSaid(el) : (el.innerText || el.textContent || "");
+    if (t === "LI" && el.querySelector("ul, ol")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol"), function (x) { x.remove(); }); s = cl.textContent; }
+    if (t === "H2" || t === "H3") s = s.replace(/^[IVXLC]+\.\s+/, "");
+    var h2 = el.closest("section") && el.closest("section").querySelector("h2");
+    if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
+    return clean(s);
+  }
+  var VOICES = null;
+  function voices() {
+    if (VOICES) return VOICES;
+    var all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); });
+    var good = /Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Alex|Daniel|Karen|Moira|Serena|Arthur|Martha|Google US English|Google UK English|Aria|Jenny|Guy|Natural|Premium|Enhanced/i;
+    all.sort(function (a, b) { return (good.test(b.name) - good.test(a.name)) || (b.localService - a.localService); });
+    var pick = [], seen = {};
+    all.forEach(function (v) { if (pick.length < 3 && !seen[v.name]) { seen[v.name] = 1; pick.push(v); } });
+    VOICES = {body: pick[0] || null, table: pick[1] || pick[0] || null, figure: pick[2] || pick[1] || pick[0] || null,
+              pitch: pick.length < 2 ? {body: 1, table: 0.85, figure: 1.2} : {body: 1, table: 1, figure: 1}};
+    return VOICES;
+  }
+  function sentences(s) { return (s.match(/[^.!?;:]+[.!?;:]*\s*|[^.!?;:]+$/g) || [s]).reduce(function (a, x) {
+    if (a.length && (a[a.length - 1] + x).length < 180) a[a.length - 1] += x; else a.push(x); return a; }, []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var talk = null;
+  function speak(text, role, onPart, done) {
+    var parts = sentences(text), k = 0, V = voices();
+    function next() {
+      if (!talk || talk.dead) return;
+      if (k >= parts.length) { done(); return; }
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (V[role]) u.voice = V[role];
+      u.pitch = V.pitch[role]; u.rate = 1.0;
+      u.onend = function () { k++; onPart(k / parts.length); next(); };
+      u.onerror = function () { k++; next(); };
+      speechSynthesis.speak(u);
+    }
+    onPart(0); next();
+  }
+  function scrollTo(y, ms) {
+    var y0 = window.scrollY, t0 = performance.now();
+    (function step(now) { if (!talk || talk.dead) return; var p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+      window.scrollTo(0, y0 + (y - y0) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  function aloud() {
+    stop(); if (talk) { talk.dead = true; }
+    if (!window.speechSynthesis) { play(); return; }
+    speechSynthesis.cancel();
+    var els = blocks().filter(function (el) { return el.getBoundingClientRect().height >= 2; }), i = 0, vh = window.innerHeight, line = vh * LINE, me = {dead: false};
+    talk = me;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "Stop"; }
+    var l = document.getElementById("tele-line"); if (l) { l.style.top = Math.round(line) + "px"; l.hidden = false; }
+    addEventListener("wheel", quiet, {passive: true}); addEventListener("touchstart", quiet, {passive: true}); addEventListener("keydown", qkey);
+    var lit = null;
+    function mark(el) { if (lit) lit.classList.remove("tele-now"); lit = el; if (el) el.classList.add("tele-now"); }
+    function top(el) { return el.getBoundingClientRect().top + window.scrollY; }
+    function next() {
+      if (me.dead) return;
+      if (i >= els.length) { quiet(); return; }
+      var el = els[i++], r = el.getBoundingClientRect(), h = r.height, y = top(el);
+      var video = el.tagName === "VIDEO" ? el : el.querySelector("video");
+      var visual = video || el.tagName === "FIGURE" || /^svg$/i.test(el.tagName) || el.tagName === "IMG" || el.querySelector("svg, img");
+      if (visual) {
+        mark(el);
+        scrollTo(Math.max(0, y + h / 2 - vh / 2), 600);
+        var fc = el.tagName === "FIGURE" ? el.querySelector("figcaption") : (video && video.closest("figure") ? video.closest("figure").querySelector("figcaption") : null);
+        var cap = fc ? clean(fc.innerText).replace(/\s*\((?:no sound|silent)[^)]*\)/g, "") : "";
+        var after = function () {
+          if (!video) { setTimeout(next, cap ? 300 : 1800); return; }
+          video.muted = true; video.loop = false; video.currentTime = 0;
+          var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+          var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8, gone = false;
+          var go = function () { if (gone) return; gone = true; if (video.hasAttribute("loop")) video.loop = true; setTimeout(next, 400); };
+          video.onended = go; setTimeout(go, (dur + 1.5) * 1000);
+        };
+        setTimeout(function () { if (cap) speak(cap, "figure", function () {}, after); else after(); }, 650);
+        return;
+      }
+      var text = saidOf(el);
+      if (!text) { setTimeout(next, el.tagName === "PRE" ? 1200 : 0); return; }
+      mark(el);
+      scrollTo(Math.max(0, y - line), 450);
+      var role = el.tagName === "TABLE" ? "table" : "body";
+      setTimeout(function () {
+        speak(text, role, function (p) { if (h > vh * 0.3 && p > 0) scrollTo(Math.max(0, y - line + (h - 40) * p), 700); }, next);
+      }, 480);
+    }
+    function quiet() {
+      me.dead = true; if (talk === me) talk = null; speechSynthesis.cancel(); mark(null);
+      var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
+      var l = document.getElementById("tele-line"); if (l) l.hidden = true;
+      removeEventListener("wheel", quiet); removeEventListener("touchstart", quiet); removeEventListener("keydown", qkey);
+    }
+    function qkey(e) { if (e.key === "Escape") quiet(); }
+    me.quiet = quiet;
+    if (speechSynthesis.getVoices().length) next(); else { speechSynthesis.onvoiceschanged = function () { VOICES = null; speechSynthesis.onvoiceschanged = null; next(); }; setTimeout(function () { if (i === 0) next(); }, 1200); }
+  }
+  var plain = play;
+  play = function (opt) { if (opt && opt.voice) { aloud(); return null; } return plain(opt); };
+  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt, aloud: aloud, said: saidOf};
   var b = document.getElementById("tele");
-  if (b) b.addEventListener("click", function () { if (playing) stop(); else play(); });
+  if (b) b.addEventListener("click", function (e) {
+    if (talk) { talk.quiet(); return; }
+    if (playing) { stop(); return; }
+    if (e.shiftKey || !window.speechSynthesis) plain(); else aloud();
+  });
 })();
 </script>

@@ -124,9 +124,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 .tele:hover, .tele[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
 .tele-line { position: fixed; left: 0; right: 0; height: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); pointer-events: none; z-index: 15; }
 .tele-line[hidden] { display: none; }
+.tele-now { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 3px; }
 </style>
 
-<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Scroll at reading speed; each film plays when it reaches you. Esc, the wheel or a touch stops it.">Read along</button></div></div>
+<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Read the page aloud as it scrolls: the report in one voice, the tables in a second, the figures in a third; each film plays when it reaches you. Esc, the wheel or a touch stops it. Shift-click scrolls at reading pace without the voice.">Read aloud</button></div></div>
 <div class="tele-line" id="tele-line" hidden></div>
 <div class="wrap">
   <header class="mast">
@@ -221,7 +222,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 </style><div class="legend"><span class="chip"><i class="sw" style="background:var(--s4)"></i>crates dropped</span><span class="chip"><i class="sw" style="background:var(--s1)"></i>taken by the fallen tank&#x27;s own side</span><span class="chip"><i class="sw" style="background:var(--s2)"></i>taken by another side</span></div><div class="scroll"><svg viewBox="0 0 860 310" role="img" aria-label="Crates dropped and taken in eight matches"><text x="70" y="16" class="lab">each match: crates dropped (above) and takes (below: the fallen's own side, then another)</text><line x1="70.0" y1="26" x2="70.0" y2="270" class="zero"/><text x="70.0" y="286" class="tick" text-anchor="middle">0</text><line x1="230.0" y1="26" x2="230.0" y2="270" class="grid"/><text x="230.0" y="286" class="tick" text-anchor="middle">10</text><line x1="390.0" y1="26" x2="390.0" y2="270" class="grid"/><text x="390.0" y="286" class="tick" text-anchor="middle">20</text><line x1="550.0" y1="26" x2="550.0" y2="270" class="grid"/><text x="550.0" y="286" class="tick" text-anchor="middle">30</text><line x1="710.0" y1="26" x2="710.0" y2="270" class="grid"/><text x="710.0" y="286" class="tick" text-anchor="middle">40</text><text x="60" y="49" text-anchor="end">seed 0</text><g class="mk"><title>seed 0: 33 kills, 22 crates (339 shells), 24 takes (22 by the fallen&#x27;s side), 166 shells taken</title><rect x="70" y="34" width="352.0" height="9" rx="2" style="fill:var(--s4)"/><rect x="70" y="46" width="352.0" height="9" rx="2" style="fill:var(--s1)"/><rect x="423.0" y="46" width="31.0" height="9" rx="2" style="fill:var(--s2)"/><rect x="70" y="32" width="640" height="30" class="hit"/></g><text x="720" y="49" class="tick">166 shells moved</text><text x="60" y="79" text-anchor="end">seed 1</text><g class="mk"><title>seed 1: 38 kills, 29 crates (532 shells), 27 takes (21 by the fallen&#x27;s side), 171 shells taken</title><rect x="70" y="64" width="464.0" height="9" rx="2" style="fill:var(--s4)"/><rect x="70" y="76" width="336.0" height="9" rx="2" style="fill:var(--s1)"/><rect x="407.0" y="76" width="95.0" height="9" rx="2" style="fill:var(--s2)"/><rect x="70" y="62" width="640" height="30" class="hit"/></g><text x="720" y="79" class="tick">171 shells moved</text><text x="60" y="109" text-anchor="end">seed 2</text><g class="mk"><title>seed 2: 30 kills, 22 crates (379 shells), 32 takes (31 by the fallen&#x27;s side), 270 shells taken</title><rect x="70" y="94" width="352.0" height="9" rx="2" style="fill:var(--s4)"/><rect x="70" y="106" width="496.0" height="9" rx="2" style="fill:var(--s1)"/><rect x="567.0" y="106" width="15.0" height="9" rx="2" style="fill:var(--s2)"/><rect x="70" y="92" width="640" height="30" class="hit"/></g><text x="720" y="109" class="tick">270 shells moved</text><text x="60" y="139" text-anchor="end">seed 3</text><g class="mk"><title>seed 3: 30 kills, 22 crates (377 shells), 28 takes (25 by the fallen&#x27;s side), 249 shells taken</title><rect x="70" y="124" width="352.0" height="9" rx="2" style="fill:var(--s4)"/><rect x="70" y="136" width="400.0" height="9" rx="2" style="fill:var(--s1)"/><rect x="471.0" y="136" width="47.0" height="9" rx="2" style="fill:var(--s2)"/><rect x="70" y="122" width="640" height="30" class="hit"/></g><text x="720" y="139" class="tick">249 shells moved</text><text x="60" y="169" text-anchor="end">seed 4</text><g class="mk"><title>seed 4: 28 kills, 18 crates (327 shells), 18 takes (13 by the fallen&#x27;s side), 97 shells taken</title><rect x="70" y="154" width="288.0" height="9" rx="2" style="fill:var(--s4)"/><rect x="70" y="166" width="208.0" height="9" rx="2" style="fill:var(--s1)"/><rect x="279.0" y="166" width="79.0" height="9" rx="2" style="fill:var(--s2)"/><rect x="70" y="152" width="640" height="30" class="hit"/></g><text x="720" y="169" class="tick">97 shells moved</text><text x="60" y="199" text-anchor="end">seed 5</text><g class="mk"><title>seed 5: 29 kills, 23 crates (462 shells), 36 takes (28 by the fallen&#x27;s side), 198 shells taken</title><rect x="70" y="184" width="368.0" height="9" rx="2" style="fill:var(--s4)"/><rect x="70" y="196" width="448.0" height="9" rx="2" style="fill:var(--s1)"/><rect x="519.0" y="196" width="127.0" height="9" rx="2" style="fill:var(--s2)"/><rect x="70" y="182" width="640" height="30" class="hit"/></g><text x="720" y="199" class="tick">198 shells moved</text><text x="60" y="229" text-anchor="end">seed 6</text><g class="mk"><title>seed 6: 32 kills, 20 crates (363 shells), 19 takes (10 by the fallen&#x27;s side), 121 shells taken</title><rect x="70" y="214" width="320.0" height="9" rx="2" style="fill:var(--s4)"/><rect x="70" y="226" width="160.0" height="9" rx="2" style="fill:var(--s1)"/><rect x="231.0" y="226" width="143.0" height="9" rx="2" style="fill:var(--s2)"/><rect x="70" y="212" width="640" height="30" class="hit"/></g><text x="720" y="229" class="tick">121 shells moved</text><text x="60" y="259" text-anchor="end">seed 7</text><g class="mk"><title>seed 7: 39 kills, 27 crates (505 shells), 28 takes (24 by the fallen&#x27;s side), 278 shells taken</title><rect x="70" y="244" width="432.0" height="9" rx="2" style="fill:var(--s4)"/><rect x="70" y="256" width="384.0" height="9" rx="2" style="fill:var(--s1)"/><rect x="455.0" y="256" width="63.0" height="9" rx="2" style="fill:var(--s2)"/><rect x="70" y="242" width="640" height="30" class="hit"/></g><text x="720" y="259" class="tick">278 shells moved</text></svg></div></div><p class="note">Fig. 4. Eight matches of naval, sixteen bots in three teams, three respawns, eight minutes (treadcore-brain's <code>crate_count</code>): crates dropped, takes by the fallen tank's own side and by another, and the shells moved.</p><p>A match kills 28 to 39 tanks and leaves 18 to 29 crates (a tank with nothing aboard leaves none). Most crates go to the fallen tank's own side, 10 to 31 takes a match against 1 to 9 by another side. The likely reason is the revive: an ally drives onto the wreck to mend it and stands on its crate, so the rescuer leaves full and the rescued tank comes back empty and drives home. Paul has decided that this is the rule: first to the wreck gets it. Whether <code>crate_reach</code> helps was the census's question, with <code>crate_reach = 0</code> as its control (run r0365: 55 seeds, 900 s, every map, three respawns, on whitewolf). Turning the detour off scored +2.71 ± 1.73 over the default of 10, inside the noise. So the census shows no gain from <code>crate_reach</code>. Six maps read outside the noise, five of them for 0 (europe +14.0, fortressislesx +14.2, fortressisles2 +10.5, proving +9.4, generated +4.5) and atlantic for 10 (−9.4), but each over only three or four seeds. The weight stays 10, because only Paul changes it (see VII).</p></section><section id="svi"><h2>VI. What the gauntlet says</h2><p>crucible's 24 gauntlet files name none of the new switches, and the gauntlet A/B (main's crucible against the branch's, 256 runs a file, calber) read them all the same as main to the bit, before the rise and after it. P4, which names none of them either, reads as trial 0018 run for run. treadcore's workspace passes: the sim's 76 tests (two new), the brain's 203 (one new, and <code>crate_count</code> ignored), the client's 34.</p></section><section id="svii"><h2>VII. Paul's to decide</h2><ol><li>~~<strong>Merge treadcore PR #1, then PR #2.</strong>~~ <strong>Done, 3 December</strong> (Paul: "do it. merge. in order."): #1 as 9c9cf9a, #2 as 42ba12d; treadcore main is game 13. The planner replayed the CPU line's promotion onto it (ba13ccf); the nine game-12 weights jobs still queued went to <code>stopped/</code>; the census <code>crate_reach = 0</code> against the defaults is r0365 (55 seeds × 3, 900 s, every map, read only); the families read <code>defaults@ba13ccf</code> at the planner's next top-up. Version brain-2 saw b217fff on main and began draining the GPU islands at 14:01. It finished at 16:02: M0083 stood as the old home's last generation, and the three islands built the NEAR home at 42ba12d, held all 24 gauntlet files at their floors (mean shares 0.823 to 0.844), and train in it again.</li><li><strong>P5 into training.</strong> An endless file teaches the islands the loop. It goes in crucible's <code>gauntlet/</code> as a training task now that brain-2 is running.</li><li><strong><code>crate_reach</code>.</strong> The census (r0365) shows no gain from the detour at 10. Turning it off read +2.71 ± 1.73 over 55 seeds, inside the noise, and leaning toward 0. You can keep 10, set it to 0, or ask for a wider census (more seeds on the six maps that read outside the noise, or 20 against 10).</li><li>~~<strong>The revive's price.</strong>~~ <strong>Decided, 3 December</strong> (Paul: "first to the wreck gets it."): as built, the first tank to reach the wreck takes its crate, the reviver too, and the revived tank comes back with nothing. Recorded in treadcore's LR 165 and CI-112 (pull request #3, documentation only).</li></ol></section><section id="references"><h2>References</h2><p>[1] orrery, <em>Taking the House</em>, lab report, 3 December 2026.</p><p>[2] treadcore, LR 165, CI-112, journal 0140; pull requests #1 and #2, 3 December 2026.</p><p>[3] K. O. Stanley, J. Lehman, and L. Soros, "Open-endedness: the last grand challenge you've never heard of," <em>O'Reilly Radar</em>, 2017.</p><p>[4] A. Y. Ng, D. Harada, and S. Russell, "Policy invariance under reward transformations: theory and application to reward shaping," <em>Proc. ICML</em>, pp. 278–287, 1999.</p></section>
   </main>
   <footer>
-    <p>Paul Richeson, 28 October 2026. MIT licensed, as orrery. The Markdown original and the example's source are in orrery: <code>docs/appkit-gui-lab-report.md</code> and <code>docs/appkit-example/</code>.</p>
+    <p>Paul Richeson, 3 December 2026. MIT licensed. The Markdown original: <code>endless-lab-report.md</code>.</p>
   </footer>
 </div>
 
@@ -291,7 +292,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   function stop() {
     if (!playing) return;
     cancelAnimationFrame(raf); playing = null;
-    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read along"; }
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
     var l = document.getElementById("tele-line"); if (l) l.hidden = true;
     removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", key);
   }
@@ -322,8 +323,147 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
     raf = requestAnimationFrame(step);
     return tl;
   }
-  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt};
+  /* READ ALOUD (Paul, 7 December: "each lab report can be auto read when clicking the read aloud and scroll button
+     ... different voices for tables, and figure descriptions, from main content"). The same blocks in the same order
+     as the timeline, said by the browser's own voices: the report in one, a table in a second, a figure's caption in a
+     third. THE PAGE WAITS FOR THE VOICE: a block scrolls through the reading line as its sentences are said, a film is
+     played to its end, and only then does the next block come. What is said is what tools/report/teleprompt.py says
+     (said(), table_said()): code and the companions are left to the eye. */
+  var SAID = [[/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
+    [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/#(?=\d)/g, "number "],
+    [/−\s*/g, "minus "], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
+    [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
+    [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],
+    [/(\d)\s?GiB\b/g, "$1 gibibytes"], [/(\d)\s?MiB\b/g, "$1 mebibytes"], [/(\d)\s?KiB\b/g, "$1 kibibytes"], [/\bkWh\b/g, "kilowatt hours"], [/(\d)\s?°C\b/g, "$1 degrees Celsius"], [/(\d)\s?°F\b/g, "$1 degrees Fahrenheit"], [/(\d) s\b/g, "$1 seconds"], [/(\d) ms\b/g, "$1 milliseconds"], [/\bTL;DR\b/g, "T L D R"],
+    [/\bmax\(/g, "the larger of ("], [/\bmin\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
+    [/\s*(?<![<>!=])=(?!=)\s*/g, " equals "], [/\)\s*\/\s*/g, ") over "], [/≈\s*/g, "about "], [/\s*→\s*/g, " to "],
+    [/±\s*/g, "plus or minus "], [/≥\s*/g, "at least "], [/≤\s*/g, "at most "], [/\s*Available:\s*\S+/g, ""],
+    [/Δ/g, "delta "], [/\s*÷\s*/g, " divided by "], [/√\s*/g, "the square root of "], [/[∑Σ]/g, "the sum of "],
+    [/μ/g, "mu "], [/σ/g, "sigma "], [/τ/g, "tau "], [/α/g, "alpha "], [/β/g, "beta "], [/γ/g, "gamma "], [/λ/g, "lambda "],
+    [/θ/g, "theta "], [/ε/g, "epsilon "], [/π/g, "pi "], [/ρ/g, "rho "], [/ω/g, "omega "], [/δ/g, "delta "], [/η/g, "eta "],
+    [/≠\s*/g, "is not "], [/∝\s*/g, "is proportional to "], [/(\w)³/g, "$1 cubed"], [/₀/g, " zero"], [/₁/g, " one"],
+    [/₂/g, " two"], [/₃/g, " three"], [/ₙ/g, " n"], [/ᵢ/g, " i"], [/ₜ/g, " t"],
+    [/https?:\/\/\S+/g, ""], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
+    [/(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b/g, " dot $1"]];
+  function clean(t) { t = (t || "").replace(/\s+/g, " ").trim(); SAID.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, " ").trim(); }
+  function cells(row) { return Array.prototype.map.call(row.cells, function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); }); }
+  function tableSaid(el) {
+    var rows = Array.prototype.map.call(el.rows, cells), head = el.tHead && (el.tHead.innerText || "").trim();
+    if (!rows.length) return "";
+    if (!head) return rows.filter(function (r) { return r.some(Boolean); }).map(function (r) { return r.filter(Boolean).join(": ").replace(/\.$/, "") + "."; }).join(" ");
+    var h = rows[0];
+    return rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
+      var parts = [r[0]];
+      for (var i = 1; i < r.length; i++) if (r[i]) parts.push((h[i] ? h[i] + ": " + r[i] : r[i]).replace(/\.$/, ""));
+      return parts.filter(Boolean).join(", ").replace(/\.$/, "") + ".";
+    }).join(" ");
+  }
+  function saidOf(el) {
+    var t = el.tagName;
+    if (t === "PRE") return "";
+    if (el.closest(".mast") && /^Companions/.test((el.innerText || "").trim())) return "";
+    var s = t === "TABLE" ? tableSaid(el) : (el.innerText || el.textContent || "");
+    if (t === "LI" && el.querySelector("ul, ol")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol"), function (x) { x.remove(); }); s = cl.textContent; }
+    if (t === "H2" || t === "H3") s = s.replace(/^[IVXLC]+\.\s+/, "");
+    var h2 = el.closest("section") && el.closest("section").querySelector("h2");
+    if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
+    return clean(s);
+  }
+  var VOICES = null;
+  function voices() {
+    if (VOICES) return VOICES;
+    var all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); });
+    var good = /Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Alex|Daniel|Karen|Moira|Serena|Arthur|Martha|Google US English|Google UK English|Aria|Jenny|Guy|Natural|Premium|Enhanced/i;
+    all.sort(function (a, b) { return (good.test(b.name) - good.test(a.name)) || (b.localService - a.localService); });
+    var pick = [], seen = {};
+    all.forEach(function (v) { if (pick.length < 3 && !seen[v.name]) { seen[v.name] = 1; pick.push(v); } });
+    VOICES = {body: pick[0] || null, table: pick[1] || pick[0] || null, figure: pick[2] || pick[1] || pick[0] || null,
+              pitch: pick.length < 2 ? {body: 1, table: 0.85, figure: 1.2} : {body: 1, table: 1, figure: 1}};
+    return VOICES;
+  }
+  function sentences(s) { return (s.match(/[^.!?;:]+[.!?;:]*\s*|[^.!?;:]+$/g) || [s]).reduce(function (a, x) {
+    if (a.length && (a[a.length - 1] + x).length < 180) a[a.length - 1] += x; else a.push(x); return a; }, []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var talk = null;
+  function speak(text, role, onPart, done) {
+    var parts = sentences(text), k = 0, V = voices();
+    function next() {
+      if (!talk || talk.dead) return;
+      if (k >= parts.length) { done(); return; }
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (V[role]) u.voice = V[role];
+      u.pitch = V.pitch[role]; u.rate = 1.0;
+      u.onend = function () { k++; onPart(k / parts.length); next(); };
+      u.onerror = function () { k++; next(); };
+      speechSynthesis.speak(u);
+    }
+    onPart(0); next();
+  }
+  function scrollTo(y, ms) {
+    var y0 = window.scrollY, t0 = performance.now();
+    (function step(now) { if (!talk || talk.dead) return; var p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+      window.scrollTo(0, y0 + (y - y0) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  function aloud() {
+    stop(); if (talk) { talk.dead = true; }
+    if (!window.speechSynthesis) { play(); return; }
+    speechSynthesis.cancel();
+    var els = blocks().filter(function (el) { return el.getBoundingClientRect().height >= 2; }), i = 0, vh = window.innerHeight, line = vh * LINE, me = {dead: false};
+    talk = me;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "Stop"; }
+    var l = document.getElementById("tele-line"); if (l) { l.style.top = Math.round(line) + "px"; l.hidden = false; }
+    addEventListener("wheel", quiet, {passive: true}); addEventListener("touchstart", quiet, {passive: true}); addEventListener("keydown", qkey);
+    var lit = null;
+    function mark(el) { if (lit) lit.classList.remove("tele-now"); lit = el; if (el) el.classList.add("tele-now"); }
+    function top(el) { return el.getBoundingClientRect().top + window.scrollY; }
+    function next() {
+      if (me.dead) return;
+      if (i >= els.length) { quiet(); return; }
+      var el = els[i++], r = el.getBoundingClientRect(), h = r.height, y = top(el);
+      var video = el.tagName === "VIDEO" ? el : el.querySelector("video");
+      var visual = video || el.tagName === "FIGURE" || /^svg$/i.test(el.tagName) || el.tagName === "IMG" || el.querySelector("svg, img");
+      if (visual) {
+        mark(el);
+        scrollTo(Math.max(0, y + h / 2 - vh / 2), 600);
+        var fc = el.tagName === "FIGURE" ? el.querySelector("figcaption") : (video && video.closest("figure") ? video.closest("figure").querySelector("figcaption") : null);
+        var cap = fc ? clean(fc.innerText).replace(/\s*\((?:no sound|silent)[^)]*\)/g, "") : "";
+        var after = function () {
+          if (!video) { setTimeout(next, cap ? 300 : 1800); return; }
+          video.muted = true; video.loop = false; video.currentTime = 0;
+          var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+          var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8, gone = false;
+          var go = function () { if (gone) return; gone = true; if (video.hasAttribute("loop")) video.loop = true; setTimeout(next, 400); };
+          video.onended = go; setTimeout(go, (dur + 1.5) * 1000);
+        };
+        setTimeout(function () { if (cap) speak(cap, "figure", function () {}, after); else after(); }, 650);
+        return;
+      }
+      var text = saidOf(el);
+      if (!text) { setTimeout(next, el.tagName === "PRE" ? 1200 : 0); return; }
+      mark(el);
+      scrollTo(Math.max(0, y - line), 450);
+      var role = el.tagName === "TABLE" ? "table" : "body";
+      setTimeout(function () {
+        speak(text, role, function (p) { if (h > vh * 0.3 && p > 0) scrollTo(Math.max(0, y - line + (h - 40) * p), 700); }, next);
+      }, 480);
+    }
+    function quiet() {
+      me.dead = true; if (talk === me) talk = null; speechSynthesis.cancel(); mark(null);
+      var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
+      var l = document.getElementById("tele-line"); if (l) l.hidden = true;
+      removeEventListener("wheel", quiet); removeEventListener("touchstart", quiet); removeEventListener("keydown", qkey);
+    }
+    function qkey(e) { if (e.key === "Escape") quiet(); }
+    me.quiet = quiet;
+    if (speechSynthesis.getVoices().length) next(); else { speechSynthesis.onvoiceschanged = function () { VOICES = null; speechSynthesis.onvoiceschanged = null; next(); }; setTimeout(function () { if (i === 0) next(); }, 1200); }
+  }
+  var plain = play;
+  play = function (opt) { if (opt && opt.voice) { aloud(); return null; } return plain(opt); };
+  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt, aloud: aloud, said: saidOf};
   var b = document.getElementById("tele");
-  if (b) b.addEventListener("click", function () { if (playing) stop(); else play(); });
+  if (b) b.addEventListener("click", function (e) {
+    if (talk) { talk.quiet(); return; }
+    if (playing) { stop(); return; }
+    if (e.shiftKey || !window.speechSynthesis) plain(); else aloud();
+  });
 })();
 </script>

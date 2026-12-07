@@ -1,17 +1,31 @@
 # A Dead Clock Battery and an Expired Certificate: Why jaguaribe Left the Fleet
 
-*Lab Report — IEEE Format · 1 November 2026*
+*Paul Richeson · Lab Report — IEEE Format · 1 November 2026*
 
-Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
+Paul Richeson, treadcore.org: producer, animator, writer, coder, implementer, developer, founder; Claude Code as the team pair (form and corrections of 7 December 2026 by Claude Opus 5.5). Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
 Companions: `tools/orchestrate.py` (the guard); `tools/fleet-queue.py` (the retries);
 `docs/copal-machines-lab-report.md` (how jaguaribe joined).
 
 ---
 
-## Abstract
+## Abstract: TL;DR, Question, Summary
 
-jaguaribe, a Supermicro X8DTL with two Xeon X5670s, did no work for 17 hours and 54 minutes
+<!-- form:front -->
+
+!html(jaguaribe-clock/form/seal.html)
+
+**TL;DR.** With the power off, jaguaribe's clock chip, on a dead battery, fell back to 2012, and chronyd stepped the clock forward 440,470,337.786 seconds (about 13.96 years) 26 seconds after boot. The SSH resets on all three Copal machines were a separate fault: an operator certificate that expired on 30 October, whose refusals drew OpenSSH 10.3's penalty drops.
+
+**Question.** Why did jaguaribe leave the fleet after the shutdown of 31 October, and were the SSH resets seen on all three Copal machines part of the same fault?
+
+**Summary.** jaguaribe, a Supermicro X8DTL with two Xeon X5670s, did no work from the fleet's shutdown on 31 October until the morning of 1 November. Paul found a CMOS error at the console and a dead clock battery. The machine's log shows it booted believing the date was 16 November 2012, its BIOS's own build date, and that chronyd stepped the clock forward 440,470,337.786 seconds, about 13.96 years, 26 seconds after boot; file times under /etc show two boots on the wrong clock, about 14 h 18 min apart. The date is now correct, and the chip and the system clock agree to the second, but the next loss of mains power will reset the chip again until the battery is replaced. The SSH resets were a second, separate fault: orrery's chat room dialed every machine every 4 seconds with an operator certificate that expired on 30 October; each refusal cost the Mac's address a penalty in OpenSSH 10.3, and sshd then dropped its connections, the keeper's among them: 104 drops on saskatchewan, 26 on columbia, 6 on jaguaribe. The three Ubuntu machines run OpenSSH 9.6 and logged none. With a guard against expired certificates in the chat room at about 07:59, the drops stopped; the certificate was renewed at 08:00, and there has been no refusal or drop since 08:00:24. A logging bug, a false "host back", had made the two faults look like one.
+
+!html(jaguaribe-clock/form/films.html)
+
+<!-- /form:front -->
+
+**Abstract.** jaguaribe, a Supermicro X8DTL with two Xeon X5670s, did no work for 17 hours and 54 minutes
 after the fleet's shutdown on 31 October. Paul found a CMOS error at the console and a dead
 clock battery. The machine's own log shows it booted believing the date was 16 November 2012,
 and that chronyd stepped the clock forward 440,470,337.786 seconds, about 13.96 years, 26
@@ -20,10 +34,28 @@ to the second. It is not fixed for good: the next loss of mains power will reset
 again until the battery is replaced.
 
 The logs also settled a second question. The SSH resets seen on all three Copal machines are
-not a network fault. orrery's chat room dialled every machine every 4 seconds with an operator
+not a network fault. orrery's chat room dialed every machine every 4 seconds with an operator
 certificate that expired on 30 October. Each refusal cost the Mac's address a penalty in
 OpenSSH 10.3, and sshd then dropped connections from that address, the keeper's among them.
 The three Ubuntu machines run OpenSSH 9.6, which has no such penalties, and logged none.
+
+<!-- form:passes -->
+
+## Three Passes: for a Five-Year-Old, for Everyone, for the Engineer
+
+**Like you are five.** Inside every computer is a tiny clock with its own little battery, like a watch, so it knows the day even when it is unplugged. One of our computers, jaguaribe, had a battery that had run out. When the fleet was switched off and the power went away, its clock forgot the day and woke up sure it was many years ago. A helper program asked a clock on the internet and put the date right in less than half a minute. But the next time the power goes, it will forget again, until someone puts in a new battery. At the same time, something else was wrong. The Mac kept knocking on every computer's door with a pass that had run out. Three of the doors were a newer kind that shuts out anyone who knocks with a bad pass too often, so they turned the Mac away, even for real work. Two problems, not one. (Figs. P1 and P2.)
+
+!html(jaguaribe-clock/form/pass1.html)
+
+**For everyone.** Four parties use jaguaribe: Paul at its console; the fleet's keeper, which sends it jobs over SSH; orrery's chat room on the Mac, which dials every machine every 4 seconds; and the time servers at pool.ntp.org. The board keeps the date in a clock chip that runs on a small battery, or on standby power, while the machine is off. In order: the fleet was shut down on 31 October and mains power went off; with a dead battery, the chip fell back to its BIOS's date in 2012; the machine booted on the wrong clock and never answered the keeper, and Paul found a CMOS error at its console; the boot that came back on 1 November was set right by chronyd, the clock service, 26 seconds after boot. Separately, the operator certificate had expired on 30 October. On the three Copal machines, OpenSSH 10.3 counted each refusal against the Mac and dropped its connections, the keeper's too. (Figs. P3 and P4.)
+
+!html(jaguaribe-clock/form/pass2.html)
+
+**For the engineer.** The parts: the clock chip, /sys/class/rtc/rtc0, keeps the date with the power off and sets the system clock at boot; chronyd, under makestep 1.0 3, steps the clock if it is over 1.0 s wrong in its first three updates, then rtcsync keeps the chip set. The step was D = T − S = 440,470,337.786 s, where T is pool.ntp.org's time and S the system clock's: D ≈ 13.96 years of 365.25 days. Inferred times count back on a steady chip: R ≈ B − (X − Y), where R is an event's real time, B the measured boot, X the chip's reading at that boot and Y its reading at the event. The second fault: sshd accepts a certificate only while A ≤ N ≤ E, where N is the time now, A the certificate's start and E its expiry, 19:30 on 30 October; past E, OpenSSH 10.3p1 refused each dial, penalized the Mac's address and dropped its connections. (Figs. P5 and P6.)
+
+!html(jaguaribe-clock/form/pass3.html)
+
+<!-- /form:passes -->
 
 ## I. Introduction
 
@@ -83,7 +115,7 @@ what Paul saw, would explain the hours after it. It does not explain that boot i
 Between boot and the step, 26 seconds here, `sshd` was already listening and the clock was 14
 years behind. Reasoned from how these checks work, and not tested: a certificate is not yet valid
 to it, HTTPS fails for `git fetch` and for packages, and a census stamped then sorts as 2012. If
-the internet were down at boot all of that would last until it returned. Here it did no harm. Nine
+the internet were down at boot, all of that would last until it returned. Here it did no harm. Nine
 files in `/etc` keep 2012 dates, harmlessly, and the build ran after the step.
 
 ### D. The SSH resets
@@ -138,7 +170,7 @@ The queue took jaguaribe back by itself, with no change to any record.
 
 1. **Replace the battery.** On this board that is most likely a CR2032; check the holder before
    buying. Then confirm the date in the BIOS.
-2. **If the BIOS offers it, stop it halting on errors**, so that a machine with no one at it still boots.
+2. **If the BIOS offers it, stop it from halting on errors**, so that a machine with no one at it still boots.
 3. **Decide how long the operator certificate should last.** Thirty days by Paul's decision (Section IV).
    Shorter is safer if the Mac is ever lost: write hours in `~/.copal/fleets/grove/cert-hours`, then press Renew.
 
@@ -154,7 +186,7 @@ Until the battery is in, leave the machine's mains power on, since the chip is k
   columbia keep under an hour of log, so an old step would no longer be there to find.
 - The penalties are shown to happen and to drop connections. How much of each unreachable count they
   explain was not separated from the machines' real absences.
-- The penalty settings themselves (`sshd -T`) need root and were not read; the behaviour is in the log.
+- The penalty settings themselves (`sshd -T`) need root and were not read; the behavior is in the log.
 
 ## VII. Future Work
 
@@ -162,3 +194,25 @@ Until the battery is in, leave the machine's mains power on, since the chip is k
 - Mend the false "host back".
 - The guard covers the chat room. The minute's survey and button presses still dial as they did.
 - A warning before the thirty days run out: the guard stops the penalties, but the chat room then goes quiet.
+
+<!-- form:data -->
+
+## Test Data and Simulations
+
+Everything was read as the ordinary user, with no change to the machine: jaguaribe's /var/log/messages, its clock chip in /sys/class/rtc/rtc0, its board in /sys/class/dmi/id, chrony's configuration, file times under /etc and ~/.fleet-queue, /proc/stat for the boot time, and the queue's events.jsonl; the other machines' logs and ssh -V for comparison. The clock's evidence is in single log lines: the first line of this boot, Nov 16 07:03:59 (2012), and chronyd's at 07:56:22, wrong by 440,470,337.786110 seconds; after the step, the chip and the system clock differed by 0 s. The refusals and penalty drops were counted in each machine's sshd log, over the minutes it still kept. The keeper's "host unreachable" events were counted in two windows of about equal length: from 29 October to the certificate's expiry at 19:30 on 30 October, and from then to 1 November. Nothing from before this boot could be read on Copal: its /var/log is a tmpfs.
+
+| Machine | OpenSSH | Refused certificates in its log | Penalty drops | "Host unreachable" before | "Host unreachable" after |
+|---|---|---|---|---|---|
+| saskatchewan | 10.3p1 | 338 in 29 minutes | 104 | 2 | 91 |
+| columbia | 10.3p1 | 82 in 7 minutes | 26 | 2 | 34 |
+| jaguaribe | 10.3p1 | 24 in 3 minutes | 6 | 2 | 14 |
+| calber | 9.6p1 | 0 in an hour | 0 | 2 | 1 |
+| boburner | 9.6p1 | 0 in an hour | 0 | 3 | 0 |
+| whitewolf | 9.6p1 | 0 in an hour | 0 | not counted | not counted |
+
+!html(jaguaribe-clock/form/data.html)
+
+Neither chart is a simulation. Fig. T1 is a replay of the penalty drops in the table above, and Fig. T2 a replay of its "host unreachable" counts after the expiry. The report's own computed figures are the step in years, 440,470,337.786 s ≈ 13.96 years of 365.25 days, and the inferred times in its timeline, counted back on the chip from the measured boot, R ≈ B − (X − Y) (Pass 3), on the assumption that the chip ran steadily (Section III.B).
+
+<!-- /form:data -->
+

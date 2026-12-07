@@ -65,6 +65,7 @@ hearth-auto|Holding the Room|Orreryq · the fleet · the watts set by a target, 
 hearth-response|The Room Turns|Orreryq · the fleet · a step of 428 W, the room's answer, and every disk and CPU beside it
 hearth-regulation|Keeping the Room|Orreryq · the fleet · how to use, read and look after the thermal regulation
 hearth-house|The House, Measured|Orreryq · the fleet · ten days of the fleet's heat, the doors and the oven taken out, and the figures the hold now uses
+hearth-soak|The Soak|Orreryq · the fleet · full tilt's hot day, last night's cooling and this morning's recovery: the house's heat capacity asked again for the hours
 local-signing|The Same Application Tomorrow|Orreryq · the console on a Mac · a signing identity of its own, and why macOS called every machine unreachable
 orreryq|The Orrery Q Process|Orreryq · the whole · every page, one CPU and one GPU generation traced, the net, the watts and where to step in
 film|A Film Beside Every Report|Orreryq · documentation · narration-timed film scripts, one storyboard drawn twice, recordings reenacted, and a standing directive
@@ -78,5 +79,7 @@ house|Taking the House|Orreryq · treadcore and crucible · shells on the road, 
 endless|The Endless Siege|Orreryq · treadcore and crucible · pillboxes that rise again, a learner that rises too, and crates in the game
 ready|Ready before the Fight|Orreryq · treadcore and crucible · home to mend and rearm before the fight, and the empty gun's house taken
 attention|Where the Tank Looks|Orreryq · treadcore and crucible · attention for a tank's senses, a generation locked, and a world for every tank
+the-net|The Net, Explained|Orreryq · the brain · the neural net that plays treadcore, from the outside in
+howto|How to Use Orrery|Orreryq · start here · the app, the fleet and the reports, from the logs and the live screens
 LIST
 python3 ../tools/report/collect.py

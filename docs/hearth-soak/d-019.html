@@ -1,0 +1,66 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.plf .box { fill: var(--tile); stroke: var(--line); stroke-width: 1.5; }
+.plf .box-on { fill: var(--tile); stroke: var(--s1); stroke-width: 2.5; }
+.plf .box-warn { fill: var(--tile); stroke: var(--s2); stroke-width: 2.5; }
+.plf .box-ok { fill: var(--tile); stroke: var(--s3); stroke-width: 2.5; }
+.plf .arr { stroke: var(--dim); stroke-width: 1.6; fill: none; marker-end: url(#hd); }
+.plf .arr-on { stroke: var(--s1); stroke-width: 2; fill: none; marker-end: url(#hd1); }
+.plf .t-h { font-size: 14px; font-weight: 600; }
+.plf .t-s { font-size: 12px; fill: var(--dim); }
+.plf .t-v { font-family: var(--mono); font-size: 12px; }
+</style><style>
+@keyframes sk-draw { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes sk-go { 0% { transform: translate(0px, 0px); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } }
+@keyframes sk-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes sk-lit { 0%, 100% { opacity: .25; } 5%, 30% { opacity: 1; } 36% { opacity: .25; } }
+@keyframes sk-grow { 0% { transform: scaleX(0); } 35%, 100% { transform: scaleX(1); } }
+@keyframes sk-rise { 0% { transform: scaleY(0); } 35%, 100% { transform: scaleY(1); } }
+@keyframes sk-level { 0%, 100% { transform: scaleY(var(--a, 1)); } 50% { transform: scaleY(var(--b, 1)); } }
+@keyframes sk-march { to { stroke-dashoffset: -24; } }
+.plf .sk-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sk-draw var(--dur, 10s) linear infinite; animation-delay: var(--d, 0s); }
+.plf .sk-go { animation: sk-go var(--dur, 3s) linear infinite; animation-delay: var(--d, 0s); }
+.plf .sk-pulse { animation: sk-pulse var(--dur, 2.4s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-lit { animation: sk-lit var(--dur, 12s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-grow { transform-box: fill-box; transform-origin: left center; animation: sk-grow var(--dur, 7s) ease-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-rise { transform-box: fill-box; transform-origin: center bottom; animation: sk-rise var(--dur, 7s) ease-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-level { transform-box: fill-box; transform-origin: center bottom; animation: sk-level var(--dur, 8s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-march { stroke-dasharray: 6 6; animation: sk-march var(--dur, 1.2s) linear infinite; }
+.plf .sk-march.back { animation-direction: reverse; }
+.plf g.col rect { fill: transparent; } .plf g.col:hover rect { fill: var(--ink); opacity: .07; }
+@keyframes sk-slot2 { 0%, 49.99% { opacity: 1; } 50.00%, 100% { opacity: 0; } }
+.plf .sk-slot2 { animation: sk-slot2 var(--dur, 12s) step-end infinite; animation-delay: var(--d, 0s); }
+@keyframes sk-slot4 { 0%, 24.99% { opacity: 1; } 25.00%, 100% { opacity: 0; } }
+.plf .sk-slot4 { animation: sk-slot4 var(--dur, 12s) step-end infinite; animation-delay: var(--d, 0s); }
+@keyframes sk-slot6 { 0%, 16.66% { opacity: 1; } 16.67%, 100% { opacity: 0; } }
+.plf .sk-slot6 { animation: sk-slot6 var(--dur, 12s) step-end infinite; animation-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  .plf .sk-draw { animation: none; stroke-dashoffset: 0; }
+  .plf .sk-go { animation: none; opacity: 0; }
+  .plf .sk-pulse, .plf .sk-lit { animation: none; opacity: 1; }
+  .plf .sk-grow, .plf .sk-rise, .plf .sk-level, .plf .sk-march { animation: none; transform: none; }
+  .plf .sk-slot2, .plf .sk-slot4, .plf .sk-slot6 { animation: none; opacity: 0; }
+  .plf .sk-slot2.keep, .plf .sk-slot4.keep, .plf .sk-slot6.keep { opacity: 1; }
+}
+</style><div class="scroll"><svg viewBox="0 0 900 226" role="img" aria-label="The two stores&#x27; two modes, animated: the fast one where the room moves alone, the slow one where room and walls move together."><defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--dim)"/></marker><marker id="hd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s1)"/></marker></defs><text x="20.0" y="20.0" text-anchor="start" class="halo " style="font-size:13.5px;fill:var(--ink);font-weight:700;">the fast mode: τ = 7.5 hours</text><text x="20.0" y="38.0" text-anchor="start" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">λ = -3.704e-05 per second; the shape (room, walls) = (1.00, -0.06)</text><line x1="70.0" y1="150.0" x2="170.0" y2="150.0" class="" style="stroke:var(--ink);stroke-width:1.2;"/><g class="sk-level" style="--a:1;--b:0.080;--dur:4s"><rect x="80.0" y="70.0" width="80" height="80.0" rx="3" style="fill:var(--ink);opacity:.75"/></g><text x="120.0" y="168.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">the room</text><text x="120.0" y="64.0" text-anchor="middle" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">+1.00</text><line x1="220.0" y1="150.0" x2="320.0" y2="150.0" class="" style="stroke:var(--ink);stroke-width:1.2;"/><g class="sk-level" style="--a:1;--b:0.080;--dur:4s"><rect x="230.0" y="150.0" width="80" height="4.7" rx="3" style="fill:var(--s4);opacity:.75"/></g><text x="270.0" y="172.7" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">the walls</text><text x="270.0" y="144.0" text-anchor="middle" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">-0.06</text><text x="20.0" y="196.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:400;">the room moves alone toward the walls; it is gone in a day</text><text x="20.0" y="212.0" text-anchor="start" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">(both bars shrink in 4 s here: a fast mode)</text><text x="460.0" y="20.0" text-anchor="start" class="halo " style="font-size:13.5px;fill:var(--ink);font-weight:700;">the slow mode: τ = 37.0 days</text><text x="460.0" y="38.0" text-anchor="start" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">λ = -3.128e-07 per second; the shape (room, walls) = (0.85, 1.00)</text><line x1="510.0" y1="150.0" x2="610.0" y2="150.0" class="" style="stroke:var(--ink);stroke-width:1.2;"/><g class="sk-level" style="--a:1;--b:0.920;--dur:14s"><rect x="520.0" y="82.1" width="80" height="67.9" rx="3" style="fill:var(--ink);opacity:.75"/></g><text x="560.0" y="168.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">the room</text><text x="560.0" y="76.1" text-anchor="middle" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">+0.85</text><line x1="660.0" y1="150.0" x2="760.0" y2="150.0" class="" style="stroke:var(--ink);stroke-width:1.2;"/><g class="sk-level" style="--a:1;--b:0.920;--dur:14s"><rect x="670.0" y="70.0" width="80" height="80.0" rx="3" style="fill:var(--s4);opacity:.75"/></g><text x="710.0" y="168.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:650;">the walls</text><text x="710.0" y="64.0" text-anchor="middle" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">+1.00</text><text x="460.0" y="196.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:400;">room and walls move together; it takes weeks</text><text x="460.0" y="212.0" text-anchor="start" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">(both shrink in 14 s here: the slow mode)</text></svg></div></div>

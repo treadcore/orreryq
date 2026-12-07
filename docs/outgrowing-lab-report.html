@@ -124,9 +124,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 .tele:hover, .tele[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
 .tele-line { position: fixed; left: 0; right: 0; height: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); pointer-events: none; z-index: 15; }
 .tele-line[hidden] { display: none; }
+.tele-now { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 3px; }
 </style>
 
-<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#six">IX</a><a href="#sx">X</a><a href="#sxi">XI</a><a href="#sxii">XII</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Scroll at reading speed; each film plays when it reaches you. Esc, the wheel or a touch stops it.">Read along</button></div></div>
+<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#six">IX</a><a href="#sx">X</a><a href="#sxi">XI</a><a href="#sxii">XII</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Read the page aloud as it scrolls: the report in one voice, the tables in a second, the figures in a third; each film plays when it reaches you. Esc, the wheel or a touch stops it. Shift-click scrolls at reading pace without the voice.">Read aloud</button></div></div>
 <div class="tele-line" id="tele-line" hidden></div>
 <div class="wrap">
   <header class="mast">
@@ -173,7 +174,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 <p class="note">Fig. 6. Job-hours a day: the three cards' (blue; at most 72 a day) and the CPU machines' (orange), with the day's energy beneath. The fleet was shut down on 31 October.</p><div class="table"><table><thead><tr><th>Since 28 October</th><th>GPU (3 cards)</th><th>CPU (about 10 machines)</th></tr></thead><tbody><tr><td>Job-hours</td><td>442.1 card-hours (25.5%)</td><td>1,290.3 machine-hours</td></tr><tr><td>Energy, cost at 17¢ a kWh</td><td>52.9 kWh (26.8%), $9.00</td><td>144.5 kWh, $24.56</td></tr><tr><td>Now, a day</td><td>about 70 card-hours, 8.3 kWh, $1.41</td><td>about 185 machine-hours, 23 kWh, $3.95</td></tr><tr><td>Since the world arena (3 Nov 23:00)</td><td>169.1 card-hours</td><td>—</td></tr><tr><td>Since the last milestone (4 Nov 05:42)</td><td>149.1 card-hours, about $4.20</td><td>—</td></tr><tr><td>What reached main</td><td>1 net file, by hand</td><td>32 generations, 12 moves of main</td></tr></tbody></table></div><p class="note">Table IV. Job-hours are each job's seconds on its machine, from <code>events.jsonl</code>; a CPU job uses the whole machine and a GPU job uses its card. Energy is the planner's tally (<code>plan/timeline-bins.json</code>): measured where a machine has a counter, and modelled where it has none, as on the Xeons. The price is power.json's guess until Paul sets his own.</p><p><strong>The cards are cheap, and lately they have bought nothing the game uses.</strong> The three cards draw about 8.3 kWh a day, $1.41 at the guessed price. That is a quarter of the fleet's energy, and they run near 99% of the time [2]. Since 28 October those hours bought the following:</p><ul><li><strong>15 milestones.</strong> Thirteen of them came in the first six and a half hours of the world arena.</li><li><strong>One shipped net, M0015 as the Gladiator, committed by hand.</strong> It is +4.99 ± 2.08 a seat better than the Duelist it replaced, and −2.53 ± 1.21 against the rules: a better opponent style, but not the brain.</li><li><strong>Four clone rounds</strong>, none better than the Scholar.</li><li><strong>The films and the Growth page.</strong></li></ul><p>Since M0015, the last thing that could ship, the cards have run 149 card-hours, about $4.20 of electricity, with no milestone, no ship and no read of any kind for the line.</p></section><section id="six"><h2>IX. Can it be justified?</h2><p><strong>In money, yes. In what it hands the game, not now. The honest justification is a change, not more hours.</strong> The cards would otherwise idle: a crucible job takes a card, not the CPU lanes on the same machines. So their cost is the electricity, about $1.41 a day, plus the attention their pages and films take. Against that, the arena has stood still for two days, and its exam cannot see the only direction left open to it. Six transitions, each small, each with a number to watch. None is built; each waits on Paul.</p><ol><li><strong>Make the exam able to see progress again.</strong> Read a champion against a milestone over decisive duels only, and require it to be no worse against the fixed yardstick. Or keep the exam and change the arena so that not losing is not enough: draws cost more than they do now, or the arena shrinks as the duel goes on. <em>Watch:</em> a milestone within a day, and the yardstick above 0.73.</li><li><strong>Point a card at what the line uses.</strong> The clone's training takes one to five minutes of card time and runs every 12 hours. More rounds with more recorded games, or imitation of the line's head for the Scholar, would turn card-hours into reads the game can use. <em>Watch:</em> a clone round within 2 errors of the Scholar.</li><li><strong>Or rest two of the three islands while the ladder stands.</strong> That saves about 5.5 kWh, roughly $0.95, a day, and keeps one island searching. This is the option if neither 1 nor 2 is wanted.</li><li><strong>Key the proof's pool on the line's dials, not its commit.</strong> Two heads with the same promotions over the same main are the same question. Pooling them would have kept 6 of the last 26 pools instead of starting again. <em>Watch:</em> commit-to-main time under the present median of 4.6 h.</li><li><strong>Say what was kept.</strong> Show the proof's read beside the held-out claim on the trailer, the montage, the Flow and the run detail, and shrink a claim before showing it. An empirical-Bayes shrinkage toward the line's own record of 0.28 is the simplest honest version [7]. <em>Watch:</em> nothing in orrery shows a claim without its proof.</li><li><strong>Read the brain against a fixed past self.</strong> Every number in section VI is a step, a line over the main before it. Once a week, read today's line against a frozen brain, such as main as it stood after score 1 (43f9f67). That tells "outgrowing past versions" in one number, as the islands' yardstick does for them [9]. <em>Watch:</em> that number, week on week.</li></ol><p>A smaller fault was found on the way. The bridge's comment calls its read paired, but its two errors are combined as if independent. That makes its bar stricter than the one written, so a real improvement is less likely to ship. Pairing the two censuses' seats would put the bar where the comment says it is.</p></section><section id="sx"><h2>X. Post-working reality</h2><p>The pipeline works. Questions are asked by themselves, read on machines nobody watches, committed, built everywhere, filmed and proved. What changes when a system works is the question it can be asked. Before, the question was whether it runs. Now it is what it keeps, and the record answers in three parts.</p><p><strong>What is kept is smaller than what is claimed.</strong> Each step's honest read, chosen for passing, overstates the step about three and a half times. The steps still add up: three generations since score 1 made main +1.6 a seat better, proved, and four more wait. A working system's improvements are real and modest, and an account that adds up claims will overstate them every time.</p><p><strong>Outgrowing yourself is fast, then hard, and can stop for reasons that are not about skill.</strong> The islands beat their past selves thirteen times in a night, and then made a past self that cannot lose. Whether a successor is better now depends on what the exam can see, not on how many hours it runs. The line has the same shape more slowly. Main's first moves through the proof were +1.4 to +3.2 a seat. Its recent ones are +0.7 to +0.9, and the line now waiting reads +0.45. Diminishing returns are what working looks like from inside, as the Red Queen's measurements found for coevolving populations long before this one [9].</p><p><strong>Transitions come from measurement, not more compute.</strong> Each of the six recommendations changes what is measured or where it is pooled; none adds hours. The cards are cheap enough to keep. What would justify them is a target they can still move, an exam that can see them move it, and a road from the result to the game that something actually travels.</p></section><section id="sxi"><h2>XI. What is not shown, and what is open</h2><ul><li><strong>The heads overlap.</strong> Lines that share generations are not independent reads, so the fit's ± 0.03 is too narrow. The ratio of sums (0.32) and the two single-generation cases agree with it.</li><li><strong>The units changed.</strong> A seat's score before 2 November, before 4 November at 13:00, and after, are three different measures. No sum here crosses those boundaries except the claimed-against-kept fit, which compares each line with its own proof at the same time.</li><li><strong>When main moved comes from one reflog</strong>, the coordinator's (this Mac's) record of its own pushes. The commits' dates cannot be used: a proof that passes fast-forwards main, and the commits keep the dates they were made on the line.</li><li><strong>Energy is partly modelled.</strong> The Xeons have no energy counter, and the cards' energy is the card's lane only. The host's CPU is counted in its CPU lane.</li><li><strong>No recommendation is built</strong>, and none has been read. The fixed-past-self read (6) needs a census that crosses dials added since score 1; how to seat old values in today's table is open.</li><li><strong>Clone round 5</strong> is due about 11:10 today and is not in Table II.</li></ul></section><section id="sxii"><h2>XII. How to make it again</h2><p><code>python3 -I tools/report/outgrowing.py QUEUE docs/outgrowing</code> reads the queue and treadcore's git, then writes <code>docs/outgrowing/data.json</code> and the six figures as inline SVG on the page's own colours. <code>sh tools/report/all.sh</code> builds this page with the rest. Figure colours: blue for the GPU, orange for the line, green for main. The light steps were deepened for the report's tan paper and validated for colour vision (worst pair ΔE 7.7, with every series labelled); the dark steps are the reference palette's (ΔE 9.4).</p></section><section id="references"><h2>References</h2><p>[1] orrery, <em>The Whole Line: One Table, Read by the Planner, orrery and This Report</em>, lab report, 1 November 2026.</p><p>[2] orrery, <em>The Duty Cycle: The Fleet That Trains the Bots Is 98% Busy and Waits on No One</em>, lab report, 5 November 2026, with addenda XIV to XVI.</p><p>[3] orrery, <em>Three Generations, Filmed: The Line from Question to Commit, a Crowd of Duels That Are Really Different, and Every Wire in Its Node's Colour</em>, lab report, 5 November 2026.</p><p>[4] C. D. Rosin and R. K. Belew, "New methods for competitive coevolution," <em>Evolutionary Computation</em>, vol. 5, no. 1, pp. 1–29, 1997.</p><p>[5] D. A. Pomerleau, "ALVINN: An autonomous land vehicle in a neural network," in <em>Advances in Neural Information Processing Systems 1</em>, D. S. Touretzky, Ed. San Mateo, CA: Morgan Kaufmann, 1989, pp. 305–313.</p><p>[6] J. P. A. Ioannidis, "Why most discovered true associations are inflated," <em>Epidemiology</em>, vol. 19, no. 5, pp. 640–648, 2008.</p><p>[7] B. Efron, "Tweedie's formula and selection bias," <em>Journal of the American Statistical Association</em>, vol. 106, no. 496, pp. 1602–1614, 2011.</p><p>[8] S. G. Ficici and J. B. Pollack, "Challenges in coevolutionary learning: Arms-race dynamics, open-endedness, and mediocre stable states," in <em>Artificial Life VI: Proc. 6th Int. Conf. Artificial Life</em>, C. Adami, R. K. Belew, H. Kitano, and C. E. Taylor, Eds. Cambridge, MA: MIT Press, 1998, pp. 238–247.</p><p>[9] D. Cliff and G. F. Miller, "Tracking the Red Queen: Measurements of adaptive progress in co-evolutionary simulations," in <em>Advances in Artificial Life: Proc. 3rd European Conf. Artificial Life (ECAL '95)</em>, Lecture Notes in Computer Science, vol. 929. Berlin: Springer, 1995, pp. 200–218.</p><p>[10] W. G. Cochran, "The combination of estimates from different experiments," <em>Biometrics</em>, vol. 10, no. 1, pp. 101–129, 1954.</p><p>[11] P. Armitage, C. K. McPherson, and B. C. Rowe, "Repeated significance tests on accumulating data," <em>Journal of the Royal Statistical Society, Series A</em>, vol. 132, no. 2, pp. 235–244, 1969.</p></section>
   </main>
   <footer>
-    <p>Paul Richeson, 28 October 2026. MIT licensed, as orrery. The Markdown original and the example's source are in orrery: <code>docs/appkit-gui-lab-report.md</code> and <code>docs/appkit-example/</code>.</p>
+    <p>Paul Richeson, 6 November 2026. MIT licensed. The Markdown original: <code>outgrowing-lab-report.md</code>.</p>
   </footer>
 </div>
 
@@ -243,7 +244,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   function stop() {
     if (!playing) return;
     cancelAnimationFrame(raf); playing = null;
-    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read along"; }
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
     var l = document.getElementById("tele-line"); if (l) l.hidden = true;
     removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", key);
   }
@@ -274,8 +275,147 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
     raf = requestAnimationFrame(step);
     return tl;
   }
-  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt};
+  /* READ ALOUD (Paul, 7 December: "each lab report can be auto read when clicking the read aloud and scroll button
+     ... different voices for tables, and figure descriptions, from main content"). The same blocks in the same order
+     as the timeline, said by the browser's own voices: the report in one, a table in a second, a figure's caption in a
+     third. THE PAGE WAITS FOR THE VOICE: a block scrolls through the reading line as its sentences are said, a film is
+     played to its end, and only then does the next block come. What is said is what tools/report/teleprompt.py says
+     (said(), table_said()): code and the companions are left to the eye. */
+  var SAID = [[/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
+    [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/#(?=\d)/g, "number "],
+    [/−\s*/g, "minus "], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
+    [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
+    [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],
+    [/(\d)\s?GiB\b/g, "$1 gibibytes"], [/(\d)\s?MiB\b/g, "$1 mebibytes"], [/(\d)\s?KiB\b/g, "$1 kibibytes"], [/\bkWh\b/g, "kilowatt hours"], [/(\d)\s?°C\b/g, "$1 degrees Celsius"], [/(\d)\s?°F\b/g, "$1 degrees Fahrenheit"], [/(\d) s\b/g, "$1 seconds"], [/(\d) ms\b/g, "$1 milliseconds"], [/\bTL;DR\b/g, "T L D R"],
+    [/\bmax\(/g, "the larger of ("], [/\bmin\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
+    [/\s*(?<![<>!=])=(?!=)\s*/g, " equals "], [/\)\s*\/\s*/g, ") over "], [/≈\s*/g, "about "], [/\s*→\s*/g, " to "],
+    [/±\s*/g, "plus or minus "], [/≥\s*/g, "at least "], [/≤\s*/g, "at most "], [/\s*Available:\s*\S+/g, ""],
+    [/Δ/g, "delta "], [/\s*÷\s*/g, " divided by "], [/√\s*/g, "the square root of "], [/[∑Σ]/g, "the sum of "],
+    [/μ/g, "mu "], [/σ/g, "sigma "], [/τ/g, "tau "], [/α/g, "alpha "], [/β/g, "beta "], [/γ/g, "gamma "], [/λ/g, "lambda "],
+    [/θ/g, "theta "], [/ε/g, "epsilon "], [/π/g, "pi "], [/ρ/g, "rho "], [/ω/g, "omega "], [/δ/g, "delta "], [/η/g, "eta "],
+    [/≠\s*/g, "is not "], [/∝\s*/g, "is proportional to "], [/(\w)³/g, "$1 cubed"], [/₀/g, " zero"], [/₁/g, " one"],
+    [/₂/g, " two"], [/₃/g, " three"], [/ₙ/g, " n"], [/ᵢ/g, " i"], [/ₜ/g, " t"],
+    [/https?:\/\/\S+/g, ""], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
+    [/(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b/g, " dot $1"]];
+  function clean(t) { t = (t || "").replace(/\s+/g, " ").trim(); SAID.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, " ").trim(); }
+  function cells(row) { return Array.prototype.map.call(row.cells, function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); }); }
+  function tableSaid(el) {
+    var rows = Array.prototype.map.call(el.rows, cells), head = el.tHead && (el.tHead.innerText || "").trim();
+    if (!rows.length) return "";
+    if (!head) return rows.filter(function (r) { return r.some(Boolean); }).map(function (r) { return r.filter(Boolean).join(": ").replace(/\.$/, "") + "."; }).join(" ");
+    var h = rows[0];
+    return rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
+      var parts = [r[0]];
+      for (var i = 1; i < r.length; i++) if (r[i]) parts.push((h[i] ? h[i] + ": " + r[i] : r[i]).replace(/\.$/, ""));
+      return parts.filter(Boolean).join(", ").replace(/\.$/, "") + ".";
+    }).join(" ");
+  }
+  function saidOf(el) {
+    var t = el.tagName;
+    if (t === "PRE") return "";
+    if (el.closest(".mast") && /^Companions/.test((el.innerText || "").trim())) return "";
+    var s = t === "TABLE" ? tableSaid(el) : (el.innerText || el.textContent || "");
+    if (t === "LI" && el.querySelector("ul, ol")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol"), function (x) { x.remove(); }); s = cl.textContent; }
+    if (t === "H2" || t === "H3") s = s.replace(/^[IVXLC]+\.\s+/, "");
+    var h2 = el.closest("section") && el.closest("section").querySelector("h2");
+    if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
+    return clean(s);
+  }
+  var VOICES = null;
+  function voices() {
+    if (VOICES) return VOICES;
+    var all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); });
+    var good = /Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Alex|Daniel|Karen|Moira|Serena|Arthur|Martha|Google US English|Google UK English|Aria|Jenny|Guy|Natural|Premium|Enhanced/i;
+    all.sort(function (a, b) { return (good.test(b.name) - good.test(a.name)) || (b.localService - a.localService); });
+    var pick = [], seen = {};
+    all.forEach(function (v) { if (pick.length < 3 && !seen[v.name]) { seen[v.name] = 1; pick.push(v); } });
+    VOICES = {body: pick[0] || null, table: pick[1] || pick[0] || null, figure: pick[2] || pick[1] || pick[0] || null,
+              pitch: pick.length < 2 ? {body: 1, table: 0.85, figure: 1.2} : {body: 1, table: 1, figure: 1}};
+    return VOICES;
+  }
+  function sentences(s) { return (s.match(/[^.!?;:]+[.!?;:]*\s*|[^.!?;:]+$/g) || [s]).reduce(function (a, x) {
+    if (a.length && (a[a.length - 1] + x).length < 180) a[a.length - 1] += x; else a.push(x); return a; }, []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var talk = null;
+  function speak(text, role, onPart, done) {
+    var parts = sentences(text), k = 0, V = voices();
+    function next() {
+      if (!talk || talk.dead) return;
+      if (k >= parts.length) { done(); return; }
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (V[role]) u.voice = V[role];
+      u.pitch = V.pitch[role]; u.rate = 1.0;
+      u.onend = function () { k++; onPart(k / parts.length); next(); };
+      u.onerror = function () { k++; next(); };
+      speechSynthesis.speak(u);
+    }
+    onPart(0); next();
+  }
+  function scrollTo(y, ms) {
+    var y0 = window.scrollY, t0 = performance.now();
+    (function step(now) { if (!talk || talk.dead) return; var p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+      window.scrollTo(0, y0 + (y - y0) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  function aloud() {
+    stop(); if (talk) { talk.dead = true; }
+    if (!window.speechSynthesis) { play(); return; }
+    speechSynthesis.cancel();
+    var els = blocks().filter(function (el) { return el.getBoundingClientRect().height >= 2; }), i = 0, vh = window.innerHeight, line = vh * LINE, me = {dead: false};
+    talk = me;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "Stop"; }
+    var l = document.getElementById("tele-line"); if (l) { l.style.top = Math.round(line) + "px"; l.hidden = false; }
+    addEventListener("wheel", quiet, {passive: true}); addEventListener("touchstart", quiet, {passive: true}); addEventListener("keydown", qkey);
+    var lit = null;
+    function mark(el) { if (lit) lit.classList.remove("tele-now"); lit = el; if (el) el.classList.add("tele-now"); }
+    function top(el) { return el.getBoundingClientRect().top + window.scrollY; }
+    function next() {
+      if (me.dead) return;
+      if (i >= els.length) { quiet(); return; }
+      var el = els[i++], r = el.getBoundingClientRect(), h = r.height, y = top(el);
+      var video = el.tagName === "VIDEO" ? el : el.querySelector("video");
+      var visual = video || el.tagName === "FIGURE" || /^svg$/i.test(el.tagName) || el.tagName === "IMG" || el.querySelector("svg, img");
+      if (visual) {
+        mark(el);
+        scrollTo(Math.max(0, y + h / 2 - vh / 2), 600);
+        var fc = el.tagName === "FIGURE" ? el.querySelector("figcaption") : (video && video.closest("figure") ? video.closest("figure").querySelector("figcaption") : null);
+        var cap = fc ? clean(fc.innerText).replace(/\s*\((?:no sound|silent)[^)]*\)/g, "") : "";
+        var after = function () {
+          if (!video) { setTimeout(next, cap ? 300 : 1800); return; }
+          video.muted = true; video.loop = false; video.currentTime = 0;
+          var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+          var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8, gone = false;
+          var go = function () { if (gone) return; gone = true; if (video.hasAttribute("loop")) video.loop = true; setTimeout(next, 400); };
+          video.onended = go; setTimeout(go, (dur + 1.5) * 1000);
+        };
+        setTimeout(function () { if (cap) speak(cap, "figure", function () {}, after); else after(); }, 650);
+        return;
+      }
+      var text = saidOf(el);
+      if (!text) { setTimeout(next, el.tagName === "PRE" ? 1200 : 0); return; }
+      mark(el);
+      scrollTo(Math.max(0, y - line), 450);
+      var role = el.tagName === "TABLE" ? "table" : "body";
+      setTimeout(function () {
+        speak(text, role, function (p) { if (h > vh * 0.3 && p > 0) scrollTo(Math.max(0, y - line + (h - 40) * p), 700); }, next);
+      }, 480);
+    }
+    function quiet() {
+      me.dead = true; if (talk === me) talk = null; speechSynthesis.cancel(); mark(null);
+      var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
+      var l = document.getElementById("tele-line"); if (l) l.hidden = true;
+      removeEventListener("wheel", quiet); removeEventListener("touchstart", quiet); removeEventListener("keydown", qkey);
+    }
+    function qkey(e) { if (e.key === "Escape") quiet(); }
+    me.quiet = quiet;
+    if (speechSynthesis.getVoices().length) next(); else { speechSynthesis.onvoiceschanged = function () { VOICES = null; speechSynthesis.onvoiceschanged = null; next(); }; setTimeout(function () { if (i === 0) next(); }, 1200); }
+  }
+  var plain = play;
+  play = function (opt) { if (opt && opt.voice) { aloud(); return null; } return plain(opt); };
+  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt, aloud: aloud, said: saidOf};
   var b = document.getElementById("tele");
-  if (b) b.addEventListener("click", function () { if (playing) stop(); else play(); });
+  if (b) b.addEventListener("click", function (e) {
+    if (talk) { talk.quiet(); return; }
+    if (playing) { stop(); return; }
+    if (e.shiftKey || !window.speechSynthesis) plain(); else aloud();
+  });
 })();
 </script>

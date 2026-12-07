@@ -69,6 +69,24 @@ Paul, 6 December 2026: "Every time we make YouTube, it should include our lab re
 4. **Test data and simulations**: a section of the measurements as tables, and a simulation, drawn from the same code that made the result wherever it can be, so the simulation is the work's own plan and not a model of it.
 5. **Stills first.** Every diagram is rendered as stills and looked at before it is animated.
 
+## Every report, the old ones too: the form given, the series, the sites
+
+Paul, 7 December 2026: "Apply the rules of YouTube video, explainer with two diagrams per paragraph, fixing grammar and spelling, of all the lab reports, where each lab report can be read aloud automatically when clicking the read-aloud-and-scroll button. Also make the scrolling videos, one for every lab report ... also do the three-pass intro for ELI5, Explanation, Engineering Details like the directive says. Do this for each project report, synchronously, one at a time, and hosted in the static HTML site on git for treadcore, Orreryq, Orrery, Copal, Parliament Chess ... make it a coherent video series showing a dependency order and watch order ... create that index, and a general categorization system for all these reports and videos ... all voice narrated (also different voices for tables and figure descriptions from main content)."
+
+1. **The catalog.** `docs/series/catalog.json` lists every lab report of the four projects (orrery `docs/*-lab-report.md`, treadcore `documentation/LAB-REPORT*.md`, Copal `docs/*lab-report.md`, Parliament Chess `docs/*lab-report.md`): its name, its folder, its page and its address on its site.
+2. **The form, one report at a time.** A report written before the form is given it by `tools/report/form-brief.md`: its words corrected (`tools/report/usspell.py --fix --unknown`, then a reader), its masthead in house form, and `NAME/form.json` written beside it (TL;DR, Question, Summary; the three passes; six UML diagrams, outside in; the test data, with a chart and a simulation or a replay of its numbers, said for which it is). `tools/report/form.py` draws the diagrams (`tools/report/uml.py`: story, use case, activity, component, sequence, state, bars, line; every frame a function of its time, the map of the four levels in the corner) and puts the form into the report between its markers, leaving the report's own argument as it was.
+3. **Three voices.** A read-along reads the report in its voice, every table in a second, every figure's and film's caption in a third, all three from the rotation (`docs/voices.json` keeps them under the report's name; the report's first voice is kept). The page's own **Read aloud** button does the same in the browser's voices: the report in one, the tables in a second, the figures in a third, the page scrolling through the reading line as each sentence is said, each film and diagram played to its end. Shift-click scrolls at reading pace without the voice.
+4. **The queue.** `tools/report/produce.py queue` takes every report whose form is in it and whose read-along is not made, one at a time: its page, its lines (`output/youtube/NAME/NAME-lines.txt`), its read-along, heard back and looked over, each answer in `docs/series/produced.json`. It can be stopped and started again.
+5. **The series.** `tools/report/series.py --build` writes `docs/series.md` and `docs/series.html`: the topics (the categorization: start here, the brain, the game, the fleet, the machines, the app, the house, the films, Copal, Parliament Chess), where to start, each topic's watch order, and the whole series in dependency order, each report after the ones it names as *watch first*.
+6. **The sites.** A report's page goes on its own project's site, built by the same page and bar:
+
+| Site | Repository and folder | How a page gets there |
+|---|---|---|
+| orreryq.com | orrery, the repository's root (`docs/` pages) | commit the page and its `NAME/form/`; `python3 tools/report/collect.py`; commit; push `main`; GitHub Pages builds it |
+| treadcore.org | treadcore, the repository's root (`documentation/` pages; `reports/` for orrery's posted ones) | a branch in a worktree (never `~/code/treadcore` in place), the page, its records (CHANGELOG, journal, check-in), a pull request that Paul merges |
+| copallinux.org | copal, `docs/` | commit the page and its folder on `main` from a worktree; push |
+| vonglurt.github.io/parliamentchess | chess, `docs/` | a worktree (the planner commits and pushes `~/code/chess` each pass); fast-forward `main`; push with the `gh` credential helper |
+
 ## The words: corrected, in US English
 
 1. **Every document is presented in correct English with US spelling, always**: the reports, this directive, the README, the pages, the YouTube descriptions, captions and narration, commit messages and comments. Color, gray, center, meter, license (noun and verb), defense, armor, behavior, favor, -ize and -yze, leveled, modeled, traveled, spelled, learned, program, catalog.

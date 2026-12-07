@@ -1,0 +1,64 @@
+The Soak: the narration, at 150 words a minute (7:59)
+
+[0:00] THREE TIMES WRONG
+Full tilt put the whole fleet to work: twelve hundred and seventy-one watts, all night. Orrery's balance said the room should rise eleven hundredths of a degree an hour. It stood still. Last night, with the heat cut, the room fell at a little over half the rate the balance said. This morning the balance said eighteen hours back to target. It took four point eight. What is the house holding?
+
+[0:31] TITLE
+The Soak. A hot night, a cut and a recovery: the house's heat capacity, asked again for the hours.
+
+[0:41] FORTY HOURS, THREE EXPERIMENTS
+Forty hours: the room above, the fleet's watts below. One: full tilt's night, the room flat at twenty-seven point six. Two: full tilt ends at eight minutes past eight. The hold cuts to about three hundred and sixty watts, and the room falls two point three degrees. Three: the climb back to target, in four point eight hours.
+
+[1:07] PASS ONE: LIKE YOU'RE FIVE
+Pass one, like you're five: a tub, a tap, and a sponge.
+
+[1:14] THE TUB
+Think of the room's warmth as water in a tub. The tap is the fleet. The hole is the walls and windows: the fuller the tub, the faster it leaks. The tub's width is the heat capacity. Orrery thought six point eight five million joules a degree.
+
+[1:35] THE SPONGE
+In the tub sits a sponge: the walls, the floor, the building, at about twenty-six point eight degrees. On full tilt's night it drank about two hundred and eighty watts. After the cut the room fell below it, and by dawn it gave three hundred and thirty-three watts back. This morning it still helped.
+
+[2:00] PASS TWO: THE WORKING PICTURE
+Pass two, the working picture: the experiments, and last night worked by hand.
+
+[2:07] ONE STORE, AS ORRERY HAS IT
+Orrery treats the room as one store of heat. The room and the outside are read. The fleet's watts come from a model. The daily fit sets the heat capacity, six point eight five megajoules a degree, the loss, sixty-three point six five watts a degree, the other heat, one hundred and seventy-two watts, and the sun. It is judged on its guess ten minutes ahead.
+
+[2:36] BY HAND: TWO POINTS
+Last night's cleanest three hours. With three hundred and sixty watts in and five degrees outside, the room was heading for thirteen point four. The gap shrank from thirteen point nine nine to thirteen point one four in three point one seven hours: a time constant of fifty point five hours. Times the loss, eleven point six megajoules a degree. Orrery's time constant is twenty-nine point nine.
+
+[3:06] BY HAND: THE SLOPE, AND THE SIMULATION
+The second way, the slope. At the night's mean room, the balance is eight hundred and sixty-four watts out. The room fell a quarter of a degree an hour, so the heat capacity is twelve point two. Orrery's figure says it should have fallen nearly half a degree. A simulation over the twenty lines gives eleven point eight. Three methods, one answer: about fifty hours, not thirty.
+
+[3:35] THE LEDGER: HEAT IN, HEAT OUT
+A ledger needs no model. Add the heat in, take the heat out. Last night the house gave up twenty-three point six megajoules as the room fell two point three degrees: ten point three a degree. This morning, one point seven. One store cannot be both. Two stores can.
+
+[3:57] PASS THREE: THE DERIVATION
+Pass three, the derivation: two stores, and the test that counts.
+
+[4:04] TWO STORES
+Two stores, joined by a pipe. The room: eleven point three megajoules a degree. The walls: one hundred and sixty-three, far larger and slower. Between them, three hundred and thirty-six watts a degree. The loss is kept, so two stores settle where one does. Their clocks: seven and a half hours, and thirty-seven days.
+
+[4:29] WHAT THE WALLS DID
+The filter carries the walls' temperature. It never sees it. Over full tilt's day they rose to twenty-six point eight four: twenty-three megajoules stored. When full tilt ended they drank four hundred and ninety-four watts from the room. At dawn they gave three hundred and thirty-three back.
+
+[4:50] THE TEST THAT COUNTS
+The test that counts. Figures fitted before the night predict it from twenty-five past eight, with no reading of the room after it. Orrery's one store falls a degree too far, and bottoms out ninety minutes late. One store for the hours does better. Two stores find the lowest at the right minute. Over the night and the morning they miss by thirteen hundredths of a degree. Orrery's figures, by eighty-seven.
+
+[5:21] THE BEST HEAT CAPACITY GROWS WITH THE HORIZON
+Why did Orrery's fit miss this? It is scored ten minutes ahead. Scan one store's heat capacity at each horizon: one hour ahead, the best is eight. Six hours, twelve. Twelve hours, fourteen. One store would have one best at every horizon. A best that grows is the signature of a second, slower store.
+
+[5:45] THIS MORNING, FASTER THAN ANY MODEL
+This morning the room took four point eight hours to climb back. One store with Orrery's figures says eighteen. With the night's time constant, thirty-one. The room alone, against warm walls, eleven. No model gives four point eight. The walls gave about three point six megajoules, and some two hundred and seventy watts that nothing reads gave the rest: a house waking up on a Sunday.
+
+[6:14] THE NEW VALUES
+The new values. The heat capacity for the hours: twelve point three, not six point eight five. Or two stores: the room eleven point three, the walls one hundred and sixty-three. The time constant: fifty-four hours, or seven and a half hours and thirty-seven days. The loss, the other heat and the sun are kept. On the unseen hours the misses are eighty-seven hundredths of a degree, thirty-five, and thirteen.
+
+[6:45] FOR PAUL TO DECIDE
+What is Paul's to decide. Keep six point eight five. Or about ten: the best at one to three hours, the hold's own horizon, and the smallest change that follows the evidence. Or twelve to thirteen, which answers slopes hardest and risks overshoot. Or carry two stores in the hold: larger, and not yet proved. And the mornings may need heat of their own.
+
+[7:13] DONE, AND NOT DONE
+What is done, and what is not. Last night, worked by hand three ways. The house asked again for the hours, as one store and as two. Boeing Field on the heat diagram, not yet installed. Not settled: the loss against the other heat. The size of the walls. A test of thirteen starts. And a morning's heat, inferred, not read.
+
+[7:40] THE CLOSE, AND THE CREDITS
+For the hours the hold acts in, the house holds about twice the heat Orrery thinks it does. Behind the room stands a second, slower store: the walls, drinking heat on a hot day and giving it back at dawn.

@@ -1,0 +1,524 @@
+{
+ "name": "cuda-node",
+ "category": "the-machines",
+ "series_title": "Making calber a CUDA Node over SSH",
+ "one_line": "How one script, run over SSH, made a GTX 1080 Ti machine on Ubuntu 24.04 a CUDA node, and why each version was held back for a Pascal card.",
+ "prereqs": [
+  "copal-legacy-bios",
+  "copal-card-from-linux"
+ ],
+ "keywords": [
+  "CUDA 12.9",
+  "GTX 1080 Ti",
+  "Pascal",
+  "Ubuntu 24.04",
+  "NVIDIA driver 580",
+  "apt pinning",
+  "SSH",
+  "login banner"
+ ],
+ "tldr": "One script, tools/cuda-node.sh, run over SSH, made calber's GTX 1080 Ti a CUDA node on Ubuntu 24.04, keeping Ubuntu's 580-server driver and adding CUDA 12.9, the last toolkit for Pascal; the card reported compute 6.1, 28 SMs and 10.9 GB, and added a million floats correctly.",
+ "question": "How can a GTX 1080 Ti machine be made a CUDA node from the Mac over SSH, with one script that can be run again, on a setup NVIDIA still supports for Pascal?",
+ "summary": "calber, an Intel Core i7-9700F with a GTX 1080 Ti, was taken from Omarchy to Ubuntu 24.04 LTS, installed over the network from a Copal stick's boot menu. The card set the versions: NVIDIA's driver and CUDA are built for glibc, so not Copal (Alpine, musl); the 580 series is Pascal's last driver and CUDA 12 its last toolkit; NVIDIA's repository for Ubuntu 26.04 carries only CUDA 13, so the release is 24.04. Ubuntu's installer, with \"third-party\" ticked, had already put in the 580-server driver with Ubuntu's prebuilt, signed modules. tools/cuda-node.sh keeps it, adds nvidia-smi, pins NVIDIA's repository at priority 100 against Ubuntu's 500, installs CUDA 12.9 (12.9.2: 7.3 GB on disk, about 215 new packages, about 8 to 9 minutes), and ends with a CUDA program compiled for the card: compute 6.1, 28 SMs, 10.9 GB, and a vector add of 1,048,576 floats, correct. The toolkit step looked stopped for five minutes; measured over SSH, it was downloading at 7.7 MB a second, with apt's progress hidden by the quiet flag the script passed it, and the script now shows it. After a reboot, SSH answered 25 s after the machine went down, and the driver, nvcc and a CUDA program all worked as user. A login banner, now topnotch, replaced Ubuntu's advertising and holds the release. The second node, boburner, with a GTX 1070 Ti, got the same driver, 580.178.04, through Ubuntu's transitional 535 names and passed the same check (19 SMs, 7.9 GB), but the script named its branch as 535: it should read the loaded module instead.",
+ "passes": [
+  {
+   "text": "Some computers have a special part, a graphics card, that can do a great many small sums all at once. Ours is an older card. The company that makes it has newer helper programs, but the newest ones no longer work with a card this old. So we picked the last versions that still do, and put a lock on them, so a newer one cannot slip in by mistake. Then one list of steps, sent from the Mac across the room, set the whole machine up by itself. At the end it did a test: it added a million pairs of numbers on the card, and every answer was right. Once, the screen showed nothing for five minutes, and it looked stuck. It was really fetching a very big download. Now it says what it is doing.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "An older card, made ready for work",
+     "caption": "The big picture: an older card, versions that still fit it, steps sent from the Mac, and a test that comes out right.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "An older graphics card"
+      },
+      {
+       "icon": "lock",
+       "label": "Versions that still fit it"
+      },
+      {
+       "icon": "laptop",
+       "label": "Steps sent from the Mac"
+      },
+      {
+       "icon": "check",
+       "label": "A million sums, all right"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "It looked stuck, but it was busy",
+     "caption": "A second picture: five quiet minutes looked like a stop; a look at the machine found a download, and now the script shows it.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "Five quiet minutes"
+      },
+      {
+       "icon": "search",
+       "label": "Look at the machine"
+      },
+      {
+       "icon": "network",
+       "label": "Downloading all along"
+      },
+      {
+       "icon": "check",
+       "label": "Now it shows its progress"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties take part: Paul, who runs the script; the Mac, the fleet's console, which reaches calber over SSH; Ubuntu's archive, which supplies the driver; and NVIDIA's repository, which supplies the CUDA toolkit. The card decides the versions. CUDA needs NVIDIA's own driver, built for glibc, so the node runs Ubuntu, not Copal; the 580 driver series is Pascal's last and CUDA 12 its last toolkit, and NVIDIA offers only CUDA 13 for Ubuntu 26.04, so the release is 24.04. In order, tools/cuda-node.sh checks the system and the card, keeps the driver Ubuntu's installer put in, adds NVIDIA's repository at a priority too low to replace that driver, installs CUDA 12.9, puts it on every login's path, and proves it: nvidia-smi, then a CUDA program compiled for the card and run. Every step checks before it acts, so the script can be run again, on this node and the next.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses calber's setup, and for what",
+     "caption": "UML use cases, the outside: Paul, the Mac, Ubuntu's archive and NVIDIA's repository, and what each does for the CUDA node.",
+     "system": "calber, the CUDA node",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "side": "left"
+      },
+      {
+       "id": "ubuntu",
+       "label": "Ubuntu's archive",
+       "side": "right"
+      },
+      {
+       "id": "nvidia",
+       "label": "NVIDIA's repository",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "run",
+       "label": "Run cuda-node.sh"
+      },
+      {
+       "id": "ssh",
+       "label": "Log in over SSH"
+      },
+      {
+       "id": "check",
+       "label": "Check after a reboot"
+      },
+      {
+       "id": "driver",
+       "label": "Supply the 580 driver"
+      },
+      {
+       "id": "toolkit",
+       "label": "Supply CUDA 12.9"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "run"
+      ],
+      [
+       "mac",
+       "ssh"
+      ],
+      [
+       "mac",
+       "check"
+      ],
+      [
+       "ubuntu",
+       "driver"
+      ],
+      [
+       "nvidia",
+       "toolkit"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "What cuda-node.sh does, in order",
+     "caption": "UML activity, one level in: the script's steps from the checks to the test, with the installed driver as the one decision.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "sudo bash cuda-node.sh",
+       "kind": "start"
+      },
+      {
+       "id": "chk",
+       "label": "Check the system",
+       "sub": "24.04, NVIDIA GPU",
+       "kind": "action"
+      },
+      {
+       "id": "drv",
+       "label": "Driver installed?",
+       "kind": "decision"
+      },
+      {
+       "id": "keep",
+       "label": "Keep its branch",
+       "sub": "add nvidia-utils",
+       "kind": "action"
+      },
+      {
+       "id": "inst",
+       "label": "Install 580-server",
+       "sub": "prebuilt modules",
+       "kind": "action"
+      },
+      {
+       "id": "repo",
+       "label": "NVIDIA's repository",
+       "sub": "pinned at 100",
+       "kind": "action"
+      },
+      {
+       "id": "tk",
+       "label": "CUDA toolkit 12.9",
+       "sub": "and the paths",
+       "kind": "action"
+      },
+      {
+       "id": "test",
+       "label": "Test the card",
+       "sub": "nvidia-smi, nvcc",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Done: a CUDA node",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "chk"
+      },
+      {
+       "from": "chk",
+       "to": "drv"
+      },
+      {
+       "from": "drv",
+       "to": "keep",
+       "label": "yes"
+      },
+      {
+       "from": "drv",
+       "to": "inst",
+       "label": "no"
+      },
+      {
+       "from": "keep",
+       "to": "repo"
+      },
+      {
+       "from": "inst",
+       "to": "repo"
+      },
+      {
+       "from": "repo",
+       "to": "tk"
+      },
+      {
+       "from": "tk",
+       "to": "test"
+      },
+      {
+       "from": "test",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The parts: Ubuntu's 580-server driver, prebuilt and signed; cuda-node.sh, which keeps it and pins NVIDIA's repository at priority 100; and CUDA 12.9. apt installs the version whose source has the largest priority P: Ubuntu's archive has P = 500 and NVIDIA's has P = 100, so a package both carry comes from Ubuntu, and cuda-toolkit-12-9, which only NVIDIA carries, installs when named. Pascal bounds the driver series d: 525 ≤ d ≤ 580, where 525 is the floor at which CUDA 12's minor-version compatibility runs code built by 12.9, and 580 is Pascal's last series. The check, built for sm_61, computes each cᵢ as aᵢ plus bᵢ, the sum of arrays a and b, for i from 0 to N − 1, N = 1,048,576, every element compared. The quiet minutes were a download at rate r = ΔB ÷ Δt = 77 MB ÷ 10 s = 7.7 MB per second, where ΔB is what eno1 received in Δt.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The node's parts and what each hands the next",
+     "caption": "UML components, two levels in: the script, the two package sources, the driver, the toolkit and the card, and what each hands the next.",
+     "system": "calber, set up from the Mac",
+     "parts": [
+      {
+       "id": "ubuntu",
+       "label": "Ubuntu's archive",
+       "sub": "priority 500"
+      },
+      {
+       "id": "script",
+       "label": "cuda-node.sh",
+       "sub": "root, over SSH"
+      },
+      {
+       "id": "nvidia",
+       "label": "NVIDIA's repository",
+       "sub": "priority 100"
+      },
+      {
+       "id": "driver",
+       "label": "580-server driver",
+       "sub": "signed modules"
+      },
+      {
+       "id": "toolkit",
+       "label": "CUDA toolkit 12.9",
+       "sub": "12.9.2, 7.3 GB"
+      },
+      {
+       "id": "card",
+       "label": "GTX 1080 Ti",
+       "sub": "sm_61, 28 SMs"
+      }
+     ],
+     "links": [
+      {
+       "from": "ubuntu",
+       "to": "driver",
+       "label": "prebuilt"
+      },
+      {
+       "from": "script",
+       "to": "driver",
+       "label": "keeps it"
+      },
+      {
+       "from": "script",
+       "to": "toolkit",
+       "label": "installs"
+      },
+      {
+       "from": "nvidia",
+       "to": "toolkit",
+       "label": "when named"
+      },
+      {
+       "from": "driver",
+       "to": "card",
+       "label": "nvidia module"
+      },
+      {
+       "from": "toolkit",
+       "to": "card",
+       "label": "nvcc -arch=native"
+      }
+     ],
+     "formulas": [
+      [
+       "P(Ubuntu) = 500, P(NVIDIA) = 100",
+       "apt takes the source with the larger priority"
+      ],
+      [
+       "525 ≤ d ≤ 580",
+       "driver series d that runs CUDA 12.9 on Pascal"
+      ],
+      [
+       "compute 6.1 → sm_61",
+       "the target nvcc builds for this card"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The first run on calber, message by message",
+     "caption": "UML sequence, the innermost level: the first run in order, from the Mac's command to the card's answer and the last line.",
+     "lifelines": [
+      {
+       "id": "mac",
+       "label": "the Mac"
+      },
+      {
+       "id": "script",
+       "label": "cuda-node.sh"
+      },
+      {
+       "id": "apt",
+       "label": "apt"
+      },
+      {
+       "id": "nvidia",
+       "label": "NVIDIA's repository"
+      },
+      {
+       "id": "card",
+       "label": "GTX 1080 Ti"
+      }
+     ],
+     "messages": [
+      {
+       "from": "mac",
+       "to": "script",
+       "label": "sudo bash cuda-node.sh"
+      },
+      {
+       "from": "script",
+       "to": "card",
+       "label": "an NVIDIA GPU?"
+      },
+      {
+       "from": "card",
+       "to": "script",
+       "label": "GP102, 10de:1b06",
+       "reply": true
+      },
+      {
+       "from": "script",
+       "to": "apt",
+       "label": "install cuda-toolkit-12-9"
+      },
+      {
+       "from": "apt",
+       "to": "nvidia",
+       "label": "fetch, 7.7 MB/s"
+      },
+      {
+       "from": "nvidia",
+       "to": "apt",
+       "label": "about 215 packages",
+       "reply": true
+      },
+      {
+       "from": "script",
+       "to": "card",
+       "label": "nvcc -arch=native, run"
+      },
+      {
+       "from": "card",
+       "to": "script",
+       "label": "6.1, 28 SMs: correct",
+       "reply": true
+      },
+      {
+       "from": "script",
+       "to": "mac",
+       "label": "Done: a CUDA node",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "cᵢ = aᵢ + bᵢ, i = 0 … N − 1",
+       "the check: N = 1,048,576 floats, each compared"
+      ],
+      [
+       "r = ΔB ÷ Δt = 77 MB ÷ 10 s = 7.7 MB/s",
+       "the quiet minutes were a download"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything was read from the script's own output on calber, from Paul's terminal, and from the node over SSH: each step's result as the script printed it (also kept in /var/log/cuda-node.log); the toolkit's directory size and package count; during the five quiet minutes, the processes, the apt cache and eno1's byte counter, read again ten seconds later; and after a reboot, checked as user without root, the kernel, the loaded module, nvidia-smi, the failed units, and a CUDA program compiled and run. On 28 October the same script ran twice on boburner, with a GTX 1070 Ti, and its output was read beside /proc/driver/nvidia/version and apt's history log. topnotch was tested on calber with two CPU-bound jobs started over SSH from the Mac.",
+  "table": {
+   "head": [
+    "Measured",
+    "Result",
+    "Where"
+   ],
+   "rows": [
+    [
+     "nvidia-smi",
+     "NVIDIA GeForce GTX 1080 Ti, 580.178.04, 11264 MiB, 36 (°C)",
+     "calber, first run"
+    ],
+    [
+     "CUDA program",
+     "compute 6.1, 28 SMs, 10.9 GB; vector add of 1048576 floats: correct",
+     "calber, first run"
+    ],
+    [
+     "toolkit",
+     "cuda-toolkit-12-9 (12.9.2): 7.3 GB on disk, about 215 new packages, about 8 to 9 minutes",
+     "calber"
+    ],
+    [
+     "the quiet five minutes",
+     "77 MB received in ten seconds (7.7 MB a second); packages 239 → 244",
+     "calber: eno1, the apt cache"
+    ],
+    [
+     "reboot",
+     "down 17:41:37 (Mac's clock), SSH answering 17:42:02, 25 s later; 0 failed units",
+     "calber, from the Mac"
+    ],
+    [
+     "topnotch, busy now",
+     "two jobs at 102% of a core each, over half a second",
+     "calber, jobs from the Mac"
+    ],
+    [
+     "nvidia-smi",
+     "NVIDIA GeForce GTX 1070 Ti, 580.178.04, 8192 MiB, 36",
+     "boburner, both runs"
+    ],
+    [
+     "CUDA program",
+     "compute 6.1, 19 SMs, 7.9 GB; vector add of 1048576 floats: correct",
+     "boburner, both runs"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The toolkit step, measured in gigabytes",
+    "caption": "Test data: the apt cache and eno1 at five minutes into the quiet step, and the installed toolkit on disk.",
+    "unit": "GB",
+    "bars": [
+     {
+      "label": "apt cache at 5 min 13 s",
+      "value": 3.1,
+      "note": "239 packages"
+     },
+     {
+      "label": "eno1, received since boot",
+      "value": 3.16,
+      "note": "then 77 MB in 10 s"
+     },
+     {
+      "label": "/usr/local/cuda-12.9",
+      "value": 7.3,
+      "note": "on disk, installed"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The two Pascal cards, as the CUDA program saw them",
+    "caption": "Test data: streaming multiprocessors on each card as the CUDA check reported them; both compute 6.1, both correct.",
+    "unit": "SMs",
+    "bars": [
+     {
+      "label": "GTX 1080 Ti (calber)",
+      "value": 28,
+      "note": "10.9 GB"
+     },
+     {
+      "label": "GTX 1070 Ti (boburner)",
+      "value": 19,
+      "note": "7.9 GB"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the sizes measured during and after the toolkit step (Section V), and Fig. T2 a replay of the SM counts the CUDA program reported on calber and boburner, in the table above. The one rate the report computes is the download's, r = ΔB ÷ Δt = 77 MB ÷ 10 s = 7.7 MB per second (Pass 3), from eno1's counter read twice, ten seconds apart."
+ }
+}

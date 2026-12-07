@@ -108,7 +108,9 @@ all.forEach(function(el){
  if(el.tagName==="FIGURE"||/^svg$/i.test(el.tagName)||el.tagName==="IMG"||el.querySelector("svg, img")){var fc=el.tagName==="FIGURE"?el.querySelector("figcaption"):null;
   looks.push({cap:fc?(fc.innerText||""):"",tall:r.height>%(h)d*0.85});return;}
  if(el.tagName==="H2")refs=/^references$/i.test(el.textContent.trim());
- reads.push({tag:el.tagName,cls:String(el.className||""),text:el.innerText||el.textContent||"",refs:refs,mast:!!el.closest(".mast"),
+ var own=el.innerText||el.textContent||"";
+ if(el.tagName==="LI"&&el.querySelector("ul,ol")){var cl=el.cloneNode(true);Array.prototype.forEach.call(cl.querySelectorAll("ul,ol"),function(x){x.remove()});own=cl.textContent;}
+ reads.push({tag:el.tagName,cls:String(el.className||""),text:own,refs:refs,mast:!!el.closest(".mast"),
   head:el.tagName==="TABLE"&&!!(el.tHead&&(el.tHead.innerText||"").trim()),
   rows:el.tagName==="TABLE"?Array.prototype.map.call(el.rows,function(row){return Array.prototype.map.call(row.cells,function(c){return (c.innerText||"").trim()})}):null,
   y1:Math.max(0,Math.round(r.top+window.scrollY+r.height-line))});
@@ -142,6 +144,10 @@ SAID = [(r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a
         (r"\s*[\u00b7\u2014]\s*", ", "),                           # a middle dot or an em dash is a pause
         (r"~~", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "),           # struck-through, PR #2, -9.4
         (r"(\d)\s*\u00d7\s*(\d)", r"\1 by \2"), (r"(\d)\s*\u00d7", r"\1 times"), (r"\s*\u00d7\s*", " times "), (r"\b(\d+)x\b", r"\1 times"),
+        (r"\bGb/s\b", "gigabits a second"), (r"\bMb/s\b", "megabits a second"), (r"\b(KB|MB|GB|TB|kB)/s\b", r"\1 a second"),
+        (r"(\d)\s?KB\b", r"\1 kilobytes"), (r"(\d)\s?MB\b", r"\1 megabytes"), (r"(\d)\s?GB\b", r"\1 gigabytes"), (r"(\d)\s?TB\b", r"\1 terabytes"),
+        (r"(\d)\s?GiB\b", r"\1 gibibytes"), (r"(\d)\s?MiB\b", r"\1 mebibytes"), (r"(\d)\s?KiB\b", r"\1 kibibytes"),
+        (r"\bkWh\b", "kilowatt hours"), (r"(\d)\s?°C\b", r"\1 degrees Celsius"), (r"(\d)\s?°F\b", r"\1 degrees Fahrenheit"),
         (r"(\d) s\b", r"\1 seconds"), (r"(\d) ms\b", r"\1 milliseconds"),
         (r"\bTL;DR\b", "T L D R"),
         # A formula, as an engineer reads one aloud (the reports now carry them: ~/.claude/CLAUDE.md)
@@ -149,6 +155,12 @@ SAID = [(r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a
         (r"\s*(?<![<>!=])=(?!=)\s*", " equals "), (r"\)\s*/\s*", ") over "),
         (r"\u2248\s*", "about "), (r"\s*\u2192\s*", " to "), (r"\u00b1\s*", "plus or minus "),
         (r"\u2265\s*", "at least "), (r"\u2264\s*", "at most "),
+        # The letters a formula is written in, said (Kokoro is silent on a symbol it does not know)
+        (r"\u0394", "delta "), (r"\s*\u00f7\s*", " divided by "), (r"\u221a\s*", "the square root of "), (r"\u2211|\u03a3", "the sum of "),
+        (r"\u03bc", "mu "), (r"\u03c3", "sigma "), (r"\u03c4", "tau "), (r"\u03b1", "alpha "), (r"\u03b2", "beta "), (r"\u03b3", "gamma "),
+        (r"\u03bb", "lambda "), (r"\u03b8", "theta "), (r"\u03b5", "epsilon "), (r"\u03c0", "pi "), (r"\u03c1", "rho "), (r"\u03c9", "omega "),
+        (r"\u03b4", "delta "), (r"\u03b7", "eta "), (r"\u2260\s*", "is not "), (r"\u221d\s*", "is proportional to "), (r"(\w)\u00b3", r"\1 cubed"),
+        (r"\u2080", " zero"), (r"\u2081", " one"), (r"\u2082", " two"), (r"\u2083", " three"), (r"\u2099", " n"), (r"\u1d62", " i"), (r"\u209c", " t"),
         (r"\s*Available:\s*\S+", ""), (r"https?://\S+", ""), (r"~/", ""), (r"(?<!\w)--(?=\w)", ""),
         (r"(?<=\w)/(?=[\w.])", " "),                                    # tools/voice/run: "tools voice run"
         (r"(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b", r" dot \1")]
@@ -165,7 +177,7 @@ def table_said(rows, has_head=True):
         cells = [" ".join(c.split()) for c in row]
         if not any(cells):
             continue
-        parts = [cells[0]] + [("%s: %s" % (h, c) if h else c) for h, c in zip(head[1:], cells[1:]) if c]
+        parts = [cells[0]] + [("%s: %s" % (h, c) if h else c).rstrip(".") for h, c in zip(head[1:], cells[1:]) if c]
         out.append(", ".join(x for x in parts if x).rstrip(".") + ".")
     return " ".join(out)
 
@@ -245,20 +257,24 @@ def film_said(cap):
     return re.sub(r"\s*\((?:no sound|silent)[^)]*\)", "", " ".join(cap.split()))
 
 
-def spoken_timeline(tl, reads, vid, scratch, base):
+def spoken_timeline(tl, reads, vid, scratch, base, vtab=None, vfig=None):
     """The page's timeline with each read block as long as its words take to say (never shorter than the page's own
     pace), and the lines to say: [{"at", "text", "voice"}], plus a film's own voice where one plays. A FILM IS ZOOMED
     TO: its caption is said with the page in view, the view closes on the film until it fills the frame, the film plays
-    at its own size with its own voice, holds its last frame, and the view opens back onto the page."""
+    at its own size with its own voice, holds its last frame, and the view opens back onto the page.
+    THREE VOICES (Paul, 7 December: "different voices for tables, and figure descriptions, from main content"): the
+    body in the report's voice, a table in the second, a figure's or a film's caption in the third."""
+    vtab, vfig = vtab or vid, vfig or vid
     says = [said(r) for r in reads]
+    who = [vtab if r["tag"] == "TABLE" else vid for r in reads]
     caps = {src: film_said(c) for src, c in tl.get("caps", {}).items()}
-    lines = [{"id": str(i), "text": t, "voice": vid} for i, t in enumerate(says) if t]
-    lines += [{"id": "cap:" + src, "text": c, "voice": vid} for src, c in caps.items() if c]
+    lines = [{"id": str(i), "text": t, "voice": who[i]} for i, t in enumerate(says) if t]
+    lines += [{"id": "cap:" + src, "text": c, "voice": vfig} for src, c in caps.items() if c]
     figs, firsts = [said({"tag": "FIGCAPTION", "text": v["cap"], "refs": False, "mast": False, "cls": "", "rows": None})
                     for v in tl.get("looks", [])], []
     for v in tl.get("looks", []):
         firsts += [True, False] if v["tall"] else [True]
-    lines += [{"id": "fig:%d" % i, "text": c, "voice": vid} for i, c in enumerate(figs) if c]
+    lines += [{"id": "fig:%d" % i, "text": c, "voice": vfig} for i, c in enumerate(figs) if c]
     secs = voicing.spoken_seconds(lines, scratch)
     segs, rows, t, k, lk, fig = [], [], 0.0, 0, 0, -1
     for s in tl["segments"]:
@@ -268,19 +284,19 @@ def spoken_timeline(tl, reads, vid, scratch, base):
                 fig += 1
                 if figs[fig]:                      # a figure that carries its caption: held while it is read
                     d = max(d, LEAD + secs["fig:%d" % fig] + TAIL)
-                    rows.append({"at": round(t + LEAD, 3), "text": figs[fig], "voice": vid})
+                    rows.append({"at": round(t + LEAD, 3), "text": figs[fig], "voice": vfig})
             lk += 1
         elif s["kind"] == "read":
             if says[k]:
                 d = max(d, LEAD + secs[str(k)] + TAIL)
-                rows.append({"at": round(t + LEAD, 3), "text": says[k], "voice": vid})
+                rows.append({"at": round(t + LEAD, 3), "text": says[k], "voice": who[k]})
             k += 1
         elif s["kind"] == "film":
             fl = tl["films"][s["film"]]
             eye = max(0.0, d - 0.6 - fl["dur"])        # what the page gave the caption, read by the eye after the film
             a, cap = t + LEAD, caps.get(fl["src"], "")
             if cap:
-                rows.append({"at": round(a, 3), "text": cap, "voice": vid})
+                rows.append({"at": round(a, 3), "text": cap, "voice": vfig})
                 a += secs["cap:" + fl["src"]] + 0.3
                 eye = 0.0
             start = a + ZOOM                           # the view has landed: the crossfade happens with nothing moving
@@ -398,7 +414,7 @@ def film(page, tl, shot, out, fps, av1):
             fc.append("[%s][g%d]overlay=0:0:eof_action=pass:enable='between(t,%.3f,%.3f)'[o%d]" % (cur, k, t0, z["out"], k))
             cur = "o%d" % k
     enc = (["-c:v", "libsvtav1", "-crf", "42", "-preset", "6", "-svtav1-params", "scm=1:tune=0", "-g", str(fps * 20)] if av1
-           else ["-c:v", "libx264", "-preset", "veryslow", "-crf", "27", "-tune", "animation", "-g", str(fps * 20), "-bf", "4"])
+           else ["-c:v", "libx264", "-preset", os.environ.get("TELEPROMPT_PRESET", "veryslow"), "-crf", "27", "-tune", "animation", "-g", str(fps * 20), "-bf", "4"])
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", ";".join(fc), "-map", "[%s]" % cur,
                         "-t", "%.2f" % (len(ys) / fps), "-r", str(fps), "-pix_fmt", "yuv420p"] + enc + ["-movflags", "+faststart", out],
                        capture_output=True, text=True)
@@ -465,7 +481,7 @@ def main(a):
         reads = aligned(tl)
         for r in reads:
             t = said(r)
-            print("%-10s %s" % (r["tag"], t if t else "(to the eye) " + " ".join(r["text"].split())[:90]))
+            print("%-10s %s" % (r["tag"] + ("*" if r["tag"] == "TABLE" else ""), t if t else "(to the eye) " + " ".join(r["text"].split())[:90]))
         for src, c in tl.get("caps", {}).items():
             print("%-10s %s" % ("FILM", "%s, then zoomed to: %s" % (film_said(c) or "(no caption)", src)))
         n = sum(len(said(r).split()) for r in reads)
@@ -478,9 +494,9 @@ def main(a):
     work = tempfile.mkdtemp(prefix="tele-voice-")
     rows, name = [], page_name(page)
     if spoken:
-        vid = voicing.voices(name)[0]
+        vid, vtab, vfig = (voicing.voices(name, 3) + [None, None])[:3]
         reads = aligned(tl)
-        tl, rows = spoken_timeline(tl, reads, vid, work, os.path.dirname(os.path.abspath(page)))
+        tl, rows = spoken_timeline(tl, reads, vid, work, os.path.dirname(os.path.abspath(page)), vtab, vfig)
     shot = os.path.splitext(out)[0] + "-page.png"
     photograph(page, w, tl["page"], dark, shot)
     master = os.path.join(work, "silent.mp4") if spoken else out
@@ -492,9 +508,11 @@ def main(a):
     if spoken:
         keep = os.path.splitext(out)[0] + ".narration"
         rec = voicing.voiced(master, out, name, lines=rows, keep=keep)
-        open(os.path.splitext(out)[0] + ".txt", "w").write(description(page, reads, voicing.voice_credit({"voice": vid})))
+        credit = ("Narration: synthetic voices, made on this Mac by orrery's narrator, tools/voice; no person spoke it. "
+                  "The report in %s; the tables in %s; the figures and films in %s." % (vid, vtab, vfig))
+        open(os.path.splitext(out)[0] + ".txt", "w").write(description(page, reads, credit))
         said_rows = [r for r in rec["lines"] if r.get("text")]
-        voiced = ", read by %s: %d blocks spoken, latest %.2fs late" % (vid, len(said_rows), rec["latest"])
+        voiced = ", read by %s (tables %s, figures %s): %d blocks spoken, latest %.2fs late" % (vid, vtab, vfig, len(said_rows), rec["latest"])
     shutil.rmtree(work, ignore_errors=True)
     films = sum(1 for s in tl["segments"] if s["kind"] == "film")
     print("%s: %d:%02d, %d films played, %d KB (the page %d px, %d words a minute%s)" % (

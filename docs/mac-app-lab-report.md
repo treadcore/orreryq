@@ -1,8 +1,8 @@
 # Orrery and copal-tm as Mac Applications: Bundles, Icons and Ad-hoc Signatures
 
-*Lab Report — IEEE Format · 28 October 2026*
+*Paul Richeson · Lab Report — IEEE Format · 28 October 2026*
 
-Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and copal-tm.
+Paul Richeson, treadcore.org: producer, animator, writer, coder, implementer, developer, founder; Claude Code as the team pair (form and corrections of 7 December 2026 by Claude Opus 5.5). Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and copal-tm.
 
 The same report is kept in both projects, as `docs/mac-app-lab-report.md`
 in each. Companions:
@@ -14,9 +14,23 @@ in each. Companions:
 
 ---
 
-## Abstract
+## Abstract: TL;DR, Question, Summary
 
-orrery and copal-tm were installed on the Mac that coordinates the fleet as
+<!-- form:front -->
+
+!html(mac-app/form/seal.html)
+
+**TL;DR.** orrery and copal-tm, two command-line programs with no dependencies, are now Mac applications in ~/Applications, Orrery.app, 1.4 megabytes, and Copal TM.app, 968 kilobytes, each with its own copy of the program, a launcher, a drawn icon and an ad-hoc signature that codesign verifies. Gatekeeper rejects both, as it rejects every bundle without a Developer ID: they are signed for this Mac, not yet for another person's.
+
+**Question.** How do orrery and copal-tm, two command-line programs with no dependencies, become signed Mac applications that open from Finder, and how far does their signature reach?
+
+**Summary.** orrery and copal-tm were command-line programs on the Mac that coordinates the fleet, an Apple M1 iMac on macOS 26.6.2; each was started from a terminal, orrery with a command line five options long. Both are now Mac applications in ~/Applications, opened from Finder, Launchpad, Spotlight and the Dock. Each bundle carries its own copy of the program, a small launcher named launch, an Info.plist, an icon drawn at 1,024 pixels by a short Python program and made into an icon file by sips and iconutil, and an ad-hoc signature; neither project gained a dependency. Orrery.app, 1.4 megabytes, runs orrery's AppKit window with the grove console's options written into its launcher, PATH put back and its output in ~/Library/Logs/orrery.log; Copal TM.app, 968 kilobytes, has Terminal open a window running copal-tm. codesign's deep verification passes both; Gatekeeper's assessment, spctl, rejects both, as it rejects every bundle without a Developer ID. Two faults were fixed: on the case-insensitive disk, a launcher named Orrery overwrote the binary orrery, so both launchers are now named launch; and proc_pidinfo refused an unprivileged reader 221 of 558 processes, so Copal TM lists root's processes through sysctl and draws a dash for the CPU and memory it cannot read. Handing either app to another person's Mac takes a Developer ID, and that is Paul's decision.
+
+!html(mac-app/form/films.html)
+
+<!-- /form:front -->
+
+**Abstract.** orrery and copal-tm were installed on the Mac that coordinates the fleet as
 command-line programs. Each was started from a terminal, and orrery with a
 command line five options long. Both are now also Mac applications in
 `~/Applications`, opened from Finder, Launchpad, Spotlight and the Dock.
@@ -32,7 +46,7 @@ Each bundle has:
 - a copy of its program;
 - a small launcher script;
 - an `Info.plist`;
-- an icon drawn by a short Python program in the project's own colours;
+- an icon drawn by a short Python program in the project's own colors;
 - an ad-hoc code signature.
 
 Neither project gained a dependency: the tools used are `sips`,
@@ -50,14 +64,32 @@ assessment (`spctl -a`) **rejects** both, as it rejects every bundle without
 a Developer ID. The bundles are signed applications for this Mac. They are
 not yet ones to hand to another person's Mac (§VII).
 
+<!-- form:passes -->
+
+## Three Passes: for a Five-Year-Old, for Everyone, for the Engineer
+
+**Like you are five.** Paul has two helper programs on his Mac. One, orrery, keeps watch over a room full of computers; the other, copal-tm, shows how hard a computer is working. Before, he had to type a long line of words to start them. Now each lives in a box in the Mac's Applications folder, with a picture on the front, and one click opens it. In each box are the program itself, a little note that says how to start it, a label that tells the Mac what is inside, and a picture drawn by a short program. Each box is sealed, so the Mac can tell if anyone changes what is inside. The seal is homemade: Paul's Mac opens the box, but if he mailed it to a friend, the friend's Mac would refuse it unless told to trust it. A seal that every Mac accepts needs a paid membership with Apple, and that is Paul's choice. (Figs. P1 and P2.)
+
+!html(mac-app/form/pass1.html)
+
+**For everyone.** Four parties use the two applications. Paul makes them, with one script for orrery, tools/mac-app.sh, and make install for copal-tm, and opens them from Finder, Launchpad, Spotlight or the Dock; Launch Services registers each bundle so the Mac can find it; Terminal gives copal-tm its window; and Gatekeeper judges a bundle that came from elsewhere. The script builds the release binary, writes Orrery.app.new with a copy of the binary, a launcher and an Info.plist, draws the icon, signs the binary and then the bundle, moves the new bundle over the old and registers it; a failure leaves the working app in place. Orrery's launcher puts PATH back, because Finder starts an app with a bare one, sends orrery's output to a log and opens the window; Copal TM's launcher asks Terminal to open copal-tm, then exits. The signature is ad hoc: enough for this Mac, and rejected by Gatekeeper. (Figs. P3 and P4.)
+
+!html(mac-app/form/pass2.html)
+
+**For the engineer.** Inside mac-app.sh, cargo builds the binary and the bundle is written as Orrery.app.new. tools/mac-icon.py draws the icon on N = 1,024 pixels a side, giving each pixel the cover α = min(1, max(0, 0.5 − d)), where d is the distance in pixels from the pixel's center to the shape's edge, positive outside, so edges are smooth without supersampling; zlib writes the RGBA PNG, sips scales it to the ten iconset sizes, and iconutil makes the icon file. codesign signs the binary, then the bundle, and seals a hash of every file: codesign's verification passes only while H(fᵢ) = hᵢ for every file i, where H is the hash, fᵢ the file's bytes now and hᵢ its hash at signing. On the case-insensitive disk, names a and b are one file when lower(a) = lower(b): the first build's launcher, Orrery, replaced the binary, orrery, and codesign refused the bundle. Gatekeeper accepts a downloaded bundle only with a Developer ID and notarization. (Figs. P5 and P6.)
+
+!html(mac-app/form/pass3.html)
+
+<!-- /form:passes -->
+
 ## I. Objective
 
 Paul's prompts:
 
-> after make install. how do I get an application launcher like in
-> Applications folder. Can I also get this install for Orrery.
+> After make install, how do I get an application launcher, like in the
+> Applications folder? Can I also get this install for Orrery?
 
-> write a lab report about making orrery and copal-tm into a mac signed
+> Write a lab report about making orrery and copal-tm into signed Mac
 > applications. Place documentation in both projects.
 
 1. After `make install`, copal-tm should also be an application in the
@@ -199,7 +231,7 @@ open ~/Applications/Orrery.app; tail ~/Library/Logs/orrery.log
 
 **Errors and limits.** The Gatekeeper verdict and the launches were checked
 on this one Mac. Nothing was tried on a second Mac, so §VII's account of one
-is Apple's documented behaviour, not a measurement.
+is Apple's documented behavior, not a measurement.
 
 ## VII. Discussion: what "signed" means here
 
@@ -225,3 +257,27 @@ Two smaller points remain open:
   the launcher to name that program instead.
 - Orrery's options are fixed when the app is made. A second fleet would
   want a second app, or a choice in the window.
+
+<!-- form:data -->
+
+## Test Data and Simulations
+
+Everything was checked on the one Mac that made the bundles, the M1 iMac on macOS 26.6.2, with its case-insensitive APFS disk. Each bundle was checked with codesign, for its seal, its identifier and its kind of signature, and with spctl, for Gatekeeper's verdict, then opened with open: for Orrery.app, the window, the line in ~/Library/Logs/orrery.log and the process's command line were read; for Copal TM.app, the Terminal window and the process running copal-tm. The icon's drawing and the bundle's build were timed, and the files' sizes read. copal-tm's process reads were counted the same day, while its macOS back end was written. Nothing was tried on a second Mac: what happens there is Apple's documented behavior, not a measurement.
+
+| Measure | Orrery.app | Copal TM.app |
+|---|---|---|
+| Bundle size | 1.4 MB | 968 KB |
+| Icon file | 486,037 bytes | 178,554 bytes |
+| Icon drawing, 1,024² pixels in Python | 16.5 s | about the same |
+| Bundle build after the binary | under a minute, mostly the icon | the same |
+| Seal (codesign, deep check) | passes | passes |
+| Gatekeeper's verdict (spctl) | rejected | rejected |
+| The first launcher, after it overwrote the binary | a single 409-byte file | not reported |
+| Processes proc_pidinfo refused | not measured | 221 of 558 |
+
+!html(mac-app/form/data.html)
+
+Neither chart is a simulation. Fig. T1 is a replay of the process counts in the table above, and Fig. T2 a replay of its two icon sizes. The report runs no model forward; what it computes is the icon itself, each of its 1,024² pixels given its cover from its distance to an edge (Pass 3).
+
+<!-- /form:data -->
+

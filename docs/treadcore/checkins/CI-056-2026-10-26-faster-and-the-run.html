@@ -124,9 +124,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 .tele:hover, .tele[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
 .tele-line { position: fixed; left: 0; right: 0; height: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); pointer-events: none; z-index: 15; }
 .tele-line[hidden] { display: none; }
+.tele-now { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 3px; }
 </style>
 
-<div class="bar"><div class="bar-in"><strong><a href="../../reports.html">lab reports</a> · <a href="../../index.html">Orreryq</a></strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Scroll at reading speed; each film plays when it reaches you. Esc, the wheel or a touch stops it.">Read along</button></div></div>
+<div class="bar"><div class="bar-in"><strong><a href="../../reports.html">lab reports</a> · <a href="../../index.html">Orreryq</a></strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Read the page aloud as it scrolls: the report in one voice, the tables in a second, the figures in a third; each film plays when it reaches you. Esc, the wheel or a touch stops it. Shift-click scrolls at reading pace without the voice.">Read aloud</button></div></div>
 <div class="tele-line" id="tele-line" hidden></div>
 <div class="wrap">
   <header class="mast">
@@ -139,7 +140,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   <section id="abstract"><h2>Abstract</h2><p>A profile of the census found one function, <code>World::visible_to</code>, taking 58% of its time. Four changes make the census 2.6 times faster with every match the same: the old and new binaries were compared match for match on the Mac and on the census machine, and with <code>make families</code>. They are deployed, mid-day, to the census machine. The day's queue and a planned night were folded into one run, <code>make converge</code>. Each generation it reads every census into a ledger, fits each weight's curve, and plays the trials the fit suggests. A trial past two errors is read twice more on fresh seeds. A faster forecast for the dodge (<code>dodge_own_route</code>) saved 1.2 times more but read −6.48 ± 1.56 on big-lizard, so it ships off. CUDA would not speed the census; the GPU is for training a network later. Paul set that aside.</p><p><strong>Index terms:</strong> profiling, determinism, response surface, successive halving, brain census.</p></section><section id="si"><h2>I. Introduction</h2><h3 id="a-intent">A. Intent</h3><p>Make the census faster where it can be done without changing a match. Turn the census into a learner that runs day and night and suggests its own next trials. Test a route-search speed-up that does change matches with a census. Answer the CUDA question.</p><h3 id="b-the-prompts">B. The prompts</h3><blockquote><p>we ahve lots of unexplored variables. Is there a way to write the make census write lots that give suggestions that can be picked up and used to adjsut the next generation of runs. We essentially want a method to just start computing at night time which runs concenus to converge the values. We have CPU . but we can also install some CUDA on Copal and perhaps adjust the brain to simulate much faster. If it won't be faster, then just keep with CPU, and create a more swarm based analysis that we can collect all the logs and merge them into better data, to converge the bets values.  Right now we got the remove PC with GPU. I think you should commit. We have a working version. I want to consider making this fater, and what we can do. Eventually I want a parallel training of a neural network. For a tank game that arms its gun, gets ammo, in this universe.</p></blockquote><blockquote><p>nice findings and reductions. Continue to refactor. I like these speedups.</p></blockquote><blockquote><p>yes. all your askss. 1,2,3. make night. consus. faster route search with consusus.</p></blockquote><blockquote><p>look at the logs. import all good analysis. recompile. build. push. commit. all the above. jget thsese new speed ups computing.</p></blockquote><blockquote><p>what commands shall I input in the copal on with the nvidia with cuda. I want to target the dev newest version, even if we have to build it, within reason. i have a 4060ti. so it must support that.</p></blockquote><blockquote><p>ok. so night and day need to be consolidated. we just want to have a run. a way for it to choose eventually from all of the variables . doing your methods of analyzing them . i also have a question about why sthese consus are going very quick and some are ending right after the batch starts. Why would a simulation go so fast. is this our improvement?</p></blockquote><blockquote><p>start the run and do the route search. thanks for the explanation of CUDA. I'll side that for now.</p></blockquote></section><section id="sii"><h2>II. Decision Log</h2><div class="table"><table><thead><tr><th>#</th><th>Cause</th><th>Decision</th><th>Not taken, and why</th></tr></thead><tbody><tr><td>D1</td><td>"I think you should commit"</td><td>fcbce9e: the morning's and the day's records in one commit (their edits share files)</td><td>Two commits: needs hunk staging, which this session cannot do</td></tr><tr><td>D2</td><td>"simulate much faster"; a GPU on the census machine</td><td>Profile first (macOS <code>sample</code>), on the Mac</td><td>Guess at the cost</td></tr><tr><td>D3</td><td><code>visible_to</code> 58%, each check searching the players</td><td>Gather a side's eyes once an observation</td><td>—</td></tr><tr><td>D4</td><td>The census is the instrument</td><td>A speed-up must keep every match the same: 18 matches compared line for line, the timer apart</td><td>Accept small drifts: every comparison since LR 71 would be in doubt</td></tr><tr><td>D5</td><td>Regions joined in place, danger marked once: no gain measured</td><td>Taken out</td><td>Keep them: code without a gain</td></tr><tr><td>D6</td><td>The ring read's exactness rests on a bound</td><td>A test against the old scan over 3000 points, and the bound broken on purpose to see the test fail</td><td>—</td></tr><tr><td>D7</td><td>The census machine runs x86, the Mac ARM</td><td>A row of the day played on both binaries there: the same</td><td>Trust the Mac's check alone</td></tr><tr><td>D8</td><td>"push. commit."</td><td>Pushed d4181b2 and later; the census machine pulled between censuses</td><td>Pull mid-build: a half-updated tree</td></tr><tr><td>D9</td><td>GitHub Actions paused</td><td>Pushes to main only; no tag</td><td>—</td></tr><tr><td>D10</td><td>"suggestions ... next generation of runs"</td><td>A ledger (one row a census) and a fit (each weight's curve, a response surface)</td><td>SPSA alone: one direction a step, blind to what the screens already read</td></tr><tr><td>D11</td><td>"night and day need to be consolidated"</td><td>One run, <code>make converge</code>, until stopped; the day's queue stopped after stage 1's half ends</td><td>Keep both: two queues racing for one machine</td></tr><tr><td>D12</td><td>The day's stage 2 and SPSA</td><td>Folded into the run: reads again of z past 1.5, the double ends, Thompson draws</td><td>—</td></tr><tr><td>D13</td><td>Many censuses read 0.00</td><td>Checked: the smoothing weights act above <code>w_smooth</code> 0.5 (LR 86); proven identical binaries, not a fault</td><td>Assume</td></tr><tr><td>D14</td><td>The run died at its first census (exit 141)</td><td><code>ls … | head</code> under <code>pipefail</code> on many folders; fixed with <code>sed -n 1p</code>, resumed</td><td>—</td></tr><tr><td>D15</td><td>A route change moves the defaults under the run</td><td><code>dodge_own_route</code> ships at 0 until the census reads it</td><td>Ship on (the 20 October habit): the run's table would mix two brains</td></tr><tr><td>D16</td><td>The route census and the run would both take "the newest census"</td><td>Queued one after the other on the machine</td><td>Run both at once: the run could read the wrong census</td></tr><tr><td>D17</td><td>Big-lizard −6.48 ± 1.56</td><td>Off, by the rule written first</td><td>Promote on the whole's reading</td></tr><tr><td>D18</td><td>CUDA on Alpine (musl, NVK)</td><td>Ubuntu on the spare disk recommended; the census does not need a GPU</td><td>Install a driver on the census machine unasked</td></tr><tr><td>D19</td><td>The sim's route search is the same for every team</td><td>Not changed: the census cannot pair it</td><td>—</td></tr></tbody></table></div></section><section id="siii"><h2>III. Methods</h2><p><strong>The profile</strong> (Mac): a census run in the background, sampled with <code>sample PID 20</code>, its call tree attributed by caller. A build with the linker's symbol merging off did not name the merged symbol. Its caller in the tree (<code>route_kept</code>) did.</p><p><strong>The identity check</strong>, after each change:</p><p>CENSUS_MAP=&lt;eleven maps&gt;,gen CENSUS_RESPAWNS=3 CENSUS_SEED0=170000 \ CENSUS_SEEDS=6 CENSUS_SECS=300 cargo test -q -p treadcore-brain \ --release -- --ignored brain_census --nocapture</p><p>stderr compared with <code>diff</code>, the "us a seat-tick" figures and the harness's "running for over 60 seconds" lines taken out. On the census machine: the census binaries of 20261026-102652 (before) and 20261026-104153 (after), <code>CENSUS_WEIGHTS</code> column_past=1, 4 seeds of 300 s.</p><p><strong>The run</strong> on the census machine: <code>nohup setsid make converge</code>; resumed after the route census with <code>RESUME=build/converge/STAMP</code>. <strong>The route census</strong>: <code>TRIAL=build/route/own.weights SEEDS=110 SEED0=170000 MAP=all JOBS=24 make census</code>, its rule in <code>build/route/NOTES.txt</code> first.</p></section><section id="siv"><h2>IV. Results</h2><div class="table"><table><thead><tr><th>Read</th><th>Result</th></tr></thead><tbody><tr><td>Before (the test census)</td><td>125.8 s; bots 64.5 µs a seat-tick</td></tr><tr><td>The eyes, rings, heap, sites and radar</td><td>48.7 s; bots 20.2 µs; every match the same (Mac and census machine); families the same counts</td></tr><tr><td>On the census machine</td><td>a 55-seed census 3:55 → 1:50</td></tr><tr><td><code>dodge_own_route</code> 1, every team</td><td>38.9 s; bots 15.8 µs</td></tr><tr><td><code>dodge_own_route</code> 1 against the defaults, 110 seeds</td><td>−0.53 ± 0.48; big-lizard −6.48 ± 1.56: <strong>off</strong></td></tr><tr><td>The arms (LR 89)</td><td>w_exposure 0.15 −0.37 ± 0.36; w_mine 2 +0.04 ± 0.14; w_flank 1.5 +0.17 ± 0.41: all act, all inside the noise</td></tr><tr><td>The day's screen, stage 1</td><td>dodge_horizon half +2.71 ± 0.82 (z 3.3, 55 seeds), being read again by the run</td></tr></tbody></table></div><p>Errors: two tries with no gain, taken out. A false alarm on x86 (the harness's timing line), caught before any claim was made. The run died once (exit 141) and was resumed.</p></section><section id="sv"><h2>V. Discussion</h2><p>Every change was measured against a census that matches to the character, and that check is what made a 2.6 times speed-up safe on a machine running a day of results. The two tries that bought nothing show the profile alone was not enough; each change had to be timed. The route change is the reverse case: a real saving that alters play, and the census found what a forecast that looks more faithful costs on one map. The run now does on its own, generation after generation, what the last three days did by hand.</p></section>
   </main>
   <footer>
-    <p>Paul Richeson, 28 October 2026. MIT licensed, as orrery. The Markdown original and the example's source are in orrery: <code>docs/appkit-gui-lab-report.md</code> and <code>docs/appkit-example/</code>.</p>
+    <p>MIT licensed. The Markdown original: <a href="https://github.com/treadcore/treadcore/blob/main/documentation/checkins/CI-056-2026-10-26-faster-and-the-run.md">documentation/checkins/CI-056-2026-10-26-faster-and-the-run.md</a>.</p>
   </footer>
 </div>
 
@@ -209,7 +210,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   function stop() {
     if (!playing) return;
     cancelAnimationFrame(raf); playing = null;
-    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read along"; }
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
     var l = document.getElementById("tele-line"); if (l) l.hidden = true;
     removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", key);
   }
@@ -240,8 +241,147 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
     raf = requestAnimationFrame(step);
     return tl;
   }
-  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt};
+  /* READ ALOUD (Paul, 7 December: "each lab report can be auto read when clicking the read aloud and scroll button
+     ... different voices for tables, and figure descriptions, from main content"). The same blocks in the same order
+     as the timeline, said by the browser's own voices: the report in one, a table in a second, a figure's caption in a
+     third. THE PAGE WAITS FOR THE VOICE: a block scrolls through the reading line as its sentences are said, a film is
+     played to its end, and only then does the next block come. What is said is what tools/report/teleprompt.py says
+     (said(), table_said()): code and the companions are left to the eye. */
+  var SAID = [[/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
+    [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/#(?=\d)/g, "number "],
+    [/−\s*/g, "minus "], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
+    [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
+    [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],
+    [/(\d)\s?GiB\b/g, "$1 gibibytes"], [/(\d)\s?MiB\b/g, "$1 mebibytes"], [/(\d)\s?KiB\b/g, "$1 kibibytes"], [/\bkWh\b/g, "kilowatt hours"], [/(\d)\s?°C\b/g, "$1 degrees Celsius"], [/(\d)\s?°F\b/g, "$1 degrees Fahrenheit"], [/(\d) s\b/g, "$1 seconds"], [/(\d) ms\b/g, "$1 milliseconds"], [/\bTL;DR\b/g, "T L D R"],
+    [/\bmax\(/g, "the larger of ("], [/\bmin\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
+    [/\s*(?<![<>!=])=(?!=)\s*/g, " equals "], [/\)\s*\/\s*/g, ") over "], [/≈\s*/g, "about "], [/\s*→\s*/g, " to "],
+    [/±\s*/g, "plus or minus "], [/≥\s*/g, "at least "], [/≤\s*/g, "at most "], [/\s*Available:\s*\S+/g, ""],
+    [/Δ/g, "delta "], [/\s*÷\s*/g, " divided by "], [/√\s*/g, "the square root of "], [/[∑Σ]/g, "the sum of "],
+    [/μ/g, "mu "], [/σ/g, "sigma "], [/τ/g, "tau "], [/α/g, "alpha "], [/β/g, "beta "], [/γ/g, "gamma "], [/λ/g, "lambda "],
+    [/θ/g, "theta "], [/ε/g, "epsilon "], [/π/g, "pi "], [/ρ/g, "rho "], [/ω/g, "omega "], [/δ/g, "delta "], [/η/g, "eta "],
+    [/≠\s*/g, "is not "], [/∝\s*/g, "is proportional to "], [/(\w)³/g, "$1 cubed"], [/₀/g, " zero"], [/₁/g, " one"],
+    [/₂/g, " two"], [/₃/g, " three"], [/ₙ/g, " n"], [/ᵢ/g, " i"], [/ₜ/g, " t"],
+    [/https?:\/\/\S+/g, ""], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
+    [/(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b/g, " dot $1"]];
+  function clean(t) { t = (t || "").replace(/\s+/g, " ").trim(); SAID.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, " ").trim(); }
+  function cells(row) { return Array.prototype.map.call(row.cells, function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); }); }
+  function tableSaid(el) {
+    var rows = Array.prototype.map.call(el.rows, cells), head = el.tHead && (el.tHead.innerText || "").trim();
+    if (!rows.length) return "";
+    if (!head) return rows.filter(function (r) { return r.some(Boolean); }).map(function (r) { return r.filter(Boolean).join(": ").replace(/\.$/, "") + "."; }).join(" ");
+    var h = rows[0];
+    return rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
+      var parts = [r[0]];
+      for (var i = 1; i < r.length; i++) if (r[i]) parts.push((h[i] ? h[i] + ": " + r[i] : r[i]).replace(/\.$/, ""));
+      return parts.filter(Boolean).join(", ").replace(/\.$/, "") + ".";
+    }).join(" ");
+  }
+  function saidOf(el) {
+    var t = el.tagName;
+    if (t === "PRE") return "";
+    if (el.closest(".mast") && /^Companions/.test((el.innerText || "").trim())) return "";
+    var s = t === "TABLE" ? tableSaid(el) : (el.innerText || el.textContent || "");
+    if (t === "LI" && el.querySelector("ul, ol")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol"), function (x) { x.remove(); }); s = cl.textContent; }
+    if (t === "H2" || t === "H3") s = s.replace(/^[IVXLC]+\.\s+/, "");
+    var h2 = el.closest("section") && el.closest("section").querySelector("h2");
+    if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
+    return clean(s);
+  }
+  var VOICES = null;
+  function voices() {
+    if (VOICES) return VOICES;
+    var all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); });
+    var good = /Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Alex|Daniel|Karen|Moira|Serena|Arthur|Martha|Google US English|Google UK English|Aria|Jenny|Guy|Natural|Premium|Enhanced/i;
+    all.sort(function (a, b) { return (good.test(b.name) - good.test(a.name)) || (b.localService - a.localService); });
+    var pick = [], seen = {};
+    all.forEach(function (v) { if (pick.length < 3 && !seen[v.name]) { seen[v.name] = 1; pick.push(v); } });
+    VOICES = {body: pick[0] || null, table: pick[1] || pick[0] || null, figure: pick[2] || pick[1] || pick[0] || null,
+              pitch: pick.length < 2 ? {body: 1, table: 0.85, figure: 1.2} : {body: 1, table: 1, figure: 1}};
+    return VOICES;
+  }
+  function sentences(s) { return (s.match(/[^.!?;:]+[.!?;:]*\s*|[^.!?;:]+$/g) || [s]).reduce(function (a, x) {
+    if (a.length && (a[a.length - 1] + x).length < 180) a[a.length - 1] += x; else a.push(x); return a; }, []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var talk = null;
+  function speak(text, role, onPart, done) {
+    var parts = sentences(text), k = 0, V = voices();
+    function next() {
+      if (!talk || talk.dead) return;
+      if (k >= parts.length) { done(); return; }
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (V[role]) u.voice = V[role];
+      u.pitch = V.pitch[role]; u.rate = 1.0;
+      u.onend = function () { k++; onPart(k / parts.length); next(); };
+      u.onerror = function () { k++; next(); };
+      speechSynthesis.speak(u);
+    }
+    onPart(0); next();
+  }
+  function scrollTo(y, ms) {
+    var y0 = window.scrollY, t0 = performance.now();
+    (function step(now) { if (!talk || talk.dead) return; var p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+      window.scrollTo(0, y0 + (y - y0) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  function aloud() {
+    stop(); if (talk) { talk.dead = true; }
+    if (!window.speechSynthesis) { play(); return; }
+    speechSynthesis.cancel();
+    var els = blocks().filter(function (el) { return el.getBoundingClientRect().height >= 2; }), i = 0, vh = window.innerHeight, line = vh * LINE, me = {dead: false};
+    talk = me;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "Stop"; }
+    var l = document.getElementById("tele-line"); if (l) { l.style.top = Math.round(line) + "px"; l.hidden = false; }
+    addEventListener("wheel", quiet, {passive: true}); addEventListener("touchstart", quiet, {passive: true}); addEventListener("keydown", qkey);
+    var lit = null;
+    function mark(el) { if (lit) lit.classList.remove("tele-now"); lit = el; if (el) el.classList.add("tele-now"); }
+    function top(el) { return el.getBoundingClientRect().top + window.scrollY; }
+    function next() {
+      if (me.dead) return;
+      if (i >= els.length) { quiet(); return; }
+      var el = els[i++], r = el.getBoundingClientRect(), h = r.height, y = top(el);
+      var video = el.tagName === "VIDEO" ? el : el.querySelector("video");
+      var visual = video || el.tagName === "FIGURE" || /^svg$/i.test(el.tagName) || el.tagName === "IMG" || el.querySelector("svg, img");
+      if (visual) {
+        mark(el);
+        scrollTo(Math.max(0, y + h / 2 - vh / 2), 600);
+        var fc = el.tagName === "FIGURE" ? el.querySelector("figcaption") : (video && video.closest("figure") ? video.closest("figure").querySelector("figcaption") : null);
+        var cap = fc ? clean(fc.innerText).replace(/\s*\((?:no sound|silent)[^)]*\)/g, "") : "";
+        var after = function () {
+          if (!video) { setTimeout(next, cap ? 300 : 1800); return; }
+          video.muted = true; video.loop = false; video.currentTime = 0;
+          var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+          var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8, gone = false;
+          var go = function () { if (gone) return; gone = true; if (video.hasAttribute("loop")) video.loop = true; setTimeout(next, 400); };
+          video.onended = go; setTimeout(go, (dur + 1.5) * 1000);
+        };
+        setTimeout(function () { if (cap) speak(cap, "figure", function () {}, after); else after(); }, 650);
+        return;
+      }
+      var text = saidOf(el);
+      if (!text) { setTimeout(next, el.tagName === "PRE" ? 1200 : 0); return; }
+      mark(el);
+      scrollTo(Math.max(0, y - line), 450);
+      var role = el.tagName === "TABLE" ? "table" : "body";
+      setTimeout(function () {
+        speak(text, role, function (p) { if (h > vh * 0.3 && p > 0) scrollTo(Math.max(0, y - line + (h - 40) * p), 700); }, next);
+      }, 480);
+    }
+    function quiet() {
+      me.dead = true; if (talk === me) talk = null; speechSynthesis.cancel(); mark(null);
+      var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
+      var l = document.getElementById("tele-line"); if (l) l.hidden = true;
+      removeEventListener("wheel", quiet); removeEventListener("touchstart", quiet); removeEventListener("keydown", qkey);
+    }
+    function qkey(e) { if (e.key === "Escape") quiet(); }
+    me.quiet = quiet;
+    if (speechSynthesis.getVoices().length) next(); else { speechSynthesis.onvoiceschanged = function () { VOICES = null; speechSynthesis.onvoiceschanged = null; next(); }; setTimeout(function () { if (i === 0) next(); }, 1200); }
+  }
+  var plain = play;
+  play = function (opt) { if (opt && opt.voice) { aloud(); return null; } return plain(opt); };
+  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt, aloud: aloud, said: saidOf};
   var b = document.getElementById("tele");
-  if (b) b.addEventListener("click", function () { if (playing) stop(); else play(); });
+  if (b) b.addEventListener("click", function (e) {
+    if (talk) { talk.quiet(); return; }
+    if (playing) { stop(); return; }
+    if (e.shiftKey || !window.speechSynthesis) plain(); else aloud();
+  });
 })();
 </script>

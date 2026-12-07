@@ -1,0 +1,1040 @@
+{
+ "title": "The Soak",
+ "subtitle": "a hot night, a cut and a recovery: the house's heat capacity asked again for the hours",
+ "byline": "treadcore and the Orrery fleet  ·  6 December 2026",
+ "slug": "hearth-soak",
+ "report": "hearth-soak-lab-report",
+ "drawn_by": "tools/report/hearth-soak_film.py",
+ "youtube_title": "The Soak: a computer fleet's hot night, a cut and a recovery, and an apartment's heat capacity asked again",
+ "blurb": "A fleet of computers heats an apartment, and Orrery holds the room near 26.7 °C (80 °F) by itself. On 4 December full tilt put the whole fleet to work: 1,271 W on its steady night. The room stood still at 27.6 °C, where Orrery's balance said it should rise 0.11 °C an hour. When full tilt ended at 20:08 the next evening the hold cut the fleet to about 360 W, and the room fell 2.3 °C, to 25.85 °C at 06:45; in its cleanest three hours it fell 0.256 °C an hour, where the balance said 0.454. This morning it was back at its target in 4.8 hours, where the balance said 18. This film follows the lab report of 6 December, told three times: a tub and a sponge; the experiments and last night's time constant worked by hand (50.5 hours by two points, 12.2 MJ/°C by the slope, 11.8 by simulation); and two stores with the test on hours they never saw. For the hours the hold acts in, the house holds about 12.3 MJ/°C, not the 6.85 Orrery uses, which is scored ten minutes ahead. A second, slow store, the walls, sat at 26.8 °C: they drank 494 W at the end of full tilt and gave 333 W back at dawn. Two stores predict the unseen night and morning to 0.13 °C rms; Orrery's figures miss by 0.87. The morning was faster than any model: the walls, and about 270 W of heat nothing reads. The hold's figures are unchanged; which heat capacity it takes is Paul's to decide. The film has no sound; its narration scrolls in the corner.",
+ "closing": [
+  "For the hours: 12.3 MJ/°C, not 6.85.",
+  "The walls are a second, slower store."
+ ],
+ "credits": [
+  "Orrery · treadcore.org",
+  "Paul Richeson: producer, animator, writer, coder, implementer, developer, founder",
+  "Team pair: Claude Code (Claude Opus 5.5)",
+  "MIT License · Copyright (c) 2026 Paul Richeson"
+ ],
+ "wpm": 150,
+ "poster": "predict",
+ "scenes": [
+  {
+   "id": "cold",
+   "kind": "cards",
+   "name": "Three times wrong",
+   "say": "Full tilt put the whole fleet to work: twelve hundred and seventy-one watts, all night. | Orrery's balance said the room should rise eleven hundredths of a degree an hour. It stood still. | Last night, with the heat cut, the room fell at a little over half the rate the balance said. | This morning the balance said eighteen hours back to target. It took four point eight. | What is the house holding?",
+   "head": "4 TO 6 DECEMBER 2026  ·  ONE STORE OF HEAT, C 6.85 MJ/°C, AGAINST THE ROOM",
+   "title": "Forty hours the hold would never have run on purpose.",
+   "rows": [
+    {
+     "h": 250,
+     "cards": [
+      {
+       "cue": 0,
+       "col": "cpu",
+       "head": "full tilt's night",
+       "big": "+0.11 °C/h",
+       "words": "what one store said on 1,271 W. The room stood still at 27.6 °C."
+      },
+      {
+       "cue": 1,
+       "col": "gpu",
+       "head": "last night",
+       "big": "−0.454 °C/h",
+       "words": "what one store said on 360 W. The room fell 0.256 °C an hour."
+      },
+      {
+       "cue": 2,
+       "col": "main",
+       "head": "this morning",
+       "big": "18 hours",
+       "words": "what one store said for the climb back to 26.7 °C. It took 4.8."
+      }
+     ]
+    }
+   ],
+   "foot": [
+    {
+     "cue": 3,
+     "col": "red",
+     "words": "Orrery's one store got all three wrong."
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "kind": "title",
+   "name": "Title",
+   "say": "The Soak. A hot night, a cut and a recovery: the house's heat capacity, asked again for the hours."
+  },
+  {
+   "id": "forty",
+   "kind": "picture",
+   "name": "Forty hours, three experiments",
+   "file": "d-001",
+   "say": "Forty hours: the room above, the fleet's watts below. | One: full tilt's night, the room flat at twenty-seven point six. | Two: full tilt ends at eight minutes past eight. The hold cuts to about three hundred and sixty watts, and the room falls two point three degrees. | Three: the climb back to target, in four point eight hours.",
+   "head": "FIG. 1  ·  4 DECEMBER 19:00 TO 6 DECEMBER 13:20",
+   "marks": [
+    {
+     "cue": 0,
+     "r": [
+      [
+       128,
+       28,
+       153,
+       164
+      ]
+     ],
+     "head": "1  full tilt's night",
+     "words": "22:35 to 06:35: 1,271 W, 8.07 °C outside. The room 27.58 °C, falling 0.008 °C an hour."
+    },
+    {
+     "cue": 1,
+     "r": [
+      [
+       533.9,
+       28,
+       199.8,
+       164
+      ]
+     ],
+     "head": "2  the cut",
+     "words": "20:08: full tilt ends; 360 W by 23:00. The room falls to 25.85 °C at 06:45."
+    },
+    {
+     "cue": 2,
+     "r": [
+      [
+       730.7,
+       28,
+       93.7,
+       164
+      ]
+     ],
+     "head": "3  the climb back",
+     "words": "1,142 W by the morning. 26.7 °C again at 11:35, 4.8 hours after its lowest."
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "pass1",
+   "kind": "act",
+   "name": "Pass one: like you're five",
+   "col": "main",
+   "part": "PASS ONE",
+   "big": "LIKE YOU'RE FIVE",
+   "sub": "a tub, a tap and a sponge",
+   "say": "Pass one, like you're five: a tub, a tap, and a sponge."
+  },
+  {
+   "id": "tub",
+   "kind": "picture",
+   "name": "The tub",
+   "file": "d-003",
+   "wide": true,
+   "say": "Think of the room's warmth as water in a tub. | The tap is the fleet. | The hole is the walls and windows: the fuller the tub, the faster it leaks. | The tub's width is the heat capacity. Orrery thought six point eight five million joules a degree.",
+   "head": "FIG. 3  ·  PASS ONE: THE TUB",
+   "marks": [
+    {
+     "cue": 0,
+     "r": [
+      [
+       80,
+       6,
+       250,
+       40
+      ]
+     ],
+     "head": "the tap",
+     "words": "The fleet's watts: the computers turn electricity into heat."
+    },
+    {
+     "cue": 1,
+     "r": [
+      [
+       84,
+       202,
+       250,
+       70
+      ]
+     ],
+     "head": "the hole",
+     "words": "Heat leaks to the outside: 63.65 W for each degree warmer than outside."
+    },
+    {
+     "cue": 2,
+     "r": [
+      [
+       62,
+       52,
+       226,
+       164
+      ],
+      [
+       338,
+       34,
+       330,
+       42
+      ]
+     ],
+     "head": "the width",
+     "words": "The heat capacity. Orrery's figure: 6.85 MJ to warm the room one degree."
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "sponge",
+   "kind": "picture",
+   "name": "The sponge",
+   "file": "d-005",
+   "wide": true,
+   "say": "In the tub sits a sponge: the walls, the floor, the building, at about twenty-six point eight degrees. | On full tilt's night it drank about two hundred and eighty watts. | After the cut the room fell below it, and by dawn it gave three hundred and thirty-three watts back. | This morning it still helped.",
+   "head": "FIG. 5  ·  PASS ONE: THE SPONGE, IN FOUR PICTURES",
+   "marks": [
+    {
+     "cue": 0,
+     "r": [
+      [
+       24,
+       6,
+       205,
+       246
+      ]
+     ],
+     "head": "full tilt's night",
+     "words": "The tap at 1,271 W, the room 27.6 °C. The sponge drank about 280 W."
+    },
+    {
+     "cue": 1,
+     "r": [
+      [
+       454,
+       6,
+       205,
+       246
+      ]
+     ],
+     "head": "the tap turned down",
+     "words": "About 360 W. The room fell below the sponge at 01:05; by dawn it gave 333 W back."
+    },
+    {
+     "cue": 2,
+     "r": [
+      [
+       669,
+       6,
+       205,
+       246
+      ]
+     ],
+     "head": "the morning",
+     "words": "1,142 W, back in 4.8 hours. The sponge helped; so did people, breakfast, the sun."
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "pass2",
+   "kind": "act",
+   "name": "Pass two: the working picture",
+   "col": "gpu",
+   "part": "PASS TWO",
+   "big": "THE WORKING PICTURE",
+   "sub": "the experiments, and last night worked by hand",
+   "say": "Pass two, the working picture: the experiments, and last night worked by hand."
+  },
+  {
+   "id": "balance",
+   "kind": "balance",
+   "name": "One store, as Orrery has it",
+   "say": "Orrery treats the room as one store of heat. | The room and the outside are read. | The fleet's watts come from a model. | The daily fit sets the heat capacity, six point eight five megajoules a degree, | the loss, sixty-three point six five watts a degree, | the other heat, one hundred and seventy-two watts, | and the sun. It is judged on its guess ten minutes ahead.",
+   "head": "ONE STORE  ·  EQUATION (1), AS ORRERY HAS IT, 6 DECEMBER 09:24",
+   "formula": [
+    [
+     "C dT/dt",
+     "cpu"
+    ],
+    [
+     "  =  ",
+     "ink"
+    ],
+    [
+     "P",
+     "line"
+    ],
+    [
+     "  +  ",
+     "ink"
+    ],
+    [
+     "P0",
+     "violet"
+    ],
+    [
+     "  +  ",
+     "ink"
+    ],
+    [
+     "S·sun",
+     "main"
+    ],
+    [
+     "  −  ",
+     "ink"
+    ],
+    [
+     "UA (T − To)",
+     "gpu"
+    ]
+   ],
+   "rows": [
+    {
+     "cue": 0,
+     "sym": "T",
+     "col": "cpu",
+     "what": "the room",
+     "unit": "°C",
+     "from": "two probes on saskatchewan, a median each ten minutes",
+     "tag": "read"
+    },
+    {
+     "cue": 0,
+     "lag": 1.0,
+     "sym": "To",
+     "col": "gpu",
+     "what": "the outside",
+     "unit": "°C",
+     "from": "Boeing Field (KBFI)",
+     "tag": "read"
+    },
+    {
+     "cue": 1,
+     "sym": "P",
+     "col": "line",
+     "what": "the fleet's watts",
+     "unit": "W",
+     "from": "the power model: a model, not a meter",
+     "tag": "read"
+    },
+    {
+     "cue": 2,
+     "sym": "C",
+     "col": "cpu",
+     "what": "joules a degree",
+     "unit": "MJ/°C",
+     "from": "6.85, fitted ten minutes ahead",
+     "tag": "measured"
+    },
+    {
+     "cue": 3,
+     "sym": "UA",
+     "col": "gpu",
+     "what": "watts lost a degree",
+     "unit": "W/°C",
+     "from": "63.65, fitted",
+     "tag": "measured"
+    },
+    {
+     "cue": 4,
+     "sym": "P0",
+     "col": "violet",
+     "what": "the heat nothing reads",
+     "unit": "W",
+     "from": "172, fitted",
+     "tag": "measured"
+    },
+    {
+     "cue": 5,
+     "sym": "S·sun",
+     "col": "main",
+     "what": "the sun, through the windows",
+     "unit": "W",
+     "from": "S 1,277 W an index",
+     "tag": "measured"
+    }
+   ],
+   "foot": [
+    {
+     "cue": 5,
+     "lag": 3.0,
+     "words": "τ = C / UA = 29.9 hours."
+    }
+   ]
+  },
+  {
+   "id": "twopoints",
+   "kind": "calc",
+   "name": "By hand: two points",
+   "say": "Last night's cleanest three hours. | With three hundred and sixty watts in and five degrees outside, the room was heading for thirteen point four. | The gap shrank from thirteen point nine nine to thirteen point one four in three point one seven hours: a time constant of fifty point five hours. | Times the loss, eleven point six megajoules a degree. | Orrery's time constant is twenty-nine point nine.",
+   "head": "BY HAND  ·  LAST NIGHT, 23:10 TO 02:30, EQUATIONS (4) AND (5)",
+   "title": "Two points, and where the room was headed.",
+   "given": [
+    [
+     "23:15",
+     "27.40 °C",
+     "cpu"
+    ],
+    [
+     "02:25",
+     "26.55 °C",
+     "cpu"
+    ],
+    [
+     "in, and outside",
+     "359.8 W, 5.05 °C",
+     "line"
+    ]
+   ],
+   "lines": [
+    {
+     "cue": 0,
+     "label": "headed for",
+     "expr": "5.05 + (359.8 + 172.4) / 63.65",
+     "result": "= 13.41 °C",
+     "col": "gpu"
+    },
+    {
+     "cue": 1,
+     "label": "time constant τ",
+     "expr": "3.167 / ln(13.99 / 13.14)",
+     "result": "= 50.5 h",
+     "col": "main"
+    },
+    {
+     "cue": 2,
+     "label": "C = τ · UA",
+     "expr": "50.5 × 3,600 × 63.65",
+     "result": "= 11.6 MJ/°C",
+     "col": "cpu"
+    }
+   ],
+   "foot": [
+    {
+     "cue": 3,
+     "col": "dim",
+     "words": "One step of 0.05 °C either way: 47.6 to 53.8 hours. Orrery's τ: 29.9."
+    }
+   ]
+  },
+  {
+   "id": "slope",
+   "kind": "calc",
+   "name": "By hand: the slope, and the simulation",
+   "say": "The second way, the slope. | At the night's mean room, the balance is eight hundred and sixty-four watts out. | The room fell a quarter of a degree an hour, so the heat capacity is twelve point two. | Orrery's figure says it should have fallen nearly half a degree. | A simulation over the twenty lines gives eleven point eight. | Three methods, one answer: about fifty hours, not thirty.",
+   "head": "BY HAND  ·  THE SAME THREE HOURS, EQUATION (6)",
+   "title": "The slope, read straight off the balance.",
+   "given": [
+    [
+     "the mean room",
+     "26.99 °C",
+     "cpu"
+    ],
+    [
+     "the slope",
+     "−0.256 °C/h",
+     "cpu"
+    ],
+    [
+     "the fleet",
+     "359.8 W",
+     "line"
+    ]
+   ],
+   "lines": [
+    {
+     "cue": 0,
+     "label": "the balance",
+     "expr": "359.8 + 172.4 − 63.65 × 21.94",
+     "result": "= −864 W",
+     "col": "gpu"
+    },
+    {
+     "cue": 1,
+     "label": "C",
+     "expr": "864.3 × 3,600 / 0.256",
+     "result": "= 12.2 MJ/°C",
+     "col": "cpu"
+    },
+    {
+     "cue": 2,
+     "label": "C 6.85 says",
+     "expr": "−864.3 × 3,600 / 6.851×10⁶",
+     "result": "= −0.454 °C/h",
+     "col": "red"
+    }
+   ],
+   "foot": [
+    {
+     "cue": 3,
+     "col": "dim",
+     "words": "The simulation: 11.8 MJ/°C, missing by 0.037 °C rms."
+    },
+    {
+     "cue": 4,
+     "col": "line",
+     "words": "Three methods, one answer: about 50 hours, not 30."
+    }
+   ]
+  },
+  {
+   "id": "ledger",
+   "kind": "picture",
+   "name": "The ledger: heat in, heat out",
+   "file": "d-011",
+   "say": "A ledger needs no model. Add the heat in, take the heat out. | Last night the house gave up twenty-three point six megajoules as the room fell two point three degrees: ten point three a degree. | This morning, one point seven. | One store cannot be both. Two stores can.",
+   "head": "FIG. 11  ·  THE LEDGER, EQUATIONS (7) AND (8)",
+   "marks": [
+    {
+     "cue": 0,
+     "r": [
+      [
+       14,
+       6,
+       862,
+       166
+      ]
+     ],
+     "head": "last night, 10.5 h",
+     "words": "23.54 + 6.52 − 53.70 = −23.65 MJ, over −2.30 °C: 10.3 MJ/°C."
+    },
+    {
+     "cue": 1,
+     "r": [
+      [
+       14,
+       212,
+       862,
+       186
+      ]
+     ],
+     "head": "this morning, 4.8 h",
+     "words": "19.87 + 3.00 + 3.37 − 24.81 = +1.44 MJ, over +0.85 °C: 1.7 MJ/°C."
+    },
+    {
+     "cue": 2,
+     "r": [
+      [
+       14,
+       112,
+       640,
+       18
+      ],
+      [
+       14,
+       338,
+       640,
+       18
+      ]
+     ],
+     "head": "one store of 6.85",
+     "words": "Leaves 7.9 MJ unexplained at night, and 4.4 MJ in the morning."
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "pass3",
+   "kind": "act",
+   "name": "Pass three: the derivation",
+   "col": "cpu",
+   "part": "PASS THREE",
+   "big": "THE DERIVATION",
+   "sub": "two stores, and the test on hours they never saw",
+   "say": "Pass three, the derivation: two stores, and the test that counts."
+  },
+  {
+   "id": "twostores",
+   "kind": "picture",
+   "name": "Two stores",
+   "file": "d-012",
+   "wide": true,
+   "say": "Two stores, joined by a pipe. | The room: eleven point three megajoules a degree. | The walls: one hundred and sixty-three, far larger and slower. | Between them, three hundred and thirty-six watts a degree. The loss is kept, so two stores settle where one does. | Their clocks: seven and a half hours, and thirty-seven days.",
+   "head": "FIG. 12  ·  TWO STORES, EQUATIONS (10) AND (11)",
+   "marks": [
+    {
+     "cue": 0,
+     "r": [
+      [
+       330,
+       76,
+       190,
+       120
+      ]
+     ],
+     "head": "the room",
+     "words": "11.3 MJ/°C: the air, the furniture, the faces of the walls."
+    },
+    {
+     "cue": 1,
+     "r": [
+      [
+       576,
+       76,
+       176,
+       120
+      ]
+     ],
+     "head": "the walls",
+     "words": "163 MJ/°C: the rest of the building. 59 if their noise is let wander."
+    },
+    {
+     "cue": 2,
+     "r": [
+      [
+       420,
+       96,
+       140,
+       52
+      ]
+     ],
+     "head": "between them",
+     "words": "336 W for each degree of difference. UA, P0 and the sun kept as they are."
+    }
+   ],
+   "foot": [
+    "Two clocks: 7.5 hours and 37 days."
+   ],
+   "foot_cue": 3
+  },
+  {
+   "id": "walls",
+   "kind": "picture",
+   "name": "What the walls did",
+   "file": "d-013",
+   "say": "The filter carries the walls' temperature. It never sees it. | Over full tilt's day they rose to twenty-six point eight four: twenty-three megajoules stored. | When full tilt ended they drank four hundred and ninety-four watts from the room. | At dawn they gave three hundred and thirty-three back.",
+   "head": "FIG. 13  ·  THE WALLS OVER FORTY HOURS, FROM THE TWO STORES' FILTER",
+   "marks": [
+    {
+     "cue": 0,
+     "r": [
+      [
+       64,
+       106,
+       790,
+       30
+      ]
+     ],
+     "head": "the walls",
+     "words": "26.70 to 26.84 °C over full tilt's day: 23 MJ stored, about 6.4 kWh."
+    },
+    {
+     "cue": 1,
+     "r": [
+      [
+       478,
+       298,
+       112,
+       62
+      ]
+     ],
+     "head": "20:08, full tilt ends",
+     "words": "The room 1.47 °C above the walls: they drank 494 W."
+    },
+    {
+     "cue": 2,
+     "r": [
+      [
+       660,
+       232,
+       150,
+       62
+      ]
+     ],
+     "head": "dawn",
+     "words": "The room 0.99 °C below them: they gave 333 W back. They crossed at 01:05."
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "predict",
+   "kind": "picture",
+   "name": "The test that counts",
+   "file": "d-014",
+   "say": "The test that counts. Figures fitted before the night predict it from twenty-five past eight, with no reading of the room after it. | Orrery's one store falls a degree too far, and bottoms out ninety minutes late. | One store for the hours does better. | Two stores find the lowest at the right minute. | Over the night and the morning they miss by thirteen hundredths of a degree. Orrery's figures, by eighty-seven.",
+   "head": "FIG. 14  ·  PREDICTED FROM 20:25, ON HOURS THE FIGURES NEVER SAW",
+   "marks": [
+    {
+     "cue": 0,
+     "r": [
+      [
+       706,
+       190,
+       196,
+       20
+      ],
+      [
+       60,
+       323,
+       700,
+       18
+      ]
+     ],
+     "head": "Orrery's one store",
+     "words": "Misses 0.57 °C at night, 1.28 in the morning. Its lowest: 24.82 °C at 08:15."
+    },
+    {
+     "cue": 1,
+     "r": [
+      [
+       706,
+       150,
+       140,
+       20
+      ],
+      [
+       60,
+       339,
+       700,
+       18
+      ]
+     ],
+     "head": "one store for the hours",
+     "words": "C 12.3 MJ/°C: 0.39 at night, 0.22 in the morning."
+    },
+    {
+     "cue": 2,
+     "r": [
+      [
+       706,
+       135,
+       90,
+       18
+      ],
+      [
+       60,
+       355,
+       700,
+       18
+      ]
+     ],
+     "head": "two stores",
+     "words": "0.13 and 0.14. Its lowest 26.04 °C at 06:45; the room's, 25.85 at 06:45."
+    }
+   ],
+   "foot": [
+    "Both together: 0.13 °C rms, against Orrery's 0.87."
+   ],
+   "foot_cue": 3
+  },
+  {
+   "id": "horizon",
+   "kind": "picture",
+   "name": "The best heat capacity grows with the horizon",
+   "file": "d-016",
+   "wide": true,
+   "say": "Why did Orrery's fit miss this? | It is scored ten minutes ahead. | Scan one store's heat capacity at each horizon: one hour ahead, the best is eight. | Six hours, twelve. Twelve hours, fourteen. | One store would have one best at every horizon. A best that grows is the signature of a second, slower store.",
+   "head": "FIG. 16  ·  THE MISS AGAINST ONE STORE'S C, EACH PREDICTION STARTED FROM THE PROBES",
+   "marks": [
+    {
+     "cue": 0,
+     "r": [
+      [
+       126,
+       18,
+       74,
+       208
+      ]
+     ],
+     "head": "Orrery's C",
+     "words": "6.85 MJ/°C: below even the one-hour best, scored on ten minutes."
+    },
+    {
+     "cue": 1,
+     "r": [
+      [
+       156,
+       191,
+       30,
+       28
+      ],
+      [
+       628,
+       192,
+       150,
+       18
+      ]
+     ],
+     "head": "one hour ahead",
+     "words": "Least miss at C 8. Three hours ahead, at 9 to 10."
+    },
+    {
+     "cue": 2,
+     "r": [
+      [
+       262,
+       128,
+       30,
+       28
+      ],
+      [
+       316,
+       99,
+       30,
+       28
+      ],
+      [
+       628,
+       100,
+       172,
+       44
+      ]
+     ],
+     "head": "six and twelve hours",
+     "words": "Least at C 12, then 14. All twelve hours together: 13."
+    }
+   ],
+   "foot": [
+    "One store: one best C at every horizon.",
+    "This house: a best that grows. A second store."
+   ],
+   "foot_cue": 3
+  },
+  {
+   "id": "morning",
+   "kind": "cards",
+   "name": "This morning, faster than any model",
+   "say": "This morning the room took four point eight hours to climb back. | One store with Orrery's figures says eighteen. | With the night's time constant, thirty-one. | The room alone, against warm walls, eleven. | No model gives four point eight. The walls gave about three point six megajoules, and some two hundred and seventy watts that nothing reads gave the rest: a house waking up on a Sunday.",
+   "head": "THIS MORNING  ·  06:45 TO 11:35, EQUATION (18)",
+   "title": "The climb back, faster than any model.",
+   "rows": [
+    {
+     "h": 250,
+     "cards": [
+      {
+       "col": "main",
+       "head": "measured",
+       "big": "4.83 h",
+       "words": "25.85 to 26.70 °C on 1,142 W, heading for 27.72 °C."
+      },
+      {
+       "cue": 0,
+       "col": "red",
+       "head": "one store, Orrery's figures",
+       "big": "18.1 h",
+       "words": "τ 29.9 h × ln(1.87 / 1.02), and the log is 0.606."
+      },
+      {
+       "cue": 1,
+       "col": "cpu",
+       "head": "one store, the night's clock",
+       "big": "31.3 h",
+       "words": "τ 51.6 h × 0.606."
+      },
+      {
+       "cue": 2,
+       "col": "gpu",
+       "head": "the room alone",
+       "big": "11.0 h",
+       "words": "τ 7.87 h × 1.395. The walls held at 26.84 °C."
+      }
+     ]
+    },
+    {
+     "h": 200,
+     "cards": [
+      {
+       "cue": 3,
+       "col": "violet",
+       "head": "what was missing",
+       "big": "the walls, and about 270 W",
+       "bigsize": 46,
+       "words": "Two stores make 0.54 °C of the 0.85. The walls gave about 3.6 MJ; some 270 W of heat nothing reads gave the rest."
+      }
+     ]
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "values",
+   "kind": "table",
+   "name": "The new values",
+   "say": "The new values. | The heat capacity for the hours: twelve point three, not six point eight five. Or two stores: the room eleven point three, the walls one hundred and sixty-three. | The time constant: fifty-four hours, or seven and a half hours and thirty-seven days. | The loss, the other heat and the sun are kept. | On the unseen hours the misses are eighty-seven hundredths of a degree, thirty-five, and thirteen.",
+   "head": "THE VALUES  ·  ORRERY NOW, AND ASKED AGAIN FOR THE HOURS",
+   "size": 30,
+   "cols": [
+    {
+     "x": 60,
+     "w": 380,
+     "head": "figure"
+    },
+    {
+     "x": 470,
+     "w": 440,
+     "head": "Orrery now"
+    },
+    {
+     "x": 940,
+     "w": 430,
+     "head": "one store, for the hours"
+    },
+    {
+     "x": 1400,
+     "w": 460,
+     "head": "two stores"
+    }
+   ],
+   "rows": [
+    {
+     "cue": 0,
+     "col": "cpu",
+     "cells": [
+      "heat capacity C",
+      "6.85 MJ/°C, scored ten minutes ahead",
+      "12.3 MJ/°C; 13.2 on the whole record",
+      "room 11.3 MJ/°C, walls 163, with 336 W/°C between"
+     ]
+    },
+    {
+     "cue": 1,
+     "col": "main",
+     "cells": [
+      "time constant τ",
+      "29.9 h",
+      "54 h (58 h)",
+      "7.5 hours and 37 days"
+     ]
+    },
+    {
+     "cue": 2,
+     "col": "gpu",
+     "cells": [
+      "UA, P0, the sun",
+      "63.65 W/°C, 172 W, 1,277 W an index",
+      "kept as they are",
+      "kept as they are"
+     ]
+    },
+    {
+     "cue": 3,
+     "col": "line",
+     "cells": [
+      "the unseen night and morning, from 20:25",
+      "miss 0.87 °C rms",
+      "0.35",
+      "0.13"
+     ]
+    }
+   ],
+   "foot": [
+    {
+     "cue": 2,
+     "lag": 2.0,
+     "col": "dim",
+     "words": "Proposed, not applied: the hold's figures are unchanged."
+    }
+   ]
+  },
+  {
+   "id": "decide",
+   "kind": "cards",
+   "name": "For Paul to decide",
+   "say": "What is Paul's to decide. | Keep six point eight five. | Or about ten: the best at one to three hours, the hold's own horizon, and the smallest change that follows the evidence. | Or twelve to thirteen, which answers slopes hardest and risks overshoot. | Or carry two stores in the hold: larger, and not yet proved. And the mornings may need heat of their own.",
+   "head": "FOR PAUL TO DECIDE  ·  SECTION VIII",
+   "title": "The hold's heat capacity, and how many stores.",
+   "rows": [
+    {
+     "h": 270,
+     "cards": [
+      {
+       "cue": 0,
+       "col": "dim",
+       "head": "(a) keep",
+       "big": "6.85 MJ/°C",
+       "bigsize": 54,
+       "words": "As the daily fit sets it, scored ten minutes ahead."
+      },
+      {
+       "cue": 1,
+       "col": "main",
+       "head": "(b) the hold's horizon",
+       "big": "about 10",
+       "bigsize": 54,
+       "words": "The one-store best at one to three hours, close to the two stores' room. The smallest change."
+      },
+      {
+       "cue": 2,
+       "col": "cpu",
+       "head": "(c) the hours",
+       "big": "12.3 to 13.2",
+       "bigsize": 54,
+       "words": "Best at twelve hours. It answers slopes hardest, and risks overshoot."
+      }
+     ]
+    },
+    {
+     "h": 220,
+     "cards": [
+      {
+       "cue": 3,
+       "col": "gpu",
+       "head": "two stores in the hold",
+       "big": "H (Tm − Ti)",
+       "bigsize": 46,
+       "words": "It would know at dawn that 333 W is coming free. Larger, no proof yet: its claims first (HT5)."
+      },
+      {
+       "cue": 3,
+       "lag": 1.5,
+       "col": "violet",
+       "head": "more heat in the mornings",
+       "big": "about 270 W",
+       "bigsize": 46,
+       "words": "P0 is one figure for day and night. A morning P0, or the flat's own meter (HT1)."
+      }
+     ]
+    }
+   ],
+   "foot": []
+  },
+  {
+   "id": "done",
+   "kind": "ledger",
+   "name": "Done, and not done",
+   "say": "What is done, and what is not. | Last night, worked by hand three ways. | The house asked again for the hours, as one store and as two. | Boeing Field on the heat diagram, not yet installed. | Not settled: the loss against the other heat. | The size of the walls. | A test of thirteen starts. | And a morning's heat, inferred, not read.",
+   "done": [
+    {
+     "cue": 0,
+     "words": "Last night by hand: τ 50.5 h by two points; C 11.6 to 12.2 MJ/°C by three methods."
+    },
+    {
+     "cue": 1,
+     "words": "For the hours: one store 12.3 MJ/°C; two stores Ca 11.3, Cm 163, H 336. The unseen hours: 0.13 °C rms against 0.87."
+    },
+    {
+     "cue": 2,
+     "words": "The Heat Diagram's weather line names Boeing Field. Built and tested; not installed, not committed."
+    }
+   ],
+   "not": [
+    {
+     "cue": 3,
+     "words": "UA against P0, kept from Orrery's fit. Full tilt's night alone says UA 74; a wrong UA moves C in proportion."
+    },
+    {
+     "cue": 4,
+     "words": "The walls' capacity is weakly fixed: 59 or 163 MJ/°C, 15 or 37 days, by the noise allowed them."
+    },
+    {
+     "cue": 5,
+     "words": "The test is short: 13 starts, one cooling and one warming. A second cut would test it."
+    },
+    {
+     "cue": 6,
+     "words": "The morning's extra heat is inferred, not read. The watts are a model, not a meter."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "name": "The close, and the credits",
+   "say": "For the hours the hold acts in, the house holds about twice the heat Orrery thinks it does. Behind the room stands a second, slower store: the walls, drinking heat on a hot day and giving it back at dawn."
+  }
+ ]
+}

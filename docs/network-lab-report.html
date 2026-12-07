@@ -124,9 +124,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 .tele:hover, .tele[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
 .tele-line { position: fixed; left: 0; right: 0; height: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); pointer-events: none; z-index: 15; }
 .tele-line[hidden] { display: none; }
+.tele-now { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 3px; }
 </style>
 
-<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#the-film">The Film</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#six">IX</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Scroll at reading speed; each film plays when it reaches you. Esc, the wheel or a touch stops it.">Read along</button></div></div>
+<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#the-film">The Film</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#six">IX</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Read the page aloud as it scrolls: the report in one voice, the tables in a second, the figures in a third; each film plays when it reaches you. Esc, the wheel or a touch stops it. Shift-click scrolls at reading pace without the voice.">Read aloud</button></div></div>
 <div class="tele-line" id="tele-line" hidden></div>
 <div class="wrap">
   <header class="mast">
@@ -188,7 +189,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 <div class="table"><table><thead><tr><th>Client</th><th>Make files/s, sync → async</th><th>Move</th><th>Remove</th><th>4K writes/s</th><th>Write+fsync/s</th></tr></thead><tbody><tr><td>the Mac (32K)</td><td>39 → <strong>101</strong></td><td>98 → 142</td><td>124 → 220</td><td>2,006 → <strong>27,330</strong></td><td>365 → 2,296</td></tr><tr><td>the VM</td><td>135 → <strong>510</strong></td><td>324 → 1,065</td><td>241 → 761</td><td>3,239 → 11,155</td><td>458 → 1,044</td></tr><tr><td>nasser</td><td>142 → <strong>804</strong></td><td>343 → 1,482</td><td>216 → 1,318</td><td>3,247 → 19,138</td><td>431 → 1,745</td></tr><tr><td>xinanjiang</td><td>147 → <strong>803</strong></td><td>363 → 1,188</td><td>275 → 878</td><td>3,238 → 24,643</td><td>402 → 2,312</td></tr></tbody></table></div><ol><li><strong>Every small-file step got faster by 1.4–6.1 times,</strong> and random 4K writes by 3.4–13.6 times. Large files did not change: they were already at the wire's 117 MB/s.</li><li><strong>The write-and-fsync column is the warning.</strong> Async clients completed 1,044–2,312 a second, past the 463 calber manages on its own disks. A fsync can only be that quick if it does not reach the disks: the server answers first.</li><li><strong>The flushes went, the operations did not.</strong> The same 200-file count on the async share:</li></ol><div class="table"><table><thead><tr><th>Client, step</th><th>Changes a file</th><th>Disk flushes a file, sync → async</th><th>Files a second, sync → async</th></tr></thead><tbody><tr><td>the Mac, make</td><td>7.08</td><td>40.9 → <strong>0.31</strong></td><td>44 → 98</td></tr><tr><td>the Mac, move</td><td>2.00</td><td>16.3 → 0</td><td>84 → 184</td></tr><tr><td>the Mac, remove</td><td>2.03</td><td>16.5 → 0.19</td><td>107 → 268</td></tr><tr><td>xinanjiang, make</td><td>2.01</td><td>16.4 → <strong>0.12</strong></td><td>138 → 592</td></tr><tr><td>xinanjiang, move</td><td>1.00</td><td>8.2 → 0</td><td>307 → 1,333</td></tr><tr><td>xinanjiang, remove</td><td>2.01</td><td>8.4 → 0</td><td>234 → 541</td></tr></tbody></table></div></section><section id="svi"><h2>VI. Why the Share Behaves as It Does</h2><ol><li><strong>1 GbE carries 117 MB/s of payload</strong> (941 Mb/s of TCP), and every client's large-file rate sits there. The array behind it reads 1.9 GB/s. For large files a share of these disks wants 10 GbE: whitewolf and boburner already have it, and calber does not.</li><li><strong>A sync share pays about 8 disk flushes for each change, counted</strong> (below). NFS's sync export answers a change only once it is on stable storage, and a change on ext4 is a journal commit.</li><li><strong>Reading and listing need no flush,</strong> which is why they run tens to hundreds of times faster than making.</li><li><strong>On an async share, a file costs round trips, and the Mac makes more of them.</strong> The Mac's NFSv3 sends each step as its own request: 17.3 requests a file made, each waiting its 0.58 ms round trip. That is 10 ms, or 100 files a second, and it made 98. A Linux client's NFS 4.2 bundles a file's steps into compound requests, 2.05 a file. At 0.5–0.6 ms each, that is about 800 a second, and it made 804.</li></ol><p><strong>The count.</strong> The server's counters, read around 200 files made, moved and removed (<code>tools/nfs-ops.py</code>):</p><div class="table"><table><thead><tr><th>Client, step</th><th>Changes a file</th><th>Disk flushes a file</th><th>Files a second</th></tr></thead><tbody><tr><td>the Mac, make</td><td>7.08: create 2, write 2, commit 2, setattr 1</td><td>40.9</td><td>44</td></tr><tr><td>the Mac, move</td><td>2.00: rename 2</td><td>16.3</td><td>84</td></tr><tr><td>the Mac, remove</td><td>2.03: remove 2</td><td>16.5</td><td>107</td></tr><tr><td>xinanjiang, make</td><td>2.01: open (it creates) 1, write 1</td><td>16.4</td><td>138</td></tr><tr><td>xinanjiang, move</td><td>1.00: rename 1</td><td>8.2</td><td>307</td></tr><tr><td>xinanjiang, remove</td><td>2.01: remove 1, setattr 1</td><td>8.4</td><td>234</td></tr></tbody></table></div><p><strong>Every change costs about 8 flushes,</strong> and the eight are accounted for. ext4 commits each change to its journal, and a commit first flushes every disk of the array: six. These drives do not take forced writes (<code>fua=0</code>), though the array tells ext4 it does (<code>fua=1</code>). So the commit block's forced write goes to its two mirror disks as a write and a flush each: two more. The six flush at once, then the two, so a change costs about two flush rounds, some 5–7 ms. <strong>The Mac's file costs seven changes because of its companion:</strong> it creates, writes and commits each of the two files, and sets the attributes once. A Linux client creates in its open and sends a file of one write as already stable, so it needs no commit. Seven against two is 3.5 to 1, and the rates were 3.1 to 1.</p></section><section id="svii"><h2>VII. Conclusions So Far</h2><ul><li><strong>Move large files over the share, and do small-file work on calber itself.</strong> The share gives large files the wire's full 117 MB/s. Making or moving thousands of small files over it runs at under 1% of calber's own speed.</li><li><strong>For small-file work over the share, a Linux client is three to eight times the Mac,</strong> and the VM inside the Mac is one: 135 files made a second against 39 on the sync share, 510–804 against 101 on the async.</li><li><strong>Async if the work can be made again; sync if it cannot.</strong> Async made small files 2.6–5.7 times faster. It also confirms writes calber has not yet made, and calber lost power this morning. A Blu-ray working disk holds images that can be rebuilt from their sources, so async suits it, with a UPS. Check each image's checksum before burning it: an image written just before a crash can be confirmed and still be short. Masters that exist nowhere else belong on a sync share.</li><li><strong>Mount on the Mac with its defaults:</strong> Finder, Go → Connect to Server, <code>nfs://192.168.8.179/mnt/bench</code>, or <code>mount_nfs</code> with no options.</li><li><strong>Expect the <code>._</code> files</strong> on anything the Mac writes to the share.</li><li><strong>saskatchewan's cable is fixed:</strong> 941.5 Mb/s, against 94. It now shares the small switch's one link with nasser and xinanjiang; a port on the core would give it a link of its own.</li><li><strong>jaguaribe's 10 GbE needs only a cable,</strong> if the core has a free 10 GbE port.</li></ul></section><section id="sviii"><h2>VIII. What Is Next</h2><p>This report grows: each new machine becomes a row in IV.A, a bar in IV.B, a box on the map and a column of the share.</p><ul><li>[x] <strong>The Linux clients, sync:</strong> the VM, nasser, xinanjiang, 17:25–17:39 (Section V.D).</li><li>[x] <strong>Count what a file costs,</strong> 17:40–17:41: NFS operations and disk flushes a file (Section VI.2).</li><li>[x] <strong>The share async,</strong> 17:48–18:01: every client again, and the counts (Section V.E).</li><li>[x] <strong>saskatchewan's cable,</strong> rewired about 17:55: 941.5 Mb/s, on the small switch (Sections IV.B–D).</li><li>[x] <strong>The film,</strong> 40 s, its last scene this report's (The Film).</li><li>[ ] <strong>More machines.</strong> To add one:<ol><li>give it a line in <code>net-map.py</code>'s HOSTS and run <code>inventory</code>, then <code>star whitewolf</code>;</li><li>run fan-ins with its neighbours, to find what it shares;</li><li>on it, <code>nfs-bench/setup.sh</code> as root, then <code>nfs-client-bench.py net</code> and <code>run</code>;</li><li>on the Mac, <code>net-report.py fetch</code>, <code>draw</code> and <code>table</code>.</li></ol></li><li>[ ] <strong>When the share is done:</strong> unmount the clients, then <code>nfs.sh stop</code>, then the twelve RAID10 versions (<code>tune.sh</code>, SSD report VIII).</li></ul></section><section id="six"><h2>IX. Limitations</h2><ul><li><strong>One trial a measure.</strong> The Mac's 64K and default runs were quick runs.</li><li><strong>Fan-in senders start within about a tenth of a second of each other.</strong> The counted stretch leaves out the first and last second.</li><li><strong>The fleet was computing during the map,</strong> at loads of 5–9. Each loaded machine still reached its link's limit at 1 GbE; at 10 GbE the CPU could be the limit, and the one 10 GbE pair reached 9,380.</li><li><strong>The core's structure is inferred, not seen.</strong> The switches answer nothing, so the map shows what they do, not what they are.</li><li><strong>The Mac's dip to 89 MB/s writing at 64K</strong> is a single quick trial.</li></ul></section><section id="references"><h2>References</h2><p>[1] B. Callaghan, B. Pawlowski and P. Staubach, "NFS Version 3 Protocol Specification," RFC 1813, June 1995. [Online]. Available: https://www.rfc-editor.org/rfc/rfc1813</p><p>[2] M. Naik and M. Eshel, "File System Extended Attributes in NFSv4," RFC 8276, December 2017. [Online]. Available: https://www.rfc-editor.org/rfc/rfc8276</p><p>[3] IEEE Standard for Ethernet, IEEE Std 802.3-2022, Clause 25 (100BASE-TX) and Clause 40 (1000BASE-T).</p><p>[4] iperf3, ESnet. [Online]. Available: https://github.com/esnet/iperf</p><p>[5] fio, Flexible I/O Tester. [Online]. Available: https://github.com/axboe/fio</p></section>
   </main>
   <footer>
-    <p>Paul Richeson, 28 October 2026. MIT licensed, as orrery. The Markdown original and the example's source are in orrery: <code>docs/appkit-gui-lab-report.md</code> and <code>docs/appkit-example/</code>.</p>
+    <p>Paul Richeson. MIT licensed. The Markdown original: <code>network-lab-report.md</code>.</p>
   </footer>
 </div>
 
@@ -258,7 +259,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   function stop() {
     if (!playing) return;
     cancelAnimationFrame(raf); playing = null;
-    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read along"; }
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
     var l = document.getElementById("tele-line"); if (l) l.hidden = true;
     removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", key);
   }
@@ -289,8 +290,147 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
     raf = requestAnimationFrame(step);
     return tl;
   }
-  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt};
+  /* READ ALOUD (Paul, 7 December: "each lab report can be auto read when clicking the read aloud and scroll button
+     ... different voices for tables, and figure descriptions, from main content"). The same blocks in the same order
+     as the timeline, said by the browser's own voices: the report in one, a table in a second, a figure's caption in a
+     third. THE PAGE WAITS FOR THE VOICE: a block scrolls through the reading line as its sentences are said, a film is
+     played to its end, and only then does the next block come. What is said is what tools/report/teleprompt.py says
+     (said(), table_said()): code and the companions are left to the eye. */
+  var SAID = [[/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
+    [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/#(?=\d)/g, "number "],
+    [/−\s*/g, "minus "], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
+    [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
+    [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],
+    [/(\d)\s?GiB\b/g, "$1 gibibytes"], [/(\d)\s?MiB\b/g, "$1 mebibytes"], [/(\d)\s?KiB\b/g, "$1 kibibytes"], [/\bkWh\b/g, "kilowatt hours"], [/(\d)\s?°C\b/g, "$1 degrees Celsius"], [/(\d)\s?°F\b/g, "$1 degrees Fahrenheit"], [/(\d) s\b/g, "$1 seconds"], [/(\d) ms\b/g, "$1 milliseconds"], [/\bTL;DR\b/g, "T L D R"],
+    [/\bmax\(/g, "the larger of ("], [/\bmin\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
+    [/\s*(?<![<>!=])=(?!=)\s*/g, " equals "], [/\)\s*\/\s*/g, ") over "], [/≈\s*/g, "about "], [/\s*→\s*/g, " to "],
+    [/±\s*/g, "plus or minus "], [/≥\s*/g, "at least "], [/≤\s*/g, "at most "], [/\s*Available:\s*\S+/g, ""],
+    [/Δ/g, "delta "], [/\s*÷\s*/g, " divided by "], [/√\s*/g, "the square root of "], [/[∑Σ]/g, "the sum of "],
+    [/μ/g, "mu "], [/σ/g, "sigma "], [/τ/g, "tau "], [/α/g, "alpha "], [/β/g, "beta "], [/γ/g, "gamma "], [/λ/g, "lambda "],
+    [/θ/g, "theta "], [/ε/g, "epsilon "], [/π/g, "pi "], [/ρ/g, "rho "], [/ω/g, "omega "], [/δ/g, "delta "], [/η/g, "eta "],
+    [/≠\s*/g, "is not "], [/∝\s*/g, "is proportional to "], [/(\w)³/g, "$1 cubed"], [/₀/g, " zero"], [/₁/g, " one"],
+    [/₂/g, " two"], [/₃/g, " three"], [/ₙ/g, " n"], [/ᵢ/g, " i"], [/ₜ/g, " t"],
+    [/https?:\/\/\S+/g, ""], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
+    [/(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b/g, " dot $1"]];
+  function clean(t) { t = (t || "").replace(/\s+/g, " ").trim(); SAID.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, " ").trim(); }
+  function cells(row) { return Array.prototype.map.call(row.cells, function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); }); }
+  function tableSaid(el) {
+    var rows = Array.prototype.map.call(el.rows, cells), head = el.tHead && (el.tHead.innerText || "").trim();
+    if (!rows.length) return "";
+    if (!head) return rows.filter(function (r) { return r.some(Boolean); }).map(function (r) { return r.filter(Boolean).join(": ").replace(/\.$/, "") + "."; }).join(" ");
+    var h = rows[0];
+    return rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
+      var parts = [r[0]];
+      for (var i = 1; i < r.length; i++) if (r[i]) parts.push((h[i] ? h[i] + ": " + r[i] : r[i]).replace(/\.$/, ""));
+      return parts.filter(Boolean).join(", ").replace(/\.$/, "") + ".";
+    }).join(" ");
+  }
+  function saidOf(el) {
+    var t = el.tagName;
+    if (t === "PRE") return "";
+    if (el.closest(".mast") && /^Companions/.test((el.innerText || "").trim())) return "";
+    var s = t === "TABLE" ? tableSaid(el) : (el.innerText || el.textContent || "");
+    if (t === "LI" && el.querySelector("ul, ol")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol"), function (x) { x.remove(); }); s = cl.textContent; }
+    if (t === "H2" || t === "H3") s = s.replace(/^[IVXLC]+\.\s+/, "");
+    var h2 = el.closest("section") && el.closest("section").querySelector("h2");
+    if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
+    return clean(s);
+  }
+  var VOICES = null;
+  function voices() {
+    if (VOICES) return VOICES;
+    var all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); });
+    var good = /Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Alex|Daniel|Karen|Moira|Serena|Arthur|Martha|Google US English|Google UK English|Aria|Jenny|Guy|Natural|Premium|Enhanced/i;
+    all.sort(function (a, b) { return (good.test(b.name) - good.test(a.name)) || (b.localService - a.localService); });
+    var pick = [], seen = {};
+    all.forEach(function (v) { if (pick.length < 3 && !seen[v.name]) { seen[v.name] = 1; pick.push(v); } });
+    VOICES = {body: pick[0] || null, table: pick[1] || pick[0] || null, figure: pick[2] || pick[1] || pick[0] || null,
+              pitch: pick.length < 2 ? {body: 1, table: 0.85, figure: 1.2} : {body: 1, table: 1, figure: 1}};
+    return VOICES;
+  }
+  function sentences(s) { return (s.match(/[^.!?;:]+[.!?;:]*\s*|[^.!?;:]+$/g) || [s]).reduce(function (a, x) {
+    if (a.length && (a[a.length - 1] + x).length < 180) a[a.length - 1] += x; else a.push(x); return a; }, []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var talk = null;
+  function speak(text, role, onPart, done) {
+    var parts = sentences(text), k = 0, V = voices();
+    function next() {
+      if (!talk || talk.dead) return;
+      if (k >= parts.length) { done(); return; }
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (V[role]) u.voice = V[role];
+      u.pitch = V.pitch[role]; u.rate = 1.0;
+      u.onend = function () { k++; onPart(k / parts.length); next(); };
+      u.onerror = function () { k++; next(); };
+      speechSynthesis.speak(u);
+    }
+    onPart(0); next();
+  }
+  function scrollTo(y, ms) {
+    var y0 = window.scrollY, t0 = performance.now();
+    (function step(now) { if (!talk || talk.dead) return; var p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+      window.scrollTo(0, y0 + (y - y0) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  function aloud() {
+    stop(); if (talk) { talk.dead = true; }
+    if (!window.speechSynthesis) { play(); return; }
+    speechSynthesis.cancel();
+    var els = blocks().filter(function (el) { return el.getBoundingClientRect().height >= 2; }), i = 0, vh = window.innerHeight, line = vh * LINE, me = {dead: false};
+    talk = me;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "Stop"; }
+    var l = document.getElementById("tele-line"); if (l) { l.style.top = Math.round(line) + "px"; l.hidden = false; }
+    addEventListener("wheel", quiet, {passive: true}); addEventListener("touchstart", quiet, {passive: true}); addEventListener("keydown", qkey);
+    var lit = null;
+    function mark(el) { if (lit) lit.classList.remove("tele-now"); lit = el; if (el) el.classList.add("tele-now"); }
+    function top(el) { return el.getBoundingClientRect().top + window.scrollY; }
+    function next() {
+      if (me.dead) return;
+      if (i >= els.length) { quiet(); return; }
+      var el = els[i++], r = el.getBoundingClientRect(), h = r.height, y = top(el);
+      var video = el.tagName === "VIDEO" ? el : el.querySelector("video");
+      var visual = video || el.tagName === "FIGURE" || /^svg$/i.test(el.tagName) || el.tagName === "IMG" || el.querySelector("svg, img");
+      if (visual) {
+        mark(el);
+        scrollTo(Math.max(0, y + h / 2 - vh / 2), 600);
+        var fc = el.tagName === "FIGURE" ? el.querySelector("figcaption") : (video && video.closest("figure") ? video.closest("figure").querySelector("figcaption") : null);
+        var cap = fc ? clean(fc.innerText).replace(/\s*\((?:no sound|silent)[^)]*\)/g, "") : "";
+        var after = function () {
+          if (!video) { setTimeout(next, cap ? 300 : 1800); return; }
+          video.muted = true; video.loop = false; video.currentTime = 0;
+          var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+          var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8, gone = false;
+          var go = function () { if (gone) return; gone = true; if (video.hasAttribute("loop")) video.loop = true; setTimeout(next, 400); };
+          video.onended = go; setTimeout(go, (dur + 1.5) * 1000);
+        };
+        setTimeout(function () { if (cap) speak(cap, "figure", function () {}, after); else after(); }, 650);
+        return;
+      }
+      var text = saidOf(el);
+      if (!text) { setTimeout(next, el.tagName === "PRE" ? 1200 : 0); return; }
+      mark(el);
+      scrollTo(Math.max(0, y - line), 450);
+      var role = el.tagName === "TABLE" ? "table" : "body";
+      setTimeout(function () {
+        speak(text, role, function (p) { if (h > vh * 0.3 && p > 0) scrollTo(Math.max(0, y - line + (h - 40) * p), 700); }, next);
+      }, 480);
+    }
+    function quiet() {
+      me.dead = true; if (talk === me) talk = null; speechSynthesis.cancel(); mark(null);
+      var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
+      var l = document.getElementById("tele-line"); if (l) l.hidden = true;
+      removeEventListener("wheel", quiet); removeEventListener("touchstart", quiet); removeEventListener("keydown", qkey);
+    }
+    function qkey(e) { if (e.key === "Escape") quiet(); }
+    me.quiet = quiet;
+    if (speechSynthesis.getVoices().length) next(); else { speechSynthesis.onvoiceschanged = function () { VOICES = null; speechSynthesis.onvoiceschanged = null; next(); }; setTimeout(function () { if (i === 0) next(); }, 1200); }
+  }
+  var plain = play;
+  play = function (opt) { if (opt && opt.voice) { aloud(); return null; } return plain(opt); };
+  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt, aloud: aloud, said: saidOf};
   var b = document.getElementById("tele");
-  if (b) b.addEventListener("click", function () { if (playing) stop(); else play(); });
+  if (b) b.addEventListener("click", function (e) {
+    if (talk) { talk.quiet(); return; }
+    if (playing) { stop(); return; }
+    if (e.shiftKey || !window.speechSynthesis) plain(); else aloud();
+  });
 })();
 </script>

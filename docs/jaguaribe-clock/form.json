@@ -1,0 +1,540 @@
+{
+ "name": "jaguaribe-clock",
+ "category": "the-machines",
+ "series_title": "Why jaguaribe Left the Fleet",
+ "one_line": "How a dead clock battery sent one machine back to 2012, and how an expired certificate made three machines turn the Mac away.",
+ "prereqs": [
+  "copal-machines",
+  "fleet-orchestration"
+ ],
+ "keywords": [
+  "real-time clock",
+  "CMOS battery",
+  "chrony",
+  "NTP",
+  "SSH certificate",
+  "OpenSSH penalties",
+  "fleet keeper"
+ ],
+ "tldr": "With the power off, jaguaribe's clock chip, on a dead battery, fell back to 2012, and chronyd stepped the clock forward 440,470,337.786 seconds (about 13.96 years) 26 seconds after boot. The SSH resets on all three Copal machines were a separate fault: an operator certificate that expired on 30 October, whose refusals drew OpenSSH 10.3's penalty drops.",
+ "question": "Why did jaguaribe leave the fleet after the shutdown of 31 October, and were the SSH resets seen on all three Copal machines part of the same fault?",
+ "summary": "jaguaribe, a Supermicro X8DTL with two Xeon X5670s, did no work from the fleet's shutdown on 31 October until the morning of 1 November. Paul found a CMOS error at the console and a dead clock battery. The machine's log shows it booted believing the date was 16 November 2012, its BIOS's own build date, and that chronyd stepped the clock forward 440,470,337.786 seconds, about 13.96 years, 26 seconds after boot; file times under /etc show two boots on the wrong clock, about 14 h 18 min apart. The date is now correct, and the chip and the system clock agree to the second, but the next loss of mains power will reset the chip again until the battery is replaced. The SSH resets were a second, separate fault: orrery's chat room dialed every machine every 4 seconds with an operator certificate that expired on 30 October; each refusal cost the Mac's address a penalty in OpenSSH 10.3, and sshd then dropped its connections, the keeper's among them: 104 drops on saskatchewan, 26 on columbia, 6 on jaguaribe. The three Ubuntu machines run OpenSSH 9.6 and logged none. With a guard against expired certificates in the chat room at about 07:59, the drops stopped; the certificate was renewed at 08:00, and there has been no refusal or drop since 08:00:24. A logging bug, a false \"host back\", had made the two faults look like one.",
+ "passes": [
+  {
+   "text": "Inside every computer is a tiny clock with its own little battery, like a watch, so it knows the day even when it is unplugged. One of our computers, jaguaribe, had a battery that had run out. When the fleet was switched off and the power went away, its clock forgot the day and woke up sure it was many years ago. A helper program asked a clock on the internet and put the date right in less than half a minute. But the next time the power goes, it will forget again, until someone puts in a new battery. At the same time, something else was wrong. The Mac kept knocking on every computer's door with a pass that had run out. Three of the doors were a newer kind that shuts out anyone who knocks with a bad pass too often, so they turned the Mac away, even for real work. Two problems, not one.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why jaguaribe forgot the date",
+     "caption": "The big picture: with the power off and its battery empty, jaguaribe's clock forgets the year until the internet sets it right.",
+     "panels": [
+      {
+       "icon": "power",
+       "label": "Power off"
+      },
+      {
+       "icon": "battery",
+       "label": "The battery ran out"
+      },
+      {
+       "icon": "clock",
+       "label": "Clock forgets the year"
+      },
+      {
+       "icon": "globe",
+       "label": "The internet sets it right"
+      },
+      {
+       "icon": "wrench",
+       "label": "New battery: fixed for good"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The second problem: a pass that ran out",
+     "caption": "A second picture: the Mac knocks with a pass that ran out, the newer doors shut it out, and a new pass opens them.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "The Mac knocks again and again"
+      },
+      {
+       "icon": "key",
+       "label": "Its pass has run out"
+      },
+      {
+       "icon": "lock",
+       "label": "Door says no"
+      },
+      {
+       "icon": "cross",
+       "label": "Too many no's: Mac shut out"
+      },
+      {
+       "icon": "check",
+       "label": "New pass: doors open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties use jaguaribe: Paul at its console; the fleet's keeper, which sends it jobs over SSH; orrery's chat room on the Mac, which dials every machine every 4 seconds; and the time servers at pool.ntp.org. The board keeps the date in a clock chip that runs on a small battery, or on standby power, while the machine is off. In order: the fleet was shut down on 31 October and mains power went off; with a dead battery, the chip fell back to its BIOS's date in 2012; the machine booted on the wrong clock and never answered the keeper, and Paul found a CMOS error at its console; the boot that came back on 1 November was set right by chronyd, the clock service, 26 seconds after boot. Separately, the operator certificate had expired on 30 October. On the three Copal machines, OpenSSH 10.3 counted each refusal against the Mac and dropped its connections, the keeper's too.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses jaguaribe, and for what",
+     "caption": "UML use cases, the outside: Paul, the keeper, the chat room and the time servers, and what each uses jaguaribe for.",
+     "system": "jaguaribe, a Supermicro X8DTL",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "side": "left"
+      },
+      {
+       "id": "chat",
+       "label": "orrery's chat room",
+       "side": "right"
+      },
+      {
+       "id": "ntp",
+       "label": "pool.ntp.org",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "console",
+       "label": "Read the CMOS error"
+      },
+      {
+       "id": "battery",
+       "label": "Replace the battery"
+      },
+      {
+       "id": "jobs",
+       "label": "Run jobs over SSH"
+      },
+      {
+       "id": "dial",
+       "label": "Dial in on a certificate"
+      },
+      {
+       "id": "clock",
+       "label": "Set the clock"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "console"
+      ],
+      [
+       "paul",
+       "battery"
+      ],
+      [
+       "keeper",
+       "jobs"
+      ],
+      [
+       "chat",
+       "dial"
+      ],
+      [
+       "ntp",
+       "clock"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the shutdown to the right date",
+     "caption": "UML activity, one level in: from the shutdown to the right date, with the battery as the one decision.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "31 Oct 14:04, shutdown",
+       "kind": "start"
+      },
+      {
+       "id": "bat",
+       "label": "Power off: battery good?",
+       "kind": "decision"
+      },
+      {
+       "id": "keep",
+       "label": "Chip keeps the date",
+       "kind": "action"
+      },
+      {
+       "id": "reset",
+       "label": "Chip falls back to its BIOS date",
+       "sub": "15 Nov 2012",
+       "kind": "action"
+      },
+      {
+       "id": "boot",
+       "label": "Power back: boot",
+       "kind": "action"
+      },
+      {
+       "id": "chrony",
+       "label": "chronyd checks",
+       "sub": "steps if wrong",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the right date",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "bat"
+      },
+      {
+       "from": "bat",
+       "to": "keep",
+       "label": "yes"
+      },
+      {
+       "from": "bat",
+       "to": "reset",
+       "label": "no: jaguaribe"
+      },
+      {
+       "from": "keep",
+       "to": "boot"
+      },
+      {
+       "from": "reset",
+       "to": "boot"
+      },
+      {
+       "from": "boot",
+       "to": "chrony"
+      },
+      {
+       "from": "chrony",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The parts: the clock chip, /sys/class/rtc/rtc0, keeps the date with the power off and sets the system clock at boot; chronyd, under makestep 1.0 3, steps the clock if it is over 1.0 s wrong in its first three updates, then rtcsync keeps the chip set. The step was D = T − S = 440,470,337.786 s, where T is pool.ntp.org's time and S the system clock's: D ≈ 13.96 years of 365.25 days. Inferred times count back on a steady chip: R ≈ B − (X − Y), where R is an event's real time, B the measured boot, X the chip's reading at that boot and Y its reading at the event. The second fault: sshd accepts a certificate only while A ≤ N ≤ E, where N is the time now, A the certificate's start and E its expiry, 19:30 on 30 October; past E, OpenSSH 10.3p1 refused each dial, penalized the Mac's address and dropped its connections.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The clock's parts and the SSH parts",
+     "caption": "UML components, two levels in: the clock's parts and the SSH parts, and what each hands the next.",
+     "system": "jaguaribe and the Mac",
+     "parts": [
+      {
+       "id": "ntp",
+       "label": "pool.ntp.org",
+       "sub": "time source"
+      },
+      {
+       "id": "chat",
+       "label": "chat room",
+       "sub": "orchestrate.py"
+      },
+      {
+       "id": "keeper",
+       "label": "keeper",
+       "sub": "fleet-queue.py"
+      },
+      {
+       "id": "chronyd",
+       "label": "chronyd",
+       "sub": "makestep 1.0 3"
+      },
+      {
+       "id": "sshd",
+       "label": "sshd",
+       "sub": "OpenSSH 10.3p1"
+      },
+      {
+       "id": "sys",
+       "label": "system clock",
+       "sub": "set at boot"
+      },
+      {
+       "id": "rtc",
+       "label": "clock chip",
+       "sub": "rtc0"
+      }
+     ],
+     "links": [
+      {
+       "from": "ntp",
+       "to": "chronyd",
+       "label": "time"
+      },
+      {
+       "from": "chronyd",
+       "to": "sys",
+       "label": "step D"
+      },
+      {
+       "from": "sys",
+       "to": "rtc",
+       "label": "rtcsync"
+      },
+      {
+       "from": "rtc",
+       "to": "sys",
+       "label": "date at boot"
+      },
+      {
+       "from": "chat",
+       "to": "sshd",
+       "label": "certificate"
+      },
+      {
+       "from": "keeper",
+       "to": "sshd",
+       "label": "jobs"
+      }
+     ],
+     "formulas": [
+      [
+       "D = T − S = 440,470,337.786 s",
+       "chronyd's step: pool time T minus system time S"
+      ],
+      [
+       "D ÷ (365.25 × 86,400 s) ≈ 13.96 years",
+       "the same step in years"
+      ],
+      [
+       "R ≈ B − (X − Y)",
+       "an event's real time, counted back on the chip"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The expired certificate, message by message",
+     "caption": "UML sequence, the innermost level: the expired certificate refused, the penalty, the dropped job, the guard and the renewal, in order.",
+     "lifelines": [
+      {
+       "id": "cert",
+       "label": "operator certificate"
+      },
+      {
+       "id": "chat",
+       "label": "chat room (Mac)"
+      },
+      {
+       "id": "keeper",
+       "label": "keeper (Mac)"
+      },
+      {
+       "id": "sshd",
+       "label": "sshd 10.3p1"
+      }
+     ],
+     "messages": [
+      {
+       "from": "cert",
+       "to": "chat",
+       "label": "valid to 30 Oct 19:30"
+      },
+      {
+       "from": "chat",
+       "to": "sshd",
+       "label": "dial with it, every 4 s"
+      },
+      {
+       "from": "sshd",
+       "to": "chat",
+       "label": "refused: expired; penalty",
+       "reply": true
+      },
+      {
+       "from": "keeper",
+       "to": "sshd",
+       "label": "ssh for a job"
+      },
+      {
+       "from": "sshd",
+       "to": "keeper",
+       "label": "dropped: penalty",
+       "reply": true
+      },
+      {
+       "from": "chat",
+       "to": "cert",
+       "label": "guard, 07:59: valid?"
+      },
+      {
+       "from": "cert",
+       "to": "chat",
+       "label": "expired: no dial",
+       "reply": true
+      },
+      {
+       "from": "cert",
+       "to": "chat",
+       "label": "renewed 08:00"
+      },
+      {
+       "from": "keeper",
+       "to": "sshd",
+       "label": "no drop since 08:00:24"
+      }
+     ],
+     "formulas": [
+      [
+       "A ≤ N ≤ E",
+       "when sshd accepts a certificate; E was 30 Oct 19:30"
+      ],
+      [
+       "E − A = 720 h, not 8 h",
+       "the operator certificate's life now"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything was read as the ordinary user, with no change to the machine: jaguaribe's /var/log/messages, its clock chip in /sys/class/rtc/rtc0, its board in /sys/class/dmi/id, chrony's configuration, file times under /etc and ~/.fleet-queue, /proc/stat for the boot time, and the queue's events.jsonl; the other machines' logs and ssh -V for comparison. The clock's evidence is in single log lines: the first line of this boot, Nov 16 07:03:59 (2012), and chronyd's at 07:56:22, wrong by 440,470,337.786110 seconds; after the step, the chip and the system clock differed by 0 s. The refusals and penalty drops were counted in each machine's sshd log, over the minutes it still kept. The keeper's \"host unreachable\" events were counted in two windows of about equal length: from 29 October to the certificate's expiry at 19:30 on 30 October, and from then to 1 November. Nothing from before this boot could be read on Copal: its /var/log is a tmpfs.",
+  "table": {
+   "head": [
+    "Machine",
+    "OpenSSH",
+    "Refused certificates in its log",
+    "Penalty drops",
+    "\"Host unreachable\" before",
+    "\"Host unreachable\" after"
+   ],
+   "rows": [
+    [
+     "saskatchewan",
+     "10.3p1",
+     "338 in 29 minutes",
+     "104",
+     "2",
+     "91"
+    ],
+    [
+     "columbia",
+     "10.3p1",
+     "82 in 7 minutes",
+     "26",
+     "2",
+     "34"
+    ],
+    [
+     "jaguaribe",
+     "10.3p1",
+     "24 in 3 minutes",
+     "6",
+     "2",
+     "14"
+    ],
+    [
+     "calber",
+     "9.6p1",
+     "0 in an hour",
+     "0",
+     "2",
+     "1"
+    ],
+    [
+     "boburner",
+     "9.6p1",
+     "0 in an hour",
+     "0",
+     "3",
+     "0"
+    ],
+    [
+     "whitewolf",
+     "9.6p1",
+     "0 in an hour",
+     "0",
+     "not counted",
+     "not counted"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Penalty drops in each machine's sshd log",
+    "caption": "Test data: penalty drops in each machine's sshd log, caused by the expired certificate; none on OpenSSH 9.6p1.",
+    "unit": "drops",
+    "bars": [
+     {
+      "label": "saskatchewan",
+      "value": 104,
+      "note": "338 refusals in 29 min"
+     },
+     {
+      "label": "columbia",
+      "value": 26,
+      "note": "82 refusals in 7 min"
+     },
+     {
+      "label": "jaguaribe",
+      "value": 6,
+      "note": "24 refusals in 3 min"
+     },
+     {
+      "label": "calber, boburner, whitewolf",
+      "value": 0,
+      "note": "OpenSSH 9.6p1: 0 in an hour"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Keeper's \"host unreachable\" after the expiry",
+    "caption": "Test data: the keeper's host-unreachable events after the certificate expired, by machine; each had two or three before.",
+    "unit": "logged",
+    "bars": [
+     {
+      "label": "saskatchewan",
+      "value": 91,
+      "note": "before: 2"
+     },
+     {
+      "label": "columbia",
+      "value": 34,
+      "note": "before: 2"
+     },
+     {
+      "label": "jaguaribe",
+      "value": 14,
+      "note": "before: 2"
+     },
+     {
+      "label": "calber",
+      "value": 1,
+      "note": "before: 2"
+     },
+     {
+      "label": "boburner",
+      "value": 0,
+      "note": "before: 3"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the penalty drops in the table above, and Fig. T2 a replay of its \"host unreachable\" counts after the expiry. The report's own computed figures are the step in years, 440,470,337.786 s ≈ 13.96 years of 365.25 days, and the inferred times in its timeline, counted back on the chip from the measured boot, R ≈ B − (X − Y) (Pass 3), on the assumption that the chip ran steadily (Section III.B)."
+ }
+}

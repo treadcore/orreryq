@@ -1,0 +1,66 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.plf .box { fill: var(--tile); stroke: var(--line); stroke-width: 1.5; }
+.plf .box-on { fill: var(--tile); stroke: var(--s1); stroke-width: 2.5; }
+.plf .box-warn { fill: var(--tile); stroke: var(--s2); stroke-width: 2.5; }
+.plf .box-ok { fill: var(--tile); stroke: var(--s3); stroke-width: 2.5; }
+.plf .arr { stroke: var(--dim); stroke-width: 1.6; fill: none; marker-end: url(#hd); }
+.plf .arr-on { stroke: var(--s1); stroke-width: 2; fill: none; marker-end: url(#hd1); }
+.plf .t-h { font-size: 14px; font-weight: 600; }
+.plf .t-s { font-size: 12px; fill: var(--dim); }
+.plf .t-v { font-family: var(--mono); font-size: 12px; }
+</style><style>
+@keyframes sk-draw { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes sk-go { 0% { transform: translate(0px, 0px); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } }
+@keyframes sk-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes sk-lit { 0%, 100% { opacity: .25; } 5%, 30% { opacity: 1; } 36% { opacity: .25; } }
+@keyframes sk-grow { 0% { transform: scaleX(0); } 35%, 100% { transform: scaleX(1); } }
+@keyframes sk-rise { 0% { transform: scaleY(0); } 35%, 100% { transform: scaleY(1); } }
+@keyframes sk-level { 0%, 100% { transform: scaleY(var(--a, 1)); } 50% { transform: scaleY(var(--b, 1)); } }
+@keyframes sk-march { to { stroke-dashoffset: -24; } }
+.plf .sk-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sk-draw var(--dur, 10s) linear infinite; animation-delay: var(--d, 0s); }
+.plf .sk-go { animation: sk-go var(--dur, 3s) linear infinite; animation-delay: var(--d, 0s); }
+.plf .sk-pulse { animation: sk-pulse var(--dur, 2.4s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-lit { animation: sk-lit var(--dur, 12s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-grow { transform-box: fill-box; transform-origin: left center; animation: sk-grow var(--dur, 7s) ease-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-rise { transform-box: fill-box; transform-origin: center bottom; animation: sk-rise var(--dur, 7s) ease-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-level { transform-box: fill-box; transform-origin: center bottom; animation: sk-level var(--dur, 8s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-march { stroke-dasharray: 6 6; animation: sk-march var(--dur, 1.2s) linear infinite; }
+.plf .sk-march.back { animation-direction: reverse; }
+.plf g.col rect { fill: transparent; } .plf g.col:hover rect { fill: var(--ink); opacity: .07; }
+@keyframes sk-slot2 { 0%, 49.99% { opacity: 1; } 50.00%, 100% { opacity: 0; } }
+.plf .sk-slot2 { animation: sk-slot2 var(--dur, 12s) step-end infinite; animation-delay: var(--d, 0s); }
+@keyframes sk-slot4 { 0%, 24.99% { opacity: 1; } 25.00%, 100% { opacity: 0; } }
+.plf .sk-slot4 { animation: sk-slot4 var(--dur, 12s) step-end infinite; animation-delay: var(--d, 0s); }
+@keyframes sk-slot6 { 0%, 16.66% { opacity: 1; } 16.67%, 100% { opacity: 0; } }
+.plf .sk-slot6 { animation: sk-slot6 var(--dur, 12s) step-end infinite; animation-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  .plf .sk-draw { animation: none; stroke-dashoffset: 0; }
+  .plf .sk-go { animation: none; opacity: 0; }
+  .plf .sk-pulse, .plf .sk-lit { animation: none; opacity: 1; }
+  .plf .sk-grow, .plf .sk-rise, .plf .sk-level, .plf .sk-march { animation: none; transform: none; }
+  .plf .sk-slot2, .plf .sk-slot4, .plf .sk-slot6 { animation: none; opacity: 0; }
+  .plf .sk-slot2.keep, .plf .sk-slot4.keep, .plf .sk-slot6.keep { opacity: 1; }
+}
+</style><div class="scroll"><svg viewBox="0 0 900 262" role="img" aria-label="The one store&#x27;s answer, animated: the exponential toward T_ss, the time constant, and last night&#x27;s three hours at its very start."><defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--dim)"/></marker><marker id="hd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s1)"/></marker></defs><clipPath id="pc15_1208"><rect x="64.0" y="18.0" width="500.0" height="224.0"/></clipPath><line x1="64.0" y1="231.9" x2="564.0" y2="231.9" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="235.9" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">13 °C</text><line x1="64.0" y1="204.4" x2="564.0" y2="204.4" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="208.4" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">15 °C</text><line x1="64.0" y1="176.8" x2="564.0" y2="176.8" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="180.8" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">17 °C</text><line x1="64.0" y1="149.3" x2="564.0" y2="149.3" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="153.3" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">19 °C</text><line x1="64.0" y1="121.8" x2="564.0" y2="121.8" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="125.8" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">21 °C</text><line x1="64.0" y1="94.3" x2="564.0" y2="94.3" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="98.3" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">23 °C</text><line x1="64.0" y1="66.8" x2="564.0" y2="66.8" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="70.8" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">25 °C</text><line x1="64.0" y1="39.3" x2="564.0" y2="39.3" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="43.3" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">27 °C</text><line x1="230.7" y1="20.0" x2="230.7" y2="240.0" class="" style="stroke:var(--line);stroke-width:1;"/><text x="230.7" y="254.0" text-anchor="middle" class="halo " style="font-size:10px;fill:var(--dim);font-weight:400;">1τ = 51 h</text><line x1="397.3" y1="20.0" x2="397.3" y2="240.0" class="" style="stroke:var(--line);stroke-width:1;"/><text x="397.3" y="254.0" text-anchor="middle" class="halo " style="font-size:10px;fill:var(--dim);font-weight:400;">2τ = 101 h</text><line x1="564.0" y1="20.0" x2="564.0" y2="240.0" class="" style="stroke:var(--line);stroke-width:1;"/><text x="564.0" y="254.0" text-anchor="middle" class="halo " style="font-size:10px;fill:var(--dim);font-weight:400;">3τ = 152 h</text><text x="64.0" y="254.0" text-anchor="middle" class="halo " style="font-size:10px;fill:var(--dim);font-weight:400;">0</text><path d="M64.0,33.8L68.2,38.5L72.3,43.1L76.5,47.7L80.7,52.1L84.8,56.4L89.0,60.6L93.2,64.7L97.3,68.6L101.5,72.5L105.7,76.3L109.8,80.0L114.0,83.6L118.2,87.2L122.3,90.6L126.5,93.9L130.7,97.2L134.8,100.4L139.0,103.5L143.2,106.5L147.3,109.5L151.5,112.4L155.7,115.2L159.8,117.9L164.0,120.6L168.2,123.2L172.3,125.8L176.5,128.2L180.7,130.7L184.8,133.0L189.0,135.3L193.2,137.6L197.3,139.8L201.5,141.9L205.7,144.0L209.8,146.0L214.0,148.0L218.2,149.9L222.3,151.8L226.5,153.6L230.7,155.4L234.8,157.2L239.0,158.9L243.2,160.5L247.3,162.2L251.5,163.8L255.7,165.3L259.8,166.8L264.0,168.3L268.2,169.7L272.3,171.1L276.5,172.5L280.7,173.8L284.8,175.1L289.0,176.3L293.2,177.6L297.3,178.8L301.5,179.9L305.7,181.1L309.8,182.2L314.0,183.3L318.2,184.4L322.3,185.4L326.5,186.4L330.7,187.4L334.8,188.3L339.0,189.3L343.2,190.2L347.3,191.1L351.5,191.9L355.7,192.8L359.8,193.6L364.0,194.4L368.2,195.2L372.3,196.0L376.5,196.7L380.7,197.5L384.8,198.2L389.0,198.9L393.2,199.5L397.3,200.2L401.5,200.8L405.7,201.5L409.8,202.1L414.0,202.7L418.2,203.3L422.3,203.8L426.5,204.4L430.7,204.9L434.8,205.4L439.0,206.0L443.2,206.5L447.3,206.9L451.5,207.4L455.7,207.9L459.8,208.3L464.0,208.8L468.2,209.2L472.3,209.6L476.5,210.0L480.7,210.4L484.8,210.8L489.0,211.2L493.2,211.6L497.3,211.9L501.5,212.3L505.7,212.6L509.8,213.0L514.0,213.3L518.2,213.6L522.3,213.9L526.5,214.2L530.7,214.5L534.8,214.8L539.0,215.1L543.2,215.4L547.3,215.7L551.5,215.9L555.7,216.2L559.8,216.4L564.0,216.7" class="sk-draw" pathLength="1" clip-path="url(#pc15_1208)" style="fill:none;stroke:var(--s1);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;--dur:9s;--d:0.0s"/><line x1="64.0" y1="226.2" x2="564.0" y2="226.2" class="" style="stroke:var(--dim);stroke-width:1.3;stroke-dasharray:5 4;"/><text x="68.0" y="222.2" text-anchor="start" class="halo " style="font-size:10px;fill:var(--dim);font-weight:400;">T_ss = 13.4 °C</text><mask id="m77282101"><path d="M64.0,33.8L230.7,226.2" class="sk-draw" pathLength="1" style="fill:none;stroke:#fff;stroke-width:5.4;--dur:9s;--d:1.5s"/></mask><path d="M64.0,33.8L230.7,226.2" mask="url(#m77282101)" clip-path="url(#pc15_1208)" style="fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4"/><text x="155.7" y="122.0" text-anchor="start" class="halo " style="font-size:10.5px;fill:var(--ink);font-weight:400;">the first slope reaches T_ss at t = τ</text><circle class="sk-pulse" cx="230.7" cy="155.4" r="6" style="fill:var(--s1)"/><text x="240.7" y="149.4" text-anchor="start" class="halo " style="font-size:10.5px;fill:var(--ink);font-weight:650;">63% of the way: 18.6 °C</text><rect class="sk-pulse" x="64.0" y="20.0" width="10.4" height="220.0" style="fill:var(--s2);opacity:.6"/><text x="80.4" y="34.0" text-anchor="start" class="halo " style="font-size:10.5px;fill:var(--ink);font-weight:650;">last night&#x27;s 3.2 hours</text><rect x="586.0" y="22.0" width="294.0" height="216.0" rx="6" class="box-on"/><text x="595.0" y="39.0" text-anchor="start" class="" style="font-size:12.5px;fill:var(--ink);font-weight:600">The one store&#x27;s answer</text><text x="595.0" y="55.0" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400;font-family:var(--mono)">T(t) = T_ss + (T1 − T_ss) e^(−t/τ)</text><text x="595.0" y="69.5" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400;font-family:var(--mono)"></text><text x="595.0" y="84.0" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400;font-family:var(--mono)">τ = C / UA</text><text x="595.0" y="98.5" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400;font-family:var(--mono)"></text><text x="595.0" y="113.0" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400;font-family:var(--mono)">two points:</text><text x="595.0" y="127.5" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400;font-family:var(--mono)">τ = Δt / ln((T1 − T_ss)/(T2 − T_ss))</text><text x="595.0" y="142.0" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400;font-family:var(--mono)"></text><text x="595.0" y="156.5" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400;font-family:var(--mono)">tau 50.5 h → C = τ·UA</text><text x="595.0" y="171.0" text-anchor="start" class="" style="font-size:11px;fill:var(--dim);font-weight:400;font-family:var(--mono)">  = 11.6 MJ/°C</text></svg></div></div>

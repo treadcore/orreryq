@@ -1,0 +1,630 @@
+{
+ "name": "howto",
+ "category": "start-here",
+ "series_title": "How to Use Orrery",
+ "one_line": "How to use Orrery, the window onto Orreryq's fleet queue, taught from its live screens and from 41 days of its own logs.",
+ "prereqs": [
+  "orreryq"
+ ],
+ "keywords": [
+  "Orrery",
+  "Orreryq",
+  "user guide",
+  "operator console",
+  "job queue",
+  "use cases",
+  "event log analysis",
+  "read-along video"
+ ],
+ "tldr": "Orrery is one window onto one queue: in 41 days its keeper started 98,302 jobs and its lanes finished 97,189, 8,735 machine-hours, almost all with no one at the controls, while a person acted 474 times in 127 sittings. This report teaches the app from its live screens and from those logs.",
+ "question": "How do you use Orrery, and how has it actually been used, by whom and through which screens, according to its own logs and the pages it draws today?",
+ "summary": "Orrery is the console of Orreryq: a queue in one folder, a keeper that hands each free lane its next job over ssh, a planner read fresh each pass, 17 lanes on 11 machines, and a window of seven chapters. From 28 October to 7 December 2026, the queue's 242,703 events record 97,189 jobs done, 8,735 machine-hours, on every one of the 41 days; 30,262 planner passes; 82 of the 87 promotions asked by auto mode; and, since 17 November, 517 of the 556 machine moves made by the hearth controller, which holds the room's temperature with the fleet's heat. A person, Paul at the window or Claude at his word (the log does not say which), acted 474 times in 127 sittings, most often to pause, finish or add one machine (106 times) or to ask for a run (92); a person's actions fell from 145 in the first week to 32 in the week the hearth took over. Fourteen live frames, drawn today by Orrery.app's own renderer, show each chapter, and the report ends with how a lab report becomes a page that reads itself aloud, a video, and a place in the series.",
+ "passes": [
+  {
+   "text": "Picture a room full of computers that play a tank game, all day and all night, to find out which way of playing is best. They share one list of jobs. A helper program, the keeper, gives each computer its next job the moment it is free. When the answer comes back, another helper, the planner, reads it and writes the next jobs. Orrery is the window where a person watches all of this: which computer is busy, which is resting, and what was found. Most of the time nobody needs to press anything. Now and then Paul presses a button: let this computer rest, bring that one back, try this idea. The computers' warmth even heats the house. And everything they find is written up as a report that reads itself aloud and becomes a video.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "How Orrery works, as a picture",
+     "caption": "The big picture: many computers share one list of jobs, a helper hands them out, answers come back, and the game gets better.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "A room of computers"
+      },
+      {
+       "icon": "list",
+       "label": "One list of jobs"
+      },
+      {
+       "icon": "robot",
+       "label": "A helper hands them out"
+      },
+      {
+       "icon": "document",
+       "label": "Answers come back"
+      },
+      {
+       "icon": "tank",
+       "label": "The game gets better"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What a person does, and what comes out",
+     "caption": "A second picture: a person mostly watches and sometimes presses a button, the machines warm the house, and reports become videos.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Paul watches the window"
+      },
+      {
+       "icon": "person",
+       "label": "Presses a button"
+      },
+      {
+       "icon": "house",
+       "label": "The machines warm the house"
+      },
+      {
+       "icon": "film",
+       "label": "Reports become videos"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Three kinds of actor use Orrery. The first is a person: Paul, the operator, at the window, or Claude, in a session, typing the same commands at his word; the log cannot tell the two apart. The second is the programs that do the work: the keeper, which hands each free lane its next job over ssh and copies the answer back, and the planner, read fresh each pass, which decides what the jobs are. The third is the hearth controller, which pauses, resumes, finishes and adds machines to hold the room at its target. A job's road is always the same: the planner writes it into the queue's folder, a free lane takes it, the machine runs it, the answer comes back, the planner reads it, and what holds goes on toward a promotion, which auto mode asks for by itself. The window's seven chapters follow that road: Machines, Projects, Queue, Results, Watch, Fleet and Settings.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses Orrery, and for what",
+     "caption": "UML use cases, the outside: a person, the keeper with its planner, and the hearth controller, and what each uses Orrery for.",
+     "system": "Orrery and the grove queue",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person: Paul, or Claude",
+       "side": "left"
+      },
+      {
+       "id": "keeper",
+       "label": "keeper and planner",
+       "side": "right"
+      },
+      {
+       "id": "hearth",
+       "label": "hearth controller",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "watch",
+       "label": "Watch; acknowledge flags"
+      },
+      {
+       "id": "ask",
+       "label": "Ask for a run"
+      },
+      {
+       "id": "move",
+       "label": "Pause, finish, add a machine"
+      },
+      {
+       "id": "run",
+       "label": "Plan and run jobs"
+      },
+      {
+       "id": "strand",
+       "label": "Clear stranded flags"
+      },
+      {
+       "id": "heat",
+       "label": "Hold the heat by moving machines"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "watch"
+      ],
+      [
+       "person",
+       "ask"
+      ],
+      [
+       "person",
+       "move"
+      ],
+      [
+       "keeper",
+       "run"
+      ],
+      [
+       "keeper",
+       "strand"
+      ],
+      [
+       "hearth",
+       "heat"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A job's road through the queue",
+     "caption": "UML activity, one level in: a job from the planner's pass to a free lane and back, and the one decision, whether it holds.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Planner pass",
+       "sub": "plans/multi.py",
+       "kind": "start"
+      },
+      {
+       "id": "q",
+       "label": "Job written",
+       "sub": "a file in queue/",
+       "kind": "action"
+      },
+      {
+       "id": "lane",
+       "label": "A free lane takes it",
+       "sub": "keeper, over ssh",
+       "kind": "action"
+      },
+      {
+       "id": "runs",
+       "label": "The machine runs it",
+       "kind": "action"
+      },
+      {
+       "id": "back",
+       "label": "Answer copied back",
+       "sub": "results/ID/",
+       "kind": "action"
+      },
+      {
+       "id": "holds",
+       "label": "Holds its bar?",
+       "kind": "decision"
+      },
+      {
+       "id": "prom",
+       "label": "Promoted",
+       "sub": "auto mode",
+       "kind": "action"
+      },
+      {
+       "id": "drop",
+       "label": "Dropped",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Next pass",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "lane"
+      },
+      {
+       "from": "lane",
+       "to": "runs"
+      },
+      {
+       "from": "runs",
+       "to": "back"
+      },
+      {
+       "from": "back",
+       "to": "holds"
+      },
+      {
+       "from": "holds",
+       "to": "prom",
+       "label": "yes"
+      },
+      {
+       "from": "holds",
+       "to": "drop",
+       "label": "no"
+      },
+      {
+       "from": "prom",
+       "to": "e"
+      },
+      {
+       "from": "drop",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The keeper asks the planner for a pass when q, the count of jobs a CPU lane could take, falls below L, the low water (7), and g, the seconds since the last pass, is over 20; and whenever g passes 300. A lane's busy share is D = Σtᵢ ÷ T, where tᵢ is its time on job i in a window T. Over the record, T = 965.7 hours, N = 97,189 jobs done and H = 8,735 machine-hours: the rate λ = N ÷ T ≈ 100.6 jobs an hour, the mean job W = H ÷ N ≈ 5.4 minutes, and the lanes busy on average B = λW = H ÷ T ≈ 9.0. A trial passes its held-out read at z ≥ 3 − e, where e is the ratchet's ease, at most 0.5; the line reaches main at z = d ÷ se ≥ 3, where d is its margin over main and se its standard error.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, and what each hands the next",
+     "caption": "UML components, two levels in: the window, the verbs, the keeper, the planner, the queue, the lanes and the hearth, and what passes between.",
+     "system": "Orreryq: this Mac and the fleet",
+     "parts": [
+      {
+       "id": "app",
+       "label": "Orrery.app",
+       "sub": "orrery --gui"
+      },
+      {
+       "id": "verbs",
+       "label": "the verbs",
+       "sub": "QUEUE VERB"
+      },
+      {
+       "id": "hearth",
+       "label": "hearth controller",
+       "sub": "tools/hearth.py"
+      },
+      {
+       "id": "queue",
+       "label": "the grove queue",
+       "sub": "events.jsonl"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "fleet-queue.py"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "sub": "plans/multi.py"
+      },
+      {
+       "id": "lanes",
+       "label": "the lanes",
+       "sub": "17 on 11 machines"
+      }
+     ],
+     "links": [
+      {
+       "from": "app",
+       "to": "verbs",
+       "label": "a button"
+      },
+      {
+       "from": "hearth",
+       "to": "verbs",
+       "label": "pause, add"
+      },
+      {
+       "from": "verbs",
+       "to": "queue",
+       "label": "files"
+      },
+      {
+       "from": "keeper",
+       "to": "planner",
+       "label": "plan N"
+      },
+      {
+       "from": "planner",
+       "to": "queue",
+       "label": "new jobs"
+      },
+      {
+       "from": "keeper",
+       "to": "lanes",
+       "label": "job, ssh"
+      },
+      {
+       "from": "lanes",
+       "to": "queue",
+       "label": "answer"
+      }
+     ],
+     "formulas": [
+      [
+       "plan if q < L = 7, or g > 300 s",
+       "when the keeper asks the planner for a pass"
+      ],
+      [
+       "D = Σtᵢ ÷ T",
+       "a lane's busy share over a window T"
+      ],
+      [
+       "B = H ÷ T = 8,735 ÷ 965.7 ≈ 9.0",
+       "lanes busy on average, 28 Oct to 7 Dec"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A job's life, message by message",
+     "caption": "UML sequence, the innermost level: the keeper asks for jobs, a lane runs one, the answer returns, and a person pauses a machine.",
+     "lifelines": [
+      {
+       "id": "person",
+       "label": "Paul or Claude"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper"
+      },
+      {
+       "id": "planner",
+       "label": "the planner"
+      },
+      {
+       "id": "lane",
+       "label": "a lane, over ssh"
+      },
+      {
+       "id": "queue",
+       "label": "the queue folder"
+      }
+     ],
+     "messages": [
+      {
+       "from": "keeper",
+       "to": "planner",
+       "label": "plan N: q < 7"
+      },
+      {
+       "from": "planner",
+       "to": "keeper",
+       "label": "up to N new jobs",
+       "reply": true
+      },
+      {
+       "from": "keeper",
+       "to": "queue",
+       "label": "a job a file"
+      },
+      {
+       "from": "keeper",
+       "to": "lane",
+       "label": "claim it, run it"
+      },
+      {
+       "from": "lane",
+       "to": "keeper",
+       "label": "answer copied back",
+       "reply": true
+      },
+      {
+       "from": "keeper",
+       "to": "queue",
+       "label": "results/ID, done"
+      },
+      {
+       "from": "keeper",
+       "to": "planner",
+       "label": "15 s on: next step"
+      },
+      {
+       "from": "person",
+       "to": "keeper",
+       "label": "machine NAME pause"
+      },
+      {
+       "from": "keeper",
+       "to": "lane",
+       "label": "job ends; none new"
+      }
+     ],
+     "formulas": [
+      [
+       "λ = N ÷ T ≈ 100.6 jobs an hour",
+       "N = 97,189 jobs done in T = 965.7 hours"
+      ],
+      [
+       "W = H ÷ N ≈ 5.4 min",
+       "the mean job: H = 8,735 machine-hours"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "What was counted, and how. The record is the queue's own, events.jsonl in ~/code/treadcore/build/queue/grove: 242,703 lines from 28 October 2026 at 09:34:56 to 7 December 2026 at 15:16:00, read from a copy frozen at that time, with the hearth controller's hold.log, the flag and run files, keeper.log and the git log of orrery. A job's machine-hours are counted in the week it finished. Weeks are ISO weeks, Monday first: the first holds the five days from 28 October, the last one partial day. A person is every action that the keeper, the planner and the hearth controller did not write themselves.",
+  "table": {
+   "head": [
+    "Week of",
+    "Jobs done",
+    "Machine-hours",
+    "Minutes a job",
+    "Lanes busy",
+    "A person's actions",
+    "Hearth moves"
+   ],
+   "rows": [
+    [
+     "26 October (from 28 October)",
+     "11,484",
+     "663",
+     "3.5",
+     "6.0",
+     "145",
+     "0"
+    ],
+    [
+     "2 November",
+     "28,931",
+     "1,663",
+     "3.4",
+     "9.9",
+     "109",
+     "0"
+    ],
+    [
+     "9 November",
+     "19,664",
+     "1,692",
+     "5.2",
+     "10.1",
+     "69",
+     "0"
+    ],
+    [
+     "16 November",
+     "13,355",
+     "1,603",
+     "7.2",
+     "9.5",
+     "32",
+     "132"
+    ],
+    [
+     "23 November",
+     "11,405",
+     "1,400",
+     "7.4",
+     "8.3",
+     "49",
+     "214"
+    ],
+    [
+     "30 November",
+     "11,366",
+     "1,567",
+     "8.3",
+     "9.3",
+     "70",
+     "152"
+    ],
+    [
+     "7 December (to 15:16)",
+     "984",
+     "147",
+     "9.0",
+     "9.6",
+     "0",
+     "19"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "title": "A person's actions and the hearth's machine moves",
+    "caption": "Test data: a person's actions and the hearth controller's machine moves in each of the five full weeks from 2 November.",
+    "x_label": "the week starting on this day of November",
+    "y_label": "times a week",
+    "series": [
+     {
+      "label": "a person's actions",
+      "points": [
+       [
+        2,
+        109
+       ],
+       [
+        9,
+        69
+       ],
+       [
+        16,
+        32
+       ],
+       [
+        23,
+        49
+       ],
+       [
+        30,
+        70
+       ]
+      ]
+     },
+     {
+      "label": "the hearth's moves",
+      "points": [
+       [
+        2,
+        0
+       ],
+       [
+        9,
+        0
+       ],
+       [
+        16,
+        132
+       ],
+       [
+        23,
+        214
+       ],
+       [
+        30,
+        152
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "What a person does most, 28 October to 7 December",
+    "caption": "Test data: a person's actions by kind over the 41 days; machine moves first, then runs asked and queued jobs stopped.",
+    "unit": "times",
+    "bars": [
+     {
+      "label": "machine moves",
+      "value": 106,
+      "note": "on Queue, Fleet"
+     },
+     {
+      "label": "runs asked",
+      "value": 92,
+      "note": "56 censuses, 15 placements"
+     },
+     {
+      "label": "queued jobs stopped",
+      "value": 64,
+      "note": "51 on 6 November"
+     },
+     {
+      "label": "Plan now",
+      "value": 44,
+      "note": "28 in the first week"
+     },
+     {
+      "label": "acknowledgments",
+      "value": 28,
+      "note": "18 of them Acknowledge all"
+     },
+     {
+      "label": "values moved",
+      "value": 24,
+      "note": "9 back to the default"
+     },
+     {
+      "label": "project assignments",
+      "value": 14,
+      "note": "12 for crucible"
+     },
+     {
+      "label": "hearth mode changes",
+      "value": 12,
+      "note": "act 7, full tilt 5"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the person and hearth columns of the table above for the five full weeks from 2 November, and Fig. T2 a replay of a person's actions by kind (Section V). Two columns of the table are computed, not counted, each from one stated formula: minutes a job, W = 60 × H ÷ N, and lanes busy, B = H ÷ T, where H is the week's machine-hours, N its jobs done and T its hours (168 for a full week, 110.4 for the first and 15.3 for the last). They show what the bare counts hide: the jobs grew from about 3.5 minutes to over 8 while the machine-hours a week held between 1,400 and 1,692, so the fall in jobs a week after early November was longer jobs, not fewer hours of work. No model is run forward here."
+ }
+}

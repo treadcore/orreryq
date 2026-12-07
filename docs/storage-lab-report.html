@@ -124,9 +124,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 .tele:hover, .tele[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
 .tele-line { position: fixed; left: 0; right: 0; height: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); pointer-events: none; z-index: 15; }
 .tele-line[hidden] { display: none; }
+.tele-now { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 3px; }
 </style>
 
-<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Scroll at reading speed; each film plays when it reaches you. Esc, the wheel or a touch stops it.">Read along</button></div></div>
+<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Read the page aloud as it scrolls: the report in one voice, the tables in a second, the figures in a third; each film plays when it reaches you. Esc, the wheel or a touch stops it. Shift-click scrolls at reading pace without the voice.">Read aloud</button></div></div>
 <div class="tele-line" id="tele-line" hidden></div>
 <div class="wrap">
   <header class="mast">
@@ -139,7 +140,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   <section id="abstract"><h2>Abstract</h2><p>Paul asked for shared storage across the fleet:</p><ul><li>a small Ceph cluster that every machine contributes a little to;</li><li>direct shares of the ZFS and btrfs pools already there;</li><li>a way in for the Mac, the Asustor NAS and a virtual machine;</li><li>all of it driven from orrery, "like a patch bay to ensure and monitor and add connectivity of disk".</li></ul><p>The fleet was surveyed first, as the user, with no root and nothing changed:</p><ul><li><strong>9 machines, 45 disks and 20 Ceph candidates</strong>, among them twelve disks in two <strong>btrfs pools that are not mounted</strong> (calber's six SATA SSDs, whitewolf's six 1 TB drives).</li><li><strong>One ZFS pool:</strong> boburner's Hexamir, 7.25 TB, 3.3 TB used.</li><li><strong>The 10 Gb backbone is two machines today</strong>, boburner and whitewolf (Mellanox ConnectX). <strong>jaguaribe has the same card, its link down.</strong></li><li><strong>whitewolf's 10 Gb port has its own address</strong> (192.168.8.195). The fleet reaches it at the 1 Gb port's .124.</li></ul><p>The recommendation is one way through for each job:</p><ul><li><strong>NFS 4.2 with <code>nconnect</code></strong> between the Linux machines: the kernel's own server, no encryption on a trusted network, several connections a mount.</li><li><strong>SMB</strong> only for the Mac and the Asustor.</li><li><strong>sshfs</strong> as the way that needs nothing installed on the server.</li><li><strong>Ceph (CephFS)</strong> for the small replicated space every machine keeps. It runs on the Ubuntu machines (cephadm), with <strong>one NVMe OSD on each of three nodes with 10 Gb</strong>, and the Copal machines mount it as clients.</li></ul><p>orrery gains a <strong>Storage</strong> view (Machines → Storage):</p><ul><li>a survey;</li><li>each machine's links and disks, and what each disk is for;</li><li>a Ceph candidates page, ranked fastest first;</li><li>a <strong>patch bay</strong>, a row a share and a column a machine, whose <strong>+</strong> mounts a share;</li><li>Share… and Unmount… buttons. Each is staged as a root script and typed into the machine's Sessions tile, for the person's password.</li></ul><p>Nothing in it formats a disk.</p></section><section id="si"><h2>I. Objective</h2><ol><li>Find what the fleet's disks and links are, without root.</li><li>Choose the fastest, lowest-overhead way to share for this network.</li><li>Plan the small Ceph cluster, and the NVMe it needs.</li><li>Give orrery the views and buttons to share, mount and watch.</li><li>Say how the Asustor, the Mac, a VM and XCP-ng fit.</li></ol></section><section id="sii"><h2>II. Materials</h2><div class="table"><table><thead><tr><th>Machine</th><th>System</th><th>Memory</th><th>Links up</th><th>Disks (survey)</th></tr></thead><tbody><tr><td>boburner</td><td>Ubuntu 24.04</td><td>31 GB</td><td><strong>10 Gb</strong> (ConnectX), 1 Gb</td><td>ZFS pool Hexamir: 6 × 4 TB HDD; 4 TB NVMe (the system)</td></tr><tr><td>whitewolf</td><td>Ubuntu 24.04</td><td>63 GB</td><td><strong>10 Gb</strong> (ConnectX, .195), 1 Gb (.124)</td><td>6 × 1 TB HDD, <strong>btrfs, not mounted</strong>; 256 GB NVMe (the system)</td></tr><tr><td>calber</td><td>Ubuntu 24.04</td><td>63 GB</td><td>1 Gb</td><td>6 × 480 GB SATA SSD, <strong>btrfs, not mounted</strong>; 2 TB NVMe (the system); 1 TB NVMe <strong>LUKS-encrypted</strong></td></tr><tr><td>saskatchewan</td><td>Alpine (Copal)</td><td>63 GB</td><td>2.5 Gb</td><td>4 TB NVMe, 1 TB NVMe, 2 TB SATA SSD (all mounted, nearly empty); 2 TB HDD; 2 TB NVMe (the system)</td></tr><tr><td>jaguaribe</td><td>Alpine (Copal)</td><td>47 GB</td><td>1 Gb; <strong>10 Gb ConnectX, down</strong></td><td>6 × 2 TB SAS HDD, 2 × 480 GB SSD, not mounted; 1 TB HDD mounted</td></tr><tr><td>columbia</td><td>Alpine (Copal)</td><td>31 GB</td><td>1 Gb</td><td>512 GB NVMe (the system)</td></tr><tr><td>nasser</td><td>Alpine (Copal)</td><td>8 GB</td><td>1 Gb</td><td>250 GB SSD (the system)</td></tr><tr><td>xinanjiang</td><td>Alpine (Copal)</td><td>8 GB</td><td>1 Gb</td><td>250 GB SSD (the system), 128 GB SSD (swap)</td></tr><tr><td>the Mac</td><td>macOS</td><td>—</td><td>—</td><td>the coordinator; a client</td></tr></tbody></table></div><p>Read by <code>tools/storage.py survey</code> over SSH (<code>lsblk -J</code>, <code>/sys/class/net/*/speed</code>, <code>zpool list</code>, <code>/proc/mounts</code>, <code>/etc/exports</code>) in about 5 seconds for all eight Linux machines. The card names come from each port's kernel driver (<code>mlx4_core</code> is Mellanox ConnectX, <code>r8169</code> Realtek, <code>e1000e</code> Intel). Alpine's <code>lsblk</code> does not report filesystems without root, so a Copal disk with no visible filesystem is marked "root's blkid says for sure".</p></section><section id="siii"><h2>III. What the survey found</h2><p><strong>Two btrfs pools are idle.</strong> On calber and on whitewolf, all six disks report btrfs, and none is mounted. Each set is most likely one six-device btrfs filesystem, which would hold about 2.8 TB of SSD and about 6 TB of HDD before any redundancy. They may hold data, so they are marked <strong>idle pool</strong> (amber), not candidate. The first step is to mount them and look (<code>btrfs filesystem show</code>, as root), not to wipe them.</p><p><strong>The ZFS pool is healthy and half full.</strong> Hexamir on boburner: 7.25 TB, 3.32 TB used, ONLINE, on the 10 Gb machine. It is the fleet's best existing share source.</p><p><strong>jaguaribe has eight unclaimed disks.</strong> Six 2 TB SAS drives and two 480 GB SSDs hold partitions but nothing mounted. They are the largest pool of free capacity: 12 TB raw on HDD, 0.96 TB on SSD.</p><p><strong>saskatchewan's flash is mounted but empty.</strong> It has 3.7 TB free of 4 TB on one NVMe, 932 GB of 1 TB on another, and 1.9 TB of 2 TB on a SATA SSD. They are mounted under Windows-style "New Volume" names, which suggests filesystems from another system. They are "in use", so they are not candidates until a person decides otherwise.</p><p><strong>The links decide more than the disks.</strong> Speeds of one link:</p><div class="table"><table><thead><tr><th></th><th>MB/s</th><th>Its share of a 10 Gb link</th></tr></thead><tbody><tr><td>1 Gb Ethernet</td><td>~117</td><td>10%</td></tr><tr><td>a 7,200 rpm HDD</td><td>~180</td><td>15%</td></tr><tr><td>2.5 Gb Ethernet</td><td>~290</td><td>25%</td></tr><tr><td>a SATA SSD</td><td>~550</td><td>47%</td></tr><tr><td><strong>10 Gb Ethernet</strong></td><td><strong>~1,170</strong></td><td>100%</td></tr><tr><td>an NVMe (PCIe 3)</td><td>~3,000</td><td>256%</td></tr></tbody></table></div><p>On 1 Gb, any one disk outruns the network. Only boburner and whitewolf can move more than one SATA SSD's worth of data. A Ceph write with three copies sends the data twice more between servers, so on 1 Gb a replicated write tops out near 40–55 MB/s.</p></section><section id="siv"><h2>IV. The one way through, for each job</h2><div class="table"><table><thead><tr><th>Job</th><th>The way</th><th>Why</th><th>The alternatives, and why not</th></tr></thead><tbody><tr><td>Linux machine to Linux machine, files</td><td><strong>NFS 4.2, <code>nconnect=8</code>, <code>noatime</code>, <code>hard</code></strong></td><td>The kernel's own server and client, no encryption cost on a trusted LAN. <code>nconnect</code> spreads a mount over several TCP connections, which is what fills a fast link [3]. Measured elsewhere: NFS ahead of SMB on Linux, and far ahead on metadata-heavy work [2], [3]</td><td><strong>SMB:</strong> more overhead on Linux, historically one thread a connection. <strong>sshfs:</strong> encrypted and one stream, the slowest (the encrypted winner only [2]). <strong>iSCSI:</strong> a block device for one host at a time, not a share</td></tr><tr><td>The small shared space every machine keeps</td><td><strong>CephFS</strong> (Ceph, replicated ×3)</td><td>Survives a machine going away; every machine reads the same tree</td><td><strong>NFS from one machine:</strong> one machine is a single point of failure</td></tr><tr><td>Mac (Finder)</td><td><strong>SMB 3</strong> from boburner (Samba on Hexamir)</td><td>Native in Finder, Time Machine capable</td><td>NFS works too (<code>mount -t nfs -o resvport,vers=4</code>), but Finder handles it poorly. <strong>SFTP</strong> (FileZilla): works now, to any machine, with nothing installed</td></tr><tr><td>The Asustor mirror</td><td><strong>rsync over SSH, nightly, from a ZFS snapshot</strong></td><td>ADM speaks rsync and SSH. A snapshot makes the copy consistent; only changes move</td><td><strong>NFS mount plus cp:</strong> no consistency, no change-only copy</td></tr><tr><td>A VM (UTM on the Mac, or XCP-ng)</td><td><strong>an NFS client</strong> like any machine, or <strong>an XCP-ng NFS storage repository</strong></td><td>NFS SRs are thin and file-based; XCP-ng supports them first-class</td><td><strong>iSCSI SR:</strong> thick LVM on a zvol, more to manage, no gain on this network</td></tr><tr><td>Nothing installed on the server</td><td><strong>sshfs</strong></td><td>Needs only sshd and the client's key</td><td>—</td></tr></tbody></table></div><p><strong>Why not iSCSI on the 10 Gb backbone for XCP-ng?</strong> It works: LIO (<code>targetcli</code>) can export a ZFS zvol from boburner. But an XCP-ng iSCSI repository is thick LVM, one host owns it at a time, and on this network it gains nothing over NFS. iSCSI is worth it when a block device must look local, such as a VM's boot disk on a host with no disk of its own.</p></section><section id="sv"><h2>V. The small Ceph: where it runs, and what NVMe it wants</h2><p><strong>Where the daemons run.</strong> Ceph's packages exist on Alpine, but no deployment tool works there. The Alpine wiki's own procedure is a manual bootstrap with OpenRC services, marked work in progress [1]. Ceph's standard tool, cephadm, wants systemd and containers. So:</p><ul><li><strong>Servers (MON, MGR, MDS, OSD): the Ubuntu machines.</strong> boburner, whitewolf and calber have 31, 63 and 63 GB of memory. cephadm deploys and upgrades them.</li><li><strong>Clients: the Copal machines.</strong> They mount CephFS with the kernel client (<code>mount -t ceph</code>, Alpine's <code>ceph-common</code>). jaguaribe and saskatchewan could be OSD hosts by hand later, by the wiki's procedure.</li></ul><p><strong>The sizing rules</strong> [4], [5]:</p><ul><li>three nodes at least, an odd count of monitors;</li><li>about 4 GB of RAM an OSD (<code>osd_memory_target</code>), and 1–2 GB for each monitor and manager;</li><li>4–6 CPU threads for each NVMe OSD;</li><li>10 Gb between the nodes at least.</li></ul><p><strong>The NVMe plan.</strong> One PCIe NVMe added to each of three 10 Gb nodes, a whole device each, BlueStore:</p><div class="table"><table><thead><tr><th>Node</th><th>Link</th><th>The NVMe added</th><th>Ceph's use of it</th></tr></thead><tbody><tr><td>boburner</td><td>10 Gb</td><td>1 TB, PCIe ×4</td><td>an OSD (4 GB RAM); a MON, a MGR</td></tr><tr><td>whitewolf</td><td>10 Gb (.195)</td><td>1 TB, PCIe ×4</td><td>an OSD; a MON, an MDS</td></tr><tr><td>jaguaribe</td><td>10 Gb once cabled</td><td>1 TB, PCIe ×4</td><td>an OSD (by hand on Alpine, or a client); a MON</td></tr><tr><td>calber</td><td>1 Gb (a 10 Gb card wanted)</td><td>its six SATA SSDs, if the btrfs pool is retired</td><td>six OSDs; or a client</td></tr></tbody></table></div><div class="table"><table><thead><tr><th>Measure</th><th>3 × 1 TB NVMe, replicated ×3</th></tr></thead><tbody><tr><td>Raw</td><td>3 TB</td></tr><tr><td>Usable (one copy of 3, the 85% full ratio kept free)</td><td>~0.85 TB</td></tr><tr><td>Survives</td><td>one node lost, still writable (<code>min_size</code> 2)</td></tr><tr><td>A write, at best</td><td>~1.1 GB/s from a 10 Gb client, less two replica hops between servers</td></tr><tr><td>RAM it takes</td><td>~4 GB an OSD, ~2 GB for each MON and MGR</td></tr></tbody></table></div><p><strong>"Each keeps a small amount" maps to Ceph this way.</strong> Every server gives one device (or an LVM volume of one) as an OSD. The pool keeps three copies spread across hosts (<code>failure domain: host</code>). Every machine, server or client, mounts the same CephFS tree. A machine on 1 Gb can be a client but should not hold an OSD. Its replica traffic, and its share of recovery after a failure, would run at a tenth of the speed and hold the rest back.</p><p><strong>What it should hold:</strong> the fleet's small shared state. That means the queue's results, census binaries, model slots, configuration and datasets that every machine reads. It should not hold bulk assets: those stay on Hexamir and the btrfs pools, shared over NFS and mirrored to the Asustor.</p></section><section id="svi"><h2>VI. What was built: the Storage view and its tools</h2><p><strong><code>tools/storage.py</code></strong>:</p><ul><li><strong>survey:</strong> reads each machine as the user;</li><li><strong>status:</strong> the document the view draws, with each machine's role and the candidates ranked;</li><li><strong>stage-share, stage-mount, stage-unmount:</strong> copy a root script to the machine and print the command that goes into its Sessions tile.</li></ul><p>Each mount uses the address on the server's fastest link. That puts whitewolf at .195, so its 10 Gb port carries the data.</p><p><strong><code>tools/share-nfs.sh PATH NET</code></strong> (root):</p><ul><li>installs the NFS server if it is missing (Alpine <code>nfs-utils</code>, Ubuntu <code>nfs-kernel-server</code>);</li><li>writes one export line, <code>rw,sync,no_subtree_check,root_squash</code>, for the fleet's /24 alone;</li><li>starts the service at boot;</li><li>refuses <code>/</code>, and <code>--undo</code> takes the share away.</li></ul><p><strong><code>tools/mount-share.sh KIND SOURCE MOUNTPOINT USER</code></strong> (root):</p><ul><li><strong>nfs:</strong> <code>nfs4 vers=4.2,nconnect=8,hard,noatime,_netdev</code>;</li><li><strong>sshfs:</strong> with the user's key, <code>allow_other</code>, <code>reconnect</code>;</li><li><strong>smb:</strong> SMB 3.1.1, with a credentials file the person writes first.</li></ul><p>One <code>fstab</code> line each, mounted now and at every boot (OpenRC's netmount, or systemd). The mount point must be under <code>/mnt</code>, <code>/media</code> or <code>/srv</code>, and <code>--undo</code> takes it away.</p><p><strong>The Storage view</strong> (<code>src/storage.rs</code>, Machines → Storage):</p><div class="table"><table><thead><tr><th>Part</th><th>What it shows, what it does</th></tr></thead><tbody><tr><td>Machines (left)</td><td>each machine's fastest link, memory, disk count, free disks, Ceph role; <strong>Survey all</strong></td></tr><tr><td>The machine (right)</td><td>its links; its ZFS pools; each disk with its kind, size and role (green candidate, amber idle pool); its network mounts with <strong>Unmount…</strong>; <strong>share a path</strong> and <strong>Share…</strong></td></tr><tr><td>Ceph (left, below)</td><td>every candidate disk in the fleet, fastest first, with its machine's link and memory and why it is a candidate</td></tr><tr><td>The patch bay (below)</td><td>a row a share, a column a machine: "source", "● mounted", or <strong>+</strong> to mount it there, by nfs, sshfs or smb</td></tr><tr><td>The bottom line</td><td>what the last step did: "surveyed 8 machine(s): 45 disks, 20 Ceph candidates, 0 shares", or "…copied; its command is typed in whitewolf's Sessions tile, for the password"</td></tr></tbody></table></div><p><strong>Every change is confirmed and staged, never run from the console.</strong> Share…, + and Unmount… open a confirmation that says what will happen and on which machine. Stage it copies the script and types its command into that machine's Sessions tile, where the person types the password. That is the rule the Machines view already keeps.</p><h3 id="tests">Tests</h3><div class="table"><table><thead><tr><th>What</th><th>How</th><th>Result</th></tr></thead><tbody><tr><td>The survey</td><td>all eight Linux machines over SSH</td><td>5 s; 45 disks, 20 candidates; boburner's snap loop devices excluded (at first they made it 141 "disks")</td></tr><tr><td><code>share-nfs.sh</code></td><td>Alpine 3.22 container, the services stubbed</td><td>one export line, existing lines kept; a second run adds nothing; <code>/</code> refused; <code>--undo</code> removes exactly its line</td></tr><tr><td><code>mount-share.sh</code></td><td>the same</td><td>one <code>fstab</code> line each for nfs and sshfs; a second run adds nothing; smb stops without its credentials file; a mount point under <code>/etc</code> refused; <code>--undo</code> clean</td></tr><tr><td>Staging</td><td>for real: boburner's <code>/Hexamir</code>, mounted on whitewolf</td><td>the script copied; the commands <code>sudo sh share-nfs.sh /Hexamir 192.168.8.0/24</code> and <code>sudo sh mount-share.sh nfs 192.168.8.113:/Hexamir /mnt/fleet/boburner-Hexamir user</code>, waiting for the password</td></tr><tr><td>The view</td><td><code>--frame-view storage</code> with the real survey</td><td>the layout fixed twice: the bay was first drawn at the top, and the list could not hold eight machines</td></tr><tr><td>orrery</td><td><code>cargo test</code></td><td>354 pass (two new: the document read, and sizes and speeds as a person says them)</td></tr></tbody></table></div><p>The NFS server and the mounts were not run against a real kernel here, because a container has no NFS server to run. The first real run is boburner's <code>/Hexamir</code>, which is staged and waiting.</p></section><section id="svii"><h2>VII. The order of work</h2><ol><li><strong>Share Hexamir</strong> (staged): boburner's <code>/Hexamir</code>, over NFS, mounted on whitewolf, 10 Gb to 10 Gb. Measure it with <code>fio</code> and <code>nfsstat -m</code>, with and without <code>nconnect</code>.</li><li><strong>Cable jaguaribe's ConnectX</strong> (eth2) to the switch's SFP+ (fiber or DAC) port. That makes three 10 Gb machines. Consider moving whitewolf's fleet address to .195, so the keeper's own traffic uses the fast port.</li><li><strong>Open the idle btrfs pools</strong> on calber and whitewolf: mount, look, then share them or retire them.</li><li><strong>Add the three NVMe</strong>, then deploy Ceph with cephadm on the Ubuntu nodes: three MONs, an OSD each, CephFS. The Copal machines mount it as clients. Ceph buttons go into the Storage view only after the first deployment has been run by hand.</li><li><strong>The Asustor mirror:</strong> nightly <code>zfs snapshot</code>, then <code>rsync -aH --delete</code> over SSH from the snapshot to the Asustor's rsync module.</li><li><strong>Samba on boburner</strong> for the Mac, and an NFS SR for XCP-ng if it joins.</li></ol></section><section id="sviii"><h2>VIII. Discussion</h2><p><strong>The network is the storage system here.</strong> Every disk in the fleet outruns its machine's link but boburner's and whitewolf's. A design built for the disks would be built for a speed the wires cannot carry. So the choices follow the links:</p><ul><li>NFS, because it adds the least to each byte;</li><li>Ceph only between 10 Gb nodes;</li><li>the 1 Gb machines as clients, which is what their links let them be.</li></ul><p><strong>The most valuable finds were not disks.</strong> The finds that matter most for the backbone are three facts about links:</p><ul><li>jaguaribe's 10 Gb card, unplugged;</li><li>whitewolf's 10 Gb port at an address the fleet never uses;</li><li>saskatchewan at 2.5 Gb, where the plan assumed 10.</li></ul><p>Each costs a cable or an address, not money.</p><p><strong>A list, not a button, for the disks.</strong> Turning a disk into a Ceph OSD erases it. The survey cannot see filesystems on Copal without root, and two of the largest sets of disks are btrfs pools that may hold data. So the console lists candidates and says why. It does not offer to format them. The Ceph buttons come after a person has deployed the first cluster by hand and the steps are known on this hardware.</p><p><strong>Still open:</strong></p><ul><li>Filesystems on Copal disks need root's <code>blkid</code>. A root survey would replace "unknown".</li><li>The patch bay knows NFS exports. Samba shares and CephFS are not yet rows.</li><li>No mount is watched for health between surveys. A stale NFS mount (<code>hard</code>) hangs the processes that touch it, so the survey should report mount health.</li></ul></section><section id="references"><h2>References</h2><p>[1] Alpine Linux wiki, "CEPH" (work in progress): the packages, manual monitor and OSD bootstrap with OpenRC, <code>ceph-volume lvm create --no-systemd</code>. https://wiki.alpinelinux.org/wiki/CEPH</p><p>[2] "NAS performance: NFS vs SMB vs SSHFS" (1 GbE, fio and rsync), segmentfault.com. https://segmentfault.com/p/1210000047069281</p><p>[3] TrueNAS forums, "Poor NFSv4 performance" (nconnect: 97 to 455 MB/s) and "NFS vs SMB network performance benchmarking", forums.truenas.com; "Performance gains after switching from SMB to NFS for TrueNAS", techenclave.com.</p><p>[4] Computing for Geeks, "Ceph homelab hardware requirements": <code>osd_memory_target</code>, CPU threads an NVMe OSD, 10 Gb networking. https://computingforgeeks.com/ceph-homelab-hardware-requirements/</p><p>[5] Proxmox forum, "FabU: can I use Ceph in a very small cluster?": three nodes against four, memory a daemon. https://forum.proxmox.com/posts/733185/</p><p>[6] orrery <code>docs/copal-machines-lab-report.md</code>: the recipes and the Sessions-tile rule the staging follows.</p></section>
   </main>
   <footer>
-    <p>Paul Richeson, 28 October 2026. MIT licensed, as orrery. The Markdown original and the example's source are in orrery: <code>docs/appkit-gui-lab-report.md</code> and <code>docs/appkit-example/</code>.</p>
+    <p>Paul Richeson, 29 October 2026. MIT licensed. The Markdown original: <code>storage-lab-report.md</code>.</p>
   </footer>
 </div>
 
@@ -209,7 +210,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   function stop() {
     if (!playing) return;
     cancelAnimationFrame(raf); playing = null;
-    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read along"; }
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
     var l = document.getElementById("tele-line"); if (l) l.hidden = true;
     removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", key);
   }
@@ -240,8 +241,147 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
     raf = requestAnimationFrame(step);
     return tl;
   }
-  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt};
+  /* READ ALOUD (Paul, 7 December: "each lab report can be auto read when clicking the read aloud and scroll button
+     ... different voices for tables, and figure descriptions, from main content"). The same blocks in the same order
+     as the timeline, said by the browser's own voices: the report in one, a table in a second, a figure's caption in a
+     third. THE PAGE WAITS FOR THE VOICE: a block scrolls through the reading line as its sentences are said, a film is
+     played to its end, and only then does the next block come. What is said is what tools/report/teleprompt.py says
+     (said(), table_said()): code and the companions are left to the eye. */
+  var SAID = [[/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
+    [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/#(?=\d)/g, "number "],
+    [/−\s*/g, "minus "], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
+    [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
+    [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],
+    [/(\d)\s?GiB\b/g, "$1 gibibytes"], [/(\d)\s?MiB\b/g, "$1 mebibytes"], [/(\d)\s?KiB\b/g, "$1 kibibytes"], [/\bkWh\b/g, "kilowatt hours"], [/(\d)\s?°C\b/g, "$1 degrees Celsius"], [/(\d)\s?°F\b/g, "$1 degrees Fahrenheit"], [/(\d) s\b/g, "$1 seconds"], [/(\d) ms\b/g, "$1 milliseconds"], [/\bTL;DR\b/g, "T L D R"],
+    [/\bmax\(/g, "the larger of ("], [/\bmin\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
+    [/\s*(?<![<>!=])=(?!=)\s*/g, " equals "], [/\)\s*\/\s*/g, ") over "], [/≈\s*/g, "about "], [/\s*→\s*/g, " to "],
+    [/±\s*/g, "plus or minus "], [/≥\s*/g, "at least "], [/≤\s*/g, "at most "], [/\s*Available:\s*\S+/g, ""],
+    [/Δ/g, "delta "], [/\s*÷\s*/g, " divided by "], [/√\s*/g, "the square root of "], [/[∑Σ]/g, "the sum of "],
+    [/μ/g, "mu "], [/σ/g, "sigma "], [/τ/g, "tau "], [/α/g, "alpha "], [/β/g, "beta "], [/γ/g, "gamma "], [/λ/g, "lambda "],
+    [/θ/g, "theta "], [/ε/g, "epsilon "], [/π/g, "pi "], [/ρ/g, "rho "], [/ω/g, "omega "], [/δ/g, "delta "], [/η/g, "eta "],
+    [/≠\s*/g, "is not "], [/∝\s*/g, "is proportional to "], [/(\w)³/g, "$1 cubed"], [/₀/g, " zero"], [/₁/g, " one"],
+    [/₂/g, " two"], [/₃/g, " three"], [/ₙ/g, " n"], [/ᵢ/g, " i"], [/ₜ/g, " t"],
+    [/https?:\/\/\S+/g, ""], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
+    [/(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b/g, " dot $1"]];
+  function clean(t) { t = (t || "").replace(/\s+/g, " ").trim(); SAID.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, " ").trim(); }
+  function cells(row) { return Array.prototype.map.call(row.cells, function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); }); }
+  function tableSaid(el) {
+    var rows = Array.prototype.map.call(el.rows, cells), head = el.tHead && (el.tHead.innerText || "").trim();
+    if (!rows.length) return "";
+    if (!head) return rows.filter(function (r) { return r.some(Boolean); }).map(function (r) { return r.filter(Boolean).join(": ").replace(/\.$/, "") + "."; }).join(" ");
+    var h = rows[0];
+    return rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
+      var parts = [r[0]];
+      for (var i = 1; i < r.length; i++) if (r[i]) parts.push((h[i] ? h[i] + ": " + r[i] : r[i]).replace(/\.$/, ""));
+      return parts.filter(Boolean).join(", ").replace(/\.$/, "") + ".";
+    }).join(" ");
+  }
+  function saidOf(el) {
+    var t = el.tagName;
+    if (t === "PRE") return "";
+    if (el.closest(".mast") && /^Companions/.test((el.innerText || "").trim())) return "";
+    var s = t === "TABLE" ? tableSaid(el) : (el.innerText || el.textContent || "");
+    if (t === "LI" && el.querySelector("ul, ol")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol"), function (x) { x.remove(); }); s = cl.textContent; }
+    if (t === "H2" || t === "H3") s = s.replace(/^[IVXLC]+\.\s+/, "");
+    var h2 = el.closest("section") && el.closest("section").querySelector("h2");
+    if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
+    return clean(s);
+  }
+  var VOICES = null;
+  function voices() {
+    if (VOICES) return VOICES;
+    var all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); });
+    var good = /Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Alex|Daniel|Karen|Moira|Serena|Arthur|Martha|Google US English|Google UK English|Aria|Jenny|Guy|Natural|Premium|Enhanced/i;
+    all.sort(function (a, b) { return (good.test(b.name) - good.test(a.name)) || (b.localService - a.localService); });
+    var pick = [], seen = {};
+    all.forEach(function (v) { if (pick.length < 3 && !seen[v.name]) { seen[v.name] = 1; pick.push(v); } });
+    VOICES = {body: pick[0] || null, table: pick[1] || pick[0] || null, figure: pick[2] || pick[1] || pick[0] || null,
+              pitch: pick.length < 2 ? {body: 1, table: 0.85, figure: 1.2} : {body: 1, table: 1, figure: 1}};
+    return VOICES;
+  }
+  function sentences(s) { return (s.match(/[^.!?;:]+[.!?;:]*\s*|[^.!?;:]+$/g) || [s]).reduce(function (a, x) {
+    if (a.length && (a[a.length - 1] + x).length < 180) a[a.length - 1] += x; else a.push(x); return a; }, []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var talk = null;
+  function speak(text, role, onPart, done) {
+    var parts = sentences(text), k = 0, V = voices();
+    function next() {
+      if (!talk || talk.dead) return;
+      if (k >= parts.length) { done(); return; }
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (V[role]) u.voice = V[role];
+      u.pitch = V.pitch[role]; u.rate = 1.0;
+      u.onend = function () { k++; onPart(k / parts.length); next(); };
+      u.onerror = function () { k++; next(); };
+      speechSynthesis.speak(u);
+    }
+    onPart(0); next();
+  }
+  function scrollTo(y, ms) {
+    var y0 = window.scrollY, t0 = performance.now();
+    (function step(now) { if (!talk || talk.dead) return; var p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+      window.scrollTo(0, y0 + (y - y0) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  function aloud() {
+    stop(); if (talk) { talk.dead = true; }
+    if (!window.speechSynthesis) { play(); return; }
+    speechSynthesis.cancel();
+    var els = blocks().filter(function (el) { return el.getBoundingClientRect().height >= 2; }), i = 0, vh = window.innerHeight, line = vh * LINE, me = {dead: false};
+    talk = me;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "Stop"; }
+    var l = document.getElementById("tele-line"); if (l) { l.style.top = Math.round(line) + "px"; l.hidden = false; }
+    addEventListener("wheel", quiet, {passive: true}); addEventListener("touchstart", quiet, {passive: true}); addEventListener("keydown", qkey);
+    var lit = null;
+    function mark(el) { if (lit) lit.classList.remove("tele-now"); lit = el; if (el) el.classList.add("tele-now"); }
+    function top(el) { return el.getBoundingClientRect().top + window.scrollY; }
+    function next() {
+      if (me.dead) return;
+      if (i >= els.length) { quiet(); return; }
+      var el = els[i++], r = el.getBoundingClientRect(), h = r.height, y = top(el);
+      var video = el.tagName === "VIDEO" ? el : el.querySelector("video");
+      var visual = video || el.tagName === "FIGURE" || /^svg$/i.test(el.tagName) || el.tagName === "IMG" || el.querySelector("svg, img");
+      if (visual) {
+        mark(el);
+        scrollTo(Math.max(0, y + h / 2 - vh / 2), 600);
+        var fc = el.tagName === "FIGURE" ? el.querySelector("figcaption") : (video && video.closest("figure") ? video.closest("figure").querySelector("figcaption") : null);
+        var cap = fc ? clean(fc.innerText).replace(/\s*\((?:no sound|silent)[^)]*\)/g, "") : "";
+        var after = function () {
+          if (!video) { setTimeout(next, cap ? 300 : 1800); return; }
+          video.muted = true; video.loop = false; video.currentTime = 0;
+          var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+          var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8, gone = false;
+          var go = function () { if (gone) return; gone = true; if (video.hasAttribute("loop")) video.loop = true; setTimeout(next, 400); };
+          video.onended = go; setTimeout(go, (dur + 1.5) * 1000);
+        };
+        setTimeout(function () { if (cap) speak(cap, "figure", function () {}, after); else after(); }, 650);
+        return;
+      }
+      var text = saidOf(el);
+      if (!text) { setTimeout(next, el.tagName === "PRE" ? 1200 : 0); return; }
+      mark(el);
+      scrollTo(Math.max(0, y - line), 450);
+      var role = el.tagName === "TABLE" ? "table" : "body";
+      setTimeout(function () {
+        speak(text, role, function (p) { if (h > vh * 0.3 && p > 0) scrollTo(Math.max(0, y - line + (h - 40) * p), 700); }, next);
+      }, 480);
+    }
+    function quiet() {
+      me.dead = true; if (talk === me) talk = null; speechSynthesis.cancel(); mark(null);
+      var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
+      var l = document.getElementById("tele-line"); if (l) l.hidden = true;
+      removeEventListener("wheel", quiet); removeEventListener("touchstart", quiet); removeEventListener("keydown", qkey);
+    }
+    function qkey(e) { if (e.key === "Escape") quiet(); }
+    me.quiet = quiet;
+    if (speechSynthesis.getVoices().length) next(); else { speechSynthesis.onvoiceschanged = function () { VOICES = null; speechSynthesis.onvoiceschanged = null; next(); }; setTimeout(function () { if (i === 0) next(); }, 1200); }
+  }
+  var plain = play;
+  play = function (opt) { if (opt && opt.voice) { aloud(); return null; } return plain(opt); };
+  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt, aloud: aloud, said: saidOf};
   var b = document.getElementById("tele");
-  if (b) b.addEventListener("click", function () { if (playing) stop(); else play(); });
+  if (b) b.addEventListener("click", function (e) {
+    if (talk) { talk.quiet(); return; }
+    if (playing) { stop(); return; }
+    if (e.shiftKey || !window.speechSynthesis) plain(); else aloud();
+  });
 })();
 </script>

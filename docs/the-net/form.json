@@ -1,0 +1,617 @@
+{
+ "name": "the-net",
+ "category": "the-brain",
+ "series_title": "The Net, Explained",
+ "one_line": "What the neural net that plays treadcore sees, how it decides, how it is bred on the fleet's graphics cards, and how a champion is judged.",
+ "prereqs": [
+  "orreryq"
+ ],
+ "keywords": [
+  "neural network",
+  "multilayer perceptron",
+  "neuroevolution",
+  "genetic algorithm",
+  "hybrid control",
+  "sensor ablation",
+  "statistical selection"
+ ],
+ "tldr": "A tank in treadcore is driven by scripted rules and a small neural net beside them: 71 senses, two layers of 48 tanh units, six outputs and 6,102 weights, bred on the fleet's graphics cards rather than taught. Its newest milestone, M0083, has held since 30 November.",
+ "question": "What is the net that plays treadcore: what does it see, what does it do with what it sees, and how is it bred and judged?",
+ "summary": "The net is a 71-48-48-6 perceptron with tanh on every layer: 6,102 weights, of the 6,144 that fit beside a second net in a Pascal card's 48 KB. Every tenth of a second it reads 71 senses in nine groups (twelve rays, its body and the enemy's compass, the rules' own answer, the pillboxes, the route, three arcs, two memory cells and five whiskers) and answers with corrections to the rules' turn, throttle and fire, a gate that decides whether they are used, and two numbers it remembers. It is bred, not taught: on each card 2,048 nets play 256 runs a generation, the best quarter become parents, and every child's weights get Gaussian noise of σ 0.03; 1,357,324 generations ran in 37 days. Nearly all its units act as switches: 97.5% of M0083's first layer sits past ±0.99. A champion becomes a milestone only if it holds every floor of the 24-file gauntlet and steps forward. M0083 has held since 30 November, through 282 refusals. Why the newest candidates lose C7 and T3, and whether attention helps, are not yet known.",
+ "passes": [
+  {
+   "text": "A tank in a game needs a driver. The game gives it a driver made of rules, like a driving teacher who always says what to do. Beside the teacher sits a tiny brain. Ten times every second it looks at its gauges: how far away the walls are, where the enemy is, and what the teacher just said. Then it chooses: let the teacher drive, or take the wheel and steer a little differently. Nobody teaches the tiny brain. Thousands of copies of it play games on big computer cards, and the ones that play best have children that are almost the same, each with a few tiny random changes. Now and then the best one is tested, and it becomes the new champion only if it forgot nothing the old champion could do.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A tank, a teacher and a tiny brain",
+     "caption": "The big picture: a tank needs a driver, the rules say what to do, a tiny brain watches and may take the wheel.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "A tank needs a driver"
+      },
+      {
+       "icon": "document",
+       "label": "The rules say what to do"
+      },
+      {
+       "icon": "eye",
+       "label": "A tiny brain reads its gauges"
+      },
+      {
+       "icon": "brain",
+       "label": "It may take the wheel"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Bred, not taught",
+     "caption": "A second picture: copies play, the best have children with small changes, and a champion must forget nothing.",
+     "panels": [
+      {
+       "icon": "people",
+       "label": "Thousands of copies play"
+      },
+      {
+       "icon": "trophy",
+       "label": "The best have children"
+      },
+      {
+       "icon": "dna",
+       "label": "Each child changes a little"
+      },
+      {
+       "icon": "crown",
+       "label": "A champion forgets nothing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The net is a small brain beside treadcore's scripted rules. Every tenth of a second it reads 71 numbers: twelve feelers round the hull, its own speed, armor and gun, the enemy's bearing, the rules' own answer, the nearest pillbox, the route ahead, how far it could drive each way, two numbers it remembered, and five whiskers. Two layers of 48 units turn them into six answers: three corrections to the rules' turn, speed and fire, a gate that says whether to use them, and two numbers to remember. Nobody trains it with examples. A program called crucible breeds it on the fleet's graphics cards: 2,048 nets each play 256 games, the best quarter have children, and each child is nudged at random. Every 100 generations the champion sits 24 fixed tests, and it becomes a milestone only if it loses no skill and does better.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the net, and for what",
+     "caption": "UML use cases, the outside: the game, the islands, the planner and Paul, and what each uses the net for.",
+     "system": "the net",
+     "actors": [
+      {
+       "id": "game",
+       "label": "treadcore",
+       "side": "left"
+      },
+      {
+       "id": "isl",
+       "label": "crucible's islands",
+       "side": "left"
+      },
+      {
+       "id": "plan",
+       "label": "orrery's planner",
+       "side": "right"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "drive",
+       "label": "Drive a tank"
+      },
+      {
+       "id": "sense",
+       "label": "Read 71 senses"
+      },
+      {
+       "id": "breed",
+       "label": "Breed 2,048 nets"
+      },
+      {
+       "id": "exam",
+       "label": "Sit the gauntlet"
+      },
+      {
+       "id": "elect",
+       "label": "Elect a milestone"
+      },
+      {
+       "id": "lock",
+       "label": "Lock the senses"
+      }
+     ],
+     "links": [
+      [
+       "game",
+       "drive"
+      ],
+      [
+       "game",
+       "sense"
+      ],
+      [
+       "isl",
+       "breed"
+      ],
+      [
+       "isl",
+       "sense"
+      ],
+      [
+       "plan",
+       "exam"
+      ],
+      [
+       "plan",
+       "elect"
+      ],
+      [
+       "paul",
+       "lock"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a generation to a milestone",
+     "caption": "UML activity, one level in: nets play and breed for 100 generations, then the champion is examined and elected or refused.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "2,048 nets",
+       "kind": "start"
+      },
+      {
+       "id": "play",
+       "label": "Play 256 runs each",
+       "kind": "action"
+      },
+      {
+       "id": "breed",
+       "label": "Best quarter breed",
+       "kind": "action",
+       "sub": "σ 0.03 noise"
+      },
+      {
+       "id": "seg",
+       "label": "100 generations?",
+       "kind": "decision"
+      },
+      {
+       "id": "exam",
+       "label": "Examine the champion",
+       "kind": "action",
+       "sub": "24 files, yardstick"
+      },
+      {
+       "id": "elect",
+       "label": "Floors held, forward?",
+       "kind": "decision"
+      },
+      {
+       "id": "mile",
+       "label": "A new milestone",
+       "kind": "action"
+      },
+      {
+       "id": "ref",
+       "label": "Refused",
+       "kind": "action",
+       "sub": "M0083 stays"
+      },
+      {
+       "id": "e",
+       "label": "end",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "play"
+      },
+      {
+       "from": "play",
+       "to": "breed"
+      },
+      {
+       "from": "breed",
+       "to": "seg"
+      },
+      {
+       "from": "seg",
+       "to": "play",
+       "label": "no"
+      },
+      {
+       "from": "seg",
+       "to": "exam",
+       "label": "yes"
+      },
+      {
+       "from": "exam",
+       "to": "elect"
+      },
+      {
+       "from": "elect",
+       "to": "mile",
+       "label": "yes"
+      },
+      {
+       "from": "elect",
+       "to": "ref",
+       "label": "no"
+      },
+      {
+       "from": "mile",
+       "to": "e"
+      },
+      {
+       "from": "ref",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The net is crucible's think, a 71-48-48-6 perceptron: h₁ = tanh(W₁ x + b₁), h₂ = tanh(W₂ h₁ + b₂), y = tanh(W₃ h₂ + b₃), where x is the 71 senses, W₁, W₂ and W₃ are weight matrices of 48 × 71, 48 × 48 and 6 × 48, and b₁, b₂ and b₃ are their biases: 6,102 weights. With r the rules' turn, throttle and fire, the tank does a = clamp(r + y, −1, 1) on the first three outputs when the gate y₃ is above zero, and a = r otherwise; outputs 4 and 5 come back as inputs 62 and 63. Training is a genetic algorithm. A member's fitness is F = Σ fᵢ ÷ 256, the mean of the pay fᵢ of its 256 runs. The 16 best are kept; every other child's weights are θ + σε, with θ the weights of a parent drawn from the top 512, ε standard Gaussian noise and σ = 0.03. An election reads z = d ÷ se, a difference in mean score over its standard error.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One step: the senses, two layers, the gate",
+     "caption": "UML components, two levels in: the senses through two layers to six outputs, and the gate that joins them to the rules.",
+     "parts": [
+      {
+       "id": "x",
+       "label": "71 senses",
+       "sub": "x, inputs 0 to 70"
+      },
+      {
+       "id": "l1",
+       "label": "Layer 1",
+       "sub": "W₁ 48 × 71, tanh"
+      },
+      {
+       "id": "l2",
+       "label": "Layer 2",
+       "sub": "W₂ 48 × 48, tanh"
+      },
+      {
+       "id": "y",
+       "label": "Six outputs",
+       "sub": "W₃ 6 × 48, tanh"
+      },
+      {
+       "id": "rules",
+       "label": "The rules",
+       "sub": "r₀, r₁, r₂"
+      },
+      {
+       "id": "gate",
+       "label": "The gate",
+       "sub": "open when y₃ > 0"
+      },
+      {
+       "id": "tank",
+       "label": "The tank",
+       "sub": "turn, speed, fire"
+      }
+     ],
+     "links": [
+      {
+       "from": "x",
+       "to": "l1",
+       "label": "x"
+      },
+      {
+       "from": "l1",
+       "to": "l2",
+       "label": "h₁"
+      },
+      {
+       "from": "l2",
+       "to": "y",
+       "label": "h₂"
+      },
+      {
+       "from": "y",
+       "to": "gate",
+       "label": "y₀ to y₃"
+      },
+      {
+       "from": "rules",
+       "to": "gate",
+       "label": "r"
+      },
+      {
+       "from": "rules",
+       "to": "x",
+       "label": "32 to 34"
+      },
+      {
+       "from": "gate",
+       "to": "tank",
+       "label": "a"
+      },
+      {
+       "from": "y",
+       "to": "x",
+       "label": "memory y₄, y₅"
+      }
+     ],
+     "formulas": [
+      [
+       "h₁ = tanh(W₁x + b₁)",
+       "the first layer: 48 units read the 71 senses"
+      ],
+      [
+       "y = tanh(W₃ tanh(W₂h₁ + b₂) + b₃)",
+       "the second layer, then the six outputs"
+      ],
+      [
+       "a = clamp(r + y, −1, 1) if y₃ > 0",
+       "on the first three outputs; shut, a = r"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One generation on a card",
+     "caption": "UML sequence, the innermost level: the population plays, is ranked by mean pay, and is bred into the next generation.",
+     "lifelines": [
+      {
+       "id": "pop",
+       "label": "Population"
+      },
+      {
+       "id": "arena",
+       "label": "Arenas"
+      },
+      {
+       "id": "rank",
+       "label": "Ranking"
+      },
+      {
+       "id": "breed",
+       "label": "Breeder"
+      },
+      {
+       "id": "hall",
+       "label": "Opponents"
+      }
+     ],
+     "messages": [
+      {
+       "from": "hall",
+       "to": "arena",
+       "label": "one opponent per member"
+      },
+      {
+       "from": "pop",
+       "to": "arena",
+       "label": "2,048 nets × 256 runs"
+      },
+      {
+       "from": "arena",
+       "to": "rank",
+       "label": "pay of every run"
+      },
+      {
+       "from": "rank",
+       "to": "breed",
+       "label": "16 kept, top 512"
+      },
+      {
+       "from": "breed",
+       "to": "pop",
+       "label": "children, σ 0.03",
+       "reply": true
+      },
+      {
+       "from": "rank",
+       "to": "hall",
+       "label": "champion to the hall, every 5th"
+      }
+     ],
+     "formulas": [
+      [
+       "F = (1/256) Σ fᵢ",
+       "fitness: the mean pay of a member's 256 runs"
+      ],
+      [
+       "θ′ = θ + σε,  σ = 0.03",
+       "θ: a top-512 parent's weights; ε: Gaussian"
+      ],
+      [
+       "z = d / se",
+       "an election: a difference over its standard error"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The measurements are the net's own, as its sources made them. Its shape and size are read from crucible's source and from the anchor's own file in orrery's vault. Its training is counted from the islands' own tables over five weeks to 4 December. The switch shares come from recomputing M0083's units through its weights on a recorded trial. The gauntlet shares are 256 runs a file, paired run for run on the same dice. The forward passes were compared on 1,000 inputs.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value",
+    "Source"
+   ],
+   "rows": [
+    [
+     "The net's shape",
+     "71-48-48-6, tanh on every layer",
+     "crucible.cu; SPEC-BRAIN-2 [4], [11]"
+    ],
+    [
+     "Weights",
+     "6,102, of the 6,144 that fit beside a second net",
+     "Where the Tank Looks [2]"
+    ],
+    [
+     "One generation",
+     "2,048 nets × 256 runs; 16 kept, 512 parents, σ 0.03",
+     "Where the Tank Looks, Table IV [2]"
+    ],
+    [
+     "Generations played",
+     "1,357,324 in six homes over 37 days",
+     "Where the Tank Looks [2]"
+    ],
+    [
+     "M0083's units past ±0.99",
+     "97.5% of the first layer, 98.5% of the second",
+     "Where the Tank Looks [2]"
+    ],
+    [
+     "M0083 on the gauntlet",
+     "mean 0.843; C7 0.945; T3 1.000",
+     "the one plan, D14 [13]"
+    ],
+    [
+     "Elections since M0083",
+     "282 refused in a row, to 4 December",
+     "Where the Tank Looks [2]"
+    ],
+    [
+     "CPU and GPU forward passes",
+     "agree to 2.83 ten-millionths over 1,000 inputs",
+     "SPEC-BRAIN-2 [4]"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Weights in each home's net, from its layer sizes",
+    "caption": "Test data, computed: the weights of every shape the net has had, beside the 6,144 that two nets can have in 48 KB.",
+    "unit": "weights",
+    "bars": [
+     {
+      "label": "duel, 32-32-32-3",
+      "value": 2211
+     },
+     {
+      "label": "hybrid, 35-32-32-4",
+      "value": 2340
+     },
+     {
+      "label": "world, 55-48-48-4",
+      "value": 5236
+     },
+     {
+      "label": "maze, 64-48-48-6",
+      "value": 5766
+     },
+     {
+      "label": "NEAR, 71-48-48-6",
+      "value": 6102
+     },
+     {
+      "label": "two nets' limit in 48 KB",
+      "value": 6144,
+      "color": "yellow"
+     },
+     {
+      "label": "ATTEND-plus",
+      "value": 8298,
+      "note": "the learner alone"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "M0083's weights against mutation's drift",
+    "caption": "Simulation: mutation alone, 0.03 times the root of G, against the size of M0083's first-layer weights by the age of their block.",
+    "x_label": "generations since the block was added",
+    "y_label": "RMS of a weight",
+    "series": [
+     {
+      "label": "mutation alone",
+      "points": [
+       [
+        60000,
+        7.348
+       ],
+       [
+        70000,
+        7.937
+       ],
+       [
+        80000,
+        8.485
+       ],
+       [
+        90000,
+        9.0
+       ],
+       [
+        100000,
+        9.487
+       ],
+       [
+        110000,
+        9.95
+       ],
+       [
+        120000,
+        10.392
+       ],
+       [
+        130000,
+        10.817
+       ],
+       [
+        140000,
+        11.225
+       ],
+       [
+        150000,
+        11.619
+       ],
+       [
+        160000,
+        12.0
+       ],
+       [
+        170000,
+        12.369
+       ],
+       [
+        180000,
+        12.728
+       ]
+      ]
+     },
+     {
+      "label": "M0083, measured",
+      "points": [
+       [
+        65100,
+        8.4
+       ],
+       [
+        92700,
+        10.35
+       ],
+       [
+        177700,
+        17.9
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Both charts are computed by tools/report/the_net_sim.py. Fig. T1 is the size formula W = n × H + H + H² + H + H × m + m, for n inputs, H hidden units a layer and m outputs (crucible's NW_MLP), worked for each home's shape, and ATTEND-plus from crucible.cu's own layout. It gives back every count the sources state (2,340; 5,766; 6,102; 8,298), and it shows that 71 is the most inputs that fit beside a second net at 48 units: 74 would take 49,968 bytes of the 49,152. Fig. T2 is a simulation of mutation alone, 0.03 × √G after G generations, against M0083's own first-layer weights read from the vault (their sha256 e51b1df9edd0, as SPEC-BRAIN-2 gives it), grouped by the age the Orrery Q report gives each block. The route, arc and memory block measures 8.40 against 7.65, the world's 10.35 against 9.13; the oldest block, dated only as about generation 0, is 17.90 against 12.65, and a line that crosses islands has no exact count of its mutations. The script also works treadcore's own test of the forward pass by hand, a net of one unit a layer (x = 0.8 gives y = −0.5078, which as a gate would be shut), the floor (1 ÷ √256 = 0.0625), and the z of stated reads: 0.47 ÷ 0.15 = 3.13, as stated; 0.59 ÷ 0.14 = 4.21, where the Orrery Q report gives 4.27 from unrounded numbers."
+ }
+}

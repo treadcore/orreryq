@@ -124,9 +124,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 .tele:hover, .tele[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
 .tele-line { position: fixed; left: 0; right: 0; height: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); pointer-events: none; z-index: 15; }
 .tele-line[hidden] { display: none; }
+.tele-now { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 3px; }
 </style>
 
-<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#six">IX</a><a href="#sx">X</a><a href="#sxi">XI</a><a href="#sxii">XII</a><a href="#sxiii">XIII</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Scroll at reading speed; each film plays when it reaches you. Esc, the wheel or a touch stops it.">Read along</button></div></div>
+<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#six">IX</a><a href="#sx">X</a><a href="#sxi">XI</a><a href="#sxii">XII</a><a href="#sxiii">XIII</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Read the page aloud as it scrolls: the report in one voice, the tables in a second, the figures in a third; each film plays when it reaches you. Esc, the wheel or a touch stops it. Shift-click scrolls at reading pace without the voice.">Read aloud</button></div></div>
 <div class="tele-line" id="tele-line" hidden></div>
 <div class="wrap">
   <header class="mast">
@@ -214,7 +215,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 <p class="note">Fig. 35. One timeline, two players. The report page computes its own timeline (<code>window.teleprompt.timeline()</code> in tools/report/page.html): each block read at 180 words a minute past a reading line a third of the way down, each figure held for three seconds plus its caption and its size, each film held and played to its end. The Read along button plays it on the page. <code>tools/report/teleprompt.py</code> asks headless Chrome for the same timeline at 1280 × 720 and for one photograph of the whole page, and FFmpeg slides a window down the photograph a whole pixel a frame, each film laid over its place for its time.</p><p><strong>The special something.</strong> Three choices make it repeatable and small:</p><ul><li><strong>One timeline.</strong> The page and its video pace alike, because the recorder asks the page's own function. A film's length comes from ffprobe and is written on the page, so nothing waits on a video to load in a headless browser.</li><li><strong>No screen recording.</strong> The page is photographed once. Nothing depends on the machine's speed, and the same page and options give the same file every time.</li><li><strong>Small by construction.</strong> Every frame is the one before it moved by whole pixels, or the same. The encoder finds each block of it in the frame before, a motion vector with nothing left over, and a held frame costs nearly nothing.</li></ul><div class="table"><table><thead><tr><th><em>Round the Corner</em>, read along</th><th>Size</th></tr></thead><tbody><tr><td>The MP4, 44.7 minutes, 1280 × 720, 15 frames a second, x264</td><td>26.3 MB</td></tr><tr><td>The bundle: the page as seven WebP tiles (2.1 MB), its 9 films (1 MB), the timeline (32 KB), the player</td><td>3.2 MB</td></tr><tr><td><em>Every Generation on Film</em>, read along: 41.4 minutes, the same size and rate, AV1 (SVT-AV1, screen-content tools on)</td><td>14.0 MB</td></tr><tr><td>Its bundle: the page's tiles, timeline and player (1.75 MB), and its 15 films (17.5 MB, 12.2 MB of them montage 4)</td><td>19.2 MB</td></tr></tbody></table></div><p class="note">Table II. A minute of the x264 video is 0.59 MB and of the AV1 video 0.34 MB (two pages, but alike in kind: text, diagrams and films). The bundle, which a browser plays as smoothly, carries the page itself in under 2 MB; what it weighs beyond that is its films, which it plays as they are. It is the new format Paul allowed for: <code>index.html</code>, <code>timeline.json</code>, <code>page-NN.webp</code> and <code>films/</code>.</p></section><section id="sxi"><h2>XI. Telling a verdict sooner</h2><p>Every census of the line's search plays fresh seeds (its <code>SEED0</code> is the job's number times 10,000), so no seed has been played by two candidates and a seed's own telling power cannot be read from what is stored. The maps are shared, so a map's can (<code>tools/report/seed_sense.py</code>). For each map, over every census, the correlation between the map's mean and the mean of the other maps tells how well it agrees with the verdict; its seeds' spread tells how many it takes.</p><div class="table"><table><thead><tr><th>Map</th><th>Censuses</th><th>Agrees with the rest</th><th>A seed's spread</th><th>Telling</th></tr></thead><tbody><tr><td>naval</td><td>10,793</td><td>+0.249</td><td>3.62</td><td>0.69</td></tr><tr><td>constanine</td><td>10,793</td><td>+0.289</td><td>4.32</td><td>0.67</td></tr><tr><td>island</td><td>10,793</td><td>+0.322</td><td>5.21</td><td>0.62</td></tr><tr><td>industry</td><td>10,793</td><td>+0.311</td><td>5.10</td><td>0.61</td></tr><tr><td>generated</td><td>10,793</td><td>+0.304</td><td>5.28</td><td>0.58</td></tr><tr><td>atlantic</td><td>10,793</td><td>+0.234</td><td>5.39</td><td>0.44</td></tr><tr><td>fortressislesx</td><td>10,793</td><td>+0.202</td><td>4.72</td><td>0.43</td></tr><tr><td>fortressisles2</td><td>10,793</td><td>+0.212</td><td>5.61</td><td>0.38</td></tr><tr><td>fidos-airstrip</td><td>10,793</td><td>+0.183</td><td>5.10</td><td>0.36</td></tr><tr><td>big-lizard</td><td>10,793</td><td>+0.207</td><td>8.63</td><td>0.24</td></tr><tr><td>europe</td><td>10,793</td><td>+0.140</td><td>7.74</td><td>0.18</td></tr><tr><td>flame-war-modified</td><td>161</td><td>+0.032</td><td>5.28</td><td>0.06</td></tr><tr><td>proving</td><td>161</td><td>−0.057</td><td>3.92</td><td>−0.15</td></tr></tbody></table></div><p class="note">Table III. "Telling" is the agreement over the spread (times ten). Information goes as its square: a naval seed is worth about fourteen europe seeds toward the verdict.</p><p><strong>What was done, at Paul's word:</strong></p><ol><li><strong>The telling maps first, as probe seeds</strong> (treadcore LR 155). A census on every map now plays eight probe seeds before its own: the same seed numbers for every candidate, each chosen to land on naval, constanine, island, industry or the generated map. They are part of its seeds, not more, and they run first, so a sequential census's first look [4] reads them. With the same seeds for every candidate, each seed's difficulty and discrimination can now be read over thousands of candidates, as an exam's items are [5], and later the census can play the most telling seed next. Tried on this Mac: the first three probes played naval, constanine and island.</li><li><strong>All thirteen maps kept, with a history and a pass rate.</strong> Paul asked how much worse it is to play them all. The two new maps take 15% of a census's 55 seeds and tell almost nothing, so a verdict on all thirteen needs 18% more seeds for the same confidence; at the same seeds, its standard error is 8.6% wider. Every six hours the planner (<code>map_watch</code>) appends to plan/maps-history.jsonl. Each line holds every map's agreement, spread, telling and pass rate, over every census and over those since the line before. The first line already shows the proving ground's pass rate is its own: a candidate beats the defaults there 27% of the time, against about 40% on the other maps.</li></ol></section><section id="sxii"><h2>XII. What to keep about each net</h2><p>A milestone is 20 to 23 KB of floats and nothing else. A card now sits beside each one (<code>tools/report/netcard.py</code>: <code>MILESTONE.card.json</code>, and <code>cards.json</code> for the home):</p><ul><li><strong>lineage</strong>: the milestone it had to beat, its segment, island, generation, when;</li><li><strong>election</strong>: the weighed gauntlet z, the yardstick z, the bar, the shares;</li><li><strong>shape</strong>: its inputs, hidden layers, outputs and weights;</li><li><strong>senses</strong>: the L2 norm of each group of inputs' first-layer weights, what the net leans on;</li><li><strong>moved</strong>: the same, of the difference from the milestone it beat;</li><li><strong>game</strong>: the bridge's read of it as the Gladiator;</li><li><strong>footage</strong>: its tests' passes.</li></ul><div class="table"><table><thead><tr><th>Generation</th><th>Rays</th><th>Body</th><th>Rules</th><th>World</th><th>Moved, rays</th><th>Gauntlet z</th><th>Game</th></tr></thead><tbody><tr><td>M0016</td><td>431</td><td>284</td><td>177</td><td>184</td><td>191</td><td>+166.5*</td><td>−1.35</td></tr><tr><td>M0017</td><td>432</td><td>284</td><td>176</td><td>184</td><td>26</td><td>−2.09†</td><td>−0.44</td></tr><tr><td>M0018</td><td>280</td><td>193</td><td>112</td><td>154</td><td>505‡</td><td>+5.92</td><td>−4.72</td></tr><tr><td>M0019</td><td>280</td><td>193</td><td>112</td><td>156</td><td>25</td><td>+5.99</td><td>−5.82</td></tr><tr><td>M0020</td><td>281</td><td>195</td><td>113</td><td>159</td><td>32</td><td>−4.11†</td><td>—</td></tr><tr><td>M0021</td><td>281</td><td>194</td><td>112</td><td>156</td><td>36</td><td>+13.87</td><td>—</td></tr></tbody></table></div><p><em>Table IV. The forest home's own generations, from their cards. \</em> Read with the plug-in variance of the first election; the planner's McNemar variance reads it +16.3 [2]. † Elected by the old rule, two standard errors ahead head to head, with the weighed gauntlet below the one it replaced. ‡ M0018 came down boburner's line, not M0017's calber line, so it moved far from the milestone it beat.*</p><p><strong>Two things the cards showed at once.</strong> The senses' norms are the whole story of <em>Round the Corner</em> in one column: in a maze generation, a route and arc norm near 1 against the rays' 280 says the senses are not yet used. And the elections: two of the day's generations were elected on head to head while the weighed gauntlet read them worse (†). At Paul's word the planner now requires the gauntlet too: head to head still elects, but only when the weighed gauntlet is not below zero.</p><p><strong>What each card keeps since that night</strong> (Paul: "Net cards every pass"). The segment's own records add a training section: the build's flags, the segment's seed, the source's size, the task mix, the net and the rules as its console says them, and the crucible commit the working copy was at when the segment started. That commit is read from crucible's reflog, which says when the working copy moved, where a commit's own date does not. A gauntlet section adds each file's share. The planner writes the cards every ten minutes (<code>netcard_watch</code>). Not yet kept: the mutation step size each block of weights had.</p></section><section id="sxiii"><h2>XIII. What comes next</h2><ol><li><strong>The maze home's first generations.</strong> Its first segment's champion read +12.97 z on the weighed gauntlet and was refused: it could no longer round one bar (M0 0 of 256 against a floor of 0.85), crawling at 0.2 tiles a second against the route, as M0016 had in the S maze. It had trained a quarter of its runs on tasks spread over all the files; the arm that learned the mazes trained half on the maze and camp files. At Paul's word the maze home now trains half its runs on tasks over all 24 files (<code>crucible.task_p</code> 0.5), and its fifteen segments queued at a quarter were planned again. Its generations will be read on the gauntlet, filmed, and read in the game once the line includes LR 152.</li><li><strong>The camp on the islands.</strong> Paul moved the islands' working copy to crucible 40bf07f that evening; the segments planned since carry the three camps among their 24 files.</li><li><strong>A last chance in the camp</strong>: a second life at the last beacon, the stages done kept and paid less.</li><li><strong>The probe seeds read as items</strong>, once a few hundred candidates have played them.</li><li><strong>The read-along videos in AV1</strong> by default.</li></ol></section><section id="references"><h2>References</h2><p>[1] orrery, <em>Round the Corner: What a Net Needs to Pass a Maze, the Senses That Were Not Enough, the Errand That Was, a Proving Ground, and the Breach</em>, lab report, 6 November 2026.</p><p>[2] orrery, <em>One Rule, Two Machines</em>, lab report, 6 November 2026.</p><p>[3] orrery, <em>Three Generations, Filmed</em>, lab report, 5 November 2026.</p><p>[4] A. Wald, "Sequential tests of statistical hypotheses," <em>The Annals of Mathematical Statistics</em>, vol. 16, no. 2, pp. 117–186, 1945.</p><p>[5] F. M. Lord, <em>Applications of Item Response Theory to Practical Testing Problems</em>. Hillsdale, NJ: Lawrence Erlbaum, 1980.</p><p>[6] R. S. Sutton and A. G. Barto, <em>Reinforcement Learning: An Introduction</em>, 2nd ed. Cambridge, MA: MIT Press, 2018.</p><p>[7] Y. Bengio, J. Louradour, R. Collobert, and J. Weston, "Curriculum learning," in <em>Proc. 26th Int. Conf. Machine Learning (ICML)</em>, 2009, pp. 41–48.</p><p>[8] A. Y. Ng, D. Harada, and S. Russell, "Policy invariance under reward transformations: Theory and application to reward shaping," in <em>Proc. 16th Int. Conf. Machine Learning (ICML)</em>, 1999, pp. 278–287.</p><p>[9] ITU-T, <em>Recommendation H.264: Advanced video coding for generic audiovisual services</em>, 2003.</p><p>[10] Alliance for Open Media, <em>AV1 Bitstream &amp; Decoding Process Specification</em>, version 1.0.0 with Errata 1, 2019.</p></section>
   </main>
   <footer>
-    <p>Paul Richeson, 28 October 2026. MIT licensed, as orrery. The Markdown original and the example's source are in orrery: <code>docs/appkit-gui-lab-report.md</code> and <code>docs/appkit-example/</code>.</p>
+    <p>Paul Richeson, 6 November 2026. MIT licensed. The Markdown original: <code>full-card-lab-report.md</code>.</p>
   </footer>
 </div>
 
@@ -284,7 +285,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   function stop() {
     if (!playing) return;
     cancelAnimationFrame(raf); playing = null;
-    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read along"; }
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
     var l = document.getElementById("tele-line"); if (l) l.hidden = true;
     removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", key);
   }
@@ -315,8 +316,147 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
     raf = requestAnimationFrame(step);
     return tl;
   }
-  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt};
+  /* READ ALOUD (Paul, 7 December: "each lab report can be auto read when clicking the read aloud and scroll button
+     ... different voices for tables, and figure descriptions, from main content"). The same blocks in the same order
+     as the timeline, said by the browser's own voices: the report in one, a table in a second, a figure's caption in a
+     third. THE PAGE WAITS FOR THE VOICE: a block scrolls through the reading line as its sentences are said, a film is
+     played to its end, and only then does the next block come. What is said is what tools/report/teleprompt.py says
+     (said(), table_said()): code and the companions are left to the eye. */
+  var SAID = [[/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
+    [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/#(?=\d)/g, "number "],
+    [/−\s*/g, "minus "], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
+    [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
+    [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],
+    [/(\d)\s?GiB\b/g, "$1 gibibytes"], [/(\d)\s?MiB\b/g, "$1 mebibytes"], [/(\d)\s?KiB\b/g, "$1 kibibytes"], [/\bkWh\b/g, "kilowatt hours"], [/(\d)\s?°C\b/g, "$1 degrees Celsius"], [/(\d)\s?°F\b/g, "$1 degrees Fahrenheit"], [/(\d) s\b/g, "$1 seconds"], [/(\d) ms\b/g, "$1 milliseconds"], [/\bTL;DR\b/g, "T L D R"],
+    [/\bmax\(/g, "the larger of ("], [/\bmin\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
+    [/\s*(?<![<>!=])=(?!=)\s*/g, " equals "], [/\)\s*\/\s*/g, ") over "], [/≈\s*/g, "about "], [/\s*→\s*/g, " to "],
+    [/±\s*/g, "plus or minus "], [/≥\s*/g, "at least "], [/≤\s*/g, "at most "], [/\s*Available:\s*\S+/g, ""],
+    [/Δ/g, "delta "], [/\s*÷\s*/g, " divided by "], [/√\s*/g, "the square root of "], [/[∑Σ]/g, "the sum of "],
+    [/μ/g, "mu "], [/σ/g, "sigma "], [/τ/g, "tau "], [/α/g, "alpha "], [/β/g, "beta "], [/γ/g, "gamma "], [/λ/g, "lambda "],
+    [/θ/g, "theta "], [/ε/g, "epsilon "], [/π/g, "pi "], [/ρ/g, "rho "], [/ω/g, "omega "], [/δ/g, "delta "], [/η/g, "eta "],
+    [/≠\s*/g, "is not "], [/∝\s*/g, "is proportional to "], [/(\w)³/g, "$1 cubed"], [/₀/g, " zero"], [/₁/g, " one"],
+    [/₂/g, " two"], [/₃/g, " three"], [/ₙ/g, " n"], [/ᵢ/g, " i"], [/ₜ/g, " t"],
+    [/https?:\/\/\S+/g, ""], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
+    [/(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b/g, " dot $1"]];
+  function clean(t) { t = (t || "").replace(/\s+/g, " ").trim(); SAID.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, " ").trim(); }
+  function cells(row) { return Array.prototype.map.call(row.cells, function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); }); }
+  function tableSaid(el) {
+    var rows = Array.prototype.map.call(el.rows, cells), head = el.tHead && (el.tHead.innerText || "").trim();
+    if (!rows.length) return "";
+    if (!head) return rows.filter(function (r) { return r.some(Boolean); }).map(function (r) { return r.filter(Boolean).join(": ").replace(/\.$/, "") + "."; }).join(" ");
+    var h = rows[0];
+    return rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
+      var parts = [r[0]];
+      for (var i = 1; i < r.length; i++) if (r[i]) parts.push((h[i] ? h[i] + ": " + r[i] : r[i]).replace(/\.$/, ""));
+      return parts.filter(Boolean).join(", ").replace(/\.$/, "") + ".";
+    }).join(" ");
+  }
+  function saidOf(el) {
+    var t = el.tagName;
+    if (t === "PRE") return "";
+    if (el.closest(".mast") && /^Companions/.test((el.innerText || "").trim())) return "";
+    var s = t === "TABLE" ? tableSaid(el) : (el.innerText || el.textContent || "");
+    if (t === "LI" && el.querySelector("ul, ol")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol"), function (x) { x.remove(); }); s = cl.textContent; }
+    if (t === "H2" || t === "H3") s = s.replace(/^[IVXLC]+\.\s+/, "");
+    var h2 = el.closest("section") && el.closest("section").querySelector("h2");
+    if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
+    return clean(s);
+  }
+  var VOICES = null;
+  function voices() {
+    if (VOICES) return VOICES;
+    var all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); });
+    var good = /Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Alex|Daniel|Karen|Moira|Serena|Arthur|Martha|Google US English|Google UK English|Aria|Jenny|Guy|Natural|Premium|Enhanced/i;
+    all.sort(function (a, b) { return (good.test(b.name) - good.test(a.name)) || (b.localService - a.localService); });
+    var pick = [], seen = {};
+    all.forEach(function (v) { if (pick.length < 3 && !seen[v.name]) { seen[v.name] = 1; pick.push(v); } });
+    VOICES = {body: pick[0] || null, table: pick[1] || pick[0] || null, figure: pick[2] || pick[1] || pick[0] || null,
+              pitch: pick.length < 2 ? {body: 1, table: 0.85, figure: 1.2} : {body: 1, table: 1, figure: 1}};
+    return VOICES;
+  }
+  function sentences(s) { return (s.match(/[^.!?;:]+[.!?;:]*\s*|[^.!?;:]+$/g) || [s]).reduce(function (a, x) {
+    if (a.length && (a[a.length - 1] + x).length < 180) a[a.length - 1] += x; else a.push(x); return a; }, []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var talk = null;
+  function speak(text, role, onPart, done) {
+    var parts = sentences(text), k = 0, V = voices();
+    function next() {
+      if (!talk || talk.dead) return;
+      if (k >= parts.length) { done(); return; }
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (V[role]) u.voice = V[role];
+      u.pitch = V.pitch[role]; u.rate = 1.0;
+      u.onend = function () { k++; onPart(k / parts.length); next(); };
+      u.onerror = function () { k++; next(); };
+      speechSynthesis.speak(u);
+    }
+    onPart(0); next();
+  }
+  function scrollTo(y, ms) {
+    var y0 = window.scrollY, t0 = performance.now();
+    (function step(now) { if (!talk || talk.dead) return; var p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+      window.scrollTo(0, y0 + (y - y0) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  function aloud() {
+    stop(); if (talk) { talk.dead = true; }
+    if (!window.speechSynthesis) { play(); return; }
+    speechSynthesis.cancel();
+    var els = blocks().filter(function (el) { return el.getBoundingClientRect().height >= 2; }), i = 0, vh = window.innerHeight, line = vh * LINE, me = {dead: false};
+    talk = me;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "Stop"; }
+    var l = document.getElementById("tele-line"); if (l) { l.style.top = Math.round(line) + "px"; l.hidden = false; }
+    addEventListener("wheel", quiet, {passive: true}); addEventListener("touchstart", quiet, {passive: true}); addEventListener("keydown", qkey);
+    var lit = null;
+    function mark(el) { if (lit) lit.classList.remove("tele-now"); lit = el; if (el) el.classList.add("tele-now"); }
+    function top(el) { return el.getBoundingClientRect().top + window.scrollY; }
+    function next() {
+      if (me.dead) return;
+      if (i >= els.length) { quiet(); return; }
+      var el = els[i++], r = el.getBoundingClientRect(), h = r.height, y = top(el);
+      var video = el.tagName === "VIDEO" ? el : el.querySelector("video");
+      var visual = video || el.tagName === "FIGURE" || /^svg$/i.test(el.tagName) || el.tagName === "IMG" || el.querySelector("svg, img");
+      if (visual) {
+        mark(el);
+        scrollTo(Math.max(0, y + h / 2 - vh / 2), 600);
+        var fc = el.tagName === "FIGURE" ? el.querySelector("figcaption") : (video && video.closest("figure") ? video.closest("figure").querySelector("figcaption") : null);
+        var cap = fc ? clean(fc.innerText).replace(/\s*\((?:no sound|silent)[^)]*\)/g, "") : "";
+        var after = function () {
+          if (!video) { setTimeout(next, cap ? 300 : 1800); return; }
+          video.muted = true; video.loop = false; video.currentTime = 0;
+          var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+          var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8, gone = false;
+          var go = function () { if (gone) return; gone = true; if (video.hasAttribute("loop")) video.loop = true; setTimeout(next, 400); };
+          video.onended = go; setTimeout(go, (dur + 1.5) * 1000);
+        };
+        setTimeout(function () { if (cap) speak(cap, "figure", function () {}, after); else after(); }, 650);
+        return;
+      }
+      var text = saidOf(el);
+      if (!text) { setTimeout(next, el.tagName === "PRE" ? 1200 : 0); return; }
+      mark(el);
+      scrollTo(Math.max(0, y - line), 450);
+      var role = el.tagName === "TABLE" ? "table" : "body";
+      setTimeout(function () {
+        speak(text, role, function (p) { if (h > vh * 0.3 && p > 0) scrollTo(Math.max(0, y - line + (h - 40) * p), 700); }, next);
+      }, 480);
+    }
+    function quiet() {
+      me.dead = true; if (talk === me) talk = null; speechSynthesis.cancel(); mark(null);
+      var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
+      var l = document.getElementById("tele-line"); if (l) l.hidden = true;
+      removeEventListener("wheel", quiet); removeEventListener("touchstart", quiet); removeEventListener("keydown", qkey);
+    }
+    function qkey(e) { if (e.key === "Escape") quiet(); }
+    me.quiet = quiet;
+    if (speechSynthesis.getVoices().length) next(); else { speechSynthesis.onvoiceschanged = function () { VOICES = null; speechSynthesis.onvoiceschanged = null; next(); }; setTimeout(function () { if (i === 0) next(); }, 1200); }
+  }
+  var plain = play;
+  play = function (opt) { if (opt && opt.voice) { aloud(); return null; } return plain(opt); };
+  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt, aloud: aloud, said: saidOf};
   var b = document.getElementById("tele");
-  if (b) b.addEventListener("click", function () { if (playing) stop(); else play(); });
+  if (b) b.addEventListener("click", function (e) {
+    if (talk) { talk.quiet(); return; }
+    if (playing) { stop(); return; }
+    if (e.shiftKey || !window.speechSynthesis) plain(); else aloud();
+  });
 })();
 </script>

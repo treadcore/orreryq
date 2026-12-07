@@ -124,9 +124,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 .tele:hover, .tele[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
 .tele-line { position: fixed; left: 0; right: 0; height: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); pointer-events: none; z-index: 15; }
 .tele-line[hidden] { display: none; }
+.tele-now { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 3px; }
 </style>
 
-<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Scroll at reading speed; each film plays when it reaches you. Esc, the wheel or a touch stops it.">Read along</button></div></div>
+<div class="bar"><div class="bar-in"><strong><a href="index.html">Orreryq</a> · lab report</strong><a href="#abstract">Abstract</a><a href="#si">I</a><a href="#sii">II</a><a href="#siii">III</a><a href="#siv">IV</a><a href="#sv">V</a><a href="#svi">VI</a><a href="#svii">VII</a><a href="#sviii">VIII</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Read the page aloud as it scrolls: the report in one voice, the tables in a second, the figures in a third; each film plays when it reaches you. Esc, the wheel or a touch stops it. Shift-click scrolls at reading pace without the voice.">Read aloud</button></div></div>
 <div class="tele-line" id="tele-line" hidden></div>
 <div class="wrap">
   <header class="mast">
@@ -139,7 +140,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   <section id="abstract"><h2>Abstract</h2><p>On the evening of 4 November Paul asked four questions in a row: whether rsync would do better than sftp, whether there is another way than sftp, whether a Ceph mount between the servers could hold the largest data, with the recordings and builds in CephFS at three copies on NVMe, and whether that would solve the problem at all. This report sets out what was found and the options; <strong>nothing is decided</strong>. The problem that started it, disks filled by recordings and builds, is already answered: recordings are dropped once a recipe proves they can be made again, builds are pruned when main moves, and a flag is raised when any place passes 20 GB. At 18:28 on 4 November the whole fleet's training data was 33.7 GB, with no place over the limit. sftp is sound; its one failing test was a fault in the test, fixed. rsync is on every fleet machine but the Mac, which has Apple's openrsync. Ceph would hold the recordings and builds with three copies, but no NVMe in the fleet is free (every one holds a system or someone's data), three drives would have to be added, and the third node would need either a cable or would slow every write to 1 Gb. Ceph runs on Linux only; the Mac would reach it through a gateway, and cannot usefully be part of the cluster. A replication plan that keeps copies by how replaceable the data is would store the recordings and builds once, since a recipe remakes them exactly. The report ends with what would bring the question back.</p></section><section id="si"><h2>I. The question</h2><p>Paul's words, in the order they came:</p><blockquote><p>how about rsync</p></blockquote><blockquote><p>is there any other sftp solution. i have give up on rsync, sorry i thought it was a good idea.</p></blockquote><blockquote><p>what i had in mind was a ceph mount between the servers for the largest size. Can we consider the ceph mount. part of the fleet. what can the mac do with the ceph mount. can it even be part of the server, for the right size. is there a better replication strategy.</p></blockquote><blockquote><p>the recordings and builds; on CephFS x3. prefer nvme.</p></blockquote><blockquote><p>would this solve our problem. seems like sftp is fine. what can you do to delay.</p></blockquote><blockquote><p>talk about these suggestions. lab report. nothing descided yet.</p></blockquote></section><section id="sii"><h2>II. What the problem was, and what already answers it</h2><p>On the morning of 4 November one machine, calber, held 114.5 GB of recordings and another, whitewolf, 18.9 GB: the rules recorded playing, a few hundred bytes a decision, for training nets by imitation. Old builds of the game lay beside them on every machine. Three changes the same day answered it:</p><ul><li><strong>Recordings are dropped once a recipe is proved.</strong> A recording is a function of the program that made it and the seeds it played, so orrery keeps the build, the seeds and the SHA-256 of every shard, makes one shard of each build again, and deletes the shards only when the copy is equal byte for byte. A sweep every six hours does the same for new runs; a run marked <em>keep</em> stays. Calber went from 114.5 GB to 6.5 GB; two runs worth 87.5 GB were dropped.</li><li><strong>Builds are pruned when main moves,</strong> except those a recipe still needs. The first prune freed 45.3 GB.</li><li><strong>Sizes are measured,</strong> and a place over 20 GB raises a flag (Results, Growth; Settings, Long run).</li></ul><p class="note">Table I. Measured on 4 November at 18:28 (Results, Growth): every place under the 20 GB limit, no warnings.</p><div class="table"><table><thead><tr><th>Machine</th><th>Where</th><th>Size</th><th>Most of it</th></tr></thead><tbody><tr><td>mac</td><td>the queue</td><td>12.9 GB</td><td>game logs of the reads: first reads 4.7, read-ons 3.5</td></tr><tr><td>mac</td><td>treadcore build/</td><td>4.5 GB</td><td>the census and gauntlet builds</td></tr><tr><td>mac</td><td>the Mac's lane</td><td>0.7 GB</td><td>its job outputs</td></tr><tr><td>macmini</td><td>~/fleet</td><td>3.4 GB</td><td>job outputs 2.6</td></tr><tr><td>saskatchewan</td><td>~/fleet</td><td>3.1 GB</td><td>job outputs 2.8</td></tr><tr><td>calber</td><td>~/fleet</td><td>2.6 GB</td><td>job outputs 1.5</td></tr><tr><td>boburner</td><td>~/fleet</td><td>2.4 GB</td><td>job outputs 1.9</td></tr><tr><td>whitewolf</td><td>~/fleet</td><td>1.4 GB</td><td>job outputs 0.9</td></tr><tr><td>jaguaribe</td><td>~/fleet</td><td>1.3 GB</td><td>job outputs 0.9</td></tr><tr><td>columbia</td><td>~/fleet</td><td>1.1 GB</td><td>job outputs 0.8</td></tr><tr><td>bosporus</td><td>~/fleet</td><td>0.4 GB</td><td>job outputs 0.2</td></tr><tr><td><strong>all</strong></td><td></td><td><strong>33.7 GB</strong></td><td></td></tr></tbody></table></div></section><section id="siii"><h2>III. Moving files: sftp, scp, rsync, and the rest</h2><p>orrery's Files pane speaks SFTP itself, over SSH, with nothing installed on either end. Its one failing test (<em>a directory lists with sizes and kinds and no dot entries</em>, about one full run in five) was a fault in the test: two tests on threads of one process named their temporary folders by the clock, a Mac's clock moves a microsecond at a time, and two tests handed the same folder listed each other's files. A counter in the name fixed it (<code>3ab85d0</code>; four full runs, 397 tests passed each). SFTP itself was never at fault.</p><p class="note">Table II. rsync on the fleet, 4 November.</p><div class="table"><table><thead><tr><th>Machine</th><th>rsync</th></tr></thead><tbody><tr><td>saskatchewan, columbia, jaguaribe, bosporus (Alpine)</td><td>3.5.0, protocol 3</td></tr><tr><td>calber, boburner, whitewolf (Ubuntu)</td><td>3.2.7, protocol 3</td></tr><tr><td>the Mac</td><td>openrsync, protocol 29 (Apple's, a subset of the options)</td></tr><tr><td>macmini</td><td>did not answer</td></tr></tbody></table></div><p class="note">Table III. The ways to move a file, and what each is for.</p><div class="table"><table><thead><tr><th>Way</th><th>Good for</th><th>Cost</th></tr></thead><tbody><tr><td><strong>SFTP</strong> (orrery's own)</td><td>browsing: list, open, save one file in the Files pane</td><td>none; built</td></tr><tr><td><strong>scp</strong> (in use)</td><td>a file or a few</td><td>none; on every machine</td></tr><tr><td><strong>rsync</strong></td><td>large copies: resumes a broken transfer, sends only what changed, compresses text</td><td>on the fleet; the Mac's openrsync takes only the common options (<code>-a --partial -z</code>), or Homebrew's rsync</td></tr><tr><td><strong>tar over SSH</strong></td><td>a whole folder of many small files, as one stream</td><td>none; Alpine's and macOS's tar both do it</td></tr><tr><td><strong>NFS share</strong> (orrery's Storage view)</td><td>a folder every machine sees, so nothing is copied</td><td>built; the Storage view stages it</td></tr><tr><td><strong>SSHFS</strong></td><td>a remote folder mounted on the Mac</td><td>macFUSE, a kernel extension on the Mac</td></tr></tbody></table></div><p>The connections are shared (SSH ControlMaster for the fleet hosts since 4 November), so each copy reuses an open connection. Nothing in this section is slow enough today to change.</p></section><section id="siv"><h2>IV. Ceph for the recordings and builds, three copies on NVMe</h2><p><strong>What Ceph needs</strong> [1], [2]: three monitors at least, an odd number, for a quorum; about 4 GB of memory for each storage daemon (OSD), and 1 to 2 GB for each monitor and manager; whole devices for the OSDs; and links of 10 Gb between the nodes, since every write waits for all three copies. Its deployment tool, cephadm, wants systemd and containers [3], so it runs on the Ubuntu machines; on Alpine, Ceph's packages exist but the setup is by hand, a procedure the Alpine wiki marks as work in progress [4].</p><p><strong>No NVMe in the fleet is free.</strong> The survey of 4 November (Machines, Storage; as the user, nothing changed):</p><p class="note">Table IV. Every NVMe in the fleet.</p><div class="table"><table><thead><tr><th>Machine</th><th>NVMe</th><th>Use now</th></tr></thead><tbody><tr><td>boburner</td><td>Crucial P3, 4 TB</td><td>the system</td></tr><tr><td>whitewolf</td><td>Samsung 950 PRO, 256 GB</td><td>the system</td></tr><tr><td>calber</td><td>HP EX950, 2 TB</td><td>the system</td></tr><tr><td>calber</td><td>HP EX900, 1 TB</td><td>encrypted (LUKS): someone's data</td></tr><tr><td>saskatchewan</td><td>Samsung 980 PRO, 2 TB</td><td>the system</td></tr><tr><td>saskatchewan</td><td>Samsung 980 PRO 1 TB; Crucial P3 4 TB</td><td>mounted as data volumes</td></tr><tr><td>columbia</td><td>FORESEE, 512 GB</td><td>the system</td></tr></tbody></table></div><p>So the plan of 29 October stands: three NVMe would be added, one a node.</p><p class="note">Table V. What three copies leave, with the 85% full ratio kept free.</p><div class="table"><table><thead><tr><th>Drives</th><th>Raw</th><th>Usable</th></tr></thead><tbody><tr><td>3 × 1 TB</td><td>3 TB</td><td>about 0.85 TB</td></tr><tr><td>3 × 2 TB</td><td>6 TB</td><td>about 1.7 TB</td></tr></tbody></table></div><p>Against Table I's 33.7 GB, 1 TB drives are ample while recordings are dropped; 2 TB would hold recordings kept instead.</p><p class="note">Table VI. Where the three would go.</p><div class="table"><table><thead><tr><th>Node</th><th>Link</th><th>Memory</th><th>Notes</th></tr></thead><tbody><tr><td>boburner</td><td>10 Gb</td><td>31 GB</td><td>Ubuntu, cephadm</td></tr><tr><td>whitewolf</td><td>10 Gb (its fast port is .195)</td><td>63 GB</td><td>Ubuntu, cephadm</td></tr><tr><td>jaguaribe</td><td>10 Gb card, <strong>not cabled</strong></td><td>47 GB</td><td>Alpine: Ceph by hand</td></tr><tr><td>calber</td><td>1 Gb</td><td>63 GB</td><td>Ubuntu, cephadm; every write held to about 110 MB/s</td></tr></tbody></table></div><p><strong>One gain beyond space.</strong> With builds on storage every machine sees, the fleet could build each treadcore commit once for each system (an Alpine build and an Ubuntu build differ) and share it. Today each machine builds its own.</p></section><section id="sv"><h2>V. The Mac and Ceph</h2><p><strong>A client, through a gateway.</strong> macOS has no supported CephFS client. A Ceph node can serve the file system over SMB (Samba) or NFS (Ceph's own NFS service, NFS-Ganesha), and the Mac mounts that, in the Finder or with <code>mount</code>.</p><p><strong>Not a server.</strong> Ceph's daemons do not run on macOS, only in a Linux virtual machine. An OSD in a VM on the Mac would share its 16 GB of memory and its one SSD, sit on 1 Gb, and set off a recovery across the cluster each time the Mac restarts for an update. The Mac does better as the coordinator, its own data backed up to wherever the fleet keeps copies.</p></section><section id="svi"><h2>VI. Replication: copies by how replaceable the data is</h2><p>Three copies of everything spends the most space on what matters least. The data falls into three kinds.</p><p class="note">Table VII. Copies by kind.</p><div class="table"><table><thead><tr><th>Kind</th><th>What</th><th>Where it could live</th><th>Copies</th></tr></thead><tbody><tr><td>small and irreplaceable</td><td>the queue's archive, the films, the nets' vault, configuration</td><td>CephFS at three copies, or ZFS with snapshots</td><td>3, and git for the code</td></tr><tr><td>large and reproducible</td><td>recordings (each with its proved recipe), builds, traces</td><td>one large pool</td><td>1: a recipe remakes them exactly</td></tr><tr><td>large and irreplaceable</td><td>media and datasets on boburner's Hexamir</td><td>ZFS RAID-Z2, shared over NFS</td><td>2: a nightly snapshot copied to the Asustor</td></tr></tbody></table></div><p>The recordings and builds Paul named are the second kind. Three copies would protect bytes a recipe can already remake; one copy and the recipe is the cheaper protection.</p><p><strong>Erasure coding</strong> keeps parity in place of whole copies: a pool of 4 data and 2 parity chunks keeps 67% of its raw space and survives two failures [5]. A CephFS data pool can be erasure-coded (its metadata pool stays replicated) [6]. To survive a whole machine lost, each chunk must sit on its own machine: six machines with Ceph drives for 4+2, where the fleet has three on 10 Gb.</p><p><strong>The Supermicro as the large pool.</strong> The X8DT3-LN4F that came back on 3 November has 48 GB of memory, 24 threads and a drive cage behind an add-in LSI card. ZFS in RAID-Z2 on its cage, shared over NFS, would be the large pool of Table VII without Ceph. Its links are four 1 Gb ports, which can be bonded.</p></section><section id="svii"><h2>VII. What would bring the question back</h2><p>None of these holds today. Any one would:</p><ol><li>Recordings are to be <strong>kept</strong> long-term instead of dropped once their recipe is proved.</li><li>The shared data passes <strong>a few hundred GB</strong>, or a place keeps raising the 20 GB flag after a sweep and a prune.</li><li><strong>Three Ubuntu nodes have 10 Gb,</strong> so Ceph would run at its speed.</li><li>A machine's loss would cost <strong>data with no copy and no recipe.</strong></li></ol></section><section id="sviii"><h2>VIII. Discussion</h2><p class="note">Table VIII. The options, side by side; none chosen.</p><div class="table"><table><thead><tr><th>Option</th><th>It costs</th><th>It gains</th><th>Today</th></tr></thead><tbody><tr><td>Keep what is built (recipes, sweeps, prunes, the 20 GB flag)</td><td>nothing</td><td>the space problem stays answered</td><td>in place</td></tr><tr><td>rsync for the large copies</td><td>a fallback to scp where it is absent</td><td>resumable, change-only copies</td><td>not needed at 33.7 GB</td></tr><tr><td>CephFS ×3 on NVMe for recordings and builds</td><td>three NVMe, a cable or a slow third node, about 4 GB of memory a node, a cluster to keep</td><td>three copies; builds shared once a system</td><td>not needed; no free NVMe</td></tr><tr><td>ZFS RAID-Z2 on the Supermicro, over NFS</td><td>the cage's drives, an HBA in IT mode</td><td>one large pool, two failures survived</td><td>possible once the cage's drives are counted</td></tr><tr><td>Copies by kind (Table VII)</td><td>a rule written down</td><td>the most protection for the space</td><td>a matter of policy</td></tr></tbody></table></div><p><strong>One step costs nothing whichever way this goes:</strong> cabling jaguaribe's 10 Gb port makes a third 10 Gb machine, which NFS uses today and Ceph would need tomorrow.</p><p><strong>What this report does not do.</strong> It formats no disk, buys nothing, and changes no setting. It records the options and the evidence so that the choice, when it comes, starts from here.</p></section><section id="references"><h2>References</h2><p>[1] Ceph Documentation, "Hardware recommendations." https://docs.ceph.com/en/latest/start/hardware-recommendations/</p><p>[2] Ceph Documentation, "Monitor config reference" (monitors, quorum). https://docs.ceph.com/en/latest/rados/configuration/mon-config-ref/</p><p>[3] Ceph Documentation, "cephadm." https://docs.ceph.com/en/latest/cephadm/</p><p>[4] Alpine Linux Wiki, "CEPH" (work in progress). https://wiki.alpinelinux.org/wiki/CEPH</p><p>[5] Ceph Documentation, "Erasure code." https://docs.ceph.com/en/latest/rados/operations/erasure-code/</p><p>[6] Ceph Documentation, "Create a Ceph file system" (erasure-coded data pools). https://docs.ceph.com/en/latest/cephfs/createfs/</p></section>
   </main>
   <footer>
-    <p>Paul Richeson, 28 October 2026. MIT licensed, as orrery. The Markdown original and the example's source are in orrery: <code>docs/appkit-gui-lab-report.md</code> and <code>docs/appkit-example/</code>.</p>
+    <p>Paul Richeson, 4 November 2026. MIT licensed. The Markdown original: <code>storage-options-lab-report.md</code>.</p>
   </footer>
 </div>
 
@@ -209,7 +210,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   function stop() {
     if (!playing) return;
     cancelAnimationFrame(raf); playing = null;
-    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read along"; }
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
     var l = document.getElementById("tele-line"); if (l) l.hidden = true;
     removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", key);
   }
@@ -240,8 +241,147 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
     raf = requestAnimationFrame(step);
     return tl;
   }
-  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt};
+  /* READ ALOUD (Paul, 7 December: "each lab report can be auto read when clicking the read aloud and scroll button
+     ... different voices for tables, and figure descriptions, from main content"). The same blocks in the same order
+     as the timeline, said by the browser's own voices: the report in one, a table in a second, a figure's caption in a
+     third. THE PAGE WAITS FOR THE VOICE: a block scrolls through the reading line as its sentences are said, a film is
+     played to its end, and only then does the next block come. What is said is what tools/report/teleprompt.py says
+     (said(), table_said()): code and the companions are left to the eye. */
+  var SAID = [[/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
+    [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/#(?=\d)/g, "number "],
+    [/−\s*/g, "minus "], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
+    [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
+    [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],
+    [/(\d)\s?GiB\b/g, "$1 gibibytes"], [/(\d)\s?MiB\b/g, "$1 mebibytes"], [/(\d)\s?KiB\b/g, "$1 kibibytes"], [/\bkWh\b/g, "kilowatt hours"], [/(\d)\s?°C\b/g, "$1 degrees Celsius"], [/(\d)\s?°F\b/g, "$1 degrees Fahrenheit"], [/(\d) s\b/g, "$1 seconds"], [/(\d) ms\b/g, "$1 milliseconds"], [/\bTL;DR\b/g, "T L D R"],
+    [/\bmax\(/g, "the larger of ("], [/\bmin\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
+    [/\s*(?<![<>!=])=(?!=)\s*/g, " equals "], [/\)\s*\/\s*/g, ") over "], [/≈\s*/g, "about "], [/\s*→\s*/g, " to "],
+    [/±\s*/g, "plus or minus "], [/≥\s*/g, "at least "], [/≤\s*/g, "at most "], [/\s*Available:\s*\S+/g, ""],
+    [/Δ/g, "delta "], [/\s*÷\s*/g, " divided by "], [/√\s*/g, "the square root of "], [/[∑Σ]/g, "the sum of "],
+    [/μ/g, "mu "], [/σ/g, "sigma "], [/τ/g, "tau "], [/α/g, "alpha "], [/β/g, "beta "], [/γ/g, "gamma "], [/λ/g, "lambda "],
+    [/θ/g, "theta "], [/ε/g, "epsilon "], [/π/g, "pi "], [/ρ/g, "rho "], [/ω/g, "omega "], [/δ/g, "delta "], [/η/g, "eta "],
+    [/≠\s*/g, "is not "], [/∝\s*/g, "is proportional to "], [/(\w)³/g, "$1 cubed"], [/₀/g, " zero"], [/₁/g, " one"],
+    [/₂/g, " two"], [/₃/g, " three"], [/ₙ/g, " n"], [/ᵢ/g, " i"], [/ₜ/g, " t"],
+    [/https?:\/\/\S+/g, ""], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
+    [/(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b/g, " dot $1"]];
+  function clean(t) { t = (t || "").replace(/\s+/g, " ").trim(); SAID.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, " ").trim(); }
+  function cells(row) { return Array.prototype.map.call(row.cells, function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); }); }
+  function tableSaid(el) {
+    var rows = Array.prototype.map.call(el.rows, cells), head = el.tHead && (el.tHead.innerText || "").trim();
+    if (!rows.length) return "";
+    if (!head) return rows.filter(function (r) { return r.some(Boolean); }).map(function (r) { return r.filter(Boolean).join(": ").replace(/\.$/, "") + "."; }).join(" ");
+    var h = rows[0];
+    return rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
+      var parts = [r[0]];
+      for (var i = 1; i < r.length; i++) if (r[i]) parts.push((h[i] ? h[i] + ": " + r[i] : r[i]).replace(/\.$/, ""));
+      return parts.filter(Boolean).join(", ").replace(/\.$/, "") + ".";
+    }).join(" ");
+  }
+  function saidOf(el) {
+    var t = el.tagName;
+    if (t === "PRE") return "";
+    if (el.closest(".mast") && /^Companions/.test((el.innerText || "").trim())) return "";
+    var s = t === "TABLE" ? tableSaid(el) : (el.innerText || el.textContent || "");
+    if (t === "LI" && el.querySelector("ul, ol")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol"), function (x) { x.remove(); }); s = cl.textContent; }
+    if (t === "H2" || t === "H3") s = s.replace(/^[IVXLC]+\.\s+/, "");
+    var h2 = el.closest("section") && el.closest("section").querySelector("h2");
+    if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
+    return clean(s);
+  }
+  var VOICES = null;
+  function voices() {
+    if (VOICES) return VOICES;
+    var all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); });
+    var good = /Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Alex|Daniel|Karen|Moira|Serena|Arthur|Martha|Google US English|Google UK English|Aria|Jenny|Guy|Natural|Premium|Enhanced/i;
+    all.sort(function (a, b) { return (good.test(b.name) - good.test(a.name)) || (b.localService - a.localService); });
+    var pick = [], seen = {};
+    all.forEach(function (v) { if (pick.length < 3 && !seen[v.name]) { seen[v.name] = 1; pick.push(v); } });
+    VOICES = {body: pick[0] || null, table: pick[1] || pick[0] || null, figure: pick[2] || pick[1] || pick[0] || null,
+              pitch: pick.length < 2 ? {body: 1, table: 0.85, figure: 1.2} : {body: 1, table: 1, figure: 1}};
+    return VOICES;
+  }
+  function sentences(s) { return (s.match(/[^.!?;:]+[.!?;:]*\s*|[^.!?;:]+$/g) || [s]).reduce(function (a, x) {
+    if (a.length && (a[a.length - 1] + x).length < 180) a[a.length - 1] += x; else a.push(x); return a; }, []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var talk = null;
+  function speak(text, role, onPart, done) {
+    var parts = sentences(text), k = 0, V = voices();
+    function next() {
+      if (!talk || talk.dead) return;
+      if (k >= parts.length) { done(); return; }
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (V[role]) u.voice = V[role];
+      u.pitch = V.pitch[role]; u.rate = 1.0;
+      u.onend = function () { k++; onPart(k / parts.length); next(); };
+      u.onerror = function () { k++; next(); };
+      speechSynthesis.speak(u);
+    }
+    onPart(0); next();
+  }
+  function scrollTo(y, ms) {
+    var y0 = window.scrollY, t0 = performance.now();
+    (function step(now) { if (!talk || talk.dead) return; var p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+      window.scrollTo(0, y0 + (y - y0) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  function aloud() {
+    stop(); if (talk) { talk.dead = true; }
+    if (!window.speechSynthesis) { play(); return; }
+    speechSynthesis.cancel();
+    var els = blocks().filter(function (el) { return el.getBoundingClientRect().height >= 2; }), i = 0, vh = window.innerHeight, line = vh * LINE, me = {dead: false};
+    talk = me;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "Stop"; }
+    var l = document.getElementById("tele-line"); if (l) { l.style.top = Math.round(line) + "px"; l.hidden = false; }
+    addEventListener("wheel", quiet, {passive: true}); addEventListener("touchstart", quiet, {passive: true}); addEventListener("keydown", qkey);
+    var lit = null;
+    function mark(el) { if (lit) lit.classList.remove("tele-now"); lit = el; if (el) el.classList.add("tele-now"); }
+    function top(el) { return el.getBoundingClientRect().top + window.scrollY; }
+    function next() {
+      if (me.dead) return;
+      if (i >= els.length) { quiet(); return; }
+      var el = els[i++], r = el.getBoundingClientRect(), h = r.height, y = top(el);
+      var video = el.tagName === "VIDEO" ? el : el.querySelector("video");
+      var visual = video || el.tagName === "FIGURE" || /^svg$/i.test(el.tagName) || el.tagName === "IMG" || el.querySelector("svg, img");
+      if (visual) {
+        mark(el);
+        scrollTo(Math.max(0, y + h / 2 - vh / 2), 600);
+        var fc = el.tagName === "FIGURE" ? el.querySelector("figcaption") : (video && video.closest("figure") ? video.closest("figure").querySelector("figcaption") : null);
+        var cap = fc ? clean(fc.innerText).replace(/\s*\((?:no sound|silent)[^)]*\)/g, "") : "";
+        var after = function () {
+          if (!video) { setTimeout(next, cap ? 300 : 1800); return; }
+          video.muted = true; video.loop = false; video.currentTime = 0;
+          var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+          var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8, gone = false;
+          var go = function () { if (gone) return; gone = true; if (video.hasAttribute("loop")) video.loop = true; setTimeout(next, 400); };
+          video.onended = go; setTimeout(go, (dur + 1.5) * 1000);
+        };
+        setTimeout(function () { if (cap) speak(cap, "figure", function () {}, after); else after(); }, 650);
+        return;
+      }
+      var text = saidOf(el);
+      if (!text) { setTimeout(next, el.tagName === "PRE" ? 1200 : 0); return; }
+      mark(el);
+      scrollTo(Math.max(0, y - line), 450);
+      var role = el.tagName === "TABLE" ? "table" : "body";
+      setTimeout(function () {
+        speak(text, role, function (p) { if (h > vh * 0.3 && p > 0) scrollTo(Math.max(0, y - line + (h - 40) * p), 700); }, next);
+      }, 480);
+    }
+    function quiet() {
+      me.dead = true; if (talk === me) talk = null; speechSynthesis.cancel(); mark(null);
+      var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
+      var l = document.getElementById("tele-line"); if (l) l.hidden = true;
+      removeEventListener("wheel", quiet); removeEventListener("touchstart", quiet); removeEventListener("keydown", qkey);
+    }
+    function qkey(e) { if (e.key === "Escape") quiet(); }
+    me.quiet = quiet;
+    if (speechSynthesis.getVoices().length) next(); else { speechSynthesis.onvoiceschanged = function () { VOICES = null; speechSynthesis.onvoiceschanged = null; next(); }; setTimeout(function () { if (i === 0) next(); }, 1200); }
+  }
+  var plain = play;
+  play = function (opt) { if (opt && opt.voice) { aloud(); return null; } return plain(opt); };
+  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt, aloud: aloud, said: saidOf};
   var b = document.getElementById("tele");
-  if (b) b.addEventListener("click", function () { if (playing) stop(); else play(); });
+  if (b) b.addEventListener("click", function (e) {
+    if (talk) { talk.quiet(); return; }
+    if (playing) { stop(); return; }
+    if (e.shiftKey || !window.speechSynthesis) plain(); else aloud();
+  });
 })();
 </script>

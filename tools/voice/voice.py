@@ -161,8 +161,33 @@ class Engines:
         if engine == "tinyvoca":
             return m.synth(text, voice, speed)
         kw = {"lang_code": voice[0]} if engine == "kokoro" else {}
-        parts = [np.array(r.audio, dtype=np.float32) for r in m.generate(text=text, voice=voice, speed=speed, **kw)]
-        return np.concatenate(parts) if parts else np.zeros(0, np.float32)
+
+        def gen(t):
+            parts = [np.array(r.audio, dtype=np.float32) for r in m.generate(text=t, voice=voice, speed=speed, **kw)]
+            return np.concatenate(parts) if parts else np.zeros(0, np.float32)
+        try:
+            return gen(text)
+        except Exception as e:  # noqa: BLE001
+            # KittenTTS's phonemizer can return nothing for a long line (7 December, a table read row by row): the line is
+            # given a sentence at a time; a sentence it still cannot say is said in plain letters, or left out and named
+            # here, so `hear` finds it.
+            say_err("voice: %s failed on a line of %d words (%s); a sentence at a time" % (vid, len(text.split()), type(e).__name__))
+            out, gap = [], np.zeros(int(0.12 * SR), np.float32)
+            for piece in re.split(r"(?<=[.!?;:,])\s+", text.strip()):
+                if not piece.strip():
+                    continue
+                a = None
+                for t in (piece, re.sub(r"[^A-Za-z0-9 .,']+", " ", piece)):
+                    try:
+                        a = gen(t)
+                        break
+                    except Exception:  # noqa: BLE001
+                        continue
+                if a is None:
+                    say_err("voice: %s could not say %r; left out" % (vid, piece[:80]))
+                    continue
+                out += [a, gap]
+            return np.concatenate(out[:-1]) if out else np.zeros(0, np.float32)
 
 
 class TinyVoca:

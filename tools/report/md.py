@@ -86,6 +86,10 @@ class Doc:
             if not s:
                 i += 1
                 continue
+            # A marker for a tool (<!-- form:front --> and the like, tools/report/form.py): not shown.
+            if s.startswith("<!--") and s.endswith("-->"):
+                i += 1
+                continue
             # A figure drawn by a script, as it is: !html(path), relative to the report.
             m = re.match(r"^!html\((.+)\)$", s)
             if m:
@@ -193,7 +197,11 @@ class Doc:
                     while k < len(rest) and rest[k].strip() and not ITEM.match(rest[k]):
                         first += " " + rest[k].strip()
                         k += 1
-                    inner = self.blocks([r.lstrip() if not ITEM.match(r) else r for r in rest[k:]]) if rest[k:] else ""
+                    # The rest dedented as one, not line by line: a nested item's wrapped line keeps its indent
+                    # under the item, so it stays the item's text (7 December: it was a stray paragraph).
+                    body = rest[k:]
+                    cut = min([len(r) - len(r.lstrip()) for r in body if r.strip()] or [0])
+                    inner = self.blocks([r[cut:] for r in body]) if body else ""
                     parts.append("<li>%s%s</li>" % (inline(first), inner))
                 out.append("<%s>%s</%s>" % (tag, "".join(parts), tag))
                 continue

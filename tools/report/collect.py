@@ -192,13 +192,13 @@ def stale(src, out, force):
     return os.path.getmtime(out) < newest
 
 
-def page(title, short, eyebrow, front, nav, toc, main, up):
+def page(title, short, eyebrow, front, nav, toc, main, up, foot="MIT licensed."):
     p = open(TEMPLATE).read()
-    p = p.replace('<strong><a href="index.html">Orreryq</a> · lab report</strong>',
+    p = p.replace('<strong><a href="{{HOME}}">{{BRAND}}</a> · lab report</strong>',
                   '<strong><a href="%sreports.html">lab reports</a> · <a href="%sindex.html">Orreryq</a></strong>' % (up, up))
     p = p.replace('<nav class="toc"', '<nav class="toc" id="contents"', 1)
     p = p.replace("{{SHORT}}", html.escape(short)).replace("{{EYEBROW}}", html.escape(eyebrow)).replace("{{TITLE}}", title)
-    p = p.replace("{{FRONT}}", front).replace("{{NAV}}", nav).replace("{{TOC}}", toc).replace("{{MAIN}}", main)
+    p = p.replace("{{FRONT}}", front).replace("{{NAV}}", nav).replace("{{TOC}}", toc).replace("{{MAIN}}", main).replace("{{FOOTER}}", foot)
     return p
 
 
@@ -224,7 +224,8 @@ def build(src, out, eyebrow, up, source_url):
         short = short[:60].rsplit(" ", 1)[0].rstrip(",;")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out + ".part", "w") as f:
-        f.write(page(inline(title), short, eyebrow, front, nav, toc_list, main, up))
+        f.write(page(inline(title), short, eyebrow, front, nav, toc_list, main, up,
+                     'MIT licensed. The Markdown original: <a href="%s">%s</a>.' % (source_url, html.escape(os.path.relpath(src, TC)))))
     os.replace(out + ".part", out)
     return title, toc
 
@@ -330,6 +331,7 @@ def write_list(orrery, tc_reports, checkins, posts):
     )
     toc = [("orrery", "I. Orreryq's lab reports"), ("treadcore", "II. treadcore's lab reports"), ("checkins", "III. treadcore's check-in reports"), ("posted", "IV. Posted on treadcore.org")]
     front = ('<p class="note">Collected by <code>tools/report/collect.py</code>, which <code>tools/report/all.sh</code> runs after building orrery\'s reports.</p>'
+             '<p><b>To watch them in order, by topic, with what to see first: <a href="series.html">the series</a>.</b> Every page reads itself aloud: press <b>Read aloud</b> in its bar.</p>'
              '<p>%d lab reports of Orreryq, %d of treadcore, %d check-in reports and %d reports posted on treadcore.org. Every page is HTML in this folder but the last, which link to the game\'s site.</p>'
              % (len(orrery), len(tc_reports), len(checkins), len(posts)))
     nav = "".join('<a href="#%s">%s</a>' % (sid, t.split(".")[0]) for sid, t in toc)

@@ -1,0 +1,5 @@
+# docs/hearth-soak-lab-report.md's pictures of Orrery itself: Heat > Diagram (the house's figures as the hold
+# holds them) and Heat > Hearth (the controls). Run by double-shots.sh:
+#   SHOTS=tools/report/hearth-soak-shots.list OUT=docs/hearth-soak/live SIZE=1600x1000 sh tools/report/double-shots.sh QUEUE
+shot heat-diagram heat $J ORRERY_HEAT=diagram ORRERY_HEARTH=$Q
+shot heat-hearth heat $J ORRERY_HEAT=hearth ORRERY_HEARTH=$Q

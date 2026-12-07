@@ -124,9 +124,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 .tele:hover, .tele[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
 .tele-line { position: fixed; left: 0; right: 0; height: 0; border-top: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); pointer-events: none; z-index: 15; }
 .tele-line[hidden] { display: none; }
+.tele-now { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 3px; }
 </style>
 
-<div class="bar"><div class="bar-in"><strong><a href="../reports.html">lab reports</a> · <a href="../index.html">Orreryq</a></strong><a href="#1-the-requirement-as-received">1</a><a href="#2-method">2</a><a href="#3-findings">3</a><a href="#4-what-was-done">4</a><a href="#5-conclusion">5</a><a href="#6-not-done">6</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Scroll at reading speed; each film plays when it reaches you. Esc, the wheel or a touch stops it.">Read along</button></div></div>
+<div class="bar"><div class="bar-in"><strong><a href="../reports.html">lab reports</a> · <a href="../index.html">Orreryq</a></strong><a href="#1-the-requirement-as-received">1</a><a href="#2-method">2</a><a href="#3-findings">3</a><a href="#4-what-was-done">4</a><a href="#5-conclusion">5</a><a href="#6-not-done">6</a><a href="#references">References</a><button class="tele" id="tele" type="button" aria-pressed="false" title="Read the page aloud as it scrolls: the report in one voice, the tables in a second, the figures in a third; each film plays when it reaches you. Esc, the wheel or a touch stops it. Shift-click scrolls at reading pace without the voice.">Read aloud</button></div></div>
 <div class="tele-line" id="tele-line" hidden></div>
 <div class="wrap">
   <header class="mast">
@@ -139,7 +140,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   <section id="1-the-requirement-as-received"><h2>1. The requirement, as received</h2><p>The audit corrected the tutorial on these points:</p><ol><li><strong>Construction is builder-mediated.</strong> In the prior art a click does not make a pillbox. It orders a builder, who leaves the tank, travels to the square, does the work if the material is there, and returns. The builder can be killed while out.</li><li><strong>Refuelling bases are not pillboxes.</strong> Bases replenish shells, mines and armor when the tank drives onto them, and are captured by being driven onto. There is no "repair the base" action; the tutorial had invented one by confusing base maintenance with pillbox repair.</li><li><strong>Range control is a cursor, not a weapon setting.</strong> The player can move an aim cursor nearer or farther; most shots do not need it because a shell hits the first obstacle; its real use is detonating mines at a distance.</li><li><strong>Movement has momentum and terrain-limited speed.</strong> Acceleration and deceleration take time; swamp and water are slow, roads and boats fast; a tank can overshoot a road into swamp.</li><li><strong>Driving is keyboard; clicks are for the builder.</strong> The tutorial's "click anywhere to control the tank" was wrong for the prior art.</li><li><strong>A manual cannot verify code.</strong> Exact update order, whether terrain limits velocity or applies drag, and the boat-boarding rule are unknowable without the source.</li></ol></section><section id="2-method"><h2>2. Method</h2><p>Each point was compared with three things: the brief as recorded (<code>CONCEPT.md</code> sections 1 and 7), the design (<code>DESIGN.md</code>), and the code as it ran this evening (<code>source/treadcore-sim/src/lib.rs</code>, <code>map.rs</code>, <code>rules.rs</code>; the trace from <code>make debug</code>). Where treadcore had no answer, one was decided and written into <code>DESIGN.md</code> before any code, which is what <code>ROADMAP.md</code> step 3 requires.</p></section><section id="3-findings"><h2>3. Findings</h2><div class="table"><table><thead><tr><th>audit point</th><th>The prior art</th><th>treadcore before</th><th>treadcore after</th><th>verdict</th></tr></thead><tbody><tr><td>1. builder</td><td>a unit that leaves the tank on a click, works, returns, can die</td><td>CONCEPT.md section 7 left the control model open: a unit the player moves, or an order the tank gives</td><td>decided: an order the tank gives (<code>Command::Deploy { task }</code>); the squad is state on the tank, walks the world's route to the task, is vulnerable to splash and strikes while out, returns</td><td>matches the prior art's model exactly, with the tank as the one thing driven</td></tr><tr><td>2. bases</td><td>drive on to refuel; drive on to capture; no repair action</td><td>depots: a tank inside 2 tiles of a friendly one resupplies every half second; alone on another's for 10 s captures it; two tanks contest (<code>step_depots</code>)</td><td>unchanged; written down that no Pillboy task touches a depot</td><td>already the prior art's; the tutorial's error is kept out</td></tr><tr><td>3. range cursor</td><td>an aim cursor nearer or farther; shells hit the first obstacle</td><td>the gun fires at a map coordinate (<code>FireIndirect { at }</code>, 12 to 60 tiles) and lands where aimed plus scatter; direct fire needs line of sight through no forest and hits a tank within 0.8 tiles of the aim point</td><td>unchanged</td><td>the coordinate aim is the cursor generalised; indirect fire over obstacles is the premise, so "hits the first obstacle" does not apply to it. Direct fire does not stop at the first tank in its path; noted, not changed</td></tr><tr><td>4. momentum, terrain</td><td>accelerate, decelerate, speed limited by terrain</td><td><code>TANK_ACCEL</code> 3 tiles/s^2 to a maximum of <code>TANK_SPEED / move_cost</code>: terrain limits the maximum velocity, not a drag; water is impassable, no swamp, no boats</td><td>plus a brake: a heading error over 0.6 rad drops the limit to a quarter, so the tank pivots at corners instead of swinging wide of a bridge</td><td>matches the documented behaviour; the audit's open question ("limit or drag?") has an answer here because the code is the specification</td></tr><tr><td>5. click to drive</td><td>keyboard drives; clicks order the builder</td><td>left click orders a destination; the world routes it</td><td>unchanged; written down as a deliberate divergence</td><td>the premise differs: the tank is a mobile command and the player orders it, as the player orders the drones and will order the Pillboys. One interaction model for everything deployed, including the tank</td></tr><tr><td>6. code verification</td><td>not possible from the manual</td><td>every rule is a <code>pub const</code> with a sentence in <code>rules.rs</code>; every step is <code>World::step</code>; <code>make debug</code> writes the match as events</td><td>unchanged</td><td>the audit's complaint about the prior art is a design goal met here: the rules are readable, and the trace shows them running</td></tr></tbody></table></div></section><section id="4-what-was-done"><h2>4. What was done</h2><ul><li><code>DESIGN.md</code> gained "Pillboys and pillboxes: the decision": the control model, the squad's data (<code>strength</code>, <code>aboard</code>, <code>pos</code>, <code>task</code>, <code>progress</code>, <code>material</code>), the four tasks, what a deployed squad risks, what depots remain, what pillboxes are (the prior art's, plus a short-range gun against drones), and what this must not change.</li><li><code>ROADMAP.md</code> step 3 now points at that decision and at this report.</li><li>Nothing in <code>treadcore-sim</code> was written for Pillboys. The roadmap orders the replay (step 1) and the world hash (step 2) first, so the change to the step function that Pillboys bring can be shown to do only what it meant to.</li></ul></section><section id="5-conclusion"><h2>5. Conclusion</h2><p>The requirement is accepted, with the three corrections the audit made taken as given: Pillboys are the prior art's builder (an order, resolved over time, under fire, by a squad that can be lost); depots stay refuelling bases with no repair action; aiming is a coordinate, which is the range cursor made general. Two divergences from the prior art are deliberate and are now written down: the player orders a destination rather than steering, and shells fly over what is between the gun and the aim point because indirect fire is the point of the game.</p><p>The audit's last point is the one worth keeping in mind. It could not tell, from the prior art's manual, how the prior art's movement really worked. treadcore can answer the same questions about itself in one file of constants and one <code>step</code> function, and a trace that shows them running: terrain limits the maximum speed (<code>TANK_SPEED / move_cost</code>), the update order is orders, tanks, drones, shells, depots, swarm, match, and there are no boats. When the Pillboys are built, the same will be true of them.</p></section><section id="6-not-done"><h2>6. Not done</h2><p>The Pillboy, pillbox and build code: roadmap step 3, after steps 1 and 2. A playable test of the decision (does ordering a squad feel like commanding, or like waiting?) needs the window, which this VM cannot yet open (<code>BUILD.md</code>, "The window in this VM").</p></section><section id="references"><h2>References</h2><ul><li>The tutorial and its audit, received 12 October 2026 (the audit cites the prior-art manual as reproduced online, the a Python port of the prior art repository, and the prior art's 2000-era port control guide).</li><li><code>documentation/CONCEPT.md</code> section 7; <code>documentation/DESIGN.md</code>; <code>documentation/ROADMAP.md</code> step 3; <code>documentation/RESEARCH.md</code>, the prior art.</li><li><code>source/treadcore-sim/src/lib.rs</code> (<code>apply</code>, <code>step_tanks</code>, <code>step_depots</code>), <code>rules.rs</code>, <code>map.rs</code> (<code>route</code>).</li></ul></section>
   </main>
   <footer>
-    <p>Paul Richeson, 28 October 2026. MIT licensed, as orrery. The Markdown original and the example's source are in orrery: <code>docs/appkit-gui-lab-report.md</code> and <code>docs/appkit-example/</code>.</p>
+    <p>MIT licensed. The Markdown original: <a href="https://github.com/treadcore/treadcore/blob/main/documentation/LAB-REPORT-PILLBOYS.md">documentation/LAB-REPORT-PILLBOYS.md</a>.</p>
   </footer>
 </div>
 
@@ -209,7 +210,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   function stop() {
     if (!playing) return;
     cancelAnimationFrame(raf); playing = null;
-    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read along"; }
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
     var l = document.getElementById("tele-line"); if (l) l.hidden = true;
     removeEventListener("wheel", stop); removeEventListener("touchstart", stop); removeEventListener("keydown", key);
   }
@@ -240,8 +241,147 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
     raf = requestAnimationFrame(step);
     return tl;
   }
-  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt};
+  /* READ ALOUD (Paul, 7 December: "each lab report can be auto read when clicking the read aloud and scroll button
+     ... different voices for tables, and figure descriptions, from main content"). The same blocks in the same order
+     as the timeline, said by the browser's own voices: the report in one, a table in a second, a figure's caption in a
+     third. THE PAGE WAITS FOR THE VOICE: a block scrolls through the reading line as its sentences are said, a film is
+     played to its end, and only then does the next block come. What is said is what tools/report/teleprompt.py says
+     (said(), table_said()): code and the companions are left to the eye. */
+  var SAID = [[/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
+    [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/#(?=\d)/g, "number "],
+    [/−\s*/g, "minus "], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
+    [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
+    [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],
+    [/(\d)\s?GiB\b/g, "$1 gibibytes"], [/(\d)\s?MiB\b/g, "$1 mebibytes"], [/(\d)\s?KiB\b/g, "$1 kibibytes"], [/\bkWh\b/g, "kilowatt hours"], [/(\d)\s?°C\b/g, "$1 degrees Celsius"], [/(\d)\s?°F\b/g, "$1 degrees Fahrenheit"], [/(\d) s\b/g, "$1 seconds"], [/(\d) ms\b/g, "$1 milliseconds"], [/\bTL;DR\b/g, "T L D R"],
+    [/\bmax\(/g, "the larger of ("], [/\bmin\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
+    [/\s*(?<![<>!=])=(?!=)\s*/g, " equals "], [/\)\s*\/\s*/g, ") over "], [/≈\s*/g, "about "], [/\s*→\s*/g, " to "],
+    [/±\s*/g, "plus or minus "], [/≥\s*/g, "at least "], [/≤\s*/g, "at most "], [/\s*Available:\s*\S+/g, ""],
+    [/Δ/g, "delta "], [/\s*÷\s*/g, " divided by "], [/√\s*/g, "the square root of "], [/[∑Σ]/g, "the sum of "],
+    [/μ/g, "mu "], [/σ/g, "sigma "], [/τ/g, "tau "], [/α/g, "alpha "], [/β/g, "beta "], [/γ/g, "gamma "], [/λ/g, "lambda "],
+    [/θ/g, "theta "], [/ε/g, "epsilon "], [/π/g, "pi "], [/ρ/g, "rho "], [/ω/g, "omega "], [/δ/g, "delta "], [/η/g, "eta "],
+    [/≠\s*/g, "is not "], [/∝\s*/g, "is proportional to "], [/(\w)³/g, "$1 cubed"], [/₀/g, " zero"], [/₁/g, " one"],
+    [/₂/g, " two"], [/₃/g, " three"], [/ₙ/g, " n"], [/ᵢ/g, " i"], [/ₜ/g, " t"],
+    [/https?:\/\/\S+/g, ""], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
+    [/(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b/g, " dot $1"]];
+  function clean(t) { t = (t || "").replace(/\s+/g, " ").trim(); SAID.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, " ").trim(); }
+  function cells(row) { return Array.prototype.map.call(row.cells, function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); }); }
+  function tableSaid(el) {
+    var rows = Array.prototype.map.call(el.rows, cells), head = el.tHead && (el.tHead.innerText || "").trim();
+    if (!rows.length) return "";
+    if (!head) return rows.filter(function (r) { return r.some(Boolean); }).map(function (r) { return r.filter(Boolean).join(": ").replace(/\.$/, "") + "."; }).join(" ");
+    var h = rows[0];
+    return rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
+      var parts = [r[0]];
+      for (var i = 1; i < r.length; i++) if (r[i]) parts.push((h[i] ? h[i] + ": " + r[i] : r[i]).replace(/\.$/, ""));
+      return parts.filter(Boolean).join(", ").replace(/\.$/, "") + ".";
+    }).join(" ");
+  }
+  function saidOf(el) {
+    var t = el.tagName;
+    if (t === "PRE") return "";
+    if (el.closest(".mast") && /^Companions/.test((el.innerText || "").trim())) return "";
+    var s = t === "TABLE" ? tableSaid(el) : (el.innerText || el.textContent || "");
+    if (t === "LI" && el.querySelector("ul, ol")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol"), function (x) { x.remove(); }); s = cl.textContent; }
+    if (t === "H2" || t === "H3") s = s.replace(/^[IVXLC]+\.\s+/, "");
+    var h2 = el.closest("section") && el.closest("section").querySelector("h2");
+    if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
+    return clean(s);
+  }
+  var VOICES = null;
+  function voices() {
+    if (VOICES) return VOICES;
+    var all = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(function (v) { return /^en/i.test(v.lang); });
+    var good = /Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Alex|Daniel|Karen|Moira|Serena|Arthur|Martha|Google US English|Google UK English|Aria|Jenny|Guy|Natural|Premium|Enhanced/i;
+    all.sort(function (a, b) { return (good.test(b.name) - good.test(a.name)) || (b.localService - a.localService); });
+    var pick = [], seen = {};
+    all.forEach(function (v) { if (pick.length < 3 && !seen[v.name]) { seen[v.name] = 1; pick.push(v); } });
+    VOICES = {body: pick[0] || null, table: pick[1] || pick[0] || null, figure: pick[2] || pick[1] || pick[0] || null,
+              pitch: pick.length < 2 ? {body: 1, table: 0.85, figure: 1.2} : {body: 1, table: 1, figure: 1}};
+    return VOICES;
+  }
+  function sentences(s) { return (s.match(/[^.!?;:]+[.!?;:]*\s*|[^.!?;:]+$/g) || [s]).reduce(function (a, x) {
+    if (a.length && (a[a.length - 1] + x).length < 180) a[a.length - 1] += x; else a.push(x); return a; }, []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  var talk = null;
+  function speak(text, role, onPart, done) {
+    var parts = sentences(text), k = 0, V = voices();
+    function next() {
+      if (!talk || talk.dead) return;
+      if (k >= parts.length) { done(); return; }
+      var u = new SpeechSynthesisUtterance(parts[k]);
+      if (V[role]) u.voice = V[role];
+      u.pitch = V.pitch[role]; u.rate = 1.0;
+      u.onend = function () { k++; onPart(k / parts.length); next(); };
+      u.onerror = function () { k++; next(); };
+      speechSynthesis.speak(u);
+    }
+    onPart(0); next();
+  }
+  function scrollTo(y, ms) {
+    var y0 = window.scrollY, t0 = performance.now();
+    (function step(now) { if (!talk || talk.dead) return; var p = Math.min(1, (now - t0) / ms), e = p * p * (3 - 2 * p);
+      window.scrollTo(0, y0 + (y - y0) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  function aloud() {
+    stop(); if (talk) { talk.dead = true; }
+    if (!window.speechSynthesis) { play(); return; }
+    speechSynthesis.cancel();
+    var els = blocks().filter(function (el) { return el.getBoundingClientRect().height >= 2; }), i = 0, vh = window.innerHeight, line = vh * LINE, me = {dead: false};
+    talk = me;
+    var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "true"); b.textContent = "Stop"; }
+    var l = document.getElementById("tele-line"); if (l) { l.style.top = Math.round(line) + "px"; l.hidden = false; }
+    addEventListener("wheel", quiet, {passive: true}); addEventListener("touchstart", quiet, {passive: true}); addEventListener("keydown", qkey);
+    var lit = null;
+    function mark(el) { if (lit) lit.classList.remove("tele-now"); lit = el; if (el) el.classList.add("tele-now"); }
+    function top(el) { return el.getBoundingClientRect().top + window.scrollY; }
+    function next() {
+      if (me.dead) return;
+      if (i >= els.length) { quiet(); return; }
+      var el = els[i++], r = el.getBoundingClientRect(), h = r.height, y = top(el);
+      var video = el.tagName === "VIDEO" ? el : el.querySelector("video");
+      var visual = video || el.tagName === "FIGURE" || /^svg$/i.test(el.tagName) || el.tagName === "IMG" || el.querySelector("svg, img");
+      if (visual) {
+        mark(el);
+        scrollTo(Math.max(0, y + h / 2 - vh / 2), 600);
+        var fc = el.tagName === "FIGURE" ? el.querySelector("figcaption") : (video && video.closest("figure") ? video.closest("figure").querySelector("figcaption") : null);
+        var cap = fc ? clean(fc.innerText).replace(/\s*\((?:no sound|silent)[^)]*\)/g, "") : "";
+        var after = function () {
+          if (!video) { setTimeout(next, cap ? 300 : 1800); return; }
+          video.muted = true; video.loop = false; video.currentTime = 0;
+          var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+          var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8, gone = false;
+          var go = function () { if (gone) return; gone = true; if (video.hasAttribute("loop")) video.loop = true; setTimeout(next, 400); };
+          video.onended = go; setTimeout(go, (dur + 1.5) * 1000);
+        };
+        setTimeout(function () { if (cap) speak(cap, "figure", function () {}, after); else after(); }, 650);
+        return;
+      }
+      var text = saidOf(el);
+      if (!text) { setTimeout(next, el.tagName === "PRE" ? 1200 : 0); return; }
+      mark(el);
+      scrollTo(Math.max(0, y - line), 450);
+      var role = el.tagName === "TABLE" ? "table" : "body";
+      setTimeout(function () {
+        speak(text, role, function (p) { if (h > vh * 0.3 && p > 0) scrollTo(Math.max(0, y - line + (h - 40) * p), 700); }, next);
+      }, 480);
+    }
+    function quiet() {
+      me.dead = true; if (talk === me) talk = null; speechSynthesis.cancel(); mark(null);
+      var b = document.getElementById("tele"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Read aloud"; }
+      var l = document.getElementById("tele-line"); if (l) l.hidden = true;
+      removeEventListener("wheel", quiet); removeEventListener("touchstart", quiet); removeEventListener("keydown", qkey);
+    }
+    function qkey(e) { if (e.key === "Escape") quiet(); }
+    me.quiet = quiet;
+    if (speechSynthesis.getVoices().length) next(); else { speechSynthesis.onvoiceschanged = function () { VOICES = null; speechSynthesis.onvoiceschanged = null; next(); }; setTimeout(function () { if (i === 0) next(); }, 1200); }
+  }
+  var plain = play;
+  play = function (opt) { if (opt && opt.voice) { aloud(); return null; } return plain(opt); };
+  window.teleprompt = {timeline: timeline, play: play, stop: stop, yAt: yAt, aloud: aloud, said: saidOf};
   var b = document.getElementById("tele");
-  if (b) b.addEventListener("click", function () { if (playing) stop(); else play(); });
+  if (b) b.addEventListener("click", function (e) {
+    if (talk) { talk.quiet(); return; }
+    if (playing) { stop(); return; }
+    if (e.shiftKey || !window.speechSynthesis) plain(); else aloud();
+  });
 })();
 </script>

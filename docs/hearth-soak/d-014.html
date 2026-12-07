@@ -1,0 +1,202 @@
+<div class="plf"><style>
+.plf { --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --same: #c9c4b8; --pos: #2a78d6;
+  margin: 1.2em 0 .5em; font-family: var(--cond); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; } }
+:root[data-theme="dark"] .plf { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --same: #4a463e; }
+.plf .scroll { overflow-x: auto; max-width: 100%; }
+.plf svg { display: block; width: 100%; height: auto; min-width: 640px; }
+.plf text { font-family: var(--cond); fill: var(--ink); font-size: 12px; }
+.plf .mono { font-family: var(--mono); }
+.plf .lab, .plf .tick { fill: var(--dim); } .plf .tick { font-size: 11px; }
+.plf .grid { stroke: var(--line); stroke-width: 1; } .plf .zero { stroke: var(--dim); stroke-width: 1.5; }
+.plf .ln { fill: none; stroke-width: 2; }
+.plf .pt { stroke: var(--tile); stroke-width: 2; }
+.plf .bar-same { fill: var(--same); } .plf .bar-diff { fill: var(--s2); }
+.plf .site { fill: var(--dim); opacity: .45; } .plf .planned { fill: var(--s1); stroke: var(--tile); stroke-width: 2; }
+.plf .best { fill: none; stroke: var(--s2); stroke-width: 2.5; }
+.plf .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--step--1); margin: 0 0 8px; color: var(--dim); }
+.plf .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plf .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.plf .hit { fill: transparent; }
+.plf .halo { paint-order: stroke; stroke: var(--base); stroke-width: 4px; stroke-linejoin: round; }
+.plf g.mk:hover .pt, .plf g.mk:hover .planned { stroke: var(--ink); }
+</style><style>
+.plf .box { fill: var(--tile); stroke: var(--line); stroke-width: 1.5; }
+.plf .box-on { fill: var(--tile); stroke: var(--s1); stroke-width: 2.5; }
+.plf .box-warn { fill: var(--tile); stroke: var(--s2); stroke-width: 2.5; }
+.plf .box-ok { fill: var(--tile); stroke: var(--s3); stroke-width: 2.5; }
+.plf .arr { stroke: var(--dim); stroke-width: 1.6; fill: none; marker-end: url(#hd); }
+.plf .arr-on { stroke: var(--s1); stroke-width: 2; fill: none; marker-end: url(#hd1); }
+.plf .t-h { font-size: 14px; font-weight: 600; }
+.plf .t-s { font-size: 12px; fill: var(--dim); }
+.plf .t-v { font-family: var(--mono); font-size: 12px; }
+</style><style>
+@keyframes sk-draw { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes sk-go { 0% { transform: translate(0px, 0px); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } }
+@keyframes sk-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes sk-lit { 0%, 100% { opacity: .25; } 5%, 30% { opacity: 1; } 36% { opacity: .25; } }
+@keyframes sk-grow { 0% { transform: scaleX(0); } 35%, 100% { transform: scaleX(1); } }
+@keyframes sk-rise { 0% { transform: scaleY(0); } 35%, 100% { transform: scaleY(1); } }
+@keyframes sk-level { 0%, 100% { transform: scaleY(var(--a, 1)); } 50% { transform: scaleY(var(--b, 1)); } }
+@keyframes sk-march { to { stroke-dashoffset: -24; } }
+.plf .sk-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sk-draw var(--dur, 10s) linear infinite; animation-delay: var(--d, 0s); }
+.plf .sk-go { animation: sk-go var(--dur, 3s) linear infinite; animation-delay: var(--d, 0s); }
+.plf .sk-pulse { animation: sk-pulse var(--dur, 2.4s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-lit { animation: sk-lit var(--dur, 12s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-grow { transform-box: fill-box; transform-origin: left center; animation: sk-grow var(--dur, 7s) ease-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-rise { transform-box: fill-box; transform-origin: center bottom; animation: sk-rise var(--dur, 7s) ease-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-level { transform-box: fill-box; transform-origin: center bottom; animation: sk-level var(--dur, 8s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.plf .sk-march { stroke-dasharray: 6 6; animation: sk-march var(--dur, 1.2s) linear infinite; }
+.plf .sk-march.back { animation-direction: reverse; }
+.plf g.col rect { fill: transparent; } .plf g.col:hover rect { fill: var(--ink); opacity: .07; }
+@keyframes sk-slot2 { 0%, 49.99% { opacity: 1; } 50.00%, 100% { opacity: 0; } }
+.plf .sk-slot2 { animation: sk-slot2 var(--dur, 12s) step-end infinite; animation-delay: var(--d, 0s); }
+@keyframes sk-slot4 { 0%, 24.99% { opacity: 1; } 25.00%, 100% { opacity: 0; } }
+.plf .sk-slot4 { animation: sk-slot4 var(--dur, 12s) step-end infinite; animation-delay: var(--d, 0s); }
+@keyframes sk-slot6 { 0%, 16.66% { opacity: 1; } 16.67%, 100% { opacity: 0; } }
+.plf .sk-slot6 { animation: sk-slot6 var(--dur, 12s) step-end infinite; animation-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  .plf .sk-draw { animation: none; stroke-dashoffset: 0; }
+  .plf .sk-go { animation: none; opacity: 0; }
+  .plf .sk-pulse, .plf .sk-lit { animation: none; opacity: 1; }
+  .plf .sk-grow, .plf .sk-rise, .plf .sk-level, .plf .sk-march { animation: none; transform: none; }
+  .plf .sk-slot2, .plf .sk-slot4, .plf .sk-slot6 { animation: none; opacity: 0; }
+  .plf .sk-slot2.keep, .plf .sk-slot4.keep, .plf .sk-slot6.keep { opacity: 1; }
+}
+</style><div class="legend"><span class="chip"><i class="sw" style="background:var(--ink)"></i>the room</span><span class="chip"><i class="sw" style="background:var(--dim)"></i>Orrery&#x27;s one store (dashed)</span><span class="chip"><i class="sw" style="background:var(--s1)"></i>one store for the hours</span><span class="chip"><i class="sw" style="background:var(--s3)"></i>two stores</span><span class="chip"><i class="sw" style="background:var(--s4)"></i>the walls (dotted)</span></div><div class="scroll"><svg viewBox="0 0 900 374" role="img" aria-label="Last night and this morning predicted from 20:25 by three models fitted on the record before 08:00 on 5 December, animated."><defs><marker id="hd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--dim)"/></marker><marker id="hd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--s1)"/></marker></defs><clipPath id="pc12_1400"><rect x="64.0" y="22.0" width="640.0" height="254.0"/></clipPath><line x1="64.0" y1="274.0" x2="704.0" y2="274.0" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="278.0" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">24.5 °C</text><line x1="64.0" y1="242.8" x2="704.0" y2="242.8" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="246.8" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">25.0 °C</text><line x1="64.0" y1="211.5" x2="704.0" y2="211.5" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="215.5" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">25.5 °C</text><line x1="64.0" y1="180.2" x2="704.0" y2="180.2" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="184.2" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">26.0 °C</text><line x1="64.0" y1="149.0" x2="704.0" y2="149.0" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="153.0" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">26.5 °C</text><line x1="64.0" y1="117.8" x2="704.0" y2="117.8" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="121.8" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">27.0 °C</text><line x1="64.0" y1="86.5" x2="704.0" y2="86.5" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="90.5" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">27.5 °C</text><line x1="64.0" y1="55.2" x2="704.0" y2="55.2" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="59.2" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">28.0 °C</text><line x1="64.0" y1="24.0" x2="704.0" y2="24.0" class="" style="stroke:var(--line);stroke-width:1;"/><text x="58.0" y="28.0" text-anchor="end" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:400;">28.5 °C</text><line x1="86.2" y1="24.0" x2="86.2" y2="274.0" class="" style="stroke:var(--line);stroke-width:1;"/><text x="86.2" y="288.0" text-anchor="middle" class="halo " style="font-size:10px;fill:var(--dim);font-weight:400;">21:00</text><line x1="200.2" y1="24.0" x2="200.2" y2="274.0" class="" style="stroke:var(--line);stroke-width:1.6;"/><text x="200.2" y="288.0" text-anchor="middle" class="halo " style="font-size:10px;fill:var(--dim);font-weight:400;">00:00</text><text x="204.2" y="35.0" text-anchor="start" class="halo " style="font-size:10.5px;fill:var(--ink);font-weight:600;">Sun 6 Dec</text><line x1="314.3" y1="24.0" x2="314.3" y2="274.0" class="" style="stroke:var(--line);stroke-width:1;"/><text x="314.3" y="288.0" text-anchor="middle" class="halo " style="font-size:10px;fill:var(--dim);font-weight:400;">03:00</text><line x1="428.4" y1="24.0" x2="428.4" y2="274.0" class="" style="stroke:var(--line);stroke-width:1;"/><text x="428.4" y="288.0" text-anchor="middle" class="halo " style="font-size:10px;fill:var(--dim);font-weight:400;">06:00</text><line x1="542.4" y1="24.0" x2="542.4" y2="274.0" class="" style="stroke:var(--line);stroke-width:1;"/><text x="542.4" y="288.0" text-anchor="middle" class="halo " style="font-size:10px;fill:var(--dim);font-weight:400;">09:00</text><line x1="656.5" y1="24.0" x2="656.5" y2="274.0" class="" style="stroke:var(--line);stroke-width:1;"/><text x="656.5" y="288.0" text-anchor="middle" class="halo " style="font-size:10px;fill:var(--dim);font-weight:400;">12:00</text><rect x="643.8" y="24.0" width="31.7" height="250.0" style="fill:var(--dim);opacity:0.16"/><line x1="64.0" y1="136.5" x2="704.0" y2="136.5" class="" style="stroke:var(--line);stroke-width:1.3;stroke-dasharray:5 4;"/><text x="68.0" y="132.5" text-anchor="start" class="halo " style="font-size:10px;fill:var(--dim);font-weight:400;">target</text><path d="M64.0,42.8L70.3,42.8L76.7,39.6L83.0,45.9L89.3,55.2L95.7,61.5L102.0,67.7L108.4,70.9L114.7,77.1L121.0,89.6L127.4,89.6L133.7,83.4L140.0,83.4L146.4,86.5L152.7,86.5L159.0,77.1L165.4,83.4L171.7,92.8L178.1,95.9L184.4,95.9L190.7,99.0L197.1,102.1L203.4,108.4L209.7,111.5L216.1,114.6L222.4,114.6L228.8,114.6L235.1,120.9L241.4,127.1L247.8,127.1L254.1,127.1L260.4,133.4L266.8,133.4L273.1,133.4L279.4,133.4L285.8,139.6L292.1,145.9L298.5,145.9L304.8,145.9L311.1,142.7L317.5,155.3L323.8,145.9L330.1,152.1L336.5,155.3L342.8,161.5L349.1,164.6L355.5,164.6L361.8,164.6L368.2,170.9L374.5,177.1L380.8,177.1L387.2,174.0L393.5,174.0L399.8,180.2L406.2,183.4L412.5,180.2L418.9,180.2L425.2,183.4L431.5,183.4L437.9,186.5L444.2,186.5L450.5,183.4L456.9,189.6L463.2,189.6L469.5,189.6L475.9,186.5L482.2,186.5L488.6,177.1L494.9,180.2L501.2,177.1L507.6,174.0L513.9,183.4L520.2,183.4L526.6,174.0L532.9,167.8L539.2,161.5L545.6,161.5L551.9,161.5L558.3,155.3L564.6,155.3L570.9,155.3L577.3,158.4L583.6,155.3L589.9,167.8L596.3,161.5L602.6,161.5L609.0,158.4L615.3,149.0L621.6,145.9L628.0,145.9L634.3,142.7L640.6,136.5L647.0,130.2L653.3,124.0L659.6,189.6L666.0,167.8L672.3,158.4L678.7,152.1L685.0,149.0L691.3,142.7L697.7,139.6L704.0,133.4" class="sk-draw" pathLength="1" clip-path="url(#pc12_1400)" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;--dur:12s;--d:0.0s"/><mask id="m12837455"><path d="M64.0,42.0L70.3,42.8L76.7,43.7L83.0,44.9L89.3,45.6L95.7,46.6L102.0,48.8L108.4,51.1L114.7,53.7L121.0,55.9L127.4,59.4L133.7,63.0L140.0,66.7L146.4,70.3L152.7,73.9L159.0,77.5L165.4,81.6L171.7,86.0L178.1,90.5L184.4,94.9L190.7,99.4L197.1,104.2L203.4,109.2L209.7,113.9L216.1,118.6L222.4,123.4L228.8,128.3L235.1,132.9L241.4,137.2L247.8,141.5L254.1,145.9L260.4,150.5L266.8,154.9L273.1,159.4L279.4,164.1L285.8,169.2L292.1,174.2L298.5,179.1L304.8,183.4L311.1,187.8L317.5,192.3L323.8,196.6L330.1,200.7L336.5,204.4L342.8,208.4L349.1,212.0L355.5,215.4L361.8,218.5L368.2,222.0L374.5,223.8L380.8,225.7L387.2,228.1L393.5,230.3L399.8,232.4L406.2,234.6L412.5,236.6L418.9,238.6L425.2,240.9L431.5,242.9L437.9,244.9L444.2,246.6L450.5,248.9L456.9,250.3L463.2,251.2L469.5,251.2L475.9,251.0L482.2,251.4L488.6,251.7L494.9,252.0L501.2,252.3L507.6,252.9L513.9,253.7L520.2,253.5L526.6,253.2L532.9,252.7L539.2,252.3L545.6,251.5L551.9,250.6L558.3,249.9L564.6,248.8L570.9,247.7L577.3,246.3L583.6,244.7L589.9,243.1L596.3,241.6L602.6,239.8L609.0,237.6L615.3,235.2L621.6,232.6L628.0,230.0L634.3,227.3L640.6,224.4L647.0,221.4L653.3,218.3L659.6,216.5L666.0,214.7L672.3,211.4L678.7,208.3L685.0,205.3L691.3,202.4L697.7,201.1L704.0,199.6" class="sk-draw" pathLength="1" style="fill:none;stroke:#fff;stroke-width:6.0;--dur:12s;--d:0.5s"/></mask><path d="M64.0,42.0L70.3,42.8L76.7,43.7L83.0,44.9L89.3,45.6L95.7,46.6L102.0,48.8L108.4,51.1L114.7,53.7L121.0,55.9L127.4,59.4L133.7,63.0L140.0,66.7L146.4,70.3L152.7,73.9L159.0,77.5L165.4,81.6L171.7,86.0L178.1,90.5L184.4,94.9L190.7,99.4L197.1,104.2L203.4,109.2L209.7,113.9L216.1,118.6L222.4,123.4L228.8,128.3L235.1,132.9L241.4,137.2L247.8,141.5L254.1,145.9L260.4,150.5L266.8,154.9L273.1,159.4L279.4,164.1L285.8,169.2L292.1,174.2L298.5,179.1L304.8,183.4L311.1,187.8L317.5,192.3L323.8,196.6L330.1,200.7L336.5,204.4L342.8,208.4L349.1,212.0L355.5,215.4L361.8,218.5L368.2,222.0L374.5,223.8L380.8,225.7L387.2,228.1L393.5,230.3L399.8,232.4L406.2,234.6L412.5,236.6L418.9,238.6L425.2,240.9L431.5,242.9L437.9,244.9L444.2,246.6L450.5,248.9L456.9,250.3L463.2,251.2L469.5,251.2L475.9,251.0L482.2,251.4L488.6,251.7L494.9,252.0L501.2,252.3L507.6,252.9L513.9,253.7L520.2,253.5L526.6,253.2L532.9,252.7L539.2,252.3L545.6,251.5L551.9,250.6L558.3,249.9L564.6,248.8L570.9,247.7L577.3,246.3L583.6,244.7L589.9,243.1L596.3,241.6L602.6,239.8L609.0,237.6L615.3,235.2L621.6,232.6L628.0,230.0L634.3,227.3L640.6,224.4L647.0,221.4L653.3,218.3L659.6,216.5L666.0,214.7L672.3,211.4L678.7,208.3L685.0,205.3L691.3,202.4L697.7,201.1L704.0,199.6" mask="url(#m12837455)" clip-path="url(#pc12_1400)" style="fill:none;stroke:var(--dim);stroke-width:2.0;stroke-dasharray:6 4"/><path d="M64.0,41.4L70.3,41.9L76.7,42.3L83.0,43.0L89.3,43.4L95.7,43.9L102.0,45.2L108.4,46.5L114.7,47.9L121.0,49.2L127.4,51.2L133.7,53.2L140.0,55.3L146.4,57.4L152.7,59.4L159.0,61.4L165.4,63.7L171.7,66.2L178.1,68.8L184.4,71.4L190.7,73.9L197.1,76.7L203.4,79.6L209.7,82.3L216.1,85.0L222.4,87.7L228.8,90.6L235.1,93.3L241.4,95.8L247.8,98.3L254.1,100.9L260.4,103.6L266.8,106.2L273.1,108.9L279.4,111.6L285.8,114.6L292.1,117.6L298.5,120.5L304.8,123.1L311.1,125.8L317.5,128.4L323.8,131.1L330.1,133.5L336.5,135.8L342.8,138.2L349.1,140.4L355.5,142.6L361.8,144.5L368.2,146.7L374.5,147.9L380.8,149.2L387.2,150.7L393.5,152.2L399.8,153.6L406.2,155.1L412.5,156.4L418.9,157.9L425.2,159.4L431.5,160.7L437.9,162.1L444.2,163.4L450.5,164.9L456.9,165.9L463.2,166.7L469.5,166.9L475.9,167.1L482.2,167.6L488.6,168.0L494.9,168.4L501.2,168.9L507.6,169.4L513.9,170.1L520.2,170.3L526.6,170.4L532.9,170.3L539.2,170.4L545.6,170.2L551.9,169.9L558.3,169.8L564.6,169.4L570.9,169.1L577.3,168.5L583.6,167.9L589.9,167.2L596.3,166.6L602.6,165.8L609.0,164.8L615.3,163.8L621.6,162.5L628.0,161.3L634.3,160.0L640.6,158.6L647.0,157.1L653.3,155.6L659.6,154.7L666.0,153.9L672.3,152.3L678.7,150.7L685.0,149.3L691.3,147.8L697.7,147.3L704.0,146.6" class="sk-draw" pathLength="1" clip-path="url(#pc12_1400)" style="fill:none;stroke:var(--s1);stroke-width:2.0;stroke-linejoin:round;stroke-linecap:round;--dur:12s;--d:1.0s"/><path d="M64.0,42.8L70.3,44.8L76.7,46.7L83.0,48.8L89.3,50.6L95.7,52.5L102.0,55.1L108.4,57.8L114.7,60.6L121.0,63.1L127.4,66.2L133.7,69.4L140.0,72.6L146.4,75.7L152.7,78.8L159.0,81.7L165.4,85.0L171.7,88.3L178.1,91.7L184.4,95.0L190.7,98.2L197.1,101.6L203.4,105.0L209.7,108.2L216.1,111.4L222.4,114.5L228.8,117.8L235.1,120.7L241.4,123.4L247.8,126.1L254.1,128.8L260.4,131.5L266.8,134.1L273.1,136.7L279.4,139.5L285.8,142.4L292.1,145.2L298.5,147.9L304.8,150.2L311.1,152.6L317.5,154.9L323.8,157.1L330.1,159.1L336.5,161.0L342.8,162.9L349.1,164.6L355.5,166.1L361.8,167.4L368.2,169.0L374.5,169.4L380.8,170.1L387.2,170.9L393.5,171.6L399.8,172.3L406.2,173.0L412.5,173.6L418.9,174.2L425.2,174.9L431.5,175.6L437.9,176.1L444.2,176.6L450.5,177.3L456.9,177.4L463.2,177.4L469.5,176.7L475.9,176.0L482.2,175.6L488.6,175.3L494.9,174.8L501.2,174.4L507.6,174.2L513.9,174.2L520.2,173.5L526.6,172.7L532.9,171.9L539.2,171.2L545.6,170.2L551.9,169.3L558.3,168.4L564.6,167.3L570.9,166.2L577.3,164.9L583.6,163.6L589.9,162.3L596.3,161.1L602.6,159.7L609.0,158.1L615.3,156.4L621.6,154.6L628.0,152.9L634.3,151.1L640.6,149.3L647.0,147.3L653.3,145.3L659.6,144.2L666.0,143.1L672.3,141.1L678.7,139.3L685.0,137.5L691.3,135.8L697.7,135.2L704.0,134.4" class="sk-draw" pathLength="1" clip-path="url(#pc12_1400)" style="fill:none;stroke:var(--s3);stroke-width:2.0;stroke-linejoin:round;stroke-linecap:round;--dur:12s;--d:1.5s"/><mask id="m31373544"><path d="M64.0,127.6L70.3,127.5L76.7,127.4L83.0,127.3L89.3,127.2L95.7,127.1L102.0,127.1L108.4,126.9L114.7,126.9L121.0,126.8L127.4,126.7L133.7,126.6L140.0,126.6L146.4,126.5L152.7,126.4L159.0,126.4L165.4,126.3L171.7,126.2L178.1,126.2L184.4,126.2L190.7,126.2L197.1,126.1L203.4,126.1L209.7,126.1L216.1,126.1L222.4,126.1L228.8,126.0L235.1,126.0L241.4,126.0L247.8,126.0L254.1,126.0L260.4,126.0L266.8,126.0L273.1,126.1L279.4,126.1L285.8,126.1L292.1,126.1L298.5,126.1L304.8,126.1L311.1,126.2L317.5,126.2L323.8,126.2L330.1,126.3L336.5,126.3L342.8,126.4L349.1,126.4L355.5,126.4L361.8,126.5L368.2,126.6L374.5,126.6L380.8,126.7L387.2,126.7L393.5,126.8L399.8,126.8L406.2,126.9L412.5,126.9L418.9,127.0L425.2,127.1L431.5,127.1L437.9,127.2L444.2,127.3L450.5,127.3L456.9,127.4L463.2,127.4L469.5,127.5L475.9,127.6L482.2,127.6L488.6,127.7L494.9,127.8L501.2,127.8L507.6,127.9L513.9,127.9L520.2,127.9L526.6,128.0L532.9,128.1L539.2,128.1L545.6,128.2L551.9,128.2L558.3,128.3L564.6,128.3L570.9,128.4L577.3,128.4L583.6,128.4L589.9,128.5L596.3,128.6L602.6,128.6L609.0,128.6L615.3,128.7L621.6,128.7L628.0,128.7L634.3,128.7L640.6,128.8L647.0,128.8L653.3,128.8L659.6,128.9L666.0,128.9L672.3,128.9L678.7,128.9L685.0,128.9L691.3,128.9L697.7,128.9L704.0,128.9" class="sk-draw" pathLength="1" style="fill:none;stroke:#fff;stroke-width:5.5;--dur:12s;--d:2.0s"/></mask><path d="M64.0,127.6L70.3,127.5L76.7,127.4L83.0,127.3L89.3,127.2L95.7,127.1L102.0,127.1L108.4,126.9L114.7,126.9L121.0,126.8L127.4,126.7L133.7,126.6L140.0,126.6L146.4,126.5L152.7,126.4L159.0,126.4L165.4,126.3L171.7,126.2L178.1,126.2L184.4,126.2L190.7,126.2L197.1,126.1L203.4,126.1L209.7,126.1L216.1,126.1L222.4,126.1L228.8,126.0L235.1,126.0L241.4,126.0L247.8,126.0L254.1,126.0L260.4,126.0L266.8,126.0L273.1,126.1L279.4,126.1L285.8,126.1L292.1,126.1L298.5,126.1L304.8,126.1L311.1,126.2L317.5,126.2L323.8,126.2L330.1,126.3L336.5,126.3L342.8,126.4L349.1,126.4L355.5,126.4L361.8,126.5L368.2,126.6L374.5,126.6L380.8,126.7L387.2,126.7L393.5,126.8L399.8,126.8L406.2,126.9L412.5,126.9L418.9,127.0L425.2,127.1L431.5,127.1L437.9,127.2L444.2,127.3L450.5,127.3L456.9,127.4L463.2,127.4L469.5,127.5L475.9,127.6L482.2,127.6L488.6,127.7L494.9,127.8L501.2,127.8L507.6,127.9L513.9,127.9L520.2,127.9L526.6,128.0L532.9,128.1L539.2,128.1L545.6,128.2L551.9,128.2L558.3,128.3L564.6,128.3L570.9,128.4L577.3,128.4L583.6,128.4L589.9,128.5L596.3,128.6L602.6,128.6L609.0,128.6L615.3,128.7L621.6,128.7L628.0,128.7L634.3,128.7L640.6,128.8L647.0,128.8L653.3,128.8L659.6,128.9L666.0,128.9L672.3,128.9L678.7,128.9L685.0,128.9L691.3,128.9L697.7,128.9L704.0,128.9" mask="url(#m31373544)" clip-path="url(#pc12_1400)" style="fill:none;stroke:var(--s4);stroke-width:1.5;stroke-dasharray:2 3"/><text x="710.0" y="203.6" text-anchor="start" class="halo " style="font-size:10.5px;fill:var(--dim);font-weight:650;">one store, C 6.85 (Orrery)</text><text x="710.0" y="162.9" text-anchor="start" class="halo " style="font-size:10.5px;fill:var(--s1);font-weight:650;">one store, C 12.3</text><text x="710.0" y="147.9" text-anchor="start" class="halo " style="font-size:10.5px;fill:var(--s3);font-weight:650;">two stores</text><text x="710.0" y="132.9" text-anchor="start" class="halo " style="font-size:10.5px;fill:var(--s4);font-weight:650;">the walls (two stores)</text><text x="710.0" y="123.4" text-anchor="start" class="halo " style="font-size:1px;fill:var(--dim);font-weight:400;"></text><text x="64.0" y="318.0" text-anchor="start" class="halo " style="font-size:11.5px;fill:var(--ink);font-weight:650;">The miss, the room less the prediction, °C (rms, mean):</text><text x="380.0" y="318.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--dim);font-weight:400;">the night</text><text x="500.0" y="318.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--dim);font-weight:400;">the morning</text><text x="620.0" y="318.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--dim);font-weight:400;">lowest it says</text><text x="64.0" y="336.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:400;">Orrery&#x27;s one store</text><text x="380.0" y="336.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">0.57 (+0.34)</text><text x="500.0" y="336.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">1.28 (+1.27)</text><text x="620.0" y="336.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">24.82 °C at 08:15</text><text x="64.0" y="352.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:400;">one store, C for the hours</text><text x="380.0" y="352.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">0.39 (-0.37)</text><text x="500.0" y="352.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">0.22 (+0.01)</text><text x="620.0" y="352.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">26.16 °C at 08:55</text><text x="64.0" y="368.0" text-anchor="start" class="halo " style="font-size:11px;fill:var(--ink);font-weight:400;">two stores</text><text x="380.0" y="368.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">0.13 (-0.05)</text><text x="500.0" y="368.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">0.14 (+0.01)</text><text x="620.0" y="368.0" text-anchor="middle" class="halo " style="font-size:11px;fill:var(--ink);font-weight:600;">26.04 °C at 06:45</text><g class="col"><title>Sat 5 Dec 20:25
+the room 28.20 °C, the walls 26.84 °C
+outside 7.0 °C, fleet 1029 W
+the walls give -456 W
+Orrery 28.21 · hours 28.22 · two stores 28.20</title><rect x="54.5" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sat 5 Dec 20:55
+the room 28.15 °C, the walls 26.85 °C
+outside 7.0 °C, fleet 1040 W
+the walls give -437 W
+Orrery 28.17 · hours 28.20 · two stores 28.10</title><rect x="73.5" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sat 5 Dec 21:25
+the room 27.80 °C, the walls 26.85 °C
+outside 6.1 °C, fleet 798 W
+the walls give -319 W
+Orrery 28.10 · hours 28.16 · two stores 28.00</title><rect x="92.5" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sat 5 Dec 21:55
+the room 27.45 °C, the walls 26.86 °C
+outside 6.1 °C, fleet 581 W
+the walls give -200 W
+Orrery 27.99 · hours 28.10 · two stores 27.88</title><rect x="111.5" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sat 5 Dec 22:25
+the room 27.55 °C, the walls 26.86 °C
+outside 5.8 °C, fleet 560 W
+the walls give -233 W
+Orrery 27.82 · hours 28.00 · two stores 27.72</title><rect x="130.5" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sat 5 Dec 22:55
+the room 27.65 °C, the walls 26.86 °C
+outside 6.0 °C, fleet 454 W
+the walls give -265 W
+Orrery 27.64 · hours 27.90 · two stores 27.58</title><rect x="149.5" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sat 5 Dec 23:25
+the room 27.35 °C, the walls 26.86 °C
+outside 6.0 °C, fleet 375 W
+the walls give -164 W
+Orrery 27.44 · hours 27.78 · two stores 27.42</title><rect x="168.6" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sat 5 Dec 23:55
+the room 27.25 °C, the walls 26.86 °C
+outside 5.0 °C, fleet 333 W
+the walls give -130 W
+Orrery 27.22 · hours 27.66 · two stores 27.26</title><rect x="187.6" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 00:25
+the room 27.05 °C, the walls 26.86 °C
+outside 5.0 °C, fleet 367 W
+the walls give -62 W
+Orrery 26.99 · hours 27.52 · two stores 27.10</title><rect x="206.6" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 00:55
+the room 26.95 °C, the walls 26.86 °C
+outside 6.0 °C, fleet 367 W
+the walls give -29 W
+Orrery 26.76 · hours 27.39 · two stores 26.95</title><rect x="225.6" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 01:25
+the room 26.85 °C, the walls 26.86 °C
+outside 5.5 °C, fleet 337 W
+the walls give +5 W
+Orrery 26.55 · hours 27.27 · two stores 26.82</title><rect x="244.6" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 01:55
+the room 26.75 °C, the walls 26.86 °C
+outside 4.3 °C, fleet 367 W
+the walls give +38 W
+Orrery 26.33 · hours 27.14 · two stores 26.70</title><rect x="263.6" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 02:25
+the room 26.55 °C, the walls 26.86 °C
+outside 3.2 °C, fleet 392 W
+the walls give +105 W
+Orrery 26.10 · hours 27.00 · two stores 26.56</title><rect x="282.6" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 02:55
+the room 26.60 °C, the walls 26.86 °C
+outside 3.3 °C, fleet 446 W
+the walls give +88 W
+Orrery 25.88 · hours 26.87 · two stores 26.44</title><rect x="301.6" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 03:25
+the room 26.45 °C, the walls 26.86 °C
+outside 3.3 °C, fleet 560 W
+the walls give +138 W
+Orrery 25.67 · hours 26.75 · two stores 26.34</title><rect x="320.6" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 03:55
+the room 26.25 °C, the walls 26.86 °C
+outside 3.4 °C, fleet 606 W
+the walls give +205 W
+Orrery 25.49 · hours 26.64 · two stores 26.25</title><rect x="339.6" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 04:25
+the room 26.15 °C, the walls 26.86 °C
+outside 2.9 °C, fleet 933 W
+the walls give +237 W
+Orrery 25.33 · hours 26.54 · two stores 26.18</title><rect x="358.7" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 04:55
+the room 26.10 °C, the walls 26.85 °C
+outside 3.0 °C, fleet 847 W
+the walls give +253 W
+Orrery 25.23 · hours 26.47 · two stores 26.15</title><rect x="377.7" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 05:25
+the room 25.95 °C, the walls 26.85 °C
+outside 2.6 °C, fleet 895 W
+the walls give +303 W
+Orrery 25.13 · hours 26.40 · two stores 26.12</title><rect x="396.7" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 05:55
+the room 25.95 °C, the walls 26.85 °C
+outside 2.3 °C, fleet 896 W
+the walls give +301 W
+Orrery 25.03 · hours 26.33 · two stores 26.09</title><rect x="415.7" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 06:25
+the room 25.90 °C, the walls 26.84 °C
+outside 2.8 °C, fleet 824 W
+the walls give +317 W
+Orrery 24.94 · hours 26.27 · two stores 26.06</title><rect x="434.7" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 06:55
+the room 25.85 °C, the walls 26.84 °C
+outside 3.3 °C, fleet 1204 W
+the walls give +333 W
+Orrery 24.86 · hours 26.22 · two stores 26.05</title><rect x="453.7" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 07:25
+the room 25.90 °C, the walls 26.84 °C
+outside 3.1 °C, fleet 1150 W
+the walls give +315 W
+Orrery 24.86 · hours 26.20 · two stores 26.07</title><rect x="472.7" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 07:55
+the room 26.05 °C, the walls 26.83 °C
+outside 2.8 °C, fleet 1127 W
+the walls give +263 W
+Orrery 24.85 · hours 26.18 · two stores 26.09</title><rect x="491.7" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 08:25
+the room 25.95 °C, the walls 26.83 °C
+outside 3.2 °C, fleet 1174 W
+the walls give +296 W
+Orrery 24.83 · hours 26.16 · two stores 26.11</title><rect x="510.7" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 08:55
+the room 26.30 °C, the walls 26.83 °C
+outside 3.3 °C, fleet 1166 W
+the walls give +178 W
+Orrery 24.85 · hours 26.16 · two stores 26.14</title><rect x="529.7" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 09:25
+the room 26.40 °C, the walls 26.83 °C
+outside 3.3 °C, fleet 1165 W
+the walls give +143 W
+Orrery 24.89 · hours 26.17 · two stores 26.19</title><rect x="548.8" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 09:55
+the room 26.35 °C, the walls 26.82 °C
+outside 3.9 °C, fleet 1155 W
+the walls give +160 W
+Orrery 24.94 · hours 26.19 · two stores 26.25</title><rect x="567.8" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 10:25
+the room 26.30 °C, the walls 26.82 °C
+outside 4.2 °C, fleet 1118 W
+the walls give +176 W
+Orrery 25.02 · hours 26.22 · two stores 26.31</title><rect x="586.8" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 10:55
+the room 26.50 °C, the walls 26.82 °C
+outside 5.4 °C, fleet 1175 W
+the walls give +108 W
+Orrery 25.12 · hours 26.26 · two stores 26.38</title><rect x="605.8" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 11:25
+the room 26.60 °C, the walls 26.82 °C
+outside 6.5 °C, fleet 1119 W
+the walls give +74 W
+Orrery 25.25 · hours 26.32 · two stores 26.47</title><rect x="624.8" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 11:55
+the room 26.90 °C, the walls 26.82 °C
+outside 7.0 °C, fleet 887 W
+the walls give +22 W
+Orrery 25.39 · hours 26.39 · two stores 26.56</title><rect x="643.8" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 12:25
+the room 26.35 °C, the walls 26.82 °C
+outside 7.0 °C, fleet 1153 W
+the walls give +4 W
+Orrery 25.50 · hours 26.45 · two stores 26.63</title><rect x="662.8" y="24.0" width="19.0" height="250.0"/></g><g class="col"><title>Sun 6 Dec 12:55
+the room 26.60 °C, the walls 26.82 °C
+outside 7.0 °C, fleet 824 W
+the walls give +73 W
+Orrery 25.65 · hours 26.52 · two stores 26.71</title><rect x="681.8" y="24.0" width="19.0" height="250.0"/></g></svg></div></div>

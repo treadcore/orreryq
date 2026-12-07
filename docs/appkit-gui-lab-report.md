@@ -1,8 +1,8 @@
 # From Cargo to a Mac Application: a Rust Program with an AppKit Window and No Crates
 
-*Lab Report — IEEE Format · 28 October 2026*
+*Paul Richeson · Lab Report — IEEE Format · 28 October 2026*
 
-Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
+Paul Richeson, treadcore.org: producer, animator, writer, coder, implementer, developer, founder; Claude Code as the team pair (form and corrections of 7 December 2026 by Claude Opus 5.5). Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
 Companions:
 - `docs/appkit-example/`, the working example this report teaches: `orbit`,
@@ -14,9 +14,23 @@ Companions:
 
 ---
 
-## Abstract
+## Abstract: TL;DR, Question, Summary
 
-orrery is a fleet console written in Rust with an empty `[dependencies]`
+<!-- form:front -->
+
+!html(appkit-gui/form/seal.html)
+
+**TL;DR.** A Rust program with an empty [dependencies] table gets a native AppKit window by sending Objective-C messages by hand and running its own loop; the 602-line example, orbit, builds in 4.2 s to a 320 KB binary and an 816 KB signed bundle. The one error that matters is the autorelease pool: without one around every turn, orbit grew about 150 MB a second and orrery 90 MB a second; with them, both are flat.
+
+**Question.** How does a Rust program with no crates go from cargo new to an AppKit window and a signed Mac application?
+
+**Summary.** orrery, a fleet console written in Rust with an empty [dependencies] table, opens a native AppKit window and runs from Finder, Launchpad and the Dock as Orrery.app. The report teaches how through orbit, a 602-line example: an animated orrery in a window that answers the pointer and the keyboard, can draw a frame to a file, and becomes Orbit.app. Four layers do it: the drawing writes pixels into a plain buffer; a Surface trait is the seam; an AppKit back end satisfies it with message sends to the Objective-C runtime alone, defining no class; and the program's own loop polls, draws, presents and sleeps. A script then wraps the binary in a bundle signed ad hoc. On an M1, orbit builds in 4.2 s (peak 197 MB) to a 320,304-byte binary and an 816 KB bundle, and its window holds a flat 284 MB, mostly AppKit's shared pages. The one error that matters: the loop must push and pop an autorelease pool around every turn, because AppKit's own run loop, which would do it, is not running. Without the pools, orbit grew about 150 MB a second and orrery about 90 MB a second (504 MB to 2,292 MB in 20 s); left open beside the fleet, Orrery.app took the Mac's memory and had to be force-quit. With them, orbit holds 284 MB and orrery 362 to 380 MB, flat.
+
+!html(appkit-gui/form/films.html)
+
+<!-- /form:front -->
+
+**Abstract.** orrery is a fleet console written in Rust with an empty `[dependencies]`
 table. On a Mac it opens a native AppKit window. It runs from Finder,
 Launchpad and the Dock as `Orrery.app`, with an icon and an ad-hoc signature.
 
@@ -51,15 +65,33 @@ because AppKit's own run loop, which would do it, is not running.
 
 ---
 
+<!-- form:passes -->
+
+## Three Passes: for a Five-Year-Old, for Everyone, for the Engineer
+
+**Like you are five.** A computer program is like a painter with a pad of paper. Our painter, a small program called orbit, paints a sun with three planets going round it, again and again, so they seem to move. But a painting has to hang somewhere to be seen, and on a Mac the walls belong to the Mac. So the painter asks the Mac, in the Mac's own words, for a window, hands it each new painting, and asks, "Did anyone touch me?" There is one rule it must not forget: after every painting, throw the scraps away. Its big brother, orrery, forgot, and the scraps piled up so fast that the whole Mac ran out of room. Last of all, the program is packed in a box with a picture on the front, so you can start it from the Dock like any other app. (Figs. P1 and P2.)
+
+!html(appkit-gui/form/pass1.html)
+
+**For everyone.** orrery is a fleet console written in Rust that may fetch nothing from the network, so it cannot use the usual libraries for windows. On a Mac it talks to AppKit, the Mac's own window kit, directly, by sending messages through the Objective-C runtime every Mac already has. The report teaches this with orbit, a 602-line example, in four layers: the drawing writes pixels into a plain buffer; a Surface trait hands the buffer over and says what the person did; the AppKit back end shows it; and the program's own loop polls, updates, draws, presents and sleeps, 30 times a second. Because AppKit's own run loop is not running, the program must empty an autorelease pool every turn, or the leftovers stay. Without the pools, memory climbed until the Mac ran out; with them, it is flat. Last, a script wraps the binary in a signed .app bundle with an icon, which Finder and the Dock open. (Figs. P3 and P4.)
+
+!html(appkit-gui/form/pass2.html)
+
+**For the engineer.** The parts: main.rs owns the loop; surface.rs holds the Surface trait and Offscreen; draw.rs fills the buffer; mac.rs casts objc_msgSend, declared with no arguments, to each message's exact signature. The canvas is s × w by s × h device pixels, where w and h are the window's size in points and s is the backing scale factor, 2 on every current Mac: 800 × 500 points is 1,600 × 1,000 pixels, a 6.4 MB frame. A pointer at (u, v) in points, from the bottom left, lands at x = s × u, y = s × (h − v). Without a pool, each turn leaves L bytes autoreleased, so after n turns memory has grown by G = n × L; the slope of resident memory M over time t, r = ΔM ÷ Δt, was about 150 MB a second for orbit and 90 for orrery. With a pool around every poll and every present, each turn's objects are freed, and memory holds flat: 284 MB for orbit. (Figs. P5 and P6.)
+
+!html(appkit-gui/form/pass3.html)
+
+<!-- /form:passes -->
+
 ## I. Objective
 
 Paul's prompt:
 
-> write a lab report about making orrery a mackit GUI. describe the
-> procedure of Rust aplication from cargo to mak kit gui with application
-> launcher. give sample code, enough to start an example project from this
-> lab report. Teach sections and give working structure and architcture.
-> lab report IEEE.
+> Write a lab report about making orrery a Mac kit GUI. Describe the
+> procedure of a Rust application, from Cargo to a Mac kit GUI with an
+> application launcher. Give sample code, enough to start an example project
+> from this lab report. Teach sections, and give a working structure and
+> architecture. Lab report, IEEE.
 
 1. Explain how a Rust program gets an AppKit window, and why orrery does it
    the way it does.
@@ -581,6 +613,29 @@ nothing may be fetched.
 | Launcher | a script that `exec`s; never named like the binary |
 | Signature | `codesign --sign -` on the binary, then the bundle; `codesign -v --deep` |
 | Before shipping | watch resident memory for 30 s: flat |
+
+<!-- form:data -->
+
+## Test Data and Simulations
+
+Everything was measured on one iMac with an Apple M1 and 16 GB, under macOS 26.6.2, with rustc and cargo 1.93.1. Each release build was timed, and its peak memory read by tools/mem-guard.sh. Resident memory was sampled with ps every 5 seconds while the window ran (Section V, step 9): orbit at 800 × 500 points and 30 frames a second, for 30 s with its pools and again with the pools in poll and present removed; Orrery.app at 12 frames a second, before the pools and after. The bundle was checked with codesign -v --deep and opened with open. All are single runs; resident memory moves by a few MB from sample to sample; nothing was built or run on Intel; and the no-pool build was a scratch copy, not kept.
+
+| Measure | Value |
+|---|---|
+| orbit's source | 602 lines, no dependencies, no warnings |
+| orbit's release build | 4.2 s; peak 197 MB |
+| orbit's binary and bundle | 320,304 bytes and 816 KB with its icon |
+| orbit's window, with pools | 284 MB, flat for 30 s (six samples, all 284 MB) |
+| orbit, pools removed | 510, 1,261, 2,013 MB, 5 s apart: about 150 MB a second |
+| orrery's release build | 21.3 s; peak 559 MB. Tests: peak 792 MB, 338 pass |
+| Orrery.app before the pools | 504, 997, 1,401, 1,840, 2,292 MB, 5 s apart: about 90 MB a second |
+| Orrery.app after | 301 MB at start, then 362 to 380 MB, flat over two minutes |
+
+!html(appkit-gui/form/data.html)
+
+Neither chart is a simulation. Fig. T1 is a replay of the resident memory in the table above, the samples taken with ps 5 seconds apart, drawn against the seconds from each run's first sample. Fig. T2 is a replay of the builds' measured peaks beside the app's last sample before the watch closed it: the compiler, the first suspect, peaked at 559 MB, while the app itself climbed to 2,292 MB. The report's own computed figures are the rates, r = ΔM ÷ Δt, about 150 MB a second for orbit and 90 MB a second for orrery, and the size of one frame, 1,600 × 1,000 × 4 bytes = 6.4 MB (Pass 3).
+
+<!-- /form:data -->
 
 ## References
 

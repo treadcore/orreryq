@@ -1,17 +1,31 @@
 # A CUDA Node for the Fleet: a GTX 1080 Ti on Ubuntu 24.04, Set Up over SSH
 
-*Lab Report — IEEE Format · 27–28 October 2026*
+*Paul Richeson · Lab Report — IEEE Format · 27–28 October 2026*
 
-Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
+Paul Richeson, treadcore.org: producer, animator, writer, coder, implementer, developer, founder; Claude Code as the team pair (form and corrections of 7 December 2026 by Claude Opus 5.5). Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
 Companions: Copal's `docs/legacy-bios-lab-report.md` ("Ubuntu from the boot
 menu, for a CUDA machine"); `tools/cuda-node.sh`, the script this records.
 
 ---
 
-## Abstract
+## Abstract: TL;DR, Question, Summary
 
-A GTX 1080 Ti machine was taken from Omarchy (Arch) to Ubuntu 24.04 LTS,
+<!-- form:front -->
+
+!html(cuda-node/form/seal.html)
+
+**TL;DR.** One script, tools/cuda-node.sh, run over SSH, made calber's GTX 1080 Ti a CUDA node on Ubuntu 24.04, keeping Ubuntu's 580-server driver and adding CUDA 12.9, the last toolkit for Pascal; the card reported compute 6.1, 28 SMs and 10.9 GB, and added a million floats correctly.
+
+**Question.** How can a GTX 1080 Ti machine be made a CUDA node from the Mac over SSH, with one script that can be run again, on a setup NVIDIA still supports for Pascal?
+
+**Summary.** calber, an Intel Core i7-9700F with a GTX 1080 Ti, was taken from Omarchy to Ubuntu 24.04 LTS, installed over the network from a Copal stick's boot menu. The card set the versions: NVIDIA's driver and CUDA are built for glibc, so not Copal (Alpine, musl); the 580 series is Pascal's last driver and CUDA 12 its last toolkit; NVIDIA's repository for Ubuntu 26.04 carries only CUDA 13, so the release is 24.04. Ubuntu's installer, with "third-party" ticked, had already put in the 580-server driver with Ubuntu's prebuilt, signed modules. tools/cuda-node.sh keeps it, adds nvidia-smi, pins NVIDIA's repository at priority 100 against Ubuntu's 500, installs CUDA 12.9 (12.9.2: 7.3 GB on disk, about 215 new packages, about 8 to 9 minutes), and ends with a CUDA program compiled for the card: compute 6.1, 28 SMs, 10.9 GB, and a vector add of 1,048,576 floats, correct. The toolkit step looked stopped for five minutes; measured over SSH, it was downloading at 7.7 MB a second, with apt's progress hidden by the quiet flag the script passed it, and the script now shows it. After a reboot, SSH answered 25 s after the machine went down, and the driver, nvcc and a CUDA program all worked as user. A login banner, now topnotch, replaced Ubuntu's advertising and holds the release. The second node, boburner, with a GTX 1070 Ti, got the same driver, 580.178.04, through Ubuntu's transitional 535 names and passed the same check (19 SMs, 7.9 GB), but the script named its branch as 535: it should read the loaded module instead.
+
+!html(cuda-node/form/films.html)
+
+<!-- /form:front -->
+
+**Abstract.** A GTX 1080 Ti machine was taken from Omarchy (Arch) to Ubuntu 24.04 LTS,
 installed over the network from a Copal stick's boot menu, and made a CUDA
 node with one script, `tools/cuda-node.sh`, run over SSH from the Mac. The
 choices follow from the card. CUDA needs NVIDIA's own driver, whose user
@@ -26,6 +40,24 @@ and ends with a CUDA program compiled for the card and run: on the first
 run, the 1080 Ti reported compute 6.1, 28 SMs and 10.9 GB, and added a
 million floats correctly. That run looked stopped for five minutes while it
 downloaded at 7.7 MB/s with its progress hidden; the script now shows it.
+
+<!-- form:passes -->
+
+## Three Passes: for a Five-Year-Old, for Everyone, for the Engineer
+
+**Like you are five.** Some computers have a special part, a graphics card, that can do a great many small sums all at once. Ours is an older card. The company that makes it has newer helper programs, but the newest ones no longer work with a card this old. So we picked the last versions that still do, and put a lock on them, so a newer one cannot slip in by mistake. Then one list of steps, sent from the Mac across the room, set the whole machine up by itself. At the end it did a test: it added a million pairs of numbers on the card, and every answer was right. Once, the screen showed nothing for five minutes, and it looked stuck. It was really fetching a very big download. Now it says what it is doing. (Figs. P1 and P2.)
+
+!html(cuda-node/form/pass1.html)
+
+**For everyone.** Four parties take part: Paul, who runs the script; the Mac, the fleet's console, which reaches calber over SSH; Ubuntu's archive, which supplies the driver; and NVIDIA's repository, which supplies the CUDA toolkit. The card decides the versions. CUDA needs NVIDIA's own driver, built for glibc, so the node runs Ubuntu, not Copal; the 580 driver series is Pascal's last and CUDA 12 its last toolkit, and NVIDIA offers only CUDA 13 for Ubuntu 26.04, so the release is 24.04. In order, tools/cuda-node.sh checks the system and the card, keeps the driver Ubuntu's installer put in, adds NVIDIA's repository at a priority too low to replace that driver, installs CUDA 12.9, puts it on every login's path, and proves it: nvidia-smi, then a CUDA program compiled for the card and run. Every step checks before it acts, so the script can be run again, on this node and the next. (Figs. P3 and P4.)
+
+!html(cuda-node/form/pass2.html)
+
+**For the engineer.** The parts: Ubuntu's 580-server driver, prebuilt and signed; cuda-node.sh, which keeps it and pins NVIDIA's repository at priority 100; and CUDA 12.9. apt installs the version whose source has the largest priority P: Ubuntu's archive has P = 500 and NVIDIA's has P = 100, so a package both carry comes from Ubuntu, and cuda-toolkit-12-9, which only NVIDIA carries, installs when named. Pascal bounds the driver series d: 525 ≤ d ≤ 580, where 525 is the floor at which CUDA 12's minor-version compatibility runs code built by 12.9, and 580 is Pascal's last series. The check, built for sm_61, computes each cᵢ as aᵢ plus bᵢ, the sum of arrays a and b, for i from 0 to N − 1, N = 1,048,576, every element compared. The quiet minutes were a download at rate r = ΔB ÷ Δt = 77 MB ÷ 10 s = 7.7 MB per second, where ΔB is what eno1 received in Δt. (Figs. P5 and P6.)
+
+!html(cuda-node/form/pass3.html)
+
+<!-- /form:passes -->
 
 ## I. Objective
 
@@ -136,7 +168,7 @@ Paul could find no activity. Read over SSH:
 It was downloading, at a steady rate, with nothing on the screen: the script
 passed `-qq` to `apt-get`, which hides apt's own fetch lines. The script now
 installs the toolkit without `-qq` and says first that it is about 4 GB.
-The first run kept the old behaviour and finished normally.
+The first run kept the old behavior and finished normally.
 
 ### After a reboot
 
@@ -217,7 +249,7 @@ running, `htop`-like, especially scripts started remotely. That is
 | Panel | From |
 | --- | --- |
 | node, role, system, uptime, address and interface | `/etc/copal-fleet/node.conf`, `uptime`, `ip -4 addr` |
-| CPU, memory, disk as coloured bars (green, yellow at 60%, red at 85%) | `/proc/stat` sampled over 0.2 s, `/proc/meminfo`, `df` |
+| CPU, memory, disk as colored bars (green, yellow at 60%, red at 85%) | `/proc/stat` sampled over 0.2 s, `/proc/meminfo`, `df` |
 | GPU: name, driver, temperature, power, load and memory bars, processes on it | `nvidia-smi` |
 | remote sessions: who, from where, since when | `who` |
 | **started over SSH**: every process under an SSH connection that is not sshd or a bare shell, with user, source address, age, CPU, command | the process tree; the address from the process's own `SSH_CONNECTION`, or the connection's `sshd` as `ss` names it (root) |
@@ -363,11 +395,9 @@ vector add of 1048576 floats: correct
 
 - CUDA 12.9 works: `nvcc` 12.9.86 compiled for sm_61 and ran on the card.
 - But the script names the wrong branch.
-  - It takes the first `nvidia-kernel-common-*` package dpkg lists, and
-    the transitional `-535` sorts before `-580`.
+  - It takes the first `nvidia-kernel-common-*` package dpkg lists, and the transitional `-535` sorts before `-580`.
   - Its own `nvidia-smi` line two steps later says 580.178.04.
-  - It also installed `nvidia-utils-535`, a transitional name for what
-    was there.
+  - It also installed `nvidia-utils-535`, a transitional name for what was there.
 - The fix: read the branch from the loaded module
   (`/proc/driver/nvidia/version`), or from `nvidia-smi`, not from
   package names.
@@ -401,9 +431,29 @@ vector add of 1048576 floats: correct
    tools), without the graphical profilers and their Java and desktop
    packages: smaller and faster, for nodes nobody sits at.
 5. `cuda-node.sh` (V, boburner):
-   - Read the driver branch from the loaded module, not the first
-     `nvidia-kernel-common-*` package (Ubuntu's 535 names are now
-     transitional to 580).
-   - When no driver is present, choose the module package by the kernel
-     line, not always HWE: a node with DKMS modules (ZFS, VirtualBox)
-     stays on 6.8, since 24.04's HWE kernel is now 7.0.
+   - Read the driver branch from the loaded module, not the first `nvidia-kernel-common-*` package (Ubuntu's 535 names are now transitional to 580).
+   - When no driver is present, choose the module package by the kernel line, not always HWE: a node with DKMS modules (ZFS, VirtualBox) stays on 6.8, since 24.04's HWE kernel is now 7.0.
+
+<!-- form:data -->
+
+## Test Data and Simulations
+
+Everything was read from the script's own output on calber, from Paul's terminal, and from the node over SSH: each step's result as the script printed it (also kept in /var/log/cuda-node.log); the toolkit's directory size and package count; during the five quiet minutes, the processes, the apt cache and eno1's byte counter, read again ten seconds later; and after a reboot, checked as user without root, the kernel, the loaded module, nvidia-smi, the failed units, and a CUDA program compiled and run. On 28 October the same script ran twice on boburner, with a GTX 1070 Ti, and its output was read beside /proc/driver/nvidia/version and apt's history log. topnotch was tested on calber with two CPU-bound jobs started over SSH from the Mac.
+
+| Measured | Result | Where |
+|---|---|---|
+| nvidia-smi | NVIDIA GeForce GTX 1080 Ti, 580.178.04, 11264 MiB, 36 (°C) | calber, first run |
+| CUDA program | compute 6.1, 28 SMs, 10.9 GB; vector add of 1048576 floats: correct | calber, first run |
+| toolkit | cuda-toolkit-12-9 (12.9.2): 7.3 GB on disk, about 215 new packages, about 8 to 9 minutes | calber |
+| the quiet five minutes | 77 MB received in ten seconds (7.7 MB a second); packages 239 → 244 | calber: eno1, the apt cache |
+| reboot | down 17:41:37 (Mac's clock), SSH answering 17:42:02, 25 s later; 0 failed units | calber, from the Mac |
+| topnotch, busy now | two jobs at 102% of a core each, over half a second | calber, jobs from the Mac |
+| nvidia-smi | NVIDIA GeForce GTX 1070 Ti, 580.178.04, 8192 MiB, 36 | boburner, both runs |
+| CUDA program | compute 6.1, 19 SMs, 7.9 GB; vector add of 1048576 floats: correct | boburner, both runs |
+
+!html(cuda-node/form/data.html)
+
+Neither chart is a simulation. Fig. T1 is a replay of the sizes measured during and after the toolkit step (Section V), and Fig. T2 a replay of the SM counts the CUDA program reported on calber and boburner, in the table above. The one rate the report computes is the download's, r = ΔB ÷ Δt = 77 MB ÷ 10 s = 7.7 MB per second (Pass 3), from eno1's counter read twice, ten seconds apart.
+
+<!-- /form:data -->
+
