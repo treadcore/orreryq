@@ -133,10 +133,10 @@
    "blocks": 607,
    "films": 54,
    "spoken": 605,
-   "words": 25368
+   "words": 25383
   },
   "page": "orrery/docs/attention-lab-report.html",
-  "page_built": "2026-12-08 09:14",
+  "page_built": "2026-12-08 09:41",
   "ready": true
  },
  "balance": {
@@ -1277,6 +1277,11 @@
   "ready": true
  },
  "line-film": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/line-film/line-film-sheet.png",
+   "text": "line-film-read-along.mp4: ok\n        67:37, 1280x720 at 15 frames a second, h264 yuv420p, 177.4 MB, 350 kbit/s\n        contact sheet, a frame every 135.2 s: /Users/user/code/orrery/output/youtube/line-film/line-film-sheet.png"
+  },
   "film": {
    "made": "2026-12-08 09:36",
    "mb": 177.4,
@@ -1656,6 +1661,17 @@
   },
   "page": "orrery/docs/the-net-lab-report.html",
   "page_built": "2026-12-07 21:31",
+  "ready": true
+ },
+ "treadcore-lab": {
+  "lines": {
+   "blocks": 111,
+   "films": 41,
+   "spoken": 96,
+   "words": 4892
+  },
+  "page": "treadcore-forms/documentation/treadcore-lab-lab-report.html",
+  "page_built": "2026-12-08 09:44",
   "ready": true
  },
  "voice": {

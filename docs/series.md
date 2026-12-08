@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 74 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 46 read-alongs are made, 47.1 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 75 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 46 read-alongs are made, 47.1 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -29,7 +29,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-12-06 | [Everything Read](everything-read-lab-report.html) | The films and the reports | given | 33:25 | nm2 |
 | 2026-12-04 | [Twelve Tests: the Card and the Nets](tests-lab-report.html) | The brain | given | being made |  |
 | 2026-12-04 | [Two Worlds on One Kernel: CUDA on Alpine](cuda-shim-lab-report.html) | The machines | given | being made |  |
-| 2026-12-04 | [Where the Tank Looks](attention-lab-report.html) | The brain | given | being made |  |
+| 2026-12-04 | [Where the Tank Looks](attention-lab-report.html) | The brain | given | being made | sm3; tables af_heart; figures nm2 |
 | 2026-12-04 | [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html) | The machines | given | 1:29:50 | bf_emma; tables expr-voice-5-m; figures sf1 |
 | 2026-12-03 | [Ready before the Fight: the House Taken](ready-lab-report.html) | The brain | given | being made |  |
 | 2026-12-03 | [Reading the Fleet for Another Session](placement-fleet-lab-report.html) | The fleet | given | being made |  |
@@ -99,7 +99,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### treadcore
 
-8 reports, 0 in the form, 0 read-alongs made; the game and its brain; its pages here are orreryq.com's copies, each reading itself aloud.
+8 reports, 1 in the form, 0 read-alongs made; the game and its brain; its pages here are orreryq.com's copies, each reading itself aloud.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -110,7 +110,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-10-13 | [treadcore](treadcore/lab-report-playtest.html) | The game | not yet | not yet |  |
 | 2026-10-13 | [Lab report](treadcore/lab-report-packages.html) | The fleet | not yet | not yet |  |
 | 2026-10-12 | [Lab report](treadcore/lab-report-pillboys.html) | The game | not yet | not yet |  |
-| 2026-10-12 | [A Walk Through treadcore's Code](treadcore/lab-report.html) | The game | not yet | not yet |  |
+| 2026-10-12 | [A Walk Through treadcore's Code](treadcore/lab-report.html) | The game | given | being made |  |
 
 ### Copal Linux
 
@@ -228,7 +228,7 @@ The neural nets that play treadcore: how they are built, trained, measured, comp
 
 treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set.
 
-1. [A Walk Through treadcore's Code](treadcore/lab-report.html). How treadcore's Rust crates split a tank game into a deterministic world, a wire format, a network, bots, a server and a window, and the Rust technique behind each. Video: not yet.
+1. [A Walk Through treadcore's Code](treadcore/lab-report.html). How treadcore's Rust crates split a tank game into a deterministic world, a wire format, a network, bots, a server and a window, and the Rust technique behind each. Video: being made.
 2. [Lab report](treadcore/lab-report-pillboys.html). Lab report: the Pillboy requirement, checked against the prior art. Video: not yet.
 3. [treadcore](treadcore/lab-report-playtest.html). treadcore: lab report, the first playtest build. Video: not yet.
 4. [Lab report](treadcore/lab-report-deployables.html). Lab report: deployables, settlements and loadouts — a plan in phases. Video: not yet.
@@ -351,7 +351,7 @@ Each report comes after every report it names as *watch first*; among those free
 |---|---|---|---|---|---|---|
 | 1 | [The brain](treadcore/lab-report-brain.html) | The brain | treadcore | 2026-10-18 |  | not yet |
 | 2 | [Lab report](treadcore/lab-report-net-pictures.html) | The brain | treadcore | 2026-10-28 |  | not yet |
-| 3 | [A Walk Through treadcore's Code](treadcore/lab-report.html) | The game | treadcore | 2026-10-12 |  | not yet |
+| 3 | [A Walk Through treadcore's Code](treadcore/lab-report.html) | The game | treadcore | 2026-10-12 |  | being made |
 | 4 | [Lab report](treadcore/lab-report-pillboys.html) | The game | treadcore | 2026-10-12 |  | not yet |
 | 5 | [treadcore](treadcore/lab-report-playtest.html) | The game | treadcore | 2026-10-13 |  | not yet |
 | 6 | [Lab report](treadcore/lab-report-deployables.html) | The game | treadcore | 2026-12-02 |  | not yet |
