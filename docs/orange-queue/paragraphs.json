@@ -1,0 +1,743 @@
+[
+ {
+  "after": "> Look at the queue. Why is it so orange?",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "01:39: is everything OK?",
+    "caption": "Paul at 01:39: the queue is orange; he asks why, and for a report with pictures.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Paul looks"
+     },
+     {
+      "icon": "eye",
+      "label": "Everything orange"
+     },
+     {
+      "icon": "document",
+      "label": "A report, with pictures"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The **keeper** (`tools/fleet-queue.py`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Keeper, lanes and jobs",
+    "caption": "The keeper owns the queue; a lane runs each job as one ssh that stays open, and the exit code comes back as ssh's.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "The keeper, on the Mac"
+     },
+     {
+      "icon": "queue",
+      "label": "A lane takes a job"
+     },
+     {
+      "icon": "terminal",
+      "label": "One ssh, open to the end"
+     },
+     {
+      "icon": "check",
+      "label": "Exit code comes back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Since 4 November every ssh to a fleet machine",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One connection a machine",
+    "caption": "The first command opens the master; every later one is a channel in it; when it closes, every job ends 255.",
+    "panels": [
+     {
+      "icon": "network",
+      "label": "First command\nopens it"
+     },
+     {
+      "icon": "laptop",
+      "label": "The master holds it"
+     },
+     {
+      "icon": "loop",
+      "label": "Later commands: channels"
+     },
+     {
+      "icon": "cross",
+      "label": "It closes: all end"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Why it was shared",
+    "caption": "It was shared because three machines turned away bursts of separate connections.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Three machines"
+     },
+     {
+      "icon": "cross",
+      "label": "Turned away bursts"
+     },
+     {
+      "icon": "network",
+      "label": "One connection instead"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "> **Side note — the job on the machine does not know.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The job does not know",
+    "caption": "The job runs in its own process group, its pid in a file; a closed connection does not stop it, and stop_remote is not called on 255.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Its own process group"
+     },
+     {
+      "icon": "document",
+      "label": "Its pid in a file"
+     },
+     {
+      "icon": "cross",
+      "label": "Line closes: runs on"
+     },
+     {
+      "icon": "wrench",
+      "label": "Not stopped on 255"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "At 01:47 the Queued page (Fig. 4) held",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The Queued page, 01:47",
+    "caption": "At 01:47 the Queued page held 10 jobs running and 24 waiting.",
+    "unit": "jobs",
+    "bars": [
+     {
+      "label": "running",
+      "value": 10
+     },
+     {
+      "label": "waiting",
+      "value": 24
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Waiting at 01:47",
+    "caption": "Waiting: reads for the CPU lanes, five segments for boburner's card, none for the other two.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "Reads for CPU lanes"
+     },
+     {
+      "icon": "gpu",
+      "label": "Five for boburner"
+     },
+     {
+      "icon": "cross",
+      "label": "None for the other two"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "No machine was short of memory",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Memory was not the problem",
+    "caption": "Memory was free everywhere; a leftover finishes by itself, but at fifteen times the cores that takes hours.",
+    "panels": [
+     {
+      "icon": "ram",
+      "label": "27 to 62 GB free"
+     },
+     {
+      "icon": "check",
+      "label": "No swap in use"
+     },
+     {
+      "icon": "clock",
+      "label": "Leftovers take hours"
+     },
+     {
+      "icon": "loop",
+      "label": "Each drop: one more"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The other orange on Fig. 3 is not the fault",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Orange that is not the fault",
+    "caption": "Paused on This Mac since 13 November, and Paul's two presses at 01:45 on bosporus and jaguaribe.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "This Mac: Paused"
+     },
+     {
+      "icon": "server",
+      "label": "bosporus: Finishing"
+     },
+     {
+      "icon": "server",
+      "label": "jaguaribe: Leaving"
+     },
+     {
+      "icon": "person",
+      "label": "Paul's presses, 01:45"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Only boburner's 1740 is a segment",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Five copies on one card",
+    "caption": "Five copies on one card each run at a fifth of the speed: a 31-minute segment needs two and a half hours.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Five copies, one card"
+     },
+     {
+      "icon": "clock",
+      "label": "Each at a fifth"
+     },
+     {
+      "icon": "chart",
+      "label": "31 min becomes\n2.5 h"
+     },
+     {
+      "icon": "cross",
+      "label": "No chance to finish"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the lanes waited on.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the lanes waited on",
+    "caption": "After a chain failed the lane had nothing to start; the planner asked a fresh chain about 31 minutes later, and the next drop took it.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "A chain fails"
+     },
+     {
+      "icon": "queue",
+      "label": "Nothing to start"
+     },
+     {
+      "icon": "clock",
+      "label": "About 31 min idle"
+     },
+     {
+      "icon": "gear",
+      "label": "Planner asks a chain"
+     },
+     {
+      "icon": "lightning",
+      "label": "Next drop takes it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The harm that is not only lost time.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Copies writing one island",
+    "caption": "Every copy loads island.state and writes it back; if the oldest finishes last, the island can go back hours. Not measured.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Each loads island.state"
+     },
+     {
+      "icon": "gpu",
+      "label": "Five from older states"
+     },
+     {
+      "icon": "disk",
+      "label": "The oldest writes last"
+     },
+     {
+      "icon": "cross",
+      "label": "Can go back hours"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "So the closes come from the Mac",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Established, and not",
+    "caption": "The closes come from the Mac, two minutes after the housekeeping begins; the tested mechanism is not it; the cause is not established.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "From the Mac"
+     },
+     {
+      "icon": "clock",
+      "label": "Two minutes after"
+     },
+     {
+      "icon": "cross",
+      "label": "Kill test: not it"
+     },
+     {
+      "icon": "search",
+      "label": "Cause not established"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Two things, not claimed",
+    "caption": "The first drop came as the desk went quiet and the last just before Paul came back; and loaded machines answered slower still.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Desk quiet, 18:40"
+     },
+     {
+      "icon": "person",
+      "label": "Back at 01:37"
+     },
+     {
+      "icon": "flame",
+      "label": "Loaded machines: slower"
+     },
+     {
+      "icon": "loop",
+      "label": "The fault fed itself"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Nothing else did. The keeper took no step",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Nothing else repaired",
+    "caption": "The keeper had no check for leftovers: columbia and calber stayed far over their cores, and boburner's card ran at a sixth.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "No check for leftovers"
+     },
+     {
+      "icon": "cpu",
+      "label": "columbia, calber: far over"
+     },
+     {
+      "icon": "gpu",
+      "label": "boburner: a sixth speed"
+     },
+     {
+      "icon": "lightning",
+      "label": "Could start again"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Paul, 02:05:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "02:05: build 1 and 2",
+    "caption": "At 02:05 Paul asked for recommendations 1 and 2, the second the important one.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Paul, 02:05"
+     },
+     {
+      "icon": "wrench",
+      "label": "Build 1"
+     },
+     {
+      "icon": "lock",
+      "label": "Build 2: important"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "- `work`, on 255:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Fix 1, in three places",
+    "caption": "On 255 the copy is stopped first; if the machine cannot be told, a leftover file waits for the lane; the wrapper stops an earlier copy.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "On 255: stop first"
+     },
+     {
+      "icon": "document",
+      "label": "Else: a leftover file"
+     },
+     {
+      "icon": "loop",
+      "label": "The lane stops it later"
+     },
+     {
+      "icon": "shield",
+      "label": "Wrapper stops old copy"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**2, built",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Fix 2: one segment an island",
+    "caption": "A segment holds segment.lock for its whole life; a newcomer stops the holder's group, or stands down with exit 75.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "segment.lock held"
+     },
+     {
+      "icon": "document",
+      "label": "Its group: segment.pgid"
+     },
+     {
+      "icon": "cross",
+      "label": "Newcomer stops holder"
+     },
+     {
+      "icon": "clock",
+      "label": "Else exit 75"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Proved.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Writers after a closed connection",
+    "caption": "leftover-check.sh: the keeper as it was left two writers after a drop; the changed keeper, one.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "the keeper\nas it was",
+      "value": 2
+     },
+     {
+      "label": "the changed\nkeeper",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Not proved.** No segment had yet finished",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not proved at 02:17",
+    "caption": "No segment had finished yet, no locked segment had run on a real island, and the closes' cause was as open as before.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "No segment finished yet"
+     },
+     {
+      "icon": "lock",
+      "label": "Lock: no real island"
+     },
+     {
+      "icon": "search",
+      "label": "Closes: cause still open"
+     },
+     {
+      "icon": "list",
+      "label": "3 to 6: not built"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Paul, 07:09, with two machines back",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "07:09: two hot machines",
+    "caption": "At 07:09 two machines were back and two off, hot; Paul asked for a temperature monitor and a cool-off after a drop.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Two back on"
+     },
+     {
+      "icon": "flame",
+      "label": "Two off: they got hot"
+     },
+     {
+      "icon": "thermometer",
+      "label": "A temperature monitor"
+     },
+     {
+      "icon": "snow",
+      "label": "Cool-off after a drop"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Nothing read a temperature before this.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Heat nobody saw",
+    "caption": "Nothing read a temperature before: fifteen censuses on eight cores and six processes on one card were heat nobody saw.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "Fifteen on eight cores"
+     },
+     {
+      "icon": "gpu",
+      "label": "Six on one card"
+     },
+     {
+      "icon": "eye",
+      "label": "Nobody saw the heat"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Hot.** A machine with its CPU or its card",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "CPU at 07:21",
+    "caption": "Each machine's CPU at 07:21, in degrees, with the limit the keeper holds it to.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "boburner",
+      "value": 78,
+      "note": "limit 85"
+     },
+     {
+      "label": "calber",
+      "value": 61,
+      "note": "limit 86"
+     },
+     {
+      "label": "columbia",
+      "value": 43,
+      "note": "limit 90"
+     },
+     {
+      "label": "saskat-\nchewan",
+      "value": 57,
+      "note": "limit 80"
+     },
+     {
+      "label": "whitewolf",
+      "value": 71,
+      "note": "limit 80"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Hot, then cool again",
+    "caption": "At its limit a machine finishes the job in hand and takes nothing new, until every part reads 8 degrees under.",
+    "panels": [
+     {
+      "icon": "flame",
+      "label": "At its limit"
+     },
+     {
+      "icon": "check",
+      "label": "Finish the job in hand"
+     },
+     {
+      "icon": "snow",
+      "label": "Take nothing new"
+     },
+     {
+      "icon": "thermometer",
+      "label": "8 under: work again"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**After a drop.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A rest after a drop",
+    "caption": "After a 255, every lane of the machine rests 60 seconds and the machine is read at once: hot, held; cool, back to work.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "A job ends 255"
+     },
+     {
+      "icon": "clock",
+      "label": "Lanes rest 60 s"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Read at once"
+     },
+     {
+      "icon": "check",
+      "label": "Cool: work again"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**On the screen.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Cards at 07:21",
+    "caption": "The cards at 07:21: boburner's 81, four under its limit of 85, is amber; calber's 50, whitewolf's 66.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "boburner",
+      "value": 81,
+      "note": "limit 85"
+     },
+     {
+      "label": "calber",
+      "value": 50,
+      "note": "limit 85"
+     },
+     {
+      "label": "whitewolf",
+      "value": 66,
+      "note": "limit 85"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Proof.** `tools/heat-check.sh`",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "heat-check: degrees under the limit",
+    "caption": "At the limit and 6 under, the machine is held; 16 under, past cool_by_c's 8, it takes work.",
+    "unit": "under",
+    "bars": [
+     {
+      "label": "at the\nlimit: held",
+      "value": 0
+     },
+     {
+      "label": "6 under:\nheld",
+      "value": 6
+     },
+     {
+      "label": "16 under:\nreleased",
+      "value": 16
+     }
+    ],
+    "ref": {
+     "value": 8,
+     "label": "cool_by_c, 8"
+    }
+   }
+  ]
+ },
+ {
+  "after": "**Not proved.** No real machine",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not proved on a real machine",
+    "caption": "The hold has run only against a stand-in sensor; boburner's card is nearest its limit; jaguaribe and bosporus were not read.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "A stand-in sensor"
+     },
+     {
+      "icon": "gpu",
+      "label": "boburner: 4 under"
+     },
+     {
+      "icon": "cross",
+      "label": "Two machines not read"
+     }
+    ]
+   }
+  ]
+ }
+]

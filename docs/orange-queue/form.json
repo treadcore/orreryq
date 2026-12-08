@@ -1,0 +1,1564 @@
+{
+ "name": "orange-queue",
+ "category": "the-fleet",
+ "series_title": "Why the Queue Turned Orange",
+ "one_line": "How a shared SSH connection the Mac kept closing, and a keeper that put jobs back without stopping them, left the fleet at a third of its rate and three cards busy with nothing.",
+ "prereqs": [
+  "idle-fleet",
+  "duty-cycle"
+ ],
+ "keywords": [
+  "SSH ControlMaster",
+  "exit code 255",
+  "requeue",
+  "leftover jobs",
+  "GPU island segments",
+  "fleet keeper",
+  "load average",
+  "temperature monitor"
+ ],
+ "tldr": "From 18:42 to 01:36 the Mac closed its shared SSH connection to the fleet's machines 123 times, and the keeper put 276 jobs back without stopping the copies already running: the fleet fell from 79 jobs an hour to 24, and no GPU segment finished after 18:21. The cause was not found that night; stopping a copy before its job goes back, and one lock an island, were built at 02:16.",
+ "question": "Why did the queue turn orange on the night of 14 November, with the fleet at a third of its rate and the CUDA cards finishing nothing?",
+ "summary": "From 18:42 on 14 November to 01:36 on 15 November the Mac closed its shared SSH connection to the fleet's machines 123 times, every four to six minutes. Each close ended every job on that machine with ssh's exit code 255; the keeper put each such job back on the queue, 276 times, and never stopped the copy still running. The copies piled up: at 01:55 columbia ran fifteen census jobs on eight cores (load 112), calber seven, and boburner's one card six crucible segments. The fleet finished 24 jobs an hour where it had finished 79, and no GPU segment finished after 18:21, because a segment needs 31 to 45 minutes and no connection lasted seven. The closes come from the Mac, two minutes after each five-minute housekeeping begins: 83 of the 276 put-backs fell in a 15-second window where 14 would by chance. The cause was not found that night. At 02:08 the 66 leftover process groups were stopped; at 02:16 the keeper began stopping a job's copy before putting it back, and each island's segment took a lock; at 07:19 the keeper began reading every machine's temperature and resting a machine's lanes for 60 seconds after a drop.",
+ "passes": [
+  {
+   "text": "Our fleet is a room of computers doing homework for one main computer, the Mac. The Mac talks to each one over a single line, and every job is a call on that line. One evening the Mac kept hanging up the line, every few minutes, all night. Each time, the Mac thought the job had stopped, so it handed it out again. But the computer never heard the hang-up: it kept doing the old job and started the new copy too. Soon one computer was doing fifteen jobs at once, and the graphics cards were busy all night with work nobody would ever collect. The bars on the screen turned orange. The hanging-up stopped by itself, but the extra jobs did not, until they were cleared away and the Mac learned to stop a job before handing it out again.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The night the queue turned orange",
+     "caption": "The big picture: the Mac drops its line to a machine, hands the job out again, and the first copy keeps running.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "The Mac hands out jobs"
+      },
+      {
+       "icon": "network",
+       "label": "One line a machine"
+      },
+      {
+       "icon": "cross",
+       "label": "The line drops"
+      },
+      {
+       "icon": "loop",
+       "label": "The job, handed out again"
+      },
+      {
+       "icon": "server",
+       "label": "The old copy runs on"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before the drops, and after the fix",
+     "caption": "A second picture: an ordinary day, the night of drops, cards busy for nothing, and the two fixes built at 02:16.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "An ordinary day"
+      },
+      {
+       "icon": "lightning",
+       "label": "Drops all night"
+      },
+      {
+       "icon": "gpu",
+       "label": "Cards busy for nothing"
+      },
+      {
+       "icon": "wrench",
+       "label": "Stop it, then resend"
+      },
+      {
+       "icon": "lock",
+       "label": "One copy an island"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties use the fleet's queue. Paul watches it on Orrery's pages. The keeper, one program on the Mac, gives each machine's lanes their jobs and runs each job as one ssh command. The planner decides what to queue next, and the housekeeping logs in to every machine every five minutes. Since 4 November every command to a machine rides one shared connection, held open by a small process on the Mac, the master. That night a master closed again and again. Every job on its machine ended at once with exit code 255; the keeper took that for a network fault, put the job back and started it again, up to three times, and filed it as failed the fourth, without ever stopping the copy still running. The copies piled up. A failed GPU segment failed the five or six queued behind it, and the card's lane then waited about half an hour for the planner.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the fleet's queue, and for what",
+     "caption": "UML use cases, the outside: Paul, the keeper, the planner and the housekeeping, and what each uses the queue for.",
+     "system": "The fleet's queue",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "house",
+       "label": "the housekeeping",
+       "side": "left"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "side": "right"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "fleet",
+       "label": "Read the Fleet page"
+      },
+      {
+       "id": "finish",
+       "label": "Finish, then out"
+      },
+      {
+       "id": "sample",
+       "label": "Log in to every machine"
+      },
+      {
+       "id": "run",
+       "label": "Run a job over ssh"
+      },
+      {
+       "id": "back",
+       "label": "Put a job back on 255"
+      },
+      {
+       "id": "chain",
+       "label": "Ask a fresh chain"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "fleet"
+      ],
+      [
+       "paul",
+       "finish"
+      ],
+      [
+       "keeper",
+       "run"
+      ],
+      [
+       "keeper",
+       "back"
+      ],
+      [
+       "planner",
+       "chain"
+      ],
+      [
+       "house",
+       "sample"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A drop, as the keeper handled it",
+     "caption": "UML activity, one level in: a master closes, every job on it ends 255, and the keeper puts it back with its first copy still running.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a master closes",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "every job on it ends",
+       "kind": "action",
+       "sub": "exit 255"
+      },
+      {
+       "id": "d",
+       "label": "fourth 255?",
+       "kind": "decision"
+      },
+      {
+       "id": "b",
+       "label": "put back, started again",
+       "kind": "action",
+       "sub": "276 times"
+      },
+      {
+       "id": "c",
+       "label": "first copy runs on",
+       "kind": "action",
+       "sub": "33 at 01:55"
+      },
+      {
+       "id": "f",
+       "label": "filed as failed",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "the chain behind fails",
+       "kind": "action",
+       "sub": "five or six"
+      },
+      {
+       "id": "e",
+       "label": "lane waits",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "label": "no"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "d",
+       "to": "f",
+       "label": "yes"
+      },
+      {
+       "from": "f",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The parts: work, in the keeper, runs each job as one ssh command through the master (ControlMaster auto, ControlPersist 10m); an exit of 255 sends the job back to the queue three times and files it failed the fourth; stop_remote, which ends the job's process group, ran only on a timeout, Stop and Remove. A segment finishes only if L ≥ T, where L is its connection's life and T its run time: T was 31 to 45 minutes, and saskatchewan's masters lived L = 331 to 399 s. With k copies on one card each runs k times slower, so T(k) = k × T₁, where T₁ = 31 minutes alone: five copies need 155. The timing: E = N × w / P, where N = 276 put-backs, w = 15 s the window and P = 300 s the housekeeping's period, gives E ≈ 14 by chance; 83 fell 110 to 125 s after a stamp.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, and what each hands the next",
+     "caption": "UML components, two levels in: the keeper and the housekeeping share one master a machine, and every job is a channel inside it.",
+     "parts": [
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "fleet-queue.py"
+      },
+      {
+       "id": "house",
+       "label": "the housekeeping",
+       "sub": "power.py, growth.py"
+      },
+      {
+       "id": "master",
+       "label": "the master",
+       "sub": "ControlMaster auto"
+      },
+      {
+       "id": "sshd",
+       "label": "sshd",
+       "sub": "on the machine"
+      },
+      {
+       "id": "job",
+       "label": "the job's group",
+       "sub": "ID.pid"
+      },
+      {
+       "id": "queue",
+       "label": "the queue",
+       "sub": "queue/, failed/"
+      }
+     ],
+     "links": [
+      {
+       "from": "keeper",
+       "to": "master",
+       "label": "one ssh a job"
+      },
+      {
+       "from": "house",
+       "to": "master",
+       "label": "each 5 min"
+      },
+      {
+       "from": "master",
+       "to": "sshd",
+       "label": "one connection"
+      },
+      {
+       "from": "sshd",
+       "to": "job",
+       "label": "channels"
+      },
+      {
+       "from": "keeper",
+       "to": "queue",
+       "label": "255: back"
+      }
+     ],
+     "system": "The Mac and one machine",
+     "formulas": [
+      [
+       "L ≥ T",
+       "a segment needs its connection to outlive it"
+      ],
+      [
+       "T(k) = k × T₁",
+       "k copies on one card, each at 1/k speed"
+      ],
+      [
+       "E = N × w / P ≈ 14",
+       "put-backs a 15 s window holds by chance"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One job, two copies",
+     "caption": "UML sequence, the innermost level: the master closes, the keeper runs the job again, and the first copy runs on until the stop built at 02:16.",
+     "lifelines": [
+      {
+       "id": "keeper",
+       "label": "the keeper"
+      },
+      {
+       "id": "master",
+       "label": "the master"
+      },
+      {
+       "id": "c1",
+       "label": "first copy"
+      },
+      {
+       "id": "c2",
+       "label": "second copy"
+      }
+     ],
+     "messages": [
+      {
+       "from": "keeper",
+       "to": "master",
+       "label": "run the job"
+      },
+      {
+       "from": "master",
+       "to": "c1",
+       "label": "start, own group"
+      },
+      {
+       "from": "master",
+       "to": "keeper",
+       "label": "closed: exit 255",
+       "reply": true
+      },
+      {
+       "from": "keeper",
+       "to": "master",
+       "label": "put back, run again"
+      },
+      {
+       "from": "master",
+       "to": "c2",
+       "label": "start a second copy"
+      },
+      {
+       "from": "keeper",
+       "to": "c1",
+       "label": "since 02:16: stop it first"
+      }
+     ],
+     "formulas": [
+      [
+       "L = 331 to 399 s",
+       "a master's life on saskatchewan, 01:10 to 01:36"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "What was measured, all of it by reading: the keeper's events, counted by the hour from 15:00 on 14 November to 01:00 on 15 November (Table III); ps on each machine against the keeper's running jobs at 01:55 (Table IV); nvidia-smi on each card at 01:43; saskatchewan's own log of the keeper's connections, accepted and closed; the power sample's start stamps against the 276 put-backs; and, after the fixes, two check scripts on real jobs, one for leftovers and one for heat.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value",
+    "Source"
+   ],
+   "rows": [
+    [
+     "Masters closed, 18:42 to 01:36",
+     "123",
+     "events.jsonl"
+    ],
+    [
+     "Jobs put back on ssh's 255",
+     "276",
+     "events.jsonl"
+    ],
+    [
+     "Jobs done an hour, before and during",
+     "79 and 24",
+     "events.jsonl"
+    ],
+    [
+     "A master's life on saskatchewan",
+     "331 to 399 s",
+     "its sshd log"
+    ],
+    [
+     "Put-backs 110 to 125 s after a power stamp",
+     "83 (14 by chance)",
+     "power.py's stamps"
+    ],
+    [
+     "Leftovers at 01:55",
+     "22 census jobs, 11 crucible processes",
+     "ps, nvidia-smi"
+    ],
+    [
+     "Leftover groups stopped at 02:08",
+     "66",
+     "Section XII"
+    ],
+    [
+     "Writers after a closed connection, before and after fix 1",
+     "2 and 1",
+     "leftover-check.sh"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Jobs done each hour, 18:00 to 01:00",
+    "caption": "Jobs done each hour from Table III, against the 79 an hour of the eight hours before the first drop.",
+    "unit": "jobs",
+    "bars": [
+     {
+      "label": "18:00",
+      "value": 62
+     },
+     {
+      "label": "19:00",
+      "value": 34
+     },
+     {
+      "label": "20:00",
+      "value": 18
+     },
+     {
+      "label": "21:00",
+      "value": 20
+     },
+     {
+      "label": "22:00",
+      "value": 23
+     },
+     {
+      "label": "23:00",
+      "value": 24
+     },
+     {
+      "label": "00:00",
+      "value": 24
+     },
+     {
+      "label": "01:00",
+      "value": 17
+     }
+    ],
+    "ref": {
+     "value": 79,
+     "label": "79 an hour before 18:42"
+    }
+   },
+   {
+    "kind": "bars",
+    "title": "A segment's time with k copies on one card",
+    "caption": "The report's relation run forward: k copies on one card each run at one k-th of the speed, so need k times 31 minutes; no master lived seven.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "1 copy",
+      "value": 31
+     },
+     {
+      "label": "2",
+      "value": 62
+     },
+     {
+      "label": "3",
+      "value": 93
+     },
+     {
+      "label": "4",
+      "value": 124
+     },
+     {
+      "label": "5",
+      "value": 155
+     },
+     {
+      "label": "6",
+      "value": 186
+     }
+    ],
+    "ref": {
+     "value": 6.65,
+     "label": "a master's longest life, 399 s"
+    }
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured numbers in Table III: the jobs done each hour from 18:00 to 01:00, beside the 79 an hour of the eight hours before. Fig. T2 is a simulation from the report's own relation that k copies on one card each run k times slower: T(k) = k × 31 minutes for one to six copies, the six boburner's card held at 01:55, against the longest life of a master measured on saskatchewan, 399 seconds, about 6.65 minutes."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "after": "And, while this was being measured",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Paul's questions at 01:39",
+     "caption": "Paul's questions at 01:39: why so orange, did it repair itself, what work runs, why the CUDA is idle, and what it waited on.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Why so orange?"
+      },
+      {
+       "icon": "wrench",
+       "label": "Did it self-repair?"
+      },
+      {
+       "icon": "list",
+       "label": "What work occurs?"
+      },
+      {
+       "icon": "gpu",
+       "label": "Why no CUDA?"
+      },
+      {
+       "icon": "clock",
+       "label": "Waiting on what?"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Three different oranges",
+     "caption": "Three different things are orange: load bars past ninety percent, the Timeline's failed or sent back, and machines a person set aside.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "Load bars: amber past 90%"
+      },
+      {
+       "icon": "flag",
+       "label": "Timeline: failed or sent back"
+      },
+      {
+       "icon": "person",
+       "label": "Machines set aside"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the reader needs: the keeper, a lane, the shared connection",
+   "after": "The keeper reads 255 as",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "A job is one ssh command",
+     "caption": "UML components: the keeper's lanes take jobs from the queue, run each as one ssh command, and file it by its exit code.",
+     "parts": [
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "on the Mac"
+      },
+      {
+       "id": "queue",
+       "label": "queue/"
+      },
+      {
+       "id": "lane",
+       "label": "a lane",
+       "sub": "a thread"
+      },
+      {
+       "id": "machine",
+       "label": "the machine"
+      },
+      {
+       "id": "filed",
+       "label": "done/ or failed/"
+      }
+     ],
+     "links": [
+      {
+       "from": "keeper",
+       "to": "lane",
+       "label": "one or two a machine"
+      },
+      {
+       "from": "queue",
+       "to": "lane",
+       "label": "takes a job"
+      },
+      {
+       "from": "lane",
+       "to": "machine",
+       "label": "one ssh"
+      },
+      {
+       "from": "machine",
+       "to": "lane",
+       "label": "exit code"
+      },
+      {
+       "from": "lane",
+       "to": "filed",
+       "label": "files it"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A job's life in the keeper",
+     "caption": "UML state: a job runs and ends done, or on 255 goes back to the queue three times and is filed failed the fourth.",
+     "states": [
+      {
+       "id": "queued",
+       "label": "queued",
+       "initial": true
+      },
+      {
+       "id": "running",
+       "label": "running"
+      },
+      {
+       "id": "done",
+       "label": "done",
+       "final": true
+      },
+      {
+       "id": "failed",
+       "label": "failed",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "queued",
+       "to": "running",
+       "label": "a lane takes it"
+      },
+      {
+       "from": "running",
+       "to": "done",
+       "label": "ends"
+      },
+      {
+       "from": "running",
+       "to": "queued",
+       "label": "255, up to 3 times"
+      },
+      {
+       "from": "running",
+       "to": "failed",
+       "label": "fourth 255"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. What type of work occurs",
+   "after": "Beside the jobs: the **planner**",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Jobs done, by kind, all time",
+     "caption": "The jobs done, by kind, all time: weights trials 44,580, crucible segments 7,832, census reads 4,546.",
+     "unit": "jobs",
+     "bars": [
+      {
+       "label": "weights",
+       "value": 44580
+      },
+      {
+       "label": "crucible",
+       "value": 7832
+      },
+      {
+       "label": "census",
+       "value": 4546
+      },
+      {
+       "label": "prepare",
+       "value": 969
+      },
+      {
+       "label": "families,\ngauntlet",
+       "value": 449
+      },
+      {
+       "label": "record,\ntrain, net",
+       "value": 217
+      },
+      {
+       "label": "promote",
+       "value": 46
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Beside the jobs",
+     "caption": "Beside the jobs: the planner's passes and the housekeeping; the power sample and growth each open an ssh to every machine.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Planner: about once a minute"
+      },
+      {
+       "icon": "chart",
+       "label": "Analysis: each ten minutes"
+      },
+      {
+       "icon": "net",
+       "label": "Nets, growth: each five"
+      },
+      {
+       "icon": "plug",
+       "label": "Power sample: each five"
+      },
+      {
+       "icon": "network",
+       "label": "An ssh to every machine"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. What happened",
+   "after": "In the eight hours before 18:42",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Jobs done an hour",
+     "caption": "The fleet's rate: 635 jobs in the eight hours before the first drop, 79 an hour; 163 from then to the last, 24 an hour.",
+     "unit": "jobs an hour",
+     "bars": [
+      {
+       "label": "before 18:42",
+       "value": 79
+      },
+      {
+       "label": "18:42 to 01:36",
+       "value": 24
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The failures, by what ended them",
+     "caption": "Of the failures, 85 waited on a failed job; of the 72 filed with their own code since 18:30, 55 ended on 255 and 17 on 1.",
+     "unit": "jobs",
+     "bars": [
+      {
+       "label": "waited on a\nfailed job",
+       "value": 85
+      },
+      {
+       "label": "255, the\nfourth try",
+       "value": 55
+      },
+      {
+       "label": "exit code 1",
+       "value": 17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Why it is orange",
+   "after": "The bar beside each machine",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Load at 01:55, against the cores",
+     "caption": "The load at 01:55 against each machine's cores: columbia 112 on eight, calber 60 on eight, whitewolf 24 on eight.",
+     "unit": "load",
+     "bars": [
+      {
+       "label": "columbia",
+       "value": 112,
+       "note": "8 cores"
+      },
+      {
+       "label": "calber",
+       "value": 60,
+       "note": "8 cores"
+      },
+      {
+       "label": "whitewolf",
+       "value": 24,
+       "note": "8 cores"
+      },
+      {
+       "label": "boburner",
+       "value": 18,
+       "note": "16 cores"
+      },
+      {
+       "label": "saskat-\nchewan",
+       "value": 22,
+       "note": "24 cores"
+      },
+      {
+       "label": "bosporus",
+       "value": 9,
+       "note": "24 cores"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "How fifteen jobs fill eight cores",
+     "caption": "A census job starts as many games as the machine has cores, so a machine carrying fifteen runs fifteen times its cores.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "A census asks nproc"
+      },
+      {
+       "icon": "cpu",
+       "label": "Starts that many games"
+      },
+      {
+       "icon": "queue",
+       "label": "Fifteen on columbia"
+      },
+      {
+       "icon": "flame",
+       "label": "Fifteen times its cores"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Why the CUDA is not computing, and what it waited on",
+   "after": "Eight rounds on calber-cuda",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "One card's round, calber-cuda",
+     "caption": "UML state of one card's round: three or four tries, then failed, the chain behind it failed, then half an hour idle for the planner.",
+     "states": [
+      {
+       "id": "run",
+       "label": "segment running",
+       "initial": true
+      },
+      {
+       "id": "back",
+       "label": "put back"
+      },
+      {
+       "id": "failed",
+       "label": "chain failed"
+      },
+      {
+       "id": "idle",
+       "label": "lane idle"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "run",
+       "to": "back",
+       "label": "a drop"
+      },
+      {
+       "from": "back",
+       "to": "run",
+       "label": "again"
+      },
+      {
+       "from": "back",
+       "to": "failed",
+       "label": "4th 255"
+      },
+      {
+       "from": "failed",
+       "to": "idle"
+      },
+      {
+       "from": "idle",
+       "to": "run",
+       "label": "new chain"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Crucible processes on each card, 01:43",
+     "caption": "At 01:43 each card read one hundred percent: five processes on boburner's, three each on whitewolf's and calber's; only one was the keeper's.",
+     "unit": "processes",
+     "bars": [
+      {
+       "label": "boburner",
+       "value": 5,
+       "note": "1 the keeper's"
+      },
+      {
+       "label": "whitewolf",
+       "value": 3,
+       "note": "0 the keeper's"
+      },
+      {
+       "label": "calber",
+       "value": 3,
+       "note": "0 the keeper's"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Where the drops come from",
+   "after": "1. **It is the connection, not the job.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How the search narrowed",
+     "caption": "UML activity of the search: the connection, every job at once, closed by the Mac, not the network or new code, timed to the housekeeping.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "255 on every put-back",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "every job at once",
+       "kind": "action",
+       "sub": "one master"
+      },
+      {
+       "id": "b",
+       "label": "the Mac closes it",
+       "kind": "action",
+       "sub": "the machines' logs"
+      },
+      {
+       "id": "c",
+       "label": "not network, lease, sleep",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "not new code",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "two minutes after power.py",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "cause not established",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Put-backs 110 to 125 s after a stamp",
+     "caption": "Of the 276 put-backs, 83 fell 110 to 125 seconds after a power sample began; spread evenly, 14 would.",
+     "unit": "put-backs",
+     "bars": [
+      {
+       "label": "measured",
+       "value": 83
+      },
+      {
+       "label": "by chance",
+       "value": 14
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Did it repair itself",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What stopped, and what did not",
+     "caption": "The drops stopped at 01:36 by themselves; the 33 leftover jobs did not, and with the cause unknown it could start again.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Drops stopped, 01:36"
+      },
+      {
+       "icon": "clock",
+       "label": "Twenty quiet minutes"
+      },
+      {
+       "icon": "cross",
+       "label": "33 leftovers still running"
+      },
+      {
+       "icon": "flame",
+       "label": "columbia far over its cores"
+      },
+      {
+       "icon": "lightning",
+       "label": "It can start again"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Leftover jobs at 01:55, by machine",
+     "caption": "The 33 leftover jobs at 01:55, census and crucible together: columbia 14, calber 9, whitewolf 5, boburner 5.",
+     "unit": "jobs",
+     "bars": [
+      {
+       "label": "columbia",
+       "value": 14,
+       "note": "census"
+      },
+      {
+       "label": "calber",
+       "value": 9,
+       "note": "6 census, 3 crucible"
+      },
+      {
+       "label": "whitewolf",
+       "value": 5,
+       "note": "2 census, 3 crucible"
+      },
+      {
+       "label": "boburner",
+       "value": 5,
+       "note": "crucible"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Recommendations",
+   "after": "1. **A job put back is stopped where it ran, first.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Recommendation 1: stop, then put back",
+     "caption": "UML activity of the first recommendation: on 255, stop the copy where it ran before the job goes back; an unreachable machine's pid file waits.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a job ends 255",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "stop it where it ran",
+       "kind": "action",
+       "sub": "stop_remote"
+      },
+      {
+       "id": "d",
+       "label": "machine answered?",
+       "kind": "decision"
+      },
+      {
+       "id": "b",
+       "label": "copy stopped",
+       "kind": "action"
+      },
+      {
+       "id": "w",
+       "label": "pid file waits",
+       "kind": "action",
+       "sub": "for the next lane"
+      },
+      {
+       "id": "q",
+       "label": "back to queue/",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "one copy runs",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "w",
+       "label": "no"
+      },
+      {
+       "from": "b",
+       "to": "q"
+      },
+      {
+       "from": "w",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The first five, in order of worth",
+     "caption": "The recommendations in the order of their worth: stop, then put back; a lock an island; the end kept; health; a connection of its own.",
+     "panels": [
+      {
+       "icon": "wrench",
+       "label": "1. Stop, then put back"
+      },
+      {
+       "icon": "lock",
+       "label": "2. One segment an island"
+      },
+      {
+       "icon": "disk",
+       "label": "3. The end kept on the machine"
+      },
+      {
+       "icon": "eye",
+       "label": "4. Health sees leftovers"
+      },
+      {
+       "icon": "network",
+       "label": "5. Housekeeping: its own line"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. What Paul decides",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three decisions for Paul",
+     "caption": "Three decisions for Paul: stop the leftovers now, which fixes to build and in what order, and whether two machines come back.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "Stop the leftovers now?"
+      },
+      {
+       "icon": "list",
+       "label": "Which fixes, in what order?"
+      },
+      {
+       "icon": "server",
+       "label": "bosporus, jaguaribe: back?"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Small and safe, or a day's work",
+     "caption": "Recommendations one and two are small and safe to build first; three is a day's work with a check script of its own.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "1 and 2: small, safe"
+      },
+      {
+       "icon": "clock",
+       "label": "3: a day's work"
+      },
+      {
+       "icon": "code",
+       "label": "3: its own check script"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. What this report did not do",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What was not done",
+     "caption": "What the report did not do: find the cause, read the islands' states, check macmini, or measure more than one night.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "The cause: not found"
+      },
+      {
+       "icon": "disk",
+       "label": "Island states: not read"
+      },
+      {
+       "icon": "laptop",
+       "label": "macmini: not checked"
+      },
+      {
+       "icon": "clock",
+       "label": "One night measured"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Searched one day back",
+     "caption": "The eight days of events before the night were searched only as far as the day before, which was clean.",
+     "panels": [
+      {
+       "icon": "book",
+       "label": "Eight days of events"
+      },
+      {
+       "icon": "search",
+       "label": "Searched: the day before"
+      },
+      {
+       "icon": "check",
+       "label": "The day before: clean"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. Addendum, 02:08 to 02:17 the same night: the leftovers stopped, 1 and 2 built",
+   "after": "**The leftovers.**",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Leftover groups stopped at 02:08",
+     "caption": "At 02:08 the leftovers were stopped, 66 process groups: 10 on boburner, 6 on whitewolf, 22 on calber, 28 on columbia.",
+     "unit": "groups",
+     "bars": [
+      {
+       "label": "boburner",
+       "value": 10
+      },
+      {
+       "label": "whitewolf",
+       "value": 6
+      },
+      {
+       "label": "calber",
+       "value": 22
+      },
+      {
+       "label": "columbia",
+       "value": 28
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What a leftover is",
+     "caption": "A job on a machine is two process groups; one not named by a running job's pid file, older than ninety seconds, is a leftover.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "The wrapper ssh started"
+      },
+      {
+       "icon": "box",
+       "label": "The job's own group"
+      },
+      {
+       "icon": "document",
+       "label": "Its number in ID.pid"
+      },
+      {
+       "icon": "check",
+       "label": "Live: a job in running/"
+      },
+      {
+       "icon": "cross",
+       "label": "Older than\n90 s: stopped"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIII. Addendum, 07:25 the same morning: the temperature is read, and a drop is followed by a rest",
+   "after": "**The monitor",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The temperature monitor",
+     "caption": "UML components of the monitor: every two minutes the keeper reads each machine's sensors and card over a connection of its own.",
+     "parts": [
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "take_heat"
+      },
+      {
+       "id": "conn",
+       "label": "its own connection",
+       "sub": "ControlPath=none"
+      },
+      {
+       "id": "hwmon",
+       "label": "hwmon sensors",
+       "sub": "and their limits"
+      },
+      {
+       "id": "smi",
+       "label": "nvidia-smi",
+       "sub": "the card"
+      },
+      {
+       "id": "temps",
+       "label": "temps.json",
+       "sub": "and temps.jsonl"
+      },
+      {
+       "id": "health",
+       "label": "health",
+       "sub": "the heat line"
+      }
+     ],
+     "links": [
+      {
+       "from": "keeper",
+       "to": "conn",
+       "label": "each 120 s"
+      },
+      {
+       "from": "conn",
+       "to": "hwmon",
+       "label": "CPU"
+      },
+      {
+       "from": "conn",
+       "to": "smi",
+       "label": "card"
+      },
+      {
+       "from": "keeper",
+       "to": "temps",
+       "label": "last reading"
+      },
+      {
+       "from": "temps",
+       "to": "health",
+       "label": "heat"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A drop, then a rest",
+     "caption": "UML activity of a drop: every lane of the machine rests a minute and it is read at once; hot, it is held until eight degrees under.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a job ends 255",
+       "kind": "start"
+      },
+      {
+       "id": "r",
+       "label": "every lane rests",
+       "kind": "action",
+       "sub": "60 s"
+      },
+      {
+       "id": "m",
+       "label": "the machine is read",
+       "kind": "action",
+       "sub": "at once"
+      },
+      {
+       "id": "d",
+       "label": "hot?",
+       "kind": "decision"
+      },
+      {
+       "id": "h",
+       "label": "held, cooling",
+       "kind": "action",
+       "sub": "until 8 under"
+      },
+      {
+       "id": "c",
+       "label": "after the minute",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "takes work again",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "h",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "c",
+       "label": "no"
+      },
+      {
+       "from": "h",
+       "to": "e"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "Since 4 November every ssh to a fleet machine",
+   "done": "every job rides one shared connection",
+   "next": "what the keeper does with a 255",
+   "icon": "network"
+  },
+  {
+   "after": "No machine was short of memory",
+   "done": "loads far over the cores, from leftovers",
+   "next": "the orange that is not the fault",
+   "icon": "flag"
+  },
+  {
+   "after": "Only boburner's 1740 is a segment",
+   "done": "the cards busy with written-off copies",
+   "next": "what the lanes waited on",
+   "icon": "gpu"
+  },
+  {
+   "after": "1. **It is the connection, not the job.**",
+   "done": "seven measurements narrowed the search",
+   "next": "what is established, and what is not",
+   "icon": "search"
+  },
+  {
+   "after": "**2, built",
+   "done": "leftovers stopped, fixes 1 and 2 built",
+   "next": "what was proved, and what was not",
+   "icon": "check"
+  },
+  {
+   "after": "Nothing read a temperature before this.",
+   "done": "a night of heat nobody saw",
+   "next": "the monitor that reads it now",
+   "icon": "thermometer"
+  },
+  {
+   "after": "**After a drop.**",
+   "done": "hot machines cool; a drop brings a rest",
+   "next": "the screen, the proof, and what is open",
+   "icon": "fan"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "six on boburner-cuda, and not one segment done in seven and a half hours on three cards.",
+   "note": "Table V shows six rounds on calber-cuda, not eight: the chains headed by 3646, 3652, 3658, 3664, 3671 and 3678, each a head and five or six behind it (6 + 6 + 6 + 7 + 7 + 6 = 38 segments), cover 3646 to 3683, and 3684 is the segment calber-cuda ran at 02:17."
+  },
+  {
+   "find": "and 17 on an exit code of 1.",
+   "note": "Table III's Failed column sums to 156 from 18:00 to 01:00 (1 + 18 + 21 + 25 + 28 + 17 + 25 + 21), two fewer than the 158 failures this paragraph counts; and 85 + 72 is 157."
+  }
+ ],
+ "update": "Later work found the cause this report left open. On 18 November, *Keeping the Room* (Section XIX) found that an ssh server allows ten sessions on one connection and refuses the eleventh, writing \"no more sessions\" in its log while the Mac reads exit 255, which the queue takes for an unreachable host: the queue's jobs and every housekeeping tool shared one connection a machine, and with the app open and asking, the count went past ten. whitewolf's log has \"no more sessions\" in the hours of 14 November's incident, in the hours the app was open on the 17th and 18th, and in no others. The housekeeping tools now share a second connection of their own, as recommendation 5 asked. The same day, *The Same Application Tomorrow* found a second refusal, macOS's local network policy turning away the ssh connections Orrery.app opened, and gave Orrery a signing identity of its own. *The Orrery Q Process* (19 November) cites this report for the ten sessions a connection."
+}

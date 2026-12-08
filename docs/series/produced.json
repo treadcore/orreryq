@@ -666,8 +666,26 @@
   "ready": true
  },
  "firmware": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/firmware/firmware-sheet.png",
+   "text": "firmware-read-along.mp4: ok\n        78:32, 1280x720 at 15 frames a second, h264 yuv420p, 182.6 MB, 310 kbit/s\n        contact sheet, a frame every 157.1 s: /Users/user/code/orrery/output/youtube/firmware/firmware-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 04:16",
+   "mb": 182.6,
+   "path": "output/youtube/firmware/firmware-read-along.mp4",
+   "render_s": 1262,
+   "said": "/Users/user/code/orrery/output/youtube/firmware/firmware-read-along.mp4: 78:31, 35 films played, 178299 KB (the page 63162 px, 180 words a minute, read by tinyvoca:sf1 (tables kokoro:am_michael, figures kitten:expr-voice-2-f): 247 blocks spoken, latest 0.00s late)",
+   "seconds": 4712.5
+  },
   "film_error": null,
   "film_tried": null,
+  "hear": {
+   "lines_over": 51,
+   "text": "voice: heard 247 lines, 15.1% of words wrong overall; 51 lines over 25%\n  300.0% at 3237.7s  said: saskatchewan\n                       heard: saas catch one\n  300.0% at  549.1s  said: ssds\n                       heard: assess d s\n  200.0% at 3268.1s  said: whitewolf\n                       heard: white wolf\n  120.0% at 2579.3s  said: doas apk add intel ucode\n                       heard: dose app can add tell you code\n   77.8% at 3777.4s  said: twenty fwupd ata plugin libfwupdplugin documentation lvfs vendor list\n                       heard: twenty fwapped auto plug in libfor plug in documentation lvfs vendor list\n   75.0% at 3273.9s  said: apply fwupds dbx update\n                       heard: apply fl din against update\n   71.4% at  538.2s  said: columbia hex f to hex two one\n                       heard: colombia hex f two hex two one to hex two one\n   64.7% at 2582.8s  said: a sed that makes each installed entrys initrd initramfs lts into initrd intel ucode img initramfs lts\n                       heard: a set that makes each installed entries in ittered in a trampceltius into initered intel ucode img in a trampceltius\n   58.8% at 3606.7s  said: seven computerbase fehlerhafte firmware f r ssd eight hundred fifty pro zur ckgezogen feb two thousand fifteen\n                       heard: seven computer base fellar haft firmware fur ssd eight hundred fifty proz rekazogan february two thousand fifteen\n   57.1% at   50.8s  said: abstract t l d r question summary\n                 ",
+   "wrong_pct": 15.1
+  },
   "lines": {
    "blocks": 197,
    "films": 35,
@@ -776,7 +794,7 @@
    "words": 6848
   },
   "page": "orrery/docs/forward-lab-report.html",
-  "page_built": "2026-12-08 04:05",
+  "page_built": "2026-12-08 04:19",
   "ready": true
  },
  "full-card": {
@@ -789,6 +807,16 @@
   "page": "orrery/docs/full-card-lab-report.html",
   "page_built": "2026-12-08 00:08",
   "ready": true
+ },
+ "hearth": {
+  "lines": {
+   "blocks": 114,
+   "films": 31,
+   "spoken": 110,
+   "words": 4918
+  },
+  "page": "orrery/docs/hearth-lab-report.html",
+  "page_built": "2026-12-08 04:35"
  },
  "hearth-regulation": {
   "page": "orrery/docs/hearth-regulation-lab-report.html",
@@ -966,6 +994,17 @@
   },
   "page": "orrery/docs/one-rule-lab-report.html",
   "page_built": "2026-12-08 00:15",
+  "ready": true
+ },
+ "orange-queue": {
+  "lines": {
+   "blocks": 109,
+   "films": 35,
+   "spoken": 108,
+   "words": 6270
+  },
+  "page": "orrery/docs/orange-queue-lab-report.html",
+  "page_built": "2026-12-08 04:34",
   "ready": true
  },
  "outgrowing": {
