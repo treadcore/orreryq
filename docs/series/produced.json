@@ -414,10 +414,11 @@
    "blocks": 170,
    "films": 45,
    "spoken": 166,
-   "words": 7725
+   "words": 7720
   },
   "page": "copal-forms/docs/fleet-lab-report.html",
-  "page_built": "2026-12-08 13:52"
+  "page_built": "2026-12-08 13:53",
+  "ready": true
  },
  "copal-integration": {
   "lines": {
