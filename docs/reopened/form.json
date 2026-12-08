@@ -1,0 +1,1915 @@
+{
+ "name": "reopened",
+ "category": "the-brain",
+ "series_title": "Eight Old Rules, Reopened as Trial Runs",
+ "one_line": "How eight old rules of the training line were set aside or changed as trial runs that can be undone, and the one fault the review found in the day's own work.",
+ "prereqs": [
+  "whole-line",
+  "forward",
+  "checked"
+ ],
+ "keywords": [
+  "trial runs",
+  "reversible configuration",
+  "cost accounting",
+  "selection bias",
+  "sequential testing",
+  "proportional limits",
+  "Goodhart's law",
+  "code review"
+ ],
+ "tldr": "Eight old rules of the training line were reopened as trial runs: six set aside, among them a transform rotation that took 9.7% of the CPU hours for patches no promotion could take, and two changed, the trade limit now growing with the gain and the first read raised from 55 to 150 seeds. The review found one fault: one held-out read at z 2.5 passed a trial truly worth +0.3 only four times in a hundred, so a promising read is now read on, up to six reads.",
+ "question": "Which of the training line's old rules still earned what they cost, and what did the review find once they were set aside or changed as trial runs?",
+ "summary": "Every Block Checked ended with eight rules questioned, and Paul's answer was to do them as trial runs, each a value or a line of configuration with its way back written beside it. Six rules were set aside. The transform rotation took 9.7% of the CPU machines' hours, 1,496 jobs in three days, making patches the game cannot load. Fifteen clone rounds shipped no clone; the best, round 8, read +2.11 ± 1.99 against the Scholar. Boburner's island made fourteen milestones that read −6.78 a seat on average in the game, where calber's eight read +0.17 and one was shipped. The rule of a dial moved again fired twice in a week; the anchor reads gave way to the yardstick and a line that comes off; the hold on w_pos_fortify 0.4 dated from game 4. Two rules were changed. The trade limit is 2.5 floors up to a gain of +1.0 a seat and grows in proportion past it, so w_smooth = 0.525 at +3.3, giving up 4.7 floors, is within 8.25. The first read is 150 seeds where it was 55, since (8.1 ÷ 4.9)² = 2.7. The review found one fault: with the held-out bar at z 2.5 and one read of 400 seeds, good to 0.40 a seat, only a read of +1.0 could pass, and a trial truly worth +0.3 passed four times in a hundred; a promising, undecided read is now read on, up to six reads and 2,400 seeds, good to 0.17. With the trade rule changed, w_smooth = 0.525 can reach main by itself, at about half a point of kills less deaths a seat.",
+ "passes": [
+  {
+   "text": "Many computers play a game over and over to teach a tank's brain to play better. Over the weeks, people wrote rules for how the computers work, and some old rules no longer helped. So eight old rules were tried a new way, each with a note on how to put it back. Six rules were stopped. One made the computers build pieces the game could not use. One kept making copies of a brain that were never better. One computer's practice field made brains that lost in the real game. Two rules were changed: a brain that scores much more may now fight a little worse, and each new idea is tested on more games. Then everything was checked again, and one mistake was found: a good idea had almost no chance to pass. Now a promising idea gets more turns before it is judged.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Old rules, tried a new way",
+     "caption": "The big picture: computers teach a tank's brain, and eight old rules are tried a new way, each able to go back.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Computers teach a tank"
+      },
+      {
+       "icon": "list",
+       "label": "Eight old rules"
+      },
+      {
+       "icon": "wrench",
+       "label": "Each tried a new way"
+      },
+      {
+       "icon": "loop",
+       "label": "Each can be put back"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What was stopped, changed and checked",
+     "caption": "A second picture: six rules stopped, two changed, everything checked again, one mistake found, and good ideas given more turns.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Six old rules stopped"
+      },
+      {
+       "icon": "scale",
+       "label": "Two rules changed"
+      },
+      {
+       "icon": "search",
+       "label": "Everything checked again"
+      },
+      {
+       "icon": "bug",
+       "label": "One mistake found"
+      },
+      {
+       "icon": "loop",
+       "label": "Good ideas get more turns"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The search reads trials, changes to the game brain's dials, in seeded games on the CPU machines. A trial that passes its first read, its stages and a held-out read becomes a generation on the line, which the proof reads against treadcore's main. Eight rules of this search were reopened as trial runs, each with its way back written beside it. Six were set aside: the transform rotation, a tenth of the CPU hours spent on patches the game cannot load; fifteen clone rounds, none shipped; boburner's island, whose milestones lost in the game; the rule for a dial moved again; the anchor reads, now the yardstick's job; and an old hold on one dial. Two were changed: a larger gain may give up more in fights, and the first read is 150 seeds. The review found that one held-out read at the new bar could pass almost nothing, so a promising read is now read on.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the line's rules, and for what",
+     "caption": "UML use cases, the outside: Paul, the planner, the fleet and the cards, and what each uses the line's rules for.",
+     "system": "the line's rules",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      },
+      {
+       "id": "cards",
+       "label": "the cards",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask for trial runs"
+      },
+      {
+       "id": "undo",
+       "label": "Undo a trial by a value"
+      },
+      {
+       "id": "plan",
+       "label": "Plan reads from the values"
+      },
+      {
+       "id": "read",
+       "label": "Run first and held-out reads"
+      },
+      {
+       "id": "proof",
+       "label": "Read the line's proof"
+      },
+      {
+       "id": "mile",
+       "label": "Make island milestones"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "paul",
+       "undo"
+      ],
+      [
+       "planner",
+       "plan"
+      ],
+      [
+       "fleet",
+       "read"
+      ],
+      [
+       "fleet",
+       "proof"
+      ],
+      [
+       "cards",
+       "mile"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A trial's road through the reads",
+     "caption": "UML activity, one level in: a trial is first read, read on in stages, read held out, and then weighed by the trade rule.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a trial asked",
+       "kind": "start"
+      },
+      {
+       "id": "first",
+       "label": "first read",
+       "sub": "150 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "stages",
+       "label": "stages read on",
+       "sub": "to 1,140 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "held",
+       "label": "held-out read",
+       "sub": "400 seeds, up to six",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "past z 2.5?",
+       "kind": "decision"
+      },
+      {
+       "id": "trade",
+       "label": "trade rule",
+       "sub": "limit by the gain",
+       "kind": "action"
+      },
+      {
+       "id": "no",
+       "label": "not a candidate",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "decided",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "first"
+      },
+      {
+       "from": "first",
+       "to": "stages"
+      },
+      {
+       "from": "stages",
+       "to": "held"
+      },
+      {
+       "from": "held",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "trade",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "no",
+       "label": "no"
+      },
+      {
+       "from": "trade",
+       "to": "e"
+      },
+      {
+       "from": "no",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The trade limit L, in floors of 0.10 kills less deaths, is 2.5 while the held-out gain g ≤ G, and L = 2.5 × g ÷ G past it, with G = trade_gain = 1.0: at g = 3.3, L = 8.25, and w_smooth = 0.525 gives up 4.7. A read's z for a true gain δ is z = δ × √n ÷ σ, n the seeds and σ a seed's swing; at σ = 8.1, not 4.9, the same design wants (8.1 ÷ 4.9)² = 2.7 times the seeds: 150 for 55. A held-out read of n = 400 has an error e = σ ÷ √n, about 0.40, and passes when z = μ ÷ e ≥ 2.5, μ its mean: it must say +1.0, and a true +0.3, at z ≈ 0.74, passes 4 in 100. Now a pooled z from 1.0 to 2.5 is read on, up to six reads: n = 2,400, e ≈ 0.17.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The planner's parts the trial runs move",
+     "caption": "UML components, two levels in: the values and the planner's functions that the trial runs moved, and what each hands the next.",
+     "system": "orrery's planner",
+     "parts": [
+      {
+       "id": "tune",
+       "label": "tuning.json",
+       "sub": "the values"
+      },
+      {
+       "id": "plan",
+       "label": "plan.json",
+       "sub": "seeds 150"
+      },
+      {
+       "id": "seq",
+       "label": "sequential()",
+       "sub": "stages 150 to 1,140"
+      },
+      {
+       "id": "held",
+       "label": "held_more_jobs()",
+       "sub": "up to six reads"
+      },
+      {
+       "id": "trade",
+       "label": "trade_allow()",
+       "sub": "trade_gain 1.0"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "CPU lanes"
+      },
+      {
+       "id": "auto",
+       "label": "auto_promote()",
+       "sub": "the line"
+      }
+     ],
+     "links": [
+      {
+       "from": "plan",
+       "to": "seq",
+       "label": "seeds"
+      },
+      {
+       "from": "tune",
+       "to": "held"
+      },
+      {
+       "from": "seq",
+       "to": "fleet",
+       "label": "first reads"
+      },
+      {
+       "from": "held",
+       "to": "fleet",
+       "label": "held-out reads"
+      },
+      {
+       "from": "fleet",
+       "to": "trade"
+      },
+      {
+       "from": "trade",
+       "to": "auto"
+      }
+     ],
+     "formulas": [
+      [
+       "L = 2.5 × g ÷ G for g > G = 1.0",
+       "the trade limit in floors; 8.25 at g = 3.3"
+      ],
+      [
+       "n = 55 × (8.1 ÷ 4.9)² ≈ 150",
+       "the first read for today's swing"
+      ],
+      [
+       "e = σ ÷ √n = 8.1 ÷ √400 ≈ 0.40",
+       "one held-out read: only +1.0 passes z 2.5"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A held-out read's states, read on",
+     "caption": "UML state machine, the innermost level: a promising, undecided held-out read is read on and pooled, up to six reads.",
+     "states": [
+      {
+       "id": "one",
+       "label": "one read, 400 seeds",
+       "initial": true
+      },
+      {
+       "id": "on",
+       "label": "read on, pooled"
+      },
+      {
+       "id": "cand",
+       "label": "a candidate",
+       "final": true
+      },
+      {
+       "id": "not",
+       "label": "not a candidate",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "one",
+       "to": "cand",
+       "label": "z ≥ 2.5"
+      },
+      {
+       "from": "one",
+       "to": "on",
+       "label": "1.0 ≤ z < 2.5"
+      },
+      {
+       "from": "one",
+       "to": "not",
+       "label": "z < 1.0"
+      },
+      {
+       "from": "on",
+       "to": "cand",
+       "label": "z ≥ 2.5"
+      },
+      {
+       "from": "on",
+       "to": "not",
+       "label": "six reads"
+      }
+     ],
+     "formulas": [
+      [
+       "z = μ ÷ (σ ÷ √(400k))",
+       "pooled z after k reads of 400 seeds"
+      ],
+      [
+       "k ≤ 6: n ≤ 2,400, e ≈ 0.17",
+       "six reads at most; +0.45 can pass"
+      ],
+      [
+       "0.3 ÷ 0.40 ≈ 0.74",
+       "a true +0.3 on one read: passes 4 in 100"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "What was measured, and how. The CPU machines' job-hours from 10 November to the morning of the 13th, by the kind of job, read from the queue's records, the iMac and the cards left out (Table II). The fifteen clone rounds, each the clone less the Scholar it would replace, with its error (Fig. 2). The bridge's 22 reads in the game of the islands' milestones, each less the shipped Gladiator (Table III). The rules' own record: how often the rule of a dial moved again fired, how often the anchor read, and what w_smooth = 0.525 gained held out and gave up. And the seeds an hour of boburner and saskatchewan, with one lane and with two. The report's own script, reopened.py, reads the queue and writes the numbers, the three figures and the ten diagrams.",
+  "table": {
+   "head": [
+    "Measured",
+    "Value"
+   ],
+   "rows": [
+    [
+     "The transform rotation, 10 to 13 November",
+     "1,496 jobs, 45.2 hours: 9.7% of the CPU hours"
+    ],
+    [
+     "Clone rounds; clones shipped",
+     "15; 0, the best +2.11 ± 1.99"
+    ],
+    [
+     "boburner's island: milestones read, mean in the game",
+     "14, −6.78 a seat, none shipped"
+    ],
+    [
+     "calber's island: milestones read, mean in the game",
+     "8, +0.17 a seat, one shipped"
+    ],
+    [
+     "The anchor's reads since 1 November",
+     "31, of three censuses and 855 seeds"
+    ],
+    [
+     "w_smooth = 0.525: gained held out; gave up",
+     "+2.00 to +4.32; 0.30 to 1.33"
+    ],
+    [
+     "One held-out read of 400 seeds: error; a true +0.3 passes z 2.5",
+     "0.40 a seat; about 4 in 100"
+    ],
+    [
+     "Seeds an hour, one lane and two: boburner; saskatchewan",
+     "1,347 and 1,292; 1,813 to 2,488"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "title": "A held-out trial passes, by its true gain",
+    "caption": "Simulation: how often a trial passes the held-out bar of z 2.5 by its true gain, with one read and with up to six.",
+    "x_label": "true gain, a seat",
+    "y_label": "passes in 100",
+    "series": [
+     {
+      "label": "one read",
+      "points": [
+       [
+        0,
+        0.6
+       ],
+       [
+        0.1,
+        1.2
+       ],
+       [
+        0.2,
+        2.2
+       ],
+       [
+        0.3,
+        3.9
+       ],
+       [
+        0.45,
+        8.3
+       ],
+       [
+        0.6,
+        15.5
+       ],
+       [
+        0.8,
+        29.9
+       ]
+      ]
+     },
+     {
+      "label": "up to six reads",
+      "points": [
+       [
+        0,
+        1.6
+       ],
+       [
+        0.1,
+        4.1
+       ],
+       [
+        0.2,
+        9.6
+       ],
+       [
+        0.3,
+        19.4
+       ],
+       [
+        0.45,
+        41.0
+       ],
+       [
+        0.6,
+        62.8
+       ],
+       [
+        0.8,
+        82.6
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The CPU machines' hours, by the kind of job",
+    "caption": "Test data: the CPU machines' job-hours from 10 November to the morning of the 13th, by kind; the transform rotation took 45.2.",
+    "unit": "h",
+    "bars": [
+     {
+      "label": "Reads on",
+      "value": 193.0,
+      "note": "193.0 h, 41.2%"
+     },
+     {
+      "label": "First reads",
+      "value": 167.1,
+      "note": "167.1 h, 35.7%"
+     },
+     {
+      "label": "The transform rotation",
+      "value": 45.2,
+      "note": "9.7%",
+      "color": "yellow"
+     },
+     {
+      "label": "Held-out reads",
+      "value": 39.0,
+      "note": "8.3%"
+     },
+     {
+      "label": "The proof",
+      "value": 18.8,
+      "note": "4.0%"
+     },
+     {
+      "label": "Everything else",
+      "value": 5.1,
+      "note": "1.1%"
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a simulation: the held-out rule of Section XI run forward, 200,000 trials at each true gain δ, every read of 400 seeds drawn about δ with an error of σ ÷ √400, where σ = 8.1 is a seed's swing. A trial passes when its pooled z = μ ÷ (σ ÷ √(400 × k)) reaches 2.5 after k reads, where μ is the pooled mean. Before the fix k was 1; now a pooled z from 1.0 up to 2.5 is read on, up to six reads, and one under 1.0 is not. A true +0.3 passes one read 3.9 times in a hundred, the report's four, and up to six reads 19 times; a true +0.45 passes up to six reads 41 times in a hundred. A trial worth nothing passes 1.6 times in a hundred, where one read passed it 0.6. Fig. T2 is not a simulation: it is a replay of the measured numbers in Table II."
+ },
+ "sections": [
+  {
+   "heading": "I. The instruction, and the method",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked, after Every Block Checked",
+     "caption": "The big picture of Section I: eight rules questioned, done as trial runs, built and proved, reviewed again, and then the next round.",
+     "panels": [
+      {
+       "icon": "book",
+       "label": "Eight rules questioned"
+      },
+      {
+       "icon": "person",
+       "label": "Do them as trial runs"
+      },
+      {
+       "icon": "wrench",
+       "label": "Build and prove each"
+      },
+      {
+       "icon": "search",
+       "label": "Review it all again"
+      },
+      {
+       "icon": "loop",
+       "label": "Then the next round"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The method, the same for each rule",
+     "caption": "UML activity of Section I: read a rule's cost, change it by a value, prove it, write how to undo it, and review.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a rule questioned",
+       "kind": "start"
+      },
+      {
+       "id": "cost",
+       "label": "read its cost",
+       "sub": "from the queue",
+       "kind": "action"
+      },
+      {
+       "id": "value",
+       "label": "change it by a value",
+       "sub": "0 means as it was",
+       "kind": "action"
+      },
+      {
+       "id": "prove",
+       "label": "prove the code",
+       "sub": "board-check",
+       "kind": "action"
+      },
+      {
+       "id": "undo",
+       "label": "say how to undo it",
+       "kind": "action"
+      },
+      {
+       "id": "all",
+       "label": "read the day together",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "a trial run, live",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "cost"
+      },
+      {
+       "from": "cost",
+       "to": "value"
+      },
+      {
+       "from": "value",
+       "to": "prove"
+      },
+      {
+       "from": "prove",
+       "to": "undo"
+      },
+      {
+       "from": "undo",
+       "to": "all"
+      },
+      {
+       "from": "all",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Where the hours went",
+   "after": "*Table II. The same, in numbers.",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The CPU machines' jobs, by kind",
+     "caption": "Test data of Section II: the CPU machines' jobs from 10 November to the morning of the 13th, by kind; the rotation's were 1,496.",
+     "unit": "jobs",
+     "bars": [
+      {
+       "label": "Reads on",
+       "value": 4741
+      },
+      {
+       "label": "First reads",
+       "value": 3510
+      },
+      {
+       "label": "The transform rotation",
+       "value": 1496,
+       "note": "9.7% of the hours",
+       "color": "yellow"
+      },
+      {
+       "label": "Held-out reads",
+       "value": 829
+      },
+      {
+       "label": "The proof",
+       "value": 128
+      },
+      {
+       "label": "Everything else",
+       "value": 152
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Where a tenth of the hours went",
+     "caption": "The big picture of Section II: reads on took the largest share; the rotation took nearly a tenth for patches no promotion can take.",
+     "panels": [
+      {
+       "icon": "cpu",
+       "label": "The CPU machines' hours"
+      },
+      {
+       "icon": "queue",
+       "label": "Reads on: the largest share"
+      },
+      {
+       "icon": "box",
+       "label": "Rotation: 9.7% for patches"
+      },
+      {
+       "icon": "cross",
+       "label": "No promotion can take them"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The transform rotation",
+   "after": "*Diagram 2. The rotation's one lane.",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A patch run, and why it is never promoted",
+     "caption": "UML sequence of Section III: a patch run fills a slot, and the promotion passes it over: the game has no slot file.",
+     "lifelines": [
+      {
+       "id": "rot",
+       "label": "rotate()"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU lanes"
+      },
+      {
+       "id": "auto",
+       "label": "auto_promote()"
+      },
+      {
+       "id": "game",
+       "label": "the game"
+      }
+     ],
+     "messages": [
+      {
+       "from": "rot",
+       "to": "cpu",
+       "label": "a patch run"
+      },
+      {
+       "from": "cpu",
+       "to": "rot",
+       "label": "a transform in a slot",
+       "reply": true
+      },
+      {
+       "from": "rot",
+       "to": "auto",
+       "label": "a patch in the weights"
+      },
+      {
+       "from": "auto",
+       "to": "game",
+       "label": "a file for the slot?"
+      },
+      {
+       "from": "game",
+       "to": "auto",
+       "label": "none",
+       "reply": true
+      },
+      {
+       "from": "auto",
+       "to": "rot",
+       "label": "passed over",
+       "reply": true
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Not a transform, yet",
+     "caption": "The big picture of Section III: ninety-three patch runs, none usable, so the rotation is off until the game can load a slot.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Ninety-three patch runs"
+      },
+      {
+       "icon": "cross",
+       "label": "The game cannot load a slot"
+      },
+      {
+       "icon": "person",
+       "label": "It waits for a person"
+      },
+      {
+       "icon": "power",
+       "label": "The rotation is off"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The clone rounds",
+   "after": "*Fig. 2. Every clone round:",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A clone round, start to end",
+     "caption": "UML activity of Section IV: record the rules, train a clone on calber's card, judge it beside the rules, ship it past two errors.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a round due",
+       "sub": "every 12 hours",
+       "kind": "start"
+      },
+      {
+       "id": "rec",
+       "label": "record the rules",
+       "sub": "ten CPU jobs",
+       "kind": "action"
+      },
+      {
+       "id": "train",
+       "label": "train a clone",
+       "sub": "calber's card",
+       "kind": "action"
+      },
+      {
+       "id": "judge",
+       "label": "judge beside the rules",
+       "sub": "48 seeds, one seat",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "past two errors?",
+       "kind": "decision"
+      },
+      {
+       "id": "ship",
+       "label": "shipped",
+       "sub": "as the Scholar",
+       "kind": "action"
+      },
+      {
+       "id": "keep",
+       "label": "not shipped",
+       "sub": "15 of 15",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "round over",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "rec"
+      },
+      {
+       "from": "rec",
+       "to": "train"
+      },
+      {
+       "from": "train",
+       "to": "judge"
+      },
+      {
+       "from": "judge",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "ship",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "keep",
+       "label": "no"
+      },
+      {
+       "from": "ship",
+       "to": "e"
+      },
+      {
+       "from": "keep",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Fifteen clone rounds against the Scholar",
+     "caption": "Test data of Section IV: twelve clones read under the Scholar, three over but none past its error, and none shipped.",
+     "unit": "rounds",
+     "bars": [
+      {
+       "label": "Under the Scholar",
+       "value": 12
+      },
+      {
+       "label": "Over, within its error",
+       "value": 3,
+       "note": "best: round 8, +2.11 ± 1.99"
+      },
+      {
+       "label": "Shipped",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Boburner's island",
+   "after": "*Table III. The bridge's 22 reads.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Three islands and the bridge",
+     "caption": "UML components of Section V: three islands make milestones, and the bridge reads each in the game against the shipped Gladiator.",
+     "system": "the cards and the bridge",
+     "parts": [
+      {
+       "id": "bob",
+       "label": "boburner's island",
+       "sub": "14 read, none shipped"
+      },
+      {
+       "id": "cal",
+       "label": "calber's island",
+       "sub": "8 read, one shipped"
+      },
+      {
+       "id": "ww",
+       "label": "whitewolf's island",
+       "sub": "none read"
+      },
+      {
+       "id": "bridge",
+       "label": "bridge_jobs()",
+       "sub": "two censuses each"
+      },
+      {
+       "id": "glad",
+       "label": "the Gladiator",
+       "sub": "nets/gladiator.bin"
+      }
+     ],
+     "links": [
+      {
+       "from": "bob",
+       "to": "bridge",
+       "label": "milestone"
+      },
+      {
+       "from": "cal",
+       "to": "bridge",
+       "label": "milestone"
+      },
+      {
+       "from": "ww",
+       "to": "bridge",
+       "label": "none yet"
+      },
+      {
+       "from": "bridge",
+       "to": "glad",
+       "label": "past two errors"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Two islands, one game",
+     "caption": "The big picture of Section V: boburner's milestones read far under the shipped net in the game, calber's near it, so boburner's card rests.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "boburner: 14 milestones"
+      },
+      {
+       "icon": "cross",
+       "label": "6.78 a seat under"
+      },
+      {
+       "icon": "gpu",
+       "label": "calber: 8 milestones"
+      },
+      {
+       "icon": "check",
+       "label": "+0.17; one shipped"
+      },
+      {
+       "icon": "power",
+       "label": "boburner's card rests"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. A dial moved again",
+   "after": "*Diagram 5. `noise()`'s second rule",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why the rule was made, and why it goes",
+     "caption": "The big picture of Section VI: dials wandered on luck under a low held-out bar; a higher bar and the settling line stop that.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "Held-out bar at z 1.5"
+      },
+      {
+       "icon": "gear",
+       "label": "Dials wandered on luck"
+      },
+      {
+       "icon": "lock",
+       "label": "Moved again: wants z 3"
+      },
+      {
+       "icon": "target",
+       "label": "Bar now z 2.5"
+      },
+      {
+       "icon": "check",
+       "label": "One block checked first"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The bars, in z",
+     "caption": "Test data of Section VI: the held-out bar was z 1.5 then and is 2.5 now; a dial moved again wanted 3.",
+     "unit": "z",
+     "bars": [
+      {
+       "label": "Held-out bar, then",
+       "value": 1.5
+      },
+      {
+       "label": "A dial moved again",
+       "value": 3,
+       "note": "fired twice in the week"
+      },
+      {
+       "label": "Held-out bar, now",
+       "value": 2.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. The anchor reads",
+   "after": "*Diagram 6. The anchor's question",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The anchor's read, and the yardstick's",
+     "caption": "UML sequence of Section VII: the anchor read three back against today; the yardstick reads three fixed mains on the same seeds.",
+     "lifelines": [
+      {
+       "id": "prom",
+       "label": "a promotion"
+      },
+      {
+       "id": "anchor",
+       "label": "the anchor"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet"
+      },
+      {
+       "id": "yard",
+       "label": "the yardstick"
+      }
+     ],
+     "messages": [
+      {
+       "from": "prom",
+       "to": "anchor",
+       "label": "promoted"
+      },
+      {
+       "from": "anchor",
+       "to": "fleet",
+       "label": "three back vs today"
+      },
+      {
+       "from": "fleet",
+       "to": "anchor",
+       "label": "855 seeds, new each time",
+       "reply": true
+      },
+      {
+       "from": "yard",
+       "to": "fleet",
+       "label": "three fixed mains, daily"
+      },
+      {
+       "from": "fleet",
+       "to": "yard",
+       "label": "the same seeds",
+       "reply": true
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "It earned its keep, and is set aside",
+     "caption": "The big picture of Section VII: the anchor showed the line had stopped, but its base moved, and nothing acted on it.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "Showed the line stopped"
+      },
+      {
+       "icon": "dice",
+       "label": "New seeds each time"
+      },
+      {
+       "icon": "cross",
+       "label": "Nothing acted on it"
+      },
+      {
+       "icon": "target",
+       "label": "The yardstick asks now"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The hold",
+   "after": "*Diagram 7. A hold:",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A hold that guarded an old question",
+     "caption": "The big picture of Section VIII: a value held under game four, the game now at nine, and a default moved by other roads.",
+     "panels": [
+      {
+       "icon": "lock",
+       "label": "0.4 held, 1 November"
+      },
+      {
+       "icon": "tank",
+       "label": "Game 4 then, game 9 now"
+      },
+      {
+       "icon": "chart",
+       "label": "The score counts building"
+      },
+      {
+       "icon": "check",
+       "label": "The hold is empty"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "w_pos_fortify: the held value and today's default",
+     "caption": "Test data of Section VIII: the value held on 1 November, against the default today, which moved by other roads.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "Held, 1 November",
+       "value": 0.4
+      },
+      {
+       "label": "The default now",
+       "value": 0.0249,
+       "note": "0.0249, by other roads"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. The trade rule",
+   "after": "*Diagram 8. The trade rule with its limit",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Floors allowed, by the held-out gain",
+     "caption": "Test data of Section IX: the floors a trial may give up at each gain, against the 4.7 floors the smoothing trial gives up.",
+     "unit": "floors",
+     "bars": [
+      {
+       "label": "Gain +0.3",
+       "value": 2.5,
+       "note": "4.7 given up: refused"
+      },
+      {
+       "label": "Gain +1.0",
+       "value": 2.5,
+       "note": "4.7 given up: refused"
+      },
+      {
+       "label": "Gain +2.89",
+       "value": 7.2,
+       "note": "4.7 given up: goes on"
+      },
+      {
+       "label": "Gain +3.3",
+       "value": 8.25,
+       "note": "4.7 given up: goes on"
+      }
+     ],
+     "ref": {
+      "value": 4.7,
+      "label": "w_smooth gives up 4.7"
+     }
+    },
+    {
+     "kind": "activity",
+     "title": "The trade rule, weighed by the gain",
+     "caption": "UML activity of Section IX: the gain sets the allowance, the loss is counted in floors, and the candidate goes on only within it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a candidate",
+       "sub": "past its held-out reads",
+       "kind": "start"
+      },
+      {
+       "id": "gain",
+       "label": "its gain a seat",
+       "sub": "held_mean",
+       "kind": "action"
+      },
+      {
+       "id": "loss",
+       "label": "its loss in floors",
+       "sub": "gives_up()",
+       "kind": "action"
+      },
+      {
+       "id": "allow",
+       "label": "its allowance",
+       "sub": "trade_allow(gain)",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "within?",
+       "kind": "decision"
+      },
+      {
+       "id": "on",
+       "label": "it goes on",
+       "kind": "action"
+      },
+      {
+       "id": "ref",
+       "label": "refused, kept",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "trade decided",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "gain"
+      },
+      {
+       "from": "gain",
+       "to": "loss"
+      },
+      {
+       "from": "loss",
+       "to": "allow"
+      },
+      {
+       "from": "allow",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "on",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "ref",
+       "label": "no"
+      },
+      {
+       "from": "on",
+       "to": "e"
+      },
+      {
+       "from": "ref",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. The stages, and the held-out read",
+   "after": "*Diagram 10. The stages scale",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The stages of a trial's reads, in seeds",
+     "caption": "Test data of Section X: with a first read of 150 seeds, the stages read 150, 225, 338, 510, 750 and 1,140 seeds.",
+     "unit": "seeds",
+     "bars": [
+      {
+       "label": "First read",
+       "value": 150
+      },
+      {
+       "label": "Stage 2",
+       "value": 225
+      },
+      {
+       "label": "Stage 3",
+       "value": 338
+      },
+      {
+       "label": "Stage 4",
+       "value": 510
+      },
+      {
+       "label": "Stage 5",
+       "value": 750
+      },
+      {
+       "label": "Stage 6",
+       "value": 1140
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A held-out read, read on",
+     "caption": "UML sequence of Section X: a promising, undecided held-out read asks four hundred fresh seeds, pooled, until it passes or reaches six reads.",
+     "lifelines": [
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet"
+      },
+      {
+       "id": "line",
+       "label": "the line"
+      }
+     ],
+     "messages": [
+      {
+       "from": "plan",
+       "to": "fleet",
+       "label": "held-out read, 400 seeds"
+      },
+      {
+       "from": "fleet",
+       "to": "plan",
+       "label": "pooled z 1.0 to 2.5",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "fleet",
+       "label": "400 fresh seeds"
+      },
+      {
+       "from": "fleet",
+       "to": "plan",
+       "label": "pooled again",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "line",
+       "label": "past 2.5: a candidate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. The review",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The review, function by function",
+     "caption": "The big picture of Section XI: read again together, the day's changes showed one fault, one consequence, two smaller things, and four without fault.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Read again together"
+      },
+      {
+       "icon": "bug",
+       "label": "One fault, mended"
+      },
+      {
+       "icon": "scale",
+       "label": "One consequence, said"
+      },
+      {
+       "icon": "list",
+       "label": "Two smaller things"
+      },
+      {
+       "icon": "check",
+       "label": "Four without fault"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "How the one fault was found",
+     "caption": "UML activity of Section XI: at z 2.5 one held-out read must say plus one to pass; now a promising read goes on.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "bar raised to z 2.5",
+       "kind": "start"
+      },
+      {
+       "id": "met",
+       "label": "met: one read",
+       "sub": "1 November",
+       "kind": "action"
+      },
+      {
+       "id": "err",
+       "label": "400 seeds",
+       "sub": "good to 0.40",
+       "kind": "action"
+      },
+      {
+       "id": "must",
+       "label": "must read +1.0",
+       "kind": "action"
+      },
+      {
+       "id": "true",
+       "label": "a true +0.3",
+       "sub": "passes 4 in 100",
+       "kind": "action"
+      },
+      {
+       "id": "fix",
+       "label": "read on, up to six",
+       "sub": "2,400 seeds, 0.17",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "+0.45 can pass",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "met"
+      },
+      {
+       "from": "met",
+       "to": "err"
+      },
+      {
+       "from": "err",
+       "to": "must"
+      },
+      {
+       "from": "must",
+       "to": "true"
+      },
+      {
+       "from": "true",
+       "to": "fix"
+      },
+      {
+       "from": "fix",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. How each trial is judged",
+   "after": "*Table V. What is watched",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who reads each trial's sign",
+     "caption": "UML use cases of Section XII: the Yardstick tab, the proof, the flags and a person each read a trial's sign.",
+     "system": "the trials, watched",
+     "actors": [
+      {
+       "id": "proof",
+       "label": "the proof",
+       "side": "left"
+      },
+      {
+       "id": "yard",
+       "label": "Yardstick tab",
+       "side": "left"
+      },
+      {
+       "id": "flags",
+       "label": "the flags",
+       "side": "right"
+      },
+      {
+       "id": "paul",
+       "label": "a person",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "off",
+       "label": "Lines proved or off in a day"
+      },
+      {
+       "id": "gen",
+       "label": "Generations move the yardstick"
+      },
+      {
+       "id": "flag",
+       "label": "Trades let through, flagged"
+      },
+      {
+       "id": "play",
+       "label": "Trades play as well"
+      }
+     ],
+     "links": [
+      [
+       "yard",
+       "off"
+      ],
+      [
+       "proof",
+       "off"
+      ],
+      [
+       "yard",
+       "gen"
+      ],
+      [
+       "flags",
+       "flag"
+      ],
+      [
+       "paul",
+       "play"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A trial run's states",
+     "caption": "UML state machine of Section XII: a trial run is live, then watched; it stays if its sign holds and goes back if not.",
+     "states": [
+      {
+       "id": "live",
+       "label": "live",
+       "initial": true
+      },
+      {
+       "id": "watch",
+       "label": "watched"
+      },
+      {
+       "id": "stay",
+       "label": "stays",
+       "final": true
+      },
+      {
+       "id": "back",
+       "label": "goes back",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "live",
+       "to": "watch",
+       "label": "a day to a week"
+      },
+      {
+       "from": "watch",
+       "to": "stay",
+       "label": "the sign holds"
+      },
+      {
+       "from": "watch",
+       "to": "back",
+       "label": "the sign fails"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIII. The next round",
+   "after": "Items 4 and 6 were done",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The next round, in the order it pays",
+     "caption": "The big picture of Section XIII: reads on the largest share, wide trials crowding, a ratchet that cannot move, a half hour already held.",
+     "panels": [
+      {
+       "icon": "queue",
+       "label": "Reads on: 41% of hours"
+      },
+      {
+       "icon": "dice",
+       "label": "Wide trials crowd the rest"
+      },
+      {
+       "icon": "gear",
+       "label": "The ratchet cannot move"
+      },
+      {
+       "icon": "clock",
+       "label": "Half hour inside settling"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "What became of the seven items",
+     "caption": "UML states of Section XIII: items four and six done, five looked at, two needing nothing, and one, three and seven still open.",
+     "states": [
+      {
+       "id": "found",
+       "label": "found",
+       "initial": true
+      },
+      {
+       "id": "done",
+       "label": "done",
+       "final": true
+      },
+      {
+       "id": "look",
+       "label": "looked at",
+       "final": true
+      },
+      {
+       "id": "none",
+       "label": "needed nothing",
+       "final": true
+      },
+      {
+       "id": "open",
+       "label": "open"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "found",
+       "to": "done",
+       "label": "items 4 and 6"
+      },
+      {
+       "from": "found",
+       "to": "look",
+       "label": "item 5"
+      },
+      {
+       "from": "found",
+       "to": "none",
+       "label": "item 2"
+      },
+      {
+       "from": "found",
+       "to": "open",
+       "label": "items 1, 3, 7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIV. What happened next, and what is not done",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The morning after, in order",
+     "caption": "UML sequence of Section XIV: the proof read the line flat, the line came off, and main took the split and the floor.",
+     "lifelines": [
+      {
+       "id": "proof",
+       "label": "the proof"
+      },
+      {
+       "id": "line",
+       "label": "the line"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet"
+      },
+      {
+       "id": "main",
+       "label": "treadcore main"
+      }
+     ],
+     "messages": [
+      {
+       "from": "proof",
+       "to": "line",
+       "label": "−0.02 ± 0.10, 10,400 seeds"
+      },
+      {
+       "from": "line",
+       "to": "fleet",
+       "label": "off at 09:26: build main"
+      },
+      {
+       "from": "main",
+       "to": "fleet",
+       "label": "split and floor, 09:27"
+      },
+      {
+       "from": "fleet",
+       "to": "main",
+       "label": "A/B reads of each part",
+       "reply": true
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Done that morning, and not done",
+     "caption": "The big picture of Section XIV: the half hour at zero, the temperament rounds off, whitewolf's island well; the yardstick and reads on wait.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Half hour between: zero"
+      },
+      {
+       "icon": "check",
+       "label": "Temperament rounds off"
+      },
+      {
+       "icon": "eye",
+       "label": "Whitewolf's island is well"
+      },
+      {
+       "icon": "clock",
+       "label": "Yardstick rows not back"
+      },
+      {
+       "icon": "queue",
+       "label": "Reads on wait three days"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XV. How to make it again",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "How the report is made again",
+     "caption": "UML components of Section XV: the report's script reads the queue, writes the data, and draws the three figures and the ten diagrams.",
+     "system": "the report, made again",
+     "parts": [
+      {
+       "id": "queue",
+       "label": "the queue",
+       "sub": "treadcore's grove"
+      },
+      {
+       "id": "script",
+       "label": "reopened.py",
+       "sub": "tools/report"
+      },
+      {
+       "id": "data",
+       "label": "data.json",
+       "sub": "docs/reopened"
+      },
+      {
+       "id": "figs",
+       "label": "figures, diagrams",
+       "sub": "3 and 10"
+      }
+     ],
+     "links": [
+      {
+       "from": "queue",
+       "to": "script",
+       "label": "read"
+      },
+      {
+       "from": "script",
+       "to": "data",
+       "label": "writes"
+      },
+      {
+       "from": "script",
+       "to": "figs",
+       "label": "draws"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The checks before it is done",
+     "caption": "The big picture of Section XV: four checks prove the code: board, fleet queue and plan checks, and the Rust tests.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "board-check"
+      },
+      {
+       "icon": "check",
+       "label": "fleet-queue-check"
+      },
+      {
+       "icon": "check",
+       "label": "plan-check"
+      },
+      {
+       "icon": "check",
+       "label": "cargo test"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**The method was the same for each.**",
+   "done": "the instruction, and one method for each rule",
+   "next": "every trial run and its way back",
+   "icon": "list"
+  },
+  {
+   "after": "*Table III. The bridge's 22 reads.",
+   "done": "boburner's milestones lost in the game",
+   "next": "why its card now rests",
+   "icon": "gpu"
+  },
+  {
+   "after": "**The limit was the same whatever was bought.**",
+   "done": "one limit, whatever the gain",
+   "next": "a limit that grows with the gain",
+   "icon": "scale"
+  },
+  {
+   "after": "**The first read is 150 seeds.**",
+   "done": "the first read scaled to the swing",
+   "next": "the held-out read, read on",
+   "icon": "dice"
+  },
+  {
+   "after": "**One fault, in the day's own work.**",
+   "done": "the one fault, and its mend",
+   "next": "what the changed trade rule allows",
+   "icon": "bug"
+  },
+  {
+   "after": "1. **Reads on are 41% of the hours.**",
+   "done": "seven things for the next round",
+   "next": "what the same morning did",
+   "icon": "flag"
+  }
+ ],
+ "update": "Later work the same day changed parts of this story. The First Morning (13 November) found that a minute after the line came off at 09:26, the next pass put all ten orphaned promotions back, because the run loop did not know the state \"orphaned\"; the fix made it an end, and the line came off again at 09:33 and stayed off. At Paul's word the morning's values became the planner's defaults, so \"default\" in Table I's last column now means the new design: to go back, set the old number. The Loop Closed (13 November) records the first trade let through, w_smooth = 0.525 (w20026), +3.46 ± 0.54 held out for 0.44 kills less deaths a seat, 4.4 floors where its limit was 8.7, on Paul's word \"let it through\"; it also marked every one of boburner's read milestones as no rung of the ladder. Where the Seeds Went (13 November) found that line proved at +3.91 ± 0.11 a seat over main on 9,600 seeds and held off main by one map; it set the first read-on bar at z 0.25, where the ease of 0.5 had left it at z 0, and stopped the wide trials. Winning Scalars (20 November) counts w_smooth's walk on main from 0.05 to 0.525 alone and then to 0.7625, and shows boburner's island still making segments on 16 November."
+}

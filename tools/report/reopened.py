@@ -133,7 +133,7 @@ def dia_clone():
     f = ck.Flow(0, 0, "Diagram 3: a clone round")
     f.N("due", 20, 20, 170, "fn", "clone_jobs()", ["CLONE_EVERY_H 12, and", "a new line head"])
     f.N("rec", 240, 20, 150, "data", "record", ["120 games of the", "rules, ten CPU jobs"])
-    f.N("train", 440, 20, 150, "fn", "train", ["behaviour cloning", "on calber's card"])
+    f.N("train", 440, 20, 150, "fn", "train", ["behavior cloning", "on calber's card"])
     f.N("judge", 640, 20, 170, "fn", "judge", ["48 seeds, one seat;", "past two errors?"])
     f.A("due", "rec").A("rec", "train").A("train", "judge")
     f.N("ship", 640, 130, 170, "out", "nets/scholar.bin", ["shipped: 0 of 15"])

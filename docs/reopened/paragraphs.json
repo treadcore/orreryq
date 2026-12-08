@@ -1,0 +1,715 @@
+[
+ {
+  "after": "**The method was the same for each.** Read what the rule",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One method for every rule",
+    "caption": "Each rule: read what it cost and bought, change it by a value, prove it in board-check, and say how to undo it.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Read cost and gain"
+     },
+     {
+      "icon": "gear",
+      "label": "Change by a value"
+     },
+     {
+      "icon": "check",
+      "label": "Prove in board-check"
+     },
+     {
+      "icon": "loop",
+      "label": "Say how to undo"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A tenth of the fleet made what could not be used.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Patch runs in the week",
+    "caption": "Ninety-three patch runs finished in the week; auto_promote() passes over anything with a patch in it.",
+    "unit": "runs",
+    "bars": [
+     {
+      "label": "Finished",
+      "value": 93
+     },
+     {
+      "label": "Promoted",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Not a transform, yet",
+    "caption": "The game has no file for a slot, so the lane waits for a person; plan.json's rotation is now false.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Transform in a slot"
+     },
+     {
+      "icon": "cross",
+      "label": "Game has no file"
+     },
+     {
+      "icon": "person",
+      "label": "Waits for a person"
+     },
+     {
+      "icon": "power",
+      "label": "rotation: false"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Fifteen rounds, none shipped.**",
+  "diagrams": [
+   {
+    "kind": "line",
+    "title": "Fifteen rounds, none past two errors",
+    "caption": "Each round's clone less the Scholar, against two of its errors: no round reached its bar.",
+    "x_label": "round",
+    "y_label": "a seat",
+    "series": [
+     {
+      "label": "clone less Scholar",
+      "points": [
+       [
+        1,
+        -2.78
+       ],
+       [
+        2,
+        -1.73
+       ],
+       [
+        3,
+        -0.68
+       ],
+       [
+        4,
+        -2.75
+       ],
+       [
+        5,
+        -1.91
+       ],
+       [
+        6,
+        -2.45
+       ],
+       [
+        7,
+        0.54
+       ],
+       [
+        8,
+        2.11
+       ],
+       [
+        9,
+        -3.86
+       ],
+       [
+        10,
+        -2.71
+       ],
+       [
+        11,
+        1.25
+       ],
+       [
+        12,
+        -1.8
+       ],
+       [
+        13,
+        -3.64
+       ],
+       [
+        14,
+        -0.11
+       ],
+       [
+        15,
+        -2.32
+       ]
+      ]
+     },
+     {
+      "label": "two errors",
+      "points": [
+       [
+        1,
+        7.86
+       ],
+       [
+        2,
+        4.36
+       ],
+       [
+        3,
+        4.02
+       ],
+       [
+        4,
+        4.52
+       ],
+       [
+        5,
+        4.3
+       ],
+       [
+        6,
+        3.9
+       ],
+       [
+        7,
+        4.35
+       ],
+       [
+        8,
+        3.99
+       ],
+       [
+        9,
+        4.22
+       ],
+       [
+        10,
+        4.07
+       ],
+       [
+        11,
+        3.65
+       ],
+       [
+        12,
+        4.57
+       ],
+       [
+        13,
+        4.07
+       ],
+       [
+        14,
+        4.61
+       ],
+       [
+        15,
+        4.31
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What a round costs",
+    "caption": "Ten CPU jobs of recording, minutes of one card and a judging census, twice a day; a clone that fights wants a frozen trunk.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "Record the rules"
+     },
+     {
+      "icon": "gpu",
+      "label": "Train on calber's card"
+     },
+     {
+      "icon": "scale",
+      "label": "Judge beside the Scholar"
+     },
+     {
+      "icon": "lock",
+      "label": "Wants a frozen trunk"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Which island made a net says more than the arena's exam does**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Milestones the bridge read",
+    "caption": "The bridge's 22 reads: fourteen of boburner's milestones, eight of calber's, none of whitewolf's.",
+    "unit": "read",
+    "bars": [
+     {
+      "label": "boburner",
+      "value": 14,
+      "note": "mean −6.78, none shipped"
+     },
+     {
+      "label": "calber",
+      "value": 8,
+      "note": "mean +0.17, one shipped"
+     },
+     {
+      "label": "whitewolf",
+      "value": 0,
+      "note": "no milestone read"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Boburner's card rests",
+    "caption": "Every boburner milestone costs the bridge two censuses to say again what it said; its card rests, and calber's and whitewolf's run on.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "boburner: −6.78 a seat"
+     },
+     {
+      "icon": "queue",
+      "label": "Two censuses each"
+     },
+     {
+      "icon": "power",
+      "label": "Its card rests"
+     },
+     {
+      "icon": "check",
+      "label": "calber, whitewolf run on"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The rule (`SETTLE_GENS` 2, 1 November)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A dial moved again",
+    "caption": "Made when a held-out read passed at z 1.5, the rule fired twice in the week; settle_gens is now 0.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Dials wandered on luck"
+     },
+     {
+      "icon": "lock",
+      "label": "Moved again: z 3"
+     },
+     {
+      "icon": "search",
+      "label": "Fired twice a week"
+     },
+     {
+      "icon": "power",
+      "label": "settle_gens now 0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "After each promotion the anchor read the defaults",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The anchor, and what replaced it",
+    "caption": "The anchor read three promotions back against today, 31 times since 1 November; the yardstick asks the same on fixed seeds.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Three back vs today"
+     },
+     {
+      "icon": "dice",
+      "label": "Different seeds each time"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing acted on it"
+     },
+     {
+      "icon": "target",
+      "label": "Yardstick: fixed seeds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`w_pos_fortify` 0.4 was held on 1 November",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A question no longer asked",
+    "caption": "Held under game 4 because its gain was all in going forward; the game is at 9 and the score counts building.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Held on 1 November"
+     },
+     {
+      "icon": "tank",
+      "label": "Game 4, now 9"
+     },
+     {
+      "icon": "chart",
+      "label": "Score counts building"
+     },
+     {
+      "icon": "check",
+      "label": "hold.json is empty"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The limit was the same whatever was bought.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The fixed limit, and w_smooth",
+    "caption": "Before, a trial could give up 0.25 kills less deaths a seat whatever it gained; w_smooth = 0.525 gave up 0.30 to 1.33.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "The limit, any gain",
+      "value": 0.25
+     },
+     {
+      "label": "w_smooth gave up, least",
+      "value": 0.3
+     },
+     {
+      "label": "w_smooth gave up, most",
+      "value": 1.33
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Refused thirteen times",
+    "caption": "w_smooth = 0.525 gained +2.00 to +4.32 held out and was refused thirteen times by one fixed limit.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "One limit for all"
+     },
+     {
+      "icon": "star",
+      "label": "Gained +2.00 to +4.32"
+     },
+     {
+      "icon": "cross",
+      "label": "Refused thirteen times"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What was built** (`trade_allow`).",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A limit that grows with the gain",
+    "caption": "With trade_gain at 1.0 the limit is 2.5 floors up to +1.0 a seat and grows in proportion past it: 8.25 at +3.3.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "trade_gain set: 1.0"
+     },
+     {
+      "icon": "scale",
+      "label": "2.5 floors to +1.0"
+     },
+     {
+      "icon": "graph",
+      "label": "In proportion past it"
+     },
+     {
+      "icon": "check",
+      "label": "+3.3: 8.25 floors"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**This is the change that most wants a person's eye.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A judgment about the game",
+    "caption": "Three points more a seat for half a point worse in fights: Paul's rule of 2 November, relaxed as a trial on his word.",
+    "panels": [
+     {
+      "icon": "star",
+      "label": "Three points more"
+     },
+     {
+      "icon": "tank",
+      "label": "Fights: 0.5 worse"
+     },
+     {
+      "icon": "person",
+      "label": "Paul's rule, 2 November"
+     },
+     {
+      "icon": "scale",
+      "label": "Relaxed as a trial"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The first read is 150 seeds.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A seed's swing, a seat",
+    "caption": "The stages were simulated for a swing of 4.9 on 29 October; it is 8.1 now, so the seeds go up (8.1 / 4.9)² = 2.7 times.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "29 October",
+      "value": 4.9
+     },
+     {
+      "label": "13 November",
+      "value": 8.1
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "New trials read a day",
+    "caption": "With a first read of 150 seeds the fleet reads about 390 new trials a day, where it read 1,070 at 55.",
+    "unit": "trials",
+    "bars": [
+     {
+      "label": "First read 55",
+      "value": 1070
+     },
+     {
+      "label": "First read 150",
+      "value": 390,
+      "note": "about"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The held-out read is read on** (`held_more_jobs`).",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Promising, so read on",
+    "caption": "A held-out read that is promising and undecided is read again on fresh seeds and pooled.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Promising, undecided"
+     },
+     {
+      "icon": "loop",
+      "label": "Read on, fresh seeds"
+     },
+     {
+      "icon": "list",
+      "label": "Up to six reads"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**One fault, in the day's own work.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A held-out read's error",
+    "caption": "One read of 400 seeds is good to about 0.40 a seat; six pooled, 2,400 seeds, to 0.17.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "One read, 400 seeds",
+      "value": 0.4
+     },
+     {
+      "label": "Six reads, 2,400",
+      "value": 0.17
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The fault, and its mend",
+    "caption": "At z 2.5 one read must say +1.0 to pass, and a true +0.3 passes four times in a hundred; now it is read on.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Bar raised to 2.5"
+     },
+     {
+      "icon": "dice",
+      "label": "One read: 400 seeds"
+     },
+     {
+      "icon": "cross",
+      "label": "Must read +1.0"
+     },
+     {
+      "icon": "loop",
+      "label": "Now up to six"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**One consequence, said plainly.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the trial allows",
+    "caption": "The rule has moved, so w_smooth = 0.525 can reach main by itself; a person who would rather wait sets trade_gain to 0.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "The rule has moved"
+     },
+     {
+      "icon": "star",
+      "label": "Can reach main alone"
+     },
+     {
+      "icon": "tank",
+      "label": "About −0.5 in fights"
+     },
+     {
+      "icon": "gear",
+      "label": "Or trade_gain 0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Two smaller things.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Seeds an hour, by lanes",
+    "caption": "Boburner's second lane gave nothing and was taken out; saskatchewan's went from 1,813 to 2,488 over an hour.",
+    "unit": "an hour",
+    "bars": [
+     {
+      "label": "boburner, one lane",
+      "value": 1347
+     },
+     {
+      "label": "boburner, two lanes",
+      "value": 1292,
+      "note": "taken out"
+     },
+     {
+      "label": "saskatchewan, one lane",
+      "value": 1813
+     },
+     {
+      "label": "saskatchewan, two",
+      "value": 2488
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A hold ends after eight hours",
+    "caption": "SETTLE_MAX_H ends a hold eight hours after its last promotion: 10:00 on 13 November, with the head at 8,000 of 9,600 seeds at 08:58.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Eight hours, then ends"
+     },
+     {
+      "icon": "flag",
+      "label": "10:00, 13 November"
+     },
+     {
+      "icon": "queue",
+      "label": "8,000 of 9,600 seeds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Not found.** No fault was found",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "No fault found in four",
+    "caption": "No fault in orphan, the one-dial rounds, the second lane's builds or the yardstick's seeds; three had not yet run to their end.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "orphan()"
+     },
+     {
+      "icon": "check",
+      "label": "One-dial rounds"
+     },
+     {
+      "icon": "check",
+      "label": "Second lane's builds"
+     },
+     {
+      "icon": "check",
+      "label": "Yardstick's seeds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **Reads on are 41% of the hours.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Items five to seven",
+    "caption": "Whitewolf's island warned 27 times and holds 20.5 GB; the temperament matrix asked 72 trials; the maps' weights are Paul's.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Whitewolf: 27 warnings"
+     },
+     {
+      "icon": "disk",
+      "label": "20.5 GB, over limit"
+     },
+     {
+      "icon": "chart",
+      "label": "Temperament: 72 trials"
+     },
+     {
+      "icon": "map",
+      "label": "Maps' weights: Paul's"
+     }
+    ]
+   }
+  ]
+ }
+]

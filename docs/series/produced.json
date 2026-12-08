@@ -1020,6 +1020,17 @@
   "page_built": "2026-12-08 00:55",
   "ready": true
  },
+ "reopened": {
+  "lines": {
+   "blocks": 94,
+   "films": 38,
+   "spoken": 93,
+   "words": 5022
+  },
+  "page": "orrery/docs/reopened-lab-report.html",
+  "page_built": "2026-12-08 04:15",
+  "ready": true
+ },
  "round-corner": {
   "lines": {
    "blocks": 153,
