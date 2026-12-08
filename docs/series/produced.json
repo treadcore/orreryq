@@ -494,6 +494,17 @@
   "page_built": "2026-12-08 11:24",
   "ready": true
  },
+ "copal-pc-install": {
+  "lines": {
+   "blocks": 180,
+   "films": 35,
+   "spoken": 169,
+   "words": 9116
+  },
+  "page": "copal-forms/docs/pc-install-lab-report.html",
+  "page_built": "2026-12-08 15:31",
+  "ready": true
+ },
  "copal-static-stream": {
   "lines": {
    "blocks": 341,
