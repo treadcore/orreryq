@@ -538,8 +538,15 @@
   "ready": true
  },
  "copal-renaming-a-machine": {
+  "lines": {
+   "blocks": 45,
+   "films": 20,
+   "spoken": 43,
+   "words": 2136
+  },
   "page": "copal-forms/docs/renaming-a-machine-lab-report.html",
-  "page_built": "2026-12-08 15:52"
+  "page_built": "2026-12-08 15:54",
+  "ready": true
  },
  "copal-static-stream": {
   "lines": {

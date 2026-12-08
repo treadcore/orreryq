@@ -200,7 +200,7 @@ SAID = [(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-f
         (r"https?://[^\s)]+", ""), (r"\s*\(\s*[,;.]?\s*\)", ""),
         (r"(?<=[\w)])\^\(([^()]+)\)", r" to the \1"), (r"(?<=[\w)])\^(-?[\w.]+)", r" to the \1"), (r"(?<=\d)/(?=\()", " over "),                 # 2^18: "2 to the 18" (r"~/", ""), (r"(?<!\w)--(?=\w)", ""),
         (r"(?<=\w)/(?=[\w.])", " "),                                    # tools/voice/run: "tools voice run"
-        (r"(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b", r" dot \1"), (r"\s+([,;:])", r"\1")]
+        (r"(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b", r" dot \1"), (r"(?<=[A-Za-z0-9])@(?=[A-Za-z0-9])", " at "), (r"\s+([,;:])", r"\1")]
 
 
 DASH = re.compile(r"^[\s\-\u2010-\u2015\u2212]*$")   # a cell of only a dash says "nothing here": skipped
