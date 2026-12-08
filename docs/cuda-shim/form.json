@@ -1,0 +1,1861 @@
+{
+ "name": "cuda-shim",
+ "category": "the-machines",
+ "series_title": "Two Worlds on One Kernel: CUDA on Alpine",
+ "one_line": "How saskatchewan's RTX 4060 Ti runs CUDA 12.9 under Copal's Alpine Linux, with NVIDIA's module built on the machine and Ubuntu's glibc in a bubblewrap folder, and what the card is for.",
+ "prereqs": [
+  "copal-machines",
+  "cuda-hybrid",
+  "alpine-cuda"
+ ],
+ "keywords": [
+  "CUDA 12.9",
+  "Alpine Linux",
+  "musl and glibc",
+  "bubblewrap",
+  "NVIDIA open kernel module",
+  "GSP firmware",
+  "RTX 4060 Ti",
+  "attention"
+ ],
+ "tldr": "saskatchewan's RTX 4060 Ti runs CUDA 12.9 under Copal's Alpine Linux: NVIDIA's open module is built on the machine, and the glibc half (Ubuntu 24.04.5, CUDA and libcuda) runs in a folder through bubblewrap, at 2.6 ms a program start and nothing after. It plays a generation in 21.9 s against 37.7 to 63.2 s on the fleet's other three cards, with the same answers.",
+ "question": "How can CUDA 12.9, whose programs need glibc, run on saskatchewan's musl-based Alpine Linux, and what is the card for once it does?",
+ "summary": "On 4 December 2026, saskatchewan's RTX 4060 Ti 16 GB, the fleet's fourth NVIDIA card and its newest, began computing for treadcore under Copal's Alpine Linux, which CUDA does not support: Alpine is built on musl, and CUDA's programs need glibc. The kernel's half is native: NVIDIA's open module 595.45.04, built on the machine by akms for linux-lts 6.18.66, with its GSP firmware and the device files made at boot. The user's half is borrowed: Ubuntu 24.04.5's glibc 2.39, CUDA 12.9 and the driver's libraries live in /opt/cuda-root, and bubblewrap makes that folder the root for one program at a time. It took four install runs and two fixes (both right inside the sandbox and wrong across its edge), one boot and one test. Then a CUDA program added a million pairs with no error; a job filled 15.18 GiB of the card and checked 1.93 trillion words, none wrong, at 245 GB/s written and 269 read; the anchor net played all 24 gauntlet files exactly as a Pascal card under Ubuntu does; and a generation of 2,048 nets of 256 duels each took a median 21.9 s, against 37.7 to 63.2 s on the other three cards, 2.4 times the GTX 1080's pace. A program starts in 3.4 ms through cuda-run against 0.8 ms plain, and runs at full speed after. The card waits only while the CPU builds or breeds: under a load of 47 on 24 threads, the single-threaded compile took 7 minutes 14 seconds instead of about 3. The goal it serves is a trained net: today the 71-48-48-6 MLP, 6,000 multiply-adds a step, and ATTEND-plus, attention on trial since 19:54.",
+ "passes": [
+  {
+   "text": "A computer is like a house. Its kernel is the front door and the basement, which everyone inside shares. saskatchewan's house speaks Alpine, but the graphics card's helpers only speak Ubuntu, and in an Alpine room they cannot even start. So we gave the Ubuntu helpers a room of their own, a folder, and when one of them has work to do, it steps into that room. The card's special lock we built ourselves, in the house, with the house's own tools. It took four tries and two fixes, and then one restart. Now the card works for the team: it plays the tank games faster than any other card we have, it gets the same answers as the old cards, and it helps the fleet teach the tank brains to play better.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Two worlds in one house",
+     "caption": "The big picture: an Alpine house, an Ubuntu room inside it for the card's helpers, one shared door, and a card that works for the team.",
+     "panels": [
+      {
+       "icon": "house",
+       "label": "saskatchewan speaks Alpine"
+      },
+      {
+       "icon": "gpu",
+       "label": "The card's helpers speak Ubuntu"
+      },
+      {
+       "icon": "box",
+       "label": "An Ubuntu room inside"
+      },
+      {
+       "icon": "key",
+       "label": "One shared door"
+      },
+      {
+       "icon": "trophy",
+       "label": "The fastest card"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after",
+     "caption": "A second picture, before and after: helpers that could not start, four tries and two fixes, one restart, and a card that answers.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Before: helpers cannot start"
+      },
+      {
+       "icon": "wrench",
+       "label": "Four tries, two fixes"
+      },
+      {
+       "icon": "power",
+       "label": "One restart"
+      },
+      {
+       "icon": "check",
+       "label": "The card answers"
+      },
+      {
+       "icon": "tank",
+       "label": "Faster tank games"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A Linux system is a kernel plus a userland: the C library, the shell and the tools. Copal's Alpine is built on musl; NVIDIA's CUDA programs are built for glibc and ask for glibc's loader, which Alpine does not have. So the card was brought up in two halves. The kernel's half is native: NVIDIA's open module, compiled on saskatchewan for Alpine's own kernel, with the card's firmware and a boot service that makes the device files. The user's half is borrowed: Ubuntu's userland, with CUDA 12.9 and the driver's libraries, in a folder that bubblewrap makes the root for one program at a time. Nothing is emulated, and only the driver's library and the module must match. The card then filled its memory with no error, gave the same answers as a Pascal card, and played a generation in 21.9 seconds, against 37.7 to 63.2 on the other three cards.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the card, and for what",
+     "caption": "UML use cases, the outside: Paul, the pair, the queue and crucible, and what each uses Alpine CUDA mode for.",
+     "system": "saskatchewan, Alpine CUDA mode",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "pair",
+       "label": "the pair",
+       "side": "left"
+      },
+      {
+       "id": "queue",
+       "label": "orrery's queue",
+       "side": "right"
+      },
+      {
+       "id": "cru",
+       "label": "crucible",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "inst",
+       "label": "Install, or revert"
+      },
+      {
+       "id": "lane",
+       "label": "Add the CUDA lane"
+      },
+      {
+       "id": "tests",
+       "label": "Run tests by hand"
+      },
+      {
+       "id": "cpu",
+       "label": "Run the CPU lanes"
+      },
+      {
+       "id": "build",
+       "label": "Build for sm_89"
+      },
+      {
+       "id": "play",
+       "label": "Play generations"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "inst"
+      ],
+      [
+       "paul",
+       "lane"
+      ],
+      [
+       "pair",
+       "tests"
+      ],
+      [
+       "queue",
+       "cpu"
+      ],
+      [
+       "cru",
+       "build"
+      ],
+      [
+       "cru",
+       "play"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The install, run by run",
+     "caption": "UML activity, one level in: the module and firmware, the Ubuntu root, a fix and a resume when a run stops, then the boot and the test.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Run the install",
+       "kind": "start"
+      },
+      {
+       "id": "mod",
+       "label": "Build the module",
+       "kind": "action",
+       "sub": "akms, 595.45.04"
+      },
+      {
+       "id": "fw",
+       "label": "Place the firmware",
+       "kind": "action",
+       "sub": "gsp_ga10x.bin"
+      },
+      {
+       "id": "root",
+       "label": "Ubuntu root and apt",
+       "kind": "action",
+       "sub": "/opt/cuda-root"
+      },
+      {
+       "id": "ok",
+       "label": "Run clean?",
+       "kind": "decision"
+      },
+      {
+       "id": "fix",
+       "label": "Fix, then resume",
+       "kind": "action",
+       "sub": "two bugs"
+      },
+      {
+       "id": "boot",
+       "label": "Boot service",
+       "kind": "action",
+       "sub": "alpine-cuda"
+      },
+      {
+       "id": "e",
+       "label": "The card answers",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "mod"
+      },
+      {
+       "from": "mod",
+       "to": "fw"
+      },
+      {
+       "from": "fw",
+       "to": "root"
+      },
+      {
+       "from": "root",
+       "to": "ok"
+      },
+      {
+       "from": "ok",
+       "to": "fix",
+       "label": "no"
+      },
+      {
+       "from": "fix",
+       "to": "root",
+       "label": "resume"
+      },
+      {
+       "from": "ok",
+       "to": "boot",
+       "label": "yes"
+      },
+      {
+       "from": "boot",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "cuda-run runs a command as bwrap --ro-bind /opt/cuda-root /, with LD_LIBRARY_PATH set to the driver folder that matches /sys/module/nvidia/version and no PID namespace, so the queue's kill reaches every process. A call goes from crucible to cudart 12.9, to libcuda.so.595.45.04, and by ioctls on /dev/nvidia0 into the module; the GSP firmware runs the card's resource manager. The start cost is Δt = t₁ − t₀ = 3.4 − 0.8 = 2.6 ms, where t₁ is a start through cuda-run and t₀ a plain start. A step of the net is M = 71 × 48 + 48 × 48 + 48 × 6 = 6,000 multiply-adds, so the net's rate is F = 2 × M × r ≈ 278 GFLOP a second, where r is 23.2 million net steps a second. The speedup is S = g₁ ÷ g₀ = 52.6 ÷ 21.9 ≈ 2.4, where g₁ is a generation's median on the GTX 1080 and g₀ on the 4060 Ti.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts a call crosses",
+     "caption": "UML components, two levels in: crucible, the runtime and libcuda in the Ubuntu folder, the device file, Alpine's module, the firmware and the card.",
+     "system": "saskatchewan: two worlds, one kernel",
+     "parts": [
+      {
+       "id": "cru",
+       "label": "crucible",
+       "sub": "sm_89, 6.4 MB"
+      },
+      {
+       "id": "rt",
+       "label": "CUDA runtime",
+       "sub": "cudart 12.9"
+      },
+      {
+       "id": "lib",
+       "label": "libcuda",
+       "sub": "595.45.04"
+      },
+      {
+       "id": "dev",
+       "label": "/dev/nvidia0",
+       "sub": "the one door"
+      },
+      {
+       "id": "mod",
+       "label": "nvidia.ko",
+       "sub": "Alpine's, by akms"
+      },
+      {
+       "id": "gsp",
+       "label": "GSP firmware",
+       "sub": "gsp_ga10x.bin"
+      },
+      {
+       "id": "card",
+       "label": "RTX 4060 Ti",
+       "sub": "34 SMs"
+      }
+     ],
+     "links": [
+      {
+       "from": "cru",
+       "to": "rt",
+       "label": "calls"
+      },
+      {
+       "from": "rt",
+       "to": "lib",
+       "label": "driver API"
+      },
+      {
+       "from": "lib",
+       "to": "dev",
+       "label": "ioctl"
+      },
+      {
+       "from": "dev",
+       "to": "mod",
+       "label": "serviced"
+      },
+      {
+       "from": "mod",
+       "to": "gsp",
+       "label": "requests"
+      },
+      {
+       "from": "gsp",
+       "to": "card",
+       "label": "runs it"
+      }
+     ],
+     "formulas": [
+      [
+       "Δt = t₁ − t₀ = 3.4 − 0.8 = 2.6 ms",
+       "start cost through cuda-run, 50 starts"
+      ],
+      [
+       "M = 71·48 + 48·48 + 48·6 = 6,000",
+       "multiply-adds in one step of the net"
+      ],
+      [
+       "F = 2 × M × r ≈ 278 GFLOP/s",
+       "r: 23.2 million net steps a second"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One call, in time",
+     "caption": "UML sequence, the innermost level: cuda-run opens the folder, crucible calls libcuda, an ioctl crosses into the module, and the card plays.",
+     "lifelines": [
+      {
+       "id": "run",
+       "label": "cuda-run"
+      },
+      {
+       "id": "cru",
+       "label": "crucible"
+      },
+      {
+       "id": "lib",
+       "label": "libcuda"
+      },
+      {
+       "id": "mod",
+       "label": "nvidia module"
+      },
+      {
+       "id": "card",
+       "label": "the card"
+      }
+     ],
+     "messages": [
+      {
+       "from": "run",
+       "to": "cru",
+       "label": "root: /opt/cuda-root"
+      },
+      {
+       "from": "cru",
+       "to": "lib",
+       "label": "CUDA call"
+      },
+      {
+       "from": "lib",
+       "to": "mod",
+       "label": "ioctl, /dev/nvidia0"
+      },
+      {
+       "from": "mod",
+       "to": "card",
+       "label": "work, via the GSP"
+      },
+      {
+       "from": "card",
+       "to": "mod",
+       "label": "play kernel done",
+       "reply": true
+      },
+      {
+       "from": "mod",
+       "to": "lib",
+       "label": "result",
+       "reply": true
+      },
+      {
+       "from": "lib",
+       "to": "cru",
+       "label": "result",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "S = g₁ ÷ g₀ = 52.6 ÷ 21.9 ≈ 2.4",
+       "speedup over the GTX 1080"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Every measure was taken on saskatchewan by hand, outside the queue, on 4 December. The install's four runs are read from its log, 679 lines. The sandbox's start cost was timed over 50 starts, through cuda-run and plain. memfill held the card's memory for a minute, 15.18 GiB written and checked 473 times. The anchor's census was played on all 24 gauntlet files and compared with boburner's GTX 1070 Ti. The pilot's run A played ten generations of whitewolf's population, at generation 276,000, on an unloaded machine, against a generation on each of the other three cards (Picture 7). The quiet build was timed stage by stage, and the build under load from the clock, 20:12:16 to 20:19:30.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value"
+   ],
+   "rows": [
+    [
+     "A generation's play, RTX 4060 Ti (median of run A)",
+     "21.9 s"
+    ],
+    [
+     "The same, GTX 1080 Ti, GTX 1080, GTX 1070 Ti",
+     "37.7, 52.6, 63.2 s"
+    ],
+    [
+     "Starting a program, through cuda-run and plain (50 starts)",
+     "3.4 ms and 0.8 ms"
+    ],
+    [
+     "Memory filled and checked by memfill, a minute",
+     "15.18 GiB, 473 passes, none wrong"
+    ],
+    [
+     "Memory speed, written and read",
+     "245 and 269 GB/s"
+    ],
+    [
+     "The anchor's census, 24 gauntlet files",
+     "all 24 as on the GTX 1070 Ti"
+    ],
+    [
+     "The quiet build: cicc, ptxas, the whole",
+     "136.8 s, 32.2 s, 173 s"
+    ],
+    [
+     "The build under a load of 47 on 24 threads",
+     "7 min 14 s"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "A generation's play on each card",
+    "caption": "Test data: a generation's play on the fleet's four cards; the RTX 4060 Ti takes 21.9 seconds, the GTX 1070 Ti 63.2.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "GTX 1070 Ti",
+      "value": 63.2
+     },
+     {
+      "label": "GTX 1080",
+      "value": 52.6
+     },
+     {
+      "label": "GTX 1080 Ti",
+      "value": 37.7
+     },
+     {
+      "label": "RTX 4060 Ti",
+      "value": 21.9
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "Run A, generation by generation",
+    "caption": "Test data: run A's ten generations on an unloaded machine took between 20.4 and 25.5 seconds each; the median is 21.9.",
+    "x_label": "generation",
+    "y_label": "seconds",
+    "series": [
+     {
+      "label": "RTX 4060 Ti, run A",
+      "points": [
+       [
+        1,
+        25.5
+       ],
+       [
+        2,
+        21.7
+       ],
+       [
+        3,
+        21.1
+       ],
+       [
+        4,
+        20.7
+       ],
+       [
+        5,
+        23.3
+       ],
+       [
+        6,
+        20.4
+       ],
+       [
+        7,
+        22.1
+       ],
+       [
+        8,
+        23.6
+       ],
+       [
+        9,
+        23.0
+       ],
+       [
+        10,
+        21.3
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the medians Picture 7 draws (Section IX), and Fig. T2 a replay of run A's ten play times (Section IX, Pass 3). The report's computed figures are the registers of two blocks, 2 × 256 × 128 = 65,536, an SM's whole file; the multiply-adds of a step, 71 × 48 + 48 × 48 + 48 × 6 = 6,000; the net's rate, 23.2 million steps a second × 12,000 operations ≈ 278 GFLOP a second; a generation's duels, 2,048 × 256 = 524,288; and the speedups, 52.6 ÷ 21.9 ≈ 2.4 and 63.2 ÷ 21.9 ≈ 2.9."
+ },
+ "sections": [
+  {
+   "heading": "I. What Was Asked",
+   "after": "> \"OK. I see it.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked for",
+     "caption": "The big picture of Section I: Paul saw saskatchewan take GPU and CPU work, and asked for a report, outside in, three passes, very visual.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "GPU and CPU at work"
+      },
+      {
+       "icon": "document",
+       "label": "Document it, IEEE style"
+      },
+      {
+       "icon": "loop",
+       "label": "Outside in, three passes"
+      },
+      {
+       "icon": "film",
+       "label": "Very visual, animated"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The asks, in order",
+     "caption": "UML activity of the asks in order: the afternoon's request, the card and CPUs at work, the report outside in, publishing, and the GPU question.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The request",
+       "kind": "start"
+      },
+      {
+       "id": "w",
+       "label": "Card and CPUs at work",
+       "kind": "action",
+       "sub": "saskatchewan"
+      },
+      {
+       "id": "r",
+       "label": "Write the report",
+       "kind": "action",
+       "sub": "outside in"
+      },
+      {
+       "id": "p",
+       "label": "Publish to both sites",
+       "kind": "action",
+       "sub": "orreryq, treadcore"
+      },
+      {
+       "id": "e",
+       "label": "Why not pegged?",
+       "kind": "end",
+       "sub": "Section IX"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The Goal: a Trained Net",
+   "after": "**Pass 1, like you're five.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "From the game to a champion",
+     "caption": "UML activity of the goal: crucible plays treadcore's rules, the islands keep the top quarter, and an election makes a champion only if it passes.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "treadcore's rules",
+       "kind": "start",
+       "sub": "crucible plays them"
+      },
+      {
+       "id": "isl",
+       "label": "Islands play duels",
+       "kind": "action",
+       "sub": "2,048 nets, 256 each"
+      },
+      {
+       "id": "keep",
+       "label": "Keep the top quarter",
+       "kind": "action",
+       "sub": "copied, mutated"
+      },
+      {
+       "id": "el",
+       "label": "Elected?",
+       "kind": "decision"
+      },
+      {
+       "id": "ch",
+       "label": "A new champion",
+       "kind": "end",
+       "sub": "the world ladder"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "isl"
+      },
+      {
+       "from": "isl",
+       "to": "keep"
+      },
+      {
+       "from": "keep",
+       "to": "el"
+      },
+      {
+       "from": "el",
+       "to": "isl",
+       "label": "no"
+      },
+      {
+       "from": "el",
+       "to": "ch",
+       "label": "yes"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The line and the lab",
+     "caption": "UML components of the line: three Pascal islands send milestones, the planner elects to the world ladder, and the new card runs M6 on a copy beside them.",
+     "parts": [
+      {
+       "id": "isl",
+       "label": "Three Pascal islands",
+       "sub": "segments of 100"
+      },
+      {
+       "id": "pl",
+       "label": "orrery's planner",
+       "sub": "24 floors, yardstick"
+      },
+      {
+       "id": "lad",
+       "label": "The world ladder",
+       "sub": "M0083, the anchor"
+      },
+      {
+       "id": "card",
+       "label": "The RTX 4060 Ti",
+       "sub": "M6, by hand"
+      }
+     ],
+     "links": [
+      {
+       "from": "isl",
+       "to": "pl",
+       "label": "milestones"
+      },
+      {
+       "from": "pl",
+       "to": "lad",
+       "label": "elects"
+      },
+      {
+       "from": "isl",
+       "to": "card",
+       "label": "a NEAR home copy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Outside In",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From the city to one sum",
+     "caption": "The big picture of Section III: the fleet a city, saskatchewan a house, the card its workshop, the threads its workers, and one small sum.",
+     "panels": [
+      {
+       "icon": "network",
+       "label": "The fleet, a city"
+      },
+      {
+       "icon": "house",
+       "label": "saskatchewan, a house"
+      },
+      {
+       "icon": "gpu",
+       "label": "The card, a workshop"
+      },
+      {
+       "icon": "people",
+       "label": "Threads, the workers"
+      },
+      {
+       "icon": "gear",
+       "label": "One small sum"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Inside one SM",
+     "caption": "UML components of one SM: two blocks of 256 threads fill its register file, and each block holds two nets in shared memory.",
+     "system": "one of the card's 34 SMs",
+     "parts": [
+      {
+       "id": "b1",
+       "label": "Block: one member",
+       "sub": "256 threads"
+      },
+      {
+       "id": "b2",
+       "label": "Block: one member",
+       "sub": "256 threads"
+      },
+      {
+       "id": "reg",
+       "label": "Register file",
+       "sub": "65,536 registers"
+      },
+      {
+       "id": "sh",
+       "label": "Shared memory",
+       "sub": "two nets, 48 KB"
+      },
+      {
+       "id": "th",
+       "label": "One thread",
+       "sub": "one duel"
+      }
+     ],
+     "links": [
+      {
+       "from": "b1",
+       "to": "reg",
+       "label": "128 a thread"
+      },
+      {
+       "from": "b2",
+       "to": "reg",
+       "label": "128 a thread"
+      },
+      {
+       "from": "b1",
+       "to": "sh",
+       "label": "reads"
+      },
+      {
+       "from": "b1",
+       "to": "th",
+       "label": "one of 256"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The Equipment",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The fleet and its parts",
+     "caption": "UML components of the fleet: the Mac directs it, three Pascal islands train, four Alpine machines take CPU work, and saskatchewan does both.",
+     "parts": [
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "sub": "Orrery"
+      },
+      {
+       "id": "sk",
+       "label": "saskatchewan",
+       "sub": "RTX 4060 Ti"
+      },
+      {
+       "id": "isl",
+       "label": "three Pascal islands",
+       "sub": "GPU islands"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU lanes",
+       "sub": "four machines"
+      }
+     ],
+     "links": [
+      {
+       "from": "mac",
+       "to": "sk",
+       "label": "the lab, CPU lanes"
+      },
+      {
+       "from": "mac",
+       "to": "isl",
+       "label": "GPU segments"
+      },
+      {
+       "from": "mac",
+       "to": "cpu",
+       "label": "CPU jobs"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Multiprocessors on each card",
+     "caption": "The four cards' multiprocessors, from Table II: 34 on the RTX 4060 Ti, 28 on the GTX 1080 Ti, 20 on the GTX 1080, 19 on the GTX 1070 Ti.",
+     "unit": "SMs",
+     "bars": [
+      {
+       "label": "RTX 4060 Ti",
+       "value": 34
+      },
+      {
+       "label": "GTX 1080 Ti",
+       "value": 28
+      },
+      {
+       "label": "GTX 1080",
+       "value": 20
+      },
+      {
+       "label": "GTX 1070 Ti",
+       "value": 19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Two Worlds on One Kernel",
+   "after": "**Pass 1, like you're five.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two userlands, one kernel",
+     "caption": "UML components of two worlds on one kernel: one kernel under Alpine's musl userland and Ubuntu's glibc userland, which bubblewrap makes the root.",
+     "parts": [
+      {
+       "id": "k",
+       "label": "linux-lts",
+       "sub": "6.18.66"
+      },
+      {
+       "id": "bw",
+       "label": "bubblewrap",
+       "sub": "0.12.0"
+      },
+      {
+       "id": "al",
+       "label": "Alpine userland",
+       "sub": "musl, apk"
+      },
+      {
+       "id": "ub",
+       "label": "Ubuntu userland",
+       "sub": "glibc 2.39, apt"
+      },
+      {
+       "id": "card",
+       "label": "the card",
+       "sub": "/dev/nvidia0"
+      }
+     ],
+     "links": [
+      {
+       "from": "k",
+       "to": "al",
+       "label": "same kernel"
+      },
+      {
+       "from": "k",
+       "to": "ub",
+       "label": "same kernel"
+      },
+      {
+       "from": "bw",
+       "to": "ub",
+       "label": "makes it /"
+      },
+      {
+       "from": "k",
+       "to": "card",
+       "label": "the module"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A program started through cuda-run",
+     "caption": "UML sequence of a start: cuda-run is called, bubblewrap makes the folder the root, and the program runs on Alpine's kernel.",
+     "lifelines": [
+      {
+       "id": "job",
+       "label": "a job"
+      },
+      {
+       "id": "run",
+       "label": "cuda-run"
+      },
+      {
+       "id": "bw",
+       "label": "bubblewrap"
+      },
+      {
+       "id": "prog",
+       "label": "the program"
+      },
+      {
+       "id": "k",
+       "label": "Alpine's kernel"
+      }
+     ],
+     "messages": [
+      {
+       "from": "job",
+       "to": "run",
+       "label": "cuda-run COMMAND"
+      },
+      {
+       "from": "run",
+       "to": "bw",
+       "label": "ro-bind the folder as /"
+      },
+      {
+       "from": "bw",
+       "to": "k",
+       "label": "mount namespace"
+      },
+      {
+       "from": "bw",
+       "to": "prog",
+       "label": "start, with glibc"
+      },
+      {
+       "from": "prog",
+       "to": "k",
+       "label": "system calls"
+      },
+      {
+       "from": "prog",
+       "to": "job",
+       "label": "exit",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The Kernel's Half",
+   "after": "**Pass 1, like you're five.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Each boot, the service",
+     "caption": "UML activity of the boot service: it rebuilds the module if the kernel has none, loads it, makes the device files, and logs the boot.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Boot",
+       "kind": "start"
+      },
+      {
+       "id": "svc",
+       "label": "alpine-cuda service",
+       "kind": "action",
+       "sub": "OpenRC"
+      },
+      {
+       "id": "d",
+       "label": "Module for this kernel?",
+       "kind": "decision"
+      },
+      {
+       "id": "rb",
+       "label": "Rebuild with akms",
+       "kind": "action"
+      },
+      {
+       "id": "ld",
+       "label": "Load the modules",
+       "kind": "action",
+       "sub": "nvidia, nvidia-uvm"
+      },
+      {
+       "id": "mk",
+       "label": "Make the device files",
+       "kind": "action",
+       "sub": "mknod -m 666"
+      },
+      {
+       "id": "e",
+       "label": "Log the boot",
+       "kind": "end",
+       "sub": "boot.log"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "svc"
+      },
+      {
+       "from": "svc",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "rb",
+       "label": "no"
+      },
+      {
+       "from": "rb",
+       "to": "ld"
+      },
+      {
+       "from": "d",
+       "to": "ld",
+       "label": "yes"
+      },
+      {
+       "from": "ld",
+       "to": "mk"
+      },
+      {
+       "from": "mk",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The kernel's half",
+     "caption": "UML components of the kernel's half: four modules built by akms, the GSP firmware, the boot service's device files, and nouveau kept away.",
+     "parts": [
+      {
+       "id": "ko",
+       "label": "four modules",
+       "sub": "akms, 6.18.66"
+      },
+      {
+       "id": "fw",
+       "label": "GSP firmware",
+       "sub": "NVIDIA's .run"
+      },
+      {
+       "id": "svc",
+       "label": "boot service",
+       "sub": "alpine-cuda"
+      },
+      {
+       "id": "nv",
+       "label": "nouveau",
+       "sub": "blocked"
+      },
+      {
+       "id": "card",
+       "label": "RTX 4060 Ti",
+       "sub": "AD106, Ada"
+      }
+     ],
+     "links": [
+      {
+       "from": "ko",
+       "to": "card",
+       "label": "drives"
+      },
+      {
+       "from": "fw",
+       "to": "card",
+       "label": "wakes the GSP"
+      },
+      {
+       "from": "svc",
+       "to": "card",
+       "label": "device files"
+      },
+      {
+       "from": "nv",
+       "to": "card",
+       "label": "kept away"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. The Shim: How a Call Crosses",
+   "after": "**Pass 1, like you're five.**",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "cuda-run picks its driver folder",
+     "caption": "UML states of cuda-run's check: it reads the loaded module's version, and runs with the matching libcuda, or refuses and says why.",
+     "states": [
+      {
+       "id": "ld",
+       "label": "Module loaded",
+       "initial": true
+      },
+      {
+       "id": "ver",
+       "label": "Version read"
+      },
+      {
+       "id": "fol",
+       "label": "Matching folder"
+      },
+      {
+       "id": "run",
+       "label": "Program runs",
+       "final": true
+      },
+      {
+       "id": "no",
+       "label": "Refused, loudly",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "ld",
+       "to": "ver",
+       "label": "cuda-run starts"
+      },
+      {
+       "from": "ver",
+       "to": "fol",
+       "label": "folder exists"
+      },
+      {
+       "from": "fol",
+       "to": "run",
+       "label": "LD_LIBRARY_PATH"
+      },
+      {
+       "from": "ver",
+       "to": "no",
+       "label": "no folder"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The whole contract",
+     "caption": "The contract across the border: the driver's library and the kernel module must be the same version, or the call is refused.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "libcuda 595.45.04"
+      },
+      {
+       "icon": "plug",
+       "label": "Module 595.45.04"
+      },
+      {
+       "icon": "check",
+       "label": "Same version: it runs"
+      },
+      {
+       "icon": "cross",
+       "label": "Mismatch: refused"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Getting There: Four Runs, Two Bugs, One Boot",
+   "after": "**Pass 1, like you're five.**",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The install's four runs",
+     "caption": "UML states of the install: run one stopped at the sandbox's temporary folder, run two was cut off, run three stopped at a link, run four finished, then the boot.",
+     "states": [
+      {
+       "id": "r1",
+       "label": "Run 1: /tmp",
+       "initial": true
+      },
+      {
+       "id": "r2",
+       "label": "Run 2: cut off"
+      },
+      {
+       "id": "r3",
+       "label": "Run 3: a link"
+      },
+      {
+       "id": "r4",
+       "label": "Run 4: complete"
+      },
+      {
+       "id": "bt",
+       "label": "Booted",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "r1",
+       "to": "r2",
+       "label": "fixed"
+      },
+      {
+       "from": "r2",
+       "to": "r3",
+       "label": "rerun"
+      },
+      {
+       "from": "r3",
+       "to": "r4",
+       "label": "fixed"
+      },
+      {
+       "from": "r4",
+       "to": "bt",
+       "label": "boot"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Right inside, wrong across the edge",
+     "caption": "Both bugs were the same kind: right inside the sandbox, wrong across its edge, and each was fixed by one small change.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "Inside the sandbox: right"
+      },
+      {
+       "icon": "arrow",
+       "label": "Across its edge"
+      },
+      {
+       "icon": "bug",
+       "label": "Outside: wrong"
+      },
+      {
+       "icon": "wrench",
+       "label": "One small fix each"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. What the Card Does, and Why It Is Not Always at 100%",
+   "after": "**Pass 1, like you're five.** The new card is the fastest worker",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A training block's phases",
+     "caption": "UML states of a training block: the build, then generations with a little CPU work between them, then the gauntlet and the save.",
+     "states": [
+      {
+       "id": "b",
+       "label": "The build",
+       "initial": true
+      },
+      {
+       "id": "g",
+       "label": "Generations"
+      },
+      {
+       "id": "c",
+       "label": "CPU work"
+      },
+      {
+       "id": "e",
+       "label": "Gauntlet and save",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "b",
+       "to": "g",
+       "label": "compiled"
+      },
+      {
+       "from": "g",
+       "to": "c",
+       "label": "about 22 s"
+      },
+      {
+       "from": "c",
+       "to": "g",
+       "label": "next generation"
+      },
+      {
+       "from": "g",
+       "to": "e",
+       "label": "the last one"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The compile, quiet and loaded",
+     "caption": "The build on a quiet machine, 173 seconds, against 7 minutes 14 seconds under a load of 47 on 24 threads.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "Quiet machine",
+       "value": 173
+      },
+      {
+       "label": "Load of 47",
+       "value": 434,
+       "note": "7 min 14 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. The Matrix Math of the Net",
+   "after": "**Pass 1, like you're five.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The net, layer by layer",
+     "caption": "UML components of the net: 71 senses through two layers of 48 units to 6 answers, each layer a matrix, a bias and a squash.",
+     "parts": [
+      {
+       "id": "x",
+       "label": "71 senses"
+      },
+      {
+       "id": "h1",
+       "label": "48 units",
+       "sub": "tanh"
+      },
+      {
+       "id": "h2",
+       "label": "48 units",
+       "sub": "tanh"
+      },
+      {
+       "id": "y",
+       "label": "6 answers",
+       "sub": "turn, speed, fire"
+      }
+     ],
+     "links": [
+      {
+       "from": "x",
+       "to": "h1",
+       "label": "48 × 71"
+      },
+      {
+       "from": "h1",
+       "to": "h2",
+       "label": "48 × 48"
+      },
+      {
+       "from": "h2",
+       "to": "y",
+       "label": "6 × 48"
+      }
+     ],
+     "formulas": [
+      [
+       "y = tanh(W·x + b)",
+       "one layer: weights W, senses x, biases b"
+      ]
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Multiply-adds in each layer",
+     "caption": "The multiply-adds of one step, layer by layer: 3,408, then 2,304, then 288, six thousand in all.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "71 to 48",
+       "value": 3408
+      },
+      {
+       "label": "48 to 48",
+       "value": 2304
+      },
+      {
+       "label": "48 to 6",
+       "value": 288
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. Attention: the New Feature",
+   "after": "**Pass 1, like you're five.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "One head, one step",
+     "caption": "UML activity of one head's step: a query from the net's state, a score for every token, softmax shares, and a weighted mix read.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The net's state",
+       "kind": "start"
+      },
+      {
+       "id": "q",
+       "label": "Make a query",
+       "kind": "action"
+      },
+      {
+       "id": "sc",
+       "label": "Score every token",
+       "kind": "action",
+       "sub": "23 + 8"
+      },
+      {
+       "id": "sm",
+       "label": "Softmax: shares",
+       "kind": "action",
+       "sub": "they add to one"
+      },
+      {
+       "id": "e",
+       "label": "Read a weighted mix",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "sc"
+      },
+      {
+       "from": "sc",
+       "to": "sm"
+      },
+      {
+       "from": "sm",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Genes: the MLP and ATTEND-plus",
+     "caption": "ATTEND-plus has 8,298 genes against the MLP's 6,102, and costs 1.36 times a generation.",
+     "unit": "genes",
+     "bars": [
+      {
+       "label": "MLP",
+       "value": 6102
+      },
+      {
+       "label": "ATTEND-plus",
+       "value": 8298
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. Why It Matters",
+   "after": "**Pass 1, like you're five.**",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What the card gives the fleet",
+     "caption": "UML use cases of why it matters: Copal kept, the desktop one revert away, the same answers, tests beside the line, and CPU lanes at once.",
+     "system": "Alpine CUDA mode on saskatchewan",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "pair",
+       "label": "the pair",
+       "side": "left"
+      },
+      {
+       "id": "isl",
+       "label": "the islands",
+       "side": "right"
+      },
+      {
+       "id": "queue",
+       "label": "the queue",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "keep",
+       "label": "Keep Copal's Alpine"
+      },
+      {
+       "id": "rev",
+       "label": "Revert to the desktop"
+      },
+      {
+       "id": "tests",
+       "label": "Tests beside the line"
+      },
+      {
+       "id": "same",
+       "label": "The same answers"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU lanes at once"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "keep"
+      ],
+      [
+       "paul",
+       "rev"
+      ],
+      [
+       "pair",
+       "tests"
+      ],
+      [
+       "isl",
+       "same"
+      ],
+      [
+       "queue",
+       "cpu"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Without the shim, and with it",
+     "caption": "UML activity of the choice: without the shim, Ubuntu and no Copal; with it, Alpine's module, Ubuntu's user space, and a lane when Paul adds it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A modern card",
+       "kind": "start",
+       "sub": "saskatchewan"
+      },
+      {
+       "id": "d",
+       "label": "The shim?",
+       "kind": "decision"
+      },
+      {
+       "id": "ub",
+       "label": "Ubuntu instead",
+       "kind": "action",
+       "sub": "Copal given up"
+      },
+      {
+       "id": "al",
+       "label": "Alpine's module",
+       "kind": "action",
+       "sub": "akms"
+      },
+      {
+       "id": "us",
+       "label": "Ubuntu's user space",
+       "kind": "action",
+       "sub": "in the folder"
+      },
+      {
+       "id": "ln",
+       "label": "Paul adds the lane",
+       "kind": "action",
+       "sub": "wrap: cuda-run"
+      },
+      {
+       "id": "e",
+       "label": "The card in the fleet",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "ub",
+       "label": "no"
+      },
+      {
+       "from": "ub",
+       "to": "e"
+      },
+      {
+       "from": "d",
+       "to": "al",
+       "label": "yes"
+      },
+      {
+       "from": "al",
+       "to": "us"
+      },
+      {
+       "from": "us",
+       "to": "ln"
+      },
+      {
+       "from": "ln",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIII. What Is Not Done, and Where This Is Posted",
+   "after": "- **M6's result.**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What was still open",
+     "caption": "What was still open on 4 December: M6's result, ATTEND's result, saskatchewan as a fourth island, the kernel's own lines, and the slow compile.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "M6's result"
+      },
+      {
+       "icon": "eye",
+       "label": "ATTEND's result"
+      },
+      {
+       "icon": "gpu",
+       "label": "A fourth island?"
+      },
+      {
+       "icon": "lock",
+       "label": "Kernel lines need root"
+      },
+      {
+       "icon": "clock",
+       "label": "Slow compile under load"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "M6's long run",
+     "caption": "UML activity of M6's long run: A2 and B2 take turns on the card in blocks of 50 generations, until each has 200.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "M6 starts",
+       "kind": "start",
+       "sub": "20:12"
+      },
+      {
+       "id": "a",
+       "label": "A2: 50 generations",
+       "kind": "action",
+       "sub": "training's dice"
+      },
+      {
+       "id": "b",
+       "label": "B2: 50 generations",
+       "kind": "action",
+       "sub": "common dice"
+      },
+      {
+       "id": "d",
+       "label": "200 each?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "Read the result",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "a",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "e",
+       "label": "yes"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "the gauntlet, and loading and saving the state.",
+   "note": "The ten play times listed add to 222.7 s. With the build's 173 s, 407 − 173 − 222.7 = 11.3 s is left for the rest, not about 35 s; about 35 s would be left only if run A's own build took about 149 s. The 173 s was a separate, timed build, so run A's build is not given; as written, the figures do not add up."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "The sandbox costs 2.6 ms to start a program",
+   "done": "how the card was brought up and tested",
+   "next": "the goal it serves, a trained net",
+   "icon": "brain"
+  },
+  {
+   "after": "And, while it was being written:",
+   "done": "what Paul asked the report to do",
+   "next": "the request that began it",
+   "icon": "person"
+  },
+  {
+   "after": "**A Linux system is a kernel plus a userland:**",
+   "done": "why CUDA cannot start on Alpine",
+   "next": "the script that opens the folder",
+   "icon": "terminal"
+  },
+  {
+   "after": "From the outside, the same `nvcc` fails",
+   "done": "the same nvcc, outside and inside",
+   "next": "what the sandbox costs",
+   "icon": "clock"
+  },
+  {
+   "after": "**The driver has two parts.**",
+   "done": "the module, the firmware, the boot service",
+   "next": "the exact commands and device files",
+   "icon": "wrench"
+  },
+  {
+   "after": "Paul asked why it is not busy all the time.",
+   "done": "fast, full, and the same answers",
+   "next": "the speed and the duty cycle, measured",
+   "icon": "chart"
+  },
+  {
+   "after": "**Speed.** The same population",
+   "done": "why the card waits between rounds",
+   "next": "run A's times and two remedies",
+   "icon": "clock"
+  },
+  {
+   "after": "**No gradients.** Training does not use them.",
+   "done": "a layer, and evolution without gradients",
+   "next": "the count of multiply-adds",
+   "icon": "net"
+  },
+  {
+   "after": "Because a token carries its bearing",
+   "done": "tokens, heads, scores and shares",
+   "next": "ATTEND-plus's size and its trial",
+   "icon": "eye"
+  },
+  {
+   "after": "**A fourth card, and the fastest:**",
+   "done": "six reasons it matters",
+   "next": "what the shim replaced, and the lane",
+   "icon": "plug"
+  }
+ ],
+ "update": "Later the same night, docs/plan.md recorded how two of Section XIII's open items ended (D8 and SK4). M6's long run ended at 22:46: in 200 generations neither run moved (the yardstick win stayed 0.61 to 0.65 at every check in both, and the champion's gauntlet 0.80 to 0.82, below M0083's 0.843), so common dice did not make better parents, and the plan recommends against making them an island's rule; common dice did play faster, a median 19.0 s a generation against 21.7 s. On Paul's word, \"Add the CUDA lane when M6 finishes,\" the lane saskatchewan-cuda was added at 22:47:39 and given its first segment at 22:48:36, compiled for sm_89 inside cuda-run at nice 10, so the card now trains in the queue as a fourth island from a fresh population (*The Net, Explained*, 7 December 2026, says the same). The plan still lists ATTEND's result (T1, T2) as open."
+}

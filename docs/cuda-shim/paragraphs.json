@@ -1,0 +1,1100 @@
+[
+ {
+  "after": "On 4 December 2026, saskatchewan's RTX 4060 Ti",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A card CUDA did not support",
+    "caption": "saskatchewan's newest card began computing under Copal's Alpine, which CUDA does not support: Alpine is musl, CUDA needs glibc.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "The newest card"
+     },
+     {
+      "icon": "house",
+      "label": "Copal's Alpine Linux"
+     },
+     {
+      "icon": "cross",
+      "label": "musl, not glibc"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The kernel's half is native.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two halves",
+    "caption": "The kernel's half is NVIDIA's open module, built on the machine; the user's half is Ubuntu's, in a folder, one program at a time.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Module built here"
+     },
+     {
+      "icon": "box",
+      "label": "Ubuntu in a folder"
+     },
+     {
+      "icon": "terminal",
+      "label": "One program at a time"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "a CUDA program added a million pairs on the card",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four results",
+    "caption": "Then four results: a million sums with no error, a full memory with none wrong, the same answers, and 21.9 seconds a generation.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Million sums, no error"
+     },
+     {
+      "icon": "ram",
+      "label": "Memory full, none wrong"
+     },
+     {
+      "icon": "scale",
+      "label": "Same answers as Pascal"
+     },
+     {
+      "icon": "clock",
+      "label": "21.9 s a generation"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The sandbox costs 2.6 ms to start a program",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Small cost, two jobs",
+    "caption": "The sandbox costs 2.6 milliseconds a start and nothing after; by evening the CPU threads were back in the queue and the card was M6's lab.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "2.6 ms a start"
+     },
+     {
+      "icon": "queue",
+      "label": "CPU threads back"
+     },
+     {
+      "icon": "dice",
+      "label": "The card: M6's lab"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The goal all this serves** is a trained net",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The goal: a trained net",
+    "caption": "The goal is a trained net: a brain the islands evolve and an election crowns, with attention on trial since the same evening.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "A tank's brain"
+     },
+     {
+      "icon": "dna",
+      "label": "Islands evolve it"
+     },
+     {
+      "icon": "crown",
+      "label": "An election crowns it"
+     },
+     {
+      "icon": "eye",
+      "label": "Attention on trial"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "And, while it was being written:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two more asks",
+    "caption": "While it was written, Paul asked to publish it to both sites, and why the GPU does not stay pegged.",
+    "panels": [
+     {
+      "icon": "globe",
+      "label": "Publish to both sites"
+     },
+     {
+      "icon": "gpu",
+      "label": "Why not pegged?"
+     },
+     {
+      "icon": "search",
+      "label": "Section IX answers"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "You do have my permission to use glibc",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The request that began it",
+    "caption": "The request that began it: glibc allowed, a minimal setup like Ubuntu's, and a fleet-orchestrated Orrery Process.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "glibc allowed"
+     },
+     {
+      "icon": "box",
+      "label": "A minimal setup"
+     },
+     {
+      "icon": "network",
+      "label": "Fleet-orchestrated"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The game** is treadcore",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Game, islands, planner, net",
+    "caption": "treadcore is the game and crucible its twin on the card; islands of 2,048 nets keep their top quarter; the planner elects.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "treadcore and crucible"
+     },
+     {
+      "icon": "dna",
+      "label": "2,048 nets an island"
+     },
+     {
+      "icon": "check",
+      "label": "Top quarter kept"
+     },
+     {
+      "icon": "flag",
+      "label": "24 floors to elect"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The champion:** M0083",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where things stood",
+    "caption": "On 4 December: M0083 the champion, three Pascal islands training, ATTEND-plus on boburner, and M6 on the new card.",
+    "panels": [
+     {
+      "icon": "crown",
+      "label": "M0083, the anchor"
+     },
+     {
+      "icon": "gpu",
+      "label": "Three Pascal islands"
+     },
+     {
+      "icon": "eye",
+      "label": "ATTEND since 19:54"
+     },
+     {
+      "icon": "dice",
+      "label": "M6 from 20:12"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table I. Picture 1's levels.*",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One thread, one duel",
+    "caption": "Near the bottom of the zoom: two blocks to an SM, 256 threads to a block, one duel to a thread, up to 1,200 steps.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "One SM, two blocks"
+     },
+     {
+      "icon": "people",
+      "label": "256 threads a block"
+     },
+     {
+      "icon": "tank",
+      "label": "One thread, one duel"
+     },
+     {
+      "icon": "clock",
+      "label": "Up to 1,200 steps"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The card runs crucible's play kernel as 2,048 blocks",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two blocks fill an SM",
+    "caption": "Two blocks of 256 threads at 128 registers each fill an SM's whole register file; the net runs at 278 GFLOP/s.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "2,048 blocks"
+     },
+     {
+      "icon": "cpu",
+      "label": "Two to an SM"
+     },
+     {
+      "icon": "ram",
+      "label": "Registers all used"
+     },
+     {
+      "icon": "lightning",
+      "label": "278 GFLOP/s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Four NVIDIA cards do the GPU training",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Cards, CPUs, the Mac",
+    "caption": "Four NVIDIA cards train, nine CPU machines run CPU work, the Mac directs, and saskatchewan alone has both.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Four NVIDIA cards"
+     },
+     {
+      "icon": "server",
+      "label": "Nine CPU machines"
+     },
+     {
+      "icon": "laptop",
+      "label": "The Mac directs"
+     },
+     {
+      "icon": "star",
+      "label": "saskatchewan: both"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table II. The fleet, from each machine's own probe",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Memory on each card",
+    "caption": "The cards' memory, from Table II: 16 GB on the RTX 4060 Ti, 11 on the GTX 1080 Ti, and 8 on each of the others.",
+    "unit": "GB",
+    "bars": [
+     {
+      "label": "RTX 4060 Ti",
+      "value": 16
+     },
+     {
+      "label": "GTX 1080 Ti",
+      "value": 11
+     },
+     {
+      "label": "GTX 1080",
+      "value": 8
+     },
+     {
+      "label": "GTX 1070 Ti",
+      "value": 8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table III. Alpine CUDA mode's parts.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The stack, bottom to top",
+    "caption": "Alpine CUDA mode's parts, bottom to top: Alpine's kernel, NVIDIA's module, bubblewrap, and Ubuntu with CUDA 12.9.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "linux-lts 6.18.66"
+     },
+     {
+      "icon": "plug",
+      "label": "Module 595.45.04"
+     },
+     {
+      "icon": "lock",
+      "label": "bubblewrap 0.12.0"
+     },
+     {
+      "icon": "box",
+      "label": "Ubuntu, CUDA 12.9"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A Linux system is a kernel plus a userland:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why CUDA cannot start",
+    "caption": "Alpine's userland is musl; CUDA is built for glibc and asks for a loader Alpine lacks, so it runs in Ubuntu's own userland.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "Alpine: musl"
+     },
+     {
+      "icon": "code",
+      "label": "CUDA: built for glibc"
+     },
+     {
+      "icon": "cross",
+      "label": "No glibc loader"
+     },
+     {
+      "icon": "box",
+      "label": "Ubuntu's own userland"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Not emulation",
+    "caption": "bubblewrap makes the folder the root; every instruction runs on the CPU as it is, the way Flatpak runs its applications.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Folder made the root"
+     },
+     {
+      "icon": "cpu",
+      "label": "Runs as it is"
+     },
+     {
+      "icon": "check",
+      "label": "As Flatpak does"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Its root:** `bwrap --ro-bind /opt/cuda-root /`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "cuda-run in four parts",
+    "caption": "cuda-run: a read-only root, the machine's folders bound in, a path to CUDA first, and no PID namespace.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Read-only root"
+     },
+     {
+      "icon": "plug",
+      "label": "/dev, /proc, /sys in"
+     },
+     {
+      "icon": "map",
+      "label": "CUDA first on PATH"
+     },
+     {
+      "icon": "key",
+      "label": "No PID namespace"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "From the outside, the same `nvcc` fails",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The same nvcc, twice",
+    "caption": "Outside the folder, nvcc is not found; through bubblewrap it prints release 12.9 and finds glibc 2.39.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Outside: not found"
+     },
+     {
+      "icon": "check",
+      "label": "Inside: release 12.9"
+     },
+     {
+      "icon": "book",
+      "label": "Finds glibc 2.39"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Starting a program:** 3.4 ms through `cuda-run`",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Starting a program",
+    "caption": "A program starts in 3.4 milliseconds through cuda-run against 0.8 plain, over 50 starts.",
+    "unit": "ms",
+    "bars": [
+     {
+      "label": "through cuda-run",
+      "value": 3.4
+     },
+     {
+      "label": "plain",
+      "value": 0.8
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Disk the shim takes",
+    "caption": "On disk: the folder takes 1.5 GB, CUDA 12.9 0.344 of it, and the cached downloads 2.0 GB.",
+    "unit": "GB",
+    "bars": [
+     {
+      "label": "the folder",
+      "value": 1.5
+     },
+     {
+      "label": "CUDA 12.9",
+      "value": 0.344,
+      "note": "344 MB"
+     },
+     {
+      "label": "downloads",
+      "value": 2.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The driver has two parts.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The driver's two parts",
+    "caption": "The module lives in the kernel and the libraries in the shim; nouveau is blocked, so the screen is text, with copal-tm on it.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "Module in the kernel"
+     },
+     {
+      "icon": "box",
+      "label": "Libraries in the shim"
+     },
+     {
+      "icon": "lock",
+      "label": "nouveau blocked"
+     },
+     {
+      "icon": "terminal",
+      "label": "Text screen: copal-tm"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The module:** `apk add linux-lts-dev akms",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The firmware, cut out",
+    "caption": "The firmware comes out of NVIDIA's installer, its checksum checked, from a payload that starts at line 1019.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "NVIDIA's .run"
+     },
+     {
+      "icon": "key",
+      "label": "Checksum checked"
+     },
+     {
+      "icon": "box",
+      "label": "Payload, line 1019"
+     },
+     {
+      "icon": "disk",
+      "label": "Into /lib/firmware"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Device files at boot",
+    "caption": "The boot service makes the device files, and logs each boot where Copal's memory-held log folder cannot empty it.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "nvidiactl: 195,255"
+     },
+     {
+      "icon": "gpu",
+      "label": "nvidia0: 195,0"
+     },
+     {
+      "icon": "list",
+      "label": "uvm: from /proc"
+     },
+     {
+      "icon": "disk",
+      "label": "Log kept in /var/lib"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Only two things must agree across the border:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One folder per driver",
+    "caption": "One folder of libraries for each driver version, picked to match the module loaded, so an upgrade waiting for its boot breaks nothing.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "A folder per version"
+     },
+     {
+      "icon": "search",
+      "label": "Match the module"
+     },
+     {
+      "icon": "clock",
+      "label": "Upgrade waits for boot"
+     },
+     {
+      "icon": "check",
+      "label": "Nothing breaks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The path:** crucible calls the CUDA runtime",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two versions meet",
+    "caption": "The driver reports CUDA 13.2; the runtime is 12.9, as on the Pascal islands, so one source builds one way everywhere.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Driver: CUDA 13.2"
+     },
+     {
+      "icon": "code",
+      "label": "Runtime: CUDA 12.9"
+     },
+     {
+      "icon": "flag",
+      "label": "As on Pascal"
+     },
+     {
+      "icon": "check",
+      "label": "One source everywhere"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Bug 1, the sandbox's `/tmp`.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Bug 1: the sandbox's /tmp",
+    "caption": "The sandbox's fresh /tmp belonged to root, so apt read every repository as not signed; mode 1777 fixed it.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "/tmp owned by root"
+     },
+     {
+      "icon": "cross",
+      "label": "Read as not signed"
+     },
+     {
+      "icon": "wrench",
+      "label": "Mode 1777"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Bug 2: a link",
+    "caption": "An absolute link points at nothing from Alpine's side; the fix counts a link as there.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "An absolute link"
+     },
+     {
+      "icon": "eye",
+      "label": "Seen from Alpine"
+     },
+     {
+      "icon": "cross",
+      "label": "Points at nothing"
+     },
+     {
+      "icon": "wrench",
+      "label": "Count a link"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table IV. The install's runs.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Run 3's packages",
+    "caption": "Run three installed 68 new packages and upgraded 5, glibc among them, before the link stopped it.",
+    "unit": "packages",
+    "bars": [
+     {
+      "label": "new",
+      "value": 68
+     },
+     {
+      "label": "upgraded",
+      "value": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Paul asked why it is not busy all the time.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why the card waits",
+    "caption": "The card plays in rounds; between them the processor picks winners and makes the next tanks, and first the compiler writes its instructions.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Card plays a round"
+     },
+     {
+      "icon": "cpu",
+      "label": "CPU picks winners"
+     },
+     {
+      "icon": "code",
+      "label": "Compiler writes first"
+     },
+     {
+      "icon": "clock",
+      "label": "Card waits meanwhile"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Speed.** The same population",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Memory speed",
+    "caption": "memfill's speed: 245 gigabytes a second written and 269 read, against the card's rated 288.",
+    "unit": "GB/s",
+    "bars": [
+     {
+      "label": "written",
+      "value": 245
+     },
+     {
+      "label": "read",
+      "value": 269
+     },
+     {
+      "label": "rated",
+      "value": 288
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The shared CPU's cost",
+    "caption": "Under a load of 47 on 24 threads, cicc's compile took 7 minutes 14 seconds; the generations themselves were not slowed.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "Load 47, 24 threads"
+     },
+     {
+      "icon": "code",
+      "label": "cicc on one thread"
+     },
+     {
+      "icon": "clock",
+      "label": "7 min 14 s"
+     },
+     {
+      "icon": "check",
+      "label": "Generations unchanged"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The pilot's run A:**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The build, stage by stage",
+    "caption": "The quiet build: cicc took 136.8 seconds and ptxas 32.2, of 173; cicc is single-threaded.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "cicc",
+      "value": 136.8,
+      "note": "136.8 s"
+     },
+     {
+      "label": "ptxas",
+      "value": 32.2
+     }
+    ],
+    "ref": {
+     "value": 173,
+     "label": "the build, 173 s"
+    }
+   },
+   {
+    "kind": "story",
+    "title": "Two remedies",
+    "caption": "Two remedies, neither yet applied: build once a machine, or leave the compile a core; nice was already in force.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Build once a machine"
+     },
+     {
+      "icon": "cpu",
+      "label": "A core for the compile"
+     },
+     {
+      "icon": "cross",
+      "label": "nice: already on"
+     },
+     {
+      "icon": "person",
+      "label": "Paul's to decide"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**x** is the 71 senses;",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One layer",
+    "caption": "One layer: the senses times a matrix of weights, plus the biases, squashed between minus one and one.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "71 senses in"
+     },
+     {
+      "icon": "gear",
+      "label": "Times the weights"
+     },
+     {
+      "icon": "list",
+      "label": "Plus the biases"
+     },
+     {
+      "icon": "wave",
+      "label": "Squashed by tanh"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**No gradients.** Training does not use them.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A child net",
+    "caption": "A child is its parent's matrices with small Gaussian noise added, and selection keeps what plays better.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "Parent's matrices"
+     },
+     {
+      "icon": "dice",
+      "label": "Small noise, σ 0.03"
+     },
+     {
+      "icon": "brain",
+      "label": "A child net"
+     },
+     {
+      "icon": "trophy",
+      "label": "Selection keeps"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "M0083's hidden units",
+    "caption": "In M0083, 97.5 percent of the hidden units sit at plus or minus one: the net works as switches.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "at ±1",
+      "value": 97.5
+     },
+     {
+      "label": "between",
+      "value": 2.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Per step:** 71×48 + 48×48 + 48×6",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the weights sit",
+    "caption": "One member's weights and its opponent's sit in 48 KB of shared memory, read by all 256 of its threads.",
+    "panels": [
+     {
+      "icon": "ram",
+      "label": "Shared memory:\n48 KB"
+     },
+     {
+      "icon": "brain",
+      "label": "Two nets of 6,102"
+     },
+     {
+      "icon": "people",
+      "label": "Read by 256 threads"
+     },
+     {
+      "icon": "lightning",
+      "label": "278 GFLOP/s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Senses become tokens.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Tokens and heads",
+    "caption": "The senses become 23 tokens with their bearings, plus 8 remembered moments; 4 heads score them, and the shares add to one.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "23 sense tokens"
+     },
+     {
+      "icon": "clock",
+      "label": "8 remembered moments"
+     },
+     {
+      "icon": "eye",
+      "label": "4 heads ask"
+     },
+     {
+      "icon": "scale",
+      "label": "Shares add to one"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Because a token carries its bearing",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A bearing in every token",
+    "caption": "Because a token carries its bearing, a ray read in another slot means the same: E3's failure, turned around.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Token carries bearing"
+     },
+     {
+      "icon": "arrow",
+      "label": "Any slot"
+     },
+     {
+      "icon": "check",
+      "label": "Same meaning"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Size:** latent dimension 8",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "ATTEND-plus's start",
+    "caption": "Generation 0 is M0083 itself: it plays all 24 files as M0083, matches the reference, and costs 1.36 times a generation.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "24 files as M0083"
+     },
+     {
+      "icon": "search",
+      "label": "Matches attend.py"
+     },
+     {
+      "icon": "clock",
+      "label": "1.36 times a generation"
+     },
+     {
+      "icon": "flag",
+      "label": "T1 since 19:54"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A fourth card, and the fastest:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why it matters",
+    "caption": "The fastest of four cards, Copal kept, the same answers, and a pattern for any glibc program on musl.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "Fastest of four"
+     },
+     {
+      "icon": "house",
+      "label": "Copal kept"
+     },
+     {
+      "icon": "scale",
+      "label": "Same answers"
+     },
+     {
+      "icon": "network",
+      "label": "A pattern for all"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Without the shim, the choice was Ubuntu",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "With the shim",
+    "caption": "With the shim, the module is Alpine's, the user space Ubuntu's, and the queue's lane runs its jobs through cuda-run.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Module: Alpine's"
+     },
+     {
+      "icon": "box",
+      "label": "User space: Ubuntu's"
+     },
+     {
+      "icon": "plug",
+      "label": "Lane: cuda-run"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Where it is posted.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where it is posted",
+    "caption": "This report and the evening's three others go to orreryq.com and to treadcore.org.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Four reports"
+     },
+     {
+      "icon": "globe",
+      "label": "orreryq.com"
+     },
+     {
+      "icon": "globe",
+      "label": "treadcore.org"
+     }
+    ]
+   }
+  ]
+ }
+]
