@@ -1,0 +1,1035 @@
+[
+ {
+  "after": "Earlier the same day: \"We can also run",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Computing both",
+    "caption": "Earlier the same day: we can also run several minds and mix or alternate between sources of instructions by computing both.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "Run several minds"
+     },
+     {
+      "icon": "loop",
+      "label": "Mix or alternate"
+     },
+     {
+      "icon": "check",
+      "label": "Compute both"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "So **a style is an answer to one question",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four answers, and when built",
+    "caption": "A style is an answer to one question, what produces this seat's Commands, and today there are four answers.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Rules: now by name"
+     },
+     {
+      "icon": "net",
+      "label": "Transform: now in game"
+     },
+     {
+      "icon": "brain",
+      "label": "Net: now in game"
+     },
+     {
+      "icon": "gpu",
+      "label": "Duel: new bridge"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The second and fourth are the same idea",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Rules first, then an override",
+    "caption": "The second and fourth are the same idea: rules first, and a learned part that may override them by its own confidence.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Rules answer first"
+     },
+     {
+      "icon": "net",
+      "label": "A learned part reads"
+     },
+     {
+      "icon": "check",
+      "label": "Sure: it overrides"
+     },
+     {
+      "icon": "cross",
+      "label": "Unsure: rules stand"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Computing both, every decision",
+    "caption": "Those two kinds compute both on every decision, and the override is the mixing that Paul's \"computing both\" asked for.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Rules compute"
+     },
+     {
+      "icon": "net",
+      "label": "Learned part computes"
+     },
+     {
+      "icon": "loop",
+      "label": "The override mixes"
+     },
+     {
+      "icon": "check",
+      "label": "Both, every decision"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Shipped, not located.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Shipped, not located",
+    "caption": "A package has no fleet to fetch from, so the learned files are compiled in, and a better file makes a better style.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "No fleet to fetch"
+     },
+     {
+      "icon": "code",
+      "label": "Files compiled in"
+     },
+     {
+      "icon": "net",
+      "label": "Overrider: rules + file"
+     },
+     {
+      "icon": "chart",
+      "label": "Near zero for now"
+     },
+     {
+      "icon": "star",
+      "label": "Better file, better"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "y[3] <= 0",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The champion's four outputs",
+    "caption": "The four outputs: a shut gate is the Commander to the last command; an open one moves up to six tiles and fires at the lead.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Gate shut: Commander"
+     },
+     {
+      "icon": "key",
+      "label": "Open: enemy near"
+     },
+     {
+      "icon": "arrow",
+      "label": "Move: up to 6 tiles"
+     },
+     {
+      "icon": "target",
+      "label": "Fire at the lead"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Five times a second, as a net decides.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "While the gate is open",
+    "caption": "While open it removes the rules' own Move, Stop and FireDirect and leaves the rest; tests prove the shut gate plays the rules.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Five times a second"
+     },
+     {
+      "icon": "tank",
+      "label": "Takes Move, Stop, Fire"
+     },
+     {
+      "icon": "gear",
+      "label": "Leaves mortars, building"
+     },
+     {
+      "icon": "check",
+      "label": "Tested: shut = rules"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why this and not a clone.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why not a clone",
+    "caption": "A clone would train for days; the adapter runs today and asks whether what the GPU learned helps in the real game.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Clone: days of training"
+     },
+     {
+      "icon": "gpu",
+      "label": "Adapter: runs today"
+     },
+     {
+      "icon": "search",
+      "label": "Does GPU work help?"
+     },
+     {
+      "icon": "dna",
+      "label": "If so: then clone"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it cannot know.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Its world",
+    "caption": "Its world has one enemy, six pillars, no base, and three hits to a life.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "One enemy"
+     },
+     {
+      "icon": "box",
+      "label": "Six pillars"
+     },
+     {
+      "icon": "cross",
+      "label": "No base"
+     },
+     {
+      "icon": "shield",
+      "label": "Three hits a life"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "This world",
+    "caption": "Here it sees only hostile tanks within vision, picks the nearest, and treats water as open; its reload, shells and fire all differ.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Tanks in vision"
+     },
+     {
+      "icon": "target",
+      "label": "The nearest one"
+     },
+     {
+      "icon": "wave",
+      "label": "Water as open"
+     },
+     {
+      "icon": "gear",
+      "label": "Different guns"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Each team row on the launch menu chooses a style.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A row a team",
+    "caption": "Each team row on the launch menu chooses a style, and the last choice in each is a mix.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "A row a team"
+     },
+     {
+      "icon": "star",
+      "label": "Choose a style"
+     },
+     {
+      "icon": "dice",
+      "label": "Last choice: a mix"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "treadcore --bots 1=raider --bots 2=castle",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Typed by hand",
+    "caption": "By hand, any arrangement can be typed: a side of raiders, seats in turn, everyone, or your own net-driven team.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "A side of raiders"
+     },
+     {
+      "icon": "loop",
+      "label": "1,2,6: in turn"
+     },
+     {
+      "icon": "people",
+      "label": "all: everyone"
+     },
+     {
+      "icon": "eye",
+      "label": "0: your own team"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "t2 p8  t2-Scholar8  ashore score    0",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A real Naval roster",
+    "caption": "The roster of a real match on Naval, 30 seconds in: a person and Raiders, a team of Duelists, and a mixed team.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "t0: you, Raiders"
+     },
+     {
+      "icon": "gpu",
+      "label": "t1: Duelists"
+     },
+     {
+      "icon": "people",
+      "label": "t2: three styles"
+     },
+     {
+      "icon": "clock",
+      "label": "30 seconds, Naval"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "t1 p5  t1-Raider5   ashore score  300",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Europe at 365 seconds",
+    "caption": "The Europe roster at 365 seconds, cut at the right margin: three Duelists and three Raiders, with their scores.",
+    "unit": "points",
+    "bars": [
+     {
+      "label": "Duelist2",
+      "value": 325
+     },
+     {
+      "label": "Duelist4",
+      "value": 308
+     },
+     {
+      "label": "Duelist10",
+      "value": 505
+     },
+     {
+      "label": "Raider1",
+      "value": 112
+     },
+     {
+      "label": "Raider3",
+      "value": 200
+     },
+     {
+      "label": "Raider5",
+      "value": 300
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "t2 p14 t2-Castle14",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One team, three styles",
+    "caption": "And in the Naval match, seats on one team running three styles at once.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Raider2: dead, 245"
+     },
+     {
+      "icon": "shield",
+      "label": "Castle5: 425, afloat"
+     },
+     {
+      "icon": "net",
+      "label": "Scholar8: net's choices"
+     },
+     {
+      "icon": "flag",
+      "label": "Castle14: fortify"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A mix on one team works.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the pictures say",
+    "caption": "A mix on one team works; Duelists and Raiders look alike from outside; in a bunch the names overprint.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "A mix works"
+     },
+     {
+      "icon": "eye",
+      "label": "Duelists look like Raiders"
+     },
+     {
+      "icon": "cross",
+      "label": "Names overprint"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "On one errand, in formation",
+    "caption": "At 365 seconds six of seven Duelists and five of eight Raiders were on one errand, in formation.",
+    "unit": "tanks",
+    "bars": [
+     {
+      "label": "Duelists",
+      "value": 6,
+      "note": "of seven"
+     },
+     {
+      "label": "Raiders",
+      "value": 5,
+      "note": "of eight"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What they do not say:**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Europe at that moment",
+    "caption": "The Duelists led this Europe match at that moment, 2,003 points among seven tanks to 1,532 among eight.",
+    "unit": "points",
+    "bars": [
+     {
+      "label": "Duelists",
+      "value": 2003,
+      "note": "seven tanks, with a person"
+     },
+     {
+      "label": "Raiders",
+      "value": 1532,
+      "note": "eight tanks"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A picture, not a read",
+    "caption": "Six minutes of one match is a picture, not a read: the census has the Duelists 17.14 a seat behind over 110 seeds.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "One match: a picture"
+     },
+     {
+      "icon": "chart",
+      "label": "110 seeds: a read"
+     },
+     {
+      "icon": "check",
+      "label": "Believe the census"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The three that read above Fleet were then read again",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Read again, on fresh seeds",
+    "caption": "The three that read above Fleet were then read again, on seeds of their own.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "First: 110 seeds"
+     },
+     {
+      "icon": "star",
+      "label": "Top three chosen"
+     },
+     {
+      "icon": "dice",
+      "label": "400 fresh seeds"
+     },
+     {
+      "icon": "scale",
+      "label": "A fair second read"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How to read these.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How to read these",
+    "caption": "Points a seat, a whole team of the style against whole teams of Fleet, on all eleven maps; the bar for main is z 3.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "Team against Fleet"
+     },
+     {
+      "icon": "map",
+      "label": "All eleven maps"
+     },
+     {
+      "icon": "gear",
+      "label": "Same road as a dial"
+     },
+     {
+      "icon": "flag",
+      "label": "Main's bar: z 3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Most of it is one map.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "With and without europe",
+    "caption": "Most of it is one map: without europe, Raider averages about +1.6 and Expander about +0.8.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "Raider, all maps",
+      "value": 3.06
+     },
+     {
+      "label": "Raider, no europe",
+      "value": 1.6,
+      "note": "about"
+     },
+     {
+      "label": "Expander, all maps",
+      "value": 2.35
+     },
+     {
+      "label": "Expander, no europe",
+      "value": 0.8,
+      "note": "about"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Three cautions",
+    "caption": "Three cautions: most of it is one map, the best three of seven were kept, and each also loses somewhere.",
+    "panels": [
+     {
+      "icon": "globe",
+      "label": "Mostly one map"
+     },
+     {
+      "icon": "star",
+      "label": "Best three of seven"
+     },
+     {
+      "icon": "cross",
+      "label": "Each loses somewhere"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`bot_style` is not searched, on purpose.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Nothing has moved",
+    "caption": "The style dial is not searched, on purpose; nothing has moved.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Not searched"
+     },
+     {
+      "icon": "check",
+      "label": "Nothing has moved"
+     },
+     {
+      "icon": "person",
+      "label": "A person decides"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Duelist reads -17.14 +/- 1.34,**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Duelist's history",
+    "caption": "The Duelist after one round of correcting the adapter: four reads, and the last is the one to quote.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "First: −25.20"
+     },
+     {
+      "icon": "map",
+      "label": "Errand back: −17.83"
+     },
+     {
+      "icon": "target",
+      "label": "Rules keep gun: −14.88"
+     },
+     {
+      "icon": "check",
+      "label": "Shipped: −17.14"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The last read is the one to quote.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why it loses",
+    "caption": "Its gate opens whenever an enemy is near, and steering for a duel is a poor way to hold ground or take depots.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Trained for a duel"
+     },
+     {
+      "icon": "target",
+      "label": "Opens near any enemy"
+     },
+     {
+      "icon": "flag",
+      "label": "Poor at holding ground"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Three things could change it",
+    "caption": "Open the gate more rarely, train islands nearer the game, or clone the champion and fine-tune it on the real senses.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Open the gate rarer"
+     },
+     {
+      "icon": "map",
+      "label": "Train nearer the game"
+     },
+     {
+      "icon": "dna",
+      "label": "Clone, then fine-tune"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**An anchor undid three generations on noise.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "An anchor on noise",
+    "caption": "The defaults from before r0069 went on the line as generation 5 on a z of 0.76; an anchor must now clear z 3.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Anchor: old defaults"
+     },
+     {
+      "icon": "dice",
+      "label": "z 0.76: noise"
+     },
+     {
+      "icon": "cross",
+      "label": "Three undone"
+     },
+     {
+      "icon": "shield",
+      "label": "Now: z 3 needed"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The anchor's read and the bar",
+    "caption": "It passed at a generation's low bar on a z of 0.76; an anchor must now clear the proof's z 3.",
+    "unit": "z",
+    "bars": [
+     {
+      "label": "w4845, as generation 5",
+      "value": 0.76,
+      "note": "+0.29 ± 0.38"
+     }
+    ],
+    "ref": {
+     "value": 3,
+     "label": "the proof's z 3"
+    }
+   }
+  ]
+ },
+ {
+  "after": "**What the gain was made of.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Raider's europe gain, itemized",
+    "caption": "Itemized over 28 seeds: 11.75 of it is tiles advanced, 2.42 advance stages, 1.57 rotations.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "Tiles advanced",
+      "value": 11.75
+     },
+     {
+      "label": "Advance stages",
+      "value": 2.42
+     },
+     {
+      "label": "Rotations",
+      "value": 1.57
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "It simply goes forward",
+    "caption": "Kills and deaths are even: a Raider team simply goes forward more, and a big map has the most ground to pay for.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Kills, deaths: even"
+     },
+     {
+      "icon": "arrow",
+      "label": "Goes forward more"
+     },
+     {
+      "icon": "map",
+      "label": "Big map, most ground"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Which dial.** Raider moves twelve.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Which dial, on europe",
+    "caption": "Raider moves twelve dials; read one at a time on europe, the fortify dial alone carries nearly all of it.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "All twelve",
+      "value": 18.68,
+      "note": "28 seeds"
+     },
+     {
+      "label": "Four posture dials",
+      "value": 16.45
+     },
+     {
+      "label": "w_pos_fortify alone",
+      "value": 16.41
+     },
+     {
+      "label": "w_pos_expand alone",
+      "value": 5.93
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The fleet then read that one dial on all eleven maps",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "One dial, every map, 400 seeds",
+    "caption": "The fleet read that one dial on all eleven maps, 400 seeds: 0.4 reads +3.65, z 5.9, above zero on 10 of 11.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "w_pos_fortify 1.5",
+      "value": 1.51,
+      "note": "z 3.3, 9 of 11 maps"
+     },
+     {
+      "label": "w_pos_fortify 0.4",
+      "value": 3.65,
+      "note": "z 5.9, 10 of 11 maps"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Without `europe`, 0.4 still averages about +2.5.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The strongest single read",
+    "caption": "Without europe 0.4 still averages about +2.5: the strongest single read of the search, from one number.",
+    "panels": [
+     {
+      "icon": "globe",
+      "label": "No europe: about +2.5"
+     },
+     {
+      "icon": "trophy",
+      "label": "Strongest single read"
+     },
+     {
+      "icon": "gear",
+      "label": "From one number"
+     },
+     {
+      "icon": "tank",
+      "label": "It beats Raider"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why it is wrong today.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A number for an older game",
+    "caption": "6.0 was promoted on 28 October under game 1; games 2 to 4 pay for going forward, so the number was right for a game that no longer exists.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "28 Oct: 6.0, game 1"
+     },
+     {
+      "icon": "arrow",
+      "label": "Games 2 to 4"
+     },
+     {
+      "icon": "map",
+      "label": "Pay to go forward"
+     },
+     {
+      "icon": "cross",
+      "label": "Right for a lost game"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why the search never fixed it.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Out of the search's reach",
+    "caption": "The fit looks within one doubling of today, or two when stalled: 1.5 at the lowest, and 0.4 is nearly four doublings away.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Today: 6.0"
+     },
+     {
+      "icon": "search",
+      "label": "One doubling: 3.0"
+     },
+     {
+      "icon": "loop",
+      "label": "Stalled, two: 1.5"
+     },
+     {
+      "icon": "target",
+      "label": "0.4: four away"
+     },
+     {
+      "icon": "document",
+      "label": "Hand styles found it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The roster is one table in `styles.rs`.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What comes after eight",
+    "caption": "The future goes in as rows: more function brains, a newer champion, a trained transform, new kinds, and a mind from elsewhere.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Function brains: Rules"
+     },
+     {
+      "icon": "gpu",
+      "label": "New champion: Duel"
+     },
+     {
+      "icon": "net",
+      "label": "New transform"
+     },
+     {
+      "icon": "loop",
+      "label": "Alternate or blend"
+     },
+     {
+      "icon": "globe",
+      "label": "A mind from elsewhere"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Refreshing the Duelist from the islands is by hand.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Open: the roads",
+    "caption": "Refreshing the Duelist is by hand, net teams do not share the call queue, and the style page acts only at the next match.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Duelist: by hand"
+     },
+     {
+      "icon": "queue",
+      "label": "No shared call queue"
+     },
+     {
+      "icon": "clock",
+      "label": "Acts next match"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Open: the choices",
+    "caption": "Your own autopilot shares its style with your wingmen, a network game reads styles on the host alone, and a person chooses the transform.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Autopilot: no own style"
+     },
+     {
+      "icon": "network",
+      "label": "Network: host only"
+     },
+     {
+      "icon": "lock",
+      "label": "Transform: a person picks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "cargo test -p treadcore-brain --release styles",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Reproducing this",
+    "caption": "The tests, any arrangement in the game, two censuses on the queue, and the script that draws this report's figures and table.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Test every style"
+     },
+     {
+      "icon": "tank",
+      "label": "Any arrangement"
+     },
+     {
+      "icon": "queue",
+      "label": "Two censuses queued"
+     },
+     {
+      "icon": "chart",
+      "label": "Draw the figures"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,1713 @@
+{
+ "name": "bot-styles",
+ "category": "the-brain",
+ "series_title": "Eight Named Minds: Bot Styles",
+ "one_line": "How treadcore's bots got eight named styles of four kinds, how a GPU champion reached the game, and how the census found one stale dial behind the best of them.",
+ "prereqs": [
+  "algorhythm",
+  "double"
+ ],
+ "keywords": [
+  "bot styles",
+  "confidence gate",
+  "learned transform",
+  "crucible bridge",
+  "census",
+  "w_pos_fortify",
+  "residual learning",
+  "game AI"
+ ],
+ "tldr": "In treadcore, the bots now play eight named styles of four kinds (rules, a learned transform, a learned net and a GPU champion through a new bridge), chosen a team at a time. The census found two hand-written styles beating the fleet's searched brain, Raider +3.06 ± 0.74 and Expander +2.35 ± 0.73 on 400 unseen seeds, which turned out to be one stale dial worth +3.65 ± 0.62 alone; the learned styles work and are not yet good.",
+ "question": "Can treadcore's bots be given named styles of different kinds, chosen a team at a time, and how does each style play against the fleet's own searched brain?",
+ "summary": "On 1 November the game was made to read a transform, crucible's GPU champion was bridged into real matches, and eight bot styles of four kinds were built, chosen a team at a time on the launch menu or on the command line: Fleet, Raider, Castle, Expander and Timid (rules), Overrider (transform), Scholar (net) and Duelist (duel). Every kind ends in the same Command, and no default moved. The census played whole teams of each style against Fleet over 110 seeds on all eleven maps. Raider and Expander, read again on 400 seeds of their own, beat the fleet's brain past the proof's bar: +3.06 ± 0.74 (z 4.1) and +2.35 ± 0.73 (z 3.2); Timid, the best first read at +3.15, fell to +0.39. Following europe, where both read about +18 a seat, found one stale dial: w_pos_fortify at 0.4 instead of 6.0 reads +3.65 ± 0.62 on every map, z 5.9, beyond the search's reach. Overrider reads +0.28 ± 0.72, Castle −2.19 ± 0.77, the Duelist −17.14 ± 1.34 and the Scholar −56.84 ± 1.97: the learned roads work, and the minds are not ready. Two faults in the run were found and fixed: by-hand censuses on macmini read one map of eleven, and an anchor could undo generations on noise.",
+ "passes": [
+  {
+   "text": "In our tank game, every tank the computer drives needs a mind to tell it what to do. Until now there was only one kind of mind, and nobody could pick another. Now there are eight minds, each with a name, like Raider, Castle or Duelist, and a player can choose which mind drives each team. Some minds follow rules a person wrote. One learned by copying the rules. One learned in a different game, on a fast graphics card, and now gets to drive a real tank. Whatever kind it is, every mind ends by giving the same simple orders, like move or fire, so the game can judge them all fairly. When we tested them, two of the rule-following minds beat the usual one, and the reason turned out to be one number set for an older version of the game. The learned minds work, but they are not good yet.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Eight named minds, one game",
+     "caption": "The big picture: a tank needs a mind, there are now eight with names, a player picks one a team, and all are judged alike.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "A tank needs a mind"
+      },
+      {
+       "icon": "list",
+       "label": "Eight minds, each named"
+      },
+      {
+       "icon": "people",
+       "label": "Pick one a team"
+      },
+      {
+       "icon": "scale",
+       "label": "All judged alike"
+      },
+      {
+       "icon": "trophy",
+       "label": "Then keep score"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What goes in, what comes out",
+     "caption": "A second picture: senses go in, a style decides, one kind of order comes out, and the simulator judges every kind alike.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Senses go in"
+      },
+      {
+       "icon": "brain",
+       "label": "A style decides"
+      },
+      {
+       "icon": "arrow",
+       "label": "One Command out"
+      },
+      {
+       "icon": "scale",
+       "label": "The simulator judges"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Every bot in treadcore, however it is made, ends by giving the game a Command, such as Move, FireDirect or Launch, and the simulator judges them all alike. So a style is the answer to one question: what produces this seat's Commands? There are four kinds. Rules: the Commander with a set of dials, as in Fleet, Raider, Castle, Expander and Timid. Transform: the rules, with a small net that moves the Move when it is sure, as in Overrider. Net: a learned net alone, the Scholar. Duel: the rules, with a champion from crucible's GPU islands taking the fight when it is sure, the Duelist. A player picks a style for each team on the launch menu or on the command line. The census then played whole teams of each style against Fleet: the learned styles trail, and Raider and Expander lead past the proof's bar, which turned out to be one stale dial.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the styles, and for what",
+     "caption": "UML use cases, the outside: a player arranges and plays against styles, the census reads them, crucible sends a champion, and Paul decides.",
+     "system": "treadcore's bot styles",
+     "actors": [
+      {
+       "id": "player",
+       "label": "a player",
+       "side": "left"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "census",
+       "label": "the census",
+       "side": "right"
+      },
+      {
+       "id": "crucible",
+       "label": "crucible's islands",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "choose",
+       "label": "Choose a style a team"
+      },
+      {
+       "id": "play",
+       "label": "Play against named minds"
+      },
+      {
+       "id": "decide",
+       "label": "Decide what ships"
+      },
+      {
+       "id": "read",
+       "label": "Read a style against Fleet"
+      },
+      {
+       "id": "send",
+       "label": "Send a champion"
+      }
+     ],
+     "links": [
+      [
+       "player",
+       "choose"
+      ],
+      [
+       "player",
+       "play"
+      ],
+      [
+       "paul",
+       "decide"
+      ],
+      [
+       "census",
+       "read"
+      ],
+      [
+       "crucible",
+       "send"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "One seat's decision, start to end",
+     "caption": "UML activity, one level in: the roster gives a seat its kind, one of four answers decides, and every road ends in a Command.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "",
+       "kind": "start"
+      },
+      {
+       "id": "roster",
+       "label": "Roster: slot to kind",
+       "kind": "action"
+      },
+      {
+       "id": "k",
+       "label": "Kind?",
+       "kind": "decision"
+      },
+      {
+       "id": "rules",
+       "label": "Rules: the Commander",
+       "kind": "action"
+      },
+      {
+       "id": "tr",
+       "label": "Transform: nudges Move",
+       "kind": "action"
+      },
+      {
+       "id": "net",
+       "label": "Net: decides all",
+       "kind": "action"
+      },
+      {
+       "id": "duel",
+       "label": "Duel: champion fights",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "roster"
+      },
+      {
+       "from": "roster",
+       "to": "k"
+      },
+      {
+       "from": "k",
+       "to": "rules"
+      },
+      {
+       "from": "k",
+       "to": "tr"
+      },
+      {
+       "from": "k",
+       "to": "net"
+      },
+      {
+       "from": "k",
+       "to": "duel"
+      },
+      {
+       "from": "rules",
+       "to": "e"
+      },
+      {
+       "from": "tr",
+       "to": "e"
+      },
+      {
+       "from": "net",
+       "to": "e"
+      },
+      {
+       "from": "duel",
+       "to": "e"
+      }
+     ],
+     "note": "Every road ends in a Command: Move, FireDirect, Launch."
+    }
+   ]
+  },
+  {
+   "text": "The bot_style dial picks one of the roster's slots, 0 to 7, each of one of four kinds. The bridge builds crucible's 35 inputs and reads four outputs, y₀ to y₃. If y₃ ≤ 0, the seat plays the Commander; if y₃ is above 0 with an enemy within 40 tiles, a = clamp(s + y), where s is the script's answer and a the action: Move to p + h(a₀) × a₁ × 6 tiles, where p is the position and h(a₀) the heading turned by a₀ radians. A read is z = d ÷ se, where d is points a seat against Fleet and se its standard error: Raider's 3.06 ÷ 0.74 ≈ 4.1. Fortify's value is V = w × c, where w is w_pos_fortify and c is castle_left: at w = 6.0, V outbids Expand's 0.4 until the castle stands; and since 6.0 ÷ 0.4 = 15, 0.4 lies log₂ 15 ≈ 3.9 doublings away, past the search's two.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, and what each hands the next",
+     "caption": "UML components, two levels in: from the menu and the roster, through the transform, the bridge and the Commander, to the simulator and the census.",
+     "system": "treadcore, with styles",
+     "parts": [
+      {
+       "id": "menu",
+       "label": "launch menu",
+       "sub": "or --bots"
+      },
+      {
+       "id": "roster",
+       "label": "ROSTER",
+       "sub": "styles.rs, 0 to 7"
+      },
+      {
+       "id": "patch",
+       "label": "the transform",
+       "sub": "slot 1"
+      },
+      {
+       "id": "duel",
+       "label": "the bridge",
+       "sub": "35 in, 4 out"
+      },
+      {
+       "id": "cmd",
+       "label": "the Commander",
+       "sub": "rules and dials"
+      },
+      {
+       "id": "sim",
+       "label": "the simulator",
+       "sub": "judges Commands"
+      },
+      {
+       "id": "census",
+       "label": "the census",
+       "sub": "points a seat, z"
+      }
+     ],
+     "links": [
+      {
+       "from": "menu",
+       "to": "roster"
+      },
+      {
+       "from": "roster",
+       "to": "patch"
+      },
+      {
+       "from": "roster",
+       "to": "duel"
+      },
+      {
+       "from": "patch",
+       "to": "cmd"
+      },
+      {
+       "from": "duel",
+       "to": "cmd"
+      },
+      {
+       "from": "cmd",
+       "to": "sim"
+      },
+      {
+       "from": "sim",
+       "to": "census"
+      }
+     ],
+     "formulas": [
+      [
+       "z = d / se",
+       "d: points a seat against Fleet; se: its error"
+      ],
+      [
+       "a = clamp(s + y), when y₃ > 0",
+       "the champion's action, with its gate open"
+      ],
+      [
+       "V = w × c",
+       "Fortify's value: w_pos_fortify × castle_left"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The Duelist's gate, decision by decision",
+     "caption": "UML states, the innermost level: the Duelist's gate stays shut and plays the rules until a sure champion sees an enemy near.",
+     "states": [
+      {
+       "id": "shut",
+       "label": "Gate shut: rules",
+       "initial": true
+      },
+      {
+       "id": "near",
+       "label": "Enemy within 40"
+      },
+      {
+       "id": "open",
+       "label": "Gate open: y₃ > 0"
+      },
+      {
+       "id": "move",
+       "label": "Champion's Move"
+      },
+      {
+       "id": "fire",
+       "label": "Fire if a₂ > 0"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "shut",
+       "to": "near"
+      },
+      {
+       "from": "near",
+       "to": "open"
+      },
+      {
+       "from": "near",
+       "to": "shut"
+      },
+      {
+       "from": "open",
+       "to": "move"
+      },
+      {
+       "from": "move",
+       "to": "fire"
+      },
+      {
+       "from": "fire",
+       "to": "shut"
+      }
+     ],
+     "formulas": [
+      [
+       "p + h(a₀) × a₁ × 6 tiles",
+       "where the Move goes: up to 6 tiles along h(a₀)"
+      ],
+      [
+       "y₃ ≤ 0: the Commander exactly",
+       "the gate shut, the rules to the last command"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The census measured each style as a whole team against whole teams of Fleet, the fleet's searched brain, by the same road a dial takes: points a seat, with its standard error and z, on all eleven maps, first over 110 seeds, on the build of each read's day. The three highest were read again over 400 seeds of their own. The Duelist's adapter was read four times as it was corrected. Then, on europe, Raider's dials were read alone and in groups over 20 seeds each, and the fleet read w_pos_fortify at 1.5 and 0.4 over 400 seeds on every map. Two styled matches of about six minutes were also watched on treadcore-vm, as pictures taken a frame every 40 to 90 seconds, not as reads.",
+  "table": {
+   "head": [
+    "Style",
+    "Kind",
+    "First read, 110 seeds",
+    "z",
+    "Read again, 400 seeds",
+    "z"
+   ],
+   "rows": [
+    [
+     "1 Raider",
+     "Rules",
+     "+1.94 ± 1.36",
+     "+1.4",
+     "+3.06 ± 0.74",
+     "+4.1"
+    ],
+    [
+     "2 Castle",
+     "Rules",
+     "−2.19 ± 0.77",
+     "−2.8",
+     "not read again",
+     ""
+    ],
+    [
+     "3 Expander",
+     "Rules",
+     "+1.97 ± 1.39",
+     "+1.4",
+     "+2.35 ± 0.73",
+     "+3.2"
+    ],
+    [
+     "4 Timid",
+     "Rules",
+     "+3.15 ± 1.40",
+     "+2.2",
+     "+0.39 ± 0.62",
+     "+0.6"
+    ],
+    [
+     "5 Overrider",
+     "Transform",
+     "+0.28 ± 0.72",
+     "+0.4",
+     "not read again",
+     ""
+    ],
+    [
+     "6 Scholar",
+     "Net",
+     "−56.84 ± 1.97",
+     "−28.9",
+     "not read again",
+     ""
+    ],
+    [
+     "7 Duelist",
+     "Duel",
+     "−17.14 ± 1.34",
+     "−12.8",
+     "not read again",
+     ""
+    ],
+    [
+     "w_pos_fortify 0.4, alone",
+     "one dial",
+     "",
+     "",
+     "+3.65 ± 0.62, every map",
+     "5.9"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Past the proof's bar: points a seat over Fleet",
+    "caption": "Test data: the reads past the proof's bar, Raider and Expander on 400 seeds each, and the one dial behind them, on every map.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "Raider",
+      "value": 3.06,
+      "note": "± 0.74, z 4.1"
+     },
+     {
+      "label": "Expander",
+      "value": 2.35,
+      "note": "± 0.73, z 3.2"
+     },
+     {
+      "label": "w_pos_fortify\n0.4, alone",
+      "value": 3.65,
+      "note": "± 0.62, z 5.9"
+     },
+     {
+      "label": "w_pos_fortify\n1.5, alone",
+      "value": 1.51,
+      "note": "± 0.46, z 3.3"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "One dial lowered: points a seat over today",
+    "caption": "Test data: the fortify dial read at six, one and a half, and four tenths, on every map and on europe alone.",
+    "x_label": "w_pos_fortify",
+    "y_label": "points a seat",
+    "series": [
+     {
+      "label": "every map",
+      "points": [
+       [
+        0.4,
+        3.65
+       ],
+       [
+        1.5,
+        1.51
+       ],
+       [
+        6.0,
+        0
+       ]
+      ]
+     },
+     {
+      "label": "europe",
+      "points": [
+       [
+        0.4,
+        14.25
+       ],
+       [
+        1.5,
+        3.81
+       ],
+       [
+        6.0,
+        0
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation of a model. Fig. T1 is a replay of the read-again column of the table above and of Section VII's 400-seed read of w_pos_fortify at 1.5; Fig. T2 is a replay of Section VII's reads of that one dial at 1.5 and 0.4 against today's 6.0, which is zero by definition, on every map and on europe. The simulations are the games themselves: every census seed is a whole match of treadcore played out by its simulator, which judges every kind's Commands alike."
+ },
+ "sections": [
+  {
+   "heading": "I. What was asked",
+   "after": "\"Can you implement The game reads",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked for",
+     "caption": "Paul's request as a picture: eight bot styles with names, teams of mixed minds, the transform read in the game, and crucible bridged in.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Styles 0 to 7"
+      },
+      {
+       "icon": "flag",
+       "label": "And their names"
+      },
+      {
+       "icon": "people",
+       "label": "Teams of mixed minds"
+      },
+      {
+       "icon": "net",
+       "label": "Read a transform"
+      },
+      {
+       "icon": "gpu",
+       "label": "Bridge crucible"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "The request, as use cases",
+     "caption": "UML use cases of the request: Paul asks for named styles and mixed teams; the Board's two red boxes ask for the transform and the bridge.",
+     "system": "treadcore's bots",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "board",
+       "label": "the Board",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "name",
+       "label": "Name styles 0 to 7"
+      },
+      {
+       "id": "arr",
+       "label": "Arrange teams by mind"
+      },
+      {
+       "id": "both",
+       "label": "Compute both sources"
+      },
+      {
+       "id": "tr",
+       "label": "The game reads a transform"
+      },
+      {
+       "id": "br",
+       "label": "Bridge crucible in"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "name"
+      ],
+      [
+       "paul",
+       "arr"
+      ],
+      [
+       "paul",
+       "both"
+      ],
+      [
+       "board",
+       "tr"
+      ],
+      [
+       "board",
+       "br"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The design: where the final decision falls",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Every mind ends in a Command",
+     "caption": "The design's one fixed point: however a mind is made, it ends by saying a Command, and the simulator judges all of them alike.",
+     "panels": [
+      {
+       "icon": "brain",
+       "label": "However it is made"
+      },
+      {
+       "icon": "arrow",
+       "label": "It says a Command"
+      },
+      {
+       "icon": "list",
+       "label": "Move, FireDirect, Launch"
+      },
+      {
+       "icon": "scale",
+       "label": "Judged alike"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Four kinds of mind, one Command",
+     "caption": "UML components of the design: rules, transform, net and duel each produce the same Command, which the simulator judges.",
+     "system": "where the final decision falls",
+     "parts": [
+      {
+       "id": "rules",
+       "label": "Rules",
+       "sub": "Commander, dials"
+      },
+      {
+       "id": "tr",
+       "label": "Transform",
+       "sub": "net moves the Move"
+      },
+      {
+       "id": "net",
+       "label": "Net",
+       "sub": "learned, entirely"
+      },
+      {
+       "id": "duel",
+       "label": "Duel",
+       "sub": "champion, if sure"
+      },
+      {
+       "id": "cmd",
+       "label": "Command",
+       "sub": "Move, FireDirect"
+      },
+      {
+       "id": "sim",
+       "label": "the simulator",
+       "sub": "judges alike"
+      }
+     ],
+     "links": [
+      {
+       "from": "rules",
+       "to": "cmd"
+      },
+      {
+       "from": "tr",
+       "to": "cmd"
+      },
+      {
+       "from": "net",
+       "to": "cmd"
+      },
+      {
+       "from": "duel",
+       "to": "cmd"
+      },
+      {
+       "from": "cmd",
+       "to": "sim"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Why styles and dials are both needed",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A dial says how much, a style what kind",
+     "caption": "Why both: the search nudges dials, but a castle-builder is many dials moved together, so a style is a named point.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Dial: how much"
+      },
+      {
+       "icon": "star",
+       "label": "Style: what kind"
+      },
+      {
+       "icon": "search",
+       "label": "Search nudges dials"
+      },
+      {
+       "icon": "cross",
+       "label": "No nudge to a castle"
+      },
+      {
+       "icon": "pin",
+       "label": "Style: a named point"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Why it is not searched",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why the style dial is not searched",
+     "caption": "Why it is skipped: it would spend seven lanes a generation, and by chance alone a style could replace every bot's brain.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "bot_style: a dial"
+      },
+      {
+       "icon": "search",
+       "label": "ab_trials skips it"
+      },
+      {
+       "icon": "queue",
+       "label": "Seven lanes a generation"
+      },
+      {
+       "icon": "dice",
+       "label": "Low bar: chance passes"
+      },
+      {
+       "icon": "person",
+       "label": "A person's choice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The game reads a transform",
+   "after": "TREADCORE_PATCHES/k.bin",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Where the game finds a transform now",
+     "caption": "The game looks for a transform in a census's folder, then a person's own, then the binary, and otherwise plays the rules.",
+     "panels": [
+      {
+       "icon": "queue",
+       "label": "1. A census's own"
+      },
+      {
+       "icon": "person",
+       "label": "2. A person's own"
+      },
+      {
+       "icon": "box",
+       "label": "3. Shipped: slot 1"
+      },
+      {
+       "icon": "gear",
+       "label": "4. The rules alone"
+      }
+     ],
+     "note": "A census without its slot stops the run; a game no longer panics."
+    },
+    {
+     "kind": "component",
+     "title": "Overrider: today's rules and a shipped file",
+     "caption": "UML components of Overrider: today's rules with the shipped transform on, which moves the Move; a better file makes a better style.",
+     "system": "style 5, Overrider",
+     "parts": [
+      {
+       "id": "cmd",
+       "label": "the Commander",
+       "sub": "today's rules"
+      },
+      {
+       "id": "file",
+       "label": "slot 1",
+       "sub": "942 numbers"
+      },
+      {
+       "id": "tr",
+       "label": "the transform",
+       "sub": "moves the Move"
+      },
+      {
+       "id": "out",
+       "label": "Command",
+       "sub": "to the simulator"
+      }
+     ],
+     "links": [
+      {
+       "from": "cmd",
+       "to": "tr",
+       "label": "its answer"
+      },
+      {
+       "from": "file",
+       "to": "tr",
+       "label": "weights"
+      },
+      {
+       "from": "tr",
+       "to": "out"
+      }
+     ],
+     "note": "Only a handful of SPSA steps so far: expect near zero."
+    }
+   ]
+  },
+  {
+   "heading": "IV. The bridge from Crucible",
+   "after": "| 0 to 23: twelve rays",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A champion is already an override",
+     "caption": "Reading the champion changed the plan: a hybrid champion already overrides a script by its own confidence, so the bridge plays it as it is.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Trained on GPU islands"
+      },
+      {
+       "icon": "eye",
+       "label": "Reads fight and script"
+      },
+      {
+       "icon": "wave",
+       "label": "Gives a correction"
+      },
+      {
+       "icon": "lock",
+       "label": "Below zero: the script"
+      },
+      {
+       "icon": "tank",
+       "label": "Played as it is"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The bridge: from the game's senses to a Command",
+     "caption": "UML components of the bridge: the adapter builds crucible's inputs from the game and the script, and the champion's gate decides who steers.",
+     "system": "style 7, the Duelist",
+     "parts": [
+      {
+       "id": "sense",
+       "label": "the game's senses",
+       "sub": "rays, armor, bearing"
+      },
+      {
+       "id": "script",
+       "label": "the script",
+       "sub": "turn, close, fire"
+      },
+      {
+       "id": "ad",
+       "label": "the adapter",
+       "sub": "35 inputs"
+      },
+      {
+       "id": "champ",
+       "label": "the champion",
+       "sub": "4 outputs"
+      },
+      {
+       "id": "cmd",
+       "label": "the Commander",
+       "sub": "everything else"
+      },
+      {
+       "id": "out",
+       "label": "Command",
+       "sub": "Move, FireDirect"
+      }
+     ],
+     "links": [
+      {
+       "from": "sense",
+       "to": "ad"
+      },
+      {
+       "from": "script",
+       "to": "ad"
+      },
+      {
+       "from": "ad",
+       "to": "champ"
+      },
+      {
+       "from": "champ",
+       "to": "out",
+       "label": "gate open"
+      },
+      {
+       "from": "cmd",
+       "to": "out",
+       "label": "gate shut"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Eight styles, by name",
+   "after": "The five rule styles are",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Eight styles, four kinds",
+     "caption": "The roster: five rule styles, Fleet, Raider, Castle, Expander and Timid, then Overrider, Scholar and Duelist, one of each learned kind.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Rules: five styles"
+      },
+      {
+       "icon": "net",
+       "label": "Transform: Overrider"
+      },
+      {
+       "icon": "brain",
+       "label": "Net: Scholar"
+      },
+      {
+       "icon": "gpu",
+       "label": "Duel: Duelist"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who reads the roster",
+     "caption": "UML use cases of the roster: a player chooses by name, the census reads a slot, and a weights file may name one, so slots never move.",
+     "system": "the roster, slots 0 to 7",
+     "actors": [
+      {
+       "id": "player",
+       "label": "a player",
+       "side": "left"
+      },
+      {
+       "id": "census",
+       "label": "the census",
+       "side": "right"
+      },
+      {
+       "id": "file",
+       "label": "a weights file",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "menu",
+       "label": "Choose on the menu"
+      },
+      {
+       "id": "bots",
+       "label": "Type --bots"
+      },
+      {
+       "id": "read",
+       "label": "Read bot_style = K"
+      },
+      {
+       "id": "name",
+       "label": "Name a slot"
+      }
+     ],
+     "links": [
+      [
+       "player",
+       "menu"
+      ],
+      [
+       "player",
+       "bots"
+      ],
+      [
+       "census",
+       "read"
+      ],
+      [
+       "file",
+       "name"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Arranging teams",
+   "after": "Team 0 is yours.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Arranging teams",
+     "caption": "Arranging teams: a style for each team row, a mix as the last choice, any arrangement by hand, seats in turn, and style 0 by default.",
+     "panels": [
+      {
+       "icon": "people",
+       "label": "A style a team row"
+      },
+      {
+       "icon": "dice",
+       "label": "Last choice: a mix"
+      },
+      {
+       "icon": "terminal",
+       "label": "Or type it by hand"
+      },
+      {
+       "icon": "loop",
+       "label": "Seats take turns"
+      },
+      {
+       "icon": "flag",
+       "label": "Else style 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Naming",
+   "after": "Three kinds of mind on one team",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A name, and what each mind states",
+     "caption": "Naming: a style goes by its name on the roster, where a Commander states its goal and a net states its head's choices.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Name on the roster"
+      },
+      {
+       "icon": "gear",
+       "label": "Commander: its goal"
+      },
+      {
+       "icon": "net",
+       "label": "Net: its choices"
+      },
+      {
+       "icon": "check",
+       "label": "No fault in the log"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Seen in play",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Seen in play, on treadcore-vm",
+     "caption": "Seen in play: two real matches on treadcore-vm, Naval with three teams and Europe with Duelists against Raiders, about six minutes each.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "treadcore-vm, main"
+      },
+      {
+       "icon": "map",
+       "label": "Naval: three teams"
+      },
+      {
+       "icon": "globe",
+       "label": "Europe: Duelists, Raiders"
+      },
+      {
+       "icon": "clock",
+       "label": "About six minutes"
+      },
+      {
+       "icon": "camera",
+       "label": "Pictures, not reads"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Results: every style read by the census",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "How the census reads a style",
+     "caption": "How the census reads a style: a whole team of it against whole teams of Fleet, on all eleven maps, as points a seat.",
+     "panels": [
+      {
+       "icon": "people",
+       "label": "A team of one style"
+      },
+      {
+       "icon": "tank",
+       "label": "Against Fleet's teams"
+      },
+      {
+       "icon": "map",
+       "label": "All eleven maps"
+      },
+      {
+       "icon": "dice",
+       "label": "110 seeds, then 400"
+      },
+      {
+       "icon": "chart",
+       "label": "Points a seat, z"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Above Fleet at first: 110 seeds",
+     "caption": "The four styles that read above Fleet at first, over 110 seeds; only Timid read past two errors.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "4 Timid",
+       "value": 3.15,
+       "note": "± 1.40, z 2.2"
+      },
+      {
+       "label": "3 Expander",
+       "value": 1.97,
+       "note": "± 1.39, z 1.4"
+      },
+      {
+       "label": "1 Raider",
+       "value": 1.94,
+       "note": "± 1.36, z 1.4"
+      },
+      {
+       "label": "5 Overrider",
+       "value": 0.28,
+       "note": "± 0.72, z 0.4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The hand-written styles beat the search's brain",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Read again on 400 unseen seeds",
+     "caption": "The three read again on four hundred seeds of their own: Raider and Expander held, past the proof's bar; Timid fell to near zero.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "1 Raider",
+       "value": 3.06,
+       "note": "± 0.74, z 4.1"
+      },
+      {
+       "label": "3 Expander",
+       "value": 2.35,
+       "note": "± 0.73, z 3.2"
+      },
+      {
+       "label": "4 Timid",
+       "value": 0.39,
+       "note": "± 0.62, z 0.6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. What is not better",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is not better",
+     "caption": "What is not better: Castle gives up a little, a fair price for a style to enjoy; Overrider does no harm and no good yet.",
+     "panels": [
+      {
+       "icon": "shield",
+       "label": "Castle: gives a little"
+      },
+      {
+       "icon": "people",
+       "label": "Fair price to play"
+      },
+      {
+       "icon": "net",
+       "label": "Overrider: near zero"
+      },
+      {
+       "icon": "clock",
+       "label": "Early in training"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The learned styles: the road works, and the minds are not ready",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Points a seat behind Fleet: the learned styles",
+     "caption": "The learned styles, in points a seat behind Fleet over 110 seeds: the Duelist 17.14 behind, and the Scholar 56.84.",
+     "unit": "behind",
+     "bars": [
+      {
+       "label": "7 Duelist",
+       "value": 17.14,
+       "note": "± 1.34"
+      },
+      {
+       "label": "6 Scholar",
+       "value": 56.84,
+       "note": "± 1.97"
+      }
+     ],
+     "note": "Shown as points behind: both read below Fleet."
+    }
+   ]
+  },
+  {
+   "heading": "D. Two faults this work found",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Two faults this work found",
+     "caption": "Two faults found by these reads: by-hand censuses on one machine read one map of eleven, and an anchor undid three generations on noise.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "macmini: one map"
+      },
+      {
+       "icon": "wrench",
+       "label": "Fixed in census_job"
+      },
+      {
+       "icon": "loop",
+       "label": "Anchor undid three"
+      },
+      {
+       "icon": "shield",
+       "label": "Anchors: z 3 now"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Amendment: what europe turned out to be",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What europe turned out to be",
+     "caption": "The amendment as a picture: Raider's gain on europe traced to one dial, which at four tenths reads better on nearly every map.",
+     "panels": [
+      {
+       "icon": "globe",
+       "label": "europe: +18 a seat"
+      },
+      {
+       "icon": "search",
+       "label": "Traced to one dial"
+      },
+      {
+       "icon": "gear",
+       "label": "w_pos_fortify 6.0"
+      },
+      {
+       "icon": "check",
+       "label": "0.4: 10 of 11 maps"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Why Fortify outbids Expand",
+     "caption": "UML components of the fault: Fortify's value is the dial times the castle left, so at six it outbids Expand until the castle stands.",
+     "system": "a team's choice of posture",
+     "parts": [
+      {
+       "id": "w",
+       "label": "w_pos_fortify",
+       "sub": "6.0 today"
+      },
+      {
+       "id": "c",
+       "label": "castle_left",
+       "sub": "until it stands"
+      },
+      {
+       "id": "v",
+       "label": "Fortify's value",
+       "sub": "w × castle_left"
+      },
+      {
+       "id": "x",
+       "label": "Expand",
+       "sub": "reaches only 0.4"
+      },
+      {
+       "id": "pick",
+       "label": "the team's pick",
+       "sub": "Fortify first"
+      }
+     ],
+     "links": [
+      {
+       "from": "w",
+       "to": "v"
+      },
+      {
+       "from": "c",
+       "to": "v"
+      },
+      {
+       "from": "v",
+       "to": "pick",
+       "label": "outbids"
+      },
+      {
+       "from": "x",
+       "to": "pick"
+      }
+     ],
+     "note": "On europe the castle stands near 240 seconds."
+    }
+   ]
+  },
+  {
+   "heading": "A. A real bug, and not the cause",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A real bug, and not the cause",
+     "caption": "A separate fault: no tank ever fetched a pillbox, so slots stayed empty; mending the scoring read inside the noise, so it was not the cause.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "No pillbox fetched"
+      },
+      {
+       "icon": "target",
+       "label": "Slots never filled"
+      },
+      {
+       "icon": "gear",
+       "label": "Connect: 63 to 76%"
+      },
+      {
+       "icon": "scale",
+       "label": "Fix: inside the noise"
+      },
+      {
+       "icon": "wrench",
+       "label": "Worth mending anyway"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. What this does not say",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What this does not say",
+     "caption": "What it does not say: the score pays for walking, kills and held ground barely moved, and whether it looks better is for a playtest and Paul.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "A quarter point a tile"
+      },
+      {
+       "icon": "scale",
+       "label": "Kills barely moved"
+      },
+      {
+       "icon": "eye",
+       "label": "Looks better? Playtest"
+      },
+      {
+       "icon": "person",
+       "label": "Waits on Paul"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. How to add a style, and what comes after eight",
+   "after": "Past eight, `ROSTER`",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Adding a style, or a kind",
+     "caption": "UML components of adding a style: one line and a file in an existing kind, or one more match arm for a new kind.",
+     "system": "styles.rs",
+     "parts": [
+      {
+       "id": "style",
+       "label": "a new style",
+       "sub": "one line, a file"
+      },
+      {
+       "id": "kind",
+       "label": "a new kind",
+       "sub": "says Commands"
+      },
+      {
+       "id": "roster",
+       "label": "ROSTER",
+       "sub": "one table"
+      },
+      {
+       "id": "make",
+       "label": "make",
+       "sub": "one match arm"
+      },
+      {
+       "id": "test",
+       "label": "a test",
+       "sub": "roster = dial list"
+      }
+     ],
+     "links": [
+      {
+       "from": "style",
+       "to": "roster"
+      },
+      {
+       "from": "kind",
+       "to": "make"
+      },
+      {
+       "from": "roster",
+       "to": "test"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Past eight",
+     "caption": "Past eight, the roster and the dial's list grow together and a test proves they match: eight is Paul's number, not a limit.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Roster and dial list"
+      },
+      {
+       "icon": "check",
+       "label": "A test: they match"
+      },
+      {
+       "icon": "star",
+       "label": "Eight: Paul's number"
+      },
+      {
+       "icon": "arrow",
+       "label": "Not a limit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What the Board says now",
+   "after": "The two red boxes are gone.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Built means a road exists",
+     "caption": "The Board after this work: the two red boxes are gone, and built means a road exists, not that what travels it is good.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Two red boxes gone"
+      },
+      {
+       "icon": "map",
+       "label": "Built: a road exists"
+      },
+      {
+       "icon": "cross",
+       "label": "Not that it is good"
+      },
+      {
+       "icon": "chart",
+       "label": "The numbers measure that"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Threats and what is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Threats to these numbers",
+     "caption": "The threats: one champion and one transform, 110 seeds as a first look, a moving line, whole teams only, and two matches watched, not played.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "One champion, one transform"
+      },
+      {
+       "icon": "dice",
+       "label": "110 seeds: first look"
+      },
+      {
+       "icon": "gear",
+       "label": "The line moved"
+      },
+      {
+       "icon": "people",
+       "label": "Whole teams only"
+      },
+      {
+       "icon": "eye",
+       "label": "Watched, not played"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "What a read stands on",
+     "caption": "UML components of the threats: a style is read against that hour's Fleet, and the census deals one style a team, so mixes go unread.",
+     "system": "one census read",
+     "parts": [
+      {
+       "id": "style",
+       "label": "a style's team",
+       "sub": "its own dials"
+      },
+      {
+       "id": "fleet",
+       "label": "Fleet's teams",
+       "sub": "that hour's build"
+      },
+      {
+       "id": "census",
+       "label": "the census",
+       "sub": "one style a team"
+      },
+      {
+       "id": "mix",
+       "label": "a mixed team",
+       "sub": "not read"
+      }
+     ],
+     "links": [
+      {
+       "from": "style",
+       "to": "census"
+      },
+      {
+       "from": "fleet",
+       "to": "census"
+      },
+      {
+       "from": "mix",
+       "to": "census",
+       "label": "not dealt"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "The three that read above Fleet were then read again, on seeds of their own:",
+   "note": "Four of the seven read above Fleet in the table above, not three: Overrider also read +0.28 ± 0.72. The three read again are the three highest, as the second caution below says (\"the best three were kept\")."
+  },
+  {
+   "find": "Three kinds of mind on one team and one map, and no fault in the log.",
+   "note": "Team t2 runs three styles, Raider, Castle and Scholar, but two kinds: by Section II's table, Raider and Castle are both Rules and the Scholar is Net. The three kinds, Rules, Duel and Net, are in the match as a whole, with t1's Duelists."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "Every mind in this project, however it is made",
+   "done": "every mind ends in one Command",
+   "next": "four answers to what makes them",
+   "icon": "gear"
+  },
+  {
+   "after": "Five times a second, as a net decides.",
+   "done": "how the bridge reads and plays",
+   "next": "why not a clone, and its limits",
+   "icon": "net"
+  },
+  {
+   "after": "**A mix on one team works.**",
+   "done": "what the pictures show",
+   "next": "what they cannot say, which is better",
+   "icon": "eye"
+  },
+  {
+   "after": "This was not expected, and it is the report's largest finding.",
+   "done": "two hand-written styles beat the brain",
+   "next": "three cautions before acting on it",
+   "icon": "flag"
+  },
+  {
+   "after": "**Scholar reads -56.84 +/- 1.97.**",
+   "done": "the Scholar cannot build, so it trails",
+   "next": "the Duelist, and its history",
+   "icon": "tank"
+  },
+  {
+   "after": "**By-hand census runs on macmini read one map of eleven.**",
+   "done": "one fault, one map of eleven",
+   "next": "the second, an anchor on noise",
+   "icon": "bug"
+  },
+  {
+   "after": "**What the gain was made of.**",
+   "done": "the gain is going forward",
+   "next": "which of Raider's twelve dials",
+   "icon": "search"
+  },
+  {
+   "after": "Without `europe`, 0.4 still averages about +2.5.",
+   "done": "one dial, better on nearly every map",
+   "next": "why 6.0 is wrong, and why it stayed",
+   "icon": "clock"
+  },
+  {
+   "after": "**The numbers are of one champion and one transform.**",
+   "done": "the threats to these numbers",
+   "next": "what is still open",
+   "icon": "list"
+  }
+ ],
+ "update": "Later work changed parts of this story. The same day, *A Stale Dial* acted on Section VII: `w_pos_fortify` 1.5 went on the line as generation 7, and 0.4 was held by its own rules, its whole gain being the reward for tiles walked; it also found that a by-hand census of `bot_style = 1` had been adopted, and named styles are now never adopted, carried or promoted. On 2 November, *The Day's Difference* grew the roster from eight slots to sixteen, the first eight unchanged, with personas such as Rome and Assyria. On 4 November, crucible's milestone M0015 was committed by hand as the Gladiator, style 17, reading +4.99 ± 2.08 a seat over the Duelist it replaced and −2.53 ± 1.21 against the defaults (*Outgrowing Yourself*, 6 November). On 13 November, *Old Decisions, Reopened* emptied the hold on 0.4, the default having moved to 0.0249 by other roads; *Winning Scalars*, 20 November, counts the dial's walk from 6 down to 0.025 in six steps."
+}

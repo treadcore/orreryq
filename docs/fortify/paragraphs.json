@@ -1,0 +1,751 @@
+[
+ {
+  "after": "A seat's score is a sum",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A score in four parts",
+    "caption": "A seat's score is a sum, and one thing we want to know is which part moved.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Combat"
+     },
+     {
+      "icon": "flag",
+      "label": "Ground"
+     },
+     {
+      "icon": "map",
+      "label": "Going forward"
+     },
+     {
+      "icon": "wrench",
+      "label": "Works"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "And the behavior itself:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Auto's four rungs",
+    "caption": "The behavior itself: the seconds a team spends on each rung of the Auto ladder, and its posture picks.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "Fortify"
+     },
+     {
+      "icon": "gear",
+      "label": "Turrets"
+     },
+     {
+      "icon": "search",
+      "label": "Hunt"
+     },
+     {
+      "icon": "flag",
+      "label": "Expand"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**R2, to reach main.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "R2: the bar for main",
+    "caption": "R2: the line must read z 3 past main over 800 unseen seeds, with no map two errors under.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "z 3 past main"
+     },
+     {
+      "icon": "dice",
+      "label": "800 unseen seeds"
+     },
+     {
+      "icon": "map",
+      "label": "No map far under"
+     },
+     {
+      "icon": "lock",
+      "label": "Or main stays"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**R3, to count as a real gain",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "R3: beyond the walking reward",
+    "caption": "R3: with tiles advanced and advance stages taken out, 0.4 should still be above Fleet by more than two errors.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Take out walking"
+     },
+     {
+      "icon": "chart",
+      "label": "Still above Fleet?"
+     },
+     {
+      "icon": "check",
+      "label": "By two errors"
+     },
+     {
+      "icon": "document",
+      "label": "Else, say so"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**R4, what would make us take it back.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "R4: when it goes back",
+    "caption": "R4: a family under its floor, the line two errors under main, or combat clearly worse, and it goes back.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "Family under floor"
+     },
+     {
+      "icon": "cross",
+      "label": "Proof under main"
+     },
+     {
+      "icon": "tank",
+      "label": "Combat clearly worse"
+     },
+     {
+      "icon": "arrow",
+      "label": "Back: hand or anchor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**R5, the Connect dial.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "R5: the Connect dial",
+    "caption": "R5: connect_idle = 0 is judged on all eleven maps at 400 seeds, and need only not lose.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "connect_idle = 0"
+     },
+     {
+      "icon": "map",
+      "label": "All eleven maps"
+     },
+     {
+      "icon": "dice",
+      "label": "400 seeds"
+     },
+     {
+      "icon": "check",
+      "label": "Need only not lose"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Not measured, and said now:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What no census measures",
+    "caption": "Not measured: whether the game is more fun or looks better; only a person playing can judge that.",
+    "panels": [
+     {
+      "icon": "star",
+      "label": "More fun?"
+     },
+     {
+      "icon": "eye",
+      "label": "Looks better?"
+     },
+     {
+      "icon": "person",
+      "label": "A person playing"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**One honest note on the timing.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Known, and not yet known",
+    "caption": "The 400-seed total was already known; its breakdown was not, and R3 and R4 were written blind to it.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "+3.65 already known"
+     },
+     {
+      "icon": "search",
+      "label": "Breakdown not known"
+     },
+     {
+      "icon": "lock",
+      "label": "R3, R4 written blind"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Each is the census of Section II-A",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every read, one census",
+    "caption": "Each is the census of Section II-A, on all eleven maps, on the fleet's machines; the itemized reads name each reward.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "All eleven maps"
+     },
+     {
+      "icon": "server",
+      "label": "The fleet's machines"
+     },
+     {
+      "icon": "list",
+      "label": "Each reward named"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Fleet teams built about 15",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Works a Fleet team builds",
+    "caption": "Fleet teams built about 15 on naval and 21 on europe, so 0.4, at 7.8 fewer a team, gives up something like half.",
+    "unit": "works",
+    "bars": [
+     {
+      "label": "Fleet, naval",
+      "value": 15,
+      "note": "about"
+     },
+     {
+      "label": "Fleet, europe",
+      "value": 21,
+      "note": "about"
+     },
+     {
+      "label": "Fewer at 0.4",
+      "value": 7.8,
+      "note": "a team, all maps"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "1.5's two held-out reads",
+    "caption": "Note 1.5's second held-out read: it is a modest change, and its gain is the less certain of the two.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "First read",
+      "value": 1.06,
+      "note": "± 0.50"
+     },
+     {
+      "label": "Second read",
+      "value": 0.22,
+      "note": "± 0.48"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Tiles advanced alone pay +2.89",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Walking pays the whole gain",
+    "caption": "Tiles advanced alone pay +2.89, and advance stages +0.66: together +3.55 of a +3.42 gain.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "Tiles advanced",
+      "value": 2.89
+     },
+     {
+      "label": "Advance stages",
+      "value": 0.66
+     },
+     {
+      "label": "Together",
+      "value": 3.55
+     },
+     {
+      "label": "The whole gain",
+      "value": 3.42
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Teams with 0.4",
+    "caption": "Teams with 0.4 walk further, take a few more pillboxes, hold a little more ground, kill less and build far less.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Walk further"
+     },
+     {
+      "icon": "flag",
+      "label": "A few more pillboxes"
+     },
+     {
+      "icon": "cross",
+      "label": "Kill less"
+     },
+     {
+      "icon": "wrench",
+      "label": "Build far less"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`europe` still shows most",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "europe, and what survives",
+    "caption": "On europe, 0.4 reads +14.2 a seat, and without going forward it remains +4.6: a lead, not a result.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "The score\n400 seeds",
+      "value": 14.2
+     },
+     {
+      "label": "No going forward\n220 seeds",
+      "value": 4.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "From the itemized reads.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "It does what it says",
+    "caption": "So 0.4 does what it says: less castle, more going out.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "Less castle"
+     },
+     {
+      "icon": "flag",
+      "label": "More going out"
+     },
+     {
+      "icon": "check",
+      "label": "As it says"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Everything above is read from logs.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The game, watched in a window",
+    "caption": "The game ran in a window on treadcore-vm, from main, where the dial is still 6.0: Duelists against Raiders on Europe.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "treadcore-vm"
+     },
+     {
+      "icon": "gear",
+      "label": "Main: dial 6.0"
+     },
+     {
+      "icon": "tank",
+      "label": "Duelists v Raiders"
+     },
+     {
+      "icon": "camera",
+      "label": "Nine frames"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**1.5 stands,** with a caveat",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "1.5 stands, 0.4 held",
+    "caption": "1.5 stands, though most of its gain is rewards too; 0.4 is held, and the rule written first decides.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "1.5 stands"
+     },
+     {
+      "icon": "map",
+      "label": "Mostly rewards too"
+     },
+     {
+      "icon": "lock",
+      "label": "0.4 is held"
+     },
+     {
+      "icon": "document",
+      "label": "First rule decides"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The Connect dial stays at 1.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Connect dial stays",
+    "caption": "connect_idle = 0 read +0.32 ± 0.22: it did not lose, but it did not pass the road's first bar.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "connect_idle = 0"
+     },
+     {
+      "icon": "chart",
+      "label": "+0.32 ± 0.22"
+     },
+     {
+      "icon": "cross",
+      "label": "Missed first bar"
+     },
+     {
+      "icon": "check",
+      "label": "Stays at 1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**So was it a fault?**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Partly a fault",
+    "caption": "Set for an older game, the dial kept Fleet on its castle, but most of the +18 was the score paying for walking.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Set for older game"
+     },
+     {
+      "icon": "house",
+      "label": "Fleet sits home"
+     },
+     {
+      "icon": "map",
+      "label": "Most +18: walking"
+     },
+     {
+      "icon": "scale",
+      "label": "A different trade"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **Stay at 1.5.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three choices, one number each",
+    "caption": "Three choices, each one number: stay at 1.5, choose 0.4 anyway, or reprice the walk.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Stay at 1.5"
+     },
+     {
+      "icon": "flag",
+      "label": "Choose 0.4 anyway"
+     },
+     {
+      "icon": "scale",
+      "label": "Reprice the walk"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A playtest answers this better",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A playtest, not a census",
+    "caption": "A playtest answers this better than any census: the dial at 0.4, solo, on autopilot.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Weights: 0.4"
+     },
+     {
+      "icon": "tank",
+      "label": "Solo, autopilot"
+     },
+     {
+      "icon": "eye",
+      "label": "A person judges"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**In orrery's planner:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Faults found, and fixed",
+    "caption": "Faults found in orrery's planner and fixed, among them a stranded census and a passed proof that went nowhere.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "Stranded census"
+     },
+     {
+      "icon": "robot",
+      "label": "A style promoting"
+     },
+     {
+      "icon": "wave",
+      "label": "Anchor on noise"
+     },
+     {
+      "icon": "target",
+      "label": "Proof went nowhere"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The census log names every reward",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "In treadcore",
+    "caption": "The census log names every reward, so the next +18 explains itself; connect_idle stays at 1 as built.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Every reward named"
+     },
+     {
+      "icon": "search",
+      "label": "Next +18 explained"
+     },
+     {
+      "icon": "plug",
+      "label": "connect_idle at 1"
+     },
+     {
+      "icon": "check",
+      "label": "No default moved"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the memory said at once.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The fit's best, 65 to 400 rows",
+    "caption": "With 65 rows the fit's best was alpha at +1.19; with 400, alpha falls to +0.23 and the best is the fortify dial at 0.75.",
+    "bars": [
+     {
+      "label": "alpha\n65 rows",
+      "value": 1.19
+     },
+     {
+      "label": "alpha\n400 rows",
+      "value": 0.23
+     },
+     {
+      "label": "fortify at 0.75\n400 rows",
+      "value": 0.78
+     },
+     {
+      "label": "base_r at 16\n400 rows",
+      "value": 0.16
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The back-test.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The back-test's rule, first",
+    "caption": "The rule, before reading it: at each set of defaults with 20 rows or more, fit only older rows and predict that set's rows.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Sets with 20+ rows"
+     },
+     {
+      "icon": "clock",
+      "label": "Fit older rows"
+     },
+     {
+      "icon": "target",
+      "label": "Predict that set"
+     },
+     {
+      "icon": "scale",
+      "label": "Beat saying nothing?"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Error left, of predicting zero",
+    "caption": "Over 2,192 rows, the memory left 0.44 of predicting zero's weighted squared error, and the same rows uncorrected 0.47.",
+    "bars": [
+     {
+      "label": "Corrected\nthe memory",
+      "value": 0.44
+     },
+     {
+      "label": "Uncorrected",
+      "value": 0.47
+     },
+     {
+      "label": "Predicting zero",
+      "value": 1.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**It is not a large gain where it matters.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not a large gain",
+    "caption": "Big losses stay big; on the last six generations it explained between -13% and +31% of what predicting zero left.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Big losses stay big"
+     },
+     {
+      "icon": "chart",
+      "label": "-13% to +31%"
+     },
+     {
+      "icon": "check",
+      "label": "Skips known bad"
+     },
+     {
+      "icon": "search",
+      "label": "Not small gains"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Teams never fill pillbox slots",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Pillbox slots stay empty",
+    "caption": "Teams never fill pillbox slots: a tank must own the pillbox it carries, and the commander holding the plan rarely does.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "Slots stay empty"
+     },
+     {
+      "icon": "key",
+      "label": "Owner must carry"
+     },
+     {
+      "icon": "person",
+      "label": "Commander rarely owns"
+     },
+     {
+      "icon": "wrench",
+      "label": "Job to the owner"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The hold has no button",
+    "caption": "The hold is a file with no button: Queue, Values could show it.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Hold: a file"
+     },
+     {
+      "icon": "cross",
+      "label": "No button"
+     },
+     {
+      "icon": "list",
+      "label": "Could show on Queue"
+     }
+    ]
+   }
+  ]
+ }
+]

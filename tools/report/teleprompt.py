@@ -165,7 +165,7 @@ SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^
         (r"\s*\[\d+(?:\s*[,\u2013-]\s*\d+)+\]", ""),            # [2, 3]
         (r"\bFigs\.\s*", "Figures "), (r"\bFig\.\s*", "Figure "),
         (r"\s*[\u00b7\u2014]\s*", ", "),                           # a middle dot or an em dash is a pause
-        (r"~~", ""), (r"(?<![\w~])~/", "home/"), (r"\s*#(?=[0-9]*[a-fA-F])[0-9a-fA-F]{6}\b", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "),           # struck-through, PR #2, -9.4
+        (r"~~", ""), (r"(?<![\w~])~/", "home/"), (r"\s*#(?=[0-9]*[a-fA-F])[0-9a-fA-F]{6}\b", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "), (r"\s*\+/-\s*", " plus or minus "), (r"(?<![\w).])-(?=\d)", "minus "), (r"(?<![\w/.])(\d+)/(\d+)\b(?!/)", r"\1 of \2"),           # struck-through, PR #2, -9.4
         (r"(\d)\s*\u00d7\s*(\d)", r"\1 by \2"), (r"(\d)\s*\u00d7", r"\1 times"), (r"\s*\u00d7\s*", " times "), (r"\b(\d+)x\b", r"\1 times"),
         (r"\bGb/s\b", "gigabits a second"), (r"\bMb/s\b", "megabits a second"), (r"\b(KB|MB|GB|TB|kB)/s\b", r"\1 a second"),
         (r"(\d) ([a-z]+)/s\b", r"\1 \2 a second"), (r"(\d) ([a-z]+)/min\b", r"\1 \2 a minute"), (r"(\d) ([a-z]+)/h\b", r"\1 \2 an hour"),   # 2 shells/s
@@ -182,9 +182,9 @@ SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^
         (r"(?<![\w.])max\(", "the larger of ("), (r"(?<![\w.])min\(", "the smaller of ("), (r"(\w)\u00b2", r"\1 squared"),
         (r"\s*(?<![<>!=])=(?!=)\s*", " equals "), (r"\)\s*/\s*", ") over "),
         (r"\u2248\s*", "about "), (r"\s*\u2192\s*", " to "), (r"\u00b1\s*", "plus or minus "),
-        (r"\u2265\s*", "at least "), (r"\u2264\s*", "at most "),
+        (r"((?<![A-Za-z])[A-Za-z][\u2080-\u2089\u1d62\u2099\u209c]*|\d|\))\s*\u2265\s*", r"\1 is at least "), (r"((?<![A-Za-z])[A-Za-z][\u2080-\u2089\u1d62\u2099\u209c]*|\d|\))\s*\u2264\s*", r"\1 is at most "), (r"\u2265\s*", "at least "), (r"\u2264\s*", "at most "),
         # The letters a formula is written in, said (Kokoro is silent on a symbol it does not know)
-        (r"\u0394", "delta "), (r"\s*\u00f7\s*", " divided by "), (r"\u221a\s*", "the square root of "), (r"\u2211|\u03a3", "the sum of "),
+        (r"\blog\u2082\s*", "log base two of "), (r"\u0394", "delta "), (r"\s*\u00f7\s*", " divided by "), (r"\u221a\s*", "the square root of "), (r"\u2211|\u03a3", "the sum of "),
         (r"\u03bc", "mu "), (r"\u03c3", "sigma "), (r"\u03c4", "tau "), (r"\u03b1", "alpha "), (r"\u03b2", "beta "), (r"\u03b3", "gamma "),
         (r"\u03bb", "lambda "), (r"\u03b8", "theta "), (r"\u03b5", "epsilon "), (r"\u03c0", "pi "), (r"\u03c1", "rho "), (r"\u03c9", "omega "),
         (r"\u03b4", "delta "), (r"\u03b7", "eta "), (r"[\u03a6\u03c6]", "phi "), (r"\u2032", " prime"), (r"\u2260\s*", "is not "), (r"\u221d\s*", "is proportional to "), (r"(\w)\u00b3", r"\1 cubed"),

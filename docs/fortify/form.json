@@ -1,0 +1,1857 @@
+{
+ "name": "fortify",
+ "category": "the-brain",
+ "series_title": "A Stale Dial, Measured and Refused",
+ "one_line": "How a +3.65 gain from one stale dial turned out to be mostly the score paying for walking, and why rules written before the breakdown held it back.",
+ "prereqs": [
+  "bot-styles",
+  "double"
+ ],
+ "keywords": [
+  "pre-registration",
+  "sequential testing",
+  "reward design",
+  "parameter search",
+  "game AI",
+  "held-out reads",
+  "w_pos_fortify"
+ ],
+ "tldr": "Lowering the stale fortify dial, `w_pos_fortify`, from 6.0 to 0.4 read +3.65 ± 0.62 a seat over 400 seeds (z 5.9), but tiles advanced and advance stages pay all of it: without going forward it reads −0.30 ± 0.41, and it kills less, so our rules held it. 1.5, at +1.34 ± 0.37 with combat unchanged, went on the line.",
+ "question": "Was the fortify dial's 6.0 a fault, and is lowering it to 0.4 a real gain, or only the score paying for walking?",
+ "summary": "A hand-written style read +18 points a seat on one map, and tracing it led to one number, `w_pos_fortify`, promoted at 6.0 under a game that no longer exists. Lowered to 0.4 it read +3.65 ± 0.62 over 400 seeds on all eleven maps, z 5.9, nearly four doublings away from 6.0, where the search could not reach. Paul said to do it and to document what we were measuring, so the rules for accepting it were written before its breakdown was read. 1.5 passed the road and is on the line as generation 7: +1.34 ± 0.37 pooled over 620 seeds, with kills less deaths unchanged (−0.05 ± 0.05). 0.4 is held by those rules: of its itemized +3.42, tiles advanced pay +2.89 and advance stages +0.66; without going forward it reads −0.30 ± 0.41 (R3 failed), and kills less deaths fall to −0.17 ± 0.05 (R4). Its teams spend 64% of their time expanding, against 48% at 1.5, and build 7.8 fewer works a team. `connect_idle = 0` read +0.32 ± 0.22 and stays at 1. The work also found and fixed four faults in the run, one of which had silently stranded two jobs. Whether forward play is what the game should reward is Paul's call.",
+ "passes": [
+  {
+   "text": "Little tanks play a game on a computer, in teams, and a number tells each team how much it should love building its castle before it goes out. That number was set very high long ago, for an older game, so the teams stayed home and built. When we turned the number way down, the teams went out more and scored many more points. But the game gives points for every step a tank walks forward, and when we looked closely, almost all the new points were for walking, not for winning fights. Those tanks even won a few fewer fights. So we kept a smaller, safe change, and we held the big one back. We wrote down our rules for what counts before we looked, so we could not fool ourselves. Whether walking should earn so many points is for Paul to decide.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A dial that kept the tanks at home",
+     "caption": "The big picture: a dial told the tanks to build first; turned down, they scored more, mostly for walking, so it waits for Paul.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Tanks play in teams"
+      },
+      {
+       "icon": "gear",
+       "label": "A dial: build the castle first"
+      },
+      {
+       "icon": "wrench",
+       "label": "Turned way down"
+      },
+      {
+       "icon": "chart",
+       "label": "More points, mostly for walking"
+      },
+      {
+       "icon": "scale",
+       "label": "Held for Paul to judge"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after the big change",
+     "caption": "A second picture: at the old number the tanks stay and build; at the low one they go out, walk for points, and win fewer fights.",
+     "panels": [
+      {
+       "icon": "house",
+       "label": "Old number: stay and build"
+      },
+      {
+       "icon": "flag",
+       "label": "New number: go out"
+      },
+      {
+       "icon": "map",
+       "label": "Points for every step"
+      },
+      {
+       "icon": "cross",
+       "label": "Fewer fights won"
+      },
+      {
+       "icon": "lock",
+       "label": "Our rules: hold it back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Treadcore's bots choose between postures, and one dial, `w_pos_fortify`, sets how much the fortify posture, building the castle first, is worth. At 6.0 it was set under a game that no longer exists, and a hand-written style led to it. The fleet then read lower values in censuses: each plays a seed three times, with one team on the trial value, and reads that team's score a seat less the other teams', on all eleven maps. Before the breakdown was read, five rules were written down: join the line only by the ordinary road (R1); reach main only at z 3 over 800 unseen seeds (R2); show a gain beyond the reward for walking (R3); take it back if combat is clearly worse (R4); and judge the Connect dial the same way (R5). 1.5 passed and is on the line. 0.4 scored more but failed R3 and R4, so it is held, and the trade is Paul's to judge.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the search, and for what",
+     "caption": "UML use cases, the outside: Paul, the fleet's machines and the planner, and what each uses the search and its road for.",
+     "system": "treadcore's search and its road",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet's machines",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "reward",
+       "label": "Decide what the game rewards"
+      },
+      {
+       "id": "hold",
+       "label": "Lift or keep the hold"
+      },
+      {
+       "id": "census",
+       "label": "Read censuses, held-out seeds"
+      },
+      {
+       "id": "line",
+       "label": "Carry 1.5 to the line"
+      },
+      {
+       "id": "proof",
+       "label": "Prove the line against main"
+      },
+      {
+       "id": "never",
+       "label": "Never promote a held value"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "reward"
+      ],
+      [
+       "paul",
+       "hold"
+      ],
+      [
+       "fleet",
+       "census"
+      ],
+      [
+       "planner",
+       "line"
+      ],
+      [
+       "planner",
+       "proof"
+      ],
+      [
+       "planner",
+       "never"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the rules to the verdict",
+     "caption": "UML activity, one level in: the rules first, then the held-out and itemized reads, and combat as the one decision between the two values.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "+3.65 known",
+       "kind": "start"
+      },
+      {
+       "id": "rules",
+       "label": "Rules written",
+       "sub": "about 14:20, 1 Nov",
+       "kind": "action"
+      },
+      {
+       "id": "held",
+       "label": "Held-out reads",
+       "sub": "400 seeds each",
+       "kind": "action"
+      },
+      {
+       "id": "item",
+       "label": "Itemized reads",
+       "sub": "220 seeds each",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "R4: combat clearly worse?",
+       "kind": "decision"
+      },
+      {
+       "id": "line",
+       "label": "1.5 stands",
+       "sub": "on the line",
+       "kind": "action"
+      },
+      {
+       "id": "hold",
+       "label": "0.4 is held",
+       "sub": "QUEUE/hold.json",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Rule by rule",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "rules"
+      },
+      {
+       "from": "rules",
+       "to": "held"
+      },
+      {
+       "from": "held",
+       "to": "item"
+      },
+      {
+       "from": "item",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "line",
+       "label": "no: 1.5"
+      },
+      {
+       "from": "dec",
+       "to": "hold",
+       "label": "yes: 0.4"
+      },
+      {
+       "from": "line",
+       "to": "e"
+      },
+      {
+       "from": "hold",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A census plays each seed three times and reads d = a − b, where a is the trial team's mean score a seat and b the other teams' mean. Over n seeds, m is the mean of d, se = s ÷ √n, where s is the spread of d from seed to seed, and z = m ÷ se. At 0.4, m = 3.65, se = 0.62 and n = 400: z ≈ 5.9. The score is a sum, so m = Σ wᵢ·Δxᵢ, where Δxᵢ is the measured change in reward i and wᵢ what the score pays for it, 0.25 a tile advanced: tiles give +2.89 and advance stages +0.66, together +3.55 of an itemized +3.42. R3 asks that what is left exceed two errors; it read −0.30 ± 0.41. R4 takes a value back if kills less deaths fall past two errors; they read −0.17 ± 0.05. The fit reaches one doubling, and 0.4 lies log₂ of (6.0 ÷ 0.4) ≈ 3.9 doublings from 6.0.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "From a census to a verdict",
+     "caption": "UML components, two levels in: the census, its log, the pooling and the breakdown, the road, the hold and the line, and what each hands the next.",
+     "system": "the census and the road",
+     "parts": [
+      {
+       "id": "census",
+       "label": "census",
+       "sub": "3 plays a seed"
+      },
+      {
+       "id": "log",
+       "label": "census log",
+       "sub": "each reward named"
+      },
+      {
+       "id": "pool",
+       "label": "pool.sh",
+       "sub": "m, se, z"
+      },
+      {
+       "id": "fort",
+       "label": "fortify.py",
+       "sub": "the breakdown"
+      },
+      {
+       "id": "road",
+       "label": "the road",
+       "sub": "R1 to R4"
+      },
+      {
+       "id": "hold",
+       "label": "hold.json",
+       "sub": "0.4 held"
+      },
+      {
+       "id": "line",
+       "label": "the line",
+       "sub": "1.5, generation 7"
+      }
+     ],
+     "links": [
+      {
+       "from": "census",
+       "to": "log",
+       "label": "scores"
+      },
+      {
+       "from": "log",
+       "to": "pool",
+       "label": "d per seed"
+      },
+      {
+       "from": "log",
+       "to": "fort",
+       "label": "rewards"
+      },
+      {
+       "from": "pool",
+       "to": "road",
+       "label": "z"
+      },
+      {
+       "from": "hold",
+       "to": "road",
+       "label": "never promote"
+      },
+      {
+       "from": "road",
+       "to": "line",
+       "label": "1.5"
+      }
+     ],
+     "formulas": [
+      [
+       "z = m ÷ se,  se = s ÷ √n",
+       "how many errors from no difference"
+      ],
+      [
+       "m = Σ wᵢ·Δxᵢ",
+       "the gain as what each reward pays"
+      ],
+      [
+       "2.89 + 0.66 = 3.55 > 3.42",
+       "tiles and advance stages pay the whole gain"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The life of a trial value",
+     "caption": "UML state machine, the innermost level: a trial value read, held out, carried to the line, proved on main, held, or taken back.",
+     "states": [
+      {
+       "id": "trial",
+       "label": "Trial value",
+       "initial": true
+      },
+      {
+       "id": "held",
+       "label": "Held-out reads"
+      },
+      {
+       "id": "line",
+       "label": "On the line"
+      },
+      {
+       "id": "main",
+       "label": "On main",
+       "final": true
+      },
+      {
+       "id": "hold",
+       "label": "Held"
+      },
+      {
+       "id": "back",
+       "label": "Taken back"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "trial",
+       "to": "held",
+       "label": "census passes"
+      },
+      {
+       "from": "held",
+       "to": "line",
+       "label": "R1: bar, families, tests"
+      },
+      {
+       "from": "line",
+       "to": "main",
+       "label": "R2: z 3"
+      },
+      {
+       "from": "held",
+       "to": "hold",
+       "label": "R3, R4 fail: 0.4"
+      },
+      {
+       "from": "line",
+       "to": "back",
+       "label": "R4: hand or anchor"
+      }
+     ],
+     "formulas": [
+      [
+       "z ≥ 3 over n = 800 unseen seeds",
+       "R2: the line against main"
+      ],
+      [
+       "m − (tiles + stages) > 2·se",
+       "R3: 0.4 read −0.30 ± 0.41"
+      ],
+      [
+       "kills less deaths < −2·se",
+       "R4: 0.4 read −0.17 ± 0.05"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Every read is a census of treadcore on all eleven maps, run on the fleet's machines: one seed played three times, the trial team's mean score a seat less the other teams', pooled over seeds into a mean and its standard error. 0.4 and 1.5 were each read against 6.0 at 400 seeds (r0090, r0091), twice more each on held-out seeds from 60,000,000 up (h0351 and h0352, h0349 and h0350), and once each at 220 seeds with every reward named in the log (r0097, r0098); 0.4 was read once against 1.5 (h0354), and `connect_idle = 0` at 400 seeds (r0096). The line's proof is 800 seeds from 700,000,000 up. The behavior is the share of a trial team's time on each of Auto's rungs, from the itemized reads. The fit's memory was back-tested on 2,192 rows.",
+  "table": {
+   "head": [
+    "",
+    "1.5 against 6.0",
+    "0.4 against 6.0",
+    "0.4 against 1.5"
+   ],
+   "rows": [
+    [
+     "The score, by census",
+     "+1.34 ± 0.37 (pooled, 620 seeds)",
+     "+3.58 ± 0.52 (pooled, 620 seeds)",
+     "+3.05 ± 0.69"
+    ],
+    [
+     "Held-out reads",
+     "+1.06 ± 0.50 and +0.22 ± 0.48",
+     "+3.80 ± 0.67 and +3.64 ± 0.62",
+     "+3.05 ± 0.69"
+    ],
+    [
+     "Without going forward",
+     "+0.36 ± 0.31",
+     "−0.30 ± 0.41",
+     "+0.25 ± 0.30"
+    ],
+    [
+     "Kills less deaths, a seat",
+     "−0.05 ± 0.05 (pooled)",
+     "−0.17 ± 0.05 (pooled)",
+     "+0.03 ± 0.07"
+    ],
+    [
+     "Built, team",
+     "−3.4",
+     "−7.8",
+     "−4.5"
+    ],
+    [
+     "Road, team",
+     "−1.5",
+     "−2.2",
+     "−0.8"
+    ],
+    [
+     "Ground held",
+     "+0.10",
+     "+0.14",
+     "+0.11"
+    ],
+    [
+     "Tiles advanced, team",
+     "+9",
+     "+58",
+     "+43"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "title": "The score a seat, with and without going forward",
+    "caption": "Test data: the score a seat against 6.0, pooled; the gain grows as the dial falls, and without going forward there is none to speak of.",
+    "x_label": "w_pos_fortify",
+    "y_label": "points a seat against 6.0",
+    "series": [
+     {
+      "label": "The score",
+      "points": [
+       [
+        0.4,
+        3.58
+       ],
+       [
+        1.5,
+        1.34
+       ],
+       [
+        6.0,
+        0
+       ]
+      ]
+     },
+     {
+      "label": "Without going forward",
+      "points": [
+       [
+        0.4,
+        -0.3
+       ],
+       [
+        1.5,
+        0.36
+       ],
+       [
+        6.0,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Tiles advanced, a team",
+    "caption": "Test data: tiles advanced by a team, against 6.0 and between the two values; 0.4 walks fifty-eight tiles further.",
+    "unit": "tiles",
+    "bars": [
+     {
+      "label": "1.5 against 6.0",
+      "value": 9
+     },
+     {
+      "label": "0.4 against 6.0",
+      "value": 58
+     },
+     {
+      "label": "0.4 against 1.5",
+      "value": 43
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the pooled scores in the table above, with and without going forward, and 6.0 at zero because it is read against itself; Fig. T2 is a replay of its tiles advanced. The report's computed figure is the breakdown of Section IV-B: each measured change multiplied by what the score pays for it, m = Σ wᵢ·Δxᵢ (Pass 3), which puts +2.89 on tiles advanced and +0.66 on advance stages, together +3.55 of the itemized +3.42. Its other computation is the back-test of the fit's memory in Section VII: fitted only on older rows, the corrected memory left 0.44 of the weighted squared error of predicting zero, and the same rows uncorrected 0.47."
+ },
+ "sections": [
+  {
+   "heading": "I. What was asked",
+   "after": "Yes. Please follow the recommendations.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The lead, the dial and the ask",
+     "caption": "The big picture of Section One: a style's lead traced to one dial, and Paul's answer: do it, and document what is measured.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "A style reads +18 a seat"
+      },
+      {
+       "icon": "search",
+       "label": "Traced to one dial"
+      },
+      {
+       "icon": "person",
+       "label": "Paul: do it"
+      },
+      {
+       "icon": "document",
+       "label": "Document what we measure"
+      },
+      {
+       "icon": "book",
+       "label": "A lab report"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The ask, message by message",
+     "caption": "UML sequence of the ask: told of the dial, Paul says do it and document it, the fleet reads, and the report follows.",
+     "lifelines": [
+      {
+       "id": "we",
+       "label": "we"
+      },
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet"
+      }
+     ],
+     "messages": [
+      {
+       "from": "we",
+       "to": "paul",
+       "label": "the dial changes how bots play"
+      },
+      {
+       "from": "paul",
+       "to": "we",
+       "label": "Yes. Do it.",
+       "reply": true
+      },
+      {
+       "from": "paul",
+       "to": "we",
+       "label": "Document what you measure"
+      },
+      {
+       "from": "we",
+       "to": "fleet",
+       "label": "read the dial, every map"
+      },
+      {
+       "from": "fleet",
+       "to": "we",
+       "label": "reads, itemized",
+       "reply": true
+      },
+      {
+       "from": "we",
+       "to": "paul",
+       "label": "lab report: conclusions, changes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What we are measuring, and the rules set before the results",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The rule before the run",
+     "caption": "The idea of Section Two: write down what would confirm a change, then run it, then read it, and let the rule decide.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Write the rule"
+      },
+      {
+       "icon": "server",
+       "label": "Run the reads"
+      },
+      {
+       "icon": "chart",
+       "label": "Read the results"
+      },
+      {
+       "icon": "scale",
+       "label": "The rule decides"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Rules first, the breakdown after",
+     "caption": "UML activity, one level in: the total was known, the rules were written while the held-out reads ran, and only then was the breakdown read.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Total +3.65 known",
+       "kind": "start"
+      },
+      {
+       "id": "w",
+       "label": "Rules written",
+       "sub": "about 14:20, 1 Nov",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "Held-out reads",
+       "sub": "still running",
+       "kind": "action"
+      },
+      {
+       "id": "i",
+       "label": "Breakdown read",
+       "sub": "220 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "j",
+       "label": "Judged rule by rule",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Section IV",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "i"
+      },
+      {
+       "from": "i",
+       "to": "j"
+      },
+      {
+       "from": "j",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The instrument",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The instrument: from a seed to z",
+     "caption": "UML components of the instrument: a census plays each seed three times, its log feeds the pooling, and the pooled read gives z.",
+     "system": "the census",
+     "parts": [
+      {
+       "id": "held",
+       "label": "held-out read",
+       "sub": "unseen seeds"
+      },
+      {
+       "id": "proof",
+       "label": "proof",
+       "sub": "800 seeds"
+      },
+      {
+       "id": "census",
+       "label": "census",
+       "sub": "3 plays a seed"
+      },
+      {
+       "id": "log",
+       "label": "g-*.log",
+       "sub": "per seed"
+      },
+      {
+       "id": "pool",
+       "label": "pool.sh",
+       "sub": "d and se"
+      },
+      {
+       "id": "pooled",
+       "label": "pooled.txt",
+       "sub": "z = d / se"
+      }
+     ],
+     "links": [
+      {
+       "from": "held",
+       "to": "census",
+       "label": "60,000,000 up"
+      },
+      {
+       "from": "proof",
+       "to": "census",
+       "label": "line vs main"
+      },
+      {
+       "from": "census",
+       "to": "log",
+       "label": "scores"
+      },
+      {
+       "from": "log",
+       "to": "pool",
+       "label": "per seed"
+      },
+      {
+       "from": "pool",
+       "to": "pooled",
+       "label": "d, se, z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The rules",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The rules as a road",
+     "caption": "UML activity of the rules: join the line only by the road, be taken back if combat is clearly worse, and reach main only at z three.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A trial value",
+       "kind": "start"
+      },
+      {
+       "id": "r1",
+       "label": "R1 met?",
+       "kind": "decision"
+      },
+      {
+       "id": "no",
+       "label": "No exception by hand",
+       "kind": "action"
+      },
+      {
+       "id": "line",
+       "label": "Joins the line",
+       "kind": "action"
+      },
+      {
+       "id": "r4",
+       "label": "R4: worse?",
+       "kind": "decision"
+      },
+      {
+       "id": "back",
+       "label": "Taken back",
+       "sub": "by hand or anchor",
+       "kind": "action"
+      },
+      {
+       "id": "r2",
+       "label": "R2: z 3?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "Main moves",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r1"
+      },
+      {
+       "from": "r1",
+       "to": "no",
+       "label": "no"
+      },
+      {
+       "from": "r1",
+       "to": "line",
+       "label": "yes"
+      },
+      {
+       "from": "line",
+       "to": "r4"
+      },
+      {
+       "from": "r4",
+       "to": "back",
+       "label": "yes"
+      },
+      {
+       "from": "r4",
+       "to": "r2",
+       "label": "no"
+      },
+      {
+       "from": "r2",
+       "to": "e",
+       "label": "yes, 800 seeds"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. How it was run",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Seeds in each read",
+     "caption": "The reads of Section Three by seeds: totals at four hundred, held-out pairs at four hundred each, itemized reads at two hundred and twenty.",
+     "unit": "seeds",
+     "bars": [
+      {
+       "label": "0.4 vs 6.0\ncensus",
+       "value": 400,
+       "note": "r0090"
+      },
+      {
+       "label": "1.5 vs 6.0\ncensus",
+       "value": 400,
+       "note": "r0091"
+      },
+      {
+       "label": "0.4, held out\ntwo reads",
+       "value": 800,
+       "note": "h0351, h0352"
+      },
+      {
+       "label": "1.5, held out\ntwo reads",
+       "value": 800,
+       "note": "h0349, h0350"
+      },
+      {
+       "label": "0.4, itemized",
+       "value": 220,
+       "note": "r0097"
+      },
+      {
+       "label": "1.5, itemized",
+       "value": 220,
+       "note": "r0098"
+      },
+      {
+       "label": "0.4 vs 1.5\nheld out",
+       "value": 400,
+       "note": "h0354"
+      },
+      {
+       "label": "connect_idle 0",
+       "value": 400,
+       "note": "r0096"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What each read was for",
+     "caption": "UML use cases of Section Three: what each trial value was read for, by the census on all eleven maps.",
+     "system": "the census, eleven maps",
+     "actors": [
+      {
+       "id": "a04",
+       "label": "0.4",
+       "side": "left"
+      },
+      {
+       "id": "a15",
+       "label": "1.5",
+       "side": "right"
+      },
+      {
+       "id": "ci",
+       "label": "connect_idle 0",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "total",
+       "label": "The total on every map"
+      },
+      {
+       "id": "carry",
+       "label": "Carried onto 1.5"
+      },
+      {
+       "id": "unseen",
+       "label": "Unseen reads, by the road"
+      },
+      {
+       "id": "near",
+       "label": "A nearer step"
+      },
+      {
+       "id": "item",
+       "label": "R3 and R4, itemized"
+      },
+      {
+       "id": "r5",
+       "label": "R5"
+      }
+     ],
+     "links": [
+      [
+       "a04",
+       "total"
+      ],
+      [
+       "a04",
+       "carry"
+      ],
+      [
+       "a04",
+       "unseen"
+      ],
+      [
+       "a04",
+       "item"
+      ],
+      [
+       "a15",
+       "near"
+      ],
+      [
+       "a15",
+       "item"
+      ],
+      [
+       "a15",
+       "unseen"
+      ],
+      [
+       "ci",
+       "r5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Results",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The results in four pictures",
+     "caption": "The big picture of the results: 0.4 scores most, almost all of it for walking, with less castle and fewer kills.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "0.4: +3.58 a seat"
+      },
+      {
+       "icon": "map",
+       "label": "Most of it: tiles walked"
+      },
+      {
+       "icon": "house",
+       "label": "Less castle"
+      },
+      {
+       "icon": "cross",
+       "label": "Kills less deaths falls"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The score a seat, by census",
+     "caption": "The score a seat: +1.34 for 1.5 and +3.58 for 0.4 against 6.0, pooled, and +3.05 for 0.4 against 1.5.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "1.5 vs 6.0\npooled",
+       "value": 1.34,
+       "note": "± 0.37, 620 seeds"
+      },
+      {
+       "label": "0.4 vs 6.0\npooled",
+       "value": 3.58,
+       "note": "± 0.52, 620 seeds"
+      },
+      {
+       "label": "0.4 vs 1.5\nheld out",
+       "value": 3.05,
+       "note": "± 0.69"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The dial's effect",
+   "after": "| | 1.5 against 6.0",
+   "diagrams": [
+    {
+     "kind": "line",
+     "title": "Works and road, a team, by dial",
+     "caption": "What the dial costs in works: as the dial falls, a team builds fewer works and lays less road.",
+     "x_label": "w_pos_fortify",
+     "y_label": "change, a team, against 6.0",
+     "series": [
+      {
+       "label": "Built",
+       "points": [
+        [
+         0.4,
+         -7.8
+        ],
+        [
+         1.5,
+         -3.4
+        ],
+        [
+         6.0,
+         0
+        ]
+       ]
+      },
+      {
+       "label": "Road",
+       "points": [
+        [
+         0.4,
+         -2.2
+        ],
+        [
+         1.5,
+         -1.5
+        ],
+        [
+         6.0,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Where 0.4's points came from",
+   "after": "!html(fortify/waterfall.html)",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Each change, times what the score pays",
+     "caption": "The method of this part: each measured change is multiplied by what the score pays for it, a seat.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "Each change, measured"
+      },
+      {
+       "icon": "scale",
+       "label": "Times what the score pays"
+      },
+      {
+       "icon": "map",
+       "label": "Tiles advanced: +2.89"
+      },
+      {
+       "icon": "flag",
+       "label": "Advance stages: +0.66"
+      },
+      {
+       "icon": "target",
+       "label": "Together +3.55 of +3.42"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. By map",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "europe, the one map that keeps some",
+     "caption": "On europe a real part of the gain survives without going forward, but at twenty seeds a bar it is a lead, not a result.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "europe shows most"
+      },
+      {
+       "icon": "check",
+       "label": "+4.6 without going forward"
+      },
+      {
+       "icon": "dice",
+       "label": "20 seeds a bar"
+      },
+      {
+       "icon": "search",
+       "label": "A lead, not a result"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The behavior",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "0.4's time on Auto's rungs",
+     "caption": "The behavior: a trial team at 0.4 spends sixty-four percent of its time expanding and eleven percent fortifying; the notes give 1.5's shares.",
+     "unit": "percent",
+     "bars": [
+      {
+       "label": "Expand",
+       "value": 64,
+       "note": "1.5: 48%"
+      },
+      {
+       "label": "Fortify",
+       "value": 11,
+       "note": "1.5: 24%"
+      },
+      {
+       "label": "Turrets",
+       "value": 3,
+       "note": "1.5: 6%"
+      },
+      {
+       "label": "Defend the base",
+       "value": 16,
+       "note": "1.5: 18%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What it looks like",
+   "after": "(At 85 seconds",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "One tank's goal line, first six minutes",
+     "caption": "UML state machine of one tank's goal line on Europe: building, the castle, turrets, the base, and at last taking ground.",
+     "states": [
+      {
+       "id": "b",
+       "label": "Fortify: building",
+       "initial": true
+      },
+      {
+       "id": "c",
+       "label": "Castle stands"
+      },
+      {
+       "id": "t",
+       "label": "Turrets: waiting"
+      },
+      {
+       "id": "d",
+       "label": "Defend base"
+      },
+      {
+       "id": "x",
+       "label": "Expand",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "b",
+       "to": "c",
+       "label": "125 s"
+      },
+      {
+       "from": "c",
+       "to": "t",
+       "label": "165 s"
+      },
+      {
+       "from": "t",
+       "to": "d",
+       "label": "245 s"
+      },
+      {
+       "from": "d",
+       "to": "x",
+       "label": "285 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Conclusions, rule by rule",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The verdict, rule by rule",
+     "caption": "The conclusions: 1.5 stands, 0.4 is held, the Connect dial stays at one, and the search was hiding a different trade.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "1.5 stands"
+      },
+      {
+       "icon": "lock",
+       "label": "0.4 is held"
+      },
+      {
+       "icon": "plug",
+       "label": "Connect stays at 1"
+      },
+      {
+       "icon": "scale",
+       "label": "A different trade"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "0.4's road, as it went",
+     "caption": "UML state machine of 0.4's road: its reads and families passed, it was stopped by hand before the tests, and it is held.",
+     "states": [
+      {
+       "id": "t",
+       "label": "Trial 0.4",
+       "initial": true
+      },
+      {
+       "id": "p",
+       "label": "Reads, families passed"
+      },
+      {
+       "id": "s",
+       "label": "Stopped by hand"
+      },
+      {
+       "id": "h",
+       "label": "Held: R3, R4 failed",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "t",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "s"
+      },
+      {
+       "from": "s",
+       "to": "h"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The question this leaves for Paul",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The choice that is Paul's",
+     "caption": "UML use cases of the question: our rules say what counts as evidence, and only Paul can say what the game should reward.",
+     "system": "what the game rewards",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "rules",
+       "label": "our rules",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "stay",
+       "label": "Stay at 1.5"
+      },
+      {
+       "id": "choose",
+       "label": "Choose 0.4 anyway"
+      },
+      {
+       "id": "reprice",
+       "label": "Reprice the walk"
+      },
+      {
+       "id": "evid",
+       "label": "Say what is evidence"
+      },
+      {
+       "id": "refuse",
+       "label": "Refuse 0.4"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "stay"
+      ],
+      [
+       "paul",
+       "choose"
+      ],
+      [
+       "paul",
+       "reprice"
+      ],
+      [
+       "rules",
+       "evid"
+      ],
+      [
+       "rules",
+       "refuse"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What changed",
+   "after": "| `w_pos_fortify` 6.0 to **1.5**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What changed, and where",
+     "caption": "UML components of what changed: the hold and the planner, the line and main, and the game's census log.",
+     "parts": [
+      {
+       "id": "hold",
+       "label": "hold.json",
+       "sub": "0.4 held"
+      },
+      {
+       "id": "plan",
+       "label": "orrery's planner",
+       "sub": "faults fixed"
+      },
+      {
+       "id": "line",
+       "label": "the line",
+       "sub": "1.5, gen 7"
+      },
+      {
+       "id": "main",
+       "label": "main",
+       "sub": "proved commit"
+      },
+      {
+       "id": "tc",
+       "label": "treadcore",
+       "sub": "fcaadc3"
+      },
+      {
+       "id": "log",
+       "label": "census log",
+       "sub": "rewards named"
+      }
+     ],
+     "links": [
+      {
+       "from": "hold",
+       "to": "plan",
+       "label": "never promote"
+      },
+      {
+       "from": "plan",
+       "to": "line",
+       "label": "1.5"
+      },
+      {
+       "from": "line",
+       "to": "main",
+       "label": "on proof"
+      },
+      {
+       "from": "tc",
+       "to": "log",
+       "label": "names rewards"
+      },
+      {
+       "from": "log",
+       "to": "plan",
+       "label": "reads"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A passed proof that went nowhere",
+     "caption": "UML sequence of one fault: a proof passed while two generations landed, the planner read the line's head, and pushed nothing.",
+     "lifelines": [
+      {
+       "id": "plan",
+       "label": "planner"
+      },
+      {
+       "id": "proof",
+       "label": "proof"
+      },
+      {
+       "id": "line",
+       "label": "the line"
+      },
+      {
+       "id": "main",
+       "label": "main"
+      }
+     ],
+     "messages": [
+      {
+       "from": "plan",
+       "to": "proof",
+       "label": "prove 94a99be"
+      },
+      {
+       "from": "plan",
+       "to": "line",
+       "label": "two generations land"
+      },
+      {
+       "from": "proof",
+       "to": "plan",
+       "label": "z 4.82: passed",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "line",
+       "label": "read the head"
+      },
+      {
+       "from": "line",
+       "to": "plan",
+       "label": "head not proved",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "main",
+       "label": "nothing pushed"
+      },
+      {
+       "from": "plan",
+       "to": "main",
+       "label": "fix: the commit it read"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. What this says about the search",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Doublings from 6.0",
+     "caption": "How far the search can see: one doubling, two when stalled, while 0.4 was nearly four doublings away from 6.0.",
+     "bars": [
+      {
+       "label": "The fit's reach",
+       "value": 1
+      },
+      {
+       "label": "When stalled",
+       "value": 2
+      },
+      {
+       "label": "1.5",
+       "value": 2,
+       "note": "a quarter of 6.0"
+      },
+      {
+       "label": "0.4",
+       "value": 3.9,
+       "note": "nearly four away"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Nor does it look past the total",
+     "caption": "The second blindness: a gain made of one reward reads the same as a gain made of everything, until it is broken down.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "z 5.9 reassured"
+      },
+      {
+       "icon": "search",
+       "label": "Broken down: one reward"
+      },
+      {
+       "icon": "list",
+       "label": "New log names each reward"
+      },
+      {
+       "icon": "document",
+       "label": "In a candidate's report"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What was built from this, the same evening",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Four changes in the planner and the fit",
+     "caption": "UML components of the four changes: a fit that remembers, far reads, one generation a half hour, and no rebuild for documents.",
+     "parts": [
+      {
+       "id": "far",
+       "label": "far reads",
+       "sub": "236 trials"
+      },
+      {
+       "id": "fit",
+       "label": "the fit",
+       "sub": "65 to 400 rows"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "every 30 min"
+      },
+      {
+       "id": "main",
+       "label": "main",
+       "sub": "docs: no rebuild"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "code only"
+      }
+     ],
+     "links": [
+      {
+       "from": "far",
+       "to": "fit",
+       "label": "reads"
+      },
+      {
+       "from": "fit",
+       "to": "plan",
+       "label": "trials"
+      },
+      {
+       "from": "plan",
+       "to": "main",
+       "label": "a batch"
+      },
+      {
+       "from": "main",
+       "to": "fleet",
+       "label": "builds"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Threats and what is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The threats, said plainly",
+     "caption": "The threats: pooled reads mix builds, R3 rests on two hundred and twenty seeds, a map's bar on twenty, and nothing had reached main.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "Pooled reads mix builds"
+      },
+      {
+       "icon": "dice",
+       "label": "R3: 220 seeds"
+      },
+      {
+       "icon": "map",
+       "label": "20 seeds a map"
+      },
+      {
+       "icon": "flag",
+       "label": "Nothing on main yet"
+      }
+     ]
+    },
+    {
+     "kind": "line",
+     "title": "The proofs that evening, in order",
+     "caption": "The line against main, proof by proof: the last two differ by 2.04, about three and a half errors, and only one dial changed.",
+     "x_label": "proof, in order",
+     "y_label": "points a seat against main",
+     "series": [
+      {
+       "label": "The line against main",
+       "points": [
+        [
+         1,
+         0.54
+        ],
+        [
+         2,
+         1.97
+        ],
+        [
+         3,
+         -0.07
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Reproducing this",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Reproducing the read",
+     "caption": "UML activity of reproducing this: queue a census of 0.4 against 6.0, read what its gain is made of, and look at the hold.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The grove queue",
+       "kind": "start"
+      },
+      {
+       "id": "c",
+       "label": "New census",
+       "sub": "220 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "f",
+       "label": "Read its parts",
+       "sub": "fortify.py",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "See the hold",
+       "sub": "hold.json",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The same breakdown",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The tools of the reproduction",
+     "caption": "UML components of the reproduction: the queue tool writes a census, the fleet runs it, and two readers show its parts and the hold.",
+     "parts": [
+      {
+       "id": "fq",
+       "label": "fleet-queue.py",
+       "sub": "new census"
+      },
+      {
+       "id": "q",
+       "label": "the queue",
+       "sub": "grove"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "eleven maps"
+      },
+      {
+       "id": "fy",
+       "label": "fortify.py",
+       "sub": "the breakdown"
+      },
+      {
+       "id": "hold",
+       "label": "hold.json",
+       "sub": "the hold"
+      }
+     ],
+     "links": [
+      {
+       "from": "fq",
+       "to": "q",
+       "label": "census"
+      },
+      {
+       "from": "q",
+       "to": "fleet",
+       "label": "seeds"
+      },
+      {
+       "from": "fleet",
+       "to": "q",
+       "label": "results"
+      },
+      {
+       "from": "q",
+       "to": "fy",
+       "label": "r0097-00"
+      },
+      {
+       "from": "q",
+       "to": "hold",
+       "label": "held values"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**R2, to reach main.**",
+   "done": "the rules to join the line and reach main",
+   "next": "what counts as a real gain",
+   "icon": "flag"
+  },
+  {
+   "after": "**R5, the Connect dial.**",
+   "done": "five rules, written before the results",
+   "next": "what no census can measure",
+   "icon": "document"
+  },
+  {
+   "after": "**1.5 stands,** with a caveat",
+   "done": "1.5 stands and 0.4 is held",
+   "next": "the Connect dial, and was it a fault",
+   "icon": "scale"
+  },
+  {
+   "after": "1. **Stay at 1.5.**",
+   "done": "three choices, each one number",
+   "next": "a playtest, the better judge",
+   "icon": "tank"
+  },
+  {
+   "after": "**What the memory said at once.**",
+   "done": "what the fit's memory said at once",
+   "next": "a back-test, its rule set first",
+   "icon": "clock"
+  },
+  {
+   "after": "**Pooled reads mix builds,**",
+   "done": "the threats to these reads",
+   "next": "what is still open",
+   "icon": "search"
+  }
+ ],
+ "update": "Later work moved this story on. The same evening, *Waves, Width and Waiting* records that the line at 286338b read +1.43 ± 0.41 over 800 seeds, z 3.51, and that the fix to a passed proof (Section VI) landed it: main then had `w_pos_fortify` 1.5, and the line had moved on to 0.75, the value the fit's new memory pointed at, read by the ordinary road at +1.34 ± 0.63. On 13 November, *Old Decisions, Reopened* emptied the hold on 0.4: the game was at version 9, the score had counted building since `SCORE_VERSION` 1, and the default had moved to 0.0249 by other roads, so the hold guarded a question no longer asked. On 20 November, *Winning Scalars* credits `w_pos_fortify`'s whole walk, from 3 to 6 on 28 October and then down in six steps to 0.025, with +4.43 in all."
+}

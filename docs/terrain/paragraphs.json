@@ -1,0 +1,135 @@
+[
+ {
+  "after": "The terrain read `fleet.tsv`, whose rows mostly carry",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Reads under the terrain",
+    "caption": "The old terrain drew from 76 to 109 reads; the rebuilt one stands on 2,675, from every census's own directory.",
+    "unit": "reads",
+    "bars": [
+     {"label": "old terrain", "value": 109},
+     {"label": "rebuilt", "value": 2675}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Left out, and said on the page:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Left out, and said so",
+    "caption": "Left out and said on the page: reads of other games, of one map, of switches, of whole brains, and the unfinished.",
+    "panels": [
+     {"icon": "tank", "label": "2,413\nother games"},
+     {"icon": "map", "label": "1,225\none map"},
+     {"icon": "gear", "label": "531\nswitches"},
+     {"icon": "brain", "label": "157\nwhole brains"},
+     {"icon": "clock", "label": "406\nunfinished"}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Maps differ, and most have little to show.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Maxima on three maps",
+    "caption": "Atlantic draws no maximum at all, fidos-airstrip has seven and fortressislesx six.",
+    "unit": "maxima",
+    "bars": [
+     {"label": "atlantic", "value": 0},
+     {"label": "fidos-airstrip", "value": 7},
+     {"label": "fortressislesx", "value": 6}
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Seeds in a map's read",
+    "caption": "A map's read counts at 8 seeds or more and has about 37 at most; a maximum is read at 110.",
+    "unit": "seeds",
+    "bars": [
+     {"label": "fewest", "value": 8},
+     {"label": "most, about", "value": 37}
+    ],
+    "ref": {"value": 110, "label": "read: 110"}
+   }
+  ]
+ },
+ {
+  "after": "These write `QUEUE/regions.json` by",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "By the ordinary road",
+    "caption": "Regions go ahead of the planner's own search, set two dials and leave the rest at today's, and nothing is promoted because a person looked.",
+    "panels": [
+     {"icon": "document", "label": "Regions asked"},
+     {"icon": "queue", "label": "Ahead of its search"},
+     {"icon": "gear", "label": "Two dials set"},
+     {"icon": "loop", "label": "Retired: asked again"},
+     {"icon": "lock", "label": "No promotion by a look"}
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Amber within minutes",
+    "caption": "The terrains are redrawn at the next poll, so the amber marks appear within a couple of minutes of the planner asking.",
+    "panels": [
+     {"icon": "queue", "label": "The planner asks"},
+     {"icon": "clock", "label": "The next poll"},
+     {"icon": "flag", "label": "Amber marks"}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A test presses, drags and lets go",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Tested, not yet pressed",
+    "caption": "A test drives the screen's own code; nobody has pressed it in the running app, and asking the live fleet is a person's choice.",
+    "panels": [
+     {"icon": "code", "label": "A test drags"},
+     {"icon": "check", "label": "Box and values right"},
+     {"icon": "laptop", "label": "Not pressed in the app"},
+     {"icon": "person", "label": "A person's choice"}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Unrelated, found while testing:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "An unrelated fault",
+    "caption": "Two different sftp tests fail in about one run in three, in code this work did not touch; it is not fixed.",
+    "panels": [
+     {"icon": "bug", "label": "sftp tests fail"},
+     {"icon": "dice", "label": "One run in three"},
+     {"icon": "code", "label": "Code not touched"},
+     {"icon": "cross", "label": "Not fixed"}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Not drawn:** bot styles",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not drawn, and why",
+    "caption": "Not drawn: bot styles are 8 points, not a surface; the bc nets are one each; the transform has too few reads so far.",
+    "panels": [
+     {"icon": "robot", "label": "Bot styles:\n8 points"},
+     {"icon": "net", "label": "bc nets: one each"},
+     {"icon": "wrench", "label": "Transform: too few"}
+    ]
+   }
+  ]
+ }
+]

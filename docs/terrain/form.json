@@ -1,0 +1,1052 @@
+{
+ "name": "terrain",
+ "category": "the-brain",
+ "series_title": "A Terrain for Each Dataset",
+ "one_line": "How the terrain was rebuilt on every census read, drawn for sixteen datasets, and made to say whether work stands on each of its maxima.",
+ "prereqs": [
+  "analysis",
+  "fortify"
+ ],
+ "keywords": [
+  "fitness terrain",
+  "response surfaces",
+  "local maxima",
+  "search coverage",
+  "kernel smoothing",
+  "interactive selection",
+  "census reads",
+  "w_pos_fortify"
+ ],
+ "tldr": "The old terrain stood on 109 reads of the 2,675 it should have used; rebuilt on all of them, it draws sixteen datasets and gives each of its 88 maxima a word: 77 read, 8 being worked on, 3 with nothing on them. The score's highest hill, w_pos_fortify 0.37, stands in the valley of kills less deaths and disappears when going forward is taken out.",
+ "question": "Can the terrain be drawn for each dataset, and can it show, maximum by maximum, whether work stands on it?",
+ "summary": "Paul asked on 1 November for the terrain, a map of the gain over two dials at a time, to be drawn for each dataset, and to show whether data is working on every maximum. Building it found that the old terrain read fleet.tsv, whose rows mostly carry no commit or an old one, and a ledger that stopped on 28 October, so it drew from 76 to 109 reads. It now reads 2,675 from every census's own directory, centered on the line, and moves each read to today's defaults by a small fit of the dials that have moved. It draws sixteen datasets: every map, each of eleven maps, kills less deaths, the score less what going forward pays, and both kinds of Crucible net. Each maximum says read, being worked on, or nothing on it: at 18:22, of 88, 77 had been read, 8 were being worked on and 3 had nothing on them; of the 77 read, 17 hold, 2 fall and 58 are not settled. On every map the top is w_pos_fortify 0.37, +2.54 ± 0.55 over 1,930 seeds; on kills less deaths that ground is the valley, and with going forward taken out it reads +0.10 ± 0.48. A region dragged on the flat map lights up on the surface and can be sent trials by the ordinary road. No game value changed, and no region has yet been asked for on the live fleet.",
+ "passes": [
+  {
+   "text": "Think of a map with hills, where a higher hill means the tanks play better with the brain's knobs set there. The hills are drawn from games the computers have played. The old map was drawn from only a few of those games, so some of its hills were guesses. Now it is drawn from all of them, with a map for each place the tanks play and for each way of keeping score. On top of every hill stands a little flag that says: someone has checked here, someone is checking now, or nobody has looked yet. You can draw a box on the map, and the computers will go and play there. And the tallest hill turned out to be a trick: it was tall because the score paid the tanks just for driving forward.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A map of hills, drawn from games",
+     "caption": "The big picture: the computers play games, the games make hills, every hilltop has a flag, and a box drawn on the map sends them to play there.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Computers play games"
+      },
+      {
+       "icon": "map",
+       "label": "The games make hills"
+      },
+      {
+       "icon": "flag",
+       "label": "A flag on every top"
+      },
+      {
+       "icon": "target",
+       "label": "Draw a box: play there"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The old map, the new map, and a trick",
+     "caption": "A second picture: the old map used a few games, the new one all of them, and its tallest hill was paid for driving forward.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Old map: a few games"
+      },
+      {
+       "icon": "check",
+       "label": "New map: every game"
+      },
+      {
+       "icon": "map",
+       "label": "A map for each kind"
+      },
+      {
+       "icon": "tank",
+       "label": "Tallest hill: paid to drive"
+      },
+      {
+       "icon": "search",
+       "label": "Take that pay away: gone"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Orrery, the console that runs the fleet, draws a terrain: the gain in points a seat that the brain's dials earn, two dials at a time, from past census reads. Paul asked for it for each dataset, and to see whether work stands on each maximum. The old one stood on 109 reads, because it read a file whose rows mostly carry no commit. Now terrain.py reads all 2,675 from every census's own directory, moves each to today's defaults, and draws sixteen datasets: every map, each of eleven maps, kills less deaths, the score less what going forward pays, and both kinds of Crucible net. Each maximum gets a word: read, being worked on, or nothing on it. A person may drag a region on the flat map and ask for trials; the planner puts them ahead of its own search, by the ordinary road. The finding: the score's highest hill stands in the valley of kills less deaths.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the Terrain, and for what",
+     "caption": "UML use cases, the outside: Paul, the planner and the fleet, and what each uses the Terrain tab for.",
+     "system": "Orrery's Terrain tab",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "right"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "see",
+       "label": "See sixteen datasets"
+      },
+      {
+       "id": "word",
+       "label": "Read each maximum's word"
+      },
+      {
+       "id": "drag",
+       "label": "Drag a region, ask trials"
+      },
+      {
+       "id": "first",
+       "label": "Put regions first"
+      },
+      {
+       "id": "reads",
+       "label": "Give the census reads"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "see"
+      ],
+      [
+       "paul",
+       "word"
+      ],
+      [
+       "paul",
+       "drag"
+      ],
+      [
+       "planner",
+       "first"
+      ],
+      [
+       "fleet",
+       "reads"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the reads to the flags",
+     "caption": "UML activity, one level in: from every census's reads to sixteen terrains, and trials where a person asks, or the planner's own search.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "every census's reads",
+       "kind": "start"
+      },
+      {
+       "id": "fit",
+       "label": "Move to today's defaults",
+       "kind": "action"
+      },
+      {
+       "id": "draw",
+       "label": "Draw sixteen datasets",
+       "kind": "action",
+       "sub": "words on maxima"
+      },
+      {
+       "id": "dec",
+       "label": "A person asks?",
+       "kind": "decision"
+      },
+      {
+       "id": "ask",
+       "label": "Read the bare",
+       "kind": "action",
+       "sub": "three trials"
+      },
+      {
+       "id": "own",
+       "label": "The planner's own search",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "redrawn at the next poll",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "fit"
+      },
+      {
+       "from": "fit",
+       "to": "draw"
+      },
+      {
+       "from": "draw",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "ask",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "own",
+       "label": "no"
+      },
+      {
+       "from": "ask",
+       "to": "e"
+      },
+      {
+       "from": "own",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A read sits on a pair of dials in doublings, x = log₂(v ÷ v₀), where v is a dial's value in the read and v₀ is today's default on the line. Its height is h = g + F(d) − F(d₀), where g is the read's gain in points a seat, d the defaults of its day, d₀ today's, and F a small fit of the dials that have moved; this assumes the score adds. A pair counts only the reads that moved one of its two dials. A maximum's reads are those within one kernel of it, about a third to half a doubling, and it is read when n ≥ 110, where n is the seeds that stand there. With m their mean gain and se its standard error, it holds when m − 2 × se is above zero and falls when m + 2 × se is below zero. Every map's top, 0.37, reads m = 2.54 and se = 0.55, so m − 2 × se = 1.44: it holds. With going forward taken out, 0.37 reads 0.10 ± 0.48, within two errors of zero.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The Terrain's parts, and what each hands on",
+     "caption": "UML components, two levels in: census reads into the terrain, a region out to the planner, and the fleet's new reads back.",
+     "system": "orrery and the fleet",
+     "parts": [
+      {
+       "id": "dirs",
+       "label": "census directories",
+       "sub": "2,675 reads"
+      },
+      {
+       "id": "terrain",
+       "label": "terrain.py",
+       "sub": "about 10 s"
+      },
+      {
+       "id": "tab",
+       "label": "Terrain tab",
+       "sub": "flat map, surface"
+      },
+      {
+       "id": "regions",
+       "label": "regions.py",
+       "sub": "three buttons"
+      },
+      {
+       "id": "json",
+       "label": "regions.json",
+       "sub": "in QUEUE"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "sub": "regions first"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "trials"
+      }
+     ],
+     "links": [
+      {
+       "from": "dirs",
+       "to": "terrain",
+       "label": "reads"
+      },
+      {
+       "from": "terrain",
+       "to": "tab",
+       "label": "maxima"
+      },
+      {
+       "from": "tab",
+       "to": "regions",
+       "label": "a region"
+      },
+      {
+       "from": "regions",
+       "to": "json",
+       "label": "asks"
+      },
+      {
+       "from": "json",
+       "to": "planner",
+       "label": "trials"
+      },
+      {
+       "from": "planner",
+       "to": "fleet",
+       "label": "jobs"
+      },
+      {
+       "from": "fleet",
+       "to": "dirs",
+       "label": "new reads"
+      }
+     ],
+     "formulas": [
+      [
+       "x = log₂(v ÷ v₀)",
+       "a dial's place in doublings; v₀ is today's value"
+      ],
+      [
+       "h = g + F(d) − F(d₀)",
+       "a read's height, moved to today's defaults d₀"
+      ],
+      [
+       "16 = 1 + 11 + 1 + 1 + 2",
+       "every map, eleven maps, two scores, two nets"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A maximum's word, state by state",
+     "caption": "UML states, the innermost level: a maximum with nothing on it, then being worked on, then read, and at last holding or falling.",
+     "states": [
+      {
+       "id": "none",
+       "label": "nothing on it",
+       "initial": true
+      },
+      {
+       "id": "work",
+       "label": "being worked on"
+      },
+      {
+       "id": "read",
+       "label": "read, not settled"
+      },
+      {
+       "id": "holds",
+       "label": "holds",
+       "final": true
+      },
+      {
+       "id": "falls",
+       "label": "falls",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "none",
+       "to": "work",
+       "label": "a job"
+      },
+      {
+       "from": "work",
+       "to": "read",
+       "label": "110 seeds"
+      },
+      {
+       "from": "read",
+       "to": "holds",
+       "label": "two errors over"
+      },
+      {
+       "from": "read",
+       "to": "falls",
+       "label": "two errors under"
+      }
+     ],
+     "formulas": [
+      [
+       "read: n ≥ 110 seeds",
+       "n: the seeds within one kernel of the maximum"
+      ],
+      [
+       "holds: m − 2·se > 0",
+       "m: their mean gain; se: its standard error"
+      ],
+      [
+       "falls: m + 2·se < 0",
+       "past two errors under today"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The reads are census results, each a gain measured over its own day's defaults, read by tools/terrain.py from every census's own directory, against the 76 to 109 the old terrain drew from fleet.tsv and a ledger that stopped on 28 October. Reads of other games, of one map, of switches, of whole brains, and those unfinished or without a reading were counted, left out, and said on the page. The maxima and their words were counted at 18:22 on 1 November over all sixteen datasets; a maximum is read at 110 seeds within one kernel, and holds or falls past two errors. The fortify ground was read at w_pos_fortify 0.37 on every map, over 1,930 seeds, and again on kills less deaths and on the score less what going forward pays. Selecting a region was checked by a test that presses, drags and lets go through the screen's own code; it was not pressed in the running app.",
+  "table": {
+   "head": [
+    "Measured",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Reads the old terrain drew",
+     "76 to 109"
+    ],
+    [
+     "Reads used now",
+     "2,675, from every census's own directory"
+    ],
+    [
+     "Reads left out",
+     "2,413 of other games, 1,225 of one map, 531 of switches, 157 of whole brains, 406 unfinished or without a reading"
+    ],
+    [
+     "Maxima at 18:22",
+     "88: 77 read, 8 being worked on, 3 nothing on it"
+    ],
+    [
+     "Of the 77 read",
+     "17 hold, 2 fall, 58 not settled"
+    ],
+    [
+     "Every map, w_pos_fortify 0.37",
+     "+2.54 ± 0.55 over 1,930 seeds"
+    ],
+    [
+     "Kills less deaths, its maximum at 5.83",
+     "+0.17 ± 0.04"
+    ],
+    [
+     "The score less going forward's pay, at 0.37",
+     "+0.10 ± 0.48"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The 88 maxima at 18:22, by word",
+    "caption": "Test data: the 88 maxima of sixteen datasets at 18:22, by word, with read split into holds, falls and not settled.",
+    "unit": "maxima",
+    "bars": [
+     {
+      "label": "read: holds",
+      "value": 17
+     },
+     {
+      "label": "read: falls",
+      "value": 2
+     },
+     {
+      "label": "read: not settled",
+      "value": 58
+     },
+     {
+      "label": "being worked on",
+      "value": 8
+     },
+     {
+      "label": "nothing on it",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Reads used, and reads left out",
+    "caption": "Test data: the 2,675 reads the terrain now stands on, the 109 the old one drew, and the reads left out, by kind.",
+    "unit": "reads",
+    "bars": [
+     {
+      "label": "used now",
+      "value": 2675
+     },
+     {
+      "label": "the old terrain",
+      "value": 109
+     },
+     {
+      "label": "other games",
+      "value": 2413
+     },
+     {
+      "label": "one map",
+      "value": 1225
+     },
+     {
+      "label": "switches",
+      "value": 531
+     },
+     {
+      "label": "whole brains",
+      "value": 157
+     },
+     {
+      "label": "unfinished",
+      "value": 406
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the measured counts of maxima in the table above, and Fig. T2 a replay of the first section's reads used and left out. What the report computes are the terrains themselves: each read moved to today's defaults, h = g + F(d) − F(d₀) (Pass 3), and smoothed within a kernel of about a third to half a doubling. The report's own Figs. 1 to 3 show them as the Terrain tab draws them."
+ },
+ "sections": [
+  {
+   "heading": "I. What was wrong with the old one",
+   "after": "| A map's read |",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the rebuilt terrain does differently",
+     "caption": "The big picture of this section: reads from every census, today on the line, heights moved to today's defaults, and only the reads that bear on a pair or a map.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Reads from every census"
+      },
+      {
+       "icon": "flag",
+       "label": "Today: the line, 1.5"
+      },
+      {
+       "icon": "scale",
+       "label": "Heights moved to today's"
+      },
+      {
+       "icon": "target",
+       "label": "A pair counts its own reads"
+      },
+      {
+       "icon": "map",
+       "label": "A map's read: 8 seeds"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Where the terrain's reads come from, then and now",
+     "caption": "UML components of the sources: the old terrain drew on the fleet's table and a stale ledger, the new one on every census's own directory.",
+     "system": "the terrain's sources",
+     "parts": [
+      {
+       "id": "tsv",
+       "label": "fleet.tsv",
+       "sub": "old commits"
+      },
+      {
+       "id": "ledger",
+       "label": "the ledger",
+       "sub": "to 28 October"
+      },
+      {
+       "id": "old",
+       "label": "the old terrain",
+       "sub": "76 to 109 reads"
+      },
+      {
+       "id": "dirs",
+       "label": "census directories",
+       "sub": "every census"
+      },
+      {
+       "id": "new",
+       "label": "the new terrain",
+       "sub": "2,675 reads"
+      }
+     ],
+     "links": [
+      {
+       "from": "tsv",
+       "to": "old",
+       "label": "rows"
+      },
+      {
+       "from": "ledger",
+       "to": "old",
+       "label": "reads"
+      },
+      {
+       "from": "dirs",
+       "to": "new",
+       "label": "reads"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The three words",
+   "after": "| **nothing on it** |",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Which word a maximum gets",
+     "caption": "UML activity of the three words: a maximum is read at 110 seeds, being worked on with a job, and otherwise has nothing on it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a maximum",
+       "kind": "start"
+      },
+      {
+       "id": "n",
+       "label": "110 seeds or more?",
+       "kind": "decision"
+      },
+      {
+       "id": "m",
+       "label": "Mean against two errors",
+       "kind": "action"
+      },
+      {
+       "id": "j",
+       "label": "A job there?",
+       "kind": "decision"
+      },
+      {
+       "id": "read",
+       "label": "read: holds, falls, or not settled",
+       "kind": "action"
+      },
+      {
+       "id": "work",
+       "label": "being worked on",
+       "kind": "action"
+      },
+      {
+       "id": "none",
+       "label": "nothing on it",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "a flag on the hill",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "m",
+       "label": "yes"
+      },
+      {
+       "from": "n",
+       "to": "j",
+       "label": "no"
+      },
+      {
+       "from": "m",
+       "to": "read"
+      },
+      {
+       "from": "j",
+       "to": "work",
+       "label": "yes"
+      },
+      {
+       "from": "j",
+       "to": "none",
+       "label": "no"
+      },
+      {
+       "from": "read",
+       "to": "e"
+      },
+      {
+       "from": "work",
+       "to": "e"
+      },
+      {
+       "from": "none",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The three words",
+   "after": "**\"Read\" means seeds stood there",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Read means seeds stood there, not a win",
+     "caption": "Of the 77 maxima read, 17 hold, 2 fall and 58 are not settled: read means seeds stood there, not that it won.",
+     "panels": [
+      {
+       "icon": "flag",
+       "label": "77 maxima read"
+      },
+      {
+       "icon": "check",
+       "label": "17 hold"
+      },
+      {
+       "icon": "cross",
+       "label": "2 fall"
+      },
+      {
+       "icon": "scale",
+       "label": "58 not settled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. What it shows",
+   "after": "**The fortify trade, as ground.**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The fortify hill, seen three ways",
+     "caption": "On every map the hill is at 0.37; on kills less deaths that ground is the valley; with going forward taken out, the hill is gone.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "Every map: a hill at 0.37"
+      },
+      {
+       "icon": "tank",
+       "label": "Kills less deaths: a valley there"
+      },
+      {
+       "icon": "star",
+       "label": "Its top: 5.83"
+      },
+      {
+       "icon": "search",
+       "label": "Going forward out: gone"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. What it shows",
+   "after": "**Crucible's islands went apart.**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Crucible's islands went apart",
+     "caption": "Crucible's three islands went three separate ways in weight space, in both kinds of net; with no dial, a net's maximum can only be watched.",
+     "panels": [
+      {
+       "icon": "net",
+       "label": "Plain and hybrid nets"
+      },
+      {
+       "icon": "map",
+       "label": "Three separate tracks"
+      },
+      {
+       "icon": "flag",
+       "label": "Each island at its end"
+      },
+      {
+       "icon": "scale",
+       "label": "The heights say little"
+      },
+      {
+       "icon": "eye",
+       "label": "No dial: only watched"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Selecting a region",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A region asked for, message by message",
+     "caption": "UML sequence of a region: a person drags a box, the cells light up, trials are asked, and the planner sends them ahead of its search.",
+     "lifelines": [
+      {
+       "id": "p",
+       "label": "a person"
+      },
+      {
+       "id": "tab",
+       "label": "Terrain tab"
+      },
+      {
+       "id": "reg",
+       "label": "regions.py"
+      },
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet"
+      }
+     ],
+     "messages": [
+      {
+       "from": "p",
+       "to": "tab",
+       "label": "drag on the flat map"
+      },
+      {
+       "from": "tab",
+       "to": "p",
+       "label": "cells light up",
+       "reply": true
+      },
+      {
+       "from": "p",
+       "to": "tab",
+       "label": "Read here: 6"
+      },
+      {
+       "from": "tab",
+       "to": "reg",
+       "label": "six trials in the box"
+      },
+      {
+       "from": "reg",
+       "to": "plan",
+       "label": "QUEUE/regions.json"
+      },
+      {
+       "from": "plan",
+       "to": "fleet",
+       "label": "ahead of its own search"
+      },
+      {
+       "from": "fleet",
+       "to": "tab",
+       "label": "redrawn: amber marks",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Selecting a region",
+   "after": "- **Read here: 6**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three buttons, three ways to ask",
+     "caption": "Three ways to ask: six trials inside the box, three on each bare maximum of this pair, or that for every dataset, each place once.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "Read here: six in the box"
+      },
+      {
+       "icon": "flag",
+       "label": "Read the bare: three on each"
+      },
+      {
+       "icon": "globe",
+       "label": "Read every bare: all datasets"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Threats and what is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What could make the hills mislead",
+     "caption": "Five of the threats: one hill counted in every pair with its dial, a slice of 118 dials, an assumed sum, chosen reads, and small errors.",
+     "panels": [
+      {
+       "icon": "flag",
+       "label": "One hill, five flags"
+      },
+      {
+       "icon": "map",
+       "label": "Two dials of 118"
+      },
+      {
+       "icon": "scale",
+       "label": "The score assumed to add"
+      },
+      {
+       "icon": "search",
+       "label": "The search chose the reads"
+      },
+      {
+       "icon": "eye",
+       "label": "Errors may be small"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A selection, and the pair under it",
+     "caption": "UML states of a selection: which pairs are drawn changes as the fit changes its mind, and a selection is dropped when its pair goes.",
+     "states": [
+      {
+       "id": "drawn",
+       "label": "pair drawn",
+       "initial": true
+      },
+      {
+       "id": "sel",
+       "label": "region selected"
+      },
+      {
+       "id": "fit",
+       "label": "the fit changes"
+      },
+      {
+       "id": "gone",
+       "label": "dropped",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "drawn",
+       "to": "sel",
+       "label": "drag"
+      },
+      {
+       "from": "sel",
+       "to": "fit",
+       "label": "new reads"
+      },
+      {
+       "from": "fit",
+       "to": "sel",
+       "label": "pair kept"
+      },
+      {
+       "from": "fit",
+       "to": "gone",
+       "label": "pair goes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Reproducing this",
+   "after": "Results, Algorhythm, Terrain.",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Reproducing the terrain",
+     "caption": "UML activity of reproducing it: draw every dataset in about ten seconds, see what has been asked, check the board, then open the tab.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the grove queue",
+       "kind": "start"
+      },
+      {
+       "id": "t",
+       "label": "Draw every dataset",
+       "kind": "action",
+       "sub": "about 10 s"
+      },
+      {
+       "id": "r",
+       "label": "What has been asked",
+       "kind": "action",
+       "sub": "regions.py status"
+      },
+      {
+       "id": "b",
+       "label": "Check the board",
+       "kind": "action",
+       "sub": "board-check.py"
+      },
+      {
+       "id": "e",
+       "label": "Results, Algorhythm, Terrain",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Where to see it, and how to picture it",
+     "caption": "Where to see it: Results, then Algorhythm, then Terrain; and pictures made by choosing the tab, the dataset, the pair and the region.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "Results"
+      },
+      {
+       "icon": "brain",
+       "label": "Algorhythm"
+      },
+      {
+       "icon": "map",
+       "label": "Terrain"
+      },
+      {
+       "icon": "camera",
+       "label": "Pictures: tab, dataset, pair, region"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**Maps differ, and most have little to show.**",
+   "done": "the fortify hill and the maps",
+   "next": "Crucible's nets, which have no dials",
+   "icon": "net"
+  },
+  {
+   "after": "- **Read here: 6**",
+   "done": "how a person chooses a region",
+   "next": "where the asked trials go",
+   "icon": "queue"
+  },
+  {
+   "after": "**One hill is counted several times.**",
+   "done": "seven threats to what it shows",
+   "next": "an unrelated fault, and what is not drawn",
+   "icon": "bug"
+  }
+ ],
+ "update": "Later work moved the ground under this report's highest hill. The line's default for w_pos_fortify, 1.5 when this was written, kept walking down: *Winning Scalars*, 20 November 2026, counts its walk from 6 down to 0.025 in six steps. On 13 November, *Old Decisions, Reopened* emptied the hold on 0.4, the place this report's hill at 0.37 agreed with, because the game had reached version 9, the score had counted building since score version 1, and the default had moved to 0.0249 by other roads. No later report, nor the plan, records a region asked for on the live fleet."
+}
