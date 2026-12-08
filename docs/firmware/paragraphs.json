@@ -1,0 +1,680 @@
+[
+ {
+  "after": "The first answer was the microcode.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the question needed",
+    "caption": "The first answer was the microcode; the rest of the question needed a scan, a report, a lookup and a way to update.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "A scan"
+     },
+     {
+      "icon": "document",
+      "label": "A fleet report"
+     },
+     {
+      "icon": "globe",
+      "label": "A maker lookup"
+     },
+     {
+      "icon": "wrench",
+      "label": "A way to update"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "He added two more:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Paul's two additions",
+    "caption": "Paul added a Copal updater that also probes upgrades and SMART, and asked that all of it be part of Copal.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "A Copal updater"
+     },
+     {
+      "icon": "disk",
+      "label": "Probes SMART too"
+     },
+     {
+      "icon": "box",
+      "label": "Part of Copal"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The kernel shortens SATA firmware strings.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "What the kernel keeps",
+    "caption": "A SATA drive's firmware is 8 characters and its model 40; the kernel's fields keep only 4 and 16.",
+    "unit": "characters",
+    "bars": [
+     {
+      "label": "Firmware,\ndrive",
+      "value": 8
+     },
+     {
+      "label": "Firmware,\nkernel",
+      "value": 4
+     },
+     {
+      "label": "Model,\ndrive",
+      "value": 40
+     },
+     {
+      "label": "Model,\nkernel",
+      "value": 16
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Names cut short",
+    "caption": "bosporus's Samsung read as an 850 on 2B6Q, EVO or PRO unknown, and jaguaribe's TEAM drives as 0A and 0B.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "\"Samsung SSD 850\""
+     },
+     {
+      "icon": "search",
+      "label": "EVO or PRO?"
+     },
+     {
+      "icon": "disk",
+      "label": "TEAM: \"0A\", \"0B\""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The full strings are in the drive's 256-word identity block",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The drive names itself",
+    "caption": "The drive's 256-word identity block holds the full strings: the 850 is an 850 EVO 500GB on EMT02B6Q, Samsung's newest.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "256-word identity"
+     },
+     {
+      "icon": "list",
+      "label": "Words 23 to 26:\nfirmware"
+     },
+     {
+      "icon": "list",
+      "label": "Words 27 to 46:\nmodel"
+     },
+     {
+      "icon": "check",
+      "label": "850 EVO,\nEMT02B6Q"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "One more wrinkle: jaguaribe's controller runs in IDE mode",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two drives on a port",
+    "caption": "jaguaribe's controller runs in IDE mode; matching by port gave sdh the wrong identity, so the match uses the SCSI target.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "IDE mode:\ntwo per port"
+     },
+     {
+      "icon": "cross",
+      "label": "By port:\nwrong drive"
+     },
+     {
+      "icon": "check",
+      "label": "By SCSI target:\nright drive"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The tables, machine by machine, are in the Appendix.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Macs are left out",
+    "caption": "The tables are in the Appendix; the two Macs update their firmware through macOS and are not part of this scan.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Tables:\nthe Appendix"
+     },
+     {
+      "icon": "laptop",
+      "label": "Two Macs"
+     },
+     {
+      "icon": "gear",
+      "label": "Updated by macOS"
+     },
+     {
+      "icon": "cross",
+      "label": "Not in this scan"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The Intel revisions come from Alpine's",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the newest comes from",
+    "caption": "The newest Intel revisions were read out of Alpine's intel-ucode 20260812, one CPU signature at a time.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "intel-ucode\n20260812"
+     },
+     {
+      "icon": "search",
+      "label": "Read its cpio"
+     },
+     {
+      "icon": "cpu",
+      "label": "Each CPU's\nsignature"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The four Alpine machines had no microcode package",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why nothing loaded it",
+    "caption": "The Alpine machines had no microcode package, and Copal writes its boot menu once and never runs update-grub.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "No package"
+     },
+     {
+      "icon": "document",
+      "label": "Boot menu\nwritten once"
+     },
+     {
+      "icon": "cross",
+      "label": "update-grub\nnever runs"
+     },
+     {
+      "icon": "cpu",
+      "label": "The BIOS's own\nmicrocode"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "LVFS, fwupd's update service, carries none",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "LVFS has none of them",
+    "caption": "LVFS carries none of these drives; its Samsung and Phison entries are OEM parts, and Crucial does not upload there.",
+    "panels": [
+     {
+      "icon": "cloud",
+      "label": "LVFS"
+     },
+     {
+      "icon": "cross",
+      "label": "None of\nthese drives"
+     },
+     {
+      "icon": "document",
+      "label": "Samsung, Phison:\nOEM parts"
+     },
+     {
+      "icon": "cross",
+      "label": "Crucial:\nnot uploading"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Two laptop drives have newer firmware from PC makers only:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Only from PC makers",
+    "caption": "Two laptop drives have newer firmware only from PC makers: HP's A7L0 for the Travelstar, Dell's AV007D for the Toshiba.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "HGST Travelstar"
+     },
+     {
+      "icon": "document",
+      "label": "HP's A7L0"
+     },
+     {
+      "icon": "disk",
+      "label": "Toshiba"
+     },
+     {
+      "icon": "document",
+      "label": "Dell's AV007D"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Both are Windows tools for HP's and Dell's own machines.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not recommended",
+    "caption": "Both are Windows tools for HP's and Dell's own machines, and OEM firmware can brick a retail drive.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "Windows tools"
+     },
+     {
+      "icon": "laptop",
+      "label": "For HP's and\nDell's machines"
+     },
+     {
+      "icon": "cross",
+      "label": "Can brick\na retail drive"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**fwupd's \"updatable\" means less than it says.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Updatable, but nothing to load",
+    "caption": "fwupd calls whitewolf's six Travelstars updatable only because they accept a download command; LVFS has no firmware for them.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Six Travelstars"
+     },
+     {
+      "icon": "check",
+      "label": "\"Updatable\""
+     },
+     {
+      "icon": "gear",
+      "label": "Accept a\ndownload"
+     },
+     {
+      "icon": "cross",
+      "label": "No firmware\non LVFS"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The known faults are fixed by settings",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Settings, not firmware",
+    "caption": "The known faults are fixed by settings or by where the drive is used: the WD Green's head parking, and shingled recording.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "WD Green:\n8 s parking"
+     },
+     {
+      "icon": "wrench",
+      "label": "idle3ctl"
+     },
+     {
+      "icon": "disk",
+      "label": "SMR: slow\nlong writes"
+     },
+     {
+      "icon": "check",
+      "label": "Settings,\nnot firmware"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The fix needed no BIOS flash.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Paul's three commands",
+    "caption": "The fix needed no BIOS flash: install the package, make each boot entry load its image first, then Finish and reboot.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "apk add\nintel-ucode"
+     },
+     {
+      "icon": "terminal",
+      "label": "Image first\nin each entry"
+     },
+     {
+      "icon": "power",
+      "label": "Finish,\nthen reboot"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "columbia, jaguaribe and bosporus show it",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three still to apply",
+    "caption": "columbia, jaguaribe and bosporus show the microcode recipe not applied.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "columbia"
+     },
+     {
+      "icon": "server",
+      "label": "jaguaribe"
+     },
+     {
+      "icon": "server",
+      "label": "bosporus"
+     },
+     {
+      "icon": "cross",
+      "label": "Not applied"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Update, part by part, with the maker's own tool:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Each with its maker's tool",
+    "caption": "Each part is updated with its maker's own tool: a BIOS from a USB stick at the console, a Samsung drive from its ISO.",
+    "panels": [
+     {
+      "icon": "usb",
+      "label": "BIOS: USB stick,\nat the console"
+     },
+     {
+      "icon": "disk",
+      "label": "Samsung:\nits ISO"
+     },
+     {
+      "icon": "box",
+      "label": "Wi-Fi:\nthe package"
+     },
+     {
+      "icon": "lock",
+      "label": "dbx:\nfwupdmgr"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Reboot, probe again, and compare.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Back into the fleet",
+    "caption": "Reboot, probe again and compare; the Firmware line should show the part as current, and Add from the bench brings it back.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "Reboot"
+     },
+     {
+      "icon": "search",
+      "label": "Probe again"
+     },
+     {
+      "icon": "check",
+      "label": "Shows current"
+     },
+     {
+      "icon": "people",
+      "label": "Add from\nthe bench"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The daily update keeps the report once",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "SMART waits for root",
+    "caption": "The report arrives once the daily update is applied again on each machine; until then the screen says none.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Apply the\nrecipe again"
+     },
+     {
+      "icon": "box",
+      "label": "smartmontools,\nnvme-cli"
+     },
+     {
+      "icon": "cross",
+      "label": "Until then:\n\"none\""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**saskatchewan**: MSI US Desktop Aegis RS",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "saskatchewan: four behind",
+    "caption": "saskatchewan's eleven parts: its BIOS, two of its NVMe drives and its Wi-Fi are behind; the other seven are current.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "BIOS:\nB.D3"
+     },
+     {
+      "icon": "disk",
+      "label": "980 PRO 1TB"
+     },
+     {
+      "icon": "disk",
+      "label": "Crucial P3"
+     },
+     {
+      "icon": "network",
+      "label": "Wi-Fi"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**boburner**: Gigabyte AB350-Gaming 3",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "boburner: two behind",
+    "caption": "boburner's thirteen parts: its BIOS and its Crucial P3 are behind, its fwupd is not checked, and ten are current.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "BIOS:\nF52h"
+     },
+     {
+      "icon": "disk",
+      "label": "Crucial P3"
+     },
+     {
+      "icon": "search",
+      "label": "fwupd:\nnot checked"
+     },
+     {
+      "icon": "check",
+      "label": "Ten current"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**calber**: Gigabyte Z370 AORUS Gaming WIFI",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "calber: nothing behind",
+    "caption": "calber's fifteen parts: fourteen current, its USB card reader not checked, and none behind.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Current",
+      "value": 14
+     },
+     {
+      "label": "Not checked",
+      "value": 1
+     },
+     {
+      "label": "Behind",
+      "value": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**whitewolf**: Gigabyte Z170M-D3H",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "whitewolf: two behind",
+    "caption": "whitewolf's thirteen parts: its 950 PRO and its Secure Boot revocation list are behind; eleven are current.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "950 PRO"
+     },
+     {
+      "icon": "lock",
+      "label": "UEFI dbx"
+     },
+     {
+      "icon": "check",
+      "label": "Eleven current"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**columbia**: MINIX NEO Z300-0dB",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "columbia: two behind",
+    "caption": "columbia's five parts: its microcode and its Wi-Fi are behind, its BIOS is not checked, and two are current.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "Microcode"
+     },
+     {
+      "icon": "network",
+      "label": "Wi-Fi"
+     },
+     {
+      "icon": "search",
+      "label": "BIOS:\nnot checked"
+     },
+     {
+      "icon": "check",
+      "label": "Two current"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**jaguaribe**: Supermicro X8DTL",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "jaguaribe: one behind",
+    "caption": "jaguaribe's sixteen parts: its microcode is behind, its ConnectX-2 is not checked, and fourteen are current.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "Microcode:\n0x15"
+     },
+     {
+      "icon": "network",
+      "label": "ConnectX-2:\nnot checked"
+     },
+     {
+      "icon": "check",
+      "label": "Fourteen current"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**bosporus**: Supermicro X8DT3",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "bosporus: two behind",
+    "caption": "bosporus's eighteen parts: its BIOS and its microcode are behind, and sixteen are current.",
+    "unit": "parts",
+    "bars": [
+     {
+      "label": "Current",
+      "value": 16
+     },
+     {
+      "label": "Behind",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ }
+]

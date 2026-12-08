@@ -1,0 +1,341 @@
+[
+ {
+  "after": "Paul, at about 09:40 on 13 November",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "From the design to the code",
+    "caption": "Paul asked for it all on main; fourteen commits did it, and the keeper took the new code once.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Paul: all on main"
+     },
+     {
+      "icon": "code",
+      "label": "Fourteen commits, two mains"
+     },
+     {
+      "icon": "gear",
+      "label": "Keeper: one handover"
+     },
+     {
+      "icon": "check",
+      "label": "The design is code"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The watch's three words",
+    "caption": "The watch says, a line a mechanism: ok, LOOK (not yet seen, or a person's to judge) or BAD.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "ok: seen working"
+     },
+     {
+      "icon": "eye",
+      "label": "LOOK: not yet seen"
+     },
+     {
+      "icon": "cross",
+      "label": "BAD: must not happen"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The defaults now say what the morning's trials said**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The new defaults",
+    "caption": "The defaults now say what the morning's trials said: a bar at z 2.5, six held-out reads, half one dial, a trade by its gain.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Held-out bar:\nz 2.5"
+     },
+     {
+      "icon": "list",
+      "label": "Up to six\nheld-out reads"
+     },
+     {
+      "icon": "gear",
+      "label": "Half: one dial"
+     },
+     {
+      "icon": "scale",
+      "label": "A trade by its gain"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What only the queue holds",
+    "caption": "What only the queue holds is kept in the repository: the rotation off, a first read of 150 seeds, a second lane, the iMac.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Rotation off"
+     },
+     {
+      "icon": "target",
+      "label": "First read:\n150 seeds"
+     },
+     {
+      "icon": "server",
+      "label": "A second lane"
+     },
+     {
+      "icon": "laptop",
+      "label": "iMac: own jobs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**That is also the risk.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Live the moment it is saved",
+    "caption": "A change to the planner is live the moment it is saved, checks run or not; the fault was live for one pass.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Planner change saved"
+     },
+     {
+      "icon": "lightning",
+      "label": "Live, checks or not"
+     },
+     {
+      "icon": "gear",
+      "label": "Acts on real state"
+     },
+     {
+      "icon": "bug",
+      "label": "Fault: live one pass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The thresholds are from how the system works",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Minutes between passes",
+    "caption": "A pass is asked at the latest every five minutes; the watch says LOOK past seven; the longest wait at 09:53 was 390 seconds.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "A pass at\nthe latest",
+      "value": 5
+     },
+     {
+      "label": "Longest wait,\n09:53",
+      "value": 6.5,
+      "note": "390 s"
+     },
+     {
+      "label": "The watch's\nLOOK",
+      "value": 7
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What asks for a pass",
+    "caption": "A planner pass is asked when the queue runs low, a chain's step comes back, a lane starves, or five minutes pass.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "Queue runs low"
+     },
+     {
+      "icon": "loop",
+      "label": "A chain's step back"
+     },
+     {
+      "icon": "cpu",
+      "label": "A lane starves"
+     },
+     {
+      "icon": "clock",
+      "label": "Five minutes at most"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why the check did not catch it.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the check missed",
+    "caption": "board-check proved that a line comes off, against a real repository; it did not run the next pass.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Proved: line comes off"
+     },
+     {
+      "icon": "list",
+      "label": "Runs marked,\nbranch at main"
+     },
+     {
+      "icon": "cross",
+      "label": "Next pass: not run"
+     },
+     {
+      "icon": "bug",
+      "label": "Fault came after"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The fix.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The fix",
+    "caption": "Orphaned ends a run, board-check claims it, and the verb orphan takes a line off again only on the same promotions.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Orphaned ends a run"
+     },
+     {
+      "icon": "check",
+      "label": "board-check claims it"
+     },
+     {
+      "icon": "terminal",
+      "label": "The verb orphan"
+     },
+     {
+      "icon": "lock",
+      "label": "Same promotions only"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it cost.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What it cost",
+    "caption": "Two builds a machine, passes six minutes apart for about a quarter of an hour, two CPU lanes idle; no job failed.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Two builds a machine"
+     },
+     {
+      "icon": "clock",
+      "label": "Passes six\nminutes apart"
+     },
+     {
+      "icon": "cpu",
+      "label": "Two CPU lanes idle"
+     },
+     {
+      "icon": "check",
+      "label": "No job failed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A new state is searched for.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two cheap habits",
+    "caption": "A new state is searched for in every place that tests the old ones, and a check runs the pass after.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Search the old tests"
+     },
+     {
+      "icon": "list",
+      "label": "Here: two tuples"
+     },
+     {
+      "icon": "loop",
+      "label": "Run the pass after"
+     },
+     {
+      "icon": "eye",
+      "label": "Not only what is left"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "And one instrument: the watch's",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One instrument",
+    "caption": "The watch's orphans line is this fault's own check, and it reads BAD within a pass.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "The orphans line"
+     },
+     {
+      "icon": "cross",
+      "label": "Reads BAD"
+     },
+     {
+      "icon": "clock",
+      "label": "Within a pass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "runs the watch, reads the day's passes",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How to make it again",
+    "caption": "One script runs the watch, reads the day's passes, seeds and commits, and writes the data, two figures and three diagrams.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "deployed.py"
+     },
+     {
+      "icon": "eye",
+      "label": "Runs the watch"
+     },
+     {
+      "icon": "document",
+      "label": "Writes data.json"
+     },
+     {
+      "icon": "chart",
+      "label": "Figures, diagrams"
+     }
+    ]
+   }
+  ]
+ }
+]

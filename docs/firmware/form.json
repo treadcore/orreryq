@@ -1,0 +1,1902 @@
+{
+ "name": "firmware",
+ "category": "the-machines",
+ "series_title": "Every Part's Firmware Across the Fleet",
+ "one_line": "How one read-only scanner listed the firmware of 91 parts on seven machines, which 13 are behind, and how each part is updated safely.",
+ "prereqs": [
+  "calber-update-f15",
+  "ram-speed",
+  "storage"
+ ],
+ "keywords": [
+  "firmware",
+  "CPU microcode",
+  "BIOS update",
+  "SSD firmware",
+  "fwupd and LVFS",
+  "SATA identity data",
+  "SMART",
+  "Copal"
+ ],
+ "tldr": "A scan of every part with firmware on the fleet's seven Linux machines read 91 parts: 13 are behind (three BIOSes, the microcode of three machines, four SSDs, two Wi-Fi cards and one Secure Boot list), 74 are current and 4 were not checked. saskatchewan's CPU, on microcode 0x10f from before Intel's Vmin-shift fix, has run 0x137 since Paul loaded Alpine's package at boot.",
+ "question": "Which of the fleet's parts run firmware older than their makers' newest, and how is each one brought up to date?",
+ "summary": "On 8 November the Machines probe found saskatchewan's i7-13700F on microcode 0x10f, from its BIOS of March 2023, before Intel's fix for the 13th Gen Vmin shift. Alpine's intel-ucode carried 0x137, but nothing on Copal loaded it; Paul installed the package, put its image in grub.cfg, and the machine came back at 17:26 on 0x137. Paul then asked for every part. One scanner, tools/fleet-firmware.sh, plain sh and read-only, serves the Machines probe (the whole fleet in 15 s), the daily root update and Copal's copal firmware. It read 91 parts on seven Linux machines: 7 BIOSes, 7 CPUs, 54 disks, 17 network ports, 3 GPUs and 3 lines from fwupd. The kernel keeps only 4 of a SATA drive's 8 firmware characters, so the scanner reads the drive's own identity block. Each distinct part was looked up on its maker's own pages: 13 are behind, among them boburner's BIOS (F52h, four years of AMD security fixes short of F55d), saskatchewan's and bosporus's BIOSes, the microcode of columbia (0xf, newest 0x21) and of jaguaribe and bosporus (0x15, newest 0x1f), four SSDs, two Wi-Fi cards and whitewolf's dbx; 74 are current, 15 on their maker's newest and 58 whose makers publish nothing; 4 were not checked. SMART has not been read yet: it needs root. An update is a person's act at the machine, in an order that keeps its work safe, and the microcode recipe on columbia, jaguaribe and bosporus comes first.",
+ "passes": [
+  {
+   "text": "Every part inside a computer has a tiny program of its own that tells it how to work: the part that starts it up, the brain that thinks, the drawers that keep its files, and the plug that talks to the other computers. The companies that make the parts sometimes write a better one that fixes a mistake. We wanted to know which parts of our seven computers had old ones. So we made a helper that walks through each computer and writes down every part's little program and its name, and changes nothing. Then we looked up each part at the company that made it. Most were fine. Some were old. One computer's brain had an old program that let it slowly wear out, so we gave it the new one, and it went back to work. The rest wait for a person to update them by hand, one at a time.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Every part has a tiny program",
+     "caption": "The big picture: every part of a computer has its own small program; we listed them all, looked each one up, and found some old.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Seven computers"
+      },
+      {
+       "icon": "search",
+       "label": "List every part's program"
+      },
+      {
+       "icon": "globe",
+       "label": "Ask each maker"
+      },
+      {
+       "icon": "check",
+       "label": "Most are fine"
+      },
+      {
+       "icon": "cross",
+       "label": "Some are old"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "One old brain, fixed",
+     "caption": "A second picture: one computer's brain ran an old program that lets it wear out; loaded at each start, the new one took over.",
+     "panels": [
+      {
+       "icon": "cpu",
+       "label": "Before: an old program"
+      },
+      {
+       "icon": "box",
+       "label": "A newer one in a package"
+      },
+      {
+       "icon": "power",
+       "label": "Loaded at each start"
+      },
+      {
+       "icon": "check",
+       "label": "After: the newest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Who takes part: Paul, who asked and who does every flash at the machine; the scanner, tools/fleet-firmware.sh, which reads each part as the ordinary user and writes to no device; its three users, the Machines probe, the daily update and Copal, which run the one file and so can never disagree; and the makers' own pages, where each part was looked up. In order: the probe found saskatchewan's CPU on old microcode, and Paul loaded the newer one at boot from Alpine's package; the scanner read 91 parts on seven Linux machines; each was looked up; 13 came out behind, 74 current and 4 not checked. An update is a person's act, in an order that keeps the machine's work safe: scan, read the disks' health first, finish the machine's job, update part by part with the maker's own tool, reboot and probe again, then rejoin the fleet.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who takes part, and what each does",
+     "caption": "UML use cases, the outside: Paul, the Machines probe, the daily update and Copal, and what each does with the fleet's firmware.",
+     "system": "the firmware scan",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "probe",
+       "label": "Machines probe",
+       "side": "left"
+      },
+      {
+       "id": "daily",
+       "label": "daily update",
+       "side": "right"
+      },
+      {
+       "id": "copal",
+       "label": "Copal",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "flash",
+       "label": "Flash at the machine"
+      },
+      {
+       "id": "ucode",
+       "label": "Load the microcode"
+      },
+      {
+       "id": "scan",
+       "label": "Scan every part"
+      },
+      {
+       "id": "behind",
+       "label": "Say what is behind"
+      },
+      {
+       "id": "smart",
+       "label": "Save SMART as root"
+      },
+      {
+       "id": "ship",
+       "label": "Ship copal firmware"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "flash"
+      ],
+      [
+       "paul",
+       "ucode"
+      ],
+      [
+       "probe",
+       "scan"
+      ],
+      [
+       "probe",
+       "behind"
+      ],
+      [
+       "daily",
+       "scan"
+      ],
+      [
+       "daily",
+       "smart"
+      ],
+      [
+       "copal",
+       "scan"
+      ],
+      [
+       "copal",
+       "ship"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a scan to an update",
+     "caption": "UML activity, one level in: scan every part, look each one up, and sort it: behind, current, or not checked when the table does not know it.",
+     "steps": [
+      {
+       "id": "scan",
+       "label": "Scan every part",
+       "kind": "start"
+      },
+      {
+       "id": "look",
+       "label": "Look up each maker",
+       "kind": "action",
+       "sub": "91 parts"
+      },
+      {
+       "id": "newer",
+       "label": "Newer release?",
+       "kind": "decision"
+      },
+      {
+       "id": "behind",
+       "label": "Behind",
+       "kind": "action",
+       "sub": "13 parts"
+      },
+      {
+       "id": "cur",
+       "label": "Current",
+       "kind": "action",
+       "sub": "74 parts"
+      },
+      {
+       "id": "nc",
+       "label": "Not checked",
+       "kind": "action",
+       "sub": "4 parts"
+      },
+      {
+       "id": "end",
+       "label": "Firmware line",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "scan",
+       "to": "look"
+      },
+      {
+       "from": "look",
+       "to": "newer"
+      },
+      {
+       "from": "newer",
+       "to": "behind",
+       "label": "yes"
+      },
+      {
+       "from": "newer",
+       "to": "cur",
+       "label": "no"
+      },
+      {
+       "from": "newer",
+       "to": "nc",
+       "label": "not in table"
+      },
+      {
+       "from": "behind",
+       "to": "end",
+       "label": "update by hand"
+      },
+      {
+       "from": "cur",
+       "to": "end"
+      },
+      {
+       "from": "nc",
+       "to": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The scanner, plain sh, prints one row a part (kind, name, model, version, detail) from DMI, /proc/cpuinfo, sysfs, ethtool -i, nvidia-smi and fwupd. A SATA drive's identity block holds two characters a word: words 23 to 26 give c = 2 × (26 − 23 + 1) = 8 characters of firmware, and words 27 to 46 give 40 of model, where the kernel keeps 4 and 16. The count is N = 7 + 7 + 54 + 17 + 3 + 3 = 91 (BIOSes, CPUs, disks, network ports, GPUs, fwupd's lines), and N = B + C + U = 13 + 74 + 4, where B is behind, C current and U not checked; C = 15 + 58 + 1: the newest, the makers who publish nothing, and calber's fwupd. A disk whose SMART reports FAILED is bad. The CPU runs r = max(f, p), where f is the BIOS's own microcode and p the package's, when grub.cfg loads its image: on saskatchewan, max(0x10f, 0x137) = 0x137.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The scanner, its users and the table",
+     "caption": "UML components, two levels in: the scanner's rows reach the probe, the daily report and Copal, and are read against the table kept by hand.",
+     "system": "orrery and Copal",
+     "parts": [
+      {
+       "id": "scan",
+       "label": "fleet-firmware.sh",
+       "sub": "plain sh, read-only"
+      },
+      {
+       "id": "upd",
+       "label": "fleet-update.sh",
+       "sub": "as root, daily"
+      },
+      {
+       "id": "tsv",
+       "label": "report.tsv",
+       "sub": "with SMART"
+      },
+      {
+       "id": "probe",
+       "label": "Machines probe",
+       "sub": "as the user, 15 s"
+      },
+      {
+       "id": "copal",
+       "label": "copal firmware",
+       "sub": "same file, linted"
+      },
+      {
+       "id": "table",
+       "label": "the table",
+       "sub": "tools/machines.py"
+      },
+      {
+       "id": "line",
+       "label": "Firmware line",
+       "sub": "behind or current"
+      }
+     ],
+     "links": [
+      {
+       "from": "upd",
+       "to": "scan",
+       "label": "runs"
+      },
+      {
+       "from": "upd",
+       "to": "tsv",
+       "label": "saves"
+      },
+      {
+       "from": "tsv",
+       "to": "probe",
+       "label": "read"
+      },
+      {
+       "from": "scan",
+       "to": "copal",
+       "label": "copied"
+      },
+      {
+       "from": "probe",
+       "to": "line",
+       "label": "facts"
+      },
+      {
+       "from": "table",
+       "to": "line",
+       "label": "newest"
+      }
+     ],
+     "formulas": [
+      [
+       "N = 7 + 7 + 54 + 17 + 3 + 3 = 91",
+       "BIOSes, CPUs, disks, ports, GPUs, fwupd lines"
+      ],
+      [
+       "N = B + C + U = 13 + 74 + 4",
+       "behind, current, not checked"
+      ],
+      [
+       "c = 2 × (26 − 23 + 1) = 8",
+       "firmware characters in the identity block"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A part's state on the Firmware line",
+     "caption": "UML states, the innermost level: a part's version is read; it is then not checked, behind or current, and bad if SMART fails.",
+     "states": [
+      {
+       "id": "read",
+       "label": "Version read",
+       "initial": true
+      },
+      {
+       "id": "nc",
+       "label": "Not checked"
+      },
+      {
+       "id": "beh",
+       "label": "Behind"
+      },
+      {
+       "id": "cur",
+       "label": "Current"
+      },
+      {
+       "id": "bad",
+       "label": "Bad",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "read",
+       "to": "nc",
+       "label": "not in the table"
+      },
+      {
+       "from": "read",
+       "to": "beh",
+       "label": "newer exists"
+      },
+      {
+       "from": "read",
+       "to": "cur",
+       "label": "newest or none"
+      },
+      {
+       "from": "beh",
+       "to": "cur",
+       "label": "flash, probe"
+      },
+      {
+       "from": "cur",
+       "to": "bad",
+       "label": "SMART: FAILED"
+      }
+     ],
+     "formulas": [
+      [
+       "C = 15 + 58 + 1 = 74",
+       "newest, none published, calber's fwupd"
+      ],
+      [
+       "r = max(f, p) = 0x137",
+       "running microcode: the BIOS's f, the package's p"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "On 8 November the scanner, sent by the Machines probe as the ordinary user, read every part with firmware on the seven Linux machines; the whole fleet takes 15 s. Each distinct part was then looked up on its maker's own page by four parallel searches, for boards, SSDs, hard disks and the rest; Gigabyte's, MSI's, Crucial's and TEAMGROUP's pages were read in a browser, because they refuse automated reads, and a version found only on a secondary page is marked as such. SMART health, which needs root, has not been read. The Appendix gives every part, machine by machine.",
+  "table": {
+   "head": [
+    "Kind",
+    "Parts",
+    "Behind",
+    "Which are behind"
+   ],
+   "rows": [
+    [
+     "BIOS",
+     "7",
+     "3",
+     "boburner, saskatchewan, bosporus"
+    ],
+    [
+     "CPU microcode",
+     "7",
+     "3",
+     "columbia, jaguaribe, bosporus"
+    ],
+    [
+     "Disks",
+     "54",
+     "4",
+     "saskatchewan's 980 PRO 1TB, whitewolf's 950 PRO, the two Crucial P3s"
+    ],
+    [
+     "Network ports",
+     "17",
+     "2",
+     "the Intel Wi-Fi in saskatchewan and columbia"
+    ],
+    [
+     "GPUs",
+     "3",
+     "0",
+     "none"
+    ],
+    [
+     "fwupd",
+     "3",
+     "1",
+     "whitewolf's UEFI dbx"
+    ],
+    [
+     "All",
+     "91",
+     "13",
+     "74 current, 4 not checked"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The fleet's 91 parts, by state",
+    "caption": "Test data: of the 91 parts, 13 are behind, 74 are current and 4 were not checked.",
+    "unit": "parts",
+    "bars": [
+     {
+      "label": "Behind",
+      "value": 13,
+      "note": "BIOS, microcode, SSD, Wi-Fi, dbx"
+     },
+     {
+      "label": "Current",
+      "value": 74,
+      "note": "15 + 58 + 1"
+     },
+     {
+      "label": "Not checked",
+      "value": 4,
+      "note": "each says why"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Parts read, machine by machine",
+    "caption": "Test data: the parts in the Appendix's tables, from columbia's 5 to bosporus's 18, with how many are behind on each.",
+    "unit": "parts",
+    "bars": [
+     {
+      "label": "saskatchewan",
+      "value": 11,
+      "note": "4 behind"
+     },
+     {
+      "label": "boburner",
+      "value": 13,
+      "note": "2 behind"
+     },
+     {
+      "label": "calber",
+      "value": 15,
+      "note": "none behind"
+     },
+     {
+      "label": "whitewolf",
+      "value": 13,
+      "note": "2 behind"
+     },
+     {
+      "label": "columbia",
+      "value": 5,
+      "note": "2 behind"
+     },
+     {
+      "label": "jaguaribe",
+      "value": 16,
+      "note": "1 behind"
+     },
+     {
+      "label": "bosporus",
+      "value": 18,
+      "note": "2 behind"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the report's own count in its Abstract: 13 parts behind, 74 current (15 on their maker's newest, 58 whose makers publish nothing, and calber's fwupd) and 4 not checked. Fig. T2 is a replay of the Appendix's tables, counted machine by machine, a disk listed under several names counted once for each; the seven add up to the 91 of Section III, and the parts behind to the 13. The report runs no model. The only arithmetic in this form is in Pass 3: the 91 parts by kind and by state, and the identity block's 8 and 40 characters."
+ },
+ "sections": [
+  {
+   "heading": "I. Introduction",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked for",
+     "caption": "The big picture of Section I: Paul asked for firmware in the probe, and the answer needed a scan, a report, a lookup and a way to update.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "Firmware updates there?"
+      },
+      {
+       "icon": "search",
+       "label": "A scan of every part"
+      },
+      {
+       "icon": "document",
+       "label": "A report of the fleet"
+      },
+      {
+       "icon": "globe",
+       "label": "Each maker looked up"
+      },
+      {
+       "icon": "wrench",
+       "label": "A way to update"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What the probe was asked to do",
+     "caption": "UML use cases of Section I: Paul, the Machines probe and Copal, and what each was asked to do with firmware.",
+     "system": "the fleet information probe",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "probe",
+       "label": "Machines probe",
+       "side": "right"
+      },
+      {
+       "id": "copal",
+       "label": "Copal",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "report",
+       "label": "Report the whole fleet"
+      },
+      {
+       "id": "look",
+       "label": "Look up each maker"
+      },
+      {
+       "id": "update",
+       "label": "Update what is behind"
+      },
+      {
+       "id": "scan",
+       "label": "Name every part's firmware"
+      },
+      {
+       "id": "smart",
+       "label": "Probe upgrades and SMART"
+      },
+      {
+       "id": "ship",
+       "label": "Be part of Copal"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "report"
+      ],
+      [
+       "paul",
+       "look"
+      ],
+      [
+       "paul",
+       "update"
+      ],
+      [
+       "probe",
+       "scan"
+      ],
+      [
+       "probe",
+       "report"
+      ],
+      [
+       "copal",
+       "smart"
+      ],
+      [
+       "copal",
+       "ship"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The Scan",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What the scanner reads",
+     "caption": "UML components of Section II: the places the scanner reads as the ordinary user, and the one line a part it prints.",
+     "system": "one machine",
+     "parts": [
+      {
+       "id": "dmi",
+       "label": "DMI",
+       "sub": "BIOS and board"
+      },
+      {
+       "id": "cpu",
+       "label": "/proc/cpuinfo",
+       "sub": "microcode"
+      },
+      {
+       "id": "sys",
+       "label": "sysfs",
+       "sub": "disks' firmware"
+      },
+      {
+       "id": "eth",
+       "label": "ethtool -i",
+       "sub": "network cards"
+      },
+      {
+       "id": "gpu",
+       "label": "nvidia-smi",
+       "sub": "VBIOS"
+      },
+      {
+       "id": "fw",
+       "label": "fwupd",
+       "sub": "updates offered"
+      },
+      {
+       "id": "scan",
+       "label": "fleet-firmware.sh",
+       "sub": "one line a part"
+      }
+     ],
+     "links": [
+      {
+       "from": "dmi",
+       "to": "scan"
+      },
+      {
+       "from": "cpu",
+       "to": "scan"
+      },
+      {
+       "from": "sys",
+       "to": "scan"
+      },
+      {
+       "from": "eth",
+       "to": "scan"
+      },
+      {
+       "from": "gpu",
+       "to": "scan"
+      },
+      {
+       "from": "fw",
+       "to": "scan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The Scan",
+   "after": "**Who runs it.**",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "One file, three users",
+     "caption": "UML use cases of Section II: the probe, the daily update and Copal all run the one scanner, so they can never disagree.",
+     "system": "fleet-firmware.sh",
+     "actors": [
+      {
+       "id": "probe",
+       "label": "Machines probe",
+       "side": "left"
+      },
+      {
+       "id": "daily",
+       "label": "daily update",
+       "side": "left"
+      },
+      {
+       "id": "copal",
+       "label": "Copal",
+       "side": "right"
+      },
+      {
+       "id": "lint",
+       "label": "make lint",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "rows",
+       "label": "Read every part"
+      },
+      {
+       "id": "line",
+       "label": "Fill the Firmware line"
+      },
+      {
+       "id": "smart",
+       "label": "Save SMART as root"
+      },
+      {
+       "id": "ship",
+       "label": "Ship copal firmware"
+      },
+      {
+       "id": "same",
+       "label": "Fail if copies differ"
+      }
+     ],
+     "links": [
+      [
+       "probe",
+       "rows"
+      ],
+      [
+       "probe",
+       "line"
+      ],
+      [
+       "daily",
+       "rows"
+      ],
+      [
+       "daily",
+       "smart"
+      ],
+      [
+       "copal",
+       "ship"
+      ],
+      [
+       "lint",
+       "same"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The Fleet",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The fleet's 91 parts, by kind",
+     "caption": "Section III in numbers: seven BIOSes, seven CPUs, 54 disks, 17 network ports, three GPUs and three lines from fwupd.",
+     "unit": "parts",
+     "bars": [
+      {
+       "label": "BIOS",
+       "value": 7
+      },
+      {
+       "label": "CPU",
+       "value": 7
+      },
+      {
+       "label": "Disks",
+       "value": 54
+      },
+      {
+       "label": "Network\nports",
+       "value": 17
+      },
+      {
+       "label": "GPUs",
+       "value": 3
+      },
+      {
+       "label": "fwupd",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Seven Linux machines, two Macs left out",
+     "caption": "Section III as a picture: the seven Linux machines are scanned; the two Macs update through macOS and are left out.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Seven Linux machines"
+      },
+      {
+       "icon": "list",
+       "label": "91 parts read"
+      },
+      {
+       "icon": "document",
+       "label": "Tables in the Appendix"
+      },
+      {
+       "icon": "laptop",
+       "label": "Two Macs: macOS updates"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. What Is Current",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How each part was looked up",
+     "caption": "UML activity of Section IV: each distinct part looked up on its maker's own page, in a browser where a script is refused.",
+     "steps": [
+      {
+       "id": "part",
+       "label": "A distinct part",
+       "kind": "start"
+      },
+      {
+       "id": "search",
+       "label": "Four searches",
+       "kind": "action",
+       "sub": "by kind of part"
+      },
+      {
+       "id": "refuse",
+       "label": "Script refused?",
+       "kind": "decision"
+      },
+      {
+       "id": "browser",
+       "label": "Read in a browser",
+       "kind": "action"
+      },
+      {
+       "id": "direct",
+       "label": "Read the maker's page",
+       "kind": "action"
+      },
+      {
+       "id": "mark",
+       "label": "Secondary? Mark it",
+       "kind": "action"
+      },
+      {
+       "id": "end",
+       "label": "Newest recorded",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "part",
+       "to": "search"
+      },
+      {
+       "from": "search",
+       "to": "refuse"
+      },
+      {
+       "from": "refuse",
+       "to": "browser",
+       "label": "yes"
+      },
+      {
+       "from": "refuse",
+       "to": "direct",
+       "label": "no"
+      },
+      {
+       "from": "browser",
+       "to": "mark"
+      },
+      {
+       "from": "direct",
+       "to": "mark"
+      },
+      {
+       "from": "mark",
+       "to": "end"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "What is behind, by kind",
+     "caption": "Section IV in numbers: of the 13 parts behind, three are BIOSes, three are microcode, four are SSDs, two are Wi-Fi cards and one is a Secure Boot list.",
+     "unit": "behind",
+     "bars": [
+      {
+       "label": "BIOS",
+       "value": 3
+      },
+      {
+       "label": "Microcode",
+       "value": 3
+      },
+      {
+       "label": "SSDs",
+       "value": 4
+      },
+      {
+       "label": "Wi-Fi",
+       "value": 2
+      },
+      {
+       "label": "UEFI dbx",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Boards",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What boburner's F52h is missing",
+     "caption": "The boards, as a picture: boburner runs F52h of July 2022 and lacks the fixes in F53, F54d, F54g and F55d.",
+     "panels": [
+      {
+       "icon": "shield",
+       "label": "F53: LogoFAIL"
+      },
+      {
+       "icon": "shield",
+       "label": "F54d: Sinkclose"
+      },
+      {
+       "icon": "shield",
+       "label": "F54g: signature flaw"
+      },
+      {
+       "icon": "star",
+       "label": "F55d: newest, 2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Microcode",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three machines behind on microcode",
+     "caption": "Microcode, as a picture: four CPUs run their newest revision; columbia, jaguaribe and bosporus run older ones.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Four CPUs: newest"
+      },
+      {
+       "icon": "cpu",
+       "label": "columbia\n0xf → 0x21"
+      },
+      {
+       "icon": "cpu",
+       "label": "jaguaribe\n0x15 → 0x1f"
+      },
+      {
+       "icon": "cpu",
+       "label": "bosporus\n0x15 → 0x1f"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Solid-State Drives",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four SSDs behind",
+     "caption": "The SSDs, as a picture: saskatchewan's 980 PRO, whitewolf's 950 PRO and the two Crucial P3s are behind, and LVFS carries none of the fleet's drives.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "980 PRO 1TB\nsaskatchewan"
+      },
+      {
+       "icon": "disk",
+       "label": "950 PRO\nwhitewolf"
+      },
+      {
+       "icon": "disk",
+       "label": "Two Crucial P3s"
+      },
+      {
+       "icon": "cross",
+       "label": "LVFS: none of them"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Hard Disks",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Hard disks: nothing newer",
+     "caption": "The hard disks, as a picture: none of the thirteen models has newer firmware from its maker, each for its own reason.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "WD: not needed"
+      },
+      {
+       "icon": "disk",
+       "label": "HGST: support case"
+      },
+      {
+       "icon": "disk",
+       "label": "Toshiba: nothing"
+      },
+      {
+       "icon": "search",
+       "label": "Seagate: lookup not run"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. Network Cards and GPUs",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Network cards and GPUs",
+     "caption": "Network cards and GPUs, as a picture: Realtek current, the Intel Wi-Fi four builds behind, the ConnectX-2 at end of life, the GPUs' tool not needed.",
+     "panels": [
+      {
+       "icon": "network",
+       "label": "Realtek: newest"
+      },
+      {
+       "icon": "network",
+       "label": "Intel Wi-Fi:\n4 builds behind"
+      },
+      {
+       "icon": "network",
+       "label": "ConnectX-2:\nend of life"
+      },
+      {
+       "icon": "gpu",
+       "label": "GPUs: headless,\nleave them"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "F. fwupd",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "What fwupd answers on each machine",
+     "caption": "UML sequence of fwupd: the probe asks each machine; whitewolf offers its revocation list, calber nothing, and boburner's service fails.",
+     "lifelines": [
+      {
+       "id": "probe",
+       "label": "Machines probe"
+      },
+      {
+       "id": "ww",
+       "label": "whitewolf"
+      },
+      {
+       "id": "cb",
+       "label": "calber"
+      },
+      {
+       "id": "bb",
+       "label": "boburner"
+      }
+     ],
+     "messages": [
+      {
+       "from": "probe",
+       "to": "ww",
+       "label": "get-updates"
+      },
+      {
+       "from": "ww",
+       "to": "probe",
+       "label": "dbx 20260707",
+       "reply": true
+      },
+      {
+       "from": "probe",
+       "to": "cb",
+       "label": "get-updates"
+      },
+      {
+       "from": "cb",
+       "to": "probe",
+       "label": "nothing",
+       "reply": true
+      },
+      {
+       "from": "probe",
+       "to": "bb",
+       "label": "service up?"
+      },
+      {
+       "from": "bb",
+       "to": "probe",
+       "label": "failed: said so",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "G. Not Checked",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four parts not checked",
+     "caption": "Not checked, as a picture: each of the four parts says why, from a missing image ID to a service that does not start.",
+     "panels": [
+      {
+       "icon": "network",
+       "label": "ConnectX-2:\nimage ID first"
+      },
+      {
+       "icon": "document",
+       "label": "MINIX BIOS:\nnames differ"
+      },
+      {
+       "icon": "usb",
+       "label": "Card reader:\nno maker"
+      },
+      {
+       "icon": "cross",
+       "label": "boburner's fwupd:\ndoes not start"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Microcode",
+   "after": "saskatchewan came back at 17:26",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "saskatchewan's microcode, fixed by hand",
+     "caption": "UML sequence of Section V: the probe reads the old microcode, Paul adds the package and edits the boot menu, and saskatchewan comes back on the new one.",
+     "lifelines": [
+      {
+       "id": "probe",
+       "label": "Machines probe"
+      },
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "sask",
+       "label": "saskatchewan"
+      },
+      {
+       "id": "queue",
+       "label": "the queue"
+      }
+     ],
+     "messages": [
+      {
+       "from": "probe",
+       "to": "sask",
+       "label": "read microcode"
+      },
+      {
+       "from": "sask",
+       "to": "probe",
+       "label": "0x10f",
+       "reply": true
+      },
+      {
+       "from": "paul",
+       "to": "sask",
+       "label": "apk add intel-ucode"
+      },
+      {
+       "from": "paul",
+       "to": "sask",
+       "label": "initrd: image first"
+      },
+      {
+       "from": "paul",
+       "to": "queue",
+       "label": "Finish"
+      },
+      {
+       "from": "paul",
+       "to": "sask",
+       "label": "reboot"
+      },
+      {
+       "from": "sask",
+       "to": "probe",
+       "label": "0x137 at 17:26",
+       "reply": true
+      },
+      {
+       "from": "queue",
+       "to": "sask",
+       "label": "a job at 17:28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Microcode",
+   "after": "What now does this everywhere:",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The recipe: load the CPU's microcode",
+     "caption": "UML activity of Section V: the recipe installs the package, checks the image, keeps the old menu, edits the installed entries, and restarts nothing.",
+     "steps": [
+      {
+       "id": "run",
+       "label": "Recipe runs",
+       "kind": "start"
+      },
+      {
+       "id": "pkg",
+       "label": "Install the package",
+       "kind": "action",
+       "sub": "intel or amd"
+      },
+      {
+       "id": "img",
+       "label": "Image exists?",
+       "kind": "decision"
+      },
+      {
+       "id": "keep",
+       "label": "Keep the old menu",
+       "kind": "action",
+       "sub": "pre-ucode"
+      },
+      {
+       "id": "none",
+       "label": "Name no image",
+       "kind": "action",
+       "sub": "else no boot"
+      },
+      {
+       "id": "edit",
+       "label": "Edit installed entries",
+       "kind": "action",
+       "sub": "not rescue"
+      },
+      {
+       "id": "end",
+       "label": "Restart nothing",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "run",
+       "to": "pkg"
+      },
+      {
+       "from": "pkg",
+       "to": "img"
+      },
+      {
+       "from": "img",
+       "to": "keep",
+       "label": "yes"
+      },
+      {
+       "from": "img",
+       "to": "none",
+       "label": "no"
+      },
+      {
+       "from": "keep",
+       "to": "edit"
+      },
+      {
+       "from": "edit",
+       "to": "end"
+      },
+      {
+       "from": "none",
+       "to": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. How Each Part Is Updated",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Updating a part, in a safe order",
+     "caption": "UML activity of Section VI: scan, read SMART first, back up a failing drive, finish the lane, update, reboot and compare, then rejoin.",
+     "steps": [
+      {
+       "id": "scan",
+       "label": "Scan",
+       "kind": "start",
+       "sub": "Machines, Probe"
+      },
+      {
+       "id": "smart",
+       "label": "Read SMART first",
+       "kind": "action"
+      },
+      {
+       "id": "err",
+       "label": "Media errors?",
+       "kind": "decision"
+      },
+      {
+       "id": "backup",
+       "label": "Back it up",
+       "kind": "action"
+      },
+      {
+       "id": "finish",
+       "label": "Finish the lane",
+       "kind": "action"
+      },
+      {
+       "id": "update",
+       "label": "Update, maker's tool",
+       "kind": "action"
+      },
+      {
+       "id": "reboot",
+       "label": "Reboot, probe, compare",
+       "kind": "action"
+      },
+      {
+       "id": "end",
+       "label": "Rejoin the fleet",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "scan",
+       "to": "smart"
+      },
+      {
+       "from": "smart",
+       "to": "err"
+      },
+      {
+       "from": "err",
+       "to": "backup",
+       "label": "yes"
+      },
+      {
+       "from": "err",
+       "to": "finish",
+       "label": "no"
+      },
+      {
+       "from": "backup",
+       "to": "finish"
+      },
+      {
+       "from": "finish",
+       "to": "update"
+      },
+      {
+       "from": "update",
+       "to": "reboot"
+      },
+      {
+       "from": "reboot",
+       "to": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. How Each Part Is Updated",
+   "after": "Nothing here flashes firmware by itself.",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A machine through its update",
+     "caption": "UML states of Section VI: a machine leaves the queue, is updated and probed again by a person, and is added back from the bench.",
+     "states": [
+      {
+       "id": "fleet",
+       "label": "In the fleet",
+       "initial": true
+      },
+      {
+       "id": "out",
+       "label": "Out of the queue"
+      },
+      {
+       "id": "probed",
+       "label": "Updated, probed"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "fleet",
+       "to": "out",
+       "label": "Finish"
+      },
+      {
+       "from": "out",
+       "to": "probed",
+       "label": "flash, reboot"
+      },
+      {
+       "from": "probed",
+       "to": "fleet",
+       "label": "Add from bench"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. SMART",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "How SMART reaches the Machines screen",
+     "caption": "UML sequence of Section VII: the daily update runs the scan as root and keeps a report, which the probe reads as the user.",
+     "lifelines": [
+      {
+       "id": "upd",
+       "label": "daily update"
+      },
+      {
+       "id": "scan",
+       "label": "fleet-firmware.sh"
+      },
+      {
+       "id": "rep",
+       "label": "report.tsv"
+      },
+      {
+       "id": "probe",
+       "label": "Machines probe"
+      },
+      {
+       "id": "screen",
+       "label": "Machines screen"
+      }
+     ],
+     "messages": [
+      {
+       "from": "upd",
+       "to": "scan",
+       "label": "run as root"
+      },
+      {
+       "from": "scan",
+       "to": "rep",
+       "label": "save, with SMART"
+      },
+      {
+       "from": "probe",
+       "to": "rep",
+       "label": "read as the user"
+      },
+      {
+       "from": "rep",
+       "to": "probe",
+       "label": "wear, errors, hours",
+       "reply": true
+      },
+      {
+       "from": "probe",
+       "to": "screen",
+       "label": "the disk's line"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. SMART",
+   "after": "Once the report arrives:",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "What the screen does with SMART",
+     "caption": "UML activity of Section VII: a disk that fails SMART shows as bad at once; every other disk carries its wear, spare, errors and hours.",
+     "steps": [
+      {
+       "id": "arrive",
+       "label": "Report arrives",
+       "kind": "start"
+      },
+      {
+       "id": "match",
+       "label": "Match disk by model",
+       "kind": "action",
+       "sub": "a reboot renames"
+      },
+      {
+       "id": "fail",
+       "label": "FAILED or critical?",
+       "kind": "decision"
+      },
+      {
+       "id": "bad",
+       "label": "Bad: back it up now",
+       "kind": "action"
+      },
+      {
+       "id": "wear",
+       "label": "Wear, spare, errors, hours",
+       "kind": "action"
+      },
+      {
+       "id": "end",
+       "label": "Machines screen",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "arrive",
+       "to": "match"
+      },
+      {
+       "from": "match",
+       "to": "fail"
+      },
+      {
+       "from": "fail",
+       "to": "bad",
+       "label": "yes"
+      },
+      {
+       "from": "fail",
+       "to": "wear",
+       "label": "no"
+      },
+      {
+       "from": "bad",
+       "to": "end"
+      },
+      {
+       "from": "wear",
+       "to": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What It Cannot Know",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the scan cannot know",
+     "caption": "Section VIII as a picture: the newest comes from a table kept by hand, and the scan says so when it cannot know.",
+     "panels": [
+      {
+       "icon": "book",
+       "label": "Table kept by hand"
+      },
+      {
+       "icon": "search",
+       "label": "Not in it: not checked"
+      },
+      {
+       "icon": "check",
+       "label": "Nothing published: current"
+      },
+      {
+       "icon": "clock",
+       "label": "Dates, not letters"
+      },
+      {
+       "icon": "document",
+       "label": "Notes often missing"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Where the newest comes from",
+     "caption": "UML components of Section VIII: the makers' pages fill the table by hand; only fwupd checks itself, against LVFS, and only for its makers.",
+     "system": "orrery",
+     "parts": [
+      {
+       "id": "pages",
+       "label": "makers' pages",
+       "sub": "read on 8 November"
+      },
+      {
+       "id": "machine",
+       "label": "a machine's parts",
+       "sub": "BIOS, disks, cards"
+      },
+      {
+       "id": "lvfs",
+       "label": "LVFS",
+       "sub": "its makers only"
+      },
+      {
+       "id": "table",
+       "label": "the table",
+       "sub": "tools/machines.py"
+      },
+      {
+       "id": "scan",
+       "label": "the scanner",
+       "sub": "what each part runs"
+      },
+      {
+       "id": "fwupd",
+       "label": "fwupd",
+       "sub": "checks itself"
+      },
+      {
+       "id": "line",
+       "label": "Firmware line",
+       "sub": "behind or current"
+      }
+     ],
+     "links": [
+      {
+       "from": "pages",
+       "to": "table",
+       "label": "by hand"
+      },
+      {
+       "from": "machine",
+       "to": "scan",
+       "label": "reads"
+      },
+      {
+       "from": "lvfs",
+       "to": "fwupd",
+       "label": "updates"
+      },
+      {
+       "from": "table",
+       "to": "line",
+       "label": "newest"
+      },
+      {
+       "from": "scan",
+       "to": "line",
+       "label": "runs"
+      },
+      {
+       "from": "fwupd",
+       "to": "line",
+       "label": "offers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Recommendations",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Recommendations, in order of risk",
+     "caption": "Section IX as a picture: microcode on three machines first, then SMART daily, then boburner's BIOS, saskatchewan, and whitewolf.",
+     "panels": [
+      {
+       "icon": "cpu",
+       "label": "1. Microcode on three"
+      },
+      {
+       "icon": "shield",
+       "label": "2. SMART, daily"
+      },
+      {
+       "icon": "lightning",
+       "label": "3. boburner: F55d"
+      },
+      {
+       "icon": "search",
+       "label": "4. saskatchewan:\nread the sticker"
+      },
+      {
+       "icon": "lock",
+       "label": "5. whitewolf: dbx"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What to leave alone",
+     "caption": "Section IX's last point: the hard disks, the OEM laptop-drive images, the forum firmware and the GPUs' tool are left alone.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Hard disks"
+      },
+      {
+       "icon": "laptop",
+       "label": "OEM laptop images"
+      },
+      {
+       "icon": "cross",
+       "label": "Forum firmware"
+      },
+      {
+       "icon": "gpu",
+       "label": "GPUs' DP tool"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Appendix: Every Machine's Parts",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Parts behind, machine by machine",
+     "caption": "The Appendix in numbers: saskatchewan has four parts behind, calber none, and every other machine one or two.",
+     "unit": "behind",
+     "bars": [
+      {
+       "label": "saskatchewan",
+       "value": 4
+      },
+      {
+       "label": "boburner",
+       "value": 2
+      },
+      {
+       "label": "calber",
+       "value": 0
+      },
+      {
+       "label": "whitewolf",
+       "value": 2
+      },
+      {
+       "label": "columbia",
+       "value": 2
+      },
+      {
+       "label": "jaguaribe",
+       "value": 1
+      },
+      {
+       "label": "bosporus",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "How to read the Appendix",
+     "caption": "How to read the Appendix: read as the user; same means the newest known; current with nothing newer means its maker publishes none.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Read as the user"
+      },
+      {
+       "icon": "check",
+       "label": "Same: newest known"
+      },
+      {
+       "icon": "star",
+       "label": "Current, no newer:\nnone published"
+      },
+      {
+       "icon": "plug",
+       "label": "Unplugged ports\nshown too"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "54 disks: 9 NVMe, the rest SATA",
+   "note": "The Appendix's tables list 8 NVMe drives, not 9: three on saskatchewan, two on calber, and one each on boburner, whitewolf and columbia, 3 + 2 + 1 + 1 + 1 = 8. The 54 disks do add up, so the rest are 46, one of them calber's USB card reader."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "One more wrinkle: jaguaribe's controller runs in IDE mode",
+   "done": "how a SATA drive's full name is read",
+   "next": "the three programs that run the scanner",
+   "icon": "disk"
+  },
+  {
+   "after": "The Intel revisions come from Alpine's",
+   "done": "the newest revisions, from Alpine's package",
+   "next": "why Copal never loaded them",
+   "icon": "cpu"
+  },
+  {
+   "after": "Both are Windows tools for HP's and Dell's own machines.",
+   "done": "two laptop drives, PC makers' firmware only",
+   "next": "what fwupd's updatable really means",
+   "icon": "disk"
+  },
+  {
+   "after": "saskatchewan came back at 17:26",
+   "done": "saskatchewan fixed by hand at boot",
+   "next": "the same fix for every machine",
+   "icon": "cpu"
+  },
+  {
+   "after": "**Reboot, probe again, and compare.**",
+   "done": "the six steps, in a safe order",
+   "next": "who does the flashing",
+   "icon": "wrench"
+  },
+  {
+   "after": "The daily update keeps the report once",
+   "done": "SMART waits for root on each machine",
+   "next": "what the screen shows once it arrives",
+   "icon": "shield"
+  }
+ ],
+ "update": "Later work changed none of this report's findings; most of its recommendations are still open. The same day, 8 November, tools/fleet-root-round.sh was added: it does each machine's root setup under one password, typed by the person in their own terminal, among it the daily update with its firmware and SMART scan, and the CPU's microcode. The one plan, docs/plan.md, still lists that round on columbia, jaguaribe, bosporus and boburner, with the microcode recipe on the first three (K6), and root on calber to read its disks' health (K5). For Paul at the machines (K7) it lists the firmware still behind on 9 November: saskatchewan's BIOS, its 980 PRO and its Crucial P3; boburner's BIOS and its P3; bosporus's BIOS; and whitewolf's 950 PRO; with the three parts not yet checked. A probe on a schedule, so firmware is read without a press, is proposed there too (Q4)."
+}

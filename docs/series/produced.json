@@ -232,6 +232,16 @@
   "page_built": "2026-12-08 00:46",
   "ready": true
  },
+ "checked": {
+  "lines": {
+   "blocks": 99,
+   "films": 34,
+   "spoken": 98,
+   "words": 5143
+  },
+  "page": "orrery/docs/checked-lab-report.html",
+  "page_built": "2026-12-08 01:13"
+ },
  "copal-machines": {
   "check": {
    "ok": true,
@@ -330,6 +340,17 @@
   "page_built": "2026-12-07 19:47",
   "ready": "2026-12-07 19:20"
  },
+ "deployed": {
+  "lines": {
+   "blocks": 77,
+   "films": 28,
+   "spoken": 76,
+   "words": 4115
+  },
+  "page": "orrery/docs/deployed-lab-report.html",
+  "page_built": "2026-12-08 01:12",
+  "ready": true
+ },
  "diff": {
   "check": {
    "ok": true,
@@ -404,6 +425,20 @@
   "ready": true
  },
  "duty-cycle": {
+  "film": {
+   "made": "2026-12-08 01:05",
+   "mb": 307.7,
+   "path": "output/youtube/duty-cycle/duty-cycle-read-along.mp4",
+   "render_s": 2442,
+   "said": "/Users/user/code/orrery/output/youtube/duty-cycle/duty-cycle-read-along.mp4: 115:20, 53 films played, 300534 KB (the page 122290 px, 180 words a minute, read by kokoro:af_heart (tables tinyvoca:nm2, figures kokoro:bf_emma): 293 blocks spoken, latest 0.00s late)",
+   "seconds": 6921.8
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 11,
+   "text": "voice: heard 293 lines, 5.7% of words wrong overall; 11 lines over 25%\n   57.1% at   42.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 6575.8s  said: d checked\n                       heard: de checked\n   36.4% at 6173.6s  said: the six hours to fourteen fifty six in the new form\n                       heard: the six hours to one thousand four hundred fifty six in the new form\n   30.0% at 2790.8s  said: where we are section viii discussion the eighth of sixteen\n                       heard: where we are section vii discussion the eight th of sixteen\n   28.6% at 6897.0s  said: six orrery a commit the lines proofs pooled four november two thousand twenty six\n                       heard: six oreo commit the lines proves pooled for november two thousand twenty six\n   27.3% at 1717.9s  said: the transforms steps handoffs one hundred seventy planner h three two min queue q two six min work w one eight min waiting share seventy six a trials reads handoffs one thousand five hundred seventy five planner h three one min queue q one one min work w two five min waiting share sixty three\n                       heard: the transform steps handoffs one hundred seventy plan h three two minutes qvq two six minutes works w one eight minutes waiting share seventy six a trials reads handoffs one thousand five hundred seventy five plan h three one minutes qvq one one minutes works w two five minutes waiting share sixty three\n   ",
+   "wrong_pct": 5.7
+  },
   "lines": {
    "blocks": 183,
    "films": 53,
@@ -461,6 +496,17 @@
    "said": "made before 7 December, one voice",
    "seconds": 2005.5
   }
+ },
+ "firmware": {
+  "lines": {
+   "blocks": 197,
+   "films": 35,
+   "spoken": 196,
+   "words": 5914
+  },
+  "page": "orrery/docs/firmware-lab-report.html",
+  "page_built": "2026-12-08 01:07",
+  "ready": true
  },
  "fleet-commanders": {
   "lines": {

@@ -2,18 +2,38 @@
 
 *Paul Richeson · Lab Report — IEEE Format · 8 November 2026*
 
-Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
+Paul Richeson, treadcore.org: producer, animator, writer, coder, implementer, developer, founder; Claude Code as the team pair (form and corrections of 8 December 2026 by Claude Opus 5.5). Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
 Companions: `docs/calber-update-f15-lab-report.md` (how to read a BIOS list); `docs/ram-speed-lab-report.md` (§VI, calber's firmware survey, which this report extends to the fleet); `docs/calber-ssd-lab-report.md` (calber's six SATA SSDs); `docs/storage-lab-report.md` (the fleet's disks).
 
 ---
 
-## Abstract
+## Abstract: TL;DR, Question, Summary
 
-On 8 November orrery's Machines probe found that saskatchewan's i7-13700F was running microcode 0x10f. That revision came with its BIOS of March 2023, which predates Intel's fix for the 13th Gen Vmin shift, the fault that slowly wears these chips out. Alpine's `intel-ucode` package carried 0x137, but nothing on a Copal install loads it. Paul installed the package, added it to grub.cfg, and rebooted; saskatchewan has run 0x137 since.
+<!-- form:front -->
+
+!html(firmware/form/seal.html)
+
+**TL;DR.** A scan of every part with firmware on the fleet's seven Linux machines read 91 parts: 13 are behind (three BIOSes, the microcode of three machines, four SSDs, two Wi-Fi cards and one Secure Boot list), 74 are current and 4 were not checked. saskatchewan's CPU, on microcode 0x10f from before Intel's Vmin-shift fix, has run 0x137 since Paul loaded Alpine's package at boot.
+
+**Question.** Which of the fleet's parts run firmware older than their makers' newest, and how is each one brought up to date?
+
+**Summary.** On 8 November the Machines probe found saskatchewan's i7-13700F on microcode 0x10f, from its BIOS of March 2023, before Intel's fix for the 13th Gen Vmin shift. Alpine's intel-ucode carried 0x137, but nothing on Copal loaded it; Paul installed the package, put its image in grub.cfg, and the machine came back at 17:26 on 0x137. Paul then asked for every part. One scanner, tools/fleet-firmware.sh, plain sh and read-only, serves the Machines probe (the whole fleet in 15 s), the daily root update and Copal's copal firmware. It read 91 parts on seven Linux machines: 7 BIOSes, 7 CPUs, 54 disks, 17 network ports, 3 GPUs and 3 lines from fwupd. The kernel keeps only 4 of a SATA drive's 8 firmware characters, so the scanner reads the drive's own identity block. Each distinct part was looked up on its maker's own pages: 13 are behind, among them boburner's BIOS (F52h, four years of AMD security fixes short of F55d), saskatchewan's and bosporus's BIOSes, the microcode of columbia (0xf, newest 0x21) and of jaguaribe and bosporus (0x15, newest 0x1f), four SSDs, two Wi-Fi cards and whitewolf's dbx; 74 are current, 15 on their maker's newest and 58 whose makers publish nothing; 4 were not checked. SMART has not been read yet: it needs root. An update is a person's act at the machine, in an order that keeps its work safe, and the microcode recipe on columbia, jaguaribe and bosporus comes first.
+
+!html(firmware/form/films.html)
+
+<!-- /form:front -->
+
+<!-- form:update -->
+
+**Update, 8 December 2026.** Later work changed none of this report's findings; most of its recommendations are still open. The same day, 8 November, tools/fleet-root-round.sh was added: it does each machine's root setup under one password, typed by the person in their own terminal, among it the daily update with its firmware and SMART scan, and the CPU's microcode. The one plan, docs/plan.md, still lists that round on columbia, jaguaribe, bosporus and boburner, with the microcode recipe on the first three (K6), and root on calber to read its disks' health (K5). For Paul at the machines (K7) it lists the firmware still behind on 9 November: saskatchewan's BIOS, its 980 PRO and its Crucial P3; boburner's BIOS and its P3; bosporus's BIOS; and whitewolf's 950 PRO; with the three parts not yet checked. A probe on a schedule, so firmware is read without a press, is proposed there too (Q4).
+
+<!-- /form:update -->
+
+**Abstract.** On 8 November orrery's Machines probe found that saskatchewan's i7-13700F was running microcode 0x10f. That revision came with its BIOS of March 2023, which predates Intel's fix for the 13th Gen Vmin shift, the fault that slowly wears these chips out. Alpine's `intel-ucode` package carried 0x137, but nothing on a Copal install loads it. Paul installed the package, added it to grub.cfg, and rebooted; saskatchewan has run 0x137 since.
 
 Paul then asked for the same check on every part and every machine:
-> "I want copal to be able to scan and suggest or at least list version of SSD nvme and all upgradable firmware and version numbers. I want a report and we can scan and use that report to investigate whether the version codes are current."
+> "I want Copal to be able to scan and suggest, or at least list, the versions of SSD, NVMe and all upgradable firmware, and version numbers. I want a report, and we can scan and use that report to investigate whether the version codes are current."
 
 This report describes that scan and what it found:
 - **A scanner, `tools/fleet-firmware.sh`.** It reads every part that carries firmware: the BIOS, the CPU microcode, each disk, each network card, each GPU, and whatever fwupd can update. Run as root it also reads SMART health.
@@ -45,9 +65,39 @@ What is behind:
 
 **SMART health has not been read yet.** It needs root, so it arrives with the daily update once that recipe is applied again on each machine.
 
+<!-- form:passes -->
+
+## Three Passes: for a Five-Year-Old, for Everyone, for the Engineer
+
+**Like you are five.** Every part inside a computer has a tiny program of its own that tells it how to work: the part that starts it up, the brain that thinks, the drawers that keep its files, and the plug that talks to the other computers. The companies that make the parts sometimes write a better one that fixes a mistake. We wanted to know which parts of our seven computers had old ones. So we made a helper that walks through each computer and writes down every part's little program and its name, and changes nothing. Then we looked up each part at the company that made it. Most were fine. Some were old. One computer's brain had an old program that let it slowly wear out, so we gave it the new one, and it went back to work. The rest wait for a person to update them by hand, one at a time. (Figs. P1 and P2.)
+
+!html(firmware/form/pass1.html)
+
+**For everyone.** Who takes part: Paul, who asked and who does every flash at the machine; the scanner, tools/fleet-firmware.sh, which reads each part as the ordinary user and writes to no device; its three users, the Machines probe, the daily update and Copal, which run the one file and so can never disagree; and the makers' own pages, where each part was looked up. In order: the probe found saskatchewan's CPU on old microcode, and Paul loaded the newer one at boot from Alpine's package; the scanner read 91 parts on seven Linux machines; each was looked up; 13 came out behind, 74 current and 4 not checked. An update is a person's act, in an order that keeps the machine's work safe: scan, read the disks' health first, finish the machine's job, update part by part with the maker's own tool, reboot and probe again, then rejoin the fleet. (Figs. P3 and P4.)
+
+!html(firmware/form/pass2.html)
+
+**For the engineer.** The scanner, plain sh, prints one row a part (kind, name, model, version, detail) from DMI, /proc/cpuinfo, sysfs, ethtool -i, nvidia-smi and fwupd. A SATA drive's identity block holds two characters a word: words 23 to 26 give c = 2 × (26 − 23 + 1) = 8 characters of firmware, and words 27 to 46 give 40 of model, where the kernel keeps 4 and 16. The count is N = 7 + 7 + 54 + 17 + 3 + 3 = 91 (BIOSes, CPUs, disks, network ports, GPUs, fwupd's lines), and N = B + C + U = 13 + 74 + 4, where B is behind, C current and U not checked; C = 15 + 58 + 1: the newest, the makers who publish nothing, and calber's fwupd. A disk whose SMART reports FAILED is bad. The CPU runs r = max(f, p), where f is the BIOS's own microcode and p the package's, when grub.cfg loads its image: on saskatchewan, max(0x10f, 0x137) = 0x137. (Figs. P5 and P6.)
+
+!html(firmware/form/pass3.html)
+
+<!-- /form:passes -->
+
 ## I. Introduction
 
-The Machines probe already read each machine's system, CPU, GPU and tools, all as the user and without root. On 8 November Paul asked whether saskatchewan had firmware updates, and how to check: "help me get commands. i actually want this part of the fleet information probe."
+<!-- form:map1 -->
+
+!html(firmware/form/map1.html)
+
+<!-- /form:map1 -->
+
+The Machines probe already read each machine's system, CPU, GPU and tools, all as the user and without root. On 8 November Paul asked whether saskatchewan had firmware updates, and how to check: "Help me get commands. I actually want this part of the fleet information probe."
+
+<!-- form:s1 -->
+
+!html(firmware/form/s1.html)
+
+<!-- /form:s1 -->
 
 The first answer was the microcode. The rest of the question needed four things:
 1. a scan that names every part's firmware;
@@ -55,11 +105,35 @@ The first answer was the microcode. The rest of the question needed four things:
 3. a lookup of each part against its maker;
 4. a way to update what is behind.
 
-He added two more: "A copal updater which also probes upgrades smart", and that "these should be part of copal too".
+<!-- form:g1 -->
+
+!html(firmware/form/g1.html)
+
+<!-- /form:g1 -->
+
+He added two more: "A Copal updater which also probes upgrades and SMART," and that "these should be part of Copal too."
+
+<!-- form:g2 -->
+
+!html(firmware/form/g2.html)
+
+<!-- /form:g2 -->
 
 ## II. The Scan
 
+<!-- form:map2 -->
+
+!html(firmware/form/map2.html)
+
+<!-- /form:map2 -->
+
 **What it reads.** `tools/fleet-firmware.sh` is plain sh, so it runs under busybox on Copal and under dash on Ubuntu. It prints one line per part: kind, name, model, version and detail. It reads sysfs, /proc and the package database, and writes to no device. It prints no serial numbers, because its output ends up in published reports.
+
+<!-- form:s2 -->
+
+!html(firmware/form/s2.html)
+
+<!-- /form:s2 -->
 
 | Part | Read from | Needs root |
 | --- | --- | --- |
@@ -79,29 +153,89 @@ He added two more: "A copal updater which also probes upgrades smart", and that 
 - bosporus's Samsung read as "Samsung SSD 850" with firmware "2B6Q". That could not say whether it was an 850 EVO, which is current, or an 850 PRO on a firmware Samsung withdrew.
 - jaguaribe's TEAM drives read as "0A" and "0B".
 
+<!-- form:g3 -->
+
+!html(firmware/form/g3.html)
+
+<!-- /form:g3 -->
+
 The full strings are in the drive's 256-word identity block, which libata publishes world-readable. The scanner decodes words 23–26 (the firmware) and 27–46 (the model). The 850 then names itself as an "850 EVO 500GB" on "EMT02B6Q", Samsung's newest.
 
+<!-- form:g4 -->
+
+!html(firmware/form/g4.html)
+
+<!-- /form:g4 -->
+
 One more wrinkle: jaguaribe's controller runs in IDE mode, with two drives on each ATA port. Matching a disk to its identity file by port alone gave sdh the SanDisk's identity. The match now uses the SCSI target number, which is the master/slave position on the port.
+
+<!-- form:g5 -->
+
+!html(firmware/form/g5.html)
+
+<!-- /form:g5 -->
+
+<!-- form:b1 -->
+
+!html(firmware/form/b1.html)
+
+<!-- /form:b1 -->
 
 **Who runs it.** It is one file with three users, so the probe, the daily report and Copal can never disagree:
 1. **The Machines probe** sends it after its own script and turns its rows into the facts the Firmware line and its checks read. The whole fleet takes 15 s.
 2. **The daily update** (`fleet-update.sh`) runs it as root at the end of every run. It keeps the report at `/var/lib/fleet-firmware/report.tsv`, which the probe then reads as the user. That is how SMART reaches the Machines screen.
 3. **Copal ships it as `copal firmware`**, written next to the `copal` command each time `copal-init` runs. Copal's `make sync-firmware` copies it in from orrery, and `make lint` fails if the two copies differ (the same arrangement as orrery's crypto profile).
 
+<!-- form:s3 -->
+
+!html(firmware/form/s3.html)
+
+<!-- /form:s3 -->
+
 ## III. The Fleet
+
+<!-- form:map3 -->
+
+!html(firmware/form/map3.html)
+
+<!-- /form:map3 -->
 
 The seven Linux machines have 91 parts with firmware between them:
 - 7 BIOSes and 7 CPUs;
-- 54 disks: 9 NVMe, the rest SATA;
+- 54 disks: 9 NVMe, the rest SATA *[Correction, 8 December 2026: The Appendix's tables list 8 NVMe drives, not 9: three on saskatchewan, two on calber, and one each on boburner, whitewolf and columbia, 3 + 2 + 1 + 1 + 1 = 8. The 54 disks do add up, so the rest are 46, one of them calber's USB card reader.]*;
 - 17 network ports;
 - 3 GPUs;
 - three lines from fwupd: whitewolf's Secure Boot list, calber's empty answer and boburner's failed service.
 
+<!-- form:s4 -->
+
+!html(firmware/form/s4.html)
+
+<!-- /form:s4 -->
+
 The tables, machine by machine, are in the Appendix. The two Macs update their firmware through macOS and are not part of this scan.
+
+<!-- form:g6 -->
+
+!html(firmware/form/g6.html)
+
+<!-- /form:g6 -->
 
 ## IV. What Is Current
 
+<!-- form:map4 -->
+
+!html(firmware/form/map4.html)
+
+<!-- /form:map4 -->
+
 Each distinct part was looked up on its maker's own page, on 8 November, by four parallel searches: boards, SSDs, hard disks, and the rest. Gigabyte's, MSI's, Crucial's and TEAMGROUP's pages refuse automated reads, so those were read in a browser. A version found only on a secondary page is marked as such.
+
+<!-- form:s5 -->
+
+!html(firmware/form/s5.html)
+
+<!-- /form:s5 -->
 
 ### A. Boards
 
@@ -115,6 +249,12 @@ Each distinct part was looked up on its maker's own page, on 8 November, by four
 | calber | Gigabyte Z370 AORUS Gaming WIFI | F15 | F15 | Current (the F15 report). |
 | whitewolf | Gigabyte Z170M-D3H | F22f (Mar 2018) | F22f | Current; nothing published since. |
 
+<!-- form:s6 -->
+
+!html(firmware/form/s6.html)
+
+<!-- /form:s6 -->
+
 ### B. Microcode
 
 | Machine | CPU | Runs | Newest | Loaded from |
@@ -127,9 +267,33 @@ Each distinct part was looked up on its maker's own page, on 8 November, by four
 | jaguaribe | 2× Xeon X5670 (06-2c-02) | **0x15** | 0x1f (May 2018: the Spectre and L1TF fixes) | none |
 | bosporus | 2× Xeon E5645 (06-2c-02) | **0x15** | 0x1f | none |
 
+<!-- form:s7 -->
+
+!html(firmware/form/s7.html)
+
+<!-- /form:s7 -->
+
 The Intel revisions come from Alpine's `intel-ucode` 20260812, read out of its cpio for each CPU signature.
 
+<!-- form:g7 -->
+
+!html(firmware/form/g7.html)
+
+<!-- /form:g7 -->
+
+<!-- form:b2 -->
+
+!html(firmware/form/b2.html)
+
+<!-- /form:b2 -->
+
 The four Alpine machines had no microcode package, and nothing on Copal would have loaded one. Its grub.cfg is written once by `copal-init.sh`; Alpine's `update-grub`, which would add the image, is never run on it. §V describes the fix.
+
+<!-- form:g8 -->
+
+!html(firmware/form/g8.html)
+
+<!-- /form:g8 -->
 
 ### C. Solid-State Drives
 
@@ -147,7 +311,19 @@ The four Alpine machines had no microcode package, and nothing on Copal would ha
 | SanDisk Ultra II 480GB | jaguaribe | X41200RL | none on SanDisk's pages | Its forums name X41310RL and X41320RL; unconfirmed. |
 | Transcend MSA230S 128GB ×2 | saskatchewan | R0427GN1 | only through SSD Scope (Windows) | |
 
+<!-- form:s8 -->
+
+!html(firmware/form/s8.html)
+
+<!-- /form:s8 -->
+
 LVFS, fwupd's update service, carries none of these drives [20]. Its Samsung and Phison entries are Dell and Lenovo OEM parts, and Crucial is "not uploading firmware to the LVFS".
+
+<!-- form:g9 -->
+
+!html(firmware/form/g9.html)
+
+<!-- /form:g9 -->
 
 ### D. Hard Disks
 
@@ -157,17 +333,53 @@ None of the thirteen models has newer firmware from its maker [9]:
 - Toshiba: publishes nothing.
 - Seagate BarraCuda: its serial-number lookup was not run.
 
+<!-- form:s9 -->
+
+!html(firmware/form/s9.html)
+
+<!-- /form:s9 -->
+
 Two laptop drives have newer firmware from PC makers only:
 - the HGST Travelstar: HP's A7L0 [10];
 - the Toshiba: Dell's AV007D.
 
+<!-- form:g10 -->
+
+!html(firmware/form/g10.html)
+
+<!-- /form:g10 -->
+
 Both are Windows tools for HP's and Dell's own machines. OEM firmware on a retail drive can brick it, so neither is recommended.
 
+<!-- form:g11 -->
+
+!html(firmware/form/g11.html)
+
+<!-- /form:g11 -->
+
+<!-- form:b3 -->
+
+!html(firmware/form/b3.html)
+
+<!-- /form:b3 -->
+
 **fwupd's "updatable" means less than it says.** fwupd marks whitewolf's six Travelstars "updatable", but that only means the drives accept a firmware download command [20]. No firmware for them exists on LVFS.
+
+<!-- form:g12 -->
+
+!html(firmware/form/g12.html)
+
+<!-- /form:g12 -->
 
 The known faults are fixed by settings or by where the drive is used, not by firmware:
 - the WD Green's 8-second head parking, which `idle3ctl` changes;
 - shingled (SMR) recording on the BarraCuda 8 TB and, probably, the WD Blue 2 TB, which makes long writes slow.
+
+<!-- form:g13 -->
+
+!html(firmware/form/g13.html)
+
+<!-- /form:g13 -->
 
 ### E. Network Cards and GPUs
 
@@ -180,6 +392,12 @@ The known faults are fixed by settings or by where the drive is used, not by fir
 | Intel 82576 (igb), I219/82574L (e1000e) | bosporus; calber, whitewolf, jaguaribe | 1.2.3; 0.2-4, 0.8-4, 1.8-0 | none published [18] | Onboard NVMs come only with the board's BIOS. |
 | NVIDIA Pascal VBIOS (1070 Ti, 1080 Ti, 1080) | boburner, calber, whitewolf | 86.04.85.00.34, 86.02.39.00.9D, 86.04.60.01.80 | NVIDIA's DisplayPort 1.3/1.4 tool, Windows only [19] | It matters only with a DP 1.4 monitor, and these machines run headless. |
 
+<!-- form:s10 -->
+
+!html(firmware/form/s10.html)
+
+<!-- /form:s10 -->
+
 ### F. fwupd
 
 | Machine | fwupd |
@@ -189,6 +407,12 @@ The known faults are fixed by settings or by where the drive is used, not by fir
 | boburner | its service fails to start (fwupd 1.9.27; 2.0.20 is waiting in the package updates). The probe reports that, rather than "no updates". |
 | Copal machines | fwupd isn't installed. It would add little there: none of their parts' makers publish to LVFS. |
 
+<!-- form:s11 -->
+
+!html(firmware/form/s11.html)
+
+<!-- /form:s11 -->
+
 ### G. Not Checked
 
 Four parts:
@@ -197,7 +421,19 @@ Four parts:
 - calber's USB card reader: no maker to look up.
 - boburner's fwupd: it does not start.
 
+<!-- form:s12 -->
+
+!html(firmware/form/s12.html)
+
+<!-- /form:s12 -->
+
 ## V. Microcode
+
+<!-- form:map5 -->
+
+!html(firmware/form/map5.html)
+
+<!-- /form:map5 -->
 
 | Version on saskatchewan | Microcode |
 | --- | --- |
@@ -210,7 +446,25 @@ The fix needed no BIOS flash. Early-loading microcode from the boot loader is ho
 2. a `sed` that makes each installed entry's `initrd /initramfs-lts` into `initrd /intel-ucode.img /initramfs-lts`
 3. Finish, then a reboot
 
+<!-- form:g14 -->
+
+!html(firmware/form/g14.html)
+
+<!-- /form:g14 -->
+
 saskatchewan came back at 17:26 on 0x137 and took a job at 17:28. A BIOS update would also bring Intel's Default Settings power profile, so the BIOS remains worth flashing (§IV-A).
+
+<!-- form:s13 -->
+
+!html(firmware/form/s13.html)
+
+<!-- /form:s13 -->
+
+<!-- form:b4 -->
+
+!html(firmware/form/b4.html)
+
+<!-- /form:b4 -->
 
 What now does this everywhere:
 - **New installs.** Copal's stage 3 installs `intel-ucode` or `amd-ucode` into every new install and writes the image into grub.cfg itself.
@@ -222,16 +476,46 @@ What now does this everywhere:
   - On Ubuntu it installs the package, which goes into the initramfs.
   - It restarts nothing.
 
+<!-- form:s14 -->
+
+!html(firmware/form/s14.html)
+
+<!-- /form:s14 -->
+
 columbia, jaguaribe and bosporus show it "not applied".
+
+<!-- form:g15 -->
+
+!html(firmware/form/g15.html)
+
+<!-- /form:g15 -->
 
 ## VI. How Each Part Is Updated
 
+<!-- form:map6 -->
+
+!html(firmware/form/map6.html)
+
+<!-- /form:map6 -->
+
 The process, in the order that keeps a machine's work safe:
+
+<!-- form:s15 -->
+
+!html(firmware/form/s15.html)
+
+<!-- /form:s15 -->
 
 1. **Scan.** Probe the machine (Machines, Probe) and read its Firmware line.
 2. **Read SMART first.** A drive with media errors or pending sectors is backed up before anything else is touched.
 3. **Finish the machine's lane.** The machine hands in the job it has and leaves the queue, as saskatchewan did. No firmware update is made under a running job.
 4. **Update, part by part, with the maker's own tool:**
+
+<!-- form:g16 -->
+
+!html(firmware/form/g16.html)
+
+<!-- /form:g16 -->
 
 | Part | How | Root? | Restart? |
 | --- | --- | --- | --- |
@@ -248,22 +532,76 @@ The process, in the order that keeps a machine's work safe:
 5. **Reboot, probe again, and compare.** The Firmware line should show the part as current.
 6. **Rejoin the fleet.** Add from the bench brings back the machine's settings.
 
+<!-- form:g17 -->
+
+!html(firmware/form/g17.html)
+
+<!-- /form:g17 -->
+
+<!-- form:b5 -->
+
+!html(firmware/form/b5.html)
+
+<!-- /form:b5 -->
+
 Nothing here flashes firmware by itself. A firmware flash is a person's act at the machine. The probe says what is behind and what to type.
 
+<!-- form:s16 -->
+
+!html(firmware/form/s16.html)
+
+<!-- /form:s16 -->
+
 ## VII. SMART
+
+<!-- form:map7 -->
+
+!html(firmware/form/map7.html)
+
+<!-- /form:map7 -->
 
 | Machine | SMART report |
 | --- | --- |
 | all seven | none yet |
 
+<!-- form:s17 -->
+
+!html(firmware/form/s17.html)
+
+<!-- /form:s17 -->
+
 The daily update keeps the report once "Update daily and at boot" is applied again on each machine. That step installs the scan, `smartmontools` and `nvme-cli`. Until then the Machines screen shows the recipe "not applied" and the report "none".
+
+<!-- form:g18 -->
+
+!html(firmware/form/g18.html)
+
+<!-- /form:g18 -->
+
+<!-- form:b6 -->
+
+!html(firmware/form/b6.html)
+
+<!-- /form:b6 -->
 
 Once the report arrives:
 - A disk whose SMART reports FAILED, or a critical warning, shows as **bad** whatever its firmware, with "back it up now".
 - Every other disk carries its wear, spare, errors and hours in its line.
 - A disk the reboot renamed (saskatchewan's 980 PRO went from nvme0 to nvme2) is matched by its model.
 
+<!-- form:s18 -->
+
+!html(firmware/form/s18.html)
+
+<!-- /form:s18 -->
+
 ## VIII. What It Cannot Know
+
+<!-- form:map8 -->
+
+!html(firmware/form/map8.html)
+
+<!-- /form:map8 -->
 
 - **What is newest comes from a table kept by hand** (`MICROCODE`, `PARTS`, `BIOSES`, `NICS`, `GPUS` in `tools/machines.py`). Each entry says where it was read and when. Only fwupd checks itself, and only for its makers. The table ages, so a later lookup should replace it, not trust it.
 - **A part not in it is "not checked", never "current".**
@@ -271,7 +609,19 @@ Once the report arrives:
 - **MSI's desktop BIOS names, MINIX's builds and Gigabyte's lettered releases don't sort by date.** Dates matter, not letters.
 - **Release notes are often missing.** MSI's BDA and Samsung's 950 PRO firmware have none.
 
+<!-- form:s19 -->
+
+!html(firmware/form/s19.html)
+
+<!-- /form:s19 -->
+
 ## IX. Recommendations
+
+<!-- form:map9 -->
+
+!html(firmware/form/map9.html)
+
+<!-- /form:map9 -->
 
 In order of risk:
 1. **Apply "Load the CPU's microcode" on columbia, jaguaribe and bosporus,** with Finish first and a reboot after. It costs nothing, is reversible, and is the only fix for the Westmere Xeons' Spectre and L1TF exposure short of the BIOS.
@@ -286,6 +636,34 @@ In order of risk:
    - The 950 PRO's 2B0QBXX7 has no notes, so it is optional.
 6. **The Crucial P3s (P9CR30D):** optional. Its notes fix nothing the fleet has hit, and the update route from Linux is untried.
 7. **Leave alone:** the hard disks, the OEM laptop-drive images, the unbranded SSDs' forum firmware, and the GPUs' DP tool.
+
+<!-- form:s20 -->
+
+!html(firmware/form/s20.html)
+
+<!-- /form:s20 -->
+
+<!-- form:data -->
+
+## Test Data and Simulations
+
+On 8 November the scanner, sent by the Machines probe as the ordinary user, read every part with firmware on the seven Linux machines; the whole fleet takes 15 s. Each distinct part was then looked up on its maker's own page by four parallel searches, for boards, SSDs, hard disks and the rest; Gigabyte's, MSI's, Crucial's and TEAMGROUP's pages were read in a browser, because they refuse automated reads, and a version found only on a secondary page is marked as such. SMART health, which needs root, has not been read. The Appendix gives every part, machine by machine.
+
+| Kind | Parts | Behind | Which are behind |
+|---|---|---|---|
+| BIOS | 7 | 3 | boburner, saskatchewan, bosporus |
+| CPU microcode | 7 | 3 | columbia, jaguaribe, bosporus |
+| Disks | 54 | 4 | saskatchewan's 980 PRO 1TB, whitewolf's 950 PRO, the two Crucial P3s |
+| Network ports | 17 | 2 | the Intel Wi-Fi in saskatchewan and columbia |
+| GPUs | 3 | 0 | none |
+| fwupd | 3 | 1 | whitewolf's UEFI dbx |
+| All | 91 | 13 | 74 current, 4 not checked |
+
+!html(firmware/form/data.html)
+
+Neither chart is a simulation. Fig. T1 is a replay of the report's own count in its Abstract: 13 parts behind, 74 current (15 on their maker's newest, 58 whose makers publish nothing, and calber's fwupd) and 4 not checked. Fig. T2 is a replay of the Appendix's tables, counted machine by machine, a disk listed under several names counted once for each; the seven add up to the 91 of Section III, and the parts behind to the 13. The report runs no model. The only arithmetic in this form is in Pass 3: the 91 parts by kind and by state, and the identity block's 8 and 40 characters.
+
+<!-- /form:data -->
 
 ## References
 
@@ -315,7 +693,19 @@ In order of risk:
 
 Read on 8 November 2026 by `tools/fleet-firmware.sh` through the Machines probe, as the user. "Same" means the part runs the newest known version. "Current" with no newer version listed means its maker publishes none. Network ports without a cable show anyway, because their firmware is the card's.
 
+<!-- form:s21 -->
+
+!html(firmware/form/s21.html)
+
+<!-- /form:s21 -->
+
 **saskatchewan**: MSI US Desktop Aegis RS; 13th Gen Intel Core i7-13700F; Alpine Linux v3.24.
+
+<!-- form:g19 -->
+
+!html(firmware/form/g19.html)
+
+<!-- /form:g19 -->
 
 | Part | Runs | Newest known | State |
 | --- | --- | --- | --- |
@@ -332,6 +722,12 @@ Read on 8 November 2026 by `tools/fleet-firmware.sh` through the Machines probe,
 
 **boburner**: Gigabyte AB350-Gaming 3; AMD Ryzen 7 3700X; Ubuntu 24.04.5 LTS.
 
+<!-- form:g20 -->
+
+!html(firmware/form/g20.html)
+
+<!-- /form:g20 -->
+
 | Part | Runs | Newest known | State |
 | --- | --- | --- | --- |
 | BIOS | F52h 07/27/2022 | F55d | **behind** |
@@ -346,6 +742,12 @@ Read on 8 November 2026 by `tools/fleet-firmware.sh` through the Machines probe,
 | fwupd (LVFS) | 1.9.27-0ubuntu1~24.04.1 | - | not checked |
 
 **calber**: Gigabyte Z370 AORUS Gaming WIFI; Intel Core i7-9700F; Ubuntu 24.04.5 LTS.
+
+<!-- form:g21 -->
+
+!html(firmware/form/g21.html)
+
+<!-- /form:g21 -->
 
 | Part | Runs | Newest known | State |
 | --- | --- | --- | --- |
@@ -362,6 +764,12 @@ Read on 8 November 2026 by `tools/fleet-firmware.sh` through the Machines probe,
 
 **whitewolf**: Gigabyte Z170M-D3H; Intel Core i7-6700K; Ubuntu 24.04.5 LTS.
 
+<!-- form:g22 -->
+
+!html(firmware/form/g22.html)
+
+<!-- /form:g22 -->
+
 | Part | Runs | Newest known | State |
 | --- | --- | --- | --- |
 | BIOS | F22f 03/09/2018 | F22f | current |
@@ -375,6 +783,12 @@ Read on 8 November 2026 by `tools/fleet-firmware.sh` through the Machines probe,
 
 **columbia**: MINIX NEO Z300-0dB; Intel Core i3-N300; Alpine Linux v3.24.
 
+<!-- form:g23 -->
+
+!html(firmware/form/g23.html)
+
+<!-- /form:g23 -->
+
 | Part | Runs | Newest known | State |
 | --- | --- | --- | --- |
 | BIOS | 5.27 08/31/2024 | AD0J0.235 | not checked |
@@ -384,6 +798,12 @@ Read on 8 November 2026 by `tools/fleet-firmware.sh` through the Machines probe,
 | wlan0 iwlwifi | 89.735b75a4.0 so-a0-hr-b0-89.uc | 89.a67023b2.0 | **behind** |
 
 **jaguaribe**: Supermicro X8DTL; Intel Xeon X5670 (two); Alpine Linux v3.24.
+
+<!-- form:g24 -->
+
+!html(firmware/form/g24.html)
+
+<!-- /form:g24 -->
 
 | Part | Runs | Newest known | State |
 | --- | --- | --- | --- |
@@ -402,6 +822,12 @@ Read on 8 November 2026 by `tools/fleet-firmware.sh` through the Machines probe,
 | eth2 mlx4_core | 2.9.1000 | - | not checked |
 
 **bosporus**: Supermicro X8DT3; Intel Xeon E5645 (two); Alpine Linux v3.24.
+
+<!-- form:g25 -->
+
+!html(firmware/form/g25.html)
+
+<!-- /form:g25 -->
 
 | Part | Runs | Newest known | State |
 | --- | --- | --- | --- |

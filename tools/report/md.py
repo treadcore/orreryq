@@ -231,6 +231,11 @@ class Doc:
                 sys.stderr.write("md.py: line taken as text: %s\n" % ls[i].strip()[:70])
                 p.append(ls[i].strip())
                 i += 1
+            # References written one to a line with no blank between ([1] ..., [2] ...) are one paragraph each, not one
+            # run of all of them (8 December: Every Part's Firmware read its fifteen sources as one block).
+            if len(p) > 1 and all(re.match(r"\[\d+\]\s", q) for q in p):
+                out.extend("<p>%s</p>" % inline(q) for q in p)
+                continue
             text = " ".join(p)
             if text.startswith("*") and text.endswith("*") and text.count("*") == 2:
                 out.append('<p class="note">%s</p>' % inline(text.strip("*")))

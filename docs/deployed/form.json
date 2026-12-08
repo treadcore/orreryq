@@ -1,0 +1,2210 @@
+{
+ "name": "deployed",
+ "category": "the-brain",
+ "series_title": "Watching a Design Go Live",
+ "one_line": "How fourteen commits put the design of 13 November on the running fleet, how one line came back within a minute, and the watch that now says whether each mechanism has been seen working.",
+ "prereqs": [
+  "forward",
+  "checked",
+  "reopened"
+ ],
+ "keywords": [
+  "deployment monitoring",
+  "canary checks",
+  "post-incident review",
+  "state machines",
+  "unknown states",
+  "reversible configuration",
+  "observability"
+ ],
+ "tldr": "Fourteen commits put the design of 13 November on main between 07:05 and 09:48, with one keeper restart. Its one fault, ten promotions put back on the line within a minute because the run loop did not know the state \"orphaned\", was fixed in a quarter of an hour, and a new watch read ten ok and two LOOK at 09:53.",
+ "question": "When the design of 13 November went live on the running fleet, did each of its mechanisms do what it was built for, and what went wrong?",
+ "summary": "Fourteen commits reached orrery's and treadcore's main between 07:05 and 09:48, the last, at Paul's word, making the morning's design the planner's defaults; the keeper took the new code once, at 07:39, by handing its jobs over to itself, and none ran twice. The deployment had one fault, found by looking and not by a check. At 09:26:31 the removal rule took its first line off, ten generations on −0.02 ± 0.10 over main in 10,400 seeds; from 09:27:43 the next pass put all ten back, seven seconds apart, because orphan() wrote a state, \"orphaned\", that the run loop did not know. The fix made orphaned an end; the line came off again at 09:33 and stayed off, at a cost of two builds a machine and about a quarter of an hour of planner passes six minutes apart. The report's product is a watch, tools/deploy-watch.py, which reads the queue's own records and says for each of twelve mechanisms ok, LOOK or BAD: at 09:53, ten ok and two LOOK. In the first full hour of the design the CPU machines finished 11,147 seeds, 46% more than the mean of 7,635 in the eight hours before; one hour is one hour.",
+ "passes": [
+  {
+   "text": "Lots of computers play a game over and over, and learn to play it a little better each time. One morning, we gave them a new set of rules for learning, and the new rules started working while the computers kept on playing. One thing went wrong. A pile of changes that had not been proved better was put away, but the helper that looks after the pile did not know the words \"put away\". It thought the work was still to do, so it put everything back. A person saw it by looking, the helper learned the words, and the pile was put away again. Then we built a watcher. It looks at each new rule and says one of three things: seen working, not seen yet, or something is wrong.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The first morning, in five pictures",
+     "caption": "The big picture: new rules for learning went live on the machines, one thing went wrong, it was fixed, and a watcher now checks.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Machines learn a game"
+      },
+      {
+       "icon": "code",
+       "label": "New rules go live"
+      },
+      {
+       "icon": "bug",
+       "label": "One thing goes wrong"
+      },
+      {
+       "icon": "wrench",
+       "label": "Fixed the same morning"
+      },
+      {
+       "icon": "eye",
+       "label": "A watcher checks each rule"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The pile that came back",
+     "caption": "A second picture: a pile of changes put away, a helper that did not know the words, the pile put back, and the fix.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "A pile not proved better"
+      },
+      {
+       "icon": "box",
+       "label": "Put away"
+      },
+      {
+       "icon": "search",
+       "label": "Helper: still to do?"
+      },
+      {
+       "icon": "arrow",
+       "label": "All of it put back"
+      },
+      {
+       "icon": "check",
+       "label": "Helper learns the words"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "On Paul's word, fourteen commits put the design on the main branches of orrery and treadcore between 07:05 and 09:48. A change reaches the running fleet by one of four roads: the keeper, which runs the jobs, hands them over to itself when its own file changes (once, at 07:39); the planner, which decides what to run, is a new process at every pass; a value is read at every pass; and a commit to the game makes every machine build. Three roads need no restart, which made the morning possible and is also the risk. At 09:26 the removal rule took the first line, ten generations, off; a minute later the next pass had put all ten back, because the run loop did not know the new state, \"orphaned\". It was fixed, and the line taken off again at 09:33. A watch now reads twelve mechanisms and says ok, LOOK or BAD.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the design, and for what",
+     "caption": "UML use cases, the outside: Paul, the keeper, the planner and the watch, and what each uses the design for.",
+     "system": "the fleet's search, 13 November",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "right"
+      },
+      {
+       "id": "watch",
+       "label": "the watch",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "commit",
+       "label": "Commit the design"
+      },
+      {
+       "id": "judge",
+       "label": "Judge a LOOK"
+      },
+      {
+       "id": "hand",
+       "label": "Hand jobs over"
+      },
+      {
+       "id": "pass",
+       "label": "Run a pass"
+      },
+      {
+       "id": "off",
+       "label": "Take a line off"
+      },
+      {
+       "id": "read",
+       "label": "Read each mechanism"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "commit"
+      ],
+      [
+       "paul",
+       "judge"
+      ],
+      [
+       "keeper",
+       "hand"
+      ],
+      [
+       "planner",
+       "pass"
+      ],
+      [
+       "planner",
+       "off"
+      ],
+      [
+       "watch",
+       "read"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The first morning, start to end",
+     "caption": "UML activity, one level in: the morning from the first commit to the watch, with the one question that failed: did the next pass know the state orphaned?",
+     "steps": [
+      {
+       "id": "s",
+       "label": "07:05 first commit",
+       "kind": "start"
+      },
+      {
+       "id": "keep",
+       "label": "Keeper takes the code",
+       "sub": "07:39",
+       "kind": "action"
+      },
+      {
+       "id": "off",
+       "label": "Removal rule: line off",
+       "sub": "09:26",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "Knows orphaned?",
+       "kind": "decision"
+      },
+      {
+       "id": "back",
+       "label": "All ten put back",
+       "sub": "09:27",
+       "kind": "action"
+      },
+      {
+       "id": "fix",
+       "label": "Fixed; off again",
+       "sub": "09:33",
+       "kind": "action"
+      },
+      {
+       "id": "watch",
+       "label": "The watch reads",
+       "sub": "09:53",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "10 ok, 2 LOOK",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "keep"
+      },
+      {
+       "from": "keep",
+       "to": "off"
+      },
+      {
+       "from": "off",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "back",
+       "label": "no"
+      },
+      {
+       "from": "back",
+       "to": "fix"
+      },
+      {
+       "from": "fix",
+       "to": "watch"
+      },
+      {
+       "from": "dec",
+       "to": "watch",
+       "label": "yes"
+      },
+      {
+       "from": "watch",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The design is the planner's defaults in orrery and the code on treadcore's main. promote_run() returns at once when a run's state s is in E = {prepared, approved, self-modified, rejected}, the set of ends, and otherwise does the promotion's next step. At 09:26:31 orphan() wrote s = orphaned, a state not in E, so from 09:27:43 to 09:28:45 the run loop prepared all ten again, Δt = 62 s ÷ 9 ≈ 6.9 s apart, where Δt is the time between two resets and 9 the gaps between ten. The fix adds orphaned to E. The watch prints twelve lines and says LOOK when the wait between two planner passes is over 7 minutes, since a pass is asked at least every 5. The pace: r = N₁ ÷ N₀ = 11,147 ÷ 7,635 ≈ 1.46, where N₁ is the seeds finished in the hour from 08:00 and N₀ the mean of the eight hours before.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts that met at 09:27",
+     "caption": "UML components, two levels in: the parts of the planner that met at 09:27, with the set of ends that left orphaned out.",
+     "system": "the planner, treadcore.py",
+     "parts": [
+      {
+       "id": "rule",
+       "label": "orphan()",
+       "sub": "the removal rule"
+      },
+      {
+       "id": "states",
+       "label": "run states",
+       "sub": "s"
+      },
+      {
+       "id": "loop",
+       "label": "run loop",
+       "sub": "each pass"
+      },
+      {
+       "id": "pr",
+       "label": "promote_run()",
+       "sub": "ends: E"
+      },
+      {
+       "id": "line",
+       "label": "the line",
+       "sub": "a branch"
+      },
+      {
+       "id": "check",
+       "label": "board-check",
+       "sub": "one pass"
+      }
+     ],
+     "links": [
+      {
+       "from": "check",
+       "to": "rule"
+      },
+      {
+       "from": "rule",
+       "to": "states"
+      },
+      {
+       "from": "states",
+       "to": "pr"
+      },
+      {
+       "from": "loop",
+       "to": "pr"
+      },
+      {
+       "from": "pr",
+       "to": "line"
+      }
+     ],
+     "formulas": [
+      [
+       "E = {prepared, approved, self-modified, rejected}",
+       "the ends promote_run() returned at once for"
+      ],
+      [
+       "Δt = 62 s ÷ 9 ≈ 6.9 s",
+       "ten resets, 09:27:43 to 09:28:45"
+      ],
+      [
+       "r = 11,147 ÷ 7,635 ≈ 1.46",
+       "the hour from 08:00 over the mean before"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The line that came back, message by message",
+     "caption": "UML sequence, the innermost level: the line taken off, the run loop asking each run's state, all ten put back, and the line off again.",
+     "lifelines": [
+      {
+       "id": "rule",
+       "label": "orphan()"
+      },
+      {
+       "id": "runs",
+       "label": "run states"
+      },
+      {
+       "id": "loop",
+       "label": "run loop"
+      },
+      {
+       "id": "line",
+       "label": "the line"
+      }
+     ],
+     "messages": [
+      {
+       "from": "rule",
+       "to": "runs",
+       "label": "09:26:31 ten: orphaned"
+      },
+      {
+       "from": "rule",
+       "to": "line",
+       "label": "branch to main; dropped"
+      },
+      {
+       "from": "loop",
+       "to": "runs",
+       "label": "09:27:43 each run's state?"
+      },
+      {
+       "from": "runs",
+       "to": "loop",
+       "label": "orphaned: not an end",
+       "reply": true
+      },
+      {
+       "from": "loop",
+       "to": "line",
+       "label": "prepared again, 7 s apart"
+      },
+      {
+       "from": "rule",
+       "to": "line",
+       "label": "09:33 verb orphan: off"
+      },
+      {
+       "from": "loop",
+       "to": "runs",
+       "label": "09:36 each run's state?"
+      },
+      {
+       "from": "runs",
+       "to": "loop",
+       "label": "orphaned: an end",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The numbers are the queue's own records, read at 09:53 on 13 November by tools/report/deployed.py, which runs the watch once and reads the day's planner passes, the census seeds finished on the CPU machines each hour, and the commits of both repositories into docs/deployed/data.json. Every planner pass of the day is kept with its time, its length, the jobs it added and the wait since the pass before. The incident's times are the keeper's clock and git's.",
+  "table": {
+   "head": [
+    "What was measured",
+    "The reading"
+   ],
+   "rows": [
+    [
+     "Commits to the two mains, 07:05 to 09:48",
+     "14"
+    ],
+    [
+     "Keeper restarts for new code",
+     "1, at 07:39; no job ran twice"
+    ],
+    [
+     "The proof when the line came off, 09:26:31",
+     "−0.02 ± 0.10 over main in 10,400 seeds"
+    ],
+    [
+     "Promotions put back on the line, 09:27:43 to 09:28:45",
+     "10, seven seconds apart"
+    ],
+    [
+     "Planner passes in the half hour to 09:53",
+     "14, a median 14 s, the longest wait 390 s"
+    ],
+    [
+     "The watch's twelve lines at 09:53",
+     "10 ok, 2 LOOK, 0 BAD"
+    ],
+    [
+     "Census seeds, the hour from 08:00",
+     "11,147"
+    ],
+    [
+     "Census seeds, the mean of the eight hours before",
+     "7,635"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "title": "Census seeds finished each hour, 13 November",
+    "caption": "Test data: census seeds finished on the CPU machines each hour of 13 November; the last point, from 08:00, is the first full hour of the design.",
+    "x_label": "hour of the day",
+    "y_label": "seeds",
+    "series": [
+     {
+      "label": "seeds an hour",
+      "points": [
+       [
+        0,
+        7774
+       ],
+       [
+        1,
+        6759
+       ],
+       [
+        2,
+        8033
+       ],
+       [
+        3,
+        7348
+       ],
+       [
+        4,
+        8426
+       ],
+       [
+        5,
+        7685
+       ],
+       [
+        6,
+        7118
+       ],
+       [
+        7,
+        7938
+       ],
+       [
+        8,
+        11147
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "The wait before each planner pass, from 06:00",
+    "caption": "Test data: every planner pass from 06:00, by the minutes since the pass before; the waits grow from about 08:20 and peak in the incident; the flat line is the watch's LOOK.",
+    "x_label": "hour of 13 November",
+    "y_label": "minutes since the pass before",
+    "series": [
+     {
+      "label": "wait",
+      "points": [
+       [
+        6.001,
+        0.45
+       ],
+       [
+        6.032,
+        1.87
+       ],
+       [
+        6.051,
+        1.12
+       ],
+       [
+        6.064,
+        0.77
+       ],
+       [
+        6.075,
+        0.65
+       ],
+       [
+        6.084,
+        0.58
+       ],
+       [
+        6.093,
+        0.5
+       ],
+       [
+        6.11,
+        1.02
+       ],
+       [
+        6.118,
+        0.52
+       ],
+       [
+        6.135,
+        1.0
+       ],
+       [
+        6.148,
+        0.8
+       ],
+       [
+        6.161,
+        0.75
+       ],
+       [
+        6.178,
+        1.0
+       ],
+       [
+        6.188,
+        0.65
+       ],
+       [
+        6.197,
+        0.53
+       ],
+       [
+        6.209,
+        0.68
+       ],
+       [
+        6.218,
+        0.57
+       ],
+       [
+        6.229,
+        0.68
+       ],
+       [
+        6.237,
+        0.45
+       ],
+       [
+        6.244,
+        0.42
+       ],
+       [
+        6.256,
+        0.75
+       ],
+       [
+        6.263,
+        0.42
+       ],
+       [
+        6.27,
+        0.4
+       ],
+       [
+        6.279,
+        0.55
+       ],
+       [
+        6.286,
+        0.4
+       ],
+       [
+        6.296,
+        0.63
+       ],
+       [
+        6.303,
+        0.4
+       ],
+       [
+        6.31,
+        0.4
+       ],
+       [
+        6.333,
+        1.38
+       ],
+       [
+        6.342,
+        0.55
+       ],
+       [
+        6.373,
+        1.88
+       ],
+       [
+        6.432,
+        3.53
+       ],
+       [
+        6.441,
+        0.5
+       ],
+       [
+        6.447,
+        0.38
+       ],
+       [
+        6.476,
+        1.72
+       ],
+       [
+        6.484,
+        0.48
+       ],
+       [
+        6.494,
+        0.62
+       ],
+       [
+        6.504,
+        0.62
+       ],
+       [
+        6.511,
+        0.4
+       ],
+       [
+        6.524,
+        0.78
+       ],
+       [
+        6.537,
+        0.77
+       ],
+       [
+        6.547,
+        0.62
+       ],
+       [
+        6.556,
+        0.55
+       ],
+       [
+        6.575,
+        1.12
+       ],
+       [
+        6.593,
+        1.08
+       ],
+       [
+        6.604,
+        0.68
+       ],
+       [
+        6.622,
+        1.07
+       ],
+       [
+        6.63,
+        0.47
+       ],
+       [
+        6.642,
+        0.72
+       ],
+       [
+        6.669,
+        1.67
+       ],
+       [
+        6.681,
+        0.72
+       ],
+       [
+        6.698,
+        0.98
+       ],
+       [
+        6.709,
+        0.67
+       ],
+       [
+        6.721,
+        0.75
+       ],
+       [
+        6.729,
+        0.47
+       ],
+       [
+        6.742,
+        0.78
+       ],
+       [
+        6.75,
+        0.48
+       ],
+       [
+        6.761,
+        0.67
+       ],
+       [
+        6.786,
+        1.45
+       ],
+       [
+        6.806,
+        1.2
+       ],
+       [
+        6.82,
+        0.85
+       ],
+       [
+        6.828,
+        0.48
+       ],
+       [
+        6.839,
+        0.67
+       ],
+       [
+        6.85,
+        0.67
+       ],
+       [
+        6.871,
+        1.28
+       ],
+       [
+        6.878,
+        0.42
+       ],
+       [
+        6.887,
+        0.53
+       ],
+       [
+        6.934,
+        2.82
+       ],
+       [
+        6.958,
+        1.42
+       ],
+       [
+        7.009,
+        3.05
+       ],
+       [
+        7.019,
+        0.6
+       ],
+       [
+        7.03,
+        0.7
+       ],
+       [
+        7.039,
+        0.55
+       ],
+       [
+        7.048,
+        0.53
+       ],
+       [
+        7.059,
+        0.65
+       ],
+       [
+        7.066,
+        0.43
+       ],
+       [
+        7.075,
+        0.52
+       ],
+       [
+        7.1,
+        1.52
+       ],
+       [
+        7.111,
+        0.65
+       ],
+       [
+        7.121,
+        0.62
+       ],
+       [
+        7.131,
+        0.55
+       ],
+       [
+        7.141,
+        0.63
+       ],
+       [
+        7.156,
+        0.9
+       ],
+       [
+        7.169,
+        0.78
+       ],
+       [
+        7.186,
+        1.03
+       ],
+       [
+        7.225,
+        2.3
+       ],
+       [
+        7.248,
+        1.4
+       ],
+       [
+        7.259,
+        0.63
+       ],
+       [
+        7.274,
+        0.93
+       ],
+       [
+        7.284,
+        0.57
+       ],
+       [
+        7.294,
+        0.62
+       ],
+       [
+        7.301,
+        0.43
+       ],
+       [
+        7.308,
+        0.42
+       ],
+       [
+        7.318,
+        0.6
+       ],
+       [
+        7.338,
+        1.22
+       ],
+       [
+        7.352,
+        0.83
+       ],
+       [
+        7.359,
+        0.42
+       ],
+       [
+        7.374,
+        0.88
+       ],
+       [
+        7.384,
+        0.62
+       ],
+       [
+        7.392,
+        0.45
+       ],
+       [
+        7.403,
+        0.65
+       ],
+       [
+        7.424,
+        1.3
+       ],
+       [
+        7.447,
+        1.35
+       ],
+       [
+        7.462,
+        0.92
+       ],
+       [
+        7.469,
+        0.43
+       ],
+       [
+        7.477,
+        0.45
+       ],
+       [
+        7.484,
+        0.45
+       ],
+       [
+        7.491,
+        0.43
+       ],
+       [
+        7.499,
+        0.43
+       ],
+       [
+        7.508,
+        0.57
+       ],
+       [
+        7.515,
+        0.42
+       ],
+       [
+        7.541,
+        1.58
+       ],
+       [
+        7.557,
+        0.95
+       ],
+       [
+        7.579,
+        1.32
+       ],
+       [
+        7.602,
+        1.37
+       ],
+       [
+        7.641,
+        2.32
+       ],
+       [
+        7.658,
+        1.02
+       ],
+       [
+        7.673,
+        0.95
+       ],
+       [
+        7.685,
+        0.68
+       ],
+       [
+        7.698,
+        0.78
+       ],
+       [
+        7.716,
+        1.08
+       ],
+       [
+        7.734,
+        1.08
+       ],
+       [
+        7.761,
+        1.6
+       ],
+       [
+        7.771,
+        0.6
+       ],
+       [
+        7.786,
+        0.93
+       ],
+       [
+        7.801,
+        0.88
+       ],
+       [
+        7.824,
+        1.38
+       ],
+       [
+        7.848,
+        1.47
+       ],
+       [
+        7.861,
+        0.78
+       ],
+       [
+        7.872,
+        0.65
+       ],
+       [
+        7.903,
+        1.83
+       ],
+       [
+        7.929,
+        1.6
+       ],
+       [
+        7.945,
+        0.92
+       ],
+       [
+        8.007,
+        3.75
+       ],
+       [
+        8.045,
+        2.28
+       ],
+       [
+        8.079,
+        2.02
+       ],
+       [
+        8.118,
+        2.37
+       ],
+       [
+        8.159,
+        2.47
+       ],
+       [
+        8.201,
+        2.47
+       ],
+       [
+        8.218,
+        1.07
+       ],
+       [
+        8.265,
+        2.8
+       ],
+       [
+        8.282,
+        1.03
+       ],
+       [
+        8.332,
+        2.97
+       ],
+       [
+        8.384,
+        3.17
+       ],
+       [
+        8.393,
+        0.52
+       ],
+       [
+        8.463,
+        4.22
+       ],
+       [
+        8.482,
+        1.13
+       ],
+       [
+        8.543,
+        3.67
+       ],
+       [
+        8.556,
+        0.73
+       ],
+       [
+        8.635,
+        4.77
+       ],
+       [
+        8.644,
+        0.55
+       ],
+       [
+        8.718,
+        4.43
+       ],
+       [
+        8.729,
+        0.68
+       ],
+       [
+        8.787,
+        3.45
+       ],
+       [
+        8.8,
+        0.77
+       ],
+       [
+        8.893,
+        5.57
+       ],
+       [
+        8.902,
+        0.55
+       ],
+       [
+        8.951,
+        2.98
+       ],
+       [
+        8.973,
+        1.27
+       ],
+       [
+        8.983,
+        0.63
+       ],
+       [
+        9.052,
+        4.15
+       ],
+       [
+        9.078,
+        1.53
+       ],
+       [
+        9.131,
+        3.2
+       ],
+       [
+        9.141,
+        0.57
+       ],
+       [
+        9.227,
+        5.2
+       ],
+       [
+        9.312,
+        5.07
+       ],
+       [
+        9.326,
+        0.85
+       ],
+       [
+        9.366,
+        2.43
+       ],
+       [
+        9.375,
+        0.53
+       ],
+       [
+        9.393,
+        1.07
+       ],
+       [
+        9.421,
+        1.65
+       ],
+       [
+        9.429,
+        0.48
+       ],
+       [
+        9.446,
+        1.07
+       ],
+       [
+        9.555,
+        6.5
+       ],
+       [
+        9.651,
+        5.78
+       ],
+       [
+        9.711,
+        3.58
+       ],
+       [
+        9.729,
+        1.12
+       ],
+       [
+        9.741,
+        0.67
+       ],
+       [
+        9.752,
+        0.68
+       ],
+       [
+        9.819,
+        4.0
+       ],
+       [
+        9.831,
+        0.77
+       ],
+       [
+        9.838,
+        0.42
+       ],
+       [
+        9.874,
+        2.13
+       ]
+      ]
+     },
+     {
+      "label": "the watch's LOOK, 7 min",
+      "points": [
+       [
+        6,
+        7
+       ],
+       [
+        10,
+        7
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the measured hourly seeds of the report's Fig. 2, and Fig. T2 a replay of the waits between planner passes in its Fig. 1, both read from docs/deployed/data.json; T2's flat line is the seven minutes past which the watch says LOOK. The one computed number is a ratio of two measured ones: 11,147 ÷ 7,635 ≈ 1.46, the 46% the report gives, for one hour."
+ },
+ "sections": [
+  {
+   "heading": "I. What was deployed",
+   "after": "*Table I. The commits",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two repositories, one design",
+     "caption": "UML components of Section I: orrery's defaults and treadcore's main carry the design; what only the queue holds is kept beside them.",
+     "system": "the design of 13 November",
+     "parts": [
+      {
+       "id": "orr",
+       "label": "orrery main",
+       "sub": "defaults"
+      },
+      {
+       "id": "tc",
+       "label": "treadcore main",
+       "sub": "2945c7e"
+      },
+      {
+       "id": "q",
+       "label": "the queue",
+       "sub": "its own files"
+      },
+      {
+       "id": "dep",
+       "label": "deployed.json",
+       "sub": "a record"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "each pass"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "builds main"
+      }
+     ],
+     "links": [
+      {
+       "from": "orr",
+       "to": "plan",
+       "label": "defaults"
+      },
+      {
+       "from": "q",
+       "to": "plan",
+       "label": "values"
+      },
+      {
+       "from": "q",
+       "to": "dep",
+       "label": "kept as"
+      },
+      {
+       "from": "plan",
+       "to": "fleet",
+       "label": "jobs"
+      },
+      {
+       "from": "tc",
+       "to": "fleet",
+       "label": "builds"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The morning's commits, in order",
+     "caption": "UML sequence of Section I: the commits of the morning in order, and the keeper taking the new code once, at 07:39.",
+     "lifelines": [
+      {
+       "id": "pair",
+       "label": "Paul and the pair"
+      },
+      {
+       "id": "orr",
+       "label": "orrery main"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper"
+      },
+      {
+       "id": "tc",
+       "label": "treadcore"
+      }
+     ],
+     "messages": [
+      {
+       "from": "pair",
+       "to": "orr",
+       "label": "07:05 state files"
+      },
+      {
+       "from": "orr",
+       "to": "keeper",
+       "label": "07:39 new code: hand over"
+      },
+      {
+       "from": "pair",
+       "to": "orr",
+       "label": "07:54 a second lane"
+      },
+      {
+       "from": "pair",
+       "to": "tc",
+       "label": "08:12 w_smooth split"
+      },
+      {
+       "from": "pair",
+       "to": "orr",
+       "label": "08:13 a block comes off"
+      },
+      {
+       "from": "pair",
+       "to": "tc",
+       "label": "08:41 w_pos_defend floor"
+      },
+      {
+       "from": "pair",
+       "to": "orr",
+       "label": "08:46 to 08:58: three more"
+      },
+      {
+       "from": "pair",
+       "to": "tc",
+       "label": "09:27 both to main"
+      },
+      {
+       "from": "pair",
+       "to": "orr",
+       "label": "09:45 the fix; 09:48 defaults"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. How a change reaches the running fleet",
+   "after": "**Three of the four roads",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Which road a change takes",
+     "caption": "UML activity of Section II: a change takes one of four roads to the fleet, and three of them need no restart.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A change is saved",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "Which file?",
+       "kind": "decision"
+      },
+      {
+       "id": "k",
+       "label": "Keeper hands jobs over",
+       "sub": "once, at 07:39",
+       "kind": "action"
+      },
+      {
+       "id": "p",
+       "label": "Live at the next pass",
+       "sub": "planner or a value",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "Every machine builds",
+       "sub": "a minute a machine",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "On the fleet",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "k",
+       "label": "keeper"
+      },
+      {
+       "from": "d",
+       "to": "p",
+       "label": "pass"
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "label": "game"
+      },
+      {
+       "from": "k",
+       "to": "e"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The keeper's one restart",
+     "caption": "UML state machine of Section II: the keeper's one restart, at 07:39, handing its running jobs to itself; none ran twice.",
+     "states": [
+      {
+       "id": "old",
+       "label": "Old code",
+       "initial": true
+      },
+      {
+       "id": "disk",
+       "label": "New on disk"
+      },
+      {
+       "id": "hand",
+       "label": "Handing over"
+      },
+      {
+       "id": "new",
+       "label": "New code",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "old",
+       "to": "disk",
+       "label": "saved"
+      },
+      {
+       "from": "disk",
+       "to": "hand",
+       "label": "07:39"
+      },
+      {
+       "from": "hand",
+       "to": "new",
+       "label": "none twice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The watch",
+   "after": "**A check proves a mechanism",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What the watch reads",
+     "caption": "UML components of Section III: the watch reads the planner's state, the events, run states, flags and trials, and moves nothing.",
+     "system": "the watch, reading only",
+     "parts": [
+      {
+       "id": "st",
+       "label": "planner's state"
+      },
+      {
+       "id": "ev",
+       "label": "the events"
+      },
+      {
+       "id": "runs",
+       "label": "run states"
+      },
+      {
+       "id": "fl",
+       "label": "the flags"
+      },
+      {
+       "id": "tr",
+       "label": "newest trials"
+      },
+      {
+       "id": "w",
+       "label": "deploy-watch.py",
+       "sub": "moves nothing"
+      },
+      {
+       "id": "out",
+       "label": "twelve lines",
+       "sub": "ok, LOOK or BAD"
+      }
+     ],
+     "links": [
+      {
+       "from": "st",
+       "to": "w"
+      },
+      {
+       "from": "ev",
+       "to": "w"
+      },
+      {
+       "from": "runs",
+       "to": "w"
+      },
+      {
+       "from": "fl",
+       "to": "w"
+      },
+      {
+       "from": "tr",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "out",
+       "label": "prints"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The watch's twelve lines at 09:53",
+     "caption": "Section III's reading at 09:53: ten lines ok, two LOOK, the yardstick and the parts of w_smooth, and none BAD.",
+     "unit": "lines",
+     "bars": [
+      {
+       "label": "ok",
+       "value": 10
+      },
+      {
+       "label": "LOOK",
+       "value": 2,
+       "note": "yardstick; w_smooth's parts"
+      },
+      {
+       "label": "BAD",
+       "value": 0,
+       "note": "none"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The line that came back",
+   "after": "**The cause was a state",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The line that came back",
+     "caption": "Section IV as a picture: the line came off, came back within a minute, was seen, was taken off again, and the fix was pushed.",
+     "panels": [
+      {
+       "icon": "flag",
+       "label": "09:26 the line comes off"
+      },
+      {
+       "icon": "loop",
+       "label": "09:27 all ten back"
+      },
+      {
+       "icon": "eye",
+       "label": "09:29 seen by looking"
+      },
+      {
+       "icon": "wrench",
+       "label": "09:33 off again"
+      },
+      {
+       "icon": "check",
+       "label": "09:45 the fix pushed"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "An orphaned promotion, before and after the fix",
+     "caption": "UML state machine of Section IV: before the fix an orphaned promotion was prepared again; after it, orphaned is an end.",
+     "states": [
+      {
+       "id": "on",
+       "label": "On the line",
+       "initial": true
+      },
+      {
+       "id": "orph",
+       "label": "Orphaned"
+      },
+      {
+       "id": "prep",
+       "label": "Prepared again"
+      },
+      {
+       "id": "end",
+       "label": "Off for good",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "on",
+       "to": "orph",
+       "label": "orphan()"
+      },
+      {
+       "from": "orph",
+       "to": "prep",
+       "label": "before: not an end"
+      },
+      {
+       "from": "prep",
+       "to": "on",
+       "label": "branch reset"
+      },
+      {
+       "from": "orph",
+       "to": "end",
+       "label": "after: an end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The first morning, in the planner's passes",
+   "after": "**Two things show.**",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "How long each pass took, 09:23 to 09:44",
+     "caption": "Section V's incident in the passes: one planner pass took 85 seconds, rebuilding what a change of defaults makes it rebuild.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "09:23:35",
+       "value": 10.1
+      },
+      {
+       "label": "09:25:14",
+       "value": 25.1
+      },
+      {
+       "label": "09:25:43",
+       "value": 11.2
+      },
+      {
+       "label": "09:26:47",
+       "value": 13.9
+      },
+      {
+       "label": "09:33:17",
+       "value": 85.0,
+       "note": "the incident"
+      },
+      {
+       "label": "09:39:04",
+       "value": 21.7
+      },
+      {
+       "label": "09:42:39",
+       "value": 21.7
+      },
+      {
+       "label": "09:43:46",
+       "value": 9.0
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Two things show",
+     "caption": "Section V's two findings: the passes spread out from 08:20 by design, and were six minutes apart in the incident.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "From 08:20: three to five minutes"
+      },
+      {
+       "icon": "target",
+       "label": "Reads of 150 and 400 seeds"
+      },
+      {
+       "icon": "queue",
+       "label": "The queue drains slowly"
+      },
+      {
+       "icon": "bug",
+       "label": "09:27 to 09:42: six minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The first morning, in seeds",
+   "after": "**11,147 seeds in the hour",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Census seeds in an hour",
+     "caption": "Section VI: the first full hour of the design against the eight hours before it: 11,147 seeds, 46% over their mean.",
+     "unit": "seeds",
+     "bars": [
+      {
+       "label": "Lowest hour\nbefore",
+       "value": 6759,
+       "note": "01:00"
+      },
+      {
+       "label": "Mean of the\neight hours",
+       "value": 7635,
+       "note": "00:00 to 07:59"
+      },
+      {
+       "label": "Highest hour\nbefore",
+       "value": 8426,
+       "note": "04:00"
+      },
+      {
+       "label": "08:00 to\n08:59",
+       "value": 11147,
+       "note": "46% over the mean"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the hour holds",
+     "caption": "What Section VI's hour holds: a second lane and the iMac off reads, before the incident; a day's number is the one to trust.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "saskatchewan's second lane"
+      },
+      {
+       "icon": "laptop",
+       "label": "The iMac takes no reads"
+      },
+      {
+       "icon": "clock",
+       "label": "Before the incident"
+      },
+      {
+       "icon": "chart",
+       "label": "Trust a day, not an hour"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Seen, and not faults",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Seen, and not faults",
+     "caption": "Section VII's four things seen that are not faults: a miscount, stale words, two retired reads, and a value read again.",
+     "panels": [
+      {
+       "icon": "trophy",
+       "label": "Ratchet: a false generation"
+      },
+      {
+       "icon": "document",
+       "label": "Stale words in health"
+      },
+      {
+       "icon": "target",
+       "label": "Two yardstick reads retired"
+      },
+      {
+       "icon": "scale",
+       "label": "w_smooth 0.525 read again"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "How the ratchet counted a generation",
+     "caption": "UML activity of Section VII: with the ten orphaned, the ratchet took an old promotion for a new one and raised the bar.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Ten orphaned",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "Newest: r0209",
+       "sub": "6 November",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "Taken for new",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "Generation 38",
+       "sub": "23 min since",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Bar to z 2.55",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Not yet seen",
+   "after": "*Table IV. What the design",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where each will show",
+     "caption": "UML components of Section VIII: four mechanisms not yet seen live, and the watch's lines and the Results page that will show them.",
+     "system": "not yet seen on the fleet",
+     "parts": [
+      {
+       "id": "trade",
+       "label": "A trade let through",
+       "sub": "a flag"
+      },
+      {
+       "id": "part",
+       "label": "A part of w_smooth",
+       "sub": "a titled trial"
+      },
+      {
+       "id": "day",
+       "label": "A yardstick day",
+       "sub": "rating.json rows"
+      },
+      {
+       "id": "gen",
+       "label": "A generation proved",
+       "sub": "past main"
+      },
+      {
+       "id": "watch",
+       "label": "the watch",
+       "sub": "its lines"
+      },
+      {
+       "id": "res",
+       "label": "Results",
+       "sub": "Yardstick tab"
+      }
+     ],
+     "links": [
+      {
+       "from": "trade",
+       "to": "watch"
+      },
+      {
+       "from": "part",
+       "to": "watch"
+      },
+      {
+       "from": "day",
+       "to": "watch"
+      },
+      {
+       "from": "gen",
+       "to": "watch"
+      },
+      {
+       "from": "day",
+       "to": "res"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Proved in a check, not yet live",
+     "caption": "Section VIII's other two, and what is true of all six: each was proved in a check, and none was yet seen on the live fleet.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "A third held-out read"
+      },
+      {
+       "icon": "loop",
+       "label": "Round 3 of one dial"
+      },
+      {
+       "icon": "check",
+       "label": "Each proved in a check"
+      },
+      {
+       "icon": "eye",
+       "label": "Not yet seen live"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. How to keep watching",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Each morning, the watch",
+     "caption": "UML activity of Section IX: each morning and after a planner commit, run the watch, act on a BAD at once, and read a LOOK.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A morning, or a commit",
+       "kind": "start"
+      },
+      {
+       "id": "run",
+       "label": "Run the watch",
+       "sub": "twelve lines",
+       "kind": "action"
+      },
+      {
+       "id": "bad",
+       "label": "A BAD?",
+       "kind": "decision"
+      },
+      {
+       "id": "act",
+       "label": "Act at once",
+       "kind": "action"
+      },
+      {
+       "id": "look",
+       "label": "A LOOK?",
+       "kind": "decision"
+      },
+      {
+       "id": "read",
+       "label": "Read it",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Watched",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "run"
+      },
+      {
+       "from": "run",
+       "to": "bad"
+      },
+      {
+       "from": "bad",
+       "to": "act",
+       "label": "yes"
+      },
+      {
+       "from": "bad",
+       "to": "look",
+       "label": "no"
+      },
+      {
+       "from": "act",
+       "to": "look"
+      },
+      {
+       "from": "look",
+       "to": "read",
+       "label": "yes"
+      },
+      {
+       "from": "look",
+       "to": "e",
+       "label": "no"
+      },
+      {
+       "from": "read",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Turning a part back",
+     "caption": "Section IX on going back: the old numbers are no longer the defaults, so to turn a part back, set its old number.",
+     "panels": [
+      {
+       "icon": "book",
+       "label": "Old numbers: Reopened"
+      },
+      {
+       "icon": "list",
+       "label": "Each value, its old number"
+      },
+      {
+       "icon": "gear",
+       "label": "Set the old number"
+      },
+      {
+       "icon": "clock",
+       "label": "After three days: decide"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. What is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is open",
+     "caption": "Section X's four open items: a watch run by hand, words not mended, gains that want days, and a decision for a person.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "The watch, run by hand"
+      },
+      {
+       "icon": "document",
+       "label": "Stale words, not mended"
+      },
+      {
+       "icon": "clock",
+       "label": "Gains want days"
+      },
+      {
+       "icon": "person",
+       "label": "w_smooth: a person decides"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Where the watch is not yet",
+     "caption": "UML components of Section X: today the watch reaches only whoever runs it; health, the app and the flags do not yet hear it.",
+     "parts": [
+      {
+       "id": "w",
+       "label": "deploy-watch.py",
+       "sub": "run by hand"
+      },
+      {
+       "id": "who",
+       "label": "whoever runs it",
+       "sub": "sees a BAD"
+      },
+      {
+       "id": "health",
+       "label": "health",
+       "sub": "not a line yet"
+      },
+      {
+       "id": "app",
+       "label": "the app",
+       "sub": "not a page yet"
+      },
+      {
+       "id": "flags",
+       "label": "the flags",
+       "sub": "none raised"
+      }
+     ],
+     "links": [
+      {
+       "from": "w",
+       "to": "who",
+       "label": "prints"
+      },
+      {
+       "from": "w",
+       "to": "health",
+       "label": "not yet"
+      },
+      {
+       "from": "w",
+       "to": "app",
+       "label": "not yet"
+      },
+      {
+       "from": "w",
+       "to": "flags",
+       "label": "not yet"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [],
+ "bridges": [
+  {
+   "after": "**Three of the four roads",
+   "done": "four roads, three without a restart",
+   "next": "why that is also the risk",
+   "icon": "lightning"
+  },
+  {
+   "after": "**A check proves a mechanism",
+   "done": "what the watch reads, moving nothing",
+   "next": "its twelve checks at 09:53",
+   "icon": "list"
+  },
+  {
+   "after": "**The cause was a state",
+   "done": "a fifth state nothing else knew",
+   "next": "why the check did not catch it",
+   "icon": "bug"
+  },
+  {
+   "after": "**What it cost.**",
+   "done": "the fix and what it cost",
+   "next": "two habits and one instrument",
+   "icon": "wrench"
+  }
+ ],
+ "update": "Later work the same day changed parts of this story. *The Loop Closed* (13 November) reports that the watch now runs in the planner every ten minutes, keeps its lines, fourteen with the ladder and the floors moved, in plan/deploy-watch.json, and raises a flag of kind watch for each line that reads BAD: the first item of Section X. It also records the first trade let through, w_smooth = 0.525 (w20026), on Paul's word \"let it through\", and the parts of w_smooth each read alone. *Where the Seeds Went* (13 November) finds that line proved at +3.91 ± 0.11 a seat over main on 9,600 seeds and held off main by one map, while the watch said ok; that is now a flag, and the decision Paul's. *Winning Scalars* (20 November) counts w_smooth's walk on main from 0.05 to 0.525 alone and then to 0.7625."
+}
