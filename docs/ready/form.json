@@ -1,0 +1,1431 @@
+{
+ "name": "ready",
+ "category": "the-brain",
+ "series_title": "Ready before the Fight: the House Taken",
+ "one_line": "Why no learner took the empty gun's house, and how a rule that sends it home to mend and rearm before the fight, never from one, let eleven of twelve generations take it.",
+ "prereqs": [
+  "house",
+  "endless",
+  "one-net-mid"
+ ],
+ "keywords": [
+  "neuroevolution",
+  "hybrid control",
+  "resupply",
+  "attrition",
+  "reward shaping",
+  "crucible READY",
+  "GPU islands",
+  "route cost"
+ ],
+ "tldr": "On P3, the empty gun, no generation took the house: each left its delivery with 40 armor and fell to the castle's first shell of 45. With READY, which sends the learner home to mend and rearm before a standing pillbox but never from a fight, eleven of twelve generations take it, in 80 runs of 96.",
+ "question": "Why did no generation take the empty gun's house, and can a rule that sends the learner home to get ready first take it?",
+ "summary": "On orrery's trial map P3, the empty gun, every one of the GPU maze home's twelve generations armed, fetched the refugees and delivered its ore, and none took the house. Trial 0018's trace of 96 runs showed why: every run delivered its ore 2.6 to 3 tiles from its depot, too far to mend; 87 left with 40 armor, and the castle, whose shell does 45, fired first; raised by the file's last chance with no shells, the learner fired an empty gun, and the castle was hurt in only 14 runs. crucible's READY now sends a learner going for a standing pillbox home to its depot when the guard's one shell would end it or it has 4 shells or fewer, until it has 90% of its armor and a full gun of 24, and never from a fight. Two earlier forms failed: home whenever low took P4's house in no run, against 15; never from a fight took it in 12, three learners going home from rubble. As built, P3's house falls in 80 runs of 96 by eleven of twelve generations, P4's in the same 15 runs, and P5's endless pillboxes 68 times against 32. All 24 gauntlet files read as main's to the bit. On the way, the islands' training was found to have slowed about fourfold since the crucible-pac merge, most of it the hull's route, CLEARANCE; treadcore pull request #5 cut a generation's time by 44%, with every answer the same.",
+ "passes": [
+  {
+   "text": "A little tank plays a game inside a computer. Its job is to carry ore home, then take a small fort, the house, which a big tank, the castle, guards. Every time, the little tank brought the ore home and drove straight at the castle, already hurt. The castle fired first and knocked it out. It came back with no shots at all, and the castle knocked it out again. Real players go home to fix their tank and fill their gun before a fight. So the game's rules learned the same habit: when the tank is badly hurt or nearly out of shots, and nobody is fighting it, go home first and get ready. Never run away in the middle of a fight. Now the little tank takes the house in almost every game.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why the little tank lost",
+     "caption": "The big picture: the little tank brings the ore home, drives at the castle already hurt, is shot first, and comes back with an empty gun.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Ore carried home"
+      },
+      {
+       "icon": "battery",
+       "label": "Hurt, not mended"
+      },
+      {
+       "icon": "flame",
+       "label": "Castle shoots first"
+      },
+      {
+       "icon": "cross",
+       "label": "Back with an empty gun"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Ready first, then the fight",
+     "caption": "A second picture: home first to mend and fill the gun, then back to the gate, and the house is taken.",
+     "panels": [
+      {
+       "icon": "wrench",
+       "label": "Home to mend"
+      },
+      {
+       "icon": "box",
+       "label": "Fill the gun"
+      },
+      {
+       "icon": "tank",
+       "label": "Back to the gate"
+      },
+      {
+       "icon": "trophy",
+       "label": "The house taken"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "crucible is the GPU program in which the tank nets learn by playing trial maps; hand-written rules and a net share the driving. On P3, the empty gun, the learner arms at its depot, fetches the refugees and delivers its ore, then must take the house, guarded by the castle, a tank whose shell does 45. A trace of all 96 runs, twelve generations of 8, showed why none did: each delivered too far from its depot to mend, left with 40 armor, and fell to the castle's first shell; risen with no shells, it fired an empty gun. READY is a new rule: a learner going for a standing pillbox, out of a fight, that one shell would end or that has 4 shells or fewer goes home first, until it has 90% of its armor and a full gun. With it, the house falls in 80 runs of 96, and the 24 gauntlet files read as before.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the trial map, and for what",
+     "caption": "UML use cases, the outside: the learner, crucible's rules, the castle and Paul, and what each uses the trial map for.",
+     "system": "crucible, trial map P3",
+     "actors": [
+      {
+       "id": "learner",
+       "label": "the learner",
+       "side": "left"
+      },
+      {
+       "id": "rules",
+       "label": "crucible's rules",
+       "side": "left"
+      },
+      {
+       "id": "castle",
+       "label": "the castle",
+       "side": "right"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ore",
+       "label": "Deliver the ore"
+      },
+      {
+       "id": "take",
+       "label": "Take the house"
+      },
+      {
+       "id": "ready",
+       "label": "Send it home: READY"
+      },
+      {
+       "id": "guard",
+       "label": "Guard the gate"
+      },
+      {
+       "id": "trace",
+       "label": "Read the traces"
+      },
+      {
+       "id": "merge",
+       "label": "Merge pull request #4"
+      }
+     ],
+     "links": [
+      [
+       "learner",
+       "ore"
+      ],
+      [
+       "learner",
+       "take"
+      ],
+      [
+       "rules",
+       "ready"
+      ],
+      [
+       "castle",
+       "guard"
+      ],
+      [
+       "paul",
+       "trace"
+      ],
+      [
+       "paul",
+       "merge"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "After the delivery, with READY",
+     "caption": "UML activity, one level in: after the delivery the learner goes home if it is low and not fighting, then fights until the house falls.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Ore delivered",
+       "kind": "start"
+      },
+      {
+       "id": "go",
+       "label": "Go for the pillbox",
+       "kind": "action"
+      },
+      {
+       "id": "low",
+       "label": "Low, not fighting?",
+       "kind": "decision"
+      },
+      {
+       "id": "home",
+       "label": "Home to the depot",
+       "kind": "action",
+       "sub": "mend and rearm"
+      },
+      {
+       "id": "fight",
+       "label": "Fight at the gate",
+       "kind": "action"
+      },
+      {
+       "id": "down",
+       "label": "Castle felled?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "House taken",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "go"
+      },
+      {
+       "from": "go",
+       "to": "low"
+      },
+      {
+       "from": "low",
+       "to": "home",
+       "label": "yes"
+      },
+      {
+       "from": "home",
+       "to": "go",
+       "label": "ready"
+      },
+      {
+       "from": "low",
+       "to": "fight",
+       "label": "no"
+      },
+      {
+       "from": "fight",
+       "to": "down"
+      },
+      {
+       "from": "down",
+       "to": "e",
+       "label": "yes"
+      },
+      {
+       "from": "down",
+       "to": "home",
+       "label": "no: falls"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "READY is asked every step of 0.1 s, in crucible and in treadcore's game. The route turns home when P and D and not F, and either a ≤ d or s ≤ 4, where P says the learner is going for a standing pillbox, D that the file gives it a depot, F that it is in a fight, a is its armor, s its shells, and d = 45, the guard's one shell. It is ready when a ≥ 0.9 × A and s = 24, where A is its full armor. Only the route's goal moves; progress is measured to the pillbox. On P3, a = 40 after the delivery, so a ≤ d: one shell ended it. The cost is r = t₁ ÷ t₀, where t₁ is a generation's play time with CLEARANCE and t₀ without: 90.8 / 31.7 ≈ 2.9. Pull request #5 took 1 − 108.1 / 194.3 ≈ 0.44 of a generation's time off.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts READY runs in",
+     "caption": "UML components, two levels in: the trial runner, crucible's rule, the route, the learner's net, the gauntlet and the game's brain, and what each hands the next.",
+     "parts": [
+      {
+       "id": "trial",
+       "label": "gen_trial.py",
+       "sub": "--home"
+      },
+      {
+       "id": "decide",
+       "label": "crucible decide",
+       "sub": "READY, R_READY"
+      },
+      {
+       "id": "route",
+       "label": "the route",
+       "sub": "CLEARANCE, NEAR"
+      },
+      {
+       "id": "net",
+       "label": "the learner's net",
+       "sub": "M0020 to M0083"
+      },
+      {
+       "id": "gaunt",
+       "label": "the gauntlet",
+       "sub": "24 files"
+      },
+      {
+       "id": "brain",
+       "label": "OneNetBrain",
+       "sub": "ready_goal"
+      }
+     ],
+     "links": [
+      {
+       "from": "trial",
+       "to": "decide",
+       "label": "P3 to P5"
+      },
+      {
+       "from": "decide",
+       "to": "route",
+       "label": "the goal"
+      },
+      {
+       "from": "route",
+       "to": "net",
+       "label": "senses"
+      },
+      {
+       "from": "decide",
+       "to": "gaunt",
+       "label": "A/B"
+      },
+      {
+       "from": "decide",
+       "to": "brain",
+       "label": "same rule"
+      }
+     ],
+     "system": "crucible and treadcore",
+     "formulas": [
+      [
+       "P and D and not F, and (a ≤ 45 or s ≤ 4)",
+       "go home: one shell ends it, or 4 shells"
+      ],
+      [
+       "a ≥ 0.9A and s = 24",
+       "ready: 90% armor and a full gun"
+      ],
+      [
+       "r = t₁ / t₀ = 90.8 / 31.7 ≈ 2.9",
+       "CLEARANCE's cost in play time, Table II"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One trip home, message by message",
+     "caption": "UML sequence, the innermost level: READY reads the learner's armor and shells, sends the route home, and sends it back when it is ready.",
+     "lifelines": [
+      {
+       "id": "l",
+       "label": "the learner"
+      },
+      {
+       "id": "r",
+       "label": "READY"
+      },
+      {
+       "id": "route",
+       "label": "the route"
+      },
+      {
+       "id": "d",
+       "label": "its depot"
+      },
+      {
+       "id": "c",
+       "label": "the castle"
+      }
+     ],
+     "messages": [
+      {
+       "from": "l",
+       "to": "r",
+       "label": "armor a, shells s"
+      },
+      {
+       "from": "r",
+       "to": "route",
+       "label": "a ≤ 45: goal the depot"
+      },
+      {
+       "from": "route",
+       "to": "l",
+       "label": "drive home",
+       "reply": true
+      },
+      {
+       "from": "d",
+       "to": "l",
+       "label": "mend and rearm"
+      },
+      {
+       "from": "l",
+       "to": "r",
+       "label": "a ≥ 0.9A, s = 24"
+      },
+      {
+       "from": "r",
+       "to": "route",
+       "label": "ready: goal the pillbox"
+      },
+      {
+       "from": "l",
+       "to": "c",
+       "label": "fight at the gate"
+      },
+      {
+       "from": "c",
+       "to": "l",
+       "label": "felled: house taken",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "a ≤ d, d = 45",
+       "one shell of the guard's ends it"
+      ],
+      [
+       "a = 40 after the delivery",
+       "on P3 before READY: the first shell ended it"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The trials ran in orrery's gen_trial.py on the GPU maze home's twelve generations, M0020 to M0083, 8 runs each, the same seed, with --home naming the build trial 0018 used. Each form of the rule was its own trial on P3, the empty gun, and P4, the siege: READY off (trial 0023), home whenever low (0024), never from a fight (0027), and as built (0028); on P5, the endless siege, a run also counts the pillboxes taken after the house. Trial 0018 traced every run from the delivery to its end. The A/B of main's crucible against the branch's played M0083, 256 runs a file, on calber, on all 24 gauntlet files. The route's cost was measured as one generation of the islands' own run played on calber's card beside its training segment (so the ratios are the measure), and pull request #5 as one generation on boburner and on whitewolf.",
+  "table": {
+   "head": [
+    "Measure",
+    "Before",
+    "As built"
+   ],
+   "rows": [
+    [
+     "P3's house taken, runs of 96 (READY off, trial 0023; as built, 0028)",
+     "0",
+     "80"
+    ],
+    [
+     "P3, generations that take the house",
+     "0 of 12",
+     "11 of 12"
+    ],
+    [
+     "P4's house taken, runs of 96",
+     "15",
+     "15"
+    ],
+    [
+     "P5's pillboxes taken after the house",
+     "32",
+     "68"
+    ],
+    [
+     "M0082's pillboxes on P5",
+     "8",
+     "23"
+    ],
+    [
+     "Gauntlet, mean share (M0083, 256 runs a file)",
+     "0.843",
+     "0.843"
+    ],
+    [
+     "One generation, boburner, before and after pull request #5",
+     "194.3 s",
+     "108.1 s"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Houses taken under each form of the rule",
+    "caption": "Test data: the runs of 96 that took the house on P3 and P4, with READY off, home whenever low, never from a fight, and as built.",
+    "unit": "runs",
+    "bars": [
+     {
+      "label": "P3, off",
+      "value": 0
+     },
+     {
+      "label": "P3, home when low",
+      "value": 0
+     },
+     {
+      "label": "P3, not from a fight",
+      "value": 80
+     },
+     {
+      "label": "P3, as built",
+      "value": 80
+     },
+     {
+      "label": "P4, off",
+      "value": 15
+     },
+     {
+      "label": "P4, home when low",
+      "value": 0
+     },
+     {
+      "label": "P4, not from a fight",
+      "value": 12
+     },
+     {
+      "label": "P4, as built",
+      "value": 15
+     }
+    ],
+    "ref": {
+     "value": 96,
+     "label": "all 96 runs"
+    }
+   },
+   {
+    "kind": "bars",
+    "title": "One generation's play time, by build",
+    "caption": "Test data, Table II: one generation's play time on calber for four builds; the hull's route triples it, and NEAR adds a third.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "before crucible-pac",
+      "value": 30.9
+     },
+     {
+      "label": "main, CLEARANCE off",
+      "value": 31.7
+     },
+     {
+      "label": "CLEARANCE on",
+      "value": 90.8
+     },
+     {
+      "label": "CLEARANCE and NEAR",
+      "value": 118.9,
+      "note": "118.9 s, since 16:02"
+     }
+    ]
+   }
+  ],
+  "simulation": "The trials are themselves simulations: crucible plays each map on the GPU, 8 runs for each of twelve generations on one seed. Neither chart is a new run. Fig. T1 is a replay of the trials' counts in Sections V and VI (Fig. 3), and Fig. T2 a replay of the measured play times in Table II. The report's computed figures are ratios of those times: CLEARANCE's 90.8 / 31.7 ≈ 2.9, NEAR's 118.9 / 90.8 ≈ 1.3, and pull request #5's 1 − 108.1 / 194.3 ≈ 0.44."
+ },
+ "sections": [
+  {
+   "heading": "I. What was asked",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The fourth stage no generation takes",
+     "caption": "The big picture of Section I: the backlog's first item is P3's house, which no generation takes, and Paul says start.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "The backlog's first item"
+      },
+      {
+       "icon": "house",
+       "label": "P3's house, never taken"
+      },
+      {
+       "icon": "person",
+       "label": "Paul: start on P3"
+      },
+      {
+       "icon": "search",
+       "label": "A trace first"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The order of work",
+     "caption": "UML activity of the order of work: a trace first, then a change behind a switch, the trial, and the gauntlet against main.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Read a trace",
+       "kind": "start"
+      },
+      {
+       "id": "sw",
+       "label": "A change behind a switch",
+       "kind": "action",
+       "sub": "READY"
+      },
+      {
+       "id": "tr",
+       "label": "The trial",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "The gauntlet",
+       "kind": "action",
+       "sub": "24 files"
+      },
+      {
+       "id": "e",
+       "label": "Against main",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "sw"
+      },
+      {
+       "from": "sw",
+       "to": "tr"
+      },
+      {
+       "from": "tr",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Where this stands in the plan",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Taking the House gave the learner",
+     "caption": "What the report before this one gave the learner: crates of shells, pay for each shell, the smelter, the guard first, and the watchdog.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "Crates of shells"
+      },
+      {
+       "icon": "star",
+       "label": "Pay for each shell"
+      },
+      {
+       "icon": "flame",
+       "label": "The smelter"
+      },
+      {
+       "icon": "shield",
+       "label": "The guard first"
+      },
+      {
+       "icon": "clock",
+       "label": "The gate's watchdog"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Generations that took the house before READY",
+     "caption": "Before this report: seven generations took the house on P4, the siege, and none on P3, the empty gun.",
+     "unit": "generations",
+     "bars": [
+      {
+       "label": "P4, the siege",
+       "value": 7
+      },
+      {
+       "label": "P3, the empty gun",
+       "value": 0
+      }
+     ],
+     "ref": {
+      "value": 12,
+      "label": "twelve generations"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "III. Why no generation took the house",
+   "after": "*Fig. 1. M0082's run 0 on P3",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A traced run on P3, after the delivery",
+     "caption": "UML sequence of a traced run: no mend at the depot, 40 armor at the gate, the castle's shell of 45, and then an empty gun.",
+     "lifelines": [
+      {
+       "id": "l",
+       "label": "the learner"
+      },
+      {
+       "id": "d",
+       "label": "its depot"
+      },
+      {
+       "id": "f",
+       "label": "the file"
+      },
+      {
+       "id": "c",
+       "label": "the castle"
+      }
+     ],
+     "messages": [
+      {
+       "from": "l",
+       "to": "d",
+       "label": "eighth ore delivered"
+      },
+      {
+       "from": "d",
+       "to": "l",
+       "label": "no mend: 2.6 to 3 tiles",
+       "reply": true
+      },
+      {
+       "from": "l",
+       "to": "c",
+       "label": "for the house, 40 armor"
+      },
+      {
+       "from": "c",
+       "to": "l",
+       "label": "first shell, 45: falls",
+       "reply": true
+      },
+      {
+       "from": "f",
+       "to": "l",
+       "label": "last chance: no shells"
+      },
+      {
+       "from": "l",
+       "to": "c",
+       "label": "fires an empty gun"
+      },
+      {
+       "from": "c",
+       "to": "l",
+       "label": "shot dead",
+       "reply": true
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Trial 0018: the 96 runs after the delivery",
+     "caption": "Trial 0018's 96 runs: 87 left the delivery with 40 armor, the rest with 25 or 10, and the castle was hurt in only 14.",
+     "unit": "runs",
+     "bars": [
+      {
+       "label": "left with 40 armor",
+       "value": 87
+      },
+      {
+       "label": "left with 25 or 10",
+       "value": 9
+      },
+      {
+       "label": "castle hurt",
+       "value": 14
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The rule, the values, and why",
+   "after": "*Fig. 2. The rule each step",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "READY, each step of 0.1 s",
+     "caption": "UML activity of the rule each step: a standing pillbox and a depot, no fight, and one shell or four shells from the end send the route home.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Each step",
+       "kind": "start"
+      },
+      {
+       "id": "d1",
+       "label": "Pillbox, depot, no fight?",
+       "kind": "decision"
+      },
+      {
+       "id": "d2",
+       "label": "One shell, or 4 shells?",
+       "kind": "decision"
+      },
+      {
+       "id": "home",
+       "label": "Route to the depot",
+       "kind": "action",
+       "sub": "until 90%, 24"
+      },
+      {
+       "id": "keep",
+       "label": "Route to the pillbox",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Next step",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "keep",
+       "label": "no"
+      },
+      {
+       "from": "d2",
+       "to": "home",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "keep",
+       "label": "no"
+      },
+      {
+       "from": "home",
+       "to": "e"
+      },
+      {
+       "from": "keep",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The values, and where each comes from",
+     "caption": "UML components of the values: the guard's one shell and four shells send it home; ninety percent and a full gun call it ready.",
+     "parts": [
+      {
+       "id": "ready",
+       "label": "READY",
+       "sub": "R_READY=0 as before"
+      },
+      {
+       "id": "dmg",
+       "label": "DAMAGE, 45",
+       "sub": "the guard's shell"
+      },
+      {
+       "id": "low",
+       "label": "4 shells",
+       "sub": "LOW_SHELLS"
+      },
+      {
+       "id": "mend",
+       "label": "90% armor",
+       "sub": "MEND_FULL"
+      },
+      {
+       "id": "gun",
+       "label": "a full gun",
+       "sub": "24 shells"
+      },
+      {
+       "id": "cmd",
+       "label": "the Commander",
+       "sub": "needs_home"
+      }
+     ],
+     "links": [
+      {
+       "from": "dmg",
+       "to": "ready",
+       "label": "home at"
+      },
+      {
+       "from": "low",
+       "to": "ready",
+       "label": "home at"
+      },
+      {
+       "from": "mend",
+       "to": "ready",
+       "label": "ready at"
+      },
+      {
+       "from": "gun",
+       "to": "ready",
+       "label": "ready at"
+      },
+      {
+       "from": "cmd",
+       "to": "ready",
+       "label": "the same rule"
+      }
+     ],
+     "system": "crucible's READY"
+    }
+   ]
+  },
+  {
+   "heading": "V. Two forms that failed",
+   "after": "*Fig. 3. The three trial maps",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "Three forms of the rule",
+     "caption": "UML states of the rule's three forms: home whenever low, then never from a fight, then only while the pillbox stands.",
+     "states": [
+      {
+       "id": "f1",
+       "label": "Home whenever low",
+       "initial": true
+      },
+      {
+       "id": "f2",
+       "label": "Never from a fight"
+      },
+      {
+       "id": "f3",
+       "label": "Only while it stands",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "f1",
+       "to": "f2",
+       "label": "P4: none"
+      },
+      {
+       "from": "f2",
+       "to": "f3",
+       "label": "P4: 3 lost"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "P4's house under each form",
+     "caption": "P4's house under each form: fifteen runs with READY off, none home whenever low, twelve never from a fight, and fifteen as built.",
+     "unit": "runs",
+     "bars": [
+      {
+       "label": "READY off",
+       "value": 15
+      },
+      {
+       "label": "home whenever low",
+       "value": 0
+      },
+      {
+       "label": "never from a fight",
+       "value": 12
+      },
+      {
+       "label": "as built",
+       "value": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What it changed",
+   "after": "*Fig. 4. Each generation's runs",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "M0082's run: the house falls a life at a time",
+     "caption": "UML sequence of M0082's run as built: home first, a trade of shells, a fall, a rearm, and the castle, the pillbox and the house in turn.",
+     "lifelines": [
+      {
+       "id": "l",
+       "label": "the learner"
+      },
+      {
+       "id": "d",
+       "label": "its depot"
+      },
+      {
+       "id": "c",
+       "label": "the castle"
+      },
+      {
+       "id": "p",
+       "label": "the pillbox"
+      }
+     ],
+     "messages": [
+      {
+       "from": "l",
+       "to": "d",
+       "label": "home: 76 armor by 85 s"
+      },
+      {
+       "from": "l",
+       "to": "c",
+       "label": "trade shells to 10 each"
+      },
+      {
+       "from": "c",
+       "to": "l",
+       "label": "the learner falls",
+       "reply": true
+      },
+      {
+       "from": "d",
+       "to": "l",
+       "label": "rearmed by 135 s",
+       "reply": true
+      },
+      {
+       "from": "l",
+       "to": "c",
+       "label": "one shell: falls, 151 s"
+      },
+      {
+       "from": "l",
+       "to": "p",
+       "label": "the pillbox follows"
+      },
+      {
+       "from": "p",
+       "to": "l",
+       "label": "house taken, 163 s",
+       "reply": true
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "P5's pillboxes after the house",
+     "caption": "On P5, the endless siege, the generations take 68 pillboxes after the house against 32, and M0082 takes 23 against 8.",
+     "unit": "pillboxes",
+     "bars": [
+      {
+       "label": "all, READY off",
+       "value": 32
+      },
+      {
+       "label": "all, as built",
+       "value": 68
+      },
+      {
+       "label": "M0082, off",
+       "value": 8
+      },
+      {
+       "label": "M0082, as built",
+       "value": 23
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. What the gauntlet says",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The A/B on the gauntlet",
+     "caption": "UML components of the A/B: main's crucible and the branch's play the same net on the 24 files, and read the same to the bit.",
+     "parts": [
+      {
+       "id": "main",
+       "label": "main's crucible"
+      },
+      {
+       "id": "branch",
+       "label": "the branch's crucible",
+       "sub": "READY on"
+      },
+      {
+       "id": "net",
+       "label": "M0083",
+       "sub": "256 runs a file"
+      },
+      {
+       "id": "files",
+       "label": "24 gauntlet files",
+       "sub": "no depot"
+      },
+      {
+       "id": "share",
+       "label": "mean share 0.843",
+       "sub": "both, to the bit"
+      }
+     ],
+     "links": [
+      {
+       "from": "main",
+       "to": "files",
+       "label": "plays"
+      },
+      {
+       "from": "branch",
+       "to": "files",
+       "label": "plays"
+      },
+      {
+       "from": "net",
+       "to": "files",
+       "label": "on calber"
+      },
+      {
+       "from": "files",
+       "to": "share",
+       "label": "reads"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Why READY cannot act there",
+     "caption": "No gauntlet file gives the learner a depot, so READY cannot act; the files read the same, and every test passes.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "24 files, no depot"
+      },
+      {
+       "icon": "lock",
+       "label": "READY cannot act"
+      },
+      {
+       "icon": "check",
+       "label": "0.843 both, to the bit"
+      },
+      {
+       "icon": "code",
+       "label": "Brain 204, sim 76, client 34"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. A cost found on the way",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "calber's play time a generation, by segment",
+     "caption": "calber's island log: about 14 seconds a generation up to segment 4315, then 79.7 in 4316 and up to 85 in 4322.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "segments 4300 to 4315",
+       "value": 14.8,
+       "note": "14.1 to 14.8 s"
+      },
+      {
+       "label": "segment 4316",
+       "value": 79.7
+      },
+      {
+       "label": "segment 4322",
+       "value": 85,
+       "note": "55 to 85 s"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Dividing the cost",
+     "caption": "UML activity of the measurement: one generation of the islands' own run, played on calber's card for each build, read as ratios.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The islands' own run",
+       "kind": "start"
+      },
+      {
+       "id": "pop",
+       "label": "Its population",
+       "kind": "action",
+       "sub": "island.state"
+      },
+      {
+       "id": "lad",
+       "label": "Its ladder, 24 tasks",
+       "kind": "action",
+       "sub": "eps 256"
+      },
+      {
+       "id": "play",
+       "label": "Play one generation",
+       "kind": "action",
+       "sub": "shared card"
+      },
+      {
+       "id": "b",
+       "label": "Each of four builds",
+       "kind": "action",
+       "sub": "Table II"
+      },
+      {
+       "id": "e",
+       "label": "The ratios",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "pop"
+      },
+      {
+       "from": "pop",
+       "to": "lad"
+      },
+      {
+       "from": "lad",
+       "to": "play"
+      },
+      {
+       "from": "play",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. What went where",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What went where",
+     "caption": "UML components of where the work went: READY and the route's cost on treadcore's branch, in its pull request, and orrery's tools and this report.",
+     "parts": [
+      {
+       "id": "ready",
+       "label": "READY",
+       "sub": "13e1f07"
+      },
+      {
+       "id": "cost",
+       "label": "the route's cost",
+       "sub": "1649cb9, LR 166"
+      },
+      {
+       "id": "br",
+       "label": "crucible-ready",
+       "sub": "treadcore branch"
+      },
+      {
+       "id": "pr",
+       "label": "pull request #4",
+       "sub": "stacked on #3"
+      },
+      {
+       "id": "gt",
+       "label": "gen_trial.py",
+       "sub": "--home"
+      },
+      {
+       "id": "rp",
+       "label": "ready.py",
+       "sub": "numbers, figures"
+      },
+      {
+       "id": "doc",
+       "label": "this report",
+       "sub": "figures, films"
+      }
+     ],
+     "links": [
+      {
+       "from": "ready",
+       "to": "br"
+      },
+      {
+       "from": "cost",
+       "to": "br"
+      },
+      {
+       "from": "br",
+       "to": "pr",
+       "label": "Paul's to merge"
+      },
+      {
+       "from": "gt",
+       "to": "doc",
+       "label": "trials"
+      },
+      {
+       "from": "rp",
+       "to": "doc",
+       "label": "figures"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Two repositories, one decision",
+     "caption": "treadcore holds the rule on a branch for Paul to merge, the third pull request first; orrery holds the tools and this report.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "treadcore: READY"
+      },
+      {
+       "icon": "list",
+       "label": "Pull request #4"
+      },
+      {
+       "icon": "person",
+       "label": "Paul's to merge"
+      },
+      {
+       "icon": "document",
+       "label": "orrery: tools, report"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Paul's to decide",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "From the merges to the islands",
+     "caption": "UML activity of the first decision: three merges in order, then a version change carries READY to the islands.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Merge pull request #3",
+       "kind": "start"
+      },
+      {
+       "id": "m4",
+       "label": "Merge #4: READY",
+       "kind": "action"
+      },
+      {
+       "id": "m5",
+       "label": "Merge #5: the route",
+       "kind": "action"
+      },
+      {
+       "id": "v",
+       "label": "A version change",
+       "kind": "action",
+       "sub": "brain-3"
+      },
+      {
+       "id": "pull",
+       "label": "Pull the islands' checkout",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Islands train with READY",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "m4"
+      },
+      {
+       "from": "m4",
+       "to": "m5"
+      },
+      {
+       "from": "m5",
+       "to": "v"
+      },
+      {
+       "from": "v",
+       "to": "pull"
+      },
+      {
+       "from": "pull",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Paul's four decisions",
+     "caption": "The big picture of what is Paul's: the merges, the trial maps into training, a castle that mends, and the route's cost.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "Merge 3, 4, 5"
+      },
+      {
+       "icon": "map",
+       "label": "P1 to P5 into training"
+      },
+      {
+       "icon": "shield",
+       "label": "A castle that mends?"
+      },
+      {
+       "icon": "clock",
+       "label": "The route's cost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**Home whenever low** (trial 0024).",
+   "done": "the first form turned home mid-fight",
+   "next": "the second form stays in the fight",
+   "icon": "shield"
+  },
+  {
+   "after": "On P3, eleven generations take the house",
+   "done": "P3's house, taken a life at a time",
+   "next": "P4 and P5, as built",
+   "icon": "house"
+  },
+  {
+   "after": "None of crucible's 24 gauntlet files gives",
+   "done": "the gauntlet reads as main's to the bit",
+   "next": "which generations the trials used",
+   "icon": "check"
+  },
+  {
+   "after": "The hull's route, `CLEARANCE`, triples",
+   "done": "where the islands' time went",
+   "next": "the fix, the same night",
+   "icon": "wrench"
+  }
+ ],
+ "update": "Later work changed parts of this story. treadcore's pull requests #3, #4 and #5 were merged on the morning of 4 December (main at f45bf75). Each segment then still shipped the live crucible source, so READY and the route's speedup reached the islands that morning without the version change of Section X; later that day, on Paul's decision D3, brain-3 was made the pin of the islands' crucible source, so a change on main now reaches them only by a version change: see *Where the Tank Looks*, 4 December 2026. The route's cost is not all gone: the plan's RT1 (`docs/plan.md`) records a generation on whitewolf at 90.5 s against 49.6 s without CLEARANCE, and a best-first route that answered the same was dropped as 14% slower on the card. P1 to P5 are not yet in training: the plan's D9 moves them into crucible's `gauntlet/` after G1, Paul's decision on the ATTEND trial. The backlog cited in Section I, `docs/prompt-backlog.md`, was folded into `docs/plan.md` on 4 December and removed."
+}

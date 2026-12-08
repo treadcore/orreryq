@@ -1235,6 +1235,16 @@
   "page_built": "2026-12-07 20:10",
   "ready": "2026-12-07 19:19"
  },
+ "placement-fleet": {
+  "lines": {
+   "blocks": 121,
+   "films": 33,
+   "spoken": 120,
+   "words": 8470
+  },
+  "page": "orrery/docs/placement-fleet-lab-report.html",
+  "page_built": "2026-12-08 06:04"
+ },
  "ram-speed": {
   "lines": {
    "blocks": 119,
@@ -1244,6 +1254,17 @@
   },
   "page": "orrery/docs/ram-speed-lab-report.html",
   "page_built": "2026-12-08 00:55",
+  "ready": true
+ },
+ "ready": {
+  "lines": {
+   "blocks": 75,
+   "films": 30,
+   "spoken": 74,
+   "words": 3707
+  },
+  "page": "orrery/docs/ready-lab-report.html",
+  "page_built": "2026-12-08 06:03",
   "ready": true
  },
  "reopened": {

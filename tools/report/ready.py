@@ -7,7 +7,7 @@ P3 the empty gun and P4 the siege (180 s) with READY off (0023), its first form 
 built (0028); P5 the endless siege (300 s) off (0025), the second form (0026) and as built (0029); and trial 0018,
 the trace that showed why no generation took P3's house. Writes OUT/data.json and the figures:
 
-    fig-lives.html    M0082's run 0 on P3 from its delivery to the end: its armour and the castle's, READY off and on
+    fig-lives.html    M0082's run 0 on P3 from its delivery to the end: its armor and the castle's, READY off and on
     fig-rule.html     the rule, as crucible steps it: going for a standing pillbox, out of a fight, low -> home
     fig-forms.html    the three maps under each form of the rule: off, the first, the second, as built
     fig-gens.html     each generation's runs of 8 that took P3's house, off and as built
@@ -91,7 +91,7 @@ def takes(D, w, m):
 # ---- the figures -------------------------------------------------------------------------------------------------
 
 def fig_lives(D, pf, hm):
-    """Two panels, one y-scale: the learner's armour (blue) and the castle's (orange) from 5 s before the delivery to
+    """Two panels, one y-scale: the learner's armor (blue) and the castle's (orange) from 5 s before the delivery to
     the run's end, READY off and as built; the falls, the trips home and the take marked."""
     W, PH, L, R, T, GAP = 900, 200, 56, 24, 40, 56
     t0 = min(p[0] for w in LIVES[:2] for p in D["lives"][w]["pts"])
@@ -111,7 +111,7 @@ def fig_lives(D, pf, hm):
         pts = lv["pts"]
         ended = lv["lasted"] < t1 - 1 and not any(p[5] >= 4 for p in pts)
         for idx, var, dash in ((1, "--s1", ""), (2, "--s2", ";stroke-dasharray:6 4")):
-            # The learner's line drops to 0 where it fell and starts again at its depot (its armour back to 100);
+            # The learner's line drops to 0 where it fell and starts again at its depot (its armor back to 100);
             # the castle's is dashed, drawn over it, so the two at 100 are both seen.
             seg, segs = [], []
             for i, p in enumerate(pts):
@@ -126,8 +126,8 @@ def fig_lives(D, pf, hm):
             for s in segs:
                 o.append('<polyline points="%s" style="fill:none;stroke:var(%s);stroke-width:2;stroke-linejoin:round%s"/>' % (" ".join(s), var, dash))
         o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" style="stroke:var(--dim);stroke-dasharray:3 3"/>' % (sx(lv["delivered"]), top, sx(lv["delivered"]), top + PH))
-        o.append('<text x="%.1f" y="%.1f" class="tick">delivered, %d armour</text>' % (sx(lv["delivered"]) + 5, sy(0) - 8, next(p[1] for p in pts if p[0] >= lv["delivered"])))
-        # Events: each fall (armour to 0), each take (the stage past 3).
+        o.append('<text x="%.1f" y="%.1f" class="tick">delivered, %d armor</text>' % (sx(lv["delivered"]) + 5, sy(0) - 8, next(p[1] for p in pts if p[0] >= lv["delivered"])))
+        # Events: each fall (armor to 0), each take (the stage past 3).
         for i in range(1, len(pts)):
             a, b = pts[i - 1], pts[i]
             if b[1] > a[1] + 40:
@@ -138,14 +138,14 @@ def fig_lives(D, pf, hm):
                 o.append('<text x="%.1f" y="%.1f" class="tick" text-anchor="end">the house taken, %.0f s</text>' % (sx(b[0]) + 4, sy(100) + 20, b[0]))
         if ended:
             o.append('<text x="%.1f" y="%.1f" class="tick">falls again: the run ends, %.0f s</text>' % (sx(lv["lasted"]) + 6, sy(0) - 8, lv["lasted"]))
-        # The hover layer: a column every half second, both armours and the shells.
+        # The hover layer: a column every half second, both armors and the shells.
         step = (sx(pts[1][0]) - sx(pts[0][0])) if len(pts) > 1 else 4
         for p in pts:
             o.append('<g class="mk"><title>%s</title><rect x="%.1f" y="%d" width="%.1f" height="%d" class="hit"/></g>' % (
-                e("%.1f s: the learner %d armour, %d shells; the castle %d; the house's pillbox %d" % (p[0], p[1], p[3], p[2], p[4])), sx(p[0]) - step / 2, top, step, PH))
+                e("%.1f s: the learner %d armor, %d shells; the castle %d; the house's pillbox %d" % (p[0], p[1], p[3], p[2], p[4])), sx(p[0]) - step / 2, top, step, PH))
     H = T + 2 * PH + GAP + 26
-    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="M0082 on P3: the learner and the castle, armour over time, READY off and on">%s</svg>' % (W, H, "".join(o))
-    key = pf.legend([("var(--s1)", "the learner's armour"), ("var(--s2)", "the castle's armour"), ("var(--s3)", "the house taken")])
+    svg = '<svg viewBox="0 0 %d %d" role="img" aria-label="M0082 on P3: the learner and the castle, armor over time, READY off and on">%s</svg>' % (W, H, "".join(o))
+    key = pf.legend([("var(--s1)", "the learner's armor"), ("var(--s2)", "the castle's armor"), ("var(--s3)", "the house taken")])
     return hm.frame(pf, svg, key)
 
 
@@ -155,9 +155,9 @@ def fig_rule(D, pf, hm):
     o = [hm.DEFS]
     o.append(hm.box(20, 20, 250, 92, "Going for a pillbox?", ["a take or destroy stage, or an", "endless file's next; it stands"]))
     o.append(hm.box(330, 20, 250, 92, "In a fight?", ["the guard alive, in the gun's", "reach, seen, in a clear line"]))
-    o.append(hm.box(640, 20, 240, 92, "Low?", ["the living guard's one shell", "would end it (armour <= 45),", "or 4 shells or fewer"]))
-    o.append(hm.box(640, 170, 240, 92, "Home first", ["the route goes to its depot:", "4 armour a half second,", "a shell a second (two with stock)"], "box-on"))
-    o.append(hm.box(330, 170, 250, 92, "Ready?", ["90% of its armour (while the", "guard lives) and a full gun, 24"]))
+    o.append(hm.box(640, 20, 240, 92, "Low?", ["the living guard's one shell", "would end it (armor <= 45),", "or 4 shells or fewer"]))
+    o.append(hm.box(640, 170, 240, 92, "Home first", ["the route goes to its depot:", "4 armor a half second,", "a shell a second (two with stock)"], "box-on"))
+    o.append(hm.box(330, 170, 250, 92, "Ready?", ["90% of its armor (while the", "guard lives) and a full gun, 24"]))
     o.append(hm.box(20, 170, 250, 92, "To the pillbox", ["the rules' errand, as before;", "the guard first (GUARD_FIRST)"], "box-ok"))
     o.append('<path d="M270,66 L328,66" class="arr"/><text x="282" y="58" class="t-s">yes</text>')
     o.append('<path d="M580,66 L638,66" class="arr"/><text x="592" y="58" class="t-s">no</text>')

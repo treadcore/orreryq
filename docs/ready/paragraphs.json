@@ -1,0 +1,420 @@
+[
+ {
+  "after": "Trial 0018 traced twelve generations, M0020 to M0083",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Delivered, but not mended",
+    "caption": "Every run delivered its ore 2.6 to 3 tiles away, too far to mend, and left for the gate hurt.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Ore at the depot"
+     },
+     {
+      "icon": "cross",
+      "label": "Too far to mend"
+     },
+     {
+      "icon": "battery",
+      "label": "40 armor left"
+     },
+     {
+      "icon": "flame",
+      "label": "Castle fires first"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The last chance, empty",
+    "caption": "Raised with the file's load, which on P3 is no shells, it parked at the gate and fired an empty gun.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Risen, no shells"
+     },
+     {
+      "icon": "target",
+      "label": "Parked at the gate"
+     },
+     {
+      "icon": "cross",
+      "label": "Empty gun, shot dead"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table I. crucible's `READY`.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The game already does it",
+    "caption": "treadcore's Commander already goes home when low, and OneNetBrain now does the same before a pillbox.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Commander: home when low"
+     },
+     {
+      "icon": "brain",
+      "label": "OneNetBrain: the same"
+     },
+     {
+      "icon": "house",
+      "label": "Before a pillbox"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Home whenever low** (trial 0024).",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Home whenever low, on P4",
+    "caption": "At the castle with 85 armor, one shell left 40, and the learner turned home before it fired back.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "85 armor at the castle"
+     },
+     {
+      "icon": "flame",
+      "label": "One shell: 40 left"
+     },
+     {
+      "icon": "arrow",
+      "label": "Home, not firing"
+     },
+     {
+      "icon": "cross",
+      "label": "Castle stands at 100"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Without READY: two lives",
+    "caption": "The runs that took the house without READY used two lives: the first traded the castle down, the second finished it.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "First life trades down"
+     },
+     {
+      "icon": "tank",
+      "label": "Second life finishes"
+     },
+     {
+      "icon": "trophy",
+      "label": "House taken"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Never from a fight** (trial 0027).",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Never from a fight",
+    "caption": "Staying in the fight took P3's house in 80 runs, but P4's in 12: three learners went home from rubble and fell.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "P3: 80 runs"
+     },
+     {
+      "icon": "shield",
+      "label": "P4: 12, not 15"
+     },
+     {
+      "icon": "box",
+      "label": "4 shells, on rubble"
+     },
+     {
+      "icon": "cross",
+      "label": "Home, falls on the way"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Only while it stands",
+    "caption": "A felled pillbox is not a fight, so the rule now asks that the pillbox stand.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Felled pillbox: no fight"
+     },
+     {
+      "icon": "check",
+      "label": "Rule: it must stand"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "On P3, eleven generations take the house",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Eleven of twelve",
+    "caption": "Eleven generations take the house; M0054 is still rearming for its second trip when the 180 s end.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "Eleven take the house"
+     },
+     {
+      "icon": "clock",
+      "label": "M0054: out of time"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "M0082, a life at a time",
+    "caption": "M0082 goes home first, trades down to 10, falls, rearms by 135 s, and takes the house at 163 s.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Home: 76 armor"
+     },
+     {
+      "icon": "flame",
+      "label": "Trade down to 10"
+     },
+     {
+      "icon": "loop",
+      "label": "Rearmed by 135 s"
+     },
+     {
+      "icon": "trophy",
+      "label": "Taken at 163 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "On P4 the house falls in the same 15 runs",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "P4 and P5, as built",
+    "caption": "P4's house falls in the same 15 runs; on P5 the endless learner rearms as well as mends, and takes more.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "P4: the same 15"
+     },
+     {
+      "icon": "star",
+      "label": "P5: 68, not 32"
+     },
+     {
+      "icon": "tank",
+      "label": "M0082: 23, not 8"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "READY off replays the past",
+    "caption": "With READY off, every trial replays the one before it, run for run.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "READY off"
+     },
+     {
+      "icon": "check",
+      "label": "Run for run the same"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The GPU islands have trained in the NEAR home",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Which generations the trials used",
+    "caption": "The NEAR home has no generations of its own yet, so every trial used the maze home's twelve.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Islands: the NEAR home"
+     },
+     {
+      "icon": "clock",
+      "label": "Since brain-2, 16:02"
+     },
+     {
+      "icon": "cross",
+      "label": "No generations yet"
+     },
+     {
+      "icon": "map",
+      "label": "Trials: the maze home"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The hull's route, `CLEARANCE`, triples",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the hull's route costs",
+    "caption": "The hull's route asks for a clear path along the field's path and the cells in sight, and triples a generation's cost.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Hull test on the path"
+     },
+     {
+      "icon": "eye",
+      "label": "Cells in sight"
+     },
+     {
+      "icon": "clock",
+      "label": "Three times the cost"
+     },
+     {
+      "icon": "cross",
+      "label": "A quarter of the rate"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "What it bought: time on walls",
+    "caption": "What CLEARANCE bought, from Halfway to One Net: 69 s of 120 pressed on walls fell to 7.7.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "pressed on walls, before",
+      "value": 69
+     },
+     {
+      "label": "with CLEARANCE",
+      "value": 7.7
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Fixed, the same night**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Fixed the same night",
+    "caption": "A counting build found 694 million hull tests a generation; now each wall is asked only along its own stretch.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "A counting build"
+     },
+     {
+      "icon": "bug",
+      "label": "694 million tests"
+     },
+     {
+      "icon": "wrench",
+      "label": "Each wall, its stretch"
+     },
+     {
+      "icon": "check",
+      "label": "Bend only if changed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Every answer is main's byte for byte",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "One generation, before and after",
+    "caption": "One generation of the islands' own run, before and after the fix: 44% less time on both machines.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "boburner, before",
+      "value": 194.3,
+      "note": "194.3 s"
+     },
+     {
+      "label": "boburner, after",
+      "value": 108.1,
+      "note": "108.1 s"
+     },
+     {
+      "label": "whitewolf, before",
+      "value": 160.3,
+      "note": "160.3 s"
+     },
+     {
+      "label": "whitewolf, after",
+      "value": 90.5
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A kept route, dropped",
+    "caption": "A route kept between readings went to 81.3 s, but slowed the tanks through the turns, and was dropped.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Kept route: 81.3 s"
+     },
+     {
+      "icon": "cross",
+      "label": "Fitness 1.51 to 0.90"
+     },
+     {
+      "icon": "cross",
+      "label": "Dropped"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**orrery**: `tools/report/gen_trial.py`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "orrery's part",
+    "caption": "In orrery: the trial runner's home option, the report's numbers and figures, and this report with its films.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "gen_trial.py --home"
+     },
+     {
+      "icon": "chart",
+      "label": "ready.py: the numbers"
+     },
+     {
+      "icon": "film",
+      "label": "This report, its films"
+     }
+    ]
+   }
+  ]
+ }
+]
