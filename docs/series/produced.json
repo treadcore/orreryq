@@ -813,10 +813,11 @@
    "blocks": 114,
    "films": 31,
    "spoken": 110,
-   "words": 4918
+   "words": 4931
   },
   "page": "orrery/docs/hearth-lab-report.html",
-  "page_built": "2026-12-08 04:35"
+  "page_built": "2026-12-08 04:36",
+  "ready": true
  },
  "hearth-regulation": {
   "page": "orrery/docs/hearth-regulation-lab-report.html",

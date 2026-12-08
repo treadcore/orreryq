@@ -1,0 +1,1688 @@
+{
+ "name": "hearth",
+ "category": "the-house",
+ "series_title": "The Fleet as the Hearth",
+ "one_line": "Why a fleet of computers is the house's heater, why the mesh radios on the desk could not read the room, and what each CPU's time constant says.",
+ "prereqs": [
+  "copal-machines",
+  "fleet-orchestration"
+ ],
+ "keywords": [
+  "heat balance",
+  "time constant",
+  "MeshCore",
+  "LilyGo T-Echo",
+  "BME280",
+  "thermal soak",
+  "zone heating",
+  "Geiger counter thermometer"
+ ],
+ "tldr": "None of the three mesh radios on the Mac could read the house's air as they are: the first T-Echo lists only its GPS, the second answered nothing, and the T-Deck knows no MeshCore command; a day later, the Geiger counters' own thermometers were found to read the room, at 26.1 °C. The machines' side was measured instead: CPU time constants from 28 s on boburner to 115 s on saskatchewan, and each other part's lag behind its machine's watts, from 7 minutes to over 2 hours.",
+ "question": "Can the LilyGo mesh radios on the Mac read the house's air, so that the fleet can heat the house by measure, and if not, what should be bought to read each room and the outside?",
+ "summary": "The fleet put 1,228 W into the house at 14:58 on 15 November, all of it heat, and a watt the house needed anyway costs only its electricity less the heating it replaced: nothing against resistance heat on a cold night, two thirds of it against a heat pump. To use that, the house's air must be read, and nothing read it. Three radios on the Mac were asked over USB at 115,200 baud, read-only: the first T-Echo runs MeshCore v1.17.1 as a room server and lists one sensor, its GPS; the second answered nothing; the T-Deck answered \"unknown command\" to every MeshCore command. The repository Paul found, LILYGO-UI/sensors, is for another board and names no temperature or humidity chip. The machines' side was measured instead, from one step each and good to a factor of two: CPU time constants of 28 s on boburner, 55 s on bosporus, 58 s on jaguaribe, 82 s on whitewolf and 115 s on saskatchewan, and each other part's lag behind its machine's watts, from 7 minutes for jaguaribe's chipset to over 2 hours for disks. They are drawn on one browser page and in four panels of Orrery's Heat. The house's side is a model of two rooms and a fan, to be measured by the fleet's own step of about 1.2 kW, and a list of six probes to buy by four roads. On 16 November one of the two Geiger counters was found to carry a thermometer that reads the room: it answered 85.0 °C, which means not read yet, and then 26.1 °C, as its own screen showed.",
+ "passes": [
+  {
+   "text": "Our computers work all day, and while they work they get warm, like a toaster. All that warmth goes into the house. So in winter the computers can be the house's heater: the work gets done and the house gets warm, for the price of one. To do that well, the computers need to know how warm each room is, and how warm it is outside. But nothing in the house was measuring the air. We asked three little radios on the desk whether they could feel how warm it is. One only knew where it was, one said nothing, and one did not understand the question. So we watched how fast each computer's own parts warm up instead, and wrote a shopping list of thermometers. The next day, we found that a radiation counter had a tiny thermometer inside it all along.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Computers that warm a house",
+     "caption": "The big picture: the computers' work makes heat that warms the house, but nothing reads the air, so a shopping list follows.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Computers do the work"
+      },
+      {
+       "icon": "flame",
+       "label": "The work makes heat"
+      },
+      {
+       "icon": "house",
+       "label": "The heat warms the house"
+      },
+      {
+       "icon": "thermometer",
+       "label": "No one reads the air"
+      },
+      {
+       "icon": "list",
+       "label": "So: a shopping list"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Three radios asked, and a surprise",
+     "caption": "A second picture: three radios are asked to feel the air, none can, and the next day a radiation counter turns out to.",
+     "panels": [
+      {
+       "icon": "wave",
+       "label": "Three radios asked"
+      },
+      {
+       "icon": "map",
+       "label": "One knows only where"
+      },
+      {
+       "icon": "cross",
+       "label": "One says nothing"
+      },
+      {
+       "icon": "terminal",
+       "label": "One does not understand"
+      },
+      {
+       "icon": "check",
+       "label": "Next day: a counter can"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties take part. The fleet's machines are the heater: every watt they draw becomes heat in the room, and their watts are recorded every five seconds. The queue runs their work, and its buttons pause and resume it. Orrery, the app on the Mac, shows it all. Paul asks and decides. In order: the queue paused each machine's CPU lanes, let the CPUs sit idle twenty minutes, then gave them work again, and each CPU's temperature gave its time constant, from 28 seconds to 115. Each disk and board was fitted to its machine's watts through one lag, from 7 minutes to over 2 hours. All of it shows on one browser page and in four panels of Orrery's Heat. The three radios gave no thermometer, so the house stays a model, with six probes to buy and five decisions for Paul. A day later, the Geiger counters turned out to carry thermometers.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who takes part, and what each does",
+     "caption": "UML use cases, the outside: Paul, the queue, the machines and Orrery, and what each does in the fleet as the hearth.",
+     "system": "The fleet as the hearth",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "queue",
+       "label": "the queue",
+       "side": "left"
+      },
+      {
+       "id": "machines",
+       "label": "the machines",
+       "side": "right"
+      },
+      {
+       "id": "orrery",
+       "label": "Orrery",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "road",
+       "label": "Choose a sensor road"
+      },
+      {
+       "id": "two",
+       "label": "Give the two numbers"
+      },
+      {
+       "id": "step",
+       "label": "Pause and resume lanes"
+      },
+      {
+       "id": "heat",
+       "label": "Heat the house"
+      },
+      {
+       "id": "record",
+       "label": "Record every 5 seconds"
+      },
+      {
+       "id": "show",
+       "label": "Show the Heat panels"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "road"
+      ],
+      [
+       "paul",
+       "two"
+      ],
+      [
+       "queue",
+       "step"
+      ],
+      [
+       "machines",
+       "heat"
+      ],
+      [
+       "machines",
+       "record"
+      ],
+      [
+       "orrery",
+       "show"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the question to Paul's decisions",
+     "caption": "UML activity, one level in: the radios asked, no thermometer found, so the machines measured and the house modeled.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Paul's question",
+       "kind": "start"
+      },
+      {
+       "id": "ask",
+       "label": "Ask the three radios",
+       "sub": "read-only, over USB",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "A thermometer?",
+       "kind": "decision"
+      },
+      {
+       "id": "room",
+       "label": "Read each room",
+       "sub": "not today",
+       "kind": "action"
+      },
+      {
+       "id": "cpu",
+       "label": "Step and fit each CPU",
+       "sub": "tau, lags; panels",
+       "kind": "action"
+      },
+      {
+       "id": "model",
+       "label": "Model the house",
+       "sub": "six probes to buy",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Paul decides",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "ask"
+      },
+      {
+       "from": "ask",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "room",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "cpu",
+       "label": "no"
+      },
+      {
+       "from": "room",
+       "to": "model"
+      },
+      {
+       "from": "cpu",
+       "to": "model"
+      },
+      {
+       "from": "model",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Each part is a first-order store: heated at P watts, it settles at T_s + P × R and gets there as 1 − exp(−t / τ), with τ = R × C, where T_s is its surroundings' temperature, R its degrees a watt, C its joules a degree and t the time since the step. boburner's step gave R = 0.203 and C = 138, so τ = 28 s; saskatchewan's, 0.059 and 1,941, give 115 s. The house obeys the same law: C_house × dT_in / dt = P_fleet + P_other + P_sun − (T_in − T_out) / R_house, where T_in and T_out are the air inside and outside, and P_other and P_sun the other heat and the sun's. A job's cost is E × price × (1 − f / COP), where E is its energy, f the share of its heat the house wanted, and COP what the other heating gets from a watt.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The record, the fits and the screens",
+     "caption": "UML components, two levels in: the machines and a probe, the collector, the fits and the two screens, and what each hands the next.",
+     "system": "orrery and the queue",
+     "parts": [
+      {
+       "id": "machines",
+       "label": "the machines",
+       "sub": "watts = heat"
+      },
+      {
+       "id": "probe",
+       "label": "a probe's reader",
+       "sub": "/run/fleet-sensors"
+      },
+      {
+       "id": "collector",
+       "label": "fleet-telemetry.sh",
+       "sub": "a line every 5 s"
+      },
+      {
+       "id": "fits",
+       "label": "the fits",
+       "sub": "tau, R, C; lags"
+      },
+      {
+       "id": "screens",
+       "label": "the two screens",
+       "sub": "page; Orrery's Heat"
+      }
+     ],
+     "links": [
+      {
+       "from": "machines",
+       "to": "collector",
+       "label": "temps"
+      },
+      {
+       "from": "probe",
+       "to": "collector",
+       "label": ".kv"
+      },
+      {
+       "from": "collector",
+       "to": "fits",
+       "label": "record"
+      },
+      {
+       "from": "fits",
+       "to": "screens",
+       "label": "json"
+      }
+     ],
+     "formulas": [
+      [
+       "τ = R × C",
+       "time constant: degrees a watt times joules a degree"
+      ],
+      [
+       "T → T_s + P × R",
+       "where a part settles, heated at P watts"
+      ],
+      [
+       "cost = E × price × (1 − f / COP)",
+       "a job's cost, less the heat the house wanted"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "One CPU's step, state by state",
+     "caption": "UML state machine, the innermost level: one CPU's step, from working to paused, idle twenty minutes, working again, and fitted.",
+     "states": [
+      {
+       "id": "work",
+       "label": "Working",
+       "initial": true
+      },
+      {
+       "id": "paused",
+       "label": "Lanes paused"
+      },
+      {
+       "id": "idle",
+       "label": "Idle, cooling"
+      },
+      {
+       "id": "again",
+       "label": "Working again"
+      },
+      {
+       "id": "fit",
+       "label": "Tau, R and C fitted",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "work",
+       "to": "paused",
+       "label": "Pause"
+      },
+      {
+       "from": "paused",
+       "to": "idle",
+       "label": "ends"
+      },
+      {
+       "from": "idle",
+       "to": "again",
+       "label": "Resume"
+      },
+      {
+       "from": "again",
+       "to": "fit",
+       "label": "fit"
+      }
+     ],
+     "formulas": [
+      [
+       "T(t) = T_s + P × R × (1 − exp(−t / τ))",
+       "the move after a step"
+      ],
+      [
+       "0.203 × 138 ≈ 28 s",
+       "boburner: R times C gives its tau"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Three things were measured on 15 November. Each CPU's temperature through one step the queue made with its own buttons: the CPU lanes paused, the job in hand ended, twenty minutes idle, then work again; the step was fitted for the CPU's time constant, its degrees a watt and its joules a degree. Each other thermometer was fitted to its machine's wall watts through one lag, over a record of a line every five seconds 4.5 hours long, and its lag given only where the fit explains 60% of the part's movement. And the three radios were each asked over USB at 115,200 baud, with read-only text. On 16 November a Geiger counter's thermometer was read ten times over five minutes, and nine times in forty seconds inside its count stream.",
+  "table": {
+   "head": [
+    "Machine",
+    "CPU's tau",
+    "degrees a watt",
+    "joules a degree",
+    "settles at, on the watts at 14:58"
+   ],
+   "rows": [
+    [
+     "boburner",
+     "28 s",
+     "0.203",
+     "138",
+     "82"
+    ],
+    [
+     "bosporus",
+     "55 s",
+     "0.120",
+     "461",
+     "69"
+    ],
+    [
+     "jaguaribe",
+     "58 s",
+     "0.046",
+     "1,250",
+     "53"
+    ],
+    [
+     "whitewolf",
+     "82 s",
+     "0.106",
+     "766",
+     "66"
+    ],
+    [
+     "saskatchewan",
+     "115 s",
+     "0.059",
+     "1,941",
+     "52"
+    ],
+    [
+     "calber",
+     "no step fitted yet",
+     "",
+     "",
+     ""
+    ],
+    [
+     "columbia",
+     "no model: its CPU moved inside one sample",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Each CPU's time constant, from one step",
+    "caption": "Test data: each CPU's time constant from one step the queue made, shortest on boburner and longest on saskatchewan.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "boburner",
+      "value": 28,
+      "note": "R 0.203, C 138"
+     },
+     {
+      "label": "bosporus",
+      "value": 55,
+      "note": "104 s at 13:53"
+     },
+     {
+      "label": "jaguaribe",
+      "value": 58,
+      "note": "R 0.046, C 1,250"
+     },
+     {
+      "label": "whitewolf",
+      "value": 82,
+      "note": "162 s before"
+     },
+     {
+      "label": "saskatchewan",
+      "value": 115,
+      "note": "R 0.059, C 1,941"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "A step's move, run forward from each tau",
+    "caption": "Simulation: the share of its move a CPU has made after a step, from the first-order rise, for boburner and saskatchewan.",
+    "x_label": "seconds after the step",
+    "y_label": "% of the move",
+    "series": [
+     {
+      "label": "boburner, tau 28 s",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        30,
+        65.7
+       ],
+       [
+        60,
+        88.3
+       ],
+       [
+        90,
+        96.0
+       ],
+       [
+        120,
+        98.6
+       ],
+       [
+        180,
+        99.8
+       ],
+       [
+        240,
+        100.0
+       ],
+       [
+        300,
+        100.0
+       ]
+      ]
+     },
+     {
+      "label": "saskatchewan, tau 115 s",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        30,
+        23.0
+       ],
+       [
+        60,
+        40.7
+       ],
+       [
+        90,
+        54.3
+       ],
+       [
+        120,
+        64.8
+       ],
+       [
+        180,
+        79.1
+       ],
+       [
+        240,
+        87.6
+       ],
+       [
+        300,
+        92.6
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured time constants in the table above. Fig. T2 is a simulation: Section II's first-order rise, the share of its move a part has made t seconds after a step, 1 − exp(−t / τ), run forward with boburner's τ of 28 s and saskatchewan's of 115 s from the table. One τ gives 63% and five give 99%: two minutes after a step, boburner has made 98.6% of its move and saskatchewan 64.8%."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "after": "1. Can the temperature and humidity probe",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three questions, in Paul's order",
+     "caption": "The section's three questions, in Paul's order: the radio's probe, the cheapest probes, and what the fleet does with them.",
+     "panels": [
+      {
+       "icon": "wave",
+       "label": "Can a radio's probe be read?"
+      },
+      {
+       "icon": "thermometer",
+       "label": "If not, the cheapest probes"
+      },
+      {
+       "icon": "house",
+       "label": "What the fleet does with them"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "How each question is answered",
+     "caption": "UML activity: the radios asked, what is sold read, the house written as a model, and the machines measured by the same arithmetic.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Three questions",
+       "kind": "start"
+      },
+      {
+       "id": "q1",
+       "label": "Ask the radios",
+       "sub": "question 1",
+       "kind": "action"
+      },
+      {
+       "id": "q2",
+       "label": "Read what is sold",
+       "sub": "question 2",
+       "kind": "action"
+      },
+      {
+       "id": "q3",
+       "label": "The house as a model",
+       "sub": "question 3",
+       "kind": "action"
+      },
+      {
+       "id": "m",
+       "label": "Measure the machines",
+       "sub": "same arithmetic",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Answers and a plan",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q1"
+      },
+      {
+       "from": "q1",
+       "to": "q2"
+      },
+      {
+       "from": "q2",
+       "to": "q3"
+      },
+      {
+       "from": "q3",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the reader needs",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four things to know first",
+     "caption": "The four things a reader needs: a machine is a heater, a time constant, the collector, and MeshCore.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "A machine is a heater"
+      },
+      {
+       "icon": "clock",
+       "label": "A time constant"
+      },
+      {
+       "icon": "terminal",
+       "label": "The collector"
+      },
+      {
+       "icon": "wave",
+       "label": "MeshCore"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What goes in comes out",
+     "caption": "A machine is a heater: every watt it draws at the wall leaves it as heat into the room.",
+     "panels": [
+      {
+       "icon": "plug",
+       "label": "Watts in at the wall"
+      },
+      {
+       "icon": "server",
+       "label": "Nothing stored"
+      },
+      {
+       "icon": "flame",
+       "label": "All of it heat"
+      },
+      {
+       "icon": "house",
+       "label": "Into the room"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. What goes in comes out, and what a computation then costs",
+   "after": "E is the job's energy.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The house's heat balance",
+     "caption": "UML components: the house's air warmed by the fleet, by other heat and by the sun, and losing heat to the outside.",
+     "system": "the house's air",
+     "parts": [
+      {
+       "id": "fleet",
+       "label": "P_fleet",
+       "sub": "known"
+      },
+      {
+       "id": "other",
+       "label": "P_other",
+       "sub": "not measured"
+      },
+      {
+       "id": "sun",
+       "label": "P_sun",
+       "sub": "not measured"
+      },
+      {
+       "id": "air",
+       "label": "the house's air",
+       "sub": "C_house, T_in"
+      },
+      {
+       "id": "out",
+       "label": "outside",
+       "sub": "T_out"
+      }
+     ],
+     "links": [
+      {
+       "from": "fleet",
+       "to": "air",
+       "label": "heat"
+      },
+      {
+       "from": "other",
+       "to": "air",
+       "label": "heat"
+      },
+      {
+       "from": "sun",
+       "to": "air",
+       "label": "heat"
+      },
+      {
+       "from": "air",
+       "to": "out",
+       "label": "loss"
+      }
+     ],
+     "formulas": [
+      [
+       "C_house × dT_in/dt = P_in − (T_in − T_out)/R_house",
+       "the house's air, to first order"
+      ],
+      [
+       "P_in = P_fleet + P_other + P_sun",
+       "three heaters: only the fleet's is known"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "What a computation costs, by the hour",
+     "caption": "UML activity: a job's cost by the hour; free against resistance heat on a cold night, two thirds against a heat pump.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A job's energy E",
+       "kind": "start"
+      },
+      {
+       "id": "dec",
+       "label": "Hour and heating?",
+       "kind": "decision"
+      },
+      {
+       "id": "free",
+       "label": "Free",
+       "sub": "resistance heat",
+       "kind": "action"
+      },
+      {
+       "id": "third",
+       "label": "Two thirds",
+       "sub": "a heat pump",
+       "kind": "action"
+      },
+      {
+       "id": "all",
+       "label": "All of it",
+       "sub": "a warm day",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Run or thin",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "free",
+       "label": "COP 1"
+      },
+      {
+       "from": "dec",
+       "to": "third",
+       "label": "COP 3"
+      },
+      {
+       "from": "dec",
+       "to": "all",
+       "label": "f 0"
+      },
+      {
+       "from": "free",
+       "to": "e"
+      },
+      {
+       "from": "third",
+       "to": "e"
+      },
+      {
+       "from": "all",
+       "to": "e"
+      }
+     ],
+     "note": "On a cold night f is 1; on a warm day f is 0."
+    }
+   ]
+  },
+  {
+   "heading": "IV. The machines' side, measured today",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The step the queue made, machine by machine",
+     "caption": "UML activity: each machine in turn has its CPU lanes paused, sits idle twenty minutes, takes work again, and is fitted.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "One machine",
+       "kind": "start"
+      },
+      {
+       "id": "pause",
+       "label": "Pause its CPU lanes",
+       "sub": "the queue's button",
+       "kind": "action"
+      },
+      {
+       "id": "end",
+       "label": "Job in hand ends",
+       "kind": "action"
+      },
+      {
+       "id": "idle",
+       "label": "CPUs idle",
+       "sub": "twenty minutes",
+       "kind": "action"
+      },
+      {
+       "id": "resume",
+       "label": "Take work again",
+       "kind": "action"
+      },
+      {
+       "id": "fit",
+       "label": "Fit tau, R and C",
+       "sub": "one step each",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "A first reading",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "pause"
+      },
+      {
+       "from": "pause",
+       "to": "end"
+      },
+      {
+       "from": "end",
+       "to": "idle"
+      },
+      {
+       "from": "idle",
+       "to": "resume"
+      },
+      {
+       "from": "resume",
+       "to": "fit"
+      },
+      {
+       "from": "fit",
+       "to": "e"
+      }
+     ],
+     "note": "A card's lane kept working throughout."
+    },
+    {
+     "kind": "bars",
+     "title": "Degrees a watt: how badly each CPU sheds heat",
+     "caption": "Test data from the step table: degrees a watt for each CPU; boburner sheds its heat worst and jaguaribe best.",
+     "unit": "°C/W",
+     "bars": [
+      {
+       "label": "boburner",
+       "value": 0.203
+      },
+      {
+       "label": "bosporus",
+       "value": 0.12
+      },
+      {
+       "label": "jaguaribe",
+       "value": 0.046
+      },
+      {
+       "label": "whitewolf",
+       "value": 0.106
+      },
+      {
+       "label": "saskatchewan",
+       "value": 0.059
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The screens",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who reads the fleet's heat, and where",
+     "caption": "UML use cases: Paul reads the watts and opens a machine; the pull remakes the page; Orrery sorts its four panels.",
+     "system": "The Heat screens",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "pull",
+       "label": "the five-minute pull",
+       "side": "right"
+      },
+      {
+       "id": "orrery",
+       "label": "Orrery",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "watts",
+       "label": "See the fleet's watts"
+      },
+      {
+       "id": "open",
+       "label": "Open a machine's row"
+      },
+      {
+       "id": "pick",
+       "label": "Pick out a part"
+      },
+      {
+       "id": "remake",
+       "label": "Remake the page"
+      },
+      {
+       "id": "sort",
+       "label": "Sort the four panels"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "watts"
+      ],
+      [
+       "paul",
+       "open"
+      ],
+      [
+       "paul",
+       "pick"
+      ],
+      [
+       "pull",
+       "remake"
+      ],
+      [
+       "orrery",
+       "sort"
+      ]
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "From the record to the two screens",
+     "caption": "UML components: the record, the fits, the page made at every pull, and the document Orrery's four Heat panels read.",
+     "parts": [
+      {
+       "id": "rec",
+       "label": "the record",
+       "sub": "telemetry/MACHINE/"
+      },
+      {
+       "id": "thermal",
+       "label": "thermal.py",
+       "sub": "the steps' fits"
+      },
+      {
+       "id": "hp",
+       "label": "heat_page.py",
+       "sub": "each pull"
+      },
+      {
+       "id": "page",
+       "label": "the browser page",
+       "sub": "telemetry.html"
+      },
+      {
+       "id": "tj",
+       "label": "thermal.json",
+       "sub": "QUEUE/plan/"
+      },
+      {
+       "id": "heat",
+       "label": "Orrery, Heat",
+       "sub": "src/heat.rs"
+      }
+     ],
+     "links": [
+      {
+       "from": "rec",
+       "to": "thermal",
+       "label": "the record"
+      },
+      {
+       "from": "rec",
+       "to": "hp",
+       "label": "the record"
+      },
+      {
+       "from": "thermal",
+       "to": "tj",
+       "label": "tau, R, C"
+      },
+      {
+       "from": "hp",
+       "to": "tj",
+       "label": "parts, lags"
+      },
+      {
+       "from": "hp",
+       "to": "page",
+       "label": "the page"
+      },
+      {
+       "from": "tj",
+       "to": "heat",
+       "label": "four panels"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What the three radios answered",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Asking the three radios, read-only",
+     "caption": "UML sequence: the Mac asks each radio in turn; the T-Echo lists its GPS alone, and the T-Deck knows no command.",
+     "lifelines": [
+      {
+       "id": "mac",
+       "label": "the Mac"
+      },
+      {
+       "id": "techo",
+       "label": "T-Echo (2301)"
+      },
+      {
+       "id": "nrf",
+       "label": "nRF52 (241201)"
+      },
+      {
+       "id": "tdeck",
+       "label": "T-Deck (241401)"
+      }
+     ],
+     "messages": [
+      {
+       "from": "mac",
+       "to": "techo",
+       "label": "sensor list"
+      },
+      {
+       "from": "techo",
+       "to": "mac",
+       "label": "1 vars, gps=0",
+       "reply": true
+      },
+      {
+       "from": "mac",
+       "to": "techo",
+       "label": "stats-core"
+      },
+      {
+       "from": "techo",
+       "to": "mac",
+       "label": "4,804 mV, no errors",
+       "reply": true
+      },
+      {
+       "from": "mac",
+       "to": "nrf",
+       "label": "text; one frame"
+      },
+      {
+       "from": "mac",
+       "to": "tdeck",
+       "label": "help"
+      },
+      {
+       "from": "tdeck",
+       "to": "mac",
+       "label": "unknown command",
+       "reply": true
+      }
+     ],
+     "note": "The second board answered nothing."
+    },
+    {
+     "kind": "story",
+     "title": "Why 1,200 baud was never set",
+     "caption": "An nRF52 board opened at 1,200 baud drops into its update mode, so each radio was opened at 115,200 and sent read-only text.",
+     "panels": [
+      {
+       "icon": "usb",
+       "label": "Opened at 115,200 baud"
+      },
+      {
+       "icon": "cross",
+       "label": "Never at 1,200 baud"
+      },
+      {
+       "icon": "box",
+       "label": "1,200: update mode"
+      },
+      {
+       "icon": "check",
+       "label": "Read-only text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. How to get more sensors",
+   "after": "1. **Ask what is already here.**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four roads to a reading",
+     "caption": "Four roads to a reading, in the report's order: the Geiger counters, a sensor on a T-Echo, the mesh, and USB probes.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "1. Ask the Geiger counters"
+      },
+      {
+       "icon": "wave",
+       "label": "2. A BME280 on a T-Echo"
+      },
+      {
+       "icon": "network",
+       "label": "3. The mesh, as a mesh"
+      },
+      {
+       "icon": "usb",
+       "label": "4. USB probes"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Road 2: a breakout on the T-Echo",
+     "caption": "UML activity: road two; a small sensor wired to the T-Echo, read through MeshCore if it finds it, or the radio reflashed.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A BME280 or SHT4x",
+       "kind": "start"
+      },
+      {
+       "id": "wire",
+       "label": "Four wires to I2C",
+       "kind": "action"
+      },
+      {
+       "id": "found",
+       "label": "MeshCore finds it?",
+       "kind": "decision"
+      },
+      {
+       "id": "mesh",
+       "label": "Read through MeshCore",
+       "kind": "action"
+      },
+      {
+       "id": "flash",
+       "label": "Reflash",
+       "sub": "a 30-line sketch",
+       "kind": "action"
+      },
+      {
+       "id": "usb",
+       "label": "A USB thermometer",
+       "sub": "off the mesh",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "A reading",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "wire"
+      },
+      {
+       "from": "wire",
+       "to": "found"
+      },
+      {
+       "from": "found",
+       "to": "mesh",
+       "label": "yes"
+      },
+      {
+       "from": "found",
+       "to": "flash",
+       "label": "no"
+      },
+      {
+       "from": "flash",
+       "to": "usb"
+      },
+      {
+       "from": "mesh",
+       "to": "e"
+      },
+      {
+       "from": "usb",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The house, as the next thing to measure",
+   "after": "P1 and P2 are the watts",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two rooms, a fan and the outside",
+     "caption": "UML components: two rooms, each with its own machines, joined to the outside through their walls and to each other through the fan.",
+     "parts": [
+      {
+       "id": "out",
+       "label": "outside",
+       "sub": "T_out"
+      },
+      {
+       "id": "r1",
+       "label": "room 1",
+       "sub": "C1, T1; P1 watts"
+      },
+      {
+       "id": "r2",
+       "label": "room 2",
+       "sub": "C2, T2; P2 watts"
+      },
+      {
+       "id": "fan",
+       "label": "the fan",
+       "sub": "R12"
+      }
+     ],
+     "links": [
+      {
+       "from": "out",
+       "to": "r1",
+       "label": "R1"
+      },
+      {
+       "from": "out",
+       "to": "r2",
+       "label": "R2"
+      },
+      {
+       "from": "r1",
+       "to": "fan",
+       "label": "T1 − T2"
+      },
+      {
+       "from": "r2",
+       "to": "fan",
+       "label": "T2 − T1"
+      }
+     ],
+     "formulas": [
+      [
+       "C1 × dT1/dt = P1 − (T1 − T_out)/R1 − (T1 − T2)/R12",
+       "room 1: its machines, its walls, the fan"
+      ],
+      [
+       "C2 × dT2/dt = P2 − (T2 − T_out)/R2 − (T2 − T1)/R12",
+       "room 2, the same"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The house's step test, state by state",
+     "caption": "UML state machine: the house's step test; the fleet off on a still night, and the rooms' fall read for the house's figures.",
+     "states": [
+      {
+       "id": "on",
+       "label": "Fleet on",
+       "initial": true
+      },
+      {
+       "id": "off",
+       "label": "Fleet off"
+      },
+      {
+       "id": "fall",
+       "label": "Rooms fall"
+      },
+      {
+       "id": "level",
+       "label": "Near level"
+      },
+      {
+       "id": "known",
+       "label": "Tau, R, C",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "on",
+       "to": "off",
+       "label": "1.2 kW"
+      },
+      {
+       "from": "off",
+       "to": "fall",
+       "label": "hours"
+      },
+      {
+       "from": "fall",
+       "to": "level",
+       "label": "tau"
+      },
+      {
+       "from": "level",
+       "to": "known",
+       "label": "R"
+      }
+     ],
+     "note": "The same test, fan off then on, gives R12."
+    }
+   ]
+  },
+  {
+   "heading": "IX. What Paul decides",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Paul's five decisions",
+     "caption": "The five decisions that are Paul's, from the sensor road to a night with the fleet off.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "Which sensor road"
+      },
+      {
+       "icon": "wave",
+       "label": "Reflash a T-Echo?"
+      },
+      {
+       "icon": "search",
+       "label": "Ask the counters?"
+      },
+      {
+       "icon": "lightning",
+       "label": "Heat source, price"
+      },
+      {
+       "icon": "snow",
+       "label": "A night off?"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What each decision unlocks",
+     "caption": "What the decisions unlock: a sensor road gives a reading, the heating and the price the cost, a night off the house's tau.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "A road: a reading"
+      },
+      {
+       "icon": "flame",
+       "label": "Heat source: the COP"
+      },
+      {
+       "icon": "lightning",
+       "label": "A price: the cost"
+      },
+      {
+       "icon": "snow",
+       "label": "A night off: the house's tau"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. What this report did not do",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What was not done",
+     "caption": "What this report did not do: no room read, no radio written to, two firmwares unknown, no probe bought and no controller built.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "No room read"
+      },
+      {
+       "icon": "wave",
+       "label": "No radio written to"
+      },
+      {
+       "icon": "search",
+       "label": "Two firmwares unknown"
+      },
+      {
+       "icon": "box",
+       "label": "No probe bought"
+      },
+      {
+       "icon": "gear",
+       "label": "No controller built"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "CPU steps, of the seven machines",
+     "caption": "Of the seven machines in the step table, five CPUs were fitted from one step each; calber and columbia were not.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "fitted, one step",
+       "value": 5
+      },
+      {
+       "label": "calber: not yet",
+       "value": 1
+      },
+      {
+       "label": "columbia: no model",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Addendum, 16 November 2026: the Geiger counters read the room",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Asking the GMC-320Re its temperature",
+     "caption": "UML sequence: the counter answers 85 degrees before its thermometer has a reading, then 26.1 ten times, and answers quickly even mid-stream.",
+     "lifelines": [
+      {
+       "id": "mac",
+       "label": "the Mac"
+      },
+      {
+       "id": "gmc",
+       "label": "GMC-320Re 4.26"
+      },
+      {
+       "id": "svc",
+       "label": "radbeeper's service"
+      }
+     ],
+     "messages": [
+      {
+       "from": "mac",
+       "to": "gmc",
+       "label": "temperature? (just plugged in)"
+      },
+      {
+       "from": "gmc",
+       "to": "mac",
+       "label": "85.0 °C: not read yet",
+       "reply": true
+      },
+      {
+       "from": "mac",
+       "to": "gmc",
+       "label": "ten times in 5 min"
+      },
+      {
+       "from": "gmc",
+       "to": "mac",
+       "label": "26.1 °C, as its screen",
+       "reply": true
+      },
+      {
+       "from": "mac",
+       "to": "gmc",
+       "label": "mid-stream, 9 in 40 s"
+      },
+      {
+       "from": "gmc",
+       "to": "mac",
+       "label": "each within 55 ms",
+       "reply": true
+      },
+      {
+       "from": "svc",
+       "to": "gmc",
+       "label": "once a log interval"
+      },
+      {
+       "from": "gmc",
+       "to": "svc",
+       "label": "a reading, to the file",
+       "reply": true
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "From the counter to the fleet's collector",
+     "caption": "UML components: the counter's thermometer, radbeeper's service, its temperature file, radbeeper now, and the fleet's collector.",
+     "parts": [
+      {
+       "id": "gmc",
+       "label": "GMC-320",
+       "sub": "inside its case"
+      },
+      {
+       "id": "svc",
+       "label": "radbeeper's service",
+       "sub": "asks once an interval"
+      },
+      {
+       "id": "tsv",
+       "label": "temperature file",
+       "sub": "temp-SERIAL-YYYY-MM.tsv"
+      },
+      {
+       "id": "now",
+       "label": "radbeeper now",
+       "sub": "counts and temperature"
+      },
+      {
+       "id": "col",
+       "label": "fleet-telemetry.sh",
+       "sub": "room.radXXXX.c"
+      }
+     ],
+     "links": [
+      {
+       "from": "gmc",
+       "to": "svc",
+       "label": "temperature"
+      },
+      {
+       "from": "svc",
+       "to": "tsv",
+       "label": "writes"
+      },
+      {
+       "from": "svc",
+       "to": "now",
+       "label": "serves"
+      },
+      {
+       "from": "svc",
+       "to": "col",
+       "label": "newest reading"
+      }
+     ],
+     "note": "Not yet in use: the services still ran the older radbeeper."
+    }
+   ]
+  }
+ ],
+ "corrections": [],
+ "bridges": [
+  {
+   "after": "The fleet put 1,228 W into the house at 14:58",
+   "done": "the fleet heats, and nothing reads the air",
+   "next": "what was built today instead",
+   "icon": "thermometer"
+  },
+  {
+   "after": "**A time constant.**",
+   "done": "a machine is a heater with a time constant",
+   "next": "how a probe's reading is collected",
+   "icon": "clock"
+  },
+  {
+   "after": "E is the job's energy.",
+   "done": "what a computation costs, by the hour",
+   "next": "the dynamic, and Paul's two numbers",
+   "icon": "scale"
+  },
+  {
+   "after": "Boburner's CPU has the least metal",
+   "done": "each CPU's time constant, from one step",
+   "next": "the soak: the parts that are not CPUs",
+   "icon": "cpu"
+  },
+  {
+   "after": "**The T-Deck does not run MeshCore's command line.**",
+   "done": "what each of the three radios answered",
+   "next": "the repository Paul found, and what is open",
+   "icon": "search"
+  },
+  {
+   "after": "Humidity matters at two of these",
+   "done": "six probes, and where each one goes",
+   "next": "how a reading reaches the screens",
+   "icon": "thermometer"
+  },
+  {
+   "after": "**The fleet is its own step generator.**",
+   "done": "the house's own step test",
+   "next": "the weather, humidity and zones",
+   "icon": "flame"
+  }
+ ],
+ "update": "Later work answered much of what this report left open. On 16 November, *Holding the Room* reports that the thermometers in saskatchewan's two Geiger counters now read the room through radbeeper, and builds the controller this report said could not yet be built: `tools/hearth.py`, which sets the fleet's watts from a target, the room's probes and the outside air at SeaTac. That evening the house's own heating was switched off, and the fleet has been its only heater since. On 17 November, *The Room Turns* read the room's answer to a step of +428 W in the fleet's watts, the house's step test of Section VIII made as a rise: a heat capacity of 3.4 to 4.9 megajoules a degree Celsius. Since 16:44 that day Orrery has held the room at 80 °F by itself (*Keeping the Room*, 18 November). On 27 November, *The House, Measured* fitted ten days of record: C = 6.25 megajoules a degree, a loss of 63 watts a degree, 154 W of heat nothing reads, and a time constant of 27.5 hours; the outside air is now read at Boeing Field (KBFI). On 6 December, *The Soak* found that for the hours the hold acts in, the house holds about twice the heat Orrery had used, 12.3 megajoules a degree against 6.85, and on Paul's word the hold now uses 10 megajoules a degree (docs/plan.md, HT9). No later report, and not the plan, returns to the mesh radios."
+}

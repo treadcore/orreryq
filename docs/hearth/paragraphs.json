@@ -1,0 +1,782 @@
+[
+ {
+  "after": "This report answers the first by asking the radios",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Machines measured, house modeled",
+    "caption": "It also records what today's machine-side measurements found, because the house model uses the same arithmetic.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "Machines: measured today"
+     },
+     {
+      "icon": "scale",
+      "label": "The same arithmetic"
+     },
+     {
+      "icon": "house",
+      "label": "House: a model"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A time constant.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One tau, then five",
+    "caption": "Heated at P watts, a thing settles at its surroundings plus P times R; one tau makes 63% of the move, five make 99%.",
+    "panels": [
+     {
+      "icon": "flame",
+      "label": "Heated at P watts"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Settles at T + P × R"
+     },
+     {
+      "icon": "clock",
+      "label": "One tau: 63%"
+     },
+     {
+      "icon": "check",
+      "label": "Five tau: 99%"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "One law, three sizes",
+    "caption": "A CPU's tau is a minute; a disk's is an hour; a house's is many hours.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "CPU: a minute"
+     },
+     {
+      "icon": "disk",
+      "label": "Disk: an hour"
+     },
+     {
+      "icon": "house",
+      "label": "House: many hours"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The collector.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A probe joins the record",
+    "caption": "A new probe on a Linux machine needs only a reader that writes its reading where the collector looks; the Macs have no collector.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "A probe's reader"
+     },
+     {
+      "icon": "document",
+      "label": "Writes a .kv file"
+     },
+     {
+      "icon": "terminal",
+      "label": "Collector reads it"
+     },
+     {
+      "icon": "clock",
+      "label": "A line every 5 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**MeshCore.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The roles a node takes",
+    "caption": "A MeshCore node is a companion, a repeater, a room server or a sensor; the repeater and room server answer a text command line.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "Companion: with a phone"
+     },
+     {
+      "icon": "network",
+      "label": "Repeater"
+     },
+     {
+      "icon": "server",
+      "label": "Room server"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Sensor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "That is the \"dynamic\" Paul names.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A job's cost, by case",
+    "caption": "Free against resistance heat on a cold night, two thirds of its electricity against a heat pump, all of it on a warm day.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Resistance,\ncold night",
+      "value": 0
+     },
+     {
+      "label": "Heat pump,\ncold night",
+      "value": 67,
+      "note": "two thirds"
+     },
+     {
+      "label": "Warm day",
+      "value": 100
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Run hard, or thin",
+    "caption": "The queue would run the fleet hard when f is 1 and thin it when f is 0; two numbers are Paul's to give.",
+    "panels": [
+     {
+      "icon": "flame",
+      "label": "f is 1: run hard"
+     },
+     {
+      "icon": "sun",
+      "label": "f is 0: thin it"
+     },
+     {
+      "icon": "person",
+      "label": "Two numbers: Paul's"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**These are one step each, and they move.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "One step each, and they move",
+    "caption": "bosporus read 104 s, then 55 s; whitewolf 162 s, then 82 s: first readings, good to a factor of two.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "bosporus\n13:53",
+      "value": 104
+     },
+     {
+      "label": "bosporus\n14:58",
+      "value": 55
+     },
+     {
+      "label": "whitewolf\nfirst",
+      "value": 162
+     },
+     {
+      "label": "whitewolf\nthen",
+      "value": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Boburner's CPU has the least metal",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "boburner, nearest its limit",
+    "caption": "boburner's CPU has the least metal behind it and the worst path to air of the five: it is nearest its limit all day.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "Least metal: 138"
+     },
+     {
+      "icon": "fan",
+      "label": "Worst path to air"
+     },
+     {
+      "icon": "thermometer",
+      "label": "78 of 85 all day"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The soak.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Fitting a part with no step",
+    "caption": "A disk never gets a clean step, so each part is fitted to its machine's watts through one lag, kept where it explains 60%.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "No clean step"
+     },
+     {
+      "icon": "lightning",
+      "label": "Watts through one lag"
+     },
+     {
+      "icon": "clock",
+      "label": "Best lag: how slow"
+     },
+     {
+      "icon": "check",
+      "label": "Kept at 60% explained"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "How far behind the watts",
+    "caption": "Three parts with one figure each from the table: jaguaribe's chipset, bosporus's board and saskatchewan's NVMe.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "jaguaribe\nchipset",
+      "value": 7
+     },
+     {
+      "label": "bosporus\nboard",
+      "value": 15
+     },
+     {
+      "label": "saskatchewan\nNVMe",
+      "value": 95
+     }
+    ],
+    "note": "Disks: 12 minutes to over 2 hours."
+   }
+  ]
+ },
+ {
+  "after": "\"Over 2 h\" means the best lag",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Longer than the record",
+    "caption": "Over 2 h means the best lag was the longest the 4.5-hour record allows; the page recomputes it at every pull.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "A 4.5-hour record"
+     },
+     {
+      "icon": "disk",
+      "label": "Best lag: longest tried"
+     },
+     {
+      "icon": "arrow",
+      "label": "True figure: longer"
+     },
+     {
+      "icon": "loop",
+      "label": "Recomputed every pull"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Orrery, Heat**, under Queue",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where Orrery's Heat lives",
+    "caption": "Orrery's Heat is under Queue, page 20, and under Machines: four panels, each sorted by its own buttons, nothing said on hover.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "Orrery's Heat"
+     },
+     {
+      "icon": "queue",
+      "label": "Queue, page 20"
+     },
+     {
+      "icon": "server",
+      "label": "And under Machines"
+     },
+     {
+      "icon": "eye",
+      "label": "Nothing on hover"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Machines:** by name",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four panels, each sorted",
+    "caption": "Machines, Parts, Watts and Steps, each sorted by its own buttons; a hold under three tau is marked a projection.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Machines: nearest limit"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Parts: hottest, slowest"
+     },
+     {
+      "icon": "lightning",
+      "label": "Watts: the conservation"
+     },
+     {
+      "icon": "chart",
+      "label": "Steps: newest, longest"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The pictures were taken with the program's own frame renderer.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Checked as pictures",
+    "caption": "The pictures were taken with the program's own frame renderer; the panels were not clicked through in the running program.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Its own frame renderer"
+     },
+     {
+      "icon": "camera",
+      "label": "Pictures taken"
+     },
+     {
+      "icon": "cross",
+      "label": "Not clicked through"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The first T-Echo has no thermometer",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why no thermometer shows",
+    "caption": "The BME280 is an option; MeshCore finds the chips its build includes at start; this unit lists its GPS alone.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "BME280: an option"
+     },
+     {
+      "icon": "search",
+      "label": "MeshCore scans I2C"
+     },
+     {
+      "icon": "map",
+      "label": "This list: GPS alone"
+     },
+     {
+      "icon": "document",
+      "label": "The label settles it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The second T-Echo is unread.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A frame sent from memory",
+    "caption": "It may run the companion firmware, whose protocol is binary; one frame drew no answer, which proves nothing.",
+    "panels": [
+     {
+      "icon": "wave",
+      "label": "Maybe companion firmware"
+     },
+     {
+      "icon": "code",
+      "label": "A binary protocol"
+     },
+     {
+      "icon": "cross",
+      "label": "One frame: no answer"
+     },
+     {
+      "icon": "terminal",
+      "label": "meshcore-cli: not here"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The repository Paul found**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The repository Paul found",
+    "caption": "LILYGO-UI/sensors is a diagnostic program for a T-DisplayCM0, and names no temperature or humidity chip.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "LILYGO-UI/sensors"
+     },
+     {
+      "icon": "computer",
+      "label": "For a T-DisplayCM0"
+     },
+     {
+      "icon": "cross",
+      "label": "No temperature chip"
+     },
+     {
+      "icon": "check",
+      "label": "Paul's guess: right"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What was not established:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What is still open",
+    "caption": "Whether MeshCore prints a sensor's reading on the serial line is not known; its telemetry otherwise goes over the mesh.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "sensor get gps: 0"
+     },
+     {
+      "icon": "network",
+      "label": "Telemetry: over the mesh"
+     },
+     {
+      "icon": "box",
+      "label": "Packed as Cayenne LPP"
+     },
+     {
+      "icon": "thermometer",
+      "label": "No thermometer to try"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What to place where**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the probes go",
+    "caption": "Each room at sitting height, outside in the shade, the fleet's intake and exhaust, and the fan between the rooms.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "Each room"
+     },
+     {
+      "icon": "pin",
+      "label": "Outside, shaded"
+     },
+     {
+      "icon": "fan",
+      "label": "Intake and exhaust"
+     },
+     {
+      "icon": "wave",
+      "label": "At the fan"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Humidity matters at two of these",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Six probes, by place",
+    "caption": "Humidity matters at two of these places, one room and outside; six probes cover it.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "the rooms",
+      "value": 2
+     },
+     {
+      "label": "outside",
+      "value": 1
+     },
+     {
+      "label": "intake,\nexhaust",
+      "value": 2
+     },
+     {
+      "label": "the fan",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Whatever is bought, the plumbing exists",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The plumbing already exists",
+    "caption": "A reader that writes a room's reading where the collector looks is drawn on the page and shown in Orrery with no other change.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "A reader writes it"
+     },
+     {
+      "icon": "terminal",
+      "label": "Collector takes it"
+     },
+     {
+      "icon": "chart",
+      "label": "Drawn on the page"
+     },
+     {
+      "icon": "laptop",
+      "label": "Shown in Orrery"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The fleet is its own step generator.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The fleet as a step",
+    "caption": "A step of about 1.2 kW on a still night: the rooms' fall gives the house's tau, and their level gives R.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "Fleet off: 1.2 kW"
+     },
+     {
+      "icon": "snow",
+      "label": "Rooms fall for hours"
+     },
+     {
+      "icon": "clock",
+      "label": "The fall: tau"
+     },
+     {
+      "icon": "scale",
+      "label": "The level: R"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The weather's terms.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The weather's terms",
+    "caption": "Sun through the windows is a second heater; wind and damp change R; light and wind would come from a weather feed.",
+    "panels": [
+     {
+      "icon": "sun",
+      "label": "Sun: a second heater"
+     },
+     {
+      "icon": "cloud",
+      "label": "Wind, damp: R"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Outside probe"
+     },
+     {
+      "icon": "globe",
+      "label": "Light, wind: a feed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Humidity.** It does not enter",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Humidity: comfort, not heat",
+    "caption": "Warming air does not change the water in it; humidity matters to comfort and to the cost of any cooling.",
+    "panels": [
+     {
+      "icon": "wave",
+      "label": "Same water, warmer"
+     },
+     {
+      "icon": "person",
+      "label": "Comfort"
+     },
+     {
+      "icon": "snow",
+      "label": "The cost of cooling"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Zone heating.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the heat goes",
+    "caption": "With R1, R2 and R12 known, which machines work chooses where the heat goes; the house's hours of tau let the fleet coast.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "R1, R2, R12 known"
+     },
+     {
+      "icon": "server",
+      "label": "Choose which work"
+     },
+     {
+      "icon": "gear",
+      "label": "Pause; set CPUs"
+     },
+     {
+      "icon": "clock",
+      "label": "Hours of mass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Two things today's record already says about that.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The afternoon's heat",
+    "caption": "The fleet's heat moved between about 800 and 1,300 W across the afternoon, 1,228 W at 14:58.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "low, about",
+      "value": 800
+     },
+     {
+      "label": "at 14:58",
+      "value": 1228
+     },
+     {
+      "label": "high, about",
+      "value": 1300
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The coldest reading",
+    "caption": "The coldest reading in the fleet, a disk in saskatchewan at 28, is the nearest thing to a room thermometer there is.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "A disk at 28"
+     },
+     {
+      "icon": "house",
+      "label": "Room: no warmer"
+     },
+     {
+      "icon": "search",
+      "label": "How much cooler: unknown"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What misled.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "What the counter answered",
+    "caption": "85.0 °C once after being plugged in, then 26.1 °C for ten readings over five minutes, with its own screen showing 26.1 °C.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "first,\nplugged in",
+      "value": 85.0,
+      "note": "85.0 °C: not read yet"
+     },
+     {
+      "label": "next ten,\n5 min",
+      "value": 26.1
+     },
+     {
+      "label": "its screen",
+      "value": 26.1
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What it is and is not",
+    "caption": "One thermometer per counter, inside its case, not yet compared with one in the air, with no humidity; other rooms need probes.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "One per counter"
+     },
+     {
+      "icon": "box",
+      "label": "Inside its case"
+     },
+     {
+      "icon": "cross",
+      "label": "No humidity"
+     },
+     {
+      "icon": "house",
+      "label": "Other rooms: own probes"
+     }
+    ]
+   }
+  ]
+ }
+]
