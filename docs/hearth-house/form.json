@@ -1,0 +1,2009 @@
+{
+ "name": "hearth-house",
+ "category": "the-house",
+ "series_title": "The House, Measured: Ten Days of Heat",
+ "one_line": "How ten days of the fleet's heat, with the doors and the oven taken out, gave the house's heat capacity, loss and time constant, and why the new figures predict the room better.",
+ "prereqs": [
+  "hearth-auto",
+  "hearth-response",
+  "hearth-regulation"
+ ],
+ "keywords": [
+  "heat capacity",
+  "thermal time constant",
+  "Kalman filter",
+  "prediction-error method",
+  "Huber loss",
+  "energy signature",
+  "Boeing Field (KBFI)",
+  "held-out prediction"
+ ],
+ "tldr": "Ten days of the fleet's heat give the house a heat capacity of 6.25 MJ/°C, a loss of 63 W/°C, 154 W of heat nothing reads plus the sun, and a time constant of 27.5 hours. On hours they had not seen, the new figures miss the room by 0.76 °C six hours ahead, where the figures in use until then missed by 1.28 °C.",
+ "question": "What are the house's heat capacity, its loss a degree, its other heat, and its time constants, from all of the record and not one afternoon of it?",
+ "summary": "The fleet has been the house's only heater since the evening of 16 November. Ten days and eighteen hours of record (1,552 ten-minute lines of the room's two probes, the fleet's watts and the outside air at Boeing Field) were fitted as one store of heat with a Kalman filter and Huber's robust loss; 26 stretches the balance could not describe, 18 cold (mostly the morning door) and 8 warm (mostly the kitchen), were taken out and the fit made again. It gives a heat capacity of 6.25 MJ/°C, a loss of 63 W/°C, 154 W of heat nothing reads and the sun up to 540 W at a clear noon, a time constant of 27.5 hours, and about 33 minutes for the air after a door. Each half of the record, fitted alone, predicts the other with a miss of 0.76 °C six hours ahead and 1.21 °C twelve hours ahead, against 1.28 and 2.11 °C for the figures in use until then; the days' own balance gives UA 64 ± 12 W/°C. Boeing Field's air fits better than SeaTac's by 51 in the log likelihood. The hold took the new figures at 08:36 on 27 November. Not settled: the two halves disagree on UA (69 against 90 W/°C), and over days the room wanders about two degrees from any constant balance.",
+ "passes": [
+  {
+   "text": "The house's own heater is switched off, so the computers warm it: computers get warm while they work. A helper decides how many of them run, to keep the room just right, and to do that well it has to know the house. How much warmth can the house soak up, like a big sponge? How fast does warmth leak out through the walls? How slowly does the room change? So we watched the room, the computers and the air outside for ten days. Sometimes someone opened the door and the room went cold for a little while; sometimes someone baked and it went warm. Those times were set aside, because they are not the house. What was left showed a bigger sponge than we thought, and more warmth from people and the sun. With the new numbers, the helper's guesses come closer.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A house warmed by its computers",
+     "caption": "The big picture: computers warm the house, warmth leaks out, ten days were watched, the doors and baking set aside.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Computers warm the room"
+      },
+      {
+       "icon": "house",
+       "label": "Warmth leaks out"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Ten days watched"
+      },
+      {
+       "icon": "cross",
+       "label": "Doors and baking set aside"
+      },
+      {
+       "icon": "check",
+       "label": "Better numbers"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What goes in, and what leaks out",
+     "caption": "A second picture: the fleet, people and the sun put warmth into one big store, and the cold outside takes it away.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "The fleet's warmth"
+      },
+      {
+       "icon": "people",
+       "label": "People and the kitchen"
+      },
+      {
+       "icon": "sun",
+       "label": "The sun"
+      },
+      {
+       "icon": "house",
+       "label": "One big store"
+      },
+      {
+       "icon": "snow",
+       "label": "Lost to the cold outside"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Since 16 November the fleet of computers has been the house's only heater, and Orrery's hold decides how many watts it runs to keep the room at its target. The hold needs four figures for the house: the heat it stores for each degree, the watts it loses for each degree over the outside, the heat it gets that nothing reads (people, the kitchen, the sun), and how slowly it answers. Ten days of record were read: the room's two thermometers, the fleet's watts and the air at Boeing Field, the nearest airport. A first fit found the figures that best explain the room and marked 26 stretches they could not: 18 cold, mostly the morning door, and 8 warm, mostly the kitchen. Those were taken out and the fit made again. Then each half of the record predicted the other: six hours ahead, the new figures miss by 0.76 °C, the old ones by 1.28 °C.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the house fit, and for what",
+     "caption": "UML use cases, the outside: the probes, the power model and Boeing Field give the fit its record, and the hold takes its figures.",
+     "system": "the house fit (hearth-fit.py)",
+     "actors": [
+      {
+       "id": "probes",
+       "label": "the two probes",
+       "side": "left"
+      },
+      {
+       "id": "power",
+       "label": "the power model",
+       "side": "left"
+      },
+      {
+       "id": "kbfi",
+       "label": "Boeing Field",
+       "side": "left"
+      },
+      {
+       "id": "hold",
+       "label": "the hold",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "room",
+       "label": "Give the room"
+      },
+      {
+       "id": "watts",
+       "label": "Give the fleet's watts"
+      },
+      {
+       "id": "air",
+       "label": "Give the outside air"
+      },
+      {
+       "id": "take",
+       "label": "Take C and UA"
+      },
+      {
+       "id": "lag",
+       "label": "Set the weather lag"
+      }
+     ],
+     "links": [
+      [
+       "probes",
+       "room"
+      ],
+      [
+       "power",
+       "watts"
+      ],
+      [
+       "kbfi",
+       "air"
+      ],
+      [
+       "hold",
+       "take"
+      ],
+      [
+       "hold",
+       "lag"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From ten days of record to the hold",
+     "caption": "UML activity, one level in: clean, fit, take the events out, fit again; the hold takes it only if it passes the test.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "ten days of lines",
+       "kind": "start",
+       "sub": "1,552 lines"
+      },
+      {
+       "id": "clean",
+       "label": "clean the probes",
+       "kind": "action",
+       "sub": "restarts, jumps"
+      },
+      {
+       "id": "fit1",
+       "label": "first fit",
+       "kind": "action",
+       "sub": "everything"
+      },
+      {
+       "id": "mark",
+       "label": "mark the events",
+       "kind": "action",
+       "sub": "26 events"
+      },
+      {
+       "id": "fit2",
+       "label": "second fit",
+       "kind": "action",
+       "sub": "events out"
+      },
+      {
+       "id": "test",
+       "label": "halves pass the test?",
+       "kind": "decision"
+      },
+      {
+       "id": "take",
+       "label": "the hold takes it",
+       "kind": "action",
+       "sub": "27 Nov 08:36"
+      },
+      {
+       "id": "keep",
+       "label": "keep the figures in use",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "figures in use",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "clean"
+      },
+      {
+       "from": "clean",
+       "to": "fit1"
+      },
+      {
+       "from": "fit1",
+       "to": "mark"
+      },
+      {
+       "from": "mark",
+       "to": "fit2"
+      },
+      {
+       "from": "fit2",
+       "to": "test"
+      },
+      {
+       "from": "test",
+       "to": "take",
+       "label": "yes"
+      },
+      {
+       "from": "test",
+       "to": "keep",
+       "label": "no"
+      },
+      {
+       "from": "take",
+       "to": "e"
+      },
+      {
+       "from": "keep",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The room is one store of heat: C dT/dt = P + P₀ + S·sun − UA (T − T_out), where T is the room, T_out the outside air, P the fleet's watts, P₀ the heat nothing reads, sun an index of the sun's height and cloud, S the watts one unit of it brings, UA the watts lost per degree over the outside, and C the joules per degree. A Kalman filter carries T every ten minutes; a simplex search moves C, UA, P₀ and S to shrink the filter's surprises, each counted by Huber's loss: squared up to 1.5 standard deviations, in proportion beyond. A line whose surprise passes four times the typical one is an event and is left out. The fit gives C = 6.25 MJ/°C, UA = 63.0 W/°C, P₀ = 154 W and S = 1,456 W, so τ = C/UA = 27.5 hours. Whole days, summed, give UA = 63.8 ± 12.4 W/°C.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Inside the fit: the parts and what each hands on",
+     "caption": "UML components, two levels in: the lines go through the filter, Huber's loss and the simplex search, then the event marker and the test.",
+     "parts": [
+      {
+       "id": "lines",
+       "label": "ten-minute lines",
+       "sub": "record.tsv"
+      },
+      {
+       "id": "kf",
+       "label": "Kalman filter",
+       "sub": "line by line"
+      },
+      {
+       "id": "huber",
+       "label": "Huber's loss",
+       "sub": "1.5 sd"
+      },
+      {
+       "id": "nm",
+       "label": "simplex search",
+       "sub": "three starts"
+      },
+      {
+       "id": "ev",
+       "label": "event marker",
+       "sub": "four times typical"
+      },
+      {
+       "id": "test",
+       "label": "held-out test",
+       "sub": "half against half"
+      },
+      {
+       "id": "out",
+       "label": "fit.json",
+       "sub": "with a verdict"
+      }
+     ],
+     "links": [
+      {
+       "from": "lines",
+       "to": "kf",
+       "label": "lines"
+      },
+      {
+       "from": "kf",
+       "to": "huber"
+      },
+      {
+       "from": "huber",
+       "to": "nm",
+       "label": "score"
+      },
+      {
+       "from": "nm",
+       "to": "kf",
+       "label": "C, UA, P0, S"
+      },
+      {
+       "from": "nm",
+       "to": "ev",
+       "label": "first fit"
+      },
+      {
+       "from": "ev",
+       "to": "test"
+      },
+      {
+       "from": "test",
+       "to": "out"
+      }
+     ],
+     "formulas": [
+      [
+       "C dT/dt = P + P0 + S·sun − UA (T − To)",
+       "the one store: heat in, less heat lost"
+      ],
+      [
+       "τ = C/UA = 27.5 h",
+       "the room's time constant"
+      ],
+      [
+       "T_ss = To + (P + P0 + S·sun) / UA",
+       "where the room settles"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One search step, in time",
+     "caption": "UML sequence, the innermost level: the search proposes figures, the filter predicts each line, and the hold later takes the believed result.",
+     "lifelines": [
+      {
+       "id": "nm",
+       "label": "simplex search"
+      },
+      {
+       "id": "kf",
+       "label": "Kalman filter"
+      },
+      {
+       "id": "pr",
+       "label": "the probes"
+      },
+      {
+       "id": "fj",
+       "label": "fit.json"
+      },
+      {
+       "id": "hold",
+       "label": "the hold"
+      }
+     ],
+     "messages": [
+      {
+       "from": "nm",
+       "to": "kf",
+       "label": "try C, UA, P0, S"
+      },
+      {
+       "from": "kf",
+       "to": "pr",
+       "label": "predict 10 min ahead"
+      },
+      {
+       "from": "pr",
+       "to": "kf",
+       "label": "the reading",
+       "reply": true
+      },
+      {
+       "from": "kf",
+       "to": "nm",
+       "label": "Huber-scored surprises",
+       "reply": true
+      },
+      {
+       "from": "nm",
+       "to": "fj",
+       "label": "best of three starts"
+      },
+      {
+       "from": "hold",
+       "to": "fj",
+       "label": "believed, under 8 days?"
+      },
+      {
+       "from": "fj",
+       "to": "hold",
+       "label": "C 6.25, UA 63.0",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "event: surprise > 4 × 0.63 sd",
+       "four times the typical surprise"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The record ran from 14:05 on 16 November to 08:35 on 27 November, 258.5 hours in 1,552 ten-minute lines: the room from the two Geiger counters' thermometers on saskatchewan, the fleet's watts from the power model, and the outside air at Boeing Field from the Iowa Environmental Mesonet's archive. To test the figures, the record was cut at its middle; each half was fitted alone and made to predict the other half from every hour, 1, 3, 6 and 12 hours ahead, with the watts and the weather as they were, and scored against the probes, events and restarts not scored. The figures in use before predicted the same hours.",
+  "table": {
+   "head": [
+    "Miss, °C (root mean square)",
+    "1 h ahead",
+    "3 h ahead",
+    "6 h ahead",
+    "12 h ahead"
+   ],
+   "rows": [
+    [
+     "The code's guess until 18 November: C 4.2, UA 120, P0 0",
+     "1.07",
+     "2.84",
+     "4.93",
+     "7.59"
+    ],
+    [
+     "The hold's until 27 November: C 4.2, UA 66, P0 37",
+     "0.30",
+     "0.71",
+     "1.28",
+     "2.11"
+    ],
+    [
+     "The step of 17 November: C 4.2, UA 121, P0 1,289",
+     "0.26",
+     "0.55",
+     "0.93",
+     "1.34"
+    ],
+    [
+     "This fit, each half predicting the other",
+     "0.22",
+     "0.44",
+     "0.76",
+     "1.21"
+    ],
+    [
+     "This fit, the whole record (hours it has seen)",
+     "0.20",
+     "0.36",
+     "0.55",
+     "0.76"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The miss six hours ahead, by figures",
+    "caption": "Test data: the miss six hours ahead on hours each set of figures had not seen; the new figures miss least, by 0.76 degrees.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "Code's guess",
+      "value": 4.93
+     },
+     {
+      "label": "Hold's, to 27 Nov",
+      "value": 1.28
+     },
+     {
+      "label": "Step of 17 Nov",
+      "value": 0.93
+     },
+     {
+      "label": "This fit",
+      "value": 0.76
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "A step of 300 W, run forward",
+    "caption": "Simulation: equation one run forward after the fleet adds 300 watts, with the new figures and with the hold's until 27 November.",
+    "x_label": "hours after the step",
+    "y_label": "the room's rise, °C",
+    "series": [
+     {
+      "label": "New: UA 63.0, τ 27.5 h",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        1,
+        0.17
+       ],
+       [
+        3,
+        0.49
+       ],
+       [
+        6,
+        0.93
+       ],
+       [
+        12,
+        1.68
+       ],
+       [
+        18,
+        2.28
+       ],
+       [
+        24,
+        2.77
+       ],
+       [
+        27.5,
+        3.01
+       ],
+       [
+        36,
+        3.47
+       ],
+       [
+        48,
+        3.93
+       ],
+       [
+        72,
+        4.41
+       ],
+       [
+        96,
+        4.62
+       ]
+      ]
+     },
+     {
+      "label": "Hold's: UA 66, τ 17.7 h",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        1,
+        0.25
+       ],
+       [
+        3,
+        0.71
+       ],
+       [
+        6,
+        1.31
+       ],
+       [
+        12,
+        2.24
+       ],
+       [
+        18,
+        2.9
+       ],
+       [
+        24,
+        3.38
+       ],
+       [
+        27.5,
+        3.59
+       ],
+       [
+        36,
+        3.95
+       ],
+       [
+        48,
+        4.24
+       ],
+       [
+        72,
+        4.47
+       ],
+       [
+        96,
+        4.53
+       ]
+      ]
+     }
+    ],
+    "note": "New figures: 0.17 °C in the first hour, 3.0 °C at 27.5 h, 4.8 °C in the end."
+   }
+  ],
+  "simulation": "Fig. T2 is a simulation: the one store of equation (1) run forward after a step of 300 W in the fleet's watts, everything else held, ΔT(t) = (300 / UA)(1 − e^(−t / τ)), where ΔT is the room's rise, t the hours since the step, UA the loss a degree and τ = C/UA. With the new figures (UA 63.0 W/°C, τ 27.5 hours) it gives Section XII's own numbers: 0.17 °C in the first hour, 3.0 °C at 27.5 hours and 4.8 °C in the end. With the hold's figures until 27 November (C 4.2 MJ/°C and UA 66 W/°C, so τ = 17.7 hours) the room was expected to answer faster than it does. Fig. T1 is a replay of the measured misses six hours ahead in the table above, from Section VII."
+ },
+ "sections": [
+  {
+   "heading": "I. The questions",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five questions about the house",
+     "caption": "The five questions of Section I: the house's figures, keeping the events out, the better airport, the test, and what changes.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "What are the figures?"
+      },
+      {
+       "icon": "cross",
+       "label": "Keep doors and oven out"
+      },
+      {
+       "icon": "globe",
+       "label": "Boeing Field or SeaTac?"
+      },
+      {
+       "icon": "target",
+       "label": "Are they better?"
+      },
+      {
+       "icon": "gear",
+       "label": "What changes in Orrery?"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Paul asked, and what the hold takes",
+     "caption": "UML use cases: Paul asks for better figures, the door and baking kept out, and Boeing Field's air; the hold takes them.",
+     "system": "the house fit",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "hold",
+       "label": "the hold",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "figs",
+       "label": "Better C, UA and τ"
+      },
+      {
+       "id": "out",
+       "label": "Keep doors, baking out"
+      },
+      {
+       "id": "air",
+       "label": "Use Boeing Field's air"
+      },
+      {
+       "id": "take",
+       "label": "Take the new figures"
+      },
+      {
+       "id": "kbfi",
+       "label": "Read Boeing Field"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "figs"
+      ],
+      [
+       "paul",
+       "out"
+      ],
+      [
+       "paul",
+       "air"
+      ],
+      [
+       "hold",
+       "take"
+      ],
+      [
+       "hold",
+       "kbfi"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the reader needs",
+   "after": "T is the room and To the outside",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The balance of equation (1)",
+     "caption": "UML components of the balance: the fleet, unread heat and the sun fill one store, which loses heat to the outside.",
+     "parts": [
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "P, modeled watts"
+      },
+      {
+       "id": "p0",
+       "label": "heat nothing reads",
+       "sub": "P0"
+      },
+      {
+       "id": "sun",
+       "label": "the sun",
+       "sub": "S·sun"
+      },
+      {
+       "id": "store",
+       "label": "the room's store",
+       "sub": "C"
+      },
+      {
+       "id": "out",
+       "label": "the outside",
+       "sub": "To"
+      }
+     ],
+     "links": [
+      {
+       "from": "fleet",
+       "to": "store",
+       "label": "P"
+      },
+      {
+       "from": "p0",
+       "to": "store",
+       "label": "P0"
+      },
+      {
+       "from": "sun",
+       "to": "store",
+       "label": "S·sun"
+      },
+      {
+       "from": "store",
+       "to": "out",
+       "label": "UA (T − To)"
+      }
+     ],
+     "formulas": [
+      [
+       "C dT/dt = P + P0 + S·sun − UA (T − To)",
+       "equation (1)"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Recorded, and fitted",
+     "caption": "Recorded and fitted: the room, the outside, the watts and the sun are read; C, UA, P0 and S are found by the fit.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "T and To: read"
+      },
+      {
+       "icon": "plug",
+       "label": "P: the power model"
+      },
+      {
+       "icon": "sun",
+       "label": "sun: an index"
+      },
+      {
+       "icon": "search",
+       "label": "C, UA, P0, S: fitted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The record",
+   "after": "*Fig. 1. The record.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Ten days, three streams",
+     "caption": "The record of Section III: two probes for the room, the fleet's modeled watts and Boeing Field's air, in 1,552 ten-minute lines.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "Two probes: the room"
+      },
+      {
+       "icon": "server",
+       "label": "The fleet: a model"
+      },
+      {
+       "icon": "globe",
+       "label": "Boeing Field: outside"
+      },
+      {
+       "icon": "clock",
+       "label": "1,552 lines"
+      },
+      {
+       "icon": "flame",
+       "label": "House heating off"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "How each ten-minute line is cleaned",
+     "caption": "UML activity of the cleaning: lines after a restart or without data are not read, and a probe that jumps alone is left out.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a ten-minute line",
+       "kind": "start"
+      },
+      {
+       "id": "boot",
+       "label": "3 h after a restart?",
+       "kind": "decision"
+      },
+      {
+       "id": "gap",
+       "label": "no watts or no probe?",
+       "kind": "decision"
+      },
+      {
+       "id": "drop",
+       "label": "not read",
+       "kind": "action",
+       "sub": "59 and 3 lines"
+      },
+      {
+       "id": "jump",
+       "label": "one probe 0.35 °C off?",
+       "kind": "decision"
+      },
+      {
+       "id": "other",
+       "label": "read the other probe",
+       "kind": "action",
+       "sub": "94 lines"
+      },
+      {
+       "id": "both",
+       "label": "both probes' median",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the room",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "boot"
+      },
+      {
+       "from": "boot",
+       "to": "drop",
+       "label": "yes"
+      },
+      {
+       "from": "boot",
+       "to": "gap",
+       "label": "no"
+      },
+      {
+       "from": "gap",
+       "to": "drop",
+       "label": "yes"
+      },
+      {
+       "from": "gap",
+       "to": "jump",
+       "label": "no"
+      },
+      {
+       "from": "jump",
+       "to": "other",
+       "label": "yes"
+      },
+      {
+       "from": "jump",
+       "to": "both",
+       "label": "no"
+      },
+      {
+       "from": "other",
+       "to": "e"
+      },
+      {
+       "from": "both",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The outside: Boeing Field and SeaTac",
+   "after": "Over 328 hours in which both airports",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Boeing Field less SeaTac",
+     "caption": "Section IV's comparison over 328 hours: Boeing Field 0.12 degrees warmer on average, 0.91 apart in a given hour, up to 2.8.",
+     "unit": "°C",
+     "bars": [
+      {
+       "label": "Mean",
+       "value": 0.12
+      },
+      {
+       "label": "Spread, sd",
+       "value": 0.91
+      },
+      {
+       "label": "Noon to four, up to",
+       "value": 0.8
+      },
+      {
+       "label": "Largest",
+       "value": 2.8
+      },
+      {
+       "label": "Archive vs feed",
+       "value": 0.04
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "One fit on each airport's air",
+     "caption": "The whole fit made once on each airport's air: the figures barely move, Boeing Field fits better by 51, and the hold reads it.",
+     "panels": [
+      {
+       "icon": "globe",
+       "label": "Same fit, two airports"
+      },
+      {
+       "icon": "scale",
+       "label": "Figures barely move"
+      },
+      {
+       "icon": "chart",
+       "label": "Boeing Field: better by 51"
+      },
+      {
+       "icon": "check",
+       "label": "The hold reads KBFI"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The doors and the oven",
+   "after": "The first fit is made on everything",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How an event is found",
+     "caption": "UML activity of Section V: a surprise over four times the typical one is an event, cold if the room fell first.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the first fit",
+       "kind": "start"
+      },
+      {
+       "id": "read",
+       "label": "read each surprise",
+       "kind": "action",
+       "sub": "typical 0.63 sd"
+      },
+      {
+       "id": "big",
+       "label": "over 4 × typical?",
+       "kind": "decision"
+      },
+      {
+       "id": "ev",
+       "label": "an event",
+       "kind": "action",
+       "sub": "± 20 min"
+      },
+      {
+       "id": "fell",
+       "label": "room fell first?",
+       "kind": "decision"
+      },
+      {
+       "id": "cold",
+       "label": "a cold event",
+       "kind": "action"
+      },
+      {
+       "id": "warm",
+       "label": "a warm event",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the second fit",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "read"
+      },
+      {
+       "from": "read",
+       "to": "big"
+      },
+      {
+       "from": "big",
+       "to": "ev",
+       "label": "yes"
+      },
+      {
+       "from": "big",
+       "to": "e",
+       "label": "no: kept"
+      },
+      {
+       "from": "ev",
+       "to": "fell"
+      },
+      {
+       "from": "fell",
+       "to": "cold",
+       "label": "yes"
+      },
+      {
+       "from": "fell",
+       "to": "warm",
+       "label": "no"
+      },
+      {
+       "from": "cold",
+       "to": "e"
+      },
+      {
+       "from": "warm",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The 26 events",
+     "caption": "The 26 events: 18 cold, 11 of them beginning from seven to ten in the morning; 8 warm, 5 in the evening.",
+     "unit": "events",
+     "bars": [
+      {
+       "label": "Cold",
+       "value": 18
+      },
+      {
+       "label": "Cold, 07:00 to 10:00",
+       "value": 11
+      },
+      {
+       "label": "Warm",
+       "value": 8
+      },
+      {
+       "label": "Warm, 17:00 to 22:00",
+       "value": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The fit",
+   "after": "*Fig. 4. The house as the fit has it.*",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The house as the fit has it",
+     "caption": "UML components with the fit's figures: the fleet, 154 watts nothing reads and the sun fill a store of 6.25 megajoules a degree.",
+     "parts": [
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "185 to 1,383 W"
+      },
+      {
+       "id": "p0",
+       "label": "heat nothing reads",
+       "sub": "P0 154 W"
+      },
+      {
+       "id": "sun",
+       "label": "the sun",
+       "sub": "up to 540 W"
+      },
+      {
+       "id": "store",
+       "label": "the room's store",
+       "sub": "C 6.25 MJ/°C"
+      },
+      {
+       "id": "out",
+       "label": "the outside",
+       "sub": "−0.5 to 16.1 °C"
+      }
+     ],
+     "links": [
+      {
+       "from": "fleet",
+       "to": "store"
+      },
+      {
+       "from": "p0",
+       "to": "store"
+      },
+      {
+       "from": "sun",
+       "to": "store"
+      },
+      {
+       "from": "store",
+       "to": "out",
+       "label": "UA 63.0"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The other heat, with the sun's term and without",
+     "caption": "With the sun's term the other heat is 154 watts; without it, the day's warmth goes into it, 313 watts.",
+     "unit": "W",
+     "bars": [
+      {
+       "label": "P0, with the sun",
+       "value": 154
+      },
+      {
+       "label": "P0, without",
+       "value": 313
+      },
+      {
+       "label": "Sun, clear noon",
+       "value": 540
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Are they better?",
+   "after": "A figure that describes the record is not yet",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The held-out test",
+     "caption": "UML activity of the test: the record cut at its middle, each half fitted alone and made to predict the other from every hour.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the record",
+       "kind": "start"
+      },
+      {
+       "id": "cut",
+       "label": "cut at its middle",
+       "kind": "action"
+      },
+      {
+       "id": "fit",
+       "label": "fit each half alone",
+       "kind": "action"
+      },
+      {
+       "id": "pred",
+       "label": "predict the other half",
+       "kind": "action",
+       "sub": "from every hour"
+      },
+      {
+       "id": "score",
+       "label": "score against the probes",
+       "kind": "action",
+       "sub": "events not scored"
+      },
+      {
+       "id": "e",
+       "label": "miss at 1, 3, 6, 12 h",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "cut"
+      },
+      {
+       "from": "cut",
+       "to": "fit"
+      },
+      {
+       "from": "fit",
+       "to": "pred"
+      },
+      {
+       "from": "pred",
+       "to": "score"
+      },
+      {
+       "from": "score",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The miss twelve hours ahead",
+     "caption": "Section VII's table at twelve hours: on hours they had not seen, the new figures miss least, 1.21 degrees against 2.11.",
+     "unit": "°C",
+     "bars": [
+      {
+       "label": "Code's guess",
+       "value": 7.59
+      },
+      {
+       "label": "Hold's, to 27 Nov",
+       "value": 2.11
+      },
+      {
+       "label": "Step of 17 Nov",
+       "value": 1.34
+      },
+      {
+       "label": "This fit, halves",
+       "value": 1.21
+      },
+      {
+       "label": "Whole record, seen",
+       "value": 0.76
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The days' own balance",
+   "after": "*Fig. 7. Nine whole days",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "From a whole day to a point",
+     "caption": "UML activity of Section VIII: a whole day summed needs no filter, gives one point, and nine points give a line.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a whole day",
+       "kind": "start"
+      },
+      {
+       "id": "sum",
+       "label": "sum (1) over it",
+       "kind": "action",
+       "sub": "no filter, no τ"
+      },
+      {
+       "id": "pt",
+       "label": "one point",
+       "kind": "action",
+       "sub": "watts vs height"
+      },
+      {
+       "id": "line",
+       "label": "a line through nine",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "slope UA, foot P0",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "sum"
+      },
+      {
+       "from": "sum",
+       "to": "pt"
+      },
+      {
+       "from": "pt",
+       "to": "line"
+      },
+      {
+       "from": "line",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "line",
+     "title": "The days' line and the step's",
+     "caption": "The days' line and the step's, drawn from their figures, meet near 18 to 20 degrees over and part on the warm days.",
+     "x_label": "room over the outside, °C",
+     "y_label": "watts, W",
+     "series": [
+      {
+       "label": "Days: UA 63.8, P0 167",
+       "points": [
+        [
+         12,
+         599
+        ],
+        [
+         14,
+         726
+        ],
+        [
+         16,
+         854
+        ],
+        [
+         18,
+         981
+        ],
+        [
+         20,
+         1109
+        ]
+       ]
+      },
+      {
+       "label": "Step: UA 121, P0 1,289",
+       "points": [
+        [
+         12,
+         163
+        ],
+        [
+         14,
+         405
+        ],
+        [
+         16,
+         647
+        ],
+        [
+         18,
+         889
+        ],
+        [
+         20,
+         1131
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. The fast time constant: a door",
+   "after": "The one store has no answer for a door.",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A door, and the way back",
+     "caption": "UML states of a door: the air falls four or five degrees in minutes, and the walls warm it back in about half an hour.",
+     "states": [
+      {
+       "id": "set",
+       "label": "room settled",
+       "initial": true
+      },
+      {
+       "id": "open",
+       "label": "door open"
+      },
+      {
+       "id": "fall",
+       "label": "air falls 4 to 5 °C"
+      },
+      {
+       "id": "warm",
+       "label": "walls warm the air"
+      },
+      {
+       "id": "back",
+       "label": "back: τ about 33 min",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "set",
+       "to": "open"
+      },
+      {
+       "from": "open",
+       "to": "fall"
+      },
+      {
+       "from": "fall",
+       "to": "warm"
+      },
+      {
+       "from": "warm",
+       "to": "back"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Measured against the filter",
+     "caption": "The way back is measured against where the filter says the room would be without the door, not against the room before it.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Filter: room without door"
+      },
+      {
+       "icon": "snow",
+       "label": "Room stands under it"
+      },
+      {
+       "icon": "chart",
+       "label": "Way back: exponential"
+      },
+      {
+       "icon": "cross",
+       "label": "Room before: 17 to 47 min"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Every clock in the house",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Every clock in the house",
+     "caption": "Section X's clocks: CPUs in seconds, cards in minutes, a drive and a door's air in half an hour, the room in a day.",
+     "panels": [
+      {
+       "icon": "cpu",
+       "label": "CPU die: 20 s to 2 min"
+      },
+      {
+       "icon": "gpu",
+       "label": "Card: 75 s to 6 min"
+      },
+      {
+       "icon": "disk",
+       "label": "Drive: about 30 min"
+      },
+      {
+       "icon": "house",
+       "label": "Air after a door: 33 min"
+      },
+      {
+       "icon": "clock",
+       "label": "The room: 27.5 hours"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The room's clock, before and now",
+     "caption": "The room's time constant in the hold's weather lag: 9.7 hours before, 27.5 hours now.",
+     "unit": "hours",
+     "bars": [
+      {
+       "label": "Weather lag, before",
+       "value": 9.7
+      },
+      {
+       "label": "The fit, now",
+       "value": 27.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. What changed in Orrery",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What changed in Orrery, and what feeds what",
+     "caption": "UML components of the change: the telemetry pull runs the fit daily, and the hold and the Heat page read its verdict.",
+     "parts": [
+      {
+       "id": "tel",
+       "label": "telemetry.py",
+       "sub": "runs the fit daily"
+      },
+      {
+       "id": "fit",
+       "label": "hearth-fit.py",
+       "sub": "new: the fit"
+      },
+      {
+       "id": "fj",
+       "label": "fit.json",
+       "sub": "with a verdict"
+      },
+      {
+       "id": "hearth",
+       "label": "hearth.py",
+       "sub": "KBFI the default"
+      },
+      {
+       "id": "hold",
+       "label": "hearth_regulator.py",
+       "sub": "the hold"
+      },
+      {
+       "id": "heat",
+       "label": "Heat > Diagram",
+       "sub": "src/heat.rs"
+      }
+     ],
+     "links": [
+      {
+       "from": "tel",
+       "to": "fit",
+       "label": "daily"
+      },
+      {
+       "from": "fit",
+       "to": "fj"
+      },
+      {
+       "from": "fj",
+       "to": "hold"
+      },
+      {
+       "from": "hearth",
+       "to": "hold",
+       "label": "station"
+      },
+      {
+       "from": "hold",
+       "to": "heat"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Which figures the hold takes",
+     "caption": "UML activity: a person's UA first, then a believed fit under eight days old, then the steady line, then the code's figures.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the hold's pass",
+       "kind": "start"
+      },
+      {
+       "id": "p",
+       "label": "a person's set ua?",
+       "kind": "decision"
+      },
+      {
+       "id": "pu",
+       "label": "the person's UA",
+       "kind": "action"
+      },
+      {
+       "id": "f",
+       "label": "fit believed, under 8 days?",
+       "kind": "decision"
+      },
+      {
+       "id": "fu",
+       "label": "the fit's C and UA",
+       "kind": "action"
+      },
+      {
+       "id": "l",
+       "label": "a steady stretches' line?",
+       "kind": "decision"
+      },
+      {
+       "id": "lu",
+       "label": "that line's UA",
+       "kind": "action"
+      },
+      {
+       "id": "cu",
+       "label": "the code's: 6.25 and 63",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "figures in use",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "pu",
+       "label": "yes"
+      },
+      {
+       "from": "p",
+       "to": "f",
+       "label": "no"
+      },
+      {
+       "from": "f",
+       "to": "fu",
+       "label": "yes"
+      },
+      {
+       "from": "f",
+       "to": "l",
+       "label": "no"
+      },
+      {
+       "from": "l",
+       "to": "lu",
+       "label": "yes"
+      },
+      {
+       "from": "l",
+       "to": "cu",
+       "label": "no"
+      },
+      {
+       "from": "pu",
+       "to": "e"
+      },
+      {
+       "from": "fu",
+       "to": "e"
+      },
+      {
+       "from": "lu",
+       "to": "e"
+      },
+      {
+       "from": "cu",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. Six calculations with the new figures",
+   "after": "budget = −( UA",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The budget at 08:41: its two terms",
+     "caption": "At 08:41 the room's slope asks 747 watts and the loss term 16: a budget of minus 763 watts, held at minus 600.",
+     "unit": "W",
+     "bars": [
+      {
+       "label": "Slope term, C dT/dt",
+       "value": 747
+      },
+      {
+       "label": "Loss term, UA (T − T*)",
+       "value": 16
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The new figures at work",
+     "caption": "Five of Section XII's six answers: the budget, where the room settles, the coldest night held, a day's other heat and the rise's bound.",
+     "panels": [
+      {
+       "icon": "lightning",
+       "label": "Budget: 763 W cut"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Settles at 27.3 °C"
+      },
+      {
+       "icon": "snow",
+       "label": "80 °F down to 2.8 °C"
+      },
+      {
+       "icon": "flame",
+       "label": "A day: 190 W other"
+      },
+      {
+       "icon": "shield",
+       "label": "Rise bound: 1.15 °C/h"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIII. What is not settled",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is not settled",
+     "caption": "What Section XIII leaves open: UA against the other heat, the wander, the sun with the day, modeled watts, and data the hold made.",
+     "panels": [
+      {
+       "icon": "scale",
+       "label": "UA against P0"
+      },
+      {
+       "icon": "chart",
+       "label": "The wander: two degrees"
+      },
+      {
+       "icon": "sun",
+       "label": "Sun and day together"
+      },
+      {
+       "icon": "plug",
+       "label": "The watts are a model"
+      },
+      {
+       "icon": "loop",
+       "label": "The hold made the data"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What would settle it",
+     "caption": "UML use cases of what would settle it: the flat's meter, a thermometer in zone 2, a meter at the wall, a person's steps.",
+     "system": "settling the house's figures",
+     "actors": [
+      {
+       "id": "flat",
+       "label": "the flat's meter",
+       "side": "left"
+      },
+      {
+       "id": "zone",
+       "label": "zone 2 thermometer",
+       "side": "left"
+      },
+      {
+       "id": "wall",
+       "label": "a meter at the wall",
+       "side": "right"
+      },
+      {
+       "id": "paul",
+       "label": "a person's steps",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "p0",
+       "label": "Make P0 a reading"
+      },
+      {
+       "id": "wander",
+       "label": "Read the wander's heat"
+      },
+      {
+       "id": "watts",
+       "label": "Correct the watts"
+      },
+      {
+       "id": "cua",
+       "label": "Part C from UA"
+      }
+     ],
+     "links": [
+      [
+       "flat",
+       "p0"
+      ],
+      [
+       "flat",
+       "wander"
+      ],
+      [
+       "zone",
+       "wander"
+      ],
+      [
+       "wall",
+       "watts"
+      ],
+      [
+       "paul",
+       "cua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIV. Method",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "From records to pictures",
+     "caption": "UML components of the method: records already kept go into the fit, and every picture is drawn from its output and cleaned record.",
+     "parts": [
+      {
+       "id": "tel",
+       "label": "telemetry",
+       "sub": "five-second"
+      },
+      {
+       "id": "rad",
+       "label": "radbeeper",
+       "sub": "the two counters"
+      },
+      {
+       "id": "mes",
+       "label": "the Mesonet",
+       "sub": "two airports"
+      },
+      {
+       "id": "fit",
+       "label": "hearth-fit.py",
+       "sub": "08:29 and 08:37"
+      },
+      {
+       "id": "fj",
+       "label": "fit.json",
+       "sub": "the second run"
+      },
+      {
+       "id": "rec",
+       "label": "record.tsv",
+       "sub": "the cleaned record"
+      },
+      {
+       "id": "figs",
+       "label": "hearth_house_figs.py",
+       "sub": "every picture"
+      }
+     ],
+     "links": [
+      {
+       "from": "tel",
+       "to": "fit",
+       "label": "watts"
+      },
+      {
+       "from": "rad",
+       "to": "fit",
+       "label": "the room"
+      },
+      {
+       "from": "mes",
+       "to": "fit",
+       "label": "the outside"
+      },
+      {
+       "from": "fit",
+       "to": "fj"
+      },
+      {
+       "from": "fit",
+       "to": "rec"
+      },
+      {
+       "from": "fj",
+       "to": "figs"
+      },
+      {
+       "from": "rec",
+       "to": "figs"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Kept, and not kept",
+     "caption": "What was kept: the second run's output and its cleaned record. Not kept: the two-store and drifting fits. The hold ran as usual.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "fit.json: second run"
+      },
+      {
+       "icon": "document",
+       "label": "record.tsv: cleaned"
+      },
+      {
+       "icon": "cross",
+       "label": "Two stores: not kept"
+      },
+      {
+       "icon": "cross",
+       "label": "Drifting P0: not kept"
+      },
+      {
+       "icon": "shield",
+       "label": "The hold as usual"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**The thermal rate.** UA is a conductance",
+   "done": "heat capacity, and the loss a degree",
+   "next": "how fast the room answers, and the filter",
+   "icon": "clock"
+  },
+  {
+   "after": "The figures hardly change.",
+   "done": "Boeing Field fits this house better",
+   "next": "where the weather comes from now",
+   "icon": "globe"
+  },
+  {
+   "after": "The first fit is made on everything",
+   "done": "how a stretch becomes an event",
+   "next": "the 26 events, the doors and the kitchen",
+   "icon": "search"
+  },
+  {
+   "after": "The sun's term is worth 27.7",
+   "done": "the fit's figures, and the sun's term",
+   "next": "why one store is enough",
+   "icon": "sun"
+  },
+  {
+   "after": "**The figures the hold used until today",
+   "done": "the new figures predict best",
+   "next": "what is left, the wander",
+   "icon": "chart"
+  },
+  {
+   "after": "The one store has no answer for a door.",
+   "done": "the air falls, the walls warm it back",
+   "next": "three doors, and the way back",
+   "icon": "clock"
+  },
+  {
+   "after": "With the old figures the same moment was",
+   "done": "a moving room asks half as much again",
+   "next": "where the room settles, and the coldest night",
+   "icon": "thermometer"
+  },
+  {
+   "after": "The 17 November guess put this near",
+   "done": "the coldest weather the fleet can hold",
+   "next": "a day's heat and the time constant",
+   "icon": "flame"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "9.7 h in the hold's weather lag",
+   "note": "The row says τ = C/UA, but this column's own figures, C 4.2 MJ/°C and UA 66 W/°C, give 4.2 million joules a degree over 66 watts a degree = 63,600 seconds, 17.7 hours, not 9.7. The 9.7 hours is what the code's figures until 18 November give (Section VII), C 4.2 and UA 120: 4.2 million over 120 = 35,000 seconds, 9.7 hours."
+  },
+  {
+   "find": "0.13 °C an hour",
+   "note": "A wander of 5.1 millionths of a degree squared a second is 5.1 millionths times 3,600 = 0.0184 degrees squared in an hour, whose square root is 0.136 °C: 0.14 to two places, not 0.13."
+  }
+ ],
+ "update": "Later work changed parts of this story. The fit runs once a day, and its figures moved: at 09:24 on 6 December it gave a heat capacity of 6.85 MJ/°C, a loss of 63.65 W/°C, 172 W of heat nothing reads, the sun 1,277 W an index, and a time constant of 29.9 hours. That day *The Soak* asked the one store again, scored one to twelve hours ahead instead of ten minutes ahead, and found a heat capacity of 12.3 MJ/°C; two stores, the room at 11.3 MJ/°C and the walls at 163 MJ/°C, predicted hours they had not seen to 0.13 °C, against 0.87 °C for the one store. It says the two-store fit of Section VI was scored ten minutes ahead, which rewards the doors' half hour, on a record without full tilt's hot day and the cut that followed. On Paul's word that evening, the hold's budget uses a heat capacity of 10 MJ/°C in its slope term (`hearth.py QUEUE set c 10`), while its bound on a warming probe keeps the fit's C (docs/plan.md, HT9). The Heat Diagram's weather line still said \"SeaTac airport\" nine days after the move to Boeing Field; since 6 December it reads the station from the plan. And `tools/hearth-check.sh`, which Section XI says passes, was found on 6 December to fail on the committed code: it still expects SeaTac's probe (docs/plan.md, HT11)."
+}

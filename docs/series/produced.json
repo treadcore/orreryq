@@ -635,7 +635,15 @@
    "path": "output/youtube/endless/endless-read-along.mp4",
    "said": "made before 7 December, one voice",
    "seconds": 1059.5
-  }
+  },
+  "lines": {
+   "blocks": 47,
+   "films": 24,
+   "spoken": 46,
+   "words": 3116
+  },
+  "page": "orrery/docs/endless-lab-report.html",
+  "page_built": "2026-12-08 05:43"
  },
  "everything-read": {
   "film": {
@@ -869,6 +877,20 @@
   "ready": true
  },
  "hearth-auto": {
+  "film": {
+   "made": "2026-12-08 05:40",
+   "mb": 184.4,
+   "path": "output/youtube/hearth-auto/hearth-auto-read-along.mp4",
+   "render_s": 1444,
+   "said": "/Users/user/code/orrery/output/youtube/hearth-auto/hearth-auto-read-along.mp4: 80:51, 41 films played, 180061 KB (the page 61416 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 197 blocks spoken, latest 0.00s late)",
+   "seconds": 4852.2
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 13,
+   "text": "voice: heard 197 lines, 8.1% of words wrong overall; 13 lines over 25%\n   71.4% at   45.6s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   57.1% at 3364.7s  said: advise mode sixteen november seventeen thirty seven\n                       heard: advise mode sixteen november one thousand seven hundred thirty seven\n   50.0% at 2486.3s  said: the ladder\n                       heard: the latter\n   50.0% at 2105.4s  said: b outside\n                       heard: be outside\n   50.0% at 1739.9s  said: the question\n                       heard: the question is\n   44.4% at 3721.8s  said: the outside reading is the airports not the houses\n                       heard: the outside reading is the airport s not the house s\n   40.0% at    0.2s  said: holding the room the fleets watts set by a target the rooms thermometers seatacs air\n                       heard: holding the room the fleet s watts set by a target the room s thermometers ctac s air\n   33.3% at 3819.9s  said: a the balance\n                       heard: of the balance\n   33.3% at 2169.2s  said: c finding more\n                       heard: see finding more\n   30.0% at 4816.3s  said: two gq electronics gq rfc one thousand two hundred one gq geiger counter communication protocol command twenty four get temperature\n                       heard: gq electronics gq rfc one two one gq jiger counter communication protocol command twenty four\n   28.6% at 1897.2s  said: so far a he",
+   "wrong_pct": 8.1
+  },
   "lines": {
    "blocks": 141,
    "films": 41,
@@ -877,6 +899,17 @@
   },
   "page": "orrery/docs/hearth-auto-lab-report.html",
   "page_built": "2026-12-08 05:15",
+  "ready": true
+ },
+ "hearth-house": {
+  "lines": {
+   "blocks": 125,
+   "films": 37,
+   "spoken": 117,
+   "words": 6291
+  },
+  "page": "orrery/docs/hearth-house-lab-report.html",
+  "page_built": "2026-12-08 05:42",
   "ready": true
  },
  "hearth-regulation": {

@@ -1,0 +1,762 @@
+[
+ {
+  "after": "**Heat capacity and thermal mass are one thing",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Heat a degree: the air and the house",
+    "caption": "6.25 MJ/°C is the heat of 1,500 kg of water warmed a degree; the room's air holds only 0.07 of it.",
+    "unit": "MJ/°C",
+    "bars": [
+     {
+      "label": "The room's air",
+      "value": 0.07
+     },
+     {
+      "label": "The house",
+      "value": 6.25
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Thermal mass, said two ways",
+    "caption": "Heat capacity and thermal mass are one thing: 1,500 kg of water, or about six tonnes of wood, plaster and brick.",
+    "panels": [
+     {
+      "icon": "wave",
+      "label": "1,500 kg of water"
+     },
+     {
+      "icon": "house",
+      "label": "Six tonnes of walls"
+     },
+     {
+      "icon": "cloud",
+      "label": "Air: 0.07 MJ/°C"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The thermal rate.** UA is a conductance",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The thermal rate",
+    "caption": "UA is a conductance in watts a degree; its inverse is the house's thermal resistance, 0.016 °C a watt.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "UA: 63 W/°C"
+     },
+     {
+      "icon": "loop",
+      "label": "Its inverse"
+     },
+     {
+      "icon": "shield",
+      "label": "0.016 °C a watt"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "by an exponential with time constant",
+  "diagrams": [
+   {
+    "kind": "line",
+    "title": "The way to settling",
+    "caption": "After a change the room has gone 63% of the way in one time constant and 95% in three.",
+    "x_label": "time constants",
+    "y_label": "% of the way",
+    "series": [
+     {
+      "label": "1 − e^(−t/τ)",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        39
+       ],
+       [
+        1,
+        63
+       ],
+       [
+        2,
+        86
+       ],
+       [
+        3,
+        95
+       ],
+       [
+        4,
+        98
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The filter.** A Kalman filter",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The filter's surprise",
+    "caption": "The filter moves its guess by the balance, compares the probes, and the four unknowns are moved to make the surprises small.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "A guess of the room"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Compare the probes"
+     },
+     {
+      "icon": "eye",
+      "label": "The surprise"
+     },
+     {
+      "icon": "shield",
+      "label": "Huber: no wild drag"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What was left out before any fit.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Lines left out or mended",
+    "caption": "Before any fit: 59 lines after restarts not read, 3 with no watts or probe, and 94 read from one probe.",
+    "unit": "lines",
+    "bars": [
+     {
+      "label": "After restarts",
+      "value": 59
+     },
+     {
+      "label": "No watts or probe",
+      "value": 3
+     },
+     {
+      "label": "One probe only",
+      "value": 94
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Probe C2EA jumps alone",
+    "caption": "Probe C2EA jumps about 0.8 °C by itself every four hours and twenty minutes; the other probe does not, so it is read.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "C2EA jumps 0.8 °C"
+     },
+     {
+      "icon": "clock",
+      "label": "Every 4 h 20 min"
+     },
+     {
+      "icon": "eye",
+      "label": "The other holds"
+     },
+     {
+      "icon": "check",
+      "label": "Read the other"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The figures hardly change.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "τ on each airport's air",
+    "caption": "The figures hardly change between the airports: τ 27.5 hours on Boeing Field's air, 28.8 on SeaTac's.",
+    "unit": "hours",
+    "bars": [
+     {
+      "label": "Boeing Field",
+      "value": 27.5
+     },
+     {
+      "label": "SeaTac",
+      "value": 28.8
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Boeing Field fits better",
+    "caption": "On Boeing Field's air the surprises are smaller by 51 in the log likelihood, with 26 events against 28.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Better by 51"
+     },
+     {
+      "icon": "flag",
+      "label": "26 events, not 28"
+     },
+     {
+      "icon": "check",
+      "label": "Paul was right"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Where the weather comes from now.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the weather comes from",
+    "caption": "The weather service keeps a week; the Mesonet keeps years, the fit keeps what it gets, and the last hour is the hold's own.",
+    "panels": [
+     {
+      "icon": "cloud",
+      "label": "Weather service: a week"
+     },
+     {
+      "icon": "book",
+      "label": "Mesonet: years"
+     },
+     {
+      "icon": "disk",
+      "label": "Kept in a file"
+     },
+     {
+      "icon": "clock",
+      "label": "Last hour: the hold's"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**18 cold, 11 of them",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The morning door",
+    "caption": "The largest cold events took the room from 26 °C to about 21.5 °C in ten to twenty minutes.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "The morning door"
+     },
+     {
+      "icon": "snow",
+      "label": "26 to 21.5 °C"
+     },
+     {
+      "icon": "clock",
+      "label": "10 to 20 min"
+     },
+     {
+      "icon": "flag",
+      "label": "18, 21, 23 Nov"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The kitchen",
+    "caption": "The largest warm event: 17:20 to 19:00 on 18 November, the room 26.5 to 27.75 °C with the fleet's watts unchanged.",
+    "panels": [
+     {
+      "icon": "flame",
+      "label": "The kitchen"
+     },
+     {
+      "icon": "thermometer",
+      "label": "26.5 to 27.75 °C"
+     },
+     {
+      "icon": "clock",
+      "label": "17:20 to 19:00"
+     },
+     {
+      "icon": "plug",
+      "label": "Fleet unchanged"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The second fit is made with the events taken out.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The second fit",
+    "caption": "Through an event the filter does not read the probes: it carries the room by the balance alone.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Events taken out"
+     },
+     {
+      "icon": "eye",
+      "label": "Probes not read"
+     },
+     {
+      "icon": "loop",
+      "label": "The balance carries"
+     },
+     {
+      "icon": "house",
+      "label": "Room without the door"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The sun's term is worth 27.7",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The sun, or the day?",
+    "caption": "The sun's index is largest at midday, and so is everything people do: this record cannot part them.",
+    "panels": [
+     {
+      "icon": "sun",
+      "label": "Sun: largest at midday"
+     },
+     {
+      "icon": "people",
+      "label": "So are people"
+     },
+     {
+      "icon": "chart",
+      "label": "Worth 27.7"
+     },
+     {
+      "icon": "cross",
+      "label": "Cannot part them"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*A note on what one store is.*",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why one store",
+    "caption": "The air answers a door in half an hour and the walls take days; one store of 27.5 hours describes the hours between.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "Air: half an hour"
+     },
+     {
+      "icon": "disk",
+      "label": "Walls: days"
+     },
+     {
+      "icon": "clock",
+      "label": "One store: 27.5 h"
+     },
+     {
+      "icon": "cross",
+      "label": "Two stores: no better"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The figures the hold used until today",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The lean at six hours",
+    "caption": "Six hours ahead, the hold's old figures said the room would be a degree colder than it was; the new ones lean 0.12.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "Hold's, to 27 Nov",
+      "value": 1.01
+     },
+     {
+      "label": "This fit, halves",
+      "value": 0.12
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "UA, by each fit",
+    "caption": "UA from each fit: 63 on the whole record, 69 and 90 from the halves alone, 121 from the step of 17 November.",
+    "unit": "W/°C",
+    "bars": [
+     {
+      "label": "Whole record",
+      "value": 63.0
+     },
+     {
+      "label": "First half",
+      "value": 69
+     },
+     {
+      "label": "Second half",
+      "value": 90
+     },
+     {
+      "label": "Step of 17 Nov",
+      "value": 121
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Fig. 6 shows what is left.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The wander",
+    "caption": "Both lines wander together by about two degrees: heat that nothing reads, coming and going over days.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Lines wander together"
+     },
+     {
+      "icon": "thermometer",
+      "label": "About two degrees"
+     },
+     {
+      "icon": "house",
+      "label": "Heat nothing reads"
+     },
+     {
+      "icon": "cross",
+      "label": "Drifting P0: no better"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "a day a point, a straight line through them.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The nine days",
+    "caption": "Nine whole days, each with nine lines in ten read: 17 November and 19 to 26 November; 18 November lost to a restart.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "17 November"
+     },
+     {
+      "icon": "cross",
+      "label": "18 Nov: a restart"
+     },
+     {
+      "icon": "flag",
+      "label": "19 to 26 November"
+     },
+     {
+      "icon": "check",
+      "label": "Nine days"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "It agrees with the fit to a watt a degree.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "UA: the fit and the days",
+    "caption": "The days' line gives UA 63.8, the fit 63.0: they agree to a watt a degree.",
+    "unit": "W/°C",
+    "bars": [
+     {
+      "label": "The fit",
+      "value": 63.0
+     },
+     {
+      "label": "The days' line",
+      "value": 63.8
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Why the step could not decide",
+    "caption": "17 November's point, 18 °C over, lies near both lines; only the warm days, 13 to 16 °C over, part them.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "17 Nov: 18 °C over"
+     },
+     {
+      "icon": "scale",
+      "label": "Near both lines"
+     },
+     {
+      "icon": "sun",
+      "label": "Warm days: 13 to 16"
+     },
+     {
+      "icon": "check",
+      "label": "They part the lines"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The air's own time constant is about half an hour",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Three doors, and the way back",
+    "caption": "The way back after three doors: 38, 33 and 31 minutes; the proof's made-up house had a true 25.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "21 Nov",
+      "value": 38
+     },
+     {
+      "label": "23 Nov",
+      "value": 33
+     },
+     {
+      "label": "25 Nov",
+      "value": 31
+     }
+    ],
+    "ref": {
+     "value": 25,
+     "label": "proof's true 25"
+    }
+   }
+  ]
+ },
+ {
+  "after": "The room's τ was 9.7 hours in the hold's weather lag.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The weather the room has felt",
+    "caption": "At 9.7 hours the hold weighed half a day's weather; at 27.5 hours, the last day and a half.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Was 9.7 hours"
+     },
+     {
+      "icon": "cloud",
+      "label": "Half a day"
+     },
+     {
+      "icon": "clock",
+      "label": "Now 27.5 hours"
+     },
+     {
+      "icon": "cloud",
+      "label": "A day and a half"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Live.** The fit was first run",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Live on 27 November",
+    "caption": "The fit first ran at 08:29; the hold's pass at 08:36 took UA 63.0 and C 6.25 and has used them since.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "08:29: first fit"
+     },
+     {
+      "icon": "check",
+      "label": "08:36: hold takes it"
+     },
+     {
+      "icon": "thermometer",
+      "label": "UA 63.0, C 6.25"
+     },
+     {
+      "icon": "loop",
+      "label": "Used since"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "With the old figures the same moment was",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The budget's size, old and new",
+    "caption": "The same moment asked a cut of 518 W with the old figures and 763 W with the new: half as much again.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "Old figures",
+      "value": 518
+     },
+     {
+      "label": "New figures",
+      "value": 763
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "reached two-thirds of the way in 27.5 hours.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the room settles",
+    "caption": "With the fleet at 1,250 W and 5 °C outside, the room settles at 27.3 °C, two-thirds of the way in 27.5 hours.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Fleet: 1,250 W"
+     },
+     {
+      "icon": "snow",
+      "label": "Outside: 5 °C"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Settles: 27.3 °C"
+     },
+     {
+      "icon": "clock",
+      "label": "Two-thirds: 27.5 h"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The 17 November guess put this near",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The coldest night the fleet can hold",
+    "caption": "Holding 80 °F: the 17 November guess put the coldest outside near 6 °C; the new figures say 2.8 °C.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "17 Nov guess",
+      "value": 6
+     },
+     {
+      "label": "New figures",
+      "value": 2.8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "through the walls",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A day's heat, 24 November",
+    "caption": "24 November: 966 W through the walls, 776 W from the fleet, so 190 W from the rest.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "Through the walls",
+      "value": 966
+     },
+     {
+      "label": "From the fleet",
+      "value": 776
+     },
+     {
+      "label": "From the rest",
+      "value": 190
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**5. The time constant from its parts.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A step of 300 W",
+    "caption": "300 W more moves the room 0.17 °C in the first hour, 3.0 °C in 27 hours and 4.8 °C in the end.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "300 W more"
+     },
+     {
+      "icon": "clock",
+      "label": "First hour: 0.17 °C"
+     },
+     {
+      "icon": "thermometer",
+      "label": "27 h: 3.0 °C"
+     },
+     {
+      "icon": "target",
+      "label": "In the end: 4.8 °C"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**6. The probes warming are not the room.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The rise the hold believes",
+    "caption": "The cap on a believed rise at 1,000 W: 1.15 °C an hour with the new C, where it was 1.71.",
+    "unit": "°C/h",
+    "bars": [
+     {
+      "label": "Old C, 4.2",
+      "value": 1.71
+     },
+     {
+      "label": "New C, 6.25",
+      "value": 1.15
+     }
+    ]
+   }
+  ]
+ }
+]
