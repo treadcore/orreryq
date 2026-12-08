@@ -1,0 +1,1731 @@
+{
+ "name": "scalars",
+ "category": "the-brain",
+ "series_title": "Winning Scalars and the Swept Island",
+ "one_line": "Which of the tank brain's 167 dials wins, why a gauntlet test held the winner back, and how one migrant swept a GPU island's best skill away.",
+ "prereqs": [
+  "forward",
+  "loop",
+  "orreryq"
+ ],
+ "keywords": [
+  "scalars",
+  "weighted least squares",
+  "Bonferroni correction",
+  "hitch-hiking",
+  "test validity",
+  "island model",
+  "migration",
+  "selective sweep"
+ ],
+ "tldr": "On today's brain one scalar wins: ore_reach cut from 40 tiles to 20, +0.43 ± 0.03 a seat a halving (z 17), and the guard held all 21 trials that carried it because gauntlet G17's ore sat 28 tiles from the tank's base. On the GPU, a calber migrant swept boburner's island on 16 November and erased its C7; the planner now sends a migrant only when it carries away no floor the receiving island holds.",
+ "question": "Which scalars win better scores on today's brain, why has the winner not landed, and which GPU island needs the most work?",
+ "summary": "The queue's 52,115 censuses since 26 October were read again, each against its own commit's defaults, and today's brain (5,373 reads, 814,718 seeds, 15 to 20 November) was fitted by weighted least squares, a term for each halving and each doubling of every scalar: 474 terms in two pooled fits. One scalar passes the Bonferroni bar of z 3.88: ore_reach halved, +0.43 ± 0.03 a seat (z 17); cut from 40 tiles to 20 it reads +0.59 ± 0.03 over 100,402 seeds. Three scalars that rode with it read +0.59 to +0.68 with it and +0.005 to +0.016 without, and ten are at their best. Since main moved on 15 November, 25 trials passed their held-out reads; the guard held 21, every one carrying ore_reach at 20 or under, on G17, the chain to the city, at 77% against a floor of 95%: G17's ore deposit sat 28 tiles from the tank's base. 126,333 of the 814,718 seeds went to re-reading trials the guard would hold. G17's deposit now sits 16 tiles from the port; at ore_reach 20 the rules pass it 200 of 200, where they passed 75.5%, and 178 tests pass, on a branch not yet pushed. On the GPU, at 04:02 on 16 November a calber champion at C7 0.00 swept boburner's island, whose champion had met C7's floor (0.219 against 0.18), and boburner has read C7 0.00 to 0.02 since. The planner now sends a champion as a migrant only if it carries away no floor the receiving island holds, and eight times if it brings one the island lost; nine claims prove it, five of them fail on the planner before, and it has been live since 08:17 on 20 November.",
+ "passes": [
+  {
+   "text": "The tanks in the game are driven by a long list of numbers, like the knobs on a radio. The computers try turning the knobs up and down, play many games each way, and count which way wins more. Only one knob really helps: the one that says how far a tank will drive from home to fetch ore. Set nearer, the team wins more. But it never got in, because a test said no. The test had put the ore just too far from home, so a tank set to stay near never went to get it. Moving the ore closer fixed the test. Far away, on three graphics cards, three groups of learners share their best players as visitors. One group lost its best skill when a visitor's family took over everything. Now a visitor is let in only when it takes no skill away.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One knob wins, and a test held it back",
+     "caption": "The big picture: of many knobs, one wins; a test held it back, and moving the ore closer lets it pass.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Many knobs to turn"
+      },
+      {
+       "icon": "tank",
+       "label": "Fetch ore nearer home"
+      },
+      {
+       "icon": "cross",
+       "label": "A test said no"
+      },
+      {
+       "icon": "map",
+       "label": "Move the ore closer"
+      },
+      {
+       "icon": "check",
+       "label": "Now it can pass"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Three groups, and one visitor",
+     "caption": "A second picture: three groups share their best players; one visitor took a whole group over, and now a visitor comes in only if it takes nothing away.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Three groups of learners"
+      },
+      {
+       "icon": "people",
+       "label": "Best players visit"
+      },
+      {
+       "icon": "cross",
+       "label": "A visitor takes over"
+      },
+      {
+       "icon": "shield",
+       "label": "In only if no loss"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The scripted brain that drives treadcore's tanks has 167 scalars, numbers such as how far a tank will go for ore. The fleet tries changes to them, mostly four at a time, and reads each against its own defaults on many seeds; orrery's planner gathers the reads, and its guard plays every candidate through treadcore's gauntlet before it can be promoted. Fitted so that dials moved together are told apart, the 5,373 reads of today's brain show one clear winner: cutting ore_reach from 40 tiles to 20. The guard held all 21 candidates that carried it, on one file, G17, whose ore sat 28 tiles from the tank's base. Paul chose to move the deposit to 16 tiles. On the GPU, three cards each breed an island of nets and send their newest champions to each other as migrants. One calber migrant took boburner's island on 16 November and erased its C7. The planner now keeps such migrants out.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the search, and for what",
+     "caption": "UML use cases, the outside: Paul, the CPU fleet, orrery's planner and the GPU islands, and what each does in the search for winning scalars.",
+     "system": "The search for winning scalars",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the CPU fleet",
+       "side": "left"
+      },
+      {
+       "id": "gpu",
+       "label": "the GPU islands",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "orrery's planner",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "choose",
+       "label": "Choose G17's fix"
+      },
+      {
+       "id": "census",
+       "label": "Run censuses of trials"
+      },
+      {
+       "id": "breed",
+       "label": "Breed nets on cards"
+      },
+      {
+       "id": "fit",
+       "label": "Fit each scalar's gain"
+      },
+      {
+       "id": "guard",
+       "label": "Guard before promotion"
+      },
+      {
+       "id": "migrate",
+       "label": "Send migrants"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "choose"
+      ],
+      [
+       "fleet",
+       "census"
+      ],
+      [
+       "planner",
+       "fit"
+      ],
+      [
+       "planner",
+       "guard"
+      ],
+      [
+       "planner",
+       "migrate"
+      ],
+      [
+       "gpu",
+       "breed"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a passed trial to the line",
+     "caption": "UML activity, one level in: a trial that passes its held-out reads meets the guard; a file under its floor holds it, and the held winner led to moving G17's deposit.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A trial passes held-out",
+       "kind": "start"
+      },
+      {
+       "id": "g",
+       "label": "Guard plays the gauntlet",
+       "kind": "action",
+       "sub": "100 runs a file"
+      },
+      {
+       "id": "d",
+       "label": "A file under its floor?",
+       "kind": "decision"
+      },
+      {
+       "id": "h",
+       "label": "Held on G17",
+       "kind": "action",
+       "sub": "21 of 25"
+      },
+      {
+       "id": "fix",
+       "label": "Move G17's deposit",
+       "kind": "action",
+       "sub": "Paul: 28 to 16 tiles"
+      },
+      {
+       "id": "p",
+       "label": "Promoted to the line",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The line and its proof",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "h",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "p",
+       "label": "no"
+      },
+      {
+       "from": "h",
+       "to": "fix"
+      },
+      {
+       "from": "fix",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A census read gives a gain d a seat over its own commit's defaults, with standard error se. The fit is d = Σ bᵢ × xᵢ, weighted by w = 1 / se², where xᵢ = log₂(v / v₀) in steps, v the trial's value, v₀ the default, a term each for halving and doubling, and bᵢ is the gain a step; a ridge of 4 is added; Cholesky solves it. A winner needs z = b / se(b) ≥ 3.88, the two-sided Bonferroni bar for 474 terms, and b ≥ 0.25: ore_reach halved gives b = 0.43 ± 0.03, z 17. A tank runs ore only when r ≤ R, where r is the deposit's distance from its base and R is ore_reach: in G17, r was 28 against R = 20; now r = 16. A champion's step s, its L2 distance from the last over 5,766 weights, is 35 to 57; a sweep steps over 300.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts: census, fit, guard and islands",
+     "caption": "UML components, two levels in: the census runs, the reader and the fit; the guard and gauntlet G17; the planner's two lists for the islands.",
+     "parts": [
+      {
+       "id": "census",
+       "label": "census runs",
+       "sub": "the fleet's CPUs"
+      },
+      {
+       "id": "ledger",
+       "label": "ledger.py",
+       "sub": "each read's gain"
+      },
+      {
+       "id": "fit",
+       "label": "scalars.py",
+       "sub": "474 terms"
+      },
+      {
+       "id": "guard",
+       "label": "the guard",
+       "sub": "guard_jobs"
+      },
+      {
+       "id": "g17",
+       "label": "gauntlet G17",
+       "sub": "deposit 28 → 16"
+      },
+      {
+       "id": "jobs",
+       "label": "crucible_jobs",
+       "sub": "--import, --migrate"
+      },
+      {
+       "id": "isl",
+       "label": "three islands",
+       "sub": "crucible.cu"
+      }
+     ],
+     "links": [
+      {
+       "from": "census",
+       "to": "ledger",
+       "label": "reads"
+      },
+      {
+       "from": "ledger",
+       "to": "fit",
+       "label": "gains"
+      },
+      {
+       "from": "census",
+       "to": "guard",
+       "label": "passed trials"
+      },
+      {
+       "from": "guard",
+       "to": "g17",
+       "label": "100 runs a file"
+      },
+      {
+       "from": "jobs",
+       "to": "isl",
+       "label": "two lists"
+      }
+     ],
+     "formulas": [
+      [
+       "d = Σ bᵢxᵢ, w = 1/se²",
+       "each read's gain on its moves, weighted"
+      ],
+      [
+       "z = b / se(b) ≥ 3.88",
+       "the Bonferroni bar for 474 terms"
+      ],
+      [
+       "r ≤ R, R = ore_reach",
+       "the ore run: the deposit within reach of base"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "An island's population as a migrant arrives",
+     "caption": "UML state machine, the innermost level: a migrant arrives in the last places, ranks, and can sweep the island within one segment.",
+     "states": [
+      {
+       "id": "own",
+       "label": "Own lineage",
+       "initial": true
+      },
+      {
+       "id": "mig",
+       "label": "Migrant in last places"
+      },
+      {
+       "id": "par",
+       "label": "Migrant ranks"
+      },
+      {
+       "id": "swept",
+       "label": "Swept by one line",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "own",
+       "to": "mig",
+       "label": "a segment begins"
+      },
+      {
+       "from": "mig",
+       "to": "own",
+       "label": "does not rank"
+      },
+      {
+       "from": "mig",
+       "to": "par",
+       "label": "ranks"
+      },
+      {
+       "from": "par",
+       "to": "swept",
+       "label": "one segment"
+      }
+     ],
+     "formulas": [
+      [
+       "s = L2 step, usually 35 to 57",
+       "a champion's distance from the last"
+      ],
+      [
+       "s > 300 and near 23 of a sender",
+       "a sweep: steps of 1,179, 1,150 and 321"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Every census the queue had fetched since 26 October, 52,115 of them, was read again by treadcore's scripts/ledger.py, each trial against the defaults of its own commit; today's brain is the 5,373 reads of 814,718 seeds from 15 to 20 November, on main's defaults of 15 November. Each read's gain was fitted on its moves by weighted least squares in two runs, pooled: first reads (2,258 trials, 252 terms) and read-ons and held-out reads (3,115 reads, 222 terms). The guard's verdicts are the queue's flags since main moved at 22:47 on 15 November. G17 was run for the rules alone, 200 runs a reading from seed 9,500,000, before and after the change. The islands are every segment since 12 November: each champion's gauntlet read, and the L2 step of its 5,766 weights. The data were read at 08:20 on 20 November.",
+  "table": {
+   "head": [
+    "What was measured",
+    "Read",
+    "Over"
+   ],
+   "rows": [
+    [
+     "ore_reach halved, the fit",
+     "+0.43 ± 0.03 a seat a halving, z 17",
+     "651 reads"
+    ],
+    [
+     "ore_reach 40 → 20, raw",
+     "+0.59 ± 0.03 a seat",
+     "100,402 seeds"
+    ],
+    [
+     "Trials past their held-out reads, held by the guard",
+     "21 of 25, all on G17",
+     "since 15 November"
+    ],
+    [
+     "Seeds spent re-reading trials the guard would hold",
+     "126,333 of 814,718 (15%)",
+     "15 to 20 November"
+    ],
+    [
+     "G17 at ore_reach 20, before → after",
+     "75.5% ± 3.0 → 100.0%",
+     "200 runs"
+    ],
+    [
+     "boburner's C7, before → after the sweep",
+     "0.219 → 0.008",
+     "segment 1766"
+    ],
+    [
+     "The migrant rule's check, after and before",
+     "9 of 9 pass; 5 fail before",
+     "nine claims"
+    ],
+    [
+     "Yardstick: today over 28 October's main",
+     "+8.25 ± 0.28 a seat",
+     "2,000 seeds"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The wins on today's brain, by z",
+    "caption": "Test data: the z of each scalar's best win in Table II; only ore_reach halved passes the bar of 3.88.",
+    "unit": "z",
+    "bars": [
+     {
+      "label": "ore_reach halved",
+      "value": 17.1
+     },
+     {
+      "label": "forest_need doubled",
+      "value": 2.7
+     },
+     {
+      "label": "swap_gap doubled",
+      "value": 2.6
+     },
+     {
+      "label": "dodge_margin halved",
+      "value": 1.9
+     },
+     {
+      "label": "ping_defend_reach doubled",
+      "value": 1.8
+     },
+     {
+      "label": "w_stick halved",
+      "value": 1.8
+     },
+     {
+      "label": "confirm_turret halved",
+      "value": 1.7
+     },
+     {
+      "label": "ping_warn_reach halved",
+      "value": 1.7
+     }
+    ],
+    "ref": {
+     "value": 3.88,
+     "label": "Bonferroni bar 3.88"
+    }
+   },
+   {
+    "kind": "bars",
+    "title": "G17 and its neighbors, before and after",
+    "caption": "Test data: the rules on the logistics files, 200 runs a reading; at a reach of 20, G17 goes from 75.5 to 100 percent.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "20: G17 before",
+      "value": 75.5
+     },
+     {
+      "label": "20: G17 after",
+      "value": 100.0
+     },
+     {
+      "label": "12.77: G17 after",
+      "value": 70.0
+     },
+     {
+      "label": "12.77: G13 after",
+      "value": 2.0
+     },
+     {
+      "label": "12.77: G14 after",
+      "value": 3.0
+     }
+    ],
+    "ref": {
+     "value": 95,
+     "label": "G17's floor"
+    }
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the z values in Table II, each the fit's gain over its standard error; the fit itself, d = Σ bᵢ × xᵢ weighted by 1 / se², is the report's computation, but nothing here is run forward. Fig. T2 is a replay of the measured pass rates in Table VI."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked, in order",
+     "caption": "The section's picture: read the logs, a colored table, build the suggestions, and help the island that needs it.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Read the logs"
+      },
+      {
+       "icon": "chart",
+       "label": "A colored table"
+      },
+      {
+       "icon": "wrench",
+       "label": "Build the suggestions"
+      },
+      {
+       "icon": "gpu",
+       "label": "Help the neediest island"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "The report's question, and who it reads",
+     "caption": "UML use cases: Paul asks; the queue's logs, the generations and the GPU islands are what the report reads to answer him.",
+     "system": "Winning Scalars",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "logs",
+       "label": "the queue's logs",
+       "side": "right"
+      },
+      {
+       "id": "gens",
+       "label": "the generations",
+       "side": "right"
+      },
+      {
+       "id": "isl",
+       "label": "the GPU islands",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask for winning scalars"
+      },
+      {
+       "id": "build",
+       "label": "Build the changes"
+      },
+      {
+       "id": "help",
+       "label": "Ask which island needs work"
+      },
+      {
+       "id": "read",
+       "label": "Read every census"
+      },
+      {
+       "id": "moved",
+       "label": "Read what moved"
+      },
+      {
+       "id": "need",
+       "label": "Find the island in need"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "paul",
+       "build"
+      ],
+      [
+       "paul",
+       "help"
+      ],
+      [
+       "logs",
+       "read"
+      ],
+      [
+       "gens",
+       "moved"
+      ],
+      [
+       "isl",
+       "need"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Where a scalar acts",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "167 scalars in eight stages",
+     "caption": "The scripted brain's scalars, each named by its family, sorted into eight stages of a tank's think, each with a color and a name.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "167 scalars"
+      },
+      {
+       "icon": "list",
+       "label": "Each names its family"
+      },
+      {
+       "icon": "tank",
+       "label": "Eight stages of a think"
+      },
+      {
+       "icon": "eye",
+       "label": "A color and a name"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a scalar to its stage's color",
+     "caption": "UML activity: a scalar's description gives its family, the family its stage, and the stage its color, with the name beside it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a scalar",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "Read its family",
+       "kind": "action",
+       "sub": "target:, odds:"
+      },
+      {
+       "id": "st",
+       "label": "Family to stage",
+       "kind": "action",
+       "sub": "eight stages"
+      },
+      {
+       "id": "c",
+       "label": "Stage to color",
+       "kind": "action",
+       "sub": "house palette"
+      },
+      {
+       "id": "n",
+       "label": "Name beside color",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "never the only cue",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "st"
+      },
+      {
+       "from": "st",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. How a scalar's gain is read",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How a gain is read, and judged",
+     "caption": "UML activity: every census read again against its own defaults, a fit of each read's gain on its moves, and the bar a winner must pass.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "52,115 censuses",
+       "kind": "start"
+      },
+      {
+       "id": "l",
+       "label": "ledger.py reads each",
+       "kind": "action"
+      },
+      {
+       "id": "own",
+       "label": "Against its own defaults",
+       "kind": "action",
+       "sub": "defaults_at"
+      },
+      {
+       "id": "fit",
+       "label": "Fit gain on moves",
+       "kind": "action",
+       "sub": "weights 1/se²"
+      },
+      {
+       "id": "d",
+       "label": "Past z 3.88 and 0.25?",
+       "kind": "decision"
+      },
+      {
+       "id": "win",
+       "label": "A winner",
+       "kind": "action"
+      },
+      {
+       "id": "alone",
+       "label": "Past z 1.5: read it alone",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "a verdict",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "own"
+      },
+      {
+       "from": "own",
+       "to": "fit"
+      },
+      {
+       "from": "fit",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "win",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "alone",
+       "label": "no"
+      },
+      {
+       "from": "win",
+       "to": "e"
+      },
+      {
+       "from": "alone",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Three that rode with ore_reach",
+     "caption": "Table One drawn: three scalars read well beside an ore reach cut, and near nothing without it.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "forest_need, with",
+       "value": 0.66
+      },
+      {
+       "label": "forest_need, without",
+       "value": 0.011
+      },
+      {
+       "label": "confirm_turret, with",
+       "value": 0.59
+      },
+      {
+       "label": "confirm_turret, without",
+       "value": 0.005
+      },
+      {
+       "label": "ping_warn_reach, with",
+       "value": 0.68
+      },
+      {
+       "label": "ping_warn_reach, without",
+       "value": 0.016
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. On today's brain",
+   "after": "**One winner.**",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Gain a step: the wins in Table II",
+     "caption": "Table Two's wins, a seat a step: only the halving of ore reach clears both the bar of z 3.88 and the quarter seat a generation is worth.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "ore_reach halved",
+       "value": 0.43,
+       "note": "z 17.1"
+      },
+      {
+       "label": "ping_defend_reach doubled",
+       "value": 0.39,
+       "note": "z 1.8"
+      },
+      {
+       "label": "w_stick halved",
+       "value": 0.15,
+       "note": "z 1.8"
+      },
+      {
+       "label": "longshot_every doubled",
+       "value": 0.14,
+       "note": "z 1.6"
+      },
+      {
+       "label": "dodge_margin halved",
+       "value": 0.14,
+       "note": "z 1.9"
+      },
+      {
+       "label": "w_shooter halved",
+       "value": 0.1,
+       "note": "z 1.6"
+      },
+      {
+       "label": "confirm_turret halved",
+       "value": 0.1,
+       "note": "z 1.7"
+      },
+      {
+       "label": "ping_warn_reach halved",
+       "value": 0.08,
+       "note": "z 1.7"
+      }
+     ],
+     "ref": {
+      "value": 0.25,
+      "label": "worth a generation"
+     }
+    },
+    {
+     "kind": "activity",
+     "title": "From two terms to a verdict",
+     "caption": "UML activity: each scalar's halving and doubling terms decide its verdict: move it, read it alone, or leave it at its best.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a scalar's two terms",
+       "kind": "start"
+      },
+      {
+       "id": "d1",
+       "label": "Past z 3.88 and 0.25?",
+       "kind": "decision"
+      },
+      {
+       "id": "move",
+       "label": "Move it",
+       "kind": "action",
+       "sub": "ore_reach"
+      },
+      {
+       "id": "d2",
+       "label": "A win past z 1.5?",
+       "kind": "decision"
+      },
+      {
+       "id": "best",
+       "label": "At its best, or keep",
+       "kind": "action",
+       "sub": "both ways or one lose"
+      },
+      {
+       "id": "alone",
+       "label": "Read it alone",
+       "kind": "action",
+       "sub": "nine scalars"
+      },
+      {
+       "id": "e",
+       "label": "the verdict",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "move",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "no"
+      },
+      {
+       "from": "d2",
+       "to": "alone",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "best",
+       "label": "no"
+      },
+      {
+       "from": "move",
+       "to": "e"
+      },
+      {
+       "from": "alone",
+       "to": "e"
+      },
+      {
+       "from": "best",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The winner, and the test that held it",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "How the guard held a winner",
+     "caption": "UML sequence: a trial past its held-out reads goes to the guard, the gauntlet reads G17 under its floor, and the guard holds it.",
+     "lifelines": [
+      {
+       "id": "fleet",
+       "label": "the fleet"
+      },
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "guard",
+       "label": "the guard"
+      },
+      {
+       "id": "gaunt",
+       "label": "the gauntlet"
+      },
+      {
+       "id": "line",
+       "label": "the line"
+      }
+     ],
+     "messages": [
+      {
+       "from": "fleet",
+       "to": "plan",
+       "label": "25 pass held-out reads"
+      },
+      {
+       "from": "plan",
+       "to": "guard",
+       "label": "a candidate's dials"
+      },
+      {
+       "from": "guard",
+       "to": "gaunt",
+       "label": "100 runs a file"
+      },
+      {
+       "from": "gaunt",
+       "to": "guard",
+       "label": "G17 77%, floor 95%",
+       "reply": true
+      },
+      {
+       "from": "guard",
+       "to": "plan",
+       "label": "held: 21 times",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "line",
+       "label": "w23266 promoted"
+      },
+      {
+       "from": "line",
+       "to": "plan",
+       "label": "+0.07: off the line",
+       "reply": true
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "What the guard said of 25 trials",
+     "caption": "The twenty-five trials since main last moved: twenty-one held on G17, two passed, one refused by its families, one never read.",
+     "unit": "of 25",
+     "bars": [
+      {
+       "label": "Held on G17",
+       "value": 21
+      },
+      {
+       "label": "Passed",
+       "value": 2
+      },
+      {
+       "label": "Refused by families",
+       "value": 1
+      },
+      {
+       "label": "Not read",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The change: G17's deposit within reach",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Three ways offered, one chosen",
+     "caption": "UML activity: of three ways offered, Paul chose to move the deposit, with the rule for passing written before the run.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "G17 holds ore_reach",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "Which way?",
+       "kind": "decision"
+      },
+      {
+       "id": "move",
+       "label": "Move the deposit",
+       "kind": "action",
+       "sub": "rule: 95% of 200 runs"
+      },
+      {
+       "id": "lower",
+       "label": "Lower G17's floor",
+       "kind": "action",
+       "sub": "to 77%"
+      },
+      {
+       "id": "leave",
+       "label": "Leave it",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "decided",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "move",
+       "label": "Paul's choice"
+      },
+      {
+       "from": "d",
+       "to": "lower"
+      },
+      {
+       "from": "d",
+       "to": "leave"
+      },
+      {
+       "from": "move",
+       "to": "e"
+      },
+      {
+       "from": "lower",
+       "to": "e"
+      },
+      {
+       "from": "leave",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Where the change waits",
+     "caption": "UML components: the new gauntlet file sits on a branch; once it is pushed to main, the guard reads every candidate again and the strongest goes on.",
+     "parts": [
+      {
+       "id": "toml",
+       "label": "G17's file",
+       "sub": "deposit at −4, 0"
+      },
+      {
+       "id": "br",
+       "label": "branch g17-reach",
+       "sub": "LR 159"
+      },
+      {
+       "id": "main",
+       "label": "treadcore main",
+       "sub": "the fleet builds it"
+      },
+      {
+       "id": "guard",
+       "label": "the guard",
+       "sub": "reads again"
+      }
+     ],
+     "links": [
+      {
+       "from": "toml",
+       "to": "br",
+       "label": "commit"
+      },
+      {
+       "from": "br",
+       "to": "main",
+       "label": "Paul's push"
+      },
+      {
+       "from": "main",
+       "to": "guard",
+       "label": "main moves"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. What the generations moved",
+   "after": "Two walks carried most of it.",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "What the generations credit",
+     "caption": "Table Seven's top four: the gain credited to each scalar the generations moved since 28 October.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "w_pos_fortify",
+       "value": 4.43,
+       "note": "3 to 6, then down to 0.025"
+      },
+      {
+       "label": "w_smooth",
+       "value": 4.38,
+       "note": "0.05 to 0.7625"
+      },
+      {
+       "label": "mine_plan",
+       "value": 2.05,
+       "note": "2 to 1, alone"
+      },
+      {
+       "label": "pings off",
+       "value": 1.92,
+       "note": "alone"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The yardstick of 19 November",
+     "caption": "Today's brain over three older mains, 2,000 seeds each: eight and a quarter seats over 28 October's.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "over 28 Oct",
+       "value": 8.25,
+       "note": "± 0.28"
+      },
+      {
+       "label": "over 2 Nov",
+       "value": 7.44,
+       "note": "± 0.26"
+      },
+      {
+       "label": "over 6 Nov",
+       "value": 5.29,
+       "note": "± 0.26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The GPU islands",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Three islands and the planner",
+     "caption": "UML components: the planner writes each island's segments; each island's newest champion goes to the others; the standing top sets the floors.",
+     "parts": [
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "crucible_jobs"
+      },
+      {
+       "id": "cal",
+       "label": "calber",
+       "sub": "island"
+      },
+      {
+       "id": "ww",
+       "label": "whitewolf",
+       "sub": "island"
+      },
+      {
+       "id": "bob",
+       "label": "boburner",
+       "sub": "island"
+      },
+      {
+       "id": "top",
+       "label": "standing top",
+       "sub": "M0032"
+      }
+     ],
+     "links": [
+      {
+       "from": "plan",
+       "to": "cal",
+       "label": "segments"
+      },
+      {
+       "from": "plan",
+       "to": "ww",
+       "label": "segments"
+      },
+      {
+       "from": "plan",
+       "to": "bob",
+       "label": "segments"
+      },
+      {
+       "from": "cal",
+       "to": "bob",
+       "label": "migrant"
+      },
+      {
+       "from": "top",
+       "to": "plan",
+       "label": "floors"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Floors set from the standing top",
+     "caption": "The floors after a refused milestone, set again from the standing top's: C7's went up, T1's and T3's came down.",
+     "unit": "share",
+     "bars": [
+      {
+       "label": "C7 before",
+       "value": 0.18
+      },
+      {
+       "label": "C7 now",
+       "value": 0.215
+      },
+      {
+       "label": "T1 before",
+       "value": 0.938
+      },
+      {
+       "label": "T1 now",
+       "value": 0.879
+      },
+      {
+       "label": "T3 before",
+       "value": 0.918
+      },
+      {
+       "label": "T3 now",
+       "value": 0.723
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. The change: a migrant must not carry away what its island holds",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The migrant rule",
+     "caption": "UML activity: every champion stays an opponent; it joins as a migrant only if it carries no loss, and eight times if it brings a floor the island lost.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "another island's champion",
+       "kind": "start"
+      },
+      {
+       "id": "opp",
+       "label": "Always an opponent",
+       "kind": "action",
+       "sub": "--import"
+      },
+      {
+       "id": "d1",
+       "label": "Under a floor the island holds?",
+       "kind": "decision"
+      },
+      {
+       "id": "held",
+       "label": "Held back, flagged",
+       "kind": "action"
+      },
+      {
+       "id": "d2",
+       "label": "Meets a floor the island lost?",
+       "kind": "decision"
+      },
+      {
+       "id": "once",
+       "label": "Migrant once",
+       "kind": "action"
+      },
+      {
+       "id": "eight",
+       "label": "Migrant, 8 copies",
+       "kind": "action",
+       "sub": "MIGRANT_COPIES"
+      },
+      {
+       "id": "e",
+       "label": "two lists",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "opp"
+      },
+      {
+       "from": "opp",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "held",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "no"
+      },
+      {
+       "from": "d2",
+       "to": "eight",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "once",
+       "label": "no"
+      },
+      {
+       "from": "held",
+       "to": "e"
+      },
+      {
+       "from": "eight",
+       "to": "e"
+      },
+      {
+       "from": "once",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The rule for boburner, 20 November",
+     "caption": "UML sequence: both other champions meet the floor boburner lost, so each goes to it as an opponent and as eight migrants.",
+     "lifelines": [
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "cal",
+       "label": "calber's champion"
+      },
+      {
+       "id": "ww",
+       "label": "whitewolf's champion"
+      },
+      {
+       "id": "bob",
+       "label": "boburner's island"
+      }
+     ],
+     "messages": [
+      {
+       "from": "plan",
+       "to": "cal",
+       "label": "under a floor boburner holds?"
+      },
+      {
+       "from": "cal",
+       "to": "plan",
+       "label": "no; meets M3",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "ww",
+       "label": "under a floor boburner holds?"
+      },
+      {
+       "from": "ww",
+       "to": "plan",
+       "label": "no; meets M3",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "bob",
+       "label": "both as opponents"
+      },
+      {
+       "from": "plan",
+       "to": "bob",
+       "label": "both as migrants, 8 copies"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. What is not shown, and what is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Open, as of 20 November",
+     "caption": "What is open: the change not on main, verdicts to read again, whether eight copies are enough, and a queue folder over its warning.",
+     "panels": [
+      {
+       "icon": "flag",
+       "label": "G17 not on main"
+      },
+      {
+       "icon": "gear",
+       "label": "Read the second tier again"
+      },
+      {
+       "icon": "eye",
+       "label": "Eight copies enough?"
+      },
+      {
+       "icon": "disk",
+       "label": "Queue folder 40 GB"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "What happens on boburner next",
+     "caption": "UML state machine: the queued segments drain, the rule reaches boburner, and either its C7 rises or the next step is taken.",
+     "states": [
+      {
+       "id": "drain",
+       "label": "Queued segments drain",
+       "initial": true
+      },
+      {
+       "id": "rule",
+       "label": "Rule in the population"
+      },
+      {
+       "id": "rise",
+       "label": "C7 rises",
+       "final": true
+      },
+      {
+       "id": "flat",
+       "label": "No rise in a day"
+      },
+      {
+       "id": "next",
+       "label": "Send the leader more, or rest",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "drain",
+       "to": "rule",
+       "label": "hours"
+      },
+      {
+       "from": "rule",
+       "to": "rise",
+       "label": "copies take root"
+      },
+      {
+       "from": "rule",
+       "to": "flat",
+       "label": "they do not"
+      },
+      {
+       "from": "flat",
+       "to": "next",
+       "label": "the next step"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. How to make it again",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Making it again",
+     "caption": "UML components: the reader fits every census and island segment into one data file, which draws the figures; the page is built with the rest.",
+     "parts": [
+      {
+       "id": "q",
+       "label": "the queue",
+       "sub": "censuses, segments"
+      },
+      {
+       "id": "sc",
+       "label": "scalars.py",
+       "sub": "read and fit"
+      },
+      {
+       "id": "data",
+       "label": "data.json",
+       "sub": "docs/scalars"
+      },
+      {
+       "id": "fig",
+       "label": "figures, tables",
+       "sub": "--redraw"
+      },
+      {
+       "id": "page",
+       "label": "all.sh",
+       "sub": "this page"
+      }
+     ],
+     "links": [
+      {
+       "from": "q",
+       "to": "sc",
+       "label": "every read"
+      },
+      {
+       "from": "sc",
+       "to": "data",
+       "label": "writes"
+      },
+      {
+       "from": "data",
+       "to": "fig",
+       "label": "draws"
+      },
+      {
+       "from": "fig",
+       "to": "page",
+       "label": "builds"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "How long it takes",
+     "caption": "Reading and fitting takes about a minute and a half; drawing again from the data takes a second.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "Read and fit",
+       "value": 90,
+       "note": "about a minute and a half"
+      },
+      {
+       "label": "Redraw",
+       "value": 1,
+       "note": "in a second"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "No other scalar reads more than 0.15 a seat a step.",
+   "note": "Table II gives `ping_defend_reach` doubled +0.39 ± 0.21 a step (z 1.8, 62 reads), more than 0.15. It is under the bar of z 3.88, so `ore_reach` is still the one winner."
+  },
+  {
+   "find": "and landed within 23 of the sender's.",
+   "note": "Table IX gives the three steps as 1,179, 1,150 and 321: the third, calber's on 20 November, is not about 1,150. Fig. 4 counts a sweep as a step of more than 300."
+  },
+  {
+   "find": "`swap_gap` doubled reads +0.03 at z 2.6: real, perhaps, and too small to matter.",
+   "note": "Table II, drawn from the same data, gives `ping_defend_reach` doubled +0.39 ± 0.21 (z 1.8), a win of more than 0.15 a step that this list leaves out. It also gives `longshot_every` doubled +0.14, `dodge_margin` halved +0.14 and `ping_warn_reach` halved +0.08, where this paragraph says +0.15, +0.13 and +0.09."
+  },
+  {
+   "find": "(C7 0.18 → 0.215, T1 0.938 → 0.879, T3 0.918 → 0.723).",
+   "note": "C7's floor went up, from 0.18 to 0.215, not down; only T1's and T3's came down. The Orrery Q Process marks C7's change as up."
+  },
+  {
+   "find": "None of the 52 segments since 19 November held every floor",
+   "note": "Table VIII's segments since the lean, 14 for boburner, 23 for calber and 16 for whitewolf, add to 53, not 52."
+  },
+  {
+   "find": "Three times it was over 1,000 or near it",
+   "note": "Table IX's third step, calber's on 20 November, is 321; two of the three were over 1,000 (1,179 and 1,150)."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**Every census, against its own defaults.**",
+   "done": "every read against its own defaults",
+   "next": "why four dials at once blur a read",
+   "icon": "dice"
+  },
+  {
+   "after": "**The fit.** A scalar's gain",
+   "done": "the fit, and the bug it caught",
+   "next": "the bar a winner must pass",
+   "icon": "target"
+  },
+  {
+   "after": "**One winner.**",
+   "done": "one scalar wins: ore_reach halved",
+   "next": "the scalars already at their best",
+   "icon": "scale"
+  },
+  {
+   "after": "21 were held, and every one carried",
+   "done": "the guard held all 21 on G17",
+   "next": "why G17 held them",
+   "icon": "map"
+  },
+  {
+   "after": "**What the lean did.**",
+   "done": "no segment held every floor",
+   "next": "what a migrant did to boburner",
+   "icon": "gpu"
+  },
+  {
+   "after": "These are selective sweeps [8].",
+   "done": "a calber migrant swept boburner",
+   "next": "the standing top that never took",
+   "icon": "crown"
+  },
+  {
+   "after": "**Proved** by",
+   "done": "nine claims prove the rule",
+   "next": "the rule live on the fleet",
+   "icon": "check"
+  }
+ ],
+ "update": "Later work changed parts of this story. G17's change has not reached treadcore's main: on 3 December, *Read for Another Session* lists the branch `g17-reach` as still unpushed, its report number, LR 159, since taken on main by D0, so it needs a new number and Paul's word before it lands; on 8 December the commit is still not on main, so, as Section X says, the guard holds `ore_reach` as before. The migrant rule stands: *Where the Tank Looks* (4 December) and *The Net, Explained* (7 December) describe each island's newest champion going to the others as an opponent and as a migrant, eight copies, unless it would carry away a floor the receiver holds. By then a fourth lane, saskatchewan-cuda, had joined on 4 December, and the ATTEND island takes no migrants, since a migrant must be of the island's shape."
+}

@@ -850,8 +850,14 @@
   "ready": true
  },
  "hearth-regulation": {
+  "lines": {
+   "blocks": 142,
+   "films": 47,
+   "spoken": 129,
+   "words": 7295
+  },
   "page": "orrery/docs/hearth-regulation-lab-report.html",
-  "page_built": "2026-12-08 00:46"
+  "page_built": "2026-12-08 05:05"
  },
  "hearth-response": {
   "lines": {
@@ -1132,6 +1138,17 @@
   },
   "page": "orrery/docs/round-corner-lab-report.html",
   "page_built": "2026-12-08 00:25",
+  "ready": true
+ },
+ "scalars": {
+  "lines": {
+   "blocks": 95,
+   "films": 31,
+   "spoken": 94,
+   "words": 8054
+  },
+  "page": "orrery/docs/scalars-lab-report.html",
+  "page_built": "2026-12-08 05:04",
   "ready": true
  },
  "seeds": {

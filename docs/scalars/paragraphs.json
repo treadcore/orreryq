@@ -1,0 +1,603 @@
+[
+ {
+  "after": "Four things, then.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four things, in order",
+    "caption": "Which scalars win, why the winner has not landed, what the generations moved, and the islands.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "Which scalars win"
+     },
+     {
+      "icon": "lock",
+      "label": "Why it never landed"
+     },
+     {
+      "icon": "graph",
+      "label": "What generations moved"
+     },
+     {
+      "icon": "gpu",
+      "label": "The islands"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Most trials move four dials.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Dials that ride along",
+    "caption": "A raw pooled read credits whatever rode with a scalar; only a design that varies the dials apart can tell them apart.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Four dials move at once"
+     },
+     {
+      "icon": "trophy",
+      "label": "One of them wins"
+     },
+     {
+      "icon": "people",
+      "label": "The others ride along"
+     },
+     {
+      "icon": "scale",
+      "label": "A fit tells them apart"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The fit.** A scalar's gain",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The fit, by hand",
+    "caption": "A weighted least-squares fit, a term for halving and for doubling, a ridge of 4, solved by Cholesky and checked against numpy.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Fit each read's gain"
+     },
+     {
+      "icon": "arrow",
+      "label": "Halving, doubling apart"
+     },
+     {
+      "icon": "gear",
+      "label": "A ridge of 4"
+     },
+     {
+      "icon": "check",
+      "label": "Agrees with numpy"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The bug the check caught",
+    "caption": "A first draft summed rows where it needed columns: crew_reach read z 10.6 instead of 1.6.",
+    "unit": "z",
+    "bars": [
+     {
+      "label": "First draft",
+      "value": 10.6
+     },
+     {
+      "label": "Corrected",
+      "value": 1.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The bar for a winner.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The bar for a winner",
+    "caption": "Of 474 terms, about twenty reach two errors by chance; a winner must pass z 3.88 and gain 0.25 a seat.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "474 terms at once"
+     },
+     {
+      "icon": "dice",
+      "label": "About 20 by chance"
+     },
+     {
+      "icon": "target",
+      "label": "Bar: z 3.88"
+     },
+     {
+      "icon": "trophy",
+      "label": "And 0.25 a seat"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**At their best.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Leave these where they are",
+    "caption": "Ten scalars lose both ways; six lose one way: do not lower retreat_armor or w_smooth, do not raise w_mend.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Ten: at their best"
+     },
+     {
+      "icon": "arrow",
+      "label": "Six lose one way"
+     },
+     {
+      "icon": "cross",
+      "label": "Don't lower retreat_armor"
+     },
+     {
+      "icon": "cross",
+      "label": "Don't raise w_mend"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "21 were held, and every one carried",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "G17 under the guard",
+    "caption": "Held on G17: 77% where ore_reach was 20, 9% to 73% where it went lower, against a floor of 95%.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "ore_reach 20",
+      "value": 77
+     },
+     {
+      "label": "lower, best",
+      "value": 73
+     },
+     {
+      "label": "lower, worst",
+      "value": 9
+     }
+    ],
+    "ref": {
+     "value": 95,
+     "label": "floor"
+    }
+   },
+   {
+    "kind": "story",
+    "title": "The one that passed",
+    "caption": "w23266 passed the guard, went onto the line as ed1df13, and came off two hours later at +0.07.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "w23266 passes"
+     },
+     {
+      "icon": "flag",
+      "label": "Onto the line"
+     },
+     {
+      "icon": "cross",
+      "label": "Proof +0.07"
+     },
+     {
+      "icon": "arrow",
+      "label": "Off two hours later"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why G17.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why G17 held it",
+    "caption": "The port, the tank's base, is at x = −20; the deposit was at x = 8: 28 tiles, past a reach of 20.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Port at −20"
+     },
+     {
+      "icon": "tank",
+      "label": "Tank at 0"
+     },
+     {
+      "icon": "box",
+      "label": "Deposit at 8"
+     },
+     {
+      "icon": "target",
+      "label": "28 tiles: past 20"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The gain lives at 20 and under.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the gain lives",
+    "caption": "The gain lives at 20 and under; between 20 and 30 six reads lose; under about 15, G13 and G14 collapse.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "20 and under: gain"
+     },
+     {
+      "icon": "cross",
+      "label": "20 to 30: lose"
+     },
+     {
+      "icon": "cross",
+      "label": "Under 15: G13, G14 fall"
+     },
+     {
+      "icon": "target",
+      "label": "Send 20"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The deposit is now at [−4, 0]",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The deposit moved",
+    "caption": "The deposit now sits at [−4, 0], 16 tiles from the port, between the tank and the smelter; the floor stays 0.95.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Deposit at −4"
+     },
+     {
+      "icon": "flag",
+      "label": "16 tiles from port"
+     },
+     {
+      "icon": "arrow",
+      "label": "Ore west to smelter"
+     },
+     {
+      "icon": "check",
+      "label": "Floor stays 0.95"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "G17 at a reach of 20",
+    "caption": "At ore_reach 20, G17 passed 75.5% of 200 runs before the change and 100% after.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Before",
+      "value": 75.5
+     },
+     {
+      "label": "After",
+      "value": 100.0
+     }
+    ],
+    "ref": {
+     "value": 95,
+     "label": "floor"
+    }
+   }
+  ]
+ },
+ {
+  "after": "Every other file reads the same, run for run, at 20 and at 40.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Done, and not on main",
+    "caption": "178 tests pass; the change is on branch g17-reach; the push was refused, and the fleet builds origin/main.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "178 tests pass"
+     },
+     {
+      "icon": "code",
+      "label": "On a branch"
+     },
+     {
+      "icon": "lock",
+      "label": "Push refused"
+     },
+     {
+      "icon": "flag",
+      "label": "Not on main"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the lean did.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "C7 of each newest champion",
+    "caption": "Table VIII: each island's newest champion on C7, against the floor of 0.215.",
+    "unit": "share",
+    "bars": [
+     {
+      "label": "boburner",
+      "value": 0.012
+     },
+     {
+      "label": "calber",
+      "value": 0.113
+     },
+     {
+      "label": "whitewolf",
+      "value": 0.113
+     }
+    ],
+    "ref": {
+     "value": 0.215,
+     "label": "floor"
+    }
+   }
+  ]
+ },
+ {
+  "after": "**The finding: a migrant can take a whole island.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How a migrant joins",
+    "caption": "A migrant is written over the population's last places and becomes a parent only if it ranks.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Champion sent out"
+     },
+     {
+      "icon": "box",
+      "label": "Into the last places"
+     },
+     {
+      "icon": "trophy",
+      "label": "Parent if it ranks"
+     },
+     {
+      "icon": "lightning",
+      "label": "Three sweeps"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The three sweeps' steps",
+    "caption": "Table IX: the champion's step at each sweep, against a usual step of at most 57.",
+    "unit": "L2",
+    "bars": [
+     {
+      "label": "whitewolf, 13 Nov",
+      "value": 1179
+     },
+     {
+      "label": "boburner, 16 Nov",
+      "value": 1150
+     },
+     {
+      "label": "calber, 20 Nov",
+      "value": 321
+     }
+    ],
+    "ref": {
+     "value": 57,
+     "label": "usual, at most"
+    }
+   }
+  ]
+ },
+ {
+  "after": "These are selective sweeps [8].",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "C7 before and after a sweep",
+    "caption": "boburner's C7 fell from 0.219 to 0.008; calber's rose from 0.000 to 0.121.",
+    "unit": "share",
+    "bars": [
+     {
+      "label": "boburner before",
+      "value": 0.219
+     },
+     {
+      "label": "boburner after",
+      "value": 0.008
+     },
+     {
+      "label": "calber before",
+      "value": 0.0
+     },
+     {
+      "label": "calber after",
+      "value": 0.121
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "boburner needs the most work",
+    "caption": "A calber migrant erased boburner's C7 lineage; it is also under on M3, the slowest card, and off the C7 lineage.",
+    "panels": [
+     {
+      "icon": "crown",
+      "label": "Best C7 to 15 Nov"
+     },
+     {
+      "icon": "cross",
+      "label": "Swept by calber"
+     },
+     {
+      "icon": "clock",
+      "label": "Slowest: 47 min"
+     },
+     {
+      "icon": "wrench",
+      "label": "Needs the most work"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The standing top as a migrant has taken nowhere.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The top that never took",
+    "caption": "M0032 has been sent every segment since 19 November and is still about 434 from every champion.",
+    "panels": [
+     {
+      "icon": "crown",
+      "label": "M0032 sent each segment"
+     },
+     {
+      "icon": "search",
+      "label": "About 434 away"
+     },
+     {
+      "icon": "dice",
+      "label": "One copy in 2,048"
+     },
+     {
+      "icon": "cross",
+      "label": "Has not ranked"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Proved** by",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The check of nine claims",
+    "caption": "A scratch queue replays the morning of 16 November: boburner at C7 0.25, the others at 0.00.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Scratch queue"
+     },
+     {
+      "icon": "gpu",
+      "label": "boburner C7 0.25"
+     },
+     {
+      "icon": "check",
+      "label": "Nine claims pass"
+     },
+     {
+      "icon": "cross",
+      "label": "Five fail before"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Claims that pass",
+    "caption": "All nine claims pass on the new planner; five fail on the planner before the change.",
+    "unit": "claims",
+    "bars": [
+     {
+      "label": "Planner now",
+      "value": 9
+     },
+     {
+      "label": "Planner before",
+      "value": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Live since 08:17.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Live, and on its way",
+    "caption": "The rule is live; boburner gets both champions eight times each; six old segments must drain first.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Live since 08:17"
+     },
+     {
+      "icon": "gpu",
+      "label": "boburner: 8 of each"
+     },
+     {
+      "icon": "queue",
+      "label": "Six old segments"
+     },
+     {
+      "icon": "clock",
+      "label": "Three to five hours"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The film, by the standing directive",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The film",
+    "caption": "The film runs 5:31 in 13 scenes, checked as stills and six frames; nobody has watched it play.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "5:31, 13 scenes"
+     },
+     {
+      "icon": "code",
+      "label": "Drawn from a storyboard"
+     },
+     {
+      "icon": "camera",
+      "label": "Checked as stills"
+     },
+     {
+      "icon": "eye",
+      "label": "Not watched playing"
+     }
+    ]
+   }
+  ]
+ }
+]
