@@ -1,0 +1,696 @@
+[
+ {
+  "after": "Five questions, then: the road and its conditions",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Five questions, five places",
+    "caption": "The road in Section III; the generations and their turnaround in IV and V; the size of a step in VI; the GPU in VII to IX.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "The road: III"
+     },
+     {
+      "icon": "clock",
+      "label": "Generations: IV, V"
+     },
+     {
+      "icon": "chart",
+      "label": "A step's size: VI"
+     },
+     {
+      "icon": "gpu",
+      "label": "The GPU: VII to IX"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The line** grows the game's own brain",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A generation of the line",
+    "caption": "A trial's few dials are read in censuses on the CPUs, committed to the line, and taken by main through an hourly proof.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "A trial: a few dials"
+     },
+     {
+      "icon": "computer",
+      "label": "Censuses on the CPUs"
+     },
+     {
+      "icon": "check",
+      "label": "Committed to the line"
+     },
+     {
+      "icon": "shield",
+      "label": "Hourly proof to main"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Seeds at each read",
+    "caption": "The reads run from 55 seeds, on to about 190, then 400 seeds that no search has seen.",
+    "unit": "seeds",
+    "bars": [
+     {
+      "label": "first\nread",
+      "value": 55
+     },
+     {
+      "label": "second\nread",
+      "value": 190,
+      "note": "about"
+     },
+     {
+      "label": "held\nout",
+      "value": 400,
+      "note": "unseen"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Crucible** grows small neural networks",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Crucible on the three cards",
+    "caption": "Crucible evolves 55-48-48-4 nets on three CUDA cards; they duel one against one, and a champion sits an exam.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Three CUDA cards"
+     },
+     {
+      "icon": "net",
+      "label": "55-48-48-4 nets"
+     },
+     {
+      "icon": "tank",
+      "label": "One-on-one duels"
+     },
+     {
+      "icon": "trophy",
+      "label": "Exam: next milestone"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "One segment of 100 generations",
+    "caption": "A segment of 100 generations takes 9 to 13 minutes.",
+    "unit": "minutes",
+    "bars": [
+     {
+      "label": "fastest",
+      "value": 9
+     },
+     {
+      "label": "slowest",
+      "value": 13
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The two share sixteen constants and nothing else.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Shared: sixteen constants, nothing else",
+    "caption": "The arena has no forest, roads, water, economy, drones or maps, and scores by its own fitness, not the game's score.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "16 constants shared"
+     },
+     {
+      "icon": "cross",
+      "label": "No forest, roads, water"
+     },
+     {
+      "icon": "cross",
+      "label": "No economy, drones, maps"
+     },
+     {
+      "icon": "scale",
+      "label": "Its own fitness"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Neither road has shipped anything.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Neither road has shipped",
+    "caption": "The bridge has made no reads; M0015 was committed by hand; the clone ran four rounds, and all four lost.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Bridge: no reads"
+     },
+     {
+      "icon": "person",
+      "label": "M0015: by hand"
+     },
+     {
+      "icon": "loop",
+      "label": "Clone: four rounds"
+     },
+     {
+      "icon": "cross",
+      "label": "All four lost"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Each clone less the Scholar",
+    "caption": "Each clone round read under the Scholar it would have replaced, in points a seat.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Round 1: −2.78"
+     },
+     {
+      "icon": "dice",
+      "label": "Round 2: −1.73"
+     },
+     {
+      "icon": "dice",
+      "label": "Round 3: −0.68"
+     },
+     {
+      "icon": "dice",
+      "label": "Round 4: −2.75"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**No GPU number reaches the line's dials.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why no GPU number moves the dials",
+    "caption": "Censuses send only dials, styles are off on the line, the fit drops nets, and gauntlets play the scripted brain.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Censuses send only dials"
+     },
+     {
+      "icon": "cross",
+      "label": "bot_style 0 on the line"
+     },
+     {
+      "icon": "search",
+      "label": "The fit drops nets"
+     },
+     {
+      "icon": "robot",
+      "label": "Gauntlets: scripted brain"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How the GPU adds to the data, then.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "What the GPU adds",
+    "caption": "It adds 922 world segments, 811 exams against M0015, one net shipped by hand and four clone rounds.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "world\nsegments",
+      "value": 922
+     },
+     {
+      "label": "exams vs\nM0015",
+      "value": 811
+     },
+     {
+      "label": "clone\nrounds",
+      "value": 4
+     },
+     {
+      "label": "nets\nshipped",
+      "value": 1,
+      "note": "by hand"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The GPU made 15 milestones",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A night of milestones, then none",
+    "caption": "The world home began at 23:00; its milestones came until 05:42 on 4 November, then stopped.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "23:00: world home"
+     },
+     {
+      "icon": "trophy",
+      "label": "13 milestones by 05:42"
+     },
+     {
+      "icon": "cross",
+      "label": "Then none"
+     },
+     {
+      "icon": "loop",
+      "label": "85,000 generations since"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Island generations since the last milestone",
+    "caption": "Since then calber ran from 241,300 to 275,600, and whitewolf and boburner about 25,000 each.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "calber",
+      "value": 34300
+     },
+     {
+      "label": "whitewolf",
+      "value": 25000,
+      "note": "about"
+     },
+     {
+      "label": "boburner",
+      "value": 25000,
+      "note": "about"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The second stretch is where the time goes now.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Hours waiting on the line",
+    "caption": "r0196 has waited 20.0 h, r0199 16.5 h, r0201 13.1 h and r0209 3.2 h.",
+    "unit": "hours",
+    "bars": [
+     {
+      "label": "r0196",
+      "value": 20.0
+     },
+     {
+      "label": "r0199",
+      "value": 16.5
+     },
+     {
+      "label": "r0201",
+      "value": 13.1
+     },
+     {
+      "label": "r0209",
+      "value": 3.2
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A push to main restarts the proof",
+    "caption": "Every push to main gives the line a new head, and the proof's pool starts again: 6 of 26 heads.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "A push to main"
+     },
+     {
+      "icon": "loop",
+      "label": "New line head"
+     },
+     {
+      "icon": "cross",
+      "label": "The pool thrown away"
+     },
+     {
+      "icon": "list",
+      "label": "6 of 26 heads"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What main has gained, in one unit.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Since score 1: claimed and proven",
+    "caption": "Main's three generations since score 1 claimed +2.00 and proved about +1.6 a seat.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "claimed",
+      "value": 2.0
+     },
+     {
+      "label": "proven",
+      "value": 1.6,
+      "note": "± 0.3"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The gain beside one game's swing",
+    "caption": "One seat's score swings by about 9.5 from game to game; 1.6 is a sixth of that.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "one game's\nswing",
+      "value": 9.5
+     },
+     {
+      "label": "main's\ngain",
+      "value": 1.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Three things shrink a claim, and the record cannot separate them.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three things shrink a claim",
+    "caption": "Selection, interaction and a changing game all shrink a claim; the proof is the cure for all three.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "Selection"
+     },
+     {
+      "icon": "network",
+      "label": "Interaction"
+     },
+     {
+      "icon": "wave",
+      "label": "The game changed"
+     },
+     {
+      "icon": "check",
+      "label": "Cure: the proof"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The past self has become a net that never loses.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Pillbox damage taken a duel",
+    "caption": "Over the same days, the champions' pillbox damage fell from 0.29 to 0.06 of a shell's worth a duel.",
+    "unit": "shells",
+    "bars": [
+     {
+      "label": "then",
+      "value": 0.29
+     },
+     {
+      "label": "now",
+      "value": 0.06
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A mediocre stable state",
+    "caption": "The populations play safe against each other; the exam credits only winning, and the yardstick has not moved.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "Safe against itself"
+     },
+     {
+      "icon": "cross",
+      "label": "Exam credits only wins"
+     },
+     {
+      "icon": "flag",
+      "label": "Yardstick: 0.719 to 0.729"
+     },
+     {
+      "icon": "eye",
+      "label": "Not outgrown M0015"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**15 milestones.** Thirteen of them came",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the card-hours bought",
+    "caption": "Fifteen milestones, one net shipped by hand, four clone rounds that lost, and the films and the Growth page.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "15 milestones"
+     },
+     {
+      "icon": "tank",
+      "label": "One net, by hand"
+     },
+     {
+      "icon": "cross",
+      "label": "Four clones lost"
+     },
+     {
+      "icon": "film",
+      "label": "Films, Growth page"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Since M0015, the last thing that could ship",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Since M0015",
+    "caption": "Since M0015 the cards have run 149 card-hours with no milestone, no ship and no read for the line.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Since M0015"
+     },
+     {
+      "icon": "gpu",
+      "label": "149 card-hours"
+     },
+     {
+      "icon": "cross",
+      "label": "No milestone, no ship"
+     },
+     {
+      "icon": "cross",
+      "label": "No read for the line"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **Make the exam able to see progress again.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "For the cards: 1 to 3",
+    "caption": "The first three: an exam that can see progress, a card pointed at what the line uses, or two islands rested.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "1. An exam that sees"
+     },
+     {
+      "icon": "target",
+      "label": "2. Cards for the line"
+     },
+     {
+      "icon": "power",
+      "label": "3. Rest two islands"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "For the proof and pages: 4 to 6",
+    "caption": "The last three: pool on the dials, show what was kept, and read the brain against a fixed past self.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "4. Pool on the dials"
+     },
+     {
+      "icon": "chart",
+      "label": "5. Say what was kept"
+     },
+     {
+      "icon": "pin",
+      "label": "6. A fixed past self"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A smaller fault was found on the way.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The bridge's bar, stricter than written",
+    "caption": "The comment calls the read paired, but the errors are combined as if independent, so the bar is stricter.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Comment: a paired read"
+     },
+     {
+      "icon": "code",
+      "label": "Code: errors unpaired"
+     },
+     {
+      "icon": "lock",
+      "label": "A stricter bar"
+     },
+     {
+      "icon": "wrench",
+      "label": "Fix: pair the seats"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What is kept is smaller than what is claimed.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Real, and modest",
+    "caption": "Each step, chosen for passing, overstates itself about three and a half times; the steps still add up.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "Chosen for passing"
+     },
+     {
+      "icon": "chart",
+      "label": "Overstated 3.5 times"
+     },
+     {
+      "icon": "list",
+      "label": "Steps still add up"
+     },
+     {
+      "icon": "check",
+      "label": "+1.6 a seat, proved"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Outgrowing yourself is fast, then hard",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Milestones: the first night, then after",
+    "caption": "Thirteen milestones in the first six and a half hours, and none in the 50 hours since.",
+    "unit": "milestones",
+    "bars": [
+     {
+      "label": "first\n6.5 h",
+      "value": 13
+     },
+     {
+      "label": "next\n50 h",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The line, more slowly",
+    "caption": "Main's first moves through the proof were +1.4 to +3.2 a seat; recent ones +0.7 to +0.9; the line now +0.45.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "First: +1.4 to +3.2"
+     },
+     {
+      "icon": "chart",
+      "label": "Recent: +0.7 to +0.9"
+     },
+     {
+      "icon": "queue",
+      "label": "Waiting: +0.45"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Transitions come from measurement, not more compute.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Measurement, not compute",
+    "caption": "Each recommendation changes what is measured or where it is pooled; none adds hours.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Change the measure"
+     },
+     {
+      "icon": "cross",
+      "label": "Not more hours"
+     },
+     {
+      "icon": "target",
+      "label": "A target cards can move"
+     },
+     {
+      "icon": "map",
+      "label": "A road traveled"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -367,7 +367,7 @@
    "words": 12773
   },
   "page": "orrery/docs/duty-cycle-lab-report.html",
-  "page_built": "2026-12-08 00:03",
+  "page_built": "2026-12-08 00:24",
   "ready": true
  },
  "economy": {
@@ -614,6 +614,17 @@
   "page_built": "2026-12-08 00:15",
   "ready": true
  },
+ "outgrowing": {
+  "lines": {
+   "blocks": 101,
+   "films": 32,
+   "spoken": 100,
+   "words": 7122
+  },
+  "page": "orrery/docs/outgrowing-lab-report.html",
+  "page_built": "2026-12-08 00:23",
+  "ready": true
+ },
  "pascal-versions": {
   "check": {
    "ok": true,
@@ -643,6 +654,17 @@
   "page": "orrery/docs/pascal-versions-lab-report.html",
   "page_built": "2026-12-07 20:10",
   "ready": "2026-12-07 19:19"
+ },
+ "round-corner": {
+  "lines": {
+   "blocks": 153,
+   "films": 37,
+   "spoken": 152,
+   "words": 8480
+  },
+  "page": "orrery/docs/round-corner-lab-report.html",
+  "page_built": "2026-12-08 00:25",
+  "ready": true
  },
  "storage": {
   "check": {

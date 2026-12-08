@@ -1,0 +1,988 @@
+[
+ {
+  "after": "And while it was being built:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A map of the tests",
+    "caption": "While it was built, Paul asked for a map of the tests: spiral mazes, S-shaped bases, roads, tiles stitched like blocks, and a walled city.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "A map of tests"
+     },
+     {
+      "icon": "loop",
+      "label": "Spirals, S bases, roads"
+     },
+     {
+      "icon": "wrench",
+      "label": "Stitch tiles like blocks"
+     },
+     {
+      "icon": "shield",
+      "label": "A good walled section"
+     },
+     {
+      "icon": "flag",
+      "label": "Bases round the island"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the literature uses instead, cheapest first:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Cheapest first",
+    "caption": "What the literature uses instead of a wider net, cheapest first: a planner, a bug's bit, a dynamic window, memory, and a curriculum.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "A grid planner"
+     },
+     {
+      "icon": "loop",
+      "label": "Bug: follow the wall"
+     },
+     {
+      "icon": "arrow",
+      "label": "Dynamic window: arcs"
+     },
+     {
+      "icon": "brain",
+      "label": "Memory across steps"
+     },
+     {
+      "icon": "book",
+      "label": "Curriculum, shaping"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**1. A sensor of the route**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The route sense",
+    "caption": "A breadth-first wave from the goal numbers every open cell; the next waypoint is the neighbor with the smaller number, and walled is the cue to breach.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "32 × 32 cells"
+     },
+     {
+      "icon": "wave",
+      "label": "Wave from the goal"
+     },
+     {
+      "icon": "arrow",
+      "label": "Next: the nearer neighbor"
+     },
+     {
+      "icon": "lock",
+      "label": "Walled: cue to breach"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**2. Its own future, projected**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three arcs ahead",
+    "caption": "Three arcs, left, straight and right, are stepped forward six times over 1.5 s, so a corner is seen before the hull meets it.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Left, straight, right"
+     },
+     {
+      "icon": "clock",
+      "label": "Six steps,\n1.5 s"
+     },
+     {
+      "icon": "eye",
+      "label": "Share it could drive"
+     },
+     {
+      "icon": "check",
+      "label": "A corner seen early"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**3. Two memory cells**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two cells of memory",
+    "caption": "The net writes two more outputs and reads them back the next step; evolution decides what the cells mean.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "Two more outputs"
+     },
+     {
+      "icon": "loop",
+      "label": "Read back next step"
+     },
+     {
+      "icon": "flag",
+      "label": "Following this wall"
+     },
+     {
+      "icon": "dna",
+      "label": "Evolution picks the meaning"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**4. Progress along the route",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Pay the route, not the line",
+    "caption": "A task's fitness now pays the share of the route's steps closed, not the straight line, which in the S maze paid pressing the first wall.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Straight line: press wall"
+     },
+     {
+      "icon": "map",
+      "label": "Pay route steps closed"
+     },
+     {
+      "icon": "scale",
+      "label": "Best play unchanged"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "One bar first",
+    "caption": "The curriculum's first step is M0, one bar between the tank and the pillbox; the mazes M1 to M3 follow it.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "M0: one bar"
+     },
+     {
+      "icon": "loop",
+      "label": "Then M1 to M3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**5. The rules' errand**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Rules that route",
+    "caption": "On the card the rules were a script that steered at the enemy tank; under NAV they follow the route sense to their goal.",
+    "panels": [
+     {
+      "icon": "robot",
+      "label": "The rules decide"
+     },
+     {
+      "icon": "brain",
+      "label": "The net corrects"
+     },
+     {
+      "icon": "cross",
+      "label": "Old script: the tank"
+     },
+     {
+      "icon": "map",
+      "label": "Errand: along the route"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**An enemy tank**, round the wall",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the errand goes",
+    "caption": "The errand goes round the wall to an enemy tank, shells a pillbox from within reach, and drives onto rubble or a point.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Tank: round the wall"
+     },
+     {
+      "icon": "target",
+      "label": "Pillbox: shell from reach"
+     },
+     {
+      "icon": "flag",
+      "label": "Rubble, point: drive onto"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The net corrects them, as it corrects the Commander",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Same net, new rules",
+    "caption": "A widened net's answers are unchanged, but the rules under it now route, so M0016 plays differently in this build.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "Widened: same answers"
+     },
+     {
+      "icon": "map",
+      "label": "Rules now route"
+     },
+     {
+      "icon": "scale",
+      "label": "M0016 plays differently"
+     },
+     {
+      "icon": "chart",
+      "label": "Section VII measures both"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it does not add.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What it does not add",
+    "caption": "No hidden unit, no planning layer, no LSTM: the matrices stay 48 wide.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "No hidden unit"
+     },
+     {
+      "icon": "cross",
+      "label": "No planning layer"
+     },
+     {
+      "icon": "cross",
+      "label": "No LSTM"
+     },
+     {
+      "icon": "check",
+      "label": "Still 48 wide"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "a weighed step of z 26.8",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The rule's first read",
+    "caption": "The election on Table IV's gauntlet: a step of z 26.8 and +857 runs, C8 and N2 within the trade, N3 and T3 past the cap.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Step: z 26.8"
+     },
+     {
+      "icon": "check",
+      "label": "Total: +857 runs"
+     },
+     {
+      "icon": "check",
+      "label": "C8, N2: within"
+     },
+     {
+      "icon": "cross",
+      "label": "N3, T3: past three"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Keep the cap.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three ways put to Paul",
+    "caption": "Three ways: keep the cap, let it grow with the step, or weigh the floors by what the game asks of the net.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Keep the cap"
+     },
+     {
+      "icon": "arrow",
+      "label": "Let the cap grow"
+     },
+     {
+      "icon": "scale",
+      "label": "Weigh what game asks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Paul's decision",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Keep the cap, train on",
+    "caption": "Paul's decision: keep the cap and train on; the maze generation is elected when T3 and N3 come back within three margins.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Paul: keep the cap"
+     },
+     {
+      "icon": "loop",
+      "label": "Train on"
+     },
+     {
+      "icon": "check",
+      "label": "Elect within three margins"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A Flame War Modified** joins",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A Flame War Modified",
+    "caption": "A Flame War Modified has twelve starts, eleven bases on the island, five more at sea, and sixteen pillboxes.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Starts",
+      "value": 12
+     },
+     {
+      "label": "Bases, island",
+      "value": 11
+     },
+     {
+      "label": "Bases, at sea",
+      "value": 5
+     },
+     {
+      "label": "Pillboxes",
+      "value": 16
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Experiment 1: the senses",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Experiment 1, runs paired",
+    "caption": "Experiment 1, paired against M0016: the forest arm gained 50 runs and lost 35; the senses arm gained 75 and lost 28.",
+    "unit": "runs",
+    "bars": [
+     {
+      "label": "Forest, gained",
+      "value": 50
+     },
+     {
+      "label": "Forest, lost",
+      "value": 35
+     },
+     {
+      "label": "Senses, gained",
+      "value": 75
+     },
+     {
+      "label": "Senses, lost",
+      "value": 28
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The senses made the step three times",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Bigger step, no maze",
+    "caption": "The senses made the step three times as large, 4.7 standard errors clear of zero, but it came from T3 and C8: neither arm passed a maze.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Step three times larger"
+     },
+     {
+      "icon": "check",
+      "label": "4.7 errors from zero"
+     },
+     {
+      "icon": "gear",
+      "label": "From T3 and C8"
+     },
+     {
+      "icon": "cross",
+      "label": "No maze passed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Experiment 2: the route alone.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The route alone",
+    "caption": "Every M file asks for the pillbox to be taken, so the four N files ask for the way alone, and both arms trained on them.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "M files: the capture"
+     },
+     {
+      "icon": "map",
+      "label": "N files: the way"
+     },
+     {
+      "icon": "gpu",
+      "label": "Trained on N alone"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The forest arm has no sense",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Neither learned a route",
+    "caption": "The forest arm learned nothing; the senses arm reached no end, and learned to drive somewhere and stay.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Forest: nothing learned"
+     },
+     {
+      "icon": "cross",
+      "label": "Senses: no end reached"
+     },
+     {
+      "icon": "flag",
+      "label": "Drove somewhere, stayed"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Experiment 2's step, in runs",
+    "caption": "The senses arm's step came from T3, 66 runs gained, paid for by C8, 29 lost.",
+    "unit": "runs",
+    "bars": [
+     {
+      "label": "T3, gained",
+      "value": 66
+     },
+     {
+      "label": "C8, lost",
+      "value": 29
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the trace showed.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The rules drove at the tank",
+    "caption": "The rules under M0016 drove straight at the enemy tank; a sense with zero weights did not grow the correction it needed.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Rules drive at tank"
+     },
+     {
+      "icon": "brain",
+      "label": "Correction never needed"
+     },
+     {
+      "icon": "cross",
+      "label": "Zero weights stay small"
+     },
+     {
+      "icon": "check",
+      "label": "Right rules, not size"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Experiment 3: the errand.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "M0016 untrained, the errand",
+    "caption": "With the errand, M0016 untrained passes every route file in every run, and most pillboxes in the open.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "N0 to N3, each",
+      "value": 256
+     },
+     {
+      "label": "M0",
+      "value": 238
+     },
+     {
+      "label": "T1",
+      "value": 229
+     },
+     {
+      "label": "F2",
+      "value": 184
+     },
+     {
+      "label": "F3",
+      "value": 81
+     },
+     {
+      "label": "T3",
+      "value": 75
+     },
+     {
+      "label": "C7",
+      "value": 51
+     },
+     {
+      "label": "T2",
+      "value": 20
+     }
+    ],
+    "ref": {
+     "value": 256,
+     "label": "256 runs"
+    }
+   }
+  ]
+ },
+ {
+  "after": "Every route file passes in every run",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why M1 to M3 still fail",
+    "caption": "The tank goes round the first corner, then the net's gate opens for the pillbox and steers it into the wall.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Round the first corner"
+     },
+     {
+      "icon": "target",
+      "label": "Pillbox sensed: gate opens"
+     },
+     {
+      "icon": "cross",
+      "label": "Steered into the wall"
+     },
+     {
+      "icon": "wrench",
+      "label": "Training can unlearn it"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Mean share, 21 files",
+    "caption": "The mean share over 21 files rose from 0.140 under the old script to 0.491 under the errand.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Old script",
+      "value": 0.14
+     },
+     {
+      "label": "The errand",
+      "value": 0.491
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it paid.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "What the training cost",
+    "caption": "What it paid: T3 fell from 75 to 0, N3 to 178, N2 to 209, and C8 by 26.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "T3",
+      "value": 0,
+      "note": "from 75"
+     },
+     {
+      "label": "N3",
+      "value": 178,
+      "note": "from 256"
+     },
+     {
+      "label": "N2",
+      "value": 209,
+      "note": "from 256"
+     },
+     {
+      "label": "C8",
+      "value": 202,
+      "note": "from 228"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it did not learn: M3.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The @ maze, not learned",
+    "caption": "The @ maze is the longest, drew about six task draws, and the tank stops at the outer ring's last corner.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "The @: longest,\n150 s"
+     },
+     {
+      "icon": "dice",
+      "label": "About six draws"
+     },
+     {
+      "icon": "flag",
+      "label": "Stops at last corner"
+     },
+     {
+      "icon": "cross",
+      "label": "No-diagonal rule: dropped"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the senses did.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Weight of an input",
+    "caption": "Measured as the L2 norm of its first-layer column, an old input weighs 55, a new one about 1.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "An old input",
+      "value": 55
+     },
+     {
+      "label": "A new input",
+      "value": 1,
+      "note": "about 1"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Why they stayed small",
+    "caption": "New structure that starts at zero and mutates at the old rate does not catch up in 30 generations; NEAT protects it.",
+    "panels": [
+     {
+      "icon": "dna",
+      "label": "Start at zero"
+     },
+     {
+      "icon": "loop",
+      "label": "Same mutation rate"
+     },
+     {
+      "icon": "cross",
+      "label": "30 generations: no catch-up"
+     },
+     {
+      "icon": "shield",
+      "label": "NEAT protects new genes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A bug the film found.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A fallen wall, the whole plane",
+    "caption": "A fallen wall's empty box became the whole plane in the slab test, so every shell stopped at its muzzle.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "Breach: 0 for all"
+     },
+     {
+      "icon": "bug",
+      "label": "Empty box: whole plane"
+     },
+     {
+      "icon": "cross",
+      "label": "Shells stop at muzzle"
+     },
+     {
+      "icon": "check",
+      "label": "Fix: empty, no hit"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "B1, with the fix",
+    "caption": "The fix moved B1 from 0 to 255 for the trained net and from 0 to 50 for M0016.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Trained net",
+      "value": 255,
+      "note": "from 0"
+     },
+     {
+      "label": "M0016",
+      "value": 50,
+      "note": "from 0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the net carries.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Weights, before and after",
+    "caption": "55-48-48-4 becomes 64-48-48-6: 5,236 weights become 5,766, +10%.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "55-48-48-4",
+      "value": 5236
+     },
+     {
+      "label": "64-48-48-6",
+      "value": 5766
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What an SM holds",
+    "caption": "Shared memory a block grows to 46,128 bytes; two blocks of 128 threads an SM, 128 registers a thread, as before.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "46,128 bytes shared"
+     },
+     {
+      "icon": "gpu",
+      "label": "Two blocks an SM"
+     },
+     {
+      "icon": "cpu",
+      "label": "128 threads, 128 registers"
+     },
+     {
+      "icon": "check",
+      "label": "Occupancy unchanged"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What a thread carries.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a thread carries",
+    "caption": "Each tank keeps 44 bytes; each duel a grid of 128 bytes and a field of 1,052 for each net; the wave's queue is 2 KB.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "A tank: 44 bytes"
+     },
+     {
+      "icon": "map",
+      "label": "The grid: 128 bytes"
+     },
+     {
+      "icon": "disk",
+      "label": "A field: 1,052 bytes"
+     },
+     {
+      "icon": "queue",
+      "label": "Wave queue: 2 KB"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What a step costs.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a step costs",
+    "caption": "The arcs and the line test run every third step; the wave visits at most 1,024 cells, and only when the line is shut.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Arcs: 18 points"
+     },
+     {
+      "icon": "eye",
+      "label": "Line: every third step"
+     },
+     {
+      "icon": "wave",
+      "label": "Wave: up to 1,024"
+     },
+     {
+      "icon": "lock",
+      "label": "Only if line shut"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Spills cost little.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three tests of the time",
+    "caption": "No spills is 4% faster, the wave is about a fifth of the time, and the drivable line broke F2.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "No spills: 4% faster"
+     },
+     {
+      "icon": "wave",
+      "label": "Wave: a fifth"
+     },
+     {
+      "icon": "cross",
+      "label": "Drivable: F2 to 0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Filling the card.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Occupancy, by duels a net",
+    "caption": "At 256 duels a net a block is 256 threads, and occupancy doubles from 12% to 25%.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "128 duels",
+      "value": 12
+     },
+     {
+      "label": "256 duels",
+      "value": 25
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "More duels, not more nets",
+    "caption": "A second population needs the same 46 KB a block and only splits the card; more duels a net fill it.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "46 KB a block"
+     },
+     {
+      "icon": "gpu",
+      "label": "An SM holds two"
+     },
+     {
+      "icon": "cross",
+      "label": "Two populations: split"
+     },
+     {
+      "icon": "check",
+      "label": "Same weights, more duels"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Crucible's shells stop on any wall",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Still different, two games",
+    "caption": "Crucible's shells stop on any wall, it has no mortar, and the CPU twins of N0 to N3 still ask for the capture.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Card: any wall stops"
+     },
+     {
+      "icon": "cross",
+      "label": "Card: no mortar"
+     },
+     {
+      "icon": "flag",
+      "label": "CPU twins ask capture"
+     }
+    ]
+   }
+  ]
+ }
+]

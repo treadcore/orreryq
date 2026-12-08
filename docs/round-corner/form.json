@@ -1,0 +1,1626 @@
+{
+ "name": "round-corner",
+ "category": "the-brain",
+ "series_title": "Round the Corner: Passing a Maze",
+ "one_line": "Why new senses and memory did not get a net through a maze, and how rules that follow the route under the net did.",
+ "prereqs": [
+  "one-rule",
+  "line-film"
+ ],
+ "keywords": [
+  "maze navigation",
+  "local minimum",
+  "route sense",
+  "the errand",
+  "recurrent memory",
+  "neuroevolution",
+  "curriculum",
+  "CUDA"
+ ],
+ "tldr": "Four cheap senses and two memory cells passed no maze; rules that follow the route under the net did. Thirty generations on that errand took the S maze in 256 of 256 runs and the 5 in 249, the first maze captures by a GPU net, though M3, the ring maze, stayed at 0.",
+ "question": "What does a net need to make the two-part move round a corner and pass a maze?",
+ "summary": "The robotics literature names the corner a local minimum, and neuroevolution names it deception; both answer with a planner, a little memory, a short look ahead and a curriculum, not a wider net. Crucible's NAV build gave the net a route sense (a breadth-first wave over a 32 × 32 grid), its own future along three arcs, two memory cells and pay along the route, growing it from 55-48-48-4 to 64-48-48-6, +10% of its weights. Four arms of 30 generations passed no maze: the senses tripled the paired step (+0.0108 ± 0.0023 against +0.0034 ± 0.0021), but on other files, and their weights never grew past a norm of about 1 against an old input's 55. The errand, the hybrid's rules following the route as the game's rules do, was what worked: M0016 untrained passed every route-only file in all 256 runs, M0 in 238 and taking a pillbox in 229, from 0. Thirty generations on it took the S maze 256 of 256, the 5 249, the walled base 255 and the base 253, +0.1594 ± 0.0068 over M0016; M3, the ring maze, stayed at 0 and building a base fell from 75 to 0. The planner's election refused that generation, N3 and T3 falling past the cap of three margins, and Paul kept the cap. The breach worked once a bug the film exposed was fixed: a fallen wall had become the whole plane to every ray. On the proving ground the game's rules pass the four new files at 100, 100, 100 and 95.5%. On a card of its own the maze build plays as fast as the forest build; beside another process, at half speed.",
+ "passes": [
+  {
+   "text": "A toy tank wants to reach a prize behind a wall. If it drives straight at the prize, it bumps into the wall and stays there, because the way around first leads away from the prize. We gave the tank's little brain new things to know: an arrow along the way around, a peek at where it will be in a moment, and two little notes it can leave for itself. It still got stuck. Then we changed the helper that drives under the brain. The helper now knows the way around and drives it, and the brain only had to learn to stop pulling the tank back into the wall. After practice, the tank got through the S-shaped maze and the 5-shaped maze, and broke into a base with walls all round it. The round maze, made of rings, is still too hard.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A tank, a wall and a prize",
+     "caption": "The big picture: driving straight at the prize gets stuck at the wall; a helper that knows the way gets round.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "The tank wants the prize"
+      },
+      {
+       "icon": "lock",
+       "label": "A wall in the way"
+      },
+      {
+       "icon": "cross",
+       "label": "Straight at it: stuck"
+      },
+      {
+       "icon": "map",
+       "label": "A helper knows the way"
+      },
+      {
+       "icon": "trophy",
+       "label": "Round the corner, through"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "New eyes were not enough; a helper was",
+     "caption": "A second picture, before and after: new eyes and notes left the tank stuck; a helper on the road got it through two mazes.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "New eyes and notes"
+      },
+      {
+       "icon": "cross",
+       "label": "Still stuck: no maze"
+      },
+      {
+       "icon": "robot",
+       "label": "The helper follows the road"
+      },
+      {
+       "icon": "brain",
+       "label": "The brain lets it"
+      },
+      {
+       "icon": "trophy",
+       "label": "The S and the 5 passed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A crucible net drives a tank on a graphics card as a hybrid: the rules decide each move, and the net adds a correction when its gate opens. No net had passed a maze, because training paid for closing the straight-line distance to the goal, and a maze's way round first leads away from it. Robotics calls this a local minimum, and the literature answers with a planner, a little memory and a short look ahead, not a bigger net. So the maze build gave the net a route sense, three arcs of its own future, two memory cells and pay along the route. Thirty generations with them passed no maze. What worked was the errand: the rules under the net now follow the route, as the game's rules do. The untrained net passed every route-only maze, and training taught it to stop steering into walls. The planner's election still refused the result, because building a base fell to nothing.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the maze build, and for what",
+     "caption": "UML use cases, the outside: Paul, boburner's card, the planner and the game, and what each uses the maze build for.",
+     "system": "crucible's maze build",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "game",
+       "label": "treadcore",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "right"
+      },
+      {
+       "id": "card",
+       "label": "boburner's card",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask how to pass a maze"
+      },
+      {
+       "id": "cap",
+       "label": "Keep the trade cap"
+      },
+      {
+       "id": "glad",
+       "label": "Read a maze net"
+      },
+      {
+       "id": "elect",
+       "label": "Elect or refuse"
+      },
+      {
+       "id": "train",
+       "label": "Train 30 generations"
+      },
+      {
+       "id": "read",
+       "label": "Read the gauntlet"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "paul",
+       "cap"
+      ],
+      [
+       "card",
+       "train"
+      ],
+      [
+       "card",
+       "read"
+      ],
+      [
+       "planner",
+       "elect"
+      ],
+      [
+       "game",
+       "glad"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the senses to the errand",
+     "caption": "UML activity, one level in: the senses, then the route alone, then the errand, and the election's verdict on it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The forest home's state",
+       "kind": "start"
+      },
+      {
+       "id": "e1",
+       "label": "Exp. 1: the senses",
+       "sub": "every file a task",
+       "kind": "action"
+      },
+      {
+       "id": "e2",
+       "label": "Exp. 2: the route alone",
+       "sub": "N0 to N3",
+       "kind": "action"
+      },
+      {
+       "id": "d1",
+       "label": "A maze passed?",
+       "kind": "decision"
+      },
+      {
+       "id": "e3",
+       "label": "Exp. 3: the errand",
+       "sub": "rules follow the route",
+       "kind": "action"
+      },
+      {
+       "id": "tr",
+       "label": "30 generations on it",
+       "sub": "S 256, 5 249",
+       "kind": "action"
+      },
+      {
+       "id": "d2",
+       "label": "Within the cap?",
+       "kind": "decision"
+      },
+      {
+       "id": "on",
+       "label": "Keep the cap, train on",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "e1"
+      },
+      {
+       "from": "e1",
+       "to": "e2"
+      },
+      {
+       "from": "e2",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "e3",
+       "label": "no"
+      },
+      {
+       "from": "e3",
+       "to": "tr"
+      },
+      {
+       "from": "tr",
+       "to": "d2"
+      },
+      {
+       "from": "d2",
+       "to": "on",
+       "label": "no: T3, N3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The maze build widens the net from 55-48-48-4 to 64-48-48-6: its weights, W = (I + 1)H + (H + 1)H + (H + 1)O, for I inputs, H hidden units and O outputs, go from 5,236 to 5,766. The nine new inputs: the route's bearing, length and walled flag, from a breadth-first field on a 32 × 32 grid; three arc shares, from 18 points over 1.5 s; and two memory cells, the two new outputs read back. Each arm is paired against M0016: Δ = (g − l) / N, where g and l are the runs gained and lost and N the runs over every file. The errand's arm: (1,158 − 301) / 5,376 = +0.1594 ± 0.0068. The election's margin is m = 1/√n, 0.0625 at n = 256 runs; a step s z over the bar buys a margin for every 2 z, up to three. N3 and T3, 3.88 and 3.69 margins under their floors, broke the cap.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts of the maze build",
+     "caption": "UML components: the route sense, the arcs and the memory feed the net; the errand steers under it; the gauntlet and the election judge it.",
+     "system": "crucible, NAV build",
+     "parts": [
+      {
+       "id": "route",
+       "label": "route sense",
+       "sub": "wave, 32 × 32 grid"
+      },
+      {
+       "id": "arcs",
+       "label": "the arcs",
+       "sub": "3 arcs, 18 points"
+      },
+      {
+       "id": "mem",
+       "label": "memory cells",
+       "sub": "2 out, read back"
+      },
+      {
+       "id": "errand",
+       "label": "the errand",
+       "sub": "the rules, routed"
+      },
+      {
+       "id": "net",
+       "label": "the net",
+       "sub": "64-48-48-6"
+      },
+      {
+       "id": "gaunt",
+       "label": "CUDA gauntlet",
+       "sub": "21 files, 256 runs"
+      },
+      {
+       "id": "elect",
+       "label": "the election",
+       "sub": "gpu_trade_ok"
+      }
+     ],
+     "links": [
+      {
+       "from": "route",
+       "to": "net",
+       "label": "bearing"
+      },
+      {
+       "from": "arcs",
+       "to": "net",
+       "label": "3 shares"
+      },
+      {
+       "from": "mem",
+       "to": "net",
+       "label": "2 cells"
+      },
+      {
+       "from": "route",
+       "to": "errand",
+       "label": "waypoint"
+      },
+      {
+       "from": "errand",
+       "to": "net"
+      },
+      {
+       "from": "net",
+       "to": "gaunt",
+       "label": "play"
+      },
+      {
+       "from": "gaunt",
+       "to": "elect",
+       "label": "passes"
+      }
+     ],
+     "formulas": [
+      [
+       "W = (I+1)H + (H+1)H + (H+1)O",
+       "weights: 5,236 at 55-48-48-4, 5,766 at 64-48-48-6"
+      ],
+      [
+       "Δ = (g − l) / N",
+       "paired step: (1,158 − 301) / 5,376 = +0.1594"
+      ],
+      [
+       "k = min(3, ⌊s / 2⌋),  m = 1/√n",
+       "margins a step s buys; m = 0.0625 at 256 runs"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One decision, round a corner",
+     "caption": "UML sequence, the innermost level: one decision step, from the tank's cell to the move, with the net correcting the rules.",
+     "lifelines": [
+      {
+       "id": "arena",
+       "label": "the arena"
+      },
+      {
+       "id": "route",
+       "label": "route sense"
+      },
+      {
+       "id": "rules",
+       "label": "the rules"
+      },
+      {
+       "id": "net",
+       "label": "the net"
+      }
+     ],
+     "messages": [
+      {
+       "from": "arena",
+       "to": "route",
+       "label": "tank's cell, goal"
+      },
+      {
+       "from": "route",
+       "to": "rules",
+       "label": "waypoint"
+      },
+      {
+       "from": "route",
+       "to": "net",
+       "label": "bearing, length, walled"
+      },
+      {
+       "from": "arena",
+       "to": "net",
+       "label": "rays, arcs, 2 cells"
+      },
+      {
+       "from": "rules",
+       "to": "net",
+       "label": "the rules' answer"
+      },
+      {
+       "from": "net",
+       "to": "rules",
+       "label": "correction, gate open",
+       "reply": true
+      },
+      {
+       "from": "rules",
+       "to": "arena",
+       "label": "turn, throttle, fire"
+      },
+      {
+       "from": "net",
+       "to": "arena",
+       "label": "2 cells, for next step",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "d(w) = d(c) − 1",
+       "waypoint w: the neighbor one step nearer the goal"
+      ],
+      [
+       "3 arcs × 6 steps = 18 points",
+       "the tank's own future, over 1.5 s"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Every arm started from the same population, the forest home's state of the morning, with the same seed, 4242. Each trained 30 generations of 2,048 nets, half of its warps on tasks, on boburner's GTX 1070 Ti, and was then read on the CUDA gauntlet, 256 runs a file, paired against M0016. A step is the share of runs gained less the share lost, over all the files' runs: 4,352 in experiment 1, 5,376 on the 21 files after. Only the build and the tasks differed between arms. The cost was timed by the GPU's own clock, ten generations each, once with boburner's card to itself and once beside its island's segment.",
+  "table": {
+   "head": [
+    "Arm",
+    "Paired step over M0016",
+    "Mazes passed",
+    "Mean share"
+   ],
+   "rows": [
+    [
+     "Exp. 1, forest, no senses",
+     "+0.0034 ± 0.0021",
+     "M0 to M3: 0 of 1,024",
+     "0.176"
+    ],
+    [
+     "Exp. 1, NAV, senses and memory",
+     "+0.0108 ± 0.0023",
+     "M0 to M3: 0 of 1,024",
+     "0.183"
+    ],
+    [
+     "Exp. 2, NAV, the route alone",
+     "+0.0069 ± 0.0018",
+     "N0 to N3: 0 of 1,024",
+     "0.146"
+    ],
+    [
+     "Exp. 3, M0016 untrained, the errand",
+     "the reference",
+     "N0 to N3: 1,024 of 1,024; M1 to M3: 0",
+     "0.491; 0.501 with the fix"
+    ],
+    [
+     "Exp. 3, 30 generations on the errand",
+     "+0.1594 ± 0.0068",
+     "M1 256, M2 249, M3 0",
+     "0.660"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "After 30 generations on the errand",
+    "caption": "Test data: passes of 256 runs after 30 generations on the errand, with what each file read before.",
+    "unit": "of 256",
+    "bars": [
+     {
+      "label": "M1, the S",
+      "value": 256,
+      "note": "from 0"
+     },
+     {
+      "label": "M2, the 5",
+      "value": 249,
+      "note": "from 0"
+     },
+     {
+      "label": "M3, the @",
+      "value": 0,
+      "note": "from 0"
+     },
+     {
+      "label": "B1, the breach",
+      "value": 255,
+      "note": "from 50"
+     },
+     {
+      "label": "T2, the base",
+      "value": 253,
+      "note": "from 20"
+     },
+     {
+      "label": "N3",
+      "value": 178,
+      "note": "from 256"
+     },
+     {
+      "label": "T3, build a base",
+      "value": 0,
+      "note": "from 75"
+     }
+    ],
+    "ref": {
+     "value": 256,
+     "label": "every run"
+    }
+   },
+   {
+    "kind": "bars",
+    "title": "Million tank-steps a second",
+    "caption": "Test data: the forest and maze builds, alone on boburner's card and beside its island's segment.",
+    "unit": "million",
+    "bars": [
+     {
+      "label": "Forest, alone",
+      "value": 21.5
+     },
+     {
+      "label": "Maze, alone",
+      "value": 22.5
+     },
+     {
+      "label": "Forest, shared card",
+      "value": 20.7
+     },
+     {
+      "label": "Maze, shared card",
+      "value": 10.0,
+      "note": "lazy, the errand"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the measured passes in Table IV, and Fig. T2 a replay of the measured speeds of Section IX and Table V. The report's own computed figures are the paired steps, Δ = (g − l) / N, the runs gained less the runs lost over every file's runs, and the election's margins, m = 1/√n, 0.0625 at 256 runs."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked that afternoon",
+     "caption": "The big picture of Section I: Paul's questions, from the research on corners to a total score.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "IEEE research on corners"
+      },
+      {
+       "icon": "eye",
+       "label": "A sensor to pass the maze"
+      },
+      {
+       "icon": "arrow",
+       "label": "Project its own future"
+      },
+      {
+       "icon": "brain",
+       "label": "Memory for delayed actions"
+      },
+      {
+       "icon": "scale",
+       "label": "A total score"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What the maze work had to answer",
+     "caption": "UML use cases of the asks: what Paul, treadcore's rules and crucible's net each needed from the work.",
+     "system": "the maze work",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "rules",
+       "label": "treadcore's rules",
+       "side": "left"
+      },
+      {
+       "id": "net",
+       "label": "crucible's net",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "total",
+       "label": "Trade a little for a lot"
+      },
+      {
+       "id": "ground",
+       "label": "Build a proving ground"
+      },
+      {
+       "id": "maze",
+       "label": "Pass a maze"
+      },
+      {
+       "id": "breach",
+       "label": "Break into a walled base"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "total"
+      ],
+      [
+       "paul",
+       "ground"
+      ],
+      [
+       "rules",
+       "ground"
+      ],
+      [
+       "net",
+       "maze"
+      ],
+      [
+       "net",
+       "breach"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the corner is, and what the research says",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The oldest problem in the field",
+     "caption": "Section II: the corner is a local minimum; potential fields are trapped by it, neuroevolution is deceived by it, and no crucible net passed it.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Steer at the goal"
+      },
+      {
+       "icon": "lock",
+       "label": "The way round leads away"
+      },
+      {
+       "icon": "cross",
+       "label": "Potential fields: trapped"
+      },
+      {
+       "icon": "dna",
+       "label": "Neuroevolution: deceived"
+      },
+      {
+       "icon": "chart",
+       "label": "Crucible: no maze passed"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "What the research hands a net",
+     "caption": "UML components of the answer: a planner, a bug's bit, a few arcs, memory and a curriculum each hand the net something; a wider net hands it nothing new.",
+     "system": "cheapest first",
+     "parts": [
+      {
+       "id": "plan",
+       "label": "grid planner",
+       "sub": "A*, a wave"
+      },
+      {
+       "id": "bug",
+       "label": "bug algorithm",
+       "sub": "one bit of state"
+      },
+      {
+       "id": "dw",
+       "label": "dynamic window",
+       "sub": "a few arcs"
+      },
+      {
+       "id": "mem",
+       "label": "recurrent memory",
+       "sub": "Elman, LSTM"
+      },
+      {
+       "id": "cur",
+       "label": "curriculum, shaping",
+       "sub": "training only"
+      },
+      {
+       "id": "net",
+       "label": "the net",
+       "sub": "48 wide, unchanged"
+      }
+     ],
+     "links": [
+      {
+       "from": "plan",
+       "to": "net",
+       "label": "a bearing"
+      },
+      {
+       "from": "bug",
+       "to": "net",
+       "label": "one bit"
+      },
+      {
+       "from": "dw",
+       "to": "net",
+       "label": "clear arcs"
+      },
+      {
+       "from": "mem",
+       "to": "net",
+       "label": "a held decision"
+      },
+      {
+       "from": "cur",
+       "to": "net",
+       "label": "easier first"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Four cheap senses and an errand (`NAV=1`)",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The NAV build: what feeds the net",
+     "caption": "UML components of Section III: four cheap senses feed the widened net, and the rules under it follow the route.",
+     "system": "crucible, NAV build",
+     "parts": [
+      {
+       "id": "route",
+       "label": "route sense",
+       "sub": "4 inputs"
+      },
+      {
+       "id": "arcs",
+       "label": "the arcs",
+       "sub": "3 inputs"
+      },
+      {
+       "id": "mem",
+       "label": "memory cells",
+       "sub": "2 in, 2 out"
+      },
+      {
+       "id": "pay",
+       "label": "progress pay",
+       "sub": "route steps closed"
+      },
+      {
+       "id": "errand",
+       "label": "the errand",
+       "sub": "the rules, routed"
+      },
+      {
+       "id": "net",
+       "label": "the net",
+       "sub": "64-48-48-6"
+      }
+     ],
+     "links": [
+      {
+       "from": "route",
+       "to": "net",
+       "label": "bearing, length, walled"
+      },
+      {
+       "from": "arcs",
+       "to": "net",
+       "label": "shares clear"
+      },
+      {
+       "from": "mem",
+       "to": "net",
+       "label": "read back"
+      },
+      {
+       "from": "pay",
+       "to": "net",
+       "label": "fitness"
+      },
+      {
+       "from": "route",
+       "to": "errand",
+       "label": "waypoint"
+      },
+      {
+       "from": "errand",
+       "to": "net",
+       "label": "corrected"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The route sense, made lazily",
+     "after": "**Two pieces of plumbing.**",
+     "caption": "UML activity of the lazy field: the wave runs only when the straight line is shut and the field is missing or stale.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Tank's cell, the goal",
+       "kind": "start"
+      },
+      {
+       "id": "d1",
+       "label": "Straight line clear?",
+       "kind": "decision"
+      },
+      {
+       "id": "goal",
+       "label": "Waypoint: the goal",
+       "kind": "action"
+      },
+      {
+       "id": "d2",
+       "label": "Field missing or stale?",
+       "kind": "decision"
+      },
+      {
+       "id": "wave",
+       "label": "Run the wave",
+       "sub": "at most 1,024 cells",
+       "kind": "action"
+      },
+      {
+       "id": "nb",
+       "label": "Waypoint: nearer neighbor",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Bearing, length, walled",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "goal",
+       "label": "clear"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "shut"
+      },
+      {
+       "from": "d2",
+       "to": "wave",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "nb",
+       "label": "no"
+      },
+      {
+       "from": "wave",
+       "to": "nb"
+      },
+      {
+       "from": "goal",
+       "to": "e"
+      },
+      {
+       "from": "nb",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The breach, and intrusion",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Breaking into B1 on the card",
+     "caption": "UML activity of the breach: the route sense reads walled, the rules shell the wall, and two hits open a gap of three tiles.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "B1: a pillbox walled in",
+       "kind": "start"
+      },
+      {
+       "id": "w",
+       "label": "Route sense reads walled",
+       "kind": "action"
+      },
+      {
+       "id": "sh",
+       "label": "The rules shell the wall",
+       "kind": "action"
+      },
+      {
+       "id": "gap",
+       "label": "Two hits: a gap",
+       "sub": "three tiles wide",
+       "kind": "action"
+      },
+      {
+       "id": "in",
+       "label": "Through the gap",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Taken: 255 of 256",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "sh"
+      },
+      {
+       "from": "sh",
+       "to": "gap"
+      },
+      {
+       "from": "gap",
+       "to": "in"
+      },
+      {
+       "from": "in",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The intrusion dial in the game",
+     "after": "**In the game, the rules already intrude",
+     "caption": "UML states of the intrusion dial: a tank storming a base whose way in is shut, or too long, shells the wall with the gun or the mortar.",
+     "states": [
+      {
+       "id": "storm",
+       "label": "Storming a base",
+       "initial": true
+      },
+      {
+       "id": "block",
+       "label": "Way in shut or long"
+      },
+      {
+       "id": "pos",
+       "label": "Drive to a firing spot"
+      },
+      {
+       "id": "gun",
+       "label": "Shell with the gun"
+      },
+      {
+       "id": "mortar",
+       "label": "Shell with the mortar"
+      },
+      {
+       "id": "down",
+       "label": "The wall is down",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "storm",
+       "to": "block"
+      },
+      {
+       "from": "block",
+       "to": "gun",
+       "label": "in range, in sight"
+      },
+      {
+       "from": "block",
+       "to": "mortar",
+       "label": "else"
+      },
+      {
+       "from": "block",
+       "to": "pos",
+       "label": "else"
+      },
+      {
+       "from": "pos",
+       "to": "gun"
+      },
+      {
+       "from": "gun",
+       "to": "down"
+      },
+      {
+       "from": "mortar",
+       "to": "down"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The total score",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The election's trade, grown with the step",
+     "caption": "UML activity of the trade rule: a step over the bar buys margins under a floor, up to three, and the total must still rise.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A generation, read",
+       "kind": "start"
+      },
+      {
+       "id": "d1",
+       "label": "Step over the bar?",
+       "kind": "decision"
+      },
+      {
+       "id": "buy",
+       "label": "Buy a margin per 2 z",
+       "sub": "at most three",
+       "kind": "action"
+      },
+      {
+       "id": "d2",
+       "label": "Files within, total up?",
+       "kind": "decision"
+      },
+      {
+       "id": "yes",
+       "label": "Elected",
+       "kind": "action"
+      },
+      {
+       "id": "no",
+       "label": "Refused",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The verdict",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "buy",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "no",
+       "label": "no"
+      },
+      {
+       "from": "buy",
+       "to": "d2"
+      },
+      {
+       "from": "d2",
+       "to": "yes",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "no",
+       "label": "no"
+      },
+      {
+       "from": "yes",
+       "to": "e"
+      },
+      {
+       "from": "no",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Margins under the floor, by file",
+     "after": "So it would not elect.",
+     "caption": "The first maze generation: C8 and N2 fell within the trade; N3 and T3 fell past the cap of three margins.",
+     "unit": "margins",
+     "bars": [
+      {
+       "label": "C8",
+       "value": 0.62,
+       "note": "within"
+      },
+      {
+       "label": "N2",
+       "value": 1.94,
+       "note": "within"
+      },
+      {
+       "label": "T3",
+       "value": 3.69,
+       "note": "past the cap"
+      },
+      {
+       "label": "N3",
+       "value": 3.88,
+       "note": "past the cap"
+      }
+     ],
+     "ref": {
+      "value": 3,
+      "label": "the cap"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "VI. The proving ground",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Laid from a tile sheet",
+     "caption": "Section VI: Birdman's tile sheet, one function a kind of block, joins that agree, and a proving ground of four places.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "Birdman's tile sheet"
+      },
+      {
+       "icon": "code",
+       "label": "One function a block"
+      },
+      {
+       "icon": "check",
+       "label": "Joins that agree"
+      },
+      {
+       "icon": "globe",
+       "label": "S, @, 5 and a walled city"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The game's rules on G30 to G33",
+     "after": "**The series**, G30 to G33.",
+     "caption": "The game's rules on the proving ground, 200 runs each: the S, the ring maze and the 5 every time, the breach 95.5 percent.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "G30, the S",
+       "value": 100
+      },
+      {
+       "label": "G31, the @",
+       "value": 100
+      },
+      {
+       "label": "G32, the 5",
+       "value": 100
+      },
+      {
+       "label": "G33, the breach",
+       "value": 95.5,
+       "note": "floor 90%"
+      }
+     ],
+     "ref": {
+      "value": 95,
+      "label": "floor"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "VII. Three experiments: the senses, the route alone, the errand",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Every arm, the same way",
+     "caption": "UML activity of the method: one population, one seed, 30 generations, then the gauntlet, paired against M0016.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The forest home's state",
+       "sub": "seed 4242",
+       "kind": "start"
+      },
+      {
+       "id": "b",
+       "label": "Choose build and tasks",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "Train 30 generations",
+       "sub": "2,048 nets",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "Read the CUDA gauntlet",
+       "sub": "256 runs a file",
+       "kind": "action"
+      },
+      {
+       "id": "p",
+       "label": "Pair against M0016",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "A paired step",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Paired step over M0016, by arm",
+     "after": "**The S and the 5 are taken",
+     "caption": "The paired step of each arm over M0016, in percent of runs: the errand's is about fifteen times the senses' step.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Exp. 1, forest",
+       "value": 0.34,
+       "note": "+0.0034 ± 0.0021"
+      },
+      {
+       "label": "Exp. 1, senses",
+       "value": 1.08,
+       "note": "+0.0108 ± 0.0023"
+      },
+      {
+       "label": "Exp. 2, senses",
+       "value": 0.69,
+       "note": "+0.0069 ± 0.0018"
+      },
+      {
+       "label": "Exp. 3, the errand",
+       "value": 15.94,
+       "note": "+0.1594 ± 0.0068"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The maze, filmed",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "How a maze film is made",
+     "caption": "UML components of the films: crucible traces sixteen duels of one file, and the montage's renderer draws the best with the rest as ghosts.",
+     "parts": [
+      {
+       "id": "cru",
+       "label": "crucible --trace",
+       "sub": "one file, 16 duels"
+      },
+      {
+       "id": "tr",
+       "label": "the trace",
+       "sub": "a step in two"
+      },
+      {
+       "id": "mf",
+       "label": "maze_film.py"
+      },
+      {
+       "id": "ren",
+       "label": "montage renderer",
+       "sub": "best + 15 ghosts"
+      },
+      {
+       "id": "film",
+       "label": "the film",
+       "sub": "15 frames a second"
+      }
+     ],
+     "links": [
+      {
+       "from": "cru",
+       "to": "tr",
+       "label": "writes"
+      },
+      {
+       "from": "tr",
+       "to": "mf",
+       "label": "read"
+      },
+      {
+       "from": "mf",
+       "to": "ren",
+       "label": "frames"
+      },
+      {
+       "from": "ren",
+       "to": "film",
+       "label": "draws"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The films, before and after training",
+     "after": "*Fig. 10. B1, the walled base",
+     "caption": "The films in order: the old script into the bar, the errand round it, and after training the S and the walled base taken, the ring maze not.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Old script: into the bar"
+      },
+      {
+       "icon": "arrow",
+       "label": "Errand: round one bar"
+      },
+      {
+       "icon": "trophy",
+       "label": "Trained: the S taken"
+      },
+      {
+       "icon": "shield",
+       "label": "B1: wall down, base taken"
+      },
+      {
+       "icon": "flag",
+       "label": "The @: stops at last corner"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. What it costs",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Where a maze-build decision goes",
+     "after": "**On a card of its own the maze build",
+     "caption": "Shares of the clock in one decision of the maze build: the route sense and the arcs take two fifths.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Route sense",
+       "value": 33
+      },
+      {
+       "label": "The arcs",
+       "value": 6
+      },
+      {
+       "label": "Rays, pillboxes, groves",
+       "value": 26
+      },
+      {
+       "label": "Rules, errand",
+       "value": 2
+      },
+      {
+       "label": "The net",
+       "value": 34
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Seconds a generation, card shared",
+     "after": "**Beside another process it runs",
+     "caption": "Seconds a generation beside the island's segment: the forest build, the maze build's variants, and the four tests of where its time goes.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "Forest",
+       "value": 21.9
+      },
+      {
+       "label": "NAV, wave every 3 s",
+       "value": 39.7
+      },
+      {
+       "label": "NAV, lazy",
+       "value": 40.4
+      },
+      {
+       "label": "NAV, lazy, errand",
+       "value": 39.7
+      },
+      {
+       "label": "No spills",
+       "value": 38.2
+      },
+      {
+       "label": "Unrolled by 8",
+       "value": 44.9
+      },
+      {
+       "label": "Wave once a duel",
+       "value": 31.7
+      },
+      {
+       "label": "Drivable line",
+       "value": 36.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. What is on the fleet, and what comes next",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "On the fleet since 6 November",
+     "after": "**The maze home.** crucible main",
+     "caption": "UML components of what went on the fleet: the maze home on the islands, the game's new wall rule and maze net, and the page that follows them.",
+     "parts": [
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "gpu_home"
+      },
+      {
+       "id": "isl",
+       "label": "the islands",
+       "sub": "maze home, 256 duels"
+      },
+      {
+       "id": "game",
+       "label": "treadcore game 9",
+       "sub": "a wall takes the gun"
+      },
+      {
+       "id": "glad",
+       "label": "the Gladiator",
+       "sub": "a 64-in, 6-out net"
+      },
+      {
+       "id": "dial",
+       "label": "intrusion dial",
+       "sub": "w_breach, 0"
+      },
+      {
+       "id": "page",
+       "label": "Generations page",
+       "sub": "orrery"
+      }
+     ],
+     "links": [
+      {
+       "from": "plan",
+       "to": "isl",
+       "label": "segments"
+      },
+      {
+       "from": "isl",
+       "to": "plan",
+       "label": "generations"
+      },
+      {
+       "from": "plan",
+       "to": "glad",
+       "label": "the bridge"
+      },
+      {
+       "from": "glad",
+       "to": "game",
+       "label": "plays"
+      },
+      {
+       "from": "dial",
+       "to": "game",
+       "label": "breach"
+      },
+      {
+       "from": "plan",
+       "to": "page",
+       "label": "the home"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What comes next, cheapest first",
+     "after": "**Give new senses a head start.**",
+     "caption": "What the experiments say to do next: a head start for new senses, more of the ring maze in training, and a camp of stages.",
+     "panels": [
+      {
+       "icon": "star",
+       "label": "A head start for new senses"
+      },
+      {
+       "icon": "target",
+       "label": "More of M3 in the tasks"
+      },
+      {
+       "icon": "flag",
+       "label": "A camp of stages"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "and the net forgets everything between steps.",
+   "note": "(56 ÷ 48)² ≈ 1.36, a third more, is the growth of the matrix between the two hidden layers alone. The whole net, 64-56-56-6 with 8 more units in each hidden layer, has 65 × 56 + 57 × 56 + 57 × 6 = 7,174 weights against 5,766: about a quarter more (+24%), not a third. With 8 more in the first hidden layer only, it has 6,670, about a sixth more."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**4. Progress along the route",
+   "done": "four senses, and pay along the route",
+   "next": "the rules' own errand",
+   "icon": "map"
+  },
+  {
+   "after": "**A walled base can be broken into",
+   "done": "breaking into B1 on the card",
+   "next": "intrusion in the game, by choice",
+   "icon": "shield"
+  },
+  {
+   "after": "Paul: \"spending time on one type",
+   "done": "the trade now grows with the step",
+   "next": "the rule's first test",
+   "icon": "scale"
+  },
+  {
+   "after": "**A Flame War Modified** joins",
+   "done": "the map and its walled city",
+   "next": "the four tests laid on it",
+   "icon": "map"
+  },
+  {
+   "after": "The senses made the step three times",
+   "done": "the senses: a bigger step, no maze",
+   "next": "the route alone, with no capture",
+   "icon": "flag"
+  },
+  {
+   "after": "**What the trace showed.**",
+   "done": "new senses grew no correction",
+   "next": "the rules under the net, given the route",
+   "icon": "robot"
+  },
+  {
+   "after": "**What it paid.**",
+   "done": "two mazes taken, and what they cost",
+   "next": "what it missed, and what the senses did",
+   "icon": "scale"
+  },
+  {
+   "after": "*Fig. 6. M0, one bar",
+   "done": "the untrained net under the errand",
+   "next": "the net after 30 generations",
+   "icon": "film"
+  },
+  {
+   "after": "**What a step costs.**",
+   "done": "what the net and a thread carry",
+   "next": "what it costs in time",
+   "icon": "clock"
+  },
+  {
+   "after": "**Spills cost little.**",
+   "done": "where the maze build's time goes",
+   "next": "filling the card",
+   "icon": "gpu"
+  }
+ ],
+ "update": "The maze home ran on the fleet from the evening of 6 November until the NEAR home took over at 16:02 on 3 December: 247,632 generations of 524,288 runs each (*The Net*, 7 December 2026). By 13 November its ladder held 37 milestones (*The Loop Closed*, 13 November 2026). The same day, *Always Forward* reported that it elects a milestone by a timer when none is earned, and that on 12 November M0034 and M0035 read −5.01 and −5.05 a seat in the game, as the Gladiator, against the shipped M0015. M0030, of 10 November, was the last net the game credited, +2.28 ± 0.98 a seat (*The Net*). On 19 November the floors left by a refused milestone came down to the standing top's, M0032 (T3 from 0.918 to 0.723), and training began to lean on C7 as half the task draws (*Winning Scalars*, 20 November 2026)."
+}

@@ -1,0 +1,1603 @@
+{
+ "name": "outgrowing",
+ "category": "the-fleet",
+ "series_title": "Outgrowing Yourself: What a Generation Keeps",
+ "one_line": "Why nothing computed on the GPU's cards has reached the game yet, how long a generation takes to reach main, and why each keeps only about a quarter of the gain it claims.",
+ "prereqs": [
+  "whole-line",
+  "bot-styles",
+  "duty-cycle"
+ ],
+ "keywords": [
+  "winner's curse",
+  "selection bias",
+  "mediocre stable state",
+  "competitive coevolution",
+  "behavior cloning",
+  "inverse-variance pooling",
+  "compute accounting",
+  "continuous delivery"
+ ],
+ "tldr": "Neither road from the GPU to main has delivered anything: no GPU number reaches the line's dials, and the world ladder has made no milestone in the 149 card-hours since M0015. The line meanwhile commits about five generations a day, and a generation keeps about 0.28 of the gain its held-out read claims.",
+ "question": "What do the GPU's card-hours hand the game, and how much of what each generation claims does it keep?",
+ "summary": "Two roads lead from the GPU to treadcore's main, and both carry a net file, not a number: the bridge, which reads a world milestone in the game as the Gladiator (style 17), and the clone, which re-learns the rules on calber's card for the Scholar (style 6). The bridge has made no reads; the clone's four rounds all read under the Scholar, by 2.78, 1.73, 0.68 and 2.75 a seat. The only GPU net on main, M0015, was committed by hand, and no GPU number reaches the line's dials. The cards ran 442 card-hours since 28 October, 25.5% of the fleet's job-hours, on 52.9 kWh, about $9, or $1.41 a day now. The world ladder made 13 milestones in its first 6.5 hours and none in the 149 card-hours since: M0015 won its exam on 0.4% of duels and drew 99.6%. The line committed 32 generations in nine days. A generation takes a median 1.0 hour from its first read to its commit and 4.6 hours more to reach main, and keeps about 0.28 ± 0.03 of the gain its held-out read claims, over 19 distinct lines. Main is about +1.6 ± 0.3 a seat over the brain of 4 November at 13:00, where its three generations had claimed +2.00. Six recommendations follow, none built.",
+ "passes": [
+  {
+   "text": "Our computers play a game over and over, to teach the game's robot players to play better. Most of them think with ordinary chips. Three have special fast cards that grow tiny robot minds, which practice by fighting each other in a simple pretend arena. The question was: do the fast cards help the real game? Not yet. Nothing they made has reached the game by itself, and lately the tiny minds learned that the safest thing is never to lose, so almost every fight is a tie and nobody can tell which mind is better. The ordinary computers do make the game's players a little better every day. But each step is smaller than it first looks: when it is checked again, a step keeps only about a quarter of what it seemed. The cards cost little, so the fix is a better test, not more time.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Do the fast cards help the game?",
+     "caption": "The big picture: three fast cards grow tiny minds that duel each other, but nothing they made has reached the game yet.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Three fast cards"
+      },
+      {
+       "icon": "brain",
+       "label": "Grow tiny minds"
+      },
+      {
+       "icon": "tank",
+       "label": "Minds duel each other"
+      },
+      {
+       "icon": "shield",
+       "label": "Now they only tie"
+      },
+      {
+       "icon": "cross",
+       "label": "Nothing reaches the game"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "A step, checked again",
+     "caption": "A second picture: a step looks big when it is chosen, and when it is checked again it keeps about a quarter of that.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "Many tries are read"
+      },
+      {
+       "icon": "trophy",
+       "label": "The best one is kept"
+      },
+      {
+       "icon": "search",
+       "label": "Check it again"
+      },
+      {
+       "icon": "scale",
+       "label": "It keeps about a quarter"
+      },
+      {
+       "icon": "check",
+       "label": "Still a real gain"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Two machines grow inside the fleet. The line grows the game's own brain, about three hundred dials. A trial of a few dials is read in censuses, whole games on the CPUs; if it passes its bars and its tests, it is committed to the line, and main, the branch a player installs, takes the line only through an hourly proof. Crucible grows small nets on the three CUDA cards; a champion that beats the newest milestone in its exam becomes the next one. Two roads lead from the cards to main, the bridge for the Gladiator and the clone for the Scholar, and both carry a file, not a number. The bridge has read nothing, the clone lost all four rounds, and the one GPU net on main was committed by hand. The line made 32 generations in nine days, and the proof found that each keeps about a quarter of what it claimed.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the fleet's two growing machines",
+     "caption": "UML use cases, the outside: Paul, the planner, the CPU machines and the three CUDA cards, and what each uses the fleet for.",
+     "system": "the fleet: the line and crucible",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "cpu",
+       "label": "the CPU machines",
+       "side": "right"
+      },
+      {
+       "id": "gpu",
+       "label": "three CUDA cards",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask the questions"
+      },
+      {
+       "id": "promote",
+       "label": "Promote a generation"
+      },
+      {
+       "id": "prove",
+       "label": "Prove the line hourly"
+      },
+      {
+       "id": "census",
+       "label": "Run censuses"
+      },
+      {
+       "id": "evolve",
+       "label": "Evolve nets, sit exams"
+      },
+      {
+       "id": "ship",
+       "label": "Ship a net file"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "plan",
+       "promote"
+      ],
+      [
+       "plan",
+       "prove"
+      ],
+      [
+       "plan",
+       "ship"
+      ],
+      [
+       "cpu",
+       "census"
+      ],
+      [
+       "gpu",
+       "evolve"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A generation of the line, from trial to main",
+     "caption": "UML activity, one level in: a trial is read in censuses, passes its gates, is committed to the line, and waits for the proof.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a trial",
+       "kind": "start",
+       "sub": "suggest.py"
+      },
+      {
+       "id": "c",
+       "label": "censuses",
+       "kind": "action",
+       "sub": "three reads"
+      },
+      {
+       "id": "b",
+       "label": "past the bars?",
+       "kind": "decision"
+      },
+      {
+       "id": "g",
+       "label": "families, tests",
+       "kind": "action",
+       "sub": "and the gauntlet"
+      },
+      {
+       "id": "l",
+       "label": "commit to the line",
+       "kind": "action",
+       "sub": "orrery/accepted"
+      },
+      {
+       "id": "h",
+       "label": "read hourly",
+       "kind": "action",
+       "sub": "800 seeds"
+      },
+      {
+       "id": "p",
+       "label": "z of 3?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "main takes it",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "g",
+       "label": "yes"
+      },
+      {
+       "from": "b",
+       "to": "s",
+       "label": "no"
+      },
+      {
+       "from": "g",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "e",
+       "label": "yes"
+      },
+      {
+       "from": "p",
+       "to": "h",
+       "label": "no"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A crucible champion's exam margin is m = (w − l) / se, where w and l are the shares of duels it wins and loses and se is their difference's standard error; it becomes a milestone when m exceeds 2 over the newest and the ladder's mean is ≥ 0. M0015 won with w = 0.4% and l = 0, and the best of 811 exams since, 1.43. The bridge ships when d exceeds 2 × √(s₁² + s₂²), where d is its lead over the shipped net and s₁ and s₂ are the two censuses' errors, combined unpaired. The proof weights each hourly read dᵢ by wᵢ, one over its squared error seᵢ², pools them into μ = (Σ wᵢ × dᵢ) / (Σ wᵢ), and passes when z = μ × √(Σ wᵢ) ≥ 3. Over 19 lines, proven gain P fits claimed gain C as P ≈ k × C, with k = 0.28 ± 0.03.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts: two roads and the line",
+     "caption": "UML components, two levels in: the programs and branches, and what each hands the next, with the gates' formulas.",
+     "system": "from a computation to main",
+     "parts": [
+      {
+       "id": "cen",
+       "label": "CPU censuses",
+       "sub": "a trial's dials"
+      },
+      {
+       "id": "line",
+       "label": "the line",
+       "sub": "orrery/accepted"
+      },
+      {
+       "id": "proof",
+       "label": "the proof",
+       "sub": "hourly, pooled"
+      },
+      {
+       "id": "main",
+       "label": "main",
+       "sub": "installed"
+      },
+      {
+       "id": "cru",
+       "label": "crucible",
+       "sub": "three CUDA cards"
+      },
+      {
+       "id": "br",
+       "label": "bridge.py",
+       "sub": "gladiator.bin"
+      }
+     ],
+     "links": [
+      {
+       "from": "cen",
+       "to": "line",
+       "label": "commit"
+      },
+      {
+       "from": "line",
+       "to": "proof",
+       "label": "head"
+      },
+      {
+       "from": "proof",
+       "to": "main",
+       "label": "z ≥ 3"
+      },
+      {
+       "from": "cru",
+       "to": "br",
+       "label": "milestone"
+      },
+      {
+       "from": "br",
+       "to": "main"
+      }
+     ],
+     "formulas": [
+      [
+       "m = (w − l) / se > 2",
+       "the exam margin a milestone must beat"
+      ],
+      [
+       "ship if d > 2√(s₁² + s₂²)",
+       "the bridge's read, errors combined unpaired"
+      ],
+      [
+       "P ≈ k C,  k = 0.28 ± 0.03",
+       "proven against claimed, over 19 lines"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The proof, hour by hour, and its restart",
+     "caption": "UML sequence, the innermost level: the proof reads the line each hour, and any push to main gives the line a new head.",
+     "lifelines": [
+      {
+       "id": "line",
+       "label": "the line"
+      },
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU machines"
+      },
+      {
+       "id": "main",
+       "label": "main"
+      }
+     ],
+     "messages": [
+      {
+       "from": "line",
+       "to": "plan",
+       "label": "a new head"
+      },
+      {
+       "from": "plan",
+       "to": "cpu",
+       "label": "800 seeds an hour"
+      },
+      {
+       "from": "cpu",
+       "to": "plan",
+       "label": "lead ± se",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "line",
+       "label": "z under 3: wait",
+       "reply": true
+      },
+      {
+       "from": "main",
+       "to": "line",
+       "label": "any push: replay"
+      },
+      {
+       "from": "line",
+       "to": "plan",
+       "label": "new head: pool restarts"
+      },
+      {
+       "from": "plan",
+       "to": "cpu",
+       "label": "read again"
+      },
+      {
+       "from": "cpu",
+       "to": "plan",
+       "label": "z ≥ 3",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "main",
+       "label": "fast-forward"
+      }
+     ],
+     "formulas": [
+      [
+       "wᵢ = 1 / seᵢ²",
+       "each hourly read's weight"
+      ],
+      [
+       "μ = Σ wᵢdᵢ / Σ wᵢ",
+       "the pooled lead of the line over main"
+      ],
+      [
+       "z = μ √(Σ wᵢ) ≥ 3",
+       "the proof's bar"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything here was read once, at 08:30 on 6 November, from the queue's records and treadcore's git, by the report's own tool: every promotion asked since 28 October, with its censuses and its held-out read; every hourly read of the proof, pooled by line head and then by the line's contents into 19 distinct lines; the coordinator's reflog of main, for when main moved; the world ladder's milestones and the 811 exams against M0015; the islands' segments and their yardstick; each job's seconds on its machine, for job-hours; and the planner's energy tally, measured where a machine has a counter and modeled where it has none, priced at 17¢ a kWh.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Line generations, 28 Oct to 6 Nov",
+     "32 (27 since 1 Nov)"
+    ],
+    [
+     "First read to commit, median",
+     "1.0 hour (30 generations)"
+    ],
+    [
+     "Commit to main, median",
+     "4.6 hours (since 1 Nov)"
+    ],
+    [
+     "Kept of the claimed gain, 19 lines",
+     "0.28 ± 0.03 (ratio of sums 0.32)"
+    ],
+    [
+     "Main since 4 Nov 13:00, proven",
+     "+1.6 ± 0.3 a seat (claimed +2.00)"
+    ],
+    [
+     "GPU since 28 Oct",
+     "442.1 card-hours (25.5%), 52.9 kWh, $9.00"
+    ],
+    [
+     "World milestones",
+     "13 in 6.5 hours; none in 149.1 card-hours since"
+    ],
+    [
+     "Clone less Scholar, rounds 1 to 4",
+     "−2.78, −1.73, −0.68, −2.75"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Proven gain of each line main took",
+    "caption": "Test data: the proof's pooled read of each line that moved main, and of the line now, in points a seat; each claimed more.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "10 gens,\n1 Nov",
+      "value": 1.43,
+      "note": "claimed +4.34"
+     },
+     {
+      "label": "3 gens,\n1 Nov",
+      "value": 3.16,
+      "note": "claimed +4.07"
+     },
+     {
+      "label": "3 gens,\n2 Nov",
+      "value": 1.82,
+      "note": "claimed +3.38"
+     },
+     {
+      "label": "r0133,\n2 Nov",
+      "value": 0.81,
+      "note": "claimed +1.17"
+     },
+     {
+      "label": "r0178,\n4 Nov",
+      "value": 0.71,
+      "note": "claimed +0.80"
+     },
+     {
+      "label": "2 gens,\n5 Nov",
+      "value": 0.88,
+      "note": "claimed +1.20"
+     },
+     {
+      "label": "the line\nnow",
+      "value": 0.45,
+      "note": "claimed +2.75"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "What a generation keeps: the fit, run forward",
+    "caption": "Simulation: proven gain against claimed gain, from the report's fit of 0.28, beside keeping all, with the measured lines between.",
+    "x_label": "claimed, a seat",
+    "y_label": "proven, a seat",
+    "series": [
+     {
+      "label": "kept all",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        4.8,
+        4.8
+       ]
+      ]
+     },
+     {
+      "label": "the fit, k 0.28",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        4.8,
+        1.344
+       ]
+      ]
+     },
+     {
+      "label": "the lines measured",
+      "points": [
+       [
+        0.51,
+        0.03
+       ],
+       [
+        0.8,
+        0.71
+       ],
+       [
+        0.96,
+        0.0
+       ],
+       [
+        1.2,
+        0.88
+       ],
+       [
+        1.46,
+        0.33
+       ],
+       [
+        2.02,
+        0.27
+       ],
+       [
+        2.75,
+        0.45
+       ],
+       [
+        3.38,
+        1.82
+       ],
+       [
+        4.07,
+        3.16
+       ],
+       [
+        4.34,
+        1.43
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is not a simulation: it is a replay of the measured numbers in Table III, the proof's pooled read of each line that moved main and of the line now, with each line's claim in its note. Fig. T2 is computed from the fit the report states, P ≈ k × C with k = 0.28, run forward over claims from 0 to 4.8 a seat and drawn against P = C, the line a generation would follow if it kept all it claimed; between them are ten of Table III's measured lines, joined in the order of their claims."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Paul's five questions",
+     "caption": "The big picture of Section I: how a value from CUDA reaches main, the generations, the turnaround, the size of a step, and the cost.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "How does CUDA reach main?"
+      },
+      {
+       "icon": "queue",
+       "label": "How many generations?"
+      },
+      {
+       "icon": "clock",
+       "label": "How long does one take?"
+      },
+      {
+       "icon": "chart",
+       "label": "How big is a step?"
+      },
+      {
+       "icon": "scale",
+       "label": "Do the hours pay?"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What the report answers, and from what",
+     "caption": "UML use cases of the report: Paul's questions, each answered from the queue's records and from git, and nothing else.",
+     "system": "this report",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "queue",
+       "label": "the queue's records",
+       "side": "right"
+      },
+      {
+       "id": "git",
+       "label": "git",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "road",
+       "label": "The road and its gates"
+      },
+      {
+       "id": "gens",
+       "label": "Generations and turnaround"
+      },
+      {
+       "id": "kept",
+       "label": "Claimed and kept"
+      },
+      {
+       "id": "cost",
+       "label": "The cost, and is it justified?"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "road"
+      ],
+      [
+       "paul",
+       "gens"
+      ],
+      [
+       "paul",
+       "kept"
+      ],
+      [
+       "paul",
+       "cost"
+      ],
+      [
+       "git",
+       "road"
+      ],
+      [
+       "git",
+       "gens"
+      ],
+      [
+       "queue",
+       "gens"
+      ],
+      [
+       "queue",
+       "kept"
+      ],
+      [
+       "queue",
+       "cost"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Two machines that grow",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two machines that grow, side by side",
+     "caption": "UML components of the fleet: the line grows the brain's dials on the CPUs, crucible grows nets on the cards, sharing sixteen constants.",
+     "system": "the fleet",
+     "parts": [
+      {
+       "id": "k",
+       "label": "the game's constants",
+       "sub": "sixteen, physical"
+      },
+      {
+       "id": "cen",
+       "label": "censuses on CPUs",
+       "sub": "whole games"
+      },
+      {
+       "id": "line",
+       "label": "the line",
+       "sub": "about 300 dials"
+      },
+      {
+       "id": "main",
+       "label": "main",
+       "sub": "installed"
+      },
+      {
+       "id": "cru",
+       "label": "crucible",
+       "sub": "55-48-48-4 nets"
+      },
+      {
+       "id": "lad",
+       "label": "the ladder",
+       "sub": "milestones"
+      }
+     ],
+     "links": [
+      {
+       "from": "k",
+       "to": "cen",
+       "label": "all"
+      },
+      {
+       "from": "k",
+       "to": "cru",
+       "label": "16"
+      },
+      {
+       "from": "cen",
+       "to": "line",
+       "label": "commit"
+      },
+      {
+       "from": "line",
+       "to": "main",
+       "label": "proof"
+      },
+      {
+       "from": "cru",
+       "to": "lad",
+       "label": "exam"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Crucible generations an hour, by island",
+     "caption": "Crucible counts generations by the hundred an hour on each card; the line makes about five generations a day.",
+     "unit": "an hour",
+     "bars": [
+      {
+       "label": "calber",
+       "value": 700,
+       "note": "at generation 275,600"
+      },
+      {
+       "label": "whitewolf",
+       "value": 510
+      },
+      {
+       "label": "boburner",
+       "value": 460
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. How a value from CUDA reaches main",
+   "after": "**Two roads lead from the GPU to main",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The bridge: a milestone to the Gladiator",
+     "caption": "UML activity of the first road: a new milestone is read in two censuses and pushed straight to main if it is better by two errors.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a new milestone",
+       "kind": "start"
+      },
+      {
+       "id": "q",
+       "label": "shipped or read?",
+       "kind": "decision"
+      },
+      {
+       "id": "c",
+       "label": "two censuses",
+       "kind": "action",
+       "sub": "48 seeds, all maps"
+      },
+      {
+       "id": "d",
+       "label": "over 2 errors?",
+       "kind": "decision"
+      },
+      {
+       "id": "t",
+       "label": "styles tests",
+       "kind": "action",
+       "sub": "bridge.py, the Mac"
+      },
+      {
+       "id": "e",
+       "label": "push to main",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "c",
+       "label": "no"
+      },
+      {
+       "from": "q",
+       "to": "s",
+       "label": "yes"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "t",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "s",
+       "label": "no"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The clone: the rules re-learned for the Scholar",
+     "caption": "UML sequence of the second road: every twelve hours the rules are recorded, cloned on calber's card, and judged against the Scholar.",
+     "lifelines": [
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU machines"
+      },
+      {
+       "id": "card",
+       "label": "calber's card"
+      },
+      {
+       "id": "main",
+       "label": "main"
+      }
+     ],
+     "messages": [
+      {
+       "from": "plan",
+       "to": "cpu",
+       "label": "record 120 games"
+      },
+      {
+       "from": "cpu",
+       "to": "plan",
+       "label": "the recordings",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "card",
+       "label": "clone: 12 epochs"
+      },
+      {
+       "from": "card",
+       "to": "plan",
+       "label": "a clone net",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "cpu",
+       "label": "judge: 48 seeds, gauntlet"
+      },
+      {
+       "from": "cpu",
+       "to": "plan",
+       "label": "clone less Scholar",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "main",
+       "label": "ship if over 2 errors"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The generations that occur",
+   "after": "**The line made 32 generations",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Promotion tries, and how they ended",
+     "caption": "Fifty-five promotion tries: 28 landed on main, 4 on the line, 19 failed at the brain's tests and 4 elsewhere.",
+     "unit": "tries",
+     "bars": [
+      {
+       "label": "landed,\non main",
+       "value": 28
+      },
+      {
+       "label": "landed,\non the line",
+       "value": 4
+      },
+      {
+       "label": "failed at\nthe tests",
+       "value": 19
+      },
+      {
+       "label": "failed\nelsewhere",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Generations each move of main took",
+     "caption": "The last six moves of main, through the proof, took 10, 3, 3, 1, 1 and 2 generations.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "1 Nov\n20:07",
+       "value": 10
+      },
+      {
+       "label": "1 Nov\n23:55",
+       "value": 3
+      },
+      {
+       "label": "2 Nov\n09:43",
+       "value": 3
+      },
+      {
+       "label": "2 Nov\n16:31",
+       "value": 1
+      },
+      {
+       "label": "4 Nov\n18:24",
+       "value": 1
+      },
+      {
+       "label": "5 Nov\n11:37",
+       "value": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Turnaround",
+   "after": "**A question becomes a commit",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Turnaround, as medians",
+     "caption": "Medians: from a trial's first read to its commit, from the commit to main, and from the question to main.",
+     "unit": "h",
+     "bars": [
+      {
+       "label": "first read\nto commit",
+       "value": 1.0,
+       "note": "30 generations"
+      },
+      {
+       "label": "commit\nto main",
+       "value": 4.6,
+       "note": "since 1 Nov"
+      },
+      {
+       "label": "question\nto main",
+       "value": 5.9
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The proof's pool, and what restarts it",
+     "caption": "UML states of the proof's pool: it grows with each hourly read, passes at z of 3, and starts again whenever main is pushed.",
+     "states": [
+      {
+       "id": "head",
+       "label": "a new line head",
+       "initial": true
+      },
+      {
+       "id": "pool",
+       "label": "pooling hourly reads"
+      },
+      {
+       "id": "pass",
+       "label": "passed: z ≥ 3"
+      },
+      {
+       "id": "moved",
+       "label": "main moved",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "head",
+       "to": "pool",
+       "label": "first read"
+      },
+      {
+       "from": "pool",
+       "to": "pass",
+       "label": "enough seeds"
+      },
+      {
+       "from": "pool",
+       "to": "head",
+       "label": "any push to main"
+      },
+      {
+       "from": "pass",
+       "to": "moved",
+       "label": "fast-forward"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Scalar improvements: what a generation claims, and what it keeps",
+   "after": "**A generation keeps about a quarter",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The winner's curse, in five steps",
+     "caption": "Why a claim shrinks: a read chosen for being high is, on average, too high, and the proof reads it again unselected.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "Many trials read"
+      },
+      {
+       "icon": "trophy",
+       "label": "The highest pass"
+      },
+      {
+       "icon": "chart",
+       "label": "High partly by luck"
+      },
+      {
+       "icon": "search",
+       "label": "The proof reads again"
+      },
+      {
+       "icon": "scale",
+       "label": "Kept: about 0.28"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Two generations read alone",
+     "caption": "The two clean cases: r0179 claimed half a point and proved almost nothing; r0196 claimed almost a point and proved none.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "r0179\nclaimed",
+       "value": 0.51
+      },
+      {
+       "label": "r0179\nproven",
+       "value": 0.03,
+       "note": "8,000 seeds"
+      },
+      {
+       "label": "r0196\nclaimed",
+       "value": 0.96
+      },
+      {
+       "label": "r0196\nproven",
+       "value": 0.0,
+       "note": "2,400 seeds"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Outgrowing past versions of yourself: the islands",
+   "after": "**The ladder outgrew itself",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Thirteen milestones, then a fortress",
+     "caption": "The ladder climbed thirteen times in a night, its margins falling to just over the bar, and then met a net that never loses.",
+     "panels": [
+      {
+       "icon": "trophy",
+       "label": "13 milestones in a night"
+      },
+      {
+       "icon": "chart",
+       "label": "Margins down to 2.8 se"
+      },
+      {
+       "icon": "flag",
+       "label": "The bar: 2 se"
+      },
+      {
+       "icon": "shield",
+       "label": "M0015 draws 99.6%"
+      },
+      {
+       "icon": "cross",
+       "label": "811 exams, none past"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The median exam against M0015",
+     "caption": "The median champion against M0015 draws 93 percent of its duels, loses 6.7 percent and wins 0.2 percent.",
+     "unit": "percent",
+     "bars": [
+      {
+       "label": "draws",
+       "value": 93
+      },
+      {
+       "label": "losses",
+       "value": 6.7
+      },
+      {
+       "label": "wins",
+       "value": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Compute hours, and what they bought",
+   "after": "*Table IV. Job-hours are each job",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Job-hours since 28 October",
+     "caption": "Job-hours since 28 October: 442.1 on the three cards, a quarter of the fleet's, and 1,290.3 on the CPU machines.",
+     "unit": "hours",
+     "bars": [
+      {
+       "label": "GPU,\n3 cards",
+       "value": 442.1,
+       "note": "25.5%"
+      },
+      {
+       "label": "CPU, about\n10 machines",
+       "value": 1290.3
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Energy since 28 October",
+     "caption": "Energy since 28 October: 52.9 kilowatt hours on the cards, about nine dollars, and 144.5 on the CPU machines.",
+     "unit": "kWh",
+     "bars": [
+      {
+       "label": "GPU",
+       "value": 52.9,
+       "note": "$9.00"
+      },
+      {
+       "label": "CPU",
+       "value": 144.5,
+       "note": "$24.56"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Can it be justified?",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Six transitions, none built",
+     "caption": "UML use cases of the six recommendations: three for the cards, two for the proof, one for orrery's views; Paul decides each.",
+     "system": "each waiting on Paul",
+     "actors": [
+      {
+       "id": "cards",
+       "label": "the cards",
+       "side": "left"
+      },
+      {
+       "id": "proof",
+       "label": "the proof",
+       "side": "right"
+      },
+      {
+       "id": "views",
+       "label": "orrery's views",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "r1",
+       "label": "1. An exam that sees"
+      },
+      {
+       "id": "r2",
+       "label": "2. Cards for the line"
+      },
+      {
+       "id": "r3",
+       "label": "3. Rest two islands"
+      },
+      {
+       "id": "r4",
+       "label": "4. Pool on the dials"
+      },
+      {
+       "id": "r5",
+       "label": "5. Say what was kept"
+      },
+      {
+       "id": "r6",
+       "label": "6. A fixed past self"
+      }
+     ],
+     "links": [
+      [
+       "cards",
+       "r1"
+      ],
+      [
+       "cards",
+       "r2"
+      ],
+      [
+       "cards",
+       "r3"
+      ],
+      [
+       "proof",
+       "r4"
+      ],
+      [
+       "proof",
+       "r6"
+      ],
+      [
+       "views",
+       "r5"
+      ]
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The cards' energy a day, and what resting saves",
+     "caption": "The three cards draw about 8.3 kilowatt hours a day; resting two islands would save about 5.5 of them.",
+     "unit": "kWh a day",
+     "bars": [
+      {
+       "label": "the three\ncards",
+       "value": 8.3,
+       "note": "$1.41 a day"
+      },
+      {
+       "label": "saved by\nresting two",
+       "value": 5.5,
+       "note": "about $0.95"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Post-working reality",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What working changes",
+     "caption": "When the pipeline works, the question changes from whether it runs to what it keeps.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Does it run? Yes"
+      },
+      {
+       "icon": "search",
+       "label": "Now: what is kept?"
+      },
+      {
+       "icon": "scale",
+       "label": "Less than claimed"
+      },
+      {
+       "icon": "trophy",
+       "label": "Fast, then hard"
+      },
+      {
+       "icon": "target",
+       "label": "Change what is measured"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The line's steps, getting smaller",
+     "caption": "Main's first moves through the proof were worth over a point a seat; its recent ones under one; the line now waiting, less than half.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "First moves: +1.4 to +3.2"
+      },
+      {
+       "icon": "chart",
+       "label": "Recent: +0.7 to +0.9"
+      },
+      {
+       "icon": "queue",
+       "label": "Waiting now: +0.45"
+      },
+      {
+       "icon": "loop",
+       "label": "Diminishing returns"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. What is not shown, and what is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the record cannot show",
+     "caption": "The limits: overlapping heads, units that changed, one reflog, energy partly modeled, and nothing yet built.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Heads overlap"
+      },
+      {
+       "icon": "wave",
+       "label": "The units changed"
+      },
+      {
+       "icon": "document",
+       "label": "Main's moves: one reflog"
+      },
+      {
+       "icon": "lightning",
+       "label": "Energy partly modeled"
+      },
+      {
+       "icon": "cross",
+       "label": "Nothing built yet"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Three meanings of a seat's score",
+     "caption": "UML states of the score's unit: it changed meaning with the economy on 2 November and with score 1 on 4 November.",
+     "states": [
+      {
+       "id": "a",
+       "label": "before 2 November",
+       "initial": true
+      },
+      {
+       "id": "b",
+       "label": "with the economy"
+      },
+      {
+       "id": "c",
+       "label": "with score 1",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "a",
+       "to": "b",
+       "label": "games 5 to 8"
+      },
+      {
+       "from": "b",
+       "to": "c",
+       "label": "4 Nov, 13:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. How to make it again",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Making this report again",
+     "caption": "UML activity of the remaking: one tool reads the queue and git, writes the data and six figures, and the page is built.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the queue and git",
+       "kind": "start"
+      },
+      {
+       "id": "o",
+       "label": "outgrowing.py",
+       "kind": "action",
+       "sub": "reads every number"
+      },
+      {
+       "id": "d",
+       "label": "data and figures",
+       "kind": "action",
+       "sub": "six, inline SVG"
+      },
+      {
+       "id": "a",
+       "label": "all.sh",
+       "kind": "action",
+       "sub": "the page"
+      },
+      {
+       "id": "e",
+       "label": "this page",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "o"
+      },
+      {
+       "from": "o",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The figures' three colors",
+     "caption": "The figures' colors: blue for the GPU, orange for the line, green for main, each checked for color vision.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Blue: the GPU"
+      },
+      {
+       "icon": "tank",
+       "label": "Orange: the line"
+      },
+      {
+       "icon": "flag",
+       "label": "Green: main"
+      },
+      {
+       "icon": "eye",
+       "label": "Checked for color vision"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "and none in the 50 hours and **149 card-hours** since.",
+   "note": "In the order they were made, the thirteen margins in the report's data are 51.6, 16.8, 9.9, 10.1, 35.8, 5.6, 2.3, 15.7, 5.0, 2.3, 2.3, 2.5 and 2.8 standard errors: they fell overall, but not each smaller than the last (see Section VII)."
+  },
+  {
+   "find": "Its milestones came at one every 25 minutes until 05:42 on 4 November, and then stopped.",
+   "note": "Thirteen milestones in six and a half hours is one every 30 minutes on average (390 ÷ 13); in the report's data the thirteen came from 23:03 to 05:42, twelve gaps averaging 33 minutes, with a median gap of about 23."
+  },
+  {
+   "find": "The last six took 10, 3, 3, 1, 1 and 2 generations through the proof.",
+   "note": "Six generations for the first six moves and 10, 3, 3, 1, 1 and 2, which sum to 20, for the last six make 26, not the 28 now on main said above. In the report's data the move of 2 November at 09:43 also took r0122 and r0128, two generations committed by hand, so it took 5, not 3."
+  },
+  {
+   "find": "+4.99 ± 2.08 over the Duelist it replaced.",
+   "note": "The times give the other order: the hand commit at 10:31 came 25 minutes after the bridge's code landed at 10:06, not before it."
+  },
+  {
+   "find": "The margins fell from 51.6 and 35.8 standard errors to 2.3, 2.3, 2.5 and 2.8, just over the bar.",
+   "note": "The last four margins rose, from 2.3 to 2.8, so \"each time by less\" holds for the trend, not for each step; in order, the thirteen were 51.6, 16.8, 9.9, 10.1, 35.8, 5.6, 2.3, 15.7, 5.0, 2.3, 2.3, 2.5 and 2.8."
+  },
+  {
+   "find": "with no milestone, no ship and no read of any kind for the line.",
+   "note": "At the report's own figures, 149.1 card-hours at 52.9 kWh for every 442.1 card-hours is about 17.8 kWh, $3.03 at 17¢ a kWh; at $1.41 a day for about 70 card-hours a day it is about $3.00. The $4.20 here and in Table IV would be 24.7 kWh."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**The line** grows the game's own brain",
+   "done": "the line grows the game's own dials",
+   "next": "crucible grows nets on the cards",
+   "icon": "gpu"
+  },
+  {
+   "after": "*Table II. The clone rounds",
+   "done": "neither road has shipped a net",
+   "next": "why no GPU number moves the dials",
+   "icon": "cross"
+  },
+  {
+   "after": "**A question becomes a commit in about an hour",
+   "done": "a question becomes a commit in an hour",
+   "next": "why the commit waits hours for main",
+   "icon": "clock"
+  },
+  {
+   "after": "*Table III. A selection of the 19 distinct lines",
+   "done": "each line keeps about a quarter",
+   "next": "what main has gained, in one unit",
+   "icon": "scale"
+  },
+  {
+   "after": "**The ladder outgrew itself thirteen times",
+   "done": "the ladder stopped at M0015",
+   "next": "the net that never loses",
+   "icon": "shield"
+  },
+  {
+   "after": "1. **Make the exam able to see progress again.**",
+   "done": "six changes, none built",
+   "next": "a smaller fault in the bridge",
+   "icon": "bug"
+  }
+ ],
+ "update": "The line reached main the same morning. At 11:17 on 6 November the proof read the line past main at +0.54 ± 0.15 over 4,000 seeds, z 3.73, and main took r0196, r0199, r0201 and r0209 after 20 hours on the line. That morning, on Paul's word, the cards were given the game's forest, walls and pillboxes, CUDA gauntlets, and an election that follows the line's difficulty instead of the old exam, and the proof's pool was keyed on the game's source rather than its commit; the first forest generation, M0016, came 21 minutes after the switch: see *One Rule, Two Machines*, 6 November 2026. A week later the line had not gained since: ten generations on the line claimed +6.49 a seat and the proof read the line at −0.01 ± 0.06 over 29,600 seeds, and the trials that passed their stages from 10 to 13 November kept 0.12 of what they claimed, where in the first week they kept a third: see *Always Forward*, 13 November 2026."
+}

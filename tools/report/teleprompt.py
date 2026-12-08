@@ -158,9 +158,9 @@ def pace(vid):
 
 
 LEAD, TAIL = 0.25, 0.5          # a block has arrived at the reading line before it is read; a breath after it
-SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^\s().,;:]|\([^\s()]*\))", ""), (r"\s*,\s*(?=\.(?!\.))", ""), (r"\u00a7\s*", "Section "), (r"(?<=[\w.%)])[*\u2020\u2021]+(?!\w)", ""), (r"(^|\s)[*\u2020\u2021]+(?=\s)", r"\1"), (r"(?<=\s)@(?=[\s:,.])", "at"),                                   # a link first, before its = and / are said
-        (r"\[(\d+)\] and \[(\d+)\]", r"sources \1 and \2"),         # "[1] and [2] give different dates"
-        (r"\s*>=\s*", " is at least "), (r"\s*<=\s*", " is at most "), (r"\s*!=\s*", " is not "), (r"\s*==\s*", " equals "),
+SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^\s().,;:]|\([^\s()]*\))", ""), (r"\s*,\s*(?=\.(?!\.))", ""), (r"\u00a7\s*", "Section "), (r"\bA\*", "A star"), (r"\u00b2", " squared"), (r"\u00b3", " cubed"), (r"(?<=[\w\u2080-\u2089)])\s+>\s+(?=[\w(])", " is more than "), (r"(?<=[\w\u2080-\u2089)])\s+<\s+(?=[\w(])", " is less than "), (r"(?<=[\w.%)])[*\u2020\u2021]+(?!\w)", ""), (r"(^|\s)[*\u2020\u2021]+(?=\s)", r"\1"), (r"(?<=\s)@(?=[\s:,.])", "at"),                                   # a link first, before its = and / are said
+        (r"\[(\d+)\] and \[(\d+)\]", r"sources \1 and \2"), (r"\b(of|in|from|see|by|with|per) \[(\d+)\]", r"\1 source \2"),         # "[1] and [2] give different dates"
+        (r"\s*>=\s*", " is at least "), (r"\s*<=\s*", " is at most "), (r"\s*!=\s*", " is not "), (r"\s*==\s*", " equals "), (r"((?<![A-Za-z])[A-Za-z]|\d|\))\s*>\s*(?=[\d.\u2212-])", r"\1 is more than "), (r"((?<![A-Za-z])[A-Za-z]|\d|\))\s*<\s*(?=[\d.\u2212-])", r"\1 is less than "), (r"(?<![\w<>-])>\s*(?=[\d.])", "more than "), (r"(?<![\w<>-])<\s*(?=[\d.])", "less than "),
         (r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a citation is for the eye
         (r"\s*\[\d+(?:\s*[,\u2013-]\s*\d+)+\]", ""),            # [2, 3]
         (r"\bFigs\.\s*", "Figures "), (r"\bFig\.\s*", "Figure "),
@@ -475,6 +475,7 @@ def scroll_expr(tl, t0, t1):
     return "round(clip(%s,0,%d))" % (ex, hi)
 
 
+ZOOMS = 32          # films a move of the view holds
 TILE = 100000       # rows between the tops of the page's tiles; each tile is that and one frame more
 
 
@@ -588,19 +589,22 @@ def film(page, tl, shot, out, fps, av1):
     if zooms:
         # One move of the view for all the films: e(t), eased from 0 (the page) to 1 (the film's rectangle fills the
         # frame) and back; the corners of the source that land on the frame's corners, at subpixel steps (no jitter).
+        # A move holds at most ZOOMS films: FFmpeg would not set up one holding 103 (8 December: The Double Report,
+        # "Cannot allocate memory"; 80 went), and the films' windows do not meet, so the moves run one after another.
         T = "(in/%d)" % fps
-        es = []
-        for _, z, rx, ry, rw, rh, _ in zooms:
-            u = "min(clip((%s-%.3f)/%.3f,0,1),clip((%.3f-%s)/%.3f,0,1))" % (T, z["in"], ZOOM, z["out"] + ZOOM, T, ZOOM)
-            es.append(("(%s*%s*(3-2*%s))" % (u, u, u), rx, ry, rw, rh))
-        sx0 = "+".join("%s*%.2f" % (e, rx) for e, rx, ry, rw, rh in es)
-        sy0 = "+".join("%s*%.2f" % (e, ry) for e, rx, ry, rw, rh in es)
-        sx1 = "%d+" % w + "+".join("%s*%.2f" % (e, rx + rw - w) for e, rx, ry, rw, rh in es)
-        sy2 = "%d+" % h + "+".join("%s*%.2f" % (e, ry + rh - h) for e, rx, ry, rw, rh in es)
-        on = "+".join("between(t,%.3f,%.3f)" % (z["in"] - 0.1, z["out"] + ZOOM + 0.1) for _, z, *_ in zooms)
-        fc.append("[%s]perspective=x0='%s':y0='%s':x1='%s':y1='%s':x2='%s':y2='%s':x3='%s':y3='%s':sense=source:eval=frame:"
-                  "interpolation=linear:enable='%s'[zz]" % (cur, sx0, sy0, sx1, sy0, sx0, sy2, sx1, sy2, on))
-        cur = "zz"
+        for c in range(0, len(zooms), ZOOMS):
+            es, part = [], zooms[c:c + ZOOMS]
+            for _, z, rx, ry, rw, rh, _ in part:
+                u = "min(clip((%s-%.3f)/%.3f,0,1),clip((%.3f-%s)/%.3f,0,1))" % (T, z["in"], ZOOM, z["out"] + ZOOM, T, ZOOM)
+                es.append(("(%s*%s*(3-2*%s))" % (u, u, u), rx, ry, rw, rh))
+            sx0 = "+".join("%s*%.2f" % (e, rx) for e, rx, ry, rw, rh in es)
+            sy0 = "+".join("%s*%.2f" % (e, ry) for e, rx, ry, rw, rh in es)
+            sx1 = "%d+" % w + "+".join("%s*%.2f" % (e, rx + rw - w) for e, rx, ry, rw, rh in es)
+            sy2 = "%d+" % h + "+".join("%s*%.2f" % (e, ry + rh - h) for e, rx, ry, rw, rh in es)
+            on = "+".join("between(t,%.3f,%.3f)" % (z["in"] - 0.1, z["out"] + ZOOM + 0.1) for _, z, *_ in part)
+            fc.append("[%s]perspective=x0='%s':y0='%s':x1='%s':y1='%s':x2='%s':y2='%s':x3='%s':y3='%s':sense=source:eval=frame:"
+                      "interpolation=linear:enable='%s'[zz%d]" % (cur, sx0, sy0, sx1, sy0, sx0, sy2, sx1, sy2, on, c))
+            cur = "zz%d" % c
         for k, z, *_ , t0 in zooms:
             fc.append("[%s][g%d]overlay=0:0:eof_action=pass:enable='between(t,%.3f,%.3f)'[o%d]" % (cur, k, t0, z["out"], k))
             cur = "o%d" % k
