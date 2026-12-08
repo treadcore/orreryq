@@ -494,6 +494,17 @@
   "page_built": "2026-12-08 11:24",
   "ready": true
  },
+ "copal-terminal-guide": {
+  "lines": {
+   "blocks": 115,
+   "films": 30,
+   "spoken": 114,
+   "words": 4224
+  },
+  "page": "copal-forms/docs/terminal-guide-form.html",
+  "page_built": "2026-12-08 14:09",
+  "ready": true
+ },
  "copal-visual-debugging": {
   "lines": {
    "blocks": 122,
@@ -1471,6 +1482,25 @@
   "ready": true
  },
  "loop": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/loop/loop-sheet.png",
+   "text": "loop-read-along.mp4: ok\n        36:53, 1280x720 at 15 frames a second, h264 yuv420p, 97.9 MB, 354 kbit/s\n        contact sheet, a frame every 73.8 s: /Users/user/code/orrery/output/youtube/loop/loop-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 14:01",
+   "mb": 97.9,
+   "path": "output/youtube/loop/loop-read-along.mp4",
+   "render_s": 749,
+   "said": "/Users/user/code/orrery/output/youtube/loop/loop-read-along.mp4: 36:52, 23 films played, 95643 KB (the page 34605 px, 180 words a minute, read by tinyvoca:nm2 (tables kokoro:bf_emma, figures kitten:expr-voice-5-m): 116 blocks spoken, latest 0.00s late)",
+   "seconds": 2213.8
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 8,
+   "text": "voice: heard 116 lines, 6.5% of words wrong overall; 8 lines over 25%\n   66.7% at  863.9s  said: a floor gives\n                       heard: a flow gives a\n   57.1% at   43.9s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   38.9% at 1968.0s  said: figure s sixteen run the reports script on the grove then orrerys checks then tread cores brain tests\n                       heard: figure s sixteen run the report s script on the grove then ori s checks then tread core s brain test\n   33.3% at 1840.2s  said: where we are section vii what is open the seventh of eight\n                       heard: where we are section seven what is open seven th of eight th\n   30.0% at 2195.7s  said: six e cant paz a survey of parallel genetic algorithms calculateurs parall les r seaux et syst mes r partis vol ten no two pp one hundred forty one to one hundred seventy one one thousand nine hundred ninety eight\n                       heard: six e cantupos a survey of parallel genetic algorithms calculators parallels risau et nos repartis vol ten no two pp one hundred forty one one hundred seventy one one thousand nine hundred ninety eight\n   29.4% at 1065.0s  said: where we are section iii the games verdict comes back to the cards the third of eight\n                       heard: where we are section three the game s verdict comes back to the cards the three rd of eight\n   28.6% at 1893.5s  said: figure s thirteen the exam an islands best read in",
+   "wrong_pct": 6.5
+  },
   "lines": {
    "blocks": 81,
    "films": 23,
@@ -1525,10 +1555,10 @@
    "blocks": 150,
    "films": 55,
    "spoken": 147,
-   "words": 7027
+   "words": 7068
   },
   "page": "orrery/docs/navigation-lab-report.html",
-  "page_built": "2026-12-08 05:24",
+  "page_built": "2026-12-08 14:08",
   "ready": true
  },
  "nets": {

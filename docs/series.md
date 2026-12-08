@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 89 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 49 read-alongs are made, 54.3 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 90 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 50 read-alongs are made, 55.0 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 74 in the form, 49 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 74 in the form, 50 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -39,7 +39,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-27 | [The House, Measured: Ten Days of Heat](hearth-house-lab-report.html) | The house | given | 1:14:55 | am_michael; tables expr-voice-2-f; figures bm_george |
 | 2026-11-26 | [The Known Tree of Parliament Chess](known-tree-lab-report.html) | Parliament Chess | given | 1:41:04 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-11-26 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | given | 1:39:46 | expr-voice-2-f; tables bm_george; figures af_bella |
-| 2026-11-24 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | given | being made |  |
+| 2026-11-24 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | given | being made | sf1; tables am_michael; figures expr-voice-2-f |
 | 2026-11-20 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | given | being made |  |
 | 2026-11-19 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | given | being made |  |
 | 2026-11-18 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | given | 53:58 | af_bella; tables sm3; figures af_heart |
@@ -50,7 +50,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-15 | [The Fleet as the Hearth](hearth-lab-report.html) | The house | given | 56:58 | af_bella; tables sm3; figures af_heart |
 | 2026-11-13 | [Where the Fleet's Seeds Went](seeds-lab-report.html) | The brain | given | being made |  |
 | 2026-11-13 | [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html) | The brain | given | being made |  |
-| 2026-11-13 | [The Loop Closed: What Comes Back](loop-lab-report.html) | The brain | given | being made | nm2; tables bf_emma; figures expr-voice-5-m |
+| 2026-11-13 | [The Loop Closed: What Comes Back](loop-lab-report.html) | The brain | given | 36:53 | nm2; tables bf_emma; figures expr-voice-5-m |
 | 2026-11-13 | [Always Forward: Why the Line Stalled](forward-lab-report.html) | The brain | given | 1:12:04 | expr-voice-2-f; tables bm_george; figures af_bella |
 | 2026-11-13 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | given | 54:13 | nm2; tables bf_emma; figures expr-voice-5-m |
 | 2026-11-13 | [Watching a Design Go Live](deployed-lab-report.html) | The brain | given | 39:14 | af_bella; tables sm3; figures af_heart |
@@ -114,7 +114,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Copal Linux
 
-24 reports, 7 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
+24 reports, 8 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -131,7 +131,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-10-23 | [Update and Lock Down](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-10-22 | [Copal on a Real PC](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-09-29 | [Text Is Data](https://github.com/copallinux/copal/blob/main/docs/text-safety-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-09-24 | [The Terminal Guide, Written Against the Machine](https://github.com/copallinux/copal/blob/main/docs/terminal-guide-lab-report.md) | Copal Linux | not yet | not yet |  |
+| 2026-09-24 | [The Terminal Guide, Written Against the Machine](https://github.com/copallinux/copal/blob/main/docs/terminal-guide-lab-report.md) | Copal Linux | given | being made |  |
 | 2026-09-24 | [The Desktop Is the Site](https://github.com/copallinux/copal/blob/main/docs/desktop-site-lab-report.md) | Copal Linux | given | being made |  |
 | 2026-09-15 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-09-15 | [Stopping a Stream in a File](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | not yet | not yet |  |
@@ -158,7 +158,7 @@ Every report is in exactly one topic, the one it is mostly about.
 | Topic | What it covers | Reports | Video made |
 |---|---|---|---|
 | Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | 1:14:37 |
-| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 26 | 13:21:43 |
+| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 26 | 13:58:37 |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 2:00:56 |
 | The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 7:55:46 |
 | The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 12:17:04 |
@@ -212,7 +212,7 @@ The neural nets that play treadcore: how they are built, trained, measured, comp
 13. [Every Block Checked Before the Next Joins](checked-lab-report.html). How the training line was made to settle before it grows, take off a block that fails, move one dial at a time, and measure itself against a fixed yardstick. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html), [Always Forward: Why the Line Stalled](forward-lab-report.html). Video: 53:23.
 14. [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html). How eight old rules of the training line were set aside or changed as trial runs that can be undone, and the one fault the review found in the day's own work. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html). Video: being made.
 15. [Watching a Design Go Live](deployed-lab-report.html). How fourteen commits put the design of 13 November on the running fleet, how one line came back within a minute, and the watch that now says whether each mechanism has been seen working. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html), [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html). Video: 39:14.
-16. [The Loop Closed: What Comes Back](loop-lab-report.html). How the learning process was made to promote what is good and send the game's verdict back to the CUDA cards, and what more cards would and would not speed. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html), [Watching a Design Go Live](deployed-lab-report.html). Video: being made.
+16. [The Loop Closed: What Comes Back](loop-lab-report.html). How the learning process was made to promote what is good and send the game's verdict back to the CUDA cards, and what more cards would and would not speed. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html), [Watching a Design Go Live](deployed-lab-report.html). Video: 36:53.
 17. [Where the Fleet's Seeds Went](seeds-lab-report.html). How one map held a proved gain off main, why most trials read as noise, and why one read cannot credit a net. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html), [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html). Video: being made.
 18. [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html). How the GPU's arena got the game's trees, walls and takeovers, a gauntlet both machines read, and an election that made its first generation in 50 hours. Watch first: [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html). Video: being made.
 19. [Winning Scalars and the Swept Island](scalars-lab-report.html). Which of the tank brain's 167 dials wins, why a gauntlet test held the winner back, and how one migrant swept a GPU island's best skill away. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [The Loop Closed: What Comes Back](loop-lab-report.html), [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: being made.
@@ -319,9 +319,9 @@ Copal, the Linux the fleet's machines run: its desktop, its installer, its conso
 6. [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md). What Timbuktu, Veyon, FOG, Xen Orchestra and BOINC each got right about running a room of machines, and the wall-and-seat console a Copal fleet takes from them. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Video: being made.
 7. [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md). How one keypress came to queue every YouTube video in a bookmarks export, each once, and what each download then learned to carry: a clean name, a transcript, a live status and the notes a citation needs. Watch first: [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Video: not yet.
 8. [Stopping a Stream in a File](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md). How a stream is written into a file with its order, pace and protection intact, and let go again as a stream: to a file, a player, or across a serial line. Watch first: [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md). Video: not yet.
-9. [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md). One Workspace for Streams: Considering staticstream as a Rust Project That Joins Static Stream and ytq. Video: not yet.
+9. [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md). How Static Stream's Python prototype and the ytq download queue became one Rust crate with no outside dependencies, held byte for byte to the prototype, with a terminal Workspace named after NeXTSTEP and Smalltalk. Watch first: [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md), [Stopping a Stream in a File](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md). Video: not yet.
 10. [The Desktop Is the Site](https://github.com/copallinux/copal/blob/main/docs/desktop-site-lab-report.md). How copallinux.org's front door became the Copal desktop, every page a window opened from its menus, and how 55 checks drove it in a hidden browser, read from a server's log. Watch first: [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md), [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Video: being made.
-11. [The Terminal Guide, Written Against the Machine](https://github.com/copallinux/copal/blob/main/docs/terminal-guide-lab-report.md). How 179 entries of Copal's Terminal Guide were written in reviewed batches, every option checked against the installed program, and why writing them that way found eleven installer defects. Watch first: [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md), [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md). Video: not yet.
+11. [The Terminal Guide, Written Against the Machine](https://github.com/copallinux/copal/blob/main/docs/terminal-guide-lab-report.md). How 179 entries of Copal's Terminal Guide were written in reviewed batches, every option checked against the installed program, and why writing them that way found eleven installer defects. Watch first: [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md), [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md). Video: being made.
 12. [Text Is Data](https://github.com/copallinux/copal/blob/main/docs/text-safety-lab-report.md). Text Is Data: A Hostile-Input Review of ytq and Static Stream, and a Standard for Copal's Shell Scripts. Video: not yet.
 13. [Copal on a Real PC](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md). Copal on a Real PC: Secure Boot, a Stick That Cannot See Itself, and a Save to the Wrong Place. Video: not yet.
 14. [Update and Lock Down](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md). Update and Lock Down: PHP, Node and Python on the Bench, and What the Install Base Should Shed. Video: not yet.
@@ -365,9 +365,9 @@ Each report comes after every report it names as *watch first*; among those free
 | 14 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md) | Copal Linux | copal | 2026-09-08 | 9, 12 | being made |
 | 15 | [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | copal | 2026-09-14 | 12 | not yet |
 | 16 | [Stopping a Stream in a File](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | copal | 2026-09-15 | 15 | not yet |
-| 17 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
+| 17 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md) | Copal Linux | copal | 2026-09-15 | 15, 16 | not yet |
 | 18 | [The Desktop Is the Site](https://github.com/copallinux/copal/blob/main/docs/desktop-site-lab-report.md) | Copal Linux | copal | 2026-09-24 | 13, 12 | being made |
-| 19 | [The Terminal Guide, Written Against the Machine](https://github.com/copallinux/copal/blob/main/docs/terminal-guide-lab-report.md) | Copal Linux | copal | 2026-09-24 | 12, 13 | not yet |
+| 19 | [The Terminal Guide, Written Against the Machine](https://github.com/copallinux/copal/blob/main/docs/terminal-guide-lab-report.md) | Copal Linux | copal | 2026-09-24 | 12, 13 | being made |
 | 20 | [Text Is Data](https://github.com/copallinux/copal/blob/main/docs/text-safety-lab-report.md) | Copal Linux | copal | 2026-09-29 |  | not yet |
 | 21 | [Copal on a Real PC](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md) | Copal Linux | copal | 2026-10-22 |  | not yet |
 | 22 | [Update and Lock Down](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md) | Copal Linux | copal | 2026-10-23 |  | not yet |
@@ -397,7 +397,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 46 | [Every Block Checked Before the Next Joins](checked-lab-report.html) | The brain | orrery | 2026-11-13 | 38, 45, 41 | 53:23 |
 | 47 | [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html) | The brain | orrery | 2026-11-13 | 38, 41, 46 | being made |
 | 48 | [Watching a Design Go Live](deployed-lab-report.html) | The brain | orrery | 2026-11-13 | 41, 46, 47 | 39:14 |
-| 49 | [The Loop Closed: What Comes Back](loop-lab-report.html) | The brain | orrery | 2026-11-13 | 41, 46, 48 | being made |
+| 49 | [The Loop Closed: What Comes Back](loop-lab-report.html) | The brain | orrery | 2026-11-13 | 41, 46, 48 | 36:53 |
 | 50 | [Where the Fleet's Seeds Went](seeds-lab-report.html) | The brain | orrery | 2026-11-13 | 41, 46, 47 | being made |
 | 51 | [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html) | The fleet | orrery | 2026-11-06 | 38, 35, 45 | being made |
 | 52 | [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html) | The brain | orrery | 2026-11-06 | 51, 38, 35 | being made |
