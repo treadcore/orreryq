@@ -398,6 +398,17 @@
   "page_built": "2026-12-08 02:11",
   "ready": true
  },
+ "copal-card-from-linux": {
+  "lines": {
+   "blocks": 61,
+   "films": 28,
+   "spoken": 58,
+   "words": 3694
+  },
+  "page": "copal-forms/docs/card-from-linux-lab-report.html",
+  "page_built": "2026-12-08 15:34",
+  "ready": true
+ },
  "copal-desktop-site": {
   "lines": {
    "blocks": 87,
@@ -1617,6 +1628,15 @@
   "ready": true
  },
  "navigation": {
+  "film": {
+   "made": "2026-12-08 15:33",
+   "mb": 207.6,
+   "path": "output/youtube/navigation/navigation-read-along.mp4",
+   "render_s": 5040,
+   "said": "/Users/user/code/orrery/output/youtube/navigation/navigation-read-along.mp4: 85:14, 55 films played, 202721 KB (the page 72753 px, 180 words a minute, read by tinyvoca:sf1 (tables kokoro:am_michael, figures kitten:expr-voice-2-f): 225 blocks spoken, latest 0.00s late)",
+   "seconds": 5115.4
+  },
+  "film_error": null,
   "lines": {
    "blocks": 150,
    "films": 55,

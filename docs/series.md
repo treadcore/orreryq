@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 96 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 50 read-alongs are made, 55.0 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 97 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 51 read-alongs are made, 56.4 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 74 in the form, 50 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 74 in the form, 51 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -39,7 +39,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-27 | [The House, Measured: Ten Days of Heat](hearth-house-lab-report.html) | The house | given | 1:14:55 | am_michael; tables expr-voice-2-f; figures bm_george |
 | 2026-11-26 | [The Known Tree of Parliament Chess](known-tree-lab-report.html) | Parliament Chess | given | 1:41:04 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-11-26 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | given | 1:39:46 | expr-voice-2-f; tables bm_george; figures af_bella |
-| 2026-11-24 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | given | being made | sf1; tables am_michael; figures expr-voice-2-f |
+| 2026-11-24 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | given | 1:25:15 | sf1; tables am_michael; figures expr-voice-2-f |
 | 2026-11-20 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | given | being made |  |
 | 2026-11-19 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | given | being made |  |
 | 2026-11-18 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | given | 53:58 | af_bella; tables sm3; figures af_heart |
@@ -114,7 +114,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Copal Linux
 
-24 reports, 14 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
+24 reports, 15 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -127,7 +127,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-10-27 | [Two Machines Called Saskatchewan](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-10-27 | [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-10-27 | [The Console on a Screen Not There](https://github.com/copallinux/copal/blob/main/docs/console-wrong-screen-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-10-27 | [Writing a Copal Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md) | Copal Linux | not yet | not yet |  |
+| 2026-10-27 | [Writing a Copal Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
 | 2026-10-23 | [Update and Lock Down the Bench](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
 | 2026-10-22 | [Copal on a Real PC, Nine Attempts](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
 | 2026-09-29 | [Text Is Data: Hostile Input, Safe Scripts](https://github.com/copallinux/copal/blob/main/docs/text-safety-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
@@ -162,7 +162,7 @@ Every report is in exactly one topic, the one it is mostly about.
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 2:00:56 |
 | The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 7:55:46 |
 | The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 12:17:04 |
-| The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | 2:34:09 |
+| The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | 3:59:25 |
 | The house | The fleet as the house's heater: the hearth controller, the room's model and the long soaks. | 6 | 7:44:36 |
 | The films and the reports | How every report becomes a film and a read-along: the drawings, the voices, the form. | 7 | 5:30:26 |
 | Copal Linux | Copal, the Linux the fleet's machines run: its desktop, its installer, its console and its tools. | 24 | none yet |
@@ -282,7 +282,7 @@ Orrery.app on the Mac: the AppKit program without crates, its pages, its signing
 2. [From Cargo to a Mac Application](appkit-gui-lab-report.html). How a Rust program with no crates opens a native AppKit window, runs its own loop, becomes a signed Mac application, and why every turn of its loop needs an autorelease pool. Watch first: [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html). Video: 1:03:32.
 3. [The Nets Explorer and Its Vault](nets-lab-report.html). How Orrery registers every learned net the fleet makes, draws each one as a card with its journey, reads and weights, and keeps a copy only when asked. Watch first: [Five Views of a Growing Brain](analysis-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html). Video: being made.
 4. [Why macOS Refused Every Machine](local-signing-lab-report.html). How an ad hoc signature and a launcher script made every build of Orrery a stranger to macOS's local network privacy, and how a signing identity of its own and the binary as the executable made the grant stick. Watch first: [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html), [Why the Queue Turned Orange](orange-queue-lab-report.html). Video: 53:58.
-5. [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html). How a status that outran its timeout made every page draw the same screen, and how one table of pages, a navigator only a hand moves, and a held queue ended the flip. Watch first: [Why the Queue Turned Orange](orange-queue-lab-report.html), [Why macOS Refused Every Machine](local-signing-lab-report.html), [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: being made.
+5. [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html). How a status that outran its timeout made every page draw the same screen, and how one table of pages, a navigator only a hand moves, and a held queue ended the flip. Watch first: [Why the Queue Turned Orange](orange-queue-lab-report.html), [Why macOS Refused Every Machine](local-signing-lab-report.html), [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: 1:25:15.
 
 ### The house
 
@@ -326,7 +326,7 @@ Copal, the Linux the fleet's machines run: its desktop, its installer, its conso
 13. [Copal on a Real PC, Nine Attempts](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md). How a Copal USB stick that worked under UTM met two real PCs, and what each of nine attempts found and fixed, from Secure Boot to the graphics driver. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Video: being made.
 14. [Update and Lock Down the Bench](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md). Whether PHP, Node and Python on Copal's bench had their security fixes, what each runtime needs to be hardened, and why the real risk is the process and sixteen daemons installed but switched off. Watch first: [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Video: being made.
 15. [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md). Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do. Video: not yet.
-16. [Writing a Copal Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md). Why Copal's stick build, run on Linux for the first time, stopped and asked for the password about ten times, and how a build that keeps its own log found the cause a wrong test had dismissed. Watch first: [Copal on a Real PC, Nine Attempts](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md), [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md). Video: not yet.
+16. [Writing a Copal Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md). Why Copal's stick build, run on Linux for the first time, stopped and asked for the password about ten times, and how a build that keeps its own log found the cause a wrong test had dismissed. Watch first: [Copal on a Real PC, Nine Attempts](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md), [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md). Video: being made.
 17. [The Console on a Screen Not There](https://github.com/copallinux/copal/blob/main/docs/console-wrong-screen-lab-report.md). Why a two-GPU laptop's panel stayed dark while Copal ran, and how its install finished over SSH from the Mac. Watch first: [Copal on a Real PC, Nine Attempts](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md), [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md). Video: not yet.
 18. [Two Machines Called Saskatchewan](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md). Two Machines Called Saskatchewan: Renaming a Copal Machine over SSH. Video: not yet.
 19. [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md). The Display That Does Not Finish Drawing: Input Lag, Torn Typing and Mouse-Repaired Regions on a Software-Rendered Hyprland Desktop. Video: not yet.
@@ -372,7 +372,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 21 | [Copal on a Real PC, Nine Attempts](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md) | Copal Linux | copal | 2026-10-22 | 9, 12 | being made |
 | 22 | [Update and Lock Down the Bench](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md) | Copal Linux | copal | 2026-10-23 | 12 | being made |
 | 23 | [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
-| 24 | [Writing a Copal Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md) | Copal Linux | copal | 2026-10-27 | 21, 23 | not yet |
+| 24 | [Writing a Copal Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md) | Copal Linux | copal | 2026-10-27 | 21, 23 | being made |
 | 25 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | orrery | 2026-10-28 | 23, 24 | 55:29 |
 | 26 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | treadcore | 2026-10-28 | 1, 25 | being made |
 | 27 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | treadcore | 2026-10-28 | 1, 26 | being made |
@@ -430,7 +430,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 79 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | orrery | 2026-11-20 | 40, 48, 77 | being made |
 | 80 | [The Net, Explained](the-net-lab-report.html) | The brain | orrery | 2026-12-07 | 77 | being made |
 | 81 | [Reading the Fleet for Another Session](placement-fleet-lab-report.html) | The fleet | orrery | 2026-12-03 | 37, 44, 79 | being made |
-| 82 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | orrery | 2026-11-24 | 52, 72, 77 | being made |
+| 82 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | orrery | 2026-11-24 | 52, 72, 77 | 1:25:15 |
 | 83 | [The House, Measured: Ten Days of Heat](hearth-house-lab-report.html) | The house | orrery | 2026-11-27 | 74, 75, 76 | 1:14:55 |
 | 84 | [The Soak: Heat Capacity for the Hours](hearth-soak-lab-report.html) | The house | orrery | 2026-12-06 | 75, 76, 83 | 1:55:38 |
 | 85 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | orrery | 2026-11-04 | 34, 37, 31 | being made |
