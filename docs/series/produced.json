@@ -1597,10 +1597,11 @@
    "blocks": 268,
    "films": 26,
    "spoken": 267,
-   "words": 6963
+   "words": 6972
   },
   "page": "orrery/docs/tests-lab-report.html",
-  "page_built": "2026-12-08 09:05"
+  "page_built": "2026-12-08 09:24",
+  "ready": true
  },
  "the-net": {
   "check": {

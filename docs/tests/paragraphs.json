@@ -1,0 +1,1669 @@
+[
+ {
+  "after": "The report goes from the outside in:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The report, outside in",
+    "caption": "The report goes from the build, to the net, to the tests, to what was gained and what is not known.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "II. The build"
+     },
+     {
+      "icon": "brain",
+      "label": "III. The net"
+     },
+     {
+      "icon": "check",
+      "label": "IV. Twelve tests"
+     },
+     {
+      "icon": "search",
+      "label": "V to VII: next"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The build was timed stage by stage on saskatchewan",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Timed on saskatchewan",
+    "caption": "The build was timed stage by stage with nvcc's own timing, using the islands' own command, for sm_89 only.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "saskatchewan"
+     },
+     {
+      "icon": "terminal",
+      "label": "nvcc --time"
+     },
+     {
+      "icon": "flag",
+      "label": "The islands' own flags"
+     },
+     {
+      "icon": "gpu",
+      "label": "For sm_89 only"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **Why cicc takes two minutes.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why cicc takes two minutes",
+    "caption": "One file, all of it inlined, loops unrolled at -O3, and one thread to do it.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "One file:\n4,064 lines"
+     },
+     {
+      "icon": "code",
+      "label": "All of it inlined"
+     },
+     {
+      "icon": "loop",
+      "label": "-O3 unrolls loops"
+     },
+     {
+      "icon": "cpu",
+      "label": "On one thread"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The CPU's work, not the card's",
+    "caption": "The same census job, two builds and its gauntlets, took 321 s on saskatchewan and 629 s on boburner.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "saskatchewan, i7-13700F",
+      "value": 321
+     },
+     {
+      "label": "boburner",
+      "value": 629
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **The shape.** 71 inputs",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "6,102 weights, layer by layer",
+    "caption": "The report's sum, a layer at a time: 71×48 + 48, then 48×48 + 48, then 48×6 + 6.",
+    "unit": "weights",
+    "bars": [
+     {
+      "label": "first layer, 71×48 + 48",
+      "value": 3456
+     },
+     {
+      "label": "second layer, 48×48 + 48",
+      "value": 2352
+     },
+     {
+      "label": "outputs, 48×6 + 6",
+      "value": 294
+     }
+    ],
+    "note": "3,456 + 2,352 + 294 = 6,102"
+   },
+   {
+    "kind": "story",
+    "title": "Memory, and switches",
+    "caption": "Two outputs come back as inputs 62 and 63, and 97.5% of M0083's hidden units sit past |0.99|.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Two numbers kept"
+     },
+     {
+      "icon": "arrow",
+      "label": "Back as 62, 63"
+     },
+     {
+      "icon": "lightning",
+      "label": "97.5% past |0.99|"
+     },
+     {
+      "icon": "gear",
+      "label": "Switches, not dials"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How it learns.** Not by gradients",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A generation on an island",
+    "caption": "2,048 nets play 256 duels each, the top quarter become parents, and the rest are copies with noise.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "2,048 nets"
+     },
+     {
+      "icon": "dice",
+      "label": "256 duels each"
+     },
+     {
+      "icon": "trophy",
+      "label": "Top quarter: 512"
+     },
+     {
+      "icon": "dna",
+      "label": "Copies with noise"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The election",
+    "caption": "A milestone must hold every gauntlet floor and step forward; 282 candidates were refused after M0083.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Every floor held?"
+     },
+     {
+      "icon": "arrow",
+      "label": "A step forward?"
+     },
+     {
+      "icon": "crown",
+      "label": "Onto the ladder"
+     },
+     {
+      "icon": "cross",
+      "label": "282 refused since"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The net on trial: ATTEND-plus.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Attention, on trial",
+    "caption": "The senses become 23 tokens and 8 remembered moments, and four heads choose which to read.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "23 tokens"
+     },
+     {
+      "icon": "clock",
+      "label": "8 moments kept"
+     },
+     {
+      "icon": "eye",
+      "label": "Four heads choose"
+     },
+     {
+      "icon": "brain",
+      "label": "Generation 0: M0083"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Weights, before and after",
+    "caption": "ATTEND-plus has 8,298 weights against the MLP's 6,102.",
+    "unit": "weights",
+    "bars": [
+     {
+      "label": "the MLP",
+      "value": 6102
+     },
+     {
+      "label": "ATTEND-plus",
+      "value": 8298
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How.** `alpine-cuda.sh test` writes `hello.cu`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "hello.cu, on the card",
+    "caption": "It fills two arrays on the host, adds them on the card in 4,096 blocks of 256 threads, and checks every sum.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "hello.cu, for sm_89"
+     },
+     {
+      "icon": "list",
+      "label": "Two arrays filled"
+     },
+     {
+      "icon": "gpu",
+      "label": "4,096 blocks of 256"
+     },
+     {
+      "icon": "check",
+      "label": "Every sum checked"
+     }
+    ],
+    "note": "a[i] = i, b[i] = 2i; 1,048,576 pairs"
+   }
+  ]
+ },
+ {
+  "after": "**Result.** \"NVIDIA GeForce RTX 4060 Ti",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three runs, none wrong",
+    "caption": "The first test ran three times after the boot into CUDA mode, with no sum wrong.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "The pair's first"
+     },
+     {
+      "icon": "person",
+      "label": "Paul's own"
+     },
+     {
+      "icon": "check",
+      "label": "The pair's second"
+     }
+    ],
+    "note": "0 of 1,048,576 sums wrong, each time"
+   }
+  ]
+ },
+ {
+  "after": "**Why.** Paul: \"Can we have a large job",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A bad patch hides",
+    "caption": "A card with a bad patch of memory passes a small test and fails a large one.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Fill all 16 GB?"
+     },
+     {
+      "icon": "ram",
+      "label": "A bad patch"
+     },
+     {
+      "icon": "check",
+      "label": "Small test passes"
+     },
+     {
+      "icon": "cross",
+      "label": "Large test fails"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How.** `tools/cuda/memfill.cu`:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "memfill, step by step",
+    "caption": "It takes all but 256 MiB of the free memory, writes a pattern to every word, and reads it back.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Ask what is free"
+     },
+     {
+      "icon": "box",
+      "label": "1 GiB pieces"
+     },
+     {
+      "icon": "code",
+      "label": "Write a pattern"
+     },
+     {
+      "icon": "check",
+      "label": "Read back, count"
+     }
+    ],
+    "note": "15.43 GiB free of 15.57; 256 MiB kept back"
+   }
+  ]
+ },
+ {
+  "after": "The pattern changes each pass, so a word",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A new pattern each pass",
+    "caption": "The pattern changes each pass, so a word that kept an old value is caught.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Each pass: new pattern"
+     },
+     {
+      "icon": "ram",
+      "label": "Old value kept"
+     },
+     {
+      "icon": "search",
+      "label": "Read back: caught"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Result** (`memfill-1.txt`",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Speed against the rated",
+    "caption": "memfill wrote at 245 and read at 269 gigabytes a second, against the card's rated 288.",
+    "unit": "GB/s",
+    "bars": [
+     {
+      "label": "written",
+      "value": 245
+     },
+     {
+      "label": "read",
+      "value": 269
+     },
+     {
+      "label": "the card's rated",
+      "value": 288
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The minute's numbers",
+    "caption": "In one minute: 473 passes, 1.93 trillion words checked, none wrong, at 117 W and 66 °C.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "473 passes"
+     },
+     {
+      "icon": "ram",
+      "label": "1.93 trillion\nwords"
+     },
+     {
+      "icon": "check",
+      "label": "None wrong"
+     },
+     {
+      "icon": "thermometer",
+      "label": "117 W, 66 °C"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why.** A card can only do treadcore's tests",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two cards, one answer?",
+    "caption": "The 4060 Ti is a newer architecture under a different system than the islands' Pascal cards.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Pascal: sm_61"
+     },
+     {
+      "icon": "gpu",
+      "label": "Ada: sm_89"
+     },
+     {
+      "icon": "scale",
+      "label": "Same answers?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How.** The bench census-anchor-1, which boburner ran",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The same bench, by hand",
+    "caption": "boburner's census-anchor-1 was run again on saskatchewan by hand, with the same files and seed, and compared row by row.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "boburner, 13:27"
+     },
+     {
+      "icon": "person",
+      "label": "saskatchewan, by hand"
+     },
+     {
+      "icon": "lock",
+      "label": "Same files, anchor, seed"
+     },
+     {
+      "icon": "list",
+      "label": "Row by row"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Result** (`sk2-census-anchor-1.txt`",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Census rows, two cards",
+    "caption": "324 of the 336 census rows are identical; 12 differ by one or two runs of 256.",
+    "unit": "rows",
+    "bars": [
+     {
+      "label": "identical",
+      "value": 324
+     },
+     {
+      "label": "a run or two apart",
+      "value": 12
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A likely reason, not measured",
+    "caption": "Fast math on each architecture need not round alike, and a net near its decisions may branch the other way.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "Fast math"
+     },
+     {
+      "icon": "gpu",
+      "label": "Each card rounds"
+     },
+     {
+      "icon": "scale",
+      "label": "Near a decision"
+     },
+     {
+      "icon": "loop",
+      "label": "Other branch, rarely"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For the nets:** saskatchewan's card can run",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Results side by side",
+    "caption": "saskatchewan's card can run treadcore's tests, and its results stand beside the islands'.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "saskatchewan's card"
+     },
+     {
+      "icon": "server",
+      "label": "The islands' cards"
+     },
+     {
+      "icon": "check",
+      "label": "Results stand together"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why.** The census switches live in a separate build",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two builds of crucible",
+    "caption": "A switch means something only if the census build, with no switch set, plays exactly as the training build.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Training build"
+     },
+     {
+      "icon": "code",
+      "label": "Census build"
+     },
+     {
+      "icon": "scale",
+      "label": "No switch: same?"
+     },
+     {
+      "icon": "check",
+      "label": "Then a switch counts"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How.** Every census bench builds both and plays",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Acceptance comes first",
+    "caption": "Every census bench builds both, and plays the anchor through the gauntlet with each before any switch.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Both builds"
+     },
+     {
+      "icon": "tank",
+      "label": "The anchor plays each"
+     },
+     {
+      "icon": "flag",
+      "label": "Before any switch"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Result.** 24 of 24 files with the same passes",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Accepted, every bench",
+    "caption": "24 of 24 files played the same in every bench, and again on saskatchewan.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "census-anchor-1, -2"
+     },
+     {
+      "icon": "check",
+      "label": "census-challenger-1"
+     },
+     {
+      "icon": "check",
+      "label": "e2-1 to e2-5"
+     },
+     {
+      "icon": "check",
+      "label": "On saskatchewan"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why.** The weights cannot say what M0083 uses.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Ask by taking away",
+    "caption": "The weights' sizes are mutation's random walk, so only taking a sense away says what M0083 uses.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Weights: a random walk"
+     },
+     {
+      "icon": "cross",
+      "label": "Size says nothing"
+     },
+     {
+      "icon": "eye",
+      "label": "Take a sense away"
+     },
+     {
+      "icon": "chart",
+      "label": "Watch what it loses"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. The anchor plays each gauntlet file 256 times.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Runs in pairs",
+    "caption": "The anchor and a copy with one group zeroed play the same runs on the same dice; the loss is the mean difference.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Anchor: 256 runs"
+     },
+     {
+      "icon": "eye",
+      "label": "Copy: a group zeroed"
+     },
+     {
+      "icon": "dice",
+      "label": "Same dice, paired"
+     },
+     {
+      "icon": "scale",
+      "label": "Mean ± its se"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Result** (census-anchor-1, boburner).",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Most used, least used",
+    "caption": "The body costs most when taken away, the pillbox rays least, and NEAR's never-used senses exactly 0.",
+    "unit": "share lost",
+    "bars": [
+     {
+      "label": "the body",
+      "value": 0.337
+     },
+     {
+      "label": "the pillbox rays",
+      "value": 0.026
+     },
+     {
+      "label": "NEAR's senses, control",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The control",
+    "caption": "The NEAR senses came in by widening, with zero weights, so taking them away must cost nothing.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Senses it never had"
+     },
+     {
+      "icon": "net",
+      "label": "Zero weights"
+     },
+     {
+      "icon": "check",
+      "label": "Cost exactly 0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "T3 lost 255 of 256 runs under seven different groups.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "T3, under seven groups",
+    "caption": "Under each of seven groups taken away, the anchor lost 255 of T3's 256 runs.",
+    "unit": "of 256",
+    "bars": [
+     {
+      "label": "lost",
+      "value": 255
+     },
+     {
+      "label": "held",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why.** A sense in the game is never measured exactly",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What moves a sense",
+    "caption": "A treadcore build, a new map scale or a changed rule each move a sense from how it was trained.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "A treadcore build"
+     },
+     {
+      "icon": "map",
+      "label": "A new map scale"
+     },
+     {
+      "icon": "list",
+      "label": "A changed rule"
+     },
+     {
+      "icon": "eye",
+      "label": "The sense moves"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How.** Ten groups, each given ten errors",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Ten errors a group",
+    "caption": "Each group gets ten errors: three noises, two scales, two offsets and three delays.",
+    "unit": "errors",
+    "bars": [
+     {
+      "label": "noise",
+      "value": 3,
+      "note": "sd 0.05, 0.1, 0.3"
+     },
+     {
+      "label": "scale",
+      "value": 2,
+      "note": "0.5 and 1.5"
+     },
+     {
+      "label": "offset",
+      "value": 2,
+      "note": "±0.2"
+     },
+     {
+      "label": "delay",
+      "value": 3,
+      "note": "1, 3 and 10 steps"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "That is 100 variants in five benches",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "100 variants",
+    "caption": "Ten groups with ten errors each make 100 variants, run in five benches, each paired against the anchor.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Ten groups"
+     },
+     {
+      "icon": "wave",
+      "label": "Ten errors each"
+     },
+     {
+      "icon": "box",
+      "label": "100 variants"
+     },
+     {
+      "icon": "server",
+      "label": "Five benches"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Both were checked by replaying recorded trials",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "100 errors, sorted",
+    "caption": "84 errors cost the anchor and 15 are within the noise; the last, noise on the memory, gained it runs.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "cost the anchor",
+      "value": 84
+     },
+     {
+      "label": "within the noise",
+      "value": 15
+     },
+     {
+      "label": "gained runs",
+      "value": 1,
+      "note": "memory, noise of sd 0.05"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Calibration costs most",
+    "caption": "The slot or the body 1.5 times too big, or the rays at half, cost most; the rules' smallest noise 0.031.",
+    "unit": "share lost",
+    "bars": [
+     {
+      "label": "slot, 1.5 times",
+      "value": 0.173
+     },
+     {
+      "label": "body, 1.5 times",
+      "value": 0.162
+     },
+     {
+      "label": "rays, at half",
+      "value": 0.147
+     },
+     {
+      "label": "rules, smallest noise",
+      "value": 0.031
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For the nets.** A net trained on exact senses",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The cure is in training",
+    "caption": "A net trained on exact senses is brittle; E5 would draw errors afresh in every training run.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Exact senses"
+     },
+     {
+      "icon": "cross",
+      "label": "Brittle"
+     },
+     {
+      "icon": "dice",
+      "label": "E5: errors each run"
+     },
+     {
+      "icon": "check",
+      "label": "A tolerant net"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why.** A net that has learned the world",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The world, not the layout",
+    "caption": "A net that learned the world should play as well with its feelers turned or left and right swapped.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Feelers turned"
+     },
+     {
+      "icon": "loop",
+      "label": "Left, right swapped"
+     },
+     {
+      "icon": "brain",
+      "label": "Plays as well?"
+     },
+     {
+      "icon": "cross",
+      "label": "Plan: the MLP fails"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How.** The twelve rays (with their pillbox rays)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four ways to move rays",
+    "caption": "The rays are turned 30 or 90 degrees, or shuffled; or every left-right sense is mirrored, and the turn mirrored back.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Turned 30° or 90°"
+     },
+     {
+      "icon": "dice",
+      "label": "Shuffled"
+     },
+     {
+      "icon": "scale",
+      "label": "Left and right mirrored"
+     },
+     {
+      "icon": "arrow",
+      "label": "Turn mirrored back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Result** (census-anchor-2): turned 30°",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "What moving the rays cost",
+    "caption": "Turning the rays 90 degrees cost most, 0.104; mirroring least, 0.044.",
+    "unit": "share lost",
+    "bars": [
+     {
+      "label": "turned 30°",
+      "value": 0.064
+     },
+     {
+      "label": "turned 90°",
+      "value": 0.104
+     },
+     {
+      "label": "shuffled",
+      "value": 0.075
+     },
+     {
+      "label": "mirrored",
+      "value": 0.044
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Mirrored: only B1",
+    "caption": "Mirroring costs 0.044, and every mirrored loss is on B1; elsewhere M0083 has learned left as right.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Mirrored: 0.044"
+     },
+     {
+      "icon": "pin",
+      "label": "Every loss on B1"
+     },
+     {
+      "icon": "check",
+      "label": "Elsewhere: left as right"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For the nets.** Each of the MLP's ray slots",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Slots and tokens",
+    "caption": "An MLP slot has its own 48 weights, so a moved ray is misread; ATTEND's tokens carry their bearing.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "A slot, 48 weights"
+     },
+     {
+      "icon": "cross",
+      "label": "Moved ray: misread"
+     },
+     {
+      "icon": "pin",
+      "label": "Tokens carry bearing"
+     },
+     {
+      "icon": "flag",
+      "label": "T2 will say"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why.** The NEAR home's nets beat M0083",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The challenger's puzzle",
+    "caption": "NEAR's nets beat M0083 head to head but fail C7 and T3, so its seven senses were the first suspect.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "Beats M0083"
+     },
+     {
+      "icon": "cross",
+      "label": "Fails C7 and T3"
+     },
+     {
+      "icon": "search",
+      "label": "Suspect: 7 senses"
+     }
+    ],
+    "note": "27 to 33 standard errors, head to head"
+   }
+  ]
+ },
+ {
+  "after": "**How.** E1 on the challenger, calber's segment 4348",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "E1, on the challenger",
+    "caption": "E1 run again on the challenger, calber's segment 4348, with the same groups taken away and NEAR's seven among them.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "calber's 4348"
+     },
+     {
+      "icon": "eye",
+      "label": "Same groups away"
+     },
+     {
+      "icon": "list",
+      "label": "NEAR's seven too"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Result** (census-challenger-1).",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "C7 and T3 held",
+    "caption": "The challenger holds C7 in 0.37 of its runs against the anchor's 0.93, and T3 in 0.79 against 1.00.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "C7, challenger",
+      "value": 0.37
+     },
+     {
+      "label": "C7, anchor",
+      "value": 0.93
+     },
+     {
+      "label": "T3, challenger",
+      "value": 0.79
+     },
+     {
+      "label": "T3, anchor",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Whiskers away",
+    "caption": "Taking the challenger's whiskers away loses it 29 more C7 runs: NEAR's senses are not what costs it.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Whiskers off"
+     },
+     {
+      "icon": "cross",
+      "label": "29 more C7 lost"
+     },
+     {
+      "icon": "check",
+      "label": "Not NEAR's senses"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For the nets.** N2 should win C7 and T3 back",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "N2",
+    "caption": "N2 should win C7 and T3 back by task weights or a curriculum, not by taking senses away.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Task weights"
+     },
+     {
+      "icon": "book",
+      "label": "Or a curriculum"
+     },
+     {
+      "icon": "cross",
+      "label": "Not senses away"
+     },
+     {
+      "icon": "target",
+      "label": "C7 and T3 back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why.** Selection keeps the top quarter by fitness",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Luck or the net?",
+    "caption": "A fitness is 256 duels on a member's own dice against one opponent; if the dice decide, selection picks by luck.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Own dice, 256 duels"
+     },
+     {
+      "icon": "person",
+      "label": "One opponent"
+     },
+     {
+      "icon": "trophy",
+      "label": "Top quarter kept"
+     },
+     {
+      "icon": "search",
+      "label": "Dice or net?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How.** One generation of boburner's own population",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One generation, scored twice",
+    "caption": "One generation was scored on seeds 11 and 12, the rankings compared, and then again with common dice.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "One generation"
+     },
+     {
+      "icon": "dice",
+      "label": "Seeds 11 and 12"
+     },
+     {
+      "icon": "chart",
+      "label": "Rankings compared"
+     },
+     {
+      "icon": "loop",
+      "label": "Again, common dice"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Result** (rescore-1):",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Parents both scorings picked",
+    "caption": "Of 512 parents, both scorings picked 117 today, under chance's 128, and 198 with common dice.",
+    "unit": "parents",
+    "bars": [
+     {
+      "label": "today",
+      "value": 117,
+      "note": "rank correlation −0.050"
+     },
+     {
+      "label": "by chance",
+      "value": 128
+     },
+     {
+      "label": "common dice",
+      "value": 198,
+      "note": "rank correlation 0.454"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For the nets.** In a converged population",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Near copies, ranked by dice",
+    "caption": "In a population of near copies the dice decide the ranking; common dice make real differences visible.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "Near copies"
+     },
+     {
+      "icon": "dice",
+      "label": "Dice decide ranks"
+     },
+     {
+      "icon": "cross",
+      "label": "282 refused"
+     },
+     {
+      "icon": "check",
+      "label": "Common dice: M6"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why.** Before a trial can compare attention",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three things first",
+    "caption": "The new build must start where the islands are, compute what the reference does, and be affordable.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Start where islands are"
+     },
+     {
+      "icon": "scale",
+      "label": "Match the reference"
+     },
+     {
+      "icon": "clock",
+      "label": "Be affordable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How.** The bench's attend kind builds crucible twice",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The attend bench",
+    "caption": "One source is built with and without ATTEND; M0083 expanded plays, 60 recorded steps are compared, two generations timed.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "One source, two builds"
+     },
+     {
+      "icon": "brain",
+      "label": "M0083, expanded"
+     },
+     {
+      "icon": "list",
+      "label": "60 recorded steps"
+     },
+     {
+      "icon": "clock",
+      "label": "Two generations each"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Result** (attend-1 and attend-2",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Start, parity, cost",
+    "caption": "A5: 24 of 24 files as M0083; A4: within 1.92e-6 of the reference; A6: 85.2 s against 62.4.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "A5: 24 of 24"
+     },
+     {
+      "icon": "scale",
+      "label": "A4: 1.92e-6"
+     },
+     {
+      "icon": "clock",
+      "label": "A6: 1.36 times"
+     }
+    ],
+    "note": "85.2 s against 62.4 a generation; still 128 registers"
+   }
+  ]
+ },
+ {
+  "after": "**For the nets.** The trial can start from what the islands",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Equal generations",
+    "caption": "In two weeks ATTEND makes about three quarters of NEAR's generations, so T2 compares at equal generations.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Starts from M0083"
+     },
+     {
+      "icon": "clock",
+      "label": "About 3/4 the generations"
+     },
+     {
+      "icon": "scale",
+      "label": "T2: equal generations"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why.** A change made only for speed",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Speed changes",
+    "caption": "A change made only for speed must answer exactly as before; then the clock decides.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Same answers first"
+     },
+     {
+      "icon": "clock",
+      "label": "Then the clock"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How.** The compare kind builds two sources",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The compare bench",
+    "caption": "The compare kind builds two sources, plays the anchor through the gauntlet with each, and times two generations of each.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Two sources"
+     },
+     {
+      "icon": "tank",
+      "label": "The anchor plays each"
+     },
+     {
+      "icon": "clock",
+      "label": "Two generations timed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**route-1, the route-sight branch.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "route-sight",
+    "caption": "Best-first search with 60% fewer hull tests gave the same answers, but a generation 14% slower: dropped.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Best-first search"
+     },
+     {
+      "icon": "check",
+      "label": "Same answers"
+     },
+     {
+      "icon": "clock",
+      "label": "14% slower"
+     },
+     {
+      "icon": "cross",
+      "label": "Dropped"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "attend, built off",
+    "caption": "The attend branch built without ATTEND gave the same answers in 62.4 s against 62.4: safe to merge.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Same answers"
+     },
+     {
+      "icon": "clock",
+      "label": "62.4 s against 62.4"
+     },
+     {
+      "icon": "flag",
+      "label": "Safe to merge, off"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why.** In E2, noise of sd 0.05 on the memory cells",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One gain, asked again",
+    "caption": "In E2 a little noise on the memory gained the anchor runs; one bench is not enough, so it was asked again.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "E2: a gain"
+     },
+     {
+      "icon": "cross",
+      "label": "One bench: not enough"
+     },
+     {
+      "icon": "gpu",
+      "label": "Again, by hand"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How.** On saskatchewan's card, by hand:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Asked again, four times larger",
+    "caption": "A new seed, four times the runs, and three noise levels on the memory, on saskatchewan's card by hand.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Seed 20261205"
+     },
+     {
+      "icon": "loop",
+      "label": "1,024 runs a file"
+     },
+     {
+      "icon": "wave",
+      "label": "sd 0.02, 0.05, 0.1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For the nets.** The memory sometimes holds T2",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "T2 gains at every level",
+    "caption": "T2 gained 8, 14 and 14 runs at sd 0.02, 0.05 and 0.1; at sd 0.1, T3 lost 645.",
+    "unit": "runs",
+    "bars": [
+     {
+      "label": "sd 0.02",
+      "value": 8
+     },
+     {
+      "label": "sd 0.05",
+      "value": 14
+     },
+     {
+      "label": "sd 0.1",
+      "value": 14,
+      "note": "T3 −645"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A little shaking",
+    "caption": "The memory sometimes holds T2 in a state; a little noise frees it, T3 sets the limit, and E5 should find the amount.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Memory holds T2"
+     },
+     {
+      "icon": "wave",
+      "label": "Shaking frees it"
+     },
+     {
+      "icon": "cross",
+      "label": "T3 sets the limit"
+     },
+     {
+      "icon": "dice",
+      "label": "Let E5 find it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Done since 3 December:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Done: the play",
+    "caption": "The route 44% cheaper, READY sending a tank home to mend first, and NEAR's seven senses.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Route 44% cheaper"
+     },
+     {
+      "icon": "house",
+      "label": "READY: mend first"
+     },
+     {
+      "icon": "eye",
+      "label": "NEAR's seven senses"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Done: the measuring",
+    "caption": "The anchor locked and the source pinned, the census tools, and ATTEND-plus merged.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "The lock and pin"
+     },
+     {
+      "icon": "gear",
+      "label": "The census tools"
+     },
+     {
+      "icon": "brain",
+      "label": "ATTEND-plus merged"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Ruled out by the tests:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Ruled out",
+    "caption": "Best-first routing, taking NEAR's senses away, and the sandbox as a cost are ruled out.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Best-first routing"
+     },
+     {
+      "icon": "cross",
+      "label": "NEAR's senses away"
+     },
+     {
+      "icon": "cross",
+      "label": "Sandbox as a cost"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The motion is CSS inside each figure",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Motion, without a script",
+    "caption": "The motion is CSS in each figure, with no script, and reduced motion holds the diagrams still.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "CSS in each figure"
+     },
+     {
+      "icon": "cross",
+      "label": "No script"
+     },
+     {
+      "icon": "eye",
+      "label": "Reduced motion: still"
+     },
+     {
+      "icon": "film",
+      "label": "The film follows"
+     }
+    ]
+   }
+  ]
+ }
+]

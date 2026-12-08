@@ -1,0 +1,1525 @@
+{
+ "name": "tests",
+ "category": "the-brain",
+ "series_title": "Twelve Tests: the Card and the Nets",
+ "one_line": "What cicc and ptxas do in crucible's build, and what twelve tests of the card, the census tools and the training say about the nets.",
+ "prereqs": [
+  "attention",
+  "alpine-cuda"
+ ],
+ "keywords": [
+  "nvcc, cicc and ptxas",
+  "CUDA memory test",
+  "sense ablation census",
+  "neuroevolution",
+  "common random numbers",
+  "attention (ATTEND-plus)",
+  "RTX 4060 Ti",
+  "M0083"
+ ],
+ "tldr": "cicc and ptxas, NVIDIA's two compilers for the card's code, took 136.8 s and 32.2 s of crucible's 173-second build, because its play kernel is one enormous inlined function. Twelve tests found the new card sound and in agreement with the Pascal cards, M0083 brittle to how its senses are measured (84 of 100 errors cost it), and today's selection no better than chance (a rank correlation of −0.050).",
+ "question": "What were cicc and ptxas doing, why did they take so long, and what do the twelve tests say about the nets?",
+ "summary": "cicc turns crucible's device code into PTX, a portable assembly, and ptxas turns PTX into the card's machine code, fitting the play kernel into 128 registers a thread. On saskatchewan they took 136.8 s and 32.2 s of a 173-second build, 79% and 19% of it, because crucible is one 4,064-line file whose play kernel inlines a whole world, and cicc works on one thread; Alpine CUDA mode's sandbox adds nothing to their work. The net is 71 senses, two layers of 48 tanh units and six outputs, 6,102 weights, bred by evolution: 2,048 members of 256 duels each, the top quarter kept. Of the twelve tests, the card's three found a million sums and 1.93 trillion words checked with none wrong, and the anchor identical on all 24 files on the 4060 Ti and the 1070 Ti. The census found that M0083 leans on its body (0.337), its memory (0.183) and its rays (0.153); that 84 of 100 errors in a sense cost it, calibration the most; that turning or shuffling its rays costs 0.064 to 0.104; and that NEAR's senses are not why the challenger fails C7 and T3. M5 found selection's rank correlation −0.050 today and 0.454 with common dice. ATTEND-plus plays as M0083 at 1.36 times the cost, route-sight is dropped, and a little noise on the memory helps T2 alone. The tests ask next for noise in training (E5), common dice (M6), a curriculum for C7 and T3 (N2) and the ATTEND trial (T1).",
+ "passes": [
+  {
+   "text": "The tanks in our game are steered by a tiny brain made of numbers, and the brains are grown on graphics cards, the fast chips that draw games. Before a card can run the game, two helper programs must translate it into the card's own language. That is slow, because the game is one very big piece, and the first helper works on it with only one hand. Then we tested everything, twelve tests in all. First the new card: can it add, does every bit of its memory remember, and does it give the same answers as our older cards? Yes, yes and yes. Then the brain: we covered its eyes one at a time, or made them a little wrong, to see which ones it really needs. It needs most of them, and a little wrong confuses it. Last, how the best brains are picked: today it is mostly luck, like picking by rolling dice.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The tests, in one picture",
+     "caption": "The big picture: the game is translated for the card, tested twelve ways, and the tests say what the tank's brain needs.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "The game's code"
+      },
+      {
+       "icon": "gear",
+       "label": "Translated for the card"
+      },
+      {
+       "icon": "gpu",
+       "label": "The card runs it"
+      },
+      {
+       "icon": "check",
+       "label": "Twelve tests"
+      },
+      {
+       "icon": "brain",
+       "label": "What the brain needs"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the twelve tests found",
+     "caption": "A second picture: the card is sound, the brain needs its senses exactly right, and picking parents is mostly luck.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "The card adds right"
+      },
+      {
+       "icon": "ram",
+       "label": "Every word remembered"
+      },
+      {
+       "icon": "eye",
+       "label": "Senses a bit wrong: lost"
+      },
+      {
+       "icon": "dice",
+       "label": "Parents: mostly luck"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Two programs topped saskatchewan's task manager while the test of its new card, an RTX 4060 Ti, built crucible, the program that trains the nets. nvcc, NVIDIA's compiler driver, splits crucible's one file into the processor's part and the card's; cicc turns the card's part into PTX, a portable assembly, and ptxas turns PTX into the card's own instructions. Together they take almost all of a build of nearly three minutes, on the processor, not the card. The net reads 71 senses, passes them through two layers of 48 units and answers with six; it is bred on the GPU islands, not taught. The twelve tests come in three groups. The card's: a million sums, its whole memory, the same census as a Pascal card. The census tools': senses taken away (E1), made wrong (E2), the rays moved (E3), the challenger (N1). The training's: how reliably selection picks (M5), ATTEND-plus, the compare benches. Each result names a next change.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the tests, and for what",
+     "caption": "UML use cases, the outside: Paul, the pair, boburner and saskatchewan, and what each uses the tests for.",
+     "system": "the tests of the card and the nets",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "pair",
+       "label": "the pair",
+       "side": "left"
+      },
+      {
+       "id": "bob",
+       "label": "boburner",
+       "side": "right"
+      },
+      {
+       "id": "sk",
+       "label": "saskatchewan",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "build",
+       "label": "Build crucible"
+      },
+      {
+       "id": "card",
+       "label": "Test the card"
+      },
+      {
+       "id": "census",
+       "label": "Census the anchor"
+      },
+      {
+       "id": "rescore",
+       "label": "Score selection twice"
+      },
+      {
+       "id": "attend",
+       "label": "Bench ATTEND-plus"
+      },
+      {
+       "id": "next",
+       "label": "Choose what is next"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "card"
+      ],
+      [
+       "paul",
+       "next"
+      ],
+      [
+       "pair",
+       "build"
+      ],
+      [
+       "pair",
+       "census"
+      ],
+      [
+       "pair",
+       "rescore"
+      ],
+      [
+       "pair",
+       "attend"
+      ],
+      [
+       "bob",
+       "census"
+      ],
+      [
+       "bob",
+       "rescore"
+      ],
+      [
+       "bob",
+       "attend"
+      ],
+      [
+       "sk",
+       "build"
+      ],
+      [
+       "sk",
+       "card"
+      ],
+      [
+       "sk",
+       "census"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A census test, start to end",
+     "caption": "UML activity, one level in: a census bench builds both builds, checks they agree, sets one switch, and pairs the runs.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Bench starts clean",
+       "kind": "start"
+      },
+      {
+       "id": "b",
+       "label": "Build both builds",
+       "kind": "action",
+       "sub": "nvcc, twice"
+      },
+      {
+       "id": "acc",
+       "label": "Acceptance",
+       "kind": "action",
+       "sub": "24 of 24 the same"
+      },
+      {
+       "id": "sw",
+       "label": "Set one switch",
+       "kind": "action",
+       "sub": "a group zeroed or wrong"
+      },
+      {
+       "id": "play",
+       "label": "Copy plays, same dice",
+       "kind": "action",
+       "sub": "256 runs a file, paired"
+      },
+      {
+       "id": "dec",
+       "label": "Beyond the noise?",
+       "kind": "decision"
+      },
+      {
+       "id": "cost",
+       "label": "A cost",
+       "kind": "action",
+       "sub": "84 of 100 in E2"
+      },
+      {
+       "id": "noise",
+       "label": "Within the noise",
+       "kind": "action",
+       "sub": "15 of 100 in E2"
+      },
+      {
+       "id": "e",
+       "label": "The census table",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "acc"
+      },
+      {
+       "from": "acc",
+       "to": "sw"
+      },
+      {
+       "from": "sw",
+       "to": "play"
+      },
+      {
+       "from": "play",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "cost",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "noise",
+       "label": "no"
+      },
+      {
+       "from": "cost",
+       "to": "e"
+      },
+      {
+       "from": "noise",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A stage's share of the build is f = t ÷ T, where t is its time and T the build's 173 s: 136.8 ÷ 173 ≈ 0.79 for cicc, 32.2 ÷ 173 ≈ 0.19 for ptxas. ptxas fits the play kernel in R = 65,536 ÷ (B × 256) = 128 registers a thread, where 65,536 is an SM's registers, B = 2 the blocks it must hold and 256 a block's threads. The net has W = 71×48 + 48 + 48×48 + 48 + 48×6 + 6 = 6,102 weights. A census switch costs L = Σd ÷ N ± s ÷ √N, where N is the number of paired runs, d is +1 when the anchor won and the copy lost, −1 the reverse, 0 when alike, and s is d's standard deviation. Two random scorings, each picking 512 of 2,048, share E = 512² ÷ 2,048 = 128 parents; M5 found 117, and 198 with common dice.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The tests' parts, and what each hands the next",
+     "caption": "UML components, two levels in: the source, nvcc, the card, the bench, the gauntlet and the tables, and what each hands on.",
+     "system": "treadcore's tests",
+     "parts": [
+      {
+       "id": "src",
+       "label": "crucible's source",
+       "sub": "4,064 lines, 8 kernels"
+      },
+      {
+       "id": "nvcc",
+       "label": "nvcc",
+       "sub": "cicc, then ptxas"
+      },
+      {
+       "id": "bench",
+       "label": "the bench",
+       "sub": "tools/bench.py"
+      },
+      {
+       "id": "gaunt",
+       "label": "the gauntlet",
+       "sub": "24 files"
+      },
+      {
+       "id": "card",
+       "label": "the card",
+       "sub": "sm_61 or sm_89"
+      },
+      {
+       "id": "tables",
+       "label": "the tables",
+       "sub": "results/"
+      }
+     ],
+     "links": [
+      {
+       "from": "src",
+       "to": "nvcc",
+       "label": "one file"
+      },
+      {
+       "from": "bench",
+       "to": "nvcc",
+       "label": "two builds"
+      },
+      {
+       "from": "nvcc",
+       "to": "card",
+       "label": "SASS"
+      },
+      {
+       "from": "gaunt",
+       "to": "card",
+       "label": "24 files"
+      },
+      {
+       "from": "card",
+       "to": "tables",
+       "label": "losses"
+      }
+     ],
+     "formulas": [
+      [
+       "f = 136.8 ÷ 173 ≈ 0.79",
+       "cicc's share of the 173-second build"
+      ],
+      [
+       "R = 65,536 ÷ (2 × 256) = 128",
+       "registers a thread for the play kernel"
+      ],
+      [
+       "W = 71×48 + 48 + 48×48 + 48 + 48×6 + 6",
+       "the net's 6,102 weights"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One census bench, message by message",
+     "caption": "UML sequence, the innermost level: the pair asks, the bench builds, the card plays the anchor and its copy, and the loss comes back.",
+     "lifelines": [
+      {
+       "id": "pair",
+       "label": "the pair"
+      },
+      {
+       "id": "bench",
+       "label": "the bench"
+      },
+      {
+       "id": "nvcc",
+       "label": "nvcc"
+      },
+      {
+       "id": "card",
+       "label": "the card"
+      }
+     ],
+     "messages": [
+      {
+       "from": "pair",
+       "to": "bench",
+       "label": "census, M0083"
+      },
+      {
+       "from": "bench",
+       "to": "nvcc",
+       "label": "build both"
+      },
+      {
+       "from": "nvcc",
+       "to": "bench",
+       "label": "two programs",
+       "reply": true
+      },
+      {
+       "from": "bench",
+       "to": "card",
+       "label": "anchor: 24 files"
+      },
+      {
+       "from": "card",
+       "to": "bench",
+       "label": "24 of 24 the same",
+       "reply": true
+      },
+      {
+       "from": "bench",
+       "to": "card",
+       "label": "copy: a group zeroed"
+      },
+      {
+       "from": "card",
+       "to": "bench",
+       "label": "256 runs a file, paired",
+       "reply": true
+      },
+      {
+       "from": "bench",
+       "to": "pair",
+       "label": "loss ± se",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "L = Σd ÷ N",
+       "the loss: d is +1, −1 or 0 a pair; N pairs"
+      ],
+      [
+       "se = s ÷ √N",
+       "its standard error; s is the spread of d"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "What was measured, and how. The build was timed stage by stage on saskatchewan with nvcc's own timing. The card was tested by a CUDA program that adds 1,048,576 pairs and checks every sum on the host, and by memfill, which writes every 32-bit word of 15.18 GiB with a pattern that changes each pass and reads it back, pass after pass for a minute. The census plays the anchor through the 24 gauntlet files, 256 runs a file, then a copy with one group of senses changed on the same dice, and reads the loss as the mean paired difference, plus or minus its standard error. M5 scored one generation of boburner's 2,048 twice, on seeds 11 and 12, without and with common random numbers. The attend and compare benches play the gauntlet with each build and time two generations of each. The memory's noise was asked again by hand on saskatchewan, 1,024 runs a file on a new seed.",
+  "table": {
+   "head": [
+    "Test",
+    "What was measured",
+    "Result"
+   ],
+   "rows": [
+    [
+     "The build",
+     "cicc, ptxas and the whole build, by nvcc --time on saskatchewan",
+     "136.8 s, 32.2 s, 173 s"
+    ],
+    [
+     "1. A CUDA program on the card",
+     "1,048,576 sums added on the card, checked on the host",
+     "0 wrong, three times"
+    ],
+    [
+     "2. The whole card's memory",
+     "every word of 15.18 GiB, pass after pass for a minute",
+     "473 passes; 1.93 trillion words, none wrong; 245 GB/s written, 269 read"
+    ],
+    [
+     "3. Two cards, one answer",
+     "census-anchor-1 on the 4060 Ti against boburner's 1070 Ti",
+     "24 of 24 files identical; 324 of 336 census rows"
+    ],
+    [
+     "5. E1",
+     "the anchor's loss with a group of senses taken away",
+     "body 0.337, memory 0.183, rays 0.153; pillbox rays 0.026"
+    ],
+    [
+     "6. E2",
+     "100 errors in ten groups",
+     "84 cost the anchor; 15 within the noise"
+    ],
+    [
+     "9. M5",
+     "two scorings of one generation: rank correlation, parents picked by both",
+     "−0.050 and 117 (128 by chance); with common dice 0.454 and 198"
+    ],
+    [
+     "10. A6",
+     "seconds a generation, ATTEND-plus against the MLP",
+     "85.2 against 62.4, 1.36 times"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "What each change cost the anchor",
+    "caption": "Test data: the share of runs the anchor lost under each change, from E1, E2, E3 and the memory's noise, largest first.",
+    "unit": "share lost",
+    "bars": [
+     {
+      "label": "E1: the body away",
+      "value": 0.337
+     },
+     {
+      "label": "E1: the memory away",
+      "value": 0.183
+     },
+     {
+      "label": "E2: the slot 1.5 times",
+      "value": 0.173
+     },
+     {
+      "label": "E1: the rays away",
+      "value": 0.153
+     },
+     {
+      "label": "E3: rays turned 90°",
+      "value": 0.104
+     },
+     {
+      "label": "E3: rays shuffled",
+      "value": 0.075
+     },
+     {
+      "label": "E2: rules' smallest noise",
+      "value": 0.031
+     },
+     {
+      "label": "Memory noise, sd 0.1",
+      "value": 0.0265,
+      "note": "0.0265 ± 0.0011, by hand"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Seconds a generation, build against build",
+    "caption": "Test data: seconds a generation for each pair of builds, timed by the attend and compare benches.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "MLP, the attend bench",
+      "value": 62.4
+     },
+     {
+      "label": "ATTEND-plus",
+      "value": 85.2,
+      "note": "1.36 times"
+     },
+     {
+      "label": "MLP, the route bench",
+      "value": 62.5
+     },
+     {
+      "label": "route-sight",
+      "value": 71.3,
+      "note": "14% more: dropped"
+     },
+     {
+      "label": "attend branch, off",
+      "value": 62.4,
+      "note": "its pair: 62.4"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the losses measured in Section IV (E1, E2, E3, and the memory's noise asked again by hand), and Fig. T2 a replay of the seconds a generation that the attend and compare benches timed. The report's own computed figures are the shares of the build, 136.8 ÷ 173 ≈ 79% for cicc and 32.2 ÷ 173 ≈ 19% for ptxas; the registers a thread, 65,536 ÷ (2 × 256) = 128; the weights, 71×48 + 48 + 48×48 + 48 + 48×6 + 6 = 6,102; the parents two random scorings share, 512² ÷ 2,048 = 128; and the cost of ATTEND-plus, 85.2 ÷ 62.4, given as 1.36 times. The two animated diagrams of Section VI draw the mechanism, the forward pass and a census switch; they are not runs of it."
+ },
+ "sections": [
+  {
+   "heading": "I. What Was Asked",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Paul's question",
+     "caption": "Paul watched two programs top the task manager, asked what they were and why so slow, then asked for every test drawn.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "Paul watches copal-tm"
+      },
+      {
+       "icon": "terminal",
+       "label": "cicc, then ptxas"
+      },
+      {
+       "icon": "search",
+       "label": "What are they?"
+      },
+      {
+       "icon": "document",
+       "label": "Every test, drawn"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What the report was asked for",
+     "caption": "UML use cases: what Paul asked this report for, beside the task manager that showed him the two programs.",
+     "system": "this report",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "tm",
+       "label": "copal-tm",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "see",
+       "label": "See what is running"
+      },
+      {
+       "id": "name",
+       "label": "Name the two programs"
+      },
+      {
+       "id": "why",
+       "label": "Say why so long"
+      },
+      {
+       "id": "tests",
+       "label": "Describe each test"
+      },
+      {
+       "id": "nets",
+       "label": "Describe the nets"
+      },
+      {
+       "id": "draw",
+       "label": "Draw and animate"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "see"
+      ],
+      [
+       "paul",
+       "name"
+      ],
+      [
+       "paul",
+       "why"
+      ],
+      [
+       "paul",
+       "tests"
+      ],
+      [
+       "paul",
+       "nets"
+      ],
+      [
+       "paul",
+       "draw"
+      ],
+      [
+       "tm",
+       "see"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. cicc and ptxas: What Was Running, and Why So Long",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "nvcc splits one file in two",
+     "caption": "UML components: inside the sandbox, nvcc splits crucible's file; the card's half goes through cicc and ptxas, the host's through gcc.",
+     "system": "the sandbox, through cuda-run",
+     "parts": [
+      {
+       "id": "src",
+       "label": "crucible's file",
+       "sub": "4,064 lines"
+      },
+      {
+       "id": "nvcc",
+       "label": "nvcc",
+       "sub": "the driver"
+      },
+      {
+       "id": "cicc",
+       "label": "cicc",
+       "sub": "136.8 s"
+      },
+      {
+       "id": "ptxas",
+       "label": "ptxas",
+       "sub": "32.2 s"
+      },
+      {
+       "id": "gcc",
+       "label": "gcc",
+       "sub": "2.9 s"
+      },
+      {
+       "id": "prog",
+       "label": "the program",
+       "sub": "for sm_89"
+      }
+     ],
+     "links": [
+      {
+       "from": "src",
+       "to": "nvcc",
+       "label": "split"
+      },
+      {
+       "from": "nvcc",
+       "to": "cicc",
+       "label": "the card's half"
+      },
+      {
+       "from": "cicc",
+       "to": "ptxas",
+       "label": "PTX"
+      },
+      {
+       "from": "nvcc",
+       "to": "gcc",
+       "label": "the host's half"
+      },
+      {
+       "from": "ptxas",
+       "to": "prog",
+       "label": "SASS"
+      },
+      {
+       "from": "gcc",
+       "to": "prog",
+       "label": "linked"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Why ptxas takes half a minute",
+     "caption": "UML activity: ptxas fits the play kernel into 128 registers a thread, and spills what does not fit to local memory.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "PTX of the play kernel",
+       "kind": "start"
+      },
+      {
+       "id": "budget",
+       "label": "The budget",
+       "kind": "action",
+       "sub": "128 a thread"
+      },
+      {
+       "id": "search",
+       "label": "Search an allocation",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "Does it fit?",
+       "kind": "decision"
+      },
+      {
+       "id": "fit",
+       "label": "Registers allocated",
+       "kind": "action"
+      },
+      {
+       "id": "spill",
+       "label": "Spill to local memory",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "SASS",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "budget"
+      },
+      {
+       "from": "budget",
+       "to": "search"
+      },
+      {
+       "from": "search",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "fit",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "spill",
+       "label": "no: the rest"
+      },
+      {
+       "from": "fit",
+       "to": "e"
+      },
+      {
+       "from": "spill",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The Net, Described",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The tank's brain, in one picture",
+     "caption": "Every tenth of a second the net reads 71 numbers, passes them through two layers of 48, and answers with six.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "71 senses"
+      },
+      {
+       "icon": "net",
+       "label": "Two layers of 48"
+      },
+      {
+       "icon": "gear",
+       "label": "Six answers"
+      },
+      {
+       "icon": "loop",
+       "label": "Two remembered"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The gate: who drives",
+     "caption": "UML state machine: a fresh net's gate is shut, so the rules drive; above zero, the net's answers are added to theirs.",
+     "states": [
+      {
+       "id": "fresh",
+       "label": "A fresh net",
+       "initial": true
+      },
+      {
+       "id": "rules",
+       "label": "Rules drive alone"
+      },
+      {
+       "id": "net",
+       "label": "Net added to the rules"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "fresh",
+       "to": "rules",
+       "label": "gate shut"
+      },
+      {
+       "from": "rules",
+       "to": "net",
+       "label": "gate above zero"
+      },
+      {
+       "from": "net",
+       "to": "rules",
+       "label": "gate at or below zero"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The Tests",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Each test, in four parts",
+     "caption": "Each test says why it was run, how it works, what it found, and what it means for the nets.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Why"
+      },
+      {
+       "icon": "gear",
+       "label": "How"
+      },
+      {
+       "icon": "chart",
+       "label": "Result"
+      },
+      {
+       "icon": "brain",
+       "label": "For the nets"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The bench and its four kinds",
+     "caption": "UML components: the bench and its four kinds, the tests each serves, and the replay that checked two of E2's zeros.",
+     "parts": [
+      {
+       "id": "bench",
+       "label": "the bench",
+       "sub": "tools/bench.py"
+      },
+      {
+       "id": "census",
+       "label": "census",
+       "sub": "E1, E2, E3, N1"
+      },
+      {
+       "id": "attend",
+       "label": "attend",
+       "sub": "A4 to A6"
+      },
+      {
+       "id": "rescore",
+       "label": "rescore",
+       "sub": "M5"
+      },
+      {
+       "id": "compare",
+       "label": "compare",
+       "sub": "two benches"
+      },
+      {
+       "id": "late",
+       "label": "late_senses.py",
+       "sub": "replays trials"
+      }
+     ],
+     "links": [
+      {
+       "from": "bench",
+       "to": "census",
+       "label": "kind"
+      },
+      {
+       "from": "bench",
+       "to": "attend",
+       "label": "kind"
+      },
+      {
+       "from": "bench",
+       "to": "rescore",
+       "label": "kind"
+      },
+      {
+       "from": "bench",
+       "to": "compare",
+       "label": "kind"
+      },
+      {
+       "from": "late",
+       "to": "census",
+       "label": "E2's two zeros"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The card",
+   "after": "**Why.** The first proof that the whole chain works",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The whole chain the first test proves",
+     "caption": "The chain the first test proves: the compiler, the sandbox's driver library, the device files, Alpine's NVIDIA module and the card's firmware.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "The compiler"
+      },
+      {
+       "icon": "box",
+       "label": "The sandbox's libcuda"
+      },
+      {
+       "icon": "plug",
+       "label": "The device files"
+      },
+      {
+       "icon": "gear",
+       "label": "Alpine's NVIDIA module"
+      },
+      {
+       "icon": "gpu",
+       "label": "The card's firmware"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The census tools",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What the census build is used for",
+     "caption": "UML use cases: the census build, used with the anchor and the challenger, for acceptance and for E1, E2, E3 and N1.",
+     "system": "the census build",
+     "actors": [
+      {
+       "id": "anchor",
+       "label": "the anchor, M0083",
+       "side": "left"
+      },
+      {
+       "id": "train",
+       "label": "the training build",
+       "side": "left"
+      },
+      {
+       "id": "chall",
+       "label": "the challenger, 4348",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "acc",
+       "label": "Acceptance: no switch"
+      },
+      {
+       "id": "e1",
+       "label": "E1: take a group away"
+      },
+      {
+       "id": "e2",
+       "label": "E2: make a group wrong"
+      },
+      {
+       "id": "e3",
+       "label": "E3: move the rays"
+      },
+      {
+       "id": "n1",
+       "label": "N1: NEAR's senses away"
+      }
+     ],
+     "links": [
+      [
+       "anchor",
+       "acc"
+      ],
+      [
+       "train",
+       "acc"
+      ],
+      [
+       "anchor",
+       "e1"
+      ],
+      [
+       "anchor",
+       "e2"
+      ],
+      [
+       "anchor",
+       "e3"
+      ],
+      [
+       "chall",
+       "n1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The training",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A generation, and where M5 looks",
+     "caption": "UML activity: a generation on an island, from 2,048 members to the next; M5 asks whether the dice or the nets choose the parents.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "2,048 members",
+       "kind": "start"
+      },
+      {
+       "id": "duels",
+       "label": "256 duels each",
+       "kind": "action",
+       "sub": "own dice, one opponent"
+      },
+      {
+       "id": "fit",
+       "label": "Fitness: the mean",
+       "kind": "action"
+      },
+      {
+       "id": "sel",
+       "label": "Top quarter: 512",
+       "kind": "action",
+       "sub": "M5: dice or nets?"
+      },
+      {
+       "id": "keep",
+       "label": "Sixteen kept",
+       "kind": "action"
+      },
+      {
+       "id": "mut",
+       "label": "The rest mutated",
+       "kind": "action",
+       "sub": "noise of sd 0.03"
+      },
+      {
+       "id": "e",
+       "label": "The next generation",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "duels"
+      },
+      {
+       "from": "duels",
+       "to": "fit"
+      },
+      {
+       "from": "fit",
+       "to": "sel"
+      },
+      {
+       "from": "sel",
+       "to": "keep"
+      },
+      {
+       "from": "keep",
+       "to": "mut"
+      },
+      {
+       "from": "mut",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The Improvements to the Nets",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "From each test to the change it asks for",
+     "caption": "UML components: E2 asks for noise in training, M5 for common dice, and N1 for a curriculum for C7 and T3.",
+     "parts": [
+      {
+       "id": "e2",
+       "label": "E2",
+       "sub": "84 of 100 cost"
+      },
+      {
+       "id": "m5",
+       "label": "M5",
+       "sub": "chance today"
+      },
+      {
+       "id": "n1",
+       "label": "N1",
+       "sub": "not the senses"
+      },
+      {
+       "id": "e5",
+       "label": "E5",
+       "sub": "noise in training"
+      },
+      {
+       "id": "m6",
+       "label": "M6",
+       "sub": "common dice"
+      },
+      {
+       "id": "n2",
+       "label": "N2",
+       "sub": "a curriculum"
+      }
+     ],
+     "links": [
+      {
+       "from": "e2",
+       "to": "e5",
+       "label": "asks for"
+      },
+      {
+       "from": "m5",
+       "to": "m6",
+       "label": "asks for"
+      },
+      {
+       "from": "n1",
+       "to": "n2",
+       "label": "asks for"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "ATTEND-plus, from reference to trial",
+     "caption": "UML state machine: ATTEND-plus written as a reference in orrery, ported to the card, proved, merged, and on trial since 4 December.",
+     "states": [
+      {
+       "id": "ref",
+       "label": "Reference in orrery",
+       "initial": true
+      },
+      {
+       "id": "port",
+       "label": "On the card"
+      },
+      {
+       "id": "prove",
+       "label": "Proved: A4 to A6"
+      },
+      {
+       "id": "merged",
+       "label": "Merged: PR #8"
+      },
+      {
+       "id": "trial",
+       "label": "On trial: T1",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "ref",
+       "to": "port"
+      },
+      {
+       "from": "port",
+       "to": "prove"
+      },
+      {
+       "from": "prove",
+       "to": "merged"
+      },
+      {
+       "from": "merged",
+       "to": "trial"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The Animations",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The two diagrams that move",
+     "caption": "Diagram 3 lights the net's senses, layers and outputs in turn; Diagram 9 dims a group and pulses the census bars.",
+     "panels": [
+      {
+       "icon": "net",
+       "label": "3: senses light in turn"
+      },
+      {
+       "icon": "arrow",
+       "label": "Layers, then outputs"
+      },
+      {
+       "icon": "eye",
+       "label": "9: a group dims"
+      },
+      {
+       "icon": "chart",
+       "label": "Bars pulse in turn"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Moving, or still, for each reader",
+     "caption": "UML activity: the page opens; if the reader asked for reduced motion the diagrams hold still, otherwise CSS moves them.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The page opens",
+       "kind": "start"
+      },
+      {
+       "id": "dec",
+       "label": "Reduced motion asked?",
+       "kind": "decision"
+      },
+      {
+       "id": "still",
+       "label": "Diagrams hold still",
+       "kind": "action"
+      },
+      {
+       "id": "move",
+       "label": "CSS moves them",
+       "kind": "action",
+       "sub": "no script"
+      },
+      {
+       "id": "e",
+       "label": "Read on",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "still",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "move",
+       "label": "no"
+      },
+      {
+       "from": "still",
+       "to": "e"
+      },
+      {
+       "from": "move",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. What Is Not Known",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five things not yet known",
+     "caption": "Not yet known: how fast the new card trains, whether attention trains, better parents, C7 and T3, and noise in training.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "The 4060 Ti's speed"
+      },
+      {
+       "icon": "brain",
+       "label": "Does ATTEND train?"
+      },
+      {
+       "icon": "dice",
+       "label": "Better parents?"
+      },
+      {
+       "icon": "target",
+       "label": "C7 and T3 back"
+      },
+      {
+       "icon": "wave",
+       "label": "Noise against brittleness"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who will answer each",
+     "caption": "UML use cases: which machine, home or run will answer each open question, named by its test.",
+     "system": "what is not known",
+     "actors": [
+      {
+       "id": "sk",
+       "label": "saskatchewan",
+       "side": "left"
+      },
+      {
+       "id": "train",
+       "label": "training runs",
+       "side": "left"
+      },
+      {
+       "id": "bob",
+       "label": "boburner",
+       "side": "right"
+      },
+      {
+       "id": "near",
+       "label": "the NEAR home",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "sk2b",
+       "label": "SK2b: how fast it trains"
+      },
+      {
+       "id": "m6",
+       "label": "M6: better parents?"
+      },
+      {
+       "id": "e5",
+       "label": "E5: noise in training"
+      },
+      {
+       "id": "t1",
+       "label": "T1, T2: does ATTEND train?"
+      },
+      {
+       "id": "n2",
+       "label": "N2: C7 and T3 back"
+      }
+     ],
+     "links": [
+      [
+       "sk",
+       "sk2b"
+      ],
+      [
+       "sk",
+       "m6"
+      ],
+      [
+       "train",
+       "e5"
+      ],
+      [
+       "bob",
+       "t1"
+      ],
+      [
+       "near",
+       "n2"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "and checked 1.93 trillion words in a minute with none wrong.",
+   "note": "15.18 GiB is 15,544 MiB: 94.9% of the card's 16,380 MiB, or 97.5% of the 15.57 GiB the card reports. The 96% is the memory in use for the whole minute, 15,694 of 16,380 MiB (Section IV.A.2), 150 MiB more than the job's own 15.18 GiB."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "*Diagram 2. nvcc's stages, with their times.",
+   "done": "the build, timed stage by stage",
+   "next": "why cicc and ptxas take so long",
+   "icon": "clock"
+  },
+  {
+   "after": "1. **The shape.** 71 inputs",
+   "done": "the net's shape, gate, memory and switches",
+   "next": "how the net learns, by evolution",
+   "icon": "dna"
+  },
+  {
+   "after": "*Diagram 6. memfill:",
+   "done": "how memfill checks every word",
+   "next": "what one minute found",
+   "icon": "ram"
+  },
+  {
+   "after": "*Diagram 9 (animated). E1:",
+   "done": "E1's method: a group away, runs paired",
+   "next": "what the anchor leans on",
+   "icon": "eye"
+  },
+  {
+   "after": "Both were checked by replaying recorded trials",
+   "done": "84 of 100 errors cost the anchor",
+   "next": "what that means for training",
+   "icon": "scale"
+  },
+  {
+   "after": "*Diagram 13. M5, sketched",
+   "done": "one generation scored twice",
+   "next": "how often the two scorings agree",
+   "icon": "dice"
+  },
+  {
+   "after": "**Why.** Before a trial can compare attention",
+   "done": "what a trial needs first",
+   "next": "its start, parity and cost, measured",
+   "icon": "gpu"
+  },
+  {
+   "after": "**Done since 3 December:**",
+   "done": "six improvements since 3 December",
+   "next": "the next changes, and the tests behind them",
+   "icon": "arrow"
+  }
+ ],
+ "update": "Later work changed parts of this story. The one plan records M6's long run, read at 22:50 on 4 December: 200 generations with dice drawn as in training and 200 with common dice, on saskatchewan's card. Neither run moved; common dice did not make better parents in 200 generations, and the recommendation became not to make them an island's rule. At 22:47 that night saskatchewan's card joined the queue as its own lane, saskatchewan-cuda (SK4). On the morning of 5 December the ATTEND trial's first four segments read 0.811, 0.805, 0.809 and 0.802 on the gauntlet, flat to falling, under M0083's 0.843 (T1); its read at equal generations is due about 21 December (T2), and Paul's decision on 22 December (G1). The same morning, D14 trained two copies of saskatchewan-cuda's island on C7 alone and on T3 alone: C7 climbed from 0.457 to 0.63 and stopped, T3 from 0.828 to 0.867, so neither relearned its item, and the net is not short of room (N2's question). *The Net, Explained*, 7 December 2026, retells this report's net from its numbers."
+}
