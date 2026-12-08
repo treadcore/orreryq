@@ -1476,5 +1476,11 @@
    "next": "the record since M0083",
    "icon": "trophy"
   }
+ ],
+ "corrections": [
+  {
+   "find": "143 senses to 42 action scores",
+   "note": "The count is 47, not 42: the net's last layer holds 3,055 numbers, 64 weights and a bias for each of 47 scores (64 × 47 + 47), and treadcore's report on the net's pictures adds the scores up decision by decision to 47. The \"about 16,000 numbers\" beside it is right: 16,431."
+  }
  ]
 }

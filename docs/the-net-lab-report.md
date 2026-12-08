@@ -520,6 +520,8 @@ Here tanh, the hyperbolic tangent, squeezes any number into the range −1 to 1,
 | 4 December | SENSES-71 locked; M0083 the anchor, calber's segment 4348 the challenger; the first census; the ATTEND trial begun [4], [13] |
 | 5 December | the trial's first four segments read, and the test of one item alone (D14) [13] |
 
+*[Correction, 8 December 2026: The count is 47, not 42: the net's last layer holds 3,055 numbers, 64 weights and a bias for each of 47 scores (64 × 47 + 47), and treadcore's report on the net's pictures adds the scores up decision by decision to 47. The "about 16,000 numbers" beside it is right: 16,431.]*
+
 <!-- form:g33 -->
 
 !html(the-net/form/g33.html)

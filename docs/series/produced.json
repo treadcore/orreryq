@@ -1634,12 +1634,9 @@
   "ready": true
  },
  "the-net": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/the-net/the-net-sheet.png",
-   "text": "the-net-read-along.mp4: ok\n        51:31, 1280x720 at 15 frames a second, h264 yuv420p, 134.4 MB, 348 kbit/s\n        contact sheet, a frame every 103.0 s: /Users/user/code/orrery/output/youtube/the-net/the-net-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-07 21:43",
    "mb": 134.4,
    "path": "output/youtube/the-net/the-net-read-along.mp4",
@@ -1648,19 +1645,15 @@
    "seconds": 3091.3
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 5,
-   "text": "voice: heard 139 lines, 5.4% of words wrong overall; 5 lines over 25%\n   57.1% at   38.4s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   33.3% at 2841.4s  said: two p richeson claude code where the tank looks attention a locked generation a world for every tank orrery docs attention lab report dot md four december two thousand twenty six fourth edition\n                       heard: two p rich essen claude code where the tank looks attention a locked generation a world for every tank oridocks attentionlabreport md for december two thousand twenty six four th edition\n   29.7% at 2888.2s  said: five p richeson claude code halfway to one net the generations timed the walls mended a gpu champion at tread cores wheel orrery docs one net mid lab report dot md three december two thousand twenty six\n                       heard: five p richardson claude code halfway to one net the generations timed the walls mended a gpu champion at treadcores wheel orarydocs onenetmidlabreport md three december two thousand twenty six\n   26.7% at   42.9s  said: the von glurt seal of approval von glurt approved seven december two thousand twenty six\n                       heard: the vongluati seal of approval vongluati approved seven december two thousand twenty six\n   25.7% at 2826.2s  said: one p richeson claude code the orrery q process a fleet two learners a warm room traced from the outside in orrery docs orrery queue lab report dot md nin",
-   "wrong_pct": 5.4
-  },
+  "hear": null,
   "lines": {
-   "blocks": 101,
+   "blocks": 102,
    "films": 22,
-   "spoken": 100,
-   "words": 5737
+   "spoken": 101,
+   "words": 5814
   },
   "page": "orrery/docs/the-net-lab-report.html",
-  "page_built": "2026-12-07 21:31",
+  "page_built": "2026-12-08 10:22",
   "ready": true
  },
  "treadcore-fleet": {
@@ -1690,10 +1683,11 @@
    "blocks": 94,
    "films": 22,
    "spoken": 94,
-   "words": 2799
+   "words": 2751
   },
   "page": "treadcore-forms/documentation/treadcore-net-pictures-lab-report.html",
-  "page_built": "2026-12-08 10:18"
+  "page_built": "2026-12-08 10:22",
+  "ready": true
  },
  "treadcore-packages": {
   "lines": {
