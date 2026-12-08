@@ -395,10 +395,11 @@
    "blocks": 170,
    "films": 34,
    "spoken": 164,
-   "words": 7751
+   "words": 7739
   },
   "page": "copal-forms/docs/copal-lab-lab-report.html",
-  "page_built": "2026-12-08 10:59"
+  "page_built": "2026-12-08 11:02",
+  "ready": true
  },
  "copal-machines": {
   "check": {

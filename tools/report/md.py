@@ -128,7 +128,9 @@ class Doc:
             if s == "---":
                 i += 1
                 continue
-            m = re.match(r"^(#{1,3})\s+(.*)", s)
+            # #### and deeper are headings too (8 December: Copal's first lab report showed "#### Step 1" with its hashes,
+            # and the voice read them).
+            m = re.match(r"^(#{1,6})\s+(.*)", s)
             if m:
                 n, text = len(m.group(1)), m.group(2)
                 if n == 1:
@@ -139,7 +141,7 @@ class Doc:
                         self.toc.append((sid, re.sub(r"`", "", text)))
                         out.append('</section><section id="%s"><h2>%s</h2>' % (sid, inline(text)))
                     else:
-                        out.append('<h3 id="%s">%s</h3>' % (sid, inline(text)))
+                        out.append('<h%d id="%s">%s</h%d>' % (n, sid, inline(text), n))
                 i += 1
                 continue
             # One image or several on a line, side by side in one figure.
@@ -227,7 +229,7 @@ class Doc:
                 out.append("<%s%s>%s</%s>" % (tag, attr, "".join(parts), tag))
                 continue
             p = []
-            while i < len(ls) and ls[i].strip() and not re.match(r"^(#{1,3}\s|```|\||>|!\[)", ls[i].strip()) and not ITEM.match(ls[i]):
+            while i < len(ls) and ls[i].strip() and not re.match(r"^(#{1,6}\s|```|\||>|!\[)", ls[i].strip()) and not ITEM.match(ls[i]):
                 p.append(ls[i].strip())
                 i += 1
             if not p:
