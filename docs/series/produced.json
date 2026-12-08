@@ -441,10 +441,10 @@
    "blocks": 110,
    "films": 38,
    "spoken": 109,
-   "words": 9533
+   "words": 9353
   },
   "page": "orrery/docs/demonstrations-lab-report.html",
-  "page_built": "2026-12-08 05:28",
+  "page_built": "2026-12-08 05:44",
   "ready": true
  },
  "deployed": {
@@ -629,21 +629,25 @@
   "ready": true
  },
  "endless": {
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-06 20:25",
    "mb": 31.1,
    "path": "output/youtube/endless/endless-read-along.mp4",
    "said": "made before 7 December, one voice",
    "seconds": 1059.5
   },
+  "hear": null,
   "lines": {
    "blocks": 47,
    "films": 24,
    "spoken": 46,
-   "words": 3116
+   "words": 3118
   },
   "page": "orrery/docs/endless-lab-report.html",
-  "page_built": "2026-12-08 05:43"
+  "page_built": "2026-12-08 05:45",
+  "ready": true
  },
  "everything-read": {
   "film": {
@@ -877,6 +881,11 @@
   "ready": true
  },
  "hearth-auto": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/hearth-auto/hearth-auto-sheet.png",
+   "text": "hearth-auto-read-along.mp4: ok\n        80:52, 1280x720 at 15 frames a second, h264 yuv420p, 184.4 MB, 304 kbit/s\n        contact sheet, a frame every 161.7 s: /Users/user/code/orrery/output/youtube/hearth-auto/hearth-auto-sheet.png"
+  },
   "film": {
    "made": "2026-12-08 05:40",
    "mb": 184.4,

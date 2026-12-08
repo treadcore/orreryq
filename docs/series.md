@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 64 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 36 read-alongs are made, 34.6 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 64 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 35 read-alongs are made, 34.3 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 64 in the form, 36 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 64 in the form, 35 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -33,12 +33,12 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-12-04 | [Alpine CUDA Mode](alpine-cuda-lab-report.html) | The machines | not yet | not yet |  |
 | 2026-12-03 | [Ready before the Fight](ready-lab-report.html) | The game | not yet | not yet |  |
 | 2026-12-03 | [Read for Another Session](placement-fleet-lab-report.html) | The fleet | not yet | not yet |  |
-| 2026-12-03 | [Halfway to One Net](one-net-mid-lab-report.html) | The brain | not yet | not yet |  |
+| 2026-12-03 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | not yet | not yet |  |
 | 2026-12-03 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | not yet | not yet |  |
-| 2026-12-03 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | given | 17:39 | af_heart |
+| 2026-12-03 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | given | being made | af_heart |
 | 2026-11-27 | [The House, Measured: Ten Days of Heat](hearth-house-lab-report.html) | The house | given | being made |  |
 | 2026-11-26 | [The Known Tree of Parliament Chess](known-tree-lab-report.html) | Parliament Chess | given | being made |  |
-| 2026-11-26 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | given | being made |  |
+| 2026-11-26 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | given | being made | expr-voice-2-f; tables bm_george; figures af_bella |
 | 2026-11-24 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | given | being made |  |
 | 2026-11-20 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | given | being made |  |
 | 2026-11-19 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | given | being made |  |
@@ -159,7 +159,7 @@ Every report is in exactly one topic, the one it is mostly about.
 |---|---|---|---|
 | Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | 1:14:37 |
 | The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 25 | 9:21:17 |
-| The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 1:45:12 |
+| The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 1:27:32 |
 | The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 14 | 7:02:42 |
 | The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 9:26:40 |
 | The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | 1:40:11 |
@@ -199,27 +199,27 @@ The neural nets that play treadcore: how they are built, trained, measured, comp
 
 1. [The brain](treadcore/lab-report-brain.html). The brain: lab report and design. Video: not yet.
 2. [Lab report](treadcore/lab-report-net-pictures.html). Lab report: the net in orrery. Video: not yet.
-3. [Halfway to One Net](one-net-mid-lab-report.html). Halfway to One Net: the Generations Timed, the Walls Mended, and a GPU Champion at Treadcore's Wheel. Video: not yet.
-4. [Where the Tank Looks](attention-lab-report.html). Where the Tank Looks: Attention, a Locked Generation, and a World for Every Tank. Video: not yet.
-5. [Every Test, and What It Says About the Nets](tests-lab-report.html). Every Test, and What It Says About the Nets: the Compilers, the Card, the Census and the Training. Video: not yet.
-6. [How Often the Brain Should Change](difficulty-lab-report.html). Why a bar that lowers itself buys promotions but not improvements, and how a simulation of the fleet's own trials set its floor at an ease of 1.5 instead of a promotion every 20 minutes. Watch first: [The brain](treadcore/lab-report-brain.html), [Lab report](treadcore/lab-report-fleet.html). Video: 46:52.
-7. [Many Versions of One Brain, Checked](brain-versions-lab-report.html). How a check of the brain's whole-number choices found that no switch could ever be promoted, the second fault behind it, and the rules for rewritten functions. Watch first: [Lab report](treadcore/lab-report-fleet.html), [How Often the Brain Should Change](difficulty-lab-report.html). Video: 38:21.
-8. [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html). How a tank's brain is built like a synthesizer patch: hand-written functions chosen by whole-number switches, tuned by dials, and overridden by a learned stage only when it is sure. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html). Video: 54:47.
-9. [Five Views of a Growing Brain](analysis-lab-report.html). How a fleet's own records become a terrain, a spectrogram, matrix tables and a sensor compass, and why each only says where to look. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html). Video: 37:32.
-10. [Eight Named Minds: Bot Styles](bot-styles-lab-report.html). How treadcore's bots got eight named styles of four kinds, how a GPU champion reached the game, and how the census found one stale dial behind the best of them. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [The Double Report: the Road to the Game](double-lab-report.html). Video: 1:01:59.
-11. [A Stale Dial, Measured and Refused](fortify-lab-report.html). How a +3.65 gain from one stale dial turned out to be mostly the score paying for walking, and why rules written before the breakdown held it back. Watch first: [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [The Double Report: the Road to the Game](double-lab-report.html). Video: 1:01:49.
-12. [A Terrain for Each Dataset](terrain-lab-report.html). How the terrain was rebuilt on every census read, drawn for sixteen datasets, and made to say whether work stands on each of its maxima. Watch first: [Five Views of a Growing Brain](analysis-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: being made.
-13. [Waves, Width and Waiting, Measured](waves-lab-report.html). How three slow waves of mood move a tank's stances but not yet its score, why the net need not be wider yet, and how putting read-ons first cut a winner's wait from 57 minutes to 25. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: being made.
-14. [The Day's Difference, in Exact Code](diff-lab-report.html). What twelve changes of 2 November 2026 did to treadcore and orrery, shown as before-and-after code, with the program's flow and its UML. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: 43:39.
-15. [Always Forward: Why the Line Stalled](forward-lab-report.html). Why ten generations since 6 November made the brain no better, how an easier bar mints empty blocks, and the gain a rule held back. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: 1:12:04.
-16. [Every Block Checked Before the Next Joins](checked-lab-report.html). How the training line was made to settle before it grows, take off a block that fails, move one dial at a time, and measure itself against a fixed yardstick. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html), [Always Forward: Why the Line Stalled](forward-lab-report.html). Video: 53:23.
-17. [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html). How eight old rules of the training line were set aside or changed as trial runs that can be undone, and the one fault the review found in the day's own work. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html). Video: being made.
-18. [Watching a Design Go Live](deployed-lab-report.html). How fourteen commits put the design of 13 November on the running fleet, how one line came back within a minute, and the watch that now says whether each mechanism has been seen working. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html), [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html). Video: 39:14.
-19. [The Loop Closed: What Comes Back](loop-lab-report.html). How the learning process was made to promote what is good and send the game's verdict back to the CUDA cards, and what more cards would and would not speed. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html), [Watching a Design Go Live](deployed-lab-report.html). Video: being made.
-20. [Where the Fleet's Seeds Went](seeds-lab-report.html). How one map held a proved gain off main, why most trials read as noise, and why one read cannot credit a net. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html), [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html). Video: being made.
-21. [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html). How the GPU's arena got the game's trees, walls and takeovers, a gauntlet both machines read, and an election that made its first generation in 50 hours. Watch first: [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html). Video: being made.
-22. [Round the Corner: Passing a Maze](round-corner-lab-report.html). Why new senses and memory did not get a net through a maze, and how rules that follow the route under the net did. Watch first: [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html), [Three Generations of the Line, Filmed](line-film-lab-report.html). Video: being made.
-23. [Taking the House: Shells and a Watchdog](house-lab-report.html). How crates of shells, the guard fought first and a watchdog on the net's gate let the maze home's tanks take the house, and how the fleet changes version. Watch first: [Round the Corner: Passing a Maze](round-corner-lab-report.html), [Halfway to One Net](one-net-mid-lab-report.html). Video: not yet.
+3. [Where the Tank Looks](attention-lab-report.html). Where the Tank Looks: Attention, a Locked Generation, and a World for Every Tank. Video: not yet.
+4. [Every Test, and What It Says About the Nets](tests-lab-report.html). Every Test, and What It Says About the Nets: the Compilers, the Card, the Census and the Training. Video: not yet.
+5. [How Often the Brain Should Change](difficulty-lab-report.html). Why a bar that lowers itself buys promotions but not improvements, and how a simulation of the fleet's own trials set its floor at an ease of 1.5 instead of a promotion every 20 minutes. Watch first: [The brain](treadcore/lab-report-brain.html), [Lab report](treadcore/lab-report-fleet.html). Video: 46:52.
+6. [Many Versions of One Brain, Checked](brain-versions-lab-report.html). How a check of the brain's whole-number choices found that no switch could ever be promoted, the second fault behind it, and the rules for rewritten functions. Watch first: [Lab report](treadcore/lab-report-fleet.html), [How Often the Brain Should Change](difficulty-lab-report.html). Video: 38:21.
+7. [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html). How a tank's brain is built like a synthesizer patch: hand-written functions chosen by whole-number switches, tuned by dials, and overridden by a learned stage only when it is sure. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html). Video: 54:47.
+8. [Five Views of a Growing Brain](analysis-lab-report.html). How a fleet's own records become a terrain, a spectrogram, matrix tables and a sensor compass, and why each only says where to look. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html). Video: 37:32.
+9. [Eight Named Minds: Bot Styles](bot-styles-lab-report.html). How treadcore's bots got eight named styles of four kinds, how a GPU champion reached the game, and how the census found one stale dial behind the best of them. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [The Double Report: the Road to the Game](double-lab-report.html). Video: 1:01:59.
+10. [A Stale Dial, Measured and Refused](fortify-lab-report.html). How a +3.65 gain from one stale dial turned out to be mostly the score paying for walking, and why rules written before the breakdown held it back. Watch first: [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [The Double Report: the Road to the Game](double-lab-report.html). Video: 1:01:49.
+11. [A Terrain for Each Dataset](terrain-lab-report.html). How the terrain was rebuilt on every census read, drawn for sixteen datasets, and made to say whether work stands on each of its maxima. Watch first: [Five Views of a Growing Brain](analysis-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: being made.
+12. [Waves, Width and Waiting, Measured](waves-lab-report.html). How three slow waves of mood move a tank's stances but not yet its score, why the net need not be wider yet, and how putting read-ons first cut a winner's wait from 57 minutes to 25. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: being made.
+13. [The Day's Difference, in Exact Code](diff-lab-report.html). What twelve changes of 2 November 2026 did to treadcore and orrery, shown as before-and-after code, with the program's flow and its UML. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: 43:39.
+14. [Always Forward: Why the Line Stalled](forward-lab-report.html). Why ten generations since 6 November made the brain no better, how an easier bar mints empty blocks, and the gain a rule held back. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: 1:12:04.
+15. [Every Block Checked Before the Next Joins](checked-lab-report.html). How the training line was made to settle before it grows, take off a block that fails, move one dial at a time, and measure itself against a fixed yardstick. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html), [Always Forward: Why the Line Stalled](forward-lab-report.html). Video: 53:23.
+16. [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html). How eight old rules of the training line were set aside or changed as trial runs that can be undone, and the one fault the review found in the day's own work. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html). Video: being made.
+17. [Watching a Design Go Live](deployed-lab-report.html). How fourteen commits put the design of 13 November on the running fleet, how one line came back within a minute, and the watch that now says whether each mechanism has been seen working. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html), [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html). Video: 39:14.
+18. [The Loop Closed: What Comes Back](loop-lab-report.html). How the learning process was made to promote what is good and send the game's verdict back to the CUDA cards, and what more cards would and would not speed. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html), [Watching a Design Go Live](deployed-lab-report.html). Video: being made.
+19. [Where the Fleet's Seeds Went](seeds-lab-report.html). How one map held a proved gain off main, why most trials read as noise, and why one read cannot credit a net. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html), [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html). Video: being made.
+20. [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html). How the GPU's arena got the game's trees, walls and takeovers, a gauntlet both machines read, and an election that made its first generation in 50 hours. Watch first: [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html). Video: being made.
+21. [Round the Corner: Passing a Maze](round-corner-lab-report.html). Why new senses and memory did not get a net through a maze, and how rules that follow the route under the net did. Watch first: [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html), [Three Generations of the Line, Filmed](line-film-lab-report.html). Video: being made.
+22. [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html). How a timed trial told the generations apart, how a route that asks for the whole hull's room took the tanks off the walls, and how one net's weights came to drive both crucible and treadcore. Watch first: [Every Generation on Film](full-card-lab-report.html), [Round the Corner: Passing a Maze](round-corner-lab-report.html), [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). Video: not yet.
+23. [Taking the House: Shells and a Watchdog](house-lab-report.html). How crates of shells, the guard fought first and a watchdog on the net's gate let the maze home's tanks take the house, and how the fleet changes version. Watch first: [Round the Corner: Passing a Maze](round-corner-lab-report.html), [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html). Video: not yet.
 24. [Winning Scalars and the Swept Island](scalars-lab-report.html). Which of the tank brain's 167 dials wins, why a gauntlet test held the winner back, and how one migrant swept a GPU island's best skill away. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [The Loop Closed: What Comes Back](loop-lab-report.html), [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: being made.
 25. [The Net, Explained](the-net-lab-report.html). What the neural net that plays treadcore sees, how it decides, how it is bred on the fleet's graphics cards, and how a champion is judged. Watch first: [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: 51:31.
 
@@ -234,7 +234,7 @@ treadcore itself: its rules, its balance, its economy, its maps and the tasks th
 5. [Ready before the Fight](ready-lab-report.html). Ready before the Fight: the Empty Gun's House Taken. Video: not yet.
 6. [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html). Why cutting ammunition and adding walls barely reduced the shooting in treadcore, why almost every shot was a mortar, and what a slower mortar did instead. Watch first: [treadcore](treadcore/lab-report-playtest.html), [Lab report](treadcore/lab-report-fleet.html). Video: 38:42.
 7. [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). How treadcore's shells, fuel and supply came to be made from finite ore and oil and carried on the roads, and why the scripted brain plays it while the nets mine and do not deliver. Watch first: [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html), [The Day's Difference, in Exact Code](diff-lab-report.html). Video: 48:50.
-8. [The Endless Siege, and Crates in the Game](endless-lab-report.html). How pillboxes that rise again, and a learner that rises too, doubled the takes on P5, and what crates do in treadcore's game 13. Watch first: [Taking the House: Shells and a Watchdog](house-lab-report.html), [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). Video: 17:39.
+8. [The Endless Siege, and Crates in the Game](endless-lab-report.html). How pillboxes that rise again, and a learner that rises too, doubled the takes on P5, and what crates do in treadcore's game 13. Watch first: [Taking the House: Shells and a Watchdog](house-lab-report.html), [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). Video: being made.
 
 ### The fleet
 
@@ -351,55 +351,55 @@ Each report comes after every report it names as *watch first*; among those free
 |---|---|---|---|---|---|---|
 | 1 | [The brain](treadcore/lab-report-brain.html) | The brain | treadcore | 2026-10-18 |  | not yet |
 | 2 | [Lab report](treadcore/lab-report-net-pictures.html) | The brain | treadcore | 2026-10-28 |  | not yet |
-| 3 | [Halfway to One Net](one-net-mid-lab-report.html) | The brain | orrery | 2026-12-03 |  | not yet |
-| 4 | [Where the Tank Looks](attention-lab-report.html) | The brain | orrery | 2026-12-04 |  | not yet |
-| 5 | [Every Test, and What It Says About the Nets](tests-lab-report.html) | The brain | orrery | 2026-12-04 |  | not yet |
-| 6 | [treadcore](treadcore/lab-report.html) | The game | treadcore | 2026-10-12 |  | not yet |
-| 7 | [Lab report](treadcore/lab-report-pillboys.html) | The game | treadcore | 2026-10-12 |  | not yet |
-| 8 | [treadcore](treadcore/lab-report-playtest.html) | The game | treadcore | 2026-10-13 |  | not yet |
-| 9 | [Lab report](treadcore/lab-report-deployables.html) | The game | treadcore | 2026-12-02 |  | not yet |
-| 10 | [Ready before the Fight](ready-lab-report.html) | The game | orrery | 2026-12-03 |  | not yet |
-| 11 | [Lab report](treadcore/lab-report-packages.html) | The fleet | treadcore | 2026-10-13 |  | not yet |
-| 12 | [Lab report](treadcore/lab-report-fleet.html) | The fleet | treadcore | 2026-10-28 |  | not yet |
-| 13 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | orrery | 2026-10-29 | 1, 12 | 46:52 |
-| 14 | [Many Versions of One Brain, Checked](brain-versions-lab-report.html) | The brain | orrery | 2026-10-30 | 12, 13 | 38:21 |
-| 15 | [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html) | The brain | orrery | 2026-10-30 | 13, 14 | 54:47 |
-| 16 | [Five Views of a Growing Brain](analysis-lab-report.html) | The brain | orrery | 2026-10-30 | 15, 14 | 37:32 |
-| 17 | [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html) | The game | orrery | 2026-10-30 | 8, 12 | 38:42 |
-| 18 | [The Double Report: the Road to the Game](double-lab-report.html) | The fleet | orrery | 2026-11-01 | 13, 14, 15 | 3:08:18 |
-| 19 | [Eight Named Minds: Bot Styles](bot-styles-lab-report.html) | The brain | orrery | 2026-11-01 | 15, 18 | 1:01:59 |
-| 20 | [A Stale Dial, Measured and Refused](fortify-lab-report.html) | The brain | orrery | 2026-11-01 | 19, 18 | 1:01:49 |
-| 21 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | orrery | 2026-11-01 | 16, 20 | being made |
-| 22 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | orrery | 2026-11-01 | 13, 14, 15 | being made |
-| 23 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | orrery | 2026-11-01 | 15, 22, 20 | being made |
-| 24 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | orrery | 2026-11-02 | 22, 19, 20 | 43:39 |
-| 25 | [Always Forward: Why the Line Stalled](forward-lab-report.html) | The brain | orrery | 2026-11-13 | 13, 22, 20 | 1:12:04 |
-| 26 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | orrery | 2026-11-02 | 17, 24 | 48:50 |
-| 27 | [Fifty-Four Idle Minutes and Safe Restarts](idle-fleet-lab-report.html) | The fleet | orrery | 2026-11-04 | 22, 18 | being made |
-| 28 | [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html) | The fleet | orrery | 2026-11-05 | 22, 27 | 1:55:21 |
-| 29 | [Every Block Checked Before the Next Joins](checked-lab-report.html) | The brain | orrery | 2026-11-13 | 22, 28, 25 | 53:23 |
-| 30 | [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html) | The brain | orrery | 2026-11-13 | 22, 25, 29 | being made |
-| 31 | [Watching a Design Go Live](deployed-lab-report.html) | The brain | orrery | 2026-11-13 | 25, 29, 30 | 39:14 |
-| 32 | [The Loop Closed: What Comes Back](loop-lab-report.html) | The brain | orrery | 2026-11-13 | 25, 29, 31 | being made |
-| 33 | [Where the Fleet's Seeds Went](seeds-lab-report.html) | The brain | orrery | 2026-11-13 | 25, 29, 30 | being made |
-| 34 | [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html) | The fleet | orrery | 2026-11-06 | 22, 19, 28 | being made |
-| 35 | [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html) | The brain | orrery | 2026-11-06 | 34, 22, 19 | being made |
-| 36 | [Why the Queue Turned Orange](orange-queue-lab-report.html) | The fleet | orrery | 2026-11-15 | 27, 28 | being made |
-| 37 | [Read for Another Session](placement-fleet-lab-report.html) | The fleet | orrery | 2026-12-03 |  | not yet |
-| 38 | [Alpine CUDA Mode](alpine-cuda-lab-report.html) | The machines | orrery | 2026-12-04 |  | not yet |
-| 39 | [Two Worlds on One Kernel](cuda-shim-lab-report.html) | The machines | orrery | 2026-12-04 |  | not yet |
-| 40 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | 36:38 |
-| 41 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 40 | 1:03:32 |
-| 42 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | orrery | 2026-11-03 | 16, 19, 22 | being made |
-| 43 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | orrery | 2026-11-18 | 40, 36 | being made |
-| 44 | [The Soak](hearth-soak-lab-report.html) | The house | orrery | 2026-12-06 |  | not yet |
-| 45 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | orrery | 2026-11-04 | 19, 22, 16 | being made |
-| 46 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | orrery | 2026-11-05 | 22, 45, 28 | being made |
-| 47 | [Round the Corner: Passing a Maze](round-corner-lab-report.html) | The brain | orrery | 2026-11-06 | 35, 46 | being made |
-| 48 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | orrery | 2026-12-03 | 47, 3 | not yet |
-| 49 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | orrery | 2026-12-03 | 48, 26 | 17:39 |
-| 50 | [Every Generation on Film](full-card-lab-report.html) | The films and the reports | orrery | 2026-11-06 | 46, 35, 47 | 1:15:23 |
-| 51 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 46, 25, 33 | 54:13 |
+| 3 | [Where the Tank Looks](attention-lab-report.html) | The brain | orrery | 2026-12-04 |  | not yet |
+| 4 | [Every Test, and What It Says About the Nets](tests-lab-report.html) | The brain | orrery | 2026-12-04 |  | not yet |
+| 5 | [treadcore](treadcore/lab-report.html) | The game | treadcore | 2026-10-12 |  | not yet |
+| 6 | [Lab report](treadcore/lab-report-pillboys.html) | The game | treadcore | 2026-10-12 |  | not yet |
+| 7 | [treadcore](treadcore/lab-report-playtest.html) | The game | treadcore | 2026-10-13 |  | not yet |
+| 8 | [Lab report](treadcore/lab-report-deployables.html) | The game | treadcore | 2026-12-02 |  | not yet |
+| 9 | [Ready before the Fight](ready-lab-report.html) | The game | orrery | 2026-12-03 |  | not yet |
+| 10 | [Lab report](treadcore/lab-report-packages.html) | The fleet | treadcore | 2026-10-13 |  | not yet |
+| 11 | [Lab report](treadcore/lab-report-fleet.html) | The fleet | treadcore | 2026-10-28 |  | not yet |
+| 12 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | orrery | 2026-10-29 | 1, 11 | 46:52 |
+| 13 | [Many Versions of One Brain, Checked](brain-versions-lab-report.html) | The brain | orrery | 2026-10-30 | 11, 12 | 38:21 |
+| 14 | [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html) | The brain | orrery | 2026-10-30 | 12, 13 | 54:47 |
+| 15 | [Five Views of a Growing Brain](analysis-lab-report.html) | The brain | orrery | 2026-10-30 | 14, 13 | 37:32 |
+| 16 | [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html) | The game | orrery | 2026-10-30 | 7, 11 | 38:42 |
+| 17 | [The Double Report: the Road to the Game](double-lab-report.html) | The fleet | orrery | 2026-11-01 | 12, 13, 14 | 3:08:18 |
+| 18 | [Eight Named Minds: Bot Styles](bot-styles-lab-report.html) | The brain | orrery | 2026-11-01 | 14, 17 | 1:01:59 |
+| 19 | [A Stale Dial, Measured and Refused](fortify-lab-report.html) | The brain | orrery | 2026-11-01 | 18, 17 | 1:01:49 |
+| 20 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | orrery | 2026-11-01 | 15, 19 | being made |
+| 21 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | orrery | 2026-11-01 | 12, 13, 14 | being made |
+| 22 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | orrery | 2026-11-01 | 14, 21, 19 | being made |
+| 23 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | orrery | 2026-11-02 | 21, 18, 19 | 43:39 |
+| 24 | [Always Forward: Why the Line Stalled](forward-lab-report.html) | The brain | orrery | 2026-11-13 | 12, 21, 19 | 1:12:04 |
+| 25 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | orrery | 2026-11-02 | 16, 23 | 48:50 |
+| 26 | [Fifty-Four Idle Minutes and Safe Restarts](idle-fleet-lab-report.html) | The fleet | orrery | 2026-11-04 | 21, 17 | being made |
+| 27 | [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html) | The fleet | orrery | 2026-11-05 | 21, 26 | 1:55:21 |
+| 28 | [Every Block Checked Before the Next Joins](checked-lab-report.html) | The brain | orrery | 2026-11-13 | 21, 27, 24 | 53:23 |
+| 29 | [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html) | The brain | orrery | 2026-11-13 | 21, 24, 28 | being made |
+| 30 | [Watching a Design Go Live](deployed-lab-report.html) | The brain | orrery | 2026-11-13 | 24, 28, 29 | 39:14 |
+| 31 | [The Loop Closed: What Comes Back](loop-lab-report.html) | The brain | orrery | 2026-11-13 | 24, 28, 30 | being made |
+| 32 | [Where the Fleet's Seeds Went](seeds-lab-report.html) | The brain | orrery | 2026-11-13 | 24, 28, 29 | being made |
+| 33 | [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html) | The fleet | orrery | 2026-11-06 | 21, 18, 27 | being made |
+| 34 | [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html) | The brain | orrery | 2026-11-06 | 33, 21, 18 | being made |
+| 35 | [Why the Queue Turned Orange](orange-queue-lab-report.html) | The fleet | orrery | 2026-11-15 | 26, 27 | being made |
+| 36 | [Read for Another Session](placement-fleet-lab-report.html) | The fleet | orrery | 2026-12-03 |  | not yet |
+| 37 | [Alpine CUDA Mode](alpine-cuda-lab-report.html) | The machines | orrery | 2026-12-04 |  | not yet |
+| 38 | [Two Worlds on One Kernel](cuda-shim-lab-report.html) | The machines | orrery | 2026-12-04 |  | not yet |
+| 39 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | 36:38 |
+| 40 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 39 | 1:03:32 |
+| 41 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | orrery | 2026-11-03 | 15, 18, 21 | being made |
+| 42 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | orrery | 2026-11-18 | 39, 35 | being made |
+| 43 | [The Soak](hearth-soak-lab-report.html) | The house | orrery | 2026-12-06 |  | not yet |
+| 44 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | orrery | 2026-11-04 | 18, 21, 15 | being made |
+| 45 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | orrery | 2026-11-05 | 21, 44, 27 | being made |
+| 46 | [Round the Corner: Passing a Maze](round-corner-lab-report.html) | The brain | orrery | 2026-11-06 | 34, 45 | being made |
+| 47 | [Every Generation on Film](full-card-lab-report.html) | The films and the reports | orrery | 2026-11-06 | 45, 34, 46 | 1:15:23 |
+| 48 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | orrery | 2026-12-03 | 47, 46, 25 | not yet |
+| 49 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | orrery | 2026-12-03 | 46, 48 | not yet |
+| 50 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | orrery | 2026-12-03 | 49, 25 | being made |
+| 51 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 45, 24, 32 | 54:13 |
 | 52 | [Everything Read](everything-read-lab-report.html) | The films and the reports | orrery | 2026-12-06 |  | 33:25 |
 | 53 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | orrery | 2026-12-06 |  | not yet |
 | 54 | [Bringing Up a Minimal TUI/GUI Windowing Environment on the Raspberry Pi Zero 1 and Zero 2 W Using Alpine Linux](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) | Copal Linux | copal | 2026-08-20 |  | not yet |
@@ -421,7 +421,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 70 | [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
 | 71 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | orrery | 2026-10-28 | 70, 68 | 55:29 |
 | 72 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | orrery | 2026-10-28 | 71 | 33:45 |
-| 73 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | orrery | 2026-10-29 | 71, 12 | 39:41 |
+| 73 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | orrery | 2026-10-29 | 71, 11 | 39:41 |
 | 74 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | orrery | 2026-10-29 | 73 | 45:58 |
 | 75 | [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html) | The fleet | orrery | 2026-10-30 | 59, 73 | 35:06 |
 | 76 | [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html) | The fleet | orrery | 2026-10-30 | 73, 75 | 37:56 |
@@ -429,7 +429,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 78 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | orrery | 2026-10-29 | 71, 72 | 43:03 |
 | 79 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | orrery | 2026-11-01 | 73, 76 | 38:07 |
 | 80 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | orrery | 2026-11-04 | 70, 73 | being made |
-| 81 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | orrery | 2026-11-07 | 71, 28, 79 | 55:56 |
+| 81 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | orrery | 2026-11-07 | 71, 27, 79 | 55:56 |
 | 82 | [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html) | The machines | orrery | 2026-11-07 | 71, 81 | 1:30:05 |
 | 83 | [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html) | The machines | orrery | 2026-11-07 | 74, 77 | 1:29:09 |
 | 84 | [The Share and the Wire](network-lab-report.html) | The fleet | orrery | 2026-11-07 | 83, 74 | being made |
@@ -440,11 +440,11 @@ Each report comes after every report it names as *watch first*; among those free
 | 89 | [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html) | The house | orrery | 2026-11-16 | 88, 76 | 1:20:52 |
 | 90 | [The Room Turns: A Step of 428 W](hearth-response-lab-report.html) | The house | orrery | 2026-11-17 | 88, 89 | being made |
 | 91 | [How Orrery Keeps the Room Warm](hearth-regulation-lab-report.html) | The house | orrery | 2026-11-18 | 89, 90 | being made |
-| 92 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | orrery | 2026-11-19 | 22, 34, 91 | being made |
+| 92 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | orrery | 2026-11-19 | 21, 33, 91 | being made |
 | 93 | [How to Use Orrery](howto-lab-report.html) | Start here | orrery | 2026-12-07 | 92 | 1:14:37 |
-| 94 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | orrery | 2026-11-20 | 25, 32, 92 | being made |
+| 94 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | orrery | 2026-11-20 | 24, 31, 92 | being made |
 | 95 | [The Net, Explained](the-net-lab-report.html) | The brain | orrery | 2026-12-07 | 92 | 51:31 |
-| 96 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | orrery | 2026-11-24 | 36, 43, 92 | being made |
+| 96 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | orrery | 2026-11-24 | 35, 42, 92 | being made |
 | 97 | [The House, Measured: Ten Days of Heat](hearth-house-lab-report.html) | The house | orrery | 2026-11-27 | 89, 90, 91 | being made |
 | 98 | [Two Machines Called Saskatchewan](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
 | 99 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md) | Copal Linux | copal | 2026-11-30 |  | not yet |
@@ -454,7 +454,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 103 | [Typing That Runs Backwards on a Server's Console](https://github.com/copallinux/copal/blob/main/docs/bosporus-display-lab-report.md) | Copal Linux | copal | 2026-12-05 |  | not yet |
 | 104 | [The Ping-Pong](https://github.com/copallinux/copal/blob/main/docs/ping-pong-postmortem-lab-report.md) | Copal Linux | copal | 2026-12-05 |  | not yet |
 | 105 | [Parliament Chess (Vote King) — IEEE Lab Report Series](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html) | Parliament Chess | chess | 2026-11-20 |  | not yet |
-| 106 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | orrery | 2026-11-26 | 34, 92, 105 | being made |
+| 106 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | orrery | 2026-11-26 | 33, 92, 105 | being made |
 | 107 | [The Known Tree of Parliament Chess](known-tree-lab-report.html) | Parliament Chess | orrery | 2026-11-26 | 105 | being made |
 
 ## VI. How each report and video is made

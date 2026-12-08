@@ -59,6 +59,8 @@ def inline(t):
     t = html.escape(t, quote=False)
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    # ~~struck~~ is struck through, as Markdown has it (8 December: The Endless Siege's Section VII showed the "~~").
+    t = re.sub(r"~~(?!\s)(.+?)(?<!\s)~~", r"<del>\1</del>", t)
     t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
     return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], t)
 

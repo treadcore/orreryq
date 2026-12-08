@@ -1,0 +1,1188 @@
+{
+ "name": "endless",
+ "category": "the-game",
+ "series_title": "The Endless Siege, and Crates in the Game",
+ "one_line": "How pillboxes that rise again, and a learner that rises too, doubled the takes on P5, and what crates do in treadcore's game 13.",
+ "prereqs": [
+  "house",
+  "economy"
+ ],
+ "keywords": [
+  "open-ended tasks",
+  "respawn",
+  "loot drops",
+  "reward shaping",
+  "game rules",
+  "neuroevolution",
+  "census"
+ ],
+ "tldr": "On crucible's endless file P5, a learner that rises at its depot when it falls, and mends there under 40% armor, took 32 pillboxes in 96 runs against 15, up to four in a run. In treadcore's game 13 a fallen tank drops a crate: eight bot matches left 18 to 29 crates each and moved 97 to 278 shells, most to the fallen tank's own side.",
+ "question": "Can a pillbox rise again without end and the learner go on taking them, and what happens when a fallen tank's resources lie as crates in treadcore's game?",
+ "summary": "Paul asked for two things, and both are built. In crucible a file may now be endless: once its stages are done, each pillbox taken stays the learner's and pays 2, half the house's 4, and the next rises at the next of the file's sites (P5 has six) with its guard beside it. The first endless trace, trial 0021, took 15 pillboxes in 96 runs and never two in a run: the learner came out of the house at 10 armor, drove at the fresh guard and fell, and a fallen learner's run ended. With the learner raised at its depot whenever it falls, and sent to mend there under 40% armor until 90%, trial 0022 took 32, up to four in a run: M0054 and M0082 took 8 each and M0079 6, while the five generations that never take the house take nothing after it. In treadcore's game 13 a tank destroyed on land leaves a crate of its shells and its squad's material, ore and oil, which any tank within 1.2 tiles takes for 60 s. Eight bot matches killed 28 to 39 tanks and left 18 to 29 crates; 10 to 31 takes a match went to the fallen tank's own side, against 1 to 9 by another, and 97 to 278 shells moved. Turning the Commander's crate detour off read +2.71 ± 1.73 over 55 seeds, inside the noise. All 24 of crucible's gauntlet files read as main's to the bit, and the sim's 76 tests, the brain's 203 and the client's 34 pass.",
+ "passes": [
+  {
+   "text": "A little tank in a maze game learns to capture a fort called a pillbox. Before, once it took the pillbox, its game was over, so it learned nothing after that. Now, each time a pillbox is taken, a new one pops up somewhere else, with a guard beside it, again and again, without end. At first the tank still stopped after one: it came out of the fight badly hurt, drove at the new guard and was knocked out, and that was the end of its game. So now, when it is knocked out, it comes back at its home base, and when it is badly hurt it goes home to mend first. Then it took about twice as many. And in the big game, a tank that is knocked out drops a box of what it carried, for any tank driving past to pick up.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The endless siege, as a picture",
+     "caption": "The big picture: the tank takes a pillbox, a new one rises with its guard, and a knocked-out tank comes home and goes on.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Take the pillbox"
+      },
+      {
+       "icon": "target",
+       "label": "A new one rises"
+      },
+      {
+       "icon": "shield",
+       "label": "Its guard beside it"
+      },
+      {
+       "icon": "house",
+       "label": "Knocked out? Back home"
+      },
+      {
+       "icon": "loop",
+       "label": "Again, without end"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Crates in the big game",
+     "caption": "A second picture: in the big game, a knocked-out tank drops a crate of what it carried, for any tank to pick up.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "A tank is knocked out"
+      },
+      {
+       "icon": "box",
+       "label": "It drops a crate"
+      },
+      {
+       "icon": "people",
+       "label": "Any tank picks it up"
+      },
+      {
+       "icon": "clock",
+       "label": "Gone after a minute"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Two programs changed. In crucible, where the learners train on small maps, a file may now be endless: after its stages (arm, deliver, take the house), each pillbox the learner takes stays its own and pays 2, and the next rises at the next of the file's sites with its guard beside it. The first trace, twelve generations on the map P5, took 15 pillboxes in 96 runs and never two in a run: the learner left the house at 10 armor, drove at the fresh guard and fell, and its run ended. Now a fallen learner rises at once at its depot, and under 40% armor it mends there first. The same twelve took 32. In treadcore's game 13, a tank destroyed on land leaves a crate; any tank takes from it in passing for a minute, and the Commander, the game's scripted brain, goes for one it can see. The gauntlet shows that nothing else moved.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the endless siege and game 13",
+     "caption": "UML use cases, the outside: Paul asks; the learner takes, rises and mends; any tank takes crates; the Commander goes for one.",
+     "system": "the endless file and game 13",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "learner",
+       "label": "the learner",
+       "side": "left"
+      },
+      {
+       "id": "tank",
+       "label": "any tank",
+       "side": "right"
+      },
+      {
+       "id": "cmd",
+       "label": "the Commander",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask for both"
+      },
+      {
+       "id": "take",
+       "label": "Take pillbox after pillbox"
+      },
+      {
+       "id": "rise",
+       "label": "Rise and mend at its depot"
+      },
+      {
+       "id": "crate",
+       "label": "Take a crate in passing"
+      },
+      {
+       "id": "go",
+       "label": "Go for a crate in sight"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "learner",
+       "take"
+      ],
+      [
+       "learner",
+       "rise"
+      ],
+      [
+       "tank",
+       "crate"
+      ],
+      [
+       "cmd",
+       "go"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "One endless run on P5",
+     "caption": "UML activity, one level in: take, and the next rises; a fallen learner rises at its depot, and a hurt one mends first.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Stages done",
+       "kind": "start"
+      },
+      {
+       "id": "t",
+       "label": "Take the pillbox",
+       "sub": "pays 2",
+       "kind": "action"
+      },
+      {
+       "id": "n",
+       "label": "The next one rises",
+       "sub": "next site, its guard",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Fallen, or under 40%?",
+       "kind": "decision"
+      },
+      {
+       "id": "h",
+       "label": "Back to the depot",
+       "sub": "rise whole, or mend",
+       "kind": "action"
+      },
+      {
+       "id": "q",
+       "label": "Time left?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "The run's 300 s end",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "h",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "q",
+       "label": "no"
+      },
+      {
+       "from": "h",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "t",
+       "label": "yes"
+      },
+      {
+       "from": "q",
+       "to": "e",
+       "label": "no"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "After the stages, the k-th pillbox to rise, from k = 0, stands at site s = k mod n, where n is the file's number of sites; each take pays p = take_pay = 2, half the house's 4. The learner turns home to mend when a < 0.4 A and goes on when a ≥ 0.9 A, where a is its armor and A its full armor; fallen, it rises whole at its depot with the file's load of shells. In game 13 a crate lies at most t = 60 s, its life, and a tank within r = 1.2 tiles, its reach, takes what it has room for; the Commander detours to a crate in sight within d = crate_reach = 10 tiles. The census of crate_reach = 0 read a gain Δ = +2.71 with standard error se = 1.73, so z = Δ ÷ se ≈ 1.6, under two errors: inside the noise.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts: crucible, its trace, and treadcore",
+     "caption": "UML components, two levels in: the file feeds crucible, crucible writes the trace orrery reads, and the game's crates meet the Commander.",
+     "system": "crucible and treadcore",
+     "parts": [
+      {
+       "id": "p5",
+       "label": "P5",
+       "sub": "the endless file"
+      },
+      {
+       "id": "cru",
+       "label": "crucible",
+       "sub": "endless, drops"
+      },
+      {
+       "id": "tr",
+       "label": "the trace",
+       "sub": "40 floats a step"
+      },
+      {
+       "id": "mon",
+       "label": "montage.py",
+       "sub": "the trace reader"
+      },
+      {
+       "id": "sim",
+       "label": "treadcore-sim",
+       "sub": "game 13's crates"
+      },
+      {
+       "id": "brain",
+       "label": "treadcore-brain",
+       "sub": "crate_reach 10"
+      }
+     ],
+     "links": [
+      {
+       "from": "p5",
+       "to": "cru",
+       "label": "sites"
+      },
+      {
+       "from": "cru",
+       "to": "tr",
+       "label": "each step"
+      },
+      {
+       "from": "tr",
+       "to": "mon",
+       "label": "the film"
+      },
+      {
+       "from": "sim",
+       "to": "brain",
+       "label": "crates seen"
+      }
+     ],
+     "formulas": [
+      [
+       "s = k mod n",
+       "the k-th pillbox to rise stands at site s of n"
+      ],
+      [
+       "mend: a < 0.4 A, until a ≥ 0.9 A",
+       "a its armor, A its full armor"
+      ],
+      [
+       "take: r ≤ 1.2 tiles, t ≤ 60 s",
+       "a crate's reach and its life in game 13"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The endless learner's states",
+     "caption": "UML states, the innermost level: siege, taken, fallen, mending and back to the siege, until the run's 300 seconds end.",
+     "states": [
+      {
+       "id": "st",
+       "label": "Stages",
+       "initial": true
+      },
+      {
+       "id": "sg",
+       "label": "Siege"
+      },
+      {
+       "id": "tk",
+       "label": "Taken"
+      },
+      {
+       "id": "fl",
+       "label": "Fallen"
+      },
+      {
+       "id": "md",
+       "label": "Mending to 90%"
+      },
+      {
+       "id": "en",
+       "label": "Run over",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "st",
+       "to": "sg",
+       "label": "stages done"
+      },
+      {
+       "from": "sg",
+       "to": "tk",
+       "label": "take: +2"
+      },
+      {
+       "from": "tk",
+       "to": "sg"
+      },
+      {
+       "from": "sg",
+       "to": "fl",
+       "label": "armor 0"
+      },
+      {
+       "from": "fl",
+       "to": "sg"
+      },
+      {
+       "from": "sg",
+       "to": "md",
+       "label": "a < 0.4 A"
+      },
+      {
+       "from": "md",
+       "to": "sg"
+      },
+      {
+       "from": "sg",
+       "to": "en",
+       "label": "300 s"
+      }
+     ],
+     "formulas": [
+      [
+       "pay = 2 × K",
+       "K the takes after the stages"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Two kinds of run were measured. On orrery's map P5, the endless siege, the same twelve generations played 8 runs of 300 s each: trial 0021 before the rise, when a fallen learner's run ended, and trial 0022 with the rise and the mend; each run's takes were read from its trace. In treadcore, treadcore-brain's crate_count played eight bot matches of naval, sixteen bots in three teams, three respawns, eight minutes each, and counted the tanks killed, the crates dropped, the takes by the fallen tank's own side and by another, and the shells moved. The census r0365 read crate_reach = 0 against the default of 10 over 55 seeds of 900 s on every map, on whitewolf; the gauntlet A/B ran main's crucible against the branch's on all 24 files, 256 runs a file, on calber.",
+  "table": {
+   "head": [
+    "What was measured",
+    "Read",
+    "Over"
+   ],
+   "rows": [
+    [
+     "Pillboxes taken on P5 before the rise (trial 0021)",
+     "15, never two in a run",
+     "96 runs of 300 s"
+    ],
+    [
+     "Pillboxes taken on P5 with the rise and the mend (trial 0022)",
+     "32, up to four in a run",
+     "96 runs of 300 s"
+    ],
+    [
+     "The most by one generation, with the rise",
+     "M0054 and M0082 8 each, M0079 6",
+     "8 runs each"
+    ],
+    [
+     "Tanks killed and crates left, a match",
+     "28 to 39 killed; 18 to 29 crates",
+     "8 bot matches"
+    ],
+    [
+     "Takes a match, by side",
+     "10 to 31 by the fallen tank's own side; 1 to 9 by another",
+     "8 bot matches"
+    ],
+    [
+     "Shells moved by crates, a match",
+     "97 to 278",
+     "8 bot matches"
+    ],
+    [
+     "crate_reach = 0 against 10, census r0365",
+     "+2.71 ± 1.73, inside the noise",
+     "55 seeds of 900 s"
+    ],
+    [
+     "crucible's gauntlet, main against the branch",
+     "24 of 24 files the same to the bit",
+     "256 runs a file"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Pillboxes taken with the rise, by generation",
+    "caption": "Test data: pillboxes taken in 8 runs on P5 with the rise and the mend; each note gives the count before the rise.",
+    "unit": "taken",
+    "bars": [
+     {
+      "label": "M0054",
+      "value": 8,
+      "note": "was 2"
+     },
+     {
+      "label": "M0066",
+      "value": 2,
+      "note": "was 1"
+     },
+     {
+      "label": "M0077",
+      "value": 4,
+      "note": "was 2"
+     },
+     {
+      "label": "M0078",
+      "value": 2,
+      "note": "was 1"
+     },
+     {
+      "label": "M0079",
+      "value": 6,
+      "note": "was 3"
+     },
+     {
+      "label": "M0082",
+      "value": 8,
+      "note": "was 5"
+     },
+     {
+      "label": "M0083",
+      "value": 2,
+      "note": "was 1"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Shells moved by crates, match by match",
+    "caption": "Test data: the shells that crates moved in each of the eight bot matches, from 97 to 278.",
+    "unit": "shells",
+    "bars": [
+     {
+      "label": "seed 0",
+      "value": 166
+     },
+     {
+      "label": "seed 1",
+      "value": 171
+     },
+     {
+      "label": "seed 2",
+      "value": 270
+     },
+     {
+      "label": "seed 3",
+      "value": 249
+     },
+     {
+      "label": "seed 4",
+      "value": 97
+     },
+     {
+      "label": "seed 5",
+      "value": 198
+     },
+     {
+      "label": "seed 6",
+      "value": 121
+     },
+     {
+      "label": "seed 7",
+      "value": 278
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the measured takes of trial 0022, the numbers Fig. 2 draws, for the seven generations that take the house, with trial 0021's count in each note; the five that never take the house take none in either trial. Fig. T2 is a replay of the shells moved in the eight matches of Fig. 4. No model was run forward for this report."
+ },
+ "sections": [
+  {
+   "heading": "I. What was asked",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Paul's two asks",
+     "caption": "Paul's two asks, as a picture: a pillbox taken down, another rising elsewhere without end, and crates where tanks fall.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "A pillbox taken down"
+      },
+      {
+       "icon": "map",
+       "label": "Another rises elsewhere"
+      },
+      {
+       "icon": "loop",
+       "label": "Without end"
+      },
+      {
+       "icon": "box",
+       "label": "Crates where tanks fall"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Paul asked of the two programs",
+     "caption": "UML use cases: Paul asks for pillboxes without end and for crates; the learner takes and collects; a killed tank leaves its resources.",
+     "system": "crucible and treadcore",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "learner",
+       "label": "the learner",
+       "side": "right"
+      },
+      {
+       "id": "tank",
+       "label": "a killed tank",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "a1",
+       "label": "Raise the next pillbox"
+      },
+      {
+       "id": "a2",
+       "label": "Drop crates on death"
+      },
+      {
+       "id": "c1",
+       "label": "Take pillboxes, collect crates"
+      },
+      {
+       "id": "d1",
+       "label": "Leave its resources"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "a1"
+      ],
+      [
+       "paul",
+       "a2"
+      ],
+      [
+       "learner",
+       "c1"
+      ],
+      [
+       "tank",
+       "d1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Where this stands in the plan",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why a run must not end at the capture",
+     "caption": "A run that ends at the capture teaches nothing after it; an endless file keeps going: the next target, its guard, the crates.",
+     "panels": [
+      {
+       "icon": "house",
+       "label": "One house, one capture"
+      },
+      {
+       "icon": "cross",
+       "label": "Nothing taught after"
+      },
+      {
+       "icon": "loop",
+       "label": "Endless: it goes on"
+      },
+      {
+       "icon": "box",
+       "label": "Target, guard, crates"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "One idea in two programs",
+     "caption": "UML components: crucible extends the backlog's first item and plays treadcore's rules, so both leave the same crate where a tank falls.",
+     "parts": [
+      {
+       "id": "plan",
+       "label": "the backlog",
+       "sub": "the house first"
+      },
+      {
+       "id": "cru",
+       "label": "crucible",
+       "sub": "endless, drops"
+      },
+      {
+       "id": "game",
+       "label": "treadcore's game",
+       "sub": "game 13"
+      },
+      {
+       "id": "crate",
+       "label": "a crate",
+       "sub": "where tanks fall"
+      }
+     ],
+     "links": [
+      {
+       "from": "plan",
+       "to": "cru",
+       "label": "extends it"
+      },
+      {
+       "from": "game",
+       "to": "cru",
+       "label": "its rules"
+      },
+      {
+       "from": "cru",
+       "to": "crate",
+       "label": "drops"
+      },
+      {
+       "from": "game",
+       "to": "crate",
+       "label": "crates"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The values, and why",
+   "after": "*Table I. crucible's endless file",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "crucible's endless file, value by value",
+     "caption": "UML components: Table One's values, the switch, the sites, the pay, the guard, the rise, the mend and the drops, and how they meet.",
+     "parts": [
+      {
+       "id": "e",
+       "label": "endless",
+       "sub": "a file switch"
+      },
+      {
+       "id": "site",
+       "label": "site offsets",
+       "sub": "up to 8"
+      },
+      {
+       "id": "pay",
+       "label": "take_pay",
+       "sub": "2 a take"
+      },
+      {
+       "id": "g",
+       "label": "the guard",
+       "sub": "rises with each"
+      },
+      {
+       "id": "rise",
+       "label": "the rise",
+       "sub": "at the depot"
+      },
+      {
+       "id": "mend",
+       "label": "the mend",
+       "sub": "40% to 90%"
+      },
+      {
+       "id": "drops",
+       "label": "drops",
+       "sub": "where it fell"
+      }
+     ],
+     "links": [
+      {
+       "from": "e",
+       "to": "site",
+       "label": "the next rises"
+      },
+      {
+       "from": "site",
+       "to": "g",
+       "label": "its guard"
+      },
+      {
+       "from": "e",
+       "to": "pay",
+       "label": "each take"
+      },
+      {
+       "from": "e",
+       "to": "rise",
+       "label": "when it falls"
+      },
+      {
+       "from": "rise",
+       "to": "mend",
+       "label": "under 40%"
+      },
+      {
+       "from": "e",
+       "to": "drops",
+       "label": "a tank falls"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "What a take pays",
+     "caption": "Table One's pay: a take pays 2, half the house's 4, because the first take is the hard one.",
+     "unit": "pay",
+     "bars": [
+      {
+       "label": "the house",
+       "value": 4
+      },
+      {
+       "label": "a take after it",
+       "value": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The loop, and what the rise changed",
+   "after": "*Fig. 1. The endless file:",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "One pillbox, one mend, one fall",
+     "caption": "UML sequence: the learner takes a pillbox, the next rises, its guard fires, the learner mends at its depot and, fallen, rises there.",
+     "lifelines": [
+      {
+       "id": "l",
+       "label": "the learner"
+      },
+      {
+       "id": "p",
+       "label": "the pillbox"
+      },
+      {
+       "id": "g",
+       "label": "its guard"
+      },
+      {
+       "id": "d",
+       "label": "the depot"
+      }
+     ],
+     "messages": [
+      {
+       "from": "l",
+       "to": "p",
+       "label": "take it: +2"
+      },
+      {
+       "from": "p",
+       "to": "l",
+       "label": "the next rises",
+       "reply": true
+      },
+      {
+       "from": "g",
+       "to": "l",
+       "label": "fire"
+      },
+      {
+       "from": "l",
+       "to": "d",
+       "label": "under 40%: mend"
+      },
+      {
+       "from": "d",
+       "to": "l",
+       "label": "at 90%: go on",
+       "reply": true
+      },
+      {
+       "from": "g",
+       "to": "l",
+       "label": "armor 0: fallen"
+      },
+      {
+       "from": "l",
+       "to": "d",
+       "label": "rise there, whole"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Pillboxes taken on P5, in 96 runs",
+     "caption": "Before the rise, 15 pillboxes in 96 runs; with the rise and the mend, 32.",
+     "unit": "taken",
+     "bars": [
+      {
+       "label": "before the rise",
+       "value": 15,
+       "note": "trial 0021"
+      },
+      {
+       "label": "with the rise",
+       "value": 32,
+       "note": "trial 0022"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Crates in the game",
+   "after": "*Fig. 4. Eight matches of naval",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A crate's life in game 13",
+     "caption": "UML activity: a tank destroyed on land with something aboard leaves a crate, taken within 1.2 tiles or gone after 60 seconds.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Destroyed on land",
+       "kind": "start"
+      },
+      {
+       "id": "c",
+       "label": "A crate where it fell",
+       "sub": "shells, ore, oil",
+       "kind": "action"
+      },
+      {
+       "id": "d2",
+       "label": "A tank within 1.2 tiles?",
+       "kind": "decision"
+      },
+      {
+       "id": "tk",
+       "label": "It takes what fits",
+       "kind": "action"
+      },
+      {
+       "id": "gone",
+       "label": "Gone after 60 s",
+       "sub": "CRATE_TICKS",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Done",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d2"
+      },
+      {
+       "from": "d2",
+       "to": "tk",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "gone",
+       "label": "no"
+      },
+      {
+       "from": "tk",
+       "to": "e"
+      },
+      {
+       "from": "gone",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Crates left, match by match",
+     "caption": "Fig. Four's crates: each of the eight matches left 18 to 29 of them, from 28 to 39 tanks killed.",
+     "unit": "crates",
+     "bars": [
+      {
+       "label": "seed 0",
+       "value": 22,
+       "note": "33 killed"
+      },
+      {
+       "label": "seed 1",
+       "value": 29,
+       "note": "38 killed"
+      },
+      {
+       "label": "seed 2",
+       "value": 22,
+       "note": "30 killed"
+      },
+      {
+       "label": "seed 3",
+       "value": 22,
+       "note": "30 killed"
+      },
+      {
+       "label": "seed 4",
+       "value": 18,
+       "note": "28 killed"
+      },
+      {
+       "label": "seed 5",
+       "value": 23,
+       "note": "29 killed"
+      },
+      {
+       "label": "seed 6",
+       "value": 20,
+       "note": "32 killed"
+      },
+      {
+       "label": "seed 7",
+       "value": 27,
+       "note": "39 killed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What the gauntlet says",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The gauntlet A/B, on calber",
+     "caption": "UML sequence: the A/B runs main's crucible and the branch's on all 24 files, 256 runs each; they read the same to the bit.",
+     "lifelines": [
+      {
+       "id": "ab",
+       "label": "the A/B"
+      },
+      {
+       "id": "main",
+       "label": "main's crucible"
+      },
+      {
+       "id": "br",
+       "label": "the branch's"
+      },
+      {
+       "id": "v",
+       "label": "the verdict"
+      }
+     ],
+     "messages": [
+      {
+       "from": "ab",
+       "to": "main",
+       "label": "24 files, 256 runs"
+      },
+      {
+       "from": "main",
+       "to": "ab",
+       "label": "its reads",
+       "reply": true
+      },
+      {
+       "from": "ab",
+       "to": "br",
+       "label": "the same 24 files"
+      },
+      {
+       "from": "br",
+       "to": "ab",
+       "label": "its reads",
+       "reply": true
+      },
+      {
+       "from": "ab",
+       "to": "v",
+       "label": "compare"
+      },
+      {
+       "from": "v",
+       "to": "ab",
+       "label": "same to the bit",
+       "reply": true
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "treadcore's tests, all passing",
+     "caption": "treadcore's workspace passes: the sim's 76 tests, two of them new, the brain's 203, one new, and the client's 34.",
+     "unit": "tests",
+     "bars": [
+      {
+       "label": "the sim",
+       "value": 76,
+       "note": "two new"
+      },
+      {
+       "label": "the brain",
+       "value": 203,
+       "note": "one new"
+      },
+      {
+       "label": "the client",
+       "value": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Paul's to decide",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Paul's four",
+     "caption": "Section Seven's four: the merge done, P5 into training, the crate detour's weight left to Paul, and the revive's price decided.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Merged: #1, then #2"
+      },
+      {
+       "icon": "gpu",
+       "label": "P5 into training"
+      },
+      {
+       "icon": "scale",
+       "label": "crate_reach: his to set"
+      },
+      {
+       "icon": "check",
+       "label": "First to the wreck"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "After the merge, 3 December",
+     "caption": "UML sequence: Paul merges both, the planner replays the CPU line onto game 13, and the islands build the NEAR home by 16:02.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "main",
+       "label": "treadcore main"
+      },
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "isl",
+       "label": "the GPU islands"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "main",
+       "label": "merge #1, then #2"
+      },
+      {
+       "from": "main",
+       "to": "plan",
+       "label": "game 13"
+      },
+      {
+       "from": "plan",
+       "to": "main",
+       "label": "the CPU line replayed"
+      },
+      {
+       "from": "plan",
+       "to": "isl",
+       "label": "brain-2: drain, 14:01"
+      },
+      {
+       "from": "isl",
+       "to": "plan",
+       "label": "16:02: NEAR home built",
+       "reply": true
+      },
+      {
+       "from": "isl",
+       "to": "plan",
+       "label": "24 floors held",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "*Table I. crucible's endless file",
+   "done": "crucible's endless file, value by value",
+   "next": "game 13's crates in treadcore",
+   "icon": "box"
+  },
+  {
+   "after": "Before the rise, a run's takes stopped",
+   "done": "with the rise and the mend, 32, not 15",
+   "next": "the siege, from the trial film",
+   "icon": "film"
+  }
+ ],
+ "update": "Later work changed parts of this story. *Ready before the Fight*, also of 3 December, replaced the endless file's mend under 40% with READY, which sends the learner home to rearm as well as mend: on P5 the house falls in the same 15 runs, and the generations then take 68 pillboxes against 32, M0082 23 against 8. The weight `crate_reach` did not stay 10: orrery's auto mode promoted 2.5 on 3 December, its census reading +2.64 ± 1.00, while the backlog listed it as Paul's, and *Where the Tank Looks* (4 December) and the plan's D6 still ask him to confirm 2.5, keep 10, set 0, or ask for a wider census. P5 is not yet in training: the plan's D9 moves P1 to P5 into crucible's `gauntlet/` after G1."
+}

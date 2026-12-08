@@ -1,0 +1,81 @@
+[
+ {
+  "after": "*Table II. Game 13 in treadcore.*",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A crate in game 13",
+    "caption": "A tank destroyed on land leaves its shells and its squad's material, ore and oil, for any tank near, for a minute.",
+    "panels": [
+     {"icon": "tank", "label": "Destroyed on land"},
+     {"icon": "box", "label": "Shells, ore, oil"},
+     {"icon": "people", "label": "Any tank within\n1.2 tiles"},
+     {"icon": "clock", "label": "Gone after\n60 s"}
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Game 13's reaches, in tiles",
+    "caption": "A crate is taken within 1.2 tiles; the Commander goes for one within crate_reach, 10 tiles, of a range up to 30.",
+    "unit": "tiles",
+    "bars": [
+     {"label": "a crate's reach", "value": 1.2},
+     {"label": "crate_reach", "value": 10},
+     {"label": "its range's top", "value": 30}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Before the rise, a run's takes stopped at the house",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Most pillboxes in one run",
+    "caption": "Before the rise no run took two pillboxes; with the rise and the mend, a run took up to four.",
+    "unit": "in a run",
+    "bars": [
+     {"label": "before the rise", "value": 1},
+     {"label": "with the rise", "value": 4}
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Where the loop begins",
+    "caption": "Five generations never take the house and take nothing after it: the endless loop begins only where the stages end.",
+    "panels": [
+     {"icon": "house", "label": "Never take the house"},
+     {"icon": "cross", "label": "Take nothing after"},
+     {"icon": "flag", "label": "The loop starts there"}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A match kills 28 to 39 tanks",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "First to the wreck gets it",
+    "caption": "Why most takes go to the fallen tank's own side: the ally reviving the wreck stands on its crate and leaves full.",
+    "panels": [
+     {"icon": "people", "label": "Ally mends the wreck"},
+     {"icon": "box", "label": "Stands on its crate"},
+     {"icon": "check", "label": "Rescuer leaves full"},
+     {"icon": "cross", "label": "Rescued comes back empty"}
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The census of the detour",
+    "caption": "Turning the crate detour off read +2.71 ± 1.73 over 55 seeds, inside the noise, so the weight stayed 10.",
+    "panels": [
+     {"icon": "gear", "label": "crate_reach 0\nagainst 10"},
+     {"icon": "scale", "label": "+2.71 ± 1.73"},
+     {"icon": "dice", "label": "Inside the noise"},
+     {"icon": "lock", "label": "Stays 10: Paul's"}
+    ]
+   }
+  ]
+ }
+]
