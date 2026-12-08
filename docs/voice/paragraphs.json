@@ -1,0 +1,721 @@
+[
+ {
+  "after": "**tiny-voca has no GPU road.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "CoreML refused; the CPU served",
+    "caption": "CoreML refused tiny-voca on every compute unit, for its unbounded dimensions; on the M1's CPU it runs at 43 to 59 times real time.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "CoreML: refused"
+     },
+     {
+      "icon": "cross",
+      "label": "Unbounded dimensions"
+     },
+     {
+      "icon": "cpu",
+      "label": "The CPU instead"
+     },
+     {
+      "icon": "check",
+      "label": "43× to 59×"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "tiny-voca, times real time",
+    "caption": "Its card claims 322 times on four threads of some other machine; the M1 gives 43 to 59 times by threads, and 34 on one.",
+    "unit": "×",
+    "bars": [
+     {
+      "label": "card's claim",
+      "value": 322,
+      "note": "another machine"
+     },
+     {
+      "label": "M1, most",
+      "value": 59
+     },
+     {
+      "label": "M1, least",
+      "value": 43
+     },
+     {
+      "label": "M1, one thread",
+      "value": 34
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**MLX does run on the GPU, and it is the whole of the speed.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "MLX: the GPU is the speed",
+    "caption": "On MLX's CPU device KittenTTS nano did not finish a sentence in five minutes; on the GPU it takes about a second.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "MLX CPU: unfinished"
+     },
+     {
+      "icon": "gpu",
+      "label": "MLX GPU: a second"
+     },
+     {
+      "icon": "loop",
+      "label": "One process a film"
+     },
+     {
+      "icon": "disk",
+      "label": "Every line cached"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "What a first call costs",
+    "caption": "A first call took 34 s once, in a fresh environment, and about 6 s in every new process after, so a film is spoken in one process.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "fresh environment",
+      "value": 34,
+      "note": "once"
+     },
+     {
+      "label": "each new process",
+      "value": 6,
+      "note": "about"
+     },
+     {
+      "label": "a warm sentence",
+      "value": 1,
+      "note": "about"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Every engine reads chess squares and ordinary numbers; none reads a code.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Squares yes, codes no",
+    "caption": "Whisper heard every engine say squares and ordinary numbers right; a code and the alphabet came out wrong.",
+    "panels": [
+     {
+      "icon": "chess",
+      "label": "g1 to f3: right"
+     },
+     {
+      "icon": "chart",
+      "label": "0.843: right"
+     },
+     {
+      "icon": "cross",
+      "label": "M0083: wrong"
+     },
+     {
+      "icon": "cross",
+      "label": "Alphabet: nonsense"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The first row is the narrator's rule 3",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A code is spelled first",
+    "caption": "The first row is the narrator's rule 3: a code is spelled before an engine sees it.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "M0083"
+     },
+     {
+      "icon": "gear",
+      "label": "Spelled first"
+     },
+     {
+      "icon": "speaker",
+      "label": "M zero zero eight three"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What a viewer of a lab report's film gets",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Words a minute, as delivered",
+    "caption": "What a viewer gets is 124 to 136 words a minute, words divided by length, against the 150 the films are timed at.",
+    "unit": "a minute",
+    "bars": [
+     {
+      "label": "endless",
+      "value": 124,
+      "note": "377 words in 3:03"
+     },
+     {
+      "label": "process",
+      "value": 131,
+      "note": "1,671 in 12:44"
+     },
+     {
+      "label": "hearth-house",
+      "value": 136,
+      "note": "1,050 in 7:44"
+     }
+    ],
+    "note": "The films are timed at 150 a minute."
+   },
+   {
+    "kind": "story",
+    "title": "Why fewer than 150",
+    "caption": "The breaths and the scenes held longer for their pictures bring 150 down to what is heard.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "0.8 s breath before"
+     },
+     {
+      "icon": "clock",
+      "label": "1.8 s breath after"
+     },
+     {
+      "icon": "film",
+      "label": "Held for pictures"
+     },
+     {
+      "icon": "speaker",
+      "label": "Heard: 124 to 136"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The voices' own paces bracket 150**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Each voice's own pace",
+    "caption": "The voices' own paces on the 56 words of process's cold open bracket the films' 150.",
+    "unit": "a minute",
+    "bars": [
+     {
+      "label": "Kokoro, English woman",
+      "value": 198
+     },
+     {
+      "label": "Kokoro, American man",
+      "value": 166
+     },
+     {
+      "label": "tiny-voca newsreader",
+      "value": 155
+     },
+     {
+      "label": "KittenTTS",
+      "value": 132,
+      "note": "132 to 135"
+     },
+     {
+      "label": "tiny-voca storyteller",
+      "value": 123
+     }
+    ],
+    "note": "The films are timed at 150 a minute."
+   },
+   {
+    "kind": "story",
+    "title": "Slowest hurries, fastest waits",
+    "caption": "The slowest voice needs 1.22 times to keep up; the fastest leaves silence.",
+    "panels": [
+     {
+      "icon": "speaker",
+      "label": "Slowest: 123"
+     },
+     {
+      "icon": "gear",
+      "label": "Sped up 1.22 times"
+     },
+     {
+      "icon": "speaker",
+      "label": "Fastest: 198"
+     },
+     {
+      "icon": "clock",
+      "label": "Leaves silence"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **The words are the film's.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Rules one to three",
+    "caption": "Rules 1 to 3: the film's own words, one voice a film in rotation, and a code spelled as a person says it.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "The film's own words"
+     },
+     {
+      "icon": "loop",
+      "label": "One voice a film"
+     },
+     {
+      "icon": "speaker",
+      "label": "Codes spelled out"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Rules four and five",
+    "caption": "Rules 4 and 5: every voiced film recorded beside it, models pinned and read offline, every line cached.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Recorded beside it"
+     },
+     {
+      "icon": "pin",
+      "label": "Models pinned"
+     },
+     {
+      "icon": "lock",
+      "label": "Read offline"
+     },
+     {
+      "icon": "loop",
+      "label": "Lines cached"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A line that still does not fit starts late",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Late, leveled, joined",
+    "caption": "A line that still does not fit starts late, by a recorded amount; the track is leveled to −16 LUFS and joined as AAC.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Starts late, not over"
+     },
+     {
+      "icon": "document",
+      "label": "Lateness recorded"
+     },
+     {
+      "icon": "wave",
+      "label": "Leveled to −16 LUFS"
+     },
+     {
+      "icon": "film",
+      "label": "Picture not re-encoded"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "is the still of the sound track.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "hear: the sound's still",
+    "caption": "Kokoro dropped words without a sound, so Whisper listens to each line's stretch and scores it against the words given.",
+    "panels": [
+     {
+      "icon": "speaker",
+      "label": "Kokoro drops a word"
+     },
+     {
+      "icon": "eye",
+      "label": "Watching misses it"
+     },
+     {
+      "icon": "search",
+      "label": "Whisper hears each line"
+     },
+     {
+      "icon": "check",
+      "label": "Scored against words"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The first was *endless*, 3:03**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "endless's 40 captions",
+    "caption": "The first spoken kit, endless, read by Kokoro's American woman: 40 captions, 17 sped up and 18 eased.",
+    "unit": "captions",
+    "bars": [
+     {
+      "label": "captions",
+      "value": 40
+     },
+     {
+      "label": "sped up",
+      "value": 17
+     },
+     {
+      "label": "eased",
+      "value": 18
+     }
+    ],
+    "note": "Latest start: 1.85 s late, one caption."
+   }
+  ]
+ },
+ {
+  "after": "The three were short titles:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three short titles, misheard",
+    "caption": "The three lines heard worst were short titles; one is a fault worth a lexicon line.",
+    "panels": [
+     {
+      "icon": "speaker",
+      "label": "siege → nlicage"
+     },
+     {
+      "icon": "speaker",
+      "label": "stages → state is"
+     },
+     {
+      "icon": "speaker",
+      "label": "trace → race"
+     },
+     {
+      "icon": "wrench",
+      "label": "A lexicon line"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "27. White, Queen c6 to c8, checkmate.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A move, said in full",
+    "caption": "A move is said in full from the recording alone: the number on White's turn, the side, the piece, from and to, and what it does.",
+    "panels": [
+     {
+      "icon": "chess",
+      "label": "Number on White's turn"
+     },
+     {
+      "icon": "people",
+      "label": "The side and piece"
+     },
+     {
+      "icon": "map",
+      "label": "From and to"
+     },
+     {
+      "icon": "flag",
+      "label": "Takes, check or mate"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "43.5 s in all, 1,043 frames",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Each beat as long as its call",
+    "caption": "Five beats of the test film, each as long as its words: the count, the longest, 10.52 s.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "ply 28",
+      "value": 2.8
+     },
+     {
+      "label": "ply 29",
+      "value": 4.22
+     },
+     {
+      "label": "ply 30",
+      "value": 3.02
+     },
+     {
+      "label": "the count",
+      "value": 10.52
+     },
+     {
+      "label": "ply 32",
+      "value": 3.44
+     }
+    ],
+    "note": "The count: 10.52 s. In all: 43.5 s."
+   },
+   {
+    "kind": "story",
+    "title": "The test film, heard back",
+    "caption": "Nine lines in three voices, none late; Whisper heard 6.6 % of the words wrong.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Nine lines, none late"
+     },
+     {
+      "icon": "speaker",
+      "label": "Knight → night"
+     },
+     {
+      "icon": "speaker",
+      "label": "pawn d → pondy"
+     },
+     {
+      "icon": "chart",
+      "label": "6.6 % heard wrong"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The cost is length.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A move's hold, before and called",
+    "caption": "The montage held a quiet move 0.80 s and dull stretches 0.30 s; called in full, a move is 2.5 to 4 s.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "dull stretch",
+      "value": 0.3
+     },
+     {
+      "label": "quiet move",
+      "value": 0.8
+     },
+     {
+      "label": "called, shortest",
+      "value": 2.5
+     },
+     {
+      "label": "called, longest",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A game of 60 plies",
+    "caption": "A game of 60 plies that ran in about a minute now takes three or four; the trailer calls only the moves it names.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Was about a minute"
+     },
+     {
+      "icon": "clock",
+      "label": "Now three or four"
+     },
+     {
+      "icon": "film",
+      "label": "Trailer: named moves"
+     },
+     {
+      "icon": "disk",
+      "label": "Silent master kept"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Tested on montage 6, not made again.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Montage 6, narrated",
+    "caption": "The narrator was run on montage 6 with its fourteen chapter marks as lines: none late, the film's 156.9 s unchanged.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "Montage 6: 156.9 s"
+     },
+     {
+      "icon": "list",
+      "label": "14 chapter marks"
+     },
+     {
+      "icon": "speaker",
+      "label": "14 lines, none late"
+     },
+     {
+      "icon": "check",
+      "label": "Length kept"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What a person would not read aloud is left to the eye**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Said as a person says it",
+    "caption": "Tables, code and the references were left to the eye; Fig. is said Figure, a path as its words, −9.4 as minus 9.4.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Tables, code: the eye"
+     },
+     {
+      "icon": "document",
+      "label": "Fig. said Figure"
+     },
+     {
+      "icon": "map",
+      "label": "A path: its words"
+     },
+     {
+      "icon": "chart",
+      "label": "−9.4: minus 9.4"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The first was *endless*:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The first spoken read-along",
+    "caption": "The first spoken read-along: 35 blocks, 26 spoken, 16:46 and 23 MB, read by Kokoro's American woman, no line late.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "35 blocks, 26 spoken"
+     },
+     {
+      "icon": "film",
+      "label": "16:46, 23 MB"
+     },
+     {
+      "icon": "speaker",
+      "label": "Kokoro's American woman"
+     },
+     {
+      "icon": "check",
+      "label": "No line late"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Two fixes it brought",
+    "caption": "The silent 16 s at the end now stops after three seconds, and a limiter at −2 dBFS holds the +1.0 dB peak down.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "16 s silent end"
+     },
+     {
+      "icon": "check",
+      "label": "Now stops after 3 s"
+     },
+     {
+      "icon": "wave",
+      "label": "Peak +1.0 dB"
+     },
+     {
+      "icon": "shield",
+      "label": "Limiter at −2 dBFS"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**This was the first read-along, and it was not the last.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The first, not the last",
+    "caption": "Later the same day Paul asked for the films zoomed and everything read; the read-along became the standard.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "The first: endless"
+     },
+     {
+      "icon": "person",
+      "label": "Paul: zoom the films"
+     },
+     {
+      "icon": "speaker",
+      "label": "Everything read"
+     },
+     {
+      "icon": "star",
+      "label": "The standard"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The game is not touched.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The game is not touched",
+    "caption": "Cargo still builds orrery with no dependencies; the voice is a dependency of the films, and the Makefile, README and directive say so.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "cargo: no dependencies"
+     },
+     {
+      "icon": "film",
+      "label": "Films need the voice"
+     },
+     {
+      "icon": "document",
+      "label": "Makefile, README, directive"
+     }
+    ]
+   }
+  ]
+ }
+]

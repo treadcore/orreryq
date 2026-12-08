@@ -69,6 +69,7 @@ hearth-soak|The Soak|Orreryq · the fleet · full tilt's hot day, last night's c
 local-signing|The Same Application Tomorrow|Orreryq · the console on a Mac · a signing identity of its own, and why macOS called every machine unreachable
 orreryq|The Orrery Q Process|Orreryq · the whole · every page, one CPU and one GPU generation traced, the net, the watts and where to step in
 film|A Film Beside Every Report|Orreryq · documentation · narration-timed film scripts, one storyboard drawn twice, recordings reenacted, and a standing directive
+voice|A Voice for Every Film|Orreryq · the films · a narrator on the Mac's GPU
 scalars|Winning Scalars|Orreryq · the search and the islands · the one dial that wins, the test that held it, and the island a migrant emptied
 navigation|The Screen That Moved by Itself|Orreryq · the console · one table of pages, a navigator only a hand moves, a held queue, and the flags that close themselves
 known-tree|The Known Tree|Orreryq · Parliament Chess · the book as a B-tree, the tree the nets actually played, its branches named, and what a table of solved positions would and would not buy

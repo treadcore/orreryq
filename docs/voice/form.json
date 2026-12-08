@@ -1,0 +1,1659 @@
+{
+ "name": "voice",
+ "category": "the-films",
+ "series_title": "A Voice for Every Film",
+ "one_line": "How three small speech engines on the Mac give every film and report page a voice, spoken at the film's own seconds.",
+ "prereqs": [
+  "film",
+  "line-film"
+ ],
+ "keywords": [
+  "text-to-speech",
+  "Kokoro-82M",
+  "KittenTTS",
+  "tiny-voca-english",
+  "MLX",
+  "narration",
+  "Whisper",
+  "read-along"
+ ],
+ "tldr": "Three small engines speak orrery's films on the M1: Kokoro-82M and KittenTTS nano on the GPU through MLX, at 8 and 14 times real time, and tiny-voca-english on the CPU at 55 times. Each caption is spoken from its own second and fitted to its room, so a film keeps its length; a card or a chess move holds until its words are said, and no export goes out silent.",
+ "question": "How can orrery's silent films be given a voice on the Mac, spoken at their own seconds, for every export to YouTube?",
+ "summary": "Every film orrery had made was silent. Measured on an M1 with 16 GB, three engines were kept: tiny-voca-english on the CPU through ONNX Runtime at 55 times real time (CoreML refused it on every compute unit), and KittenTTS nano at 14 times and Kokoro-82M at 8 times on the GPU through MLX; on MLX's CPU device, KittenTTS did not finish one sentence in five minutes. None of them reads a code, so the narrator spells a code first. The films are timed at 150 words a minute and deliver 124 to 136; the voices' own paces run from 123 to 198, so each caption is sped up or eased to fit its room. The first spoken kit, *endless*, placed 40 captions in its film of 183 s, the latest 1.85 s late, at −16.6 LUFS, with 5.3 % of its words heard wrong by Whisper. A Parliament Chess test film of 43.5 s called every move in three voices with no line late, at the cost of chess films three to four times longer. The first spoken read-along, *endless*'s page, ran 16 minutes 46 seconds with no line late. `make voice` sets the narrator up, in 55 s with the models present, and every export asks for it first.",
+ "passes": [
+  {
+   "text": "Our computer makes little movies about what it finds out, but the movies were always quiet: the words just slid by in a corner, and nobody read them out. Paul asked for voices. Now three small talking programs live on the Mac, and they take turns: each movie gets its own voice and keeps it. The voice reads each line of words just when it shows up; if it talks too slowly, it hurries a little, and if it is too quick, it slows down a little, so the movie stays the same length. In the chess movies, every move is said out loud, and the board waits until the voice has finished. No movie goes out to YouTube without its voice, and a report's page can now read itself to you as it scrolls.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Silent films, given a voice",
+     "caption": "The big picture: the films were silent, Paul asked for voices, and now each film is spoken in a voice it keeps.",
+     "panels": [
+      {
+       "icon": "film",
+       "label": "Films were silent"
+      },
+      {
+       "icon": "person",
+       "label": "Paul asks for voices"
+      },
+      {
+       "icon": "speaker",
+       "label": "Three voices on the Mac"
+      },
+      {
+       "icon": "loop",
+       "label": "Each film keeps its voice"
+      },
+      {
+       "icon": "check",
+       "label": "Nothing goes out silent"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What goes in, and what comes out",
+     "caption": "A second picture: the film's own captions go in, each is said at its own second and fitted, and the same film comes out spoken.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "The film's own captions"
+      },
+      {
+       "icon": "clock",
+       "label": "Each at its own second"
+      },
+      {
+       "icon": "speaker",
+       "label": "Sped up or eased to fit"
+      },
+      {
+       "icon": "film",
+       "label": "Same film, now spoken"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Every film orrery made was silent: its narration scrolled in a corner for whoever would read it aloud. On 6 December Paul asked for a small text-to-speech engine on the Mac's GPU, heard four, and asked for them in every film for YouTube, in a rotation of voices, with every Parliament Chess move called. Three engines were measured and kept: Kokoro and KittenTTS on the GPU, tiny-voca on the CPU. A narrator in its own Python reads the captions the film already wrote, in the film's own voice from the rotation, a code spelled out first. Each caption is spoken from its own second and sped up or eased to fit before the next, so a film keeps its length; a card, or a chess move, holds until its words are said. Whisper listens back for words said wrong, and `make voice` makes the narrator a dependency: nothing goes out silent.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the narrator, and for what",
+     "caption": "UML use cases, the outside: Paul, the film scripts, the read-along and Whisper, and what each uses the narrator for.",
+     "system": "the narrator, tools/voice",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "films",
+       "label": "the film scripts",
+       "side": "left"
+      },
+      {
+       "id": "page",
+       "label": "the read-along",
+       "side": "right"
+      },
+      {
+       "id": "wh",
+       "label": "Whisper",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "setup",
+       "label": "Set it up: make voice"
+      },
+      {
+       "id": "kit",
+       "label": "Speak a report's film"
+      },
+      {
+       "id": "chess",
+       "label": "Call every chess move"
+      },
+      {
+       "id": "mont",
+       "label": "Narrate a montage"
+      },
+      {
+       "id": "read",
+       "label": "Read a page aloud"
+      },
+      {
+       "id": "hear",
+       "label": "Hear each line back"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "setup"
+      ],
+      [
+       "films",
+       "kit"
+      ],
+      [
+       "films",
+       "chess"
+      ],
+      [
+       "films",
+       "mont"
+      ],
+      [
+       "page",
+       "read"
+      ],
+      [
+       "wh",
+       "hear"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A film's captions, spoken",
+     "caption": "UML activity, one level in: the narrator is asked for first, each caption is spoken and fitted, a line that cannot fit starts late, and the track is joined.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the kit's captions",
+       "kind": "start"
+      },
+      {
+       "id": "ready",
+       "label": "narrator ready?",
+       "kind": "decision"
+      },
+      {
+       "id": "speak",
+       "label": "speak each caption",
+       "kind": "action"
+      },
+      {
+       "id": "fit",
+       "label": "fit it to its room",
+       "kind": "action"
+      },
+      {
+       "id": "fits",
+       "label": "fits?",
+       "kind": "decision"
+      },
+      {
+       "id": "late",
+       "label": "start late, record it",
+       "kind": "action"
+      },
+      {
+       "id": "mux",
+       "label": "level, limit, mux",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "spoken film, or none",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "ready"
+      },
+      {
+       "from": "ready",
+       "to": "speak",
+       "label": "yes"
+      },
+      {
+       "from": "ready",
+       "to": "e",
+       "label": "no: nothing written"
+      },
+      {
+       "from": "speak",
+       "to": "fit"
+      },
+      {
+       "from": "fit",
+       "to": "fits"
+      },
+      {
+       "from": "fits",
+       "to": "mux",
+       "label": "yes"
+      },
+      {
+       "from": "fits",
+       "to": "late",
+       "label": "no"
+      },
+      {
+       "from": "late",
+       "to": "mux"
+      },
+      {
+       "from": "mux",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The narrator, `tools/voice/voice.py`, runs in its own uv environment; `film.py` knows only its verbs. An engine's speed is its real-time factor, x = S ÷ W, where S is the seconds of speech made and W the wall-clock seconds taken: tiny-voca, 9.8 ÷ 0.178 ≈ 55 on the CPU; Kokoro, 9.2 ÷ 1.1 ≈ 8 on the GPU. A caption is fitted to its room: v = min(H, max(L, a ÷ (0.94 × r))), where v is the speed, a the line's length at its own pace, r the seconds to the next caption (at least 0.3), and H and L the narrator's MAX_SPEED and MIN_SPEED; within 0.04 of 1 it is said as it is, and a line that still does not fit starts late. A film's delivered pace is p = 60 × N ÷ T, for N words in T seconds: *endless*, 377 in 183, gives 124. The track is leveled to −16 LUFS and limited under −2 dBFS.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The narrator's parts, and what each hands on",
+     "caption": "UML components, two levels in: the film scripts, the narrator in its own Python, its lexicon and ledger, the engines and FFmpeg.",
+     "system": "orrery on the M1",
+     "parts": [
+      {
+       "id": "films",
+       "label": "film scripts",
+       "sub": "plain Python"
+      },
+      {
+       "id": "run",
+       "label": "tools/voice/run",
+       "sub": "a shell line"
+      },
+      {
+       "id": "voice",
+       "label": "voice.py",
+       "sub": "the narrator, uv"
+      },
+      {
+       "id": "lex",
+       "label": "lexicon.tsv",
+       "sub": "words, as said"
+      },
+      {
+       "id": "led",
+       "label": "voices.json",
+       "sub": "the ledger"
+      },
+      {
+       "id": "eng",
+       "label": "three engines",
+       "sub": "MLX GPU, ONNX CPU"
+      },
+      {
+       "id": "ff",
+       "label": "FFmpeg",
+       "sub": "level, AAC"
+      }
+     ],
+     "links": [
+      {
+       "from": "films",
+       "to": "run",
+       "label": "captions"
+      },
+      {
+       "from": "run",
+       "to": "voice",
+       "label": "runs it"
+      },
+      {
+       "from": "voice",
+       "to": "lex",
+       "label": "words"
+      },
+      {
+       "from": "voice",
+       "to": "led",
+       "label": "voice"
+      },
+      {
+       "from": "voice",
+       "to": "eng",
+       "label": "text, speed"
+      },
+      {
+       "from": "voice",
+       "to": "ff",
+       "label": "narration.wav"
+      }
+     ],
+     "formulas": [
+      [
+       "x = S ÷ W",
+       "real-time factor: speech seconds over wall seconds"
+      ],
+      [
+       "v = min(H, max(L, a ÷ (0.94 × r)))",
+       "a caption's speed, fitted to its room r"
+      ],
+      [
+       "p = 60 × N ÷ T",
+       "words a minute: N words in T seconds"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One caption, from its words to the track",
+     "caption": "UML sequence, the innermost level: one caption spoken, measured, spoken again at its fitted speed, joined to the film, and heard back.",
+     "lifelines": [
+      {
+       "id": "film",
+       "label": "film.py"
+      },
+      {
+       "id": "voice",
+       "label": "voice.py"
+      },
+      {
+       "id": "eng",
+       "label": "an engine"
+      },
+      {
+       "id": "ff",
+       "label": "FFmpeg"
+      },
+      {
+       "id": "wh",
+       "label": "Whisper"
+      }
+     ],
+     "messages": [
+      {
+       "from": "film",
+       "to": "voice",
+       "label": "caption, room r"
+      },
+      {
+       "from": "voice",
+       "to": "eng",
+       "label": "words, at speed 1"
+      },
+      {
+       "from": "eng",
+       "to": "voice",
+       "label": "a seconds of speech",
+       "reply": true
+      },
+      {
+       "from": "voice",
+       "to": "eng",
+       "label": "again, at speed v"
+      },
+      {
+       "from": "eng",
+       "to": "voice",
+       "label": "the fitted line",
+       "reply": true
+      },
+      {
+       "from": "voice",
+       "to": "ff",
+       "label": "the track: level, limit"
+      },
+      {
+       "from": "ff",
+       "to": "film",
+       "label": "the film with its voice",
+       "reply": true
+      },
+      {
+       "from": "voice",
+       "to": "wh",
+       "label": "each line's stretch"
+      },
+      {
+       "from": "wh",
+       "to": "voice",
+       "label": "words heard, scored",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "v = a ÷ (0.94 × r), held to [L, H]",
+       "the speed, before and within the limits"
+      ],
+      [
+       "|v − 1| < 0.04 → said at speed 1",
+       "near enough is left as it is"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Measured on the M1, with 16 GB and macOS 26.7: each engine reading the same sentence warm, its first call, which compiles the Metal kernels, timed apart; five sentences an engine, written down by Whisper base; the paces set in the code, and the words a minute three films deliver, their words divided by their length; each voice's own pace on the 56 words of *process*'s cold open; and the first spoken kit, *endless*, its 40 captions placed and each line scored by Whisper base. The chess calls were measured in one test film of 43.5 s, the montage narrator on montage 6, and the spoken read-along on *endless*'s page.",
+  "table": {
+   "head": [
+    "What",
+    "Measured",
+    "Section"
+   ],
+   "rows": [
+    [
+     "tiny-voca-english, CPU (ONNX)",
+     "55× real time; 178 ms for 9.8 s of speech",
+     "II"
+    ],
+    [
+     "KittenTTS nano 0.8, GPU (MLX)",
+     "14×; 897 ms for 12.7 s",
+     "II"
+    ],
+    [
+     "Kokoro-82M, GPU (MLX, bf16)",
+     "8×; 1.1 s for 9.2 s",
+     "II"
+    ],
+    [
+     "A lab report's film, as delivered",
+     "124 to 136 words a minute",
+     "III"
+    ],
+    [
+     "The voices' own paces",
+     "123 to 198 words a minute",
+     "III"
+    ],
+    [
+     "*endless*'s kit",
+     "40 captions, latest 1.85 s late; 5.3 % of words heard wrong",
+     "V"
+    ],
+    [
+     "The chess test film",
+     "43.5 s, nine lines, none late; 6.6 % heard wrong",
+     "VI"
+    ],
+    [
+     "`make voice`, models present",
+     "55 s",
+     "IX"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Each engine's speed, once warm",
+    "caption": "Test data: each engine's speed once warm, in times real time, from the table of Section two.",
+    "unit": "× real time",
+    "bars": [
+     {
+      "label": "tiny-voca-english",
+      "value": 55,
+      "note": "CPU, ONNX Runtime"
+     },
+     {
+      "label": "KittenTTS nano",
+      "value": 14,
+      "note": "GPU, MLX"
+     },
+     {
+      "label": "Kokoro-82M",
+      "value": 8,
+      "note": "GPU, MLX"
+     },
+     {
+      "label": "KittenTTS mini",
+      "value": 5,
+      "note": "GPU, MLX"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Speed each voice needs to keep 150",
+    "caption": "A computation: the speed each voice would need to keep the films' one hundred fifty words a minute, the pace set over the pace measured.",
+    "unit": "times",
+    "bars": [
+     {
+      "label": "Kokoro, English woman",
+      "value": 0.76,
+      "note": "198 a minute"
+     },
+     {
+      "label": "Kokoro, American woman",
+      "value": 0.83,
+      "note": "181"
+     },
+     {
+      "label": "Kokoro, English man",
+      "value": 0.85,
+      "note": "177"
+     },
+     {
+      "label": "Kokoro, American man",
+      "value": 0.9,
+      "note": "166"
+     },
+     {
+      "label": "tiny-voca, assistant",
+      "value": 0.97,
+      "note": "155, as the newsreader"
+     },
+     {
+      "label": "tiny-voca, storyteller",
+      "value": 1.01,
+      "note": "148"
+     },
+     {
+      "label": "KittenTTS, slowest",
+      "value": 1.14,
+      "note": "132; its fastest 135"
+     },
+     {
+      "label": "tiny-voca, storyteller",
+      "value": 1.22,
+      "note": "123: the report's 1.22"
+     }
+    ],
+    "note": "Over 1, a voice is sped up; under 1, eased."
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured speeds in Section II's table, as in the table above. Fig. T2 is computed, not measured: the speed v = 150 ÷ p each voice would be read at to keep the films' 150 words a minute, where p is that voice's own pace on *process*'s cold open (Section III); the slowest, tiny-voca's second storyteller at 123, gives the report's 1.22. It is drawn before `fitted`'s 0.94 margin and before the narrator's MAX_SPEED and MIN_SPEED, whose values the report does not give, so a bar is the need, not the speed a line was said at."
+ },
+ "sections": [
+  {
+   "heading": "I. What was asked, in order",
+   "after": "| Paul | What it became |",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked, in order",
+     "caption": "The big picture of Section one: Paul's requests in order, from a small voice on the GPU to every film and chess move spoken.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "A small voice on the GPU"
+      },
+      {
+       "icon": "speaker",
+       "label": "A test, and the alphabet"
+      },
+      {
+       "icon": "people",
+       "label": "Four voices, four sayings"
+      },
+      {
+       "icon": "film",
+       "label": "Voices in every film"
+      },
+      {
+       "icon": "chess",
+       "label": "Moves called; the page read"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "Each request, and what it became",
+     "caption": "UML sequence of the requests: what Paul asked, and what each became, from three engines measured to the read-along spoken.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "pair",
+       "label": "the pair"
+      },
+      {
+       "id": "eng",
+       "label": "the engines"
+      },
+      {
+       "id": "films",
+       "label": "the films"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "a mini TTS, accelerated"
+      },
+      {
+       "from": "pair",
+       "to": "eng",
+       "label": "three installed, measured"
+      },
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "say the alphabet"
+      },
+      {
+       "from": "eng",
+       "to": "pair",
+       "label": "Kokoro: nearly nothing",
+       "reply": true
+      },
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "four sayings, four voices"
+      },
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "a rotation, in the films"
+      },
+      {
+       "from": "pair",
+       "to": "films",
+       "label": "the narrator; make voice"
+      },
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "the endless read-along"
+      },
+      {
+       "from": "pair",
+       "to": "films",
+       "label": "read in its report's voice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The engines, measured on an M1",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where each engine runs",
+     "caption": "UML components of Section two: Kokoro and KittenTTS run through MLX on the GPU, and tiny-voca through ONNX Runtime on the CPU, after CoreML refused it.",
+     "system": "an M1 with 16 GB",
+     "parts": [
+      {
+       "id": "kok",
+       "label": "Kokoro-82M",
+       "sub": "82 M weights, bf16"
+      },
+      {
+       "id": "kit",
+       "label": "KittenTTS",
+       "sub": "15 M and 80 M"
+      },
+      {
+       "id": "tv",
+       "label": "tiny-voca-english",
+       "sub": "4.5 M weights"
+      },
+      {
+       "id": "mlx",
+       "label": "mlx-audio on MLX",
+       "sub": "Metal kernels"
+      },
+      {
+       "id": "onnx",
+       "label": "ONNX Runtime",
+       "sub": "1.32"
+      },
+      {
+       "id": "gpu",
+       "label": "the M1's GPU",
+       "sub": "8× and 14×"
+      },
+      {
+       "id": "cpu",
+       "label": "the M1's CPU",
+       "sub": "55×"
+      }
+     ],
+     "links": [
+      {
+       "from": "kok",
+       "to": "mlx"
+      },
+      {
+       "from": "kit",
+       "to": "mlx"
+      },
+      {
+       "from": "mlx",
+       "to": "gpu",
+       "label": "runs"
+      },
+      {
+       "from": "tv",
+       "to": "onnx"
+      },
+      {
+       "from": "onnx",
+       "to": "cpu",
+       "label": "runs"
+      },
+      {
+       "from": "onnx",
+       "to": "gpu",
+       "label": "CoreML: refused"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The first call, before warm",
+     "caption": "The section's numbers: each engine's first call, in seconds, measured apart from its warm runs.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "tiny-voca-english",
+       "value": 0.38
+      },
+      {
+       "label": "KittenTTS nano",
+       "value": 2.2
+      },
+      {
+       "label": "KittenTTS mini",
+       "value": 3.7
+      },
+      {
+       "label": "Kokoro-82M",
+       "value": 6.5
+      }
+     ],
+     "note": "The first call compiles the Metal kernels; it was timed apart."
+    }
+   ]
+  },
+  {
+   "heading": "III. The pace: 110, 150, and what a viewer hears",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The paces in the code",
+     "caption": "The paces set in the code, in words a minute, against the one hundred ten Paul remembered.",
+     "unit": "a minute",
+     "bars": [
+      {
+       "label": "lab report films",
+       "value": 150,
+       "note": "film.py, Timeline"
+      },
+      {
+       "label": "Parliament captions",
+       "value": 170,
+       "note": "READ_WPM"
+      },
+      {
+       "label": "the page's read-along",
+       "value": 180,
+       "note": "page.html, WPM"
+      }
+     ],
+     "ref": {
+      "value": 110,
+      "label": "remembered: 110"
+     }
+    },
+    {
+     "kind": "story",
+     "title": "Why a film keeps its lengths",
+     "caption": "The idea of Section three: the voices' own paces bracket the films' pace, so each caption is fitted and the film keeps its length.",
+     "panels": [
+      {
+       "icon": "speaker",
+       "label": "Voices: 123 to 198 a minute"
+      },
+      {
+       "icon": "clock",
+       "label": "Captions at their own seconds"
+      },
+      {
+       "icon": "gear",
+       "label": "Sped up or eased"
+      },
+      {
+       "icon": "film",
+       "label": "The film keeps its length"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The narrator",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The narrator in its own Python",
+     "caption": "UML components of Section four: the plain film scripts reach the narrator through a shell line, and only the narrator's own Python holds the engines.",
+     "system": "tools and tools/voice",
+     "parts": [
+      {
+       "id": "scripts",
+       "label": "the film scripts",
+       "sub": "stdlib only"
+      },
+      {
+       "id": "run",
+       "label": "tools/voice/run",
+       "sub": "a shell line"
+      },
+      {
+       "id": "voice",
+       "label": "voice.py",
+       "sub": "five rules"
+      },
+      {
+       "id": "uv",
+       "label": "uv.lock",
+       "sub": "its own Python"
+      },
+      {
+       "id": "deps",
+       "label": "MLX, ONNX Runtime",
+       "sub": "and more: 1.4 GB"
+      }
+     ],
+     "links": [
+      {
+       "from": "scripts",
+       "to": "run"
+      },
+      {
+       "from": "run",
+       "to": "voice"
+      },
+      {
+       "from": "voice",
+       "to": "uv",
+       "label": "pinned by"
+      },
+      {
+       "from": "voice",
+       "to": "deps",
+       "label": "speaks through"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The narrator",
+   "after": "def fitted(vid, text, room):",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "fitted: a line spoken to fit its room",
+     "caption": "UML activity of the fitting: a line is said at its own pace, its speed set from its room, and said again only when that speed is not near one.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a caption, its room",
+       "kind": "start"
+      },
+      {
+       "id": "say",
+       "label": "speak it at speed 1",
+       "kind": "action",
+       "sub": "a seconds"
+      },
+      {
+       "id": "tgt",
+       "label": "target: 0.94 of the room",
+       "kind": "action",
+       "sub": "room at least 0.3 s"
+      },
+      {
+       "id": "sp",
+       "label": "speed: a over target",
+       "kind": "action",
+       "sub": "held to the limits"
+      },
+      {
+       "id": "near",
+       "label": "within 0.04 of 1?",
+       "kind": "decision"
+      },
+      {
+       "id": "keep",
+       "label": "keep speed 1",
+       "kind": "action"
+      },
+      {
+       "id": "again",
+       "label": "speak again at that speed",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the line and its speed",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "say"
+      },
+      {
+       "from": "say",
+       "to": "tgt"
+      },
+      {
+       "from": "tgt",
+       "to": "sp"
+      },
+      {
+       "from": "sp",
+       "to": "near"
+      },
+      {
+       "from": "near",
+       "to": "keep",
+       "label": "yes"
+      },
+      {
+       "from": "near",
+       "to": "again",
+       "label": "no"
+      },
+      {
+       "from": "keep",
+       "to": "e"
+      },
+      {
+       "from": "again",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. A lab report's kit, spoken",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "voiced: a kit read back into its film",
+     "caption": "UML sequence of Section five: every film script reaches the kit, which asks for the narrator first, narrates, joins the track, and names the voice.",
+     "lifelines": [
+      {
+       "id": "nf",
+       "label": "NAME_film.py"
+      },
+      {
+       "id": "yt",
+       "label": "film.youtube"
+      },
+      {
+       "id": "vd",
+       "label": "voiced"
+      },
+      {
+       "id": "nar",
+       "label": "the narrator"
+      }
+     ],
+     "messages": [
+      {
+       "from": "nf",
+       "to": "yt",
+       "label": "the kit"
+      },
+      {
+       "from": "yt",
+       "to": "vd",
+       "label": "captions, written as before"
+      },
+      {
+       "from": "vd",
+       "to": "nar",
+       "label": "voice_ready?"
+      },
+      {
+       "from": "nar",
+       "to": "vd",
+       "label": "ready, or nothing written",
+       "reply": true
+      },
+      {
+       "from": "vd",
+       "to": "nar",
+       "label": "narrate"
+      },
+      {
+       "from": "nar",
+       "to": "vd",
+       "label": "narration.wav, .json",
+       "reply": true
+      },
+      {
+       "from": "vd",
+       "to": "nar",
+       "label": "mux"
+      },
+      {
+       "from": "vd",
+       "to": "yt",
+       "label": "description: whose voice",
+       "reply": true
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "endless, its spoken kit",
+     "caption": "The section's numbers for endless: the film's length, the seconds spoken, and the time to make it, first and again with every line cached.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "the film",
+       "value": 183,
+       "note": "3:03"
+      },
+      {
+       "label": "spoken",
+       "value": 138
+      },
+      {
+       "label": "made, the first time",
+       "value": 40
+      },
+      {
+       "label": "made again, cached",
+       "value": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Parliament Chess: every move called",
+   "after": "**Three voices**",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Three voices in a Parliament Chess film",
+     "caption": "UML use cases of Section six: the narrator reads the cards and verdicts, each side's caller calls its moves, and the viewer learns the voices.",
+     "system": "a Parliament Chess film",
+     "actors": [
+      {
+       "id": "nar",
+       "label": "the narrator",
+       "side": "left"
+      },
+      {
+       "id": "white",
+       "label": "White's caller",
+       "side": "left"
+      },
+      {
+       "id": "black",
+       "label": "Black's caller",
+       "side": "right"
+      },
+      {
+       "id": "viewer",
+       "label": "the viewer",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "cards",
+       "label": "Read cards and captions"
+      },
+      {
+       "id": "verdict",
+       "label": "Say each count's verdict"
+      },
+      {
+       "id": "wm",
+       "label": "Call White's moves"
+      },
+      {
+       "id": "bm",
+       "label": "Call Black's moves"
+      },
+      {
+       "id": "learn",
+       "label": "Learn voices like colors"
+      }
+     ],
+     "links": [
+      [
+       "nar",
+       "cards"
+      ],
+      [
+       "nar",
+       "verdict"
+      ],
+      [
+       "white",
+       "wm"
+      ],
+      [
+       "black",
+       "bm"
+      ],
+      [
+       "viewer",
+       "learn"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Parliament Chess: every move called",
+   "after": "**A move holds as long as its call.**",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A move held as long as its call",
+     "caption": "UML sequence of the calls: the film is laid out, its lines measured in one batch, laid out again with each beat as long as its words, then drawn.",
+     "lifelines": [
+      {
+       "id": "lay",
+       "label": "the layout"
+      },
+      {
+       "id": "meas",
+       "label": "Voices.measure"
+      },
+      {
+       "id": "eng",
+       "label": "the engines"
+      },
+      {
+       "id": "draw",
+       "label": "the drawing"
+      }
+     ],
+     "messages": [
+      {
+       "from": "lay",
+       "to": "meas",
+       "label": "every line it will say"
+      },
+      {
+       "from": "meas",
+       "to": "eng",
+       "label": "spoken, in one batch"
+      },
+      {
+       "from": "eng",
+       "to": "meas",
+       "label": "each line's seconds",
+       "reply": true
+      },
+      {
+       "from": "meas",
+       "to": "lay",
+       "label": "lengths, cached",
+       "reply": true
+      },
+      {
+       "from": "lay",
+       "to": "draw",
+       "label": "laid out again: beat = call"
+      },
+      {
+       "from": "draw",
+       "to": "lay",
+       "label": "1,043 frames in 34 s",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. A montage, narrated",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "A card held for its words",
+     "caption": "The section's numbers: a chapter card and the how-to-read card, before the voice and now, each held until its words are said.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "chapter card, before",
+       "value": 3.0
+      },
+      {
+       "label": "chapter card, now",
+       "value": 8.2
+      },
+      {
+       "label": "how-to-read, before",
+       "value": 6
+      },
+      {
+       "label": "how-to-read, now",
+       "value": 20
+      }
+     ],
+     "note": "The how-to-read card's words were cut from 34 s."
+    },
+    {
+     "kind": "activity",
+     "title": "A montage, narrated",
+     "caption": "UML activity of Section seven: the narrator is asked for before the lock and the GPU, cards are held for their words, and clips keep their lengths.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a montage asked for",
+       "kind": "start"
+      },
+      {
+       "id": "ask",
+       "label": "narrator ready?",
+       "kind": "decision"
+      },
+      {
+       "id": "lock",
+       "label": "the lock, a GPU trace",
+       "kind": "action"
+      },
+      {
+       "id": "add",
+       "label": "add: a running clock",
+       "kind": "action"
+      },
+      {
+       "id": "still",
+       "label": "a still held for its words",
+       "kind": "action"
+      },
+      {
+       "id": "clip",
+       "label": "a clip keeps its length",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the montage, or a message",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "ask"
+      },
+      {
+       "from": "ask",
+       "to": "lock",
+       "label": "yes"
+      },
+      {
+       "from": "ask",
+       "to": "e",
+       "label": "no"
+      },
+      {
+       "from": "lock",
+       "to": "add"
+      },
+      {
+       "from": "add",
+       "to": "still"
+      },
+      {
+       "from": "still",
+       "to": "clip"
+      },
+      {
+       "from": "clip",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The read-along, spoken",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The read-along, spoken",
+     "caption": "UML sequence of Section eight: the page gives its timeline and words, each block is spoken and measured, and the scroll waits for the words.",
+     "lifelines": [
+      {
+       "id": "page",
+       "label": "the page"
+      },
+      {
+       "id": "tp",
+       "label": "teleprompt.py"
+      },
+      {
+       "id": "nar",
+       "label": "the narrator"
+      },
+      {
+       "id": "film",
+       "label": "the read-along"
+      }
+     ],
+     "messages": [
+      {
+       "from": "tp",
+       "to": "page",
+       "label": "timeline and READS"
+      },
+      {
+       "from": "page",
+       "to": "tp",
+       "label": "blocks, held by count",
+       "reply": true
+      },
+      {
+       "from": "tp",
+       "to": "nar",
+       "label": "each block's words"
+      },
+      {
+       "from": "nar",
+       "to": "tp",
+       "label": "its spoken seconds",
+       "reply": true
+      },
+      {
+       "from": "tp",
+       "to": "film",
+       "label": "scroll as long as the words"
+      },
+      {
+       "from": "tp",
+       "to": "film",
+       "label": "a film's own narration"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Words heard wrong by Whisper base",
+     "caption": "The numbers across the tests: the share of words Whisper base heard wrong in the kit, the read-along and the chess film.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "endless, its kit",
+       "value": 5.3
+      },
+      {
+       "label": "endless, its read-along",
+       "value": 5.6
+      },
+      {
+       "label": "the chess test film",
+       "value": 6.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. The dependency, and the setup",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "make voice, the configure step",
+     "caption": "UML activity of Section nine: the setup refuses anything but an Apple-silicon Mac, installs what is missing, and has every engine speak.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "make voice",
+       "kind": "start"
+      },
+      {
+       "id": "mac",
+       "label": "Apple-silicon Mac?",
+       "kind": "decision"
+      },
+      {
+       "id": "brew",
+       "label": "espeak-ng, ffmpeg, uv",
+       "kind": "action",
+       "sub": "Homebrew, if missing"
+      },
+      {
+       "id": "py",
+       "label": "Python from the lockfile",
+       "kind": "action"
+      },
+      {
+       "id": "models",
+       "label": "four models, pinned",
+       "kind": "action"
+      },
+      {
+       "id": "speak",
+       "label": "every engine speaks",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "ready, or refused",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "mac"
+      },
+      {
+       "from": "mac",
+       "to": "brew",
+       "label": "yes"
+      },
+      {
+       "from": "mac",
+       "to": "e",
+       "label": "no"
+      },
+      {
+       "from": "brew",
+       "to": "py"
+      },
+      {
+       "from": "py",
+       "to": "models"
+      },
+      {
+       "from": "models",
+       "to": "speak"
+      },
+      {
+       "from": "speak",
+       "to": "e"
+      }
+     ],
+     "note": "With the models already present, it takes 55 s."
+    },
+    {
+     "kind": "bars",
+     "title": "The four models, downloaded",
+     "caption": "The section's numbers: the four models the setup downloads at their pinned revisions, in megabytes.",
+     "unit": "MB",
+     "bars": [
+      {
+       "label": "Kokoro",
+       "value": 372
+      },
+      {
+       "label": "Whisper base",
+       "value": 141
+      },
+      {
+       "label": "tiny-voca",
+       "value": 73
+      },
+      {
+       "label": "KittenTTS nano",
+       "value": 59
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. What it costs, and what is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is not done yet",
+     "caption": "The big picture of what is open: two montages not rendered here, four kinds of film not yet spoken, a silent bundle, and longer chess films.",
+     "panels": [
+      {
+       "icon": "chess",
+       "label": "Chess montage: not rendered"
+      },
+      {
+       "icon": "gpu",
+       "label": "New montage: needs a GPU"
+      },
+      {
+       "icon": "film",
+       "label": "Reels and trials: unspoken"
+      },
+      {
+       "icon": "box",
+       "label": "The bundle: still silent"
+      },
+      {
+       "icon": "clock",
+       "label": "Chess films 3 to 4 times longer"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A line Whisper flags",
+     "caption": "UML state machine of a flagged line: heard back, flagged, listened to, and either believed or fixed with a lexicon line and said again.",
+     "states": [
+      {
+       "id": "sp",
+       "label": "line spoken",
+       "initial": true
+      },
+      {
+       "id": "heard",
+       "label": "heard by Whisper"
+      },
+      {
+       "id": "flag",
+       "label": "flagged"
+      },
+      {
+       "id": "lis",
+       "label": "listened to"
+      },
+      {
+       "id": "fix",
+       "label": "a lexicon line"
+      },
+      {
+       "id": "ok",
+       "label": "believed",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "sp",
+       "to": "heard",
+       "label": "hear"
+      },
+      {
+       "from": "heard",
+       "to": "ok",
+       "label": "matches"
+      },
+      {
+       "from": "heard",
+       "to": "flag",
+       "label": "differ"
+      },
+      {
+       "from": "flag",
+       "to": "lis",
+       "label": "listen"
+      },
+      {
+       "from": "lis",
+       "to": "ok",
+       "label": "a homophone"
+      },
+      {
+       "from": "lis",
+       "to": "fix",
+       "label": "a word dropped"
+      },
+      {
+       "from": "fix",
+       "to": "sp",
+       "label": "said again"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "each one changed the design.**",
+   "note": "The table below lists seven of Paul's requests, one a row, from \"A GPU-accelerated M1 Mac\" to \"Play the endless kit\", not six."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**MLX does run on the GPU, and it is the whole of the speed.**",
+   "done": "how fast each engine speaks",
+   "next": "which words each engine says wrong",
+   "icon": "speaker"
+  },
+  {
+   "after": "**What a viewer of a lab report's film gets",
+   "done": "the paces set and the paces heard",
+   "next": "the voices' own paces",
+   "icon": "clock"
+  },
+  {
+   "after": "1. **The words are the film's.**",
+   "done": "the narrator's five rules",
+   "next": "a caption fitted to its room",
+   "icon": "list"
+  },
+  {
+   "after": "A line that still does not fit starts late",
+   "done": "a caption fitted, leveled and joined",
+   "next": "hearing the track back",
+   "icon": "eye"
+  },
+  {
+   "after": "43.5 s in all, 1,043 frames",
+   "done": "the test film, with no line late",
+   "next": "what calling every move costs",
+   "icon": "clock"
+  },
+  {
+   "after": "**What a person would not read aloud is left to the eye**",
+   "done": "how a page is read aloud",
+   "next": "the first spoken read-along, endless",
+   "icon": "film"
+  }
+ ],
+ "update": "Later work changed parts of this story. The same day, 6 December, *Everything Read* made the read-along read everything a person would read aloud, tables row by row and the references too (34 of *endless*'s 35 blocks, 1,669 words, where Section VIII's first spoken read-along said 26), and zoom each film to full screen; Section VIII's last paragraph points to it. On 7 December the directive's \"Three voices\" gave every read-along three voices from the rotation, the report in its own, every table in a second and every figure's and film's caption in a third, all three kept in the ledger under the report's name, where rule 2 of Section IV gives a film one; *How to Use Orrery*, 7 December, says the same of the page's Read aloud button. The read-along's bundle is still silent, as Section X says (*Everything Read*, Section XI)."
+}
