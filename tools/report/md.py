@@ -84,6 +84,10 @@ class Doc:
         return '<img alt="%s" src="data:%s;base64,%s">' % (html.escape(alt), mime, data)
 
     def blocks(self, ls):
+        # An image whose alt text wraps onto the next line is one image (8 December: The Desktop Is the Site's six
+        # screenshots showed as text, and the voice read them).
+        if any("![" in x for x in ls):
+            ls = re.sub(r"!\[[^\]]*\]\([^)]*\)", lambda m: re.sub(r"\s*\n\s*", " ", m.group(0)), "\n".join(ls)).split("\n")
         out = []
         i = 0
         while i < len(ls):

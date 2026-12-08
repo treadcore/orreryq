@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 87 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 45 read-alongs are made, 46.2 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 88 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 45 read-alongs are made, 46.2 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -114,7 +114,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Copal Linux
 
-24 reports, 5 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
+24 reports, 6 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -131,8 +131,8 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-10-23 | [Update and Lock Down](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-10-22 | [Copal on a Real PC](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-09-29 | [Text Is Data](https://github.com/copallinux/copal/blob/main/docs/text-safety-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-09-24 | [Writing a Command Reference Against the Machine](https://copallinux.org/terminal-guide-lab-report.html) | Copal Linux | not yet | not yet |  |
-| 2026-09-24 | [The Desktop Is the Site](https://copallinux.org/desktop-site-lab-report.html) | Copal Linux | not yet | not yet |  |
+| 2026-09-24 | [Writing a Command Reference Against the Machine](https://github.com/copallinux/copal/blob/main/docs/terminal-guide-lab-report.md) | Copal Linux | not yet | not yet |  |
+| 2026-09-24 | [The Desktop Is the Site](https://github.com/copallinux/copal/blob/main/docs/desktop-site-lab-report.md) | Copal Linux | given | being made |  |
 | 2026-09-15 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-09-15 | [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-09-14 | [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | not yet | not yet |  |
@@ -320,8 +320,8 @@ Copal, the Linux the fleet's machines run: its desktop, its installer, its conso
 7. [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md). Grabbing Every YouTube Link from the Clipboard: A Regex Front Door for the ytq Download Queue. Video: not yet.
 8. [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md). Stopping a Stream: A Static Stream File Format That Records Like Tape and Plays Like a Broadcast. Video: not yet.
 9. [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md). One Workspace for Streams: Considering staticstream as a Rust Project That Joins Static Stream and ytq. Video: not yet.
-10. [The Desktop Is the Site](https://copallinux.org/desktop-site-lab-report.html). How copallinux.org's front door became the Copal desktop, every page a window opened from its menus, and how 55 checks drove it in a hidden browser, read from a server's log. Watch first: [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md), [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Video: not yet.
-11. [Writing a Command Reference Against the Machine](https://copallinux.org/terminal-guide-lab-report.html). Writing a Command Reference Against the Machine: Screen Automation, Log Feedback and Human Review in the Copal Terminal Guide. Video: not yet.
+10. [The Desktop Is the Site](https://github.com/copallinux/copal/blob/main/docs/desktop-site-lab-report.md). How copallinux.org's front door became the Copal desktop, every page a window opened from its menus, and how 55 checks drove it in a hidden browser, read from a server's log. Watch first: [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md), [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Video: being made.
+11. [Writing a Command Reference Against the Machine](https://github.com/copallinux/copal/blob/main/docs/terminal-guide-lab-report.md). Writing a Command Reference Against the Machine: Screen Automation, Log Feedback and Human Review in the Copal Terminal Guide. Video: not yet.
 12. [Text Is Data](https://github.com/copallinux/copal/blob/main/docs/text-safety-lab-report.md). Text Is Data: A Hostile-Input Review of ytq and Static Stream, and a Standard for Copal's Shell Scripts. Video: not yet.
 13. [Copal on a Real PC](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md). Copal on a Real PC: Secure Boot, a Stick That Cannot See Itself, and a Save to the Wrong Place. Video: not yet.
 14. [Update and Lock Down](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md). Update and Lock Down: PHP, Node and Python on the Bench, and What the Install Base Should Shed. Video: not yet.
@@ -366,8 +366,8 @@ Each report comes after every report it names as *watch first*; among those free
 | 15 | [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | copal | 2026-09-14 |  | not yet |
 | 16 | [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
 | 17 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
-| 18 | [The Desktop Is the Site](https://copallinux.org/desktop-site-lab-report.html) | Copal Linux | copal | 2026-09-24 | 13, 12 | not yet |
-| 19 | [Writing a Command Reference Against the Machine](https://copallinux.org/terminal-guide-lab-report.html) | Copal Linux | copal | 2026-09-24 |  | not yet |
+| 18 | [The Desktop Is the Site](https://github.com/copallinux/copal/blob/main/docs/desktop-site-lab-report.md) | Copal Linux | copal | 2026-09-24 | 13, 12 | being made |
+| 19 | [Writing a Command Reference Against the Machine](https://github.com/copallinux/copal/blob/main/docs/terminal-guide-lab-report.md) | Copal Linux | copal | 2026-09-24 |  | not yet |
 | 20 | [Text Is Data](https://github.com/copallinux/copal/blob/main/docs/text-safety-lab-report.md) | Copal Linux | copal | 2026-09-29 |  | not yet |
 | 21 | [Copal on a Real PC](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md) | Copal Linux | copal | 2026-10-22 |  | not yet |
 | 22 | [Update and Lock Down](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md) | Copal Linux | copal | 2026-10-23 |  | not yet |

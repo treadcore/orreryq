@@ -379,6 +379,17 @@
   "page_built": "2026-12-08 02:11",
   "ready": true
  },
+ "copal-desktop-site": {
+  "lines": {
+   "blocks": 87,
+   "films": 33,
+   "spoken": 82,
+   "words": 3668
+  },
+  "page": "copal-forms/docs/desktop-site-form.html",
+  "page_built": "2026-12-08 11:46",
+  "ready": true
+ },
  "copal-integration": {
   "lines": {
    "blocks": 77,
