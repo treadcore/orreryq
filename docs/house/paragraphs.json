@@ -1,0 +1,355 @@
+[
+ {
+  "after": "*Table IV. The watchdog, in crucible and in",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The watchdog's three times",
+    "caption": "A turn right round takes 1.05 s, so a spin is counted at 1.5 s; the gate is then held shut for 2 s.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "Turn right round",
+      "value": 1.05
+     },
+     {
+      "label": "Spin counted",
+      "value": 1.5
+     },
+     {
+      "label": "Gate held shut",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The empty gun.** Before the watchdog, eight of the twelve",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The empty gun, before and after",
+    "caption": "Before the watchdog, eight of twelve armed and went no further; with it, every generation arms, reaches the refugees and delivers its ore.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Before: arm, then stop"
+     },
+     {
+      "icon": "check",
+      "label": "After: arm"
+     },
+     {
+      "icon": "people",
+      "label": "Reach the refugees"
+     },
+     {
+      "icon": "box",
+      "label": "Deliver the ore"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "M0083's camp pay",
+    "caption": "M0083's pay on the empty gun rose from 1.61 to 8.17 with the watchdog; those that had stalled, from about 1.6 to about 8.2.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Before",
+      "value": 1.61
+     },
+     {
+      "label": "With the watchdog",
+      "value": 8.17
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The siege.** Before the watchdog, one generation took the house",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How the house fell",
+    "caption": "With the watchdog, seven generations took the siege's house in 15 runs; each time the castle's tank died first, at 68 to 130 seconds.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Seven generations attack"
+     },
+     {
+      "icon": "shield",
+      "label": "The castle tank dies"
+     },
+     {
+      "icon": "house",
+      "label": "Then the house falls"
+     },
+     {
+      "icon": "trophy",
+      "label": "15 runs of 96"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Seconds pressed on a wall",
+    "caption": "In a 180-second run, M0066 and M0080 spent 132 and 152 seconds pressed on a wall before the watchdog, 13 and 10 with it.",
+    "unit": "s of 180",
+    "bars": [
+     {
+      "label": "M0066, before",
+      "value": 132
+     },
+     {
+      "label": "M0066, after",
+      "value": 13
+     },
+     {
+      "label": "M0080, before",
+      "value": 152
+     },
+     {
+      "label": "M0080, after",
+      "value": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why T3 fell.** The first guess was",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why T3's own pillbox fell",
+    "caption": "Held shut, the rules fired at a raider 25 tiles off; shells die at 10 tiles, and their own pillbox, 9 tiles off, fell.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Turns on its spawn"
+     },
+     {
+      "icon": "lock",
+      "label": "Gate shut at 1.5 s"
+     },
+     {
+      "icon": "target",
+      "label": "Fires at 25 tiles"
+     },
+     {
+      "icon": "cross",
+      "label": "Own pillbox falls"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "T3 held by M0082",
+    "caption": "Table VII, M0082 and M0083 alike: 8 of 8 with no watchdog, 0 narrowed, 7 armed by speed, 8 armed by 2 tiles.",
+    "unit": "of 8",
+    "bars": [
+     {
+      "label": "No watchdog",
+      "value": 8
+     },
+     {
+      "label": "Narrowed",
+      "value": 0
+     },
+     {
+      "label": "Armed by speed",
+      "value": 7
+     },
+     {
+      "label": "Armed by 2 tiles",
+      "value": 8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the arming costs.** On the siege",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "M0081 set going on the siege",
+    "caption": "M0081 turns on its spawn: the first watchdog set it going in every run, the armed one in 2 of 8, none without.",
+    "unit": "of 8",
+    "bars": [
+     {
+      "label": "First watchdog",
+      "value": 8
+     },
+     {
+      "label": "Armed by 2 tiles",
+      "value": 2
+     },
+     {
+      "label": "No watchdog",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A finding for the game",
+    "caption": "In crucible a tank's shell kills its own side's pillbox; whether it should in treadcore is the game's question.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "A tank's own shell"
+     },
+     {
+      "icon": "flag",
+      "label": "Kills its own pillbox"
+     },
+     {
+      "icon": "gpu",
+      "label": "So in crucible"
+     },
+     {
+      "icon": "scale",
+      "label": "treadcore: the game's call"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Orrery says who is available.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Who is on, at a glance",
+    "caption": "The version verb prints the change's log and the fleet: each island's segment, the bench machines over ssh, a flag each stage.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "crucible version"
+     },
+     {
+      "icon": "gpu",
+      "label": "Each island's segment"
+     },
+     {
+      "icon": "server",
+      "label": "Bench machines asked"
+     },
+     {
+      "icon": "flag",
+      "label": "A version flag"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**brain-2, live.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "brain-2, begun and waiting",
+    "caption": "brain-2 began at 12:57; pushing to main is a person's word, so a wait stage looked for the commit every five minutes.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Begun at 12:57"
+     },
+     {
+      "icon": "lock",
+      "label": "Main: a person's word"
+     },
+     {
+      "icon": "loop",
+      "label": "Wait: look every\n5 min"
+     },
+     {
+      "icon": "gear",
+      "label": "Merged: the passes run"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**brain-2, done.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "brain-2, hour by hour",
+    "caption": "Paul merged at 14:01; the drain took until 15:36, M0083 stood as the last generation at 15:48, and the islands trained again at 16:02.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "14:01 merged"
+     },
+     {
+      "icon": "queue",
+      "label": "15:36 drained"
+     },
+     {
+      "icon": "crown",
+      "label": "15:48 M0083 last"
+     },
+     {
+      "icon": "gpu",
+      "label": "16:02 training again"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Each island's champion",
+    "caption": "Each island's champion in the NEAR home held all 24 gauntlet files at their floors, with mean shares of 0.823, 0.839 and 0.844.",
+    "unit": "mean share",
+    "bars": [
+     {
+      "label": "calber",
+      "value": 0.823
+     },
+     {
+      "label": "boburner",
+      "value": 0.839
+     },
+     {
+      "label": "whitewolf",
+      "value": 0.844
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**treadcore**: the branch",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "treadcore's branch, merged",
+    "caption": "treadcore's branch held the crates, pay, smelter, guard and watchdog; Paul merged it on 3 December, and 202 brain tests passed.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Crates, pay, smelt, guard"
+     },
+     {
+      "icon": "clock",
+      "label": "The watchdog, documented"
+     },
+     {
+      "icon": "check",
+      "label": "202 brain tests pass"
+     },
+     {
+      "icon": "person",
+      "label": "Paul merged #1"
+     }
+    ]
+   }
+  ]
+ }
+]

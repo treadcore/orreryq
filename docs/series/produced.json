@@ -943,6 +943,17 @@
   "page_built": "2026-12-08 04:39",
   "ready": true
  },
+ "house": {
+  "lines": {
+   "blocks": 95,
+   "films": 32,
+   "spoken": 94,
+   "words": 5299
+  },
+  "page": "orrery/docs/house-lab-report.html",
+  "page_built": "2026-12-08 05:51",
+  "ready": true
+ },
  "howto": {
   "check": {
    "ok": true,
@@ -1138,6 +1149,16 @@
   "page": "orrery/docs/network-lab-report.html",
   "page_built": "2026-12-08 00:52",
   "ready": true
+ },
+ "one-net-mid": {
+  "lines": {
+   "blocks": 94,
+   "films": 26,
+   "spoken": 93,
+   "words": 5191
+  },
+  "page": "orrery/docs/one-net-mid-lab-report.html",
+  "page_built": "2026-12-08 05:52"
  },
  "one-rule": {
   "lines": {

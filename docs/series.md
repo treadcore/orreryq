@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 64 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 35 read-alongs are made, 34.3 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 66 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 35 read-alongs are made, 34.3 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 64 in the form, 35 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 66 in the form, 35 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -33,8 +33,8 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-12-04 | [Alpine CUDA Mode](alpine-cuda-lab-report.html) | The machines | not yet | not yet |  |
 | 2026-12-03 | [Ready before the Fight](ready-lab-report.html) | The game | not yet | not yet |  |
 | 2026-12-03 | [Read for Another Session](placement-fleet-lab-report.html) | The fleet | not yet | not yet |  |
-| 2026-12-03 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | not yet | not yet |  |
-| 2026-12-03 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | not yet | not yet |  |
+| 2026-12-03 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | given | being made |  |
+| 2026-12-03 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | given | being made |  |
 | 2026-12-03 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | given | being made | af_heart |
 | 2026-11-27 | [The House, Measured: Ten Days of Heat](hearth-house-lab-report.html) | The house | given | being made |  |
 | 2026-11-26 | [The Known Tree of Parliament Chess](known-tree-lab-report.html) | Parliament Chess | given | being made |  |
@@ -218,8 +218,8 @@ The neural nets that play treadcore: how they are built, trained, measured, comp
 19. [Where the Fleet's Seeds Went](seeds-lab-report.html). How one map held a proved gain off main, why most trials read as noise, and why one read cannot credit a net. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html), [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html). Video: being made.
 20. [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html). How the GPU's arena got the game's trees, walls and takeovers, a gauntlet both machines read, and an election that made its first generation in 50 hours. Watch first: [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html). Video: being made.
 21. [Round the Corner: Passing a Maze](round-corner-lab-report.html). Why new senses and memory did not get a net through a maze, and how rules that follow the route under the net did. Watch first: [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html), [Three Generations of the Line, Filmed](line-film-lab-report.html). Video: being made.
-22. [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html). How a timed trial told the generations apart, how a route that asks for the whole hull's room took the tanks off the walls, and how one net's weights came to drive both crucible and treadcore. Watch first: [Every Generation on Film](full-card-lab-report.html), [Round the Corner: Passing a Maze](round-corner-lab-report.html), [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). Video: not yet.
-23. [Taking the House: Shells and a Watchdog](house-lab-report.html). How crates of shells, the guard fought first and a watchdog on the net's gate let the maze home's tanks take the house, and how the fleet changes version. Watch first: [Round the Corner: Passing a Maze](round-corner-lab-report.html), [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html). Video: not yet.
+22. [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html). How a timed trial told the generations apart, how a route that asks for the whole hull's room took the tanks off the walls, and how one net's weights came to drive both crucible and treadcore. Watch first: [Every Generation on Film](full-card-lab-report.html), [Round the Corner: Passing a Maze](round-corner-lab-report.html), [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). Video: being made.
+23. [Taking the House: Shells and a Watchdog](house-lab-report.html). How crates of shells, the guard fought first and a watchdog on the net's gate let the maze home's tanks take the house, and how the fleet changes version. Watch first: [Round the Corner: Passing a Maze](round-corner-lab-report.html), [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html). Video: being made.
 24. [Winning Scalars and the Swept Island](scalars-lab-report.html). Which of the tank brain's 167 dials wins, why a gauntlet test held the winner back, and how one migrant swept a GPU island's best skill away. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [The Loop Closed: What Comes Back](loop-lab-report.html), [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: being made.
 25. [The Net, Explained](the-net-lab-report.html). What the neural net that plays treadcore sees, how it decides, how it is bred on the fleet's graphics cards, and how a champion is judged. Watch first: [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: 51:31.
 
@@ -396,8 +396,8 @@ Each report comes after every report it names as *watch first*; among those free
 | 45 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | orrery | 2026-11-05 | 21, 44, 27 | being made |
 | 46 | [Round the Corner: Passing a Maze](round-corner-lab-report.html) | The brain | orrery | 2026-11-06 | 34, 45 | being made |
 | 47 | [Every Generation on Film](full-card-lab-report.html) | The films and the reports | orrery | 2026-11-06 | 45, 34, 46 | 1:15:23 |
-| 48 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | orrery | 2026-12-03 | 47, 46, 25 | not yet |
-| 49 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | orrery | 2026-12-03 | 46, 48 | not yet |
+| 48 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | orrery | 2026-12-03 | 47, 46, 25 | being made |
+| 49 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | orrery | 2026-12-03 | 46, 48 | being made |
 | 50 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | orrery | 2026-12-03 | 49, 25 | being made |
 | 51 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 45, 24, 32 | 54:13 |
 | 52 | [Everything Read](everything-read-lab-report.html) | The films and the reports | orrery | 2026-12-06 |  | 33:25 |

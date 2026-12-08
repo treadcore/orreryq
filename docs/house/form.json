@@ -1,0 +1,1673 @@
+{
+ "name": "house",
+ "category": "the-brain",
+ "series_title": "Taking the House: Shells and a Watchdog",
+ "one_line": "How crates of shells, the guard fought first and a watchdog on the net's gate let the maze home's tanks take the house, and how the fleet changes version.",
+ "prereqs": [
+  "round-corner",
+  "one-net-mid"
+ ],
+ "keywords": [
+  "neuroevolution",
+  "hybrid control",
+  "reward shaping",
+  "watchdog timer",
+  "gauntlet A/B",
+  "staged rollout",
+  "crucible",
+  "version change"
+ ],
+ "tldr": "With crates of shells, pay for every shell, the guard fought first and a watchdog that shuts the net's gate when its spin holds the tank still, seven generations of twelve took the siege's house, in 15 runs, where one had, in 2. A version change, brain-2, then stopped the GPU islands at a milestone, recompiled them and set them training again, with no one touching it after Paul's merge.",
+ "question": "What kept every generation of the maze home from taking the house, and what does it take for them to take it?",
+ "summary": "On orrery's trial maps P3, the empty gun, and P4, the siege, every generation of the GPU's maze home armed at its depot and stopped short of the house. crucible gained crates of shells on the roads (four crates of 6 on P3, 24 shells on its routes), 0.03 of pay for every shell gained, and a smelter that turns delivered ore into the depot's stock, so the depot rearms at 2 shells a second instead of 1. With a pillbox for its goal, a tank now fights a live enemy within 10 tiles in a clear line first. The trial showed the nets spinning on the spot; a watchdog now holds the gate shut for 2 s once the net's own spin has held the tank still for 1.5 s, armed only after the tank has driven 2 tiles. Twelve generations, 8 runs of 180 s on each map: on the empty gun every one now passes three stages in every run, where eight stopped after arming, and the stalled ones' pay rose from about 1.6 to about 8.2; none takes the house there yet. On the siege seven generations took the house in 15 runs, where one had, in 2; with the guard off, three took it in 4 runs of 96. The watchdog's first form broke one gauntlet file, T3 (1.00 to 0.00, mean share 0.803); armed by 2 tiles driven, all 24 files hold at main's 0.844. Version brain-2 began at 12:57 and waited for Paul's merge at 14:01; the passes drained the islands by 15:36, kept M0083 as the maze home's last generation, built the NEAR home (71 inputs) in 404 to 592 s an island, with mean shares of 0.823 to 0.844, and the islands trained again at 16:02.",
+ "passes": [
+  {
+   "text": "Little tanks are learning to drive through a maze. At the end of the maze stands a house, with a guard tank beside it. The tanks kept running out of shells far from home, and they shot at the house while the guard shot back, so the house never fell. So we put boxes of shells along the roads, and gave a tank a small prize for every shell it picks up. We taught it to fight the guard first. And when a tank's little brain made it spin round and round in one spot, a watchdog now tells the brain to wait a moment, and the simple driving rules take the tank on its way. After that, many more tanks took the house. Last, the computers that teach the tanks learned to stop together, take in the new lessons, and start again.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Taking the house, as a picture",
+     "caption": "The big picture: tanks learn a maze, find shells on the road, fight the guard first, stop spinning, and take the house.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Tanks learn a maze"
+      },
+      {
+       "icon": "box",
+       "label": "Shells on the road"
+      },
+      {
+       "icon": "shield",
+       "label": "Fight the guard first"
+      },
+      {
+       "icon": "clock",
+       "label": "A watchdog stops the spin"
+      },
+      {
+       "icon": "house",
+       "label": "The house falls"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The computers stop, learn, and start again",
+     "caption": "A second picture: the computers that teach the tanks stop together at a milestone, take in the new lesson, and start again.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Computers teach the tanks"
+      },
+      {
+       "icon": "flag",
+       "label": "All stop at a milestone"
+      },
+      {
+       "icon": "gear",
+       "label": "Put in the new lesson"
+      },
+      {
+       "icon": "loop",
+       "label": "Start again together"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The trainer, crucible, on the fleet's GPU islands, breeds generations of a hybrid driver: rules choose the turn, the speed and when to fire, and a small net adds a correction through a gate. On two trial maps, P3, the empty gun, and P4, the siege, every generation armed and stopped short of the house. Four changes went in: crates of shells on the roads, pay for every shell gained, ore delivered turned into shells at the depot, and the guard fought before the pillbox. The trial films showed nets spinning on the spot, so a watchdog now shuts the gate when the net's own spin holds the tank still. Every form was tested on the 24 gauntlet files first; one broke T3 and was mended. Then seven generations of twelve took the siege's house, where one had. Last, a version change stops the islands at a milestone and recompiles their task, and Orrery says who must be on.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the maze home, and for what",
+     "caption": "UML use cases, the outside: the learner gathers shells, fights the guard, takes the house; Paul begins versions, which Orrery and the islands carry.",
+     "system": "treadcore and crucible",
+     "actors": [
+      {
+       "id": "learner",
+       "label": "the learner",
+       "side": "left"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "right"
+      },
+      {
+       "id": "orrery",
+       "label": "Orrery",
+       "side": "right"
+      },
+      {
+       "id": "islands",
+       "label": "the GPU islands",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "shells",
+       "label": "Gather shells"
+      },
+      {
+       "id": "guard",
+       "label": "Fight the guard first"
+      },
+      {
+       "id": "house",
+       "label": "Take the house"
+      },
+      {
+       "id": "begin",
+       "label": "Begin a version"
+      },
+      {
+       "id": "who",
+       "label": "Say who must be on"
+      },
+      {
+       "id": "train",
+       "label": "Recompile and train"
+      }
+     ],
+     "links": [
+      [
+       "learner",
+       "shells"
+      ],
+      [
+       "learner",
+       "guard"
+      ],
+      [
+       "learner",
+       "house"
+      ],
+      [
+       "paul",
+       "begin"
+      ],
+      [
+       "orrery",
+       "who"
+      ],
+      [
+       "paul",
+       "who"
+      ],
+      [
+       "islands",
+       "train"
+      ],
+      [
+       "orrery",
+       "train"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the trial films to the islands training",
+     "caption": "UML activity, one level in: the changes, the watchdog, the gauntlet until none is worse, the trial, and the version change.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Trial films",
+       "kind": "start"
+      },
+      {
+       "id": "ammo",
+       "label": "Crates, pay, smelter",
+       "kind": "action"
+      },
+      {
+       "id": "guard",
+       "label": "Guard first",
+       "kind": "action"
+      },
+      {
+       "id": "dog",
+       "label": "Watchdog on the gate",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "None worse?",
+       "kind": "decision",
+       "sub": "24 gauntlet files"
+      },
+      {
+       "id": "arm",
+       "label": "Read traces, re-arm",
+       "kind": "action"
+      },
+      {
+       "id": "trial",
+       "label": "Trial: 12 generations",
+       "kind": "action"
+      },
+      {
+       "id": "ver",
+       "label": "Version brain-2",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Islands train",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "ammo"
+      },
+      {
+       "from": "ammo",
+       "to": "guard"
+      },
+      {
+       "from": "guard",
+       "to": "dog"
+      },
+      {
+       "from": "dog",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "arm",
+       "label": "no"
+      },
+      {
+       "from": "arm",
+       "to": "d",
+       "label": "again"
+      },
+      {
+       "from": "d",
+       "to": "trial",
+       "label": "yes"
+      },
+      {
+       "from": "trial",
+       "to": "ver"
+      },
+      {
+       "from": "ver",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Each step, the rules answer r and the net adds a correction c through its gate g, its fourth output: the command is a = r + g·c, where g is 1 open and 0 shut. The driver reads the turn u as a heading error e = π·u: past 0.6 radians it slows; past 2 radians, a turn over 0.64, it pivots in place. Once the distance driven, d, is 2 tiles or more, the watchdog counts a spin while the turn is over 0.6, the speed v under 1 tile a second and the rules want to go; after 1.5 s it holds g = 0 for 2 s. Shell pay is R = 0.03·n for n shells gained: a full load, n = 24, pays 0.72, under a stage's 1. The gauntlet's mean share is m = Σsᵢ ÷ 24, sᵢ being file i's share: T3 falling from 1 to 0 cost 1 ÷ 24, about 0.042, so m fell from 0.844 to 0.803.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The programs, the files and the machines",
+     "caption": "UML components, two levels in: crucible's files and source, treadcore's brain, the trials, the gauntlet, the planner and the islands.",
+     "parts": [
+      {
+       "id": "files",
+       "label": "crucible's files",
+       "sub": "[[ammo]], ammo_pay, smelt"
+      },
+      {
+       "id": "cu",
+       "label": "crucible.cu",
+       "sub": "GUARD_FIRST, ANTI_SPIN"
+      },
+      {
+       "id": "brain",
+       "label": "treadcore-brain",
+       "sub": "OneNetBrain"
+      },
+      {
+       "id": "trial",
+       "label": "gen_trial.py",
+       "sub": "P3, P4: 8 runs each"
+      },
+      {
+       "id": "gaunt",
+       "label": "the gauntlet",
+       "sub": "24 files, 256 runs"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "version_change"
+      },
+      {
+       "id": "isl",
+       "label": "GPU islands",
+       "sub": "3 cards"
+      }
+     ],
+     "links": [
+      {
+       "from": "files",
+       "to": "cu",
+       "label": "settings"
+      },
+      {
+       "from": "trial",
+       "to": "cu",
+       "label": "maps"
+      },
+      {
+       "from": "cu",
+       "to": "brain",
+       "label": "same rules"
+      },
+      {
+       "from": "cu",
+       "to": "gaunt",
+       "label": "A/B on main"
+      },
+      {
+       "from": "cu",
+       "to": "plan",
+       "label": "source"
+      },
+      {
+       "from": "plan",
+       "to": "isl",
+       "label": "drain, build, train"
+      }
+     ],
+     "formulas": [
+      [
+       "a = r + g·c",
+       "the command: rules r plus the gated correction c"
+      ],
+      [
+       "e = π·u; pivot past 2 rad",
+       "heading error e from the turn u"
+      ],
+      [
+       "R = 0.03·n; n = 24 pays 0.72",
+       "shell pay, under a stage's reward of 1"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The watchdog, state by state",
+     "caption": "UML states, the innermost level: set down, armed after 2 tiles, counting a spin, and the gate held shut for 2 seconds.",
+     "states": [
+      {
+       "id": "down",
+       "label": "set down",
+       "initial": true
+      },
+      {
+       "id": "armed",
+       "label": "armed"
+      },
+      {
+       "id": "count",
+       "label": "counting a spin"
+      },
+      {
+       "id": "shut",
+       "label": "gate held shut"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "down",
+       "to": "armed",
+       "label": "driven 2 tiles"
+      },
+      {
+       "from": "armed",
+       "to": "count",
+       "label": "net's spin"
+      },
+      {
+       "from": "count",
+       "to": "armed",
+       "label": "spin ends"
+      },
+      {
+       "from": "count",
+       "to": "shut",
+       "label": "1.5 s"
+      },
+      {
+       "from": "shut",
+       "to": "armed",
+       "label": "2 s"
+      }
+     ],
+     "formulas": [
+      [
+       "spin: u > 0.6, v < 1, d ≥ 2 tiles",
+       "the test, while the rules want to go"
+      ],
+      [
+       "after 1.5 s: g = 0 for 2 s",
+       "the count, then the gate held shut"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The trials were played on boburner by gen_trial.py: the same twelve generations of the maze home, M0020 to M0083, from the same starts, 8 runs of 180 s each on P3 and P4; with the crates, the smelter and the guard first (trial 0010), with the watchdog as merged (0018), and with the guard switched off (0020, built with R_GUARD_FIRST=0). The seconds pressed on a wall were read from the same traces. Each form of the watchdog was played against main on all 24 gauntlet files, 256 runs each, on whitewolf and calber, and T3 was traced for the two newest generations, 8 runs each, in four forms. The version change's times come from its own record.",
+  "table": {
+   "head": [
+    "Measure",
+    "Before",
+    "After"
+   ],
+   "rows": [
+    [
+     "Empty gun: generations that stopped after arming",
+     "8 of 12",
+     "0 of 12"
+    ],
+    [
+     "Empty gun: M0083's camp pay",
+     "1.61",
+     "8.17"
+    ],
+    [
+     "Siege: generations that took the house",
+     "1 (M0054, 2 runs of 8)",
+     "7, in 15 runs"
+    ],
+    [
+     "Siege: seconds pressed on a wall, M0066 and M0080",
+     "132 and 152",
+     "13 and 10"
+    ],
+    [
+     "Siege, watchdog on: runs that took the house",
+     "4 of 96, guard off",
+     "15 of 96, guard first"
+    ],
+    [
+     "Gauntlet: T3 and mean share, first watchdog and as merged",
+     "0.00 and 0.803",
+     "1.00 and 0.844"
+    ],
+    [
+     "T3 held by M0082 and M0083: armed by speed, then by 2 tiles",
+     "7 and 7 of 8",
+     "8 and 8 of 8"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The siege: runs that took the house",
+    "caption": "Test data: with the watchdog, seven generations took the siege's house, in 15 runs of 96; before it, only M0054, in 2.",
+    "unit": "of 8 runs",
+    "bars": [
+     {
+      "label": "M0082",
+      "value": 5
+     },
+     {
+      "label": "M0079",
+      "value": 3
+     },
+     {
+      "label": "M0054",
+      "value": 2,
+      "note": "before: 2"
+     },
+     {
+      "label": "M0077",
+      "value": 2
+     },
+     {
+      "label": "M0066",
+      "value": 1
+     },
+     {
+      "label": "M0078",
+      "value": 1
+     },
+     {
+      "label": "M0083",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The gauntlet's mean share, each form",
+    "caption": "Test data: the mean share on 24 gauntlet files: 0.844 with no watchdog, 0.803 in its first two forms, 0.844 as merged.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "No watchdog",
+      "value": 0.844
+     },
+     {
+      "label": "First watchdog",
+      "value": 0.803,
+      "note": "T3: 0.00"
+     },
+     {
+      "label": "Net's spin only",
+      "value": 0.803,
+      "note": "T3: 0.00"
+     },
+     {
+      "label": "Armed by 2 tiles",
+      "value": 0.844
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the siege's runs counted in Section IV, and Fig. T2 a replay of the mean shares in Table VI. The report's computed figures are the pay of a full load, 0.03 × 24 = 0.72; the heading error at the watchdog's turn, 0.6 × π, about 1.88 radians; and a turn right round at 3 radians a second, π ÷ 3, about 1.05 s."
+ },
+ "sections": [
+  {
+   "heading": "I. What was asked",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked, on 3 December",
+     "caption": "Paul's asks as a picture: ammunition counted a shell at a time, the house taken, the spin stopped, and the fleet recompiled at milestones.",
+     "panels": [
+      {
+       "icon": "film",
+       "label": "After the trial films"
+      },
+      {
+       "icon": "box",
+       "label": "Ammo, one shell at a time"
+      },
+      {
+       "icon": "house",
+       "label": "Take the pillbox and base"
+      },
+      {
+       "icon": "loop",
+       "label": "Build the anti-spin"
+      },
+      {
+       "icon": "gear",
+       "label": "Milestones, then recompile"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Paul asked for, as use cases",
+     "caption": "UML use cases of the asks: what Paul asked of treadcore and the fleet, and what Orrery must say and arrange.",
+     "system": "treadcore and the Orrery fleet",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "orrery",
+       "label": "Orrery",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ammo",
+       "label": "Get resources and ammo"
+      },
+      {
+       "id": "pay",
+       "label": "Reward ammo, one at a time"
+      },
+      {
+       "id": "spin",
+       "label": "Build the anti-spin"
+      },
+      {
+       "id": "report",
+       "label": "Report, video, diagrams"
+      },
+      {
+       "id": "ver",
+       "label": "Recompile at milestones"
+      },
+      {
+       "id": "avail",
+       "label": "Say who is available"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ammo"
+      ],
+      [
+       "paul",
+       "pay"
+      ],
+      [
+       "paul",
+       "spin"
+      ],
+      [
+       "paul",
+       "report"
+      ],
+      [
+       "paul",
+       "ver"
+      ],
+      [
+       "orrery",
+       "ver"
+      ],
+      [
+       "orrery",
+       "avail"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Where this stands in the whole plan",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One Net, Two Targets, and where this sits",
+     "caption": "UML components of the plan: its merged first half, this report's work on the backlog's first item, and the version change U6 will need.",
+     "system": "the plan",
+     "parts": [
+      {
+       "id": "plan",
+       "label": "One Net, Two Targets",
+       "sub": "one spec, one weights"
+      },
+      {
+       "id": "half",
+       "label": "the first half",
+       "sub": "brain version 2"
+      },
+      {
+       "id": "house",
+       "label": "Taking the house",
+       "sub": "backlog item one"
+      },
+      {
+       "id": "maze",
+       "label": "the maze",
+       "sub": "the net navigates"
+      },
+      {
+       "id": "ver",
+       "label": "a version change",
+       "sub": "stop, change, restart"
+      },
+      {
+       "id": "u6",
+       "label": "U6",
+       "sub": "both trainers"
+      }
+     ],
+     "links": [
+      {
+       "from": "plan",
+       "to": "half",
+       "label": "done"
+      },
+      {
+       "from": "plan",
+       "to": "house",
+       "label": "backlog"
+      },
+      {
+       "from": "house",
+       "to": "maze",
+       "label": "last stage"
+      },
+      {
+       "from": "house",
+       "to": "ver",
+       "label": "gives"
+      },
+      {
+       "from": "ver",
+       "to": "u6",
+       "label": "needed by"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The road, as it stands at this report",
+     "caption": "The road as Fig. 1 draws it: what is done, what runs now, what comes next, and what is Paul's to decide.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "First half: done"
+      },
+      {
+       "icon": "house",
+       "label": "Taking the house: now"
+      },
+      {
+       "icon": "gear",
+       "label": "Version change: now"
+      },
+      {
+       "icon": "net",
+       "label": "U6: one line, two trainers"
+      },
+      {
+       "icon": "person",
+       "label": "Paul's to decide"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The values changed, and why",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five values, changed",
+     "caption": "The section as a picture: crates on the roads, pay for each shell, the smelter, the guard first, and the gate's watchdog.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "Crates of shells"
+      },
+      {
+       "icon": "star",
+       "label": "Pay for every shell"
+      },
+      {
+       "icon": "flame",
+       "label": "Ore smelted to shells"
+      },
+      {
+       "icon": "shield",
+       "label": "The guard fought first"
+      },
+      {
+       "icon": "clock",
+       "label": "A watchdog on the gate"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Where each change lives",
+     "caption": "UML components: the crates and the pay live in crucible's files; the guard and the watchdog in crucible and treadcore's brain alike.",
+     "parts": [
+      {
+       "id": "files",
+       "label": "crucible's files",
+       "sub": "[[ammo]], ammo_pay, smelt"
+      },
+      {
+       "id": "maps",
+       "label": "orrery's trial maps",
+       "sub": "P3 and P4"
+      },
+      {
+       "id": "cu",
+       "label": "crucible",
+       "sub": "GUARD_FIRST, ANTI_SPIN"
+      },
+      {
+       "id": "brain",
+       "label": "treadcore-brain",
+       "sub": "OneNetBrain"
+      },
+      {
+       "id": "gaunt",
+       "label": "the gauntlet",
+       "sub": "24 files"
+      }
+     ],
+     "links": [
+      {
+       "from": "files",
+       "to": "cu",
+       "label": "settings"
+      },
+      {
+       "from": "maps",
+       "to": "cu",
+       "label": "maps"
+      },
+      {
+       "from": "cu",
+       "to": "brain",
+       "label": "same rules"
+      },
+      {
+       "from": "cu",
+       "to": "gaunt",
+       "label": "proved on"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Shells on the road",
+   "after": "*Table I. The ammunition",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Gathering never pays more than the goal",
+     "caption": "Shell pay against a stage: one shell pays 0.03, a full load of 24 pays 0.72, under a stage's reward of 1.",
+     "unit": "reward",
+     "bars": [
+      {
+       "label": "One shell",
+       "value": 0.03
+      },
+      {
+       "label": "A full load, 24",
+       "value": 0.72
+      },
+      {
+       "label": "One stage",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The maps",
+   "after": "*Table II. Orrery's trial maps",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "P4, the siege, stage by stage",
+     "caption": "UML activity of the siege: start with 6 shells, arm 12, deliver 4 ore, then take the house's pillbox, all in 180 seconds.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Start: 6 shells",
+       "kind": "start"
+      },
+      {
+       "id": "arm",
+       "label": "Arm 12",
+       "kind": "action",
+       "sub": "15 s, quick"
+      },
+      {
+       "id": "ore",
+       "label": "Deliver 4 ore",
+       "kind": "action",
+       "sub": "30 s"
+      },
+      {
+       "id": "take",
+       "label": "Take the pillbox",
+       "kind": "action",
+       "sub": "reward 4, 90 s"
+      },
+      {
+       "id": "e",
+       "label": "180 s run",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "arm"
+      },
+      {
+       "from": "arm",
+       "to": "ore"
+      },
+      {
+       "from": "ore",
+       "to": "take"
+      },
+      {
+       "from": "take",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The guard first",
+   "after": "*Table III. The guard.",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The guard first, as a decision",
+     "caption": "UML activity of the guard first: going for a pillbox, a tank fights a live enemy seen in range, in a clear line, first.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Goal: a pillbox",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "Enemy in range?",
+       "kind": "decision",
+       "sub": "10 tiles, clear line"
+      },
+      {
+       "id": "f",
+       "label": "Fight it first",
+       "kind": "action"
+      },
+      {
+       "id": "p",
+       "label": "Shell the pillbox",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Pillbox falls",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "f",
+       "label": "yes"
+      },
+      {
+       "from": "f",
+       "to": "d",
+       "label": "again"
+      },
+      {
+       "from": "d",
+       "to": "p",
+       "label": "no"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The gate's watchdog",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The rules, the net, the gate and the watchdog",
+     "caption": "UML components of the hybrid driver: the rules and the net's correction meet at the gate, and the watchdog may hold it shut.",
+     "parts": [
+      {
+       "id": "rules",
+       "label": "the rules",
+       "sub": "turn, speed, fire"
+      },
+      {
+       "id": "net",
+       "label": "the net",
+       "sub": "a correction"
+      },
+      {
+       "id": "gate",
+       "label": "the gate",
+       "sub": "fourth output"
+      },
+      {
+       "id": "drv",
+       "label": "the driver",
+       "sub": "heading error"
+      },
+      {
+       "id": "dog",
+       "label": "the watchdog",
+       "sub": "ANTI_SPIN"
+      }
+     ],
+     "links": [
+      {
+       "from": "rules",
+       "to": "gate",
+       "label": "answer"
+      },
+      {
+       "from": "net",
+       "to": "gate",
+       "label": "correction"
+      },
+      {
+       "from": "gate",
+       "to": "drv",
+       "label": "the sum"
+      },
+      {
+       "from": "drv",
+       "to": "dog",
+       "label": "spin seen"
+      },
+      {
+       "from": "dog",
+       "to": "gate",
+       "label": "shut 2 s"
+      }
+     ],
+     "formulas": [
+      [
+       "e = π·u",
+       "heading error e from the turn u"
+      ],
+      [
+       "slow past 0.6 rad; pivot past 2 rad",
+       "a turn over 0.64 holds the tank in place"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The empty gun and the siege, before and after",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One trial, before and after",
+     "caption": "The trial: the same twelve generations, from the same starts, 8 runs of 180 seconds on each map, before and with the watchdog.",
+     "panels": [
+      {
+       "icon": "dna",
+       "label": "12 generations"
+      },
+      {
+       "icon": "map",
+       "label": "P3 and P4"
+      },
+      {
+       "icon": "clock",
+       "label": "8 runs of\n180 s"
+      },
+      {
+       "icon": "eye",
+       "label": "Before: trial 0010"
+      },
+      {
+       "icon": "check",
+       "label": "After: trial 0018"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Twelve generations, before and with the watchdog",
+     "caption": "Of twelve generations, eight stalled after arming on the empty gun before the watchdog and none after; one took the siege's house, then seven.",
+     "unit": "of 12",
+     "bars": [
+      {
+       "label": "Stalled, before",
+       "value": 8,
+       "note": "empty gun"
+      },
+      {
+       "label": "Stalled, after",
+       "value": 0,
+       "note": "empty gun"
+      },
+      {
+       "label": "House taken, before",
+       "value": 1,
+       "note": "siege"
+      },
+      {
+       "label": "House taken, after",
+       "value": 7,
+       "note": "siege"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The guard, alone",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The siege, 96 runs: guard off against first",
+     "caption": "Guard off, the castle's tank died in 6 runs of 96 and the house fell in 4; guard first, in 15 and 15.",
+     "unit": "runs",
+     "bars": [
+      {
+       "label": "Off: castle tank died",
+       "value": 6
+      },
+      {
+       "label": "First: castle tank died",
+       "value": 15
+      },
+      {
+       "label": "Off: house taken",
+       "value": 4
+      },
+      {
+       "label": "First: house taken",
+       "value": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The guard, alone",
+   "after": "**A switch that is not passed is not off.**",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A switch the build dropped",
+     "caption": "UML sequence of the dropped switch: the Makefile passes only names beginning with R, so the guard stayed on until renamed.",
+     "lifelines": [
+      {
+       "id": "trial",
+       "label": "the trial"
+      },
+      {
+       "id": "make",
+       "label": "the Makefile"
+      },
+      {
+       "id": "cc",
+       "label": "the compiler"
+      },
+      {
+       "id": "src",
+       "label": "the build's source"
+      }
+     ],
+     "messages": [
+      {
+       "from": "trial",
+       "to": "make",
+       "label": "GUARD_FIRST=0"
+      },
+      {
+       "from": "make",
+       "to": "cc",
+       "label": "only R_ names"
+      },
+      {
+       "from": "cc",
+       "to": "trial",
+       "label": "on, off: same bits",
+       "reply": true
+      },
+      {
+       "from": "trial",
+       "to": "make",
+       "label": "R_GUARD_FIRST=0"
+      },
+      {
+       "from": "make",
+       "to": "cc",
+       "label": "the switch passed"
+      },
+      {
+       "from": "trial",
+       "to": "src",
+       "label": "read the build's copy"
+      },
+      {
+       "from": "src",
+       "to": "trial",
+       "label": "the switch is in",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What the gauntlet caught",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Each form, played against main first",
+     "caption": "UML activity of the method: each form of the watchdog played on all 24 files against main, and changed until none was worse.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A watchdog form",
+       "kind": "start"
+      },
+      {
+       "id": "play",
+       "label": "Play 24 files",
+       "kind": "action",
+       "sub": "256 runs each"
+      },
+      {
+       "id": "d",
+       "label": "None worse?",
+       "kind": "decision"
+      },
+      {
+       "id": "fix",
+       "label": "Read traces, re-arm",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Merged",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "play"
+      },
+      {
+       "from": "play",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "fix",
+       "label": "no"
+      },
+      {
+       "from": "fix",
+       "to": "d",
+       "label": "play again"
+      },
+      {
+       "from": "d",
+       "to": "e",
+       "label": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What the gauntlet caught",
+   "after": "*Table VI. The gauntlet A/B",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "T3's share, each form of the watchdog",
+     "caption": "T3's share in each form: 1.00 with no watchdog, 0.00 in the first two forms, and 1.00 again armed by 2 tiles driven.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "No watchdog",
+       "value": 1.0,
+       "note": "mean 0.844"
+      },
+      {
+       "label": "First watchdog",
+       "value": 0.0,
+       "note": "mean 0.803"
+      },
+      {
+       "label": "Net's spin only",
+       "value": 0.0,
+       "note": "mean 0.803"
+      },
+      {
+       "label": "Armed by 2 tiles",
+       "value": 1.0,
+       "note": "mean 0.844"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. A fleet that changes version",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "A version change, and who it needs",
+     "caption": "UML use cases: Paul begins a version change, Orrery says who must be on, the planner drains and elects, the islands build and train.",
+     "system": "crucible version",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "islands",
+       "label": "the GPU islands",
+       "side": "left"
+      },
+      {
+       "id": "orrery",
+       "label": "Orrery",
+       "side": "right"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "begin",
+       "label": "Begin a version"
+      },
+      {
+       "id": "build",
+       "label": "Switch, build, play"
+      },
+      {
+       "id": "train",
+       "label": "Train again"
+      },
+      {
+       "id": "who",
+       "label": "Say who must be on"
+      },
+      {
+       "id": "drain",
+       "label": "Drain the islands"
+      },
+      {
+       "id": "elect",
+       "label": "Elect the last generation"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "begin"
+      ],
+      [
+       "orrery",
+       "who"
+      ],
+      [
+       "islands",
+       "build"
+      ],
+      [
+       "islands",
+       "train"
+      ],
+      [
+       "planner",
+       "drain"
+      ],
+      [
+       "planner",
+       "elect"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. A fleet that changes version",
+   "after": "*Table V. The stages",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The version change, a stage a planner pass",
+     "caption": "UML states of the version change: wait for the commit, drain, elect, switch, build, and done, one stage a planner pass.",
+     "states": [
+      {
+       "id": "wait",
+       "label": "wait",
+       "initial": true
+      },
+      {
+       "id": "drain",
+       "label": "drain"
+      },
+      {
+       "id": "elect",
+       "label": "elect"
+      },
+      {
+       "id": "switch",
+       "label": "switch"
+      },
+      {
+       "id": "build",
+       "label": "build"
+      },
+      {
+       "id": "done",
+       "label": "done",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "wait",
+       "to": "drain",
+       "label": "merged"
+      },
+      {
+       "from": "drain",
+       "to": "elect",
+       "label": "empty"
+      },
+      {
+       "from": "elect",
+       "to": "switch",
+       "label": "elected"
+      },
+      {
+       "from": "switch",
+       "to": "build",
+       "label": "pulled"
+      },
+      {
+       "from": "build",
+       "to": "done",
+       "label": "built"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What went to main",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What went to main, in both repositories",
+     "caption": "UML components of what went to main: orrery's maps, version change and wait, and treadcore's branch, merged by Paul through pull request 1.",
+     "parts": [
+      {
+       "id": "omain",
+       "label": "orrery main",
+       "sub": "maps, version, wait"
+      },
+      {
+       "id": "ammo",
+       "label": "crucible-ammo",
+       "sub": "crates to the watchdog"
+      },
+      {
+       "id": "tests",
+       "label": "treadcore-brain",
+       "sub": "202 tests passed"
+      },
+      {
+       "id": "pr",
+       "label": "pull request #1",
+       "sub": "merged by Paul"
+      },
+      {
+       "id": "tmain",
+       "label": "treadcore main",
+       "sub": "3 December"
+      }
+     ],
+     "links": [
+      {
+       "from": "ammo",
+       "to": "tests",
+       "label": "tested"
+      },
+      {
+       "from": "ammo",
+       "to": "pr",
+       "label": "two commits"
+      },
+      {
+       "from": "pr",
+       "to": "tmain",
+       "label": "merged"
+      },
+      {
+       "from": "omain",
+       "to": "pr",
+       "label": "waits for it"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "From branch to main",
+     "caption": "The section as a picture: orrery's commits on main, treadcore's branch tested, main a person's word, and Paul's merge.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "orrery: maps, version, wait"
+      },
+      {
+       "icon": "tank",
+       "label": "treadcore: crates to watchdog"
+      },
+      {
+       "icon": "check",
+       "label": "202 brain tests pass"
+      },
+      {
+       "icon": "lock",
+       "label": "Main: a person's word"
+      },
+      {
+       "icon": "person",
+       "label": "Paul merges it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Paul's to decide",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What is Paul's to decide",
+     "caption": "UML use cases of what is Paul's: machines to turn on and join, the trial maps into training, and the reward in the game.",
+     "system": "the fleet and treadcore",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "islands",
+       "label": "the GPU islands",
+       "side": "right"
+      },
+      {
+       "id": "game",
+       "label": "treadcore's game",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "xin",
+       "label": "Turn on xinanjiang"
+      },
+      {
+       "id": "pis",
+       "label": "Join the Raspberry Pis"
+      },
+      {
+       "id": "maps",
+       "label": "Train on P1 to P4"
+      },
+      {
+       "id": "reward",
+       "label": "The reward in the game"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "xin"
+      ],
+      [
+       "paul",
+       "pis"
+      ],
+      [
+       "paul",
+       "maps"
+      ],
+      [
+       "paul",
+       "reward"
+      ],
+      [
+       "islands",
+       "maps"
+      ],
+      [
+       "game",
+       "reward"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Three decisions",
+     "caption": "The decisions as a picture: a silent machine to turn on, the Pis to join, the trial maps to train on, the game's reward.",
+     "panels": [
+      {
+       "icon": "power",
+       "label": "xinanjiang: turn on, add"
+      },
+      {
+       "icon": "computer",
+       "label": "Pis: join, then add"
+      },
+      {
+       "icon": "map",
+       "label": "P1 to P4 into training"
+      },
+      {
+       "icon": "scale",
+       "label": "The game's reward"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "waiting in treadcore's pull request #1 as Section VIII says",
+   "note": "Section VIII says Paul merged pull request #1 on 3 December, as 9c9cf9a, and Section VII says at 14:01: by the end of this report the branch was no longer waiting."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "*Fig. 2. The rules and the net meet at the gate",
+   "done": "the gate, where the rules and the net meet",
+   "next": "the watchdog's numbers, and why each",
+   "icon": "clock"
+  },
+  {
+   "after": "**The empty gun.** Before the watchdog",
+   "done": "every generation now passes three stages",
+   "next": "the siege, where the house can fall",
+   "icon": "house"
+  },
+  {
+   "after": "*Fig. 7. The siege with the guard off",
+   "done": "the guard first: 15 runs taken against 4",
+   "next": "a switch the build had dropped",
+   "icon": "wrench"
+  },
+  {
+   "after": "*Table VII. T3 held",
+   "done": "T3 held, armed by 2 tiles driven",
+   "next": "what the arming costs",
+   "icon": "scale"
+  },
+  {
+   "after": "**brain-2, live.**",
+   "done": "brain-2 begun, and waiting for the merge",
+   "next": "the merge, and the passes that followed",
+   "icon": "loop"
+  }
+ ],
+ "update": "Later work moved this story on. Paul merged pull request #2 after #1 the same day, the merge brain-2's switch fast-forwarded to; it brought crates into treadcore's game (game 13): see *The Endless Siege*, 3 December 2026. With crucible's READY, which sends the learner home to mend and rearm before the fight, the empty gun's house, which no generation took here, was taken in 80 runs of 96 by eleven generations of twelve, and the siege's in the same 15 runs; that report also found that the islands' first segments in the NEAR home ran 80 minutes and more, against 29 to 46 before, a slowing that began at 11:40 with the crucible-pac merge's source, four hours before brain-2: see *Ready before the Fight*, 3 December 2026. On 4 December, version brain-3 pinned crucible.cu for the islands, so a segment no longer ships the live source: see *Where the Tank Looks*, 4 December 2026. The plan this report belongs to, docs/one-net-plan.md, was folded into docs/plan.md on 4 December (Section 3B, \"The one net: unification\"), where moving the trial maps into training is still Paul's to decide, as D9."
+}
