@@ -1,0 +1,1279 @@
+{
+ "name": "loop",
+ "category": "the-brain",
+ "series_title": "The Loop Closed: What Comes Back",
+ "one_line": "How the learning process was made to promote what is good and send the game's verdict back to the CUDA cards, and what more cards would and would not speed.",
+ "prereqs": [
+  "forward",
+  "checked",
+  "deployed"
+ ],
+ "keywords": [
+  "adaptive thresholds",
+  "regression tolerance",
+  "closed-loop selection",
+  "island model",
+  "migration",
+  "hall of fame",
+  "parallel speedup",
+  "alerting"
+ ],
+ "tldr": "Five things closed the learning loop on 13 November: a floor now gives by 0.05 of a share, the game's verdict takes refused milestones off the cards' ladder (14 of 37, every one of boburner's that was read), and the watch flags by itself. More CUDA cards speed proposals and the wait for a credited net, not the game's own dials, and the cards' exam agrees with the game at −0.40.",
+ "question": "How can the learning process promote, test and accept what is good, send what the game learns back to the cards, and what would more CUDA cards speed?",
+ "summary": "Paul asked for a learning process in which what is good is promoted, tested and accepted, and what is learned goes back into the loop. Five things were built on 13 November. A floor gives: a family or gauntlet file under its floor by no more than 0.05 of a share passes, and the promotion moves that floor down to what was scored less a hundredth; G20 at 58% of a 60% floor now passes with a floor of 0.57, while \"a raid on the held ground\" at 0 of 400 is still a collapse. The game's verdict comes back to the cards: a milestone the game reads under the shipped Gladiator by two errors is no rung, and 14 of the ladder's 37 are marked, every one of boburner's that was read, a mean of −6.78 a seat in the game; the one to beat moved from boburner's M0037 to calber's M0032. An island whose last three read milestones were refused sends no migrants, and the game's net goes to every island each segment. The watch runs every ten minutes in the planner and flags each of its fourteen lines that reads BAD; a refusal is said once, as progress; and Acknowledge all works again, after one flag file broken in the power cut of 8 November had stopped it. Seen for the first time: the yardstick reads the line +3.87 ± 0.25 over main of 28 October, +1.57 ± 0.22 over 2 November's and +0.20 ± 0.22 over 6 November's; w_smooth = 0.525 was let through at +3.46 held out; and none of its four parts carries the gain alone. More cards speed proposals (three made 18 milestones in 6.4 days), breadth, and the wait for a credited net (about 2.7 days with three cards, 1.7 with six), for 384 census seeds a milestone. They do not speed the game's own dials, read in 178,000 seeds a day on the CPUs, and over 22 milestones the arena's exam agrees with the game at −0.40: so the exam first, then the cards.",
+ "passes": [
+  {
+   "text": "Many computers are teaching a tank to play a game better. Some of them, the ones with fast graphics cards, grow little brains of their own, and the real game tests each one. Before, a new idea that was good but missed one small test by a hair was thrown away, and a little brain the real game said was worse still stood at the top of the ladder for the others to copy. Now a small slip is forgiven and that test's bar is moved down a little; a brain the game says no to comes off the ladder and is not copied; and a watcher checks everything by itself and raises a flag only when something is wrong. More fast cards would grow more little brains, faster, but they cannot do the testing that happens in the real game.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The loop, closed",
+     "caption": "The big picture: the cards grow brains, the real game judges them, its verdict goes back, and a watcher raises flags.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "A tank learns to play"
+      },
+      {
+       "icon": "gpu",
+       "label": "Cards grow little brains"
+      },
+      {
+       "icon": "eye",
+       "label": "The real game judges"
+      },
+      {
+       "icon": "loop",
+       "label": "Its verdict goes back"
+      },
+      {
+       "icon": "flag",
+       "label": "A watcher raises flags"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after 13 November",
+     "caption": "A second picture: a small slip now passes, and a brain the game refused is no longer copied.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Before: one slip, refused"
+      },
+      {
+       "icon": "check",
+       "label": "Now: a small slip passes"
+      },
+      {
+       "icon": "cross",
+       "label": "Before: refused brains copied"
+      },
+      {
+       "icon": "check",
+       "label": "Now: taken off the ladder"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The game's own brain is a scripted player whose dials are tuned on the CPU machines: a search proposes changes, reads them in whole games, and what passes the gates joins a line that settles before it reaches main. Beside it, three CUDA cards each run an island of 2,048 nets; a champion that wins the cards' exam becomes a milestone, and a bridge plays it in the real game against the shipped Gladiator. Three things broke the loop: a candidate a point under one floor was refused whole; a milestone the game refused stayed the cards' bar and spread to the other islands; and the page asked for attention 23 times. Now a floor gives a little and moves down, the game's refusal takes a milestone off the ladder, and the watch flags only what reads BAD. More cards speed proposals, not the dials.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the loop, and for what",
+     "caption": "UML use cases, the outside: Paul, the planner, the cards and the bridge, and what each uses the learning loop for.",
+     "system": "the learning loop",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "cards",
+       "label": "the CUDA cards",
+       "side": "right"
+      },
+      {
+       "id": "bridge",
+       "label": "the bridge",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ack",
+       "label": "Acknowledge the flags"
+      },
+      {
+       "id": "give",
+       "label": "Let a small drop pass"
+      },
+      {
+       "id": "watch",
+       "label": "Flag what reads BAD"
+      },
+      {
+       "id": "off",
+       "label": "Take refused milestones off"
+      },
+      {
+       "id": "grow",
+       "label": "Grow nets on islands"
+      },
+      {
+       "id": "read",
+       "label": "Read a milestone in the game"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ack"
+      ],
+      [
+       "planner",
+       "give"
+      ],
+      [
+       "planner",
+       "watch"
+      ],
+      [
+       "planner",
+       "off"
+      ],
+      [
+       "cards",
+       "grow"
+      ],
+      [
+       "bridge",
+       "read"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A milestone's road, under the new rule",
+     "caption": "UML activity, one level in: a milestone is read in the game, and either stands as a rung or, refused, is no rung and is said once.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a champion",
+       "kind": "start"
+      },
+      {
+       "id": "elect",
+       "label": "a milestone",
+       "sub": "the cards' exam",
+       "kind": "action"
+      },
+      {
+       "id": "read",
+       "label": "read in the game",
+       "sub": "384 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "refused?",
+       "kind": "decision"
+      },
+      {
+       "id": "rung",
+       "label": "a standing rung",
+       "sub": "on the ladder",
+       "kind": "action"
+      },
+      {
+       "id": "off",
+       "label": "no rung",
+       "sub": "said once",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "next segment",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "elect"
+      },
+      {
+       "from": "elect",
+       "to": "read"
+      },
+      {
+       "from": "read",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "rung",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "off",
+       "label": "yes"
+      },
+      {
+       "from": "rung",
+       "to": "e"
+      },
+      {
+       "from": "off",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A score s passes its floor f when s ≥ f − g, where g = FLOOR_GIVE = 0.05 of a share; at a promotion the floor becomes s − 0.01, so G20, with s = 0.58 and f = 0.60, gets 0.57; a score under f − g is a collapse. With d a milestone's lead over the shipped Gladiator in the game and e its standard error, it is refused when d + 2e < 0, and the one to beat is the newest not refused. With p a card's chance of a credited milestone in a day and N the cards, the chance that at least one has one is P = 1 − (1 − p) to the power N, and the wait is about 1 ÷ P days: for p = 1 ÷ 7, 2.7 days with three cards and 1.7 with six. A read in the game is two censuses of 192 seeds, 384 in all.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts that close the loop",
+     "caption": "UML components, two levels in: the gates and the floors, the islands, the bridge and the ladder, and the watch that reads them.",
+     "system": "orrery's planner and treadcore",
+     "parts": [
+      {
+       "id": "gates",
+       "label": "the gates",
+       "sub": "FLOOR_GIVE 0.05"
+      },
+      {
+       "id": "floors",
+       "label": "floors.py",
+       "sub": "rewrites a floor"
+      },
+      {
+       "id": "isles",
+       "label": "the islands",
+       "sub": "2,048 nets each"
+      },
+      {
+       "id": "bridge",
+       "label": "the bridge",
+       "sub": "2 × 192 seeds"
+      },
+      {
+       "id": "says",
+       "label": "game_says",
+       "sub": "two errors under"
+      },
+      {
+       "id": "top",
+       "label": "ladder_top",
+       "sub": "newest standing"
+      },
+      {
+       "id": "watch",
+       "label": "the watch",
+       "sub": "14 lines"
+      }
+     ],
+     "links": [
+      {
+       "from": "gates",
+       "to": "floors",
+       "label": "small drop"
+      },
+      {
+       "from": "isles",
+       "to": "bridge",
+       "label": "milestone"
+      },
+      {
+       "from": "bridge",
+       "to": "says",
+       "label": "read"
+      },
+      {
+       "from": "says",
+       "to": "top",
+       "label": "refused out"
+      },
+      {
+       "from": "top",
+       "to": "isles",
+       "label": "one to beat"
+      },
+      {
+       "from": "floors",
+       "to": "watch",
+       "label": "floors moved"
+      },
+      {
+       "from": "says",
+       "to": "watch",
+       "label": "the ladder"
+      }
+     ],
+     "formulas": [
+      [
+       "s ≥ f − 0.05; new floor s − 0.01",
+       "a small drop passes, and its floor moves down"
+      ],
+      [
+       "d + 2e < 0",
+       "refused: under the Gladiator by two errors"
+      ],
+      [
+       "P = 1 − (1 − p)^N; wait ≈ 1 ÷ P",
+       "p = 1/7: 2.7 days for three cards, 1.7 for six"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A milestone's states on the ladder",
+     "caption": "UML state machine, the innermost level: a milestone is elected, read in the game, and then stands, leads the ladder, or is refused.",
+     "states": [
+      {
+       "id": "made",
+       "label": "elected",
+       "initial": true
+      },
+      {
+       "id": "read",
+       "label": "read in the game"
+      },
+      {
+       "id": "stand",
+       "label": "a standing rung"
+      },
+      {
+       "id": "top",
+       "label": "the one to beat"
+      },
+      {
+       "id": "off",
+       "label": "refused: no rung",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "made",
+       "to": "read",
+       "label": "the bridge"
+      },
+      {
+       "from": "read",
+       "to": "stand",
+       "label": "not under"
+      },
+      {
+       "from": "read",
+       "to": "off",
+       "label": "d + 2e < 0"
+      },
+      {
+       "from": "stand",
+       "to": "top",
+       "label": "newest"
+      },
+      {
+       "from": "top",
+       "to": "stand",
+       "label": "a newer stands"
+      }
+     ],
+     "formulas": [
+      [
+       "2 × 192 = 384",
+       "census seeds to read one milestone in the game"
+      ],
+      [
+       "6 × 384 ≈ 2,300 seeds a day",
+       "a little over 1% of the CPUs' 178,000"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "What was measured, and how. The report's own script, loop.py, read the treadcore queue's grove and the planner's files at 10:37 on 13 November and wrote the numbers and the four diagrams: the 37 milestones of the maze home's ladder by the island that made each, with how many the bridge had read in the game, refused and credited, and each read's lead over the shipped Gladiator (Table II); the yardstick's first rows, the line as it stood at 08:12 against three old mains on the same 2,000 seeds (Table III); the four parts of w_smooth, each a first read of 150 seeds (Table IV); and the watch's fourteen lines. The floors' rule was tried on three real cases (Table I).",
+  "table": {
+   "head": [
+    "Measured",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Milestones on the ladder; read in the game; refused",
+     "37; 22; 14"
+    ],
+    [
+     "boburner's refused, of those read; mean in the game",
+     "14 of 14; −6.78"
+    ],
+    [
+     "calber's read; credited; mean in the game",
+     "8; 1; +0.17"
+    ],
+    [
+     "Yardstick: the line against main of 28 October; 2 November; 6 November",
+     "+3.87 ± 0.25; +1.57 ± 0.22; +0.20 ± 0.22"
+    ],
+    [
+     "w_smooth = 0.525: held out; kills less deaths given up",
+     "+3.46 ± 0.54; 0.44"
+    ],
+    [
+     "Milestones three cards made",
+     "18 in 6.4 days"
+    ],
+    [
+     "Census seeds a milestone; the CPU machines' seeds a day",
+     "384; 178,000"
+    ],
+    [
+     "The exam's margin against the game's read, over 22 milestones",
+     "−0.40"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Days to wait for a credited net, by cards",
+    "caption": "Simulation: the report's formula for the chance that one of N cards has a credited net in a day, turned into a wait, for one to six cards.",
+    "unit": "days",
+    "bars": [
+     {
+      "label": "1 card",
+      "value": 7.0,
+      "note": "1 ÷ p"
+     },
+     {
+      "label": "2 cards",
+      "value": 3.8,
+      "note": "in proportion 3.5"
+     },
+     {
+      "label": "3 cards",
+      "value": 2.7,
+      "note": "in proportion 2.3"
+     },
+     {
+      "label": "4 cards",
+      "value": 2.2,
+      "note": "in proportion 1.75"
+     },
+     {
+      "label": "5 cards",
+      "value": 1.9,
+      "note": "in proportion 1.4"
+     },
+     {
+      "label": "6 cards",
+      "value": 1.7,
+      "note": "in proportion 1.2"
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a simulation: the report's own formula, the chance that at least one of N cards has a credited milestone in a day, P = 1 − (1 − p) to the power N, run for one to six cards with p = 1 ÷ 7, calber's one credited net a week, and turned into a wait of 1 ÷ P days. It gives the report's 2.7 days for three cards and 1.7 for six. Each bar's note is the wait in proportion, 7 days divided by the cards, and the formula's wait is longer at every count past one. The measured numbers are in the table above and in the report's Tables II to IV."
+ },
+ "sections": [
+  {
+   "heading": "I. The design, in one picture",
+   "after": "*Diagram 1. The learning process",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The learning process, both loops",
+     "caption": "UML components, the whole: the game's own brain above, the cards below, and the game's verdict going back to the islands.",
+     "parts": [
+      {
+       "id": "search",
+       "label": "the search",
+       "sub": "trials, one dial"
+      },
+      {
+       "id": "gates",
+       "label": "the gates",
+       "sub": "floors that give"
+      },
+      {
+       "id": "line",
+       "label": "the line",
+       "sub": "settles, then main"
+      },
+      {
+       "id": "yard",
+       "label": "the yardstick",
+       "sub": "against old mains"
+      },
+      {
+       "id": "isles",
+       "label": "the islands",
+       "sub": "one a card"
+      },
+      {
+       "id": "bridge",
+       "label": "the bridge",
+       "sub": "reads in the game"
+      }
+     ],
+     "links": [
+      {
+       "from": "search",
+       "to": "gates",
+       "label": "trials"
+      },
+      {
+       "from": "gates",
+       "to": "line",
+       "label": "passes"
+      },
+      {
+       "from": "line",
+       "to": "yard",
+       "label": "main"
+      },
+      {
+       "from": "isles",
+       "to": "bridge",
+       "label": "a milestone"
+      },
+      {
+       "from": "bridge",
+       "to": "isles",
+       "label": "the verdict"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Three places the loop broke",
+     "caption": "Before this day: a candidate refused whole for a point, a refused milestone spread, and a page that asked for attention 23 times.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Refused whole for a point"
+      },
+      {
+       "icon": "network",
+       "label": "A refused milestone spread"
+      },
+      {
+       "icon": "flag",
+       "label": "23 calls for attention"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. A floor gives",
+   "after": "*Diagram 2. The three things",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "What the floors script does with a score",
+     "caption": "UML activity: a score at its floor holds; a small drop passes and moves the floor down; a collapse writes nothing and refuses.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a family's score",
+       "kind": "start"
+      },
+      {
+       "id": "d1",
+       "label": "at the floor?",
+       "kind": "decision"
+      },
+      {
+       "id": "hold",
+       "label": "holds",
+       "kind": "action"
+      },
+      {
+       "id": "d2",
+       "label": "within 0.05?",
+       "kind": "decision"
+      },
+      {
+       "id": "small",
+       "label": "a small drop passes",
+       "kind": "action"
+      },
+      {
+       "id": "move",
+       "label": "floor rewritten",
+       "sub": "score less 0.01",
+       "kind": "action"
+      },
+      {
+       "id": "fall",
+       "label": "a collapse",
+       "sub": "nothing written",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the guard's verdict",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "hold",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "no"
+      },
+      {
+       "from": "d2",
+       "to": "small",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "fall",
+       "label": "no"
+      },
+      {
+       "from": "small",
+       "to": "move",
+       "label": "promotion"
+      },
+      {
+       "from": "hold",
+       "to": "e"
+      },
+      {
+       "from": "move",
+       "to": "e"
+      },
+      {
+       "from": "fall",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Points under the floor, three real cases",
+     "caption": "Table I's three cases, in points under their floors, against the give of five points: two pass, and the raid is a collapse.",
+     "unit": "points",
+     "bars": [
+      {
+       "label": "G20",
+       "value": 2
+      },
+      {
+       "label": "A family",
+       "value": 3
+      },
+      {
+       "label": "The raid",
+       "value": 95,
+       "note": "0 of 400, floor 95%"
+      }
+     ],
+     "ref": {
+      "value": 5,
+      "label": "the give"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "III. The game's verdict comes back to the cards",
+   "after": "*Table II. The ladder",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Milestones refused in the game, by island",
+     "caption": "Table II drawn: all fourteen of boburner's milestones that were read were refused; calber's eight read had none refused and one credited.",
+     "unit": "milestones",
+     "bars": [
+      {
+       "label": "boburner",
+       "value": 14,
+       "note": "of 14 read; 17 made"
+      },
+      {
+       "label": "calber",
+       "value": 0,
+       "note": "of 8 read; 1 credited"
+      },
+      {
+       "label": "whitewolf",
+       "value": 0,
+       "note": "none read; 1 made"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A segment's orders after a refusal",
+     "caption": "UML sequence: the bridge's refusal reaches the planner, and every island is sent the new one to beat and the game's net, with no migrant from boburner.",
+     "lifelines": [
+      {
+       "id": "bridge",
+       "label": "the bridge"
+      },
+      {
+       "id": "planner",
+       "label": "the planner"
+      },
+      {
+       "id": "bob",
+       "label": "boburner"
+      },
+      {
+       "id": "cal",
+       "label": "calber"
+      },
+      {
+       "id": "ww",
+       "label": "whitewolf"
+      }
+     ],
+     "messages": [
+      {
+       "from": "bridge",
+       "to": "planner",
+       "label": "M0037 refused"
+      },
+      {
+       "from": "planner",
+       "to": "bob",
+       "label": "beat M0032"
+      },
+      {
+       "from": "planner",
+       "to": "cal",
+       "label": "beat M0032"
+      },
+      {
+       "from": "planner",
+       "to": "ww",
+       "label": "beat M0032"
+      },
+      {
+       "from": "planner",
+       "to": "bob",
+       "label": "migrants, game's net"
+      },
+      {
+       "from": "planner",
+       "to": "cal",
+       "label": "game's net, no boburner"
+      },
+      {
+       "from": "planner",
+       "to": "ww",
+       "label": "game's net, no boburner"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. What more CUDA cards would speed",
+   "after": "*Diagram 3. A card is an island",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "A card is an island",
+     "caption": "UML components: a card runs one island, its exam elects a milestone, and the CPU machines read it in the game.",
+     "parts": [
+      {
+       "id": "isle",
+       "label": "a card's island",
+       "sub": "2,048 nets"
+      },
+      {
+       "id": "exam",
+       "label": "the exam",
+       "sub": "elects a milestone"
+      },
+      {
+       "id": "bridge",
+       "label": "the bridge",
+       "sub": "384 seeds"
+      },
+      {
+       "id": "cpu",
+       "label": "the CPUs",
+       "sub": "178,000 a day"
+      },
+      {
+       "id": "dials",
+       "label": "the game's dials",
+       "sub": "whole games"
+      }
+     ],
+     "links": [
+      {
+       "from": "isle",
+       "to": "exam"
+      },
+      {
+       "from": "exam",
+       "to": "bridge"
+      },
+      {
+       "from": "bridge",
+       "to": "cpu"
+      },
+      {
+       "from": "cpu",
+       "to": "dials"
+      }
+     ],
+     "formulas": [
+      [
+       "18 milestones in 6.4 days",
+       "three cards: under three a day"
+      ],
+      [
+       "6 × 384 ≈ 2,300 seeds a day",
+       "a little over 1% of the CPUs' 178,000"
+      ]
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Seeds a day: the CPUs and the cards' reads",
+     "caption": "The CPU machines read 178,000 seeds a day; reading six milestones a day in the game asks about 2,300 of them.",
+     "unit": "seeds",
+     "bars": [
+      {
+       "label": "CPU machines",
+       "value": 178000
+      },
+      {
+       "label": "Six milestones",
+       "value": 2300,
+       "note": "a little over 1%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The watch flags, and the page asks for less",
+   "after": "*Diagram 4. Which flags",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The watch, every ten minutes",
+     "caption": "UML sequence: the planner runs the watch every ten minutes, the watch raises a flag for each bad line, and only those reach Paul.",
+     "lifelines": [
+      {
+       "id": "planner",
+       "label": "the planner"
+      },
+      {
+       "id": "watch",
+       "label": "the watch"
+      },
+      {
+       "id": "flags",
+       "label": "the flags"
+      },
+      {
+       "id": "paul",
+       "label": "Paul"
+      }
+     ],
+     "messages": [
+      {
+       "from": "planner",
+       "to": "watch",
+       "label": "every ten minutes"
+      },
+      {
+       "from": "watch",
+       "to": "planner",
+       "label": "fourteen lines",
+       "reply": true
+      },
+      {
+       "from": "watch",
+       "to": "flags",
+       "label": "a flag for each BAD"
+      },
+      {
+       "from": "flags",
+       "to": "paul",
+       "label": "what wants a person"
+      },
+      {
+       "from": "paul",
+       "to": "flags",
+       "label": "acknowledge all"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The flags on the page that morning",
+     "caption": "Of the 23 flags on the page that morning, 7 were refusals now said as progress, and the 16 still standing were acknowledged.",
+     "unit": "flags",
+     "bars": [
+      {
+       "label": "On the page",
+       "value": 23
+      },
+      {
+       "label": "Refusals",
+       "value": 7,
+       "note": "now progress"
+      },
+      {
+       "label": "Acknowledged",
+       "value": 16,
+       "note": "at Paul's word"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Seen for the first time",
+   "after": "*Table III. The first rows",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The yardstick's first day: the line's lead",
+     "caption": "Table III drawn: the line's lead a seat over main of 28 October, 2 November and 6 November, on the same 2,000 seeds.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "28 October",
+       "value": 3.87,
+       "note": "± 0.25; 47 dials"
+      },
+      {
+       "label": "2 November",
+       "value": 1.57,
+       "note": "± 0.22; 40 dials"
+      },
+      {
+       "label": "6 November",
+       "value": 0.2,
+       "note": "+0.20 ± 0.22; 22 dials"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A trade let through, step by step",
+     "caption": "UML activity: the dial's trade was within what its gain allows; Paul let it through, a test failed, and the planner asked again.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "w_smooth 0.525",
+       "kind": "start"
+      },
+      {
+       "id": "held",
+       "label": "held out",
+       "sub": "+3.46 ± 0.54",
+       "kind": "action"
+      },
+      {
+       "id": "rule",
+       "label": "the trade rule",
+       "sub": "4.4 floors of 8.7",
+       "kind": "action"
+      },
+      {
+       "id": "paul",
+       "label": "Paul: let it through",
+       "kind": "action"
+      },
+      {
+       "id": "fail",
+       "label": "promotion failed",
+       "sub": "the test of Section II",
+       "kind": "action"
+      },
+      {
+       "id": "mend",
+       "label": "the test mended",
+       "kind": "action"
+      },
+      {
+       "id": "again",
+       "label": "asked again",
+       "sub": "by the planner",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "running",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "held"
+      },
+      {
+       "from": "held",
+       "to": "rule"
+      },
+      {
+       "from": "rule",
+       "to": "paul"
+      },
+      {
+       "from": "paul",
+       "to": "fail"
+      },
+      {
+       "from": "fail",
+       "to": "mend"
+      },
+      {
+       "from": "mend",
+       "to": "again"
+      },
+      {
+       "from": "again",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. What is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is still open",
+     "caption": "The exam, an island's best read in the game, the blend, a proved generation, and why the shipped Gladiator is still M0015.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "The exam"
+      },
+      {
+       "icon": "eye",
+       "label": "An island's best, read"
+      },
+      {
+       "icon": "gear",
+       "label": "The blend, split"
+      },
+      {
+       "icon": "flag",
+       "label": "A proved generation"
+      },
+      {
+       "icon": "trophy",
+       "label": "Gladiator still M0015"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A floor's life, as it stands",
+     "caption": "UML state machine: a small drop moves a floor down, more drops can walk it, a collapse still refuses, and only a person raises it.",
+     "states": [
+      {
+       "id": "floor",
+       "label": "a floor",
+       "initial": true
+      },
+      {
+       "id": "small",
+       "label": "a small drop"
+      },
+      {
+       "id": "down",
+       "label": "moved down"
+      },
+      {
+       "id": "fall",
+       "label": "a collapse: refused",
+       "final": true
+      },
+      {
+       "id": "up",
+       "label": "raised by a person"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "floor",
+       "to": "small",
+       "label": "within 0.05"
+      },
+      {
+       "from": "small",
+       "to": "down",
+       "label": "a promotion"
+      },
+      {
+       "from": "down",
+       "to": "small",
+       "label": "another drop"
+      },
+      {
+       "from": "floor",
+       "to": "fall",
+       "label": "under by more"
+      },
+      {
+       "from": "down",
+       "to": "up",
+       "label": "by hand"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. How to make it again",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The files that make this report",
+     "caption": "UML components: the report's script reads the treadcore queue's grove and writes the numbers and the four diagrams; the checks stand beside it.",
+     "parts": [
+      {
+       "id": "grove",
+       "label": "the grove queue",
+       "sub": "treadcore build"
+      },
+      {
+       "id": "loop",
+       "label": "loop.py",
+       "sub": "tools/report"
+      },
+      {
+       "id": "data",
+       "label": "data.json",
+       "sub": "docs/loop"
+      },
+      {
+       "id": "dia",
+       "label": "four diagrams",
+       "sub": "dia-*.html"
+      },
+      {
+       "id": "checks",
+       "label": "the checks",
+       "sub": "three checks"
+      }
+     ],
+     "links": [
+      {
+       "from": "grove",
+       "to": "loop",
+       "label": "reads"
+      },
+      {
+       "from": "loop",
+       "to": "data",
+       "label": "writes"
+      },
+      {
+       "from": "loop",
+       "to": "dia",
+       "label": "draws"
+      },
+      {
+       "from": "checks",
+       "to": "loop",
+       "label": "beside"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Make it again, in three steps",
+     "caption": "Run the report's script on the grove, then orrery's checks, then treadcore's brain tests.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "Run the report's script"
+      },
+      {
+       "icon": "document",
+       "label": "Numbers and diagrams"
+      },
+      {
+       "icon": "check",
+       "label": "orrery's checks"
+      },
+      {
+       "icon": "check",
+       "label": "treadcore's brain tests"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "a long way, five points at a time.",
+   "note": "By the rule of Section II, a drop of up to 0.05 passes and the floor is rewritten to what was scored less 0.01, so one promotion can move a floor down 0.05 + 0.01 = 0.06, six points. Table I's two passes moved theirs 0.03 (0.60 to 0.57) and 0.04 (0.55 to 0.51)."
+  },
+  {
+   "find": "each card added shortens the wait, by less each time.",
+   "note": "With p = 1 ÷ 7 a day, the formula gives one card a wait of 1 ÷ p = 7 days, three cards 1 ÷ (1 − (6 ÷ 7)³) ≈ 2.7 and six about 1.7, as said. So three cards shorten one card's wait 7 ÷ 2.7 ≈ 2.6 times and six 7 ÷ 1.7 ≈ 4.2 times: less than in proportion (3 and 6 times), not better, as \"by less each time\" says. The Abstract's \"each in proportion or better\" says the same of the wait."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**The third kind of test needed nothing new",
+   "done": "a floor that gives, and the tests",
+   "next": "what a floor that gives costs",
+   "icon": "scale"
+  },
+  {
+   "after": "**Before.** The card elected",
+   "done": "the game's verdict once stopped there",
+   "next": "what sends it back to the cards",
+   "icon": "loop"
+  },
+  {
+   "after": "1. **Proposals, in proportion.**",
+   "done": "three things rise with the cards",
+   "next": "one cheap cost, and two limits",
+   "icon": "gpu"
+  },
+  {
+   "after": "**A trade let through.**",
+   "done": "the yardstick's first day; a trade let through",
+   "next": "the four parts of w_smooth, each alone",
+   "icon": "gear"
+  }
+ ],
+ "update": "Later reports changed parts of this story. Where the Seeds Went, the same day, read why the ship of M0030 had not landed on 10 November: the bridge knew a world champion by one size, 20,944 bytes, and since the maze the islands' nets are 23,064; the size was fixed, and the shipped net became M0030. It also found the line with w_smooth = 0.525 proved at +3.91 ± 0.11 a seat over main on 9,600 seeds and held off main by one map, flame-war-modified, which it lost by 1.96 ± 0.40; that decision was Paul's. The Orrery Q Process, 19 November, found that M0049, forced in on 15 November and refused by the game, had set every floor from its own share, and the floors were not put back when the top rung went back to M0032: of the 316 segments examined after, none held every floor. That evening the floors were set again from the standing top's share, and the standing top, M0032, was sent to every island as a migrant. Winning Scalars, 20 November, finds that the generations took w_smooth from 0.525 on to 0.7625, credited +4.38 in all; the yardstick of 19 November reads the brain +8.25 ± 0.28 a seat over main of 28 October; and boburner's champion is still sent to no island under this report's rule."
+}

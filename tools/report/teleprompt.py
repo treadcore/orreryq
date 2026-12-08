@@ -195,7 +195,7 @@ SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^
         (r"\u2080", " zero"), (r"\u2081", " one"), (r"\u2082", " two"), (r"\u2083", " three"), (r"\u2099", " n"), (r"\u1d62", " i"), (r"\u209c", " t"),
         (r"\s*Available:\s*\S+", ""), (r"\bcommits?\s+(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", "a commit"), (r"\s*\((?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\)", ""), (r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", "a commit"),   # a commit code is for the eye
         (r"https?://[^\s)]+", ""), (r"\s*\(\s*[,;.]?\s*\)", ""),
-        (r"(\w)\^\(?(-?[\d.]+)\)?", r"\1 to the \2"),                 # 2^18: "2 to the 18" (r"~/", ""), (r"(?<!\w)--(?=\w)", ""),
+        (r"(?<=[\w)])\^\(([^()]+)\)", r" to the \1"), (r"(?<=[\w)])\^(-?[\w.]+)", r" to the \1"), (r"(?<=\d)/(?=\()", " over "),                 # 2^18: "2 to the 18" (r"~/", ""), (r"(?<!\w)--(?=\w)", ""),
         (r"(?<=\w)/(?=[\w.])", " "),                                    # tools/voice/run: "tools voice run"
         (r"(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b", r" dot \1")]
 

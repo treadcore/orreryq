@@ -890,10 +890,11 @@
    "blocks": 81,
    "films": 23,
    "spoken": 80,
-   "words": 4245
+   "words": 4237
   },
   "page": "orrery/docs/loop-lab-report.html",
-  "page_built": "2026-12-08 04:10"
+  "page_built": "2026-12-08 04:10",
+  "ready": true
  },
  "mac-app": {
   "check": {

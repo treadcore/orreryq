@@ -1,0 +1,165 @@
+[
+ {"after": "**The principle Paul asked for is one sentence", "diagrams": [
+  {"kind": "story", "title": "If good: promoted, tested, accepted", "caption": "If it is good, it is promoted, tested and accepted, and what was learned goes back in.",
+   "panels": [
+    {"icon": "check", "label": "If it is good"},
+    {"icon": "arrow", "label": "It is promoted"},
+    {"icon": "eye", "label": "Tested, then accepted"},
+    {"icon": "loop", "label": "Learning goes back in"}
+   ]}
+ ]},
+ {"after": "**What was built.** treadcore (LR 158", "diagrams": [
+  {"kind": "story", "title": "From the test to the promotion", "caption": "The families' test reads FLOOR_GIVE, floors.py reads the files, a small drop passes, and at a promotion its floor is rewritten.",
+   "panels": [
+    {"icon": "document", "label": "The test reads FLOOR_GIVE"},
+    {"icon": "code", "label": "floors.py reads files"},
+    {"icon": "check", "label": "A small drop passes"},
+    {"icon": "wrench", "label": "The floor is rewritten"}
+   ]},
+  {"kind": "bars", "title": "G20's floor, before and after", "caption": "G20 at 58% of a 60% floor passes, and its floor becomes 0.57.",
+   "unit": "%",
+   "bars": [
+    {"label": "Old floor", "value": 60},
+    {"label": "Scored", "value": 58},
+    {"label": "New floor", "value": 57}
+   ]}
+ ]},
+ {"after": "**The third kind of test needed nothing new", "diagrams": [
+  {"kind": "story", "title": "Tests read a pinned brain", "caption": "The unit tests read a pinned brain since LR 147; the one that failed today was the split's own test, which names w_smooth now.",
+   "panels": [
+    {"icon": "lock", "label": "A pinned brain"},
+    {"icon": "check", "label": "Since LR 147"},
+    {"icon": "bug", "label": "The split's test failed"},
+    {"icon": "wrench", "label": "It names w_smooth now"}
+   ]}
+ ]},
+ {"after": "**What it costs, said plainly.**", "diagrams": [
+  {"kind": "story", "title": "What a giving floor costs", "caption": "A floor moved down stays down until a person raises it; small drops can walk it; the watch lists each floor moved.",
+   "panels": [
+    {"icon": "flag", "label": "A floor moved down"},
+    {"icon": "lock", "label": "Stays down until raised"},
+    {"icon": "loop", "label": "Small drops walk it"},
+    {"icon": "eye", "label": "The watch lists each"}
+   ]}
+ ]},
+ {"after": "**Before.** The card elected and the game credited", "diagrams": [
+  {"kind": "story", "title": "Before: there it ended", "caption": "The card elected and the game credited, and there it ended: each of boburner's fourteen stood in turn as the newest rung.",
+   "panels": [
+    {"icon": "gpu", "label": "The card elected"},
+    {"icon": "check", "label": "The game credited"},
+    {"icon": "cross", "label": "There it ended"},
+    {"icon": "network", "label": "Refused nets spread"}
+   ]}
+ ]},
+ {"after": "- **A refused milestone is no rung.**", "diagrams": [
+  {"kind": "story", "title": "Four rules, built", "caption": "A refused milestone is no rung, a refused island sends no migrants, the game's net goes to every island, and a refusal is said once.",
+   "panels": [
+    {"icon": "cross", "label": "Refused: no rung"},
+    {"icon": "lock", "label": "No migrants sent"},
+    {"icon": "globe", "label": "Game's net to all"},
+    {"icon": "speaker", "label": "Said once"}
+   ]},
+  {"kind": "story", "title": "The one to beat moved", "caption": "At 10:35 the one to beat moved from M0037, boburner's, to M0032, calber's.",
+   "panels": [
+    {"icon": "flag", "label": "M0037, boburner"},
+    {"icon": "clock", "label": "At 10:35"},
+    {"icon": "trophy", "label": "M0032, calber"}
+   ]}
+ ]},
+ {"after": "**What was not built.** A champion is still read", "diagrams": [
+  {"kind": "story", "title": "Not built yet", "caption": "A champion is read in the game only once elected, and an island is pulled by migrants, not restarted.",
+   "panels": [
+    {"icon": "eye", "label": "Read only if elected"},
+    {"icon": "loop", "label": "Pulled by migrants"},
+    {"icon": "cross", "label": "Not restarted"}
+   ]}
+ ]},
+ {"after": "1. **Proposals, in proportion.**", "diagrams": [
+  {"kind": "story", "title": "Three things rise with cards", "caption": "A card runs one island, each island is its own lineage, and each card added shortens the wait for a credited net.",
+   "panels": [
+    {"icon": "gpu", "label": "One card, one island"},
+    {"icon": "dna", "label": "Each its own lineage"},
+    {"icon": "clock", "label": "A shorter wait"}
+   ]},
+  {"kind": "bars", "title": "Days to wait for a credit", "caption": "At calber's one credited net a week for each card, three cards wait about 2.7 days and six about 1.7.",
+   "unit": "days",
+   "bars": [
+    {"label": "1 card", "value": 7, "note": "one a week"},
+    {"label": "3 cards", "value": 2.7},
+    {"label": "6 cards", "value": 1.7}
+   ]}
+ ]},
+ {"after": "**One thing rises with them and is cheap.**", "diagrams": [
+  {"kind": "story", "title": "Reading a milestone is cheap", "caption": "Every milestone is read in two censuses of 192 seeds, 384 in all: six a day is a little over 1% of what the CPUs read.",
+   "panels": [
+    {"icon": "eye", "label": "Each milestone read"},
+    {"icon": "list", "label": "Two censuses of 192"},
+    {"icon": "computer", "label": "384 seeds in all"},
+    {"icon": "check", "label": "A little over 1%"}
+   ]}
+ ]},
+ {"after": "- **The game's own brain.** Its dials are read", "diagrams": [
+  {"kind": "story", "title": "No card reads a census", "caption": "The dials are read in whole games on the CPUs; a card reads no census; the line, its proof and the yardstick are CPU work.",
+   "panels": [
+    {"icon": "cpu", "label": "Dials read in games"},
+    {"icon": "gpu", "label": "No census on a card"},
+    {"icon": "cpu", "label": "Line and proof: CPU"}
+   ]},
+  {"kind": "story", "title": "The exam and the game", "caption": "Over 22 milestones, the arena's exam and the game agree at −0.40, so more cards buy mostly more refusals.",
+   "panels": [
+    {"icon": "chart", "label": "22 milestones read"},
+    {"icon": "scale", "label": "Exam against the game"},
+    {"icon": "cross", "label": "They agree at −0.40"},
+    {"icon": "gpu", "label": "More cards, more refusals"}
+   ]}
+ ]},
+ {"after": "**So the order is: the exam, then the cards.**", "diagrams": [
+  {"kind": "story", "title": "The exam, then the cards", "caption": "The exam first, then the cards; and a census of the scripted brain on the card, a port of the game's rules to CUDA.",
+   "panels": [
+    {"icon": "target", "label": "First: the exam"},
+    {"icon": "gpu", "label": "Then: the cards"},
+    {"icon": "code", "label": "A census on a card"},
+    {"icon": "wrench", "label": "A port to CUDA"}
+   ]}
+ ]},
+ {"after": "- **The watch runs in the planner**", "diagrams": [
+  {"kind": "story", "title": "Acknowledge all, mended", "caption": "One flag file broken in the power cut stopped every acknowledgment; it is passed over now, and sixteen flags were acknowledged.",
+   "panels": [
+    {"icon": "document", "label": "One flag file broken"},
+    {"icon": "cross", "label": "Every acknowledgment died"},
+    {"icon": "wrench", "label": "Now passed over"},
+    {"icon": "check", "label": "Sixteen acknowledged"}
+   ]},
+  {"kind": "story", "title": "A refusal is progress", "caption": "A candidate refused by a family is said once, as progress, with the family and the count, and wants no acknowledging.",
+   "panels": [
+    {"icon": "cross", "label": "Refused by a family"},
+    {"icon": "speaker", "label": "Said once, with reason"},
+    {"icon": "check", "label": "No acknowledging wanted"}
+   ]}
+ ]},
+ {"after": "**A trade let through.**", "diagrams": [
+  {"kind": "bars", "title": "The trade, in floors", "caption": "w_smooth = 0.525 gave up 4.4 floors where the rule weighed by its gain allows 8.7.",
+   "unit": "floors",
+   "bars": [
+    {"label": "Given up", "value": 4.4},
+    {"label": "Allowed by its gain", "value": 8.7}
+   ]}
+ ]},
+ {"after": "*Table IV. One read each", "diagrams": [
+  {"kind": "story", "title": "Each part, read alone", "caption": "The four parts of w_smooth, each on alone: score a seat in one first read of 150 seeds.",
+   "panels": [
+    {"icon": "target", "label": "Turret: −2.09"},
+    {"icon": "tank", "label": "Stance: +0.03"},
+    {"icon": "box", "label": "Resupply: +1.93"},
+    {"icon": "flag", "label": "Rung: +0.31"}
+   ]}
+ ]},
+ {"after": "**No part carries the gain alone.**", "diagrams": [
+  {"kind": "bars", "title": "Resupply carries about half", "caption": "Resupply by the doctrine alone read +1.93 a seat, about half of the +4.29 of all of w_smooth.",
+   "unit": "a seat",
+   "bars": [
+    {"label": "Resupply alone", "value": 1.93},
+    {"label": "All of w_smooth", "value": 4.29}
+   ]}
+ ]}
+]
