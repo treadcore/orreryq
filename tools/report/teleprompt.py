@@ -158,7 +158,7 @@ def pace(vid):
 
 
 LEAD, TAIL = 0.25, 0.5          # a block has arrived at the reading line before it is read; a breath after it
-SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^\s().,;:]|\([^\s()]*\))", ""), (r"\s*,\s*(?=\.(?!\.))", ""), (r"\u00a7\s*", "Section "),                                   # a link first, before its = and / are said
+SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^\s().,;:]|\([^\s()]*\))", ""), (r"\s*,\s*(?=\.(?!\.))", ""), (r"\u00a7\s*", "Section "), (r"(?<=[\w.%)])[*\u2020\u2021]+(?!\w)", ""), (r"(^|\s)[*\u2020\u2021]+(?=\s)", r"\1"), (r"(?<=\s)@(?=[\s:,.])", "at"),                                   # a link first, before its = and / are said
         (r"\[(\d+)\] and \[(\d+)\]", r"sources \1 and \2"),         # "[1] and [2] give different dates"
         (r"\s*>=\s*", " is at least "), (r"\s*<=\s*", " is at most "), (r"\s*!=\s*", " is not "), (r"\s*==\s*", " equals "),
         (r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a citation is for the eye
@@ -167,7 +167,7 @@ SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^
         (r"(?<=[\w)])\u00b7(?=[\w(])", " times "),                   # X·S, a product, unspaced
         (r"\b([A-Za-z])/(\d+)\b", r"\1 over \2"),                   # P/2
         (r"\s*[\u00b7\u2014]\s*", ", "),                           # a middle dot or an em dash is a pause
-        (r"~~", ""), (r"(?<![\w~])~/", "home/"), (r"\s*#(?=[0-9]*[a-fA-F])[0-9a-fA-F]{6}\b", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "), (r"\s*\+/-\s*", " plus or minus "), (r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{4,40}\u2026", "a commit"), (r"\s*\u2026\s*", ", "), (r"\s*->\s*", " to "), (r"(\d)\s+x\s+(?=\d)", r"\1 by "), (r"(?<![\w).])-(?=\d)", "minus "), (r"(?<![\w/.])(\d+)/(\d+)\b(?![/.]\d)", lambda m: "%s %s %s" % (m.group(1), "of" if int(m.group(1)) <= int(m.group(2)) < 1000 else "or", m.group(2))),   # 77/77, 0/4; 5500/5520           # struck-through, PR #2, -9.4
+        (r"~~", ""), (r"(?<![\w~])~/", "home/"), (r"\s*#(?=[0-9]*[a-fA-F])[0-9a-fA-F]{6}\b", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "), (r"\s*\+/-\s*", " plus or minus "), (r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{4,40}\u2026", "a commit"), (r"\s*\u2026\s*", ", "), (r"\s*->\s*", " to "), (r"(\d)\s+x\s+(?=\d)", r"\1 by "), (r"(?<![\w).])-(?=\d)", "minus "), (r"(?<=\d)/(?=\d*\.\d|\u221a)", " over "), (r"(?<![\w/.])(\d+)/(\d+)\b(?![/.]\d)", lambda m: "%s %s %s" % (m.group(1), "of" if int(m.group(1)) <= int(m.group(2)) < 1000 else "or", m.group(2))),   # 77/77, 0/4; 5500/5520           # struck-through, PR #2, -9.4
         (r"(\d)\s*\u00d7\s*(\d)", r"\1 by \2"), (r"(\d)\s*\u00d7", r"\1 times"), (r"\s*\u00d7\s*", " times "), (r"\b(\d+)x\b", r"\1 times"),
         (r"\bGb/s\b", "gigabits a second"), (r"\bMb/s\b", "megabits a second"), (r"\b(KB|MB|GB|TB|kB)/s\b", r"\1 a second"),
         (r"(\d) ([a-z]+)/s\b", r"\1 \2 a second"), (r"(\d) ([a-z]+)/min\b", r"\1 \2 a minute"), (r"(\d) ([a-z]+)/h\b", r"\1 \2 an hour"),   # 2 shells/s
@@ -175,7 +175,7 @@ SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^
         (r"(\d)\s?KB\b", r"\1 kilobytes"), (r"(\d)\s?MB\b", r"\1 megabytes"), (r"(\d)\s?GB\b", r"\1 gigabytes"), (r"(\d)\s?TB\b", r"\1 terabytes"),
         (r"(?<=[\w)])\+(?=[\w(])", " plus "), (r"\bKB\b", "kilobytes"), (r"\bMB\b", "megabytes"), (r"\bGB\b", "gigabytes"), (r"\bTB\b", "terabytes"), (r"(\d)\s?GiB\b", r"\1 gibibytes"), (r"(\d)\s?MiB\b", r"\1 mebibytes"), (r"(\d)\s?KiB\b", r"\1 kibibytes"),
         (r"(\d)\s?GbE\b", r"\1 gigabit Ethernet"), (r"(\d)\s?Gb\b", r"\1 gigabits"), (r"(\d)\s?Mb\b", r"\1 megabits"),
-        (r"\bkWh\b", "kilowatt hours"), (r"(\d)\s?°C\b", r"\1 degrees Celsius"), (r"(\d)\s?°F\b", r"\1 degrees Fahrenheit"),
+        (r"(\d)\u00a2", r"\1 cents"), (r"\ba kWh\b", "a kilowatt hour"), (r"\bkWh\b", "kilowatt hours"), (r"(\d)\s?°C\b", r"\1 degrees Celsius"), (r"(\d)\s?°F\b", r"\1 degrees Fahrenheit"),
         (r"(\d) s\b", r"\1 seconds"), (r"(\d) ms\b", r"\1 milliseconds"),
         (r"(\d)\s?\u2013\s?(?=\d)", r"\1 to "),                       # 1–2 GB, 4–6: a range (an en dash only; 2026-12-07 is a date)
         (r"(?<![\d.,])1 (kilobyte|megabyte|gigabyte|terabyte|gibibyte|mebibyte|kibibyte|gigabit|megabit|second|millisecond|degree)s\b", r"1 \1"),

@@ -50,6 +50,9 @@ def inline(t):
         return "\x00%d\x00" % (len(codes) - 1)
 
     t = re.sub(r"`([^`]+)`", keep, t)
+    # A character escaped so it is not markup (Table IV's "\*" footnote mark in Fully Loaded, 8 December) is the
+    # character, as Markdown has it; it showed its backslash and ended the italics it stood in.
+    t = re.sub(r"\\([*_\[\]#])", lambda m: (codes.append(m.group(1)), "\x00%d\x00" % (len(codes) - 1))[1], t)
     if IMAGE is not None:
         t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", pic, t)
     t = t.replace("\\|", "|")

@@ -1,0 +1,2073 @@
+{
+ "name": "full-card",
+ "category": "the-films",
+ "series_title": "Every Generation on Film",
+ "one_line": "How the maze home went to the fleet, with one wall rule in both games, a full card, a camp of rewards, every new generation filmed, and a page that scrolls itself into a video.",
+ "prereqs": [
+  "line-film",
+  "one-rule",
+  "round-corner"
+ ],
+ "keywords": [
+  "neuroevolution",
+  "CUDA occupancy",
+  "shared memory",
+  "reward shaping",
+  "curriculum",
+  "sequential testing",
+  "net cards",
+  "read-along video"
+ ],
+ "tldr": "On 6 November the GPU's maze home went to the fleet, and every new generation it makes is now filmed on twelve tests. Doubling the duels a net filled the card from 12% to 25% occupancy, twice the games in 1.57× the time, and the trained maze champion passed the beacon camp and the corridors in all 128 runs.",
+ "question": "When the maze home went to the fleet, how was every new generation to be tested, filmed and kept, and what did the card, the walls, the camps and the seeds show?",
+ "summary": "On the evening of 6 November the maze build went to the fleet: three GPU islands train the maze home, and each net plays 256 duels a generation instead of 128. A block keeps its weights in shared memory, so a Pascal SM holds two blocks; 256 duels a net raise occupancy from 12% to 25% and play twice the duels in 1.57× the time, 72.6 s against 46.1. A wall now takes the gun in treadcore as on the card: two direct hits open a gap two tiles wide, three in crucible. A camp chains stages: the trained maze champion passes K1 and K2 in 128 of 128 runs and K3 in 30, against M0016's 0, 128 and 10, +0.385 ± 0.026 paired. Every new generation of the GPU's home is traced on twelve tests, eight runs each, and filmed; the forest home's M0016 to M0020 passed none of their 72 runs. Over 10,793 censuses a naval seed tells a verdict about four times as well as a europe seed, and the proving ground tells nothing. A card now sits beside every GPU generation, and a page scrolls itself into a video: Round the Corner's 44.7 minutes are 26.3 MB as x264, and 3.2 MB as a bundle.",
+ "passes": [
+  {
+   "text": "Our computers teach little tanks to find their way. On the evening of this report, the big graphics card began teaching the maze lessons, and it now plays twice as many practice games at once, so less of it sits idle. Walls now work the same way in both games: shoot a wall twice and a hole opens. We built a playground of goals: drive to a beacon, and a castle pops up to capture; capture it, and another pops up to knock down; each goal earns a treat. Every time a new tank brain is made, its twelve tests are drawn into little movies, so we can watch it get better. And a page learned to scroll itself as slowly as you read, stopping to play each movie. (Figs. P1 and P2.)",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Every generation on film",
+     "caption": "The big picture: the card trains the maze, walls fall alike, a camp of goals, every new brain filmed, and a page that scrolls.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "The card trains the maze"
+      },
+      {
+       "icon": "tank",
+       "label": "Walls fall the same way"
+      },
+      {
+       "icon": "flag",
+       "label": "A camp of goals"
+      },
+      {
+       "icon": "film",
+       "label": "Every new brain filmed"
+      },
+      {
+       "icon": "document",
+       "label": "A page scrolls itself"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "From a new brain to a reel",
+     "caption": "A second picture: a new brain's tests traced on an island, filmed on this Mac, laid on one sheet, joined into a reel.",
+     "panels": [
+      {
+       "icon": "brain",
+       "label": "A new brain is made"
+      },
+      {
+       "icon": "gpu",
+       "label": "Its tests are traced"
+      },
+      {
+       "icon": "laptop",
+       "label": "This Mac films them"
+      },
+      {
+       "icon": "film",
+       "label": "Twelve on one sheet"
+      },
+      {
+       "icon": "loop",
+       "label": "Sheets join a reel"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The fleet is a set of machines. This Mac plans; three GPU islands train crucible's maze home, read each champion on the CUDA gauntlet, and elect a generation when it clears the bar; the CPU machines play treadcore, the game, and read the GPU's generations there as the Gladiator. That evening the islands moved to the maze home, and each net now plays 256 duels a generation instead of 128. Treadcore's walls were made to fall to the gun, as crucible's do. A test can now be a camp: a chain of stages, each paying a reward. When the GPU's home makes a new generation, an island traces its tests and this Mac films them onto one sheet. The maps were ranked by how well a seed tells a verdict, each net got a card of what to keep about it, and a report's page learned to scroll itself into a video. (Figs. P3 and P4.)",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the fleet, and for what",
+     "caption": "UML use cases, the outside: Paul, this Mac, the GPU islands and the CPU machines, and what each uses the fleet for.",
+     "system": "the fleet, since 6 November",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "mac",
+       "label": "this Mac",
+       "side": "left"
+      },
+      {
+       "id": "gpu",
+       "label": "three GPU islands",
+       "side": "right"
+      },
+      {
+       "id": "cpu",
+       "label": "the CPU machines",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask and decide"
+      },
+      {
+       "id": "plan",
+       "label": "Plan each pass"
+      },
+      {
+       "id": "film",
+       "label": "Film the traces"
+      },
+      {
+       "id": "train",
+       "label": "Train the maze home"
+      },
+      {
+       "id": "trace",
+       "label": "Trace each generation"
+      },
+      {
+       "id": "game",
+       "label": "Census and bridge"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "mac",
+       "plan"
+      ],
+      [
+       "mac",
+       "film"
+      ],
+      [
+       "gpu",
+       "train"
+      ],
+      [
+       "gpu",
+       "trace"
+      ],
+      [
+       "cpu",
+       "game"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A generation, from segment to film",
+     "caption": "UML activity, one level in: a segment trains, its champion meets the bar, and an elected generation is filmed, read in the game, carded.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A segment on an island",
+       "kind": "start"
+      },
+      {
+       "id": "train",
+       "label": "Train, 256 duels a net",
+       "kind": "action"
+      },
+      {
+       "id": "read",
+       "label": "Champion on the gauntlet",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Clears the bar?",
+       "kind": "decision"
+      },
+      {
+       "id": "elect",
+       "label": "Elect a generation",
+       "kind": "action"
+      },
+      {
+       "id": "film",
+       "label": "Traced and filmed",
+       "kind": "action",
+       "sub": "twelve tests"
+      },
+      {
+       "id": "game",
+       "label": "Read in the game",
+       "kind": "action",
+       "sub": "the bridge"
+      },
+      {
+       "id": "e",
+       "label": "A card beside it",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "train"
+      },
+      {
+       "from": "train",
+       "to": "read"
+      },
+      {
+       "from": "read",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "elect",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "train",
+       "label": "no"
+      },
+      {
+       "from": "elect",
+       "to": "film"
+      },
+      {
+       "from": "film",
+       "to": "game"
+      },
+      {
+       "from": "game",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A block keeps 46 KB of weights in a Pascal SM's 96 KB of shared memory, so b = 2 blocks fit. Occupancy is o = b × d ÷ 2,048, where d is the duels a net, a thread each, and 2,048 the threads an SM holds: 25% at d = 256, against 12% at 128, for 1.57 times the time, 72.6 s against 46.1 s. A camp stage pays r, where R is its reward and q its quick time: r = 2R done at once, falling to R at q. A map's telling is T = 10 × a ÷ s, where a is its correlation with the other maps' mean and s a seed's spread; information goes as T², so a naval seed, T = 0.69, is worth about fourteen europe seeds, T = 0.18. With n seeds a standard error goes as 1 ÷ √n, so 18% more seeds divide it by √1.18, about 1.086. (Figs. P5 and P6.)",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The fleet's parts, and what each hands the next",
+     "caption": "UML components, two levels in: the planner, the islands and their gauntlet, the footage, the census, the map reading and the cards.",
+     "system": "the fleet",
+     "parts": [
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "this Mac"
+      },
+      {
+       "id": "isl",
+       "label": "GPU island",
+       "sub": "crucible, Pascal"
+      },
+      {
+       "id": "gaunt",
+       "label": "CUDA gauntlet",
+       "sub": "the bar"
+      },
+      {
+       "id": "foot",
+       "label": "footage",
+       "sub": "12 tests, 8 runs"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU census",
+       "sub": "treadcore, game 9"
+      },
+      {
+       "id": "seed",
+       "label": "map telling",
+       "sub": "10,793 censuses"
+      },
+      {
+       "id": "card",
+       "label": "net card",
+       "sub": "a milestone's"
+      }
+     ],
+     "links": [
+      {
+       "from": "plan",
+       "to": "isl",
+       "label": "segments"
+      },
+      {
+       "from": "isl",
+       "to": "gaunt",
+       "label": "champion"
+      },
+      {
+       "from": "isl",
+       "to": "foot",
+       "label": "traces"
+      },
+      {
+       "from": "plan",
+       "to": "cpu",
+       "label": "census jobs"
+      },
+      {
+       "from": "cpu",
+       "to": "seed",
+       "label": "censuses"
+      },
+      {
+       "from": "plan",
+       "to": "card",
+       "label": "every 10 min"
+      }
+     ],
+     "formulas": [
+      [
+       "o = b × d ÷ 2,048",
+       "occupancy: b blocks of d threads over an SM's"
+      ],
+      [
+       "72.6 s ÷ 46.1 s ≈ 1.57",
+       "twice the duels in 1.57 times the time"
+      ],
+      [
+       "T = 10 × a ÷ s",
+       "a map's telling: agreement over a seed's spread"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The beacon camp, stage by stage",
+     "caption": "UML state machine, the innermost level: the beacon camp's stages, each paying twice its reward at once, falling to the reward.",
+     "states": [
+      {
+       "id": "b",
+       "label": "To the beacon",
+       "initial": true
+      },
+      {
+       "id": "c1",
+       "label": "Take castle one"
+      },
+      {
+       "id": "c2",
+       "label": "Raze castle two"
+      },
+      {
+       "id": "done",
+       "label": "Camp passed",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "b",
+       "to": "c1",
+       "label": "reached"
+      },
+      {
+       "from": "c1",
+       "to": "c2",
+       "label": "taken"
+      },
+      {
+       "from": "c2",
+       "to": "done",
+       "label": "razed"
+      }
+     ],
+     "formulas": [
+      [
+       "r(0) = 2R, r(q) = R, late: R",
+       "a stage's pay: R its reward, q its quick time"
+      ],
+      [
+       "(154 − 6) ÷ 384 ≈ +0.385",
+       "the champion over M0016, paired, three camps"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The card's time was measured by the GPU's own clock over ten generations, alone and beside an island's segment. The camps were played 128 runs each on the maze build, by the trained maze champion and by M0016, and paired run by run. The footage traced every new generation's tests eight runs each. The seeds' telling was read over 10,793 stored censuses, a map at a time: its mean against the mean of the other maps, and its seeds' spread. The read-along's sizes are the files' own, for Round the Corner and for this report.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value",
+    "Where"
+   ],
+   "rows": [
+    [
+     "Occupancy at 128, then 256 duels a net",
+     "12%, then 25%",
+     "Fig. 6"
+    ],
+    [
+     "A generation beside a segment, 128 then 256 duels",
+     "46.1 s, then 72.6 s",
+     "Fig. 6"
+    ],
+    [
+     "Tank-steps a second alone, maze and forest builds",
+     "22.5 and 21.5 million",
+     "Fig. 4"
+    ],
+    [
+     "Tank-steps a second beside another process, maze and forest",
+     "10 and 21 million",
+     "Section III"
+    ],
+    [
+     "Camp passes of 128, the trained maze champion",
+     "K1 128, K2 128, K3 30",
+     "Table I"
+    ],
+    [
+     "Camp passes of 128, M0016",
+     "K1 0, K2 128, K3 10",
+     "Table I"
+    ],
+    [
+     "Telling, naval and europe",
+     "0.69 and 0.18",
+     "Table III"
+    ],
+    [
+     "Round the Corner read along, MP4 and bundle",
+     "26.3 MB and 3.2 MB",
+     "Table II"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Camp passes of 128 runs",
+    "caption": "Test data: passes of 128 runs on the three camps, the trained maze champion against M0016, from Table I.",
+    "unit": "runs",
+    "bars": [
+     {
+      "label": "K1, champion",
+      "value": 128
+     },
+     {
+      "label": "K1, M0016",
+      "value": 0
+     },
+     {
+      "label": "K2, champion",
+      "value": 128
+     },
+     {
+      "label": "K2, M0016",
+      "value": 128
+     },
+     {
+      "label": "K3, champion",
+      "value": 30
+     },
+     {
+      "label": "K3, M0016",
+      "value": 10
+     }
+    ],
+    "ref": {
+     "value": 128,
+     "label": "all 128"
+    }
+   },
+   {
+    "kind": "bars",
+    "title": "What a read-along weighs",
+    "caption": "Test data: the read-along as a video and as a bundle, for Round the Corner and for this report, from Table II.",
+    "unit": "MB",
+    "bars": [
+     {
+      "label": "Round the Corner, x264",
+      "value": 26.3,
+      "note": "44.7 minutes"
+     },
+     {
+      "label": "Round the Corner, bundle",
+      "value": 3.2,
+      "note": "9 films"
+     },
+     {
+      "label": "This report, AV1",
+      "value": 14.0,
+      "note": "41.4 minutes"
+     },
+     {
+      "label": "This report, bundle",
+      "value": 19.2,
+      "note": "15 films"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the measured passes in Table I, and Fig. T2 a replay of the file sizes in Table II. The report's computed figures are in Pass 3: the occupancy, o = b × d ÷ 2,048; the time ratio, 72.6 ÷ 46.1, about 1.57; the paired gain, (154 − 6) ÷ 384, about +0.385; and the telling, T = 10 × a ÷ s, whose square makes a naval seed worth about fourteen europe seeds."
+ },
+ "sections": [
+  {
+   "heading": "I. The asks",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Six asks on one evening",
+     "caption": "The big picture of Section I: what Paul asked for that evening, the card, the walls, the films, the page and the camp.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Double the work a step"
+      },
+      {
+       "icon": "tank",
+       "label": "One wall rule, two games"
+      },
+      {
+       "icon": "film",
+       "label": "Film every new generation"
+      },
+      {
+       "icon": "document",
+       "label": "A page that scrolls itself"
+      },
+      {
+       "icon": "flag",
+       "label": "Camps, seeds, net cards"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Paul asked the fleet for",
+     "caption": "UML use cases of Section I: Paul and the six things he asked of the fleet that evening.",
+     "system": "the fleet, 6 November",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "gpu",
+       "label": "Fill more of the GPU"
+      },
+      {
+       "id": "wall",
+       "label": "Unify the wall rules"
+      },
+      {
+       "id": "film",
+       "label": "Film new generations"
+      },
+      {
+       "id": "page",
+       "label": "A page read as video"
+      },
+      {
+       "id": "camp",
+       "label": "Camps, seeds, net cards"
+      },
+      {
+       "id": "doc",
+       "label": "Diagrams with icons"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "gpu"
+      ],
+      [
+       "paul",
+       "wall"
+      ],
+      [
+       "paul",
+       "film"
+      ],
+      [
+       "paul",
+       "page"
+      ],
+      [
+       "paul",
+       "camp"
+      ],
+      [
+       "paul",
+       "doc"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The fleet now",
+   "after": "*Fig. 2. The fleet as it runs",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The fleet since the evening of 6 November",
+     "caption": "UML components of the fleet since that evening: this Mac plans, three GPU islands train and elect, and the CPU machines play the game.",
+     "system": "the fleet",
+     "parts": [
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "this Mac"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "plan.json"
+      },
+      {
+       "id": "isl",
+       "label": "three GPU islands",
+       "sub": "the maze home"
+      },
+      {
+       "id": "gaunt",
+       "label": "CUDA gauntlet",
+       "sub": "a bar of 2"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU machines",
+       "sub": "census, game 9"
+      },
+      {
+       "id": "page",
+       "label": "Generations page",
+       "sub": "follows gpu_home"
+      }
+     ],
+     "links": [
+      {
+       "from": "keeper",
+       "to": "plan",
+       "label": "each pass"
+      },
+      {
+       "from": "plan",
+       "to": "isl",
+       "label": "segments"
+      },
+      {
+       "from": "isl",
+       "to": "gaunt",
+       "label": "champion"
+      },
+      {
+       "from": "gaunt",
+       "to": "plan",
+       "label": "elect"
+      },
+      {
+       "from": "plan",
+       "to": "cpu",
+       "label": "census"
+      },
+      {
+       "from": "plan",
+       "to": "page",
+       "label": "the ladder"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The evening's changes, in order",
+     "caption": "UML activity of the evening's changes, in order: the working copy, the stopped segments, game 9, more duels, and the page.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "6 November, evening",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "Working copy to forest",
+       "kind": "action",
+       "sub": "crucible.nav = true"
+      },
+      {
+       "id": "b",
+       "label": "Forest segments stopped",
+       "kind": "action",
+       "sub": "eight"
+      },
+      {
+       "id": "c",
+       "label": "LR 152 to 154 pushed",
+       "kind": "action",
+       "sub": "game 9"
+      },
+      {
+       "id": "d",
+       "label": "Game-8 jobs stopped",
+       "kind": "action",
+       "sub": "fourteen"
+      },
+      {
+       "id": "f",
+       "label": "eps 128 to 256",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "Page follows gpu_home",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Maze home on the fleet",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. One step of the maze build, and what a card holds",
+   "after": "*Fig. 4. One tank-step",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One tank-step of the maze build",
+     "caption": "The big picture of Section III: one tank-step, with the route's wave a third of it and the arcs six percent.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Rays meet walls"
+      },
+      {
+       "icon": "map",
+       "label": "Route's wave: a third"
+      },
+      {
+       "icon": "target",
+       "label": "Three arcs: 6%"
+      },
+      {
+       "icon": "brain",
+       "label": "The net decides"
+      },
+      {
+       "icon": "tank",
+       "label": "22.5 million a second"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "What a Pascal SM holds",
+     "caption": "UML components, one level in: what a Pascal SM holds at 256 duels a net, and why a second population finds no room.",
+     "system": "a Pascal SM",
+     "parts": [
+      {
+       "id": "sh",
+       "label": "shared memory",
+       "sub": "96 KB an SM"
+      },
+      {
+       "id": "b1",
+       "label": "block one",
+       "sub": "46 KB"
+      },
+      {
+       "id": "b2",
+       "label": "block two",
+       "sub": "46 KB"
+      },
+      {
+       "id": "th",
+       "label": "512 threads",
+       "sub": "256 a block"
+      },
+      {
+       "id": "reg",
+       "label": "register file",
+       "sub": "128 a thread: full"
+      },
+      {
+       "id": "pop",
+       "label": "a second population",
+       "sub": "no 46 KB left"
+      }
+     ],
+     "links": [
+      {
+       "from": "sh",
+       "to": "b1",
+       "label": "46 KB"
+      },
+      {
+       "from": "sh",
+       "to": "b2",
+       "label": "46 KB"
+      },
+      {
+       "from": "b1",
+       "to": "th",
+       "label": "256"
+      },
+      {
+       "from": "b2",
+       "to": "th",
+       "label": "256"
+      },
+      {
+       "from": "th",
+       "to": "reg",
+       "label": "65,536"
+      },
+      {
+       "from": "pop",
+       "to": "sh"
+      }
+     ],
+     "formulas": [
+      [
+       "2 × 46 KB ≤ 96 KB",
+       "two blocks fit an SM's shared memory"
+      ],
+      [
+       "2 × 256 ÷ 2,048 = 25%",
+       "occupancy at 256 duels a net"
+      ],
+      [
+       "512 × 128 = 65,536",
+       "registers: the file exactly full"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. One wall in two games",
+   "after": "*Fig. 7. The wall rule of game 9",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Two direct hits on a treadcore wall",
+     "caption": "UML activity of the wall in game 9: two direct hits with a reload between, rubble two tiles wide, and the tank drives through.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Tank twelve tiles off",
+       "kind": "start"
+      },
+      {
+       "id": "h1",
+       "label": "First hit, 1.3 s",
+       "kind": "action",
+       "sub": "two tiles lose 45"
+      },
+      {
+       "id": "st",
+       "label": "The wall stands",
+       "kind": "action",
+       "sub": "no pass, no sight"
+      },
+      {
+       "id": "rl",
+       "label": "Reload",
+       "kind": "action"
+      },
+      {
+       "id": "h2",
+       "label": "Second hit, 5.3 s",
+       "kind": "action",
+       "sub": "both reach 0"
+      },
+      {
+       "id": "rb",
+       "label": "Rubble, two tiles wide",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Through the gap, 8.2 s",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "h1"
+      },
+      {
+       "from": "h1",
+       "to": "st"
+      },
+      {
+       "from": "st",
+       "to": "rl"
+      },
+      {
+       "from": "rl",
+       "to": "h2"
+      },
+      {
+       "from": "h2",
+       "to": "rb"
+      },
+      {
+       "from": "rb",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The same rule, two tanks",
+     "caption": "Side by side: two hits open two tiles in treadcore and three in crucible, whose tank is wider; the mortar still fells a wall.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Treadcore: a tile has 90"
+      },
+      {
+       "icon": "target",
+       "label": "A hit takes 45, two tiles"
+      },
+      {
+       "icon": "gpu",
+       "label": "Crucible: a gap of three"
+      },
+      {
+       "icon": "tank",
+       "label": "Its tank is two wide"
+      },
+      {
+       "icon": "flame",
+       "label": "Mortar: falls at once"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Breaking in by choice",
+   "after": "*Fig. 13. The intrusion dial",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The intrusion dial, step by step",
+     "caption": "UML activity of the intrusion dial: a storming tank shells the wall in its way when the way in is shut or long.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Storming, no gun left",
+       "kind": "start"
+      },
+      {
+       "id": "look",
+       "label": "Look along the line",
+       "kind": "action"
+      },
+      {
+       "id": "w",
+       "label": "A wall first",
+       "kind": "action",
+       "sub": "way shut, or long"
+      },
+      {
+       "id": "d2",
+       "label": "In direct range and sight?",
+       "kind": "decision"
+      },
+      {
+       "id": "gun",
+       "label": "Shell it with the gun",
+       "kind": "action"
+      },
+      {
+       "id": "mor",
+       "label": "Mortar, or a firing position",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "On to the base",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "look"
+      },
+      {
+       "from": "look",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "d2"
+      },
+      {
+       "from": "d2",
+       "to": "gun",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "mor",
+       "label": "no"
+      },
+      {
+       "from": "gun",
+       "to": "e"
+      },
+      {
+       "from": "mor",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The dial's setting",
+     "caption": "The dial's setting: the temperament's press row moves it, zero never breaks in by choice, and the census will find its value.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "The press row moves it"
+      },
+      {
+       "icon": "scale",
+       "label": "As it moves press_odds"
+      },
+      {
+       "icon": "cross",
+       "label": "At 0: never by choice"
+      },
+      {
+       "icon": "chart",
+       "label": "The census finds it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The Gladiator reads a maze net",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "How a maze net reaches the game",
+     "caption": "UML components of the Gladiator's maze senses: the map's route, its tiles, the rules' answer and the Duelist's two kept numbers feed the net.",
+     "system": "treadcore's Gladiator",
+     "parts": [
+      {
+       "id": "route",
+       "label": "route_kept",
+       "sub": "the map's route"
+      },
+      {
+       "id": "tiles",
+       "label": "the map's tiles",
+       "sub": "the three arcs"
+      },
+      {
+       "id": "rules",
+       "label": "the rules' answer",
+       "sub": "toward the way"
+      },
+      {
+       "id": "duel",
+       "label": "the Duelist",
+       "sub": "keeps two numbers"
+      },
+      {
+       "id": "nav",
+       "label": "nav_senses",
+       "sub": "LR 152"
+      },
+      {
+       "id": "net",
+       "label": "the maze net",
+       "sub": "64 in, 6 out"
+      }
+     ],
+     "links": [
+      {
+       "from": "route",
+       "to": "nav",
+       "label": "bearing, length, walled"
+      },
+      {
+       "from": "tiles",
+       "to": "nav",
+       "label": "arcs"
+      },
+      {
+       "from": "rules",
+       "to": "nav",
+       "label": "answer"
+      },
+      {
+       "from": "duel",
+       "to": "nav",
+       "label": "two kept"
+      },
+      {
+       "from": "nav",
+       "to": "net",
+       "label": "64 inputs"
+      },
+      {
+       "from": "net",
+       "to": "duel",
+       "label": "6 outputs"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One decision, with the straight line shut",
+     "caption": "UML sequence of one decision with the line shut: the route gives the next point, the rules turn toward it, the net reads it.",
+     "lifelines": [
+      {
+       "id": "duel",
+       "label": "the Duelist"
+      },
+      {
+       "id": "route",
+       "label": "the map's route"
+      },
+      {
+       "id": "rules",
+       "label": "the rules"
+      },
+      {
+       "id": "net",
+       "label": "the maze net"
+      }
+     ],
+     "messages": [
+      {
+       "from": "duel",
+       "to": "route",
+       "label": "the way to the enemy?"
+      },
+      {
+       "from": "route",
+       "to": "duel",
+       "label": "next point, or empty: walled",
+       "reply": true
+      },
+      {
+       "from": "duel",
+       "to": "rules",
+       "label": "line shut, a way round"
+      },
+      {
+       "from": "rules",
+       "to": "duel",
+       "label": "toward the next point, full throttle",
+       "reply": true
+      },
+      {
+       "from": "duel",
+       "to": "net",
+       "label": "64 inputs"
+      },
+      {
+       "from": "net",
+       "to": "duel",
+       "label": "6 outputs, 2 kept",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. The camp",
+   "after": "*Fig. 14. A camp is a chain",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "A camp, as crucible reads it",
+     "caption": "UML components of a camp: its stages, the dormant pillbox a stage spawns, and the two kinds of pay.",
+     "system": "crucible's [[stage]]",
+     "parts": [
+      {
+       "id": "stage",
+       "label": "a stage",
+       "sub": "three kinds"
+      },
+      {
+       "id": "spawn",
+       "label": "camp_spawn",
+       "sub": "at its stage"
+      },
+      {
+       "id": "dorm",
+       "label": "dormant pillbox",
+       "sub": "not yet in the arena"
+      },
+      {
+       "id": "pay",
+       "label": "the stage's reward",
+       "sub": "2R at once, R late"
+      },
+      {
+       "id": "prog",
+       "label": "progress pay",
+       "sub": "from its start"
+      }
+     ],
+     "links": [
+      {
+       "from": "stage",
+       "to": "spawn",
+       "label": "begins"
+      },
+      {
+       "from": "spawn",
+       "to": "dorm",
+       "label": "rises"
+      },
+      {
+       "from": "stage",
+       "to": "pay",
+       "label": "done"
+      },
+      {
+       "from": "stage",
+       "to": "prog",
+       "label": "toward it"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "One stage, from its start to its pay",
+     "caption": "UML activity of one stage: its castle rises, progress is paid, and done pays twice the reward at once, falling to the reward.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A stage begins",
+       "kind": "start"
+      },
+      {
+       "id": "sp",
+       "label": "Its pillbox rises",
+       "kind": "action",
+       "sub": "if dormant"
+      },
+      {
+       "id": "pr",
+       "label": "Progress paid",
+       "kind": "action",
+       "sub": "from its start"
+      },
+      {
+       "id": "d",
+       "label": "Done by its quick time?",
+       "kind": "decision"
+      },
+      {
+       "id": "fast",
+       "label": "Paid 2R to R",
+       "kind": "action"
+      },
+      {
+       "id": "late",
+       "label": "R, done late",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The next stage",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "sp"
+      },
+      {
+       "from": "sp",
+       "to": "pr"
+      },
+      {
+       "from": "pr",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "fast",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "late",
+       "label": "no"
+      },
+      {
+       "from": "fast",
+       "to": "e"
+      },
+      {
+       "from": "late",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Every generation on film",
+   "after": "*Fig. 19. The footage of every generation",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "From a new generation to the reel",
+     "caption": "UML activity of the footage: a new generation, traced on an island, filmed on this Mac, laid on a sheet, joined to the reel.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "GPU home: a generation",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "Its own, no footage?",
+       "kind": "decision"
+      },
+      {
+       "id": "b",
+       "label": "Island builds crucible",
+       "kind": "action",
+       "sub": "the home's flags"
+      },
+      {
+       "id": "t",
+       "label": "Trace twelve tests",
+       "kind": "action",
+       "sub": "eight runs each"
+      },
+      {
+       "id": "f",
+       "label": "This Mac films each",
+       "kind": "action",
+       "sub": "twelve seconds"
+      },
+      {
+       "id": "sh",
+       "label": "One sheet, four by three",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "Join the reel",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "done",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "e",
+       "label": "no"
+      },
+      {
+       "from": "b",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "sh"
+      },
+      {
+       "from": "sh",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The baseline: the forest's own generations",
+     "caption": "The baseline: the forest home's own generations passed none of their seventy-two test runs, and stopped at the first wall.",
+     "panels": [
+      {
+       "icon": "brain",
+       "label": "M0016 to M0020"
+      },
+      {
+       "icon": "cross",
+       "label": "0 of 72 runs each"
+      },
+      {
+       "icon": "document",
+       "label": "Old script, no errand"
+      },
+      {
+       "icon": "eye",
+       "label": "Make for what they sense"
+      },
+      {
+       "icon": "shield",
+       "label": "Stop at the first wall"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Every animation so far",
+   "after": "*Fig. 25. The first trailer",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From the generations, on film",
+     "caption": "The films from the generations so far: two montages of the line, and the first trailer.",
+     "panels": [
+      {
+       "icon": "film",
+       "label": "Montage 4: three generations"
+      },
+      {
+       "icon": "film",
+       "label": "Montage 5: to M0015"
+      },
+      {
+       "icon": "star",
+       "label": "Trailer: forty seconds"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Finding the way, from Round the Corner",
+     "caption": "The mazes on film: the old script stops at the first bar, the errand finds the route, the trained net passes all but M3.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "M1, script: first bar"
+      },
+      {
+       "icon": "map",
+       "label": "Errand: N1, N3, M0"
+      },
+      {
+       "icon": "check",
+       "label": "M1 16, M2 15 of 16"
+      },
+      {
+       "icon": "eye",
+       "label": "M3: stops at a corner"
+      },
+      {
+       "icon": "shield",
+       "label": "B1: 16 of 16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. The machine that reads the page",
+   "after": "*Fig. 35. One timeline, two players.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The read-along's parts",
+     "caption": "UML components of the read-along: one timeline in the page, played by its button or by the recorder through headless Chrome and FFmpeg.",
+     "parts": [
+      {
+       "id": "page",
+       "label": "the report page",
+       "sub": "timeline()"
+      },
+      {
+       "id": "btn",
+       "label": "Read along",
+       "sub": "plays on the page"
+      },
+      {
+       "id": "chrome",
+       "label": "headless Chrome",
+       "sub": "1280 × 720"
+      },
+      {
+       "id": "rec",
+       "label": "the recorder",
+       "sub": "teleprompt.py"
+      },
+      {
+       "id": "ff",
+       "label": "FFmpeg",
+       "sub": "slides a window"
+      },
+      {
+       "id": "out",
+       "label": "MP4 or bundle",
+       "sub": "x264, AV1, WebP"
+      }
+     ],
+     "links": [
+      {
+       "from": "page",
+       "to": "btn",
+       "label": "timeline"
+      },
+      {
+       "from": "page",
+       "to": "chrome",
+       "label": "loaded"
+      },
+      {
+       "from": "chrome",
+       "to": "rec",
+       "label": "timeline, photo"
+      },
+      {
+       "from": "rec",
+       "to": "ff"
+      },
+      {
+       "from": "ff",
+       "to": "out"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "Recording a page, message by message",
+     "caption": "UML sequence of a recording: the timeline and one photograph from headless Chrome, then FFmpeg slides a window and lays each film in.",
+     "lifelines": [
+      {
+       "id": "rec",
+       "label": "the recorder"
+      },
+      {
+       "id": "chrome",
+       "label": "headless Chrome"
+      },
+      {
+       "id": "ff",
+       "label": "FFmpeg"
+      },
+      {
+       "id": "out",
+       "label": "the video"
+      }
+     ],
+     "messages": [
+      {
+       "from": "rec",
+       "to": "chrome",
+       "label": "timeline at 1280 × 720"
+      },
+      {
+       "from": "chrome",
+       "to": "rec",
+       "label": "blocks and their times",
+       "reply": true
+      },
+      {
+       "from": "rec",
+       "to": "chrome",
+       "label": "one photograph, whole page"
+      },
+      {
+       "from": "chrome",
+       "to": "rec",
+       "label": "the photograph",
+       "reply": true
+      },
+      {
+       "from": "rec",
+       "to": "ff",
+       "label": "slide a window down"
+      },
+      {
+       "from": "ff",
+       "to": "out",
+       "label": "a whole pixel a frame"
+      },
+      {
+       "from": "ff",
+       "to": "out",
+       "label": "each film over its place"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. Telling a verdict sooner",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How a map's telling was read",
+     "caption": "UML activity of the seed reading: each map's mean against the others' over every census, its seeds' spread, and the telling, their ratio.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "10,793 censuses",
+       "kind": "start"
+      },
+      {
+       "id": "m",
+       "label": "Each map's mean",
+       "kind": "action"
+      },
+      {
+       "id": "a",
+       "label": "Agreement with the rest",
+       "kind": "action",
+       "sub": "a correlation"
+      },
+      {
+       "id": "sp",
+       "label": "A seed's spread",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "The telling",
+       "kind": "action",
+       "sub": "10 a ÷ s"
+      },
+      {
+       "id": "e",
+       "label": "The maps ranked",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "sp"
+      },
+      {
+       "from": "sp",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "How well a map's seed tells the verdict",
+     "caption": "Eight of the thirteen maps by telling, from Table III: naval tells best, and europe least of the eleven older maps.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "naval",
+       "value": 0.69
+      },
+      {
+       "label": "constanine",
+       "value": 0.67
+      },
+      {
+       "label": "island",
+       "value": 0.62
+      },
+      {
+       "label": "industry",
+       "value": 0.61
+      },
+      {
+       "label": "generated",
+       "value": 0.58
+      },
+      {
+       "label": "atlantic",
+       "value": 0.44
+      },
+      {
+       "label": "big-lizard",
+       "value": 0.24
+      },
+      {
+       "label": "europe",
+       "value": 0.18
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. What to keep about each net",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where a net's card comes from",
+     "caption": "UML components of a net's card: the milestone's own weights, its segment, its election, the game's read and its footage, joined for the home.",
+     "parts": [
+      {
+       "id": "ms",
+       "label": "the milestone",
+       "sub": "20 to 23 KB"
+      },
+      {
+       "id": "seg",
+       "label": "segment records",
+       "sub": "lineage, training"
+      },
+      {
+       "id": "ga",
+       "label": "the gauntlet",
+       "sub": "election, shares"
+      },
+      {
+       "id": "br",
+       "label": "the bridge",
+       "sub": "the game's read"
+      },
+      {
+       "id": "ft",
+       "label": "the footage",
+       "sub": "tests passed"
+      },
+      {
+       "id": "card",
+       "label": "the card",
+       "sub": "card.json"
+      },
+      {
+       "id": "home",
+       "label": "cards.json",
+       "sub": "the home"
+      }
+     ],
+     "links": [
+      {
+       "from": "ms",
+       "to": "card",
+       "label": "shape, senses, moved"
+      },
+      {
+       "from": "seg",
+       "to": "card",
+       "label": "lineage"
+      },
+      {
+       "from": "ga",
+       "to": "card",
+       "label": "election"
+      },
+      {
+       "from": "br",
+       "to": "card",
+       "label": "game"
+      },
+      {
+       "from": "ft",
+       "to": "card",
+       "label": "footage"
+      },
+      {
+       "from": "card",
+       "to": "home",
+       "label": "joined"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The cards, every ten minutes",
+     "caption": "UML sequence of the cards: every ten minutes the planner has each card written, the crucible commit read from the reflog.",
+     "lifelines": [
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "nc",
+       "label": "the card writer"
+      },
+      {
+       "id": "seg",
+       "label": "segment records"
+      },
+      {
+       "id": "git",
+       "label": "crucible's reflog"
+      }
+     ],
+     "messages": [
+      {
+       "from": "plan",
+       "to": "nc",
+       "label": "every ten minutes"
+      },
+      {
+       "from": "nc",
+       "to": "seg",
+       "label": "flags, seed, task mix"
+      },
+      {
+       "from": "seg",
+       "to": "nc",
+       "label": "the net, the rules",
+       "reply": true
+      },
+      {
+       "from": "nc",
+       "to": "git",
+       "label": "commit at the segment's start?"
+      },
+      {
+       "from": "git",
+       "to": "nc",
+       "label": "when the copy moved",
+       "reply": true
+      },
+      {
+       "from": "nc",
+       "to": "plan",
+       "label": "a card a milestone",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIII. What comes next",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What comes next",
+     "caption": "The five things next: the maze home's generations, the camps on the islands, a last chance, the probes read as items, and AV1.",
+     "panels": [
+      {
+       "icon": "brain",
+       "label": "Maze home's generations"
+      },
+      {
+       "icon": "gpu",
+       "label": "Camps on the islands"
+      },
+      {
+       "icon": "loop",
+       "label": "A last chance"
+      },
+      {
+       "icon": "list",
+       "label": "Probes read as items"
+      },
+      {
+       "icon": "film",
+       "label": "Read-alongs in AV1"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The maze home's first champion, refused",
+     "caption": "UML activity of the maze home's first champion: high on the gauntlet, refused at one bar, and the task mix raised to half.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "First segment's champion",
+       "kind": "start"
+      },
+      {
+       "id": "g",
+       "label": "Gauntlet: +12.97 z",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "M0 at its floor?",
+       "kind": "decision"
+      },
+      {
+       "id": "r",
+       "label": "Refused: 0 of 256",
+       "kind": "action",
+       "sub": "floor 0.85"
+      },
+      {
+       "id": "mix",
+       "label": "Half on all 24 files",
+       "kind": "action",
+       "sub": "task_p 0.5"
+      },
+      {
+       "id": "re",
+       "label": "15 segments replanned",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Read, filmed, played",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "r",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "e",
+       "label": "yes"
+      },
+      {
+       "from": "r",
+       "to": "mix"
+      },
+      {
+       "from": "mix",
+       "to": "re"
+      },
+      {
+       "from": "re",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "twice the duels in 1.57× the time.*",
+   "note": "5,766 weights of four bytes each are 23,064 bytes, about 23 KB, the size Section XII gives a milestone (20 to 23 KB of floats); 46 KB is twice that. Crucible's play kernel at the report's commit keeps two nets in shared memory, the block's own and its opponent's: 2 × 5,766 × 4 = 46,128 bytes. The two blocks an SM, and the occupancy, stand."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "On the page:",
+   "done": "the card, the walls, the films, the page",
+   "next": "the camp, the seeds and the net cards",
+   "icon": "flag"
+  },
+  {
+   "after": "Beside another process the maze build",
+   "done": "the step's time, alone and shared",
+   "next": "the net's inputs and the full card",
+   "icon": "gpu"
+  },
+  {
+   "after": "The pictures below are of the game's own simulator",
+   "done": "one wall rule in two games",
+   "next": "the wall falling, frame by frame",
+   "icon": "camera"
+  },
+  {
+   "after": "K1, the beacon camp.",
+   "done": "three camps, each a chain of stages",
+   "next": "how two nets did on them",
+   "icon": "trophy"
+  },
+  {
+   "after": "The page and its video pace alike",
+   "done": "three choices that keep it small",
+   "next": "what the files weigh",
+   "icon": "disk"
+  },
+  {
+   "after": "is the agreement over the spread",
+   "done": "how well each map tells a verdict",
+   "next": "what was done at Paul's word",
+   "icon": "dice"
+  },
+  {
+   "after": "the milestone it had to beat, its segment",
+   "done": "what a card keeps about a net",
+   "next": "the forest home's own cards",
+   "icon": "list"
+  }
+ ],
+ "update": "The maze home's generations came as Section XIII expected, and were filmed as Section VIII set up. By 13 November its ladder held 37 milestones, 17 from boburner, 19 from calber and 1 from whitewolf: see *The Loop Closed*, 13 November 2026. The same day, *Always Forward* reported that the maze home elects a milestone by a timer when none is earned, and that on 12 November M0034 and M0035 read −5.01 and −5.05 a seat in the game, as the Gladiator, against the shipped M0015. On 19 November, *The Orrery Q Process* named M0030 the last net the game took. By 3 December the footage had stopped telling the generations apart: from M0024 on, nearly every generation passes all 96 of its test runs (*Halfway to One Net*, 3 December 2026). The read-along of Section X gained a voice, and a zoom onto every film, on 6 December: see *Everything Read*."
+}

@@ -1,0 +1,1841 @@
+{
+ "name": "one-rule",
+ "category": "the-brain",
+ "series_title": "One Rule, Two Machines: Generations Earned",
+ "one_line": "How the GPU's arena got the game's trees, walls and takeovers, a gauntlet both machines read, and an election that made its first generation in 50 hours.",
+ "prereqs": [
+  "outgrowing",
+  "whole-line",
+  "bot-styles"
+ ],
+ "keywords": [
+  "neuroevolution",
+  "CUDA gauntlet",
+  "paired comparison",
+  "McNemar's test",
+  "difficulty projection",
+  "task-based fitness",
+  "forest home",
+  "pooled proof"
+ ],
+ "tldr": "The GPU's arena now plays the game's trees, walls and takeovers, and a CUDA gauntlet of fifteen files, paired and weighed by difficulty, elects its generations: the first, M0016, came 21 minutes after the switch, at +16.34 z, the first GPU generation in 50 hours. In the game it read −1.35 ± 1.79 a seat against the shipped M0015: not better, so not shipped.",
+ "question": "How can the GPU's card play by the game's own rules and earn its generations automatically and often, measured in a way both machines can read?",
+ "summary": "*Outgrowing Yourself* had found that the GPU handed the game nothing in 149 card-hours. The card's arena now has the game's forest, walls and pillbox takeovers, and its fitness adds the game's score: a kill 1, a capture 0.25, a held pillbox 0.02 every ten seconds. A CUDA gauntlet plays fifteen single-decision files on the card, two nets on the same runs, paired: calber's newest champion, six errors worse than M0015 head to head, is +0.072 ± 0.003 better over 7,680 runs. The same mazes and takeovers run on the CPU gauntlet, where the rules pass the S 99.5%, the @ 100% and the 5 66.5%, take a pillbox 99.5%, build a base 88% and take a defended base 3.5%. A GPU generation is now elected on the weighed gauntlet against a bar that follows the line's difficulty projection (2.0 z to start, between 1 and 3), above floors at today's success. The first, M0016, was elected at 10:29, 21 minutes after the switch, at +16.34 z, and read −1.35 ± 1.79 a seat in the game: not shipped. An hour later boburner's champion built a base 56 times in 256, the first takeover by a GPU net, but lost 31 runs on C8, and the floor refused the trade. The proof's pool now belongs to the game's source; at 11:17 it passed the line at +0.54 ± 0.15 over 4,000 seeds, z 3.73.",
+ "passes": [
+  {
+   "text": "We have two kinds of computers teaching robot tanks to play a game. The big fast cards practice by themselves in a pretend world, very quickly. The other computers play the real game, slowly and carefully. Before, the pretend world had no trees, no walls and no forts to capture, so a tank that did well there got lost in the real game. Now the pretend world has the same trees, walls and forts, and both kinds of computers give the same little tests: find the way through a twisty maze, capture a fort, build a base. When a tank passes more of the hard tests than the best tank before it, without getting worse at any of the old ones, it becomes the new best tank by itself, with no one choosing. The first one came a few minutes after the change. Then the real game tries it, to see whether it truly plays better.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One rule for two machines",
+     "caption": "The big picture: the cards practice fast, the other computers play the real game, and now both use the same trees, walls and tests.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Cards practice fast"
+      },
+      {
+       "icon": "computer",
+       "label": "CPUs play the real game"
+      },
+      {
+       "icon": "tank",
+       "label": "Same trees, walls, forts"
+      },
+      {
+       "icon": "list",
+       "label": "Same little tests"
+      },
+      {
+       "icon": "trophy",
+       "label": "A new best, by itself"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after the change",
+     "caption": "Before, no trees or walls on the card; now mazes and forts to take, a new best tank, and the real game's test.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Before: no trees or walls"
+      },
+      {
+       "icon": "map",
+       "label": "Now: S, 5 and @ mazes"
+      },
+      {
+       "icon": "flag",
+       "label": "Take a fort, build a base"
+      },
+      {
+       "icon": "trophy",
+       "label": "New best in 21 minutes"
+      },
+      {
+       "icon": "check",
+       "label": "The real game tries it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Two machines grow the game's brain. The CPUs play whole games of treadcore and move the line, the game's scripted brain, a generation at a time. The GPU, crucible, trains a population of small nets on each of three cards, 100 generations a segment, and keeps a ladder of its best, the milestones. Now the card's arena plays by the game's rules (trees, walls, pillboxes and the score), and both machines read the same gauntlet: files of one decision each, run hundreds of times. At the end of each segment the champion and the newest milestone play the same runs. The planner elects the champion a GPU generation when it holds every file's floor, is no worse against the yardstick, and its step, weighed by difficulty, reaches a bar that moves like the line's. Then the bridge reads it in the real game, on the CPUs, as the Gladiator, and only that verdict can ship it.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the forest home, and for what",
+     "caption": "UML use cases, the outside: Paul, the planner, crucible's islands and the bridge, and what each uses the forest home for.",
+     "system": "the forest home",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "isl",
+       "label": "crucible's islands",
+       "side": "right"
+      },
+      {
+       "id": "br",
+       "label": "the bridge",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask for an election"
+      },
+      {
+       "id": "trade",
+       "label": "Decide the trades"
+      },
+      {
+       "id": "elect",
+       "label": "Elect a generation"
+      },
+      {
+       "id": "train",
+       "label": "Train on trees and tasks"
+      },
+      {
+       "id": "gaunt",
+       "label": "Read the CUDA gauntlet"
+      },
+      {
+       "id": "game",
+       "label": "Read it in the game"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "paul",
+       "trade"
+      ],
+      [
+       "plan",
+       "elect"
+      ],
+      [
+       "isl",
+       "train"
+      ],
+      [
+       "isl",
+       "gaunt"
+      ],
+      [
+       "br",
+       "game"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A segment, from training to a verdict",
+     "caption": "UML activity, one level in: train, read the gauntlet; if every floor holds and the bar is met, elect, and read in the game.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "segment starts",
+       "kind": "start"
+      },
+      {
+       "id": "tr",
+       "label": "train 100 generations",
+       "sub": "a quarter on tasks",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "CUDA gauntlet, paired",
+       "sub": "15 files",
+       "kind": "action"
+      },
+      {
+       "id": "f",
+       "label": "floors held, bar reached?",
+       "kind": "decision"
+      },
+      {
+       "id": "el",
+       "label": "elected: a generation",
+       "kind": "action"
+      },
+      {
+       "id": "br",
+       "label": "the bridge reads it",
+       "sub": "in the game",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "verdict",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "tr"
+      },
+      {
+       "from": "tr",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "el",
+       "label": "yes"
+      },
+      {
+       "from": "f",
+       "to": "tr",
+       "label": "no: train on"
+      },
+      {
+       "from": "el",
+       "to": "br"
+      },
+      {
+       "from": "br",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A segment's champion and the newest generation play the same nᵢ runs of each file i. With bᵢ the runs only the champion passed and cᵢ those only the reference passed, the weighed step is S = Σ wᵢ(bᵢ − cᵢ) ÷ nᵢ, its variance McNemar's, V = Σ wᵢ²(bᵢ + cᵢ) ÷ nᵢ², and z = S ÷ √V, with weight wᵢ = 0.25 + 0.75(1 − sᵢ), where sᵢ is the reference's share. The plug-in variance was zero on C2, 256 runs to none, and printed +166.47; McNemar's reads +16.34. A floor is fᵢ = sᵢ − 1 ÷ √nᵢ, 0.0625 under at 256 runs. The bar B starts at 2.0, rises 0.25 a generation, falls 0.25 an hour dry, and 1 ≤ B ≤ 3. In the game, d = m₁ − m₀ = −3.37 − (−2.02) = −1.35 a seat, with error √(e₁² + e₀²) = 1.79, where m₁ and e₁ are M0016's read and error, m₀ and e₀ the shipped M0015's.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts: the card, the planner, the bridge",
+     "caption": "UML components, two levels in: the rules, the planner, the card, the election's record, the bridge and the page, and what each hands on.",
+     "system": "orrery and crucible, the forest home",
+     "parts": [
+      {
+       "id": "rules",
+       "label": "treadcore's rules",
+       "sub": "score, CONCEAL_RANGE"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "treadcore.py"
+      },
+      {
+       "id": "cru",
+       "label": "crucible",
+       "sub": "FOREST=1"
+      },
+      {
+       "id": "tsv",
+       "label": "elect.tsv",
+       "sub": "a row a segment"
+      },
+      {
+       "id": "br",
+       "label": "the bridge",
+       "sub": "the Gladiator"
+      },
+      {
+       "id": "page",
+       "label": "Generations page",
+       "sub": "generations.rs"
+      }
+     ],
+     "links": [
+      {
+       "from": "rules",
+       "to": "plan",
+       "label": "weights"
+      },
+      {
+       "from": "plan",
+       "to": "cru",
+       "label": "files, tasks"
+      },
+      {
+       "from": "cru",
+       "to": "plan",
+       "label": "gauntlet.tsv"
+      },
+      {
+       "from": "plan",
+       "to": "tsv",
+       "label": "election"
+      },
+      {
+       "from": "plan",
+       "to": "br",
+       "label": "new generation"
+      },
+      {
+       "from": "tsv",
+       "to": "page",
+       "label": "rows"
+      }
+     ],
+     "formulas": [
+      [
+       "S = Σ w(b − c) ÷ n,  V = Σ w²(b + c) ÷ n²",
+       "the weighed step and McNemar's variance"
+      ],
+      [
+       "z = S ÷ √V,  w = 0.25 + 0.75(1 − s)",
+       "the step as a z; a file's weight by its share s"
+      ],
+      [
+       "f = s − 1 ÷ √n,  1 ≤ B ≤ 3",
+       "a file's floor; the bar's range"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A champion's states, from training to credit",
+     "caption": "UML state machine, the innermost level: a champion trains, is read, is elected or kept, and is credited only when the game confirms it.",
+     "states": [
+      {
+       "id": "tr",
+       "label": "training",
+       "initial": true
+      },
+      {
+       "id": "rd",
+       "label": "read on the gauntlet"
+      },
+      {
+       "id": "gen",
+       "label": "a GPU generation"
+      },
+      {
+       "id": "game",
+       "label": "read in the game"
+      },
+      {
+       "id": "cr",
+       "label": "credited",
+       "final": true
+      },
+      {
+       "id": "un",
+       "label": "unconfirmed"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "tr",
+       "to": "rd",
+       "label": "segment ends"
+      },
+      {
+       "from": "rd",
+       "to": "tr",
+       "label": "short"
+      },
+      {
+       "from": "rd",
+       "to": "gen"
+      },
+      {
+       "from": "gen",
+       "to": "game"
+      },
+      {
+       "from": "game",
+       "to": "cr",
+       "label": "confirmed"
+      },
+      {
+       "from": "game",
+       "to": "un",
+       "label": "not better"
+      }
+     ],
+     "formulas": [
+      [
+       "d = −3.37 − (−2.02) = −1.35",
+       "M0016 less the shipped M0015, a seat"
+      ],
+      [
+       "e = √(1.36² + 1.17²) = 1.79",
+       "the difference's error"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything here was read from the fleet's own records on 6 November. The CUDA gauntlet's shares are a share passed of 512 runs a file for M0015 and calber's newest world champion, and 256 for M0016, its segment's own read. The CPU gauntlet's are the rules alone, 200 runs a file, on this Mac. The bridge read M0016 and the shipped M0015 as the Gladiator in two censuses of 48 seeds on saskatchewan, 85 s each. The first segments judged against M0016 were read from the paired counts each file wrote. The proof's pooled reads of the line against main are 800 seeds an hour. The card-hours, energy and cost are the dashboard's own tally at 10:41.",
+  "table": {
+   "head": [
+    "Measurement",
+    "Result"
+   ],
+   "rows": [
+    [
+     "calber's newest over M0015, CUDA gauntlet",
+     "+0.072 ± 0.003, paired, 7,680 runs"
+    ],
+    [
+     "Ten forest generations with tasks",
+     "+0.059 ± 0.0045"
+    ],
+    [
+     "M0016's election, the weighed step",
+     "+16.34 z (plug-in variance: +166.47)"
+    ],
+    [
+     "M0016 in the game, against the shipped M0015",
+     "−1.35 ± 1.79 a seat"
+    ],
+    [
+     "boburner 1439 against M0016",
+     "+5.84 z; T3 +56, C8 −31: under C8's floor"
+    ],
+    [
+     "The proof's pool at 10:20",
+     "+0.46 ± 0.16 over 3,200 seeds, z 2.86"
+    ],
+    [
+     "The proof's pool at 11:17",
+     "+0.54 ± 0.15 over 4,000 seeds, z 3.73"
+    ],
+    [
+     "The cards since 28 October",
+     "448.6 card-hours, 53.7 kWh, $9.13"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The rules on the six new CPU files",
+    "caption": "Test data: the share the rules pass on the six new files of treadcore's gauntlet, 200 runs a file, from Table IV.",
+    "unit": "share",
+    "bars": [
+     {
+      "label": "S maze",
+      "value": 0.995,
+      "note": "floor 0.95"
+     },
+     {
+      "label": "5 maze",
+      "value": 0.665,
+      "note": "floor 0.55"
+     },
+     {
+      "label": "@ maze",
+      "value": 1.0,
+      "note": "floor 0.95"
+     },
+     {
+      "label": "Take a pillbox",
+      "value": 0.995,
+      "note": "floor 0.95"
+     },
+     {
+      "label": "Take the base",
+      "value": 0.035,
+      "note": "floor 0.00"
+     },
+     {
+      "label": "Build a base",
+      "value": 0.88,
+      "note": "floor 0.80"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Where calber's newest beat M0015",
+    "caption": "Test data: the CUDA gauntlet's shares where the two nets differ, and the mean of all fifteen files, from Table III.",
+    "unit": "share",
+    "bars": [
+     {
+      "label": "C1 in reach,\nM0015",
+      "value": 0.959
+     },
+     {
+      "label": "C1 in reach,\ncalber",
+      "value": 1.0
+     },
+     {
+      "label": "C2 behind,\nM0015",
+      "value": 0.0
+     },
+     {
+      "label": "C2 behind,\ncalber",
+      "value": 1.0
+     },
+     {
+      "label": "C8 the ring,\nM0015",
+      "value": 0.842
+     },
+     {
+      "label": "C8 the ring,\ncalber",
+      "value": 0.879
+     },
+     {
+      "label": "Mean,\nM0015",
+      "value": 0.123
+     },
+     {
+      "label": "Mean,\ncalber",
+      "value": 0.195
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the rules' measured shares in Table IV, and Fig. T2 a replay of the measured shares in Table III. The report's computed figures are the weighed step, z = S ÷ √V with McNemar's variance (Pass 3); the floors, at today's share less 1 ÷ √n; and the bridge's difference, −3.37 − (−2.02) = −1.35 a seat, with error √(1.36² + 1.17²) = 1.79."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked that morning",
+     "caption": "The big picture of Section I: generations from the GPU that come by themselves, trees on the card, mazes, takeovers, and rewards that match.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Automatic, frequent generations"
+      },
+      {
+       "icon": "tank",
+       "label": "Trees on the card"
+      },
+      {
+       "icon": "map",
+       "label": "S, 5 and @ mazes"
+      },
+      {
+       "icon": "flag",
+       "label": "Takeover tasks"
+      },
+      {
+       "icon": "scale",
+       "label": "Rewards that match"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Paul asked of the two machines",
+     "caption": "UML use cases of Section I: Paul and the six things he asked of the GPU and the CPU that morning.",
+     "system": "the GPU and the CPU",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "gen",
+       "label": "Automatic generations"
+      },
+      {
+       "id": "trees",
+       "label": "Trees and more training"
+      },
+      {
+       "id": "gaunt",
+       "label": "CUDA gauntlets like the CPU's"
+      },
+      {
+       "id": "score",
+       "label": "Rewards both can score"
+      },
+      {
+       "id": "tabs",
+       "label": "Live graphs in Orrery"
+      },
+      {
+       "id": "force",
+       "label": "Force a generation"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "gen"
+      ],
+      [
+       "paul",
+       "trees"
+      ],
+      [
+       "paul",
+       "gaunt"
+      ],
+      [
+       "paul",
+       "score"
+      ],
+      [
+       "paul",
+       "tabs"
+      ],
+      [
+       "paul",
+       "force"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The words",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two machines, two kinds of generation",
+     "caption": "UML components of the words: census, line and main on the CPUs; the island and its ladder on the GPU; the bridge between.",
+     "system": "the words of this report",
+     "parts": [
+      {
+       "id": "cen",
+       "label": "census",
+       "sub": "whole games, CPUs"
+      },
+      {
+       "id": "line",
+       "label": "the line",
+       "sub": "about 300 dials"
+      },
+      {
+       "id": "main",
+       "label": "main",
+       "sub": "the proof, z 3"
+      },
+      {
+       "id": "isl",
+       "label": "crucible island",
+       "sub": "a population a card"
+      },
+      {
+       "id": "lad",
+       "label": "the ladder",
+       "sub": "milestones"
+      },
+      {
+       "id": "br",
+       "label": "the bridge",
+       "sub": "the Gladiator"
+      }
+     ],
+     "links": [
+      {
+       "from": "cen",
+       "to": "line",
+       "label": "commits"
+      },
+      {
+       "from": "line",
+       "to": "main",
+       "label": "the proof"
+      },
+      {
+       "from": "isl",
+       "to": "lad",
+       "label": "champions"
+      },
+      {
+       "from": "lad",
+       "to": "br",
+       "label": "milestone"
+      },
+      {
+       "from": "br",
+       "to": "main",
+       "label": "a net file"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The game's score, counted in kills on the card",
+     "caption": "The score both machines now count: a kill, a capture, and a structure held for ten seconds, in kills as the card weighs them.",
+     "unit": "kills",
+     "bars": [
+      {
+       "label": "A kill",
+       "value": 1.0,
+       "note": "SCORE_KILL 100"
+      },
+      {
+       "label": "A capture",
+       "value": 0.25,
+       "note": "SCORE_CAPTURE 25"
+      },
+      {
+       "label": "Held ten seconds",
+       "value": 0.02,
+       "note": "SCORE_HOLD 2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. One rule for both machines",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One rule on the card",
+     "caption": "Section III as a picture: the card's arena now has the game's forest, walls, pillboxes taken from rubble, its score and its test files.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Forest slows and hides"
+      },
+      {
+       "icon": "lock",
+       "label": "Walls: nothing crosses"
+      },
+      {
+       "icon": "flag",
+       "label": "Pillboxes from rubble"
+      },
+      {
+       "icon": "trophy",
+       "label": "The same score"
+      },
+      {
+       "icon": "list",
+       "label": "The same test words"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. One rule for both machines",
+   "after": "**The same mazes, in the same words.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One file's words, read by both machines",
+     "caption": "UML components, one level in: one gauntlet file, read by treadcore's loader for the CPU gauntlet and by crucible's reader for the card's.",
+     "system": "the same words, two readers",
+     "parts": [
+      {
+       "id": "file",
+       "label": "a gauntlet file",
+       "sub": "kind = wall"
+      },
+      {
+       "id": "tc",
+       "label": "treadcore's loader",
+       "sub": "scenario.rs"
+      },
+      {
+       "id": "cr",
+       "label": "crucible's reader",
+       "sub": "headings, owner"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU gauntlet",
+       "sub": "28 files"
+      },
+      {
+       "id": "gpu",
+       "label": "CUDA gauntlet",
+       "sub": "15 files"
+      }
+     ],
+     "links": [
+      {
+       "from": "file",
+       "to": "tc",
+       "label": "the words"
+      },
+      {
+       "from": "file",
+       "to": "cr",
+       "label": "the same words"
+      },
+      {
+       "from": "tc",
+       "to": "cpu"
+      },
+      {
+       "from": "cr",
+       "to": "gpu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. What changed in the code",
+   "after": "- the trees, walls and takeover above",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What changed, in three places",
+     "caption": "UML components of Section IV: crucible, the planner, the film, the dashboard's numbers and its page, and treadcore's worktree.",
+     "system": "crucible, orrery and treadcore",
+     "parts": [
+      {
+       "id": "tc",
+       "label": "treadcore",
+       "sub": "cpu-mazes worktree"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "treadcore.py"
+      },
+      {
+       "id": "cru",
+       "label": "crucible",
+       "sub": "FOREST=1"
+      },
+      {
+       "id": "mon",
+       "label": "montage.py",
+       "sub": "trace version 3"
+      },
+      {
+       "id": "out",
+       "label": "outgrowing.py",
+       "sub": "the report's numbers"
+      },
+      {
+       "id": "page",
+       "label": "Generations page",
+       "sub": "page 18"
+      }
+     ],
+     "links": [
+      {
+       "from": "tc",
+       "to": "plan",
+       "label": "weights"
+      },
+      {
+       "from": "plan",
+       "to": "cru",
+       "label": "segment, files"
+      },
+      {
+       "from": "cru",
+       "to": "plan",
+       "label": "gauntlet.tsv"
+      },
+      {
+       "from": "cru",
+       "to": "mon",
+       "label": "trace"
+      },
+      {
+       "from": "out",
+       "to": "page",
+       "label": "numbers"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "crucible's new parts",
+     "caption": "What crucible gained: the trees, walls and takeover, the Lurker, the game's score, the paired gauntlet and training's tasks.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Trees, walls, takeover"
+      },
+      {
+       "icon": "eye",
+       "label": "The Lurker"
+      },
+      {
+       "icon": "trophy",
+       "label": "The game's score"
+      },
+      {
+       "icon": "scale",
+       "label": "Gauntlet, paired"
+      },
+      {
+       "icon": "target",
+       "label": "Tasks in training"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. A better fitness, and the difficulty projection",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three parts of the fitness",
+     "caption": "Section V's fitness: a duel's pay, the game's score, and tasks paying three for a pass, or the way closed short of one.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Duels: hits, win or loss"
+      },
+      {
+       "icon": "trophy",
+       "label": "The game's score"
+      },
+      {
+       "icon": "target",
+       "label": "A quarter on tasks"
+      },
+      {
+       "icon": "check",
+       "label": "A pass pays 3"
+      },
+      {
+       "icon": "map",
+       "label": "Short of it: the way closed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. A better fitness, and the difficulty projection",
+   "after": "**The election follows the line's difficulty projection.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "An election, step by step",
+     "caption": "UML activity of the election: every floor, the yardstick within two errors, then the weighed step against the bar, which rises after a generation.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a segment's champion",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "every floor held?",
+       "kind": "decision"
+      },
+      {
+       "id": "y",
+       "label": "yardstick held?",
+       "kind": "decision"
+      },
+      {
+       "id": "b",
+       "label": "step reaches the bar?",
+       "kind": "decision"
+      },
+      {
+       "id": "el",
+       "label": "elected, bar rises",
+       "kind": "action",
+       "sub": "+0.25, up to 3.0"
+      },
+      {
+       "id": "k",
+       "label": "kept as training",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "next segment",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "y",
+       "label": "yes"
+      },
+      {
+       "from": "y",
+       "to": "b",
+       "label": "yes"
+      },
+      {
+       "from": "b",
+       "to": "el",
+       "label": "yes"
+      },
+      {
+       "from": "f",
+       "to": "k",
+       "label": "no"
+      },
+      {
+       "from": "y",
+       "to": "k",
+       "label": "no"
+      },
+      {
+       "from": "b",
+       "to": "k",
+       "label": "no"
+      },
+      {
+       "from": "el",
+       "to": "e"
+      },
+      {
+       "from": "k",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The gauntlets, read",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Mean share on the CUDA gauntlet",
+     "caption": "Section VI's first read: the mean share of the fifteen files for M0015, calber's newest world champion and the first forest generation.",
+     "unit": "share",
+     "bars": [
+      {
+       "label": "M0015",
+       "value": 0.123,
+       "note": "512 runs a file"
+      },
+      {
+       "label": "calber's newest",
+       "value": 0.195,
+       "note": "512 runs a file"
+      },
+      {
+       "label": "M0016",
+       "value": 0.194,
+       "note": "256 runs a file"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The gauntlets, read",
+   "after": "**The CPU's twins**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The rules on the same mazes",
+     "caption": "The rules pass the S and the @ nearly always, the 5 two times in three, and rarely take a defended base.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "S and @: nearly always"
+      },
+      {
+       "icon": "map",
+       "label": "The 5: two in three"
+      },
+      {
+       "icon": "flag",
+       "label": "A pillbox: 99.5%"
+      },
+      {
+       "icon": "house",
+       "label": "Build a base: 88%"
+      },
+      {
+       "icon": "cross",
+       "label": "Defended base: 3.5%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. The pooling",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A report pushed, and the pool kept",
+     "caption": "UML sequence of the pooling: a pushed report leaves the source trees unchanged, so the pool goes on; a game change starts it again.",
+     "lifelines": [
+      {
+       "id": "push",
+       "label": "a push to main"
+      },
+      {
+       "id": "proof",
+       "label": "the proof"
+      },
+      {
+       "id": "tree",
+       "label": "source trees"
+      },
+      {
+       "id": "pool",
+       "label": "the pool"
+      }
+     ],
+     "messages": [
+      {
+       "from": "push",
+       "to": "proof",
+       "label": "a report pushed"
+      },
+      {
+       "from": "proof",
+       "to": "tree",
+       "label": "the same trees?"
+      },
+      {
+       "from": "tree",
+       "to": "proof",
+       "label": "unchanged",
+       "reply": true
+      },
+      {
+       "from": "proof",
+       "to": "pool",
+       "label": "keep pooling"
+      },
+      {
+       "from": "pool",
+       "to": "proof",
+       "label": "4 reads, 3,200 seeds",
+       "reply": true
+      },
+      {
+       "from": "push",
+       "to": "proof",
+       "label": "a change to the game"
+      },
+      {
+       "from": "proof",
+       "to": "tree",
+       "label": "the same trees?"
+      },
+      {
+       "from": "tree",
+       "to": "proof",
+       "label": "changed",
+       "reply": true
+      },
+      {
+       "from": "proof",
+       "to": "pool",
+       "label": "start again"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The pooled proof against its bar",
+     "caption": "The pooled proof against main: z 2.86 on four reads at 10:20, and z 3.73 on five at 11:17, past the bar of 3.",
+     "unit": "z",
+     "bars": [
+      {
+       "label": "10:20, 4 reads",
+       "value": 2.86,
+       "note": "3,200 seeds"
+      },
+      {
+       "label": "The bar",
+       "value": 3.0,
+       "note": "the proof passes at z 3"
+      },
+      {
+       "label": "11:17, 5 reads",
+       "value": 3.73,
+       "note": "4,000 seeds"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The first forest generations",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The first forest morning, in order",
+     "caption": "UML sequence of Section VIII: the switch at ten past eight, the first election at 10:29, the bridge's read, and the next champions kept.",
+     "lifelines": [
+      {
+       "id": "plan",
+       "label": "plan.json"
+      },
+      {
+       "id": "isl",
+       "label": "calber's island"
+      },
+      {
+       "id": "pl",
+       "label": "the planner"
+      },
+      {
+       "id": "br",
+       "label": "the bridge"
+      }
+     ],
+     "messages": [
+      {
+       "from": "plan",
+       "to": "isl",
+       "label": "10:08 forest home on"
+      },
+      {
+       "from": "isl",
+       "to": "pl",
+       "label": "10:29 champion, gauntlet"
+      },
+      {
+       "from": "pl",
+       "to": "isl",
+       "label": "elected: M0016",
+       "reply": true
+      },
+      {
+       "from": "pl",
+       "to": "br",
+       "label": "read M0016"
+      },
+      {
+       "from": "br",
+       "to": "pl",
+       "label": "not better: not shipped",
+       "reply": true
+      },
+      {
+       "from": "isl",
+       "to": "pl",
+       "label": "10:57 next champions"
+      },
+      {
+       "from": "pl",
+       "to": "isl",
+       "label": "kept: under floors",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The first forest generations",
+   "after": "**A GPU net passed a takeover task for the first time.**",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "boburner's champion against M0016",
+     "caption": "The first GPU takeover: boburner's champion built a base in 56 runs of 256, but lost 31 getting out of a pillbox's ring.",
+     "unit": "runs of 256",
+     "bars": [
+      {
+       "label": "T3 build a base,\ngained",
+       "value": 56,
+       "note": "M0016: none"
+      },
+      {
+       "label": "C8 out of the ring,\nlost",
+       "value": 31,
+       "note": "under the floor of 0.80"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. The dashboard",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where the dashboard's numbers come from",
+     "caption": "UML components of the dashboard: the queue and git, the program that computes the report's numbers, the file it writes, and the page.",
+     "system": "Results, Generations",
+     "parts": [
+      {
+       "id": "q",
+       "label": "the queue and git"
+      },
+      {
+       "id": "out",
+       "label": "outgrowing.py",
+       "sub": "4.6 s"
+      },
+      {
+       "id": "js",
+       "label": "generations.json",
+       "sub": "plan/"
+      },
+      {
+       "id": "view",
+       "label": "treadcore-view.py",
+       "sub": "every ten minutes"
+      },
+      {
+       "id": "page",
+       "label": "Generations page",
+       "sub": "page 18"
+      }
+     ],
+     "links": [
+      {
+       "from": "q",
+       "to": "out"
+      },
+      {
+       "from": "out",
+       "to": "js"
+      },
+      {
+       "from": "js",
+       "to": "view"
+      },
+      {
+       "from": "view",
+       "to": "page"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The tabs shown here",
+     "caption": "The tabs in Figures 1 to 6: the roads to main, the days and turnaround, what is kept, the GPU's ladder, and the hours.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "Roads: gates to main"
+      },
+      {
+       "icon": "clock",
+       "label": "Days and turnaround"
+      },
+      {
+       "icon": "scale",
+       "label": "Kept: claimed, proven"
+      },
+      {
+       "icon": "gpu",
+       "label": "GPU: margins, exams"
+      },
+      {
+       "icon": "lightning",
+       "label": "Hours and what they bought"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. The compute, and what it buys now",
+   "after": "- 13 world milestones, all in the first night;",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "What the card-hours bought",
+     "caption": "What 448.6 card-hours bought since 28 October: 13 world milestones, four clone rounds, one net on main by hand, and the first forest generation.",
+     "unit": "count",
+     "bars": [
+      {
+       "label": "World milestones",
+       "value": 13,
+       "note": "all in the first night"
+      },
+      {
+       "label": "Clone rounds",
+       "value": 4,
+       "note": "none shipped"
+      },
+      {
+       "label": "Nets on main",
+       "value": 1,
+       "note": "by hand"
+      },
+      {
+       "label": "Forest generations",
+       "value": 1,
+       "note": "since 10:08 today"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. The compute, and what it buys now",
+   "after": "**Using each machine for what it does best.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Search on the card, judgment on the CPUs",
+     "caption": "UML components of the division: the card searches and proposes on its gauntlet; the CPUs confirm in the game; only their verdict ships.",
+     "system": "each machine for what it does best",
+     "parts": [
+      {
+       "id": "card",
+       "label": "the card",
+       "sub": "search"
+      },
+      {
+       "id": "cg",
+       "label": "CUDA gauntlet",
+       "sub": "under a second"
+      },
+      {
+       "id": "cpu",
+       "label": "the CPUs",
+       "sub": "judgment"
+      },
+      {
+       "id": "br",
+       "label": "bridge census",
+       "sub": "the Gladiator"
+      },
+      {
+       "id": "main",
+       "label": "main"
+      }
+     ],
+     "links": [
+      {
+       "from": "card",
+       "to": "cg",
+       "label": "proposes"
+      },
+      {
+       "from": "cg",
+       "to": "br"
+      },
+      {
+       "from": "cpu",
+       "to": "br"
+      },
+      {
+       "from": "br",
+       "to": "main",
+       "label": "ships"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. What to train next, and the standards to keep",
+   "after": "1. **Put the GPU's nets into the line's censuses.**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five ways to make the hours count",
+     "caption": "Section XI's five suggestions, in the order they would pay: GPU nets in the censuses, a ledger, tasks at the edge, potentials, the clone.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "GPU nets in censuses"
+      },
+      {
+       "icon": "book",
+       "label": "A credit ledger"
+      },
+      {
+       "icon": "target",
+       "label": "Tasks at the edge"
+      },
+      {
+       "icon": "graph",
+       "label": "Shape with potentials"
+      },
+      {
+       "icon": "brain",
+       "label": "Clone on the card"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The credit ledger, as suggested",
+     "caption": "UML activity of the second suggestion: each forest generation's step on the card beside its read in the game, then a rank correlation.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a forest generation",
+       "kind": "start"
+      },
+      {
+       "id": "c",
+       "label": "weighed step on the card",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "the bridge's read",
+       "kind": "action",
+       "sub": "in the game"
+      },
+      {
+       "id": "d",
+       "label": "a dozen pairs?",
+       "kind": "decision"
+      },
+      {
+       "id": "r",
+       "label": "rank correlation",
+       "kind": "action",
+       "sub": "card against game"
+      },
+      {
+       "id": "e",
+       "label": "do they correlate",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "s",
+       "label": "not yet"
+      },
+      {
+       "from": "d",
+       "to": "r",
+       "label": "yes"
+      },
+      {
+       "from": "r",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. What is not shown, and what is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is still open",
+     "caption": "Section XII as a picture: floors that stop some trades, files no net passes, a simpler takeover, an unmeasured correlation, uncommitted twins.",
+     "panels": [
+      {
+       "icon": "flag",
+       "label": "Floors stop trades"
+      },
+      {
+       "icon": "cross",
+       "label": "Most files at 0%"
+      },
+      {
+       "icon": "house",
+       "label": "Takeover simpler"
+      },
+      {
+       "icon": "graph",
+       "label": "Correlation unmeasured"
+      },
+      {
+       "icon": "code",
+       "label": "Twins not committed"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The ten-generation champion's trade",
+     "caption": "The trade the floors refused: the test champion went from none to all on an enemy behind, but fell on leaving a pillbox's ring.",
+     "unit": "share",
+     "bars": [
+      {
+       "label": "C2 behind,\nM0015",
+       "value": 0.0
+      },
+      {
+       "label": "C2 behind,\nchampion",
+       "value": 1.0
+      },
+      {
+       "label": "C8 the ring,\nM0015",
+       "value": 0.824
+      },
+      {
+       "label": "C8 the ring,\nchampion",
+       "value": 0.676
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIII. Paul's decisions, and what they changed",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Paul's four decisions",
+     "caption": "UML use cases of Section XIII: what Paul decided, and what the card and the game each do under it.",
+     "system": "the forest home, from 11:00",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "card",
+       "label": "the card",
+       "side": "right"
+      },
+      {
+       "id": "game",
+       "label": "the game",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "brain",
+       "label": "Replace the brain over time"
+      },
+      {
+       "id": "trade",
+       "label": "Allow small trades"
+      },
+      {
+       "id": "push",
+       "label": "Commit and push both"
+      },
+      {
+       "id": "elect",
+       "label": "The card elects"
+      },
+      {
+       "id": "credit",
+       "label": "The game credits"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "brain"
+      ],
+      [
+       "paul",
+       "trade"
+      ],
+      [
+       "paul",
+       "push"
+      ],
+      [
+       "card",
+       "elect"
+      ],
+      [
+       "game",
+       "credit"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "A small trade, now allowed",
+     "caption": "Under the new rule, boburner's base-builder, a little under one floor with a step well over the bar, would have been elected.",
+     "panels": [
+      {
+       "icon": "house",
+       "label": "boburner builds a base"
+      },
+      {
+       "icon": "cross",
+       "label": "C8: 0.746 under 0.805"
+      },
+      {
+       "icon": "scale",
+       "label": "Step 5.84 over bar 2.25"
+      },
+      {
+       "icon": "check",
+       "label": "Elected under the rule"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIV. How to run it",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Running it by hand",
+     "caption": "Section XIV's commands: build the forest arena, read nets on the card, read the CPU gauntlet, ask for an election, refresh the dashboard.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Build the forest arena"
+      },
+      {
+       "icon": "gpu",
+       "label": "Read nets on the card"
+      },
+      {
+       "icon": "computer",
+       "label": "Read the CPU gauntlet"
+      },
+      {
+       "icon": "flag",
+       "label": "Ask for an election"
+      },
+      {
+       "icon": "chart",
+       "label": "Refresh the dashboard"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Switching the home, and back",
+     "caption": "UML states of the switch: the world home becomes the forest home, and turning it off sends the world home on where it stopped.",
+     "states": [
+      {
+       "id": "w",
+       "label": "the world home",
+       "initial": true
+      },
+      {
+       "id": "f",
+       "label": "the forest home"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "w",
+       "to": "f",
+       "label": "forest on, 10:08"
+      },
+      {
+       "from": "f",
+       "to": "w",
+       "label": "forest off"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "the rules pass the S and the @ 100%",
+   "note": "Table IV gives the rules 0.995 on the S maze (G23), 199 of 200 runs, and 1.000 only on the @ (G25): the S is 99.5%, not 100%."
+  },
+  {
+   "find": "six recommendations close it.",
+   "note": "Section XI numbers five recommendations, then lists six standards worth keeping."
+  },
+  {
+   "find": "| Mean share | 0.123 | 0.195 | 0.194 |",
+   "note": "M0016's shares are counts of 256 runs: 256, 256, 222 (0.867) and 9 (0.035), 743 passes of 3,840 runs (15 files of 256), and 743 ÷ 3,840 = 0.1935, which rounds to 0.193, not 0.194. The other two means agree with their columns."
+  },
+  {
+   "find": "| G24 the 5 maze | 0.665 | 0.55 |",
+   "note": "These floors do not follow from either rule the report states. For G24, today's success less two errors (Table I, Section XI) is 0.665 − 0.067 = 0.598, where one error is √(p(1 − p) ÷ n) = 0.033 at p = 0.665 and n = 200; less 1 ÷ √n (Section VIII) it is 0.665 − 0.071 = 0.594; both are above 0.55. For G23 the two rules give 0.985 and 0.924, against 0.95; for G28, 0.834 and 0.809, against 0.80. The report does not say how this table's floors were set."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**The net's senses did not change, on purpose.**",
+   "done": "the senses, kept the same on purpose",
+   "next": "the same mazes, written for both",
+   "icon": "map"
+  },
+  {
+   "after": "**The fitness a champion is chosen by**",
+   "done": "what the fitness now pays",
+   "next": "how a champion is elected",
+   "icon": "flag"
+  },
+  {
+   "after": "Table III. The CUDA gauntlet, a share passed",
+   "done": "the card's gauntlet, read on three nets",
+   "next": "the CPU's twins, read by the rules",
+   "icon": "computer"
+  },
+  {
+   "after": "**The switch.**",
+   "done": "the switch to the forest home",
+   "next": "the first generation, 21 minutes later",
+   "icon": "clock"
+  },
+  {
+   "after": "**The bridge read M0016 in the game at once**",
+   "done": "M0016 elected, mended and read in the game",
+   "next": "the first champions judged against it",
+   "icon": "queue"
+  },
+  {
+   "after": "The CPUs' 1,310 machine-hours bought",
+   "done": "what the hours have bought",
+   "next": "what a card-hour produces now",
+   "icon": "gpu"
+  },
+  {
+   "after": "1. **Put the GPU's nets into the line's censuses.**",
+   "done": "five ways to make the hours count",
+   "next": "the standards worth keeping",
+   "icon": "check"
+  }
+ ],
+ "update": "Later work moved past this report within hours. The same evening, 6 November, the GPU's home became the maze home, which carried the forest home's 19 milestones. *Round the Corner* (6 November) found that new senses were not enough to pass a maze, but that given the rules' route as an errand, thirty generations took the S maze 256 times of 256 and the 5 249, the first maze captures by a GPU net; the @ stayed at none. *Every Generation on Film* (6 November) found that the forest home's own generations, M0016 to M0020, each passed none of its 72 filmed test runs. The bridge credited M0030 on 10 November (*The Loop Closed*, 13 November), and by *The Orrery Q Process* (19 November) M0030, credited at +2.28 ± 0.98 a seat, ships as the Gladiator, and the Generations page has eight tabs."
+}

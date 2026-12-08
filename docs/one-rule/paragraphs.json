@@ -1,0 +1,720 @@
+[
+ {
+  "after": "Later: \"Place each of the graphs",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Graphs live in Orrery",
+    "caption": "Paul asked for the graphs live in Orrery's tabs, the hours and what they bought, and scalars that adjust when returns diminish.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Graphs in the tabs"
+     },
+     {
+      "icon": "list",
+      "label": "Scrollable inspections"
+     },
+     {
+      "icon": "lightning",
+      "label": "Hours and their worth"
+     },
+     {
+      "icon": "scale",
+      "label": "Scalars that adjust"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Mazes and takeovers asked",
+    "caption": "He asked for S, 5 and @ mazes, pillbox and base takeovers, and rewards on both machines that score the same.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "S, 5 and @ mazes"
+     },
+     {
+      "icon": "flag",
+      "label": "Take a pillbox"
+     },
+     {
+      "icon": "house",
+      "label": "Build a base"
+     },
+     {
+      "icon": "scale",
+      "label": "Same score, both"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "And then: \"I really liked the suggestions",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Pooling and a better fitness",
+    "caption": "Paul liked the pooling and asked for a better-designed fitness that matches the difficulty projection.",
+    "panels": [
+     {
+      "icon": "star",
+      "label": "Liked the suggestions"
+     },
+     {
+      "icon": "loop",
+      "label": "Pooling: a good idea"
+     },
+     {
+      "icon": "target",
+      "label": "A better fitness"
+     },
+     {
+      "icon": "graph",
+      "label": "Match the projection"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Table I. The words.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Generation: always say which",
+    "caption": "\"Generation\" alone is ambiguous between the two machines, and this report always says which.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "Line generation: CPU"
+     },
+     {
+      "icon": "gpu",
+      "label": "GPU generation: card"
+     },
+     {
+      "icon": "list",
+      "label": "Gauntlet: one decision"
+     },
+     {
+      "icon": "scale",
+      "label": "Paired: same runs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Table II. One rule.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Shared, and not shared",
+    "caption": "The forest home's arena is the game's in every respect a duel can show; the economy, drones, maps and mortar are not shared.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Physics, forest, walls"
+     },
+     {
+      "icon": "check",
+      "label": "Pillboxes and score"
+     },
+     {
+      "icon": "cross",
+      "label": "Not: economy, drones"
+     },
+     {
+      "icon": "cross",
+      "label": "Not: maps, mortar"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The net's senses did not change, on purpose.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The senses kept the same",
+    "caption": "The rays see walls and pass through trees, as the Gladiator's do, so a forest champion is still a file the bridge reads.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Rays see walls"
+     },
+     {
+      "icon": "tank",
+      "label": "Trees: rays pass"
+     },
+     {
+      "icon": "brain",
+      "label": "55 inputs, as before"
+     },
+     {
+      "icon": "arrow",
+      "label": "Road to the game"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**orrery, the planner**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The planner's new parts",
+    "caption": "The planner makes the forest home, sends the fifteen files, elects, and writes a row a segment to elect.tsv.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "The forest home"
+     },
+     {
+      "icon": "list",
+      "label": "Fifteen files a segment"
+     },
+     {
+      "icon": "flag",
+      "label": "The election"
+     },
+     {
+      "icon": "document",
+      "label": "A row a segment"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The film and the page",
+    "caption": "montage.py draws the trees and walls; outgrowing.py writes the numbers, refreshed every ten minutes; generations.rs is the page.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "Film draws trees"
+     },
+     {
+      "icon": "chart",
+      "label": "Numbers for the app"
+     },
+     {
+      "icon": "clock",
+      "label": "Every ten minutes"
+     },
+     {
+      "icon": "computer",
+      "label": "The page"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**treadcore** (worktree",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "treadcore's one word",
+    "caption": "treadcore's scenario loader reads walls, and six gauntlet files, G23 to G28, wait in a worktree until Paul asks.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Reads kind = wall"
+     },
+     {
+      "icon": "list",
+      "label": "G23 to G28"
+     },
+     {
+      "icon": "lock",
+      "label": "Not committed yet"
+     },
+     {
+      "icon": "person",
+      "label": "When Paul asks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**When the returns diminish**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "When the returns diminish",
+    "caption": "The bar comes down an hour at a time, and after three hours dry the window's best is elected, never a step back.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Bar eases hourly"
+     },
+     {
+      "icon": "flag",
+      "label": "Three hours dry"
+     },
+     {
+      "icon": "trophy",
+      "label": "Window's best elected"
+     },
+     {
+      "icon": "check",
+      "label": "Never a step back"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Elect at once, by hand",
+    "caption": "A person can ask for the election at once with fleet-queue.py, which writes plan/crucible-elect.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "A person asks"
+     },
+     {
+      "icon": "terminal",
+      "label": "fleet-queue.py elect"
+     },
+     {
+      "icon": "document",
+      "label": "plan/crucible-elect"
+     },
+     {
+      "icon": "trophy",
+      "label": "Window's best"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Table III. The CUDA gauntlet, a share passed",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "An enemy behind: C2",
+    "caption": "On C2, an enemy behind, M0015 never turns and shoots; calber's newest and M0016 always do.",
+    "unit": "share",
+    "bars": [
+     {
+      "label": "M0015",
+      "value": 0.0
+     },
+     {
+      "label": "calber's newest",
+      "value": 1.0
+     },
+     {
+      "label": "M0016",
+      "value": 1.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Table IV. treadcore's gauntlet with the six new files",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The rules alone, on this Mac",
+    "caption": "The six new files read with the rules alone, 200 runs a file, each with its floor at today's success.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "The rules alone"
+     },
+     {
+      "icon": "list",
+      "label": "200 runs a file"
+     },
+     {
+      "icon": "clock",
+      "label": "1.8 s a file\nat 20 runs"
+     },
+     {
+      "icon": "flag",
+      "label": "Floors: today's success"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The first GPU generation in 50 hours came 21 minutes later.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "M0016, elected untouched",
+    "caption": "At 10:29 calber's first forest segment became M0016 by the election: every floor held, the step over the bar of 2.0.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "10:29, 21 minutes in"
+     },
+     {
+      "icon": "check",
+      "label": "Every floor held"
+     },
+     {
+      "icon": "target",
+      "label": "Step over 2.0"
+     },
+     {
+      "icon": "tank",
+      "label": "Turns on one behind"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "M0016 against M0015",
+    "caption": "M0016 fires at an enemy in reach every time and gets out of a pillbox's ring 86.7% of the time; M0015, 96.5% and 82.4%.",
+    "unit": "share",
+    "bars": [
+     {
+      "label": "C1 in reach,\nM0016",
+      "value": 1.0
+     },
+     {
+      "label": "C1 in reach,\nM0015",
+      "value": 0.965
+     },
+     {
+      "label": "C8 the ring,\nM0016",
+      "value": 0.867
+     },
+     {
+      "label": "C8 the ring,\nM0015",
+      "value": 0.824
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Two faults showed in that first election, and both are mended.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two faults, mended",
+    "caption": "The z printed +166.47 until McNemar's variance read +16.34; floors of 1.00 became the share less one over root n.",
+    "panels": [
+     {
+      "icon": "bug",
+      "label": "z printed +166.47"
+     },
+     {
+      "icon": "check",
+      "label": "McNemar's: +16.34"
+     },
+     {
+      "icon": "bug",
+      "label": "Floors of 1.00"
+     },
+     {
+      "icon": "wrench",
+      "label": "Share less 1/√n"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Floors that one run won't break",
+    "caption": "A share of 256 of 256 has no binomial error, so its floor was 1.00; a floor is now the share less one over root n.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "256 of 256: no error"
+     },
+     {
+      "icon": "cross",
+      "label": "Floor 1.00: too tight"
+     },
+     {
+      "icon": "wrench",
+      "label": "Less 1/√n: 0.0625"
+     },
+     {
+      "icon": "flag",
+      "label": "G25's floor: 0.95"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The bridge read M0016 in the game at once**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "M0016 in the game",
+    "caption": "Read as the Gladiator in two censuses of 48 seeds, M0016 was 1.35 ± 1.79 a seat worse than M0015: not shipped.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "As the Gladiator"
+     },
+     {
+      "icon": "computer",
+      "label": "48 seeds, 85 s"
+     },
+     {
+      "icon": "cross",
+      "label": "−1.35 ± 1.79: kept"
+     },
+     {
+      "icon": "search",
+      "label": "Now 192 seeds"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Seeds a side, before and now",
+    "caption": "The bridge now reads 192 seeds a side, four times as many, which halves its error.",
+    "unit": "seeds",
+    "bars": [
+     {
+      "label": "Before",
+      "value": 48,
+      "note": "85 s a census"
+     },
+     {
+      "label": "Now",
+      "value": 192,
+      "note": "error halved"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**One latency the design did not foresee.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A segment lost to the vote",
+    "caption": "Segments that started while M0016 was being made carried M0015 as their newest rung, so their champions were kept as training.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "Segments queued ahead"
+     },
+     {
+      "icon": "flag",
+      "label": "Ladder sent at start"
+     },
+     {
+      "icon": "cross",
+      "label": "Met M0015, not M0016"
+     },
+     {
+      "icon": "loop",
+      "label": "Kept as training"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Table V. The step and its parts.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three champions, none elected",
+    "caption": "Against M0016: boburner stepped +5.84 z but fell under C8's floor, calber made no step, and whitewolf fell under two floors.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "boburner: +5.84 z"
+     },
+     {
+      "icon": "scale",
+      "label": "calber: no step"
+     },
+     {
+      "icon": "cross",
+      "label": "whitewolf: two floors"
+     },
+     {
+      "icon": "flag",
+      "label": "None elected"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The CPUs' 1,310 machine-hours bought",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "What the CPU hours bought",
+    "caption": "The CPUs' 1,310 machine-hours bought 32 line generations and 12 moves of main.",
+    "unit": "count",
+    "bars": [
+     {
+      "label": "Line generations",
+      "value": 32
+     },
+     {
+      "label": "Moves of main",
+      "value": 12
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The change is in what each card-hour now produces.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A card-hour, before and now",
+    "caption": "Before, a card-hour made an exam that could not move; now it makes a paired step on fifteen decisions, and a read in the game.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Before: exams stuck"
+     },
+     {
+      "icon": "list",
+      "label": "Now: 15 decisions"
+     },
+     {
+      "icon": "flag",
+      "label": "Elected, or how short"
+     },
+     {
+      "icon": "computer",
+      "label": "Read in the game"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Exams in 50 hours",
+    "caption": "Before today: 811 exams in 50 hours, none past the bar.",
+    "unit": "exams",
+    "bars": [
+     {
+      "label": "Exams run",
+      "value": 811
+     },
+     {
+      "label": "Past the bar",
+      "value": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Can the hours be justified now?**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Can the hours be justified?",
+    "caption": "In money, always; on the card, a real step; in the game, unconfirmed until the bridge at 192 seeds says.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "In money: yes"
+     },
+     {
+      "icon": "gpu",
+      "label": "On the card: a step"
+     },
+     {
+      "icon": "scale",
+      "label": "In the game: unconfirmed"
+     },
+     {
+      "icon": "search",
+      "label": "192 seeds will say"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The standards worth keeping**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Standards both gauntlets keep",
+    "caption": "A new test enters at today's success; training never sees a test's seeds; nets meet on the same runs; senses agree.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Floor at today's success"
+     },
+     {
+      "icon": "lock",
+      "label": "Seeds kept apart"
+     },
+     {
+      "icon": "scale",
+      "label": "Same runs, paired"
+     },
+     {
+      "icon": "eye",
+      "label": "Same senses, both"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The pooling proved itself the same hour.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The pool proved itself",
+    "caption": "At 11:17 five pooled reads passed the line at z 3.73, four from before the key changed, and main took four generations.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "11:17: five reads"
+     },
+     {
+      "icon": "check",
+      "label": "z 3.73, past 3"
+     },
+     {
+      "icon": "loop",
+      "label": "Four kept across"
+     },
+     {
+      "icon": "flag",
+      "label": "Main takes four"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Seeds in the pool",
+    "caption": "The pool grew from 3,200 seeds at 10:20 to 4,000 at 11:17.",
+    "unit": "seeds",
+    "bars": [
+     {
+      "label": "10:20",
+      "value": 3200,
+      "note": "z 2.86"
+     },
+     {
+      "label": "11:17",
+      "value": 4000,
+      "note": "z 3.73"
+     }
+    ]
+   }
+  ]
+ }
+]

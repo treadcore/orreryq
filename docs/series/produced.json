@@ -353,10 +353,10 @@
    "blocks": 483,
    "films": 103,
    "spoken": 470,
-   "words": 16450
+   "words": 16451
   },
   "page": "orrery/docs/double-lab-report.html",
-  "page_built": "2026-12-07 23:41",
+  "page_built": "2026-12-08 00:15",
   "ready": true
  },
  "duty-cycle": {
@@ -371,6 +371,25 @@
   "ready": true
  },
  "economy": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/economy/economy-sheet.png",
+   "text": "economy-read-along.mp4: ok\n        48:50, 1280x720 at 15 frames a second, h264 yuv420p, 128.3 MB, 350 kbit/s\n        contact sheet, a frame every 97.7 s: /Users/user/code/orrery/output/youtube/economy/economy-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 00:12",
+   "mb": 128.3,
+   "path": "output/youtube/economy/economy-read-along.mp4",
+   "render_s": 817,
+   "said": "/Users/user/code/orrery/output/youtube/economy/economy-read-along.mp4: 48:49, 26 films played, 125270 KB (the page 43478 px, 180 words a minute, read by kokoro:bm_george (tables kokoro:af_bella, figures tinyvoca:sm3): 108 blocks spoken, latest 0.00s late)",
+   "seconds": 2930.7
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 7,
+   "text": "voice: heard 108 lines, 5.5% of words wrong overall; 7 lines over 25%\n  100.0% at 2894.0s  said: links\n                       heard: links are\n   57.1% at   67.3s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   54.2% at 2437.2s  said: figure s thirteen the same naval map match under each game five smelters under game six two under game seven three under game eight\n                       heard: figure s thirteen the same naval map match under each game five smelters under game six two under game seven three under game eight five smelters under game eight three under game eight three under game eight\n   40.0% at   72.0s  said: the von glurt seal of approval von glurt approved two november two thousand twenty six\n                       heard: the vonglurtcl of approval vonglurtc approved to november two thousand twenty six\n   34.1% at 2505.8s  said: simulator tread core sim deposit well carry carrykind upgrade command buy structure ore shells oil pillboys ore oil depot stores player supply scenario ore step carries step trade splash carries send worker trade arrives is port supply of side spend supply the depots make from ore game cap eleven events the maps deposit well lines seed deposits seed wells nine refusals in the chair game version eight brain tread core brain city dot rs commander ore run ore oil five stages city the raid the cover cycle smelter site the dry depot rule in needs home weights ore low ore reach oil l",
+   "wrong_pct": 5.5
+  },
   "lines": {
    "blocks": 67,
    "films": 26,
@@ -430,6 +449,17 @@
   },
   "page": "orrery/docs/fortify-lab-report.html",
   "page_built": "2026-12-07 22:47",
+  "ready": true
+ },
+ "full-card": {
+  "lines": {
+   "blocks": 133,
+   "films": 49,
+   "spoken": 132,
+   "words": 6370
+  },
+  "page": "orrery/docs/full-card-lab-report.html",
+  "page_built": "2026-12-08 00:08",
   "ready": true
  },
  "howto": {
@@ -571,6 +601,17 @@
   },
   "page": "orrery/docs/nets-lab-report.html",
   "page_built": "2026-12-07 23:30",
+  "ready": true
+ },
+ "one-rule": {
+  "lines": {
+   "blocks": 121,
+   "films": 36,
+   "spoken": 120,
+   "words": 8359
+  },
+  "page": "orrery/docs/one-rule-lab-report.html",
+  "page_built": "2026-12-08 00:15",
   "ready": true
  },
  "pascal-versions": {

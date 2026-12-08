@@ -1,0 +1,758 @@
+[
+ {
+  "after": "On the walls:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One wall rule, both games",
+    "caption": "Paul asked to unify the mortar and direct fire against walls, so that treadcore's rules match crucible, the CUDA equivalent.",
+    "panels": [
+     {
+      "icon": "flame",
+      "label": "Mortar and direct fire"
+     },
+     {
+      "icon": "scale",
+      "label": "Treadcore matches crucible"
+     },
+     {
+      "icon": "gpu",
+      "label": "Crucible: the CUDA twin"
+     },
+     {
+      "icon": "trophy",
+      "label": "Compare with gladiators"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "On the films:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Film the new generations",
+    "caption": "Paul asked for every newly trained generation to have its tests monitored and recorded, collected into generations of footage.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "Newly trained only"
+     },
+     {
+      "icon": "list",
+      "label": "A set of tests"
+     },
+     {
+      "icon": "camera",
+      "label": "Recorded, collected"
+     },
+     {
+      "icon": "film",
+      "label": "Generations of footage"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "On the page:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A page like a teleprompter",
+    "caption": "Paul asked for a page that scrolls at reading speed, stops to play each film, and becomes a small video.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Scroll at reading speed"
+     },
+     {
+      "icon": "film",
+      "label": "Stop, play the film"
+     },
+     {
+      "icon": "arrow",
+      "label": "Scroll on"
+     },
+     {
+      "icon": "disk",
+      "label": "Small files"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "On the camp:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Rewards for milestones",
+    "caption": "Paul asked for rewards for milestones a person would feel: a beacon, then a castle that spawns, to be taken.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Reach the beacon"
+     },
+     {
+      "icon": "crown",
+      "label": "A castle spawns"
+     },
+     {
+      "icon": "trophy",
+      "label": "Take it over"
+     },
+     {
+      "icon": "star",
+      "label": "A reward each"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Seeds, and what to keep",
+    "caption": "He asked, too, for the seed's sensitivity, to disqualify changes sooner, and what to store about each net.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Sensitivity to the seed"
+     },
+     {
+      "icon": "cross",
+      "label": "Disqualify sooner"
+     },
+     {
+      "icon": "disk",
+      "label": "What to store"
+     },
+     {
+      "icon": "net",
+      "label": "About each net"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "And on the documents:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Diagrams that show the work",
+    "caption": "For the documents: architecture and blocks, computations drawn as icons, and zoomed crops that say what they show.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Architecture and blocks"
+     },
+     {
+      "icon": "code",
+      "label": "Icons for computations"
+     },
+     {
+      "icon": "search",
+      "label": "Zoomed-in crops"
+     },
+     {
+      "icon": "speaker",
+      "label": "Say what it shows"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Crucible's working copy fast-forwarded to the forest branch",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The maze home goes on",
+    "caption": "Crucible's working copy moved to the forest branch with nav on; the planner carried 19 milestones, and eight segments were stopped.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Forest branch, nav on"
+     },
+     {
+      "icon": "flag",
+      "label": "19 milestones carried"
+     },
+     {
+      "icon": "cross",
+      "label": "Eight segments stopped"
+     },
+     {
+      "icon": "gpu",
+      "label": "Duels a net: 256"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Game 9 replaces game 8",
+    "caption": "LR 152 to 154 went to main; game 9's census does not count game 8's, so fourteen jobs were stopped and builds prepared.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "LR 152-154 on main"
+     },
+     {
+      "icon": "scale",
+      "label": "Game 9 counts alone"
+     },
+     {
+      "icon": "cross",
+      "label": "14 game-8 jobs stopped"
+     },
+     {
+      "icon": "computer",
+      "label": "Builds on five machines"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Beside another process the maze build",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Steps a second, alone and shared",
+    "caption": "Alone, the maze build plays 22.5 million tank-steps a second; sharing boburner's card it fell to 10, the forest build to 21.",
+    "unit": "million",
+    "bars": [
+     {
+      "label": "maze,\nalone",
+      "value": 22.5
+     },
+     {
+      "label": "forest,\nalone",
+      "value": 21.5
+     },
+     {
+      "label": "forest,\nshared",
+      "value": 21
+     },
+     {
+      "label": "maze,\nshared",
+      "value": 10
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Why it halves",
+    "caption": "The maze build carries a 6.5 KB stack a thread against 0.8 KB, and the other process's kernels evict it from the cache.",
+    "panels": [
+     {
+      "icon": "ram",
+      "label": "6.5 KB a thread"
+     },
+     {
+      "icon": "ram",
+      "label": "Forest: 0.8 KB"
+     },
+     {
+      "icon": "cross",
+      "label": "Evicted from cache"
+     },
+     {
+      "icon": "clock",
+      "label": "Half speed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Why not two homes a card.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not two homes a card",
+    "caption": "Two homes a card would only split it; the islands took 256 duels a net instead, a steadier fitness.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Two homes a card?"
+     },
+     {
+      "icon": "ram",
+      "label": "The same 46 KB each"
+     },
+     {
+      "icon": "cross",
+      "label": "Only splits the card"
+     },
+     {
+      "icon": "check",
+      "label": "256 duels instead"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Occupancy, by duels a net",
+    "caption": "At 128 duels a net the card ran 12% of the threads an SM can hold; at 256, 25%.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "128 duels\na net",
+      "value": 12
+     },
+     {
+      "label": "256 duels\na net",
+      "value": 25
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The pictures below are of the game's own simulator",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The simulator, not the window",
+    "caption": "A scratch program steps a treadcore World, orders two shots at the wall and a drive through, and every tile is drawn.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "A scratch World"
+     },
+     {
+      "icon": "tank",
+      "label": "Two shots, a drive"
+     },
+     {
+      "icon": "clock",
+      "label": "Every other tick"
+     },
+     {
+      "icon": "map",
+      "label": "Drawn tile for tile"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "What stayed different.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the two still differ",
+    "caption": "A treadcore tank fires at a wall only when it aims at it; crucible's fires along its hull and strikes any wall.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Treadcore aims at walls"
+     },
+     {
+      "icon": "cross",
+      "label": "No shot past a wall"
+     },
+     {
+      "icon": "tank",
+      "label": "Crucible: along the hull"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The gauntlet under the rule",
+    "caption": "The CUDA gauntlet read the trained maze champion and M0016 again under the rule: 0.660 and 0.501, the same.",
+    "unit": "share",
+    "bars": [
+     {
+      "label": "maze\nchampion",
+      "value": 0.66
+     },
+     {
+      "label": "M0016",
+      "value": 0.501
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The rules already broke into the proving ground's compound",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the dial is for",
+    "caption": "The rules broke into G33 95.5% of the time by mortar; the dial is for a gunless walled base or a far gate.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "G33: in 95.5%"
+     },
+     {
+      "icon": "flame",
+      "label": "The mortar's splash"
+     },
+     {
+      "icon": "house",
+      "label": "No gun inside"
+     },
+     {
+      "icon": "map",
+      "label": "A gate far round"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Six tests hold it:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "It plays; the read comes later",
+    "caption": "Six tests hold it; the maze champion played eight census games without a fault; the bridge's read waits on LR 152.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Six tests hold it"
+     },
+     {
+      "icon": "scale",
+      "label": "Widened: same answer"
+     },
+     {
+      "icon": "tank",
+      "label": "8 games, 300 s"
+     },
+     {
+      "icon": "chart",
+      "label": "Bridge: 192 seeds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "K1, the beacon camp.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three camps",
+    "caption": "K1, a beacon and two castles; K2, corridors among nine blocks; K3, a castle in a ring of wall with no gate.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "K1: beacon, two castles"
+     },
+     {
+      "icon": "map",
+      "label": "K2: corridors, nine blocks"
+     },
+     {
+      "icon": "shield",
+      "label": "K3: a gateless ring"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table I. Passes of 128 runs",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Runs gained and lost, paired",
+    "caption": "Paired run by run, the champion gained 154 runs over M0016 and lost 6: +0.385 plus or minus 0.026.",
+    "unit": "runs",
+    "bars": [
+     {
+      "label": "gained",
+      "value": 154
+     },
+     {
+      "label": "lost",
+      "value": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Gladiator style, with last chances.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Paid for each stage",
+    "caption": "The camp pays every stage done, even when the run fails the next; a last chance proper is not built.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Beacon: paid"
+     },
+     {
+      "icon": "trophy",
+      "label": "First castle: paid"
+     },
+     {
+      "icon": "loop",
+      "label": "Adapt toward the rest"
+     },
+     {
+      "icon": "cross",
+      "label": "Last chance: not built"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The page and its video pace alike",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Repeatable and small, three ways",
+    "caption": "One timeline, the page photographed once, and every frame the one before moved by whole pixels.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "One timeline"
+     },
+     {
+      "icon": "camera",
+      "label": "Photographed once"
+     },
+     {
+      "icon": "arrow",
+      "label": "Whole-pixel moves"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table II. A minute of the x264 video",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A minute of video",
+    "caption": "A minute of the x264 video is 0.59 MB, and of the AV1 video 0.34 MB.",
+    "unit": "MB a minute",
+    "bars": [
+     {
+      "label": "x264",
+      "value": 0.59
+     },
+     {
+      "label": "AV1",
+      "value": 0.34
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "is the agreement over the spread",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four times, fourteen seeds",
+    "caption": "A naval seed tells about four times as well as a europe seed; information goes as the square, about fourteen seeds.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Naval: 0.69"
+     },
+     {
+      "icon": "dice",
+      "label": "Europe: 0.18"
+     },
+     {
+      "icon": "scale",
+      "label": "About four times"
+     },
+     {
+      "icon": "star",
+      "label": "Squared: fourteen seeds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The telling maps first, as probe seeds",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Probe seeds first",
+    "caption": "A census now plays eight probe seeds first, the same for every candidate, so they can be read as an exam's items.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Eight probe seeds"
+     },
+     {
+      "icon": "people",
+      "label": "Same for every candidate"
+     },
+     {
+      "icon": "list",
+      "label": "Read as exam items"
+     },
+     {
+      "icon": "target",
+      "label": "Most telling next"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Keeping all thirteen maps",
+    "caption": "The two new maps take 15% of the seeds, so a verdict needs 18% more seeds, or reads 8.6% wider.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "new maps'\nshare",
+      "value": 15
+     },
+     {
+      "label": "more seeds\nneeded",
+      "value": 18
+     },
+     {
+      "label": "wider\nerror",
+      "value": 8.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "the milestone it had to beat, its segment",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a card keeps",
+    "caption": "A card keeps a net's lineage and election, its shape and senses, how far it moved, the game's read and its footage.",
+    "panels": [
+     {
+      "icon": "book",
+      "label": "Lineage, election"
+     },
+     {
+      "icon": "net",
+      "label": "Shape and senses"
+     },
+     {
+      "icon": "arrow",
+      "label": "How far it moved"
+     },
+     {
+      "icon": "film",
+      "label": "Game and footage"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table IV. The forest home's own generations",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "M0020's card: where it leans",
+    "caption": "M0020's card: the first-layer weight norms of its groups of senses, the rays the largest.",
+    "unit": "L2 norm",
+    "bars": [
+     {
+      "label": "rays",
+      "value": 281
+     },
+     {
+      "label": "body",
+      "value": 195
+     },
+     {
+      "label": "world",
+      "value": 159
+     },
+     {
+      "label": "rules",
+      "value": 113
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Two things the cards showed at once.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Senses not yet used",
+    "caption": "In a maze generation, a route and arc norm near 1 against the rays' 280 says the senses are not yet used.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Rays' norm: 280"
+     },
+     {
+      "icon": "map",
+      "label": "Route, arcs: near 1"
+     },
+     {
+      "icon": "cross",
+      "label": "Not yet used"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A second rule to elect",
+    "caption": "Two generations were elected head to head while the gauntlet read them worse; now the gauntlet must not be below zero.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Ahead head to head"
+     },
+     {
+      "icon": "cross",
+      "label": "Gauntlet read worse"
+     },
+     {
+      "icon": "check",
+      "label": "Gauntlet not below 0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "What each card keeps since that night",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Training, since that night",
+    "caption": "Each card now keeps the build's flags, seed, task mix and crucible commit, written every ten minutes; not yet the step size.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Flags, seed, task mix"
+     },
+     {
+      "icon": "code",
+      "label": "Crucible commit, reflog"
+     },
+     {
+      "icon": "clock",
+      "label": "Every ten minutes"
+     },
+     {
+      "icon": "cross",
+      "label": "Not yet: step size"
+     }
+    ]
+   }
+  ]
+ }
+]
