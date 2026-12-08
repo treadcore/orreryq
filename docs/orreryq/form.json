@@ -1,0 +1,3455 @@
+{
+ "name": "orreryq",
+ "category": "start-here",
+ "series_title": "The Orrery Q Process, Traced Outside In",
+ "one_line": "What Orrery is in any model trainer's terms, every page of its window, and one CPU and one GPU generation followed from the first question to the game's verdict.",
+ "prereqs": [
+  "whole-line",
+  "outgrowing",
+  "hearth-regulation"
+ ],
+ "keywords": [
+  "job queue",
+  "hyperparameter search",
+  "sequential testing",
+  "held-out validation",
+  "neuroevolution",
+  "regression floors",
+  "heating with compute",
+  "time constant"
+ ],
+ "tldr": "A CPU generation, trial w21532, went from its first question to main in 3 hours 6 minutes and proved +0.59 ± 0.14 a seat over 7,200 seeds. A GPU generation, M0049, was forced in on the gauntlet and refused by the game at 8.84 ± 1.22 a seat worse, and the floors its election raised were met by none of the 316 GPU segments since.",
+ "question": "How does Orrery turn a question into a better game player, on the CPUs and on the graphics cards, and where should a person step in next?",
+ "summary": "Orrery is one Mac directing ten computers to improve a game's artificial players: 39 pages and 51 views, each read here for what it means to anyone training a model on a dataset. The CPU generation, trial w21532 on 15 November, moved one dial, ladder, from 0 to 3; it passed its read-ons on 510 seeds and its held-out reads at z 3.13 on 1,128 seeds, became promotion r0337, and reached main at 22:47 after its line proved +0.59 ± 0.14 a seat over 7,200 seeds. It took 3 hours 6 minutes from its first question: before its promotion, 43 minutes running and 37 waiting for a lane; after it, 81 minutes in the proof's three rounds. 119 other trials on the same defaults went nowhere. The GPU generation, M0049, was 100 generations of 2,048 nets in 49.5 minutes on boburner's card after 4 hours in the queue; it held every floor but read zg +1.99 against a bar of 3.00, was forced in after three hours with none, and the game refused it at −8.84 ± 1.22 a seat. Its net, 64 senses, two layers of 48 and six outputs, works as a set of switches, and its gate opens on 6.8% of the duel steps recorded. What went well: 65,601 jobs done, the CPU defaults +8.22 ± 0.27 a seat over main of 28 October, the gauntlet's share from 0.64 to 0.81, and the room held near 80 °F by the fleet's heat. What stood still: the floors M0049's election raised stayed after the game refused it, and 316 segments and about 206 GPU-hours met none. Two faults were fixed while the report was written: the hold's wake packets to a dead machine, and 14.9 GB of repeated telemetry. The same evening the floors were reset from the standing top, M0032 (T3 0.918 to 0.723), which showed a second lock in the training itself: the islands score C7 at 0.000 against M0032's 0.277, so training was set to lean on C7 and the standing top was sent as a migrant.",
+ "passes": [
+  {
+   "text": "Picture a toy model of the sun with planets on long arms, all turned by one handle. Orrery works the same way: one computer in the middle, a Mac, and ten helper computers around it. The Mac writes each question on a card and drops it in a box; a helper takes a card, plays thousands of games of tanks to answer it, and brings the answer back. There are two ways to make the game's tank drivers better. One turns a single knob and keeps the change only if it wins again on games it has never seen; this time it worked, and the game kept it. The other breeds thousands of tiny brains and keeps the best; this time the best passed its practice tests but lost in the real game. And all that busy work makes heat, which keeps the home warm.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The orrery: one center, ten planets",
+     "caption": "The big picture: one Mac at the center, ten machines answering its questions, tanks playing the games, and the room warmed by the work.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "One Mac: the center"
+      },
+      {
+       "icon": "queue",
+       "label": "Questions in a box"
+      },
+      {
+       "icon": "server",
+       "label": "Ten machines answer"
+      },
+      {
+       "icon": "tank",
+       "label": "Tanks play the games"
+      },
+      {
+       "icon": "house",
+       "label": "Heat warms the room"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Two ways to learn, two endings",
+     "caption": "A second picture: a dial that wins again on new games is kept; a bred brain passes practice and loses the real game.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Move one dial"
+      },
+      {
+       "icon": "check",
+       "label": "Wins on new games"
+      },
+      {
+       "icon": "trophy",
+       "label": "The game keeps it"
+      },
+      {
+       "icon": "dna",
+       "label": "Bred brain passes practice"
+      },
+      {
+       "icon": "cross",
+       "label": "Real game says no"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Orrery is a job scheduler, an experiment designer and a dashboard for training a model. One Mac holds the queue: the planner decides what to ask next, the keeper sends each job over ssh to a lane on one of ten machines, each answer comes back as a file, and the window only reads those files. For treadcore, the tank game, a trial moves one of the brain's dials and plays it against today's brain on the same games: a short first read, more reads with rising bars, held-out games nothing was chosen on, regression floors, then a proof against main. Trial w21532 went all the way in 3 hours 6 minutes; 119 trials beside it did not. On the cards, islands of 2,048 nets evolve and are elected on a gauntlet of 24 tests, then judged by the real game. M0049 was forced in, the game refused it, and the floors it left blocked every segment after.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses Orrery, and for what",
+     "caption": "UML use cases, the outside: Paul, the ten machines, treadcore's main and the room, and what each uses Orrery for.",
+     "system": "Orrery",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "lanes",
+       "label": "ten machines",
+       "side": "left"
+      },
+      {
+       "id": "main",
+       "label": "treadcore's main",
+       "side": "right"
+      },
+      {
+       "id": "room",
+       "label": "the room",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "watch",
+       "label": "Read the window"
+      },
+      {
+       "id": "run",
+       "label": "Run jobs by ssh"
+      },
+      {
+       "id": "census",
+       "label": "Read a census"
+      },
+      {
+       "id": "prove",
+       "label": "Prove and move main"
+      },
+      {
+       "id": "elect",
+       "label": "Elect a milestone"
+      },
+      {
+       "id": "heat",
+       "label": "Hold 80 °F"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "watch"
+      ],
+      [
+       "lanes",
+       "run"
+      ],
+      [
+       "lanes",
+       "census"
+      ],
+      [
+       "main",
+       "prove"
+      ],
+      [
+       "main",
+       "elect"
+      ],
+      [
+       "room",
+       "heat"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A CPU trial, from question to verdict",
+     "caption": "UML activity, one level in: a trial read on rising bars, then held-out seeds, then promoted and proved, or dropped as a dead end.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a trial asked",
+       "kind": "start"
+      },
+      {
+       "id": "fr",
+       "label": "first read",
+       "kind": "action",
+       "sub": "150 seeds"
+      },
+      {
+       "id": "ro",
+       "label": "read-ons",
+       "kind": "action",
+       "sub": "rising bars"
+      },
+      {
+       "id": "ho",
+       "label": "held-out reads",
+       "kind": "action",
+       "sub": "fresh seeds"
+      },
+      {
+       "id": "d",
+       "label": "every bar passed?",
+       "kind": "decision"
+      },
+      {
+       "id": "dead",
+       "label": "dead end",
+       "kind": "action",
+       "sub": "119 of 120"
+      },
+      {
+       "id": "pro",
+       "label": "promote, then prove",
+       "kind": "action",
+       "sub": "7,200 seeds"
+      },
+      {
+       "id": "e",
+       "label": "a verdict",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "fr"
+      },
+      {
+       "from": "fr",
+       "to": "ro"
+      },
+      {
+       "from": "ro",
+       "to": "ho"
+      },
+      {
+       "from": "ho",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "dead",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "pro",
+       "label": "yes"
+      },
+      {
+       "from": "dead",
+       "to": "e"
+      },
+      {
+       "from": "pro",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A census plays the trial's brain and the defaults on the same seeds and reports d ± se, where d is the mean gain a seat and se its standard error; a read passes when z = d ÷ se clears its bar. Each kind of read has its own block of seeds, starting at s₀ = B + k × N, where B is the block's base, k its stride and N the trial's or the read's number, so no held-out seed was used to choose. w21532 read z 2.92 on 510 seeds (bar 2.1), z = 0.47 ÷ 0.15 = 3.13 held out on 1,128 (bar 2.5), and z 4.27 in its proof on 7,200 (bar 3.0). On the cards an election sets each file's floor to f = m − 1 ÷ √256, where m is the milestone's share of that file: for T3, 251 ÷ 256 − 0.0625 ≈ 0.918. When the game refused M0049, nothing set f back.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, and what each hands the next",
+     "caption": "UML components, two levels in: the planner, the queue, the keeper, the lanes and the islands, with the pass's three formulas.",
+     "system": "Orrery, on the Mac and the fleet",
+     "parts": [
+      {
+       "id": "planner",
+       "label": "the planner",
+       "sub": "treadcore.py"
+      },
+      {
+       "id": "queue",
+       "label": "the queue",
+       "sub": "a file a job"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "fleet-queue.py"
+      },
+      {
+       "id": "lanes",
+       "label": "CPU lanes",
+       "sub": "censuses: d ± se"
+      },
+      {
+       "id": "islands",
+       "label": "CUDA islands",
+       "sub": "segments: zg"
+      },
+      {
+       "id": "results",
+       "label": "results",
+       "sub": "every read"
+      },
+      {
+       "id": "window",
+       "label": "the window",
+       "sub": "only reads"
+      }
+     ],
+     "links": [
+      {
+       "from": "planner",
+       "to": "queue"
+      },
+      {
+       "from": "queue",
+       "to": "keeper"
+      },
+      {
+       "from": "keeper",
+       "to": "lanes"
+      },
+      {
+       "from": "keeper",
+       "to": "islands"
+      },
+      {
+       "from": "lanes",
+       "to": "results"
+      },
+      {
+       "from": "islands",
+       "to": "results"
+      },
+      {
+       "from": "results",
+       "to": "window"
+      }
+     ],
+     "formulas": [
+      [
+       "z = d ÷ se",
+       "d the gain a seat, se its standard error"
+      ],
+      [
+       "s₀ = B + k × N",
+       "a block's first seed: base, stride, number"
+      ],
+      [
+       "f = m − 1 ÷ √256",
+       "a floor: the milestone's share less 0.0625"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "M0049's election and refusal, in order",
+     "caption": "UML sequence, the innermost level: the champion read on the gauntlet, forced in, refused by the game, and its floors left standing.",
+     "lifelines": [
+      {
+       "id": "island",
+       "label": "boburner's island"
+      },
+      {
+       "id": "planner",
+       "label": "the planner"
+      },
+      {
+       "id": "gauntlet",
+       "label": "the gauntlet"
+      },
+      {
+       "id": "bridge",
+       "label": "the bridge: the game"
+      }
+     ],
+     "messages": [
+      {
+       "from": "island",
+       "to": "planner",
+       "label": "champion of 1756"
+      },
+      {
+       "from": "planner",
+       "to": "gauntlet",
+       "label": "read 24 files"
+      },
+      {
+       "from": "gauntlet",
+       "to": "planner",
+       "label": "every floor held, zg +1.99",
+       "reply": true
+      },
+      {
+       "from": "planner",
+       "to": "gauntlet",
+       "label": "forced in, 22:06: floors raised"
+      },
+      {
+       "from": "planner",
+       "to": "bridge",
+       "label": "play 192 seeds"
+      },
+      {
+       "from": "bridge",
+       "to": "planner",
+       "label": "8.84 ± 1.22 worse: refused",
+       "reply": true
+      },
+      {
+       "from": "planner",
+       "to": "gauntlet",
+       "label": "top back to M0032; floors stay"
+      },
+      {
+       "from": "island",
+       "to": "planner",
+       "label": "316 segments: none hold"
+      }
+     ],
+     "formulas": [
+      [
+       "f = m − 1 ÷ √256",
+       "each file's floor from the elected share m"
+      ],
+      [
+       "T3: 251 ÷ 256 − 0.0625 ≈ 0.918",
+       "M0049's floor on T3; M0032 scores 0.785"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Every number was read back from files the fleet wrote as it went: the queue's event log (160,000 lines of job starts and ends), every job's command and every read, and the hold's record of the room; one CPU and one GPU generation were traced by two read-only passes over the queue and crucible's source, and checked against the pages that show them. The pictures of the window are the program's own renders of the live queue at about 17:00 on 19 November, 1600 by 1000 pixels. The energy account was run twice, on the live files and on a copy without the repeated telemetry, and the second is the one used. Nothing in the queue was changed to write the report except the two fixes of Section XX.",
+  "table": {
+   "head": [
+    "Measurement",
+    "Value",
+    "Section"
+   ],
+   "rows": [
+    [
+     "w21532, first ask to main",
+     "185.7 minutes; 81.2 of them the three proof rounds",
+     "XI"
+    ],
+    [
+     "w21532, its held-out reads, pooled",
+     "+0.47 ± 0.15 on 1,128 seeds, z 3.13",
+     "XI"
+    ],
+    [
+     "w21532, its line's proof against main",
+     "+0.59 ± 0.14 on 7,200 seeds, z 4.27",
+     "XI"
+    ],
+    [
+     "M0049 in the game, against the shipped M0030",
+     "8.84 ± 1.22 a seat worse",
+     "XIII"
+    ],
+    [
+     "Segments since M0049 that held every floor",
+     "none of 316; about 206 GPU-hours",
+     "XIV"
+    ],
+    [
+     "CPU defaults over main of 28 October",
+     "+8.22 ± 0.27 points a seat, 2,000 seeds",
+     "XVI"
+    ],
+    [
+     "Energy into the room, 73.9 hours",
+     "217.0 MJ: 60.3 kWh, a mean of 815 W, $10.25",
+     "XVIII"
+    ],
+    [
+     "The room's time constant",
+     "τ = C ÷ UA = 4.2 MJ/°C ÷ 120 W/°C = 35,000 s = 9.7 hours",
+     "XVIII"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Where w21532's minutes went",
+    "caption": "Test data: w21532 from its first ask to main, in minutes: running, waiting for a lane, between jobs, and the three proof rounds.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "running",
+      "value": 43.0,
+      "note": "to promotion"
+     },
+     {
+      "label": "waiting for a lane",
+      "value": 37.0,
+      "note": "to promotion"
+     },
+     {
+      "label": "between jobs",
+      "value": 5.8,
+      "note": "to promotion"
+     },
+     {
+      "label": "three proof rounds",
+      "value": 81.2,
+      "note": "after it"
+     }
+    ],
+    "note": "185.7 minutes in all, first ask to main."
+   },
+   {
+    "kind": "line",
+    "title": "The room's answer to a step, two UA",
+    "caption": "Simulation: the share of a step's final change in the room reached after each hour, for the report's two values of UA.",
+    "x_label": "hours after the step",
+    "y_label": "% of the change reached",
+    "series": [
+     {
+      "label": "UA 120 W/°C, τ 9.7 h",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        3,
+        26.6
+       ],
+       [
+        6,
+        46.1
+       ],
+       [
+        9,
+        60.4
+       ],
+       [
+        12,
+        70.9
+       ],
+       [
+        18,
+        84.3
+       ],
+       [
+        24,
+        91.5
+       ],
+       [
+        36,
+        97.5
+       ],
+       [
+        48,
+        99.3
+       ]
+      ]
+     },
+     {
+      "label": "UA 67 W/°C, τ 17.4 h",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        3,
+        15.8
+       ],
+       [
+        6,
+        29.1
+       ],
+       [
+        9,
+        40.4
+       ],
+       [
+        12,
+        49.8
+       ],
+       [
+        18,
+        64.4
+       ],
+       [
+        24,
+        74.8
+       ],
+       [
+        36,
+        87.3
+       ],
+       [
+        48,
+        93.6
+       ]
+      ]
+     }
+    ],
+    "note": "1 − e^(−t / τ), τ = C ÷ UA, C = 4.2 MJ/°C."
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured minutes of Section XI, not a simulation. Fig. T2 is a simulation: the report's balance for the room, C × dT/dt = P + P₀ − UA × (T − Tₒ), run forward after a step in the fleet's watts P with the outside's temperature Tₒ held still. Its answer is the share 1 − e^(−t / τ) of the final change reached after t hours, where τ = C ÷ UA is the room's time constant and C = 4.2 MJ/°C its heat capacity. With UA 120 W/°C, the figure in use, τ is 9.7 hours and the room is 63% of the way in 9.7 hours and 91.5% in a day; with the 67 W/°C of 18 November's two steady stretches, τ is 17.4 hours and it is 75% of the way in a day. That is why the hold waits forty minutes between changes and acts on where the room is heading."
+ },
+ "sections": [
+  {
+   "heading": "I. The questions",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Seven questions, from the outside in",
+     "caption": "The big picture of Section I: seven questions, from what Orrery is to where a person should step in next.",
+     "panels": [
+      {
+       "icon": "globe",
+       "label": "What is Orrery?"
+      },
+      {
+       "icon": "eye",
+       "label": "Every page"
+      },
+      {
+       "icon": "loop",
+       "label": "One generation, two ways"
+      },
+      {
+       "icon": "brain",
+       "label": "The net"
+      },
+      {
+       "icon": "flag",
+       "label": "Where to step in"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who the report is written for",
+     "caption": "UML use cases of Section I: a model trainer, a treadcore player and Paul, and what each reads the report for.",
+     "system": "this report",
+     "actors": [
+      {
+       "id": "trainer",
+       "label": "a model trainer",
+       "side": "left"
+      },
+      {
+       "id": "player",
+       "label": "a treadcore player",
+       "side": "left"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "data",
+       "label": "Read as a dataset"
+      },
+      {
+       "id": "game",
+       "label": "Read as the game"
+      },
+      {
+       "id": "manual",
+       "label": "Use the window"
+      },
+      {
+       "id": "next",
+       "label": "Choose the next step"
+      }
+     ],
+     "links": [
+      [
+       "trainer",
+       "data"
+      ],
+      [
+       "trainer",
+       "manual"
+      ],
+      [
+       "player",
+       "game"
+      ],
+      [
+       "paul",
+       "manual"
+      ],
+      [
+       "paul",
+       "next"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. An orrery",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The orrery: one center, three orbits",
+     "caption": "UML components of Section II: the Mac at the center, three orbits of work, and the two things the whole serves.",
+     "system": "Orrery",
+     "parts": [
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "sub": "the center"
+      },
+      {
+       "id": "house",
+       "label": "housekeeping",
+       "sub": "every 2 to 5 min"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU lanes",
+       "sub": "a job of minutes"
+      },
+      {
+       "id": "cuda",
+       "label": "CUDA islands",
+       "sub": "30 to 50 min each"
+      },
+      {
+       "id": "main",
+       "label": "main",
+       "sub": "on GitHub"
+      },
+      {
+       "id": "room",
+       "label": "the room",
+       "sub": "every watt"
+      }
+     ],
+     "links": [
+      {
+       "from": "mac",
+       "to": "house",
+       "label": "ssh"
+      },
+      {
+       "from": "mac",
+       "to": "cpu",
+       "label": "ssh"
+      },
+      {
+       "from": "mac",
+       "to": "cuda",
+       "label": "ssh"
+      },
+      {
+       "from": "cpu",
+       "to": "main",
+       "label": "a generation"
+      },
+      {
+       "from": "cpu",
+       "to": "room",
+       "label": "heat"
+      },
+      {
+       "from": "cuda",
+       "to": "room",
+       "label": "heat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. An orrery",
+   "after": "**The \"Q process\"** is what the orrery turns.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Two learning loops and a bridge",
+     "caption": "The Q process: a question becomes a file, a lane answers it, and the answer becomes the next question, in two loops.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "A question: a file"
+      },
+      {
+       "icon": "queue",
+       "label": "A lane takes it"
+      },
+      {
+       "icon": "cpu",
+       "label": "CPU loop: dials"
+      },
+      {
+       "icon": "gpu",
+       "label": "GPU loop: nets"
+      },
+      {
+       "icon": "arrow",
+       "label": "A bridge between"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The same thing, in a dataset's terms",
+   "after": "So a reader who trains image classifiers",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Orrery's words, in a dataset's terms",
+     "caption": "Section III in five pictures: a trial is a setting, a seed an example, a census a batch, held-out seeds validation, main deployed.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Trial: a setting"
+      },
+      {
+       "icon": "dice",
+       "label": "Seed: an example"
+      },
+      {
+       "icon": "chart",
+       "label": "Census: a batch"
+      },
+      {
+       "icon": "lock",
+       "label": "Held out: validation"
+      },
+      {
+       "icon": "crown",
+       "label": "Main: deployed"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The machinery, named both ways",
+     "caption": "UML components of Section III: the planner, the keeper, an island, the ladder, the bridge and the hearth, each beside its dataset name.",
+     "system": "Orrery, in a dataset's terms",
+     "parts": [
+      {
+       "id": "planner",
+       "label": "the planner",
+       "sub": "experiment plan"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "job scheduler"
+      },
+      {
+       "id": "island",
+       "label": "an island",
+       "sub": "one training run"
+      },
+      {
+       "id": "ladder",
+       "label": "the ladder",
+       "sub": "a benchmark"
+      },
+      {
+       "id": "bridge",
+       "label": "the bridge",
+       "sub": "deployment test"
+      },
+      {
+       "id": "hearth",
+       "label": "the hearth",
+       "sub": "cooling reversed"
+      }
+     ],
+     "links": [
+      {
+       "from": "planner",
+       "to": "keeper",
+       "label": "jobs"
+      },
+      {
+       "from": "keeper",
+       "to": "island"
+      },
+      {
+       "from": "island",
+       "to": "ladder"
+      },
+      {
+       "from": "ladder",
+       "to": "bridge"
+      },
+      {
+       "from": "hearth",
+       "to": "keeper",
+       "label": "watts"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The application",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The application, read from the left",
+     "caption": "UML components of Section IV: a button runs a verb, the verb writes a file, and only the keeper acts on the machines.",
+     "system": "Orrery",
+     "parts": [
+      {
+       "id": "person",
+       "label": "a person"
+      },
+      {
+       "id": "window",
+       "label": "the window",
+       "sub": "Orrery.app, Rust"
+      },
+      {
+       "id": "verb",
+       "label": "a verb",
+       "sub": "fleet-verbs.py"
+      },
+      {
+       "id": "queue",
+       "label": "the queue folder"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper"
+      },
+      {
+       "id": "planner",
+       "label": "the planner"
+      },
+      {
+       "id": "machines",
+       "label": "the machines"
+      }
+     ],
+     "links": [
+      {
+       "from": "person",
+       "to": "window"
+      },
+      {
+       "from": "window",
+       "to": "verb"
+      },
+      {
+       "from": "verb",
+       "to": "queue"
+      },
+      {
+       "from": "queue",
+       "to": "keeper",
+       "label": "read"
+      },
+      {
+       "from": "queue",
+       "to": "planner",
+       "label": "read"
+      },
+      {
+       "from": "keeper",
+       "to": "machines",
+       "label": "ssh"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The application",
+   "after": "Fig. 4 follows one job through it",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "One job's life, with the median minutes",
+     "caption": "UML sequence of Section IV: one census read, from the planner's question to the page that shows its answer.",
+     "lifelines": [
+      {
+       "id": "planner",
+       "label": "the planner"
+      },
+      {
+       "id": "queue",
+       "label": "the queue"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper"
+      },
+      {
+       "id": "lane",
+       "label": "a lane"
+      },
+      {
+       "id": "window",
+       "label": "the window"
+      }
+     ],
+     "messages": [
+      {
+       "from": "planner",
+       "to": "queue",
+       "label": "ask a census: 1.2 min"
+      },
+      {
+       "from": "queue",
+       "to": "keeper",
+       "label": "its turn: 1.4 min"
+      },
+      {
+       "from": "keeper",
+       "to": "lane",
+       "label": "ssh: the job"
+      },
+      {
+       "from": "lane",
+       "to": "keeper",
+       "label": "the result: 4.6 min",
+       "reply": true
+      },
+      {
+       "from": "keeper",
+       "to": "queue",
+       "label": "write the read"
+      },
+      {
+       "from": "keeper",
+       "to": "planner",
+       "label": "replan in 15 s"
+      },
+      {
+       "from": "window",
+       "to": "queue",
+       "label": "read the files"
+      },
+      {
+       "from": "queue",
+       "to": "window",
+       "label": "the answer",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Every page: the header, the rail, the inspector, About",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What every page offers a person",
+     "caption": "UML use cases of Section V: About this screen, the inspector, the machines answering and the lamps, and who uses each.",
+     "system": "every page of the window",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      },
+      {
+       "id": "guides",
+       "label": "the guides",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "about",
+       "label": "Read About this screen"
+      },
+      {
+       "id": "inspect",
+       "label": "Point: the inspector"
+      },
+      {
+       "id": "answering",
+       "label": "Machines answering"
+      },
+      {
+       "id": "lamp",
+       "label": "Lamps: news, help"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "about"
+      ],
+      [
+       "person",
+       "inspect"
+      ],
+      [
+       "person",
+       "answering"
+      ],
+      [
+       "person",
+       "lamp"
+      ],
+      [
+       "guides",
+       "about"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Every number traced to its file",
+     "caption": "The inspector in four steps: point at a number, see where it came from and which file holds it, and trust it.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Point at it"
+      },
+      {
+       "icon": "document",
+       "label": "Where it came from"
+      },
+      {
+       "icon": "disk",
+       "label": "The file holding it"
+      },
+      {
+       "icon": "check",
+       "label": "Trust the number"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Chapter 1, Machines: the planets",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Chapter 1, Machines: what each page is for",
+     "caption": "UML use cases of Section VI: the six pages of the Machines chapter, from joining a machine to reading its heat.",
+     "system": "the Machines chapter",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      },
+      {
+       "id": "new",
+       "label": "a new machine",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "join",
+       "label": "Machines: join it"
+      },
+      {
+       "id": "media",
+       "label": "Media: the shares"
+      },
+      {
+       "id": "storage",
+       "label": "Storage: near a limit"
+      },
+      {
+       "id": "bench",
+       "label": "Bench: the disks"
+      },
+      {
+       "id": "firm",
+       "label": "Firmware: what is behind"
+      },
+      {
+       "id": "heat",
+       "label": "Heat: six panels"
+      }
+     ],
+     "links": [
+      [
+       "new",
+       "join"
+      ],
+      [
+       "person",
+       "media"
+      ],
+      [
+       "person",
+       "storage"
+      ],
+      [
+       "person",
+       "bench"
+      ],
+      [
+       "person",
+       "firm"
+      ],
+      [
+       "person",
+       "heat"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "A machine joins the fleet",
+     "caption": "The Machines page in four steps: probe a computer, apply its recipe, join it to the queue, or find it stuck on a step.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Probe it"
+      },
+      {
+       "icon": "wrench",
+       "label": "Apply its recipe"
+      },
+      {
+       "icon": "queue",
+       "label": "Join the queue"
+      },
+      {
+       "icon": "cross",
+       "label": "Stuck on a step?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Chapter 2, Projects: what the fleet works on",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Projects: which work runs where",
+     "caption": "UML components of Section VII: treadcore's brain on the processors, crucible's nets on the cards, and a switch for each lane.",
+     "system": "the Projects page",
+     "parts": [
+      {
+       "id": "tc",
+       "label": "treadcore's brain",
+       "sub": "on the CPUs"
+      },
+      {
+       "id": "cr",
+       "label": "crucible's nets",
+       "sub": "on the cards"
+      },
+      {
+       "id": "sw",
+       "label": "a project switch",
+       "sub": "on or off a lane"
+      },
+      {
+       "id": "lane",
+       "label": "a lane"
+      }
+     ],
+     "links": [
+      {
+       "from": "tc",
+       "to": "lane",
+       "label": "trials"
+      },
+      {
+       "from": "cr",
+       "to": "lane",
+       "label": "segments"
+      },
+      {
+       "from": "sw",
+       "to": "lane",
+       "label": "on or off"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Why a lane sits idle",
+     "caption": "Why a lane may sit idle with a full queue: its project is switched off on that lane, perhaps by mistake.",
+     "panels": [
+      {
+       "icon": "queue",
+       "label": "A full queue"
+      },
+      {
+       "icon": "cross",
+       "label": "Project off there"
+      },
+      {
+       "icon": "clock",
+       "label": "The lane sits idle"
+      },
+      {
+       "icon": "search",
+       "label": "Off by mistake?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Chapter 3, the Queue: the work running",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One body of work, drawn eight ways",
+     "caption": "Section VIII in five pictures: the Pipeline's pages draw the same work as tasks, a flow, in time, waiting and as a scoreboard.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "As tasks: Board"
+      },
+      {
+       "icon": "arrow",
+       "label": "As a flow: Flow"
+      },
+      {
+       "icon": "clock",
+       "label": "In time: Timeline"
+      },
+      {
+       "icon": "queue",
+       "label": "Waiting: Queued"
+      },
+      {
+       "icon": "trophy",
+       "label": "Scoreboard: Hit Parade"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "The Queue chapter's pages",
+     "caption": "UML use cases of Section VIII: what a person uses six of the Queue chapter's pages for.",
+     "system": "the Queue chapter",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "fleet",
+       "label": "Fleet: the fleet now"
+      },
+      {
+       "id": "runs",
+       "label": "Runs: ask a run"
+      },
+      {
+       "id": "timeline",
+       "label": "Timeline: jobs in time"
+      },
+      {
+       "id": "blame",
+       "label": "Blame: why it waits"
+      },
+      {
+       "id": "lineup",
+       "label": "Lineup: every chain"
+      },
+      {
+       "id": "parade",
+       "label": "Hit Parade: the score"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "fleet"
+      ],
+      [
+       "person",
+       "runs"
+      ],
+      [
+       "person",
+       "timeline"
+      ],
+      [
+       "person",
+       "blame"
+      ],
+      [
+       "person",
+       "lineup"
+      ],
+      [
+       "person",
+       "parade"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Fleet",
+   "after": "| Mark | What it says | What it means |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The hearth's line on the Fleet page",
+     "caption": "The Fleet page's hearth line: the fleet gave 456 watts and the controller wanted 627, so 171 watts more.",
+     "unit": "W",
+     "bars": [
+      {
+       "label": "now",
+       "value": 456
+      },
+      {
+       "label": "wanted",
+       "value": 627
+      }
+     ],
+     "note": "The room 26.4 °C against a target of 26.7 °C."
+    }
+   ]
+  },
+  {
+   "heading": "Runs, Board, Flow",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Flow: what feeds what",
+     "caption": "UML activity of the Flow page: stage feeds stage, so a held-out read waits on a sequential pass and a proof on a build.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "fit and A/B",
+       "kind": "start"
+      },
+      {
+       "id": "seq",
+       "label": "sequential reads",
+       "kind": "action"
+      },
+      {
+       "id": "ho",
+       "label": "held-out read",
+       "kind": "action"
+      },
+      {
+       "id": "pro",
+       "label": "promotion",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "builds",
+       "kind": "action"
+      },
+      {
+       "id": "p",
+       "label": "the proof",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "main",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "seq"
+      },
+      {
+       "from": "seq",
+       "to": "ho",
+       "label": "a pass"
+      },
+      {
+       "from": "ho",
+       "to": "pro"
+      },
+      {
+       "from": "pro",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "p",
+       "label": "built"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Timeline",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The Timeline follows a chain",
+     "caption": "Following a chain on the Timeline: point at a job, and every job of its trial lights in amber, joined by arrows.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Point at a job"
+      },
+      {
+       "icon": "flag",
+       "label": "Its trial lights amber"
+      },
+      {
+       "icon": "arrow",
+       "label": "Arrows join its jobs"
+      },
+      {
+       "icon": "clock",
+       "label": "Six zooms"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Queued, Values, Blame",
+   "after": "**Blame** answers the question",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Blame's round table",
+     "caption": "Blame's round table: the machines sit around the queue and its planner; green lines are help, amber a wait on another machine.",
+     "system": "the Blame page, 19 November",
+     "parts": [
+      {
+       "id": "center",
+       "label": "the queue and planner"
+      },
+      {
+       "id": "sk",
+       "label": "saskatchewan"
+      },
+      {
+       "id": "bb",
+       "label": "boburner"
+      },
+      {
+       "id": "mm",
+       "label": "macmini"
+      },
+      {
+       "id": "bc",
+       "label": "boburner-cuda"
+      }
+     ],
+     "links": [
+      {
+       "from": "center",
+       "to": "sk",
+       "label": "help"
+      },
+      {
+       "from": "center",
+       "to": "bb",
+       "label": "help"
+      },
+      {
+       "from": "center",
+       "to": "mm",
+       "label": "help"
+      },
+      {
+       "from": "center",
+       "to": "bc",
+       "label": "help"
+      }
+     ],
+     "note": "On 19 November nothing waited on anything but its own turn."
+    }
+   ]
+  },
+  {
+   "heading": "Lineup",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A Lineup row, from reading to its end",
+     "caption": "UML states of a Lineup row: a trial reads, may become a candidate, and ends as a win or as a dead end.",
+     "states": [
+      {
+       "id": "reading",
+       "label": "reading",
+       "initial": true
+      },
+      {
+       "id": "cand",
+       "label": "a candidate"
+      },
+      {
+       "id": "won",
+       "label": "won: promoted",
+       "final": true
+      },
+      {
+       "id": "dead",
+       "label": "dead end",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "reading",
+       "to": "cand",
+       "label": "passes"
+      },
+      {
+       "from": "reading",
+       "to": "dead",
+       "label": "dropped"
+      },
+      {
+       "from": "cand",
+       "to": "won",
+       "label": "proved"
+      },
+      {
+       "from": "cand",
+       "to": "dead",
+       "label": "fails later"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Hit Parade",
+   "after": "*Close-up 5. Today:",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Today on the Hit Parade",
+     "caption": "The Hit Parade's day: 1,648 jobs done, 33 not done, macmini's 359, and the planner's 582 passes in a column of their own.",
+     "unit": "jobs",
+     "bars": [
+      {
+       "label": "done today",
+       "value": 1648
+      },
+      {
+       "label": "macmini",
+       "value": 359
+      },
+      {
+       "label": "planner passes",
+       "value": 582
+      },
+      {
+       "label": "not done",
+       "value": 33
+      }
+     ],
+     "note": "98.0% came back done; 15.7 kWh, $2.67."
+    }
+   ]
+  },
+  {
+   "heading": "IX. Chapter 4, Results: what the fleet found",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Results: the CPU side's pages and the GPU side's",
+     "caption": "UML use cases of Section IX: the CPU side's findings, the GPU side's, and Generations, where the two meet.",
+     "system": "Results, thirteen pages",
+     "actors": [
+      {
+       "id": "cpu",
+       "label": "the CPU side",
+       "side": "left"
+      },
+      {
+       "id": "gpu",
+       "label": "the GPU side",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "cand",
+       "label": "Candidates, Found"
+      },
+      {
+       "id": "alg",
+       "label": "Algorhythm, Personas"
+      },
+      {
+       "id": "gaunt",
+       "label": "Gauntlet, Flags"
+      },
+      {
+       "id": "net",
+       "label": "Net, Nets, Growth"
+      },
+      {
+       "id": "rec",
+       "label": "Recordings, Montage"
+      },
+      {
+       "id": "gen",
+       "label": "Generations"
+      }
+     ],
+     "links": [
+      [
+       "cpu",
+       "cand"
+      ],
+      [
+       "cpu",
+       "alg"
+      ],
+      [
+       "cpu",
+       "gaunt"
+      ],
+      [
+       "gpu",
+       "net"
+      ],
+      [
+       "gpu",
+       "rec"
+      ],
+      [
+       "cpu",
+       "gen"
+      ],
+      [
+       "gpu",
+       "gen"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Results, in a model trainer's words",
+     "caption": "Four Results pages in a model trainer's words: settings past validation, the improvements log, the model registry, the alert queue.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Candidates: past validation"
+      },
+      {
+       "icon": "chart",
+       "label": "Found: the log"
+      },
+      {
+       "icon": "box",
+       "label": "Nets: the registry"
+      },
+      {
+       "icon": "flag",
+       "label": "Flags: 93 open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Chapters 5 to 7: Watch, Fleet, Settings",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Watch, Fleet and Settings: what each is for",
+     "caption": "UML use cases of Section X: a terminal for each machine, fleet-wide commands, the keeper's checks, recovery, the ranges and the commits.",
+     "system": "chapters 5 to 7",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "sessions",
+       "label": "Sessions: a terminal"
+      },
+      {
+       "id": "orch",
+       "label": "Orchestrate: ask, then act"
+      },
+      {
+       "id": "keeper",
+       "label": "Keeper: running right?"
+      },
+      {
+       "id": "cut",
+       "label": "After a cut: recovery"
+      },
+      {
+       "id": "ranges",
+       "label": "Ranges: the search space"
+      },
+      {
+       "id": "commits",
+       "label": "Commits: the history"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "sessions"
+      ],
+      [
+       "person",
+       "orch"
+      ],
+      [
+       "person",
+       "keeper"
+      ],
+      [
+       "person",
+       "cut"
+      ],
+      [
+       "person",
+       "ranges"
+      ],
+      [
+       "person",
+       "commits"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Settings: the search written down",
+     "caption": "Settings in four pictures: every number's limits and reasons, decreed only by Paul, the commits newest first, and what repeats.",
+     "panels": [
+      {
+       "icon": "scale",
+       "label": "Ranges: limits, reasons"
+      },
+      {
+       "icon": "crown",
+       "label": "Only Paul decrees"
+      },
+      {
+       "icon": "list",
+       "label": "Commits: newest first"
+      },
+      {
+       "icon": "loop",
+       "label": "Long run: what repeats"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. One CPU generation, followed: w21532",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Hours from first job to main",
+     "caption": "Why w21532: the newest generation to reach main, and one of the quickest, against the median of the nine before it.",
+     "unit": "h",
+     "bars": [
+      {
+       "label": "w21532",
+       "value": 2.9
+      },
+      {
+       "label": "median of nine before",
+       "value": 9.0
+      }
+     ],
+     "note": "r0338, 18 November, came off the line at 23:22."
+    }
+   ]
+  },
+  {
+   "heading": "XI. One CPU generation, followed: w21532",
+   "after": "**The defaults it ran on**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "w21532, from its first ask to main",
+     "caption": "UML activity of Section XI: w21532's reads on rising bars, its held-out reads until they decide, its promotion and its proof.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "asked, 19:41",
+       "kind": "start"
+      },
+      {
+       "id": "fr",
+       "label": "first read",
+       "kind": "action",
+       "sub": "150 seeds"
+      },
+      {
+       "id": "ro",
+       "label": "three read-ons",
+       "kind": "action",
+       "sub": "to 510 seeds"
+      },
+      {
+       "id": "ho",
+       "label": "held-out read",
+       "kind": "action",
+       "sub": "four pieces"
+      },
+      {
+       "id": "d",
+       "label": "pooled z 2.5?",
+       "kind": "decision"
+      },
+      {
+       "id": "fam",
+       "label": "families, floors",
+       "kind": "action",
+       "sub": "79.6%: holds"
+      },
+      {
+       "id": "pro",
+       "label": "promote r0337",
+       "kind": "action",
+       "sub": "21:07"
+      },
+      {
+       "id": "p",
+       "label": "the proof",
+       "kind": "action",
+       "sub": "7,200 seeds"
+      },
+      {
+       "id": "e",
+       "label": "main, 22:47",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "fr"
+      },
+      {
+       "from": "fr",
+       "to": "ro"
+      },
+      {
+       "from": "ro",
+       "to": "ho"
+      },
+      {
+       "from": "ho",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "ho",
+       "label": "no: again"
+      },
+      {
+       "from": "d",
+       "to": "fam",
+       "label": "z 3.13"
+      },
+      {
+       "from": "fam",
+       "to": "pro"
+      },
+      {
+       "from": "pro",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "e",
+       "label": "z 4.27"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The seeds: how examples are kept apart",
+   "after": "This is the \"transfer of seeds\" in Orrery",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One numbering, shared by every machine",
+     "caption": "UML components of the seed blocks: each kind of read draws from its own block, and any machine plays a block's games the same.",
+     "system": "the seed blocks",
+     "parts": [
+      {
+       "id": "first",
+       "label": "first read",
+       "sub": "base 20M"
+      },
+      {
+       "id": "ro",
+       "label": "read-ons",
+       "sub": "base 300M"
+      },
+      {
+       "id": "ho",
+       "label": "held-out reads",
+       "sub": "base 60M"
+      },
+      {
+       "id": "proof",
+       "label": "the line's proof",
+       "sub": "base 700M"
+      },
+      {
+       "id": "probe",
+       "label": "eight probes",
+       "sub": "every census"
+      },
+      {
+       "id": "any",
+       "label": "any machine",
+       "sub": "the same games"
+      }
+     ],
+     "links": [
+      {
+       "from": "first",
+       "to": "any"
+      },
+      {
+       "from": "ro",
+       "to": "any"
+      },
+      {
+       "from": "ho",
+       "to": "any"
+      },
+      {
+       "from": "proof",
+       "to": "any"
+      },
+      {
+       "from": "probe",
+       "to": "any"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The chain, step by step",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "z, read by read",
+     "caption": "Test data from the chain: z rising read by read, past bars of 2.1 for read-ons, 2.5 held out and 3.0 for the proof.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "first read",
+       "value": 1.19
+      },
+      {
+       "label": "read-on 1",
+       "value": 1.86
+      },
+      {
+       "label": "read-on 2",
+       "value": 2.2
+      },
+      {
+       "label": "read-on 3",
+       "value": 2.92
+      },
+      {
+       "label": "held out 1",
+       "value": 2.15
+      },
+      {
+       "label": "held out 2",
+       "value": 2.3
+      },
+      {
+       "label": "held out 3",
+       "value": 3.13
+      },
+      {
+       "label": "proof 3",
+       "value": 4.27
+      }
+     ],
+     "note": "Bars: 2.1 for read-ons, 2.5 held out, 3.0 for the proof."
+    }
+   ]
+  },
+  {
+   "heading": "The time spent waiting",
+   "after": "1. **The proof needs 7,200 seeds on four lanes**",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The waits, largest first",
+     "caption": "The waits of w21532's chain, in minutes: the proof's rounds, the build, the read asked twice and the first read's turn in the queue.",
+     "unit": "min",
+     "bars": [
+      {
+       "label": "the proof's rounds",
+       "value": 81
+      },
+      {
+       "label": "the build",
+       "value": 11.7
+      },
+      {
+       "label": "a read asked twice",
+       "value": 11.6
+      },
+      {
+       "label": "first read's queue turn",
+       "value": 11.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. The paths not taken",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Where the 120 trials came from",
+     "caption": "The 120 trials asked on one set of defaults: A/B versions, far trials, draws from the fit, carried passes and old candidates.",
+     "unit": "trials",
+     "bars": [
+      {
+       "label": "A/B versions",
+       "value": 62
+      },
+      {
+       "label": "far trials",
+       "value": 40
+      },
+      {
+       "label": "fit draws",
+       "value": 12
+      },
+      {
+       "label": "carried passes",
+       "value": 3
+      },
+      {
+       "label": "old candidates",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "120 asked, one through",
+     "caption": "The funnel: 120 trials asked, 21 that never reached their change, and one that passed every test.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "asked",
+       "value": 120
+      },
+      {
+       "label": "never really tested",
+       "value": 21
+      },
+      {
+       "label": "passed",
+       "value": 1
+      }
+     ],
+     "note": "258 jobs, 29.4 lane-hours, 30,038 seeds."
+    }
+   ]
+  },
+  {
+   "heading": "XIII. One GPU generation, followed: M0049",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "M0049's evening",
+     "caption": "UML activity of Section XIII: a segment queued, trained and examined; under the bar, kept as the window's best, forced in, and refused.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "queued, 15:00",
+       "kind": "start"
+      },
+      {
+       "id": "card",
+       "label": "100 generations",
+       "kind": "action",
+       "sub": "49.5 min on the card"
+      },
+      {
+       "id": "exam",
+       "label": "exam and gauntlet",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "zg 3.00 or more?",
+       "kind": "decision"
+      },
+      {
+       "id": "el",
+       "label": "elected",
+       "kind": "action"
+      },
+      {
+       "id": "best",
+       "label": "the window's best",
+       "kind": "action",
+       "sub": "zg +1.99"
+      },
+      {
+       "id": "forced",
+       "label": "forced in, 22:06",
+       "kind": "action",
+       "sub": "3 h with none"
+      },
+      {
+       "id": "bridge",
+       "label": "the bridge",
+       "kind": "action",
+       "sub": "192 seeds"
+      },
+      {
+       "id": "e",
+       "label": "refused, 22:55",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "card"
+      },
+      {
+       "from": "card",
+       "to": "exam"
+      },
+      {
+       "from": "exam",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "el",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "best",
+       "label": "no"
+      },
+      {
+       "from": "best",
+       "to": "forced"
+      },
+      {
+       "from": "el",
+       "to": "bridge"
+      },
+      {
+       "from": "forced",
+       "to": "bridge"
+      },
+      {
+       "from": "bridge",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIII. One GPU generation, followed: M0049",
+   "after": "1. **Segment to segment, on one island**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "How champions move between islands",
+     "caption": "UML components of the moves: the keeper carries other islands' champions and the shipped net to an island; boburner's go to nobody.",
+     "system": "the GPU side",
+     "parts": [
+      {
+       "id": "calber",
+       "label": "calber's island"
+      },
+      {
+       "id": "ww",
+       "label": "whitewolf's island"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "at each dispatch"
+      },
+      {
+       "id": "bb",
+       "label": "boburner's island"
+      },
+      {
+       "id": "game",
+       "label": "game.bin",
+       "sub": "M0030, shipped"
+      },
+      {
+       "id": "state",
+       "label": "island.state",
+       "sub": "segment to segment"
+      }
+     ],
+     "links": [
+      {
+       "from": "calber",
+       "to": "keeper",
+       "label": "champion"
+      },
+      {
+       "from": "ww",
+       "to": "keeper",
+       "label": "champion"
+      },
+      {
+       "from": "keeper",
+       "to": "bb",
+       "label": "migrants"
+      },
+      {
+       "from": "game",
+       "to": "bb",
+       "label": "a migrant"
+      },
+      {
+       "from": "state",
+       "to": "bb",
+       "label": "load, save"
+      }
+     ],
+     "note": "An island whose last three milestones the game refused is not imported."
+    }
+   ]
+  },
+  {
+   "heading": "XIV. The lock: why no GPU generation since",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The lock",
+     "caption": "UML states of the lock: M0049 elected, floors raised, refused by the game, M0032 back on top, and the floors never put back.",
+     "states": [
+      {
+       "id": "el",
+       "label": "elected: floors up",
+       "initial": true
+      },
+      {
+       "id": "ref",
+       "label": "refused by the game"
+      },
+      {
+       "id": "top",
+       "label": "M0032 on top"
+      },
+      {
+       "id": "lock",
+       "label": "locked",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "el",
+       "to": "ref",
+       "label": "22:55"
+      },
+      {
+       "from": "ref",
+       "to": "top",
+       "label": "rung back"
+      },
+      {
+       "from": "top",
+       "to": "lock",
+       "label": "floors stay"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIV. The lock: why no GPU generation since",
+   "after": "Since 22:06 on 15 November, **316 segments",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "GPU-hours since M0049, by island",
+     "caption": "About 206 GPU-hours went into the segments since M0049, nearly a third on each card, and none held every floor.",
+     "unit": "h",
+     "bars": [
+      {
+       "label": "boburner",
+       "value": 74.5
+      },
+      {
+       "label": "calber",
+       "value": 65.5
+      },
+      {
+       "label": "whitewolf",
+       "value": 65.7
+      }
+     ],
+     "note": "316 segments examined; none held every floor."
+    }
+   ]
+  },
+  {
+   "heading": "XV. The net, around the tank",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "M0049, around the tank",
+     "caption": "UML components of the net: the tank's senses, two transform layers, the output matrix, and the gate between the rules and the corrections.",
+     "system": "M0049's net",
+     "parts": [
+      {
+       "id": "tank",
+       "label": "the tank",
+       "sub": "12 rays"
+      },
+      {
+       "id": "sense",
+       "label": "sensor matrix",
+       "sub": "64 senses"
+      },
+      {
+       "id": "h1",
+       "label": "transform 1",
+       "sub": "48 tanh units"
+      },
+      {
+       "id": "h2",
+       "label": "transform 2",
+       "sub": "48 tanh units"
+      },
+      {
+       "id": "out",
+       "label": "output matrix",
+       "sub": "6 numbers"
+      },
+      {
+       "id": "rules",
+       "label": "the rules' answer",
+       "sub": "turn, speed, fire"
+      },
+      {
+       "id": "gate",
+       "label": "the gate",
+       "sub": "open when y3 > 0"
+      }
+     ],
+     "links": [
+      {
+       "from": "tank",
+       "to": "sense",
+       "label": "senses"
+      },
+      {
+       "from": "sense",
+       "to": "h1"
+      },
+      {
+       "from": "h1",
+       "to": "h2"
+      },
+      {
+       "from": "h2",
+       "to": "out"
+      },
+      {
+       "from": "out",
+       "to": "gate",
+       "label": "corrections"
+      },
+      {
+       "from": "rules",
+       "to": "gate",
+       "label": "answer"
+      },
+      {
+       "from": "gate",
+       "to": "tank",
+       "label": "signals"
+      }
+     ],
+     "formulas": [
+      [
+       "RMS = 0.03 × √G",
+       "a weight's drift after G generations"
+      ],
+      [
+       "open: rules + corrections, ±1",
+       "shut: the rules' answer exactly"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XV. The net, around the tank",
+   "after": "1. **It is a net of switches.**",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "What M0049 listens to",
+     "caption": "Ablation over 723 duel steps: the single inputs that move the outputs most, and the route sense added for the mazes.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "the rules' fire",
+       "value": 0.355
+      },
+      {
+       "label": "gun ready",
+       "value": 0.35
+      },
+      {
+       "label": "enemy dead ahead",
+       "value": 0.298
+      },
+      {
+       "label": "the rules' speed",
+       "value": 0.267
+      },
+      {
+       "label": "the route group",
+       "value": 0.076
+      }
+     ],
+     "note": "Held at its mean; how far outputs 0 to 3 move."
+    }
+   ]
+  },
+  {
+   "heading": "XVI. Is it getting better? The yardsticks, and how it is tested",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The CPU yardstick over main of 28 October",
+     "caption": "Test data: today's CPU defaults against main of 28 October on the same 2,000 seeds, day by day.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "13 Nov",
+       "value": 3.87
+      },
+      {
+       "label": "14 Nov",
+       "value": 7.83
+      },
+      {
+       "label": "16 Nov",
+       "value": 8.18
+      },
+      {
+       "label": "17 Nov",
+       "value": 8.13
+      },
+      {
+       "label": "18 Nov",
+       "value": 8.22
+      }
+     ],
+     "note": "The day-to-day repeat is within 0.11."
+    }
+   ]
+  },
+  {
+   "heading": "XVI. Is it getting better? The yardsticks, and how it is tested",
+   "after": "The CPU side's tests have one property",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Tested at five levels",
+     "caption": "The five levels of tests: the window's code, the keeper and planner's checks, a CPU trial, a CPU line, and a GPU champion.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "435 Rust tests"
+      },
+      {
+       "icon": "check",
+       "label": "21 check scripts"
+      },
+      {
+       "icon": "cpu",
+       "label": "A trial: reads, floors"
+      },
+      {
+       "icon": "scale",
+       "label": "A line: the proof"
+      },
+      {
+       "icon": "gpu",
+       "label": "A champion: four tests"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XVII. The time spent waiting, fleet-wide",
+   "after": "| Lane | Busy | Of it |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Busy, the six hours to 17:04",
+     "caption": "Each lane's share of the six hours spent working: every lane allowed to work was busy 95 to 99.6 percent of the time.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "saskatchewan-2",
+       "value": 98.1
+      },
+      {
+       "label": "saskatchewan",
+       "value": 97.7
+      },
+      {
+       "label": "boburner",
+       "value": 97.2
+      },
+      {
+       "label": "macmini",
+       "value": 95.2
+      },
+      {
+       "label": "boburner-cuda",
+       "value": 99.6
+      },
+      {
+       "label": "orchestrator",
+       "value": 15.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XVII. The time spent waiting, fleet-wide",
+   "after": "1. **Between the steps of a chain**",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "A chain's hand-offs, before and after",
+     "caption": "A chain's hand-offs in minutes, on 5 November and now, since a chain's return asks for a planner pass at once.",
+     "unit": "min",
+     "bars": [
+      {
+       "label": "5 Nov: planner",
+       "value": 3.2
+      },
+      {
+       "label": "5 Nov: queue",
+       "value": 2.6
+      },
+      {
+       "label": "19 Nov: planner",
+       "value": 1.2
+      },
+      {
+       "label": "19 Nov: queue",
+       "value": 1.4
+      }
+     ],
+     "note": "Against 4.6 minutes of work a step."
+    }
+   ]
+  },
+  {
+   "heading": "XVIII. The watts, the room and tau",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The Heat page's six panels",
+     "caption": "UML use cases of Section XVIII: the six panels of the Heat page, and what a person reads on each.",
+     "system": "the Heat page",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "machines",
+       "label": "Machines: watts, limits"
+      },
+      {
+       "id": "parts",
+       "label": "Parts: nearest limit"
+      },
+      {
+       "id": "watts",
+       "label": "Watts: six hours"
+      },
+      {
+       "id": "steps",
+       "label": "Steps: τ fitted"
+      },
+      {
+       "id": "hearth",
+       "label": "Hearth: target, power"
+      },
+      {
+       "id": "diagram",
+       "label": "Diagram: one picture"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "machines"
+      ],
+      [
+       "person",
+       "parts"
+      ],
+      [
+       "person",
+       "watts"
+      ],
+      [
+       "person",
+       "steps"
+      ],
+      [
+       "person",
+       "hearth"
+      ],
+      [
+       "person",
+       "diagram"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XVIII. The watts, the room and tau",
+   "after": "**Read off it:**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The room as one lump of heat",
+     "caption": "UML components of the room: the fleet warms the air, the walls lose it outside, and the hold sets the watts from the thermometers.",
+     "system": "the room and the hold",
+     "parts": [
+      {
+       "id": "hold",
+       "label": "the hold",
+       "sub": "target 26.7 °C"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "400 to 1,300 W"
+      },
+      {
+       "id": "room",
+       "label": "the room's air",
+       "sub": "C 4.2 MJ/°C"
+      },
+      {
+       "id": "walls",
+       "label": "the walls",
+       "sub": "UA 120 W/°C"
+      }
+     ],
+     "links": [
+      {
+       "from": "hold",
+       "to": "fleet",
+       "label": "watts"
+      },
+      {
+       "from": "fleet",
+       "to": "room",
+       "label": "heat"
+      },
+      {
+       "from": "room",
+       "to": "walls",
+       "label": "loss"
+      },
+      {
+       "from": "room",
+       "to": "hold",
+       "label": "T"
+      }
+     ],
+     "formulas": [
+      [
+       "C · dT/dt = P + P₀ − UA · (T − Tₒ)",
+       "the room's balance"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The balance, and four calculations",
+   "after": "C is the room's heat capacity",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One balance, five calculations",
+     "caption": "The balance worked five ways: the energy, a part's time constant, the room's, the budget, and what it says about the house.",
+     "panels": [
+      {
+       "icon": "lightning",
+       "label": "1. The energy"
+      },
+      {
+       "icon": "cpu",
+       "label": "2. A part's τ"
+      },
+      {
+       "icon": "house",
+       "label": "3. The room's τ"
+      },
+      {
+       "icon": "scale",
+       "label": "4. The budget"
+      },
+      {
+       "icon": "search",
+       "label": "5. The house"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIX. The successes of the lineup",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Eight successes, in five pictures",
+     "caption": "What went well: volume with little lost, a CPU brain improved, a proof that refuses, a GPU that learned, and a home kept warm.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Volume, little lost"
+      },
+      {
+       "icon": "chart",
+       "label": "CPU up 8.22"
+      },
+      {
+       "icon": "cross",
+       "label": "The proof refuses"
+      },
+      {
+       "icon": "gpu",
+       "label": "GPU hits a wall"
+      },
+      {
+       "icon": "house",
+       "label": "The fleet heats home"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "An honest search, on the Lineup",
+     "caption": "The cost of learning, made visible: on 19 November's Lineup, 131 dead ends to one win.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "dead ends",
+       "value": 131
+      },
+      {
+       "label": "won",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XX. Found while this report was written, and fixed",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The hold and a machine that did not wake",
+     "caption": "UML sequence of the first fault: calber switched off, four wake packets unanswered, and the paused lanes given back after the fix.",
+     "lifelines": [
+      {
+       "id": "hold",
+       "label": "the hold"
+      },
+      {
+       "id": "calber",
+       "label": "calber"
+      },
+      {
+       "id": "ww",
+       "label": "whitewolf's lanes"
+      }
+     ],
+     "messages": [
+      {
+       "from": "hold",
+       "to": "calber",
+       "label": "finish 11:06; off 12:18"
+      },
+      {
+       "from": "hold",
+       "to": "ww",
+       "label": "pause, 11:44"
+      },
+      {
+       "from": "hold",
+       "to": "calber",
+       "label": "wake packet"
+      },
+      {
+       "from": "calber",
+       "to": "hold",
+       "label": "no answer in 20 min",
+       "reply": true
+      },
+      {
+       "from": "hold",
+       "to": "calber",
+       "label": "again, three more times"
+      },
+      {
+       "from": "hold",
+       "to": "ww",
+       "label": "17:12: take work again"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XX. Found while this report was written, and fixed",
+   "after": "**2. The telemetry pull fetched",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The telemetry folder",
+     "caption": "The second fault: the telemetry folder before the fix, the part of it that was real, and the folder after the copies were removed.",
+     "unit": "GB",
+     "bars": [
+      {
+       "label": "before",
+       "value": 14.9
+      },
+      {
+       "label": "real, by the report",
+       "value": 0.14
+      },
+      {
+       "label": "after the clean-up",
+       "value": 0.194
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XXI. Where to step in: eleven suggestions, the largest first",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Eleven suggestions, in five places",
+     "caption": "The eleven suggestions grouped: the GPU election, the CPU search and proof, the GPU queue, telemetry and heat, and footage.",
+     "panels": [
+      {
+       "icon": "crown",
+       "label": "1-3: GPU election"
+      },
+      {
+       "icon": "cpu",
+       "label": "4-6: CPU search"
+      },
+      {
+       "icon": "queue",
+       "label": "7: GPU queue"
+      },
+      {
+       "icon": "house",
+       "label": "8-10: data, heat"
+      },
+      {
+       "icon": "film",
+       "label": "11: keep traces"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XXI. Where to step in: eleven suggestions, the largest first",
+   "after": "The first three are one problem seen three ways",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The GPU loop's one problem",
+     "caption": "The first three suggestions as one problem: the gauntlet elects, the game refuses, nothing undoes it, and the bridge should weigh in.",
+     "system": "the GPU election",
+     "parts": [
+      {
+       "id": "gaunt",
+       "label": "the gauntlet",
+       "sub": "T3, C7, F3 decide"
+      },
+      {
+       "id": "elect",
+       "label": "the election",
+       "sub": "forced every 3 h"
+      },
+      {
+       "id": "floors",
+       "label": "the floors"
+      },
+      {
+       "id": "islands",
+       "label": "the islands"
+      },
+      {
+       "id": "bridge",
+       "label": "the bridge",
+       "sub": "the game's verdict"
+      }
+     ],
+     "links": [
+      {
+       "from": "gaunt",
+       "to": "elect",
+       "label": "zg"
+      },
+      {
+       "from": "elect",
+       "to": "floors",
+       "label": "raises"
+      },
+      {
+       "from": "floors",
+       "to": "islands",
+       "label": "blocks"
+      },
+      {
+       "from": "bridge",
+       "to": "elect",
+       "label": "to weigh in"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XXII. Method",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How the report was made",
+     "caption": "UML activity of the method: frames of the live queue, a generation rebuilt, two read-only traces, figures drawn and checked.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the live queue",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "frame renders",
+       "kind": "action",
+       "sub": "1600 by 1000"
+      },
+      {
+       "id": "p",
+       "label": "pipeline rebuilt",
+       "kind": "action",
+       "sub": "22:50, 15 Nov"
+      },
+      {
+       "id": "t",
+       "label": "two read-only traces",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "figures drawn",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "checked on the pages",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "only two fixes made",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Checked, and run twice",
+     "caption": "How the numbers were checked: the energy run twice, the net's file checked against a recording, the traces against the pages.",
+     "panels": [
+      {
+       "icon": "scale",
+       "label": "Energy run twice"
+      },
+      {
+       "icon": "film",
+       "label": "Net checked on recording"
+      },
+      {
+       "icon": "eye",
+       "label": "Traces against pages"
+      },
+      {
+       "icon": "lock",
+       "label": "Queue left unchanged"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XXIII. What is not done",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is not done",
+     "caption": "What was left open: calber deaf to its packets, none of the eleven built, a neighbor's activations, and an unwatched, silent film.",
+     "panels": [
+      {
+       "icon": "power",
+       "label": "calber not answering"
+      },
+      {
+       "icon": "list",
+       "label": "Suggestions not built"
+      },
+      {
+       "icon": "eye",
+       "label": "A neighbor's activations"
+      },
+      {
+       "icon": "film",
+       "label": "Film: unwatched, silent"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The film, by the numbers",
+     "caption": "The film of this report: 32 scenes, every one checked as a still, and six frames cut from the file and looked at.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "scenes",
+       "value": 32
+      },
+      {
+       "label": "scenes checked",
+       "value": 32
+      },
+      {
+       "label": "frames looked at",
+       "value": 6
+      }
+     ],
+     "note": "12:54 at 720p, 12.1 MB; nobody has watched it play."
+    }
+   ]
+  },
+  {
+   "heading": "XXIV. Added the same evening: the first suggestion, built",
+   "after": "| File | M0049's floor | M0032's floor | |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The floors, before and after the reset",
+     "caption": "The reset at 19:17: T3's floor lowered from M0049's 0.918 to M0032's 0.723, and C7's raised from 0.180 to 0.215.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "T3, M0049's floor",
+       "value": 0.918
+      },
+      {
+       "label": "T3, M0032's floor",
+       "value": 0.723
+      },
+      {
+       "label": "C7, M0049's floor",
+       "value": 0.18
+      },
+      {
+       "label": "C7, M0032's floor",
+       "value": 0.215
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XXIV. Added the same evening: the first suggestion, built",
+   "after": "1. **Training leans on what an island lost**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Remedies 1 and 2, in the planner",
+     "caption": "UML components of the remedies: the planner leans each island's tasks on what it lost, and the standing top joins the migrants.",
+     "system": "the planner and a segment",
+     "parts": [
+      {
+       "id": "planner",
+       "label": "the planner",
+       "sub": "task_leans"
+      },
+      {
+       "id": "list",
+       "label": "an island's task list",
+       "sub": "C7: 23 of 46 draws"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "sends it at start"
+      },
+      {
+       "id": "seg",
+       "label": "the segment",
+       "sub": "copies the files"
+      },
+      {
+       "id": "ladder",
+       "label": "the ladder",
+       "sub": "newest rung: M0032"
+      },
+      {
+       "id": "pop",
+       "label": "the population"
+      }
+     ],
+     "links": [
+      {
+       "from": "planner",
+       "to": "list",
+       "label": "writes"
+      },
+      {
+       "from": "list",
+       "to": "keeper"
+      },
+      {
+       "from": "keeper",
+       "to": "seg",
+       "label": "sent"
+      },
+      {
+       "from": "seg",
+       "to": "pop",
+       "label": "tasks"
+      },
+      {
+       "from": "ladder",
+       "to": "pop",
+       "label": "a migrant"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "43 minutes running, 37 waiting for a lane, 81 proving.",
+   "note": "43 + 37 + 81 is 161 minutes, about 25 short of the 185.7 from first ask to main. Section XI gives the rest: 5.8 minutes between a job's return and the next ask, and 18.2 of the 99.4 minutes from promotion to main outside the three proof rounds (99.4 − 81.2)."
+  },
+  {
+   "find": "ran 100 generations in 2,587 seconds (25.4 s each, about 20.8 million tank-steps a second)",
+   "note": "2,587 seconds over 100 generations is 25.9 seconds each; 25.4 seconds each would be 2,540 seconds."
+  },
+  {
+   "find": "four times (14:42, 15:22, 16:10, 16:51).",
+   "note": "These are the times the hold's power log writes \"no answer in 1200 s\", when each 20-minute wait ended; the packets went 20 minutes earlier, at about 14:22, 15:02, 15:50 and 16:31. That is why Section XVIII names 16:31 as the step that woke calber for the last time, and the Hearth panel at 16:55 says it was asked 24 minutes before."
+  },
+  {
+   "find": "the folder went from 14.9 GB to 194 MB",
+   "note": "194 MB is 0.19 GB, more than the 0.14 GB this section and the Abstract call real; the two differ by about 54 MB, and the report does not say what the difference holds."
+  },
+  {
+   "find": "each step smaller than the last, until the steps are the bar.",
+   "note": "As listed, the steps are not each smaller than the last: 51.6 follows 43.8, and 2.5 and 2.8 follow 2.3. They shrink overall, from tens of standard errors to about the bar of 2."
+  },
+  {
+   "find": "**5. What the balance says about the house.**",
+   "note": "The subsection's heading names four calculations; this is the fifth."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "This shape is a choice with a cost",
+   "done": "one center, and planets on arms",
+   "next": "the Q process: two learning loops",
+   "icon": "loop"
+  },
+  {
+   "after": "Fig. 4 follows one job through it",
+   "done": "the parts, and one job's life",
+   "next": "three properties the report leans on",
+   "icon": "gear"
+  },
+  {
+   "after": "Results is the chapter of findings",
+   "done": "thirteen Results pages, on two sides",
+   "next": "each page, in a dataset's terms",
+   "icon": "chart"
+  },
+  {
+   "after": "**What changed (the variable modified).**",
+   "done": "one dial moved, ladder 0 to 3",
+   "next": "where the idea came from",
+   "icon": "gear"
+  },
+  {
+   "after": "**From the first ask to the promotion: 86.3 minutes.**",
+   "done": "where the 186 minutes went",
+   "next": "the waits, largest first",
+   "icon": "clock"
+  },
+  {
+   "after": "On the defaults `2a1a1e9`, from 15:38 to 21:08",
+   "done": "120 trials on one set of defaults",
+   "next": "ten ways a trial stopped",
+   "icon": "list"
+  },
+  {
+   "after": "**What it trained against, and what was modified.**",
+   "done": "one segment: every weight a variable",
+   "next": "how seeds and champions move",
+   "icon": "dna"
+  },
+  {
+   "after": "**The game's verdict.**",
+   "done": "forced in, then refused by the game",
+   "next": "the paths not taken, and the wait",
+   "icon": "scale"
+  },
+  {
+   "after": "Since 22:06 on 15 November, **316 segments",
+   "done": "316 segments, none held every floor",
+   "next": "two more facts behind the lock",
+   "icon": "lock"
+  },
+  {
+   "after": "**The transform** is two layers of 48.",
+   "done": "senses in, six outputs, a gate",
+   "next": "what the numbers say",
+   "icon": "net"
+  },
+  {
+   "after": "**The GPU nets** rose from a gauntlet share",
+   "done": "two yardsticks: CPU up, GPU flat",
+   "next": "how the program is tested",
+   "icon": "check"
+  },
+  {
+   "after": "**A lane that is allowed to work works",
+   "done": "allowed lanes are 95 to 99.6% busy",
+   "next": "the three places waiting is left",
+   "icon": "clock"
+  },
+  {
+   "after": "**2. A part's time constant.**",
+   "done": "the energy, and a part's τ",
+   "next": "the room's τ, and its budget",
+   "icon": "thermometer"
+  },
+  {
+   "after": "**1. The hold sent a dead machine a packet",
+   "done": "the hold's packets to a dead machine",
+   "next": "the telemetry's 14.9 GB of copies",
+   "icon": "wrench"
+  },
+  {
+   "after": "**What was built** (`tools/plans/treadcore.py`).",
+   "done": "floors reset from the standing top",
+   "next": "what that unlocked, and what not",
+   "icon": "lock"
+  },
+  {
+   "after": "calber's and whitewolf's champions have not passed C7",
+   "done": "the islands lost C7 in training",
+   "next": "three remedies, and two built",
+   "icon": "dna"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 20 November, *Winning Scalars* answered the question Section XXIV left open: boburner did not lose C7 by drift; at 04:02 on 16 November a calber migrant's line swept its population in one segment, and its C7 fell from 0.219 to 0.008. It also found that the standing top, sent as a migrant since 19 November, had not taken, and the planner now sends a champion into a population only if it carries no loss, eight times when it brings a skill the island lacks. The lock did not last: the world ladder climbed to M0083 by 30 November, a net that holds C7 at 0.945, with 71 senses and 6,102 weights against M0049's 64 and 5,766 (*The Net, Explained*, 7 December 2026); by 4 December, 282 elections in a row had kept M0083 (*Where the Tank Looks*). calber was brought back by hand at 19:08 on 19 November; a later account finds its power-off can hang before it reaches the state a packet wakes it from (docs/calber-poweroff.md). The house was measured later: *The House, Measured* (27 November 2026) fits C 6.25 MJ/°C, UA 63 W/°C and τ 27.5 hours, where this report used C 4.2 MJ/°C and UA 120 W/°C (τ 9.7 hours), and since 6 December the hold's slope term uses C 10 MJ/°C (docs/plan.md, HT9)."
+}

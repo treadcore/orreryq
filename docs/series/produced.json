@@ -817,6 +817,25 @@
   "ready": true
  },
  "full-card": {
+  "check": {
+   "ok": false,
+   "sheet": "output/youtube/full-card/full-card-sheet.png",
+   "text": "full-card-read-along.mp4: 2 wrong\n        75:23, 1280x720 at 15 frames a second, h264 yuv420p, 177.9 MB, 315 kbit/s\n  WRONG the picture is frozen for 17 s from 49:30 (a card held on purpose is twelve at most)\n  WRONG the picture is frozen for 22 s from 52:33 (a card held on purpose is twelve at most)\n        contact sheet, a frame every 150.8 s: /Users/user/code/orrery/output/youtube/full-card/full-card-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 05:10",
+   "mb": 177.9,
+   "path": "output/youtube/full-card/full-card-read-along.mp4",
+   "render_s": 1456,
+   "said": "/Users/user/code/orrery/output/youtube/full-card/full-card-read-along.mp4: 75:22, 49 films played, 173734 KB (the page 66828 px, 180 words a minute, read by tinyvoca:sm3 (tables kokoro:af_heart, figures tinyvoca:nm2): 197 blocks spoken, latest 0.00s late)",
+   "seconds": 4523.7
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 10,
+   "text": "voice: heard 197 lines, 5.4% of words wrong overall; 10 lines over 25%\n  107.7% at 2198.1s  said: where we are section viii every generation on film the eighth of thirteen\n                       heard: where we are section eight every generation on film the eight th of thirteen section eight every generation on film the eight th of thirteen\n   84.6% at 4077.3s  said: where we are section xiii what comes next the thirteen th of thirteen\n                       heard: where we are section thirteen what comes next the thirteen th of thirteen section thirteen what comes next the thirteen th of thirteen\n   57.1% at   48.8s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1868.6s  said: the camp\n                       heard: the cap\n   50.0% at  739.6s  said: the asks\n                       heard: he asks\n   42.1% at 4499.4s  said: nine itu t recommendation h two hundred sixty four advanced video coding for generic audiovisual services two thousand three\n                       heard: nine itut recommendation h two hundred sixty four advanced video coding for generic audio visual services two thousand three eight itut recommendation h\n   40.0% at   86.4s  said: question when the maze home went to the fleet how was every new generation to be tested filmed kept what did the card the walls the camps the seeds show\n                       heard: question when the maze home went to the fleet how was every new generation to be",
+   "wrong_pct": 5.4
+  },
   "lines": {
    "blocks": 133,
    "films": 49,
@@ -843,10 +862,10 @@
    "blocks": 141,
    "films": 41,
    "spoken": 131,
-   "words": 6023
+   "words": 6021
   },
   "page": "orrery/docs/hearth-auto-lab-report.html",
-  "page_built": "2026-12-08 04:41",
+  "page_built": "2026-12-08 05:15",
   "ready": true
  },
  "hearth-regulation": {
@@ -1065,6 +1084,17 @@
   },
   "page": "orrery/docs/orange-queue-lab-report.html",
   "page_built": "2026-12-08 04:34",
+  "ready": true
+ },
+ "orreryq": {
+  "lines": {
+   "blocks": 231,
+   "films": 67,
+   "spoken": 230,
+   "words": 14907
+  },
+  "page": "orrery/docs/orreryq-lab-report.html",
+  "page_built": "2026-12-08 05:18",
   "ready": true
  },
  "outgrowing": {

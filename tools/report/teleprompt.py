@@ -192,7 +192,7 @@ SAID = [(r"\bd([A-Za-z])\s*/\s*d([a-z])\b", r"d \1 by d \2"), (r"(?<=[+=\u00d7\u
         (r"\u03bc", "mu "), (r"\u03c3", "sigma "), (r"\u03c4", "tau "), (r"\u03b1", "alpha "), (r"\u03b2", "beta "), (r"\u03b3", "gamma "),
         (r"\u03bb", "lambda "), (r"\u03b8", "theta "), (r"\u03b5", "epsilon "), (r"\u03c0", "pi "), (r"\u03c1", "rho "), (r"\u03c9", "omega "),
         (r"\u03b4", "delta "), (r"\u03b7", "eta "), (r"[\u03a6\u03c6]", "phi "), (r"\u2032", " prime"), (r"\u2260\s*", "is not "), (r"\u221d\s*", "is proportional to "), (r"(\w)\u00b3", r"\1 cubed"),
-        (r"\u2080", " zero"), (r"\u2081", " one"), (r"\u2082", " two"), (r"\u2083", " three"), (r"\u2099", " n"), (r"\u1d62", " i"), (r"\u209c", " t"),
+        (r"\u2080", " zero"), (r"\u2081", " one"), (r"\u2082", " two"), (r"\u2083", " three"), (r"\u2099", " n"), (r"\u2092", " o"), (r"\u2090", " a"), (r"\u2091", " e"), (r"\u2093", " x"), (r"\u2096", " k"), (r"\u2098", " m"), (r"\u1d62", " i"), (r"\u209c", " t"),
         (r"\s*Available:\s*\S+", ""), (r"\bcommits?\s+(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", "a commit"), (r"\s*\((?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\)", ""), (r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", "a commit"),   # a commit code is for the eye
         (r"https?://[^\s)]+", ""), (r"\s*\(\s*[,;.]?\s*\)", ""),
         (r"(?<=[\w)])\^\(([^()]+)\)", r" to the \1"), (r"(?<=[\w)])\^(-?[\w.]+)", r" to the \1"), (r"(?<=\d)/(?=\()", " over "),                 # 2^18: "2 to the 18" (r"~/", ""), (r"(?<!\w)--(?=\w)", ""),

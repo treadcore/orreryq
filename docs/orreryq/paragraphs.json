@@ -1,0 +1,1510 @@
+[
+ {
+  "after": "This shape is a choice with a cost",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The gain, and the cost",
+    "caption": "One place holds the truth and a machine joins with a key; but every connection is the Mac's, so one refusal downs them all.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "One place holds truth"
+     },
+     {
+      "icon": "key",
+      "label": "Join with one key"
+     },
+     {
+      "icon": "laptop",
+      "label": "Every link the Mac's"
+     },
+     {
+      "icon": "cross",
+      "label": "Mac refuses: all down"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Treadcore is a game of tanks; its artificial",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the fleet improves",
+    "caption": "Treadcore's players are a hand-written brain of about 940 numbers and a small net that may correct its turn, speed and fire.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "A game of tanks"
+     },
+     {
+      "icon": "brain",
+      "label": "A brain: 940 numbers"
+     },
+     {
+      "icon": "net",
+      "label": "A net that corrects"
+     },
+     {
+      "icon": "gear",
+      "label": "The fleet improves both"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **Every step leaves a file.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three properties",
+    "caption": "Every step leaves a file, the window only reads, and the planner is the only judge of what a result means.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Every step: a file"
+     },
+     {
+      "icon": "eye",
+      "label": "The window only reads"
+     },
+     {
+      "icon": "scale",
+      "label": "The planner judges"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The window has seven chapters along its top",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The window, counted",
+    "caption": "The window has seven chapters, 39 pages, and 51 views counting the Heat page's panels and the Generations tabs.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "chapters",
+      "value": 7
+     },
+     {
+      "label": "pages",
+      "value": 39
+     },
+     {
+      "label": "views",
+      "value": 51
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For:** a model trainer's dashboard is only as",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What to look for up top",
+    "caption": "The header says how many machines answer and shows the keeper's lamp; a rail lamp is green with news, red for a person.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "5 of 10 answering"
+     },
+     {
+      "icon": "flag",
+      "label": "The keeper's lamp"
+     },
+     {
+      "icon": "check",
+      "label": "Green: news"
+     },
+     {
+      "icon": "cross",
+      "label": "Red: wants a person"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The **Heat** page is a chapter of its own",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Heat page, read later",
+    "caption": "The Heat page is a chapter of its own, read with the watts and the room in Section XVIII.",
+    "panels": [
+     {
+      "icon": "flame",
+      "label": "The Heat page"
+     },
+     {
+      "icon": "list",
+      "label": "Six panels"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Read with the room"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For:** choosing which experiments the cluster runs",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Which work, on which hardware",
+    "caption": "Treadcore's brain runs on the CPUs and crucible's nets on the cards; a project switched off on a lane can leave it idle.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "Brain on the CPUs"
+     },
+     {
+      "icon": "gpu",
+      "label": "Nets on the cards"
+     },
+     {
+      "icon": "server",
+      "label": "Which machines take which"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Close-up 2. Two machines' rows.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One machine's row",
+    "caption": "boburner's row: its load against its cores, each part's temperature against its limit, its job, and its buttons.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "17.3 of 16 cores"
+     },
+     {
+      "icon": "thermometer",
+      "label": "CPU 74 of 85"
+     },
+     {
+      "icon": "gpu",
+      "label": "Card 69 of 85"
+     },
+     {
+      "icon": "power",
+      "label": "Its buttons"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For:** the scheduler's live view.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Look for, on the Fleet page",
+    "caption": "On the scheduler's live view, look for a machine with no job and no reason, and a temperature near its limit.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Look for"
+     },
+     {
+      "icon": "cross",
+      "label": "No job, no reason"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Near its limit"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Flow** draws the line as a graph of stages",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What waits on what",
+    "caption": "Flow shows the pipeline's shape: a held-out read cannot start before a sequential pass, and a proof waits on a build.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Sequential pass first"
+     },
+     {
+      "icon": "lock",
+      "label": "Then held-out read"
+     },
+     {
+      "icon": "wrench",
+      "label": "A build first"
+     },
+     {
+      "icon": "check",
+      "label": "Then the proof"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For:** a Gantt chart of the cluster:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Timeline's colors",
+    "caption": "Blue first reads, green read-ons, coral held-out reads, pink proofs, gray GPU islands, and the orchestrator's strip below.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Blue, green: reads"
+     },
+     {
+      "icon": "chart",
+      "label": "Coral: held out"
+     },
+     {
+      "icon": "check",
+      "label": "Pink: proofs"
+     },
+     {
+      "icon": "gpu",
+      "label": "Gray: GPU islands"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Close-up 3. \"Busy, last 6 h:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Blame's verdict",
+    "caption": "Busy over six hours: CPUs 0 to 98%, GPUs 27 to 100%, and no machine waiting on another.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "CPUs 0 to 98%"
+     },
+     {
+      "icon": "gpu",
+      "label": "GPUs 27 to 100%"
+     },
+     {
+      "icon": "check",
+      "label": "No machine waits"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For:** every experiment as its own Gantt row",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The Lineup's filters",
+    "caption": "The Lineup's buttons filter by kind and by ending: 135 trials, 2 islands, and 131 dead ends.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "trials",
+      "value": 135
+     },
+     {
+      "label": "islands",
+      "value": 2
+     },
+     {
+      "label": "dead ends",
+      "value": 131
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For:** the scoreboard: jobs done by machine",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The scoreboard",
+    "caption": "The Hit Parade: jobs done by machine and kind, a bar a day since 28 October, and the seal on a good day.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "Jobs by machine"
+     },
+     {
+      "icon": "server",
+      "label": "macmini did most"
+     },
+     {
+      "icon": "chart",
+      "label": "A bar a day"
+     },
+     {
+      "icon": "seal",
+      "label": "Seal: a good day"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Generations**, its eight tabs: Roads",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Generations, eight tabs",
+    "caption": "Generations has eight tabs: Roads, Days, Turnaround, Kept, GPU, Gauntlet, Hours and Yardstick.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Roads, Days"
+     },
+     {
+      "icon": "clock",
+      "label": "Turnaround, Kept"
+     },
+     {
+      "icon": "gpu",
+      "label": "GPU, Gauntlet"
+     },
+     {
+      "icon": "chart",
+      "label": "Hours, Yardstick"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Close-up 6. The Keeper page's last check",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Keeper's diagnosis",
+    "caption": "The bar has stood at z 2.50 for 17 hours; a dry spell widens the search; nothing found means the brain needs a change.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Bar unmoved 17 h"
+     },
+     {
+      "icon": "search",
+      "label": "Search widened"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing found"
+     },
+     {
+      "icon": "brain",
+      "label": "Brain needs a change"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What changed (the variable modified).**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One dial, ladder",
+    "caption": "One choice moved: the order of a tank's ladder of jobs, from 0, as built, to 3, expand first. Nothing else.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "One dial: ladder"
+     },
+     {
+      "icon": "flag",
+      "label": "0: as built"
+     },
+     {
+      "icon": "arrow",
+      "label": "3: expand first"
+     },
+     {
+      "icon": "check",
+      "label": "Nothing else"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Where the idea came from.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "An old idea, a new rule",
+    "caption": "ladder 3 was stopped twice just under its 80% floor; a rule of 13 November let a small drop through on 15 November.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "1 Nov: 78.9%"
+     },
+     {
+      "icon": "cross",
+      "label": "5 Nov: 79.7%"
+     },
+     {
+      "icon": "wrench",
+      "label": "13 Nov: the rule"
+     },
+     {
+      "icon": "check",
+      "label": "15 Nov: 79.6%, through"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Every read is a census of the trial's brain",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Seeds kept apart",
+    "caption": "Every read plays all 13 maps, seed n on map n mod 13, and each kind of read draws from its own block.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Map: seed mod 13"
+     },
+     {
+      "icon": "list",
+      "label": "Each read: own block"
+     },
+     {
+      "icon": "lock",
+      "label": "Held out: unseen"
+     },
+     {
+      "icon": "check",
+      "label": "No game reused"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Close-up 7. The Timeline, \"following w21532",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Timeline follows w21532",
+    "caption": "Following w21532: 20 jobs on 6 machines, framed in amber and joined by arrows, with green rules where it reached main.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "20 jobs, 6 machines"
+     },
+     {
+      "icon": "flag",
+      "label": "Framed in amber"
+     },
+     {
+      "icon": "arrow",
+      "label": "Joined by arrows"
+     },
+     {
+      "icon": "check",
+      "label": "Green: main"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Close-up 8. The Lineup at 22:50",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Lineup at 22:50",
+    "caption": "Six trials still going, w21532 promoted and on main, and the red walls of dead ends below.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Six still going"
+     },
+     {
+      "icon": "check",
+      "label": "w21532: on main"
+     },
+     {
+      "icon": "cross",
+      "label": "Red walls: dead ends"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**From the first ask to the promotion: 86.3 minutes.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Ask to promotion, 86.3 min",
+    "caption": "On the critical path to promotion: 43.0 minutes running, 37.0 waiting for a lane, 5.8 between a return and the next ask.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "running",
+      "value": 43.0
+     },
+     {
+      "label": "waiting for a lane",
+      "value": 37.0
+     },
+     {
+      "label": "between jobs",
+      "value": 5.8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Energy**, by the planner's model (not a meter)",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Energy, first ask to main",
+    "caption": "By the planner's model: the chain 115 Wh, a duplicate read 24.3 of it, the builds 4.8 and the proof 330.5.",
+    "unit": "Wh",
+    "bars": [
+     {
+      "label": "the chain",
+      "value": 115
+     },
+     {
+      "label": "its duplicate read",
+      "value": 24.3
+     },
+     {
+      "label": "the builds",
+      "value": 4.8
+     },
+     {
+      "label": "the proof",
+      "value": 330.5
+     }
+    ],
+    "note": "The proof 330.5 Wh; 450 Wh in all, about $0.08."
+   }
+  ]
+ },
+ {
+  "after": "The kinds of failure are the lesson.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four ways to fail",
+    "caption": "21 of 120 never reached their change, lucky first reads regressed, a map vetoed one, and a pass did not repeat.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "21 never tested"
+     },
+     {
+      "icon": "dice",
+      "label": "Lucky reads regress"
+     },
+     {
+      "icon": "map",
+      "label": "A map can veto"
+     },
+     {
+      "icon": "loop",
+      "label": "A pass not repeated"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What made it.** One segment,",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One segment on one card",
+    "caption": "One segment on boburner's GTX 1070 Ti: from generation 138,400 to 138,500 in 2,587 seconds.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "GTX 1070 Ti"
+     },
+     {
+      "icon": "disk",
+      "label": "Resumed at 138,400"
+     },
+     {
+      "icon": "loop",
+      "label": "100 generations"
+     },
+     {
+      "icon": "clock",
+      "label": "2,587 seconds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it trained against, and what was modified.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every weight is the variable",
+    "caption": "Each generation the 16 best nets are kept and 2,032 children of the top quarter are nudged by a Gaussian of 0.03.",
+    "panels": [
+     {
+      "icon": "dna",
+      "label": "Every weight varies"
+     },
+     {
+      "icon": "trophy",
+      "label": "16 best kept"
+     },
+     {
+      "icon": "people",
+      "label": "2,032 children"
+     },
+     {
+      "icon": "wave",
+      "label": "Nudged by σ 0.03"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Who a net plays",
+    "caption": "Each net plays 256 duels a generation: a scripted partner, a ladder milestone or the hall of fame; half the threads play gauntlet tasks.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "256 duels each"
+     },
+     {
+      "icon": "dice",
+      "label": "A scripted partner"
+     },
+     {
+      "icon": "crown",
+      "label": "Ladder milestones"
+     },
+     {
+      "icon": "list",
+      "label": "Half: gauntlet tasks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What is tested** at the end of every segment",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "M0049 against the top rung",
+    "caption": "In the exam against the top rung, M0032, M0049 won 6.8 percent of duels, drew 86.8 and lost 6.4.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "won",
+      "value": 6.8
+     },
+     {
+      "label": "drew",
+      "value": 86.8
+     },
+     {
+      "label": "lost",
+      "value": 6.4
+     }
+    ],
+    "note": "Against the yardstick: 65.5% won."
+   },
+   {
+    "kind": "story",
+    "title": "Four tests of a champion",
+    "caption": "Every segment's champion sits the exam and the gauntlet; at an election, footage and the bridge in the real game.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Exam: 8 rungs"
+     },
+     {
+      "icon": "list",
+      "label": "Gauntlet: 24 files"
+     },
+     {
+      "icon": "film",
+      "label": "Footage: 96 of 96"
+     },
+     {
+      "icon": "tank",
+      "label": "Bridge: 192 seeds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The election.** Against M0032 the champion held",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "T3, runs won of 256",
+    "caption": "Almost all of M0049's zg of +1.99 was one file, T3: 251 of 256 runs against M0032's 201.",
+    "unit": "runs",
+    "bars": [
+     {
+      "label": "M0049",
+      "value": 251
+     },
+     {
+      "label": "M0032",
+      "value": 201
+     }
+    ],
+    "note": "zg +1.99 against a bar of 3.00."
+   }
+  ]
+ },
+ {
+  "after": "**The game's verdict.** At 22:55 the bridge",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The game's verdict",
+    "caption": "With M0049 as its Gladiator the team read −12.17 a seat, against −3.33 for the shipped M0030: 8.84 worse, refused.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "M0049's team: −12.17"
+     },
+     {
+      "icon": "tank",
+      "label": "M0030's team: −3.33"
+     },
+     {
+      "icon": "cross",
+      "label": "8.84 worse: refused"
+     },
+     {
+      "icon": "crown",
+      "label": "Top back to M0032"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Its paths not taken** (Fig. 6, right): 14",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Fourteen segments in the window",
+    "caption": "Four segments could not be elected; calber's and whitewolf's missed C7 and T3; boburner's three held, and the largest step won.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "4: their rung refused"
+     },
+     {
+      "icon": "cross",
+      "label": "Missed C7 and T3"
+     },
+     {
+      "icon": "check",
+      "label": "boburner's 3 held"
+     },
+     {
+      "icon": "star",
+      "label": "Largest step: 1756"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Its time spent waiting.** Each island keeps",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A segment's wait in the queue",
+    "caption": "Six segments ahead on each island: 1756 waited 241 minutes, and the median waits since are 240, 153 and 210.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "1756",
+      "value": 241
+     },
+     {
+      "label": "boburner",
+      "value": 240
+     },
+     {
+      "label": "calber",
+      "value": 153
+     },
+     {
+      "label": "whitewolf",
+      "value": 210
+     }
+    ],
+    "note": "A segment trains against a ladder four hours old."
+   }
+  ]
+ },
+ {
+  "after": "**Every milestone after M0032 is boburner's",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two more facts",
+    "caption": "All 17 milestones after M0032 are boburner's and the game refused them all; the gauntlet and the yardstick stopped moving.",
+    "panels": [
+     {
+      "icon": "crown",
+      "label": "17 milestones: boburner"
+     },
+     {
+      "icon": "cross",
+      "label": "The game refused all"
+     },
+     {
+      "icon": "chart",
+      "label": "Gauntlet flat: 0.81"
+     },
+     {
+      "icon": "target",
+      "label": "Yardstick flat: 0.65"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The input sensor matrix** (64 numbers a step).",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The input sensor matrix",
+    "caption": "Twelve rays read three ways, then seven blocks: body, the rules' answer, the pillbox, the gun, the route, three arcs and memory.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Twelve rays"
+     },
+     {
+      "icon": "eye",
+      "label": "Thing, enemy, pillbox"
+     },
+     {
+      "icon": "list",
+      "label": "Seven blocks"
+     },
+     {
+      "icon": "loop",
+      "label": "Two memory cells"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The transform** is two layers of 48.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The gate decides",
+    "caption": "Six outputs: corrections, a gate and memory; when the gate opens the tank adds the corrections, and when shut it follows the rules.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "Two layers of 48"
+     },
+     {
+      "icon": "list",
+      "label": "Six outputs"
+     },
+     {
+      "icon": "check",
+      "label": "Open: rules plus fix"
+     },
+     {
+      "icon": "lock",
+      "label": "Shut: the rules"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "5. **It is another lineage from the net",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Agreement with M0030",
+    "caption": "M0049 and the shipped net agree in sign on 81 percent of steps for turn, but only 55 percent for fire.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "turn",
+      "value": 81
+     },
+     {
+      "label": "fire",
+      "value": 55
+     }
+    ],
+    "note": "Their weights correlate 0.02."
+   }
+  ]
+ },
+ {
+  "after": "So the net is a gate on a rule-follower",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the net is",
+    "caption": "A gate on a rule-follower, trained for the gauntlet's maze and base files, worse in the game, its maze senses no bigger than drift.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "A gate on rules"
+     },
+     {
+      "icon": "target",
+      "label": "Trained for the gauntlet"
+     },
+     {
+      "icon": "cross",
+      "label": "Worse in the game"
+     },
+     {
+      "icon": "map",
+      "label": "Maze senses: drift"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The CPU brain** gained 4.35 points a seat",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The CPU brain's gain",
+    "caption": "4.35 points a seat in five days, 13 to 18 November, and nothing since; w21532's own step read +0.66 against 28 October.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "+4.35 in five days"
+     },
+     {
+      "icon": "clock",
+      "label": "Flat since 18 Nov"
+     },
+     {
+      "icon": "check",
+      "label": "w21532: +0.66"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Close-up 10. Results, Generations, GPU",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "GPU steps shrink to the bar",
+    "caption": "Each GPU generation's margin over the one before, in standard errors, until the steps reach the bar of 2.",
+    "unit": "se",
+    "bars": [
+     {
+      "label": "early 1",
+      "value": 43.8
+     },
+     {
+      "label": "early 2",
+      "value": 51.6
+     },
+     {
+      "label": "early 3",
+      "value": 16.8
+     },
+     {
+      "label": "late 1",
+      "value": 2.3
+     },
+     {
+      "label": "late 2",
+      "value": 2.3
+     },
+     {
+      "label": "late 3",
+      "value": 2.5
+     },
+     {
+      "label": "late 4",
+      "value": 2.8
+     }
+    ],
+    "ref": {
+     "value": 2,
+     "label": "the bar"
+    },
+    "note": "Margins in standard errors; the bar is 2."
+   }
+  ]
+ },
+ {
+  "after": "**The GPU nets** rose from a gauntlet share",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The GPU's yardstick",
+    "caption": "The gauntlet share rose from 0.64 to 0.80 in two days and has stayed within 0.01; the game credited nothing since M0030.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "0.64 on 6 Nov"
+     },
+     {
+      "icon": "chart",
+      "label": "0.80 by 8 Nov"
+     },
+     {
+      "icon": "scale",
+      "label": "Within 0.01 since"
+     },
+     {
+      "icon": "crown",
+      "label": "M0030: last credited"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A lane that is allowed to work works",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not waiting: taken out",
+    "caption": "Lanes allowed to work were busy 95 to 99.6 percent; the idle hours were machines a person or the hold took out.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Allowed: 95 to 99.6%"
+     },
+     {
+      "icon": "power",
+      "label": "Idle: taken out"
+     },
+     {
+      "icon": "clock",
+      "label": "Waiting: three places"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Close-up 11. The Hearth panel",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Hearth panel at 16:55",
+    "caption": "The target 26.7 °C, mode act, the budget +171 W with the room at 26.35, and calber's wake packet sent, unanswered.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "26.35 against 26.7"
+     },
+     {
+      "icon": "lightning",
+      "label": "Budget +171 W"
+     },
+     {
+      "icon": "mail",
+      "label": "calber: packet sent"
+     },
+     {
+      "icon": "list",
+      "label": "Rungs it may shed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**1. The energy.** From 16 November 15:00",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "73.9 hours of heat",
+    "caption": "217.0 MJ into the room, 60.3 kWh at a mean of 815 W for $10.25; 0.4 MJ kept, and 216.5 MJ through the walls.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "217.0 MJ in"
+     },
+     {
+      "icon": "plug",
+      "label": "60.3 kWh, $10.25"
+     },
+     {
+      "icon": "thermometer",
+      "label": "0.4 MJ kept"
+     },
+     {
+      "icon": "house",
+      "label": "216.5 MJ out"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Heat for the same job",
+    "caption": "The CPU side's energy for each job: columbia 4.4 Wh, bosporus 47.6, eleven times the heat for the same work.",
+    "unit": "Wh",
+    "bars": [
+     {
+      "label": "columbia",
+      "value": 4.4
+     },
+     {
+      "label": "bosporus",
+      "value": 47.6
+     }
+    ],
+    "note": "So the hold sheds the Supermicros first."
+   }
+  ]
+ },
+ {
+  "after": "**2. A part's time constant.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A part's time constant",
+    "caption": "Each part's time constant, from its fitted R and C: boburner's card 74.6 seconds, whitewolf's card 354.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "boburner card",
+      "value": 74.6
+     },
+     {
+      "label": "saskatchewan CPU",
+      "value": 21
+     },
+     {
+      "label": "whitewolf card",
+      "value": 354
+     },
+     {
+      "label": "calber CPU",
+      "value": 110
+     }
+    ],
+    "note": "boburner: 0.35 × 213 = 74.6 s."
+   }
+  ]
+ },
+ {
+  "after": "**3. The room's time constant.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Each answers at its own pace",
+    "caption": "A CPU answers in a minute, a disk in half an hour, the room in ten hours, so the hold waits forty minutes.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "CPU: a minute"
+     },
+     {
+      "icon": "disk",
+      "label": "Disk: half an hour"
+     },
+     {
+      "icon": "house",
+      "label": "Room: ten hours"
+     },
+     {
+      "icon": "clock",
+      "label": "Hold waits 40 min"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The log says +186 W (its slope unrounded).",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The budget's two terms",
+    "caption": "Of the 182 watts the budget asked for, 140 were the room's fall and 42 its distance from the target.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "the fall",
+      "value": 140
+     },
+     {
+      "label": "the distance",
+      "value": 42
+     }
+    ],
+    "note": "+182 W in all; the log, unrounded, +186."
+   }
+  ]
+ },
+ {
+  "after": "**5. What the balance says about the house.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Heat nothing reads, by UA",
+    "caption": "At 16:50, with the fleet at 456 W: the walls' loss and the heat nothing reads, for UA of 120 or 67.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "walls, UA 120",
+      "value": 2202
+     },
+     {
+      "label": "unread, UA 120",
+      "value": 1618
+     },
+     {
+      "label": "walls, UA 67",
+      "value": 1229
+     },
+     {
+      "label": "unread, UA 67",
+      "value": 645
+     }
+    ],
+    "note": "Either way a third or more is not the fleet's."
+   }
+  ]
+ },
+ {
+  "after": "**What was built** (`tools/plans/treadcore.py`).",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Floors reset on a refusal",
+    "caption": "An election now notes whose floors it set; when the game refuses that milestone, the floors are set again from the standing top.",
+    "panels": [
+     {
+      "icon": "pin",
+      "label": "Election notes floors"
+     },
+     {
+      "icon": "search",
+      "label": "Refused? Each pass asks"
+     },
+     {
+      "icon": "scale",
+      "label": "Reset from the top"
+     },
+     {
+      "icon": "check",
+      "label": "Seven claims prove it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it does not unlock.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "No segment would have held",
+    "caption": "Replayed over 319 segments examined against M0032, none would have held under its floors: every one is under C7.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "319 segments replayed"
+     },
+     {
+      "icon": "cross",
+      "label": "None would hold"
+     },
+     {
+      "icon": "target",
+      "label": "All under C7"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "calber's and whitewolf's champions have not passed C7",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "boburner's C7, half-day by half-day",
+    "caption": "boburner kept C7 from 0.11 to 0.22 until the night M0049 was refused, and lost it within a day; M0032 scores 0.28.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "12 Nov am",
+      "value": 0.112
+     },
+     {
+      "label": "14 Nov am",
+      "value": 0.181
+     },
+     {
+      "label": "15 Nov pm",
+      "value": 0.222
+     },
+     {
+      "label": "16 Nov am",
+      "value": 0.068
+     }
+    ],
+    "ref": {
+     "value": 0.28,
+     "label": "M0032"
+    },
+    "note": "16 to 19 November: 0.002 to 0.004."
+   }
+  ]
+ },
+ {
+  "after": "1. **Weigh the tasks toward what is lost.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three ways to step in",
+    "caption": "Weigh the training tasks toward what is lost, bring the skill back in as a migrant, or find what boburner lost.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Lean tasks on losses"
+     },
+     {
+      "icon": "dna",
+      "label": "Bring the skill back"
+     },
+     {
+      "icon": "search",
+      "label": "Find boburner's loss"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Remedies 1 and 2, built at 20:46**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Newest champions against M0032",
+    "caption": "On 23 of 24 files the champions tie M0032 or beat it; on C7 they score 0.000 against 0.277.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "C7, champions",
+      "value": 0.0
+     },
+     {
+      "label": "C7, M0032",
+      "value": 0.277
+     },
+     {
+      "label": "T1, champions",
+      "value": 1.0
+     },
+     {
+      "label": "T1, M0032",
+      "value": 0.941
+     }
+    ],
+    "note": "C7 0.000 against 0.277; T1 1.000 against 0.941."
+   }
+  ]
+ },
+ {
+  "after": "`tools/plans/crucible-lean-check.py` proves both",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Proved, then live",
+    "caption": "Twelve claims on a scratch queue, ten failing on the old planner; the first live pass flagged all three islands.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Twelve claims"
+     },
+     {
+      "icon": "cross",
+      "label": "Ten fail before"
+     },
+     {
+      "icon": "flag",
+      "label": "Three islands flagged"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**When it begins, and what to expect.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "When it begins",
+    "caption": "Fifteen segments already queued train the old way; the lean begins about 2.5 hours later, and C7 is what to watch.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "15 queued: old way"
+     },
+     {
+      "icon": "clock",
+      "label": "Lean: 2.5 h later"
+     },
+     {
+      "icon": "dna",
+      "label": "Migrant alone: gone"
+     },
+     {
+      "icon": "eye",
+      "label": "Watch C7"
+     }
+    ]
+   }
+  ]
+ }
+]
