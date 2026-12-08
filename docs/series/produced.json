@@ -1628,6 +1628,11 @@
   "ready": true
  },
  "navigation": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/navigation/navigation-sheet.png",
+   "text": "navigation-read-along.mp4: ok\n        85:15, 1280x720 at 15 frames a second, h264 yuv420p, 207.6 MB, 325 kbit/s\n        contact sheet, a frame every 170.5 s: /Users/user/code/orrery/output/youtube/navigation/navigation-sheet.png"
+  },
   "film": {
    "made": "2026-12-08 15:33",
    "mb": 207.6,
@@ -1637,6 +1642,11 @@
    "seconds": 5115.4
   },
   "film_error": null,
+  "hear": {
+   "lines_over": 15,
+   "text": "voice: heard 225 lines, 8.3% of words wrong overall; 15 lines over 25%\n   71.4% at 3974.1s  said: where we are section x addendum ten fifty two to eleven thirty the recommended actions carried out the tenth of ten\n                       heard: where we are section x addendum one thousand fifty two one thousand one hundred thirty the recommended actions carried out the ten th of ten th of one thousand one hundred thirty\n   57.1% at   54.7s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 2362.6s  said: a src route dot rs the navigation module\n                       heard: a sarc root res the navigation module\n   50.0% at 1302.9s  said: a how orrery draws\n                       heard: uh how orary draws\n   48.3% at 5037.6s  said: one p richeson the orrery q process orrery docs orrery queue lab report dot md nineteen november two thousand twenty six every page pictured the shot list reused here\n                       heard: one p rickison the oreq process oredocs org lab report md nineteen november two thousand twenty six every page pictured the shot list reused here one p rickison the oreq process\n   38.5% at 4625.7s  said: so far restarts on five flags standing next a sixth flag boburners boot\n                       heard: so far restarts on five flags standing next a six th flag bobberner s booty\n   38.5% at 2548.7s  said: b src feed dot rs an answer taken once a missing queue held\n                       heard: ",
+   "wrong_pct": 8.3
+  },
   "lines": {
    "blocks": 150,
    "films": 55,
@@ -1652,10 +1662,10 @@
    "blocks": 62,
    "films": 22,
    "spoken": 61,
-   "words": 4450
+   "words": 4537
   },
   "page": "orrery/docs/nets-lab-report.html",
-  "page_built": "2026-12-07 23:30",
+  "page_built": "2026-12-08 15:41",
   "ready": true
  },
  "network": {
