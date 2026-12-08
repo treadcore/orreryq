@@ -1,0 +1,274 @@
+[
+ {
+  "after": "Faster memory is only worth its risk",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two questions, one that pays",
+    "caption": "The question is a pair: how fast the memory gets, and how much faster calber's own work gets.",
+    "panels": [
+     {
+      "icon": "ram",
+      "label": "Memory: how fast?"
+     },
+     {
+      "icon": "tank",
+      "label": "Work: how fast?"
+     },
+     {
+      "icon": "flag",
+      "label": "The work pays"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The second is the one the fleet pays for.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "An overclock fails silently",
+    "caption": "An unstable memory overclock does not crash: it flips a bit in a census result or a checkpoint, and nothing says so.",
+    "panels": [
+     {
+      "icon": "ram",
+      "label": "Unstable memory"
+     },
+     {
+      "icon": "bug",
+      "label": "A bit flips"
+     },
+     {
+      "icon": "document",
+      "label": "Census or checkpoint"
+     },
+     {
+      "icon": "cross",
+      "label": "No crash, no warning"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "For the census it copies,",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One trial, two workloads",
+    "caption": "The census inputs are copied once, and the trial of w13740 is replayed on two workloads.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Inputs copied once"
+     },
+     {
+      "icon": "document",
+      "label": "Trial of w13740"
+     },
+     {
+      "icon": "cpu",
+      "label": "16 seeds, 8 cores"
+     },
+     {
+      "icon": "cpu",
+      "label": "2 seeds, one core"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A later prune or promotion cannot change",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Frozen, so comparable",
+    "caption": "A later prune or promotion cannot change this work, and the pooled hash shows it did not.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Prune or promotion"
+     },
+     {
+      "icon": "lock",
+      "label": "Inputs unchanged"
+     },
+     {
+      "icon": "check",
+      "label": "Same pooled hash"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The bandwidth rose by less than the clock",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Clock against bandwidth",
+    "caption": "The bandwidth rose by less than the clock's 33%: part of each transfer is latency, not clock.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Memory clock",
+      "value": 33
+     },
+     {
+      "label": "Copy, all cores",
+      "value": 24.7
+     },
+     {
+      "label": "Triad, all cores",
+      "value": 24.2
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The census: real, but small",
+    "caption": "The census's 0.8 s is three times the spread of its own runs: real, but small.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "0.8 s gained"
+     },
+     {
+      "icon": "scale",
+      "label": "Three times the spread"
+     },
+     {
+      "icon": "check",
+      "label": "Real, but small"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The one-core census gained no more",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not shared bandwidth either",
+    "caption": "The one-core census gained no more than the eight-core one; work that streams large arrays would gain most of the 24%.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "One core: 0.9%"
+     },
+     {
+      "icon": "cpu",
+      "label": "Eight cores: 1.1%"
+     },
+     {
+      "icon": "ram",
+      "label": "Streaming arrays gain most"
+     },
+     {
+      "icon": "gpu",
+      "label": "Island: mostly GPU"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Its installation is a cron entry on calber",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The soak log waits",
+    "caption": "The log's installation is a cron entry the session's permission check refused; Paul can run it.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Cron entry on calber"
+     },
+     {
+      "icon": "lock",
+      "label": "Permission check refused"
+     },
+     {
+      "icon": "person",
+      "label": "Paul runs install"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Out of the queue:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Step 3, in the BIOS",
+    "caption": "In the BIOS: save stock with F11, set Profile1, keep the DRAM voltage at or below 1.40 V, and save with F10.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "F11: save stock"
+     },
+     {
+      "icon": "gear",
+      "label": "Tweaker: Profile1"
+     },
+     {
+      "icon": "lightning",
+      "label": "Never above 1.40 V"
+     },
+     {
+      "icon": "check",
+      "label": "F10: save"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "What to do with each:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Go by the dates",
+    "caption": "Gigabyte's naming: a letter marks a beta or interim build, and F15 came two years after F15a.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "F15a: Nov 2019"
+     },
+     {
+      "icon": "document",
+      "label": "F15b: Mar 2021"
+     },
+     {
+      "icon": "check",
+      "label": "F15: Nov 2021, newest"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Latency before and after F15",
+    "caption": "With XMP Profile 1 set again after the F15 flash, latency measured 58.7 ns, so 3200 holds under F15.",
+    "unit": "ns",
+    "bars": [
+     {
+      "label": "2400, F15a",
+      "value": 69.6
+     },
+     {
+      "label": "3200, F15a",
+      "value": 61.5
+     },
+     {
+      "label": "3200, F15",
+      "value": 58.7
+     }
+    ]
+   }
+  ]
+ }
+]

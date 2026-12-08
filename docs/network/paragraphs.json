@@ -1,0 +1,244 @@
+[
+ {
+  "after": "So the report asks two questions, and keeps asking",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two questions, asked again",
+    "caption": "Two questions: what the share gives each machine that mounts it, and what the network between them is made of, asked again for each machine added.",
+    "panels": [
+     {"icon": "laptop", "label": "What does it give?"},
+     {"icon": "network", "label": "What lies between?"},
+     {"icon": "loop", "label": "Again, each machine"}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`nfs.sh async` switches the export with the files kept",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Switches for the share",
+    "caption": "One script switches the export to async with the files kept, or ends the share and blanks the disks; the Bench screen holds its Run button meanwhile.",
+    "panels": [
+     {"icon": "lightning", "label": "async: files kept"},
+     {"icon": "cross", "label": "stop: disks blanked"},
+     {"icon": "lock", "label": "Bench holds Run"}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A share that reads faster than 1 GbE can carry",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Too fast is flagged",
+    "caption": "A share that reads faster than one gigabit link can carry is flagged: its client answered from memory.",
+    "panels": [
+     {"icon": "arrow", "label": "Reads past 1 GbE"},
+     {"icon": "ram", "label": "Answered from memory"},
+     {"icon": "flag", "label": "Flagged"}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Three rules turn rates into switches:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three rules: rates to switches",
+    "caption": "Three rules: a sender alone shows its own link; two that halve each other share one; a group above one link's worth proves a faster link.",
+    "panels": [
+     {"icon": "person", "label": "Alone: own link"},
+     {"icon": "people", "label": "Halved: one link"},
+     {"icon": "network", "label": "Over one: faster"}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**nasser and xinanjiang share one link, and since",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One link up, three behind",
+    "caption": "nasser, xinanjiang and, since its rewiring, saskatchewan sit behind a small switch with one link up into the core.",
+    "panels": [
+     {"icon": "people", "label": "three machines"},
+     {"icon": "server", "label": "small switch"},
+     {"icon": "network", "label": "one 1 GbE link"}
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "All three at once",
+    "caption": "All three behind the small switch, sending at once, split one link: 313, 294 and 335 megabits a second.",
+    "unit": "Mb/s",
+    "bars": [
+     {"label": "nasser", "value": 313},
+     {"label": "xinanjiang", "value": 294},
+     {"label": "saskatchewan", "value": 335}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the pings showed.** The fastest of 40",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A full-size ping's extra time",
+    "caption": "A full-size ping's extra time: 239 microseconds to saskatchewan, two frames at 100 megabits; up to 153 to the 1 GbE machines, against 24 for a hop.",
+    "unit": "µs",
+    "bars": [
+     {"label": "saskatchewan", "value": 239},
+     {"label": "two frames\nat 100 Mb/s", "value": 240},
+     {"label": "1 GbE machines,\nat most", "value": 153},
+     {"label": "one 1 GbE hop", "value": 24}
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Pings cannot count switches",
+    "caption": "Each machine's own interrupt timing is larger than a 1 GbE hop, so the pings cannot count switches here.",
+    "panels": [
+     {"icon": "clock", "label": "a hop: 24 µs"},
+     {"icon": "wave", "label": "host timing: larger"},
+     {"icon": "cross", "label": "switches not counted"}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The export is sync. The best share in each column",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How the table was run",
+    "caption": "The export is sync, the best in each column is bold, quick runs wrote 1 GB, and each tree was as large as a minute of making allowed.",
+    "panels": [
+     {"icon": "lock", "label": "export: sync"},
+     {"icon": "star", "label": "best in bold"},
+     {"icon": "clock", "label": "quick: 1 GB, 8 s"},
+     {"icon": "list", "label": "trees: a minute's worth"}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **Large files run at the wire's limit,**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the sync rates say",
+    "caption": "Large files run at the wire's limit, small files wait for each change to reach the disks, and listing is cheap because names come in batches.",
+    "panels": [
+     {"icon": "network", "label": "large: the wire"},
+     {"icon": "disk", "label": "small: on disk first"},
+     {"icon": "list", "label": "listing: in batches"}
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The Mac's small files, sync",
+    "caption": "The Mac's small-file steps on the sync share at its 32K defaults: 39 made, 98 moved and 124 removed a second.",
+    "unit": "files/s",
+    "bars": [
+     {"label": "made", "value": 39},
+     {"label": "moved", "value": 98},
+     {"label": "removed", "value": 124}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "companion for every file.** macOS tags",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The Mac's 4K reads by size",
+    "caption": "The Mac fetches a whole read-size block for every 4K read: 111 a second at 1 MiB, 1,780 at 64K and 3,554 at its 32K defaults.",
+    "unit": "reads/s",
+    "bars": [
+     {"label": "1 MiB", "value": 111},
+     {"label": "64K", "value": 1780},
+     {"label": "32K, defaults", "value": 3554}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **They make, move and remove files three",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A write and its fsync",
+    "caption": "A write and its fsync, one at a time, ran at 402 to 458 a second from every Linux client, about calber's own 463.",
+    "unit": "a second",
+    "bars": [
+     {"label": "calber itself", "value": 463},
+     {"label": "the VM", "value": 458},
+     {"label": "nasser", "value": 431},
+     {"label": "xinanjiang", "value": 402}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **Every small-file step got faster by",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Write and fsync, async",
+    "caption": "On the async share every client completed more writes with fsync than calber's own disks can, 1,044 to 2,312 a second against 463.",
+    "unit": "a second",
+    "bars": [
+     {"label": "the Mac", "value": 2296},
+     {"label": "the VM", "value": 1044},
+     {"label": "nasser", "value": 1745},
+     {"label": "xinanjiang", "value": 2312}
+    ],
+    "ref": {"value": 463, "label": "calber's own disks"}
+   },
+   {
+    "kind": "story",
+    "title": "Flushes went, operations stayed",
+    "caption": "Every small-file step got 1.4 to 6.1 times faster; the flushes went, and the operations did not.",
+    "panels": [
+     {"icon": "lightning", "label": "steps 1.4–6.1x faster"},
+     {"icon": "disk", "label": "flushes: nearly none"},
+     {"icon": "loop", "label": "operations: the same"}
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Every change costs about 8 flushes,** and the eight",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Eight flushes a change",
+    "caption": "A change is a journal commit: every disk of the array flushes, six, then the commit block's two mirror disks, two more.",
+    "panels": [
+     {"icon": "document", "label": "journal commit"},
+     {"icon": "disk", "label": "all six flush"},
+     {"icon": "disk", "label": "two more: mirrors"},
+     {"icon": "clock", "label": "two flush rounds"}
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Changes a file made",
+    "caption": "A file made costs the Mac 7.08 changes and xinanjiang 2.01, 3.5 to 1; their rates were 44 and 138 a second, 3.1 to 1.",
+    "unit": "changes",
+    "bars": [
+     {"label": "the Mac", "value": 7.08, "note": "44 files/s"},
+     {"label": "xinanjiang", "value": 2.01, "note": "138 files/s"}
+    ]
+   }
+  ]
+ }
+]

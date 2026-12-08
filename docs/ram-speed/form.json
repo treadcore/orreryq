@@ -1,0 +1,1662 @@
+{
+ "name": "ram-speed",
+ "category": "the-machines",
+ "series_title": "calber's Memory at Its Rated Speed",
+ "one_line": "How XMP took calber's memory from 2400 to 3200 MT/s, why the memory got a quarter faster but the fleet's work only about one percent, and the procedure for any machine.",
+ "prereqs": [
+  "calber-power-cut",
+  "calber-bios-recovery"
+ ],
+ "keywords": [
+  "DDR4",
+  "XMP",
+  "memory bandwidth",
+  "memory latency",
+  "STREAM triad",
+  "dmidecode",
+  "memory overclock",
+  "Gigabyte BIOS"
+ ],
+ "tldr": "XMP Profile 1 took calber's memory from 2400 to its rated 3200 MT/s at 1.35 V: bandwidth rose 24% on all cores and latency fell 12%, but the fleet's own census work got only 1.1% faster, because it most likely lives in the processor's cache.",
+ "question": "How much faster does calber's memory get at its rated 3200 MT/s, and how much faster does calber's own work get?",
+ "summary": "calber's four DDR4-3200 sticks of 16 GB each had run at their standard 2400 MT/s and 1.2 V since the BIOS reset after the power cut of 7 November. XMP Profile 1, with nothing else changed, set 3200 MT/s and 1.35 V and trained on the first try. A new bench ran the same frozen work before and after, with calber out of the queue: triad bandwidth on all cores rose 24.2%, from 22,284 to 27,686 MB/s, on one core 20.4%, and one load's latency fell 11.6%, from 69.6 to 61.5 ns. The census, 16 seeds on 8 cores, ran 72.2, 71.8 and 72.1 s at 2400 and 71.2, 71.4 and 71.1 s at 3200: 1.1% faster, with the same pooled hashes at both speeds. The jobs before the change had already suggested it: at 2400, calber's seconds a seed did not slow (0.823 against the fleet). stress-ng's verify passed for 42 s and for a minute, but the hour is still owed, since 3200 is above the 2666 Intel rates the i7-9700F for. The report gives the procedure for any machine, the one-page quick guide Paul printed, and the firmware survey; BIOS F15 was flashed the same day, and 3200 holds under it.",
+ "passes": [
+  {
+   "text": "A computer keeps the things it is working on in its memory, like papers spread on a desk. calber's memory could run fast, but when the power went out, the computer forgot that and went back to a slower, safe speed. Paul changed one setting, and the memory ran at its full speed again. Then we timed the same work twice, before and after. Fetching from the desk got about a quarter quicker. But calber's real job, playing practice tank games, got only a tiny bit quicker: the games are probably small enough to fit in a little drawer right beside the processor, so it seldom needs the desk at all. Fast memory can also make tiny mistakes that nobody sees, so it still needs a long test before it works alone.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Faster memory, a little faster work",
+     "caption": "The big picture: the power cut slowed calber's memory, one setting brought it back, and the memory got much faster but the work only a little.",
+     "panels": [
+      {
+       "icon": "power",
+       "label": "Power cut: slow memory"
+      },
+      {
+       "icon": "gear",
+       "label": "One setting: full speed"
+      },
+      {
+       "icon": "ram",
+       "label": "Memory: a quarter faster"
+      },
+      {
+       "icon": "tank",
+       "label": "Games: a tiny bit faster"
+      },
+      {
+       "icon": "clock",
+       "label": "A long test still owed"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Why the games barely noticed",
+     "caption": "A second picture: the processor keeps the games in a small drawer beside it, so it seldom reaches for the big desk of memory.",
+     "panels": [
+      {
+       "icon": "cpu",
+       "label": "The processor works"
+      },
+      {
+       "icon": "box",
+       "label": "Small drawer: the cache"
+      },
+      {
+       "icon": "ram",
+       "label": "Big desk: the memory"
+      },
+      {
+       "icon": "tank",
+       "label": "The games fit the drawer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties take part: Paul, at calber's BIOS screen; the fleet's queue, which sends calber its census and weights jobs; the bench, ram-bench.sh, which runs the same frozen work before and after; and job-speed.py, which compares calber's seconds a seed on real jobs with the rest of the fleet. In order: take calber out of the queue with Finish, then out; bench it at 2400 MT/s; save the old settings as a BIOS profile; turn on XMP Profile 1 and nothing else; confirm the speed in Linux; verify the memory for an hour; bench it again; save the profile; add it back. If the memory will not train, the guide climbs down a ladder of slower settings. Bandwidth rose by about a quarter and latency fell by about an eighth, yet the census ran only 1.1% faster. The hour of verification is still owed.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses calber's memory change, and for what",
+     "caption": "UML use cases, the outside: Paul, the queue, the bench and the job-speed tool, and what each uses the change for.",
+     "system": "calber's memory at 3200 MT/s",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "queue",
+       "label": "the queue",
+       "side": "right"
+      },
+      {
+       "id": "bench",
+       "label": "ram-bench.sh",
+       "side": "right"
+      },
+      {
+       "id": "js",
+       "label": "job-speed.py",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "out",
+       "label": "Take out, add back"
+      },
+      {
+       "id": "xmp",
+       "label": "Set XMP Profile 1"
+      },
+      {
+       "id": "ver",
+       "label": "Verify for an hour"
+      },
+      {
+       "id": "jobs",
+       "label": "Run census and weights"
+      },
+      {
+       "id": "b",
+       "label": "Bench before and after"
+      },
+      {
+       "id": "cmp",
+       "label": "Compare seconds a seed"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "out"
+      ],
+      [
+       "paul",
+       "xmp"
+      ],
+      [
+       "paul",
+       "ver"
+      ],
+      [
+       "queue",
+       "jobs"
+      ],
+      [
+       "bench",
+       "b"
+      ],
+      [
+       "js",
+       "cmp"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The procedure, from the queue and back",
+     "caption": "UML activity, one level in: the procedure from out of the queue to back in, with training as the one decision.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Finish, then out",
+       "kind": "start"
+      },
+      {
+       "id": "b1",
+       "label": "Bench before",
+       "sub": "2400 MT/s",
+       "kind": "action"
+      },
+      {
+       "id": "st",
+       "label": "F11: save stock",
+       "kind": "action"
+      },
+      {
+       "id": "x",
+       "label": "XMP Profile 1",
+       "sub": "nothing else",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Trains?",
+       "kind": "decision"
+      },
+      {
+       "id": "lad",
+       "label": "Next rung down",
+       "sub": "Section V",
+       "kind": "action"
+      },
+      {
+       "id": "v",
+       "label": "Verify an hour",
+       "sub": "stress-ng",
+       "kind": "action"
+      },
+      {
+       "id": "b2",
+       "label": "Bench after",
+       "sub": "same command",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Save profile, Add",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "b1"
+      },
+      {
+       "from": "b1",
+       "to": "st"
+      },
+      {
+       "from": "st",
+       "to": "x"
+      },
+      {
+       "from": "x",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "v",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "lad",
+       "label": "no"
+      },
+      {
+       "from": "lad",
+       "to": "v"
+      },
+      {
+       "from": "v",
+       "to": "b2"
+      },
+      {
+       "from": "b2",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The bench builds two C programs. stream runs copy, scale, add and triad over three arrays of 1 GiB; triad computes a = b + q × c, where a, b and c are the arrays and q a constant. latency walks Sattolo's random cycle through 512 MiB: L = T ÷ N, where L is one load's latency, T the walk's time and N its 100 million dependent loads. The change is Δ = X₁ ÷ X₀ − 1, where X₀ is a measure at 2400 MT/s and X₁ at 3200: triad gains 27,686 ÷ 22,284 − 1 = 24.2%, less than the clock's 33%, since part of each transfer is latency. L fell from 69.6 to 61.5 ns; the census gained 1.1%. Against the fleet, r = (s₁ ÷ s₀) ÷ m = 0.862 ÷ 1.047 = 0.823, where s₀ and s₁ are calber's seconds a seed before and after the cut and m the fleet's median change.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The bench's parts, and what each hands on",
+     "caption": "UML components, two levels in: the bench, its two programs, the frozen census, the job-speed tool, and the result files.",
+     "system": "the measurement",
+     "parts": [
+      {
+       "id": "rb",
+       "label": "ram-bench.sh",
+       "sub": "copies itself"
+      },
+      {
+       "id": "q",
+       "label": "the queue",
+       "sub": "own jobs"
+      },
+      {
+       "id": "st",
+       "label": "stream",
+       "sub": "3 arrays of 1 GiB"
+      },
+      {
+       "id": "lat",
+       "label": "latency",
+       "sub": "512 MiB, Sattolo"
+      },
+      {
+       "id": "cen",
+       "label": "census replay",
+       "sub": "frozen, 57 MB"
+      },
+      {
+       "id": "js",
+       "label": "job-speed.py",
+       "sub": "s a seed"
+      },
+      {
+       "id": "res",
+       "label": "result files",
+       "sub": "docs/calber-ram/"
+      }
+     ],
+     "links": [
+      {
+       "from": "rb",
+       "to": "st",
+       "label": "builds"
+      },
+      {
+       "from": "rb",
+       "to": "lat",
+       "label": "builds"
+      },
+      {
+       "from": "rb",
+       "to": "cen",
+       "label": "copies once"
+      },
+      {
+       "from": "q",
+       "to": "js",
+       "label": "jobs"
+      },
+      {
+       "from": "st",
+       "to": "res",
+       "label": "MB/s"
+      },
+      {
+       "from": "lat",
+       "to": "res",
+       "label": "ns"
+      },
+      {
+       "from": "cen",
+       "to": "res",
+       "label": "s, hash"
+      },
+      {
+       "from": "js",
+       "to": "res",
+       "label": "ratios"
+      }
+     ],
+     "formulas": [
+      [
+       "Δ = X₁ ÷ X₀ − 1",
+       "the change: X₀ at 2400 MT/s, X₁ at 3200"
+      ],
+      [
+       "27,686 ÷ 22,284 − 1 = 24.2%",
+       "triad on all cores, under the clock's 33%"
+      ],
+      [
+       "r = (s₁ ÷ s₀) ÷ m = 0.823",
+       "calber's seconds a seed against the fleet's"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One bench run, message by message",
+     "caption": "UML sequence, the innermost level: one bench run, from copying itself to calber to the result with its clock and temperatures.",
+     "lifelines": [
+      {
+       "id": "rb",
+       "label": "ram-bench.sh"
+      },
+      {
+       "id": "cal",
+       "label": "calber"
+      },
+      {
+       "id": "st",
+       "label": "stream"
+      },
+      {
+       "id": "lat",
+       "label": "latency"
+      },
+      {
+       "id": "cen",
+       "label": "census"
+      }
+     ],
+     "messages": [
+      {
+       "from": "rb",
+       "to": "cal",
+       "label": "copy itself, build"
+      },
+      {
+       "from": "cal",
+       "to": "st",
+       "label": "copy, scale, add, triad"
+      },
+      {
+       "from": "st",
+       "to": "cal",
+       "label": "MB/s, best of ten",
+       "reply": true
+      },
+      {
+       "from": "cal",
+       "to": "lat",
+       "label": "100 million loads"
+      },
+      {
+       "from": "lat",
+       "to": "cal",
+       "label": "ns a load",
+       "reply": true
+      },
+      {
+       "from": "cal",
+       "to": "cen",
+       "label": "replay one trial"
+      },
+      {
+       "from": "cen",
+       "to": "cal",
+       "label": "seconds, pooled hash",
+       "reply": true
+      },
+      {
+       "from": "cal",
+       "to": "rb",
+       "label": "result, clock, temps",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "a = b + q × c",
+       "triad: arrays a, b and c, and a constant q"
+      ],
+      [
+       "L = T ÷ N, N = 100 million",
+       "one load's latency: the walk's time over its loads"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Both benches ran on calber out of the queue and idle (load 0.05 and 0.00 before), a few minutes from cold, with the CPU at 4.5 GHz under load, on 7 November: one at 2400 MT/s and 1.2 V, one at 3200 MT/s and 1.35 V. Each measured bandwidth (copy, scale, add and triad over three arrays of 1 GiB, best of ten, on all cores and on one), latency (100 million dependent loads through 512 MiB) and the census on frozen inputs, three runs of 16 seeds on 8 cores and two of 2 seeds on one core, whose pooled hashes were the same at both speeds; each result carries the clock, power limit and temperatures it was taken at. Separately, job-speed.py compared calber's seconds a seed on the queue's own work in the 24 hours before the power cut with 08:36 to 09:31 after it, still at 2400.",
+  "table": {
+   "head": [
+    "Measure",
+    "2400 MT/s, 1.2 V",
+    "3200 MT/s, 1.35 V",
+    "Change"
+   ],
+   "rows": [
+    [
+     "Copy, all cores",
+     "19,497 MB/s",
+     "24,321 MB/s",
+     "+24.7%"
+    ],
+    [
+     "Triad, all cores",
+     "22,284 MB/s",
+     "27,686 MB/s",
+     "+24.2%"
+    ],
+    [
+     "Triad, one core",
+     "20,291 MB/s",
+     "24,436 MB/s",
+     "+20.4%"
+    ],
+    [
+     "Latency, one load",
+     "69.6 ns",
+     "61.5 ns",
+     "11.6% quicker"
+    ],
+    [
+     "Census, 16 seeds on 8 cores",
+     "72.2, 71.8, 72.1 s",
+     "71.2, 71.4, 71.1 s",
+     "1.1% faster"
+    ],
+    [
+     "Census, 2 seeds on one core",
+     "16.1, 16.2 s",
+     "16.0, 16.0 s",
+     "0.9% faster"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Census runs, 16 seeds on 8 cores",
+    "caption": "Test data: the census's six runs of 16 seeds on 8 cores, three at each speed, about 0.8 seconds apart.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "Run 1 at 2400",
+      "value": 72.2
+     },
+     {
+      "label": "Run 2 at 2400",
+      "value": 71.8
+     },
+     {
+      "label": "Run 3 at 2400",
+      "value": 72.1
+     },
+     {
+      "label": "Run 1 at 3200",
+      "value": 71.2
+     },
+     {
+      "label": "Run 2 at 3200",
+      "value": 71.4
+     },
+     {
+      "label": "Run 3 at 3200",
+      "value": 71.1
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The jobs at 2400: after over before",
+    "caption": "Test data: calber's seconds a seed after the cut over before, the fleet's median change, and calber against the fleet.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "calber",
+      "value": 0.862,
+      "note": "4.24 to 3.65 s a seed"
+     },
+     {
+      "label": "the fleet's median",
+      "value": 1.047,
+      "note": "exactly 1.047"
+     },
+     {
+      "label": "calber against the fleet",
+      "value": 0.823,
+      "note": "0.862 over 1.047"
+     }
+    ],
+    "ref": {
+     "value": 1.0,
+     "label": "no change"
+    }
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the census runs in Table III.B, and Fig. T2 a replay of the job-speed ratios in Table III.C. The report's computed figures are the changes, Δ = X₁ ÷ X₀ − 1 (triad on all cores, 27,686 ÷ 22,284 − 1 = 24.2%, against the clock's 3200 ÷ 2400, 33% more), and calber against the fleet, r = 0.862 ÷ 1.047 = 0.823 (Pass 3)."
+ },
+ "sections": [
+  {
+   "heading": "I. Introduction",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From the power cut to the rated speed",
+     "caption": "The big picture of Section I: the power cut's reset turned XMP off, and Paul asked for the speeds and a procedure.",
+     "panels": [
+      {
+       "icon": "power",
+       "label": "Power cut: BIOS reset"
+      },
+      {
+       "icon": "ram",
+       "label": "XMP off: 2400"
+      },
+      {
+       "icon": "search",
+       "label": "Paul reads dmidecode"
+      },
+      {
+       "icon": "gear",
+       "label": "Profile 1: 3200 MT/s"
+      },
+      {
+       "icon": "document",
+       "label": "Report, procedure, guide"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Paul asked for, and what the queue needs",
+     "caption": "UML use cases of the question: what Paul asked for, and what the queue needs from calber's memory, its work uncorrupted.",
+     "system": "calber's memory change",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "queue",
+       "label": "the queue",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "cfg",
+       "label": "Change the RAM config"
+      },
+      {
+       "id": "prof",
+       "label": "Profile the speeds"
+      },
+      {
+       "id": "doc",
+       "label": "Write the procedure"
+      },
+      {
+       "id": "jobs",
+       "label": "Run census and weights"
+      },
+      {
+       "id": "safe",
+       "label": "No flipped bit"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "cfg"
+      ],
+      [
+       "paul",
+       "prof"
+      ],
+      [
+       "paul",
+       "doc"
+      ],
+      [
+       "queue",
+       "jobs"
+      ],
+      [
+       "queue",
+       "safe"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The machine",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "calber, the machine",
+     "caption": "UML components of the machine: memory, processor, liquid loop, the CPU lane's jobs and the card's island.",
+     "system": "calber, Z370 AORUS Gaming WIFI",
+     "parts": [
+      {
+       "id": "mem",
+       "label": "Memory",
+       "sub": "4 × 16 GB"
+      },
+      {
+       "id": "cpu",
+       "label": "i7-9700F",
+       "sub": "8 cores"
+      },
+      {
+       "id": "cool",
+       "label": "Liquid loop",
+       "sub": "CPU only"
+      },
+      {
+       "id": "lane",
+       "label": "CPU lane",
+       "sub": "census, weights"
+      },
+      {
+       "id": "card",
+       "label": "GTX 1080 Ti",
+       "sub": "the island"
+      }
+     ],
+     "links": [
+      {
+       "from": "mem",
+       "to": "cpu",
+       "label": "single rank, every slot"
+      },
+      {
+       "from": "cool",
+       "to": "cpu",
+       "label": "cooling"
+      },
+      {
+       "from": "cpu",
+       "to": "lane",
+       "label": "8 cores"
+      },
+      {
+       "from": "cpu",
+       "to": "card",
+       "label": "host side"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The Procedure, for Any Machine in the Fleet",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The procedure, in time",
+     "caption": "UML sequence of Section II: Paul reads the memory, takes calber out, benches, sets XMP, verifies, benches again, saves, and adds it back.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "queue",
+       "label": "the queue"
+      },
+      {
+       "id": "bios",
+       "label": "the BIOS"
+      },
+      {
+       "id": "linux",
+       "label": "Linux"
+      },
+      {
+       "id": "bench",
+       "label": "the bench"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "linux",
+       "label": "read dmidecode -t 17"
+      },
+      {
+       "from": "paul",
+       "to": "queue",
+       "label": "Finish, then out"
+      },
+      {
+       "from": "paul",
+       "to": "bench",
+       "label": "bench before"
+      },
+      {
+       "from": "paul",
+       "to": "bios",
+       "label": "save stock, XMP 1"
+      },
+      {
+       "from": "paul",
+       "to": "linux",
+       "label": "confirm, verify 1 h"
+      },
+      {
+       "from": "paul",
+       "to": "bench",
+       "label": "bench after"
+      },
+      {
+       "from": "paul",
+       "to": "bios",
+       "label": "F11: save profile"
+      },
+      {
+       "from": "paul",
+       "to": "queue",
+       "label": "Add, then job-speed"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The procedure's four rules",
+     "caption": "The procedure's rules as a picture: measure the jobs first, change one thing, step down on a failure, and save the result twice.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "Measure the jobs first"
+      },
+      {
+       "icon": "gear",
+       "label": "Profile 1, nothing else"
+      },
+      {
+       "icon": "cross",
+       "label": "A failure: next rung"
+      },
+      {
+       "icon": "usb",
+       "label": "Save in BIOS and USB"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Results",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Change from 2400 to 3200 MT/s",
+     "caption": "Section III's numbers: bandwidth up about a quarter, latency an eighth quicker, and the census about one percent, against the clock's 33 percent.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Copy, all cores",
+       "value": 24.7
+      },
+      {
+       "label": "Triad, all cores",
+       "value": 24.2
+      },
+      {
+       "label": "Triad, one core",
+       "value": 20.4
+      },
+      {
+       "label": "Latency, quicker",
+       "value": 11.6
+      },
+      {
+       "label": "Census, 8 cores",
+       "value": 1.1
+      },
+      {
+       "label": "Census, one core",
+       "value": 0.9
+      }
+     ],
+     "ref": {
+      "value": 33,
+      "label": "clock +33%"
+     }
+    },
+    {
+     "kind": "story",
+     "title": "What the results hold",
+     "caption": "A map of Section III: the bench and its frozen inputs, the two speeds, the jobs before the change, and stability.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "A: a frozen bench"
+      },
+      {
+       "icon": "ram",
+       "label": "B: 2400 against 3200"
+      },
+      {
+       "icon": "queue",
+       "label": "C: the jobs before"
+      },
+      {
+       "icon": "shield",
+       "label": "D: stability"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The bench, and why its inputs are frozen",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Frozen inputs, so the work cannot change",
+     "caption": "UML activity of the bench: it builds its programs, copies the census inputs only once, replays one trial on two workloads, and ends in a hash.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Bench starts",
+       "kind": "start"
+      },
+      {
+       "id": "cp",
+       "label": "Copy itself, build",
+       "kind": "action",
+       "sub": "stream, latency"
+      },
+      {
+       "id": "d",
+       "label": "Inputs copied?",
+       "kind": "decision"
+      },
+      {
+       "id": "once",
+       "label": "Copy them once",
+       "kind": "action",
+       "sub": "57 MB worktree"
+      },
+      {
+       "id": "rep",
+       "label": "Replay one trial",
+       "kind": "action",
+       "sub": "w13740"
+      },
+      {
+       "id": "a",
+       "label": "16 seeds, 8 cores",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "2 seeds, one core",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Pooled hash",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "cp"
+      },
+      {
+       "from": "cp",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "once",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "rep",
+       "label": "yes"
+      },
+      {
+       "from": "once",
+       "to": "rep"
+      },
+      {
+       "from": "rep",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. 2400 against 3200",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Bandwidth at 2400 and 3200 MT/s",
+     "caption": "The two speeds' bandwidth: copy and triad on all cores and on one, each a fifth to a quarter higher at 3200.",
+     "unit": "MB/s",
+     "bars": [
+      {
+       "label": "Copy, all cores, 2400",
+       "value": 19497
+      },
+      {
+       "label": "Copy, all cores, 3200",
+       "value": 24321
+      },
+      {
+       "label": "Triad, all cores, 2400",
+       "value": 22284
+      },
+      {
+       "label": "Triad, all cores, 3200",
+       "value": 27686
+      },
+      {
+       "label": "Triad, one core, 2400",
+       "value": 20291
+      },
+      {
+       "label": "Triad, one core, 3200",
+       "value": 24436
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The jobs, before the change",
+   "after": "At 2400, calber did the queue's work",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The jobs had not slowed at 2400",
+     "caption": "At 2400, calber's seconds a seed fell from 4.24 to 3.65 while the fleet's median rose: the first sign the census does not wait on memory.",
+     "panels": [
+      {
+       "icon": "queue",
+       "label": "Before the cut:\n4.24 s"
+      },
+      {
+       "icon": "ram",
+       "label": "At 2400:\n3.65 s"
+      },
+      {
+       "icon": "chart",
+       "label": "Fleet's median: 1.047"
+      },
+      {
+       "icon": "check",
+       "label": "Not waiting on memory"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Stability",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Stability: what has run, what is owed",
+     "caption": "Stability: two short verify runs passed and five censuses matched, but the hour the procedure asks for is still owed.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "42 s verify: passed"
+      },
+      {
+       "icon": "check",
+       "label": "1 min verify: passed"
+      },
+      {
+       "icon": "dice",
+       "label": "5 censuses: same hashes"
+      },
+      {
+       "icon": "clock",
+       "label": "The hour: still owed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Discussion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A quarter, and one percent",
+     "caption": "The big picture of Section IV: the memory moved a quarter, the work one percent, so stop at the first speed that passes the hour.",
+     "panels": [
+      {
+       "icon": "ram",
+       "label": "Memory: a quarter faster"
+      },
+      {
+       "icon": "cpu",
+       "label": "Census lives in cache"
+      },
+      {
+       "icon": "tank",
+       "label": "Work: one percent faster"
+      },
+      {
+       "icon": "flag",
+       "label": "Stop at the first pass"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the discussion covers",
+     "caption": "A map of Section IV: why the work gained one percent, when to stop, the heat soak, and a trap in the readings.",
+     "panels": [
+      {
+       "icon": "cpu",
+       "label": "A: why one percent"
+      },
+      {
+       "icon": "scale",
+       "label": "B: when to stop"
+      },
+      {
+       "icon": "thermometer",
+       "label": "C: heat soak"
+      },
+      {
+       "icon": "eye",
+       "label": "D: a trap in readings"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Why the memory moved a quarter and the work one percent",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where the census's data most likely lives",
+     "caption": "UML components of the argument: the census's working set most likely fits in the 12 megabyte cache, so main memory is rarely waited on.",
+     "system": "calber's i7-9700F",
+     "parts": [
+      {
+       "id": "cen",
+       "label": "census working set",
+       "sub": "positions, map, nets"
+      },
+      {
+       "id": "l3",
+       "label": "L3 cache",
+       "sub": "12 MB"
+      },
+      {
+       "id": "cores",
+       "label": "8 cores",
+       "sub": "4.5 GHz"
+      },
+      {
+       "id": "mem",
+       "label": "main memory",
+       "sub": "3200 MT/s"
+      }
+     ],
+     "links": [
+      {
+       "from": "cen",
+       "to": "l3",
+       "label": "most likely fits"
+      },
+      {
+       "from": "l3",
+       "to": "cores",
+       "label": "close by"
+      },
+      {
+       "from": "mem",
+       "to": "l3",
+       "label": "rarely waited on"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. When to stop",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The ladder's speeds",
+     "caption": "Section IV's ladder of speeds, from XMP's 3200 down to Intel's rated 2666, the place to go back to, and the 2400 before.",
+     "unit": "MT/s",
+     "bars": [
+      {
+       "label": "XMP Profile 1",
+       "value": 3200,
+       "note": "1.35 V"
+      },
+      {
+       "label": "Rung 3",
+       "value": 3000,
+       "note": "the profile's timings"
+      },
+      {
+       "label": "Rung 4",
+       "value": 2933
+      },
+      {
+       "label": "Rung 5: Intel's rating",
+       "value": 2666,
+       "note": "1.2 V, XMP off"
+      },
+      {
+       "label": "Before: standard",
+       "value": 2400,
+       "note": "1.2 V"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Liquid cooling and heat soak",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Benched cold, soaked unmeasured",
+     "caption": "The heat: the benches ran cold, the package at 28 to 44 degrees, while a board sensor read 85 to 91 after hours of full load.",
+     "panels": [
+      {
+       "icon": "snow",
+       "label": "Benches: minutes from cold"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Package 28 to 44 °C"
+      },
+      {
+       "icon": "flame",
+       "label": "Board sensor:\n85 to 91 °C"
+      },
+      {
+       "icon": "fan",
+       "label": "No air on regulators"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. A trap in the readings",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The voltage two readings gave",
+     "caption": "The trap in the readings: dmidecode's configured voltage said 1.2 volts while the BIOS ran the sticks at 1.35.",
+     "unit": "V",
+     "bars": [
+      {
+       "label": "dmidecode, Configured Voltage",
+       "value": 1.2,
+       "note": "the stick's standard rating"
+      },
+      {
+       "label": "BIOS screen",
+       "value": 1.35,
+       "note": "the live voltage"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The Quick Guide",
+   "after": "*Fig. 1. The quick guide as printed",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The quick guide on one page",
+     "caption": "The quick guide as a picture: one printed page, filled in for calber after the change, nine steps for any machine in the fleet.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "One printed page"
+      },
+      {
+       "icon": "pin",
+       "label": "Filled in after the change"
+      },
+      {
+       "icon": "list",
+       "label": "Nine steps"
+      },
+      {
+       "icon": "server",
+       "label": "Any fleet machine"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The ladder, if it will not boot",
+     "caption": "UML state machine of the quick guide's ladder: from XMP Profile 1, one rung down at each failure, ending with XMP off at the rated speed.",
+     "states": [
+      {
+       "id": "x",
+       "label": "Profile 1",
+       "initial": true
+      },
+      {
+       "id": "t2",
+       "label": "tCMD 2T"
+      },
+      {
+       "id": "v",
+       "label": "VCCSA, VCCIO"
+      },
+      {
+       "id": "s30",
+       "label": "3000 MT/s"
+      },
+      {
+       "id": "s29",
+       "label": "2933 MT/s"
+      },
+      {
+       "id": "off",
+       "label": "XMP off",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "x",
+       "to": "t2",
+       "label": "fails"
+      },
+      {
+       "from": "t2",
+       "to": "v",
+       "label": "fails"
+      },
+      {
+       "from": "v",
+       "to": "s30",
+       "label": "fails"
+      },
+      {
+       "from": "s30",
+       "to": "s29",
+       "label": "fails"
+      },
+      {
+       "from": "s29",
+       "to": "off",
+       "label": "fails"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Firmware and Updates, Read the Same Day",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Where each update comes from",
+     "caption": "UML use cases of Section VI: where each update comes from: Gigabyte's BIOS, Ubuntu's packages, fwupd's lists, and NVIDIA's driver.",
+     "system": "calber's firmware and packages",
+     "actors": [
+      {
+       "id": "gb",
+       "label": "Gigabyte",
+       "side": "left"
+      },
+      {
+       "id": "apt",
+       "label": "Ubuntu apt",
+       "side": "left"
+      },
+      {
+       "id": "fw",
+       "label": "fwupd",
+       "side": "right"
+      },
+      {
+       "id": "nv",
+       "label": "NVIDIA",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "bios",
+       "label": "BIOS F15, ME inside"
+      },
+      {
+       "id": "mc",
+       "label": "Microcode, kernel"
+      },
+      {
+       "id": "pkg",
+       "label": "libsqlite3-0"
+      },
+      {
+       "id": "dbx",
+       "label": "dbx, drive firmware"
+      },
+      {
+       "id": "drv",
+       "label": "Driver, held at 580"
+      }
+     ],
+     "links": [
+      [
+       "gb",
+       "bios"
+      ],
+      [
+       "apt",
+       "mc"
+      ],
+      [
+       "apt",
+       "pkg"
+      ],
+      [
+       "fw",
+       "dbx"
+      ],
+      [
+       "nv",
+       "drv"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "F15a to F15, one way",
+     "caption": "UML state machine of the BIOS: F15a to F15 by Q-Flash, one way, then XMP set again, and 3200 still holds.",
+     "states": [
+      {
+       "id": "a",
+       "label": "F15a, 2019",
+       "initial": true
+      },
+      {
+       "id": "f",
+       "label": "F15, flashed"
+      },
+      {
+       "id": "x",
+       "label": "XMP Profile 1 again"
+      },
+      {
+       "id": "ok",
+       "label": "3200 holds",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "a",
+       "to": "f",
+       "label": "Q-Flash"
+      },
+      {
+       "from": "f",
+       "to": "x",
+       "label": "set again"
+      },
+      {
+       "from": "x",
+       "to": "ok",
+       "label": "58.7 ns"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Limitations",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four limits",
+     "caption": "The limits: one machine, one trial on one build, benches run cold, and a BIOS list read by hand.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "One machine"
+      },
+      {
+       "icon": "tank",
+       "label": "One trial, one build"
+      },
+      {
+       "icon": "snow",
+       "label": "Benches ran cold"
+      },
+      {
+       "icon": "document",
+       "label": "BIOS list read by Paul"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What lifts each limit",
+     "caption": "UML use cases of what lifts each limit: Paul's password and the thermal log, and the queue's day of jobs.",
+     "system": "the limits",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "queue",
+       "label": "the queue",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "root",
+       "label": "Root on each machine"
+      },
+      {
+       "id": "log",
+       "label": "Install the thermal log"
+      },
+      {
+       "id": "day",
+       "label": "A day of jobs"
+      },
+      {
+       "id": "other",
+       "label": "Other kinds of job"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "root"
+      ],
+      [
+       "paul",
+       "log"
+      ],
+      [
+       "queue",
+       "day"
+      ],
+      [
+       "queue",
+       "other"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Future Work",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "calber's next steps",
+     "caption": "UML activity of the future work on calber: the hour of verification, then back into the queue, then the jobs read a day later.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Out of the queue",
+       "kind": "start"
+      },
+      {
+       "id": "v",
+       "label": "Verify an hour",
+       "kind": "action",
+       "sub": "stress-ng at 3200"
+      },
+      {
+       "id": "add",
+       "label": "Add",
+       "kind": "action"
+      },
+      {
+       "id": "js",
+       "label": "Read the jobs",
+       "kind": "action",
+       "sub": "after a day"
+      },
+      {
+       "id": "e",
+       "label": "3200 trusted",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "v"
+      },
+      {
+       "from": "v",
+       "to": "add"
+      },
+      {
+       "from": "add",
+       "to": "js"
+      },
+      {
+       "from": "js",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Then the rest of the fleet",
+     "caption": "The fleet's future work: read every machine's memory, bench those below their rating, and log calber's heat soak.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Read every dmidecode"
+      },
+      {
+       "icon": "ram",
+       "label": "Find slow memory"
+      },
+      {
+       "icon": "chart",
+       "label": "Bench those below rating"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Log calber's soak"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "one Ubuntu package is waiting.",
+   "note": "Section VI disagrees with this list: there, F15 was flashed the same day, the libsqlite3-0 update was applied by Paul the same day (\"nothing waits now\"), and after the flash no dbx update was offered."
+  },
+  {
+   "find": "What to do with each:",
+   "note": "The first two items below disagree with the table above, which says Paul applied the libsqlite3-0 update the same day and that no dbx update was offered after the F15 flash."
+  },
+  {
+   "find": "on a UPS, then set XMP and the rest again.",
+   "note": "Section VI says F15 was flashed the same day, 7 November, with Q-Flash from a FAT32 USB stick, and that with XMP Profile 1 set again the memory measured 27,714 MB/s triad and 58.7 ns."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "Faster memory is only worth its risk",
+   "done": "two questions, the memory and the work",
+   "next": "the risk of a silent flipped bit",
+   "icon": "bug"
+  },
+  {
+   "after": "For the census it copies,",
+   "done": "one frozen trial on two workloads",
+   "next": "why frozen inputs keep it fair",
+   "icon": "lock"
+  },
+  {
+   "after": "A census plays games in a tank",
+   "done": "the census most likely lives in cache",
+   "next": "one core against eight",
+   "icon": "cpu"
+  },
+  {
+   "after": "Paul: \"It's a liquid-cooled",
+   "done": "cold benches compare the memory fairly",
+   "next": "the soak log, waiting for Paul",
+   "icon": "thermometer"
+  }
+ ],
+ "update": "Later work changed parts of this story. The same day, 7 November, Paul flashed BIOS F15 and set XMP Profile 1 again, and the memory measured 27,714 MB/s triad and 58.7 ns, so 3200 holds under F15: see Section VI here, and *F15 on calber*, 7 November 2026. The Abstract's list of firmware still to take, and Section VIII's flash, are as they stood before it. The checklist `docs/calber-todo.md`, named among the companions, was removed on 4 December; its open items are now in `docs/plan.md`: the fleet's own jobs after the change, against the 4.24 s a seed before the cut (CB3), and, at the machine, exporting the BIOS profile to USB and reading the labels of the board sensor at 85 to 91 °C (K7). Since 15 November a collector writes every Linux machine's temperatures, calber's among them, every five seconds (*The Fleet as the Hearth*, 15 November 2026). No later report records the hour of memory verification at 3200."
+}

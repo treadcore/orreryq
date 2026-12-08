@@ -1,0 +1,1918 @@
+{
+ "name": "network",
+ "category": "the-fleet",
+ "series_title": "The Share and the Wire",
+ "one_line": "What calber's six-SSD array gives each machine over NFS, why small files crawl on a sync share, and what the home network between the machines is made of.",
+ "prereqs": [
+  "calber-ssd",
+  "storage"
+ ],
+ "keywords": [
+  "NFS",
+  "RAID10 on ext4",
+  "sync and async exports",
+  "disk flushes",
+  "1 GbE and 10 GbE",
+  "network map",
+  "iperf3 and fio"
+ ],
+ "tldr": "Over NFS, calber's six-SSD array gave every 1 GbE client the wire's 117 MB/s, a sixteenth of its own 1.9 GB/s, but a sync share costs about 8 disk flushes a change, so a Linux client made about 140 small files a second and the Mac 44, against 40,700 on calber itself; async was 2.6–5.7 times faster, at the risk of the last writes. The map found a core with 10 GbE ports, three machines sharing one 1 GbE link, and saskatchewan raised from 94 to 941.5 Mb/s by rewiring.",
+ "question": "What does calber's array, shared over NFS, give each machine that mounts it, and what is the network between them made of?",
+ "summary": "On 7 November calber's six SSDs, built as mdadm RAID10 on ext4, were shared over NFS and measured from the Mac, the VM inside it, nasser and xinanjiang, while the home network was mapped over ssh. Large files run at the wire's limit: every 1 GbE client reached 115 to 117 MB/s, against the array's 1,851 MB/s read on calber. Small files are slow on the sync share because each change costs about 8 disk flushes, counted at the server: a Linux client spends 2 changes on a new file and made 135 to 147 files a second, the Mac spends 7 and made 39 to 44, against 40,700 on calber's own disks. The Mac also writes a hidden companion file beside every file, and fetches a whole read-size block for every 4K read, so its 32K defaults gave 3,554 reads a second against 111 at 1 MiB. Switched to async, the share made small files 2.6 to 5.7 times faster, 101 a second from the Mac and 510 to 804 from Linux, because the flushes went and only round trips remained; but the server now confirms writes before they reach the disks. The map found a core with 10 GbE and 1 GbE ports that carried 5,702 Mb/s from eight machines at once, whitewolf and boburner at 9,380 Mb/s on 10 GbE, nasser and xinanjiang sharing one 1 GbE link behind a small switch, saskatchewan at 94 Mb/s until Paul rewired it and 941.5 after, beside them, and jaguaribe's 10 GbE port without a link.",
+ "passes": [
+  {
+   "text": "calber is a computer with six small drives that work together, like six helpers putting boxes on shelves at once. We let the other computers in the house use those shelves through a cable. Big boxes went exactly as fast as the cable could carry them: the cable was the slow part, not the helpers. Tiny boxes were much slower, because for every one the helpers stopped to make sure it was safely on the shelf before they said done. When we let them say done first, tiny boxes went much faster, but if the power goes out, the last few could be lost. We also drew a map of the cables in the house: two computers have extra-fast cables, three share one road, one had a slow cable until Paul rewired it, and one has a fast plug with no cable in it. (Figs. P1 and P2.)",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The share, as a picture",
+     "caption": "The big picture: six drives share their shelves down one cable; big boxes go at the cable's speed, and tiny ones wait until each is safe.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Six drives work together"
+      },
+      {
+       "icon": "network",
+       "label": "One cable to the house"
+      },
+      {
+       "icon": "box",
+       "label": "Big boxes: cable speed"
+      },
+      {
+       "icon": "clock",
+       "label": "Tiny boxes wait for done"
+      },
+      {
+       "icon": "lightning",
+       "label": "Done first: fast, risky"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The map of the house's cables",
+     "caption": "A second picture, the map: two machines on extra-fast cables, three sharing one road, one cable rewired, and one fast plug left empty.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Two on extra-fast cables"
+      },
+      {
+       "icon": "people",
+       "label": "Three share one road"
+      },
+      {
+       "icon": "wrench",
+       "label": "A slow cable rewired"
+      },
+      {
+       "icon": "plug",
+       "label": "A fast plug, no cable"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "calber, the server, shares its six SSDs, built as RAID10 with ext4, over NFS, the network file system. Four clients mount it: the Mac, the VM inside the Mac, and two Linux machines, nasser and xinanjiang. The same client bench runs on each, with no root: it measures the network, then large files, then a tree of thousands of small files. A second tool, the map, reaches every machine over ssh and times data sent alone and in groups to whitewolf, and three rules turn those rates into switches. In order: calber measured itself as the baseline; each client ran on the sync share; the server's counters were read around 200 files; then the share was switched to async and every client ran again. What was found: large files stop at the wire; small files stop at the disks' flushes on a sync share, and at round trips on an async one; and the Mac pays twice more, for its companion files and its small reads. (Figs. P3 and P4.)",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the share and the map",
+     "caption": "UML use cases, the outside: Paul builds and switches the share, the clients run the bench on it, and the map times the network.",
+     "system": "calber's share and the home network",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "side": "right"
+      },
+      {
+       "id": "linux",
+       "label": "Linux clients",
+       "side": "right"
+      },
+      {
+       "id": "map",
+       "label": "the map",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "setup",
+       "label": "Build and share the disks"
+      },
+      {
+       "id": "async",
+       "label": "Switch sync to async"
+      },
+      {
+       "id": "rewire",
+       "label": "Rewire saskatchewan"
+      },
+      {
+       "id": "mount",
+       "label": "Mount without root"
+      },
+      {
+       "id": "bench",
+       "label": "Run the client bench"
+      },
+      {
+       "id": "time",
+       "label": "Time streams to whitewolf"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "setup"
+      ],
+      [
+       "paul",
+       "async"
+      ],
+      [
+       "paul",
+       "rewire"
+      ],
+      [
+       "mac",
+       "mount"
+      ],
+      [
+       "mac",
+       "bench"
+      ],
+      [
+       "linux",
+       "bench"
+      ],
+      [
+       "map",
+       "time"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the baseline to which share to use",
+     "caption": "UML activity, one level in: the baseline, every client on the sync share, the counts, the async round, then the report's one decision.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "share built, sync",
+       "kind": "start"
+      },
+      {
+       "id": "base",
+       "label": "calber's own baseline",
+       "sub": "40,700 files/s",
+       "kind": "action"
+      },
+      {
+       "id": "sync",
+       "label": "each client, sync",
+       "sub": "four clients",
+       "kind": "action"
+      },
+      {
+       "id": "count",
+       "label": "count ops and flushes",
+       "sub": "200 files",
+       "kind": "action"
+      },
+      {
+       "id": "async",
+       "label": "async: every client again",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "work can be made again?",
+       "kind": "decision"
+      },
+      {
+       "id": "ups",
+       "label": "async, with a UPS",
+       "sub": "checksum before burning",
+       "kind": "action"
+      },
+      {
+       "id": "keep",
+       "label": "a sync share",
+       "sub": "masters",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the share chosen",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "base"
+      },
+      {
+       "from": "base",
+       "to": "sync"
+      },
+      {
+       "from": "sync",
+       "to": "count"
+      },
+      {
+       "from": "count",
+       "to": "async"
+      },
+      {
+       "from": "async",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "ups",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "keep",
+       "label": "no"
+      },
+      {
+       "from": "ups",
+       "to": "e"
+      },
+      {
+       "from": "keep",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The parts: calber exports its array, mdadm RAID10 on ext4; the Mac mounts it with NFSv3, the Linux clients with NFS 4.2 and 1 MiB reads and writes; fio measures with direct I/O. Large files: W ≈ 941 Mb/s ÷ 8 ≈ 117 MB/s, where W is the payload one 1 GbE link carries, a sixteenth of the array's 1,851 MB/s read. The Mac's small reads: r = W ÷ b, where r is 4K reads a second and b the read size: 3,554 at 32K, 111 at 1 MiB. A sync change costs F = N+m ≈ 8 flushes, where N = 6 is every disk flushed by the journal commit and m = 2 the commit block's mirror disks, flushed again because the drives lack FUA. On the async share, R ≈ 1 ÷ (q × t), where R is files a second, q requests a file and t the round trip: the Mac's q = 17.3 at t = 0.58 ms gives 100, and it made 98; Linux's q = 2.05 at t ≈ 0.6 ms gives 813, and it made 804. (Figs. P5 and P6.)",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The share's parts, and what each hands the next",
+     "caption": "UML components, two levels in: the clients, the core and the wire, the server, the journal and the six disks, with the pass's formulas.",
+     "system": "calber's share over the home network",
+     "parts": [
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "sub": "17.3 requests"
+      },
+      {
+       "id": "linux",
+       "label": "Linux clients",
+       "sub": "2.05 requests"
+      },
+      {
+       "id": "core",
+       "label": "the core switch",
+       "sub": "10 and 1 GbE"
+      },
+      {
+       "id": "wire",
+       "label": "calber's link",
+       "sub": "117 MB/s"
+      },
+      {
+       "id": "nfsd",
+       "label": "NFS server",
+       "sub": "sync or async"
+      },
+      {
+       "id": "jbd",
+       "label": "ext4 journal",
+       "sub": "a commit"
+      },
+      {
+       "id": "ssd",
+       "label": "six SSDs",
+       "sub": "8 flushes"
+      }
+     ],
+     "links": [
+      {
+       "from": "mac",
+       "to": "core"
+      },
+      {
+       "from": "linux",
+       "to": "core"
+      },
+      {
+       "from": "core",
+       "to": "wire"
+      },
+      {
+       "from": "wire",
+       "to": "nfsd"
+      },
+      {
+       "from": "nfsd",
+       "to": "jbd"
+      },
+      {
+       "from": "jbd",
+       "to": "ssd"
+      }
+     ],
+     "formulas": [
+      [
+       "W ≈ 941 Mb/s ÷ 8 ≈ 117 MB/s",
+       "one 1 GbE link's payload, every client's limit"
+      ],
+      [
+       "r = W ÷ b",
+       "the Mac's 4K reads a second at read size b"
+      ],
+      [
+       "F = N + m = 6 + 2 ≈ 8",
+       "flushes a sync change: journal, then commit block"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One change, sync and async",
+     "caption": "UML sequence, the innermost level: each client's requests, the journal's commit and flushes on a sync share, and the async server answering first.",
+     "lifelines": [
+      {
+       "id": "mac",
+       "label": "the Mac"
+      },
+      {
+       "id": "linux",
+       "label": "Linux client"
+      },
+      {
+       "id": "nfsd",
+       "label": "NFS server"
+      },
+      {
+       "id": "jbd",
+       "label": "ext4 journal"
+      },
+      {
+       "id": "ssd",
+       "label": "six SSDs"
+      }
+     ],
+     "messages": [
+      {
+       "from": "mac",
+       "to": "nfsd",
+       "label": "17.3 requests a file"
+      },
+      {
+       "from": "linux",
+       "to": "nfsd",
+       "label": "2.05 compounds a file"
+      },
+      {
+       "from": "nfsd",
+       "to": "jbd",
+       "label": "sync: commit the change"
+      },
+      {
+       "from": "jbd",
+       "to": "ssd",
+       "label": "flush all six"
+      },
+      {
+       "from": "jbd",
+       "to": "ssd",
+       "label": "commit block: two more"
+      },
+      {
+       "from": "jbd",
+       "to": "nfsd",
+       "label": "on stable storage",
+       "reply": true
+      },
+      {
+       "from": "nfsd",
+       "to": "linux",
+       "label": "sync: done, 8 flushes later",
+       "reply": true
+      },
+      {
+       "from": "nfsd",
+       "to": "mac",
+       "label": "async: done at once",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "R ≈ 1 ÷ (q × t)",
+       "files a second: q requests a file, t a round trip"
+      ],
+      [
+       "1 ÷ (17.3 × 0.58 ms) ≈ 100",
+       "the Mac, async; it made 98"
+      ],
+      [
+       "1 ÷ (2.05 × 0.6 ms) ≈ 813",
+       "a Linux client, async; nasser made 804"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "What was measured: on calber, the client bench on its own mount of the array, the baseline; from each client, the same bench with fio's direct I/O: iperf3 for 10 s each way and 20 pings; 4 GB written and read in 1M blocks at queue 8, and four readers at once; 4K random reads and writes at queue 16; a 4K write and its fsync, one at a time; and a tree of as many 4K files as a minute makes, up to 10,000 in 40 folders, listed twice, sorted, moved, read and removed. The Mac ran at 1 MiB, then at 64K and its 32K defaults as quick runs; the VM, nasser and xinanjiang at 1 MiB with NFS 4.2, one at a time. The server's counters were read around 200 files made, moved and removed, from the Mac and from xinanjiang, on the sync share and again on the async. The map sent one TCP stream per sender for 5–8 s to whitewolf, alone and in groups. One trial a measure.",
+  "table": {
+   "head": [
+    "Where it ran",
+    "Large files read, MB/s",
+    "4K reads a second",
+    "Files made a second, sync",
+    "Files made a second, async"
+   ],
+   "rows": [
+    [
+     "calber, its own disks",
+     "1,851",
+     "111,514",
+     "40,700",
+     "not run"
+    ],
+    [
+     "the Mac, its 32K defaults",
+     "116",
+     "3,554",
+     "39",
+     "101"
+    ],
+    [
+     "the VM, inside the Mac",
+     "116",
+     "11,092",
+     "135",
+     "510"
+    ],
+    [
+     "nasser",
+     "117",
+     "20,070",
+     "142",
+     "804"
+    ],
+    [
+     "xinanjiang",
+     "117",
+     "19,011",
+     "147",
+     "803"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Files made a second, sync and then async",
+    "caption": "Test data: small files made a second by each client, on the sync share and then on the async one, one run each.",
+    "unit": "files/s",
+    "bars": [
+     {
+      "label": "the Mac, sync",
+      "value": 39
+     },
+     {
+      "label": "the Mac, async",
+      "value": 101
+     },
+     {
+      "label": "the VM, sync",
+      "value": 135
+     },
+     {
+      "label": "the VM, async",
+      "value": 510
+     },
+     {
+      "label": "nasser, sync",
+      "value": 142
+     },
+     {
+      "label": "nasser, async",
+      "value": 804
+     },
+     {
+      "label": "xinanjiang, sync",
+      "value": 147
+     },
+     {
+      "label": "xinanjiang, async",
+      "value": 803
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The Mac's 4K reads: the wire over the block",
+    "caption": "Simulation: the report's rule, the wire's 117 megabytes a second divided by the read size, beside the Mac's measured reads at three read sizes.",
+    "unit": "reads/s",
+    "bars": [
+     {
+      "label": "32K, computed",
+      "value": 3571
+     },
+     {
+      "label": "32K, measured",
+      "value": 3554
+     },
+     {
+      "label": "64K, computed",
+      "value": 1785
+     },
+     {
+      "label": "64K, measured",
+      "value": 1780
+     },
+     {
+      "label": "1 MiB, computed",
+      "value": 112
+     },
+     {
+      "label": "1 MiB, measured",
+      "value": 111
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured numbers in the table above: small files made a second on the sync share and then on the async one, one run each. Fig. T2 is a small simulation, the report's own rule for the Mac's small reads computed forward: r = W ÷ b, where W is the wire's 117 MB/s and b the read size, gives 3,571 reads a second at 32K, 1,785 at 64K and 112 at 1 MiB, beside the measured 3,554, 1,780 and 111."
+ },
+ "sections": [
+  {
+   "heading": "I. Introduction",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From inside calber to across the network",
+     "caption": "The big picture of Section I: the SSD report chose RAID10 on ext4 from inside calber, and now the share is measured across the network.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "SSD report: RAID10 ext4 best"
+      },
+      {
+       "icon": "search",
+       "label": "Measured inside calber only"
+      },
+      {
+       "icon": "network",
+       "label": "Now across the network"
+      },
+      {
+       "icon": "laptop",
+       "label": "The Mac and its VM"
+      },
+      {
+       "icon": "server",
+       "label": "nasser and xinanjiang"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Paul asked for",
+     "caption": "UML use cases of what Paul asked for: the share set up with a test, the VM and two Linux machines compared, the network mapped, and more machines to come.",
+     "system": "the share and the map",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "right"
+      },
+      {
+       "id": "claude",
+       "label": "Claude",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "vm",
+       "label": "Test from the Mac and VM"
+      },
+      {
+       "id": "cmp",
+       "label": "Compare nasser, xinanjiang"
+      },
+      {
+       "id": "map",
+       "label": "Map the network"
+      },
+      {
+       "id": "setup",
+       "label": "Set up the share"
+      },
+      {
+       "id": "more",
+       "label": "Keep adding machines"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "setup"
+      ],
+      [
+       "paul",
+       "more"
+      ],
+      [
+       "claude",
+       "vm"
+      ],
+      [
+       "claude",
+       "cmp"
+      ],
+      [
+       "claude",
+       "map"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. History",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The afternoon of 7 November",
+     "caption": "The afternoon in five pictures: the share built, the Mac's first runs, the map, the Linux clients, and the async round.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "16:41 the share built"
+      },
+      {
+       "icon": "laptop",
+       "label": "17:00 the Mac runs"
+      },
+      {
+       "icon": "network",
+       "label": "17:16 the map"
+      },
+      {
+       "icon": "server",
+       "label": "17:25 Linux clients"
+      },
+      {
+       "icon": "lightning",
+       "label": "17:48 async round"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "Who did what, in order",
+     "caption": "UML sequence of the afternoon: Paul built and switched the share, and Claude ran the baseline, each client and the counts, in order.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "claude",
+       "label": "Claude"
+      },
+      {
+       "id": "calber",
+       "label": "calber"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac"
+      },
+      {
+       "id": "linux",
+       "label": "Linux clients"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "calber",
+       "label": "16:41 setup: shared, sync"
+      },
+      {
+       "from": "claude",
+       "to": "calber",
+       "label": "16:42 the baseline"
+      },
+      {
+       "from": "paul",
+       "to": "mac",
+       "label": "16:44 allow network volumes"
+      },
+      {
+       "from": "claude",
+       "to": "mac",
+       "label": "17:00 first Mac run"
+      },
+      {
+       "from": "paul",
+       "to": "linux",
+       "label": "17:25 set up as clients"
+      },
+      {
+       "from": "claude",
+       "to": "linux",
+       "label": "17:25 three runs, sync"
+      },
+      {
+       "from": "claude",
+       "to": "calber",
+       "label": "17:40 count ops, flushes"
+      },
+      {
+       "from": "paul",
+       "to": "calber",
+       "label": "17:48 switch to async"
+      },
+      {
+       "from": "claude",
+       "to": "linux",
+       "label": "17:48 every client again"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Method",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What measures what",
+     "caption": "UML components of the method: the client bench and the server's counters measure the share, and the map measures the network.",
+     "parts": [
+      {
+       "id": "share",
+       "label": "calber's share",
+       "sub": "nfs.sh"
+      },
+      {
+       "id": "net",
+       "label": "the network",
+       "sub": "switches, links"
+      },
+      {
+       "id": "bench",
+       "label": "client bench",
+       "sub": "one per machine"
+      },
+      {
+       "id": "ops",
+       "label": "server counters",
+       "sub": "nfs-ops.py"
+      },
+      {
+       "id": "map",
+       "label": "the map",
+       "sub": "net-map.py"
+      }
+     ],
+     "links": [
+      {
+       "from": "bench",
+       "to": "share",
+       "label": "fio, the tree"
+      },
+      {
+       "from": "ops",
+       "to": "share",
+       "label": "ops, flushes"
+      },
+      {
+       "from": "map",
+       "to": "net",
+       "label": "streams, pings"
+      }
+     ],
+     "note": "The report tool, net-report.py, draws the charts and tables from both."
+    },
+    {
+     "kind": "activity",
+     "title": "One client's run",
+     "caption": "UML activity of one client's run: the network, then large files with a check for answers from memory, then the tree of small files.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a client mounts",
+       "kind": "start"
+      },
+      {
+       "id": "net",
+       "label": "net: iperf3, pings",
+       "kind": "action"
+      },
+      {
+       "id": "big",
+       "label": "large files",
+       "sub": "fio, direct I/O",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "faster than 1 GbE?",
+       "kind": "decision"
+      },
+      {
+       "id": "flag",
+       "label": "flagged: from memory",
+       "kind": "action"
+      },
+      {
+       "id": "tree",
+       "label": "the tree of 4K files",
+       "sub": "up to 10,000",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "results kept",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "net"
+      },
+      {
+       "from": "net",
+       "to": "big"
+      },
+      {
+       "from": "big",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "flag",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "tree",
+       "label": "no"
+      },
+      {
+       "from": "flag",
+       "to": "tree"
+      },
+      {
+       "from": "tree",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The share",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The share's life",
+     "caption": "UML states of the share: disks blanked, the array built, shared sync, switched to async with its files kept, and stopped and blanked.",
+     "states": [
+      {
+       "id": "blank",
+       "label": "disks blanked",
+       "initial": true
+      },
+      {
+       "id": "built",
+       "label": "RAID10 ext4 built"
+      },
+      {
+       "id": "sync",
+       "label": "shared, sync"
+      },
+      {
+       "id": "async",
+       "label": "shared, async"
+      },
+      {
+       "id": "stop",
+       "label": "stopped, blanked",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "blank",
+       "to": "built",
+       "label": "setup"
+      },
+      {
+       "from": "built",
+       "to": "sync",
+       "label": "export"
+      },
+      {
+       "from": "sync",
+       "to": "async",
+       "label": "async"
+      },
+      {
+       "from": "async",
+       "to": "stop",
+       "label": "stop"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The client bench",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The client bench in five parts",
+     "caption": "The client bench in five parts: the network, large files, small random blocks, a write and its flush, and a tree of small files.",
+     "panels": [
+      {
+       "icon": "network",
+       "label": "net: 10 s each way"
+      },
+      {
+       "icon": "disk",
+       "label": "4 GB in 1M blocks"
+      },
+      {
+       "icon": "target",
+       "label": "4K random, queue 16"
+      },
+      {
+       "icon": "lock",
+       "label": "a write and its fsync"
+      },
+      {
+       "icon": "list",
+       "label": "a tree, up to 10,000"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The map",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The map's four measures",
+     "caption": "The map's four measures, over ssh with nothing installed: each machine's links, then streams in a pair, one at a time, and in groups.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "inventory: each link"
+      },
+      {
+       "icon": "arrow",
+       "label": "pair: one stream"
+      },
+      {
+       "icon": "network",
+       "label": "star: each alone"
+      },
+      {
+       "icon": "people",
+       "label": "fan-in: groups at once"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The Network",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The home network, as measured",
+     "caption": "UML components of the network as measured: a core with fast and ordinary ports, two machines on the fast ones, and a small switch with one link up.",
+     "system": "the home network",
+     "parts": [
+      {
+       "id": "ww",
+       "label": "whitewolf",
+       "sub": "10 GbE"
+      },
+      {
+       "id": "bb",
+       "label": "boburner",
+       "sub": "10 GbE"
+      },
+      {
+       "id": "three",
+       "label": "nasser, xinanjiang",
+       "sub": "and saskatchewan"
+      },
+      {
+       "id": "one",
+       "label": "1 GbE machines",
+       "sub": "the Mac, calber, more"
+      },
+      {
+       "id": "jag",
+       "label": "jaguaribe",
+       "sub": "10 GbE, no link"
+      },
+      {
+       "id": "small",
+       "label": "small switch",
+       "sub": "one 1 GbE link up"
+      },
+      {
+       "id": "core",
+       "label": "the core",
+       "sub": "10 GbE and 1 GbE"
+      }
+     ],
+     "links": [
+      {
+       "from": "ww",
+       "to": "core",
+       "label": "10 GbE"
+      },
+      {
+       "from": "bb",
+       "to": "core",
+       "label": "10 GbE"
+      },
+      {
+       "from": "one",
+       "to": "core",
+       "label": "1 GbE each"
+      },
+      {
+       "from": "small",
+       "to": "core",
+       "label": "one 1 GbE"
+      },
+      {
+       "from": "three",
+       "to": "small"
+      },
+      {
+       "from": "jag",
+       "to": "core",
+       "label": "1 GbE"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Into whitewolf at once",
+     "caption": "Test data: eight ordinary machines at once carried about six links' worth into whitewolf, and the fast pair carried 9,380 megabits a second.",
+     "unit": "Mb/s",
+     "bars": [
+      {
+       "label": "eight, before",
+       "value": 5702
+      },
+      {
+       "label": "eight, after",
+       "value": 5642
+      },
+      {
+       "label": "whitewolf and boburner",
+       "value": 9380
+      }
+     ],
+     "ref": {
+      "value": 941,
+      "label": "one 1 GbE link"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "A. The machines' links",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The machines' links",
+     "caption": "The machines' links as each reported them: two on fast cards, eight ordinary, one fast card without a cable, and the VM behind the Mac.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "whitewolf, boburner: 10 GbE"
+      },
+      {
+       "icon": "computer",
+       "label": "eight on 1 GbE"
+      },
+      {
+       "icon": "plug",
+       "label": "jaguaribe: 10 GbE unlinked"
+      },
+      {
+       "icon": "laptop",
+       "label": "the VM: NAT via Mac"
+      },
+      {
+       "icon": "globe",
+       "label": "router: the way out"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Each machine alone",
+   "after": "**Every machine reached its own link's limit",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Each machine alone, into whitewolf",
+     "caption": "Test data, each machine alone: saskatchewan ten times faster after its rewiring, nasser held by its own limit, and the VM near the line.",
+     "unit": "Mb/s",
+     "bars": [
+      {
+       "label": "saskatchewan, before",
+       "value": 94
+      },
+      {
+       "label": "saskatchewan, after",
+       "value": 941.5,
+       "note": "941.5 Mb/s"
+      },
+      {
+       "label": "nasser, alone",
+       "value": 748
+      },
+      {
+       "label": "the VM, first star",
+       "value": 940
+      },
+      {
+       "label": "the VM, second star",
+       "value": 869
+      }
+     ],
+     "ref": {
+      "value": 941,
+      "label": "one 1 GbE link"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "C. All at once, and who shares",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Two at once: who shares a link",
+     "caption": "Test data, pairs at once: two behind the small switch make exactly one link's worth, and a pair across switches makes nearly two.",
+     "unit": "Mb/s",
+     "bars": [
+      {
+       "label": "nasser + xinanjiang",
+       "value": 941.5,
+       "note": "941.5 Mb/s"
+      },
+      {
+       "label": "saskatchewan + nasser",
+       "value": 941.5,
+       "note": "941.5 Mb/s"
+      },
+      {
+       "label": "nasser + columbia",
+       "value": 1687
+      },
+      {
+       "label": "xinanjiang + bosporus",
+       "value": 1883
+      },
+      {
+       "label": "saskatchewan + the Mac",
+       "value": 1882
+      }
+     ],
+     "ref": {
+      "value": 941,
+      "label": "one 1 GbE link"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "D. What the switches must be",
+   "after": "1. **A core with 10 GbE and 1 GbE ports.**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the switches must be",
+     "caption": "What the switches must be, in four pictures: a core, a small switch with one link up, a cable that linked at 100, and a port with no cable.",
+     "panels": [
+      {
+       "icon": "network",
+       "label": "a core: 10 GbE, 1 GbE"
+      },
+      {
+       "icon": "server",
+       "label": "small switch: one link up"
+      },
+      {
+       "icon": "wrench",
+       "label": "saskatchewan: 100, then 1,000"
+      },
+      {
+       "icon": "plug",
+       "label": "jaguaribe: needs a cable"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The Share",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who mounts the share, and how",
+     "caption": "UML use cases of the share: the Mac mounts it with NFS version 3 and writes companions; the Linux clients mount it with 4.2 and read small blocks as they are.",
+     "system": "calber's share, /mnt/bench",
+     "actors": [
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "side": "left"
+      },
+      {
+       "id": "linux",
+       "label": "the VM, nasser, xinanjiang",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "v3",
+       "label": "Mount NFSv3, no root"
+      },
+      {
+       "id": "comp",
+       "label": "Write a companion a file"
+      },
+      {
+       "id": "big",
+       "label": "Large files at the wire"
+      },
+      {
+       "id": "v4",
+       "label": "Mount NFS 4.2, as root"
+      },
+      {
+       "id": "small",
+       "label": "Read 4K as 4K"
+      }
+     ],
+     "links": [
+      [
+       "mac",
+       "v3"
+      ],
+      [
+       "mac",
+       "comp"
+      ],
+      [
+       "mac",
+       "big"
+      ],
+      [
+       "linux",
+       "big"
+      ],
+      [
+       "linux",
+       "v4"
+      ],
+      [
+       "linux",
+       "small"
+      ]
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Large files read: every client at the wire",
+     "caption": "Test data, large files read: calber reads 1,851 megabytes a second on its own disks, and every client stops at the wire's 117.",
+     "unit": "MB/s",
+     "bars": [
+      {
+       "label": "calber, own disks",
+       "value": 1851
+      },
+      {
+       "label": "the Mac",
+       "value": 117
+      },
+      {
+       "label": "the VM",
+       "value": 116
+      },
+      {
+       "label": "nasser",
+       "value": 117
+      },
+      {
+       "label": "xinanjiang",
+       "value": 117
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The baseline and the wire",
+   "after": "| large files | 746 MB/s written",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The baseline and the wire",
+     "caption": "The baseline and the wire: what calber does on its own disks, and what one ordinary link between the Mac and calber carries.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "calber reads 1,851 MB/s"
+      },
+      {
+       "icon": "list",
+       "label": "40,700 files made a second"
+      },
+      {
+       "icon": "network",
+       "label": "the wire: 117 MB/s"
+      },
+      {
+       "icon": "clock",
+       "label": "ping 0.58 ms"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Every client, sync",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Files made a second on the sync share",
+     "caption": "Test data on the sync share: the Linux clients made 135 to 147 files a second and the Mac about 40, against 40,700 on calber itself.",
+     "unit": "files/s",
+     "bars": [
+      {
+       "label": "the Mac, 1 MiB",
+       "value": 40
+      },
+      {
+       "label": "the Mac, 64K",
+       "value": 44
+      },
+      {
+       "label": "the Mac, 32K",
+       "value": 39
+      },
+      {
+       "label": "the VM",
+       "value": 135
+      },
+      {
+       "label": "nasser",
+       "value": 142
+      },
+      {
+       "label": "xinanjiang",
+       "value": 147
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The Mac's two taxes",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The Mac's two taxes",
+     "caption": "The Mac's two taxes: a hidden companion beside every file, and a whole block fetched for every small read, so its own defaults are best.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "every file made"
+      },
+      {
+       "icon": "document",
+       "label": "plus a hidden companion"
+      },
+      {
+       "icon": "ram",
+       "label": "a 4K read fetches a block"
+      },
+      {
+       "icon": "check",
+       "label": "32K defaults: best"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. From the Linux machines",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "4K random reads a second",
+     "caption": "Test data: a Linux client reads small blocks as small blocks, 19,000 to 20,000 a second on the wired network, and the VM about half that.",
+     "unit": "reads/s",
+     "bars": [
+      {
+       "label": "the Mac, its best",
+       "value": 3554
+      },
+      {
+       "label": "the VM",
+       "value": 11092
+      },
+      {
+       "label": "nasser",
+       "value": 20070
+      },
+      {
+       "label": "xinanjiang",
+       "value": 19011
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. sync and async",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A write and its fsync, sync and then async",
+     "caption": "UML sequence, sync and then async: the sync server answers once the disks have the write; the async server answers first and writes later.",
+     "lifelines": [
+      {
+       "id": "c",
+       "label": "a client"
+      },
+      {
+       "id": "s",
+       "label": "NFS server"
+      },
+      {
+       "id": "d",
+       "label": "the six SSDs"
+      }
+     ],
+     "messages": [
+      {
+       "from": "c",
+       "to": "s",
+       "label": "sync: write and fsync"
+      },
+      {
+       "from": "s",
+       "to": "d",
+       "label": "commit, flush"
+      },
+      {
+       "from": "d",
+       "to": "s",
+       "label": "on disk",
+       "reply": true
+      },
+      {
+       "from": "s",
+       "to": "c",
+       "label": "done",
+       "reply": true
+      },
+      {
+       "from": "c",
+       "to": "s",
+       "label": "async: write and fsync"
+      },
+      {
+       "from": "s",
+       "to": "c",
+       "label": "done at once",
+       "reply": true
+      },
+      {
+       "from": "s",
+       "to": "d",
+       "label": "later: to disk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Why the Share Behaves as It Does",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four reasons, in four pictures",
+     "caption": "Section VI in four pictures: the wire limits large files, flushes limit a sync share, reading needs none, and round trips limit an async share.",
+     "panels": [
+      {
+       "icon": "network",
+       "label": "Large: the wire, 117 MB/s"
+      },
+      {
+       "icon": "disk",
+       "label": "Sync: 8 flushes a change"
+      },
+      {
+       "icon": "search",
+       "label": "Reading: no flush"
+      },
+      {
+       "icon": "loop",
+       "label": "Async: round trips"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Requests a file made, on the async share",
+     "caption": "The Mac's NFS version 3 sends 17.3 requests for a file, and a Linux client's 4.2 bundles them into 2.05, so it makes about eight times as many.",
+     "unit": "requests",
+     "bars": [
+      {
+       "label": "the Mac, NFSv3",
+       "value": 17.3,
+       "note": "about 100 a second; made 98"
+      },
+      {
+       "label": "Linux, NFS 4.2",
+       "value": 2.05,
+       "note": "made 804 a second"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Conclusions So Far",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Which way to put work on calber",
+     "caption": "UML activity of the conclusions: large files over the share, small-file work on calber itself, and async only for work that can be made again.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "work for calber's disks",
+       "kind": "start"
+      },
+      {
+       "id": "big",
+       "label": "large files?",
+       "kind": "decision"
+      },
+      {
+       "id": "over",
+       "label": "move over the share",
+       "sub": "117 MB/s",
+       "kind": "action"
+      },
+      {
+       "id": "local",
+       "label": "small files on calber",
+       "kind": "action"
+      },
+      {
+       "id": "again",
+       "label": "can it be made again?",
+       "kind": "decision"
+      },
+      {
+       "id": "async",
+       "label": "async, with a UPS",
+       "sub": "checksum each image",
+       "kind": "action"
+      },
+      {
+       "id": "sync",
+       "label": "a sync share",
+       "sub": "masters",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "on the disks",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "big"
+      },
+      {
+       "from": "big",
+       "to": "over",
+       "label": "yes"
+      },
+      {
+       "from": "big",
+       "to": "local",
+       "label": "no"
+      },
+      {
+       "from": "over",
+       "to": "again"
+      },
+      {
+       "from": "again",
+       "to": "async",
+       "label": "yes"
+      },
+      {
+       "from": "again",
+       "to": "sync",
+       "label": "no"
+      },
+      {
+       "from": "local",
+       "to": "e"
+      },
+      {
+       "from": "async",
+       "to": "e"
+      },
+      {
+       "from": "sync",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What to do with the cables and the Mac",
+     "caption": "The practical conclusions: saskatchewan's cable is fixed, jaguaribe's fast card needs one, and the Mac mounts best with its defaults.",
+     "panels": [
+      {
+       "icon": "wrench",
+       "label": "saskatchewan: 941.5, fixed"
+      },
+      {
+       "icon": "plug",
+       "label": "jaguaribe: only a cable"
+      },
+      {
+       "icon": "laptop",
+       "label": "the Mac: plain Finder mount"
+      },
+      {
+       "icon": "document",
+       "label": "expect the companions"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What Is Next",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Adding a machine to this report",
+     "caption": "UML activity of adding a machine: its line in the map, its links, its fan-ins, its share bench, then the tables and the drawings.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a new machine",
+       "kind": "start"
+      },
+      {
+       "id": "host",
+       "label": "a line in HOSTS",
+       "sub": "net-map.py",
+       "kind": "action"
+      },
+      {
+       "id": "inv",
+       "label": "inventory, then star",
+       "kind": "action"
+      },
+      {
+       "id": "fan",
+       "label": "fan-ins with neighbors",
+       "kind": "action"
+      },
+      {
+       "id": "bench",
+       "label": "setup, then the bench",
+       "sub": "as root, then not",
+       "kind": "action"
+      },
+      {
+       "id": "draw",
+       "label": "fetch, draw, table",
+       "sub": "net-report.py",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "a row, a bar, a box",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "host"
+      },
+      {
+       "from": "host",
+       "to": "inv"
+      },
+      {
+       "from": "inv",
+       "to": "fan"
+      },
+      {
+       "from": "fan",
+       "to": "bench"
+      },
+      {
+       "from": "bench",
+       "to": "draw"
+      },
+      {
+       "from": "draw",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Done, and still to do",
+     "caption": "The report's checklist: the Linux clients, the counts, the async round, the cable and the film done; more machines, then the share stopped and twelve versions tried.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "clients, counts, async"
+      },
+      {
+       "icon": "check",
+       "label": "cable fixed, film made"
+      },
+      {
+       "icon": "queue",
+       "label": "more machines"
+      },
+      {
+       "icon": "power",
+       "label": "stop the share"
+      },
+      {
+       "icon": "gear",
+       "label": "twelve RAID10 versions"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Limitations",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The limits of these measures",
+     "caption": "The limits of these measures: one trial each, senders a tenth of a second apart, a busy fleet, and switches seen only by what they do.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "one trial a measure"
+      },
+      {
+       "icon": "clock",
+       "label": "senders 0.1 s apart"
+      },
+      {
+       "icon": "flame",
+       "label": "fleet at loads 5–9"
+      },
+      {
+       "icon": "eye",
+       "label": "the core inferred"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The Mac's large writes, three mounts",
+     "caption": "The Mac's large writes at three mount sizes; the dip to 89 megabytes a second at 64K is a single quick trial.",
+     "unit": "MB/s",
+     "bars": [
+      {
+       "label": "1 MiB",
+       "value": 117
+      },
+      {
+       "label": "64K, quick",
+       "value": 89
+      },
+      {
+       "label": "32K, quick",
+       "value": 115
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "The SSD report scored RAID10 on ext4 best",
+   "done": "why the share needed a test of its own",
+   "next": "the two questions the report asks",
+   "icon": "search"
+  },
+  {
+   "after": "`net-map.py` reaches each machine by ssh",
+   "done": "how the map measures each link",
+   "next": "three rules that turn rates into switches",
+   "icon": "network"
+  },
+  {
+   "after": "1. **A core with 10 GbE and 1 GbE ports.**",
+   "done": "what the switches must be",
+   "next": "what the pings could and could not show",
+   "icon": "clock"
+  },
+  {
+   "after": "The export is sync. The best share",
+   "done": "every client's rates on the sync share",
+   "next": "what those rates say",
+   "icon": "list"
+  },
+  {
+   "after": "At 17:48 the share was switched to async",
+   "done": "the share switched to async, its files kept",
+   "next": "every client again, sync against async",
+   "icon": "lightning"
+  },
+  {
+   "after": "1. **1 GbE carries 117 MB/s of payload**",
+   "done": "four reasons the share behaves as it does",
+   "next": "the server's counters, file by file",
+   "icon": "search"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "Every other 1 GbE machine kept 937–941 Mb/s with all eight sending.",
+   "note": "In the table above, the first run of all eight had the Mac at 918 Mb/s and calber at 932, below 937; in the run after the rewiring, the five sent 937 to 942."
+  },
+  {
+   "find": "which it keeps 5–60 s.",
+   "note": "Items 2 and 3 give the Mac's rates: 39 to 44 files made, 86 to 98 moved and 94 to 124 removed a second, and 20,678 to 25,560 listed. The Linux clients in the same table made 135 to 147 a second, moved 324 to 363, removed 216 to 275 and listed 24,903 to 54,811 (Section V.D)."
+  },
+  {
+   "find": "that is about 800 a second, and it made 804.",
+   "note": "2.05 requests at 0.6 ms each is 1.23 ms a file, 813 a second; at 0.5 ms each it is 1.03 ms, 976 a second. About 800 holds at the 0.6 ms end; the Linux clients' pings of 0.52 to 0.58 ms (Section V.D) give 841 to 938."
+  },
+  {
+   "find": "so a change costs about two flush rounds, some 5–7 ms.",
+   "note": "xinanjiang's moves in the table above cost one change and 8.2 flushes a file, two rounds, and ran at 307 a second: 3.3 ms a file, round trip included. Section V.A's 4K write and fsync on calber's own disks, one journal commit, took 2.1 ms, and Section V.D calls that one flush round. Taken one after another, two rounds took at most about 3.3 ms here, not 5 to 7."
+  },
+  {
+   "find": "runs at under 1% of calber's own speed.",
+   "note": "On the sync share it holds: 147 of 40,700 files made a second is 0.4%, and 363 of 70,348 moved is 0.5%. On the async share (Section V.E), nasser made 804 a second, 2.0% of 40,700, and moved 1,482, 2.1% of 70,348."
+  }
+ ],
+ "update": "No machine has joined this report since 7 November, and its last steps are still open. On 26 November, *calber's Power-Off* (a note) read every shutdown of calber since 17 November: each journal ends with the NFS server stopped and the array, md127, stopped, so calber still ran the NFS server and still held the six-disk array then; the share's stop and the twelve RAID10 versions of the SSD report are not recorded as done. The plan, under Q6, still lists jaguaribe's 10 GbE ConnectX card as waiting for its cable."
+}

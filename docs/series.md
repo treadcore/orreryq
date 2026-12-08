@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 41 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 20 read-alongs are made, 15.1 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 43 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 20 read-alongs are made, 15.1 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 41 in the form, 20 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 43 in the form, 20 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -56,8 +56,8 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-13 | [The First Morning](deployed-lab-report.html) | The fleet | not yet | not yet |  |
 | 2026-11-13 | [Every Block Checked](checked-lab-report.html) | The fleet | not yet | not yet |  |
 | 2026-11-08 | [Every Part's Firmware](firmware-lab-report.html) | The machines | not yet | not yet |  |
-| 2026-11-07 | [calber's Memory at Its Rated Speed](ram-speed-lab-report.html) | The machines | not yet | not yet |  |
-| 2026-11-07 | [The Share and the Wire](network-lab-report.html) | The fleet | not yet | not yet |  |
+| 2026-11-07 | [calber's Memory at Its Rated Speed](ram-speed-lab-report.html) | The machines | given | being made |  |
+| 2026-11-07 | [The Share and the Wire](network-lab-report.html) | The fleet | given | being made |  |
 | 2026-11-07 | [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html) | The machines | given | being made |  |
 | 2026-11-07 | [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html) | The machines | given | being made |  |
 | 2026-11-07 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | given | being made |  |
@@ -254,7 +254,7 @@ The queue, the keeper and the planner: how a room of machines is kept busy, and 
 16. [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html). Why the Lab's buttons reached no machine, how sshd with a certificate and a forced command became their listener, and how to pick machines by asking them what they are. Watch first: [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md), [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: being made.
 17. [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html). How the Fleet screen's buttons were proved one link at a time in throwaway containers, what the real machines found that no container could, and what is still open. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html), [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html). Video: being made.
 18. [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html). Why the fleet's full disks were already answered by recipes, prunes and a 20 GB flag, and what Ceph at three copies on NVMe would cost. Watch first: [Shared Storage for the Fleet](storage-lab-report.html). Video: being made.
-19. [The Share and the Wire](network-lab-report.html). What calber's six-SSD array gives each machine over NFS, why small files crawl on a sync share, and what the home network between the machines is made of. Watch first: [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html), [Shared Storage for the Fleet](storage-lab-report.html). Video: not yet.
+19. [The Share and the Wire](network-lab-report.html). What calber's six-SSD array gives each machine over NFS, why small files crawl on a sync share, and what the home network between the machines is made of. Watch first: [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html), [Shared Storage for the Fleet](storage-lab-report.html). Video: being made.
 
 ### The machines
 
@@ -272,7 +272,7 @@ The hardware and the systems under it: CUDA, firmware, disks, memory, networks, 
 10. [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html). How calber's own disk dated a power cut to half a minute, why the Timeline drew the interrupted GPU job orange, and how the island resumed from its last checkpoint. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html), [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html). Video: being made.
 11. [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html). How a CMOS clear brought calber back from a hang after a power cut, what the clear reset and kept, and what calber's own logs changed in the guide. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html). Video: being made.
 12. [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html). How thirteen layouts of six cheap SATA SSDs were built and measured in turn, and why mdadm RAID10 on ext4 makes the best working disk for a Blu-ray writer. Watch first: [Shared Storage for the Fleet](storage-lab-report.html), [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html). Video: being made.
-13. [calber's Memory at Its Rated Speed](ram-speed-lab-report.html). How XMP took calber's memory from 2400 to 3200 MT/s, why the memory got a quarter faster but the fleet's work only about one percent, and the procedure for any machine. Watch first: [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html), [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html). Video: not yet.
+13. [calber's Memory at Its Rated Speed](ram-speed-lab-report.html). How XMP took calber's memory from 2400 to 3200 MT/s, why the memory got a quarter faster but the fleet's work only about one percent, and the procedure for any machine. Watch first: [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html), [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html). Video: being made.
 14. [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html). Why Gigabyte's F15 is two years newer than the F15a calber ran, how it was fetched, proved and flashed, and what it changed. Watch first: [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html), [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html), [calber's Memory at Its Rated Speed](ram-speed-lab-report.html). Video: being made.
 
 ### The app
@@ -445,8 +445,8 @@ Each report comes after every report it names as *watch first*; among those free
 | 94 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | orrery | 2026-11-07 | 84, 35, 92 | being made |
 | 95 | [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html) | The machines | orrery | 2026-11-07 | 84, 94 | being made |
 | 96 | [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html) | The machines | orrery | 2026-11-07 | 87, 90 | being made |
-| 97 | [The Share and the Wire](network-lab-report.html) | The fleet | orrery | 2026-11-07 | 96, 87 | not yet |
-| 98 | [calber's Memory at Its Rated Speed](ram-speed-lab-report.html) | The machines | orrery | 2026-11-07 | 94, 95 | not yet |
+| 97 | [The Share and the Wire](network-lab-report.html) | The fleet | orrery | 2026-11-07 | 96, 87 | being made |
+| 98 | [calber's Memory at Its Rated Speed](ram-speed-lab-report.html) | The machines | orrery | 2026-11-07 | 94, 95 | being made |
 | 99 | [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html) | The machines | orrery | 2026-11-07 | 94, 95, 98 | being made |
 | 100 | [Two Machines Called Saskatchewan](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
 | 101 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md) | Copal Linux | copal | 2026-11-30 |  | not yet |
