@@ -340,7 +340,7 @@ def dia_smooth():
     f.N("w", 20, 110, 170, "data", "w_smooth", ["default 0.05", "0.525: +3.3 score,", "-0.47 kills less deaths"])
     f.N("blend", 250, 10, 220, "fn", "smooth() / smooth_alpha()", ["the move's desire vector and", "the retreat thresholds: a blend"])
     f.A("w", "blend")
-    f.N("on", 250, 130, 220, "fn", "smooth_on()", ["> 0.5: four behaviours", "at once, as before"])
+    f.N("on", 250, 130, 220, "fn", "smooth_on()", ["> 0.5: four behaviors", "at once, as before"])
     f.A("w", "on")
     f.N("part", 250, 230, 220, "fn", "smooth_part(W)  NEW", ["0 with_w_smooth | 1 off | 2 on"])
     f.A("on", "part")

@@ -1,0 +1,615 @@
+[
+ {
+  "after": "**What was built.** A host entry in `config.json`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A second lane, built",
+    "caption": "A second host entry names the first lane's build, shares it, and is paused and restarted with its machine.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "A second host entry"
+     },
+     {
+      "icon": "key",
+      "label": "build_of names lane one"
+     },
+     {
+      "icon": "wrench",
+      "label": "Shares the first's build"
+     },
+     {
+      "icon": "power",
+      "label": "Paused with its machine"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it did.** Saskatchewan read 6,346 seeds",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Saskatchewan's seeds an hour",
+    "caption": "One lane read 1,813 seeds an hour from 04:00 to 07:30; two lanes about 2,700 in their first minutes.",
+    "unit": "an hour",
+    "bars": [
+     {
+      "label": "One lane",
+      "value": 1813,
+      "note": "04:00 to 07:30"
+     },
+     {
+      "label": "Two lanes",
+      "value": 2700,
+      "note": "about; first minutes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The iMac.** A trial read took 2,490 s",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "One trial read, two machines",
+    "caption": "A trial read took 2,490 seconds on the iMac's lane and 85 on macmini's.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "iMac",
+      "value": 2490,
+      "note": "63 jobs in 43.6 hours"
+     },
+     {
+      "label": "macmini",
+      "value": 85
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The iMac keeps its own jobs",
+    "caption": "Trials whose read fell on the iMac waited forty minutes; its lane now takes only jobs that name it.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "Slow: 2,490 s a read"
+     },
+     {
+      "icon": "clock",
+      "label": "Trials waited forty minutes"
+     },
+     {
+      "icon": "lock",
+      "label": "Only jobs naming it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Paul's reading was right.** A true +0.25",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Seeds read, and seeds needed",
+    "caption": "Heads were left at a median 1,600 seeds; a true +0.25 needs about 9,400 to show at z 3.",
+    "unit": "seeds",
+    "bars": [
+     {
+      "label": "Median left head",
+      "value": 1600
+     },
+     {
+      "label": "Needed at z 3",
+      "value": 9400
+     },
+     {
+      "label": "8017a71 when left",
+      "value": 13600,
+      "note": "+0.25 ± 0.08, z 2.92"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "One level down, the same",
+    "caption": "On the last long-read defaults, 959 of 1,938 trials were dropped after one read of 55 seeds; a true +0.3 reads under z 0 there four times in ten.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "1,938 trials read"
+     },
+     {
+      "icon": "cross",
+      "label": "959 dropped at 55"
+     },
+     {
+      "icon": "dice",
+      "label": "+0.3 reads under 0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What was built: the line settles before it grows**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The line settles first",
+    "caption": "No generation joins until the head is read 9,600 seeds; the proof reads six at a time; the strongest candidate joins after.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "No generation joins"
+     },
+     {
+      "icon": "eye",
+      "label": "Proof reads the head"
+     },
+     {
+      "icon": "queue",
+      "label": "Six reads of 400"
+     },
+     {
+      "icon": "trophy",
+      "label": "Then the strongest joins"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "It is the half of a chain that",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The missing half of a chain",
+    "caption": "Every node checks a block, and one that fails is orphaned: the half Always Forward found missing.",
+    "panels": [
+     {
+      "icon": "network",
+      "label": "Every node checks"
+     },
+     {
+      "icon": "cross",
+      "label": "Failed block: orphaned"
+     },
+     {
+      "icon": "check",
+      "label": "The missing half"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The trials are not forgotten.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The trials stay candidates",
+    "caption": "Each orphaned trial stays a candidate and may be read again on main's defaults, against a bar of z 2.5.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Each stays a candidate"
+     },
+     {
+      "icon": "loop",
+      "label": "Read again on main"
+     },
+     {
+      "icon": "target",
+      "label": "Against z 2.5"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The three outcomes of a check**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three outcomes of a check",
+    "caption": "Proved at z 3 and to main; refused and orphaned; or undecided and read on to 19,200 seeds.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Proved: to main"
+     },
+     {
+      "icon": "cross",
+      "label": "Refused: orphaned"
+     },
+     {
+      "icon": "clock",
+      "label": "Undecided: read on"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The procedure did not adjust one parameter",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "First reads, by dials moved",
+    "caption": "7,100 of 8,133 first reads moved three or four dials together.",
+    "unit": "reads",
+    "bars": [
+     {
+      "label": "1 dial",
+      "value": 877
+     },
+     {
+      "label": "2 dials",
+      "value": 138
+     },
+     {
+      "label": "3 dials",
+      "value": 3369
+     },
+     {
+      "label": "4 dials",
+      "value": 3731
+     },
+     {
+      "label": "5 or more",
+      "value": 18
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The two corners",
+    "caption": "One dial at a time only in two corners: the A/B trials and the far read, which ran once a game version.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "A/B: one switch"
+     },
+     {
+      "icon": "search",
+      "label": "Far read: one dial"
+     },
+     {
+      "icon": "clock",
+      "label": "Once a game version"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What was built** (`far_trials`, `FAR_STEPS`).",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Each round a step nearer",
+    "caption": "Four times and a quarter, then twice and a half, then the root of two each way, and on while the defaults move.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "×4 and ×1/4"
+     },
+     {
+      "icon": "target",
+      "label": "×2 and ×1/2"
+     },
+     {
+      "icon": "target",
+      "label": "Root of 2"
+     },
+     {
+      "icon": "loop",
+      "label": "Again while defaults move"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`SCENARIO=scenarios/families/a-raid-on-the-held-ground.toml",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four candidates, one family",
+    "caption": "Four candidates passed both held-out reads and held none of 400 raids; all four lowered w_pos_defend.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Passed held-out reads"
+     },
+     {
+      "icon": "cross",
+      "label": "0 of 400 raids"
+     },
+     {
+      "icon": "gear",
+      "label": "All lowered the dial"
+     },
+     {
+      "icon": "search",
+      "label": "Swept across it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The cliff is a tie.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Two postures, one value",
+    "caption": "Defend's value is its weight, 0.75; the building posture's is 0.75 too; at 0.74 Defend loses.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Defend at 0.75",
+      "value": 0.75
+     },
+     {
+      "label": "Building posture",
+      "value": 0.75
+     },
+     {
+      "label": "Defend at 0.74",
+      "value": 0.74
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What the trace says",
+    "caption": "At 0.75 the raid is answered at 29.9 seconds; at 0.74 Defend loses 344 of 400; at 0.70 the squad keeps building.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "0.75: raid answered"
+     },
+     {
+      "icon": "cross",
+      "label": "0.74: 344 lost"
+     },
+     {
+      "icon": "wrench",
+      "label": "0.70: squad builds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**This is not a fault in the family",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two ways out, Paul's",
+    "caption": "The default stands on the edge, the search can only raise it, and the two ways out are Paul's to choose.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Default on the edge"
+     },
+     {
+      "icon": "arrow",
+      "label": "Search can only raise"
+     },
+     {
+      "icon": "lock",
+      "label": "A floor at 0.75"
+     },
+     {
+      "icon": "shield",
+      "label": "Or a raid rule"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What was built** (treadcore, LR 157",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four choices at the table's end",
+    "caption": "Four choices, each follows w_smooth, off or on; at the defaults no game plays differently.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Four choices added"
+     },
+     {
+      "icon": "list",
+      "label": "Follow, off, or on"
+     },
+     {
+      "icon": "check",
+      "label": "Defaults: no change"
+     },
+     {
+      "icon": "search",
+      "label": "A/B reads each"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Proved.** `each_part_of_smoothing",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Proved by a test",
+    "caption": "One test proves each part follows w_smooth until its own choice says; treadcore-brain, 178 passed.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Each part follows"
+     },
+     {
+      "icon": "brain",
+      "label": "treadcore-brain"
+     },
+     {
+      "icon": "check",
+      "label": "178 passed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**On treadcore's main since 09:27",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "On main after the check",
+    "caption": "The split went to treadcore's main at 09:27, after the line's check, since a commit earlier would have restarted the proof's pool.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "The check ended"
+     },
+     {
+      "icon": "clock",
+      "label": "09:27: onto main"
+     },
+     {
+      "icon": "loop",
+      "label": "Earlier: pool restarts"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What was built** (`rating`). Once a day",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Once a day, three old mains",
+    "caption": "Once a day, today's defaults against main of three fixed days, on the same seeds every day; it decides nothing.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Once a day"
+     },
+     {
+      "icon": "target",
+      "label": "28 Oct, 2 Nov, 6 Nov"
+     },
+     {
+      "icon": "dice",
+      "label": "The same seeds"
+     },
+     {
+      "icon": "list",
+      "label": "Rows, no promotion"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it is not.** A dial the old main",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the yardstick is not",
+    "caption": "It is today's code with that day's numbers, not that day's game, and no page draws it yet.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Today's code, old numbers"
+     },
+     {
+      "icon": "cross",
+      "label": "Not that day's game"
+     },
+     {
+      "icon": "eye",
+      "label": "No page yet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The line came off at 09:26.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The bound under the bar",
+    "caption": "The proof's lead with two errors added, +0.18 a seat, under the 0.25 a generation is worth.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "Lead + 2 errors",
+      "value": 0.18
+     },
+     {
+      "label": "A generation's worth",
+      "value": 0.25
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The line comes off",
+    "caption": "Ten promotions orphaned, the branch set to main, the fleet building main, and treadcore's main changed at 09:27.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Ten orphaned"
+     },
+     {
+      "icon": "map",
+      "label": "Branch set to main"
+     },
+     {
+      "icon": "server",
+      "label": "Fleet builds main"
+     },
+     {
+      "icon": "clock",
+      "label": "09:27: split, floor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The yardstick.** Its first round",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The yardstick's first round",
+    "caption": "Fifteen reads of 400 seeds, in the queue as this was written: the line as it stood against the three mains.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "Fifteen reads of 400"
+     },
+     {
+      "icon": "clock",
+      "label": "In the queue"
+     },
+     {
+      "icon": "target",
+      "label": "Line against three mains"
+     }
+    ]
+   }
+  ]
+ }
+]

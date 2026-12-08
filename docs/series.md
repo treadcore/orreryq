@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 46 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 21 read-alongs are made, 17.0 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 47 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 21 read-alongs are made, 17.0 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 46 in the form, 21 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 47 in the form, 21 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -52,7 +52,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-13 | [Old Decisions, Reopened](reopened-lab-report.html) | The fleet | not yet | not yet |  |
 | 2026-11-13 | [The Loop Closed](loop-lab-report.html) | The fleet | not yet | not yet |  |
 | 2026-11-13 | [Always Forward](forward-lab-report.html) | The brain | not yet | not yet |  |
-| 2026-11-13 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | not yet | not yet |  |
+| 2026-11-13 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | given | being made |  |
 | 2026-11-13 | [Watching a Design Go Live](deployed-lab-report.html) | The brain | given | being made |  |
 | 2026-11-13 | [Every Block Checked Before the Next Joins](checked-lab-report.html) | The brain | given | being made |  |
 | 2026-11-08 | [Every Part's Firmware Across the Fleet](firmware-lab-report.html) | The machines | given | being made |  |
@@ -61,7 +61,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-07 | [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html) | The machines | given | being made |  |
 | 2026-11-07 | [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html) | The machines | given | being made |  |
 | 2026-11-07 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | given | being made |  |
-| 2026-11-07 | [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html) | The machines | given | being made |  |
+| 2026-11-07 | [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html) | The machines | given | being made | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-11-06 | [Round the Corner: Passing a Maze](round-corner-lab-report.html) | The brain | given | being made |  |
 | 2026-11-06 | [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html) | The fleet | given | being made |  |
 | 2026-11-06 | [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html) | The brain | given | being made |  |
@@ -303,7 +303,7 @@ How every report becomes a film and a read-along: the drawings, the voices, the 
 1. [Seeing the Brain Grow: the First Montage](visual-lab-report.html). How a film of crucible's champions came to show each network thinking in its corners, and what every screen of orrery and the game looked like on 4 November. Watch first: [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Five Views of a Growing Brain](analysis-lab-report.html). Video: being made.
 2. [Three Generations of the Line, Filmed](line-film-lab-report.html). How the day's three generations of the game's brain went from question to commit and waited for main, and how montage 4 shows them, with 128 duels a chapter that are really different and every wire in its node's color. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Seeing the Brain Grow: the First Montage](visual-lab-report.html), [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html). Video: being made.
 3. [Every Generation on Film](full-card-lab-report.html). How the maze home went to the fleet, with one wall rule in both games, a full card, a camp of rewards, every new generation filmed, and a page that scrolls itself into a video. Watch first: [Three Generations of the Line, Filmed](line-film-lab-report.html), [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html), [Round the Corner: Passing a Maze](round-corner-lab-report.html). Video: being made.
-4. [A Film Beside Every Report](film-lab-report.html). How one storyboard file became a film of 12 minutes 44 seconds twice, drawn and in Blender, timed by its own words, and why every lab report now gets a film beside it. Watch first: [Three Generations of the Line, Filmed](line-film-lab-report.html), [Always Forward](forward-lab-report.html), [Where the Seeds Went](seeds-lab-report.html). Video: not yet.
+4. [A Film Beside Every Report](film-lab-report.html). How one storyboard file became a film of 12 minutes 44 seconds twice, drawn and in Blender, timed by its own words, and why every lab report now gets a film beside it. Watch first: [Three Generations of the Line, Filmed](line-film-lab-report.html), [Always Forward](forward-lab-report.html), [Where the Seeds Went](seeds-lab-report.html). Video: being made.
 5. [Three Lineages, One Page](demonstrations-lab-report.html). Three Lineages, One Page: Every Project's Generations on One Timeline, a Colour Chart of What Changed, a Net Lit by Its Own Play, and a Register of Parliament Chess's Demonstrations. Video: not yet.
 6. [Everything Read](everything-read-lab-report.html). Everything Read: The Page Read Aloud as It Scrolls, Every Film Zoomed to Full Screen in Its Own Voice, the Read-Along as the Standard, and This Report Read by Its Own Method. Video: 33:25.
 7. [A Voice for Every Film](voice-lab-report.html). A Voice for Every Film: Three Small Engines on an M1, Captions Spoken at Their Own Seconds, Moves Called in Full, and a Dependency for Every Export. Video: not yet.
@@ -410,7 +410,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 59 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | orrery | 2026-11-05 | 30, 58, 35 | being made |
 | 60 | [Round the Corner: Passing a Maze](round-corner-lab-report.html) | The brain | orrery | 2026-11-06 | 38, 59 | being made |
 | 61 | [Every Generation on Film](full-card-lab-report.html) | The films and the reports | orrery | 2026-11-06 | 59, 38, 60 | being made |
-| 62 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 59, 5, 6 | not yet |
+| 62 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 59, 5, 6 | being made |
 | 63 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | orrery | 2026-11-26 |  | not yet |
 | 64 | [Everything Read](everything-read-lab-report.html) | The films and the reports | orrery | 2026-12-06 |  | 33:25 |
 | 65 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | orrery | 2026-12-06 |  | not yet |

@@ -1,0 +1,1781 @@
+{
+ "name": "checked",
+ "category": "the-brain",
+ "series_title": "Every Block Checked Before the Next Joins",
+ "one_line": "How the training line was made to settle before it grows, take off a block that fails, move one dial at a time, and measure itself against a fixed yardstick.",
+ "prereqs": [
+  "whole-line",
+  "duty-cycle",
+  "forward"
+ ],
+ "keywords": [
+  "sequential testing",
+  "confirmation before commitment",
+  "orphaned blocks",
+  "one-factor-at-a-time",
+  "factorial confounding",
+  "tie-breaking",
+  "fixed benchmark",
+  "continuous delivery"
+ ],
+ "tldr": "Of 37 line heads the proof had read, 28 were left after a median 1,600 seeds, where a true +0.25 takes about 9,400 to show; so the line now settles for 9,600 seeds before it grows, and a block that fails its check comes off. On the first day the line's ten generations read −0.02 ± 0.10 over main in 10,400 seeds and came off at 09:26.",
+ "question": "Was the line abandoning its blocks before they could be checked, and what makes every block checked before the next one joins?",
+ "summary": "Always Forward found that the line had made ten generations since 6 November and gained nothing. Of 37 line heads the proof had read, 28 were left when a generation moved the head, after a median 1,600 seeds, where a true +0.25 against a seed's swing of 8.1 takes (3 × 8.1 ÷ 0.25)² ≈ 9,400 seeds to show at z 3; 91% of the proof's seeds went to heads that were left. Nine things were built on 13 November. The line settles: no generation joins until the proof has read its head 9,600 seeds, six reads of 400 at a time. A head whose lead, with two errors added, is still under 0.25 a seat comes off: its promotions are orphaned and the fleet builds main again. A refusal by the trade rule is kept until the rule moves. Trials that move three or four dials were 7,100 of 8,133 first reads, and their true gains spread 0.25 to 0.29 a seat, against 1.15 for one dial; a one-dial sweep now repeats, a step nearer each round, and takes half of each generation's new trials. The w_smooth dial was split into four choices; a fixed yardstick reads today's defaults against three old mains on the same 2,000 seeds every day; a second lane took saskatchewan from 1,813 to about 2,700 seeds an hour; the iMac keeps only its own jobs; the held-out bar is back at z 2.5. The cliff under w_pos_defend is a tie: 400 of 400 runs held at 0.75 and 56 at 0.74. On the first day the line's ten generations read −0.02 ± 0.10 over main in 10,400 seeds, +0.18 with two errors added, and came off at 09:26.",
+ "passes": [
+  {
+   "text": "Many computers play a game over and over to teach a tank's brain to play better. When they find a small change that seems to help, they stack it on, like a block on a tower. But they kept stacking new blocks before anyone had looked long enough at the last one, so a tower of ten blocks had grown and was no better than before. Now the computers must look at each block for a long time before the next one goes on. If a block does not help, it comes off, and the tower goes back to the last good one. They also try turning one knob at a time, so they can tell which knob helped. And once a day they test today's brain against the same old brains, on the same games, like measuring a child against the same mark on the door.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A tower of blocks, each one checked",
+     "caption": "The big picture: the computers add a change as a block, look at it long enough, and take it off if it does not help.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "A tank's brain learns"
+      },
+      {
+       "icon": "box",
+       "label": "Each change is a block"
+      },
+      {
+       "icon": "eye",
+       "label": "Look long at each block"
+      },
+      {
+       "icon": "cross",
+       "label": "A bad block comes off"
+      },
+      {
+       "icon": "check",
+       "label": "Good blocks stay"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "One knob at a time, and a mark on the door",
+     "caption": "A second picture: turn one knob at a time to know which one helped, and measure against the same old brains every day.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "Many knobs at once: a guess"
+      },
+      {
+       "icon": "gear",
+       "label": "One knob at a time"
+      },
+      {
+       "icon": "target",
+       "label": "The same test every day"
+      },
+      {
+       "icon": "chart",
+       "label": "Better than last week?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The search reads trials, changes to the game brain's dials, in many seeded games. A trial that wins becomes a generation on the line, a branch ahead of treadcore's main; the proof reads the line's head against main, and when the head is proved, main moves. But a new generation moved the head before the proof had read it long enough: 28 of 37 heads were left after a median 1,600 seeds, where a real gain of a quarter point a seat needs about 9,400. Now the line settles: no generation joins until the proof has read its head 9,600 seeds. Then the head is proved and goes to main; or refused, and the line comes off, its promotions orphaned and the fleet building main again; or read on. Half of each generation's new trials now move one dial at a time, and a fixed yardstick reads today's defaults against three old mains every day.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the line, and for what",
+     "caption": "UML use cases, the outside: Paul, the planner, the fleet and treadcore's main, and what each uses the line and its proof for.",
+     "system": "the line and its proof",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      },
+      {
+       "id": "main",
+       "label": "treadcore main",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask for the changes"
+      },
+      {
+       "id": "hold",
+       "label": "Hold the line to settle"
+      },
+      {
+       "id": "off",
+       "label": "Take a failed line off"
+      },
+      {
+       "id": "read",
+       "label": "Read the head 9,600 seeds"
+      },
+      {
+       "id": "dial",
+       "label": "Read one dial at a time"
+      },
+      {
+       "id": "yard",
+       "label": "Read the yardstick daily"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "planner",
+       "hold"
+      ],
+      [
+       "planner",
+       "off"
+      ],
+      [
+       "fleet",
+       "read"
+      ],
+      [
+       "fleet",
+       "dial"
+      ],
+      [
+       "main",
+       "yard"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A generation's road under the new rule",
+     "caption": "UML activity, one level in: once a generation joins, no other joins until the proof has read the head, and it is proved, refused, or read on.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a generation joins",
+       "kind": "start"
+      },
+      {
+       "id": "hold",
+       "label": "no other joins",
+       "sub": "the line settles",
+       "kind": "action"
+      },
+      {
+       "id": "proof",
+       "label": "proof reads the head",
+       "sub": "six reads of 400",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "verdict?",
+       "kind": "decision"
+      },
+      {
+       "id": "push",
+       "label": "main moves",
+       "sub": "proved, z 3",
+       "kind": "action"
+      },
+      {
+       "id": "off",
+       "label": "line comes off",
+       "sub": "bound under 0.25",
+       "kind": "action"
+      },
+      {
+       "id": "on",
+       "label": "read on",
+       "sub": "to 19,200 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the next may join",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "hold"
+      },
+      {
+       "from": "hold",
+       "to": "proof"
+      },
+      {
+       "from": "proof",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "push",
+       "label": "proved"
+      },
+      {
+       "from": "d",
+       "to": "off"
+      },
+      {
+       "from": "d",
+       "to": "on",
+       "label": "neither"
+      },
+      {
+       "from": "push",
+       "to": "e"
+      },
+      {
+       "from": "off",
+       "to": "e"
+      },
+      {
+       "from": "on",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A true gain δ against a seed's swing σ shows at z only after n ≈ (z × σ ÷ δ)² seeds, n the seeds read and z the bar: (3 × 8.1 ÷ 0.25)² ≈ 9,400; heads were left at a median 1,600. So settling() holds auto_promote() until the head has N = 9,600 seeds, read six line_proof() jobs of 400 at a time. With μ the head's pooled lead over main and e its standard error, a head is proved when z = μ ÷ e ≥ 3; refused, and taken off by orphan(), when μ + 2 × e < g, where g = MIN_GAIN = 0.25 a seat; otherwise read on to 2 × N = 19,200 seeds. On the first day μ + 2 × e = −0.02 + 2 × 0.10 = +0.18. The posture auction takes the largest v = w × s, weight w times score s: Defend's 0.75 only ties the building posture's.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The planner's parts, and what each hands the next",
+     "caption": "UML components, two levels in: the planner's functions that hold the line, read its head, and take it off, and what each hands the next.",
+     "system": "orrery's planner",
+     "parts": [
+      {
+       "id": "auto",
+       "label": "auto_promote()",
+       "sub": "treadcore.py"
+      },
+      {
+       "id": "settle",
+       "label": "settling()",
+       "sub": "SETTLE_SEEDS 9,600"
+      },
+      {
+       "id": "proof",
+       "label": "line_proof()",
+       "sub": "six reads of 400"
+      },
+      {
+       "id": "orphan",
+       "label": "orphan()",
+       "sub": "MIN_GAIN 0.25"
+      },
+      {
+       "id": "branch",
+       "label": "the line's branch",
+       "sub": "set to main"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "builds main again"
+      }
+     ],
+     "links": [
+      {
+       "from": "auto",
+       "to": "settle",
+       "label": "asks"
+      },
+      {
+       "from": "settle",
+       "to": "proof",
+       "label": "hold"
+      },
+      {
+       "from": "proof",
+       "to": "orphan",
+       "label": "lead"
+      },
+      {
+       "from": "orphan",
+       "to": "branch",
+       "label": "reset"
+      },
+      {
+       "from": "orphan",
+       "to": "fleet",
+       "label": "rebuild"
+      }
+     ],
+     "formulas": [
+      [
+       "n ≈ (zσ ÷ δ)² = (3 × 8.1 ÷ 0.25)² ≈ 9,400",
+       "seeds a true +0.25 needs to show at z 3"
+      ],
+      [
+       "3,200 + 3 × 6 × 400 = 10,400",
+       "seeds by 09:26: three rounds of six reads"
+      ],
+      [
+       "−0.02 + 2 × 0.10 = +0.18 < 0.25",
+       "the first day's bound: the line comes off"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A line head's states under the new rule",
+     "caption": "UML state machine, the innermost level: a head settles, and is proved, orphaned, or read on and then let go.",
+     "states": [
+      {
+       "id": "grow",
+       "label": "growing",
+       "initial": true
+      },
+      {
+       "id": "settle",
+       "label": "settling"
+      },
+      {
+       "id": "proved",
+       "label": "proved: to main",
+       "final": true
+      },
+      {
+       "id": "off",
+       "label": "orphaned",
+       "final": true
+      },
+      {
+       "id": "on",
+       "label": "read on"
+      },
+      {
+       "id": "go",
+       "label": "let go",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "grow",
+       "to": "settle",
+       "label": "joins"
+      },
+      {
+       "from": "settle",
+       "to": "proved",
+       "label": "z ≥ 3"
+      },
+      {
+       "from": "settle",
+       "to": "off",
+       "label": "μ + 2e < 0.25"
+      },
+      {
+       "from": "settle",
+       "to": "on",
+       "label": "neither"
+      },
+      {
+       "from": "on",
+       "to": "go",
+       "label": "19,200 seeds"
+      }
+     ],
+     "formulas": [
+      [
+       "z = μ ÷ e ≥ 3",
+       "proved: the head's lead over its standard error"
+      ],
+      [
+       "μ + 2e < g = 0.25",
+       "refused: orphan() takes the line off"
+      ],
+      [
+       "2N = 2 × 9,600 = 19,200",
+       "undecided: read on, then let go"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "What was measured, and how. Every line head the proof read from 1 to 13 November, with the seeds it had been read when it passed or was left and its z then (Table I). Every first read since 6 November against the defaults, by how many dials the trial moved, with the spread of the true gains past their noise and the held-out reads (Table II). The census processes on saskatchewan, sampled every five seconds for a minute, and its seeds an hour from 04:00 to 07:30 against the first minutes with two lanes; the trial reads on the iMac and on macmini. And the family \"a raid on the held ground\" read across w_pos_defend on saskatchewan's build, 400 runs a value (Table III). The report's own script, checked.py, reads the queue and writes the numbers and the figures.",
+  "table": {
+   "head": [
+    "Measured",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Line heads the proof read, 1 to 13 November",
+     "37: 9 passed, 28 left"
+    ],
+    [
+     "Seeds read when a head was left",
+     "a median 1,600 (1.3 hours)"
+    ],
+    [
+     "Seeds a true +0.25 needs to show at z 3",
+     "(3 × 8.1 ÷ 0.25)² ≈ 9,400"
+    ],
+    [
+     "First reads moving three or four dials",
+     "7,100 of 8,133"
+    ],
+    [
+     "Spread of true gains: one dial; three; four",
+     "1.15; 0.25; 0.29"
+    ],
+    [
+     "Raid family held of 400: w_pos_defend 0.75; 0.74 to 0.65; 0.60 to 0.40; 0.375",
+     "400; 56; 29; 0"
+    ],
+    [
+     "saskatchewan's seeds an hour: one lane; two",
+     "1,813; about 2,700"
+    ],
+    [
+     "The line's proof at 09:26",
+     "−0.02 ± 0.10 over main in 10,400 seeds"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "title": "The z a true +0.25 reaches, by seeds read",
+    "caption": "Simulation: the z a true gain of a quarter point a seat is expected to reach as the proof reads more seeds, against the bar of z 3.",
+    "x_label": "seeds read",
+    "y_label": "expected z",
+    "series": [
+     {
+      "label": "true +0.25, swing 8.1",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        800,
+        0.87
+       ],
+       [
+        1600,
+        1.23
+       ],
+       [
+        3200,
+        1.75
+       ],
+       [
+        6400,
+        2.47
+       ],
+       [
+        9600,
+        3.02
+       ],
+       [
+        13600,
+        3.6
+       ],
+       [
+        19200,
+        4.28
+       ]
+      ]
+     },
+     {
+      "label": "the bar, z 3",
+      "points": [
+       [
+        0,
+        3
+       ],
+       [
+        19200,
+        3
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "Runs held of 400, by w_pos_defend",
+    "caption": "Test data: the raid family's runs held of 400 at every value of the sweep, from 0.375 up to the default 0.75.",
+    "x_label": "w_pos_defend",
+    "y_label": "runs held of 400",
+    "series": [
+     {
+      "label": "held of 400",
+      "points": [
+       [
+        0.375,
+        0
+       ],
+       [
+        0.4,
+        29
+       ],
+       [
+        0.425,
+        29
+       ],
+       [
+        0.45,
+        29
+       ],
+       [
+        0.475,
+        29
+       ],
+       [
+        0.5,
+        29
+       ],
+       [
+        0.525,
+        29
+       ],
+       [
+        0.55,
+        29
+       ],
+       [
+        0.575,
+        29
+       ],
+       [
+        0.6,
+        29
+       ],
+       [
+        0.65,
+        56
+       ],
+       [
+        0.7,
+        56
+       ],
+       [
+        0.71,
+        56
+       ],
+       [
+        0.72,
+        56
+       ],
+       [
+        0.73,
+        56
+       ],
+       [
+        0.74,
+        56
+       ],
+       [
+        0.75,
+        400
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a simulation: the report's own n ≈ (z × σ ÷ δ)² turned round, z = δ × √n ÷ σ, run forward over the seeds a proof reads, with δ = 0.25, the gain a generation is worth, and σ = 8.1, a seed's swing. It crosses the bar of z 3 near 9,400 seeds; at 1,600 seeds, the median at which heads were left, it is about 1.2. Fig. T2 is not a simulation: it is a replay of the sweep behind Table III, every value read, from the report's own data."
+ },
+ "sections": [
+  {
+   "heading": "I. The instructions",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked for, after Always Forward",
+     "caption": "The big picture of Section I: Paul read Always Forward and asked for blocks kept longer, one dial at a time, failed blocks removed, and a yardstick.",
+     "panels": [
+      {
+       "icon": "book",
+       "label": "Always Forward: no gain"
+      },
+      {
+       "icon": "person",
+       "label": "Blocks abandoned too often?"
+      },
+      {
+       "icon": "gear",
+       "label": "One dial at a time?"
+      },
+      {
+       "icon": "cross",
+       "label": "Remove a block that fails"
+      },
+      {
+       "icon": "target",
+       "label": "A fixed yardstick"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The instructions, in the order given",
+     "caption": "UML activity of the morning: build steps one and two, analyze the claims, agree the order, then build and write the report.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Always Forward read",
+       "kind": "start"
+      },
+      {
+       "id": "a1",
+       "label": "build 1 and 2",
+       "sub": "commit, push",
+       "kind": "action"
+      },
+      {
+       "id": "a2",
+       "label": "analyze abandoned blocks",
+       "kind": "action"
+      },
+      {
+       "id": "a3",
+       "label": "one parameter at a time?",
+       "kind": "action"
+      },
+      {
+       "id": "a4",
+       "label": "the order proposed",
+       "kind": "action"
+      },
+      {
+       "id": "a5",
+       "label": "remove a block that fails",
+       "sub": "the fixed yardstick",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "write the lab report",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "a3"
+      },
+      {
+       "from": "a3",
+       "to": "a4"
+      },
+      {
+       "from": "a4",
+       "to": "a5"
+      },
+      {
+       "from": "a5",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. A second lane on a machine",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why a census leaves cores idle",
+     "caption": "The big picture of Section II: a census is as long as its slowest share, so cores wait, and a second lane fills them.",
+     "panels": [
+      {
+       "icon": "cpu",
+       "label": "Seeds split over every core"
+      },
+      {
+       "icon": "clock",
+       "label": "Slowest share sets the length"
+      },
+      {
+       "icon": "queue",
+       "label": "Idle between jobs, in tails"
+      },
+      {
+       "icon": "server",
+       "label": "A second lane fills the cores"
+      }
+     ]
+    },
+    {
+     "kind": "line",
+     "title": "Census processes on saskatchewan, a minute",
+     "caption": "Test data of Section II: census processes running on saskatchewan's 24 threads, sampled every five seconds for a minute.",
+     "x_label": "seconds",
+     "y_label": "census processes",
+     "series": [
+      {
+       "label": "census processes",
+       "points": [
+        [
+         0,
+         3
+        ],
+        [
+         5,
+         2
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         15,
+         0
+        ],
+        [
+         20,
+         0
+        ],
+        [
+         25,
+         8
+        ],
+        [
+         30,
+         6
+        ],
+        [
+         35,
+         4
+        ],
+        [
+         40,
+         4
+        ],
+        [
+         45,
+         17
+        ],
+        [
+         50,
+         17
+        ],
+        [
+         55,
+         17
+        ]
+       ]
+      },
+      {
+       "label": "24 threads",
+       "points": [
+        [
+         0,
+         24
+        ],
+        [
+         55,
+         24
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The held-out bar",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The held-out bar, back at z 2.5",
+     "caption": "Section III: two values in the queue set the held-out bar at z 2.5, and the ratchet cannot lower it past that.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "ease_max, ease_now: 0.5"
+      },
+      {
+       "icon": "target",
+       "label": "Held-out read: z 2.5"
+      },
+      {
+       "icon": "lock",
+       "label": "The ratchet cannot go lower"
+      },
+      {
+       "icon": "list",
+       "label": "On the Values page"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The bars a read must reach",
+     "caption": "The two bars in this report: a held-out read passes at z 2.5, and the line's proof at z 3.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "held-out read, z",
+       "value": 2.5
+      },
+      {
+       "label": "the line's proof, z",
+       "value": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Blocks abandoned",
+   "after": "*Table I. The proof's heads",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The proof's heads, 1 to 13 November",
+     "caption": "Table I drawn: of 37 heads, 9 passed and 28 were left when a generation moved the head, 4 of them past z 2.",
+     "unit": "heads",
+     "bars": [
+      {
+       "label": "passed, main moved",
+       "value": 9
+      },
+      {
+       "label": "left when the head moved",
+       "value": 28,
+       "note": "median 1,600 seeds"
+      },
+      {
+       "label": "left past z 2",
+       "value": 4,
+       "note": "800 to 13,600 seeds"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A head's life before the new rule",
+     "caption": "UML state, the old way: a head was read until it passed, or until a generation moved it and the proof's pool began again.",
+     "states": [
+      {
+       "id": "new",
+       "label": "a new head",
+       "initial": true
+      },
+      {
+       "id": "read",
+       "label": "read by the proof"
+      },
+      {
+       "id": "passed",
+       "label": "passed: main moves",
+       "final": true
+      },
+      {
+       "id": "left",
+       "label": "left: head moved"
+      },
+      {
+       "id": "pool",
+       "label": "pool begins again",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "new",
+       "to": "read",
+       "label": "proof asked"
+      },
+      {
+       "from": "read",
+       "to": "passed",
+       "label": "z 3"
+      },
+      {
+       "from": "read",
+       "to": "left",
+       "label": "new generation"
+      },
+      {
+       "from": "left",
+       "to": "pool"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. A block that fails comes off",
+   "after": "- each of its promotions is marked",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "What orphan() does",
+     "caption": "UML activity of Section V: a head read its seeds whose bound is under 0.25 is orphaned, the branch reset, and main built again.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "head read 9,600 seeds",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "lead + 2 errors < 0.25?",
+       "kind": "decision"
+      },
+      {
+       "id": "mark",
+       "label": "promotions orphaned",
+       "kind": "action"
+      },
+      {
+       "id": "branch",
+       "label": "branch set to main",
+       "kind": "action"
+      },
+      {
+       "id": "build",
+       "label": "fleet builds main",
+       "kind": "action"
+      },
+      {
+       "id": "other",
+       "label": "proved, or read on",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "main untouched",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "mark",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "other",
+       "label": "no"
+      },
+      {
+       "from": "mark",
+       "to": "branch"
+      },
+      {
+       "from": "branch",
+       "to": "build"
+      },
+      {
+       "from": "build",
+       "to": "e"
+      },
+      {
+       "from": "other",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Every node checks a block",
+     "caption": "The idea borrowed from Bitcoin: every node checks a block, and one that fails is orphaned; the line now does the same.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "A block is offered"
+      },
+      {
+       "icon": "network",
+       "label": "Every node checks it"
+      },
+      {
+       "icon": "cross",
+       "label": "One that fails: orphaned"
+      },
+      {
+       "icon": "check",
+       "label": "The chain goes on from main"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. A refusal is kept",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The same candidate, refused again and again",
+     "caption": "Section VI: the strongest older candidate was asked again each time and refused each time; now its refusal is kept.",
+     "panels": [
+      {
+       "icon": "trophy",
+       "label": "Strongest older candidate"
+      },
+      {
+       "icon": "cross",
+       "label": "Refused 13 times"
+      },
+      {
+       "icon": "dice",
+       "label": "56 censuses, 11,382 seeds"
+      },
+      {
+       "icon": "lock",
+       "label": "Kept until the rule moves"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A refusal kept, message by message",
+     "caption": "UML sequence: the trade rule writes its refusal with the rule as it stood, and the planner passes over the trial until the rule moves.",
+     "lifelines": [
+      {
+       "id": "reread",
+       "label": "reread_older()"
+      },
+      {
+       "id": "trade",
+       "label": "trades_away()"
+      },
+      {
+       "id": "state",
+       "label": "planner's state"
+      },
+      {
+       "id": "still",
+       "label": "refused_still()"
+      }
+     ],
+     "messages": [
+      {
+       "from": "reread",
+       "to": "trade",
+       "label": "ask w_smooth 0.525"
+      },
+      {
+       "from": "trade",
+       "to": "state",
+       "label": "refused, with the rule"
+      },
+      {
+       "from": "trade",
+       "to": "reread",
+       "label": "refused",
+       "reply": true
+      },
+      {
+       "from": "reread",
+       "to": "still",
+       "label": "still refused?"
+      },
+      {
+       "from": "still",
+       "to": "state",
+       "label": "rule moved?"
+      },
+      {
+       "from": "still",
+       "to": "reread",
+       "label": "yes: pass over it",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. One dial at a time",
+   "after": "*Table II. Trials by how many dials",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Spread of true gains, by dials moved",
+     "caption": "Table II drawn: trials that move one dial spread 1.15 a seat in true gains; those that move three or four, 0.25 and 0.29.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "1 dial",
+       "value": 1.15,
+       "note": "877 first reads"
+      },
+      {
+       "label": "2 dials",
+       "value": 0.17,
+       "note": "138 first reads"
+      },
+      {
+       "label": "3 dials",
+       "value": 0.25,
+       "note": "3,369 first reads"
+      },
+      {
+       "label": "4 dials",
+       "value": 0.29,
+       "note": "3,731 first reads"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Why three dials at once hide a good move",
+     "caption": "A good move read together with two others that may cancel it: nothing says which dial did what.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "The fit moves 3 or 4 dials"
+      },
+      {
+       "icon": "star",
+       "label": "One good move"
+      },
+      {
+       "icon": "cross",
+       "label": "Two that may cancel it"
+      },
+      {
+       "icon": "search",
+       "label": "Which dial did what?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The cliff",
+   "after": "*Table III. The sweep.",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The posture auction in the raid family",
+     "caption": "UML activity of the cliff: in a raid Defend's value is its weight, and at 0.75 it ties the building posture and wins on the ladder's order.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a raid on the held ground",
+       "kind": "start"
+      },
+      {
+       "id": "score",
+       "label": "Defend's score is 1",
+       "sub": "value: its weight",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Defend's value 0.75?",
+       "kind": "decision"
+      },
+      {
+       "id": "defend",
+       "label": "Defend wins the tie",
+       "sub": "ladder's order",
+       "kind": "action"
+      },
+      {
+       "id": "build",
+       "label": "building posture wins",
+       "kind": "action"
+      },
+      {
+       "id": "raided",
+       "label": "THE HELD GROUND RAIDED",
+       "sub": "29.9 s",
+       "kind": "action"
+      },
+      {
+       "id": "building",
+       "label": "the squad is building",
+       "sub": "from 25 s",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the family's verdict",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "score"
+      },
+      {
+       "from": "score",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "defend",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "build",
+       "label": "below"
+      },
+      {
+       "from": "defend",
+       "to": "raided"
+      },
+      {
+       "from": "build",
+       "to": "building"
+      },
+      {
+       "from": "raided",
+       "to": "e"
+      },
+      {
+       "from": "building",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Runs held of 400 as the dial comes down",
+     "caption": "Table III drawn: 400 runs held at the default 0.75, 56 just below it, 29 lower down, and none at 0.375.",
+     "unit": "held",
+     "bars": [
+      {
+       "label": "0.75, the default",
+       "value": 400
+      },
+      {
+       "label": "0.74 to 0.65",
+       "value": 56,
+       "note": "six values"
+      },
+      {
+       "label": "0.60 to 0.40",
+       "value": 29,
+       "note": "nine values"
+      },
+      {
+       "label": "0.375",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. `w_smooth`, split",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four yes-or-no behaviors above 0.5",
+     "caption": "Section IX: above 0.5, the w_smooth dial turns on four behaviors, each at one place in the Commander's code.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "The turret's confirmation"
+      },
+      {
+       "icon": "tank",
+       "label": "The stance's advance scalar"
+      },
+      {
+       "icon": "box",
+       "label": "Resupply by doctrine alone"
+      },
+      {
+       "icon": "flag",
+       "label": "The rung's confirmation"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The split: one dial, four choices",
+     "caption": "UML components of the split: each behavior asks one function, which follows the dial until its own choice says off or on.",
+     "system": "treadcore, LR 157",
+     "parts": [
+      {
+       "id": "dial",
+       "label": "w_smooth",
+       "sub": "the blend"
+      },
+      {
+       "id": "choices",
+       "label": "four choices",
+       "sub": "off, on, or follow"
+      },
+      {
+       "id": "part",
+       "label": "smooth_part(W)",
+       "sub": "Settings"
+      },
+      {
+       "id": "cmd",
+       "label": "commander.rs",
+       "sub": "four places"
+      },
+      {
+       "id": "ab",
+       "label": "A/B trials",
+       "sub": "orrery"
+      },
+      {
+       "id": "pin",
+       "label": "pinned brain",
+       "sub": "the four at 0"
+      }
+     ],
+     "links": [
+      {
+       "from": "dial",
+       "to": "part",
+       "label": "followed"
+      },
+      {
+       "from": "choices",
+       "to": "part",
+       "label": "off or on"
+      },
+      {
+       "from": "part",
+       "to": "cmd",
+       "label": "answers"
+      },
+      {
+       "from": "ab",
+       "to": "choices",
+       "label": "each alone"
+      },
+      {
+       "from": "pin",
+       "to": "choices",
+       "label": "at 0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. The fixed yardstick",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why a chain of parents is not enough",
+     "caption": "Section X: each read is a child against its parent, which cannot see a week's gain or a loss to the grandparent.",
+     "panels": [
+      {
+       "icon": "people",
+       "label": "Child against parent"
+      },
+      {
+       "icon": "loop",
+       "label": "A chain of those"
+      },
+      {
+       "icon": "cross",
+       "label": "Blind to the grandparent"
+      },
+      {
+       "icon": "target",
+       "label": "Fixed mains, same seeds"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The yardstick's day, message by message",
+     "caption": "UML sequence of a day's yardstick: three old mains read against today's defaults on fixed seeds, the rows kept, a flag raised.",
+     "lifelines": [
+      {
+       "id": "rating",
+       "label": "rating()"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet"
+      },
+      {
+       "id": "rows",
+       "label": "plan/rating.json"
+      },
+      {
+       "id": "flag",
+       "label": "the planner's flag"
+      }
+     ],
+     "messages": [
+      {
+       "from": "rating",
+       "to": "fleet",
+       "label": "today vs 28 Oct, 2 Nov, 6 Nov"
+      },
+      {
+       "from": "rating",
+       "to": "fleet",
+       "label": "five reads of 400, same seeds"
+      },
+      {
+       "from": "fleet",
+       "to": "rating",
+       "label": "lead, error, seeds",
+       "reply": true
+      },
+      {
+       "from": "rating",
+       "to": "rows",
+       "label": "a row for each main"
+      },
+      {
+       "from": "rating",
+       "to": "flag",
+       "label": "the day's reading"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. The first day",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The first day: the line checked and taken off",
+     "caption": "UML sequence of the first day: the line held to settle at 07:50, six proofs at once, and the line taken off at 09:26.",
+     "lifelines": [
+      {
+       "id": "planner",
+       "label": "the planner"
+      },
+      {
+       "id": "proof",
+       "label": "the proof"
+      },
+      {
+       "id": "orphan",
+       "label": "orphan()"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet"
+      }
+     ],
+     "messages": [
+      {
+       "from": "planner",
+       "to": "proof",
+       "label": "07:50: settles first, 3,200 of 9,600"
+      },
+      {
+       "from": "planner",
+       "to": "proof",
+       "label": "six proofs at once"
+      },
+      {
+       "from": "proof",
+       "to": "planner",
+       "label": "−0.02 ± 0.10 in 10,400",
+       "reply": true
+      },
+      {
+       "from": "planner",
+       "to": "orphan",
+       "label": "+0.18 < 0.25"
+      },
+      {
+       "from": "orphan",
+       "to": "planner",
+       "label": "ten promotions orphaned",
+       "reply": true
+      },
+      {
+       "from": "orphan",
+       "to": "fleet",
+       "label": "09:26: build main again"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The line's proof, in seeds read",
+     "caption": "The proof had read 3,200 seeds when the rule went live, needed 9,600 to settle, and stood at 10,400 when the line came off.",
+     "unit": "seeds",
+     "bars": [
+      {
+       "label": "read at 07:50",
+       "value": 3200
+      },
+      {
+       "label": "needed to settle",
+       "value": 9600
+      },
+      {
+       "label": "read at 09:26",
+       "value": 10400
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. What is not built, and what is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is still open",
+     "caption": "Section XII in five pictures: trials dropped early, the pages, a pruned build, the cliff's edge and the second lane's gain.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Trials dropped at 55 seeds"
+      },
+      {
+       "icon": "chart",
+       "label": "A page for the yardstick"
+      },
+      {
+       "icon": "wrench",
+       "label": "A pruned build"
+      },
+      {
+       "icon": "scale",
+       "label": "The cliff: floor or rule"
+      },
+      {
+       "icon": "clock",
+       "label": "The second lane: a day"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who settles what is open",
+     "caption": "UML use cases of what is open: two choices are Paul's, and three the fleet's reads will answer in days.",
+     "system": "what is open",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet's reads",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "edge",
+       "label": "The cliff's edge"
+      },
+      {
+       "id": "maps",
+       "label": "Weight maps by swing"
+      },
+      {
+       "id": "stages",
+       "label": "The stages after 55 seeds"
+      },
+      {
+       "id": "lane",
+       "label": "The second lane's gain"
+      },
+      {
+       "id": "part",
+       "label": "Which part of w_smooth"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "edge"
+      ],
+      [
+       "paul",
+       "maps"
+      ],
+      [
+       "fleet",
+       "stages"
+      ],
+      [
+       "fleet",
+       "lane"
+      ],
+      [
+       "fleet",
+       "part"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIII. How to make it again",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The files that make this report",
+     "caption": "UML components of the report's own making: a script reads the queue, writes the data, and draws the figures and diagrams.",
+     "system": "orrery",
+     "parts": [
+      {
+       "id": "queue",
+       "label": "the queue",
+       "sub": "queue/grove"
+      },
+      {
+       "id": "script",
+       "label": "checked.py",
+       "sub": "--redraw"
+      },
+      {
+       "id": "data",
+       "label": "data.json",
+       "sub": "docs/checked"
+      },
+      {
+       "id": "cliff",
+       "label": "cliff.tsv",
+       "sub": "the sweep"
+      },
+      {
+       "id": "figs",
+       "label": "figures, diagrams",
+       "sub": "three and nine"
+      }
+     ],
+     "links": [
+      {
+       "from": "queue",
+       "to": "script",
+       "label": "read"
+      },
+      {
+       "from": "script",
+       "to": "data",
+       "label": "writes"
+      },
+      {
+       "from": "data",
+       "to": "figs",
+       "label": "drawn"
+      },
+      {
+       "from": "cliff",
+       "to": "figs",
+       "label": "Fig. 3"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Make it again, in four steps",
+     "caption": "To make it again: read the queue, write the data, draw the figures, and run the four checks.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "Read the queue"
+      },
+      {
+       "icon": "document",
+       "label": "Write data.json"
+      },
+      {
+       "icon": "chart",
+       "label": "Draw the figures"
+      },
+      {
+       "icon": "check",
+       "label": "Run the four checks"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "a floor, or a rule. Paul's.",
+   "note": "Section XI says the floor on w_pos_defend went to treadcore's main at 09:27, with the split of w_smooth; this item and Section VIII still give the floor as Paul's to choose, and the Abstract says the cliff was not changed. The two places disagree. The First Morning, of the same day, lists the dial floored at 0.75 among the commits on treadcore's main at 09:27."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**What it did.** Saskatchewan read",
+   "done": "a second lane: about 2,700 seeds an hour",
+   "next": "the iMac's slow reads",
+   "icon": "computer"
+  },
+  {
+   "after": "**Paul's reading was right.**",
+   "done": "heads left long before they could show",
+   "next": "the line settles before it grows",
+   "icon": "clock"
+  },
+  {
+   "after": "The trials are not forgotten.",
+   "done": "a failed line comes off; its trials stay",
+   "next": "the three outcomes of a check",
+   "icon": "check"
+  },
+  {
+   "after": "**The procedure did not adjust one parameter",
+   "done": "three or four dials moved at once",
+   "next": "one dial at a time, round after round",
+   "icon": "gear"
+  },
+  {
+   "after": "*Diagram 7. The posture auction",
+   "done": "the cliff is a tie at 0.75",
+   "next": "why nothing was changed",
+   "icon": "scale"
+  },
+  {
+   "after": "*Diagram 9. The fixed yardstick.",
+   "done": "the yardstick, read once a day",
+   "next": "what it is not",
+   "icon": "target"
+  },
+  {
+   "after": "**The line came off at 09:26.**",
+   "done": "the line came off at 09:26",
+   "next": "the yardstick's first round",
+   "icon": "flag"
+  }
+ ],
+ "update": "Later reports changed parts of this story. The First Morning, the same day, found the removal rule's one fault: a minute after the line came off at 09:26, the planner prepared the ten orphaned promotions again and put the line back, because \"orphaned\" was a state the rest of the code did not know; the line was taken off again at 09:33 and the fix pushed at 09:45. Its list of commits shows two of the things Section XII lists as open already done at 08:46: a Yardstick tab in Orrery, and main built again after a line comes off. From 08:50 a trial's first read was 150 seeds, where it had been 55. Old Decisions, Reopened, the same day, found that boburner's second lane gave nothing, 1,347 seeds an hour before and 1,292 with it, and it was taken out; saskatchewan's gave 1,813 to 2,488 over an hour. The Loop Closed, that evening, gives the yardstick's first rows, the line as it stood at +3.87 ± 0.25 over 28 October's main, +1.57 ± 0.22 over 2 November's and +0.20 ± 0.22 over 6 November's, and the four parts of w_smooth each read alone: no part carries the gain alone. The Orrery Q Process, 19 November, reads the yardstick on: the CPU brain gained 4.35 points a seat over 28 October's main from 13 to 18 November, and had not moved since."
+}

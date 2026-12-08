@@ -193,10 +193,10 @@
    "blocks": 146,
    "films": 37,
    "spoken": 145,
-   "words": 8264
+   "words": 8307
   },
   "page": "orrery/docs/calber-bios-recovery-lab-report.html",
-  "page_built": "2026-12-08 00:30",
+  "page_built": "2026-12-08 01:15",
   "ready": true
  },
  "calber-power-cut": {
@@ -237,10 +237,11 @@
    "blocks": 99,
    "films": 34,
    "spoken": 98,
-   "words": 5143
+   "words": 5230
   },
   "page": "orrery/docs/checked-lab-report.html",
-  "page_built": "2026-12-08 01:13"
+  "page_built": "2026-12-08 01:16",
+  "ready": true
  },
  "copal-machines": {
   "check": {
@@ -425,6 +426,11 @@
   "ready": true
  },
  "duty-cycle": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/duty-cycle/duty-cycle-sheet.png",
+   "text": "duty-cycle-read-along.mp4: ok\n        115:21, 1280x720 at 15 frames a second, h264 yuv420p, 307.7 MB, 356 kbit/s\n        contact sheet, a frame every 230.7 s: /Users/user/code/orrery/output/youtube/duty-cycle/duty-cycle-sheet.png"
+  },
   "film": {
    "made": "2026-12-08 01:05",
    "mb": 307.7,
@@ -496,6 +502,16 @@
    "said": "made before 7 December, one voice",
    "seconds": 2005.5
   }
+ },
+ "film": {
+  "lines": {
+   "blocks": 91,
+   "films": 34,
+   "spoken": 79,
+   "words": 4419
+  },
+  "page": "orrery/docs/film-lab-report.html",
+  "page_built": "2026-12-08 01:16"
  },
  "firmware": {
   "lines": {

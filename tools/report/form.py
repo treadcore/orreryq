@@ -218,7 +218,8 @@ def body_sections(text):
 def plain(s):
     """A heading's words without its Markdown: `code`, **bold**, *italic*, [text](link)."""
     s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
-    return re.sub(r"[`*_]", "", s).strip()
+    # An underscore inside a name is the name's (IX. `w_smooth`, split: the card said "wsmooth", 8 December).
+    return re.sub(r"(?<!\w)_|_(?!\w)", "", re.sub(r"[`*]", "", s)).strip()
 
 
 def section_map(secs, k):
