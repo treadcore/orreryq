@@ -1,0 +1,2946 @@
+{
+ "name": "hearth-soak",
+ "category": "the-house",
+ "series_title": "The Soak: Heat Capacity for the Hours",
+ "one_line": "How full tilt's hot day, the night's cut and the morning's climb showed that, for the hours the hold plans in, the house holds about twice the heat Orrery thought, with the walls as a second, slow store.",
+ "prereqs": [
+  "hearth-response",
+  "hearth-regulation",
+  "hearth-house"
+ ],
+ "keywords": [
+  "heat capacity",
+  "time constant",
+  "thermal mass",
+  "two-store model",
+  "Kalman filter",
+  "energy ledger",
+  "prediction horizon",
+  "fleet as a heater"
+ ],
+ "tldr": "For the hours the hold plans in, the house holds about twice the heat Orrery thought: 12.3 MJ/°C, not 6.85, and last night's time constant was 50.5 hours, not 29.9. A second, slow store, the walls, explains the rest: two stores predict the unseen night and morning to 0.13 °C, against 0.87 °C.",
+ "question": "What do full tilt's hot day, last night's cooling and this morning's recovery say about the house's heat capacity?",
+ "summary": "On 4 December at 20:08 full tilt put the whole fleet to work, 1,271 W on its steady night; the room stood at 27.6 °C, over the hold's ceiling of 27.2 °C, and peaked at 28.5 °C the next evening. At 20:08 on 5 December full tilt ended and the hold shed the fleet to about 360 W; the room fell 2.3 °C, to 25.85 °C at 06:45, and with the fleet back up to 1,142 W it reached its target of 26.7 °C again at 11:35. Orrery's one store, at 6.85 MJ/°C, got all three wrong: a rise of 0.11 °C an hour on a night that stood still, a fall of 0.454 °C an hour where the room fell 0.256, and a climb of 18 hours that took 4.8. Scored 1 to 12 hours ahead instead of 10 minutes, the one store's heat capacity is 12.3 MJ/°C (13.2 on the whole record), a time constant of 54 hours; last night alone gives 11.6 to 12.2 MJ/°C by three hand methods, and τ = 50.5 hours. Two stores, the room at 11.3 MJ/°C and the walls at 163 MJ/°C joined by 336 W/°C, predict the night and morning they never saw to 0.13 °C rms, against 0.87 °C for Orrery's figures. The walls drank 494 W at the end of full tilt and gave 333 W back at dawn, and the morning's fast climb also needed about 270 W of heat nothing reads. The hold's figures were left for Paul to decide.",
+ "passes": [
+  {
+   "text": "Our house has its heater off: its computers keep it warm, the way a tap fills a tub. The warmth leaks out through the walls like water through a hole, and the tub's width is how much warmth the house can hold. One day every computer ran, and the room got too warm. Then the helper that runs them turned most of them off, and the room cooled all night. In the morning it turned them back on, and the room warmed again. The room cooled more slowly, and warmed back faster, than the helper expected. The tub is wider than it thought, and there is a big sponge in it: the walls and the floor. The sponge soaked up warmth on the hot day and gave it back in the cold night, and in the morning a waking house added warmth of its own.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Forty hours of a house warmed by computers",
+     "caption": "The big picture: a hot day with every computer running, a cool night with most of them off, a warm morning, and the walls as a sponge.",
+     "panels": [
+      {
+       "icon": "house",
+       "label": "A house warmed by computers"
+      },
+      {
+       "icon": "flame",
+       "label": "A hot day: all running"
+      },
+      {
+       "icon": "snow",
+       "label": "The night: most turned off"
+      },
+      {
+       "icon": "sun",
+       "label": "The morning: warm again"
+      },
+      {
+       "icon": "box",
+       "label": "The walls: a big sponge"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the helper thought, and what it found",
+     "caption": "A second picture: the helper thought the tub was narrow; the night and the morning showed a wider tub with a sponge in it.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "Thought: a narrow tub"
+      },
+      {
+       "icon": "clock",
+       "label": "Guessed: fast cooling, slow warming"
+      },
+      {
+       "icon": "check",
+       "label": "Found: twice as wide"
+      },
+      {
+       "icon": "box",
+       "label": "Found: a sponge, the walls"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The house's own heating is off: the fleet of computers is its heater, and Orrery's hold sets the fleet's watts to keep the room at 26.7 °C. The hold plans with figures fitted every day: the heat the house stores for each degree, the heat it loses for each degree over the outside, the heat nothing reads, and the sun. On 4 December full tilt ran every machine for a day, and the room went over its ceiling. At 20:08 on 5 December full tilt ended, the hold cut the fleet to about 360 W, and from 02:35 it added back, to 1,142 W by the morning. Those were three experiments. The daily fit scores its figures ten minutes ahead; scored one to twelve hours ahead, the stored heat comes out about twice as large, 12.3 MJ/°C instead of 6.85. A second, slow store, the walls, predicts the unseen night and morning best: 0.13 °C off, against 0.87.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the house's figures, and for what",
+     "caption": "UML use cases, the outside: Paul, the hold, the daily fit and this report's program, and what each does with the house's figures.",
+     "system": "the house's heat figures",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "hold",
+       "label": "the hold",
+       "side": "left"
+      },
+      {
+       "id": "fit",
+       "label": "the daily fit",
+       "side": "right"
+      },
+      {
+       "id": "soak",
+       "label": "hearth_soak.py",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "decide",
+       "label": "Decide the hold's C"
+      },
+      {
+       "id": "plan",
+       "label": "Plan the fleet's watts"
+      },
+      {
+       "id": "fit10",
+       "label": "Fit 10 minutes ahead"
+      },
+      {
+       "id": "hours",
+       "label": "Score 1 to 12 h ahead"
+      },
+      {
+       "id": "two",
+       "label": "Fit two stores"
+      },
+      {
+       "id": "pred",
+       "label": "Predict night, morning"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "decide"
+      ],
+      [
+       "hold",
+       "plan"
+      ],
+      [
+       "fit",
+       "fit10"
+      ],
+      [
+       "soak",
+       "hours"
+      ],
+      [
+       "soak",
+       "two"
+      ],
+      [
+       "soak",
+       "pred"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Forty hours, three experiments, one question",
+     "caption": "UML activity, one level in: full tilt, the cut and the climb back, then the one question, which heat capacity fits the hours.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "4 Dec 20:08: full tilt",
+       "kind": "start"
+      },
+      {
+       "id": "flat",
+       "label": "Room flat all night",
+       "kind": "action",
+       "sub": "27.6 °C at 1,271 W"
+      },
+      {
+       "id": "cut",
+       "label": "5 Dec 20:08: cut",
+       "kind": "action",
+       "sub": "to about 360 W"
+      },
+      {
+       "id": "fall",
+       "label": "Room falls 2.3 °C",
+       "kind": "action",
+       "sub": "25.85 °C at 06:45"
+      },
+      {
+       "id": "back",
+       "label": "Hold adds back",
+       "kind": "action",
+       "sub": "from 02:35; 1,142 W"
+      },
+      {
+       "id": "q",
+       "label": "Which C fits the hours?",
+       "kind": "decision"
+      },
+      {
+       "id": "one",
+       "label": "One store: 12.3 MJ/°C",
+       "kind": "action",
+       "sub": "scored 1 to 12 h"
+      },
+      {
+       "id": "two",
+       "label": "Two stores",
+       "kind": "action",
+       "sub": "0.13 °C miss"
+      },
+      {
+       "id": "e",
+       "label": "For Paul to decide",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "flat"
+      },
+      {
+       "from": "flat",
+       "to": "cut"
+      },
+      {
+       "from": "cut",
+       "to": "fall"
+      },
+      {
+       "from": "fall",
+       "to": "back"
+      },
+      {
+       "from": "back",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "one",
+       "label": "one store"
+      },
+      {
+       "from": "q",
+       "to": "two",
+       "label": "two stores"
+      },
+      {
+       "from": "one",
+       "to": "e"
+      },
+      {
+       "from": "two",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "One store: C dT/dt = P + P₀ + S·sun − UA (T − T_o), where C is the heat capacity, T the room, T_o the outside, P the fleet's watts, P₀ the heat nothing reads, S the sun's watts an index, UA the loss a degree; T heads for T_ss, with τ = C/UA. With T₁ and T₂ the room at 23:15 and 02:25, Δt = 3.167 h, ln the natural log, τ = Δt / ln[(T₁ − T_ss)/(T₂ − T_ss)] = 3.167 / ln(13.99/13.14) = 50.5 h, so C = τ·UA = 11.6 MJ/°C. Two stores, M the walls' temperature: C_a dT/dt = Φ − UA (T − T_o) − H (T − M) and C_m dM/dt = H (T − M), C_a and C_m their capacities, Φ the heat in, H the conductance between: C_a = 11.3, C_m = 163 MJ/°C and H = 336 W/°C give time constants 7.5 hours and 37 days.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts: the record, the fits, the numbers",
+     "caption": "UML components, two levels in: the record and the hold's fit feed this report's program, which asks the capacities again.",
+     "parts": [
+      {
+       "id": "rec",
+       "label": "record.tsv",
+       "sub": "a line every 10 min"
+      },
+      {
+       "id": "orr",
+       "label": "fit-orrery.json",
+       "sub": "the hold's fit, 09:24"
+      },
+      {
+       "id": "soak",
+       "label": "hearth_soak.py",
+       "sub": "scored 1 to 12 h"
+      },
+      {
+       "id": "hand",
+       "label": "hand methods",
+       "sub": "C 11.6 to 12.2"
+      },
+      {
+       "id": "one",
+       "label": "one store, hours",
+       "sub": "C 12.3 MJ/°C"
+      },
+      {
+       "id": "two",
+       "label": "two stores",
+       "sub": "Ca 11.3, Cm 163"
+      }
+     ],
+     "links": [
+      {
+       "from": "rec",
+       "to": "soak",
+       "label": "P, To, sun, room"
+      },
+      {
+       "from": "orr",
+       "to": "soak",
+       "label": "UA, P0, S kept"
+      },
+      {
+       "from": "soak",
+       "to": "hand",
+       "label": "last night"
+      },
+      {
+       "from": "soak",
+       "to": "one",
+       "label": "C"
+      },
+      {
+       "from": "soak",
+       "to": "two",
+       "label": "Ca, Cm, H"
+      }
+     ],
+     "formulas": [
+      [
+       "C dT/dt = P + P0 + S·sun − UA (T − To)",
+       "one store: heat in less the loss a degree"
+      ],
+      [
+       "τ = 3.167 / ln(13.99/13.14) = 50.5 h",
+       "last night's time constant, by two points"
+      ],
+      [
+       "C = τ·UA = 11.6 MJ/°C",
+       "the heat capacity it gives"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The night, message by message",
+     "caption": "UML sequence, the innermost level: the hold, the fleet, the room, the walls and the outside, from full tilt to the climb back.",
+     "lifelines": [
+      {
+       "id": "hold",
+       "label": "the hold"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet"
+      },
+      {
+       "id": "room",
+       "label": "the room"
+      },
+      {
+       "id": "walls",
+       "label": "the walls"
+      },
+      {
+       "id": "out",
+       "label": "the outside"
+      }
+     ],
+     "messages": [
+      {
+       "from": "hold",
+       "to": "fleet",
+       "label": "full tilt: 1,271 W"
+      },
+      {
+       "from": "room",
+       "to": "walls",
+       "label": "drink 494 W at 20:05"
+      },
+      {
+       "from": "hold",
+       "to": "fleet",
+       "label": "20:08: cut to 360 W"
+      },
+      {
+       "from": "room",
+       "to": "out",
+       "label": "loss UA (T − To)"
+      },
+      {
+       "from": "walls",
+       "to": "room",
+       "label": "give back from 01:05",
+       "reply": true
+      },
+      {
+       "from": "hold",
+       "to": "fleet",
+       "label": "02:35: add back"
+      },
+      {
+       "from": "walls",
+       "to": "room",
+       "label": "333 W at 06:45",
+       "reply": true
+      },
+      {
+       "from": "fleet",
+       "to": "room",
+       "label": "1,142 W: target 11:35"
+      }
+     ],
+     "formulas": [
+      [
+       "H (Tm − Ti) = 336 × 0.99 = 333 W",
+       "the walls' give-back at dawn"
+      ],
+      [
+       "τ = 7.5 h and 37 days",
+       "the two stores' two clocks"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything comes from the record, docs/hearth-soak/record.tsv: one line every ten minutes from 16 November 14:05 to 6 December 13:15, 479 hours and 2,876 lines, 2,456 of them with the room read. Each line holds the room, the median of the two Geiger counters' thermometers on saskatchewan, read in tenths; the fleet's watts by the power model, a model and not a meter; and the outside air at Boeing Field. Six events, a window or a door, are left out of every score. The fits used the record before 08:00 on 5 December, 191 starts every second hour, scored on their predictions 1 to 12 hours ahead; last night and this morning were predicted from 20:25 by figures that never saw them. tools/report/hearth_soak.py computes every number from that folder and commands nothing.",
+  "table": {
+   "head": [
+    "Measured",
+    "The house did",
+    "Orrery's one store says",
+    "Asked again for the hours"
+   ],
+   "rows": [
+    [
+     "Full tilt's night, 22:35 to 06:35",
+     "−0.008 ± 0.003 °C an hour",
+     "+0.106 °C an hour, 0.85 °C in 8 h",
+     "the walls took 284 W"
+    ],
+    [
+     "Last night, 23:10 to 02:30",
+     "−0.256 ± 0.009 °C an hour",
+     "−0.454 °C an hour",
+     "C 11.6 to 12.2 MJ/°C by hand; τ 50.5 h"
+    ],
+    [
+     "This morning, 25.85 to 26.70 °C",
+     "4.83 h",
+     "18.1 h",
+     "no model; about 270 W more heat"
+    ],
+    [
+     "Night and morning from 20:25, unseen",
+     "",
+     "miss 0.87 °C rms",
+     "one store 0.35; two stores 0.13"
+    ],
+    [
+     "The whole record, 12 h ahead",
+     "201 starts",
+     "miss 0.76 °C rms",
+     "one store 0.63; two stores 0.49"
+    ],
+    [
+     "Heat capacity",
+     "",
+     "6.85 MJ/°C, τ 29.9 h",
+     "12.3 MJ/°C, τ 54 h; two stores 11.3 and 163"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The unseen night and morning: the miss",
+    "caption": "Test data: the miss over last night and this morning, predicted from 20:25 by figures that never saw them; two stores miss least.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "Orrery's one store",
+      "value": 0.87,
+      "note": "C 6.85 MJ/°C"
+     },
+     {
+      "label": "One store for the hours",
+      "value": 0.35,
+      "note": "C 12.3 MJ/°C"
+     },
+     {
+      "label": "Two stores",
+      "value": 0.13,
+      "note": "Ca 11.3, Cm 163 MJ/°C"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "Last night by equation three, run forward",
+    "caption": "Simulation: equation three run over last night's clean hours from 27.40 degrees, with Orrery's time constant and with the night's own.",
+    "x_label": "hours after 23:15",
+    "y_label": "the room, °C",
+    "series": [
+     {
+      "label": "Orrery's τ, 29.9 h",
+      "points": [
+       [
+        0,
+        27.4
+       ],
+       [
+        0.5,
+        27.17
+       ],
+       [
+        1,
+        26.94
+       ],
+       [
+        1.5,
+        26.72
+       ],
+       [
+        2,
+        26.49
+       ],
+       [
+        2.5,
+        26.28
+       ],
+       [
+        3,
+        26.06
+       ],
+       [
+        3.167,
+        25.99
+       ]
+      ]
+     },
+     {
+      "label": "The night's τ, 50.5 h",
+      "points": [
+       [
+        0,
+        27.4
+       ],
+       [
+        0.5,
+        27.26
+       ],
+       [
+        1,
+        27.13
+       ],
+       [
+        1.5,
+        26.99
+       ],
+       [
+        2,
+        26.86
+       ],
+       [
+        2.5,
+        26.72
+       ],
+       [
+        3,
+        26.59
+       ],
+       [
+        3.167,
+        26.55
+       ]
+      ]
+     }
+    ],
+    "note": "At 02:25 the probes read 26.55 °C; Orrery's τ says 25.99 °C."
+   }
+  ],
+  "simulation": "Fig. T2 is a simulation: equation (3), T(t) = T_ss + (T(0) − T_ss) e^(−t / τ), run forward over last night's three clean hours, where T(t) is the room t hours after 23:15, T(0) = 27.40 °C, T_ss = 13.41 °C is where the room was heading with 360 W in and 5.05 °C outside, and τ is the time constant. With Orrery's τ of 29.9 hours it ends at 25.99 °C at 02:25; with the night's τ of 50.5 hours it ends at the 26.55 °C the probes read, which is how that τ was found (Section V.B). Fig. T1 is a replay of the measured misses in the abstract's table and Section IV.F."
+ },
+ "sections": [
+  {
+   "heading": "I. What Was Asked",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Six questions in one ask",
+     "caption": "UML use cases of Section One: what Paul asked of the record, taken apart into six questions.",
+     "system": "the house's account",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "q1",
+       "label": "C from the hot day"
+      },
+      {
+       "id": "q2",
+       "label": "Adjust C by the soak"
+      },
+      {
+       "id": "q3",
+       "label": "Adjust C by the cut"
+      },
+      {
+       "id": "q4",
+       "label": "Last night's τ by hand"
+      },
+      {
+       "id": "q5",
+       "label": "Night and morning, one account"
+      },
+      {
+       "id": "q6",
+       "label": "New values in Orrery"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "q1"
+      ],
+      [
+       "paul",
+       "q2"
+      ],
+      [
+       "paul",
+       "q3"
+      ],
+      [
+       "paul",
+       "q4"
+      ],
+      [
+       "paul",
+       "q5"
+      ],
+      [
+       "paul",
+       "q6"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "From the ask to the report",
+     "caption": "From the ask to the report: Paul asks, six questions come out of it, three passes answer them, with animated pictures.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "Paul asks"
+      },
+      {
+       "icon": "list",
+       "label": "Six questions"
+      },
+      {
+       "icon": "book",
+       "label": "Three passes, numbers last"
+      },
+      {
+       "icon": "film",
+       "label": "Animated pictures"
+      }
+     ]
+    }
+   ],
+   "after": "Taken apart, that is six questions:"
+  },
+  {
+   "heading": "II. The Record",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What one line of the record holds",
+     "caption": "UML components of the record: the room's probes, the fleet's watts, the outside at Boeing Field and the fit's events, every ten minutes.",
+     "parts": [
+      {
+       "id": "probes",
+       "label": "two probes",
+       "sub": "7F7E and C2EA, median"
+      },
+      {
+       "id": "watts",
+       "label": "the fleet's watts",
+       "sub": "a model, not a meter"
+      },
+      {
+       "id": "kbfi",
+       "label": "Boeing Field",
+       "sub": "the outside air"
+      },
+      {
+       "id": "events",
+       "label": "the fit's events",
+       "sub": "six, left out"
+      },
+      {
+       "id": "rec",
+       "label": "the record",
+       "sub": "a line every 10 min"
+      }
+     ],
+     "links": [
+      {
+       "from": "probes",
+       "to": "rec",
+       "label": "the room"
+      },
+      {
+       "from": "watts",
+       "to": "rec",
+       "label": "P"
+      },
+      {
+       "from": "kbfi",
+       "to": "rec",
+       "label": "To"
+      },
+      {
+       "from": "events",
+       "to": "rec",
+       "label": "marks"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The night's watts, state by state",
+     "caption": "UML states of the night: the hold sheds the fleet, holds it level, adds back, and stops when only bosporus is left.",
+     "states": [
+      {
+       "id": "shed",
+       "label": "Shedding from 1,030 W",
+       "initial": true
+      },
+      {
+       "id": "level",
+       "label": "Level at 360 W"
+      },
+      {
+       "id": "add",
+       "label": "Adding back to 900 W"
+      },
+      {
+       "id": "held",
+       "label": "Needs bosporus",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "shed",
+       "to": "level",
+       "label": "23:00"
+      },
+      {
+       "from": "level",
+       "to": "add",
+       "label": "02:35"
+      },
+      {
+       "from": "add",
+       "to": "held",
+       "label": "04:48"
+      }
+     ]
+    }
+   ],
+   "after": "| The whole record |"
+  },
+  {
+   "heading": "III. Pass 1: Like You're Five",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The whole story, for a child",
+     "caption": "Pass One's picture: the room is a tub, the fleet a tap, the walls a hole, and the building a sponge.",
+     "panels": [
+      {
+       "icon": "house",
+       "label": "The room: a tub"
+      },
+      {
+       "icon": "plug",
+       "label": "The fleet: the tap"
+      },
+      {
+       "icon": "snow",
+       "label": "The walls: a hole"
+      },
+      {
+       "icon": "box",
+       "label": "The building: a sponge"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Three experiments nobody planned",
+     "caption": "The three experiments the hold would never have run on purpose: a long hot night, a cut in the heat, and a recovery.",
+     "panels": [
+      {
+       "icon": "flame",
+       "label": "A long, hot night"
+      },
+      {
+       "icon": "arrow",
+       "label": "A cut in the heat"
+      },
+      {
+       "icon": "sun",
+       "label": "A recovery"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The tub",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The tub as parts",
+     "caption": "The tub as parts: the tap fills the room, the hole leaks to the outside, and the room's width is the heat capacity.",
+     "parts": [
+      {
+       "id": "tap",
+       "label": "the tap",
+       "sub": "the fleet"
+      },
+      {
+       "id": "tub",
+       "label": "the tub",
+       "sub": "6.85 units wide"
+      },
+      {
+       "id": "hole",
+       "label": "the hole",
+       "sub": "63.65 W a degree"
+      },
+      {
+       "id": "out",
+       "label": "the outside",
+       "sub": "cold"
+      }
+     ],
+     "links": [
+      {
+       "from": "tap",
+       "to": "tub",
+       "label": "heat"
+      },
+      {
+       "from": "tub",
+       "to": "hole",
+       "label": "leaks"
+      },
+      {
+       "from": "hole",
+       "to": "out",
+       "label": "to outside"
+      }
+     ]
+    }
+   ],
+   "after": "Orrery has measured the tub."
+  },
+  {
+   "heading": "B. The sponge",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The sponge drinks, then gives",
+     "caption": "The sponge's two states: it drinks while the room is warmer than it, and gives heat back once the room is cooler.",
+     "states": [
+      {
+       "id": "drink",
+       "label": "Room warmer: sponge drinks",
+       "initial": true
+      },
+      {
+       "id": "give",
+       "label": "Room cooler: sponge gives"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "drink",
+       "to": "give",
+       "label": "room falls below 26.8 °C"
+      },
+      {
+       "from": "give",
+       "to": "drink",
+       "label": "room rises above it"
+      }
+     ]
+    }
+   ],
+   "after": "When the room is warmer than the sponge"
+  },
+  {
+   "heading": "C. What happened, in four pictures",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The sponge's watts at three moments",
+     "caption": "The sponge's watts at three moments: drinking on full tilt's night and at its end, and giving back at dawn.",
+     "unit": "W",
+     "bars": [
+      {
+       "label": "Full tilt's night: drank",
+       "value": 284,
+       "note": "the room near a degree above"
+      },
+      {
+       "label": "End of full tilt: drank",
+       "value": 494,
+       "note": "20:05"
+      },
+      {
+       "label": "Dawn: gave back",
+       "value": 333,
+       "note": "06:45"
+      }
+     ]
+    }
+   ],
+   "after": "1. **Full tilt's night.**"
+  },
+  {
+   "heading": "D. Two buckets",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two buckets and a pipe",
+     "caption": "Two buckets joined by a pipe: only the room's bucket has the tap and the leak; the walls fill and empty through the pipe.",
+     "parts": [
+      {
+       "id": "tap",
+       "label": "the tap",
+       "sub": "the fleet"
+      },
+      {
+       "id": "room",
+       "label": "the room",
+       "sub": "about 11 units"
+      },
+      {
+       "id": "walls",
+       "label": "the walls",
+       "sub": "over 100 units"
+      },
+      {
+       "id": "leak",
+       "label": "the leak",
+       "sub": "to the outside"
+      }
+     ],
+     "links": [
+      {
+       "from": "tap",
+       "to": "room",
+       "label": "heat"
+      },
+      {
+       "from": "room",
+       "to": "walls",
+       "label": "pipe: 336 W a degree"
+      },
+      {
+       "from": "room",
+       "to": "leak",
+       "label": "loss"
+      }
+     ]
+    }
+   ],
+   "after": "The pipe between them carries 336 watts"
+  },
+  {
+   "heading": "E. What changes",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Judged on minutes, judged on hours",
+     "caption": "What changes: judged ten minutes ahead the tub looks narrow; judged on hours it is twice as wide; the hole and tap stay.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Judged 10 minutes ahead"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Narrow: 6.85 units"
+      },
+      {
+       "icon": "clock",
+       "label": "Judged 1 to 12 hours"
+      },
+      {
+       "icon": "box",
+       "label": "Twice as wide: 12.3"
+      },
+      {
+       "icon": "check",
+       "label": "Hole and tap unchanged"
+      }
+     ]
+    }
+   ],
+   "after": "With two buckets, the guess is better still."
+  },
+  {
+   "heading": "IV. Pass 2: The Working Picture",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Pass Two, step by step",
+     "caption": "UML activity of Pass Two: one store, the three experiments, the hand methods and the ledger, then two stores and the test.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "One store, as Orrery has it",
+       "kind": "start"
+      },
+      {
+       "id": "exp",
+       "label": "Three experiments",
+       "kind": "action"
+      },
+      {
+       "id": "hand",
+       "label": "Last night by hand",
+       "kind": "action",
+       "sub": "three methods"
+      },
+      {
+       "id": "led",
+       "label": "The ledger",
+       "kind": "action",
+       "sub": "in and out"
+      },
+      {
+       "id": "two",
+       "label": "Two stores",
+       "kind": "action",
+       "sub": "room and walls"
+      },
+      {
+       "id": "q",
+       "label": "Predicts unseen hours?",
+       "kind": "decision"
+      },
+      {
+       "id": "best",
+       "label": "Two stores: 0.13 °C",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Why: the horizon",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "exp"
+      },
+      {
+       "from": "exp",
+       "to": "hand"
+      },
+      {
+       "from": "hand",
+       "to": "led"
+      },
+      {
+       "from": "led",
+       "to": "two"
+      },
+      {
+       "from": "two",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "best",
+       "label": "best"
+      },
+      {
+       "from": "best",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The house's heat, part by part",
+     "caption": "UML components of the house: three heats warm the room, which loses to the outside and trades heat with the walls.",
+     "parts": [
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "P"
+      },
+      {
+       "id": "p0",
+       "label": "other heat",
+       "sub": "P0, 172 W"
+      },
+      {
+       "id": "sun",
+       "label": "the sun",
+       "sub": "S 1,277 W"
+      },
+      {
+       "id": "room",
+       "label": "the room",
+       "sub": "C, or Ca"
+      },
+      {
+       "id": "walls",
+       "label": "the walls",
+       "sub": "Cm"
+      },
+      {
+       "id": "out",
+       "label": "the outside",
+       "sub": "To, Boeing Field"
+      }
+     ],
+     "links": [
+      {
+       "from": "fleet",
+       "to": "room",
+       "label": "P"
+      },
+      {
+       "from": "p0",
+       "to": "room",
+       "label": "P0"
+      },
+      {
+       "from": "sun",
+       "to": "room",
+       "label": "S·sun"
+      },
+      {
+       "from": "room",
+       "to": "out",
+       "label": "UA 63.65 W/°C"
+      },
+      {
+       "from": "room",
+       "to": "walls",
+       "label": "H 336 W/°C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. One store, as Orrery has it",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The daily fit, step by step",
+     "caption": "UML activity of the daily fit: the record through a Kalman filter, its surprise ten minutes ahead weighed by a robust loss.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The record",
+       "kind": "start"
+      },
+      {
+       "id": "kf",
+       "label": "Kalman filter",
+       "kind": "action",
+       "sub": "one store"
+      },
+      {
+       "id": "sur",
+       "label": "Surprise 10 min ahead",
+       "kind": "action"
+      },
+      {
+       "id": "hub",
+       "label": "Robust loss",
+       "kind": "action",
+       "sub": "Huber"
+      },
+      {
+       "id": "fig",
+       "label": "C, UA, P0, S",
+       "kind": "action",
+       "sub": "together"
+      },
+      {
+       "id": "e",
+       "label": "The hold uses them",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "kf"
+      },
+      {
+       "from": "kf",
+       "to": "sur"
+      },
+      {
+       "from": "sur",
+       "to": "hub"
+      },
+      {
+       "from": "hub",
+       "to": "fig"
+      },
+      {
+       "from": "fig",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "after": "Orrery's daily fit sets C, UA, P0 and S together:"
+  },
+  {
+   "heading": "B. The three experiments, against one store",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The morning's rise, by each model",
+     "caption": "The morning's rise from 25.85 degrees by 11:35, by each model run from the same start, against the room's own.",
+     "unit": "°C",
+     "bars": [
+      {
+       "label": "Orrery's one store",
+       "value": 0.27,
+       "note": "C 6.85"
+      },
+      {
+       "label": "One store, C 12.3",
+       "value": 0.15
+      },
+      {
+       "label": "Two stores",
+       "value": 0.54
+      },
+      {
+       "label": "The room",
+       "value": 0.85,
+       "note": "25.85 to 26.70 °C"
+      }
+     ]
+    }
+   ],
+   "after": "**This morning (06:45 to 11:35).**"
+  },
+  {
+   "heading": "C. Last night's time constant, by hand",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Three hand methods, one answer",
+     "caption": "Last night's heat capacity by three hand methods, against Orrery's 6.85: two points, the slope and the simulation agree.",
+     "unit": "MJ/°C",
+     "bars": [
+      {
+       "label": "Two points",
+       "value": 11.6,
+       "note": "τ 50.5 h"
+      },
+      {
+       "label": "The slope",
+       "value": 12.2,
+       "note": "11.7 to 12.6"
+      },
+      {
+       "label": "The simulation",
+       "value": 11.8,
+       "note": "rms 0.037 °C"
+      }
+     ],
+     "ref": {
+      "value": 6.85,
+      "label": "Orrery 6.85"
+     }
+    }
+   ],
+   "after": "3. **The simulation.**"
+  },
+  {
+   "heading": "D. The ledger: heat in, heat out",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The ledger, step by step",
+     "caption": "UML activity of the ledger: add the heat in, take away the heat out, and divide what is left by the room's move.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Sum the heat in",
+       "kind": "start",
+       "sub": "fleet, P0, sun"
+      },
+      {
+       "id": "out",
+       "label": "Take the heat out",
+       "kind": "action",
+       "sub": "UA (T − To)"
+      },
+      {
+       "id": "net",
+       "label": "What the house kept",
+       "kind": "action",
+       "sub": "Q_net"
+      },
+      {
+       "id": "div",
+       "label": "Divide by the move",
+       "kind": "action",
+       "sub": "ΔT"
+      },
+      {
+       "id": "q",
+       "label": "Same night and morning?",
+       "kind": "decision"
+      },
+      {
+       "id": "no",
+       "label": "Night 10.3, morning 1.7",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Not one store",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "out"
+      },
+      {
+       "from": "out",
+       "to": "net"
+      },
+      {
+       "from": "net",
+       "to": "div"
+      },
+      {
+       "from": "div",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "no",
+       "label": "no"
+      },
+      {
+       "from": "no",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "after": "An energy ledger needs no filter"
+  },
+  {
+   "heading": "E. Two stores",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The walls over forty hours",
+     "caption": "The walls' state over forty hours, from the two stores' filter: warming on full tilt's day, drinking, then giving back.",
+     "states": [
+      {
+       "id": "warm",
+       "label": "Warming to 26.84 °C",
+       "initial": true
+      },
+      {
+       "id": "drink",
+       "label": "20:05: drinking 494 W"
+      },
+      {
+       "id": "cross",
+       "label": "01:05: room below"
+      },
+      {
+       "id": "give",
+       "label": "06:45: giving 333 W",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "warm",
+       "to": "drink"
+      },
+      {
+       "from": "drink",
+       "to": "cross"
+      },
+      {
+       "from": "cross",
+       "to": "give"
+      }
+     ]
+    }
+   ],
+   "after": "The filter carries the walls' temperature"
+  },
+  {
+   "heading": "F. Prediction: the test that counts",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Thirteen unseen starts: the miss",
+     "caption": "The miss on the thirteen starts the fits had not seen, six and twelve hours ahead: two stores miss far less.",
+     "unit": "°C",
+     "bars": [
+      {
+       "label": "Orrery's, 6 h",
+       "value": 1.43
+      },
+      {
+       "label": "Two stores, 6 h",
+       "value": 0.74
+      },
+      {
+       "label": "Orrery's, 12 h",
+       "value": 1.39
+      },
+      {
+       "label": "Two stores, 12 h",
+       "value": 0.29
+      }
+     ]
+    }
+   ],
+   "after": "Orrery's one store has the room falling a degree too far"
+  },
+  {
+   "heading": "G. Why the answer depends on how far ahead",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The best C grows with the horizon",
+     "caption": "The one store's best heat capacity at each horizon: 8 at one hour, 9 to 10 at three, 12 at six, 14 at twelve.",
+     "unit": "MJ/°C",
+     "bars": [
+      {
+       "label": "1 hour ahead",
+       "value": 8,
+       "note": "curve nearly flat"
+      },
+      {
+       "label": "6 hours ahead",
+       "value": 12
+      },
+      {
+       "label": "12 hours ahead",
+       "value": 14
+      },
+      {
+       "label": "All twelve together",
+       "value": 13
+      }
+     ],
+     "ref": {
+      "value": 6.85,
+      "label": "Orrery 6.85"
+     },
+     "note": "Three hours ahead: 9 to 10 MJ/°C."
+    }
+   ],
+   "after": "**A HOUSE THAT WERE ONE STORE"
+  },
+  {
+   "heading": "H. Every clock of the house",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Clocks from minutes to weeks",
+     "caption": "Every clock of the house, from the air after a door, in minutes, to the walls, in weeks.",
+     "panels": [
+      {
+       "icon": "wave",
+       "label": "Air after a door: 34 min"
+      },
+      {
+       "icon": "house",
+       "label": "Room's store: 7.5 h"
+      },
+      {
+       "icon": "clock",
+       "label": "Orrery's one store: 29.9 h"
+      },
+      {
+       "icon": "thermometer",
+       "label": "For the hours: 54 h"
+      },
+      {
+       "icon": "box",
+       "label": "The walls: 37 days"
+      }
+     ]
+    }
+   ],
+   "after": "| Clock | Time constant | From |"
+  },
+  {
+   "heading": "V. Pass 3: The Derivation, with the Numbers Put In Last",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The figures and the equations",
+     "caption": "UML components of Pass Three: the figures used, and the equations each part of the derivation draws on.",
+     "parts": [
+      {
+       "id": "orr",
+       "label": "Orrery's fit",
+       "sub": "UA 63.65, P0 172.4"
+      },
+      {
+       "id": "co",
+       "label": "Orrery's C",
+       "sub": "6.851 MJ/°C"
+      },
+      {
+       "id": "two",
+       "label": "Two stores",
+       "sub": "Ca 11.3, Cm 163"
+      },
+      {
+       "id": "one",
+       "label": "One store",
+       "sub": "equations 2 to 9"
+      },
+      {
+       "id": "ss",
+       "label": "State space",
+       "sub": "equations 10 to 18"
+      },
+      {
+       "id": "fits",
+       "label": "The fits",
+       "sub": "equations 19, 20"
+      },
+      {
+       "id": "hold",
+       "label": "The hold",
+       "sub": "equation 22"
+      }
+     ],
+     "links": [
+      {
+       "from": "orr",
+       "to": "one",
+       "label": "UA, P0, S"
+      },
+      {
+       "from": "co",
+       "to": "one",
+       "label": "C"
+      },
+      {
+       "from": "two",
+       "to": "ss",
+       "label": "Ca, Cm, H"
+      },
+      {
+       "from": "orr",
+       "to": "ss",
+       "label": "UA"
+      },
+      {
+       "from": "ss",
+       "to": "fits",
+       "label": "the filter"
+      },
+      {
+       "from": "one",
+       "to": "hold",
+       "label": "C"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The derivation, in order",
+     "caption": "UML activity of the derivation: from the balance to the exponential, the hand methods, two stores, the morning, the fits and the hold.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The balance (1)",
+       "kind": "start"
+      },
+      {
+       "id": "exp",
+       "label": "Exponential (3)",
+       "kind": "action"
+      },
+      {
+       "id": "two",
+       "label": "Two points (4), (5)",
+       "kind": "action"
+      },
+      {
+       "id": "slope",
+       "label": "Slope (6)",
+       "kind": "action"
+      },
+      {
+       "id": "led",
+       "label": "Ledger (7), (8)",
+       "kind": "action"
+      },
+      {
+       "id": "ss",
+       "label": "Two stores (10) to (17)",
+       "kind": "action"
+      },
+      {
+       "id": "morn",
+       "label": "Morning climb (18)",
+       "kind": "action"
+      },
+      {
+       "id": "fit",
+       "label": "Fits (19), (20)",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The hold (22)",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "exp"
+      },
+      {
+       "from": "exp",
+       "to": "two"
+      },
+      {
+       "from": "two",
+       "to": "slope"
+      },
+      {
+       "from": "slope",
+       "to": "led"
+      },
+      {
+       "from": "led",
+       "to": "ss"
+      },
+      {
+       "from": "ss",
+       "to": "morn"
+      },
+      {
+       "from": "morn",
+       "to": "fit"
+      },
+      {
+       "from": "fit",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. One store: the solution",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From the balance to the exponential",
+     "caption": "The one store's solution: hold the inputs, and the room heads for where heat in equals loss, with time constant C over UA.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "The balance (1)"
+      },
+      {
+       "icon": "gear",
+       "label": "Hold the inputs"
+      },
+      {
+       "icon": "arrow",
+       "label": "Exponential toward T_ss"
+      },
+      {
+       "icon": "clock",
+       "label": "63.2% at t = τ"
+      }
+     ],
+     "formulas": [
+      [
+       "T(t) = T_ss + (T(0) − T_ss) e^(−t/τ)",
+       "the room heads for T_ss"
+      ],
+      [
+       "τ = C/UA",
+       "the time constant"
+      ]
+     ]
+    }
+   ],
+   "after": "Last night was heading for a T_ss far below the room."
+  },
+  {
+   "heading": "B. Last night's time constant by two points",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "τ by two points, one step either way",
+     "caption": "Last night's time constant by two points, and with one reading step either way, against Orrery's 29.9 hours.",
+     "unit": "h",
+     "bars": [
+      {
+       "label": "One step one way",
+       "value": 47.6
+      },
+      {
+       "label": "The two points",
+       "value": 50.5,
+       "note": "C 11.6 MJ/°C"
+      },
+      {
+       "label": "One step the other",
+       "value": 53.8
+      }
+     ],
+     "ref": {
+      "value": 29.9,
+      "label": "Orrery 29.9 h"
+     }
+    }
+   ],
+   "after": "It was 26.55 °C."
+  },
+  {
+   "heading": "C. The slope method",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "C from the slope",
+     "caption": "UML activity of the slope method: the mean slope, the balance at the stretch's means, and the heat capacity they give.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Mean slope s",
+       "kind": "start",
+       "sub": "−0.256 °C/h"
+      },
+      {
+       "id": "bal",
+       "label": "Balance at the means",
+       "kind": "action",
+       "sub": "−864.3 W"
+      },
+      {
+       "id": "c",
+       "label": "C = imbalance / slope",
+       "kind": "action",
+       "sub": "12.2 MJ/°C"
+      },
+      {
+       "id": "e",
+       "label": "Orrery's C: −0.454 °C/h",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "bal"
+      },
+      {
+       "from": "bal",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "e",
+       "label": "compare"
+      }
+     ],
+     "formulas": [
+      [
+       "C = imbalance / (s / 3,600)",
+       "the heat missing over the rate it fell"
+      ]
+     ]
+    }
+   ],
+   "after": "```\nC = [ P + P0"
+  },
+  {
+   "heading": "D. The simulation and the ledger",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two ways with no fitted filter",
+     "caption": "UML components of the simulation and the ledger: the same record lines, run through equation three or summed by equation seven.",
+     "parts": [
+      {
+       "id": "rec",
+       "label": "record lines",
+       "sub": "ten minutes each"
+      },
+      {
+       "id": "sim",
+       "label": "equation (3)",
+       "sub": "line by line"
+      },
+      {
+       "id": "gold",
+       "label": "golden-section search",
+       "sub": "C to fit"
+      },
+      {
+       "id": "c1",
+       "label": "C 11.82 MJ/°C",
+       "sub": "rms 0.037 °C"
+      },
+      {
+       "id": "led",
+       "label": "the ledger (7), (8)",
+       "sub": "sums"
+      },
+      {
+       "id": "c2",
+       "label": "C apparent",
+       "sub": "10.3, then 1.7"
+      }
+     ],
+     "links": [
+      {
+       "from": "rec",
+       "to": "sim",
+       "label": "P, To, sun"
+      },
+      {
+       "from": "sim",
+       "to": "gold",
+       "label": "miss"
+      },
+      {
+       "from": "gold",
+       "to": "c1"
+      },
+      {
+       "from": "rec",
+       "to": "led",
+       "label": "heat in, out"
+      },
+      {
+       "from": "led",
+       "to": "c2",
+       "label": "÷ ΔT"
+      }
+     ]
+    }
+   ],
+   "after": "(8) holds only if (1) is the whole account."
+  },
+  {
+   "heading": "E. Full tilt's steady night",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The balance on full tilt's night",
+     "caption": "The balance on full tilt's night: heat in, heat lost through the walls, the surplus, and what two stores say the walls took.",
+     "unit": "W",
+     "bars": [
+      {
+       "label": "In: fleet and P0",
+       "value": 1443.7,
+       "note": "1,443.7 W"
+      },
+      {
+       "label": "Out: UA (T − To)",
+       "value": 1241.8,
+       "note": "1,241.8 W"
+      },
+      {
+       "label": "Surplus",
+       "value": 201.9,
+       "note": "201.9 W"
+      },
+      {
+       "label": "Walls took (two stores)",
+       "value": 284,
+       "note": "average"
+      }
+     ]
+    }
+   ],
+   "after": "This is the UA–P0 ridge of [9] seen again."
+  },
+  {
+   "heading": "F. Two stores: state space, steady state, modes",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two stores, with their figures",
+     "caption": "UML components of the two stores: the heat in warms the room, the room loses to the outside and trades with the walls.",
+     "parts": [
+      {
+       "id": "phi",
+       "label": "the heat in",
+       "sub": "Φ"
+      },
+      {
+       "id": "room",
+       "label": "the room, Ti",
+       "sub": "Ca 11.316 MJ/°C"
+      },
+      {
+       "id": "walls",
+       "label": "the walls, Tm",
+       "sub": "Cm 162.97 MJ/°C"
+      },
+      {
+       "id": "out",
+       "label": "the outside",
+       "sub": "To"
+      }
+     ],
+     "links": [
+      {
+       "from": "phi",
+       "to": "room",
+       "label": "Φ"
+      },
+      {
+       "from": "room",
+       "to": "out",
+       "label": "UA 63.65 W/°C"
+      },
+      {
+       "from": "room",
+       "to": "walls",
+       "label": "H 335.73 W/°C"
+      }
+     ],
+     "formulas": [
+      [
+       "λ² − tr(A) λ + det(A) = 0",
+       "the characteristic equation"
+      ],
+      [
+       "τ_fast = 7.50 h; τ_slow = 888 h",
+       "the two roots as time constants"
+      ],
+      [
+       "τ_slow ≈ (Ca + Cm)/UA + Cm/H",
+       "the walls' clock, roughly"
+      ]
+     ]
+    }
+   ],
+   "after": "In the fast mode the room moves alone"
+  },
+  {
+   "heading": "G. Ten minutes at a time: the matrix exponential",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "One ten-minute line in the filter",
+     "caption": "UML sequence of one ten-minute line: the record's inputs, the exact step by the matrix exponential, and the probes' reading of the room alone.",
+     "lifelines": [
+      {
+       "id": "rec",
+       "label": "the record"
+      },
+      {
+       "id": "kf",
+       "label": "the filter"
+      },
+      {
+       "id": "exp",
+       "label": "matrix exponential"
+      },
+      {
+       "id": "probe",
+       "label": "the probes"
+      }
+     ],
+     "messages": [
+      {
+       "from": "rec",
+       "to": "kf",
+       "label": "inputs for 600 s"
+      },
+      {
+       "from": "kf",
+       "to": "exp",
+       "label": "distance from steady"
+      },
+      {
+       "from": "exp",
+       "to": "kf",
+       "label": "room keeps 97.9%",
+       "reply": true
+      },
+      {
+       "from": "exp",
+       "to": "kf",
+       "label": "takes 1.8% of walls'",
+       "reply": true
+      },
+      {
+       "from": "probe",
+       "to": "kf",
+       "label": "Ti measured"
+      },
+      {
+       "from": "kf",
+       "to": "kf",
+       "label": "walls carried, unseen"
+      }
+     ]
+    }
+   ],
+   "after": "In one line the room keeps 97.9%"
+  },
+  {
+   "heading": "H. This morning's climb",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Hours to climb, by each model",
+     "caption": "The hours each model needs to climb from 25.85 to 26.70 degrees, against the 4.83 hours the room took.",
+     "unit": "h",
+     "bars": [
+      {
+       "label": "Orrery's τ, 29.9 h",
+       "value": 18.1
+      },
+      {
+       "label": "The night's τ, 51.6 h",
+       "value": 31.3
+      },
+      {
+       "label": "Room against held walls",
+       "value": 11.0
+      },
+      {
+       "label": "Measured",
+       "value": 4.83
+      }
+     ]
+    }
+   ],
+   "after": "```\nT_ss = 3.90"
+  },
+  {
+   "heading": "I. Fitting: ten minutes against the hours",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Fitting the capacities on hours",
+     "caption": "UML activity of the fit on hours: every second hour, run open loop, score each horizon, search, with the walls' noise as the choice.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Every second hour",
+       "kind": "start"
+      },
+      {
+       "id": "st",
+       "label": "Take the filter's state",
+       "kind": "action"
+      },
+      {
+       "id": "run",
+       "label": "Run open loop 12 h",
+       "kind": "action"
+      },
+      {
+       "id": "miss",
+       "label": "Miss at each horizon",
+       "kind": "action",
+       "sub": "equation 20"
+      },
+      {
+       "id": "nm",
+       "label": "Nelder–Mead on logs",
+       "kind": "action",
+       "sub": "two starts"
+      },
+      {
+       "id": "q",
+       "label": "Walls' noise?",
+       "kind": "decision"
+      },
+      {
+       "id": "tied",
+       "label": "Tied: Cm 59",
+       "kind": "action"
+      },
+      {
+       "id": "held",
+       "label": "Held: Cm 163",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Ca 11.1 to 11.3",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "st"
+      },
+      {
+       "from": "st",
+       "to": "run"
+      },
+      {
+       "from": "run",
+       "to": "miss"
+      },
+      {
+       "from": "miss",
+       "to": "nm"
+      },
+      {
+       "from": "nm",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "tied",
+       "label": "tied"
+      },
+      {
+       "from": "q",
+       "to": "held",
+       "label": "held"
+      },
+      {
+       "from": "tied",
+       "to": "e"
+      },
+      {
+       "from": "held",
+       "to": "e"
+      }
+     ],
+     "formulas": [
+      [
+       "J_hours = Σ_h mean_s [ y − ŷ ]²",
+       "the miss 1 to 12 hours ahead"
+      ]
+     ]
+    }
+   ],
+   "after": "The room's Ca is 11.1 against 11.3"
+  },
+  {
+   "heading": "J. Specific heats: what each capacity weighs",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the stores weigh",
+     "caption": "What the stores weigh: the room's store is about 13 tonnes of concrete, its air a sliver, the walls 67 to 185 tonnes.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "Room: about 13 t concrete"
+      },
+      {
+       "icon": "wave",
+       "label": "Or 2.7 t of water"
+      },
+      {
+       "icon": "cloud",
+       "label": "Its air: 0.6%"
+      },
+      {
+       "icon": "house",
+       "label": "Walls: 67 to 185 t"
+      }
+     ]
+    }
+   ],
+   "after": "The air of a 60 m³ room holds"
+  },
+  {
+   "heading": "K. What it means for the hold",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The hold's budget at 01:04, by C",
+     "caption": "The hold's budget at 01:04 last night with each heat capacity: Orrery's gave 542 watts; the larger two reach the 600-watt clamp.",
+     "unit": "W",
+     "bars": [
+      {
+       "label": "Orrery's C, 6.851",
+       "value": 542
+      },
+      {
+       "label": "Ca, 11.32",
+       "value": 902,
+       "note": "held at 600 W"
+      },
+      {
+       "label": "The hours, 13.24",
+       "value": 1057,
+       "note": "held at 600 W"
+      }
+     ],
+     "ref": {
+      "value": 600,
+      "label": "clamp 600 W"
+     }
+    }
+   ],
+   "after": "```\nUA term:"
+  },
+  {
+   "heading": "VI. The New Orrery Values",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Now, and proposed for the hours",
+     "caption": "UML components of the values: the loss, the other heat and the sun kept, and three ways to hold the heat capacity.",
+     "parts": [
+      {
+       "id": "kept",
+       "label": "Kept as they are",
+       "sub": "UA 63.65, P0 172, sun"
+      },
+      {
+       "id": "now",
+       "label": "In Orrery now",
+       "sub": "C 6.85, τ 29.9 h"
+      },
+      {
+       "id": "one",
+       "label": "One store, hours",
+       "sub": "C 12.3, τ 54 h"
+      },
+      {
+       "id": "slope",
+       "label": "Slope term",
+       "sub": "C 9 to 11"
+      },
+      {
+       "id": "two",
+       "label": "Two stores",
+       "sub": "Ca 11.3, Cm 163"
+      }
+     ],
+     "links": [
+      {
+       "from": "kept",
+       "to": "now"
+      },
+      {
+       "from": "kept",
+       "to": "one"
+      },
+      {
+       "from": "kept",
+       "to": "slope"
+      },
+      {
+       "from": "kept",
+       "to": "two"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The live screens after the fix",
+     "caption": "The live screens at 13:34: the weather line names Boeing Field, the room rises 0.40 degrees an hour, and the budget is held.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Heat, Diagram at 13:34"
+      },
+      {
+       "icon": "map",
+       "label": "Weather: Boeing Field"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Rising 0.40 °C an hour"
+      },
+      {
+       "icon": "lock",
+       "label": "Held at −600 W"
+      }
+     ]
+    }
+   ],
+   "after": "**Proposed for the hours**"
+  },
+  {
+   "heading": "VII. What Changed in Orrery",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What was added",
+     "caption": "UML components of what changed: a function that names the outside's place, and the report's program, pictures and live shots.",
+     "parts": [
+      {
+       "id": "place",
+       "label": "outside_place",
+       "sub": "src/heat.rs"
+      },
+      {
+       "id": "diag",
+       "label": "the weather line",
+       "sub": "Heat Diagram, Hearth"
+      },
+      {
+       "id": "soak",
+       "label": "hearth_soak.py",
+       "sub": "every number, 45 s"
+      },
+      {
+       "id": "json",
+       "label": "soak.json, curves.tsv"
+      },
+      {
+       "id": "figs",
+       "label": "soak_diagrams.py",
+       "sub": "22 pictures"
+      },
+      {
+       "id": "shots",
+       "label": "hearth-soak-shots.list",
+       "sub": "two live shots"
+      }
+     ],
+     "links": [
+      {
+       "from": "place",
+       "to": "diag",
+       "label": "the place"
+      },
+      {
+       "from": "soak",
+       "to": "json"
+      },
+      {
+       "from": "json",
+       "to": "figs"
+      },
+      {
+       "from": "shots",
+       "to": "diag",
+       "label": "shot"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "How the weather line names its place",
+     "caption": "UML activity of the new function: the plan's place if it has one, else the probe's key, else the outside.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Read outside_from",
+       "kind": "start",
+       "sub": "the plan"
+      },
+      {
+       "id": "q1",
+       "label": "A place named?",
+       "kind": "decision"
+      },
+      {
+       "id": "kbfi",
+       "label": "Boeing Field (KBFI)",
+       "kind": "action"
+      },
+      {
+       "id": "q2",
+       "label": "A probe key?",
+       "kind": "decision"
+      },
+      {
+       "id": "key",
+       "label": "The bare key",
+       "kind": "action"
+      },
+      {
+       "id": "none",
+       "label": "the outside",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The weather line",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q1"
+      },
+      {
+       "from": "q1",
+       "to": "kbfi",
+       "label": "yes"
+      },
+      {
+       "from": "q1",
+       "to": "q2",
+       "label": "no"
+      },
+      {
+       "from": "q2",
+       "to": "key",
+       "label": "yes"
+      },
+      {
+       "from": "q2",
+       "to": "none",
+       "label": "no"
+      },
+      {
+       "from": "kbfi",
+       "to": "e"
+      },
+      {
+       "from": "key",
+       "to": "e"
+      },
+      {
+       "from": "none",
+       "to": "e"
+      }
+     ],
+     "note": "Three new heat tests: the Boeing Field place, a bare key, nothing named."
+    }
+   ],
+   "after": "1. **The Diagram's weather line**"
+  },
+  {
+   "heading": "VIII. For Paul to Decide",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Paul's four decisions",
+     "caption": "UML use cases of Section Eight: the hold's heat capacity as three choices, and two stores, the weather lag and a morning heat.",
+     "system": "the hold's figures",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "a",
+       "label": "(a) Keep 6.85"
+      },
+      {
+       "id": "b",
+       "label": "(b) Slope term about 10"
+      },
+      {
+       "id": "c",
+       "label": "(c) 12.3 to 13.2"
+      },
+      {
+       "id": "two",
+       "label": "Two stores in the hold"
+      },
+      {
+       "id": "lag",
+       "label": "The weather lag's τ"
+      },
+      {
+       "id": "p0",
+       "label": "A morning P0"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "a"
+      ],
+      [
+       "paul",
+       "b"
+      ],
+      [
+       "paul",
+       "c"
+      ],
+      [
+       "paul",
+       "two"
+      ],
+      [
+       "paul",
+       "lag"
+      ],
+      [
+       "paul",
+       "p0"
+      ]
+     ],
+     "note": "Decided that evening: (b), 10 MJ/°C in the slope term (see the update)."
+    },
+    {
+     "kind": "activity",
+     "title": "Choosing the hold's C",
+     "caption": "UML activity of the first decision: keep the daily fit's figure, or set the slope term's heat capacity near ten, or above twelve.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The hold's C",
+       "kind": "start"
+      },
+      {
+       "id": "q",
+       "label": "Which?",
+       "kind": "decision"
+      },
+      {
+       "id": "a",
+       "label": "(a) Keep 6.85",
+       "kind": "action",
+       "sub": "the daily fit"
+      },
+      {
+       "id": "b",
+       "label": "(b) About 10",
+       "kind": "action",
+       "sub": "best at 1 to 3 h"
+      },
+      {
+       "id": "c",
+       "label": "(c) 12.3 to 13.2",
+       "kind": "action",
+       "sub": "risks overshoot"
+      },
+      {
+       "id": "e",
+       "label": "One figure, or score on (20)",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "a",
+       "label": "keep"
+      },
+      {
+       "from": "q",
+       "to": "b",
+       "label": "smallest change"
+      },
+      {
+       "from": "q",
+       "to": "c",
+       "label": "hardest"
+      },
+      {
+       "from": "a",
+       "to": "e"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "after": "1. **The hold's C.**"
+  },
+  {
+   "heading": "IX. What Is Not Settled",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five things not settled",
+     "caption": "What is not settled: the loss against the other heat, watts from a model, the walls' capacity, a short test, and one room.",
+     "panels": [
+      {
+       "icon": "scale",
+       "label": "UA against P0"
+      },
+      {
+       "icon": "plug",
+       "label": "The watts are a model"
+      },
+      {
+       "icon": "box",
+       "label": "The walls weakly fixed"
+      },
+      {
+       "icon": "clock",
+       "label": "The test is short"
+      },
+      {
+       "icon": "eye",
+       "label": "One room, one place"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "What would settle them",
+     "caption": "UML activity of what would settle the doubts: a second cut, a meter or thermometer in the flat, and predictions on unseen hours.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The open questions",
+       "kind": "start"
+      },
+      {
+       "id": "cut",
+       "label": "A second cut",
+       "kind": "action",
+       "sub": "planned"
+      },
+      {
+       "id": "meter",
+       "label": "The flat's meter",
+       "kind": "action",
+       "sub": "or thermometer"
+      },
+      {
+       "id": "pred",
+       "label": "Held-out prediction",
+       "kind": "action",
+       "sub": "the real check"
+      },
+      {
+       "id": "e",
+       "label": "Settled",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "cut"
+      },
+      {
+       "from": "cut",
+       "to": "meter"
+      },
+      {
+       "from": "meter",
+       "to": "pred"
+      },
+      {
+       "from": "pred",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "after": "- **UA against P0.**"
+  },
+  {
+   "heading": "X. Method",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The method, in order",
+     "caption": "UML activity of the method: the record and the hold's figures, the program, the pictures, the live shots and the page, then the checks.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The record to 13:15",
+       "kind": "start"
+      },
+      {
+       "id": "copy",
+       "label": "Copy the hold's figures",
+       "kind": "action",
+       "sub": "09:24"
+      },
+      {
+       "id": "soak",
+       "label": "hearth_soak.py",
+       "kind": "action",
+       "sub": "soak.json, curves.tsv"
+      },
+      {
+       "id": "figs",
+       "label": "soak_diagrams.py",
+       "kind": "action",
+       "sub": "d-001 to d-022"
+      },
+      {
+       "id": "shots",
+       "label": "The live shots",
+       "kind": "action",
+       "sub": "double-shots.sh"
+      },
+      {
+       "id": "page",
+       "label": "The page",
+       "kind": "action",
+       "sub": "all.sh"
+      },
+      {
+       "id": "e",
+       "label": "Checked in headless Chrome",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "copy"
+      },
+      {
+       "from": "copy",
+       "to": "soak"
+      },
+      {
+       "from": "soak",
+       "to": "figs"
+      },
+      {
+       "from": "figs",
+       "to": "shots"
+      },
+      {
+       "from": "shots",
+       "to": "page"
+      },
+      {
+       "from": "page",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The files of the report",
+     "caption": "UML components of the report's files: the record and the two fits in, the numbers and curves out, then the pictures.",
+     "parts": [
+      {
+       "id": "rec",
+       "label": "record.tsv",
+       "sub": "the record"
+      },
+      {
+       "id": "now",
+       "label": "fit-now.json",
+       "sub": "to 13:15"
+      },
+      {
+       "id": "orr",
+       "label": "fit-orrery.json",
+       "sub": "09:24"
+      },
+      {
+       "id": "prog",
+       "label": "hearth_soak.py"
+      },
+      {
+       "id": "out",
+       "label": "soak.json, curves.tsv"
+      },
+      {
+       "id": "figs",
+       "label": "d-001 to d-022",
+       "sub": "the pictures"
+      }
+     ],
+     "links": [
+      {
+       "from": "rec",
+       "to": "prog"
+      },
+      {
+       "from": "now",
+       "to": "prog"
+      },
+      {
+       "from": "orr",
+       "to": "prog"
+      },
+      {
+       "from": "prog",
+       "to": "out"
+      },
+      {
+       "from": "out",
+       "to": "figs"
+      }
+     ]
+    }
+   ],
+   "after": "1. The record: `hearth-fit.py QUEUE"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "the outside steady at 5 °C.",
+   "note": "The record gives the outside at 6.00 °C at 23:05 and 3.17 °C at 02:25: it fell about 3 °C over these hours. 5.05 °C is its mean over them, the figure Sections IV.C and V.B use."
+  },
+  {
+   "find": "By dawn it gave 333 W, nearly as much as the whole fleet then ran.",
+   "note": "At dawn the fleet ran far more than 333 W: Section II has it at about 900 W by 04:25, and the record gives 1,033 W at 06:45. 333 W is nearly the 360 W the fleet ran from 23:00 to 02:35."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "> \"We had a hot full-tilt day",
+   "done": "what Paul asked for",
+   "next": "the six questions inside it",
+   "icon": "list"
+  },
+  {
+   "after": "With everything steady, the room heads for T_ss",
+   "done": "one store, its balance and its clock",
+   "next": "how the daily fit sets its figures",
+   "icon": "gear"
+  },
+  {
+   "after": "The two stores say the walls took it",
+   "done": "full tilt's night and its missing 202 W",
+   "next": "last night's fall, against one store",
+   "icon": "snow"
+  },
+  {
+   "after": "An energy ledger needs no filter",
+   "done": "how the ledger counts heat in and out",
+   "next": "the night's books and the morning's",
+   "icon": "list"
+  },
+  {
+   "after": "That gives two time constants, 7.5 hours and 37 days.",
+   "done": "the two stores' fitted figures",
+   "next": "what the walls did over forty hours",
+   "icon": "thermometer"
+  },
+  {
+   "after": "Orrery's one store has the room falling a degree too far",
+   "done": "the unseen night and morning",
+   "next": "the miss over the whole record",
+   "icon": "chart"
+  },
+  {
+   "after": "**A HOUSE THAT WERE ONE STORE",
+   "done": "the best C grows with the horizon",
+   "next": "why the earlier report kept one store",
+   "icon": "book"
+  },
+  {
+   "after": "At t = τ the room has gone",
+   "done": "the one store's exponential",
+   "next": "why last night looks straight",
+   "icon": "arrow"
+  },
+  {
+   "after": "T_ss = 5.05 + (359.8 + 172.4)",
+   "done": "last night's τ: 50.5 hours",
+   "next": "what Orrery's τ would have said",
+   "icon": "clock"
+  },
+  {
+   "after": "**The simulation** applies (3) line by line",
+   "done": "the simulation: C 11.82 MJ/°C",
+   "next": "the ledger's books, by equation",
+   "icon": "list"
+  },
+  {
+   "after": "**The steady state.**",
+   "done": "two stores settle where one does",
+   "next": "the two roots and their clocks",
+   "icon": "wave"
+  },
+  {
+   "after": "The rise had about 450 W more",
+   "done": "three parts of the morning, each short",
+   "next": "one steady extra heat for the whole morning",
+   "icon": "sun"
+  },
+  {
+   "after": "That weighs what happens in ten minutes",
+   "done": "Orrery's fit, scored ten minutes ahead",
+   "next": "this report's score, over the hours",
+   "icon": "clock"
+  },
+  {
+   "after": "C term, Orrery's:  6.851 × 10⁶ × 0.37",
+   "done": "the hold's budget at two moments",
+   "next": "what a larger C would change",
+   "icon": "scale"
+  },
+  {
+   "after": "**In Orrery now,**",
+   "done": "the values Orrery uses now",
+   "next": "the live screens after the fix",
+   "icon": "eye"
+  }
+ ],
+ "update": "The decision of Section VIII was taken the same evening. On Paul's word, option (b): since 6 December the hold's budget has used a heat capacity of 10 MJ/°C in its slope term (`hearth.py QUEUE set c 10`), while the rise's bound against a warming probe keeps the fit's C, and `set c unknown` returns to it; three new claims in tools/hearth-hold-check.py prove it, 67 in all. Two stores in the hold, the weather lag's τ and a morning P0 are still open (docs/plan.md, HT9). The same day `tools/hearth-check.sh` was found to fail on the committed code, still expecting SeaTac's probe (HT11), and the weather line's fix of Section VII was still not committed on 8 December."
+}

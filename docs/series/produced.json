@@ -1106,6 +1106,17 @@
   "page_built": "2026-12-08 07:36",
   "ready": true
  },
+ "hearth-soak": {
+  "lines": {
+   "blocks": 346,
+   "films": 53,
+   "spoken": 312,
+   "words": 9053
+  },
+  "page": "orrery/docs/hearth-soak-lab-report.html",
+  "page_built": "2026-12-08 09:35",
+  "ready": true
+ },
  "house": {
   "check": {
    "ok": false,
@@ -1266,6 +1277,15 @@
   "ready": true
  },
  "line-film": {
+  "film": {
+   "made": "2026-12-08 09:36",
+   "mb": 177.4,
+   "path": "output/youtube/line-film/line-film-read-along.mp4",
+   "render_s": 2460,
+   "said": "/Users/user/code/orrery/output/youtube/line-film/line-film-read-along.mp4: 67:36, 31 films played, 173194 KB (the page 52566 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 143 blocks spoken, latest 0.00s late)",
+   "seconds": 4057.4
+  },
+  "film_error": null,
   "lines": {
    "blocks": 80,
    "films": 31,

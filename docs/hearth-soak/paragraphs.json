@@ -1,0 +1,1387 @@
+[
+ {
+  "after": "> \"We had a hot full-tilt day",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the day showed",
+    "caption": "A hot full-tilt day over the target, a night of cooling, and a morning's recovery: the record Paul asked to be read.",
+    "panels": [
+     {
+      "icon": "flame",
+      "label": "Hot full-tilt day"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Over the target"
+     },
+     {
+      "icon": "snow",
+      "label": "Last night's cooling"
+     },
+     {
+      "icon": "sun",
+      "label": "Morning's recovery"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The night was not a clean cut.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The fleet's watts overnight",
+    "caption": "The hold shed the fleet from about 1,030 W at 20:25 to 360 W by 23:00, held it, and added back to about 900 W by 04:25.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "20:25",
+      "value": 1030
+     },
+     {
+      "label": "23:00",
+      "value": 360
+     },
+     {
+      "label": "02:35",
+      "value": 360,
+      "note": "adding back"
+     },
+     {
+      "label": "04:25",
+      "value": 900
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The cleanest three hours",
+    "caption": "From 23:10 to 02:30 the watts stood level at 360 W with no event: the hand calculations' stretch.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "23:10 to 02:30"
+     },
+     {
+      "icon": "plug",
+      "label": "Level at 360 W"
+     },
+     {
+      "icon": "check",
+      "label": "No event"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Think of the warmth in the room as water in a tub.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Warmth as water",
+    "caption": "The fleet is the tap, the walls and windows the hole, and the tub's width the heat capacity.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "Tap: the fleet"
+     },
+     {
+      "icon": "arrow",
+      "label": "Hole: walls, windows"
+     },
+     {
+      "icon": "box",
+      "label": "Width: heat capacity"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Leave the tap alone and the water settles",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the tub settles",
+    "caption": "Left alone, the water settles where what comes in equals what leaks out; the time constant is how long that takes.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "In equals out"
+     },
+     {
+      "icon": "clock",
+      "label": "Time constant"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The tub has a sponge in it",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The sponge",
+    "caption": "The walls, the floor and the building are a huge, slow sponge sitting at about 26.8 °C.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Walls, floor, building"
+     },
+     {
+      "icon": "thermometer",
+      "label": "About 26.8 °C"
+     },
+     {
+      "icon": "clock",
+      "label": "Kept there three weeks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A tub with a sponge in it is two buckets",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two buckets",
+    "caption": "The room is the small quick bucket, about 11 units; the walls the wide slow one, well over a hundred.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "Room: small, quick"
+     },
+     {
+      "icon": "box",
+      "label": "Walls: wide, slow"
+     },
+     {
+      "icon": "loop",
+      "label": "Joined by a pipe"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Orrery judged the tub's width",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Minutes or hours",
+    "caption": "Ten minutes ahead the room is mostly its air; judged on one to twelve hours, the tub is about twice as wide.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Judged on 10 minutes"
+     },
+     {
+      "icon": "wave",
+      "label": "Mostly the air"
+     },
+     {
+      "icon": "clock",
+      "label": "The hold plans hours"
+     },
+     {
+      "icon": "check",
+      "label": "Twice as wide: 12.3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "C dT/dt = P + P0 + S·sun − UA (T − To)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Equation one",
+    "caption": "Heat in from the fleet, the other heat and the sun; heat stored in C; heat lost through UA to the outside.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "Heat in"
+     },
+     {
+      "icon": "battery",
+      "label": "Stored: C dT/dt"
+     },
+     {
+      "icon": "arrow",
+      "label": "Lost through UA"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "- P is the fleet's watts.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The terms",
+    "caption": "The fleet's watts, the heat nothing reads, the sun, and the loss for each degree over the outside.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "P: fleet's watts"
+     },
+     {
+      "icon": "people",
+      "label": "P0: unread heat"
+     },
+     {
+      "icon": "sun",
+      "label": "S·sun: the sun"
+     },
+     {
+      "icon": "snow",
+      "label": "UA: loss a degree"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "With everything steady, the room heads for T_ss",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where it heads, how fast",
+    "caption": "With everything steady the room heads for T_ss, with time constant C over UA: 29.9 h for Orrery.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Heads for T_ss"
+     },
+     {
+      "icon": "clock",
+      "label": "τ = C/UA"
+     },
+     {
+      "icon": "check",
+      "label": "Orrery: 29.9 h"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "That gave C = 6.85 MJ/°C",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The fit barely moved",
+    "caption": "The fit at 09:24 gave C 6.85; made again at 13:15 with the morning in it, 6.86.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "09:24: C 6.85"
+     },
+     {
+      "icon": "clock",
+      "label": "13:15: C 6.86"
+     },
+     {
+      "icon": "eye",
+      "label": "The soak: invisible"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Full tilt's night (22:35 to 06:35, 8 hours).**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Full tilt's night",
+    "caption": "1,271 W in and 8.07 °C outside; the room stood flat at 27.58 °C where one store said it should rise.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "1,271 W in"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Room flat: 27.58 °C"
+     },
+     {
+      "icon": "cross",
+      "label": "Said: rising"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Either the house loses more than Orrery says",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The UA a flat room needs",
+    "caption": "With P0 as it is, a flat room needs UA = 74 W/°C, not 63.65; with UA as it is, P0 would be −30 W.",
+    "unit": "W/°C",
+    "bars": [
+     {
+      "label": "Orrery's UA",
+      "value": 63.65,
+      "note": "63.65 W/°C"
+     },
+     {
+      "label": "A flat room needs",
+      "value": 74
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The two stores say the walls took it",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the 202 W went",
+    "caption": "Two stores say the walls took the surplus: 284 W on average over full tilt's night.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "The walls took it"
+     },
+     {
+      "icon": "lightning",
+      "label": "284 W on average"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Last night (23:10 to 02:30).**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Last night's fall",
+    "caption": "The room fell 0.256 °C an hour; Orrery's one store says 0.454, nearly twice as fast.",
+    "unit": "°C/h",
+    "bars": [
+     {
+      "label": "One store says",
+      "value": 0.454
+     },
+     {
+      "label": "The room fell",
+      "value": 0.256
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**THREE METHODS, ONE ANSWER",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One answer",
+    "caption": "Three methods give about 50 hours, not 30; the whole night from 20:25 needs two stores.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Three methods agree"
+     },
+     {
+      "icon": "clock",
+      "label": "About 50 hours"
+     },
+     {
+      "icon": "loop",
+      "label": "Whole night: two stores"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A single store cannot be 10.3 MJ/°C at night",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Apparent heat capacity",
+    "caption": "The ledger's apparent heat capacity: 10.3 at night, 1.7 in the morning, against one store's 6.85.",
+    "unit": "MJ/°C",
+    "bars": [
+     {
+      "label": "Last night",
+      "value": 10.3
+     },
+     {
+      "label": "This morning",
+      "value": 1.7
+     }
+    ],
+    "ref": {
+     "value": 6.85,
+     "label": "6.85"
+    }
+   }
+  ]
+ },
+ {
+  "after": "The two-store model is Bacher and Madsen's TiTm",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "TiTm",
+    "caption": "A room Ti of capacity Ca with the heat in and the loss UA; walls Tm of capacity Cm, joined by H.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "Room Ti: Ca"
+     },
+     {
+      "icon": "box",
+      "label": "Walls Tm: Cm"
+     },
+     {
+      "icon": "loop",
+      "label": "Joined by H"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The walls lose nothing to the outside on their own.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Only the capacities are new",
+    "caption": "The loss stays UA, through the room, so the steady state is the one store's.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Loss via the room"
+     },
+     {
+      "icon": "check",
+      "label": "Same steady state"
+     },
+     {
+      "icon": "scale",
+      "label": "Capacities new"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Fitted on the record before 5 December 08:00",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The two stores, fitted",
+    "caption": "Fitted before 5 December 08:00 and scored on hours: the room 11.3, the walls 163 MJ/°C, H 336 W/°C.",
+    "unit": "MJ/°C",
+    "bars": [
+     {
+      "label": "Ca, the room",
+      "value": 11.3
+     },
+     {
+      "label": "Cm, the walls",
+      "value": 163,
+      "note": "H 336 W/°C"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "That gives two time constants, 7.5 hours and 37 days.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two clocks",
+    "caption": "Two time constants: 7.5 hours for the room, 37 days for the walls.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Fast: 7.5 hours"
+     },
+     {
+      "icon": "box",
+      "label": "Slow: 37 days"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Over the night as a whole the two nearly cancel",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The night's shape",
+    "caption": "Net, only 0.55 MJ went into the walls; what they change is the night's shape.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Net: 0.55 MJ in"
+     },
+     {
+      "icon": "arrow",
+      "label": "First hours: faster"
+     },
+     {
+      "icon": "sun",
+      "label": "Last hours: slower"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The figures fitted before 08:00 on 5 December predicted",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A fair test",
+    "caption": "Figures fitted before 08:00 on 5 December, run from 20:25, with no reading of the room after.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Fitted before 08:00"
+     },
+     {
+      "icon": "arrow",
+      "label": "Run from 20:25"
+     },
+     {
+      "icon": "eye",
+      "label": "No reading after"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "One hour ahead they are level",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The cut at 12 hours",
+    "caption": "At twelve hours, the hours' one store cuts Orrery's miss by 16% and two stores by 35%.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "One store, hours",
+      "value": 16
+     },
+     {
+      "label": "Two stores",
+      "value": 35
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*The House, Measured* [9] reported",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why it shows now",
+    "caption": "The earlier fit was scored ten minutes ahead on a record without full tilt and the cut.",
+    "panels": [
+     {
+      "icon": "book",
+      "label": "Earlier: doors' half hour"
+     },
+     {
+      "icon": "clock",
+      "label": "Now scored on hours"
+     },
+     {
+      "icon": "flame",
+      "label": "Full tilt, then cut"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "= −(1/τ) (T − T_ss),     τ = C/UA",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Holding the inputs",
+    "caption": "With the inputs held over an interval, the balance becomes an exponential toward T_ss.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Hold inputs: Φ"
+     },
+     {
+      "icon": "arrow",
+      "label": "Divide by C"
+     },
+     {
+      "icon": "target",
+      "label": "Heads for T_ss"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "At t = τ the room has gone",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One time constant",
+    "caption": "At t = τ the room has gone 63.2% of the way; the first tangent reaches T_ss at τ.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "t = τ"
+     },
+     {
+      "icon": "check",
+      "label": "63.2% of the way"
+     },
+     {
+      "icon": "arrow",
+      "label": "Tangent meets T_ss"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "T_ss = 5.05 + (359.8 + 172.4)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Distance left to T_ss",
+    "caption": "The distance left shrank from 13.99 to 13.14 °C in 3.167 hours: τ = 50.5 h.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "23:15: 13.99 °C left"
+     },
+     {
+      "icon": "thermometer",
+      "label": "02:25: 13.14 °C left"
+     },
+     {
+      "icon": "clock",
+      "label": "τ = 50.5 hours"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "It was 26.55 °C.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The room at 02:25",
+    "caption": "Orrery's τ says the room would have been 25.99 °C at 02:25; it was 26.55 °C.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Orrery's τ: 25.99 °C"
+     },
+     {
+      "icon": "check",
+      "label": "Measured: 26.55 °C"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "C = [ P + P0 + S·sun − UA (T̄ − To) ] / (s / 3,600)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The slope method",
+    "caption": "The mean slope by least squares, the balance at the stretch's means, and C as their ratio.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Slope s, least squares"
+     },
+     {
+      "icon": "scale",
+      "label": "Balance at the means"
+     },
+     {
+      "icon": "battery",
+      "label": "C: imbalance ÷ slope"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "imbalance = 359.8 + 172.4",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "C from the slope",
+    "caption": "The slope gives C = 12.2 MJ/°C, 11.7 to 12.6 for the slope's range.",
+    "unit": "MJ/°C",
+    "bars": [
+     {
+      "label": "s = 0.265 °C/h",
+      "value": 11.7
+     },
+     {
+      "label": "s = 0.256 °C/h",
+      "value": 12.2
+     },
+     {
+      "label": "s = 0.247 °C/h",
+      "value": 12.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The simulation** applies (3) line by line",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The simulation's miss",
+    "caption": "Run line by line, C 11.82 MJ/°C misses by 0.037 °C rms; Orrery's 6.851 by 0.337.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "C 11.82 MJ/°C",
+      "value": 0.037
+     },
+     {
+      "label": "Orrery's 6.851",
+      "value": 0.337
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Q_net = 19.87 + 3.00 + 3.37 − 24.81",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "This morning's ledger",
+    "caption": "This morning's ledger: the fleet, P0 and the sun in, the walls' loss out; 1.44 MJ kept.",
+    "unit": "MJ",
+    "bars": [
+     {
+      "label": "In: the fleet",
+      "value": 19.87,
+      "note": "19.87 MJ"
+     },
+     {
+      "label": "In: P0",
+      "value": 3.0,
+      "note": "3.00 MJ"
+     },
+     {
+      "label": "In: the sun",
+      "value": 3.37
+     },
+     {
+      "label": "Out: UA (T − To)",
+      "value": 24.81,
+      "note": "24.81 MJ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "left:   1,271.3 + 172.4 = 1,443.7 W",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Said and seen",
+    "caption": "One store says 0.106 °C an hour, 0.85 °C in eight hours; the room stayed flat.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "Said: 0.85 °C rise"
+     },
+     {
+      "icon": "check",
+      "label": "Measured: flat"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "UA = 1,443.7 / 19.51 = 74.0 W/°C",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One unknown at a time",
+    "caption": "UA would be 74 with P0 kept; P0 would be −29.6 W with UA kept; one store heads for 30.76 °C.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "UA 74, P0 kept"
+     },
+     {
+      "icon": "cross",
+      "label": "P0 −29.6 W"
+     },
+     {
+      "icon": "target",
+      "label": "Heads to 30.76 °C"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The steady state.** Set (11) to zero",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Same place to rest",
+    "caption": "At rest Tm = Ti, and Ti = To + Φ/UA: two stores settle where one store does.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Rest: Tm = Ti"
+     },
+     {
+      "icon": "target",
+      "label": "Ti: To + Φ/UA"
+     },
+     {
+      "icon": "scale",
+      "label": "Same as one store"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Both roots are real and negative",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The house never rings",
+    "caption": "Both roots are real and negative for any positive figures: no oscillation.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Real, negative roots"
+     },
+     {
+      "icon": "wave",
+      "label": "Never rings"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "λ_fast = −1.868 × 10⁻⁵",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Fast root: exact and rough",
+    "caption": "The fast root: 7.50 hours exactly, 7.9 by the approximation (14).",
+    "unit": "h",
+    "bars": [
+     {
+      "label": "Exact",
+      "value": 7.5
+     },
+     {
+      "label": "By (14)",
+      "value": 7.9
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Slow root: exact and rough",
+    "caption": "The slow root: 888 hours exactly, 896 by the approximation (15).",
+    "unit": "h",
+    "bars": [
+     {
+      "label": "Exact",
+      "value": 888
+     },
+     {
+      "label": "By (15)",
+      "value": 896
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "fast:  v2/v1 = −2.060",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The two modes",
+    "caption": "The fast mode moves the room alone; the slow mode moves room and walls together.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "Fast: room alone"
+     },
+     {
+      "icon": "box",
+      "label": "Slow: both together"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "e^(A Δt) = [ e^(λ1 Δt) (A − λ2 I)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "An exact step",
+    "caption": "Sylvester's formula gives the 2×2 matrix exponential exactly, for distinct roots.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Sylvester's formula"
+     },
+     {
+      "icon": "check",
+      "label": "Exact for 2×2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "e^(A·600) = [ 0.97906   0.01760 ]",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "One line's matrix",
+    "caption": "In one ten-minute line the room keeps 97.9% of its distance and takes 1.8% of the walls'.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Room keeps",
+      "value": 97.906,
+      "note": "0.97906"
+     },
+     {
+      "label": "Room takes, walls'",
+      "value": 1.76,
+      "note": "0.01760"
+     },
+     {
+      "label": "Walls take, room's",
+      "value": 0.122,
+      "note": "0.00122"
+     },
+     {
+      "label": "Walls keep",
+      "value": 99.878,
+      "note": "0.99878"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Ti_ss' = (Φ + UA·To + H·Tm)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Walls held still",
+    "caption": "With the walls held at 26.84 °C the room heads for 26.98 °C and needs 11.0 hours.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Walls held: 26.84 °C"
+     },
+     {
+      "icon": "target",
+      "label": "Room to 26.98 °C"
+     },
+     {
+      "icon": "clock",
+      "label": "Still 11.0 hours"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**No model gives 4.83 hours from these figures.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Heat each part was short",
+    "caption": "The rise and the sun had more heat than the balance counts; the flat part had less.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "The rise: more",
+      "value": 449
+     },
+     {
+      "label": "Flat: less",
+      "value": 490
+     },
+     {
+      "label": "The sun: more",
+      "value": 819
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The rise had about 450 W more",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three guesses",
+    "caption": "A waking house, something open in the flat hour, and a low sun the index may undercount.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "A waking house"
+     },
+     {
+      "icon": "cross",
+      "label": "Flat: something open?"
+     },
+     {
+      "icon": "sun",
+      "label": "Low December sun"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Over the whole morning, run from 06:45",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Extra heat each model needs",
+    "caption": "A steady extra heat that ends each model at 26.70 °C: two stores need 270 W.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "Two stores",
+      "value": 270
+     },
+     {
+      "label": "Orrery's one store",
+      "value": 248
+     },
+     {
+      "label": "One store, 12.3",
+      "value": 519
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**THE MORNING SAYS LESS ABOUT HEAT CAPACITY",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A Sunday morning",
+    "caption": "P0 is a twenty-day average of 172 W; a Sunday morning has more.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "A Sunday morning"
+     },
+     {
+      "icon": "scale",
+      "label": "P0: 20-day mean"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "J_10min(θ) = Σ_k",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Ten minutes ahead",
+    "caption": "Orrery's fit weighs what happens in ten minutes: the air after a door, the probes' steps.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Scored 10 min ahead"
+     },
+     {
+      "icon": "wave",
+      "label": "Door's air, probe steps"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "J_hours(θ) = Σ_(h=1..12)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Scored on hours",
+    "caption": "UA, P0 and S kept; the capacities chosen on the miss 1 to 12 hours ahead, every second hour.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "UA, P0, S kept"
+     },
+     {
+      "icon": "clock",
+      "label": "Scored on hours"
+     },
+     {
+      "icon": "loop",
+      "label": "Every second hour"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "For two stores the filter's noise on the walls needs care",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Cm by the walls' noise",
+    "caption": "The walls' capacity by the noise allowed them: 59 tied to the room's, 163 held small.",
+    "unit": "MJ/°C",
+    "bars": [
+     {
+      "label": "Tied: τ 15 days",
+      "value": 59
+     },
+     {
+      "label": "Held: τ 37 days",
+      "value": 163
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "m_water    = C / 4,186",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Specific heats",
+    "caption": "Water 4,186, air 1,005, concrete about 880 joules per kilogram and kelvin.",
+    "unit": "J/(kg·K)",
+    "bars": [
+     {
+      "label": "Water",
+      "value": 4186
+     },
+     {
+      "label": "Air",
+      "value": 1005
+     },
+     {
+      "label": "Concrete",
+      "value": 880
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "budget = −[ UA (T − T*) + C dT/dt ]",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The hold's budget",
+    "caption": "Watts to close the error to the target and stop the slope, clamped at ±600 W.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "Error to target"
+     },
+     {
+      "icon": "chart",
+      "label": "Slope times C"
+     },
+     {
+      "icon": "lock",
+      "label": "Clamped at ±600 W"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "C term, Orrery's:  6.851 × 10⁶ × 0.37",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Watts to shed at 11:17",
+    "caption": "At 11:17, rising 0.37 °C an hour: every C asks to shed more than the 600 W clamp.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "Orrery's C",
+      "value": 695
+     },
+     {
+      "label": "Ca",
+      "value": 1154
+     },
+     {
+      "label": "The hours",
+      "value": 1351
+     }
+    ],
+    "ref": {
+     "value": 600,
+     "label": "clamp"
+    }
+   }
+  ]
+ },
+ {
+  "after": "A larger C makes the hold answer",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A harder answer",
+    "caption": "At 01:04 a larger C would have added the full 600 W, not 542; at 11:17 it was at the clamp.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "01:04: 600, not 542"
+     },
+     {
+      "icon": "lock",
+      "label": "11:17: at the clamp"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The risk runs the other way too.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The risk",
+    "caption": "Part of the slope is the room settling toward the walls; C 13 overshoots more than C 9 to 11.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Slope partly settles"
+     },
+     {
+      "icon": "cross",
+      "label": "C 13: overshoot"
+     },
+     {
+      "icon": "check",
+      "label": "C 9 to 11"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**In Orrery now,**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "In Orrery now",
+    "caption": "The daily fit of 6 December 09:24, unchanged by this report and used by the hold.",
+    "panels": [
+     {
+      "icon": "battery",
+      "label": "C 6.85 MJ/°C"
+     },
+     {
+      "icon": "arrow",
+      "label": "UA 63.65 W/°C"
+     },
+     {
+      "icon": "people",
+      "label": "P0 172 W"
+     },
+     {
+      "icon": "clock",
+      "label": "τ 29.9 h"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The hold, its mode, its figures and its target are as they were.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Nothing commanded",
+    "caption": "The hold, its mode, its figures and its target are unchanged; nothing here commands the fleet.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "The hold unchanged"
+     },
+     {
+      "icon": "shield",
+      "label": "Fleet not commanded"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Every picture was checked in headless Chrome",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Checked",
+    "caption": "Every picture checked in headless Chrome, still and in motion, as a contact sheet.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Headless Chrome"
+     },
+     {
+      "icon": "film",
+      "label": "Still and in motion"
+     },
+     {
+      "icon": "list",
+      "label": "A contact sheet"
+     }
+    ]
+   }
+  ]
+ }
+]
