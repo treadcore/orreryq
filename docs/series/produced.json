@@ -505,6 +505,17 @@
   "page_built": "2026-12-08 14:32",
   "ready": true
  },
+ "copal-staticstream-project": {
+  "lines": {
+   "blocks": 311,
+   "films": 56,
+   "spoken": 301,
+   "words": 11102
+  },
+  "page": "copal-forms/docs/staticstream-project-lab-report.html",
+  "page_built": "2026-12-08 15:05",
+  "ready": true
+ },
  "copal-terminal-guide": {
   "lines": {
    "blocks": 115,
