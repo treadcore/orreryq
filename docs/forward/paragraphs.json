@@ -1,0 +1,755 @@
+[
+ {
+  "after": "Six questions, then: whether there has been a result",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Six questions, six places",
+    "caption": "Whether there is a result in III; whether it is real in IV; why in V; what waits in VI; the optimum in VII; forward in VIII and IX.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "A result? III"
+     },
+     {
+      "icon": "search",
+      "label": "Real, and why? IV, V"
+     },
+     {
+      "icon": "clock",
+      "label": "Waiting, optimum? VI, VII"
+     },
+     {
+      "icon": "arrow",
+      "label": "Forward: VIII, IX"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The **ratchet** paces the generations",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The ratchet paces the line",
+    "caption": "Each generation raises the bar; four dry hours lower it, again each hour, to a floor of ease 1.5.",
+    "panels": [
+     {
+      "icon": "star",
+      "label": "A generation raises it"
+     },
+     {
+      "icon": "clock",
+      "label": "Dry hours lower it"
+     },
+     {
+      "icon": "arrow",
+      "label": "Floor: ease 1.5"
+     },
+     {
+      "icon": "cross",
+      "label": "41 hours: nothing"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The bars at the floor",
+    "caption": "At the floor the held-out bar is z 1.5, not 3.0, and the last stage passes at z 0.5.",
+    "unit": "z",
+    "bars": [
+     {
+      "label": "held out,\nno ease",
+      "value": 3.0
+     },
+     {
+      "label": "held out,\nat floor",
+      "value": 1.5
+     },
+     {
+      "label": "pass at 418,\nat floor",
+      "value": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**There has been no result since 6 November",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The closest head, a tenth short",
+    "caption": "The fourth head, 8017a71, read +0.25 ± 0.08 over 13,600 seeds: z 2.92, short of the proof's z 3.",
+    "unit": "z",
+    "bars": [
+     {
+      "label": "8017a71",
+      "value": 2.92,
+      "note": "+0.25 ± 0.08"
+     },
+     {
+      "label": "the proof's\nbar",
+      "value": 3.0
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Dials that went back and forth",
+    "caption": "Some dials went back and forth on the line, and a switch set by hand was turned off: signs of chance.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "duck_ready: 1.5, 3, 0.75"
+     },
+     {
+      "icon": "loop",
+      "label": "wing_ahead: 16, 11.2, 40"
+     },
+     {
+      "icon": "arrow",
+      "label": "ping_warn_reach back"
+     },
+     {
+      "icon": "cross",
+      "label": "crew_stay turned off"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Real progress was fast until 6 November",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Fast, then stopped",
+    "caption": "Through the first week three generations at a time made the defaults better; since 6 November the anchors sit at even.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "First week: real steps"
+     },
+     {
+      "icon": "flag",
+      "label": "Main moved 8 times"
+     },
+     {
+      "icon": "scale",
+      "label": "Since 6 Nov: even"
+     },
+     {
+      "icon": "check",
+      "label": "Ten agree with proof"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The spread of the trials is the smallest",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The spread of true gains",
+    "caption": "The trials' true gains spread 0.8 to 1.9 a seat on 1 and 2 November, and 0.20 on today's defaults.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "1–2 Nov: 0.8 to 1.9"
+     },
+     {
+      "icon": "chart",
+      "label": "Since 6 Nov: 0.4 to 0.7"
+     },
+     {
+      "icon": "scale",
+      "label": "Today: 0.20"
+     },
+     {
+      "icon": "dice",
+      "label": "55 seeds: r 0.18"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What passed, read again.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The honest test",
+    "caption": "Seeds no stage saw say what the trials that passed truly hold.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Trials pass stages"
+     },
+     {
+      "icon": "lock",
+      "label": "Fresh seeds, unseen"
+     },
+     {
+      "icon": "search",
+      "label": "Held-out read"
+     },
+     {
+      "icon": "scale",
+      "label": "What they truly hold"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "As the bar fell, the stage reads that passed rose",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Stage reads that passed",
+    "caption": "As the bar fell, the stage reads that passed rose from +0.41 to +0.72.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "28 Oct to\n1 Nov",
+      "value": 0.41
+     },
+     {
+      "label": "2 to 5\nNov",
+      "value": 0.6
+     },
+     {
+      "label": "6 to 9\nNov",
+      "value": 0.68
+     },
+     {
+      "label": "10 to 13\nNov",
+      "value": 0.72
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "What they held, on fresh seeds",
+    "caption": "What they held on fresh seeds fell, from +0.19 to +0.09.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "28 Oct to\n1 Nov",
+      "value": 0.13
+     },
+     {
+      "label": "2 to 5\nNov",
+      "value": 0.19
+     },
+     {
+      "label": "6 to 9\nNov",
+      "value": 0.14
+     },
+     {
+      "label": "10 to 13\nNov",
+      "value": 0.09
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The ratchet is a difficulty retarget.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A retarget, without the hash",
+    "caption": "Bitcoin can lower its bar because a hash is a fact; here a generation is a statistical claim.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Bitcoin: a checked hash"
+     },
+     {
+      "icon": "clock",
+      "label": "Retarget holds the rate"
+     },
+     {
+      "icon": "dice",
+      "label": "Here: a claim"
+     },
+     {
+      "icon": "box",
+      "label": "Lower bar: empty blocks"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The other half: re-verify",
+    "caption": "The proof and the anchors re-verify every block, and have orphaned every one since 6 November; the line keeps them.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Every block re-checked"
+     },
+     {
+      "icon": "shield",
+      "label": "Proof and anchors"
+     },
+     {
+      "icon": "cross",
+      "label": "Every one orphaned"
+     },
+     {
+      "icon": "list",
+      "label": "The line keeps them"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why the ratchet was built to ease.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why the model says ease",
+    "caption": "A normal model of the trials always has a right tail, so lowering the bar always looks like gain.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Model: normal gains"
+     },
+     {
+      "icon": "arrow",
+      "label": "Always a right tail"
+     },
+     {
+      "icon": "star",
+      "label": "Lower bar: more gain"
+     },
+     {
+      "icon": "flag",
+      "label": "Floor set 1 Nov"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "What the simulation promised",
+    "caption": "At an ease of 1.5 the simulation promised 5.8, 7.2 and 7.9 a seat a day on three runs that morning.",
+    "unit": "a seat a day",
+    "bars": [
+     {
+      "label": "run drawn\nhere",
+      "value": 5.8
+     },
+     {
+      "label": "earlier\nrun",
+      "value": 7.2
+     },
+     {
+      "label": "earlier\nrun",
+      "value": 7.9
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The measured gain is −0.001",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What was measured instead",
+    "caption": "The proof measured no gain a day; the trials hold small effects, a long tail of breakages, and almost nothing on the right.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Measured: −0.001 a day"
+     },
+     {
+      "icon": "cross",
+      "label": "No normal model fits"
+     },
+     {
+      "icon": "bug",
+      "label": "A tail of breakages"
+     },
+     {
+      "icon": "target",
+      "label": "Feed the real tail"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Thirteen refusals from 5 to 10 November",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Kills less deaths given up",
+    "caption": "Each refusal gave up 0.30 to 1.33 kills less deaths a seat, against a limit of 2.5 times the 0.10 floor.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "least",
+      "value": 0.3
+     },
+     {
+      "label": "last nine,\nmost",
+      "value": 0.55
+     },
+     {
+      "label": "most",
+      "value": 1.33
+     }
+    ],
+    "ref": {
+     "value": 0.25,
+     "label": "the rule's limit"
+    }
+   },
+   {
+    "kind": "story",
+    "title": "Nothing waits, nothing tells",
+    "caption": "The rule refuses by itself, so nothing waits and no person is told; the planner asks again on new defaults.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Rule refuses alone"
+     },
+     {
+      "icon": "clock",
+      "label": "Nothing waits"
+     },
+     {
+      "icon": "person",
+      "label": "No one is told"
+     },
+     {
+      "icon": "loop",
+      "label": "Asked a 14th time"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**This is a decision about what the bot is for",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A trade for a person",
+    "caption": "The score says plus 3.3 and the fights say minus 0.47: a decision about what the bot is for.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Score: +3.3"
+     },
+     {
+      "icon": "tank",
+      "label": "Fights: −0.47"
+     },
+     {
+      "icon": "target",
+      "label": "Goodhart: a target"
+     },
+     {
+      "icon": "person",
+      "label": "A person decides"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The hold on `w_pos_fortify` 0.4**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A raid on the held ground",
+    "caption": "The family holds 400 of 400 at w_pos_defend 0.75 and 1.5, and none at 0.19 to 0.38; w_pos_economy 2.8 left 29.",
+    "unit": "runs of 400",
+    "bars": [
+     {
+      "label": "defend\n1.5",
+      "value": 400
+     },
+     {
+      "label": "defend\n0.75",
+      "value": 400
+     },
+     {
+      "label": "defend\n0.19 to 0.38",
+      "value": 0
+     },
+     {
+      "label": "economy\n2.8",
+      "value": 29
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What else waits on a person",
+    "caption": "The hold on w_pos_fortify, the cliff under w_pos_defend, and the proof that will not pass.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Hold: fortify 0.4"
+     },
+     {
+      "icon": "flag",
+      "label": "A cliff in defend"
+     },
+     {
+      "icon": "shield",
+      "label": "The proof waits"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "turning `pings` off (+1.92 held out",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "First week's big moves, held out",
+    "caption": "The first week's gains were large single moves: pings off, mine_plan 2 to 1, and a stale dial twice.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "pings\noff",
+      "value": 1.92
+     },
+     {
+      "label": "mine_plan\n2 to 1",
+      "value": 2.05
+     },
+     {
+      "label": "fortify\n6 to 1.5",
+      "value": 1.06
+     },
+     {
+      "label": "fortify\n1.5 to 0.75",
+      "value": 1.34
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**`w_smooth`'s switch is worth +3",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Today's evidence, the same way",
+    "caption": "One switch is worth three points by itself, and one family falls off a cliff between 0.75 and 0.375.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "A switch worth +3"
+     },
+     {
+      "icon": "trophy",
+      "label": "First-week size"
+     },
+     {
+      "icon": "flag",
+      "label": "defend: 400 to 0"
+     },
+     {
+      "icon": "target",
+      "label": "Between 0.75, 0.375"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The brain is not at its optimum.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the next gains are",
+    "caption": "In what the code lets a dial mean: split a bundled switch, find a threshold, write new choices.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Split the switch"
+     },
+     {
+      "icon": "search",
+      "label": "Find the threshold"
+     },
+     {
+      "icon": "code",
+      "label": "Write new choices"
+     },
+     {
+      "icon": "check",
+      "label": "Health says so"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What already stays.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The ledger already stays",
+    "caption": "Every census is kept and read by the fit: 5,950 rows of earlier defaults beside today's 560.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Every census kept"
+     },
+     {
+      "icon": "brain",
+      "label": "The fit reads all"
+     },
+     {
+      "icon": "list",
+      "label": "5,950 earlier rows"
+     },
+     {
+      "icon": "book",
+      "label": "Append-only ledger"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What should not be appended.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "An empty block is not free",
+    "caption": "A generation passed at z 1.5 is mostly luck, and each one moves the head and restarts the proof.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Passed at z 1.5"
+     },
+     {
+      "icon": "cross",
+      "label": "Mostly luck"
+     },
+     {
+      "icon": "loop",
+      "label": "Head moves, pool restarts"
+     },
+     {
+      "icon": "shield",
+      "label": "Next one loses proof"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A rating against frozen brains**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A rating against frozen brains",
+    "caption": "Today's defaults read every day against three fixed past mains, 2,000 seeds each: a measurement, not a claim.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Three frozen mains"
+     },
+     {
+      "icon": "clock",
+      "label": "2,000 seeds, daily"
+     },
+     {
+      "icon": "scale",
+      "label": "A measurement"
+     },
+     {
+      "icon": "loop",
+      "label": "Shows cycling"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A calibrated gate",
+    "caption": "A generation's claim is shrunk to what trials like it kept on fresh seeds, and passes on that.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Its own read"
+     },
+     {
+      "icon": "scale",
+      "label": "Shrunk to what's kept"
+     },
+     {
+      "icon": "check",
+      "label": "Passes on that"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**On a better training harness.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The harness: a funnel",
+    "caption": "Sequential reads, a held-out confirmation and a proof: a good design for a world with a right tail.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Sequential reads"
+     },
+     {
+      "icon": "check",
+      "label": "Held-out confirmation"
+     },
+     {
+      "icon": "shield",
+      "label": "The proof"
+     },
+     {
+      "icon": "chart",
+      "label": "For a right tail"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Gradient steps from every read.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three directions that fit",
+    "caption": "Gradient steps from every read, racing with early stopping, and a league instead of a ladder.",
+    "panels": [
+     {
+      "icon": "graph",
+      "label": "Gradient steps"
+     },
+     {
+      "icon": "flag",
+      "label": "Racing: drop half"
+     },
+     {
+      "icon": "people",
+      "label": "League, not ladder"
+     }
+    ]
+   }
+  ]
+ }
+]

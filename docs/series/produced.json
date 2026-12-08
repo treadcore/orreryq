@@ -672,10 +672,10 @@
    "blocks": 197,
    "films": 35,
    "spoken": 196,
-   "words": 5924
+   "words": 5918
   },
   "page": "orrery/docs/firmware-lab-report.html",
-  "page_built": "2026-12-08 03:26",
+  "page_built": "2026-12-08 03:55",
   "ready": true
  },
  "fleet-commanders": {
@@ -739,6 +739,25 @@
   "ready": true
  },
  "fortify": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/fortify/fortify-sheet.png",
+   "text": "fortify-read-along.mp4: ok\n        61:49, 1280x720 at 15 frames a second, h264 yuv420p, 149.8 MB, 323 kbit/s\n        contact sheet, a frame every 123.7 s: /Users/user/code/orrery/output/youtube/fortify/fortify-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 03:53",
+   "mb": 149.8,
+   "path": "output/youtube/fortify/fortify-read-along.mp4",
+   "render_s": 548,
+   "said": "/Users/user/code/orrery/output/youtube/fortify/fortify-read-along.mp4: 61:48, 35 films played, 146264 KB (the page 50151 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 146 blocks spoken, latest 0.00s late)",
+   "seconds": 3709.7
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 8,
+   "text": "voice: heard 146 lines, 4.9% of words wrong overall; 8 lines over 25%\n   75.0% at 1490.3s  said: a the dials effect\n                       heard: are the dial s effect\n   71.4% at   42.5s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   66.7% at 2589.6s  said: in orrerys planner\n                       heard: in\n   50.0% at 2520.4s  said: what changed\n                       heard: what\n   33.3% at 1849.4s  said: c by map\n                       heard: see by map\n   33.3% at 1064.9s  said: b the rules\n                       heard: be the rules\n   33.3% at  897.2s  said: a the instrument\n                       heard: the instrument\n   26.7% at   47.5s  said: the von glurt seal of approval von glurt approved one november two thousand twenty six\n                       heard: the von gl urt seal of approval von gl urt approved one november two thousand twenty six",
+   "wrong_pct": 4.9
+  },
   "lines": {
    "blocks": 92,
    "films": 35,
@@ -747,6 +766,17 @@
   },
   "page": "orrery/docs/fortify-lab-report.html",
   "page_built": "2026-12-08 03:44",
+  "ready": true
+ },
+ "forward": {
+  "lines": {
+   "blocks": 121,
+   "films": 32,
+   "spoken": 120,
+   "words": 6848
+  },
+  "page": "orrery/docs/forward-lab-report.html",
+  "page_built": "2026-12-08 04:05",
   "ready": true
  },
  "full-card": {

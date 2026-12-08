@@ -1,0 +1,1635 @@
+{
+ "name": "forward",
+ "category": "the-brain",
+ "series_title": "Always Forward: Why the Line Stalled",
+ "one_line": "Why ten generations since 6 November made the brain no better, how an easier bar mints empty blocks, and the gain a rule held back.",
+ "prereqs": [
+  "difficulty",
+  "whole-line",
+  "fortify"
+ ],
+ "keywords": [
+  "winner's curse",
+  "optimizer's curse",
+  "difficulty retargeting",
+  "sequential testing",
+  "empirical Bayes",
+  "hall of fame",
+  "Goodhart's law",
+  "design of experiments"
+ ],
+ "tldr": "The line has not gained since 6 November: its ten generations claim +6.49 a seat, and the proof reads the line at −0.01 ± 0.06 over 29,600 seeds. The largest gain, `w_smooth = 0.525` at +2.0 to +4.3 a seat held out, was refused 13 times by the trade rule, and nothing told a person.",
+ "question": "Why has the line made ten generations since 6 November without making the brain better?",
+ "summary": "Main last moved at 11:17 on 6 November. Since then ten generations have gone onto the line, and their held-out reads claim +6.49 a seat; the proof, main against the line, reads −0.01 ± 0.06 over 29,600 seeds. The anchors agree: from 1 to 6 November, 15 of 21 found today's defaults better by two errors or more, by 1.16 a seat on average; since then none has, and the last four read the older defaults ahead, by +0.05 to +0.60. Three causes were measured. A seed now swings 8.1 a seat, where the stages were tuned for 4.9, and the trials' true gains spread only 0.20, so a 55-seed first read correlates 0.18 with the truth. The ratchet, dry for four hours, lowers its held-out bar to z 1.5: the trials that passed from 10 to 13 November read +0.72 in their stages and +0.09 on fresh seeds, keeping 0.12 where the first week kept a third. And the largest gain, `w_smooth = 0.525`, read +2.0 to +4.3 held out and was refused 13 times for giving up 0.30 to 1.33 kills less deaths a seat. The dials near today are nearly spent; the brain is not. Seven steps follow, with their costs in fleet-hours.",
+ "passes": [
+  {
+   "text": "Our computers play a tank game all day to teach the game's robot players to play better. Each day they try small changes to how the robots play, and keep a change when it seems to win more. For a week, ten changes were kept. But when a careful checker played the old robots against the new ones, the new ones were no better. The changes had only looked good by luck, like a coin that comes up heads a few times in a row. When no change had passed for a while, the test was made easier, so more lucky changes got through. Meanwhile, one change that really did help was stopped by a rule, again and again, and no one was told. The way forward: keep the test hard, check every change, and ask a person about the big one.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why the game stopped getting better",
+     "caption": "The big picture: the computers keep trying changes, but a careful check finds the new robots no better than the old.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Computers play the game"
+      },
+      {
+       "icon": "dice",
+       "label": "Try small changes"
+      },
+      {
+       "icon": "trophy",
+       "label": "Keep what seems to win"
+      },
+      {
+       "icon": "search",
+       "label": "A checker: no better"
+      },
+      {
+       "icon": "person",
+       "label": "A big win waits"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "An easier test, emptier wins",
+     "caption": "A second picture: when nothing passes for hours, the test gets easier, and the changes that pass are mostly luck.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "No winner for hours"
+      },
+      {
+       "icon": "arrow",
+       "label": "Make the test easier"
+      },
+      {
+       "icon": "star",
+       "label": "More changes pass"
+      },
+      {
+       "icon": "dice",
+       "label": "Most were luck"
+      },
+      {
+       "icon": "cross",
+       "label": "Checked again: nothing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A trial moves a few of the brain's dials. The CPU machines read it in censuses, whole games of sixteen seats in three teams, in stages of 55 to 418 seeds. A trial that passes gets held-out reads on 400 seeds no stage has seen, and a candidate that gains enough and passes the rules is committed to the line as a generation. Main takes the line only through the proof, which reads main against the line. Since 6 November, ten generations claimed +6.49 a seat between them, and the proof reads −0.01 ± 0.06. Meanwhile the ratchet, dry for hours, lowered its bar to z 1.5, and the trials passed from 10 to 13 November kept only 0.12 of what they claimed. And one real gain, `w_smooth = 0.525`, held out at +2.0 to +4.3 a seat, was refused thirteen times by the trade rule, with no word to a person.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the line, and for what",
+     "caption": "UML use cases, the outside: Paul, the planner, the CPU fleet and the trade rule, and what each uses the line for.",
+     "system": "the line and its harness",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "cpu",
+       "label": "the CPU fleet",
+       "side": "right"
+      },
+      {
+       "id": "rule",
+       "label": "the trade rule",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask why no result"
+      },
+      {
+       "id": "decide",
+       "label": "Decide a trade"
+      },
+      {
+       "id": "stage",
+       "label": "Draw and stage trials"
+      },
+      {
+       "id": "commit",
+       "label": "Commit generations"
+      },
+      {
+       "id": "read",
+       "label": "Read censuses"
+      },
+      {
+       "id": "refuse",
+       "label": "Refuse a trade"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "paul",
+       "decide"
+      ],
+      [
+       "plan",
+       "stage"
+      ],
+      [
+       "plan",
+       "commit"
+      ],
+      [
+       "cpu",
+       "read"
+      ],
+      [
+       "rule",
+       "refuse"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A generation, from trial to main",
+     "caption": "UML activity, one level in: a trial is read in stages, held out, committed to the line, and waits for the proof.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a trial",
+       "kind": "start",
+       "sub": "a few dials"
+      },
+      {
+       "id": "c",
+       "label": "staged censuses",
+       "kind": "action",
+       "sub": "55 to 418 seeds"
+      },
+      {
+       "id": "b",
+       "label": "past the bars?",
+       "kind": "decision"
+      },
+      {
+       "id": "h",
+       "label": "held-out reads",
+       "kind": "action",
+       "sub": "400 fresh seeds"
+      },
+      {
+       "id": "t",
+       "label": "the gates",
+       "kind": "action",
+       "sub": "z, gain, rules"
+      },
+      {
+       "id": "l",
+       "label": "commit to the line",
+       "kind": "action",
+       "sub": "a generation"
+      },
+      {
+       "id": "p",
+       "label": "proof: z 3?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "main takes it",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "h",
+       "label": "yes"
+      },
+      {
+       "from": "b",
+       "to": "s",
+       "label": "no"
+      },
+      {
+       "from": "h",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "l",
+       "label": "a candidate"
+      },
+      {
+       "from": "l",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "e",
+       "label": "yes"
+      },
+      {
+       "from": "p",
+       "to": "l",
+       "label": "no: pool"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A read of n seeds has the standard error se = s ÷ √n, where s is a seed's swing, 8.1 a seat today, so 55 seeds read to ±1.09. The trials' true gains spread by τ, a difference of variances, τ² = V − se², where V is the first reads' variance; on today's longest-read defaults τ = 0.20. A read correlates with the true gain by r = τ ÷ √(τ²+se²): 0.18 at 55 seeds, 0.44 at 400. Seeing a true gain g = 0.25 at z 3 takes n = (3s ÷ g)² ≈ 9,400 seeds, 1.3 hours of the whole fleet. The held-out bar is z = 3.0 − e, where e is the ratchet's ease, up to 1.5. A selection keeps k = H ÷ S, where S is the passing trials' mean stage read and H their mean held-out read: k fell from 0.33 to 0.12 as the bar fell.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts of the harness, and the formulas",
+     "caption": "UML components, two levels in: the planner's parts and what each hands the next, with the formulas of a read.",
+     "system": "the planner's harness",
+     "parts": [
+      {
+       "id": "sug",
+       "label": "suggest.py",
+       "sub": "draws a trial"
+      },
+      {
+       "id": "cen",
+       "label": "the stages",
+       "sub": "SEQ"
+      },
+      {
+       "id": "rat",
+       "label": "the ratchet",
+       "sub": "ease up to 1.5"
+      },
+      {
+       "id": "held",
+       "label": "held out",
+       "sub": "400 seeds"
+      },
+      {
+       "id": "line",
+       "label": "the line",
+       "sub": "generations"
+      },
+      {
+       "id": "proof",
+       "label": "the proof",
+       "sub": "main vs line"
+      }
+     ],
+     "links": [
+      {
+       "from": "sug",
+       "to": "cen",
+       "label": "trial"
+      },
+      {
+       "from": "cen",
+       "to": "held",
+       "label": "passed"
+      },
+      {
+       "from": "rat",
+       "to": "held",
+       "label": "bar"
+      },
+      {
+       "from": "held",
+       "to": "line",
+       "label": "candidate"
+      },
+      {
+       "from": "line",
+       "to": "proof",
+       "label": "head"
+      }
+     ],
+     "formulas": [
+      [
+       "se = s / √n",
+       "a read's error: s a seed's swing, n its seeds"
+      ],
+      [
+       "r = τ / √(τ² + se²)",
+       "how well a read knows the true gain"
+      ],
+      [
+       "n = (3s / g)² ≈ 9,400",
+       "seeds to see g = 0.25 at z 3, s = 8.1"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The ratchet: a bar that eases when dry",
+     "caption": "UML state machine, the innermost level: each generation raises the bar, and dry hours lower it to a floor.",
+     "states": [
+      {
+       "id": "up",
+       "label": "Bar raised",
+       "initial": true
+      },
+      {
+       "id": "dry",
+       "label": "Four dry hours"
+      },
+      {
+       "id": "ease",
+       "label": "Eased each hour"
+      },
+      {
+       "id": "floor",
+       "label": "Floor: ease 1.5"
+      },
+      {
+       "id": "gen",
+       "label": "A generation"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "up",
+       "to": "dry"
+      },
+      {
+       "from": "dry",
+       "to": "ease"
+      },
+      {
+       "from": "ease",
+       "to": "floor"
+      },
+      {
+       "from": "floor",
+       "to": "gen"
+      },
+      {
+       "from": "gen",
+       "to": "up",
+       "label": "raise"
+      }
+     ],
+     "formulas": [
+      [
+       "z = 3.0 − e",
+       "the held-out bar; e the ease, at most 1.5"
+      ],
+      [
+       "k = H / S",
+       "kept: held-out mean over stage mean"
+      ],
+      [
+       "k: 0.33 → 0.12",
+       "first week, then 10 to 13 November"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything here was read on the morning of 13 November by the report's own tool, from the queue and treadcore's git: every census the queue had fetched, about 45,000; each trial's stage reads and its held-out reads, by period; every anchor read since 1 November; every read of the proof, pooled by the line's head; and each census's error times the root of its seeds, a seed's swing, over 1,966 first reads on today's defaults. The planner's own simulation was run four times.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Generations since main last moved",
+     "10 (r0220 to r0326), claiming +6.49 a seat"
+    ],
+    [
+     "The proof's best-read head, 769cfa2",
+     "−0.01 ± 0.06 over 29,600 seeds"
+    ],
+    [
+     "Anchors, 1 – 6 November",
+     "21 reads, mean −1.16; 15 two errors better"
+    ],
+    [
+     "Anchors, 10 – 13 November",
+     "4 reads, mean +0.39; none two errors better"
+    ],
+    [
+     "A seed's swing, today's defaults",
+     "8.1 a seat (the stages were tuned for 4.9)"
+    ],
+    [
+     "True gains' spread τ, today's defaults",
+     "0.20 a seat, around −0.01"
+    ],
+    [
+     "Kept, held-out over stage reads",
+     "0.33 (28 October to 1 November) to 0.12 (10 to 13 November)"
+    ],
+    [
+     "`w_smooth = 0.525`, held out",
+     "+2.00 to +4.32; refused 13 times"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "What the trials that passed kept",
+    "caption": "Test data: the share of their stage reads that the trials which passed kept on fresh seeds, in four periods.",
+    "unit": "kept",
+    "bars": [
+     {
+      "label": "28 Oct to\n1 Nov",
+      "value": 0.33,
+      "note": "179 trials"
+     },
+     {
+      "label": "2 to 5\nNov",
+      "value": 0.32,
+      "note": "358 trials"
+     },
+     {
+      "label": "6 to 9\nNov",
+      "value": 0.2,
+      "note": "234 trials"
+     },
+     {
+      "label": "10 to 13\nNov",
+      "value": 0.12,
+      "note": "203 trials"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "Seeds to see a true gain at z 3",
+    "caption": "Simulation: the seeds a trial needs to show a true gain at z 3, for today's swing of 8.1 and the 4.9 the stages were tuned for.",
+    "x_label": "true gain, a seat",
+    "y_label": "seeds",
+    "series": [
+     {
+      "label": "swing 8.1, today",
+      "points": [
+       [
+        0.25,
+        9448
+       ],
+       [
+        0.375,
+        4199
+       ],
+       [
+        0.5,
+        2362
+       ],
+       [
+        0.625,
+        1512
+       ],
+       [
+        0.75,
+        1050
+       ],
+       [
+        0.875,
+        771
+       ],
+       [
+        1.0,
+        590
+       ],
+       [
+        1.125,
+        467
+       ],
+       [
+        1.25,
+        378
+       ]
+      ]
+     },
+     {
+      "label": "swing 4.9, as tuned",
+      "points": [
+       [
+        0.25,
+        3457
+       ],
+       [
+        0.375,
+        1537
+       ],
+       [
+        0.5,
+        864
+       ],
+       [
+        0.625,
+        553
+       ],
+       [
+        0.75,
+        384
+       ],
+       [
+        0.875,
+        282
+       ],
+       [
+        1.0,
+        216
+       ],
+       [
+        1.125,
+        171
+       ],
+       [
+        1.25,
+        138
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is not a simulation: it is a replay of the measured numbers in Table III, the held-out reads of the trials that passed their stages over the stage reads that passed them, by period. Fig. T2 is computed from the formula the report states in Section VII, n = (3 × s ÷ g)², the seeds a trial needs to show a true gain g at z 3 against a seed's swing s, run over gains from 0.25 to 1.25 a seat for today's swing of 8.1 and for the 4.9 the stages were tuned for. At 0.25 it gives about 9,400 seeds today, where the stages were built for about 3,500."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Days without a result",
+     "caption": "Main last moved on 6 November; ten generations since claim a gain the proof does not find, and Paul asks why.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Main moved 6 Nov"
+      },
+      {
+       "icon": "list",
+       "label": "Ten generations since"
+      },
+      {
+       "icon": "chart",
+       "label": "Claimed: +6.49 a seat"
+      },
+      {
+       "icon": "search",
+       "label": "Proof: −0.01"
+      },
+      {
+       "icon": "person",
+       "label": "Paul asks why"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Paul asked of the line",
+     "caption": "UML use cases: Paul asks why there is no result and whether this is the optimum; the fleet would mine while it waits.",
+     "system": "the line and its harness",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "a",
+       "label": "Find why no result"
+      },
+      {
+       "id": "b",
+       "label": "Mine while waiting"
+      },
+      {
+       "id": "c",
+       "label": "Judge the optimum"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "a"
+      ],
+      [
+       "paul",
+       "b"
+      ],
+      [
+       "paul",
+       "c"
+      ],
+      [
+       "fleet",
+       "b"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What a generation is, and the ratchet that paces it",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "A trial's reads, stage by stage",
+     "caption": "The stages read 55, 82, 124, 187, 275 and 418 seeds; a trial that passes is held out on 400 fresh seeds.",
+     "unit": "seeds",
+     "bars": [
+      {
+       "label": "stage\n1",
+       "value": 55
+      },
+      {
+       "label": "stage\n2",
+       "value": 82
+      },
+      {
+       "label": "stage\n3",
+       "value": 124
+      },
+      {
+       "label": "stage\n4",
+       "value": 187
+      },
+      {
+       "label": "stage\n5",
+       "value": 275
+      },
+      {
+       "label": "stage\n6",
+       "value": 418
+      },
+      {
+       "label": "held\nout",
+       "value": 400,
+       "note": "unseen seeds"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "A census: the trial seat",
+     "caption": "Sixteen seats in three teams; each seed is played three times so each team takes the trial seat once.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Sixteen seats, three teams"
+      },
+      {
+       "icon": "people",
+       "label": "Trial team, two default"
+      },
+      {
+       "icon": "loop",
+       "label": "Each seed played thrice"
+      },
+      {
+       "icon": "scale",
+       "label": "Score less the defaults'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The record since main last moved",
+   "after": "*Table I. The line's record.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Ten generations, summed",
+     "caption": "The ten generations' held-out reads add up to a claim of six and a half a seat; the proof finds nothing.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Ten generations"
+      },
+      {
+       "icon": "chart",
+       "label": "Each claims a gain"
+      },
+      {
+       "icon": "star",
+       "label": "Sum: +6.49 a seat"
+      },
+      {
+       "icon": "search",
+       "label": "Proof: −0.01 ± 0.06"
+      },
+      {
+       "icon": "seal",
+       "label": "29,600 seeds"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The proof's pool, and a head that moves",
+     "caption": "UML state machine: the proof pools its reads while the head stands; a new generation moves the head and the pool starts again.",
+     "states": [
+      {
+       "id": "head",
+       "label": "A head on the line",
+       "initial": true
+      },
+      {
+       "id": "pool",
+       "label": "Proof pools reads"
+      },
+      {
+       "id": "moved",
+       "label": "Head moves"
+      },
+      {
+       "id": "main",
+       "label": "Main takes it",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "head",
+       "to": "pool",
+       "label": "read"
+      },
+      {
+       "from": "pool",
+       "to": "pool",
+       "label": "z under 3"
+      },
+      {
+       "from": "pool",
+       "to": "moved",
+       "label": "a generation"
+      },
+      {
+       "from": "moved",
+       "to": "head",
+       "label": "pool restarts"
+      },
+      {
+       "from": "pool",
+       "to": "main",
+       "label": "z 3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Are the generations real? The anchors",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "An anchor read, after each promotion",
+     "caption": "UML activity: the defaults of three promotions back are read against today's, and a mark is filled when two errors from even.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a promotion",
+       "kind": "start"
+      },
+      {
+       "id": "o",
+       "label": "defaults 3 back",
+       "kind": "action",
+       "sub": "anchor_trial"
+      },
+      {
+       "id": "r",
+       "label": "three census reads",
+       "kind": "action",
+       "sub": "855 seeds in all"
+      },
+      {
+       "id": "d",
+       "label": "two errors off?",
+       "kind": "decision"
+      },
+      {
+       "id": "f",
+       "label": "a filled mark",
+       "kind": "action",
+       "sub": "a real difference"
+      },
+      {
+       "id": "h",
+       "label": "a hollow mark",
+       "kind": "action",
+       "sub": "inside the noise"
+      },
+      {
+       "id": "e",
+       "label": "on Fig. 1",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "o"
+      },
+      {
+       "from": "o",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "f",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "h",
+       "label": "no"
+      },
+      {
+       "from": "f",
+       "to": "e"
+      },
+      {
+       "from": "h",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Anchors that found today's defaults better",
+     "caption": "Fifteen of twenty-one anchors to 6 November found today's defaults two errors better; none has since.",
+     "unit": "anchors",
+     "bars": [
+      {
+       "label": "1 to 6\nNov",
+       "value": 15,
+       "note": "of 21"
+      },
+      {
+       "label": "6 to 9\nNov",
+       "value": 0,
+       "note": "of 6"
+      },
+      {
+       "label": "10 to 13\nNov",
+       "value": 0,
+       "note": "of 4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Why: the noise, the spread and the bar",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "A seed's swing: as tuned, and today",
+     "caption": "The stages were simulated for a seed's swing of 4.9 a seat; on today's defaults it is 8.1.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "tuned for,\n29 Oct",
+       "value": 4.9
+      },
+      {
+       "label": "today's\ndefaults",
+       "value": 8.1,
+       "note": "1,966 first reads"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "How well a read knows the true gain",
+     "caption": "At a spread of 0.20, a read's correlation with the truth: 0.18 at 55 seeds, 0.34 at 220, 0.44 at 400.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "55\nseeds",
+       "value": 0.18
+      },
+      {
+       "label": "220\nseeds",
+       "value": 0.34
+      },
+      {
+       "label": "400\nseeds",
+       "value": 0.44
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What we have been waiting for",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A refusal, on each new set of defaults",
+     "caption": "UML sequence: the planner reads the trial again, the rule refuses the trade, and no one is told.",
+     "lifelines": [
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU fleet"
+      },
+      {
+       "id": "rule",
+       "label": "trade rule"
+      },
+      {
+       "id": "paul",
+       "label": "a person"
+      }
+     ],
+     "messages": [
+      {
+       "from": "plan",
+       "to": "cpu",
+       "label": "read w_smooth 0.525"
+      },
+      {
+       "from": "cpu",
+       "to": "plan",
+       "label": "+2.00 to +4.32 held out",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "rule",
+       "label": "within 2.5 floors?"
+      },
+      {
+       "from": "rule",
+       "to": "plan",
+       "label": "no: refused",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "paul",
+       "label": "nothing said"
+      },
+      {
+       "from": "plan",
+       "to": "cpu",
+       "label": "new defaults: ask again"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "One dial, five behaviors",
+     "caption": "UML components: the dial blends two things and, above one half, turns on four yes-or-no behaviors at once.",
+     "system": "w_smooth",
+     "parts": [
+      {
+       "id": "w",
+       "label": "w_smooth",
+       "sub": "0.05 to 0.525"
+      },
+      {
+       "id": "blend",
+       "label": "the blend",
+       "sub": "moves tenfold"
+      },
+      {
+       "id": "rung",
+       "label": "rung confirmation",
+       "sub": "above 0.5"
+      },
+      {
+       "id": "tur",
+       "label": "turret confirmation",
+       "sub": "above 0.5"
+      },
+      {
+       "id": "stance",
+       "label": "advance scalar",
+       "sub": "above 0.5"
+      },
+      {
+       "id": "sup",
+       "label": "resupply by doctrine",
+       "sub": "above 0.5"
+      }
+     ],
+     "links": [
+      {
+       "from": "w",
+       "to": "blend"
+      },
+      {
+       "from": "w",
+       "to": "rung"
+      },
+      {
+       "from": "w",
+       "to": "tur"
+      },
+      {
+       "from": "w",
+       "to": "stance"
+      },
+      {
+       "from": "w",
+       "to": "sup"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Are we maximally optimized?",
+   "after": "The spread of the trials' true gains on today's defaults is 0.20 a seat.",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "What a true gain of a quarter costs",
+     "caption": "Finding a true quarter point at z 3 takes about 9,400 seeds, more than an hour of the whole fleet.",
+     "unit": "seeds",
+     "bars": [
+      {
+       "label": "first\nread",
+       "value": 55
+      },
+      {
+       "label": "held-out\nread",
+       "value": 400
+      },
+      {
+       "label": "a fleet-\nhour",
+       "value": 7400,
+       "note": "about"
+      },
+      {
+       "label": "find +0.25\nat z 3",
+       "value": 9400,
+       "note": "about"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The neighborhood, nearly spent",
+     "caption": "Every A and B version is asked, no far read is left, and 237 trials since the last generation found nothing.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "56 of 56 A/B asked"
+      },
+      {
+       "icon": "map",
+       "label": "No far read left"
+      },
+      {
+       "icon": "dice",
+       "label": "237 trials since"
+      },
+      {
+       "icon": "scale",
+       "label": "Spread: 0.20"
+      },
+      {
+       "icon": "flag",
+       "label": "Neighborhood spent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Mining while we wait",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Seeds a day, by kind",
+     "caption": "The fleet reads 178,316 seeds a day: most in the search's first reads and read-ons, the rest held out and in the proof.",
+     "unit": "seeds",
+     "bars": [
+      {
+       "label": "first\nreads",
+       "value": 59000
+      },
+      {
+       "label": "read-\nons",
+       "value": 74000
+      },
+      {
+       "label": "held\nout",
+       "value": 20000
+      },
+      {
+       "label": "the\nproof",
+       "value": 16000,
+       "note": "about"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "What the fleet's work appends to",
+     "caption": "UML components: every census goes to the queue and the fit; generations go to the line, which the proof checks.",
+     "system": "the ledger and the chain",
+     "parts": [
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "178,316 seeds a day"
+      },
+      {
+       "id": "queue",
+       "label": "the queue",
+       "sub": "every census kept"
+      },
+      {
+       "id": "fit",
+       "label": "the fit",
+       "sub": "--memory"
+      },
+      {
+       "id": "line",
+       "label": "the line",
+       "sub": "generations"
+      },
+      {
+       "id": "proof",
+       "label": "the proof",
+       "sub": "checks each head"
+      },
+      {
+       "id": "rate",
+       "label": "frozen-brain rating",
+       "sub": "proposed"
+      }
+     ],
+     "links": [
+      {
+       "from": "fleet",
+       "to": "queue",
+       "label": "censuses"
+      },
+      {
+       "from": "queue",
+       "to": "fit",
+       "label": "rows"
+      },
+      {
+       "from": "fit",
+       "to": "line",
+       "label": "trials"
+      },
+      {
+       "from": "line",
+       "to": "proof",
+       "label": "head"
+      },
+      {
+       "from": "queue",
+       "to": "rate",
+       "label": "daily"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Seven steps forward, and a better harness",
+   "after": "*Table IV. The steps, in order.",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Three steps, in seeds",
+     "caption": "Splitting the smoothing dial costs about 8,000 seeds; settling the line 38,400; the daily rating 6,000 a day.",
+     "unit": "seeds",
+     "bars": [
+      {
+       "label": "1: split\nw_smooth",
+       "value": 8000,
+       "note": "5 × 1,600"
+      },
+      {
+       "label": "3: settle\nthe line",
+       "value": 38400,
+       "note": "about 5 fleet-hours"
+      },
+      {
+       "label": "4: rating,\na day",
+       "value": 6000,
+       "note": "3% of the fleet"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Step 3: settle the line",
+     "caption": "UML activity: the ten generations are read in a Plackett and Burman design, the real ones kept, and the proof decides.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "ten generations",
+       "kind": "start"
+      },
+      {
+       "id": "pb",
+       "label": "Plackett–Burman design",
+       "kind": "action",
+       "sub": "12 settings"
+      },
+      {
+       "id": "r",
+       "label": "each against main",
+       "kind": "action",
+       "sub": "3,200 seeds each"
+      },
+      {
+       "id": "d",
+       "label": "past two errors?",
+       "kind": "decision"
+      },
+      {
+       "id": "k",
+       "label": "keep it",
+       "kind": "action"
+      },
+      {
+       "id": "x",
+       "label": "drop it",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "rebuild the line",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the proof decides",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "pb"
+      },
+      {
+       "from": "pb",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "k",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "x",
+       "label": "no"
+      },
+      {
+       "from": "k",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      },
+      {
+       "from": "x",
+       "to": "b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. The same shape on the GPU",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The world ladder, elected by a timer",
+     "caption": "Crucible's ladder has made no milestone past M0015 since 4 November; a timer elects one, and two it elected read five points under.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Stuck at M0015"
+      },
+      {
+       "icon": "clock",
+       "label": "Elected by a timer"
+      },
+      {
+       "icon": "cross",
+       "label": "M0034, M0035: −5"
+      },
+      {
+       "icon": "loop",
+       "label": "A retarget too"
+      },
+      {
+       "icon": "scale",
+       "label": "A yardstick tells"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The maze home's election",
+     "caption": "UML state machine: a milestone is earned in an exam, or elected after three hours without a generation.",
+     "states": [
+      {
+       "id": "wait",
+       "label": "Waiting",
+       "initial": true
+      },
+      {
+       "id": "earned",
+       "label": "Earned in an exam"
+      },
+      {
+       "id": "timer",
+       "label": "Elected by timer"
+      },
+      {
+       "id": "ms",
+       "label": "New milestone"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "wait",
+       "to": "earned",
+       "label": "exam won"
+      },
+      {
+       "from": "wait",
+       "to": "timer",
+       "label": "3.0 h dry"
+      },
+      {
+       "from": "earned",
+       "to": "ms"
+      },
+      {
+       "from": "timer",
+       "to": "ms"
+      },
+      {
+       "from": "ms",
+       "to": "wait",
+       "label": "next"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. What is not shown, and what is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the numbers assume",
+     "caption": "The spread assumes equal noise, each anchor is a single read, and noise, cycling and additivity are not yet separated.",
+     "panels": [
+      {
+       "icon": "scale",
+       "label": "τ: equal noise assumed"
+      },
+      {
+       "icon": "target",
+       "label": "Anchors: ±0.33 each"
+      },
+      {
+       "icon": "loop",
+       "label": "Noise or cycling?"
+      },
+      {
+       "icon": "box",
+       "label": "Additivity untested"
+      },
+      {
+       "icon": "chart",
+       "label": "Simulation: normal"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Also open",
+     "caption": "Weighting maps changes the measure, what the smoothing dial's gain is made of is unread, and some stamps are in UTC.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "Map weights: new measure"
+      },
+      {
+       "icon": "search",
+       "label": "w_smooth's gain unread"
+      },
+      {
+       "icon": "clock",
+       "label": "Some stamps in UTC"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. How to make it again",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From the queue to the page",
+     "caption": "The queue and git hold every number; one tool reads them all, draws the six figures, and the page is built again.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Queue and git"
+      },
+      {
+       "icon": "code",
+       "label": "One tool reads all"
+      },
+      {
+       "icon": "chart",
+       "label": "Six figures"
+      },
+      {
+       "icon": "document",
+       "label": "The page, rebuilt"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Making this report again",
+     "caption": "UML activity: one tool reads the queue's censuses, runs the simulation four times, and writes the data and six figures.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the queue",
+       "kind": "start",
+       "sub": "about 45,000 censuses"
+      },
+      {
+       "id": "f",
+       "label": "forward.py reads",
+       "kind": "action",
+       "sub": "about 90 seconds"
+      },
+      {
+       "id": "m",
+       "label": "simulation, four runs",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "data, six figures",
+       "kind": "action",
+       "sub": "data.json"
+      },
+      {
+       "id": "b",
+       "label": "build the page",
+       "kind": "action",
+       "sub": "all.sh"
+      },
+      {
+       "id": "e",
+       "label": "this report",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "each with a bar to read on and two with a bar to pass (`SEQ`, 29 October).",
+   "note": "Three stages have a bar to pass, not two. The next paragraph lowers the pass bars of three stages, to z 1.1 at 187 and 275 seeds and z 0.5 at 418, and the planner's SEQ of 29 October sets a bar to pass at those three (z 2.6, 2.6 and 2.0; less the floor's 1.5, that is 1.1, 1.1 and 0.5) and a bar to read on at every stage but the last, 418."
+  },
+  {
+   "find": "A quarter more reads for the same seeds [16]",
+   "note": "In step 6, the same error on 26% fewer seeds means a read needs 0.74 of the seeds, so the same seeds buy 1 ÷ 0.74 ≈ 1.35 times the reads: about a third more, not a quarter."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "A **trial** is a few dials moved",
+   "done": "a trial, read in stages, becomes a generation",
+   "next": "the ratchet that paces the generations",
+   "icon": "clock"
+  },
+  {
+   "after": "*Table II. The anchors, in three periods.*",
+   "done": "every anchor read, in three periods",
+   "next": "what the anchors say together",
+   "icon": "flag"
+  },
+  {
+   "after": "**The spread of the trials is the smallest",
+   "done": "noisier seeds and a narrower spread",
+   "next": "what the trials that passed truly kept",
+   "icon": "search"
+  },
+  {
+   "after": "**The ratchet is a difficulty retarget.**",
+   "done": "an easier bar mints empty blocks",
+   "next": "why the ratchet was built to ease",
+   "icon": "dice"
+  },
+  {
+   "after": "Thirteen refusals from 5 to 10 November",
+   "done": "thirteen refusals, and no one told",
+   "next": "a person's decision, and what else waits",
+   "icon": "person"
+  },
+  {
+   "after": "turning `pings` off (+1.92 held out",
+   "done": "the first week's gains were big moves",
+   "next": "today's evidence points the same way",
+   "icon": "trophy"
+  },
+  {
+   "after": "**What already stays.**",
+   "done": "the ledger already keeps every census",
+   "next": "what should not be appended",
+   "icon": "book"
+  },
+  {
+   "after": "*Fig. 4. A seed's swing on each map",
+   "done": "seven steps, each with its cost",
+   "next": "a better harness, from the literature",
+   "icon": "wrench"
+  }
+ ],
+ "update": "The same day, Paul read this report and most of its steps were built. *Every Block Checked* (13 November) put the held-out bar back at z 2.5, made the line settle before it grows, took a block that fails its check off the line, kept a refusal until the rule moves, split `w_smooth` into four choices, and began the fixed yardstick against main of 28 October, 2 November and 6 November; it found the cliff under `w_pos_defend` to be a tie, 400 of 400 at 0.75 and 56 of 400 at 0.74. *The First Morning* (13 November) saw the line's ten generations taken off, on −0.02 ± 0.10 over main in 10,400 seeds, for good at 09:33. On Paul's word, \"let it through\", `w_smooth = 0.525` read +3.46 ± 0.54 held out (*The Loop Closed*), and +3.91 ± 0.11 a seat over main on 9,600 seeds (*Where the Seeds Went*, both 13 November). By 20 November `w_smooth` had gone from 0.05 to 0.525 and then to 0.7625, and the yardstick of 19 November read the brain +5.29 ± 0.26 a seat over main of 6 November: see *Winning Scalars*, 20 November 2026."
+}
