@@ -1,0 +1,5090 @@
+{
+ "name": "double",
+ "category": "the-fleet",
+ "series_title": "The Double Report: the Road to the Game",
+ "one_line": "How the fleet's nine training methods do or do not reach treadcore's bots, why half the promotions stopped at tests, one number's life from a match to a shell, and a guide to every screen of Orrery.",
+ "prereqs": [
+  "difficulty",
+  "brain-versions",
+  "algorhythm"
+ ],
+ "keywords": [
+  "data flow",
+  "sequential testing",
+  "Monte Carlo simulation",
+  "unit tests",
+  "neural networks",
+  "residual learning",
+  "heuristic evaluation",
+  "user guide"
+ ],
+ "tldr": "Of the fleet's nine training methods, only the dial search and A/B reach treadcore; half of all promotions, 7 of 14, had stopped at unit tests that pinned a default, and none at a family, until a patch to six tests freed them. Part Two follows one trial, w4540, from a match to a shell fired, and guides every one of Orrery's 27 screens.",
+ "question": "How does the fleet's work reach treadcore's game, what stops it, and how does a person follow and steer it in Orrery?",
+ "summary": "The grove fleet runs about 114 machine-hours of work a day across nine training methods. Treadcore's bots play by rules that read about 120 numbers and 18 switches from weights.rs, the fleet's only way into the game, so only the dial search and A/B reach it: the transform stops at a file the game cannot read, crucible's GPU islands have no road, and imitation nets play only in the census. Half of all promotions ever requested, 7 of 14, failed, every one at the brain's unit tests and none at a family: the tests pinned defaults the fleet moves, and 65 of the last 177 fit draws (37%) moved one. A patch to six tests let all 134 of the brain's tests pass, and the first candidate it freed, w4540, passed them. The red bar's 2,429 jobs \"failed or stopped\" were mostly 2,124 retired reads that never ran. The difficulty now lives in thirteen values; a Monte Carlo model calibrated to the funnel (86 trials an hour against 85 measured) set the ease to 2.6, simulated at one generation every 37 minutes and honestly 35 to 50, with a ceiling of 2.75. Anchors show that three promotions gained 3.4 to 5.9 a seat on unseen seeds. The whole record packed 9.7 to 1, 3.82 GB into 393 MB, and read back with 0 differences. Part Two follows w4540, bio from off to square, from a match through the ledger, the fit, the reads (held out +0.39 ± 0.41, z 0.95) and a commit to a bot's nerve of 0.27 to 0.44 odds; tells how a net of 16,431 numbers turns 143 senses into a command; and pictures, numbers and explains all 27 of Orrery's screens, with the inspector under the pointer.",
+ "passes": [
+  {
+   "text": "Picture a team of computers that play a tank game against themselves all day, trying small changes to how the robot tanks think. When a change wins enough games, it becomes the new normal, and every robot tank in the real game plays that way. This report draws that path. It found that only two of the nine ways the computers try to help actually reach the game; the others stop on roads that do not lead there yet. It found that half of the good changes were stopped by checks that were testing the wrong thing, and it fixed the checks. Then it follows one change all the way, from a game played to a robot tank choosing which enemy to shoot, and ends with a guide to every screen of the program that watches it all.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "How the fleet changes the game",
+     "caption": "The big picture: computers play the game, try a small change, keep it if it wins, and every robot tank then plays it.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Computers play the game"
+      },
+      {
+       "icon": "dice",
+       "label": "Try a small change"
+      },
+      {
+       "icon": "trophy",
+       "label": "It wins? Keep it"
+      },
+      {
+       "icon": "tank",
+       "label": "Every robot tank plays it"
+      },
+      {
+       "icon": "eye",
+       "label": "Orrery shows it all"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Nine ways to help, two roads in",
+     "caption": "A second picture: of nine ways to help, two reach the game; good changes were stopped by the wrong checks, now fixed.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Nine ways to help"
+      },
+      {
+       "icon": "check",
+       "label": "Two reach the game"
+      },
+      {
+       "icon": "cross",
+       "label": "Seven stop short"
+      },
+      {
+       "icon": "lock",
+       "label": "Good changes stopped"
+      },
+      {
+       "icon": "wrench",
+       "label": "The checks fixed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The grove fleet is nine machines doing about 114 machine-hours of work a day for treadcore, a tank game whose bots play by hand-written rules that read about 120 numbers and 18 switches from one file. A search proposes new numbers; the census plays them against today's defaults, seed after seed; reads on fresh seeds, and then on 400 unseen seeds, judge them; nine families check set pieces; the unit tests run; and a commit makes them the new defaults, which every machine builds. Only the dial search and A/B reach the game. Half of all promotions, 7 of 14, had stopped at tests that pinned a default; a patch to six tests fixed that. The difficulty now lives in thirteen values a person can change. Part Two follows one trial, w4540, from a match to a shell fired, tells how a net turns 143 senses into a command, and guides every one of Orrery's 27 screens.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who works the line, and for what",
+     "caption": "UML use cases, the outside: Paul, the fit, A/B and the machines, and what each does on the line that leads to the game.",
+     "system": "The line: census, reads, commit",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul, at Orrery",
+       "side": "left"
+      },
+      {
+       "id": "fit",
+       "label": "the fit",
+       "side": "left"
+      },
+      {
+       "id": "ab",
+       "label": "A/B",
+       "side": "right"
+      },
+      {
+       "id": "fleet",
+       "label": "nine machines",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "values",
+       "label": "Change the values"
+      },
+      {
+       "id": "screens",
+       "label": "Read every screen"
+      },
+      {
+       "id": "dials",
+       "label": "Propose dials"
+      },
+      {
+       "id": "versions",
+       "label": "Propose versions"
+      },
+      {
+       "id": "census",
+       "label": "Run the census"
+      },
+      {
+       "id": "build",
+       "label": "Build the commit"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "values"
+      ],
+      [
+       "paul",
+       "screens"
+      ],
+      [
+       "fit",
+       "dials"
+      ],
+      [
+       "ab",
+       "versions"
+      ],
+      [
+       "fleet",
+       "census"
+      ],
+      [
+       "fleet",
+       "build"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a proposal to the game",
+     "caption": "UML activity, one level in: a trial is read at first, read on, read on unseen seeds, checked by families and tests, and committed.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a trial proposed",
+       "kind": "start"
+      },
+      {
+       "id": "c",
+       "label": "first read",
+       "kind": "action",
+       "sub": "55 seeds"
+      },
+      {
+       "id": "r",
+       "label": "reads on",
+       "kind": "action",
+       "sub": "up to 418 seeds"
+      },
+      {
+       "id": "h",
+       "label": "held-out read",
+       "kind": "action",
+       "sub": "400 unseen seeds"
+      },
+      {
+       "id": "f",
+       "label": "families",
+       "kind": "action",
+       "sub": "nine set pieces"
+      },
+      {
+       "id": "d",
+       "label": "unit tests pass?",
+       "kind": "decision"
+      },
+      {
+       "id": "m",
+       "label": "commit the defaults",
+       "kind": "action",
+       "sub": "every machine builds"
+      },
+      {
+       "id": "x",
+       "label": "stopped, blocked",
+       "kind": "action",
+       "sub": "7 of 14 asked"
+      },
+      {
+       "id": "e",
+       "label": "the baseline",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "m",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "x",
+       "label": "no"
+      },
+      {
+       "from": "m",
+       "to": "e",
+       "label": "new"
+      },
+      {
+       "from": "x",
+       "to": "e",
+       "label": "unchanged"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A trial's n seed readings xᵢ, each the trial team's mean score a seat less the baseline's, pool as d = Σxᵢ / n, se = √(Σ(xᵢ − d)² / (n − 1)) / √n and z = d / se, where d is the gain, se its standard error and z the gain in errors. A seed swings about 9.5 a seat, so 55 seeds give se near 1.27. Stages of 55 to 418 seeds keep, drop or pass a trial, then 400 unseen seeds read it: w4540, +0.39 ± 0.41, z 0.95. The fit models the ledger as d ≈ Σ (a x + b x²) over the dials, with x = log₂(v / v₀), where v is a dial's value, v₀ its default, and a and b its fitted terms, each row weighted 1 / se². An enemy r tiles away scores near = w_near / (1 + r / near_scale), plus wounded, finish and in-range terms.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts of the first road",
+     "caption": "UML components, two levels in: the census, the pool, the ledger, the fit, the defaults tool and the tactician, and what each hands on.",
+     "parts": [
+      {
+       "id": "cen",
+       "label": "brain_census",
+       "sub": "g-SEED.log"
+      },
+      {
+       "id": "pool",
+       "label": "pool.sh",
+       "sub": "pooled.txt"
+      },
+      {
+       "id": "led",
+       "label": "ledger.py",
+       "sub": "fleet.tsv"
+      },
+      {
+       "id": "fit",
+       "label": "suggest.py",
+       "sub": "trial.weights"
+      },
+      {
+       "id": "sd",
+       "label": "set-defaults.py",
+       "sub": "weights.rs"
+      },
+      {
+       "id": "tac",
+       "label": "Tactician::rate",
+       "sub": "tactics.rs"
+      }
+     ],
+     "links": [
+      {
+       "from": "cen",
+       "to": "pool",
+       "label": "scores"
+      },
+      {
+       "from": "pool",
+       "to": "led",
+       "label": "d, se, z"
+      },
+      {
+       "from": "led",
+       "to": "fit",
+       "label": "rows"
+      },
+      {
+       "from": "fit",
+       "to": "cen",
+       "label": "a trial"
+      },
+      {
+       "from": "pool",
+       "to": "sd",
+       "label": "a pass"
+      },
+      {
+       "from": "sd",
+       "to": "tac",
+       "label": "defaults"
+      }
+     ],
+     "formulas": [
+      [
+       "z = d / se",
+       "the gain in its own standard errors"
+      ],
+      [
+       "d ≈ Σ (a x + b x²),  x = log₂(v / v₀)",
+       "the fit: each dial's curve, rows weighted 1 / se²"
+      ],
+      [
+       "near = w_near / (1 + r / near_scale)",
+       "how near an enemy counts toward its score"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One trial, w4540, in time",
+     "caption": "UML sequence, the innermost level: trial w4540 from its first read to the line, and to a bot in a match.",
+     "lifelines": [
+      {
+       "id": "ab",
+       "label": "A/B"
+      },
+      {
+       "id": "cen",
+       "label": "the census"
+      },
+      {
+       "id": "tests",
+       "label": "the tests"
+      },
+      {
+       "id": "line",
+       "label": "the line"
+      },
+      {
+       "id": "bot",
+       "label": "a bot"
+      }
+     ],
+     "messages": [
+      {
+       "from": "ab",
+       "to": "cen",
+       "label": "trial: bio = 3"
+      },
+      {
+       "from": "cen",
+       "to": "ab",
+       "label": "first read +0.28 ± 1.11",
+       "reply": true
+      },
+      {
+       "from": "ab",
+       "to": "cen",
+       "label": "400 unseen seeds"
+      },
+      {
+       "from": "cen",
+       "to": "ab",
+       "label": "+0.39 ± 0.41, z 0.95",
+       "reply": true
+      },
+      {
+       "from": "ab",
+       "to": "tests",
+       "label": "promote"
+      },
+      {
+       "from": "tests",
+       "to": "ab",
+       "label": "09:54: a pinned test fails",
+       "reply": true
+      },
+      {
+       "from": "tests",
+       "to": "line",
+       "label": "11:33: passes, r0073"
+      },
+      {
+       "from": "line",
+       "to": "bot",
+       "label": "bio 0.0 → 3.0"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The instrument is the census: one seed is one starting world on one of eleven maps, played three times so each team takes the trial seat once, with 15 minutes of game time and three respawns; a seed's reading is the trial team's score a seat less the baseline's, pooled over seeds into d, se and z. The history is the queue's own record: every promotion asked (14) and every job in the Queue page's red bar (2,429). The funnel was counted in the 2.5 hours from 08:20 on 1 November, at the current defaults. The values' effect was simulated by the report's difficulty simulator, with a prior calibrated to that funnel. The record was packed and every file read back. Part One's numbers are as of about 10:55 on 1 November, Part Two's from the live run around noon.",
+  "table": {
+   "head": [
+    "Measurement",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Promotions asked; failed at unit tests; failed at a family",
+     "14; 7; 0"
+    ],
+    [
+     "Jobs in the red bar; of them, retired reads that never ran",
+     "2,429; 2,124"
+    ],
+    [
+     "Funnel, 2.5 hours from 08:20: first reads, reads on, held-out reads",
+     "212; 139; 10"
+    ],
+    [
+     "Trials decided; dropped; passed the read-on bars",
+     "121; 113; 8"
+    ],
+    [
+     "Anchors: three generations back against today's defaults",
+     "−5.87, −5.40, −4.08, −3.42 (± 0.64 to 0.67)"
+    ],
+    [
+     "The proof: the carried generation against main",
+     "−0.14 ± 0.16, then −0.28 ± 0.17"
+    ],
+    [
+     "w4540: first census; held out on 400 unseen seeds",
+     "+0.28 ± 1.11 over 55 seeds; +0.39 ± 0.41, z 0.95"
+    ],
+    [
+     "The record packed and read back",
+     "3.82 GB, 173,018 files into 393 MB (9.7 to 1); 0 differences"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "title": "Simulated gain a day against the ease",
+    "caption": "Simulation: the gain a day holds near four up to an ease of 2.6, then falls to 1.1 at an ease of 3.",
+    "x_label": "ease",
+    "y_label": "gain a day",
+    "series": [
+     {
+      "label": "gain a day",
+      "points": [
+       [
+        2.0,
+        3.8
+       ],
+       [
+        2.2,
+        4.0
+       ],
+       [
+        2.4,
+        3.7
+       ],
+       [
+        2.5,
+        2.6
+       ],
+       [
+        2.6,
+        4.6
+       ],
+       [
+        2.75,
+        2.1
+       ],
+       [
+        3.0,
+        1.1
+       ]
+      ]
+     }
+    ],
+    "note": "Monte Carlo: 2.5 and 2.6 are not really different; the shape is what to trust."
+   },
+   {
+    "kind": "bars",
+    "title": "Simulated minutes between generations",
+    "caption": "Simulation: a generation every 86 minutes at an ease of 2, every 37 at 2.6, and every 26 at 3.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "Ease 2.0",
+      "value": 86
+     },
+     {
+      "label": "Ease 2.2",
+      "value": 65
+     },
+     {
+      "label": "Ease 2.4",
+      "value": 48
+     },
+     {
+      "label": "Ease 2.5",
+      "value": 44
+     },
+     {
+      "label": "Ease 2.6",
+      "value": 37,
+      "note": "applied"
+     },
+     {
+      "label": "Ease 2.75",
+      "value": 34,
+      "note": "the new ceiling"
+     },
+     {
+      "label": "Ease 3.0",
+      "value": 26
+     }
+    ]
+   }
+  ],
+  "simulation": "Both charts replay the simulation's own output, the table in Section V-A: the difficulty simulator, a Monte Carlo model of the line that takes this game's noise and the read-on limit, with a normal prior of trial gains, mean −0.65 and standard deviation 0.45, at 9,000 seeds an hour, calibrated so that it reproduces the funnel: 86 trials an hour against 85 measured, and a pass rate of 7% against 6%. Fig. T1 is its gain a day at each ease, Fig. T2 its minutes between generations. Its Monte Carlo error is large enough that 2.5 and 2.6 are not really different; it does not model what a new generation discards, so its pace is optimistic. No new run was made for this form."
+ },
+ "sections": [
+  {
+   "heading": "Part One: The Whole Line",
+   "after": "The grove fleet runs about 114",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Nine methods, two roads into the game",
+     "caption": "The big picture: the fleet runs nine training methods, and only the dial search and A/B reach the game today.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Nine machines,\nnine methods"
+      },
+      {
+       "icon": "check",
+       "label": "Dial search: reaches the game"
+      },
+      {
+       "icon": "check",
+       "label": "A/B: reaches the game"
+      },
+      {
+       "icon": "lock",
+       "label": "Transform: unread file"
+      },
+      {
+       "icon": "cross",
+       "label": "Crucible, imitation: no road"
+      }
+     ],
+     "kicker": "Part One · the big picture"
+    },
+    {
+     "kind": "bars",
+     "title": "Where the day's 114 hours go",
+     "caption": "Test data: of the day's 114 machine-hours, 105 go to the dial search and A/B, 7.5 to crucible, half an hour to the transform.",
+     "unit": "hours a day",
+     "bars": [
+      {
+       "label": "Dial search, A/B",
+       "value": 105
+      },
+      {
+       "label": "Crucible",
+       "value": 7.5
+      },
+      {
+       "label": "Transform",
+       "value": 0.5,
+       "note": "about half an hour"
+      },
+      {
+       "label": "Families",
+       "value": 0.1,
+       "note": "33 seconds for all nine"
+      }
+     ],
+     "kicker": "Part One · test data"
+    }
+   ]
+  },
+  {
+   "heading": "I. What was asked",
+   "after": "We want to write reports about each",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What Paul asked of the fleet, 1 November",
+     "caption": "UML use cases, the outside: what Paul asked for on 1 November; each clause became a section of this report.",
+     "system": "The grove fleet and Orrery",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "rep",
+       "label": "Report on each method"
+      },
+      {
+       "id": "flow",
+       "label": "See the data flow"
+      },
+      {
+       "id": "store",
+       "label": "Store the record"
+      },
+      {
+       "id": "gantt",
+       "label": "A timeline and a schedule"
+      },
+      {
+       "id": "why",
+       "label": "Say why a job is queued"
+      },
+      {
+       "id": "expl",
+       "label": "Explain every screen"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "rep"
+      ],
+      [
+       "paul",
+       "flow"
+      ],
+      [
+       "paul",
+       "store"
+      ],
+      [
+       "paul",
+       "gantt"
+      ],
+      [
+       "paul",
+       "why"
+      ],
+      [
+       "paul",
+       "expl"
+      ]
+     ],
+     "kicker": "Section I · UML use cases: the outside"
+    },
+    {
+     "kind": "story",
+     "title": "Each clause became a section",
+     "caption": "The big picture of the first request: one approach, stored generations, the data flow, every screen explained, and a heuristic analysis.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Unify the approach"
+      },
+      {
+       "icon": "disk",
+       "label": "Snapshots and generations"
+      },
+      {
+       "icon": "map",
+       "label": "How it connects back"
+      },
+      {
+       "icon": "eye",
+       "label": "Explain every screen"
+      },
+      {
+       "icon": "search",
+       "label": "Full heuristic analysis"
+      }
+     ],
+     "kicker": "Section I · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "II. How the pieces connect",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The one way into the game",
+     "caption": "UML components: the rules read about 120 numbers and 18 switches from the weights file, the fleet's only way into the game.",
+     "parts": [
+      {
+       "id": "fit",
+       "label": "the fit",
+       "sub": "proposes"
+      },
+      {
+       "id": "cen",
+       "label": "the census",
+       "sub": "reads it"
+      },
+      {
+       "id": "com",
+       "label": "a commit",
+       "sub": "new defaults"
+      },
+      {
+       "id": "w",
+       "label": "weights.rs",
+       "sub": "~120 numbers"
+      },
+      {
+       "id": "rules",
+       "label": "the rules",
+       "sub": "every bot"
+      }
+     ],
+     "links": [
+      {
+       "from": "fit",
+       "to": "cen"
+      },
+      {
+       "from": "cen",
+       "to": "com"
+      },
+      {
+       "from": "com",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "rules"
+      }
+     ],
+     "kicker": "Section II · UML components: two levels in"
+    },
+    {
+     "kind": "activity",
+     "title": "Read it as a loop",
+     "caption": "UML activity, one level in: a proposal is played and read; if it survives, a commit makes it the baseline for the next trial.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the fit proposes",
+       "kind": "start"
+      },
+      {
+       "id": "c",
+       "label": "the census plays it",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "survives the reads?",
+       "kind": "decision"
+      },
+      {
+       "id": "m",
+       "label": "its numbers: a commit",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "every machine builds it",
+       "kind": "action"
+      },
+      {
+       "id": "x",
+       "label": "dropped",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the next trial",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "m",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "x",
+       "label": "no"
+      },
+      {
+       "from": "m",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      },
+      {
+       "from": "x",
+       "to": "e"
+      }
+     ],
+     "kicker": "Section II · UML activity: one level in"
+    }
+   ]
+  },
+  {
+   "heading": "A. One trial, moving",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "w4602: strong for 187 seeds, then nothing",
+     "caption": "UML sequence: trial w4602 from 09:32 to 10:31, strong on its first reads and nothing on 400 unseen seeds.",
+     "lifelines": [
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "mac",
+       "label": "macmini"
+      },
+      {
+       "id": "three",
+       "label": "three machines"
+      },
+      {
+       "id": "jag",
+       "label": "jaguaribe"
+      }
+     ],
+     "messages": [
+      {
+       "from": "plan",
+       "to": "mac",
+       "label": "first read"
+      },
+      {
+       "from": "mac",
+       "to": "plan",
+       "label": "+2.58 ± 1.51, z +1.71",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "three",
+       "label": "three reads on"
+      },
+      {
+       "from": "three",
+       "to": "plan",
+       "label": "pooled near z 2, 187 seeds",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "jag",
+       "label": "400 unseen seeds"
+      },
+      {
+       "from": "jag",
+       "to": "plan",
+       "label": "−0.22 ± 0.49: nothing",
+       "reply": true
+      }
+     ],
+     "note": "Three machines: saskatchewan, calber and boburner.",
+     "kicker": "Section II.A · UML sequence: the innermost level"
+    }
+   ]
+  },
+  {
+   "heading": "B. The past and the schedule",
+   "after": "The fine stripes on the left",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Reading the Timeline",
+     "caption": "The Timeline: stripes for first reads, orange bars for held-out reads, pink for the proof, and a gap for the keeper's restart.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "Fine stripes: 90-second first reads"
+      },
+      {
+       "icon": "clock",
+       "label": "Orange: held-out reads,\n13 minutes"
+      },
+      {
+       "icon": "flag",
+       "label": "Pink: the line's proof"
+      },
+      {
+       "icon": "power",
+       "label": "07:15 gap: keeper restart"
+      }
+     ],
+     "kicker": "Section II.B · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "III. A report on each training method",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What each method adds to treadcore",
+     "caption": "The big picture: dials and versions reach the game, families veto, anchors and the proof decide, and the rest has no road.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Dials, A/B: how bots play"
+      },
+      {
+       "icon": "shield",
+       "label": "Families: a veto"
+      },
+      {
+       "icon": "scale",
+       "label": "Anchors, proof: decide"
+      },
+      {
+       "icon": "lock",
+       "label": "Transform: slot unread"
+      },
+      {
+       "icon": "cross",
+       "label": "Crucible, nets: no road"
+      }
+     ],
+     "kicker": "Section III · the big picture"
+    },
+    {
+     "kind": "usecase",
+     "title": "Proposers and judges",
+     "caption": "UML use cases: the dial search and A/B propose; the families, the anchors and the proof judge what reaches the game.",
+     "system": "The census and its reads",
+     "actors": [
+      {
+       "id": "fit",
+       "label": "the dial search",
+       "side": "left"
+      },
+      {
+       "id": "ab",
+       "label": "A/B",
+       "side": "left"
+      },
+      {
+       "id": "fam",
+       "label": "the families",
+       "side": "right"
+      },
+      {
+       "id": "proof",
+       "label": "anchors and the proof",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "dials",
+       "label": "Propose dials"
+      },
+      {
+       "id": "ver",
+       "label": "Propose versions"
+      },
+      {
+       "id": "flip",
+       "label": "Flip every switch"
+      },
+      {
+       "id": "veto",
+       "label": "Veto a lost skill"
+      },
+      {
+       "id": "old",
+       "label": "Read old defaults"
+      },
+      {
+       "id": "gate",
+       "label": "Gate the push to main"
+      }
+     ],
+     "links": [
+      [
+       "fit",
+       "dials"
+      ],
+      [
+       "ab",
+       "ver"
+      ],
+      [
+       "ab",
+       "flip"
+      ],
+      [
+       "fam",
+       "veto"
+      ],
+      [
+       "proof",
+       "old"
+      ],
+      [
+       "proof",
+       "gate"
+      ]
+     ],
+     "kicker": "Section III · UML use cases: the outside"
+    }
+   ]
+  },
+  {
+   "heading": "A. The dial search",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The dial search, step by step",
+     "caption": "UML activity: the fit reads the ledger, draws what it does not yet know inside the ranges, and the sequential census reads it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the ledger",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "the fit",
+       "kind": "action",
+       "sub": "suggest.py"
+      },
+      {
+       "id": "d",
+       "label": "draw what it does not know",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "kept inside RANGES",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "the sequential census",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "weights.rs, tactics.rs",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ],
+     "note": "105 of the day's 114 hours, with A/B; first reads average z +0.18.",
+     "kicker": "Section III.A · UML activity: one level in"
+    }
+   ]
+  },
+  {
+   "heading": "B. A/B versions",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A/B: every switch, every version",
+     "caption": "The big picture of A/B: 37 versions a generation, worse at first reads, yet three of three real held-out reads passed.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "37 versions a generation"
+      },
+      {
+       "icon": "chart",
+       "label": "First reads: z −0.80"
+      },
+      {
+       "icon": "check",
+       "label": "Held out: 3 of 3 passed"
+      },
+      {
+       "icon": "star",
+       "label": "w4399, w2087: one change each"
+      }
+     ],
+     "kicker": "Section III.B · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "C. Families",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Families: set pieces, not matches",
+     "caption": "The big picture of the families: nine set pieces, 6,600 runs in 33 seconds, each with a floor: a veto, not a search.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "A duel in the open"
+      },
+      {
+       "icon": "shield",
+       "label": "A raid on a guarded base"
+      },
+      {
+       "icon": "target",
+       "label": "A tank under two shells"
+      },
+      {
+       "icon": "clock",
+       "label": "Nine families, 6,600 runs:\n33 seconds"
+      },
+      {
+       "icon": "cross",
+       "label": "A veto on a lost skill"
+      }
+     ],
+     "kicker": "Section III.C · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "D. Anchors and the proof",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Three promotions' work, on unseen seeds",
+     "caption": "Test data: today's defaults beat those of three generations back by 3.4 to 5.9 a seat, far more than any one generation's read.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "Before r0060, read 1",
+       "value": 5.87
+      },
+      {
+       "label": "Before r0060, read 2",
+       "value": 5.4
+      },
+      {
+       "label": "Before r0062, read 1",
+       "value": 4.08
+      },
+      {
+       "label": "Before r0062, read 2",
+       "value": 3.42
+      }
+     ],
+     "note": "The proof: the carried generation against main, −0.14 ± 0.16.",
+     "kicker": "Section III.D · test data"
+    }
+   ]
+  },
+  {
+   "heading": "E. The transform",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The transform: a residual net over the Move",
+     "caption": "UML components: the transform reads the senses, the biorhythm and the rules' answer, and may move the rules' point if it is confident.",
+     "parts": [
+      {
+       "id": "sen",
+       "label": "the senses"
+      },
+      {
+       "id": "bio",
+       "label": "the biorhythm"
+      },
+      {
+       "id": "rules",
+       "label": "the rules' Move"
+      },
+      {
+       "id": "tr",
+       "label": "the transform",
+       "sub": "942 numbers"
+      },
+      {
+       "id": "cen",
+       "label": "the census",
+       "sub": "patch on"
+      },
+      {
+       "id": "spsa",
+       "label": "SPSA",
+       "sub": "noisy steps"
+      }
+     ],
+     "links": [
+      {
+       "from": "sen",
+       "to": "tr"
+      },
+      {
+       "from": "bio",
+       "to": "tr"
+      },
+      {
+       "from": "rules",
+       "to": "tr"
+      },
+      {
+       "from": "tr",
+       "to": "cen"
+      },
+      {
+       "from": "cen",
+       "to": "spsa"
+      },
+      {
+       "from": "spsa",
+       "to": "tr"
+      }
+     ],
+     "note": "Six steps read −3.72 to +4.97 with errors near 2: noise, this early.",
+     "kicker": "Section III.E · UML components: two levels in"
+    }
+   ]
+  },
+  {
+   "heading": "F. Crucible's GPU islands",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Crucible: another world on the card",
+     "caption": "The big picture of crucible: thousands of small nets duel on the card in an arena of their own, with no road to treadcore.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "2,048 nets an island"
+      },
+      {
+       "icon": "map",
+       "label": "64 × 64 arena,\nsix pillars"
+      },
+      {
+       "icon": "net",
+       "label": "32 in, 3 out"
+      },
+      {
+       "icon": "lightning",
+       "label": "400 to 580 million\nsteps a second"
+      },
+      {
+       "icon": "cross",
+       "label": "No road to treadcore"
+      }
+     ],
+     "kicker": "Section III.F · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "G. Imitation: record, train, school, gauntlet",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Imitation: copying the rules",
+     "caption": "The big picture of imitation: recorded matches teach a net, which plays about 20 a seat behind the rules, and only in the census.",
+     "panels": [
+      {
+       "icon": "camera",
+       "label": "Record rule matches"
+      },
+      {
+       "icon": "net",
+       "label": "Train ~16,000 numbers"
+      },
+      {
+       "icon": "book",
+       "label": "School, gauntlet"
+      },
+      {
+       "icon": "chart",
+       "label": "~20 a seat behind"
+      },
+      {
+       "icon": "lock",
+       "label": "The client loads no net"
+      }
+     ],
+     "kicker": "Section III.G · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "H. Whole-brain sweeps",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Whole-brain sweeps, asleep",
+     "caption": "The big picture: switches, parts and a census of the best, each part alone against the defaults, dormant since 29 October.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Switches, parts, the best"
+      },
+      {
+       "icon": "loop",
+       "label": "Round robin"
+      },
+      {
+       "icon": "clock",
+       "label": "Dormant since 29 October"
+      },
+      {
+       "icon": "check",
+       "label": "A/B does it now"
+      }
+     ],
+     "kicker": "Section III.H · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "I. Older searches",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Older searches: SPSA and tune",
+     "caption": "The big picture: two older searches over a few dials, dormant, duplicates of the fit, which has the better record.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "SPSA and tune"
+      },
+      {
+       "icon": "target",
+       "label": "A chosen few dials"
+      },
+      {
+       "icon": "clock",
+       "label": "Dormant since 29 October"
+      },
+      {
+       "icon": "trophy",
+       "label": "The fit does better"
+      }
+     ],
+     "kicker": "Section III.I · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "J. Duplication, plainly",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two searches, two creatures",
+     "caption": "UML components: three dormant dial searches duplicate the fit, and the CPU and GPU lanes are not one brain.",
+     "parts": [
+      {
+       "id": "old",
+       "label": "SPSA, tune, sweeps",
+       "sub": "dormant"
+      },
+      {
+       "id": "fit",
+       "label": "the fit",
+       "sub": "live"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU lanes",
+       "sub": "hand-written"
+      },
+      {
+       "id": "game",
+       "label": "treadcore",
+       "sub": "weights.rs"
+      },
+      {
+       "id": "gpu",
+       "label": "GPU lanes",
+       "sub": "another world"
+      }
+     ],
+     "links": [
+      {
+       "from": "old",
+       "to": "fit",
+       "label": "duplicates"
+      },
+      {
+       "from": "fit",
+       "to": "cpu",
+       "label": "tunes"
+      },
+      {
+       "from": "cpu",
+       "to": "game",
+       "label": "dials"
+      }
+     ],
+     "note": "The GPU lanes are a different creature in a different world: no road.",
+     "kicker": "Section III.J · UML components: two levels in"
+    }
+   ]
+  },
+  {
+   "heading": "IV. What the history says",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "How the 14 promotions ended",
+     "caption": "Test data: of fourteen promotions ever asked, seven failed, every one at the unit tests and none at a family.",
+     "unit": "promotions",
+     "bars": [
+      {
+       "label": "Asked",
+       "value": 14
+      },
+      {
+       "label": "Failed at the unit tests",
+       "value": 7
+      },
+      {
+       "label": "Failed at a family",
+       "value": 0
+      }
+     ],
+     "kicker": "Section IV · test data"
+    },
+    {
+     "kind": "state",
+     "title": "A promotion's road",
+     "caption": "UML state machine: a promotion asked passes the families, then the unit tests; seven of fourteen stopped at the tests, none at a family.",
+     "states": [
+      {
+       "id": "ask",
+       "label": "Asked",
+       "initial": true
+      },
+      {
+       "id": "fam",
+       "label": "Families"
+      },
+      {
+       "id": "tests",
+       "label": "Unit tests"
+      },
+      {
+       "id": "prom",
+       "label": "Promoted",
+       "final": true
+      },
+      {
+       "id": "stop",
+       "label": "Stopped"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "ask",
+       "to": "fam",
+       "label": "held out"
+      },
+      {
+       "from": "fam",
+       "to": "tests",
+       "label": "floors held"
+      },
+      {
+       "from": "tests",
+       "to": "prom",
+       "label": "pass"
+      },
+      {
+       "from": "tests",
+       "to": "stop",
+       "label": "7 of 14"
+      },
+      {
+       "from": "fam",
+       "to": "stop",
+       "label": "never"
+      }
+     ],
+     "kicker": "Section IV · UML states: the innermost level"
+    }
+   ]
+  },
+  {
+   "heading": "A. Half of all promotions stopped at a test",
+   "after": "These tests are not catching",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How a pinned test stops a good brain",
+     "caption": "UML activity: a test calls the defaults and asserts a number; when the fleet moves that default, a passed candidate stops.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a passed candidate",
+       "kind": "start"
+      },
+      {
+       "id": "t",
+       "label": "tests call Settings::default()",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "a pinned number moved?",
+       "kind": "decision"
+      },
+      {
+       "id": "f",
+       "label": "a test fails",
+       "kind": "action",
+       "sub": "stopped"
+      },
+      {
+       "id": "p",
+       "label": "every test passes",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the verdict",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "f",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "p",
+       "label": "no"
+      },
+      {
+       "from": "f",
+       "to": "e"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ],
+     "note": "65 of the last 177 fit draws (37%) move alpha.",
+     "kicker": "Section IV.A · UML activity: one level in"
+    }
+   ]
+  },
+  {
+   "heading": "B. Why the red bar looked like failure",
+   "after": "The bar now draws retired apart",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "What the red bar held: 2,429 jobs",
+     "caption": "Test data: of the 2,429 jobs in the red bar, 2,124 were retired reads that never ran, and no family job ever failed.",
+     "unit": "jobs",
+     "bars": [
+      {
+       "label": "Stopped reads,\nnever ran",
+       "value": 2124
+      },
+      {
+       "label": "Stopped, other",
+       "value": 146
+      },
+      {
+       "label": "Failed reads",
+       "value": 112
+      },
+      {
+       "label": "Failed GPU segments",
+       "value": 40
+      },
+      {
+       "label": "Failed promotions",
+       "value": 7
+      },
+      {
+       "label": "Failed families",
+       "value": 0
+      }
+     ],
+     "kicker": "Section IV.B · test data"
+    }
+   ]
+  },
+  {
+   "heading": "C. What a generation throws away",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A trial when a generation lands",
+     "caption": "UML activity: when a generation lands, a trial in its reads is dropped; one that passed on the old defaults now gets one read.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a generation lands",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "passed on the old defaults?",
+       "kind": "decision"
+      },
+      {
+       "id": "c",
+       "label": "carried: one read",
+       "kind": "action",
+       "sub": "on the new defaults"
+      },
+      {
+       "id": "x",
+       "label": "dropped",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the next trial",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "c",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "x",
+       "label": "no"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      },
+      {
+       "from": "x",
+       "to": "e"
+      }
+     ],
+     "kicker": "Section IV.C · UML activity: one level in"
+    }
+   ]
+  },
+  {
+   "heading": "D. The funnel, at the current defaults",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The funnel, 2.5 hours from 08:20",
+     "caption": "Test data: 212 first reads, 139 reads on and 10 held-out reads; of 121 trials decided, 8 passed the read-on bars.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "First reads",
+       "value": 212
+      },
+      {
+       "label": "Reads on",
+       "value": 139
+      },
+      {
+       "label": "Trials decided",
+       "value": 121
+      },
+      {
+       "label": "Held-out reads",
+       "value": 10
+      },
+      {
+       "label": "Passed read-on bars",
+       "value": 8
+      },
+      {
+       "label": "Held-out passes",
+       "value": 2,
+       "note": "both stopped by tests"
+      }
+     ],
+     "kicker": "Section IV.D · test data"
+    }
+   ]
+  },
+  {
+   "heading": "V. The values",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One table of values, three ways to change it",
+     "caption": "UML components: the Values page, the tuning tool or a hand edit sets a value, and the planner takes it at its next plan.",
+     "parts": [
+      {
+       "id": "page",
+       "label": "the Values page"
+      },
+      {
+       "id": "tool",
+       "label": "fleet-tune.py",
+       "sub": "QUEUE KEY VALUE"
+      },
+      {
+       "id": "hand",
+       "label": "by hand",
+       "sub": "QUEUE/tuning.json"
+      },
+      {
+       "id": "line",
+       "label": "line.json",
+       "sub": "defaults, ranges"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "held to range"
+      },
+      {
+       "id": "run",
+       "label": "the run"
+      }
+     ],
+     "links": [
+      {
+       "from": "page",
+       "to": "plan",
+       "label": "a value"
+      },
+      {
+       "from": "tool",
+       "to": "plan",
+       "label": "a value"
+      },
+      {
+       "from": "hand",
+       "to": "plan",
+       "label": "a value"
+      },
+      {
+       "from": "line",
+       "to": "plan",
+       "label": "defaults"
+      },
+      {
+       "from": "plan",
+       "to": "run",
+       "label": "next plan, ~1 min"
+      }
+     ],
+     "kicker": "Section V · UML components: two levels in"
+    },
+    {
+     "kind": "story",
+     "title": "A value, from the button to the run",
+     "caption": "The big picture: thirteen values, each held to its range in three places, live within a minute; a broken file means the defaults.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Thirteen values"
+      },
+      {
+       "icon": "shield",
+       "label": "Held to range,\nthree places"
+      },
+      {
+       "icon": "clock",
+       "label": "Live at the next plan"
+      },
+      {
+       "icon": "check",
+       "label": "Restarts nothing"
+      },
+      {
+       "icon": "document",
+       "label": "Broken file: defaults"
+      }
+     ],
+     "kicker": "Section V · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "A. What they buy",
+   "after": "The Monte Carlo error on these",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "How many generations are truly worse",
+     "caption": "Simulation: the share of generations that are truly worse at each ease, from the model; nearly half at an ease of 3.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Ease 2.0",
+       "value": 25
+      },
+      {
+       "label": "Ease 2.2",
+       "value": 29
+      },
+      {
+       "label": "Ease 2.4",
+       "value": 35
+      },
+      {
+       "label": "Ease 2.5",
+       "value": 42
+      },
+      {
+       "label": "Ease 2.6",
+       "value": 37
+      },
+      {
+       "label": "Ease 2.75",
+       "value": 45
+      },
+      {
+       "label": "Ease 3.0",
+       "value": 49
+      }
+     ],
+     "kicker": "Section V.A · test data"
+    }
+   ]
+  },
+  {
+   "heading": "B. What was applied to the run",
+   "after": "Everything else stays where you set it",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The ease from here",
+     "caption": "The big picture: the ease starts at 2.6; each generation makes it 0.05 harder, and four hours dry eases it, never past 2.75.",
+     "panels": [
+      {
+       "icon": "scale",
+       "label": "Ease now 2.6,\nheld z 0.40"
+      },
+      {
+       "icon": "arrow",
+       "label": "Each generation:\n0.05 harder"
+      },
+      {
+       "icon": "clock",
+       "label": "Four hours dry:\neasier"
+      },
+      {
+       "icon": "shield",
+       "label": "Never past 2.75"
+      }
+     ],
+     "kicker": "Section V.B · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "VI. Families and crucible",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five questions about families and crucible",
+     "caption": "The big picture: families are not failing and need no adjuster; the success rate can improve; crucible proposes, but its net cannot be imported.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Families failing? No"
+      },
+      {
+       "icon": "cross",
+       "label": "An adjuster? No"
+      },
+      {
+       "icon": "arrow",
+       "label": "Success rate? Yes,\nnot by the bars"
+      },
+      {
+       "icon": "scale",
+       "label": "Crucible like families?\nOpposite"
+      },
+      {
+       "icon": "lock",
+       "label": "Import its net?\nNot yet"
+      }
+     ],
+     "kicker": "Section VI · the big picture"
+    },
+    {
+     "kind": "component",
+     "title": "The bridge that is not built",
+     "caption": "UML components: a crucible champion, cloned into a net with treadcore's senses, examined by the families in seconds, then by the census.",
+     "parts": [
+      {
+       "id": "cr",
+       "label": "crucible",
+       "sub": "a champion"
+      },
+      {
+       "id": "br",
+       "label": "the bridge",
+       "sub": "not built"
+      },
+      {
+       "id": "net",
+       "label": "a treadcore net",
+       "sub": "slot 7"
+      },
+      {
+       "id": "fam",
+       "label": "the families",
+       "sub": "33 seconds"
+      },
+      {
+       "id": "cen",
+       "label": "the census"
+      }
+     ],
+     "links": [
+      {
+       "from": "cr",
+       "to": "br"
+      },
+      {
+       "from": "br",
+       "to": "net"
+      },
+      {
+       "from": "net",
+       "to": "fam"
+      },
+      {
+       "from": "fam",
+       "to": "cen"
+      }
+     ],
+     "kicker": "Section VI · UML components: two levels in"
+    }
+   ]
+  },
+  {
+   "heading": "A. Are families failing?",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "How far each family holds above its floor",
+     "caption": "Test data: each family's margin above its floor, in errors: the duel by 16; a ready gun and two shells sit close.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "Duel in the open",
+       "value": 16
+      },
+      {
+       "label": "Raid on a guarded base",
+       "value": 3.5
+      },
+      {
+       "label": "Tank under a ready gun",
+       "value": 1.2
+      },
+      {
+       "label": "Rolling tank, two shells",
+       "value": 1.0
+      },
+      {
+       "label": "Five others",
+       "value": 3.5,
+       "note": "3.5 or more"
+      }
+     ],
+     "note": "The margin above each floor, in errors.",
+     "kicker": "Section VI.A · test data"
+    }
+   ]
+  },
+  {
+   "heading": "B. Should families have a difficulty adjustor?",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "No adjuster for the families",
+     "caption": "The big picture: an adjuster would make floors easier to pass, but the floors stop nothing, and all nine families cost 33 seconds.",
+     "panels": [
+      {
+       "icon": "scale",
+       "label": "Easier floors?"
+      },
+      {
+       "icon": "check",
+       "label": "The floors stop nothing"
+      },
+      {
+       "icon": "clock",
+       "label": "33 seconds:\n~0.1 hours a day"
+      },
+      {
+       "icon": "person",
+       "label": "The floors: your call"
+      },
+      {
+       "icon": "eye",
+       "label": "Watch: a ready gun,\ntwo shells"
+      }
+     ],
+     "kicker": "Section VI.B · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "C. Can the beginning success rate improve?",
+   "after": "1. **The test patch, done.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Four levers, in order of what each buys",
+     "caption": "UML activity: the test patch and the carry are done; testing before the long read, and keeping the proposers as they are, come next.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the levers",
+       "kind": "start"
+      },
+      {
+       "id": "p",
+       "label": "the test patch",
+       "kind": "action",
+       "sub": "done"
+      },
+      {
+       "id": "c",
+       "label": "carry a pass",
+       "kind": "action",
+       "sub": "done"
+      },
+      {
+       "id": "t",
+       "label": "test before the long read",
+       "kind": "action"
+      },
+      {
+       "id": "k",
+       "label": "keep the proposers",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "a better success rate",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "k"
+      },
+      {
+       "from": "k",
+       "to": "e"
+      }
+     ],
+     "kicker": "Section VI.C · UML activity: one level in"
+    }
+   ]
+  },
+  {
+   "heading": "D. Is crucible like the families?",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A veto and a proposer",
+     "caption": "The big picture: a family is a cheap fixed test that can only say no; crucible is a fast search in another world.",
+     "panels": [
+      {
+       "icon": "shield",
+       "label": "A family: a veto"
+      },
+      {
+       "icon": "check",
+       "label": "Cheap, fixed: says no"
+      },
+      {
+       "icon": "lightning",
+       "label": "Crucible: a proposer"
+      },
+      {
+       "icon": "globe",
+       "label": "Fast, in another world"
+      }
+     ],
+     "kicker": "Section VI.D · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "E. Is crucible's net an optional import for treadcore?",
+   "after": "Treadcore's own `NetBrain` is not",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Two nets alike only in name",
+     "caption": "Test data: crucible's net reads 32 numbers and decides 3; treadcore's net reads 143 senses and decides 42 scores.",
+     "unit": "numbers",
+     "bars": [
+      {
+       "label": "Crucible reads",
+       "value": 32
+      },
+      {
+       "label": "Treadcore reads",
+       "value": 143
+      },
+      {
+       "label": "Crucible decides",
+       "value": 3
+      },
+      {
+       "label": "Treadcore decides",
+       "value": 42
+      }
+     ],
+     "kicker": "Section VI.E · test data"
+    }
+   ]
+  },
+  {
+   "heading": "VII. One approach",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Every method is a proposer",
+     "caption": "UML use cases: every method hands the census something it can seat, and one road judges them all.",
+     "system": "The road: census, reads, commit",
+     "actors": [
+      {
+       "id": "fit",
+       "label": "the fit",
+       "side": "left"
+      },
+      {
+       "id": "ab",
+       "label": "A/B",
+       "side": "left"
+      },
+      {
+       "id": "tr",
+       "label": "the transform",
+       "side": "right"
+      },
+      {
+       "id": "cr",
+       "label": "crucible",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "dials",
+       "label": "Propose dials"
+      },
+      {
+       "id": "ver",
+       "label": "Propose versions"
+      },
+      {
+       "id": "seat",
+       "label": "Be seated by the census"
+      },
+      {
+       "id": "slot",
+       "label": "Propose a slot"
+      },
+      {
+       "id": "hand",
+       "label": "Hand a check-in"
+      },
+      {
+       "id": "judge",
+       "label": "Be judged by one road"
+      }
+     ],
+     "links": [
+      [
+       "fit",
+       "dials"
+      ],
+      [
+       "ab",
+       "ver"
+      ],
+      [
+       "fit",
+       "seat"
+      ],
+      [
+       "ab",
+       "seat"
+      ],
+      [
+       "tr",
+       "slot"
+      ],
+      [
+       "cr",
+       "hand"
+      ],
+      [
+       "tr",
+       "judge"
+      ],
+      [
+       "cr",
+       "judge"
+      ]
+     ],
+     "kicker": "Section VII · UML use cases: the outside"
+    },
+    {
+     "kind": "story",
+     "title": "One approach, five parts",
+     "caption": "The big picture: every method proposes, a check-in records it, netlets are small parts, both brains can be computed, and one slot unblocks all.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "Every method proposes"
+      },
+      {
+       "icon": "document",
+       "label": "A check-in records it"
+      },
+      {
+       "icon": "box",
+       "label": "Netlets: small parts"
+      },
+      {
+       "icon": "loop",
+       "label": "Mixing: compute both"
+      },
+      {
+       "icon": "key",
+       "label": "One slot unblocks all"
+      }
+     ],
+     "kicker": "Section VII · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "A. Every method is a proposer",
+   "after": "The unification is one sentence",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One road judges every proposal",
+     "caption": "UML components: proposals from the fit, A/B, the transform and the nets enter one road; the census seats each, the same reads judge.",
+     "parts": [
+      {
+       "id": "fit",
+       "label": "the fit"
+      },
+      {
+       "id": "ab",
+       "label": "A/B"
+      },
+      {
+       "id": "tr",
+       "label": "the transform"
+      },
+      {
+       "id": "nets",
+       "label": "the nets",
+       "sub": "once a slot exists"
+      },
+      {
+       "id": "cen",
+       "label": "the census",
+       "sub": "seats it"
+      },
+      {
+       "id": "reads",
+       "label": "the reads"
+      },
+      {
+       "id": "com",
+       "label": "a commit"
+      }
+     ],
+     "links": [
+      {
+       "from": "fit",
+       "to": "cen"
+      },
+      {
+       "from": "ab",
+       "to": "cen"
+      },
+      {
+       "from": "tr",
+       "to": "cen"
+      },
+      {
+       "from": "nets",
+       "to": "cen"
+      },
+      {
+       "from": "cen",
+       "to": "reads"
+      },
+      {
+       "from": "reads",
+       "to": "com",
+       "label": "passes"
+      }
+     ],
+     "kicker": "Section VII.A · UML components: two levels in"
+    }
+   ]
+  },
+  {
+   "heading": "B. Check-ins and netlets",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A check-in: one record a proposal",
+     "caption": "The big picture: a check-in records what a proposal is, its hash, who proposed it, its parent generation, each read and its end.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Weights file or slot"
+      },
+      {
+       "icon": "key",
+       "label": "Its hash"
+      },
+      {
+       "icon": "person",
+       "label": "Who proposed it"
+      },
+      {
+       "icon": "dna",
+       "label": "Its parent generation"
+      },
+      {
+       "icon": "flag",
+       "label": "Each read, how it ended"
+      }
+     ],
+     "kicker": "Section VII.B · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "C. Mixing brains: computing both",
+   "after": "**C, override when sure, is built:**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four ways to compute both",
+     "caption": "The big picture: four ways to mix the rules and a net, cheapest and most honest first: override, by seat, alternate and blend.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "C: override when sure\n(built)"
+      },
+      {
+       "icon": "people",
+       "label": "A: by seat\n(census only)"
+      },
+      {
+       "icon": "clock",
+       "label": "B: alternate\n(new)"
+      },
+      {
+       "icon": "scale",
+       "label": "D: blend at the Move\n(new)"
+      }
+     ],
+     "kicker": "Section VII.C · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "D. The order",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The order of the work",
+     "caption": "UML activity: the test patch and the carry are done; a game-side slot comes next, then the bridge from crucible, then mixing.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "now",
+       "kind": "start"
+      },
+      {
+       "id": "p",
+       "label": "the test patch",
+       "kind": "action",
+       "sub": "done"
+      },
+      {
+       "id": "c",
+       "label": "carry a pass",
+       "kind": "action",
+       "sub": "done"
+      },
+      {
+       "id": "sl",
+       "label": "a game-side slot",
+       "kind": "action",
+       "sub": "off by default"
+      },
+      {
+       "id": "br",
+       "label": "crucible to slot 7",
+       "kind": "action",
+       "sub": "families as its exam"
+      },
+      {
+       "id": "mx",
+       "label": "mixing B and D",
+       "kind": "action",
+       "sub": "as weights"
+      },
+      {
+       "id": "e",
+       "label": "player sliders",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "sl"
+      },
+      {
+       "from": "sl",
+       "to": "br"
+      },
+      {
+       "from": "br",
+       "to": "mx"
+      },
+      {
+       "from": "mx",
+       "to": "e"
+      }
+     ],
+     "kicker": "Section VII.D · UML activity: one level in"
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Storing the record",
+   "after": "**Generations go in git.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two kinds of record, two places",
+     "caption": "UML components: the archive tool writes each generation into git and packs the raw record, with a manifest, for a disc.",
+     "parts": [
+      {
+       "id": "arch",
+       "label": "fleet-archive.py"
+      },
+      {
+       "id": "snap",
+       "label": "snapshot",
+       "sub": "one a generation"
+      },
+      {
+       "id": "git",
+       "label": "a git repository",
+       "sub": "private"
+      },
+      {
+       "id": "pack",
+       "label": "pack bd25",
+       "sub": "PACK-NNN.tar.xz"
+      },
+      {
+       "id": "man",
+       "label": "MANIFEST.tsv",
+       "sub": "sha256s"
+      },
+      {
+       "id": "ver",
+       "label": "verify",
+       "sub": "reads all back"
+      },
+      {
+       "id": "store",
+       "label": "SSD, release, disc"
+      }
+     ],
+     "links": [
+      {
+       "from": "arch",
+       "to": "snap"
+      },
+      {
+       "from": "snap",
+       "to": "git"
+      },
+      {
+       "from": "arch",
+       "to": "pack"
+      },
+      {
+       "from": "pack",
+       "to": "man"
+      },
+      {
+       "from": "man",
+       "to": "ver"
+      },
+      {
+       "from": "pack",
+       "to": "store"
+      }
+     ],
+     "kicker": "Section VIII · UML components: two levels in"
+    },
+    {
+     "kind": "story",
+     "title": "GitHub or disc: both",
+     "caption": "The big picture of the recommendation: generations in a private git repository, packs as release assets or on disc, nothing sent yet.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "Git: generations, ledgers"
+      },
+      {
+       "icon": "cloud",
+       "label": "Release asset: packs offsite"
+      },
+      {
+       "icon": "disk",
+       "label": "BD-R: a copy nothing changes"
+      },
+      {
+       "icon": "lock",
+       "label": "A private repository"
+      },
+      {
+       "icon": "cross",
+       "label": "Nothing sent anywhere"
+      }
+     ],
+     "kicker": "Section VIII · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "IX. The screens",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What a person does with the screens",
+     "caption": "UML use cases: a person sees why the line stops and why a job is queued, follows a trial, and sets the values.",
+     "system": "Orrery's 27 faces",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "stuck",
+       "label": "See why the line stops"
+      },
+      {
+       "id": "trial",
+       "label": "Follow a trial"
+      },
+      {
+       "id": "about",
+       "label": "Read what a screen is for"
+      },
+      {
+       "id": "queued",
+       "label": "See why a job is queued"
+      },
+      {
+       "id": "values",
+       "label": "Set the values"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "stuck"
+      ],
+      [
+       "paul",
+       "trial"
+      ],
+      [
+       "paul",
+       "about"
+      ],
+      [
+       "paul",
+       "queued"
+      ],
+      [
+       "paul",
+       "values"
+      ],
+      [
+       "plan",
+       "queued"
+      ]
+     ],
+     "kicker": "Section IX · UML use cases: the outside"
+    },
+    {
+     "kind": "state",
+     "title": "The About bar",
+     "caption": "UML state machine: each screen's About bar is one line when shut and six answers when open, and it shuts when you leave.",
+     "states": [
+      {
+       "id": "shut",
+       "label": "Shut: one line",
+       "initial": true
+      },
+      {
+       "id": "open",
+       "label": "Open: six answers"
+      },
+      {
+       "id": "gone",
+       "label": "Left the screen"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "shut",
+       "to": "open",
+       "label": "click"
+      },
+      {
+       "from": "open",
+       "to": "shut",
+       "label": "click"
+      },
+      {
+       "from": "open",
+       "to": "gone",
+       "label": "leave"
+      },
+      {
+       "from": "gone",
+       "to": "shut",
+       "label": "come back"
+      }
+     ],
+     "kicker": "Section IX · UML states: the innermost level"
+    }
+   ]
+  },
+  {
+   "heading": "A. What changed",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four changes to the screens",
+     "caption": "The big picture of what changed: every screen explains itself, the queue says why, the data has a picture, and one column.",
+     "panels": [
+      {
+       "icon": "book",
+       "label": "Every screen explains itself"
+      },
+      {
+       "icon": "list",
+       "label": "The queue says why"
+      },
+      {
+       "icon": "graph",
+       "label": "The data has a picture"
+      },
+      {
+       "icon": "arrow",
+       "label": "One chapter, one column"
+      }
+     ],
+     "kicker": "Section IX.A · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "B. Too many screens?",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "27 faces, by the question each answers",
+     "caption": "Test data: the 27 faces in five groups: nine on whether the line is moving, nine on what it found, eight on the machines.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "Is the line moving?",
+       "value": 9
+      },
+      {
+       "label": "What did it find?",
+       "value": 9
+      },
+      {
+       "label": "What are the machines?",
+       "value": 4
+      },
+      {
+       "label": "Touch a machine",
+       "value": 4
+      },
+      {
+       "label": "Ask by hand",
+       "value": 1
+      }
+     ],
+     "kicker": "Section IX.B · test data"
+    }
+   ]
+  },
+  {
+   "heading": "C. Heuristic analysis",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Nielsen's heuristics: findings by severity",
+     "caption": "Test data: eleven findings against Nielsen's ten heuristics, six high, four medium and one low; only the low one is still open.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "High",
+       "value": 6,
+       "note": "all fixed"
+      },
+      {
+       "label": "Medium",
+       "value": 4,
+       "note": "fixed or explained"
+      },
+      {
+       "label": "Low",
+       "value": 1,
+       "note": "open"
+      }
+     ],
+     "kicker": "Section IX.C · test data"
+    }
+   ]
+  },
+  {
+   "heading": "X. Threats to validity",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Where the numbers may mislead",
+     "caption": "The threats: a rough model, a small funnel, anchor gains not split by promotion, and a run that moves while it is written.",
+     "panels": [
+      {
+       "icon": "graph",
+       "label": "A rough model"
+      },
+      {
+       "icon": "clock",
+       "label": "Only 2.5 hours,\ntwo passes"
+      },
+      {
+       "icon": "scale",
+       "label": "Anchor gains not split"
+      },
+      {
+       "icon": "loop",
+       "label": "The run moves"
+      },
+      {
+       "icon": "document",
+       "label": "As of 10:55, 1 November"
+      }
+     ],
+     "kicker": "Section X · the big picture"
+    },
+    {
+     "kind": "component",
+     "title": "What the simulation holds and leaves out",
+     "caption": "UML components: the simulation takes the game's noise, the read-on limit and a calibrated prior, and leaves out what a generation discards.",
+     "parts": [
+      {
+       "id": "noise",
+       "label": "the game's noise"
+      },
+      {
+       "id": "lim",
+       "label": "the read-on limit"
+      },
+      {
+       "id": "prior",
+       "label": "a calibrated prior",
+       "sub": "fitted to the funnel"
+      },
+      {
+       "id": "sim",
+       "label": "difficulty-sim.py"
+      },
+      {
+       "id": "pace",
+       "label": "the pace",
+       "sub": "optimistic"
+      },
+      {
+       "id": "disc",
+       "label": "what a generation discards",
+       "sub": "not modeled"
+      }
+     ],
+     "links": [
+      {
+       "from": "noise",
+       "to": "sim"
+      },
+      {
+       "from": "lim",
+       "to": "sim"
+      },
+      {
+       "from": "prior",
+       "to": "sim"
+      },
+      {
+       "from": "sim",
+       "to": "pace"
+      },
+      {
+       "from": "disc",
+       "to": "pace",
+       "label": "left out"
+      }
+     ],
+     "kicker": "Section X · UML components: two levels in"
+    }
+   ]
+  },
+  {
+   "heading": "XI. Still open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Still open",
+     "caption": "Still open: dropped reads, no game slot, no check-in per trial, a record on one Mac, and a slider that may crash a game.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Reads on: still dropped"
+      },
+      {
+       "icon": "lock",
+       "label": "No game slot"
+      },
+      {
+       "icon": "document",
+       "label": "Check-ins: per generation"
+      },
+      {
+       "icon": "laptop",
+       "label": "Record: this Mac only"
+      },
+      {
+       "icon": "bug",
+       "label": "patch row: may crash"
+      }
+     ],
+     "kicker": "Section XI · the big picture"
+    },
+    {
+     "kind": "component",
+     "title": "One slot unblocks three things",
+     "caption": "UML components: a game-side slot is what the transform, the nets and any mix of brains all wait on.",
+     "parts": [
+      {
+       "id": "slot",
+       "label": "a game-side slot",
+       "sub": "not built"
+      },
+      {
+       "id": "tr",
+       "label": "the transform"
+      },
+      {
+       "id": "nets",
+       "label": "the nets"
+      },
+      {
+       "id": "mix",
+       "label": "any mix"
+      }
+     ],
+     "links": [
+      {
+       "from": "slot",
+       "to": "tr",
+       "label": "ships"
+      },
+      {
+       "from": "slot",
+       "to": "nets",
+       "label": "ships"
+      },
+      {
+       "from": "slot",
+       "to": "mix",
+       "label": "ships"
+      }
+     ],
+     "kicker": "Section XI · UML components: two levels in"
+    }
+   ]
+  },
+  {
+   "heading": "Part Two: The Story and the Guide",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The double feature: Part Two",
+     "caption": "The big picture of Part Two: an amendment, two roads from data to instruction, a guide to every screen, and the inspector.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "The amendment"
+      },
+      {
+       "icon": "tank",
+       "label": "Road one: a match\nbecomes a dial"
+      },
+      {
+       "icon": "net",
+       "label": "Road two: senses\nbecome a command"
+      },
+      {
+       "icon": "book",
+       "label": "A user guide"
+      },
+      {
+       "icon": "eye",
+       "label": "The inspector"
+      }
+     ],
+     "kicker": "Part Two · the big picture"
+    },
+    {
+     "kind": "usecase",
+     "title": "What Part Two answers",
+     "caption": "UML use cases: a reader follows data into instructions, the operator uses every screen and hovers, and a player plays the weights.",
+     "system": "Orrery and treadcore",
+     "actors": [
+      {
+       "id": "reader",
+       "label": "a reader",
+       "side": "left"
+      },
+      {
+       "id": "op",
+       "label": "the operator",
+       "side": "right"
+      },
+      {
+       "id": "player",
+       "label": "a player",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "amend",
+       "label": "Read the amendment"
+      },
+      {
+       "id": "road",
+       "label": "Follow a number's life"
+      },
+      {
+       "id": "net",
+       "label": "See how a net decides"
+      },
+      {
+       "id": "use",
+       "label": "Use every screen"
+      },
+      {
+       "id": "hover",
+       "label": "Hover for the inspector"
+      },
+      {
+       "id": "play",
+       "label": "Play with the weights"
+      }
+     ],
+     "links": [
+      [
+       "reader",
+       "amend"
+      ],
+      [
+       "reader",
+       "road"
+      ],
+      [
+       "reader",
+       "net"
+      ],
+      [
+       "op",
+       "use"
+      ],
+      [
+       "op",
+       "hover"
+      ],
+      [
+       "player",
+       "play"
+      ]
+     ],
+     "kicker": "Part Two · UML use cases: the outside"
+    }
+   ]
+  },
+  {
+   "heading": "XIII. Amendment to Part One",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the second pass changed",
+     "caption": "The big picture of the amendment: two generations landed, the transform's size was corrected, the proof slipped, and an anchor undid four.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Generations 3, 4 landed"
+      },
+      {
+       "icon": "wrench",
+       "label": "Transform: 942, not 918"
+      },
+      {
+       "icon": "scale",
+       "label": "Proof: −0.28 ± 0.17"
+      },
+      {
+       "icon": "cross",
+       "label": "An anchor undid 1 to 4"
+      },
+      {
+       "icon": "bug",
+       "label": "Fixes: Terrain, macmini"
+      }
+     ],
+     "kicker": "Section XIII · the big picture"
+    },
+    {
+     "kind": "state",
+     "title": "A generation's fate on the line",
+     "caption": "UML state machine: a candidate becomes a generation on the line, which reaches main only when the proof reads it z 3 past main.",
+     "states": [
+      {
+       "id": "cand",
+       "label": "Candidate",
+       "initial": true
+      },
+      {
+       "id": "line",
+       "label": "On the line"
+      },
+      {
+       "id": "main",
+       "label": "On main",
+       "final": true
+      },
+      {
+       "id": "undone",
+       "label": "Undone"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "cand",
+       "to": "line",
+       "label": "held out, tests"
+      },
+      {
+       "from": "line",
+       "to": "main",
+       "label": "proof: z 3"
+      },
+      {
+       "from": "line",
+       "to": "undone",
+       "label": "an anchor, low bar"
+      }
+     ],
+     "kicker": "Section XIII · UML states: the innermost level"
+    }
+   ]
+  },
+  {
+   "heading": "XIV. The first road: how a match becomes a dial",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One number's life, all the way round",
+     "caption": "The first road: a world is played, a number joins the ledger, a curve proposes, a commit makes a default, and a bot fires.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "A world is played"
+      },
+      {
+       "icon": "chart",
+       "label": "A score: a number"
+      },
+      {
+       "icon": "list",
+       "label": "A ledger row"
+      },
+      {
+       "icon": "graph",
+       "label": "A curve proposes"
+      },
+      {
+       "icon": "target",
+       "label": "A default fires a shell"
+      }
+     ],
+     "kicker": "Section XIV · the big picture"
+    },
+    {
+     "kind": "activity",
+     "title": "The first road, step by step",
+     "caption": "UML activity, one level in: the census plays, the pool reads, the ledger keeps, the fit proposes, reads judge, a commit sets the default.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a seed",
+       "kind": "start"
+      },
+      {
+       "id": "c",
+       "label": "brain_census",
+       "kind": "action",
+       "sub": "g-SEED.log"
+      },
+      {
+       "id": "p",
+       "label": "pool.sh",
+       "kind": "action",
+       "sub": "d, se, z"
+      },
+      {
+       "id": "l",
+       "label": "ledger.py",
+       "kind": "action",
+       "sub": "fleet.tsv"
+      },
+      {
+       "id": "f",
+       "label": "suggest.py",
+       "kind": "action",
+       "sub": "trial.weights"
+      },
+      {
+       "id": "d",
+       "label": "reads, families, tests pass?",
+       "kind": "decision"
+      },
+      {
+       "id": "m",
+       "label": "set-defaults.py",
+       "kind": "action",
+       "sub": "weights.rs"
+      },
+      {
+       "id": "e",
+       "label": "a bot fires",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "m",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "c",
+       "label": "no: the next trial"
+      },
+      {
+       "from": "m",
+       "to": "e"
+      }
+     ],
+     "kicker": "Section XIV · UML activity: one level in"
+    }
+   ]
+  },
+  {
+   "heading": "A. A world is played",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A world is played",
+     "caption": "The big picture of a census match: one seed, sixteen bots on three teams, played three times, fifteen minutes, and no person.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "One seed, one of 11 maps"
+      },
+      {
+       "icon": "people",
+       "label": "16 bots, 3 teams"
+      },
+      {
+       "icon": "loop",
+       "label": "Played 3 times"
+      },
+      {
+       "icon": "clock",
+       "label": "15 minutes,\n3 respawns"
+      },
+      {
+       "icon": "check",
+       "label": "Deterministic"
+      }
+     ],
+     "kicker": "Section XIV.A · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "B. A match becomes a number",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "What a seat's score is worth",
+     "caption": "Test data: a seat's score is a weighted sum: a win 10, time in a castle 3, ground held 2, a kill 1.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "A win",
+       "value": 10
+      },
+      {
+       "label": "Time in a castle",
+       "value": 3
+      },
+      {
+       "label": "Ground held",
+       "value": 2
+      },
+      {
+       "label": "A kill",
+       "value": 1
+      },
+      {
+       "label": "A build",
+       "value": 0.1
+      },
+      {
+       "label": "A road",
+       "value": 0.05
+      }
+     ],
+     "note": "A death costs 1; hits, pillboxes taken, advances and trips home earn more.",
+     "kicker": "Section XIV.B · test data"
+    }
+   ]
+  },
+  {
+   "heading": "C. The number joins a ledger",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The fleet's memory",
+     "caption": "The big picture of the ledger: one row a census, with its host, commit, seeds, dials, gain and error, about 3,600 rows.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "One row a census"
+      },
+      {
+       "icon": "computer",
+       "label": "Host, commit, seeds"
+      },
+      {
+       "icon": "gear",
+       "label": "The trial's dials"
+      },
+      {
+       "icon": "chart",
+       "label": "d, se, z, each map"
+      },
+      {
+       "icon": "book",
+       "label": "~3,600 rows: the memory"
+      }
+     ],
+     "kicker": "Section XIV.C · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "D. A curve proposes a change",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The fit and its proposals",
+     "caption": "UML components: the fit reads the ledger, fits each dial's curve, and proposes in three ways, every proposal held inside the ranges.",
+     "parts": [
+      {
+       "id": "led",
+       "label": "fleet.tsv",
+       "sub": "the ledger"
+      },
+      {
+       "id": "fit",
+       "label": "suggest.py",
+       "sub": "ridge 1.0"
+      },
+      {
+       "id": "best",
+       "label": "best",
+       "sub": "sure tops"
+      },
+      {
+       "id": "samp",
+       "label": "sample-N",
+       "sub": "Thompson"
+      },
+      {
+       "id": "scr",
+       "label": "screen",
+       "sub": "half or double"
+      },
+      {
+       "id": "rng",
+       "label": "RANGES",
+       "sub": "limits"
+      },
+      {
+       "id": "tw",
+       "label": "trial.weights"
+      }
+     ],
+     "links": [
+      {
+       "from": "led",
+       "to": "fit",
+       "label": "rows"
+      },
+      {
+       "from": "fit",
+       "to": "best"
+      },
+      {
+       "from": "fit",
+       "to": "samp"
+      },
+      {
+       "from": "fit",
+       "to": "scr"
+      },
+      {
+       "from": "best",
+       "to": "rng"
+      },
+      {
+       "from": "samp",
+       "to": "rng"
+      },
+      {
+       "from": "scr",
+       "to": "rng"
+      },
+      {
+       "from": "rng",
+       "to": "tw"
+      }
+     ],
+     "formulas": [
+      [
+       "x = log₂(v / v₀)",
+       "how far a trial moved a dial, in doublings"
+      ],
+      [
+       "d ≈ Σ (a x + b x²)",
+       "each dial's curve; rows weighted 1 / se²"
+      ]
+     ],
+     "kicker": "Section XIV.D · UML components: two levels in"
+    }
+   ]
+  },
+  {
+   "heading": "E. Reads judge it",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Seeds at each stage of the reads",
+     "caption": "Test data: a trial is read at 55, 82, 124, 187, 275 and 418 seeds, then 400 unseen ones; half stop at the first.",
+     "unit": "seeds",
+     "bars": [
+      {
+       "label": "Stage 1",
+       "value": 55
+      },
+      {
+       "label": "Stage 2",
+       "value": 82
+      },
+      {
+       "label": "Stage 3",
+       "value": 124
+      },
+      {
+       "label": "Stage 4",
+       "value": 187
+      },
+      {
+       "label": "Stage 5",
+       "value": 275
+      },
+      {
+       "label": "Stage 6",
+       "value": 418
+      },
+      {
+       "label": "Held out, unseen",
+       "value": 400
+      }
+     ],
+     "note": "w4540 held out: +0.39 ± 0.41, z 0.95, past that hour's bar of 0.60.",
+     "kicker": "Section XIV.E · test data"
+    }
+   ]
+  },
+  {
+   "heading": "F. Families, then tests",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Families, then the tests",
+     "caption": "Nine set pieces in 33 seconds, then the unit tests on a branch, where w4540 stopped at 09:54 and passed at 11:33.",
+     "panels": [
+      {
+       "icon": "shield",
+       "label": "Nine set pieces:\n33 seconds"
+      },
+      {
+       "icon": "code",
+       "label": "Unit tests\non a branch"
+      },
+      {
+       "icon": "cross",
+       "label": "09:54: a pinned test"
+      },
+      {
+       "icon": "wrench",
+       "label": "Six tests put right"
+      },
+      {
+       "icon": "check",
+       "label": "11:33: passed"
+      }
+     ],
+     "kicker": "Section XIV.F · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "G. Numbers become source code",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "From a trial to source code",
+     "caption": "UML components: the defaults tool rewrites the number in the weights file and the tactics defaults, and the commit becomes the baseline.",
+     "parts": [
+      {
+       "id": "tw",
+       "label": "trial.weights",
+       "sub": "bio = 3"
+      },
+      {
+       "id": "sd",
+       "label": "set-defaults.py"
+      },
+      {
+       "id": "w",
+       "label": "weights.rs",
+       "sub": "Bio 0.0 → 3.0"
+      },
+      {
+       "id": "tac",
+       "label": "Tactics::default()"
+      },
+      {
+       "id": "com",
+       "label": "the commit",
+       "sub": "on the line"
+      },
+      {
+       "id": "m",
+       "label": "every machine",
+       "sub": "builds it"
+      }
+     ],
+     "links": [
+      {
+       "from": "tw",
+       "to": "sd"
+      },
+      {
+       "from": "sd",
+       "to": "w"
+      },
+      {
+       "from": "sd",
+       "to": "tac"
+      },
+      {
+       "from": "w",
+       "to": "com"
+      },
+      {
+       "from": "tac",
+       "to": "com"
+      },
+      {
+       "from": "com",
+       "to": "m"
+      }
+     ],
+     "kicker": "Section XIV.G · UML components: two levels in"
+    }
+   ]
+  },
+  {
+   "heading": "H. The number runs in a match",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "How a weight reaches a target",
+     "caption": "UML sequence: when a bot is made, its settings hand every weight to the brain's parts; each think, the tactician scores each enemy.",
+     "lifelines": [
+      {
+       "id": "set",
+       "label": "Settings"
+      },
+      {
+       "id": "ss",
+       "label": "set_settings"
+      },
+      {
+       "id": "tac",
+       "label": "Tactician::rate"
+      },
+      {
+       "id": "bot",
+       "label": "the bot"
+      }
+     ],
+     "messages": [
+      {
+       "from": "set",
+       "to": "ss",
+       "label": "every weight"
+      },
+      {
+       "from": "ss",
+       "to": "tac",
+       "label": "w_near, w_wounded, …"
+      },
+      {
+       "from": "bot",
+       "to": "tac",
+       "label": "rate each enemy"
+      },
+      {
+       "from": "tac",
+       "to": "bot",
+       "label": "A 3.98, B 0.75",
+       "reply": true
+      }
+     ],
+     "kicker": "Section XIV.H · UML sequence: the innermost level"
+    }
+   ]
+  },
+  {
+   "heading": "I. A dial changes a bot's mood",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Mood and nerve: the engage odds",
+     "caption": "Test data: with bio on, a tank's engage odds swing from 0.27 at its lowest mood to 0.44 at its highest; bio off, 0.354.",
+     "unit": "odds",
+     "bars": [
+      {
+       "label": "Lowest mood",
+       "value": 0.27,
+       "note": "holds"
+      },
+      {
+       "label": "Bio off",
+       "value": 0.354
+      },
+      {
+       "label": "Highest mood",
+       "value": 0.44,
+       "note": "presses"
+      }
+     ],
+     "kicker": "Section XIV.I · test data"
+    }
+   ]
+  },
+  {
+   "heading": "J. The number becomes a shell",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "From a target to a shell",
+     "caption": "UML sequence: the brain aims and orders a direct shot; the world checks reload, shells, range and sight, and a shell flies.",
+     "lifelines": [
+      {
+       "id": "brain",
+       "label": "think_map"
+      },
+      {
+       "id": "cmd",
+       "label": "Command"
+      },
+      {
+       "id": "world",
+       "label": "World::step"
+      },
+      {
+       "id": "shell",
+       "label": "a Shell"
+      }
+     ],
+     "messages": [
+      {
+       "from": "brain",
+       "to": "cmd",
+       "label": "FireDirect { at: aim }"
+      },
+      {
+       "from": "cmd",
+       "to": "world",
+       "label": "Order { player, cmd }"
+      },
+      {
+       "from": "world",
+       "to": "shell",
+       "label": "its impact tick"
+      },
+      {
+       "from": "world",
+       "to": "brain",
+       "label": "shells − 1, reload 4 s",
+       "reply": true
+      }
+     ],
+     "note": "Applied only if not reloading, with shells, in range and in sight.",
+     "kicker": "Section XIV.J · UML sequence: the innermost level"
+    }
+   ]
+  },
+  {
+   "heading": "K. The circle closes",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The circle closes",
+     "caption": "A shell of 45 damage kills enemy A, the seat scores a kill, the gain rises, the ledger grows, and a new trial comes.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "45 damage: A dies"
+      },
+      {
+       "icon": "star",
+       "label": "+1 in the seat's score"
+      },
+      {
+       "icon": "graph",
+       "label": "d rises"
+      },
+      {
+       "icon": "list",
+       "label": "The ledger gains a row"
+      },
+      {
+       "icon": "loop",
+       "label": "A new trial"
+      }
+     ],
+     "kicker": "Section XIV.K · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "XV. The second road: how senses become a command",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The second road: numbers in, numbers out",
+     "caption": "The big picture of the second road: 143 senses pass through three tables of numbers into 47 scores, seven heads and one command.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "143 senses"
+      },
+      {
+       "icon": "net",
+       "label": "Three tables"
+      },
+      {
+       "icon": "chart",
+       "label": "47 scores"
+      },
+      {
+       "icon": "list",
+       "label": "Seven heads"
+      },
+      {
+       "icon": "tank",
+       "label": "One Command"
+      }
+     ],
+     "kicker": "Section XV · the big picture"
+    },
+    {
+     "kind": "component",
+     "title": "The net and its teachers",
+     "caption": "UML components: the senses feed the net, its heads choose a command for the same simulator, and copying or evolution trains it.",
+     "parts": [
+      {
+       "id": "sen",
+       "label": "senses.rs",
+       "sub": "143 numbers"
+      },
+      {
+       "id": "net",
+       "label": "the net",
+       "sub": "143, 64, 64, 47"
+      },
+      {
+       "id": "heads",
+       "label": "seven heads",
+       "sub": "47 scores"
+      },
+      {
+       "id": "cmd",
+       "label": "Command"
+      },
+      {
+       "id": "sim",
+       "label": "World::step"
+      },
+      {
+       "id": "bc",
+       "label": "tools/bc",
+       "sub": "imitation"
+      },
+      {
+       "id": "evo",
+       "label": "train, school",
+       "sub": "evolution"
+      }
+     ],
+     "links": [
+      {
+       "from": "sen",
+       "to": "net"
+      },
+      {
+       "from": "net",
+       "to": "heads"
+      },
+      {
+       "from": "heads",
+       "to": "cmd"
+      },
+      {
+       "from": "cmd",
+       "to": "sim"
+      },
+      {
+       "from": "bc",
+       "to": "net"
+      },
+      {
+       "from": "evo",
+       "to": "net"
+      }
+     ],
+     "kicker": "Section XV · UML components: two levels in"
+    }
+   ]
+  },
+  {
+   "heading": "A. What it senses",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "143 senses, by group",
+     "caption": "Test data: the 143 senses: a compass of 88, then body 12, navigation 6, contacts 18, hints 9, shells 5 and air 5.",
+     "unit": "senses",
+     "bars": [
+      {
+       "label": "Compass,\n8 by 11",
+       "value": 88
+      },
+      {
+       "label": "Body",
+       "value": 12
+      },
+      {
+       "label": "Navigation",
+       "value": 6
+      },
+      {
+       "label": "Contacts",
+       "value": 18
+      },
+      {
+       "label": "Hints",
+       "value": 9
+      },
+      {
+       "label": "Shells",
+       "value": 5
+      },
+      {
+       "label": "Air",
+       "value": 5
+      }
+     ],
+     "kicker": "Section XV.A · test data"
+    }
+   ]
+  },
+  {
+   "heading": "B. What it does with them",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Where the 16,431 numbers sit",
+     "caption": "Test data: the net's numbers by layer: 9,216 from the senses to the first layer, 4,160 to the second, 3,055 to the scores.",
+     "unit": "numbers",
+     "bars": [
+      {
+       "label": "143 → 64",
+       "value": 9216
+      },
+      {
+       "label": "64 → 64",
+       "value": 4160
+      },
+      {
+       "label": "64 → 47",
+       "value": 3055
+      }
+     ],
+     "kicker": "Section XV.B · test data"
+    }
+   ]
+  },
+  {
+   "heading": "C. From scores to commands",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "47 scores in seven heads",
+     "caption": "Test data: the 47 scores split into seven heads: drive 10, gun 9, lead 3, mortar 9, drone 5, squad 7 and signal 4.",
+     "unit": "scores",
+     "bars": [
+      {
+       "label": "Drive",
+       "value": 10
+      },
+      {
+       "label": "Gun",
+       "value": 9
+      },
+      {
+       "label": "Lead",
+       "value": 3
+      },
+      {
+       "label": "Mortar",
+       "value": 9
+      },
+      {
+       "label": "Drone",
+       "value": 5
+      },
+      {
+       "label": "Squad",
+       "value": 7,
+       "note": "masked off"
+      },
+      {
+       "label": "Signal",
+       "value": 4
+      }
+     ],
+     "kicker": "Section XV.C · test data"
+    }
+   ]
+  },
+  {
+   "heading": "D. Teaching it: imitation",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How bc2 was taught",
+     "caption": "UML activity: scripted matches are recorded, the trainer fits the net, and Rust's own forward pass checks it on held-out seeds.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "scripted matches",
+       "kind": "start"
+      },
+      {
+       "id": "r",
+       "label": "record",
+       "kind": "action",
+       "sub": "senses, labels"
+      },
+      {
+       "id": "t",
+       "label": "tools/bc",
+       "kind": "action",
+       "sub": "cross-entropy"
+      },
+      {
+       "id": "h",
+       "label": "Rust re-reads held-out",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "bc2",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "e"
+      }
+     ],
+     "note": "52.3 million samples, 1,260 seeds, 12 epochs, 226 seconds on a GPU.",
+     "kicker": "Section XV.D · UML activity: one level in"
+    }
+   ]
+  },
+  {
+   "heading": "E. Practicing it: evolution",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Practice by evolution",
+     "caption": "Evolution: noise on every number, play the plus and the minus, step toward the better, and keep a net only if it rose.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "Noise on all\n16,431 numbers"
+      },
+      {
+       "icon": "scale",
+       "label": "Play plus and minus"
+      },
+      {
+       "icon": "arrow",
+       "label": "Step toward the better"
+      },
+      {
+       "icon": "book",
+       "label": "school: a curriculum"
+      },
+      {
+       "icon": "clock",
+       "label": "Dormant since 30 October"
+      }
+     ],
+     "kicker": "Section XV.E · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "F. The transform: a confident override",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The transform: two steps and a gate",
+     "caption": "UML components: 153 numbers enter two steps; if the confidence reaches 0.5, the rules' point moves up to ten tiles.",
+     "parts": [
+      {
+       "id": "x",
+       "label": "the inputs",
+       "sub": "153 numbers"
+      },
+      {
+       "id": "s1",
+       "label": "step 1"
+      },
+      {
+       "id": "s2",
+       "label": "step 2"
+      },
+      {
+       "id": "gate",
+       "label": "the gate",
+       "sub": "≥ 0.5"
+      },
+      {
+       "id": "move",
+       "label": "the rules' point",
+       "sub": "≤ 10 tiles"
+      }
+     ],
+     "links": [
+      {
+       "from": "x",
+       "to": "s1"
+      },
+      {
+       "from": "s1",
+       "to": "s2",
+       "label": "y[1]"
+      },
+      {
+       "from": "s2",
+       "to": "gate",
+       "label": "y[2]"
+      },
+      {
+       "from": "gate",
+       "to": "move",
+       "label": "if sure"
+      }
+     ],
+     "formulas": [
+      [
+       "y[k+1] = y[k] + tanh(A[k] [x; y[k]] + b[k])",
+       "each step; y is across, down and confidence"
+      ],
+      [
+       "if y₂ ≥ 0.5: move by (y₀, y₁) × 10 tiles",
+       "the gate, and how far the point moves"
+      ]
+     ],
+     "kicker": "Section XV.F · UML components: two levels in"
+    }
+   ]
+  },
+  {
+   "heading": "G. Crucible: a different world",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Crucible's 2,340 numbers, by layer",
+     "caption": "Test data: crucible's hybrid net, 35, 32, 32 and 4 wide, holds 2,340 numbers: 1,152, 1,056 and 132 by layer.",
+     "unit": "numbers",
+     "bars": [
+      {
+       "label": "35 → 32",
+       "value": 1152
+      },
+      {
+       "label": "32 → 32",
+       "value": 1056
+      },
+      {
+       "label": "32 → 4",
+       "value": 132
+      }
+     ],
+     "note": "Which is why champ.bin is 9,360 bytes.",
+     "kicker": "Section XV.G · test data"
+    }
+   ]
+  },
+  {
+   "heading": "XVI. A user guide to Orrery",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses Orrery, and for what",
+     "caption": "UML use cases: the operator starts Orrery, checks it each morning and acts; without the operator flag, the window only reads.",
+     "system": "Orrery.app",
+     "actors": [
+      {
+       "id": "op",
+       "label": "the operator",
+       "side": "left"
+      },
+      {
+       "id": "ro",
+       "label": "a reader, read-only",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "start",
+       "label": "Start it"
+      },
+      {
+       "id": "morning",
+       "label": "The first five minutes"
+      },
+      {
+       "id": "howdo",
+       "label": "Do a task"
+      },
+      {
+       "id": "keys",
+       "label": "Mouse and keys"
+      },
+      {
+       "id": "read",
+       "label": "Read every screen"
+      }
+     ],
+     "links": [
+      [
+       "op",
+       "start"
+      ],
+      [
+       "op",
+       "morning"
+      ],
+      [
+       "op",
+       "howdo"
+      ],
+      [
+       "op",
+       "keys"
+      ],
+      [
+       "op",
+       "read"
+      ],
+      [
+       "ro",
+       "read"
+      ]
+     ],
+     "kicker": "Section XVI · UML use cases: the outside"
+    },
+    {
+     "kind": "component",
+     "title": "The window is not the fleet",
+     "caption": "UML components: Orrery reads the queue and sets its values, while the keeper, the jobs and the terminal sessions go on without the window.",
+     "parts": [
+      {
+       "id": "app",
+       "label": "Orrery.app",
+       "sub": "the window"
+      },
+      {
+       "id": "q",
+       "label": "the queue",
+       "sub": "grove"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper"
+      },
+      {
+       "id": "jobs",
+       "label": "the jobs"
+      },
+      {
+       "id": "tmux",
+       "label": "tmux sessions"
+      }
+     ],
+     "links": [
+      {
+       "from": "app",
+       "to": "q",
+       "label": "reads, sets values"
+      },
+      {
+       "from": "keeper",
+       "to": "q",
+       "label": "plans"
+      },
+      {
+       "from": "keeper",
+       "to": "jobs",
+       "label": "runs"
+      },
+      {
+       "from": "app",
+       "to": "tmux",
+       "label": "Sessions shows"
+      }
+     ],
+     "kicker": "Section XVI · UML components: two levels in"
+    }
+   ]
+  },
+  {
+   "heading": "A. Starting it",
+   "after": "`make install` keeps the options",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Starting Orrery",
+     "caption": "UML activity: install once with its options and open the application; with the operator flag it has buttons, without it, it only reads.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the orrery checkout",
+       "kind": "start"
+      },
+      {
+       "id": "m",
+       "label": "make install OPTIONS=…",
+       "kind": "action",
+       "sub": "kept for next time"
+      },
+      {
+       "id": "o",
+       "label": "open Orrery.app",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "--operator given?",
+       "kind": "decision"
+      },
+      {
+       "id": "b",
+       "label": "buttons",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "read-only",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the window",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "o"
+      },
+      {
+       "from": "o",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "r",
+       "label": "no"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      },
+      {
+       "from": "r",
+       "to": "e"
+      }
+     ],
+     "kicker": "Section XVI.A · UML activity: one level in"
+    }
+   ]
+  },
+  {
+   "heading": "B. The shape of every screen",
+   "after": "The chapters run in the order",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The chapters, in the order of the work",
+     "caption": "The big picture: the chapters run in the order of the work, from adding a computer to commanding it, with Settings under it all.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Add a computer"
+      },
+      {
+       "icon": "queue",
+       "label": "Give it work"
+      },
+      {
+       "icon": "gear",
+       "label": "The work runs"
+      },
+      {
+       "icon": "search",
+       "label": "Read what it found"
+      },
+      {
+       "icon": "eye",
+       "label": "Look in, command it"
+      }
+     ],
+     "kicker": "Section XVI.B · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "C. Your first five minutes each day",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The first five minutes",
+     "caption": "UML activity: the keeper's lamps, the Board's red headline, the Fleet's lamps, the candidates, and the values only when needed.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the morning",
+       "kind": "start"
+      },
+      {
+       "id": "k",
+       "label": "Settings, Keeper",
+       "kind": "action",
+       "sub": "every lamp green?"
+      },
+      {
+       "id": "b",
+       "label": "Queue, Board",
+       "kind": "action",
+       "sub": "the red headline"
+      },
+      {
+       "id": "f",
+       "label": "Queue, Fleet",
+       "kind": "action",
+       "sub": "every lamp lit?"
+      },
+      {
+       "id": "c",
+       "label": "Results, Candidates",
+       "kind": "action",
+       "sub": "promoted, stopped, why"
+      },
+      {
+       "id": "d",
+       "label": "too slow or too cheap?",
+       "kind": "decision"
+      },
+      {
+       "id": "v",
+       "label": "Queue, Values",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the day's work",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "k"
+      },
+      {
+       "from": "k",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "v",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "e",
+       "label": "no"
+      },
+      {
+       "from": "v",
+       "to": "e"
+      }
+     ],
+     "kicker": "Section XVI.C · UML activity: one level in"
+    }
+   ]
+  },
+  {
+   "heading": "D. How do I...",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "How do I...",
+     "caption": "UML use cases: the operator's common tasks, and the screen for each: Board, Flow, Values, Fleet, Machines and Candidates.",
+     "system": "Orrery",
+     "actors": [
+      {
+       "id": "op",
+       "label": "the operator",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "fix",
+       "label": "What to fix: Board"
+      },
+      {
+       "id": "trial",
+       "label": "A trial: Flow"
+      },
+      {
+       "id": "ease",
+       "label": "Easier, harder: Values"
+      },
+      {
+       "id": "pause",
+       "label": "Pause a machine: Fleet"
+      },
+      {
+       "id": "add",
+       "label": "Add a machine: Machines"
+      },
+      {
+       "id": "prom",
+       "label": "Promote now: Candidates"
+      }
+     ],
+     "links": [
+      [
+       "op",
+       "fix"
+      ],
+      [
+       "op",
+       "trial"
+      ],
+      [
+       "op",
+       "ease"
+      ],
+      [
+       "op",
+       "pause"
+      ],
+      [
+       "op",
+       "add"
+      ],
+      [
+       "op",
+       "prom"
+      ]
+     ],
+     "kicker": "Section XVI.D · UML use cases: the outside"
+    }
+   ]
+  },
+  {
+   "heading": "E. Mouse and keys",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Mouse and keys",
+     "caption": "Hover for the inspector, click to go or open, Command and a number for a chapter; quitting leaves the fleet running.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Hover: the inspector"
+      },
+      {
+       "icon": "arrow",
+       "label": "Click: go, open, pin"
+      },
+      {
+       "icon": "key",
+       "label": "Command-1 to 7: chapters"
+      },
+      {
+       "icon": "power",
+       "label": "Command-Q: the fleet runs on"
+      }
+     ],
+     "kicker": "Section XVI.E · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "XVII. Every screen",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Every screen, marked and answered",
+     "caption": "The big picture of each screen's section: how to use it, numbered marks on its picture, and the six answers its own panel gives.",
+     "panels": [
+      {
+       "icon": "book",
+       "label": "How to use it"
+      },
+      {
+       "icon": "pin",
+       "label": "Numbered marks"
+      },
+      {
+       "icon": "list",
+       "label": "Six answers"
+      },
+      {
+       "icon": "camera",
+       "label": "Drawn by --frame"
+      },
+      {
+       "icon": "clock",
+       "label": "The live run, noon"
+      }
+     ],
+     "kicker": "Section XVII · the big picture"
+    },
+    {
+     "kind": "activity",
+     "title": "How each screen's picture was made",
+     "caption": "UML activity: the program's own renderer draws each page from the live run, its marks are numbered, and its answers added.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the live run",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "--frame renders the page",
+       "kind": "action"
+      },
+      {
+       "id": "m",
+       "label": "marks numbered",
+       "kind": "action"
+      },
+      {
+       "id": "a",
+       "label": "six answers",
+       "kind": "action",
+       "sub": "its own panel"
+      },
+      {
+       "id": "e",
+       "label": "the screen's section",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "e"
+      }
+     ],
+     "kicker": "Section XVII · UML activity: one level in"
+    }
+   ]
+  },
+  {
+   "heading": "XVIII. The inspector",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The inspector: on by default",
+     "caption": "The inspector: point at a number and a box follows, saying what it is, where it came from and what it means.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Point at a number"
+      },
+      {
+       "icon": "box",
+       "label": "A box follows"
+      },
+      {
+       "icon": "list",
+       "label": "What it is"
+      },
+      {
+       "icon": "map",
+       "label": "Where it came from"
+      },
+      {
+       "icon": "book",
+       "label": "What it means"
+      }
+     ],
+     "kicker": "Section XVIII · the big picture"
+    },
+    {
+     "kind": "sequence",
+     "title": "How a tip is drawn",
+     "caption": "UML sequence: a screen asks for a tip, only the one under the pointer writes its lines, and the tip draws last, over everything.",
+     "lifelines": [
+      {
+       "id": "ptr",
+       "label": "the pointer"
+      },
+      {
+       "id": "scr",
+       "label": "a screen"
+      },
+      {
+       "id": "tip",
+       "label": "ui.tip"
+      },
+      {
+       "id": "box",
+       "label": "the tip box"
+      }
+     ],
+     "messages": [
+      {
+       "from": "ptr",
+       "to": "scr",
+       "label": "hover a cell"
+      },
+      {
+       "from": "scr",
+       "to": "tip",
+       "label": "ui.tip(rect, lines)"
+      },
+      {
+       "from": "tip",
+       "to": "scr",
+       "label": "under the pointer: write",
+       "reply": true
+      },
+      {
+       "from": "scr",
+       "to": "tip",
+       "label": "the lines, from the closure"
+      },
+      {
+       "from": "tip",
+       "to": "box",
+       "label": "draw last, on top"
+      },
+      {
+       "from": "box",
+       "to": "ptr",
+       "label": "inside the window",
+       "reply": true
+      }
+     ],
+     "kicker": "Section XVIII · UML sequence: the innermost level"
+    }
+   ]
+  },
+  {
+   "heading": "XIX. Treadcore",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The game the fleet changes",
+     "caption": "The big picture of the pictures: a real window on a virtual machine on this Mac, from treadcore's main, the match's end from October.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "treadcore-vm on the Mac"
+      },
+      {
+       "icon": "code",
+       "label": "main at 5c599f7"
+      },
+      {
+       "icon": "camera",
+       "label": "A real window"
+      },
+      {
+       "icon": "wrench",
+       "label": "Top bar cropped"
+      },
+      {
+       "icon": "flag",
+       "label": "Match end: October"
+      }
+     ],
+     "kicker": "Section XIX · the big picture"
+    },
+    {
+     "kind": "state",
+     "title": "From a match to the sliders",
+     "caption": "UML state machine: in a match, Space opens the coordination screen, and U opens the sliders, a row for every weight and switch.",
+     "states": [
+      {
+       "id": "match",
+       "label": "A match",
+       "initial": true
+      },
+      {
+       "id": "coord",
+       "label": "Coordination screen"
+      },
+      {
+       "id": "sliders",
+       "label": "Sliders: every weight"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "match",
+       "to": "coord",
+       "label": "Space"
+      },
+      {
+       "from": "coord",
+       "to": "sliders",
+       "label": "U"
+      }
+     ],
+     "kicker": "Section XIX · UML states: the innermost level"
+    }
+   ]
+  },
+  {
+   "heading": "XX. Threats and what is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the pictures cannot say",
+     "caption": "The big picture of the threats: frames, not captures; the game's main, not the line; one trial's numbers; a score with terms left out.",
+     "panels": [
+      {
+       "icon": "camera",
+       "label": "Frames, not captures"
+      },
+      {
+       "icon": "code",
+       "label": "Treadcore: main"
+      },
+      {
+       "icon": "laptop",
+       "label": "Software drawing, a VM"
+      },
+      {
+       "icon": "target",
+       "label": "One trial: w4540"
+      },
+      {
+       "icon": "list",
+       "label": "Score: five terms out"
+      }
+     ],
+     "kicker": "Section XX · the big picture"
+    },
+    {
+     "kind": "component",
+     "title": "A frame and the window",
+     "caption": "UML components: the window and the frame flag run the same drawing code from the same documents; only the window holds a selection.",
+     "parts": [
+      {
+       "id": "docs",
+       "label": "the documents"
+      },
+      {
+       "id": "code",
+       "label": "the drawing code"
+      },
+      {
+       "id": "win",
+       "label": "the window",
+       "sub": "selection, hover"
+      },
+      {
+       "id": "frame",
+       "label": "--frame",
+       "sub": "a picture"
+      }
+     ],
+     "links": [
+      {
+       "from": "docs",
+       "to": "code"
+      },
+      {
+       "from": "code",
+       "to": "win"
+      },
+      {
+       "from": "code",
+       "to": "frame"
+      }
+     ],
+     "kicker": "Section XX · UML components: two levels in"
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "so fixing them one failure at a time is slow: each costs a passed candidate.",
+   "note": "The table above names seven different tests, not six: one in each of five rows, and two in w4616's (a slider steps and steps back, and smooth is a weight)."
+  },
+  {
+   "find": "`a_fleet_crosses_a_bridge_in_file` and `a_switch_comes_back_and_a_slider_keeps_the_target`.",
+   "note": "The last of these three is also the test the table above shows stopping w1656 on 30 October, so it had stopped a candidate before."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "The grove fleet runs about 114",
+   "done": "nine methods, and the two that reach the game",
+   "next": "what the history of promotions says",
+   "icon": "flag"
+  },
+  {
+   "after": "We want to write reports about each",
+   "done": "the first request, clause by clause",
+   "next": "the questions asked while it was written",
+   "icon": "speaker"
+  },
+  {
+   "after": "Treadcore's bots play by rules",
+   "done": "the fleet's one way into the game",
+   "next": "the loop, and the census that reads it",
+   "icon": "loop"
+  },
+  {
+   "after": "These tests are not catching bad brains.",
+   "done": "tests that pinned a default",
+   "next": "the patch, and the hunt for the rest",
+   "icon": "wrench"
+  },
+  {
+   "after": "Each generation discards every read",
+   "done": "what a new generation throws away",
+   "next": "a pass carried across a generation",
+   "icon": "arrow"
+  },
+  {
+   "after": "Everything else stays where you set it",
+   "done": "what was applied to the run",
+   "next": "why half an hour is out of reach",
+   "icon": "clock"
+  },
+  {
+   "after": "They are opposite in role",
+   "done": "a veto and a proposer",
+   "next": "the families as a bridged net's exam",
+   "icon": "scale"
+  },
+  {
+   "after": "Treadcore's own `NetBrain` is not",
+   "done": "two nets alike only in name",
+   "next": "what a clone could give",
+   "icon": "tank"
+  },
+  {
+   "after": "A **check-in** is one proposal",
+   "done": "a check-in, one record a proposal",
+   "next": "a netlet, a small learned part",
+   "icon": "box"
+  },
+  {
+   "after": "The whole record so far was packed",
+   "done": "generations in git, the record packed and checked",
+   "next": "where the record should live",
+   "icon": "disk"
+  },
+  {
+   "after": "**Explanations.** Every screen",
+   "done": "every screen explains itself",
+   "next": "the queue's reasons, and new pictures",
+   "icon": "list"
+  },
+  {
+   "after": "Each seat's score is a weighted sum",
+   "done": "what a match is worth",
+   "next": "a seed's reading, pooled into one number",
+   "icon": "chart"
+  },
+  {
+   "after": "When a bot is made",
+   "done": "the weights reach the brain",
+   "next": "one choice of target, worked through",
+   "icon": "target"
+  },
+  {
+   "after": "All zeros is the brain exactly as it was.",
+   "done": "a gate that starts by moving nothing",
+   "next": "training 942 numbers, one census a step",
+   "icon": "dice"
+  },
+  {
+   "after": "Paul asked for \"inspector mode",
+   "done": "a box under the pointer",
+   "next": "its two levels, and what it costs",
+   "icon": "eye"
+  },
+  {
+   "after": "**Pictures are frames, not screen captures.**",
+   "done": "what the pictures and numbers cannot say",
+   "next": "what is still open",
+   "icon": "flag"
+  }
+ ],
+ "update": "Later work changed parts of this story. The same day, 1 November, *Eight Named Minds* built two of the pieces Sections VI, VII and XI found missing: the game now reads a transform, so a learned override can ship and moving its slider no longer stops a game; and crucible reaches the game, a GPU champion playing in real matches through an adapter that builds its 35 inputs from what a tank can see and keeps its own confidence gate, rather than through the clone Section VI-E proposed. On 3 December the brain's version 2 was declared, one net for the CPU and the cards, and from 4 December the tank reads 71 senses through two layers of 48 (*The Net, Explained*, 7 December), so the net of 143 senses and 16,431 numbers in Section XV is the net of 1 November, not today's. And on 7 December *How to Use Orrery* taught the window as it stands now, in its seven chapters, from its live screens and 41 days of its own logs."
+}

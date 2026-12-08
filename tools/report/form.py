@@ -190,10 +190,14 @@ def clip_words(h, n=40):
 def where_of(text, find):
     """"Section IV" (or a heading's first words): the numbered section a paragraph stands in, for its kicker."""
     k = own_find(text, find)
-    heads = [m for m in re.finditer(r"^#{2,3} +(.+?)\s*$", text[:max(0, k)], re.M)]
+    heads = [m for m in re.finditer(r"^(#{2,3}) +(.+?)\s*$", text[:max(0, k)], re.M)]
     for m in reversed(heads):
-        h = plain(m.group(1))
-        num = re.match(r"^([IVXL]+\.(?:[A-Z]\.)?|[0-9]+(?:\.[0-9]+)*\.?)\s", h + " ")
+        h = plain(m.group(2))
+        # a section's numeral is Roman (## IV.); a subsection's is a letter (### I. is the ninth, not Section I),
+        # numbered only when it carries its section's numeral too (### IV.A.)
+        sub = len(m.group(1)) == 3
+        num = re.match(r"^([IVXL]+\.[A-Z]\.?|[0-9]+(?:\.[0-9]+)+\.?)\s" if sub else
+                       r"^([IVXL]+\.|[0-9]+\.?)\s", h + " ")
         if num:
             return "Section " + num.group(1).rstrip(".")
         if not h.lower().startswith(("three passes", "test data", "abstract")):

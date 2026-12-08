@@ -1,0 +1,834 @@
+[
+ {
+  "after": "The grove fleet runs about 114 machine-hours",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Nine methods, two reach the game",
+    "caption": "The fleet runs about 114 machine-hours a day across nine methods; only the dial search and A/B reach the game.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "114 hours a day"
+     },
+     {
+      "icon": "list",
+      "label": "Nine methods"
+     },
+     {
+      "icon": "check",
+      "label": "Two reach the game"
+     },
+     {
+      "icon": "cross",
+      "label": "The rest: no road"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The history answers a question nobody had asked.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Stopped at the tests",
+    "caption": "Half of all promotions ever requested, 7 of 14, failed at the brain's unit tests; a patch to six tests freed the next.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "14 promotions asked"
+     },
+     {
+      "icon": "cross",
+      "label": "7 stopped by tests"
+     },
+     {
+      "icon": "wrench",
+      "label": "Six tests patched"
+     },
+     {
+      "icon": "check",
+      "label": "The next one passed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "We moved the difficulty into thirteen values",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Values, screens, records",
+    "caption": "The difficulty moved into thirteen values, every screen explains itself, and every generation writes its own record.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Thirteen values"
+     },
+     {
+      "icon": "check",
+      "label": "Ease 2.6, ceiling 2.75"
+     },
+     {
+      "icon": "eye",
+      "label": "Screens explain themselves"
+     },
+     {
+      "icon": "disk",
+      "label": "A record a generation"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "I see the Crucible, GPU islands, is its own",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The questions asked midway",
+    "caption": "Asked while the report was written: is crucible like the families, are families failing, can its net be imported, can brains mix?",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Crucible: its own thing?"
+     },
+     {
+      "icon": "shield",
+      "label": "Like the families?"
+     },
+     {
+      "icon": "cross",
+      "label": "Families failing?"
+     },
+     {
+      "icon": "box",
+      "label": "Import its net?"
+     },
+     {
+      "icon": "loop",
+      "label": "Mix two brains?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The answers, in order: Section II",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The answers, in order",
+    "caption": "The answers come in order: the connection, each method, the history and values, crucible and one approach, then storage and screens.",
+    "panels": [
+     {
+      "icon": "network",
+      "label": "How they connect"
+     },
+     {
+      "icon": "list",
+      "label": "Each method"
+     },
+     {
+      "icon": "chart",
+      "label": "History and values"
+     },
+     {
+      "icon": "gpu",
+      "label": "Crucible, one approach"
+     },
+     {
+      "icon": "disk",
+      "label": "Storage and screens"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Read it as a loop.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A loop, not a net",
+    "caption": "The fit proposes a set of dials, the census plays it against today's defaults, and a survivor becomes the next baseline.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "The fit proposes"
+     },
+     {
+      "icon": "scale",
+      "label": "Census against today"
+     },
+     {
+      "icon": "check",
+      "label": "Survivor: a commit"
+     },
+     {
+      "icon": "loop",
+      "label": "The next baseline"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The census is the instrument.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The census, the instrument",
+    "caption": "One seed is one world played three times, so each team takes the trial seat once; a seed still swings about 9.5 a seat.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "One seed, one world"
+     },
+     {
+      "icon": "people",
+      "label": "Played three times"
+     },
+     {
+      "icon": "clock",
+      "label": "15 minutes, 11 maps"
+     },
+     {
+      "icon": "dice",
+      "label": "Swings 9.5 a seat"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "These tests are not catching bad brains.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A test that pins a default",
+    "caption": "The tests call the defaults and assert a number, so when the fleet moves that default they fail; 65 of 177 fit draws move alpha.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Test reads the default"
+     },
+     {
+      "icon": "gear",
+      "label": "Fleet moves it"
+     },
+     {
+      "icon": "cross",
+      "label": "The test fails"
+     },
+     {
+      "icon": "dice",
+      "label": "65 of 177 draws"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The patch is small edits to tests alone",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The patch, on a scratch copy",
+    "caption": "With the patch, on a scratch copy and both failed candidates' values, the brain's tests ran 134 passed and 0 failed.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Edit tests alone"
+     },
+     {
+      "icon": "code",
+      "label": "A scratch copy"
+     },
+     {
+      "icon": "people",
+      "label": "Both candidates' values"
+     },
+     {
+      "icon": "check",
+      "label": "134 passed, 0 failed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Because the failures keep finding new tests",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Every dial moved together",
+    "caption": "With the patch, every movable number moved together: all tests pass at plus 7 percent; minus 40 and plus 50 still fail some.",
+    "unit": "fail",
+    "bars": [
+     {
+      "label": "All moved +7%",
+      "value": 0
+     },
+     {
+      "label": "All moved −40%",
+      "value": 5
+     },
+     {
+      "label": "All moved +50%",
+      "value": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Applied, 1 November, at Paul's word",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Applied, and the line moved on",
+    "caption": "The patch went to main, the planner replayed the line on top, and w4540 went through the tests that had stopped it.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Patch on main"
+     },
+     {
+      "icon": "loop",
+      "label": "Line replayed on top"
+     },
+     {
+      "icon": "check",
+      "label": "w4540 passes"
+     },
+     {
+      "icon": "flag",
+      "label": "Stops shown as blocked"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "So a generation now carries what it would have lost.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Carrying a pass",
+    "caption": "A generation now carries up to three passes on the replaced defaults, strongest first, each read once on the new.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "A generation lands"
+     },
+     {
+      "icon": "list",
+      "label": "Up to three passes"
+     },
+     {
+      "icon": "scale",
+      "label": "One read, new defaults"
+     },
+     {
+      "icon": "check",
+      "label": "Chose w4424, w4398"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The Monte Carlo error on these is large",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Trust the shape",
+    "caption": "The Monte Carlo error makes 2.5 and 2.6 no different; the shape is what to trust: gain holds to about 2.6, then falls.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Error is large"
+     },
+     {
+      "icon": "scale",
+      "label": "2.5 and 2.6: alike"
+     },
+     {
+      "icon": "chart",
+      "label": "Trust the shape"
+     },
+     {
+      "icon": "check",
+      "label": "Gain holds to 2.6"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Raising the read-on limit from 0.5",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The read-on limit stays",
+    "caption": "Raising the read-on limit from 0.5 to 0.75 or 1.0 bought no gain at any ease, so it stays at 0.5.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Read-on limit 0.5"
+     },
+     {
+      "icon": "arrow",
+      "label": "Tried 0.75 and 1.0"
+     },
+     {
+      "icon": "cross",
+      "label": "No gain, any ease"
+     },
+     {
+      "icon": "check",
+      "label": "Stays at 0.5"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Everything else stays where you set it",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The rest, as you set it",
+    "caption": "Everything else stays as set: each generation 0.05 harder, and four hours dry before easing.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "0.05 harder a generation"
+     },
+     {
+      "icon": "clock",
+      "label": "Four hours dry"
+     },
+     {
+      "icon": "gear",
+      "label": "Then it eases"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**About half an hour is not reachable",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Faster costs gain",
+    "caption": "Half an hour a generation comes only near ease 2.75 with the limit raised, at 1.2 a day; ease 2.6 gives 4.6.",
+    "unit": "a day",
+    "bars": [
+     {
+      "label": "30 min a generation",
+      "value": 1.2,
+      "note": "ease near 2.75, limit raised"
+     },
+     {
+      "label": "37 min, ease 2.6",
+      "value": 4.6,
+      "note": "Section V's table"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The likeness points to the way to join them.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The families as an exam",
+    "caption": "Dueling skill from crucible, cloned into a net with treadcore's senses, could be read first against the duel, in 33 seconds.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Crucible's dueling skill"
+     },
+     {
+      "icon": "brain",
+      "label": "Clone: treadcore's senses"
+     },
+     {
+      "icon": "tank",
+      "label": "Exam: a duel"
+     },
+     {
+      "icon": "clock",
+      "label": "33 seconds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Expect little at first.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Expect little at first",
+    "caption": "A clone learns to duel, and the census scores a whole game; its likeliest use is a patch or a role.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Clone learns to duel"
+     },
+     {
+      "icon": "chart",
+      "label": "Census scores whole games"
+     },
+     {
+      "icon": "box",
+      "label": "Likely: a patch"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A **netlet** is a small learned part",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A netlet",
+    "caption": "A netlet is a small learned part with one job, a slot file and a manifest; one that does nothing costs nothing.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "One slot, one job"
+     },
+     {
+      "icon": "document",
+      "label": "A manifest"
+     },
+     {
+      "icon": "check",
+      "label": "Doing nothing costs nothing"
+     },
+     {
+      "icon": "target",
+      "label": "Retreats, mortars"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A net decision takes about 10 microseconds",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Computing both is cheap",
+    "caption": "A net decision takes about 10 microseconds, so computing both costs little; each still needs a slot in the game.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "10 microseconds"
+     },
+     {
+      "icon": "box",
+      "label": "Each needs a slot"
+     },
+     {
+      "icon": "key",
+      "label": "One slot unblocks four"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Raw packs go on an SSD",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Packs for a disc",
+    "caption": "Each pack holds what no earlier pack holds, closed below a disc's size, with every file's sha256 in its manifest.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Pack what is new"
+     },
+     {
+      "icon": "box",
+      "label": "Below a disc's size"
+     },
+     {
+      "icon": "list",
+      "label": "Manifest: every sha256"
+     },
+     {
+      "icon": "check",
+      "label": "Verify reads it back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The whole record so far was packed and checked",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The whole record, packed",
+    "caption": "The whole record so far, 3.82 gigabytes in 173,018 files, went into one 393 megabyte pack, 9.7 to 1.",
+    "unit": "MB",
+    "bars": [
+     {
+      "label": "Raw",
+      "value": 3820,
+      "note": "173,018 files"
+     },
+     {
+      "label": "Packed",
+      "value": 393,
+      "note": "0 differences read back"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "What a day adds",
+    "caption": "The record grows by about 0.9 gigabytes a day raw, or about 95 megabytes a day packed.",
+    "unit": "MB",
+    "bars": [
+     {
+      "label": "Raw, a day",
+      "value": 900,
+      "note": "about 0.9 GB"
+     },
+     {
+      "label": "Packed, a day",
+      "value": 95
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Those GitHub limits are as I know them",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Private, and not yet sent",
+    "caption": "Both repositories are public and the raw logs hold names and addresses, so the record belongs in a private repository.",
+    "panels": [
+     {
+      "icon": "globe",
+      "label": "Both repos public"
+     },
+     {
+      "icon": "eye",
+      "label": "Logs hold names"
+     },
+     {
+      "icon": "lock",
+      "label": "A private repository"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing sent"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The manifest is what makes a disc trustworthy",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A disc for decades",
+    "caption": "The manifest needs only tar and sha256sum; a 25 GB BD-R holds about eight months, and today's pack would fit on a CD.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Only tar and sha256sum"
+     },
+     {
+      "icon": "disk",
+      "label": "25 GB: eight months"
+     },
+     {
+      "icon": "check",
+      "label": "Today's pack: a CD"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The queue says why.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The queue says why",
+    "caption": "Queued lists what is running and waiting, in order, each with a line on why it is there, and a held-out read its bar.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "Running, then waiting"
+     },
+     {
+      "icon": "list",
+      "label": "A line on why"
+     },
+     {
+      "icon": "target",
+      "label": "Held out: its bar"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The data has a picture.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The data has a picture",
+    "caption": "Flow draws the road with one real trial beneath, Timeline draws the past and forecast by machine, and Values holds the buttons.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Flow: the road"
+     },
+     {
+      "icon": "chart",
+      "label": "Timeline: past, forecast"
+     },
+     {
+      "icon": "gear",
+      "label": "Values: the buttons"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A rearrangement.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One chapter, one column",
+    "caption": "One chapter now has one column: Fleet, Runs, Board, Flow, Timeline, Queued and Values.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Fleet, Runs, Board"
+     },
+     {
+      "icon": "chart",
+      "label": "Flow, Timeline"
+     },
+     {
+      "icon": "queue",
+      "label": "Queued"
+     },
+     {
+      "icon": "gear",
+      "label": "Values"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "We removed none.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "27 faces to 24",
+    "caption": "None was removed; three merges would take 27 faces to 24: a tab goes, Net folds in, and two alert lists become one.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Algorhythm's Fleet tab"
+     },
+     {
+      "icon": "brain",
+      "label": "Net into Matrices"
+     },
+     {
+      "icon": "flag",
+      "label": "Flags and Keeper: one"
+     },
+     {
+      "icon": "check",
+      "label": "27 to 24"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The search has heuristics of its own",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The search's own heuristics",
+    "caption": "The search's heuristics: cheap reads first held, reading again unseen held, generations add up; tests before the long read did not.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Cheap reads first: yes"
+     },
+     {
+      "icon": "eye",
+      "label": "Reread unseen: yes"
+     },
+     {
+      "icon": "cross",
+      "label": "Tests first: no"
+     },
+     {
+      "icon": "chart",
+      "label": "Generations add up: yes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "python3 tools/fleet-tune.py $Q ease_now 2.6",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Reproducing this",
+    "caption": "To reproduce it: read the values, move one, simulate, snapshot, pack and verify, then redraw the figures.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Read the values"
+     },
+     {
+      "icon": "gear",
+      "label": "Move one"
+     },
+     {
+      "icon": "chart",
+      "label": "Simulate"
+     },
+     {
+      "icon": "disk",
+      "label": "Snapshot, pack, verify"
+     },
+     {
+      "icon": "document",
+      "label": "Redraw the figures"
+     }
+    ]
+   }
+  ]
+ }
+]

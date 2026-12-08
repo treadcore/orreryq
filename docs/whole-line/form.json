@@ -1,0 +1,2928 @@
+{
+ "name": "whole-line",
+ "category": "the-fleet",
+ "series_title": "The Whole Line: What Reaches the Game",
+ "one_line": "How each of the fleet's nine training methods connects to treadcore, why half of all promotions stopped at a unit test, and what the difficulty's values buy.",
+ "prereqs": [
+  "difficulty",
+  "brain-versions",
+  "algorhythm"
+ ],
+ "keywords": [
+  "data flow",
+  "sequential testing",
+  "generational search",
+  "promotion gate",
+  "unit tests",
+  "Monte Carlo simulation",
+  "heuristic evaluation",
+  "training records"
+ ],
+ "tldr": "Of the fleet's nine training methods, only the dial search and A/B reach treadcore today, through the numbers in weights.rs. Half of all promotions ever requested, 7 of 14, failed at the brain's unit tests and none at a family; a patch to six tests, now on treadcore's main, let the next candidate through.",
+ "question": "How does each of the fleet's training methods connect back to treadcore, and what stops its work from reaching the game?",
+ "summary": "The grove fleet runs about 114 machine-hours of work a day across nine training methods, 105 of them on the dial search and A/B, and only those two reach the game: treadcore's rules read about 120 numbers and 18 switches from weights.rs, the fleet's one road in. The transform stops at a file the game cannot read; crucible's GPU islands, 7.5 hours a day, evolve nets of 32 inputs and 3 outputs that have no road to treadcore's 143 senses; imitation nets play only in the census, because the client never loads a net. Half of all promotions ever requested, 7 of 14, failed at the brain's unit tests and none at a family: tests that asserted a default the fleet had moved. A patch to six tests in three files, with which all 134 pass, went to treadcore's main, and w4540 then passed the tests that had stopped it. The red bar of 2,429 \"failed or stopped\" jobs was mostly 2,124 jobs retired before they ran, and no family job has ever failed. The difficulty now lives in thirteen values; a simulation calibrated to the run (86 trials an hour against 85 measured) set the ease at 2.6, a held-out z of 0.40, about one generation every 37 minutes for +4.6 a day, under a ceiling of 2.75. The anchors show three promotions' work: the defaults from before r0060 read -5.87 +/- 0.66 against today's. The whole record, 3.82 GB in 173,018 files, packed into one 393 MB pack, 9.7 to 1, and read back with 0 differences.",
+ "passes": [
+  {
+   "text": "Lots of computers in the house play a tank game against each other all day. They are looking for better ways for the game's tanks to play. Many helpers have ideas, but only one kind of idea can get into the real game today: new numbers for the rules the tanks follow. Each idea must win many games against the way the tanks play now, and then win again on games it has never seen. Then the game's own checks must say yes. Half of the ideas that won were stopped anyway, by checks that only looked for an old number, like a teacher marking an answer wrong because it is not the one in the book. We fixed those checks, and the next good idea went through. Some helpers, like the very fast cards that run tiny tank battles, still have no road into the game.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "How an idea reaches the game",
+     "caption": "The big picture: the machines play all day, and an idea must beat today's tanks and pass the checks to enter the game.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Machines play all day"
+      },
+      {
+       "icon": "dice",
+       "label": "A new idea"
+      },
+      {
+       "icon": "scale",
+       "label": "Win against today"
+      },
+      {
+       "icon": "check",
+       "label": "The checks say yes"
+      },
+      {
+       "icon": "tank",
+       "label": "Into the game"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "A good idea, stopped by a wrong check",
+     "caption": "A second picture: a winning idea stopped by a check that wanted an old number; the check fixed, the next went through.",
+     "panels": [
+      {
+       "icon": "trophy",
+       "label": "An idea wins"
+      },
+      {
+       "icon": "document",
+       "label": "A check wants an old number"
+      },
+      {
+       "icon": "cross",
+       "label": "Stopped"
+      },
+      {
+       "icon": "wrench",
+       "label": "Fix the check"
+      },
+      {
+       "icon": "check",
+       "label": "The next goes through"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The grove fleet spends about 114 machine-hours a day on nine training methods. Treadcore's bots play by hand-written rules that read about 120 numbers and 18 switches from one file, weights.rs: the fleet's only road into the game. The dial search proposes new numbers; A/B flips switches. The census plays each proposal against today's defaults on seeds, starting worlds played three times so that each team takes the trial seat once. A cheap first read comes first; a strong trial is read on, then once more on seeds no search saw, the held-out read. A pass must then clear the brain's unit tests and the families, short set pieces with floors, before every machine builds it. Half of all promotions ever asked for, 7 of 14, failed at those unit tests, none at a family. The transform, crucible's GPU islands and the imitation nets have no road yet: the game cannot load a net.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the line, and for what",
+     "caption": "UML use cases, the outside: Paul, the fit, A/B and the fleet's machines, and what each uses the line for.",
+     "system": "the line: a proposal to treadcore",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "fit",
+       "label": "the fit",
+       "side": "left"
+      },
+      {
+       "id": "ab",
+       "label": "A/B",
+       "side": "right"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet's machines",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "values",
+       "label": "Set the values"
+      },
+      {
+       "id": "screens",
+       "label": "Read the screens"
+      },
+      {
+       "id": "dials",
+       "label": "Propose dials"
+      },
+      {
+       "id": "switch",
+       "label": "Flip a switch"
+      },
+      {
+       "id": "census",
+       "label": "Read trials in the census"
+      },
+      {
+       "id": "build",
+       "label": "Build each generation"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "values"
+      ],
+      [
+       "paul",
+       "screens"
+      ],
+      [
+       "fit",
+       "dials"
+      ],
+      [
+       "ab",
+       "switch"
+      ],
+      [
+       "fleet",
+       "census"
+      ],
+      [
+       "fleet",
+       "build"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a draw to the next baseline",
+     "caption": "UML activity, one level in: a trial's road from its draw to the next baseline, with the bar and the tests as decisions.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a trial drawn",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "first read",
+       "kind": "action",
+       "sub": "55 seeds"
+      },
+      {
+       "id": "r",
+       "label": "reads on",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "held-out read",
+       "kind": "action",
+       "sub": "400 unseen seeds"
+      },
+      {
+       "id": "d1",
+       "label": "passes the bar?",
+       "kind": "decision"
+      },
+      {
+       "id": "t",
+       "label": "tests and floors pass?",
+       "kind": "decision"
+      },
+      {
+       "id": "p",
+       "label": "promote: a commit",
+       "kind": "action"
+      },
+      {
+       "id": "x",
+       "label": "dropped or blocked",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the next baseline",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "t",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "x",
+       "label": "no"
+      },
+      {
+       "from": "t",
+       "to": "p",
+       "label": "yes"
+      },
+      {
+       "from": "t",
+       "to": "x",
+       "label": "no"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A seed is one world played three times; its reading is dᵢ = aᵢ − bᵢ, where aᵢ is the trial team's score a seat on seed i and bᵢ the baseline's. Over n seeds, a read's mean is m = Σdᵢ ÷ n and its standard error se ≈ σ ÷ √n, where σ is a seed's swing, about 9.5 a seat; its z = m ÷ se, so w4602's first read, 2.58 ± 1.51, is z 1.71. Section V's table obeys h = 3.0 − E, where h is the held-out z bar and E the ease; E = 2.6 gives h = 0.40, and each generation takes 0.05 off E. The simulator draws a trial's true worth from a normal distribution of mean μ = −0.65 and spread τ = 0.45, at 9,000 seeds an hour: 86 trials an hour against 85 measured. A pass then needs all 134 brain tests and every family floor.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The line's parts, and what each hands the next",
+     "caption": "UML components, two levels in: the proposers, the census, the planner, the gate and the weights file, and what each hands the next.",
+     "parts": [
+      {
+       "id": "prop",
+       "label": "the fit and A/B",
+       "sub": "dials and switches"
+      },
+      {
+       "id": "census",
+       "label": "the census",
+       "sub": "11 maps, 3 seats"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "sub": "line.json values"
+      },
+      {
+       "id": "gate",
+       "label": "tests and families",
+       "sub": "134 tests, 9 families"
+      },
+      {
+       "id": "weights",
+       "label": "weights.rs",
+       "sub": "the next baseline"
+      }
+     ],
+     "links": [
+      {
+       "from": "prop",
+       "to": "census",
+       "label": "dials"
+      },
+      {
+       "from": "census",
+       "to": "planner",
+       "label": "m, se, z"
+      },
+      {
+       "from": "planner",
+       "to": "gate",
+       "label": "a pass"
+      },
+      {
+       "from": "gate",
+       "to": "weights",
+       "label": "a commit"
+      }
+     ],
+     "formulas": [
+      [
+       "z = m / se,  se ≈ σ / √n",
+       "a read: mean over its standard error; σ ≈ 9.5"
+      ],
+      [
+       "h = 3.0 − E",
+       "the held-out bar; E = 2.6 gives h = 0.40"
+      ],
+      [
+       "E → E − 0.05 each generation",
+       "the ratchet: each generation a little harder"
+      ]
+     ],
+     "system": "the whole line"
+    },
+    {
+     "kind": "state",
+     "title": "A trial's states, from its draw to its verdict",
+     "caption": "UML states, the innermost level: a trial drawn, read first, read on, read held out, then promoted or dropped.",
+     "states": [
+      {
+       "id": "drawn",
+       "label": "drawn",
+       "initial": true
+      },
+      {
+       "id": "first",
+       "label": "first read"
+      },
+      {
+       "id": "on",
+       "label": "reads on"
+      },
+      {
+       "id": "held",
+       "label": "held-out read"
+      },
+      {
+       "id": "prom",
+       "label": "promoted",
+       "final": true
+      },
+      {
+       "id": "drop",
+       "label": "dropped",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "drawn",
+       "to": "first"
+      },
+      {
+       "from": "first",
+       "to": "on",
+       "label": "over the bar"
+      },
+      {
+       "from": "first",
+       "to": "drop",
+       "label": "under"
+      },
+      {
+       "from": "on",
+       "to": "held",
+       "label": "passes"
+      },
+      {
+       "from": "on",
+       "to": "drop",
+       "label": "under"
+      },
+      {
+       "from": "held",
+       "to": "prom",
+       "label": "z ≥ h, tests pass"
+      },
+      {
+       "from": "held",
+       "to": "drop",
+       "label": "under h"
+      }
+     ],
+     "formulas": [
+      [
+       "N(μ, τ): μ = −0.65, τ = 0.45",
+       "the simulator's prior for a trial's true worth"
+      ],
+      [
+       "9,000 seeds an hour → 86 trials",
+       "against 85 trials an hour measured"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Every number was read from the grove queue as the run moved, as of about 10:55 on 1 November; the report's figures can be redrawn from it by tools/report/whole-line.py. The history of promotions covers all 14 ever requested. The red bar's 2,429 jobs were sorted by kind, by the hours each spent, and by whether it ran. The funnel counts the 2.5 hours from 08:20, after r0069 landed. The anchors read the defaults from three generations back against today's, on seeds no search saw; the proof reads main's values against the line each hour. The family verdicts are all 130 on record. The whole record was packed and then read back, file by file, against its manifest. The test patch was run on a scratch copy of the brain with both failed candidates' values.",
+  "table": {
+   "head": [
+    "Measurement",
+    "Value",
+    "Section"
+   ],
+   "rows": [
+    [
+     "Fleet work a day",
+     "about 114 machine-hours; 105 to the dial search and A/B",
+     "III-A"
+    ],
+    [
+     "Promotions requested, failed",
+     "14, 7: every one at the unit tests, none at a family",
+     "IV-A"
+    ],
+    [
+     "The red bar, \"failed or stopped\"",
+     "2,429 jobs; 2,124 stopped before they ran",
+     "IV-B"
+    ],
+    [
+     "The funnel, 2.5 hours from 08:20",
+     "212 first reads, 139 reads on, 10 held-out reads",
+     "IV-D"
+    ],
+    [
+     "Anchors, the defaults before r0060",
+     "-5.87 +/- 0.66 and -5.40 +/- 0.67",
+     "III-D"
+    ],
+    [
+     "The proof, the carried generation",
+     "-0.14 +/- 0.16 against main",
+     "III-D"
+    ],
+    [
+     "Family verdicts",
+     "130 on record, 2 UNDER; no family job failed",
+     "VI-A"
+    ],
+    [
+     "The whole record, packed",
+     "3.82 GB, 173,018 files into 393 MB, 9.7 to 1; 0 differences",
+     "VIII"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Simulated gain a day, at each ease",
+    "caption": "Simulation: the gain a day at each ease; it holds to about 2.6, then falls, and 2.5 and 2.6 are within the error.",
+    "unit": "a day",
+    "bars": [
+     {
+      "label": "ease 2.0",
+      "value": 3.8,
+      "note": "held z 1.00, one every 86 min"
+     },
+     {
+      "label": "ease 2.2",
+      "value": 4.0,
+      "note": "held z 0.80, one every 65 min"
+     },
+     {
+      "label": "ease 2.4",
+      "value": 3.7,
+      "note": "held z 0.60, one every 48 min"
+     },
+     {
+      "label": "ease 2.5",
+      "value": 2.6,
+      "note": "held z 0.50, one every 44 min"
+     },
+     {
+      "label": "ease 2.6, applied",
+      "value": 4.6,
+      "note": "held z 0.40, one every 37 min"
+     },
+     {
+      "label": "ease 2.75",
+      "value": 2.1,
+      "note": "held z 0.25, one every 34 min"
+     },
+     {
+      "label": "ease 3.0",
+      "value": 1.1,
+      "note": "held z 0.00, one every 26 min"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "What the red bar of 2,429 jobs held",
+    "caption": "Test data: the jobs in the red bar, by kind; most were stopped before they ran, and no family job failed.",
+    "unit": "jobs",
+    "bars": [
+     {
+      "label": "Stopped: first reads, reads on",
+      "value": 2124,
+      "note": "0.2 hours: never ran"
+     },
+     {
+      "label": "Stopped, other",
+      "value": 146,
+      "note": "13.5 hours"
+     },
+     {
+      "label": "Failed: first reads, reads on",
+      "value": 112,
+      "note": "4.2 hours; most exited 0"
+     },
+     {
+      "label": "Failed: GPU segments",
+      "value": 40,
+      "note": "0.1 hours"
+     },
+     {
+      "label": "Failed: promotions",
+      "value": 7,
+      "note": "Section IV-A"
+     },
+     {
+      "label": "Failed: families",
+      "value": 0,
+      "note": "none, ever"
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a simulation. The report's simulator, tools/plans/difficulty-sim.py, runs the line forward at each ease with this game's noise and the read-on limit of 0.5, drawing each trial's true worth from a normal prior of mean −0.65 and spread 0.45, at 9,000 seeds an hour. The prior was calibrated to the run rather than measured: it gives 86 trials an hour against the 85 measured, and a pass rate of 7% against 6%. Its Monte Carlo error makes 2.5 and 2.6 no different; the shape is what to trust, and since it ignores what a new generation discards, its pace is optimistic. Fig. T2 is not a simulation: it is a replay of the measured job counts in the table of Section IV-B."
+ },
+ "sections": [
+  {
+   "heading": "I. What was asked",
+   "after": "> \"We want to write reports about each",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What Paul asked of the fleet and its console",
+     "caption": "UML use cases of the request: what Paul asked of the fleet and its console, each clause becoming a section of this report.",
+     "system": "the fleet, the line and Orrery",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "rep",
+       "label": "A report on each method"
+      },
+      {
+       "id": "flow",
+       "label": "See the data flow"
+      },
+      {
+       "id": "store",
+       "label": "Store every generation"
+      },
+      {
+       "id": "why",
+       "label": "Say why each job is queued"
+      },
+      {
+       "id": "expl",
+       "label": "Explain every screen"
+      },
+      {
+       "id": "heur",
+       "label": "A full heuristic analysis"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "rep"
+      ],
+      [
+       "paul",
+       "flow"
+      ],
+      [
+       "paul",
+       "store"
+      ],
+      [
+       "paul",
+       "why"
+      ],
+      [
+       "paul",
+       "expl"
+      ],
+      [
+       "paul",
+       "heur"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Each clause became a section",
+     "caption": "Each clause became a section: the data flow in two, the methods in three, storage in eight, and the screens in nine.",
+     "panels": [
+      {
+       "icon": "network",
+       "label": "The data flow: II"
+      },
+      {
+       "icon": "document",
+       "label": "Each method: III"
+      },
+      {
+       "icon": "disk",
+       "label": "Store it: VIII"
+      },
+      {
+       "icon": "queue",
+       "label": "Why it is queued: IX"
+      },
+      {
+       "icon": "eye",
+       "label": "Explain each screen: IX"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. How the pieces connect",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One file is the road into the game",
+     "caption": "UML components of the connection: the dial search and A/B choose the numbers in one file, which the rules of every bot read.",
+     "parts": [
+      {
+       "id": "search",
+       "label": "the dial search",
+       "sub": "chooses numbers"
+      },
+      {
+       "id": "ab",
+       "label": "A/B",
+       "sub": "flips switches"
+      },
+      {
+       "id": "weights",
+       "label": "weights.rs",
+       "sub": "120 numbers, 18 switches"
+      },
+      {
+       "id": "rules",
+       "label": "the rules",
+       "sub": "four files"
+      },
+      {
+       "id": "game",
+       "label": "treadcore's bots",
+       "sub": "how every bot plays"
+      }
+     ],
+     "links": [
+      {
+       "from": "search",
+       "to": "weights",
+       "label": "numbers"
+      },
+      {
+       "from": "ab",
+       "to": "weights",
+       "label": "switches"
+      },
+      {
+       "from": "weights",
+       "to": "rules",
+       "label": "read"
+      },
+      {
+       "from": "rules",
+       "to": "game",
+       "label": "play"
+      }
+     ],
+     "system": "treadcore today"
+    },
+    {
+     "kind": "activity",
+     "title": "Read it as a loop",
+     "caption": "UML activity of the loop: the fit proposes, the census plays it against today's defaults, and a survivor becomes the next baseline.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a draw",
+       "kind": "start"
+      },
+      {
+       "id": "p",
+       "label": "the fit proposes dials",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "the census plays it",
+       "kind": "action",
+       "sub": "against today's defaults"
+      },
+      {
+       "id": "d",
+       "label": "survives the reads?",
+       "kind": "decision"
+      },
+      {
+       "id": "m",
+       "label": "its numbers: a commit",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "every machine builds it",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the next baseline",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "m",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "p",
+       "label": "no"
+      },
+      {
+       "from": "m",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. One trial, moving",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "One trial, w4602, on 1 November",
+     "caption": "UML sequence of one trial: strong at its first read and on three more machines, then nothing on four hundred unseen seeds.",
+     "lifelines": [
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "mac",
+       "label": "macmini"
+      },
+      {
+       "id": "three",
+       "label": "three machines"
+      },
+      {
+       "id": "jag",
+       "label": "jaguaribe"
+      }
+     ],
+     "messages": [
+      {
+       "from": "plan",
+       "to": "mac",
+       "label": "first read, 09:32"
+      },
+      {
+       "from": "mac",
+       "to": "plan",
+       "label": "+2.58 ± 1.51, z +1.71",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "three",
+       "label": "three reads on"
+      },
+      {
+       "from": "three",
+       "to": "plan",
+       "label": "the pool near z 2",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "jag",
+       "label": "held out: 400 unseen seeds"
+      },
+      {
+       "from": "jag",
+       "to": "plan",
+       "label": "−0.22 ± 0.49: nothing",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The past and the schedule",
+   "after": "The fine stripes on the left",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "How to read the Timeline",
+     "caption": "How to read the Timeline: fine stripes are first reads, long orange bars held-out reads, pink the line's proof, and the gap a restart.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Fine stripes: 90-second first reads"
+      },
+      {
+       "icon": "chart",
+       "label": "Orange bars:\nheld-out, 13 min"
+      },
+      {
+       "icon": "star",
+       "label": "Pink: the line's proof"
+      },
+      {
+       "icon": "power",
+       "label": "The gap near 07:15: a restart"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. A report on each training method",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Where a day's 114 machine-hours go",
+     "caption": "Where a day's machine-hours go: 105 to the dial search and A/B, 7.5 to crucible, about half an hour to the transform.",
+     "unit": "h a day",
+     "bars": [
+      {
+       "label": "Dial search and A/B",
+       "value": 105,
+       "note": "of 114 hours"
+      },
+      {
+       "label": "Crucible's GPU islands",
+       "value": 7.5,
+       "note": "400 to 580 million steps a second"
+      },
+      {
+       "label": "The transform",
+       "value": 0.5,
+       "note": "about half an hour"
+      },
+      {
+       "label": "All nine families",
+       "value": 0.1,
+       "note": "33 seconds a run"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What each live method adds to treadcore",
+     "caption": "What each live method adds today: the dial search and A/B reach the game, families veto, and the transform and crucible do not.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Dial search: reaches the game"
+      },
+      {
+       "icon": "check",
+       "label": "A/B: reaches the game"
+      },
+      {
+       "icon": "shield",
+       "label": "Families: a veto"
+      },
+      {
+       "icon": "cross",
+       "label": "Transform: no file yet"
+      },
+      {
+       "icon": "cross",
+       "label": "Crucible: no road"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The dial search",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The dial search: fit, draw, read",
+     "caption": "UML activity of the dial search: fit the ledger, draw inside the ranges, read in the census, and the numbers reach the game.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the ledger",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "fit every census",
+       "kind": "action",
+       "sub": "suggest.py"
+      },
+      {
+       "id": "d",
+       "label": "draw what it does not know",
+       "kind": "action",
+       "sub": "inside RANGES"
+      },
+      {
+       "id": "c",
+       "label": "the sequential census",
+       "kind": "action",
+       "sub": "eleven maps"
+      },
+      {
+       "id": "e",
+       "label": "numbers in weights.rs",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. A/B versions",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "First reads at or above zero",
+     "caption": "First reads at or above zero: 59 percent for the fit's draws, 30 for A/B, yet A/B passed all three of its held-out reads.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Fit draws",
+       "value": 59,
+       "note": "mean z +0.18"
+      },
+      {
+       "label": "A/B",
+       "value": 30,
+       "note": "mean z −0.80; held out: 3 of 3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Families",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Families: set pieces with floors",
+     "caption": "Families are set pieces, not matches: nine of them, 6,600 runs in 33 seconds, each with a floor that can only say no.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "A duel in the open"
+      },
+      {
+       "icon": "flag",
+       "label": "A raid on a guarded base"
+      },
+      {
+       "icon": "lightning",
+       "label": "Under two shells"
+      },
+      {
+       "icon": "clock",
+       "label": "Nine families, 33 seconds"
+      },
+      {
+       "icon": "shield",
+       "label": "A floor: a veto"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Anchors and the proof",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Three promotions' work, on unseen seeds",
+     "caption": "Today's defaults over those of three generations back, on seeds no search saw: from 3.4 to 5.9 a seat, far above any single read.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "Over the defaults before r0060",
+       "value": 5.87,
+       "note": "± 0.66"
+      },
+      {
+       "label": "The same, read again",
+       "value": 5.4,
+       "note": "± 0.67"
+      },
+      {
+       "label": "Over the defaults before r0062",
+       "value": 4.08,
+       "note": "± 0.66"
+      },
+      {
+       "label": "The same, read again",
+       "value": 3.42,
+       "note": "± 0.64"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. The transform",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The transform: a residual net over the Move",
+     "caption": "UML components of the transform: a residual net reads the senses, the biorhythm and the rules' answer, and may move the point.",
+     "parts": [
+      {
+       "id": "senses",
+       "label": "the senses"
+      },
+      {
+       "id": "bio",
+       "label": "the biorhythm"
+      },
+      {
+       "id": "rules",
+       "label": "the rules' Move"
+      },
+      {
+       "id": "net",
+       "label": "the residual net",
+       "sub": "942 numbers"
+      },
+      {
+       "id": "point",
+       "label": "the moved point",
+       "sub": "only if confident"
+      }
+     ],
+     "links": [
+      {
+       "from": "senses",
+       "to": "net"
+      },
+      {
+       "from": "bio",
+       "to": "net"
+      },
+      {
+       "from": "rules",
+       "to": "net",
+       "label": "its answer"
+      },
+      {
+       "from": "net",
+       "to": "point",
+       "label": "a nudge"
+      }
+     ],
+     "note": "All zeros is the brain as it was; SPSA moves all 942 numbers by one noisy census a step.",
+     "system": "the transform"
+    }
+   ]
+  },
+  {
+   "heading": "F. Crucible's GPU islands",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Crucible: a world of its own",
+     "caption": "Crucible's islands: two thousand small nets duel on the card in their own arena, champions pass between islands, and no road leads to treadcore.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "2,048 nets an island"
+      },
+      {
+       "icon": "tank",
+       "label": "Duels: 64 by 64, six pillars"
+      },
+      {
+       "icon": "dice",
+       "label": "100 generations a segment"
+      },
+      {
+       "icon": "star",
+       "label": "Champions move between islands"
+      },
+      {
+       "icon": "cross",
+       "label": "No road to treadcore"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "G. Imitation: record, train, school, gauntlet",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Imitation, from record to census",
+     "caption": "Imitation: recorded matches teach a net of about sixteen thousand numbers, which is examined and then seated only by the census.",
+     "panels": [
+      {
+       "icon": "film",
+       "label": "Record rule-brain matches"
+      },
+      {
+       "icon": "brain",
+       "label": "Train a net"
+      },
+      {
+       "icon": "book",
+       "label": "School and gauntlet"
+      },
+      {
+       "icon": "chart",
+       "label": "20 a seat behind the rules"
+      },
+      {
+       "icon": "lock",
+       "label": "Census only"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "H. Whole-brain sweeps",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Whole-brain sweeps, asleep",
+     "caption": "Whole-brain sweeps read each part alone against the defaults; they have been dormant since 29 October, with A/B doing the same job.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Switches and parts"
+      },
+      {
+       "icon": "list",
+       "label": "A census of the best"
+      },
+      {
+       "icon": "loop",
+       "label": "Round robin"
+      },
+      {
+       "icon": "snow",
+       "label": "Dormant since 29 October"
+      },
+      {
+       "icon": "check",
+       "label": "A/B does it now"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "I. Older searches",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Older searches: best left asleep",
+     "caption": "The older searches tuned a chosen few dials; they duplicate the fit, which has the better record, so they stay asleep.",
+     "panels": [
+      {
+       "icon": "wrench",
+       "label": "SPSA and tune"
+      },
+      {
+       "icon": "gear",
+       "label": "A chosen few dials"
+      },
+      {
+       "icon": "snow",
+       "label": "Dormant since 29 October"
+      },
+      {
+       "icon": "check",
+       "label": "The fit does it better"
+      }
+     ],
+     "kicker": "I. Older searches · the big picture"
+    }
+   ]
+  },
+  {
+   "heading": "J. Duplication, plainly",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two kinds of lane, two different brains",
+     "caption": "UML components of the duplication: CPU lanes tune a hand-written program, GPU lanes evolve another creature, and three dormant searches repeat the fit.",
+     "parts": [
+      {
+       "id": "cpu",
+       "label": "the CPU lanes",
+       "sub": "a program being tuned"
+      },
+      {
+       "id": "weights",
+       "label": "weights.rs",
+       "sub": "the game's numbers"
+      },
+      {
+       "id": "dormant",
+       "label": "three dormant searches",
+       "sub": "the one duplication"
+      },
+      {
+       "id": "gpu",
+       "label": "the GPU lanes",
+       "sub": "another creature"
+      },
+      {
+       "id": "arena",
+       "label": "crucible's arena",
+       "sub": "a different world"
+      }
+     ],
+     "links": [
+      {
+       "from": "cpu",
+       "to": "weights",
+       "label": "tune"
+      },
+      {
+       "from": "dormant",
+       "to": "weights",
+       "label": "the fit's job"
+      },
+      {
+       "from": "gpu",
+       "to": "arena",
+       "label": "evolve"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. What the history says",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Every promotion ever requested",
+     "caption": "Half of all promotions ever requested failed: seven of fourteen, every one at the brain's unit tests, none at a family.",
+     "unit": "promotions",
+     "bars": [
+      {
+       "label": "Requested",
+       "value": 14
+      },
+      {
+       "label": "Failed at the unit tests",
+       "value": 7,
+       "note": "the last two: passes under the ratchet"
+      },
+      {
+       "label": "Failed at a family",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A promotion's states, and where it stopped",
+     "caption": "UML states of a promotion: asked, then the unit tests, then the families; a stop now shows on the Board as blocked.",
+     "states": [
+      {
+       "id": "asked",
+       "label": "asked",
+       "initial": true
+      },
+      {
+       "id": "tests",
+       "label": "unit tests"
+      },
+      {
+       "id": "fam",
+       "label": "families"
+      },
+      {
+       "id": "prom",
+       "label": "promoted",
+       "final": true
+      },
+      {
+       "id": "blocked",
+       "label": "blocked: next essential",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "asked",
+       "to": "tests"
+      },
+      {
+       "from": "tests",
+       "to": "fam",
+       "label": "pass"
+      },
+      {
+       "from": "tests",
+       "to": "blocked",
+       "label": "a pinned test: 7 of 14"
+      },
+      {
+       "from": "fam",
+       "to": "prom",
+       "label": "every floor holds"
+      },
+      {
+       "from": "fam",
+       "to": "blocked",
+       "label": "under a floor: never"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Half of all promotions stopped at a test",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How a pinned test stops a good pass",
+     "caption": "UML activity of a pinned test: a test asserting a default's old number fails whenever the fleet moves that default, however good the brain.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a pass under the ratchet",
+       "kind": "start"
+      },
+      {
+       "id": "r",
+       "label": "the test reads the default",
+       "kind": "action",
+       "sub": "Settings::default()"
+      },
+      {
+       "id": "d",
+       "label": "a pinned number moved?",
+       "kind": "decision"
+      },
+      {
+       "id": "f",
+       "label": "the test fails",
+       "kind": "action",
+       "sub": "promotion stops"
+      },
+      {
+       "id": "p",
+       "label": "the test passes",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the verdict",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "f",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "p",
+       "label": "no"
+      },
+      {
+       "from": "f",
+       "to": "e"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Why the red bar looked like failure",
+   "after": "The bar now draws retired apart",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One red bar, taken apart",
+     "caption": "The red bar of 2,429 jobs, taken apart: most stopped before they ran, and the bar now draws retired apart from failed, in gray.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "One red bar: 2,429"
+      },
+      {
+       "icon": "queue",
+       "label": "2,124 stopped, never ran"
+      },
+      {
+       "icon": "gear",
+       "label": "146 stopped, other"
+      },
+      {
+       "icon": "cross",
+       "label": "112 failed reads, most exit 0"
+      },
+      {
+       "icon": "check",
+       "label": "Now: retired in gray"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. What a generation throws away",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "r0069 lands at 08:18",
+     "caption": "UML sequence of a generation landing at 08:18: two held-out reads that would have passed were dropped; the carry now reads each again.",
+     "lifelines": [
+      {
+       "id": "gen",
+       "label": "r0069"
+      },
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "a",
+       "label": "w4398"
+      },
+      {
+       "id": "b",
+       "label": "w4424"
+      }
+     ],
+     "messages": [
+      {
+       "from": "gen",
+       "to": "plan",
+       "label": "lands at 08:18"
+      },
+      {
+       "from": "plan",
+       "to": "a",
+       "label": "dropped: old defaults"
+      },
+      {
+       "from": "plan",
+       "to": "b",
+       "label": "dropped: old defaults"
+      },
+      {
+       "from": "a",
+       "to": "plan",
+       "label": "would have passed: z 0.83",
+       "reply": true
+      },
+      {
+       "from": "b",
+       "to": "plan",
+       "label": "would have passed: z 1.07",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "b",
+       "label": "carried: a read on the new"
+      },
+      {
+       "from": "plan",
+       "to": "a",
+       "label": "carried: a read on the new"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The funnel, at the current defaults",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The funnel, 2.5 hours from 08:20",
+     "caption": "The funnel from 08:20: 212 first reads narrowed to two held-out passes, and tests stopped both.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "First reads",
+       "value": 212
+      },
+      {
+       "label": "Reads on",
+       "value": 139
+      },
+      {
+       "label": "Passed the read-on bars",
+       "value": 8,
+       "note": "of 121 trials decided"
+      },
+      {
+       "label": "Held-out reads",
+       "value": 10
+      },
+      {
+       "label": "Held-out passes",
+       "value": 2,
+       "note": "tests stopped both"
+      },
+      {
+       "label": "Generations",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The values",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One table, and three ways to change it",
+     "caption": "UML components of the values: one table, changed on the Values page, by the tool or by hand, and read at the next plan.",
+     "parts": [
+      {
+       "id": "page",
+       "label": "the Values page"
+      },
+      {
+       "id": "tool",
+       "label": "fleet-tune.py",
+       "sub": "QUEUE KEY VALUE"
+      },
+      {
+       "id": "hand",
+       "label": "by hand",
+       "sub": "QUEUE/tuning.json"
+      },
+      {
+       "id": "line",
+       "label": "line.json",
+       "sub": "13 values"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "sub": "the next plan"
+      }
+     ],
+     "links": [
+      {
+       "from": "page",
+       "to": "line",
+       "label": "a value"
+      },
+      {
+       "from": "tool",
+       "to": "line",
+       "label": "a value"
+      },
+      {
+       "from": "hand",
+       "to": "line",
+       "label": "a value"
+      },
+      {
+       "from": "line",
+       "to": "planner",
+       "label": "about a minute"
+      }
+     ],
+     "system": "the values"
+    },
+    {
+     "kind": "story",
+     "title": "Held to its range, in three places",
+     "caption": "Each value is held to its range at the button, the tool and the planner; a broken file means the defaults.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "Button: held to range"
+      },
+      {
+       "icon": "terminal",
+       "label": "Tool: held to range"
+      },
+      {
+       "icon": "gear",
+       "label": "Planner: held to range"
+      },
+      {
+       "icon": "document",
+       "label": "Broken file: the defaults"
+      },
+      {
+       "icon": "clock",
+       "label": "Live in about a minute"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. What they buy",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Minutes between generations, by ease",
+     "caption": "Simulated minutes between generations at each ease: from 86 at 2.0 down to 26 at 3.0, at nine thousand seeds an hour.",
+     "unit": "min",
+     "bars": [
+      {
+       "label": "ease 2.0",
+       "value": 86
+      },
+      {
+       "label": "ease 2.2",
+       "value": 65
+      },
+      {
+       "label": "ease 2.4",
+       "value": 48
+      },
+      {
+       "label": "ease 2.5",
+       "value": 44
+      },
+      {
+       "label": "ease 2.6",
+       "value": 37,
+       "note": "applied"
+      },
+      {
+       "label": "ease 2.75",
+       "value": 34
+      },
+      {
+       "label": "ease 3.0",
+       "value": 26,
+       "note": "passes on no evidence"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. What was applied to the run",
+   "after": "- **Ease now 2.6**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Applied at about 10:40",
+     "caption": "What was applied to the run: an ease of 2.6, a held-out z of 0.40, under a ceiling of 2.75; each generation 0.05 harder.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Ease now 2.6,\nheld z 0.40"
+      },
+      {
+       "icon": "shield",
+       "label": "Ceiling 2.75, was 3.0"
+      },
+      {
+       "icon": "arrow",
+       "label": "0.05 harder each generation"
+      },
+      {
+       "icon": "clock",
+       "label": "Four hours dry, then ease"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Families and crucible",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A veto and a proposer",
+     "caption": "The big picture of Section VI: families are a veto that only says no; crucible is a fast proposer in another world.",
+     "panels": [
+      {
+       "icon": "shield",
+       "label": "Families: a veto"
+      },
+      {
+       "icon": "check",
+       "label": "Cheap, fixed, only says no"
+      },
+      {
+       "icon": "gpu",
+       "label": "Crucible: a proposer"
+      },
+      {
+       "icon": "lightning",
+       "label": "Fast, in another world"
+      },
+      {
+       "icon": "target",
+       "label": "Families: the bridge's exam"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The proposed road from crucible",
+     "caption": "UML components of the proposed road: a crucible champion cloned onto treadcore's senses, examined first by the families, then by the census.",
+     "parts": [
+      {
+       "id": "crucible",
+       "label": "crucible's islands",
+       "sub": "another world"
+      },
+      {
+       "id": "clone",
+       "label": "a cloned net",
+       "sub": "slot 7"
+      },
+      {
+       "id": "families",
+       "label": "the families",
+       "sub": "33 seconds"
+      },
+      {
+       "id": "census",
+       "label": "the census",
+       "sub": "a whole game"
+      }
+     ],
+     "links": [
+      {
+       "from": "crucible",
+       "to": "clone",
+       "label": "a champion"
+      },
+      {
+       "from": "clone",
+       "to": "families",
+       "label": "first exam"
+      },
+      {
+       "from": "families",
+       "to": "census",
+       "label": "then"
+      }
+     ],
+     "system": "proposed, not built"
+    }
+   ]
+  },
+  {
+   "heading": "A. Are families failing?",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Each family's margin above its floor",
+     "caption": "Each family's margin above its floor, in standard errors: the duel sixteen, the raid three and a half, and two that sit close.",
+     "unit": "errors",
+     "bars": [
+      {
+       "label": "A duel in the open",
+       "value": 16,
+       "note": "85.5% held, floor 55%"
+      },
+      {
+       "label": "A raid on a guarded base",
+       "value": 3.5,
+       "note": "71.6%, floor 65%"
+      },
+      {
+       "label": "A tank under a ready gun",
+       "value": 1.2,
+       "note": "81.4%, floor 80%"
+      },
+      {
+       "label": "Under two shells",
+       "value": 1.0,
+       "note": "99.3%, floor 99%"
+      },
+      {
+       "label": "Five others",
+       "value": 3.5,
+       "note": "3.5 or more"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Should families have a difficulty adjustor?",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "No adjustor: nothing to save",
+     "caption": "No adjustor was built: floors stop nothing, all nine families cost 33 seconds, and the two that sit close are the ones to watch.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "No adjustor built"
+      },
+      {
+       "icon": "check",
+       "label": "Floors stop nothing"
+      },
+      {
+       "icon": "clock",
+       "label": "All nine: 33 seconds"
+      },
+      {
+       "icon": "person",
+       "label": "Floors: your decision"
+      },
+      {
+       "icon": "eye",
+       "label": "Watch: ready gun, two shells"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Can the beginning success rate improve?",
+   "after": "1. **The test patch, done.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Four levers, in order of what each buys",
+     "caption": "UML activity of the levers, in order: the test patch and the carry, both done; tests before the long read; the proposers kept.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "more passes wanted",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "the test patch",
+       "kind": "action",
+       "sub": "done"
+      },
+      {
+       "id": "b",
+       "label": "carry a pass",
+       "kind": "action",
+       "sub": "done"
+      },
+      {
+       "id": "c",
+       "label": "tests before the long read",
+       "kind": "action",
+       "sub": "saves a read"
+      },
+      {
+       "id": "d",
+       "label": "keep the proposers",
+       "kind": "action",
+       "sub": "fit and A/B"
+      },
+      {
+       "id": "e",
+       "label": "more promotions",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Is crucible like the families?",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Two roles: a veto and a proposer",
+     "caption": "UML use cases of the two roles: the families say no cheaply and could examine a bridged net; crucible searches fast in another world.",
+     "system": "the road to treadcore",
+     "actors": [
+      {
+       "id": "fam",
+       "label": "the families",
+       "side": "left"
+      },
+      {
+       "id": "cru",
+       "label": "crucible",
+       "side": "right"
+      },
+      {
+       "id": "census",
+       "label": "the census",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "no",
+       "label": "Say no, cheaply"
+      },
+      {
+       "id": "exam",
+       "label": "Examine a bridged net"
+      },
+      {
+       "id": "search",
+       "label": "Search fast, another world"
+      },
+      {
+       "id": "whole",
+       "label": "Read a whole game"
+      }
+     ],
+     "links": [
+      [
+       "fam",
+       "no"
+      ],
+      [
+       "fam",
+       "exam"
+      ],
+      [
+       "cru",
+       "search"
+      ],
+      [
+       "census",
+       "whole"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. Is crucible's net an optional import for treadcore?",
+   "after": "Treadcore's own `NetBrain` is not an option",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Two nets, alike only in name",
+     "caption": "Two nets with nothing in common but the word: crucible's reads 32 numbers and decides 3; treadcore's reads 143 senses and scores 42.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "crucible's net: reads",
+       "value": 32,
+       "note": "rays, bearing, speed, hit points"
+      },
+      {
+       "label": "treadcore's Net: reads",
+       "value": 143,
+       "note": "senses of the real game"
+      },
+      {
+       "label": "crucible's net: decides",
+       "value": 3,
+       "note": "turn, throttle, fire"
+      },
+      {
+       "label": "treadcore's Net: decides",
+       "value": 42,
+       "note": "seven action heads"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. One approach",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Every method is a proposer",
+     "caption": "UML use cases of the one approach: every method only proposes something the census can seat, and the same road judges all of them.",
+     "system": "one road: the census",
+     "actors": [
+      {
+       "id": "fitab",
+       "label": "the fit and A/B",
+       "side": "left"
+      },
+      {
+       "id": "census",
+       "label": "the census",
+       "side": "left"
+      },
+      {
+       "id": "spsa",
+       "label": "SPSA",
+       "side": "right"
+      },
+      {
+       "id": "cru",
+       "label": "crucible",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "w",
+       "label": "Propose a weights file"
+      },
+      {
+       "id": "judge",
+       "label": "Judge every proposal alike"
+      },
+      {
+       "id": "slot",
+       "label": "Propose a slot"
+      },
+      {
+       "id": "net",
+       "label": "Propose a net, once bridged"
+      }
+     ],
+     "links": [
+      [
+       "fitab",
+       "w"
+      ],
+      [
+       "census",
+       "judge"
+      ],
+      [
+       "spsa",
+       "slot"
+      ],
+      [
+       "cru",
+       "net"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "One piece unblocks four",
+     "caption": "The game reading a slot is the one piece of work that unblocks netlets, mixing, the bridge, and brains a player can choose.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "A game-side slot"
+      },
+      {
+       "icon": "brain",
+       "label": "Netlets"
+      },
+      {
+       "icon": "loop",
+       "label": "Mixing brains"
+      },
+      {
+       "icon": "gpu",
+       "label": "The crucible bridge"
+      },
+      {
+       "icon": "person",
+       "label": "Brains players choose"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Every method is a proposer",
+   "after": "The unification is one sentence",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One road for every proposer",
+     "caption": "UML components of the unification: dials, switches, the transform and nets all enter by a check-in, and the census judges every one.",
+     "parts": [
+      {
+       "id": "fit",
+       "label": "the fit",
+       "sub": "dials"
+      },
+      {
+       "id": "ab",
+       "label": "A/B",
+       "sub": "switches"
+      },
+      {
+       "id": "tr",
+       "label": "the transform",
+       "sub": "a slot"
+      },
+      {
+       "id": "nets",
+       "label": "the nets",
+       "sub": "a slot"
+      },
+      {
+       "id": "ci",
+       "label": "a check-in",
+       "sub": "one record"
+      },
+      {
+       "id": "census",
+       "label": "the census",
+       "sub": "the same road"
+      },
+      {
+       "id": "game",
+       "label": "treadcore"
+      }
+     ],
+     "links": [
+      {
+       "from": "fit",
+       "to": "ci"
+      },
+      {
+       "from": "ab",
+       "to": "ci"
+      },
+      {
+       "from": "tr",
+       "to": "ci"
+      },
+      {
+       "from": "nets",
+       "to": "ci"
+      },
+      {
+       "from": "ci",
+       "to": "census"
+      },
+      {
+       "from": "census",
+       "to": "game",
+       "label": "a promotion"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Check-ins and netlets",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One check-in, one record",
+     "caption": "A check-in is one record a proposal: what it is, its hash, who proposed it, its parent generation, each read and its end.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "What: weights or a slot"
+      },
+      {
+       "icon": "key",
+       "label": "Its hash"
+      },
+      {
+       "icon": "person",
+       "label": "Who proposed it"
+      },
+      {
+       "icon": "dna",
+       "label": "Its parent generation"
+      },
+      {
+       "icon": "list",
+       "label": "Each read, and the end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Mixing brains: computing both",
+   "after": "- **C, override when sure, is built:**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four ways to compute both",
+     "caption": "Four ways to mix brains, cheapest first: override when sure, and by seat, are built; alternating and blending at the Move's point are new.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "C: override when sure, built"
+      },
+      {
+       "icon": "people",
+       "label": "A: by seat, for the census"
+      },
+      {
+       "icon": "loop",
+       "label": "B: alternate, new"
+      },
+      {
+       "icon": "wave",
+       "label": "D: blend at the point, new"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The order",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The order of the work",
+     "caption": "UML activity of the order: the test patch and the carry, done; then a slot in the game, the crucible bridge, and mixing.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "1 November",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "the test patch",
+       "kind": "action",
+       "sub": "done"
+      },
+      {
+       "id": "b",
+       "label": "carry a pass",
+       "kind": "action",
+       "sub": "done"
+      },
+      {
+       "id": "c",
+       "label": "a game-side slot",
+       "kind": "action",
+       "sub": "ships the transform"
+      },
+      {
+       "id": "d",
+       "label": "crucible to slot 7",
+       "kind": "action",
+       "sub": "families as its exam"
+      },
+      {
+       "id": "m",
+       "label": "mixing B and D",
+       "kind": "action",
+       "sub": "then player sliders"
+      },
+      {
+       "id": "e",
+       "label": "brains a player can choose",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Storing the record",
+   "after": "**Generations go in git.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two stores for two kinds of record",
+     "caption": "UML components of storage: generations go to a private git repository; raw packs go to an SSD, then to release assets or disc.",
+     "parts": [
+      {
+       "id": "queue",
+       "label": "the queue",
+       "sub": "the run's record"
+      },
+      {
+       "id": "arch",
+       "label": "fleet-archive.py",
+       "sub": "snapshot, pack, verify"
+      },
+      {
+       "id": "git",
+       "label": "a private git repo",
+       "sub": "generations: 1.2 MB"
+      },
+      {
+       "id": "ssd",
+       "label": "an SSD",
+       "sub": "the packs"
+      },
+      {
+       "id": "rel",
+       "label": "release assets",
+       "sub": "2 GB a file"
+      },
+      {
+       "id": "disc",
+       "label": "BD-R or M-DISC",
+       "sub": "25 GB a disc"
+      }
+     ],
+     "links": [
+      {
+       "from": "queue",
+       "to": "arch"
+      },
+      {
+       "from": "arch",
+       "to": "git",
+       "label": "snapshot"
+      },
+      {
+       "from": "arch",
+       "to": "ssd",
+       "label": "pack"
+      },
+      {
+       "from": "ssd",
+       "to": "rel",
+       "label": "packs"
+      },
+      {
+       "from": "ssd",
+       "to": "disc",
+       "label": "packs"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The raw record's states",
+     "caption": "UML states of the raw record: packed, verified with no differences, and kept on this Mac only; no disc and no upload yet.",
+     "states": [
+      {
+       "id": "raw",
+       "label": "raw in the queue",
+       "initial": true
+      },
+      {
+       "id": "packed",
+       "label": "one pack: 393 MB"
+      },
+      {
+       "id": "ver",
+       "label": "verified: 0 differences"
+      },
+      {
+       "id": "mac",
+       "label": "on this Mac only",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "raw",
+       "to": "packed"
+      },
+      {
+       "from": "packed",
+       "to": "ver"
+      },
+      {
+       "from": "ver",
+       "to": "mac"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. The screens",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What the 27 faces answer",
+     "caption": "UML use cases of the screens: twenty-seven faces answer five questions, and only one of the five is about the line.",
+     "system": "Orrery's 27 faces",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "line",
+       "label": "Is the line moving? (9)"
+      },
+      {
+       "id": "found",
+       "label": "What did it find? (9)"
+      },
+      {
+       "id": "mach",
+       "label": "What are the machines? (4)"
+      },
+      {
+       "id": "touch",
+       "label": "Touch a machine (4)"
+      },
+      {
+       "id": "hand",
+       "label": "Ask by hand (1)"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "line"
+      ],
+      [
+       "paul",
+       "found"
+      ],
+      [
+       "paul",
+       "mach"
+      ],
+      [
+       "paul",
+       "touch"
+      ],
+      [
+       "paul",
+       "hand"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "About this screen",
+     "caption": "Every screen's About bar: one line when shut, six answers when open, and a test that fails if an answer is missing.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Shut: one line"
+      },
+      {
+       "icon": "list",
+       "label": "Open: six answers"
+      },
+      {
+       "icon": "arrow",
+       "label": "Closes when you leave"
+      },
+      {
+       "icon": "check",
+       "label": "A test for every screen"
+      },
+      {
+       "icon": "document",
+       "label": "The words: line.json"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. What changed",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four changes to the screens",
+     "caption": "Four changes to the screens: an explanation on each, a reason for each queued job, pictures of the data, one column.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Every screen explains itself"
+      },
+      {
+       "icon": "queue",
+       "label": "The queue says why"
+      },
+      {
+       "icon": "chart",
+       "label": "Flow, Timeline, Values"
+      },
+      {
+       "icon": "list",
+       "label": "One chapter, one column"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Too many screens?",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Twenty-seven faces, by what they answer",
+     "caption": "Twenty-seven faces by the question they answer: nine about the line, nine about what it found, the rest about machines and requests by hand.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "Is the line moving?",
+       "value": 9
+      },
+      {
+       "label": "What did it find?",
+       "value": 9
+      },
+      {
+       "label": "What are the machines?",
+       "value": 4
+      },
+      {
+       "label": "Touch a machine",
+       "value": 4
+      },
+      {
+       "label": "Ask by hand",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Heuristic analysis",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The console against Nielsen's heuristics",
+     "caption": "The console's eleven findings against Nielsen's heuristics: eight fixed, two explained, and one still open.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "Fixed",
+       "value": 8,
+       "note": "six of them high severity"
+      },
+      {
+       "label": "Explained",
+       "value": 2,
+       "note": "own words; 27 faces"
+      },
+      {
+       "label": "Open",
+       "value": 1,
+       "note": "frequent paths, low"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Threats to validity",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four limits on these numbers",
+     "caption": "The limits: a fitted prior, a funnel of two and a half hours, anchors that mix promotions, and one moment of a moving run.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "Prior fitted, not measured"
+      },
+      {
+       "icon": "clock",
+       "label": "2.5 hours, two passes"
+      },
+      {
+       "icon": "people",
+       "label": "Anchors mix promotions"
+      },
+      {
+       "icon": "camera",
+       "label": "One moment of the run"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Where the model fits, and where not",
+     "caption": "Where the simulation fits: first reads and passes match, the held-out read less so, and it ignores what a generation discards.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Trials: 86 against 85"
+      },
+      {
+       "icon": "check",
+       "label": "Passes: 7%\nagainst 6%"
+      },
+      {
+       "icon": "cross",
+       "label": "Held out: 20%\nagainst 2 of 5"
+      },
+      {
+       "icon": "cross",
+       "label": "Ignores what is discarded"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. Still open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is still open",
+     "caption": "Still open: reads on dropped at a generation, no slot in the game, no check-in a trial, and the record on one Mac.",
+     "panels": [
+      {
+       "icon": "arrow",
+       "label": "Reads on still dropped"
+      },
+      {
+       "icon": "box",
+       "label": "No slot in the game"
+      },
+      {
+       "icon": "document",
+       "label": "No check-in a trial"
+      },
+      {
+       "icon": "disk",
+       "label": "Record on this Mac alone"
+      },
+      {
+       "icon": "bug",
+       "label": "A row that may crash"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Where each open item lives",
+     "caption": "UML use cases of what is open: the planner's drops, the game's missing slot and risky row, the old Orrery, one Mac.",
+     "system": "still open",
+     "actors": [
+      {
+       "id": "plan",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "orr",
+       "label": "the running Orrery",
+       "side": "left"
+      },
+      {
+       "id": "game",
+       "label": "the game",
+       "side": "right"
+      },
+      {
+       "id": "mac",
+       "label": "this Mac",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "drop",
+       "label": "Drops reads on at a generation"
+      },
+      {
+       "id": "rec",
+       "label": "Records per generation only"
+      },
+      {
+       "id": "old",
+       "label": "Needs reopening"
+      },
+      {
+       "id": "slot",
+       "label": "Has no slot for a net"
+      },
+      {
+       "id": "row",
+       "label": "Patch row may crash"
+      },
+      {
+       "id": "only",
+       "label": "Holds the only raw record"
+      }
+     ],
+     "links": [
+      [
+       "plan",
+       "drop"
+      ],
+      [
+       "plan",
+       "rec"
+      ],
+      [
+       "game",
+       "slot"
+      ],
+      [
+       "game",
+       "row"
+      ],
+      [
+       "orr",
+       "old"
+      ],
+      [
+       "mac",
+       "only"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "was 96% retired jobs, nearly all of which never ran.",
+   "note": "The table in Section IV-B does not give 96%. The jobs stopped with an overtaken generation, which never ran, are 2,124 of the bar's 2,429, which is 87%; all 2,270 stopped jobs (2,124 + 146) are 93%; and no group of the table's rows comes to 96%."
+  },
+  {
+   "find": "| 1 Nov 10:31 | w4616 | failed |",
+   "note": "Fig. 6, above, counts 8 promotions that became generations and 8 that failed, 16 asked; this table, the abstract and Section VIII count 7 failures of 14 asked, and seven generations. The two counts disagree."
+  },
+  {
+   "find": "so fixing them one failure at a time is slow: each costs a passed candidate.",
+   "note": "The table above names seven different tests across the seven failures, not six: one in each of five rows, and two in the row for w4616."
+  },
+  {
+   "find": "`a_fleet_crosses_a_bridge_in_file` and `a_switch_comes_back_and_a_slider_keeps_the_target`.",
+   "note": "The last of these three is also the test the table in Section IV-A shows stopping w1656 on 30 October, so it had already stopped a candidate."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "The grove fleet runs about 114 machine-hours",
+   "done": "nine methods, and the two that reach the game",
+   "next": "the history, and what was changed",
+   "icon": "flag"
+  },
+  {
+   "after": "> \"We want to write reports about each",
+   "done": "the first request, clause by clause",
+   "next": "the questions asked while it was written",
+   "icon": "speaker"
+  },
+  {
+   "after": "**Read it as a loop.**",
+   "done": "the loop from a draw to a commit",
+   "next": "the census, the loop's instrument",
+   "icon": "loop"
+  },
+  {
+   "after": "These tests are not catching bad brains.",
+   "done": "tests that pinned a default",
+   "next": "the patch, and the hunt for the rest",
+   "icon": "wrench"
+  },
+  {
+   "after": "Each generation discards every read",
+   "done": "what a new generation throws away",
+   "next": "a pass carried across a generation",
+   "icon": "arrow"
+  },
+  {
+   "after": "Everything else stays where you set it",
+   "done": "what was applied to the run",
+   "next": "why half an hour is out of reach",
+   "icon": "clock"
+  },
+  {
+   "after": "They are opposite in role",
+   "done": "a family vetoes, and crucible proposes",
+   "next": "the families as a bridged net's exam",
+   "icon": "shield"
+  },
+  {
+   "after": "A **check-in** is one proposal",
+   "done": "one record for each proposal",
+   "next": "netlets, small learned parts",
+   "icon": "document"
+  },
+  {
+   "after": "The whole record so far was packed and checked",
+   "done": "the whole record packed and checked",
+   "next": "where the record should be kept",
+   "icon": "disk"
+  },
+  {
+   "after": "**Explanations.** Every screen has",
+   "done": "an explanation on every screen",
+   "next": "the queue, the pictures and the column",
+   "icon": "eye"
+  }
+ ],
+ "update": "Later work changed parts of this story. The same day, 1 November, *Eight Named Minds* built two pieces that Sections VI, VII and XI found missing: the game now reads a transform, so a learned override can ship and moving the patch slider no longer stops a game; and a champion from crucible's GPU islands plays in real matches, through an adapter that builds its 35 inputs from what a tank can see, rather than through the clone Section VI-E proposed. *The Double Report*, also of 1 November, records that generations 1 to 4 were then undone by an anchor read on noise, after which an anchor must clear the proof's z of 3. On 2 November, *The Day's Difference* added a lint that fails any brain test asserting on the defaults without setting a weight by name, so the commonest promotion failure of Section IV-A cannot recur unnoticed, and a flag with which the game seats a learned net from a file as its bots. On 13 November, *Always Forward* found that the line had not gained since 6 November, and *Old Decisions, Reopened* set the ease and its ceiling both to 0.5, a held-out bar of z 2.5, so the ease no longer moves; made the first read 150 seeds instead of 55; and replaced the anchor reads with the yardstick."
+}

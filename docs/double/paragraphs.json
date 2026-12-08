@@ -1,0 +1,1488 @@
+[
+ {
+  "after": "The history answers a question nobody had asked.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The history, read plainly",
+    "caption": "Half of all promotions ever requested, 7 of 14, failed, every one at the unit tests and none at a family.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "7 of 14 failed"
+     },
+     {
+      "icon": "code",
+      "label": "All at unit tests"
+     },
+     {
+      "icon": "shield",
+      "label": "None at a family"
+     },
+     {
+      "icon": "wrench",
+      "label": "Six tests patched"
+     },
+     {
+      "icon": "check",
+      "label": "Then it passed"
+     }
+    ],
+    "kicker": "Part One · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "We moved the difficulty into thirteen values",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Difficulty a person can change",
+    "caption": "Thirteen values a person can change; two applied to the live run: ease 2.6 and a ceiling of 2.75.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Thirteen values"
+     },
+     {
+      "icon": "scale",
+      "label": "Ease 2.6"
+     },
+     {
+      "icon": "shield",
+      "label": "Ceiling 2.75"
+     },
+     {
+      "icon": "book",
+      "label": "Every screen explains"
+     },
+     {
+      "icon": "disk",
+      "label": "Every generation recorded"
+     }
+    ],
+    "kicker": "Part One · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "I see the Crucible GPU islands are their own",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Asked while it was written",
+    "caption": "The second request: crucible and the families, a difficulty adjuster, failing families, importing a net, mixing brains.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Crucible like families?"
+     },
+     {
+      "icon": "scale",
+      "label": "A difficulty adjuster?"
+     },
+     {
+      "icon": "cross",
+      "label": "Families failing?"
+     },
+     {
+      "icon": "net",
+      "label": "Import its net?"
+     },
+     {
+      "icon": "loop",
+      "label": "Compute both brains"
+     }
+    ],
+    "kicker": "Section I · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "The answers, in order: Section II",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where each answer is",
+    "caption": "The answers, in order: the connection, each method, the history, the values, families, one approach, storage, the screens.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "II: the connection"
+     },
+     {
+      "icon": "list",
+      "label": "III, IV: methods, history"
+     },
+     {
+      "icon": "scale",
+      "label": "V, VI: values, families"
+     },
+     {
+      "icon": "box",
+      "label": "VII, VIII: approach, storage"
+     },
+     {
+      "icon": "eye",
+      "label": "IX: the screens"
+     }
+    ],
+    "kicker": "Section I · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "**Read it as a loop.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A loop, not a line",
+    "caption": "Read it as a loop: nothing here trains a net; the search is a Monte Carlo experiment on a hand-written program.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Fit, census, commit"
+     },
+     {
+      "icon": "flag",
+      "label": "Commit: the baseline"
+     },
+     {
+      "icon": "dice",
+      "label": "A Monte Carlo experiment"
+     },
+     {
+      "icon": "code",
+      "label": "A hand-written program"
+     },
+     {
+      "icon": "cross",
+      "label": "No net trained"
+     }
+    ],
+    "kicker": "Section II · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "**The census is the instrument.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The census, the instrument",
+    "caption": "One seed, played three times; every bot a full brain; 15 minutes on eleven maps; a seed still swings 9.5 a seat.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "One seed, eleven maps"
+     },
+     {
+      "icon": "loop",
+      "label": "Each team: trial seat"
+     },
+     {
+      "icon": "robot",
+      "label": "Every bot a brain"
+     },
+     {
+      "icon": "clock",
+      "label": "15 minutes, 3 respawns"
+     },
+     {
+      "icon": "wave",
+      "label": "Swings 9.5 a seat"
+     }
+    ],
+    "kicker": "Section II · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "The patch is small edits to tests alone",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The patch: every test passes",
+    "caption": "With the patch, on a scratch copy and both failed candidates' values, the brain's tests: 134 passed, 0 failed.",
+    "unit": "tests",
+    "bars": [
+     {
+      "label": "Passed",
+      "value": 134
+     },
+     {
+      "label": "Failed",
+      "value": 0
+     }
+    ],
+    "kicker": "Section IV.A · test data"
+   }
+  ]
+ },
+ {
+  "after": "Because the failures keep finding new tests",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Every dial moved together",
+    "caption": "With the patch, all 107 dials moved +7% fail no test; moved −40% or +50%, they fail 5 and 3, left alone on purpose.",
+    "unit": "tests failed",
+    "bars": [
+     {
+      "label": "All dials −40%",
+      "value": 5
+     },
+     {
+      "label": "All dials +7%",
+      "value": 0
+     },
+     {
+      "label": "All dials +50%",
+      "value": 3
+     }
+    ],
+    "kicker": "Section IV.A · test data"
+   }
+  ]
+ },
+ {
+  "after": "**Applied, 1 November, at Paul's word",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Applied, then main did the rest",
+    "caption": "The patch went on main; the planner replayed the line on it and retried both candidates, and w4540 passed its tests.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "The patch on main"
+     },
+     {
+      "icon": "loop",
+      "label": "Line replayed on it"
+     },
+     {
+      "icon": "arrow",
+      "label": "Both candidates retried"
+     },
+     {
+      "icon": "star",
+      "label": "w4540 passes"
+     },
+     {
+      "icon": "flag",
+      "label": "Board marks blocked"
+     }
+    ],
+    "kicker": "Section IV.A · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "So a generation now carries what it would have lost.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Carrying a pass across",
+    "caption": "carry_passes takes up to three trials that passed on the replaced defaults, strongest first, and gives each one read.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Up to three passes"
+     },
+     {
+      "icon": "trophy",
+      "label": "Strongest first"
+     },
+     {
+      "icon": "arrow",
+      "label": "One read, new defaults"
+     },
+     {
+      "icon": "clock",
+      "label": "One generation back"
+     },
+     {
+      "icon": "check",
+      "label": "Chose w4424, w4398"
+     }
+    ],
+    "kicker": "Section IV.C · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "`tools/plans/difficulty-sim.py` now takes this game's noise",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The model against the run",
+    "caption": "The calibrated prior, N(−0.65, 0.45) at 9,000 seeds an hour, gives 86 trials an hour against 85 measured.",
+    "unit": "trials an hour",
+    "bars": [
+     {
+      "label": "Model",
+      "value": 86,
+      "note": "pass rate 7%"
+     },
+     {
+      "label": "Measured",
+      "value": 85,
+      "note": "pass rate 6%"
+     }
+    ],
+    "kicker": "Section V.A · test data"
+   }
+  ]
+ },
+ {
+  "after": "Raising the read-on limit from 0.5",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The read-on limit stays",
+    "caption": "Raising the read-on limit from 0.5 to 0.75 or 1.0 bought no gain at any ease, so it stays at 0.5.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Limit 0.5"
+     },
+     {
+      "icon": "arrow",
+      "label": "Tried 0.75, 1.0"
+     },
+     {
+      "icon": "cross",
+      "label": "No gain, any ease"
+     },
+     {
+      "icon": "check",
+      "label": "Stays at 0.5"
+     }
+    ],
+    "kicker": "Section V.A · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "**Ease now 2.6**, held z 0.40",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Applied at about 10:40",
+    "caption": "Ease now 2.6, held z 0.40, the fastest setting that gives up no gain; the ceiling down from 3.0 to 2.75.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Ease now 2.6"
+     },
+     {
+      "icon": "target",
+      "label": "Held z 0.40"
+     },
+     {
+      "icon": "shield",
+      "label": "Ceiling 2.75"
+     },
+     {
+      "icon": "cross",
+      "label": "At 3.0: half worse"
+     }
+    ],
+    "kicker": "Section V.B · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "**About half an hour is not reachable",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Minutes between generations",
+    "caption": "Thirty minutes needs an ease near 2.75 and a raised read-on limit, where gain falls to +1.2 a day; expect 35 to 50.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "Ease 2.6",
+      "value": 37
+     },
+     {
+      "label": "Ease 2.75,\nlimit raised",
+      "value": 30,
+      "note": "gain +1.2 a day"
+     }
+    ],
+    "note": "The honest expectation: 35 to 50 minutes.",
+    "kicker": "Section V.B · test data"
+   }
+  ]
+ },
+ {
+  "after": "The likeness points to the way to join them.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A cheaper first read",
+    "caption": "The families could read a bridged net in 33 seconds; a census first read takes 90 seconds, a held-out read about 13 minutes.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "Families",
+      "value": 33
+     },
+     {
+      "label": "First read",
+      "value": 90
+     },
+     {
+      "label": "Held-out read",
+      "value": 780,
+      "note": "about 13 minutes"
+     }
+    ],
+    "kicker": "Section VI.D · test data"
+   }
+  ]
+ },
+ {
+  "after": "Expect little at first.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Expect little at first",
+    "caption": "A clone learns to duel, and the census scores a whole game; its likeliest use is a patch or a role.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "A clone learns duels"
+     },
+     {
+      "icon": "chart",
+      "label": "Census: whole games"
+     },
+     {
+      "icon": "wrench",
+      "label": "Likeliest: a patch"
+     },
+     {
+      "icon": "person",
+      "label": "Or a role"
+     }
+    ],
+    "kicker": "Section VI.E · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "A **netlet** is a small learned part",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Netlets: small learned parts",
+    "caption": "A netlet: one job, a slot file and a manifest; the transform is the first, and a netlet that does nothing changes nothing.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "One job each"
+     },
+     {
+      "icon": "document",
+      "label": "Slot file, manifest"
+     },
+     {
+      "icon": "net",
+      "label": "Transform: 942 numbers"
+     },
+     {
+      "icon": "check",
+      "label": "Zeros change nothing"
+     },
+     {
+      "icon": "flag",
+      "label": "Promoted alone"
+     }
+    ],
+    "kicker": "Section VII.B · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "A net decision takes about 10 microseconds",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Computing both costs little",
+    "caption": "A net decision takes about 10 microseconds, so computing both costs little; each needs a game-side slot first.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "~10 µs a decision"
+     },
+     {
+      "icon": "cpu",
+      "label": "Both: cheap"
+     },
+     {
+      "icon": "lock",
+      "label": "Needs a game slot"
+     },
+     {
+      "icon": "key",
+      "label": "One slot unblocks all"
+     }
+    ],
+    "kicker": "Section VII.C · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "**Raw packs go on an SSD",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Raw packs, for a disc",
+    "caption": "pack bd25 writes what no earlier pack holds, closing each below a disc's size, with every file's sha256; verify reads all back.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "pack bd25"
+     },
+     {
+      "icon": "box",
+      "label": "Closes below a disc"
+     },
+     {
+      "icon": "list",
+      "label": "Manifest: every sha256"
+     },
+     {
+      "icon": "check",
+      "label": "verify reads back"
+     }
+    ],
+    "kicker": "Section VIII · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "The whole record so far was packed and checked",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Packed 9.7 to 1",
+    "caption": "3.82 GB and 173,018 files went into one 393 MB pack; the record grows about 0.9 GB a day raw, 95 MB packed.",
+    "unit": "MB",
+    "bars": [
+     {
+      "label": "Whole record, raw",
+      "value": 3820
+     },
+     {
+      "label": "One pack",
+      "value": 393
+     },
+     {
+      "label": "A day, raw",
+      "value": 900
+     },
+     {
+      "label": "A day, packed",
+      "value": 95
+     }
+    ],
+    "note": "Every file read back: 0 differences.",
+    "kicker": "Section VIII · test data"
+   }
+  ]
+ },
+ {
+  "after": "Those GitHub limits are as I know them",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Public code, private record",
+    "caption": "Orrery and treadcore are public, and the raw logs hold names and addresses: the record belongs in a private repository.",
+    "panels": [
+     {
+      "icon": "globe",
+      "label": "Orrery, treadcore: public"
+     },
+     {
+      "icon": "eye",
+      "label": "Logs: names, addresses"
+     },
+     {
+      "icon": "lock",
+      "label": "A private repository"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing sent anywhere"
+     }
+    ],
+    "kicker": "Section VIII · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "The manifest is what makes a disc trustworthy",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A disc, decades on",
+    "caption": "The manifest needs only tar and sha256sum; a 25 GB BD-R holds about eight months, and today's pack would fit on a CD.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Needs tar, sha256sum"
+     },
+     {
+      "icon": "disk",
+      "label": "BD-R: about 8 months"
+     },
+     {
+      "icon": "check",
+      "label": "Today's pack: a CD"
+     }
+    ],
+    "kicker": "Section VIII · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "**The queue says why.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The queue says why",
+    "caption": "Queue, Queued lists what is running and waiting, in order, each with a line on why it is there.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "Running and waiting"
+     },
+     {
+      "icon": "list",
+      "label": "A line on why"
+     },
+     {
+      "icon": "target",
+      "label": "Held-out: its bar"
+     },
+     {
+      "icon": "eye",
+      "label": "upcoming, drawn at last"
+     }
+    ],
+    "kicker": "Section IX.A · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "**The data has a picture.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The data has a picture",
+    "caption": "Flow draws the road with one real trial traced beneath; Timeline draws past and forecast; Values holds the buttons.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Flow: the road"
+     },
+     {
+      "icon": "graph",
+      "label": "A real trial traced"
+     },
+     {
+      "icon": "clock",
+      "label": "Timeline: past, forecast"
+     },
+     {
+      "icon": "gear",
+      "label": "Values: the buttons"
+     }
+    ],
+    "kicker": "Section IX.A · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "**A rearrangement.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One chapter, one column",
+    "caption": "The Pipeline had no key; now the chapter has one column: Fleet, Runs, Board, Flow, Timeline, Queued, Values.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Pipeline: no key"
+     },
+     {
+      "icon": "list",
+      "label": "Only a menu"
+     },
+     {
+      "icon": "queue",
+      "label": "Fleet, Runs, Board"
+     },
+     {
+      "icon": "graph",
+      "label": "Flow, Timeline, Queued"
+     },
+     {
+      "icon": "gear",
+      "label": "Values"
+     }
+    ],
+    "kicker": "Section IX.A · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "We removed none.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three merges: 27 to 24",
+    "caption": "None removed; three merges proposed: Algorhythm's Fleet tab, Net into Matrices, Flags with Keeper's alerts: 27 to 24.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Algorhythm's Fleet tab"
+     },
+     {
+      "icon": "net",
+      "label": "Net into Matrices"
+     },
+     {
+      "icon": "flag",
+      "label": "Flags, Keeper alerts"
+     },
+     {
+      "icon": "chart",
+      "label": "27 faces to 24"
+     }
+    ],
+    "kicker": "Section IX.B · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "The search has heuristics of its own",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The search's own heuristics",
+    "caption": "The search's heuristics: cheap reads first held; checks before expensive ones did not; lower bars give more only to a point.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Cheap reads first: yes"
+     },
+     {
+      "icon": "eye",
+      "label": "Reread unseen: yes"
+     },
+     {
+      "icon": "cross",
+      "label": "Checks first: no"
+     },
+     {
+      "icon": "graph",
+      "label": "Generations add: yes"
+     },
+     {
+      "icon": "scale",
+      "label": "Lower bars: partly"
+     }
+    ],
+    "kicker": "Section IX.C · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "**Generations 3 and 4 landed.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The carry's first case",
+    "caption": "r0074 promoted w4749, which holds the same values as w4616, the stopped candidate: the carry brought it across.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "r0074 promotes w4749"
+     },
+     {
+      "icon": "check",
+      "label": "Same values as w4616"
+     },
+     {
+      "icon": "arrow",
+      "label": "Carried across"
+     },
+     {
+      "icon": "chart",
+      "label": "Held out: +0.82"
+     }
+    ],
+    "kicker": "Section XIII · the big picture"
+   },
+   {
+    "kind": "bars",
+    "title": "The transform's true size",
+    "caption": "The transform has 942 numbers, not 918: four base senses joined its inputs on 30 October.",
+    "unit": "numbers",
+    "bars": [
+     {
+      "label": "Before 30 October",
+      "value": 918
+     },
+     {
+      "label": "With four base senses",
+      "value": 942
+     }
+    ],
+    "note": "3 × (153 + 3) + 3 = 471 a step, over 2 steps.",
+    "kicker": "Section XIII · test data"
+   }
+  ]
+ },
+ {
+  "after": "**What enters:** a weights file, a seed.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "In and out of a census",
+    "caption": "What enters: a weights file and a seed. What leaves: a score for each seat, in the seed's log.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Weights file, seed"
+     },
+     {
+      "icon": "tank",
+      "label": "brain_census plays"
+     },
+     {
+      "icon": "list",
+      "label": "A score a seat"
+     },
+     {
+      "icon": "document",
+      "label": "g-SEED.log"
+     }
+    ],
+    "kicker": "Section XIV.A · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "A seed's reading **d** is the trial team's",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A seed's reading, pooled",
+    "caption": "A seed's reading d is the trial team's mean score a seat less the baseline's; most of a map's luck cancels.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "Trial team's mean"
+     },
+     {
+      "icon": "scale",
+      "label": "Less the baseline's"
+     },
+     {
+      "icon": "map",
+      "label": "Same start: luck cancels"
+     },
+     {
+      "icon": "chart",
+      "label": "pool.sh: d, se, z"
+     }
+    ],
+    "kicker": "Section XIV.B · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "A seed still swings about 9.5 a seat, so 55",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "w4540's first read",
+    "caption": "A seed swings about 9.5 a seat, so 55 seeds have an error near 1.27; w4540's first census read +0.28 ± 1.11.",
+    "panels": [
+     {
+      "icon": "wave",
+      "label": "Swing: 9.5 a seat"
+     },
+     {
+      "icon": "chart",
+      "label": "55 seeds: error ~1.27"
+     },
+     {
+      "icon": "target",
+      "label": "w4540: +0.28 ± 1.11"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing yet"
+     }
+    ],
+    "kicker": "Section XIV.B · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "The top of a curve says where that dial",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Ways to propose",
+    "caption": "The fit proposes its sure tops, a Thompson draw, or a screen at half or double; A/B flips switches; w4540 came from A/B.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "best: sure tops"
+     },
+     {
+      "icon": "dice",
+      "label": "sample-N: Thompson"
+     },
+     {
+      "icon": "search",
+      "label": "screen: half, double"
+     },
+     {
+      "icon": "gear",
+      "label": "ab_trials: other versions"
+     },
+     {
+      "icon": "tank",
+      "label": "w4540: bio square"
+     }
+    ],
+    "kicker": "Section XIV.D · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "RANGES holds every proposal inside its limits",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Limits and decrees",
+    "caption": "RANGES holds every proposal inside its limits, and a person's decree, min equal to max, is never searched.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "RANGES: the limits"
+     },
+     {
+      "icon": "lock",
+      "label": "Decree: min = max"
+     },
+     {
+      "icon": "cross",
+      "label": "Never searched"
+     }
+    ],
+    "kicker": "Section XIV.D · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "**This is the moment data becomes an instruction.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Data becomes an instruction",
+    "caption": "The commit says why; every machine builds it; it stays on the line until the proof reads it z 3 past main.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "bio 0.0 → 3.0"
+     },
+     {
+      "icon": "document",
+      "label": "The commit says why"
+     },
+     {
+      "icon": "server",
+      "label": "Every machine builds"
+     },
+     {
+      "icon": "flag",
+      "label": "The next baseline"
+     },
+     {
+      "icon": "lock",
+      "label": "Main after proof"
+     }
+    ],
+    "kicker": "Section XIV.G · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "Worked through, leaving out those last terms:",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Two enemies, scored",
+    "caption": "Enemy A, 8 tiles away at armor 40, scores 3.98; enemy B, 25 tiles away at full armor, scores 0.75.",
+    "unit": "score",
+    "bars": [
+     {
+      "label": "Enemy A",
+      "value": 3.98,
+      "note": "8 tiles, armor 40"
+     },
+     {
+      "label": "Enemy B",
+      "value": 0.75,
+      "note": "25 tiles, armor 100"
+     }
+    ],
+    "kicker": "Section XIV.H · test data"
+   }
+  ]
+ },
+ {
+  "after": "A wins by far.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "No flicker between targets",
+    "caption": "A challenger must beat the held target by 15% two thinks in a row, so a bot does not flicker between targets.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "A small lead?"
+     },
+     {
+      "icon": "scale",
+      "label": "Beat it by 15%"
+     },
+     {
+      "icon": "clock",
+      "label": "Two thinks running"
+     },
+     {
+      "icon": "check",
+      "label": "No flicker"
+     },
+     {
+      "icon": "graph",
+      "label": "Found by the fit"
+     }
+    ],
+    "kicker": "Section XIV.H · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "With a square wave the mood takes four values",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Temperament from a wave",
+    "caption": "Some moments a bot presses and some moments it holds; the census read +0.39, inside two errors: a generation, not a proof.",
+    "panels": [
+     {
+      "icon": "wave",
+      "label": "Mood: four values"
+     },
+     {
+      "icon": "tank",
+      "label": "Some moments: presses"
+     },
+     {
+      "icon": "shield",
+      "label": "Some moments: holds"
+     },
+     {
+      "icon": "chart",
+      "label": "+0.39: not proof"
+     },
+     {
+      "icon": "arrow",
+      "label": "Next: bio_amount 0.18"
+     }
+    ],
+    "kicker": "Section XIV.I · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "`Command` is the whole vocabulary a brain has",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A brain can only order",
+    "caption": "Command is a brain's whole vocabulary; rules or net, the simulator judges all alike, so a brain cannot cheat.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Move, Stop, FireDirect"
+     },
+     {
+      "icon": "robot",
+      "label": "Rules or net"
+     },
+     {
+      "icon": "scale",
+      "label": "Judged alike"
+     },
+     {
+      "icon": "lock",
+      "label": "No cheating"
+     }
+    ],
+    "kicker": "Section XIV.J · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "That is 143x64 + 64 + 64x64",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "16,431 numbers, quickly",
+    "caption": "16,431 numbers, on the Net screen as three pictures; a decision takes about 10 microseconds, five times a second.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "16,431 numbers"
+     },
+     {
+      "icon": "eye",
+      "label": "Net screen: three pictures"
+     },
+     {
+      "icon": "clock",
+      "label": "About 10 µs"
+     },
+     {
+      "icon": "loop",
+      "label": "Five times a second"
+     }
+    ],
+    "kicker": "Section XV.B · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "The red ticks are why those numbers need care",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Copying is not playing",
+    "caption": "Guessing the commonest choice nearly matches mortar, drone and lead; the learned tank reads about 20 a seat behind.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Commonest guess: close"
+     },
+     {
+      "icon": "check",
+      "label": "Drive, gun: learned"
+     },
+     {
+      "icon": "tank",
+      "label": "~20 a seat behind"
+     },
+     {
+      "icon": "cross",
+      "label": "Seen only good times"
+     }
+    ],
+    "kicker": "Section XV.D · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "All zeros is the brain exactly as it was.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Starting just past the gate",
+    "caption": "It starts just past the gate, at b[2] = 0.6 (tanh 0.6 is 0.54), moving nothing; the census reads the risk.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "All zeros: unchanged"
+     },
+     {
+      "icon": "gear",
+      "label": "b[2] = 0.6"
+     },
+     {
+      "icon": "graph",
+      "label": "tanh 0.6 = 0.54"
+     },
+     {
+      "icon": "lock",
+      "label": "Moves nothing yet"
+     },
+     {
+      "icon": "scale",
+      "label": "Census reads the risk"
+     }
+    ],
+    "kicker": "Section XV.F · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "Its 942 numbers cannot be fitted by a curve",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "SPSA: one question a step",
+    "caption": "SPSA: one random direction s, a census of θ + c s against θ − c s, and one small step.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "One random direction"
+     },
+     {
+      "icon": "scale",
+      "label": "Plus against minus"
+     },
+     {
+      "icon": "chart",
+      "label": "One census"
+     },
+     {
+      "icon": "arrow",
+      "label": "One small step"
+     }
+    ],
+    "kicker": "Section XV.F · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "A read of d = +2 at step 1",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A slow road",
+    "caption": "A read of +2 at step 1 moves each number about 0.0055; steps read −3.72 to +4.97 with errors near 2: noise.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "d = +2: 0.0055"
+     },
+     {
+      "icon": "wave",
+      "label": "−3.72 to +4.97"
+     },
+     {
+      "icon": "chart",
+      "label": "Errors near 2: noise"
+     },
+     {
+      "icon": "clock",
+      "label": "Thirty steps: slow"
+     }
+    ],
+    "kicker": "Section XV.F · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "Every 5 generations the champion joins",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Keeping crucible honest",
+    "caption": "A hall of fame every 5 generations, champions swapped between islands, and an exam against a ladder of milestones.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "Hall of fame"
+     },
+     {
+      "icon": "globe",
+      "label": "Islands swap champions"
+     },
+     {
+      "icon": "target",
+      "label": "Exam: a milestone ladder"
+     },
+     {
+      "icon": "lightning",
+      "label": "Fast, in its world"
+     },
+     {
+      "icon": "arrow",
+      "label": "Next report: treadcore"
+     }
+    ],
+    "kicker": "Section XV.G · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "A button that can do harm asks twice",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Harm asks twice",
+    "caption": "A button that can do harm asks twice; nothing is lost if Orrery closes: the keeper, jobs and tmux sessions go on.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "First press: new words"
+     },
+     {
+      "icon": "check",
+      "label": "Second press acts"
+     },
+     {
+      "icon": "laptop",
+      "label": "Orrery closes"
+     },
+     {
+      "icon": "server",
+      "label": "Keeper, jobs run on"
+     }
+    ],
+    "kicker": "Section XVI.E · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "**A written tip, in over forty places:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two levels of tip",
+    "caption": "A written tip in over forty places, its lines in a closure; for everything else, the whole row shown in full.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Tips: 40+ places"
+     },
+     {
+      "icon": "code",
+      "label": "Lines in a closure"
+     },
+     {
+      "icon": "list",
+      "label": "The row: cut text"
+     },
+     {
+      "icon": "eye",
+      "label": "Shown in full"
+     }
+    ],
+    "kicker": "Section XVIII · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "Sessions' terminals have no tips",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Cheap, on top, inside",
+    "caption": "One rectangle test a thing drawn; the tip draws last, on top, turns at the window's edge, and five tests prove it.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Terminals: no tips"
+     },
+     {
+      "icon": "target",
+      "label": "One rectangle test"
+     },
+     {
+      "icon": "star",
+      "label": "Draws last, on top"
+     },
+     {
+      "icon": "map",
+      "label": "Turns at the edge"
+     },
+     {
+      "icon": "check",
+      "label": "Five tests prove it"
+     }
+    ],
+    "kicker": "Section XVIII · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "Where to see the fleet's work in play",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The fleet's work, in play",
+    "caption": "Every bot runs weights.rs; Space, then U, opens a row for every weight and switch; profiles load a raider or a castle-builder.",
+    "panels": [
+     {
+      "icon": "robot",
+      "label": "Every bot: weights.rs"
+     },
+     {
+      "icon": "key",
+      "label": "Space, then U"
+     },
+     {
+      "icon": "list",
+      "label": "A row a weight"
+     },
+     {
+      "icon": "document",
+      "label": "profiles/: raider, builder"
+     },
+     {
+      "icon": "arrow",
+      "label": "Styles: next report"
+     }
+    ],
+    "kicker": "Section XIX · the big picture"
+   }
+  ]
+ },
+ {
+  "after": "**Open:** the Terrain's reads",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What is still open",
+    "caption": "Open: the Terrain's reads, the Runs line's words, the retired jobs, a certificate warning; the game's slots since built.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Terrain's reads"
+     },
+     {
+      "icon": "document",
+      "label": "Runs line's words"
+     },
+     {
+      "icon": "chart",
+      "label": "2,302 retired jobs"
+     },
+     {
+      "icon": "key",
+      "label": "Certificate warning"
+     },
+     {
+      "icon": "check",
+      "label": "Slots: since built"
+     }
+    ],
+    "kicker": "Section XX · the big picture"
+   }
+  ]
+ }
+]

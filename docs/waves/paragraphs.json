@@ -1,0 +1,676 @@
+[
+ {
+  "after": "Periods are unchanged, at 60, 73 and 86 s",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The three wave periods",
+    "caption": "Periods are unchanged, at 60, 73 and 86 seconds: Paul confirmed those.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "Wave 1",
+      "value": 60
+     },
+     {
+      "label": "Wave 2",
+      "value": 73
+     },
+     {
+      "label": "Wave 3",
+      "value": 86
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**It does what it was built to do.**",
+  "diagrams": [
+   {
+    "kind": "line",
+    "title": "The sign flips the effect",
+    "caption": "Pressing on each entry's own wave: 14.0 to 18.6 points less at +0.5, and 16.1 to 17.5 more at −0.5.",
+    "x_label": "matrix entry",
+    "y_label": "pressing, points",
+    "series": [
+     {
+      "label": "press_1",
+      "points": [
+       [
+        -0.5,
+        17.5
+       ],
+       [
+        0.5,
+        -14.0
+       ]
+      ]
+     },
+     {
+      "label": "press_2",
+      "points": [
+       [
+        -0.5,
+        16.1
+       ],
+       [
+        0.5,
+        -15.1
+       ]
+      ]
+     },
+     {
+      "label": "press_3",
+      "points": [
+       [
+        -0.5,
+        16.7
+       ],
+       [
+        0.5,
+        -18.6
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**It also shows two things I had wrong",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "More careful, not bolder",
+    "caption": "The mood makes a tank more careful at its high, not bolder, though earlier reports wrote how bold.",
+    "panels": [
+     {
+      "icon": "wave",
+      "label": "Mood at its high"
+     },
+     {
+      "icon": "people",
+      "label": "More massing"
+     },
+     {
+      "icon": "shield",
+      "label": "More careful"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A spill onto neighboring waves",
+    "caption": "A smaller effect on neighboring waves, about 4 to 7 points, appears in several rows; uneven overlap is not tested.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Own wave: large"
+     },
+     {
+      "icon": "wave",
+      "label": "Neighbors: 4 to 7"
+     },
+     {
+      "icon": "search",
+      "label": "Overlap? Not tested"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Whether it wins is a different question",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "No sign of winning yet",
+    "caption": "Kills and deaths show no pattern to trust; scored over 400 seeds, the mood reads −0.58 at 0.25 and +0.38 at 1.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Kills, deaths: no pattern"
+     },
+     {
+      "icon": "scale",
+      "label": "Mood 0.25:\n−0.58 ± 0.44"
+     },
+     {
+      "icon": "scale",
+      "label": "Mood 1:\n+0.38 ± 0.46"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The retreat row, damped",
+    "caption": "The retreat row is damped: w_smooth at 0.05 lets through only 5% of retreat_armor.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Asked",
+      "value": 100
+     },
+     {
+      "label": "Let through",
+      "value": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Same data as `bc2`, 52 million samples",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One training at each width",
+    "caption": "Same data as bc2, 52 million samples from 1,260 seeds, one training at each width, on calber.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "52 million samples"
+     },
+     {
+      "icon": "dice",
+      "label": "1,260 seeds"
+     },
+     {
+      "icon": "brain",
+      "label": "32, 64, 128 wide"
+     },
+     {
+      "icon": "server",
+      "label": "Once each, calber"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "Agreement by width",
+    "caption": "Drive and gun agreement rise a little at each width, a small steady gain with no sharp knee.",
+    "x_label": "width",
+    "y_label": "agreement, %",
+    "series": [
+     {
+      "label": "Drive",
+      "points": [
+       [
+        32,
+        67.1
+       ],
+       [
+        64,
+        67.7
+       ],
+       [
+        128,
+        68.7
+       ]
+      ]
+     },
+     {
+      "label": "Gun",
+      "points": [
+       [
+        32,
+        64.6
+       ],
+       [
+        64,
+        65.7
+       ],
+       [
+        128,
+        66.4
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "This data is from an older game.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "An older game, newer tests",
+    "caption": "This data is from an older game; future tests record new matches.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "An older game"
+     },
+     {
+      "icon": "film",
+      "label": "New matches recorded"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The lanes were never idle, so depth was all waiting.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A read-on's minutes",
+    "caption": "A read-on waited a median 10.2 minutes to run for 1.5: the lanes were never idle, so depth was all waiting.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "Wait",
+      "value": 10.2
+     },
+     {
+      "label": "Run",
+      "value": 1.5
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Order, not ratio",
+    "caption": "The queue's order was first come, so the fix is order: changing the share of trial kinds would not have helped.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "First come"
+     },
+     {
+      "icon": "star",
+      "label": "Read-ons go first"
+     },
+     {
+      "icon": "cross",
+      "label": "Share of kinds: no help"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Machine speed differs 4.5 times",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Seconds a seed",
+    "caption": "Machine speed differs 4.5 times: 1.4 seconds a seed on macmini against 6.2 on columbia.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "macmini",
+      "value": 1.4
+     },
+     {
+      "label": "columbia",
+      "value": 6.2
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A slow machine holds the proof",
+    "caption": "A 400-seed job on columbia took 38 minutes, and a slow machine in a long read was the last to build a new commit.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "columbia: 38 minutes"
+     },
+     {
+      "icon": "wrench",
+      "label": "Last to build"
+     },
+     {
+      "icon": "clock",
+      "label": "The proof waits"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Those after-numbers are few",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "CPU jobs an hour",
+    "caption": "Throughput is within noise of before: 119 CPU jobs an hour before, 115 after.",
+    "bars": [
+     {
+      "label": "Before",
+      "value": 119
+     },
+     {
+      "label": "After",
+      "value": 115
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What has shown something goes first",
+    "caption": "New trials still wait 10 minutes, since read-ons now go past them, and that is the point.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "New trials: 10 min"
+     },
+     {
+      "icon": "star",
+      "label": "Read-ons go past"
+     },
+     {
+      "icon": "check",
+      "label": "That is the point"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**One real waste is not a queue:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A card doing nothing",
+    "caption": "boburner-cuda, a GTX 1070 Ti, has done nothing since 07:55 because Crucible is switched off there: a setting, left for a person.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "GTX 1070 Ti"
+     },
+     {
+      "icon": "clock",
+      "label": "Idle since 07:55"
+     },
+     {
+      "icon": "power",
+      "label": "Crucible switched off"
+     },
+     {
+      "icon": "person",
+      "label": "Left for a person"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Not done:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not done",
+    "caption": "Not done: the rest of the first round's trials, a boldness output, and two flaky sftp tests that fail one run in three.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "The round's other trials"
+     },
+     {
+      "icon": "brain",
+      "label": "A boldness output"
+     },
+     {
+      "icon": "bug",
+      "label": "Flaky sftp: 1 in 3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Paul: \"Can we get a little less noise in promotions?\"",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Noise in the day's generations",
+    "caption": "The day's thirteen generations held a switch off at +0.10 and back on at +0.08.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Switch off: +0.10"
+     },
+     {
+      "icon": "flag",
+      "label": "Back on: +0.08"
+     },
+     {
+      "icon": "loop",
+      "label": "Worth nothing"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "base_r, one generation to the next",
+    "caption": "base_r went 16, 32, 8 and 6.15 in the day's generations.",
+    "bars": [
+     {
+      "label": "Step 1",
+      "value": 16
+     },
+     {
+      "label": "Step 2",
+      "value": 32
+     },
+     {
+      "label": "Step 3",
+      "value": 8
+     },
+     {
+      "label": "Step 4",
+      "value": 6.15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Commit messages now say what changed against the line",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Commits say what moved",
+    "caption": "Commit messages now say what changed against the line, not main's checkout, and a candidate kept back carries a flag that says why.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Against the line"
+     },
+     {
+      "icon": "cross",
+      "label": "No more \"no change\""
+     },
+     {
+      "icon": "flag",
+      "label": "A flag says why"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A `bio` trial lands by the same rules,**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The waves stay off for now",
+    "caption": "A bio trial lands by the same rules, so the waves stay off until one gains 0.25 a seat.",
+    "panels": [
+     {
+      "icon": "wave",
+      "label": "Waves off"
+     },
+     {
+      "icon": "dice",
+      "label": "A bio trial"
+     },
+     {
+      "icon": "scale",
+      "label": "Gains 0.25 a seat?"
+     },
+     {
+      "icon": "check",
+      "label": "Then it lands"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Paul: \"Maybe we need to focus on fixing the desire to build.\"",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A count of building",
+    "caption": "Paul asked about the desire to build, and a temporary count read 198 plays on all eleven maps.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "The desire to build"
+     },
+     {
+      "icon": "list",
+      "label": "A temporary count"
+     },
+     {
+      "icon": "map",
+      "label": "198 plays, 11 maps"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Where a squad's time goes",
+    "caption": "Squad time on construction is 6%, against 13% going home.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Construction",
+      "value": 6
+     },
+     {
+      "label": "Going home",
+      "value": 13
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Two dials, read at 400 seeds on the line",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Built, a team",
+    "caption": "Built, a team: crew_stay +0.22, cycle_all +1.53, and both together +3.16.",
+    "bars": [
+     {
+      "label": "crew_stay",
+      "value": 0.22
+     },
+     {
+      "label": "cycle_all",
+      "value": 1.53
+     },
+     {
+      "label": "Both",
+      "value": 3.16
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Road, a team",
+    "caption": "Road, a team: crew_stay +0.07, cycle_all +1.50, and both together +2.14.",
+    "bars": [
+     {
+      "label": "crew_stay",
+      "value": 0.07
+     },
+     {
+      "label": "cycle_all",
+      "value": 1.5
+     },
+     {
+      "label": "Both",
+      "value": 2.14
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Both together build 18% more",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Kills less deaths, a seat",
+    "caption": "crew_stay alone reads worse in fights, the pair better, and the score does not show a gain.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "crew_stay: −0.15"
+     },
+     {
+      "icon": "tank",
+      "label": "cycle_all: +0.14"
+     },
+     {
+      "icon": "people",
+      "label": "Both: +0.19"
+     },
+     {
+      "icon": "trophy",
+      "label": "Score: no gain"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Low fortify costs building",
+    "caption": "The same count on the line reads about 18 built against 22 before w5525, from different builds: a rough size.",
+    "bars": [
+     {
+      "label": "Before w5525",
+      "value": 22,
+      "note": "about"
+     },
+     {
+      "label": "With 0.375",
+      "value": 18,
+      "note": "about"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "python3 -I tools/temperament.py $Q",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three commands to repeat it",
+    "caption": "temperament.py draws every grid, board-check.py the rounds, the watch and long reads, and fleet-tune.py sets any option.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Every grid"
+     },
+     {
+      "icon": "list",
+      "label": "Rounds, watch, long reads"
+     },
+     {
+      "icon": "gear",
+      "label": "Any option"
+     }
+    ]
+   }
+  ]
+ }
+]

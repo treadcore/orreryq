@@ -184,12 +184,19 @@ def main():
     screens()
     game()
     bits()
+    out_md = os.path.join(DOCS, "double-lab-report.md")
+    # The report now carries its form (7 December): assembling it again would wipe the diagrams, bridges,
+    # corrections and update that form.py placed in it. Say so, and write nothing, unless asked to (--again).
+    import sys
+    if os.path.exists(out_md) and "<!-- form:front -->" in open(out_md).read() and "--again" not in sys.argv:
+        print("double.py: docs/double-lab-report.md has its form; not written again (pass --again to replace it)")
+        return
     one = open(os.path.join(DOCS, "whole-line-lab-report.md")).read()
     # Part One from its Abstract on, the abstract made a section of its own.
     body = one[one.index("## Abstract"):].replace("## Abstract\n", "## Part One: The Whole Line\n\n*How the fleet's work reaches treadcore. Published as its own report the same day; here whole.*\n", 1)
     two = open(os.path.join(DOCS, "double", "part-two.md")).read()
     head = open(os.path.join(DOCS, "double", "front.md")).read()
-    open(os.path.join(DOCS, "double-lab-report.md"), "w").write(head + "\n" + body + "\n---\n\n" + two)
+    open(out_md, "w").write(head + "\n" + body + "\n---\n\n" + two)
     print("double-lab-report.md written")
 
 

@@ -1,0 +1,1613 @@
+{
+ "name": "waves",
+ "category": "the-brain",
+ "series_title": "Waves, Width and Waiting, Measured",
+ "one_line": "How three slow waves of mood move a tank's stances but not yet its score, why the net need not be wider yet, and how putting read-ons first cut a winner's wait from 57 minutes to 25.",
+ "prereqs": [
+  "algorhythm",
+  "whole-line",
+  "fortify"
+ ],
+ "keywords": [
+  "biorhythms",
+  "temperament matrix",
+  "phase folding",
+  "negative control",
+  "net width",
+  "queueing",
+  "critical path",
+  "promotion noise"
+ ],
+ "tldr": "The waves reach behavior: a matrix of twelve dials moves a stance on its own wave by up to 18 points of fights, with no sign yet that it wins, and a net of 128 beats 64 by only 0.85 points of agreement, under the bar of 1.0. The line was held up by waiting in the queue, not by the machines: with read-ons first, a winner's first read to pass fell from 57 minutes to 25.",
+ "question": "Do the slow waves reach what the tanks do, does the net need to be wider, and what holds up the line: the machines or the queue?",
+ "summary": "Three questions were measured on the evening of 1 November. A census log now folds what the trial team does into eight bins of each wave's phase, read less a control in which the waves drive nothing (+0.00 ± 0.00 over 400 seeds). The mood at full strength makes a tank more careful at its high, not bolder: massing rises by 3.8 to 5.9 points of fights. A matrix of twelve dials, three waves by four dials, moves the stance it should on its own wave, and the entry's sign flips the effect: temper_press_3 reads −18.6 at +0.5 and +16.7 at −0.5. Whether it wins is not shown: scored over 400 seeds, the mood reads −0.58 ± 0.44 at 0.25 and +0.38 ± 0.46 at 1. On 52 million samples, a net 128 wide agrees 0.85 points more than one 64 wide, under the bar of 1.0 set before reading. The lanes were never idle; read-ons waited a median 10.2 minutes behind new trials. With read-ons first and long reads on fast machines, a read-on's wait fell to 0.7 minutes and a winner's first read to pass from 57 minutes to 25, on three winners. A proof passed at z 3.51 (+1.43 ± 0.41 over 800 seeds), and main moved for the first time since the line began, carrying w_pos_fortify 1.5. Later that evening, three rules cut noisy generations (of the day's thirteen, four would have landed), and that night two building dials together built 3.16 more a team and laid 2.14 more road.",
+ "passes": [
+  {
+   "text": "Our toy tanks have moods that rise and fall slowly, like three waves at the beach, each a different length. We wanted to know three things. First, do the waves change what a tank does? Yes. We added twelve little knobs: turn one, and a tank charges more, or less, when its own wave is high. The mood itself made tanks more careful, not braver. But nobody can tell yet whether any of it helps a tank win. Second, does the tank's brain need to be bigger? Not yet: a brain twice as wide copied its teacher only a tiny bit better. Third, why was everything slow? The computers were never resting; the good ideas were standing in line behind ideas that had shown nothing. Now the good ideas go first, and they are answered more than twice as fast.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three questions in one evening",
+     "caption": "The big picture: slow waves of mood, a brain that might be wider, and a line of ideas waiting, each asked and answered.",
+     "panels": [
+      {
+       "icon": "wave",
+       "label": "Slow waves of mood"
+      },
+      {
+       "icon": "tank",
+       "label": "Do tanks act differently?"
+      },
+      {
+       "icon": "brain",
+       "label": "A wider brain?"
+      },
+      {
+       "icon": "queue",
+       "label": "Why the waiting?"
+      },
+      {
+       "icon": "check",
+       "label": "Good ideas go first"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the knobs did, and did not do",
+     "caption": "A second picture: a knob turned one way makes a tank charge less on its wave, turned the other way more, and no win shows yet.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Turn a knob one way"
+      },
+      {
+       "icon": "tank",
+       "label": "Charges less on its wave"
+      },
+      {
+       "icon": "gear",
+       "label": "Turn it the other way"
+      },
+      {
+       "icon": "tank",
+       "label": "Charges more"
+      },
+      {
+       "icon": "trophy",
+       "label": "Wins? Not shown yet"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Treadcore's tanks run on rules with dials, and three slow waves, of 60, 73 and 86 seconds, can swing those dials over a match. Three things were built and measured on 1 November. A census log folds what the trial team does over each wave's phase, read less a control in which the waves drive nothing. A matrix of twelve dials, three waves by four dials (engaging, pressing, retreating and long shots), ties each wave to each dial; all start at zero, and the Temper tab shows the grid. The width test trained the imitation net at 32, 64 and 128 on the same 52 million samples and asked how often each agrees with the moves it learned from. And the queue's own log showed where a winning trial's 57 minutes went: ten-minute waits before each read-on. Read-ons now go first, long reads go to fast machines, and a proof moved main at z 3.51.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the waves, the width test and the queue",
+     "caption": "UML use cases, the outside: Paul, the planner and the fleet, and what each uses the evening's three tests for.",
+     "system": "orrery and treadcore, 1 November",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet's lanes",
+       "side": "right"
+      },
+      {
+       "id": "calber",
+       "label": "calber",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "temper",
+       "label": "Read the Temper tab"
+      },
+      {
+       "id": "options",
+       "label": "Set Long run options"
+      },
+      {
+       "id": "entry",
+       "label": "Ask a matrix entry"
+      },
+      {
+       "id": "census",
+       "label": "Fold a census by phase"
+      },
+      {
+       "id": "width",
+       "label": "Train 32, 64 and 128"
+      },
+      {
+       "id": "queue",
+       "label": "Order the queue"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "temper"
+      ],
+      [
+       "paul",
+       "options"
+      ],
+      [
+       "planner",
+       "entry"
+      ],
+      [
+       "planner",
+       "queue"
+      ],
+      [
+       "fleet",
+       "census"
+      ],
+      [
+       "calber",
+       "width"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a wave to one cell of the grid",
+     "caption": "UML activity, one level in: a wave moves a dial, the census log folds the stances by phase, and the cell is read less the control.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a match",
+       "kind": "start"
+      },
+      {
+       "id": "w",
+       "label": "waves at their phase",
+       "sub": "60, 73, 86 s",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "the matrix moves a dial",
+       "sub": "12 entries",
+       "kind": "action"
+      },
+      {
+       "id": "f",
+       "label": "census log folds the stances",
+       "sub": "8 phase bins",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "high less low, less control",
+       "kind": "action"
+      },
+      {
+       "id": "q",
+       "label": "past two errors?",
+       "kind": "decision"
+      },
+      {
+       "id": "y",
+       "label": "an effect on its wave",
+       "kind": "action"
+      },
+      {
+       "id": "n",
+       "label": "read as chance",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "one cell",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "y",
+       "label": "yes"
+      },
+      {
+       "from": "q",
+       "to": "n",
+       "label": "no"
+      },
+      {
+       "from": "y",
+       "to": "e"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Each matrix row sets its dial as d′ = d × (1 + Σ (mᵢ × wᵢ)), held between d ÷ 4 and 4d, where d is the dial's value, mᵢ the entry for wave i and wᵢ that wave's value. A cell reads c = (H − L) − C, where H and L are a behavior at the wave's high and low, and C the control's reading. The sign flips the effect: temper_press_3 reads −18.6 at m = +0.5 and +16.7 at m = −0.5. For width, Δ = (Δd + Δg) ÷ 2 = (1.0 + 0.7) ÷ 2 = 0.85, under the bar of 1.0, with Δd and Δg the gains on drive and gun. A winner's time is T = Σ (Wᵢ + Rᵢ), over its reads' waits W and runs R: a read-on's median W was 10.2 minutes, its R 1.5. The proof read z = μ ÷ se, with μ +1.43 and se 0.41: z 3.51.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, and what each hands the next",
+     "caption": "UML components, two levels in: the waves and the matrix feed the census, its log feeds the Temper tab, and the planner orders the queue.",
+     "system": "the evening's parts",
+     "parts": [
+      {
+       "id": "waves",
+       "label": "three waves",
+       "sub": "bio, 60, 73, 86 s"
+      },
+      {
+       "id": "matrix",
+       "label": "the matrix",
+       "sub": "temper_*, 12 dials"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "sub": "read-ons first"
+      },
+      {
+       "id": "lanes",
+       "label": "the fleet's lanes",
+       "sub": "census reads"
+      },
+      {
+       "id": "log",
+       "label": "census log",
+       "sub": "8 phase bins"
+      },
+      {
+       "id": "tab",
+       "label": "Temper tab",
+       "sub": "temperament.py"
+      }
+     ],
+     "links": [
+      {
+       "from": "waves",
+       "to": "matrix",
+       "label": "phase"
+      },
+      {
+       "from": "matrix",
+       "to": "lanes",
+       "label": "dials"
+      },
+      {
+       "from": "planner",
+       "to": "lanes",
+       "label": "jobs"
+      },
+      {
+       "from": "lanes",
+       "to": "log",
+       "label": "plays"
+      },
+      {
+       "from": "log",
+       "to": "tab",
+       "label": "folds"
+      }
+     ],
+     "formulas": [
+      [
+       "d′ = d × (1 + Σ (mᵢ × wᵢ)), in [d ÷ 4, 4d]",
+       "a dial moved by the waves, held in bounds"
+      ],
+      [
+       "c = (H − L) − C",
+       "a cell: high less low, less the control"
+      ],
+      [
+       "Δ = (1.0 + 0.7) ÷ 2 = 0.85 < 1.0",
+       "128 over 64, drive and gun, under the bar"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A winner's road through the queue",
+     "caption": "UML sequence, the innermost level: a winner's read-on waited behind new trials, then went first, and a proof moved main.",
+     "lifelines": [
+      {
+       "id": "planner",
+       "label": "planner"
+      },
+      {
+       "id": "queue",
+       "label": "queue"
+      },
+      {
+       "id": "lane",
+       "label": "a lane"
+      },
+      {
+       "id": "main",
+       "label": "main"
+      }
+     ],
+     "messages": [
+      {
+       "from": "planner",
+       "to": "queue",
+       "label": "new trials, first come"
+      },
+      {
+       "from": "planner",
+       "to": "queue",
+       "label": "a winner's read-on"
+      },
+      {
+       "from": "queue",
+       "to": "lane",
+       "label": "trials first"
+      },
+      {
+       "from": "lane",
+       "to": "queue",
+       "label": "read-on waits 10.2 min",
+       "reply": true
+      },
+      {
+       "from": "planner",
+       "to": "queue",
+       "label": "read-ons go first"
+      },
+      {
+       "from": "queue",
+       "to": "lane",
+       "label": "read-on after 0.7 min"
+      },
+      {
+       "from": "lane",
+       "to": "planner",
+       "label": "passed: 25 min, not 57",
+       "reply": true
+      },
+      {
+       "from": "planner",
+       "to": "main",
+       "label": "proof: z 3.51"
+      }
+     ],
+     "formulas": [
+      [
+       "T = Σ (Wᵢ + Rᵢ)",
+       "a winner's time: each read's wait plus its run"
+      ],
+      [
+       "z = μ ÷ se = +1.43 ÷ 0.41, read as 3.51",
+       "the proof that moved main, 800 seeds"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything was read on the evening of 1 November from the fleet's own records. For the waves, the census log folded what the trial team did into eight bins of each wave's phase (seconds alive, in a fight, in each stance, shells, kills and deaths); each cell is a wave's high less its low, less a control with bio_amount 0 read over 400 seeds. The mood was read at 0.25 over 2,544 plays and at 1 over 1,200; each matrix entry at +0.5 and −0.5, 165 to 372 plays a read. The width test trained the imitation net once at each width, 32, 64 and 128, on bc2's 52 million samples from 1,260 seeds, on calber, and read its agreement on held-out seeds 9001140 to 9001259. The queue was read from its log from 08:00, by class of job, and again over the first 45 minutes after the change.",
+  "table": {
+   "head": [
+    "Measure",
+    "Reading",
+    "Read over"
+   ],
+   "rows": [
+    [
+     "The control, waves driving nothing",
+     "+0.00 ± 0.00",
+     "400 seeds"
+    ],
+    [
+     "Mood at 1, massing on each wave",
+     "+4.8, +5.9, +3.8",
+     "1,200 plays"
+    ],
+    [
+     "temper_press_3 at +0.5 / −0.5, pressing",
+     "−18.6 / +16.7",
+     "165 / 372 plays"
+    ],
+    [
+     "Score, mood at 0.25 / at 1",
+     "−0.58 ± 0.44 / +0.38 ± 0.46",
+     "400 seeds"
+    ],
+    [
+     "Width 128 over 64, drive and gun",
+     "+0.85 points (bar 1.0)",
+     "one training each"
+    ],
+    [
+     "A read-on's wait, median",
+     "10.2 min → 0.7 min",
+     "first 45 minutes after"
+    ],
+    [
+     "A winner's first read to pass",
+     "57 min (17) → 25 min (3)",
+     "first 45 minutes after"
+    ],
+    [
+     "The proof that moved main",
+     "+1.43 ± 0.41, z 3.51",
+     "800 seeds"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Minutes, before and after read-ons went first",
+    "caption": "Test data: a read-on's wait, a held-out run's ninetieth percentile, and a winner's first pass, before and in the first 45 minutes after.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "Read-on wait, before",
+      "value": 10.2
+     },
+     {
+      "label": "Read-on wait, after",
+      "value": 0.7
+     },
+     {
+      "label": "Held-out run p90, before",
+      "value": 33
+     },
+     {
+      "label": "Held-out run p90, after",
+      "value": 10,
+      "note": "about"
+     },
+     {
+      "label": "Winner's first pass, before",
+      "value": 57,
+      "note": "17 winners"
+     },
+     {
+      "label": "Winner's first pass, after",
+      "value": 25,
+      "note": "3 winners"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Massing on its own wave, by the mood's strength",
+    "caption": "Test data: massing on each wave, high less low, less the control: about one point at the mood as it stands, four to six at full strength.",
+    "unit": "points",
+    "bars": [
+     {
+      "label": "Mood 0.25, wave 1",
+      "value": 1.4
+     },
+     {
+      "label": "Mood 0.25, wave 2",
+      "value": 1.4
+     },
+     {
+      "label": "Mood 0.25, wave 3",
+      "value": 1.3
+     },
+     {
+      "label": "Mood 1, wave 1",
+      "value": 4.8
+     },
+     {
+      "label": "Mood 1, wave 2",
+      "value": 5.9
+     },
+     {
+      "label": "Mood 1, wave 3",
+      "value": 3.8
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the measured minutes in Section III's two tables, before the change and in its first 45 minutes; Fig. T2 is a replay of the massing column of Section I.C's table. The one thing the report ran forward is in Section VIII: the three new rules replayed against the day's thirteen generations, which keep four, and which the report calls only a guide, since later generations would have stood on different defaults."
+ },
+ "sections": [
+  {
+   "heading": "I. The waves and temperament",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From waves to temperament",
+     "caption": "The big picture of Section I: three slow waves move twelve dials, the stances move, and the census folds them by phase, less a control.",
+     "panels": [
+      {
+       "icon": "wave",
+       "label": "Three slow waves"
+      },
+      {
+       "icon": "gear",
+       "label": "Twelve dials"
+      },
+      {
+       "icon": "tank",
+       "label": "Stances move"
+      },
+      {
+       "icon": "chart",
+       "label": "Folded by phase"
+      },
+      {
+       "icon": "eye",
+       "label": "Read less the control"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who uses the temperament matrix",
+     "caption": "UML use cases of Section I: Paul confirms the periods and reads the grid, the planner asks the entries, the fleet folds the plays.",
+     "system": "Algorhythm's temperament",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "periods",
+       "label": "Confirm the periods"
+      },
+      {
+       "id": "tab",
+       "label": "Read the Temper tab"
+      },
+      {
+       "id": "entry",
+       "label": "Turn a matrix entry"
+      },
+      {
+       "id": "fold",
+       "label": "Fold plays by phase"
+      },
+      {
+       "id": "control",
+       "label": "Read the control"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "periods"
+      ],
+      [
+       "paul",
+       "tab"
+      ],
+      [
+       "planner",
+       "entry"
+      ],
+      [
+       "fleet",
+       "fold"
+      ],
+      [
+       "fleet",
+       "control"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. What was built",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The four parts that were built",
+     "caption": "UML components of Section I.A: the waves move the matrix's dials, the census log folds the plays, and the Temper tab shows them less the control.",
+     "system": "the temperament parts",
+     "parts": [
+      {
+       "id": "waves",
+       "label": "three waves",
+       "sub": "60, 73, 86 s"
+      },
+      {
+       "id": "matrix",
+       "label": "the matrix",
+       "sub": "12 dials, all 0"
+      },
+      {
+       "id": "census",
+       "label": "a census",
+       "sub": "on the fleet"
+      },
+      {
+       "id": "log",
+       "label": "census log",
+       "sub": "8 phase bins"
+      },
+      {
+       "id": "control",
+       "label": "the control",
+       "sub": "bio_amount 0"
+      },
+      {
+       "id": "tab",
+       "label": "Temper tab",
+       "sub": "waves by behaviors"
+      }
+     ],
+     "links": [
+      {
+       "from": "waves",
+       "to": "matrix",
+       "label": "phase"
+      },
+      {
+       "from": "matrix",
+       "to": "census",
+       "label": "dials"
+      },
+      {
+       "from": "census",
+       "to": "log",
+       "label": "plays"
+      },
+      {
+       "from": "log",
+       "to": "tab",
+       "label": "folds"
+      },
+      {
+       "from": "control",
+       "to": "tab",
+       "label": "less"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Why two rows moved",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Two rows moved to where tanks spend time",
+     "caption": "Section I.B: a tank takes a stance in about 3 percent of its live seconds, so two rows moved to going home and firing.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "First draft: mass_for, kite_margin"
+      },
+      {
+       "icon": "clock",
+       "label": "A stance: about 3% of seconds"
+      },
+      {
+       "icon": "scale",
+       "label": "Little to swing"
+      },
+      {
+       "icon": "house",
+       "label": "Moved to going home and firing"
+      },
+      {
+       "icon": "check",
+       "label": "Each checked to change games"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. What it found",
+   "after": "Each cell is a wave's high less its low",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How one cell of the grid is read",
+     "caption": "UML activity of Section I.C: fold the plays by phase, take the wave's high less its low, less the control, and ask whether it passes two errors.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a census read",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "fold into phase bins",
+       "sub": "8 a wave",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "the wave's high less its low",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "less the control",
+       "kind": "action"
+      },
+      {
+       "id": "q",
+       "label": "past two errors?",
+       "kind": "decision"
+      },
+      {
+       "id": "b",
+       "label": "in bold in the table",
+       "kind": "action"
+      },
+      {
+       "id": "n",
+       "label": "no pattern to trust",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "one cell",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "b",
+       "label": "yes"
+      },
+      {
+       "from": "q",
+       "to": "n",
+       "label": "no"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The transform",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The transform reads the waves, but has no mood",
+     "caption": "UML components of Section I.D: the waves are 18 of the transform's 942 numbers, and its outputs are a move and a confidence; a boldness output is not built.",
+     "system": "the transform",
+     "parts": [
+      {
+       "id": "senses",
+       "label": "the senses"
+      },
+      {
+       "id": "waves",
+       "label": "wave columns",
+       "sub": "18 of 942"
+      },
+      {
+       "id": "tr",
+       "label": "the transform",
+       "sub": "942 numbers"
+      },
+      {
+       "id": "move",
+       "label": "a move"
+      },
+      {
+       "id": "conf",
+       "label": "a confidence"
+      },
+      {
+       "id": "bold",
+       "label": "boldness output",
+       "sub": "not built"
+      }
+     ],
+     "links": [
+      {
+       "from": "senses",
+       "to": "tr"
+      },
+      {
+       "from": "waves",
+       "to": "tr"
+      },
+      {
+       "from": "tr",
+       "to": "move"
+      },
+      {
+       "from": "tr",
+       "to": "conf"
+      },
+      {
+       "from": "tr",
+       "to": "bold",
+       "label": "needs retraining"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The width",
+   "after": "128 over 64 is +1.0",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The width test, with its bar set first",
+     "caption": "UML activity of Section II: train once at each width on the same data, read the agreement on held-out seeds, and ask whether 128 clears the bar.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "bc2's data",
+       "sub": "52 million samples",
+       "kind": "start"
+      },
+      {
+       "id": "t",
+       "label": "train once at each width",
+       "sub": "32, 64, 128",
+       "kind": "action"
+      },
+      {
+       "id": "a",
+       "label": "agreement on held-out seeds",
+       "kind": "action"
+      },
+      {
+       "id": "q",
+       "label": "128 over 64 at least 1.0?",
+       "kind": "decision"
+      },
+      {
+       "id": "w",
+       "label": "go wider",
+       "kind": "action"
+      },
+      {
+       "id": "k",
+       "label": "64 stays",
+       "sub": "+0.85",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "decided",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "w",
+       "label": "yes"
+      },
+      {
+       "from": "q",
+       "to": "k",
+       "label": "no"
+      },
+      {
+       "from": "w",
+       "to": "e"
+      },
+      {
+       "from": "k",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "128 over 64, in points of agreement",
+     "caption": "Section II's numbers: 128 over 64 gains 1.0 on drive and 0.7 on gun, 0.85 together, under the bar of 1.0 set before reading.",
+     "bars": [
+      {
+       "label": "Drive",
+       "value": 1.0
+      },
+      {
+       "label": "Gun",
+       "value": 0.7
+      },
+      {
+       "label": "Together",
+       "value": 0.85
+      }
+     ],
+     "ref": {
+      "value": 1.0,
+      "label": "the bar"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "III. The bottleneck",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Where a winner's minutes went",
+     "caption": "UML sequence of Section III: the lanes were never idle, the queue went first come, and a winner's read-on sat ten minutes behind new trials.",
+     "lifelines": [
+      {
+       "id": "planner",
+       "label": "planner"
+      },
+      {
+       "id": "queue",
+       "label": "queue"
+      },
+      {
+       "id": "lanes",
+       "label": "lanes"
+      },
+      {
+       "id": "line",
+       "label": "the line"
+      }
+     ],
+     "messages": [
+      {
+       "from": "planner",
+       "to": "queue",
+       "label": "869 new trials"
+      },
+      {
+       "from": "planner",
+       "to": "queue",
+       "label": "489 read-ons"
+      },
+      {
+       "from": "queue",
+       "to": "lanes",
+       "label": "first come, first served"
+      },
+      {
+       "from": "lanes",
+       "to": "queue",
+       "label": "never idle",
+       "reply": true
+      },
+      {
+       "from": "queue",
+       "to": "lanes",
+       "label": "a read-on, after 10.2 min"
+      },
+      {
+       "from": "lanes",
+       "to": "line",
+       "label": "a winner, 57 min in"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Median wait, by class of job",
+     "caption": "Section III's numbers: new trials and read-ons each waited about ten minutes, held-out reads under one, builds almost six.",
+     "unit": "min",
+     "bars": [
+      {
+       "label": "New trials",
+       "value": 10.1
+      },
+      {
+       "label": "Read-ons",
+       "value": 10.2
+      },
+      {
+       "label": "Held-out reads",
+       "value": 0.6
+      },
+      {
+       "label": "Builds",
+       "value": 5.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Main moved",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "From the line to main, and on",
+     "caption": "UML states of Section IV: the line's proof read past main at z 3.51, main took the new values, and the line moved on to 0.75.",
+     "states": [
+      {
+       "id": "line",
+       "label": "line at 286338b",
+       "initial": true
+      },
+      {
+       "id": "pass",
+       "label": "proof: z 3.51"
+      },
+      {
+       "id": "main",
+       "label": "main moved"
+      },
+      {
+       "id": "on",
+       "label": "line on to 0.75",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "line",
+       "to": "pass",
+       "label": "800 seeds"
+      },
+      {
+       "from": "pass",
+       "to": "main",
+       "label": "landed"
+      },
+      {
+       "from": "main",
+       "to": "on",
+       "label": "+1.34"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The evening's four proofs",
+     "caption": "Section IV's numbers: the proofs that evening read +1.97, −0.07, +0.24 and +1.43, and the last one moved main.",
+     "panels": [
+      {
+       "icon": "scale",
+       "label": "Proof: +1.97"
+      },
+      {
+       "icon": "scale",
+       "label": "Proof: −0.07"
+      },
+      {
+       "icon": "scale",
+       "label": "Proof: +0.24"
+      },
+      {
+       "icon": "flag",
+       "label": "Proof: +1.43, main moves"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Over many generations",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What repeats by itself, from Settings",
+     "caption": "The big picture of Section V: from Settings, Long run, five parts repeat by themselves over many generations, each live at the next plan.",
+     "panels": [
+      {
+       "icon": "wave",
+       "label": "Temperament, every 12"
+      },
+      {
+       "icon": "brain",
+       "label": "Width, every 20"
+      },
+      {
+       "icon": "globe",
+       "label": "Far read, each new game"
+      },
+      {
+       "icon": "book",
+       "label": "The fit's memory"
+      },
+      {
+       "icon": "server",
+       "label": "Long reads, fast machines"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The width watch, every 20 generations",
+     "caption": "UML activity of Section V: the width watch records 240 seeds, trains three widths, and flags a person past the bar; it changes no net.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "every 20 generations",
+       "kind": "start"
+      },
+      {
+       "id": "r",
+       "label": "record 240 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "train 32, 64 and 128",
+       "kind": "action"
+      },
+      {
+       "id": "q",
+       "label": "past the bar?",
+       "kind": "decision"
+      },
+      {
+       "id": "f",
+       "label": "flag a person",
+       "kind": "action",
+       "sub": "changes no net"
+      },
+      {
+       "id": "n",
+       "label": "nothing to flag",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "done",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "f",
+       "label": "yes"
+      },
+      {
+       "from": "q",
+       "to": "n",
+       "label": "no"
+      },
+      {
+       "from": "f",
+       "to": "e"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Threats and what is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five threats to the day's work",
+     "caption": "The big picture of Section VI: an entry can promote itself, small reads, a plan ahead of its binaries, a narrow watch, and a watch not yet run.",
+     "panels": [
+      {
+       "icon": "key",
+       "label": "An entry can promote itself"
+      },
+      {
+       "icon": "dice",
+       "label": "Landing on small reads"
+      },
+      {
+       "icon": "clock",
+       "label": "Plan before the dials"
+      },
+      {
+       "icon": "disk",
+       "label": "240 seeds lean narrow"
+      },
+      {
+       "icon": "eye",
+       "label": "Watch not yet run through"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "How a matrix entry could turn the waves on",
+     "caption": "UML states of Section VI: w5490 passed its held-out reads at +0.13 with the bar at z 0.95; if it lands, only the proof stands before main.",
+     "states": [
+      {
+       "id": "c",
+       "label": "w5490, a candidate",
+       "initial": true
+      },
+      {
+       "id": "h",
+       "label": "held out: +0.13"
+      },
+      {
+       "id": "l",
+       "label": "lands on the line"
+      },
+      {
+       "id": "b",
+       "label": "bio on everywhere"
+      },
+      {
+       "id": "p",
+       "label": "the proof decides",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "c",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "p"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Less noise (added the same evening)",
+   "after": "Replayed against the day's thirteen",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The three rules a generation now passes",
+     "caption": "UML activity of Section VIII: z 3 for a dial moved in the last two generations, never under z 1.5, and a gain of at least 0.25 a seat.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a candidate",
+       "kind": "start"
+      },
+      {
+       "id": "m",
+       "label": "dial moved in last 2?",
+       "kind": "decision"
+      },
+      {
+       "id": "z3",
+       "label": "bar: z 3",
+       "kind": "action"
+      },
+      {
+       "id": "z1",
+       "label": "bar: z 1.5 or more",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "gain 0.25 and past bar?",
+       "kind": "decision"
+      },
+      {
+       "id": "l",
+       "label": "lands",
+       "kind": "action"
+      },
+      {
+       "id": "w",
+       "label": "stays a candidate",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "decided",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "z3",
+       "label": "yes"
+      },
+      {
+       "from": "m",
+       "to": "z1",
+       "label": "no"
+      },
+      {
+       "from": "z3",
+       "to": "g"
+      },
+      {
+       "from": "z1",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "l",
+       "label": "yes"
+      },
+      {
+       "from": "g",
+       "to": "w",
+       "label": "no"
+      },
+      {
+       "from": "l",
+       "to": "e"
+      },
+      {
+       "from": "w",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The day's thirteen, replayed: what lands",
+     "caption": "Section VIII's numbers: four generations of thirteen would land, and w_pos_fortify 0.75 at +1.34 would have waited, its dial just moved.",
+     "unit": "a seat",
+     "bars": [
+      {
+       "label": "mine_plan",
+       "value": 2.25
+      },
+      {
+       "label": "the w4749 set",
+       "value": 0.82
+      },
+      {
+       "label": "w_pos_fortify 1.5",
+       "value": 1.06
+      },
+      {
+       "label": "base_r, advance_band",
+       "value": 0.3
+      },
+      {
+       "label": "w_pos_fortify 0.75",
+       "value": 1.34,
+       "note": "would have waited"
+      }
+     ],
+     "ref": {
+      "value": 0.25,
+      "label": "0.25 a seat"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "IX. The desire to build (added the same night)",
+   "after": "**Material was not the limit.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who could build, before the two dials",
+     "caption": "UML use cases of Section IX: only a leader and a guard ran the base cycle, and a wingman built only while its leader stood at the fort.",
+     "system": "a team's crews",
+     "actors": [
+      {
+       "id": "leader",
+       "label": "a leader",
+       "side": "left"
+      },
+      {
+       "id": "guard",
+       "label": "a guard",
+       "side": "left"
+      },
+      {
+       "id": "wing",
+       "label": "a wingman",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "forward",
+       "label": "Go forward, low fortify"
+      },
+      {
+       "id": "cycle",
+       "label": "Run the base cycle"
+      },
+      {
+       "id": "build",
+       "label": "Build at the fort"
+      },
+      {
+       "id": "follow",
+       "label": "Follow the leader"
+      }
+     ],
+     "links": [
+      [
+       "leader",
+       "cycle"
+      ],
+      [
+       "guard",
+       "cycle"
+      ],
+      [
+       "leader",
+       "forward"
+      ],
+      [
+       "wing",
+       "build"
+      ],
+      [
+       "wing",
+       "follow"
+      ]
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Building fades as the match goes on",
+     "caption": "Section IX's numbers: a team builds 2.4 a minute at its best and about 1.0 late on; pillboxes fall from 0.56 a minute to about 0.05.",
+     "unit": "a minute",
+     "bars": [
+      {
+       "label": "Built, at its best",
+       "value": 2.4
+      },
+      {
+       "label": "Built, late on",
+       "value": 1.0,
+       "note": "about"
+      },
+      {
+       "label": "Pillboxes, first minute",
+       "value": 0.56
+      },
+      {
+       "label": "Pillboxes, late on",
+       "value": 0.05,
+       "note": "about"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**It also shows two things I had wrong",
+   "done": "the matrix moves what it should, and two surprises",
+   "next": "whether any of it wins",
+   "icon": "trophy"
+  },
+  {
+   "after": "**The lanes were never idle",
+   "done": "the lanes were busy and read-ons waited",
+   "next": "machines that differ 4.5 times in speed",
+   "icon": "clock"
+  },
+  {
+   "after": "**Those after-numbers are few",
+   "done": "what putting read-ons first bought",
+   "next": "one waste that is not a queue",
+   "icon": "gpu"
+  },
+  {
+   "after": "**A matrix entry can promote itself,",
+   "done": "five threats to the day's work",
+   "next": "what is not done",
+   "icon": "list"
+  },
+  {
+   "after": "Replayed against the day's thirteen",
+   "done": "three rules, replayed on the day",
+   "next": "what commit messages now say",
+   "icon": "document"
+  },
+  {
+   "after": "**Material was not the limit.",
+   "done": "material was never the limit",
+   "next": "two dials that make crews build",
+   "icon": "wrench"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 2 November, *The Day's Difference* reports that the width watch became a shape watch, adding a net of three layers of 64 to the widths 32, 64 and 128. On 13 November, *Old Decisions, Reopened* reports that the temperament rounds were turned off (temper_every 0) after three rounds, 24 settings and 9,869 seeds, none past z 2 upward and one, temper_engage_3 at +0.5, at −1.37 ± 0.43; *The First Morning*, the same day, records the new defaults: the held-out bar at z 2.5, and the rule of a dial moved again and the temperament rounds off. *Always Forward*, also 13 November, counts the building switches cycle_all and crew_stay (+3.16 built) among the first week's real gains."
+}
