@@ -111,10 +111,10 @@ PROJECT = [("orrery", "Orreryq", "orreryq.com: the console, the fleet, the brain
            ("chess", "Parliament Chess", "Parliament Chess (Vote King) on its own site")]
 
 
-def published(c, rel):
-    """Is this file on the project's main branch at origin, so its site serves it?"""
+def published(c, rel, branch="origin/main"):
+    """Is this file on the project's main branch at origin, so its site serves it? (Or on another branch there.)"""
     d = os.path.join(CODE, REPO_DIR[c["repo"]])
-    return subprocess.run(["git", "-C", d, "cat-file", "-e", "origin/main:" + rel], capture_output=True).returncode == 0
+    return subprocess.run(["git", "-C", d, "cat-file", "-e", branch + ":" + rel], capture_output=True).returncode == 0
 
 
 def href(c):
@@ -122,12 +122,33 @@ def href(c):
     if c["repo"] == "orrery":
         return os.path.basename(c["page"])
     rel = c["path"].split("/", 1)[1]
+    page_rel = c["page"].split("/", 1)[1]
+    if published(c, page_rel):        # its own site serves the formed page (treadcore.org, copallinux.org, the chess site)
+        return c["url"]
     if c["repo"] == "treadcore":      # orreryq.com builds a copy of each (collect.py), with the Read aloud button
         return "treadcore/%s.html" % os.path.basename(rel)[:-3].lower()
-    page_rel = c["page"].split("/", 1)[1]
-    if published(c, page_rel):
-        return c["url"]
     return GITHUB[c["repo"]] + rel
+
+
+PULLS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "series", "pulls.json")
+
+
+def pull(c):
+    """The pull request that carries a formed report to its own site, while it waits there to be merged."""
+    page_rel = c["page"].split("/", 1)[1]
+    if c["repo"] == "orrery" or not c["formed"] or published(c, page_rel) or not published(c, page_rel, "origin/report-forms"):
+        return None
+    try:
+        return json.load(open(PULLS)).get(c["repo"])
+    except (OSError, ValueError):
+        return None
+
+
+def form_cell(c):
+    if not c["formed"]:
+        return "not yet"
+    p = pull(c)
+    return "given; [in pull request #%s](%s)" % (p.rstrip("/").rsplit("/", 1)[1], p) if p else "given"
 
 
 def link(c, here="orrery"):
@@ -166,7 +187,7 @@ def by_project(cat):
         L += ["### %s" % name, "", "%d reports, %d in the form, %d read-along%s made; %s." % (len(cs), sum(1 for c in cs if c["formed"]), len(made), "" if len(made) == 1 else "s", about), ""]
         L += ["| Date | Report | Topic | Form | Read-along | Voices |", "|---|---|---|---|---|---|"]
         for c in cs:
-            L.append("| %s | %s | %s | %s | %s | %s |" % (c["iso"], link(c), TOPIC[c["topic"]][1], "given" if c["formed"] else "not yet",
+            L.append("| %s | %s | %s | %s | %s | %s |" % (c["iso"], link(c), TOPIC[c["topic"]][1], form_cell(c),
                                                         video(c), said_by(c)))
         L.append("")
     return L

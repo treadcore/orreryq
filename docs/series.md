@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 91 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 50 read-alongs are made, 55.0 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 92 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 50 read-alongs are made, 55.0 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -103,18 +103,18 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
-| 2026-12-02 | [Deployables, Settlements and Loadouts, in Phases](treadcore/lab-report-deployables.html) | The game | given | being made |  |
-| 2026-10-28 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | given | being made |  |
-| 2026-10-28 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | given | being made |  |
+| 2026-12-02 | [Deployables, Settlements and Loadouts, in Phases](treadcore/lab-report-deployables.html) | The game | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
+| 2026-10-28 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
+| 2026-10-28 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-10-18 | [The brain](treadcore/lab-report-brain.html) | The brain | not yet | not yet |  |
-| 2026-10-13 | [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html) | The game | given | being made |  |
-| 2026-10-13 | [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html) | The game | given | being made |  |
-| 2026-10-12 | [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html) | The game | given | being made |  |
-| 2026-10-12 | [A Walk Through treadcore's Code](treadcore/lab-report.html) | The game | given | being made |  |
+| 2026-10-13 | [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html) | The game | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
+| 2026-10-13 | [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html) | The game | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
+| 2026-10-12 | [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html) | The game | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
+| 2026-10-12 | [A Walk Through treadcore's Code](treadcore/lab-report.html) | The game | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 
 ### Copal Linux
 
-24 reports, 9 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
+24 reports, 10 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -131,17 +131,17 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-10-23 | [Update and Lock Down](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-10-22 | [Copal on a Real PC](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-09-29 | [Text Is Data: Hostile Input, Safe Scripts](https://github.com/copallinux/copal/blob/main/docs/text-safety-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-09-24 | [The Terminal Guide, Written Against the Machine](https://github.com/copallinux/copal/blob/main/docs/terminal-guide-lab-report.md) | Copal Linux | given | being made |  |
-| 2026-09-24 | [The Desktop Is the Site](https://github.com/copallinux/copal/blob/main/docs/desktop-site-lab-report.md) | Copal Linux | given | being made |  |
+| 2026-09-24 | [The Terminal Guide, Written Against the Machine](https://github.com/copallinux/copal/blob/main/docs/terminal-guide-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
+| 2026-09-24 | [The Desktop Is the Site](https://github.com/copallinux/copal/blob/main/docs/desktop-site-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
 | 2026-09-15 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-09-15 | [Stopping a Stream in a File](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | given | being made |  |
-| 2026-09-14 | [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-09-08 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md) | Copal Linux | given | being made |  |
-| 2026-09-02 | [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md) | Copal Linux | given | being made |  |
-| 2026-09-02 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | given | being made |  |
-| 2026-09-02 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md) | Copal Linux | given | being made |  |
-| 2026-09-02 | [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | given | being made |  |
-| 2026-08-20 | [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) | Copal Linux | given | being made |  |
+| 2026-09-15 | [Stopping a Stream in a File](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
+| 2026-09-14 | [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | given | being made |  |
+| 2026-09-08 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
+| 2026-09-02 | [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
+| 2026-09-02 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
+| 2026-09-02 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
+| 2026-09-02 | [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
+| 2026-08-20 | [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
 
 ### Parliament Chess
 
@@ -149,7 +149,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
-| 2026-11-20 | [Parliament Chess: the Crown by Vote](https://github.com/vonglurt/parliamentchess/blob/main/docs/parliament-chess-lab-report.md) | Parliament Chess | given | being made |  |
+| 2026-11-20 | [Parliament Chess: the Crown by Vote](https://github.com/vonglurt/parliamentchess/blob/main/docs/parliament-chess-lab-report.md) | Parliament Chess | given; [in pull request #1](https://github.com/vonglurt/parliamentchess/pull/1) | being made |  |
 
 ## II. The topics
 
@@ -317,7 +317,7 @@ Copal, the Linux the fleet's machines run: its desktop, its installer, its conso
 4. [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). How launching every program on a fully installed Copal guest, instead of reading package lists, found what the packages left out, and how each fix went into the installer. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md), [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md). Video: being made.
 5. [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md). How one slow menu on Copal's Antiquity desktop hid three more faults behind it, and how a cache, a fixed height, a Hyprland submap and a new asker fixed all four. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md). Video: being made.
 6. [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md). What Timbuktu, Veyon, FOG, Xen Orchestra and BOINC each got right about running a room of machines, and the wall-and-seat console a Copal fleet takes from them. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Video: being made.
-7. [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md). How one keypress came to queue every YouTube video in a bookmarks export, each once, and what each download then learned to carry: a clean name, a transcript, a live status and the notes a citation needs. Watch first: [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Video: not yet.
+7. [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md). How one keypress came to queue every YouTube video in a bookmarks export, each once, and what each download then learned to carry: a clean name, a transcript, a live status and the notes a citation needs. Watch first: [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Video: being made.
 8. [Stopping a Stream in a File](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md). How a stream is written into a file with its order, pace and protection intact, and let go again as a stream: to a file, a player, or across a serial line. Watch first: [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md). Video: being made.
 9. [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md). How Static Stream's Python prototype and the ytq download queue became one Rust crate with no outside dependencies, held byte for byte to the prototype, with a terminal Workspace named after NeXTSTEP and Smalltalk. Watch first: [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md), [Stopping a Stream in a File](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md). Video: not yet.
 10. [The Desktop Is the Site](https://github.com/copallinux/copal/blob/main/docs/desktop-site-lab-report.md). How copallinux.org's front door became the Copal desktop, every page a window opened from its menus, and how 55 checks drove it in a hidden browser, read from a server's log. Watch first: [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md), [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Video: being made.
@@ -363,7 +363,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 12 | [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | copal | 2026-09-02 | 9, 10, 11 | being made |
 | 13 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | copal | 2026-09-02 | 9, 10 | being made |
 | 14 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md) | Copal Linux | copal | 2026-09-08 | 9, 12 | being made |
-| 15 | [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | copal | 2026-09-14 | 12 | not yet |
+| 15 | [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | copal | 2026-09-14 | 12 | being made |
 | 16 | [Stopping a Stream in a File](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | copal | 2026-09-15 | 15 | being made |
 | 17 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md) | Copal Linux | copal | 2026-09-15 | 15, 16 | not yet |
 | 18 | [The Desktop Is the Site](https://github.com/copallinux/copal/blob/main/docs/desktop-site-lab-report.md) | Copal Linux | copal | 2026-09-24 | 13, 12 | being made |
