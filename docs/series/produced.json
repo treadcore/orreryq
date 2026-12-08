@@ -885,6 +885,16 @@
   "page_built": "2026-12-07 23:59",
   "ready": true
  },
+ "loop": {
+  "lines": {
+   "blocks": 81,
+   "films": 23,
+   "spoken": 80,
+   "words": 4245
+  },
+  "page": "orrery/docs/loop-lab-report.html",
+  "page_built": "2026-12-08 04:10"
+ },
  "mac-app": {
   "check": {
    "ok": true,
@@ -1018,6 +1028,17 @@
   },
   "page": "orrery/docs/round-corner-lab-report.html",
   "page_built": "2026-12-08 00:25",
+  "ready": true
+ },
+ "seeds": {
+  "lines": {
+   "blocks": 60,
+   "films": 22,
+   "spoken": 59,
+   "words": 4151
+  },
+  "page": "orrery/docs/seeds-lab-report.html",
+  "page_built": "2026-12-08 04:09",
   "ready": true
  },
  "storage": {

@@ -1,0 +1,409 @@
+[
+ {
+  "after": "So the rule did what it says",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Stricter than Paul asked",
+    "caption": "At these seeds the guard means every map must not lose, stricter than Paul asked, and it said nothing.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "Rule: no map loses"
+     },
+     {
+      "icon": "person",
+      "label": "Paul: let it through"
+     },
+     {
+      "icon": "person",
+      "label": "Paul: pass a small drop"
+     },
+     {
+      "icon": "eye",
+      "label": "Watch said ok"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Now it is said.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Now it is said",
+    "caption": "A line held by a map raises a flag naming the maps, with resolve to send it, up until acknowledged or landed.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "A flag names the maps"
+     },
+     {
+      "icon": "terminal",
+      "label": "resolve sends it"
+     },
+     {
+      "icon": "clock",
+      "label": "Up until acknowledged"
+     },
+     {
+      "icon": "person",
+      "label": "Paul decides"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Where the line wins",
+    "caption": "The line over main, a seat: every map together +3.91, three maps over +8, europe the weakest win; flame-war-modified lost 1.96.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "every map",
+      "value": 3.91
+     },
+     {
+      "label": "fortress-\nisles2",
+      "value": 10.17
+     },
+     {
+      "label": "fidos-\nairstrip",
+      "value": 9.03
+     },
+     {
+      "label": "proving",
+      "value": 8.11
+     },
+     {
+      "label": "europe",
+      "value": 1.02
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The samples: mean +0.004",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Room only for small effects",
+    "caption": "A spread of 1.024 leaves room for true effects of about 0.3 of an error at most, a quarter of a point a seat.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Spread 1.024"
+     },
+     {
+      "icon": "search",
+      "label": "True effects: 0.3 at most"
+     },
+     {
+      "icon": "scale",
+      "label": "A quarter point a seat"
+     },
+     {
+      "icon": "cross",
+      "label": "Under the 0.25 bar"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Reads two errors under",
+    "caption": "The wide trials read two errors under 42 times and past only 17: a wide move mostly breaks something.",
+    "unit": "trials",
+    "bars": [
+     {
+      "label": "samples",
+      "value": 36
+     },
+     {
+      "label": "wide",
+      "value": 42
+     },
+     {
+      "label": "A/B",
+      "value": 41
+     },
+     {
+      "label": "fit's\nbest",
+      "value": 0
+     },
+     {
+      "label": "one dial,\nfar",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The A/B trials are the one kind",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The spread of first reads",
+    "caption": "The spread of each kind's first reads: near one for all but the A/B trials, at 1.61.",
+    "unit": "spread",
+    "bars": [
+     {
+      "label": "samples",
+      "value": 1.02
+     },
+     {
+      "label": "wide",
+      "value": 1.0
+     },
+     {
+      "label": "A/B",
+      "value": 1.61
+     },
+     {
+      "label": "fit's\nbest",
+      "value": 1.06
+     },
+     {
+      "label": "one dial,\nfar",
+      "value": 0.98
+     }
+    ],
+    "ref": {
+     "value": 1.0,
+     "label": "no effect"
+    }
+   },
+   {
+    "kind": "story",
+    "title": "Where the brain is sensitive",
+    "caption": "Turning off a thing the brain does costs; w_smooth's gain came from four behaviors and a blend, off to half on.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "A/B: spread 1.61"
+     },
+     {
+      "icon": "chart",
+      "label": "True effects: 1.3 errors"
+     },
+     {
+      "icon": "power",
+      "label": "Turning off costs"
+     },
+     {
+      "icon": "star",
+      "label": "w_smooth: off to half"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What this changes.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Each generation's new trials",
+    "caption": "Half of each generation's new trials are one dial at a time, a third A/B trials, none wide, and about a sixth the fit's samples.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "One dial, far: half"
+     },
+     {
+      "icon": "gear",
+      "label": "A/B trials: a third"
+     },
+     {
+      "icon": "cross",
+      "label": "Wide trials: none"
+     },
+     {
+      "icon": "dice",
+      "label": "Fit's samples: a sixth"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The bar is now z 0.25",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Where the candidates began",
+    "caption": "The lowest three of the fifteen candidates began at 0.34, 0.48 and 0.59, all over the new bar of 0.25.",
+    "unit": "first z",
+    "bars": [
+     {
+      "label": "lowest",
+      "value": 0.34
+     },
+     {
+      "label": "second",
+      "value": 0.48
+     },
+     {
+      "label": "third",
+      "value": 0.59
+     }
+    ],
+    "ref": {
+     "value": 0.25,
+     "label": "the new bar"
+    }
+   },
+   {
+    "kind": "story",
+    "title": "What the new bar saves",
+    "caption": "On these trials the new bar would have saved one seed in nine and a tenth of the held-out reads, and lost no candidate.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "1 seed in 9 saved"
+     },
+     {
+      "icon": "lock",
+      "label": "A tenth of held-out reads"
+     },
+     {
+      "icon": "check",
+      "label": "No candidate lost"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**M0030 shipped on one read.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Twenty-two reads, one by luck?",
+    "caption": "One read in forty-four is past two errors by luck, so some read of twenty-two would be, four chances in ten.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "22 bridge reads"
+     },
+     {
+      "icon": "dice",
+      "label": "1 in 44: luck"
+     },
+     {
+      "icon": "scale",
+      "label": "4 in 10: some read"
+     },
+     {
+      "icon": "trophy",
+      "label": "M0030: one read"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Nine hundred generations on",
+  "diagrams": [
+   {
+    "kind": "line",
+    "title": "calber's milestones, in the game",
+    "caption": "M0030 read +2.28 at generation 290,500; M0031 and M0032, later on the same island, read −0.68 and −0.93.",
+    "x_label": "generation, calber",
+    "y_label": "a seat",
+    "series": [
+     {
+      "label": "against M0015",
+      "points": [
+       [
+        290500,
+        2.28
+       ],
+       [
+        291400,
+        -0.68
+       ],
+       [
+        291900,
+        -0.93
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What follows, all built.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Credit on a second read",
+    "caption": "A first read past two errors asks for a second on fresh seeds, which alone decides; a ship waits for the line.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Past 2 errors: again"
+     },
+     {
+      "icon": "dice",
+      "label": "576 fresh seeds decide"
+     },
+     {
+      "icon": "clock",
+      "label": "Ship when line settles"
+     },
+     {
+      "icon": "flag",
+      "label": "Failed ship: a flag"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Seeds behind a credit",
+    "caption": "The first read is 192 seeds; the second, which alone decides, is 576 fresh ones.",
+    "unit": "seeds",
+    "bars": [
+     {
+      "label": "first read",
+      "value": 192
+     },
+     {
+      "label": "second read",
+      "value": 576
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The last was seen in passing",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Defaults read against themselves",
+    "caption": "w12077 and w15613 were today's own defaults, read again against themselves; such a candidate is now skipped.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "w12077, w15613"
+     },
+     {
+      "icon": "gear",
+      "label": "w_smooth = 0.525"
+     },
+     {
+      "icon": "loop",
+      "label": "Read against itself"
+     },
+     {
+      "icon": "check",
+      "label": "Now: skipped"
+     }
+    ]
+   }
+  ]
+ }
+]

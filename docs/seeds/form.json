@@ -1,0 +1,1350 @@
+{
+ "name": "seeds",
+ "category": "the-brain",
+ "series_title": "Where the Fleet's Seeds Went",
+ "one_line": "How one map held a proved gain off main, why most trials read as noise, and why one read cannot credit a net.",
+ "prereqs": [
+  "forward",
+  "checked",
+  "reopened"
+ ],
+ "keywords": [
+  "standard error",
+  "z-score",
+  "sequential testing",
+  "held-out reads",
+  "multiple comparisons",
+  "proof of a line",
+  "w_smooth",
+  "the bridge"
+ ],
+ "tldr": "The day's one real gain, w_smooth = 0.525, was proved at +3.91 ± 0.11 a seat on 9,600 seeds but held off main by one map of thirteen, without a word. The 2,667 sample and wide trials read exactly as noise (mean first z 0.00 and −0.07, spread 1.02 and 1.00), and a GPU net, M0030, shipped on one read of +2.28 ± 0.98.",
+ "question": "Where did the fleet's seeds go on 13 November, and what did they buy?",
+ "summary": "The report reads what the fleet's seeds bought, trial by trial, from the live queue at 13:01 on 13 November, and finds four things. The line, main with w_smooth = 0.525, read +3.91 ± 0.11 a seat over main on 9,600 seeds, 34 errors clear, and won on twelve maps of thirteen; on flame-war-modified it lost 1.96 ± 0.40, 4.9 errors under, and a guard written for 400-seed reads held the whole line off main and said nothing. It is now a flag, and the decision is Paul's. The 2,667 sample and wide trials since w17000, on 326,324 seeds, read as trials that do nothing read: a mean first z of 0.00 and −0.07 and a spread of 1.02 and 1.00, where no effect gives 0 and 1; only the A/B trials spread wider, at 1.61. The first read-on bar stood at z 0, so the 267 trials that began between 0 and 0.25 cost 21,108 seeds and 16 held-out reads and made no candidate; the bar is now z 0.25. And M0030 shipped on one read, +2.28 ± 0.98 on 192 seeds, by a dry run that was not dry, while its two successors read −0.68 and −0.93; a second read on 576 fresh seeds now decides. Section V lists twelve rules changed, all live.",
+ "passes": [
+  {
+   "text": "Picture a room full of computers playing a tank game again and again, to find a better way to play. Each game starts from a seed, a number that sets its luck. Someone has an idea, the computers play games with it, and they count who did better. Today we counted where all those games went. One idea was truly better on twelve maps of thirteen, but a little worse on one, and an old rule quietly kept it out without telling anyone. Now it raises its hand and asks Paul. Most other ideas were like coin flips: they only looked good by luck. The first gate let half the coin flips through, so it is a little higher now. And one tank brain was sent to the real game after one lucky look; now it must win twice.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Where the fleet's games went",
+     "caption": "The big picture: the fleet plays games to test ideas; one good idea was held quietly, most were coin flips, the gate was low, and one brain shipped on luck.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Computers play the game"
+      },
+      {
+       "icon": "flag",
+       "label": "A good idea, held quietly"
+      },
+      {
+       "icon": "dice",
+       "label": "Most ideas: coin flips"
+      },
+      {
+       "icon": "lock",
+       "label": "The first gate: too low"
+      },
+      {
+       "icon": "tank",
+       "label": "One brain sent on luck"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after",
+     "caption": "Before and after: the held idea now raises a flag, the first gate is a little higher, and a brain must win twice to be sent.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Before: held, and silent"
+      },
+      {
+       "icon": "flag",
+       "label": "Now: a flag to Paul"
+      },
+      {
+       "icon": "lock",
+       "label": "The gate raised a little"
+      },
+      {
+       "icon": "check",
+       "label": "A brain must win twice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The fleet tests trials, small changes to the brain's dials, against the defaults, one game a seed. A trial's first read is 55 seeds; if it looks good it reads on in stages, then on held-out seeds it never saw, and if it passes it joins the line, which a proof reads against main before it lands. A second road brings nets grown on the GPU islands: the bridge plays each in the real game and ships it if it wins. On 13 November this report read the live queue and found four things. The line with w_smooth = 0.525 was proved, but held off main by one map, flame-war-modified, and nobody was told. The fit's sample trials and the wide trials read exactly as noise. The first read-on bar sat at zero, so half of the trials that do nothing read on. And the bridge shipped M0030 on one read, through a dry run that was not dry.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who spends the seeds, and on what",
+     "caption": "UML use cases, the outside: the planner, the lanes, the bridge and Paul, and what each uses the search for.",
+     "system": "orrery's search, 13 November",
+     "actors": [
+      {
+       "id": "plan",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "lanes",
+       "label": "the fleet's lanes",
+       "side": "left"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "bridge",
+       "label": "the bridge",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "trials",
+       "label": "Propose and read trials"
+      },
+      {
+       "id": "prove",
+       "label": "Prove a line against main"
+      },
+      {
+       "id": "held",
+       "label": "Decide a held line"
+      },
+      {
+       "id": "gpu",
+       "label": "Read GPU nets in the game"
+      },
+      {
+       "id": "ship",
+       "label": "Ship the Gladiator"
+      }
+     ],
+     "links": [
+      [
+       "plan",
+       "trials"
+      ],
+      [
+       "plan",
+       "prove"
+      ],
+      [
+       "lanes",
+       "trials"
+      ],
+      [
+       "lanes",
+       "prove"
+      ],
+      [
+       "paul",
+       "held"
+      ],
+      [
+       "bridge",
+       "gpu"
+      ],
+      [
+       "bridge",
+       "ship"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A trial's road, from first read to main",
+     "caption": "UML activity, one level in: a trial's road from its first read to main, with the first bar and the map guard as its two decisions.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "trial proposed",
+       "kind": "start"
+      },
+      {
+       "id": "r1",
+       "label": "first read",
+       "sub": "55 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "b1",
+       "label": "over the first bar?",
+       "kind": "decision"
+      },
+      {
+       "id": "drop",
+       "label": "dropped",
+       "kind": "action"
+      },
+      {
+       "id": "on",
+       "label": "stages, held-out reads",
+       "kind": "action"
+      },
+      {
+       "id": "pr",
+       "label": "the line's proof",
+       "sub": "9,600 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "mp",
+       "label": "a map 2 errors under?",
+       "kind": "decision"
+      },
+      {
+       "id": "fl",
+       "label": "held: a flag to Paul",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "lands on main",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r1"
+      },
+      {
+       "from": "r1",
+       "to": "b1"
+      },
+      {
+       "from": "b1",
+       "to": "drop",
+       "label": "no"
+      },
+      {
+       "from": "b1",
+       "to": "on",
+       "label": "yes"
+      },
+      {
+       "from": "on",
+       "to": "pr"
+      },
+      {
+       "from": "pr",
+       "to": "mp"
+      },
+      {
+       "from": "mp",
+       "to": "e",
+       "label": "no"
+      },
+      {
+       "from": "mp",
+       "to": "fl",
+       "label": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A read's gain d has a standard error se, and z = d / se. A trial that does nothing reads a first z from a bell of mean 0 and spread 1; if true effects spread by τ errors, first reads spread by s = √(1 + τ²). The samples read s = 1.024, leaving τ at most about 0.3; the A/B trials read 1.61, so τ = √(1.61² − 1) ≈ 1.3. A trial reads on if z > 0.5 − e, where e is KEEP_EASE, 0.5 then and 0.25 now. With p = 1 in 44, the chance that one read lands past two errors by luck, some of k reads does with chance 1 − (1 − p) to the power k: one in four for thirteen maps, four in ten for twenty-two bridge reads. A proof lands a line when z ≥ 3 and no map reads two errors under; flame-war-modified read −1.96 / 0.40 = −4.9.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The search's parts, and what each hands on",
+     "caption": "UML components, two levels in: the planner, the queue, the lanes, the proof and the bridge, and what each hands the next.",
+     "system": "orrery and treadcore",
+     "parts": [
+      {
+       "id": "plan",
+       "label": "planner",
+       "sub": "plans/treadcore.py"
+      },
+      {
+       "id": "q",
+       "label": "the queue",
+       "sub": "live, 13:01"
+      },
+      {
+       "id": "lanes",
+       "label": "the lanes",
+       "sub": "one game a seed"
+      },
+      {
+       "id": "proof",
+       "label": "the proof",
+       "sub": "line_proof"
+      },
+      {
+       "id": "main",
+       "label": "treadcore main"
+      },
+      {
+       "id": "bridge",
+       "label": "the bridge",
+       "sub": "tools/bridge.py"
+      },
+      {
+       "id": "game",
+       "label": "the game",
+       "sub": "the Gladiator"
+      }
+     ],
+     "links": [
+      {
+       "from": "plan",
+       "to": "q",
+       "label": "trials"
+      },
+      {
+       "from": "q",
+       "to": "lanes",
+       "label": "jobs"
+      },
+      {
+       "from": "lanes",
+       "to": "plan",
+       "label": "reads, z"
+      },
+      {
+       "from": "plan",
+       "to": "proof",
+       "label": "a line"
+      },
+      {
+       "from": "proof",
+       "to": "main",
+       "label": "lands"
+      },
+      {
+       "from": "bridge",
+       "to": "game",
+       "label": "a GPU net"
+      }
+     ],
+     "formulas": [
+      [
+       "z = d / se",
+       "a read: its gain a seat over its error"
+      ],
+      [
+       "s = √(1 + τ²)",
+       "first reads' spread; τ the true effects'"
+      ],
+      [
+       "read on if z > 0.5 − e",
+       "the first bar; e is KEEP_EASE, now 0.25"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A GPU net's credit, under the new rule",
+     "caption": "UML sequence, the innermost level: a first read, a second on fresh seeds that alone decides, and a ship that waits for the line.",
+     "lifelines": [
+      {
+       "id": "isl",
+       "label": "an island"
+      },
+      {
+       "id": "br",
+       "label": "the bridge"
+      },
+      {
+       "id": "game",
+       "label": "the game"
+      },
+      {
+       "id": "line",
+       "label": "the line"
+      }
+     ],
+     "messages": [
+      {
+       "from": "isl",
+       "to": "br",
+       "label": "a milestone"
+      },
+      {
+       "from": "br",
+       "to": "game",
+       "label": "first read, 192 seeds"
+      },
+      {
+       "from": "game",
+       "to": "br",
+       "label": "past two errors",
+       "reply": true
+      },
+      {
+       "from": "br",
+       "to": "game",
+       "label": "second read, 576 fresh"
+      },
+      {
+       "from": "game",
+       "to": "br",
+       "label": "the second decides",
+       "reply": true
+      },
+      {
+       "from": "br",
+       "to": "line",
+       "label": "settling?"
+      },
+      {
+       "from": "line",
+       "to": "br",
+       "label": "settled",
+       "reply": true
+      },
+      {
+       "from": "br",
+       "to": "game",
+       "label": "ship as the Gladiator"
+      }
+     ],
+     "formulas": [
+      [
+       "P = 1 − (1 − p)^k",
+       "chance some of k reads passes by luck"
+      ],
+      [
+       "p = 1/44: k = 13 → 0.26, k = 22 → 0.40",
+       "thirteen maps; twenty-two bridge reads"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything was read from the live queue at 13:01 on 13 November by tools/report/seeds.py, which writes docs/seeds/data.json and the report's three figures. The proof is twelve reads pooled, 9,600 seeds, read a map at a time. The trials are every sample and wide trial since w17000, 2,667 of them on 326,324 seeds, each first read divided by its own error and set beside what the same number of trials with no effect at all would give; the 2,960 trials first read at 55 seeds are grouped by that first z, with the seeds each group read after it and the candidates it made. The bridge reads each GPU milestone in the game against the shipped Gladiator on 192 seeds; twenty-two reads have been made.",
+  "table": {
+   "head": [
+    "What proposed it",
+    "Trials",
+    "Seeds",
+    "Mean first z",
+    "Spread",
+    "Past +2 (chance)",
+    "Under −2",
+    "Candidates"
+   ],
+   "rows": [
+    [
+     "the fit's samples, three or four dials",
+     "1,390",
+     "176,770",
+     "+0.00",
+     "1.02",
+     "36 (32)",
+     "36",
+     "7"
+    ],
+    [
+     "wide trials, a stalled search's",
+     "1,277",
+     "149,554",
+     "−0.07",
+     "1.00",
+     "17 (29)",
+     "42",
+     "4"
+    ],
+    [
+     "a switch or a choice flipped (A/B)",
+     "238",
+     "24,587",
+     "−0.66",
+     "1.61",
+     "5 (5)",
+     "41",
+     "3"
+    ],
+    [
+     "the fit's best",
+     "43",
+     "8,831",
+     "+0.26",
+     "1.06",
+     "0 (1)",
+     "0",
+     "0"
+    ],
+    [
+     "one dial alone, far (since this morning)",
+     "23",
+     "4,374",
+     "+0.02",
+     "0.98",
+     "0 (1)",
+     "1",
+     "0"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Where the seeds went, by kind of trial",
+    "caption": "Test data: the seeds each kind of trial read since w17000; the fit's samples and the wide trials took 326,324 of them.",
+    "unit": "seeds",
+    "bars": [
+     {
+      "label": "fit's\nsamples",
+      "value": 176770
+     },
+     {
+      "label": "wide\ntrials",
+      "value": 149554
+     },
+     {
+      "label": "A/B\ntrials",
+      "value": 24587
+     },
+     {
+      "label": "fit's\nbest",
+      "value": 8831
+     },
+     {
+      "label": "one dial,\nfar",
+      "value": 4374
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "The chance that some read passes by luck",
+    "caption": "Simulation: the chance that at least one of k reads lands past two errors by luck alone, about one in four at thirteen and four in ten at twenty-two.",
+    "x_label": "reads, k",
+    "y_label": "chance",
+    "series": [
+     {
+      "label": "one in 44 a read",
+      "points": [
+       [
+        2,
+        0.045
+       ],
+       [
+        3,
+        0.067
+       ],
+       [
+        4,
+        0.088
+       ],
+       [
+        5,
+        0.109
+       ],
+       [
+        6,
+        0.129
+       ],
+       [
+        7,
+        0.149
+       ],
+       [
+        8,
+        0.168
+       ],
+       [
+        9,
+        0.187
+       ],
+       [
+        10,
+        0.205
+       ],
+       [
+        11,
+        0.223
+       ],
+       [
+        12,
+        0.241
+       ],
+       [
+        13,
+        0.258
+       ],
+       [
+        14,
+        0.275
+       ],
+       [
+        15,
+        0.292
+       ],
+       [
+        16,
+        0.308
+       ],
+       [
+        17,
+        0.323
+       ],
+       [
+        18,
+        0.339
+       ],
+       [
+        19,
+        0.354
+       ],
+       [
+        20,
+        0.369
+       ],
+       [
+        21,
+        0.383
+       ],
+       [
+        22,
+        0.397
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the Seeds column of the table above. Fig. T2 is a simulation: the formula P = 1 − (1 − p) to the power k, with p = 1 in 44, the report's chance that one read lands past two errors by luck, run forward from one read to twenty-two. At thirteen, the maps of a proof, it gives 0.26, the report's one time in four that a proof of 400 or 800 seeds would put some map two errors under by chance; at twenty-two, the bridge's reads, it gives 0.40, the report's four chances in ten that some read would credit a net by luck."
+ },
+ "sections": [
+  {
+   "heading": "I. The proof, and the one map",
+   "after": "**The line is proved by 34 errors",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How the proof lands a line",
+     "caption": "UML activity of the proof's rule: a lead three errors past main lands a line, unless one map reads two errors under.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the proof's reads pooled",
+       "sub": "9,600 seeds",
+       "kind": "start"
+      },
+      {
+       "id": "lead",
+       "label": "lead 3 errors past main?",
+       "kind": "decision"
+      },
+      {
+       "id": "more",
+       "label": "read on",
+       "kind": "action"
+      },
+      {
+       "id": "map",
+       "label": "a map 2 errors under?",
+       "kind": "decision"
+      },
+      {
+       "id": "held",
+       "label": "held off main",
+       "sub": "silent, until today",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "lands on main",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "lead"
+      },
+      {
+       "from": "lead",
+       "to": "more",
+       "label": "no"
+      },
+      {
+       "from": "lead",
+       "to": "map",
+       "label": "yes"
+      },
+      {
+       "from": "map",
+       "to": "held",
+       "label": "yes"
+      },
+      {
+       "from": "map",
+       "to": "e",
+       "label": "no"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The same guard, at more seeds",
+     "caption": "At 400 seeds a map two errors under was luck one time in four; at 9,600 seeds, flame-war-modified's 4.9 errors is a real loss.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "At 400 seeds:\n1 in 4 by luck"
+      },
+      {
+       "icon": "map",
+       "label": "At 9,600 seeds:\n740 a map"
+      },
+      {
+       "icon": "target",
+       "label": "flame-war-modified:\n4.9 errors under"
+      },
+      {
+       "icon": "scale",
+       "label": "A real loss,\nnot chance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the sample trials read",
+   "after": "**The bars sit on the dashed line.**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A first read is a draw from a bell",
+     "caption": "A first read over its error is a draw from a bell of spread one; true effects worth finding would make the bell wider.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "A trial's first read"
+      },
+      {
+       "icon": "scale",
+       "label": "Over its error: z"
+      },
+      {
+       "icon": "chart",
+       "label": "No effect: spread 1"
+      },
+      {
+       "icon": "target",
+       "label": "Real effects: wider"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Past two errors: measured, and chance",
+     "caption": "Trials past two errors, measured beside what chance gives: the samples 36 to 32, the wide trials 17 to 29, the A/B trials 5 to 5.",
+     "unit": "trials",
+     "bars": [
+      {
+       "label": "samples\nmeasured",
+       "value": 36
+      },
+      {
+       "label": "samples\nchance",
+       "value": 32
+      },
+      {
+       "label": "wide\nmeasured",
+       "value": 17
+      },
+      {
+       "label": "wide\nchance",
+       "value": 29
+      },
+      {
+       "label": "A/B\nmeasured",
+       "value": 5
+      },
+      {
+       "label": "A/B\nchance",
+       "value": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The first bar stood at zero",
+   "after": "**With the ease at 0.5",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A staged read and its first bar",
+     "caption": "UML activity of a staged read: a trial reads on only past its first bar, which stood at zero and is now z 0.25.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "first read",
+       "sub": "55 seeds",
+       "kind": "start"
+      },
+      {
+       "id": "bar",
+       "label": "z over 0.5 less the ease?",
+       "kind": "decision"
+      },
+      {
+       "id": "drop",
+       "label": "dropped at once",
+       "kind": "action"
+      },
+      {
+       "id": "st",
+       "label": "the next stage",
+       "sub": "bar a quarter higher",
+       "kind": "action"
+      },
+      {
+       "id": "ho",
+       "label": "held-out reads",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "a candidate",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "bar"
+      },
+      {
+       "from": "bar",
+       "to": "drop",
+       "label": "no"
+      },
+      {
+       "from": "bar",
+       "to": "st",
+       "label": "yes"
+      },
+      {
+       "from": "st",
+       "to": "ho"
+      },
+      {
+       "from": "ho",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The 267 that began between 0 and 0.25",
+     "caption": "The 267 trials that began between 0 and 0.25: 265 read on, 21,108 seeds after the first read, 16 held-out reads, no candidate.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "267 began at 0 to 0.25"
+      },
+      {
+       "icon": "arrow",
+       "label": "265 read on"
+      },
+      {
+       "icon": "dice",
+       "label": "21,108 seeds more"
+      },
+      {
+       "icon": "lock",
+       "label": "16 held-out reads"
+      },
+      {
+       "icon": "cross",
+       "label": "No candidate"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. One read credits nothing",
+   "after": "**Why it had not shipped on 10 November",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why the ship was refused, then made",
+     "caption": "The islands' nets grew to 23,064 bytes, the bridge knew only 20,944, the refusal went to a log, and at 11:37 the size was fixed.",
+     "panels": [
+      {
+       "icon": "net",
+       "label": "Islands: 23,064-byte nets"
+      },
+      {
+       "icon": "code",
+       "label": "The bridge knew 20,944"
+      },
+      {
+       "icon": "document",
+       "label": "Refused, into a log"
+      },
+      {
+       "icon": "wrench",
+       "label": "11:37: size fixed"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The dry run that was not dry",
+     "caption": "UML sequence of the dry run that was not dry: tests, commit and push, main moved, the line replayed and its proof begun again.",
+     "lifelines": [
+      {
+       "id": "pair",
+       "label": "the pair"
+      },
+      {
+       "id": "br",
+       "label": "bridge.py"
+      },
+      {
+       "id": "main",
+       "label": "treadcore main"
+      },
+      {
+       "id": "proof",
+       "label": "the line's proof"
+      }
+     ],
+     "messages": [
+      {
+       "from": "pair",
+       "to": "br",
+       "label": "ship M0030 --dry"
+      },
+      {
+       "from": "br",
+       "to": "main",
+       "label": "tests, commit, push"
+      },
+      {
+       "from": "main",
+       "to": "proof",
+       "label": "main moved under the line"
+      },
+      {
+       "from": "proof",
+       "to": "main",
+       "label": "line replayed to 394c4ac"
+      },
+      {
+       "from": "proof",
+       "to": "pair",
+       "label": "proof from nothing",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. What was built",
+   "after": "**Seen twenty minutes after the first six",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where the new rules live",
+     "caption": "UML components of what was built: the keeper, the planner, the queue, the lanes, the bridge and the flags, and what each hands the next.",
+     "system": "orrery, 13 November",
+     "parts": [
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "a plan each minute"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "plans/treadcore.py"
+      },
+      {
+       "id": "q",
+       "label": "the queue",
+       "sub": "26 jobs of 26"
+      },
+      {
+       "id": "fast",
+       "label": "fast machines"
+      },
+      {
+       "id": "plain",
+       "label": "plain CPU lanes",
+       "sub": "plain_want"
+      },
+      {
+       "id": "br",
+       "label": "the bridge",
+       "sub": "WORLD_SHAPES, --dry"
+      },
+      {
+       "id": "flags",
+       "label": "flags"
+      }
+     ],
+     "links": [
+      {
+       "from": "keeper",
+       "to": "plan",
+       "label": "asks"
+      },
+      {
+       "from": "plan",
+       "to": "q",
+       "label": "jobs"
+      },
+      {
+       "from": "q",
+       "to": "fast",
+       "label": "fast jobs"
+      },
+      {
+       "from": "q",
+       "to": "plain",
+       "label": "a share"
+      },
+      {
+       "from": "plan",
+       "to": "flags",
+       "label": "a map holds"
+      },
+      {
+       "from": "br",
+       "to": "flags",
+       "label": "a failed ship"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Five lanes idle at 13:07",
+     "caption": "From 13:07 five machines stood idle while the queue was full of work only fast machines take; by 13:33 every CPU lane had work.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "13:07:\nfive lanes idle"
+      },
+      {
+       "icon": "queue",
+       "label": "Queue full:\n26 of 26"
+      },
+      {
+       "icon": "gpu",
+       "label": "All for\nfast machines"
+      },
+      {
+       "icon": "cpu",
+       "label": "Plain lanes:\na share of their own"
+      },
+      {
+       "icon": "check",
+       "label": "13:33:\nevery lane works"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What is open",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What is open, and whose",
+     "caption": "UML use cases of what is open: Paul's two decisions and the map rule, and what the fleet's reads are still to say.",
+     "system": "open on 13 November",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet's reads",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ws",
+       "label": "w_smooth 0.525 to main?"
+      },
+      {
+       "id": "m30",
+       "label": "M0030 stays?"
+      },
+      {
+       "id": "rule",
+       "label": "A map rule in points"
+      },
+      {
+       "id": "fit",
+       "label": "The fit's samples again"
+      },
+      {
+       "id": "ladder",
+       "label": "Ladder against M0030"
+      },
+      {
+       "id": "fw",
+       "label": "w_smooth on flame-war"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ws"
+      ],
+      [
+       "paul",
+       "m30"
+      ],
+      [
+       "paul",
+       "rule"
+      ],
+      [
+       "fleet",
+       "fit"
+      ],
+      [
+       "fleet",
+       "ladder"
+      ],
+      [
+       "fleet",
+       "fw"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "M0030, until bridge 23 has read",
+     "caption": "UML states of M0030: shipped on one read, read again by bridge 23 on boburner, and then confirmed, or not and how to go back.",
+     "states": [
+      {
+       "id": "sh",
+       "label": "shipped on one read",
+       "initial": true
+      },
+      {
+       "id": "b23",
+       "label": "bridge 23 reads"
+      },
+      {
+       "id": "ok",
+       "label": "confirmed",
+       "final": true
+      },
+      {
+       "id": "no",
+       "label": "not confirmed"
+      },
+      {
+       "id": "back",
+       "label": "back to M0015",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "sh",
+       "to": "b23"
+      },
+      {
+       "from": "b23",
+       "to": "ok",
+       "label": "flag"
+      },
+      {
+       "from": "b23",
+       "to": "no",
+       "label": "flag"
+      },
+      {
+       "from": "no",
+       "to": "back",
+       "label": "Paul's word"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. How to make it again",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "How the numbers are made again",
+     "caption": "UML components of making it again: the queue read by the seeds script, its data and three figures, and the page built from them.",
+     "parts": [
+      {
+       "id": "q",
+       "label": "the queue",
+       "sub": "QUEUE"
+      },
+      {
+       "id": "py",
+       "label": "seeds.py",
+       "sub": "tools/report"
+      },
+      {
+       "id": "data",
+       "label": "data.json",
+       "sub": "docs/seeds"
+      },
+      {
+       "id": "figs",
+       "label": "three figures"
+      },
+      {
+       "id": "page",
+       "label": "the page",
+       "sub": "all.sh"
+      }
+     ],
+     "links": [
+      {
+       "from": "q",
+       "to": "py",
+       "label": "read"
+      },
+      {
+       "from": "py",
+       "to": "data",
+       "label": "writes"
+      },
+      {
+       "from": "py",
+       "to": "figs",
+       "label": "draws"
+      },
+      {
+       "from": "figs",
+       "to": "page",
+       "label": "built in"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the queue, or from the data",
+     "caption": "UML activity of making it again: read the live queue, or redraw from the saved data, then build the page.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "make it again",
+       "kind": "start"
+      },
+      {
+       "id": "live",
+       "label": "read the queue?",
+       "kind": "decision"
+      },
+      {
+       "id": "read",
+       "label": "seeds.py QUEUE",
+       "kind": "action"
+      },
+      {
+       "id": "redraw",
+       "label": "seeds.py --redraw",
+       "kind": "action"
+      },
+      {
+       "id": "figs",
+       "label": "data and three figures",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "all.sh builds the page",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "live"
+      },
+      {
+       "from": "live",
+       "to": "read",
+       "label": "yes"
+      },
+      {
+       "from": "live",
+       "to": "redraw",
+       "label": "no"
+      },
+      {
+       "from": "read",
+       "to": "figs"
+      },
+      {
+       "from": "redraw",
+       "to": "figs"
+      },
+      {
+       "from": "figs",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "So the rule did what it says",
+   "done": "the guard now means no map may lose",
+   "next": "the flag, and the numbers Paul decides on",
+   "icon": "flag"
+  },
+  {
+   "after": "**The samples: mean +0.004",
+   "done": "the samples and wide trials read as noise",
+   "next": "the one kind whose spread is not 1",
+   "icon": "dice"
+  },
+  {
+   "after": "Nine hundred generations on",
+   "done": "M0030 credited on one read, its successors under",
+   "next": "how it shipped, and what follows",
+   "icon": "bug"
+  },
+  {
+   "after": "The last was seen in passing",
+   "done": "the rules changed, all live",
+   "next": "five lanes idle at 13:07, and the fix",
+   "icon": "clock"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "and no re-read of a candidate that asks for today's own values.",
+   "note": "Section V's table lists twelve rules changed, not nine. The first nine are these; the last three (a share of their own for the plain CPU lanes, a proved line a map holds decided, and a stale held-out piece retired) are the fixes Section V tells of after five lanes stood idle from 13:07."
+  },
+  {
+   "find": "the defaults against themselves.",
+   "note": "\"The last\" is the table's ninth row, an old candidate equal to today's defaults, the last of the nine the Abstract counts; the table's last row is a stale held-out piece."
+  }
+ ],
+ "update": "w_smooth = 0.525 reached main. *The Orrery Q Process* (19 November) reads the yardstick with this report's line as the defaults of 14 November, +7.83 a seat over 28 October's main, and *Winning Scalars* (20 November) counts w_smooth's walk on main from 0.05 to 0.525 and then to 0.7625. The map guard stayed: in *The Orrery Q Process* a later proof's second round was held by one map. M0030 stayed the net the game ships: on 15 November the game refused M0049, 8.84 ± 1.22 a seat worse than M0030 (*The Orrery Q Process*), and *Where the Tank Looks* (4 December) and *The Net, Explained* (7 December) still name M0030 the Gladiator. No later report gives bridge 23's verdict."
+}
