@@ -1,0 +1,680 @@
+[
+ {
+  "after": "**To set the temperature.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Setting the target",
+    "caption": "Press minus or plus half a degree, or type 26.7, 26.7 C or 80 F and press Return.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "−0.5 or +0.5"
+     },
+     {
+      "icon": "terminal",
+      "label": "Or type 80 F"
+     },
+     {
+      "icon": "check",
+      "label": "Return sets it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**To switch regulation on or off.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What each mode does",
+    "caption": "Off reads nothing; advise works everything out and says it; act does it, and is pressed twice.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "off: nothing read"
+     },
+     {
+      "icon": "speaker",
+      "label": "advise: says, changes nothing"
+     },
+     {
+      "icon": "gear",
+      "label": "act: does it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**To take a machine in hand.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One machine, by hand",
+    "caption": "On sends the wake packet and puts the machine to work; Off, pressed twice, finishes its job and powers it off.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "On: wake packet"
+     },
+     {
+      "icon": "check",
+      "label": "Answers: put to work"
+     },
+     {
+      "icon": "queue",
+      "label": "Off twice: job finishes"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Probe machine: no Off"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**To see why it did something.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why it did something",
+    "caption": "The hold line says the budget and the last words; the whole record is one file, a line a look.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Hold line: budget, words"
+     },
+     {
+      "icon": "document",
+      "label": "The whole record: hold.log"
+     },
+     {
+      "icon": "eye",
+      "label": "A line a look"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**If the room is too warm right now.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Too warm right now",
+    "caption": "Lower the target a degree and it sheds at the next pass; at the ceiling it sheds at once; a door is faster still.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "Lower target a degree"
+     },
+     {
+      "icon": "clock",
+      "label": "Sheds at next pass"
+     },
+     {
+      "icon": "lightning",
+      "label": "At ceiling: at once"
+     },
+     {
+      "icon": "house",
+      "label": "A door: faster"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**To stop it and take over.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Taking over",
+    "caption": "Press advise to take over; lanes it paused stay paused until resumed or act is set again.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Press advise"
+     },
+     {
+      "icon": "lock",
+      "label": "Paused lanes stay paused"
+     },
+     {
+      "icon": "check",
+      "label": "Resume, or act again"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "With it on, arm its network card",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Which machines may be switched",
+    "caption": "calber, bosporus and jaguaribe wake by the packet; three are untried; saskatchewan is never switched off.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "calber: wakes"
+     },
+     {
+      "icon": "check",
+      "label": "bosporus: after recipe"
+     },
+     {
+      "icon": "check",
+      "label": "jaguaribe: wakes"
+     },
+     {
+      "icon": "cross",
+      "label": "Three untried"
+     },
+     {
+      "icon": "thermometer",
+      "label": "saskatchewan: never off"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "T_ss = To + (P + P0) / UA",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the room settles",
+    "caption": "With the slope at zero, the room settles above the weather by the heat in over UA.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Slope zero: dT/dt = 0"
+     },
+     {
+      "icon": "lightning",
+      "label": "Heat in: P + P0"
+     },
+     {
+      "icon": "house",
+      "label": "Over UA: the rise"
+     },
+     {
+      "icon": "thermometer",
+      "label": "T_ss above To"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "τ = C / UA",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How fast it gets there",
+    "caption": "The time constant is the room's heat capacity over its loss per degree.",
+    "panels": [
+     {
+      "icon": "battery",
+      "label": "C: joules a degree"
+     },
+     {
+      "icon": "house",
+      "label": "UA: watts a degree"
+     },
+     {
+      "icon": "clock",
+      "label": "τ = C / UA"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "through the walls = UA (T − To)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The three flows on the Diagram",
+    "caption": "The walls' flow is UA times the rise over the weather; the soak is C times the slope; other heat is what is left.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "Walls: UA (T − To)"
+     },
+     {
+      "icon": "battery",
+      "label": "Soak: C dT/dt"
+     },
+     {
+      "icon": "search",
+      "label": "Other: what is left"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Then one step: the first, in the order of preference",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The order of preference",
+    "caption": "Heat is shed from a machine without a card first and from a CPU lane before a card's; among equals, the most joules a job goes first.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "No card: shed first"
+     },
+     {
+      "icon": "queue",
+      "label": "CPU lane before card"
+     },
+     {
+      "icon": "gpu",
+      "label": "Card machines kept"
+     },
+     {
+      "icon": "scale",
+      "label": "Most joules a job: first"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "And the pace: forty minutes between changes",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Minutes between changes",
+    "caption": "Forty minutes between changes, because the room answers about an hour late; fifteen for a large budget; ten at the ceiling.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "usual",
+      "value": 40
+     },
+     {
+      "label": "budget 400 W\nor more",
+      "value": 15
+     },
+     {
+      "label": "at the\nceiling",
+      "value": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The room wants 166 W more.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Calculation 1: a quiet morning",
+    "caption": "At 06:37 on 18 November the room wanted 166 W more, the log said 164, and every machine was already on.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "Room 26.00 °C"
+     },
+     {
+      "icon": "chart",
+      "label": "Slope −0.07 °C/h"
+     },
+     {
+      "icon": "lightning",
+      "label": "Wants +166 W"
+     },
+     {
+      "icon": "check",
+      "label": "All on: nothing done"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Nearly all of it is the second term",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Calculation 2: the two terms",
+    "caption": "At 18:37 on 17 November the walls' term was 48 W and the slope's 805 W; the budget was held at 600 W.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "UA term",
+      "value": 48
+     },
+     {
+      "label": "C term",
+      "value": 805
+     }
+    ],
+    "ref": {
+     "value": 600,
+     "label": "the limit, 600 W"
+    }
+   }
+  ]
+ },
+ {
+  "after": "= 1,896 W",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Calculation 3: the three flows",
+    "caption": "At 08:21 on 18 November: 1,896 W through the walls, 700 W soaking in, 1,387 W of other heat, against the fleet's 1,209 W.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "through the walls",
+      "value": 1896
+     },
+     {
+      "label": "the fleet",
+      "value": 1209
+     },
+     {
+      "label": "other heat",
+      "value": 1387
+     },
+     {
+      "label": "soak",
+      "value": 700
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "So a change in the fleet's watts is two-thirds felt",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Calculation 4: the time constant",
+    "caption": "4.2 MJ/°C over 120 W/°C is 35,000 s, 9.7 hours: a change is two-thirds felt after ten hours.",
+    "panels": [
+     {
+      "icon": "battery",
+      "label": "C: 4.2 MJ/°C"
+     },
+     {
+      "icon": "house",
+      "label": "UA: 120 W/°C"
+     },
+     {
+      "icon": "clock",
+      "label": "τ = 9.7 hours"
+     },
+     {
+      "icon": "eye",
+      "label": "Two-thirds by ten hours"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "One steady night gives one equation",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Calculation 5: one night, one equation",
+    "caption": "One still night gives one equation in two unknowns, UA and P0; a second night at other weather gives the second.",
+    "panels": [
+     {
+      "icon": "snow",
+      "label": "Still night, 5 hours"
+     },
+     {
+      "icon": "scale",
+      "label": "Rise 20.3 °C"
+     },
+     {
+      "icon": "search",
+      "label": "Two unknowns:\nUA, P0"
+     },
+     {
+      "icon": "clock",
+      "label": "A second night needed"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Two readings of one night",
+    "caption": "If P0 were nothing, UA would be 63 W/°C, a floor; with UA at 120, P0 would be 1,156 W.",
+    "unit": "W/°C",
+    "bars": [
+     {
+      "label": "UA if P0 is nothing",
+      "value": 63
+     },
+     {
+      "label": "UA in use",
+      "value": 120
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "and this hardly depends on P0.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Calculation 6: too cold to hold",
+    "caption": "Below about 6 °C outside the fleet cannot hold 80 °F; that night it went to 3 °C and the room stood 0.7 °C short.",
+    "panels": [
+     {
+      "icon": "snow",
+      "label": "Below about 6 °C"
+     },
+     {
+      "icon": "computer",
+      "label": "Fleet's most:\n1,300 W"
+     },
+     {
+      "icon": "cross",
+      "label": "Cannot hold 80 °F"
+     },
+     {
+      "icon": "thermometer",
+      "label": "That night: 0.7 °C short"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "kept by the room:",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Calculation 7: where the energy went",
+    "caption": "48.2 MJ went into the room in 15.6 hours; the room kept 1.5 MJ and 46.7 MJ went through the walls.",
+    "unit": "MJ",
+    "bars": [
+     {
+      "label": "into the room",
+      "value": 48.2
+     },
+     {
+      "label": "through the walls",
+      "value": 46.7
+     },
+     {
+      "label": "kept by the room",
+      "value": 1.5
+     }
+    ],
+    "note": "48.2 MJ is 13.4 kWh, about $2.28 at 17 ¢/kWh."
+   }
+  ]
+ },
+ {
+  "after": "The two Supermicros spend four to five times",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Supermicros against saskatchewan",
+    "caption": "The two Supermicros spend four to five times saskatchewan's energy on a job; their watts are a model.",
+    "unit": "Wh a job",
+    "bars": [
+     {
+      "label": "saskatchewan",
+      "value": 8.7
+     },
+     {
+      "label": "jaguaribe",
+      "value": 37.6
+     },
+     {
+      "label": "bosporus",
+      "value": 46.4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Over the whole of it: the room between",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The fifteen hours in four numbers",
+    "caption": "The room 25.60 to 27.40 °C, the weather 3 to 11 °C, the fleet 240 to 1,420 W, and 13 changes by the controller.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "Room:\n78.1 to 81.3 °F"
+     },
+     {
+      "icon": "cloud",
+      "label": "Weather: 3 to 11 °C"
+     },
+     {
+      "icon": "lightning",
+      "label": "Fleet:\n240 to 1,420 W"
+     },
+     {
+      "icon": "gear",
+      "label": "13 by law, 6 by hand"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A ninth is the queue's, not the controller's",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A ninth fault, the queue's",
+    "caption": "Pausing a machine's first lane paused all its lanes; the law now pauses one lane and puts the others back.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "First lane paused"
+     },
+     {
+      "icon": "cross",
+      "label": "All lanes paused"
+     },
+     {
+      "icon": "wrench",
+      "label": "Now: one lane"
+     },
+     {
+      "icon": "check",
+      "label": "Others put back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The Hearth panel uses plainer means",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Hearth panel's plainer means",
+    "caption": "The Hearth panel is where things are changed: words, buttons and one bar, and the dangerous button asks twice.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Words, buttons, one bar"
+     },
+     {
+      "icon": "lock",
+      "label": "Red frame, asks twice"
+     },
+     {
+      "icon": "document",
+      "label": "Consequence written first"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The charts of the report before this one",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The same rules on paper",
+    "caption": "The earlier report's charts: small panels on one time axis, never two scales on one chart, every line named.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Small panels, one axis"
+     },
+     {
+      "icon": "cross",
+      "label": "Never two scales"
+     },
+     {
+      "icon": "pin",
+      "label": "Every line named"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Still open: zone 2 has no thermometer",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Still open",
+    "caption": "Still open: zone 2 has no thermometer, zone 1's are in one corner, the Supermicros' watts are a model, and the cold limit.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "Zone 2: no probe"
+     },
+     {
+      "icon": "pin",
+      "label": "Probes in one corner"
+     },
+     {
+      "icon": "server",
+      "label": "Supermicro watts: model"
+     },
+     {
+      "icon": "snow",
+      "label": "Below 6 °C: short"
+     }
+    ]
+   }
+  ]
+ }
+]

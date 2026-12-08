@@ -2,23 +2,73 @@
 
 *Paul Richeson · Lab Report — IEEE Format · 18 November 2026*
 
-Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
+Paul Richeson, treadcore.org: producer, animator, writer, coder, implementer, developer, founder; Claude Code as the team pair (form and corrections of 8 December 2026 by Claude Opus 5.5). Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
 
 Companions: `tools/hearth.py` (the controller: instruments, switches, orders); `tools/hearth_regulator.py` (the hold, the law that acts); `tools/hearth-energy.py`, `tools/hearth-house.py`, `tools/hearth-response.py` (the three read-only measurements); `tools/fleet-wol.sh` (arming a card to wake its machine); `src/heat.rs` (the Hearth and Diagram panels); `tools/report/hearth-annotate.py` (the numbered marks on this report's pictures); `docs/hearth-power.md`, `docs/hearth-controller.md` (the guides); `docs/hearth-response-lab-report.md` and `docs/hearth-auto-lab-report.md` (the two reports before this one).
 
 The film of this report: [Keeping the Room, on film](hearth-regulation-film.html).
 
-## Abstract
+## Abstract: TL;DR, Question, Summary
 
-Paul, 18 November 2026: "do a lab report about the maintenance, the visualization techniques. Do a lab report on the thermal regulation features of orrery fleet management. Start with a how to use guide. Show pictures, annotate them and give descriptions ... Starting as a HOW TO guide, with scientific and formulas showing and some sample calculations."
+<!-- form:front -->
 
-A fleet of eight computers heats an apartment whose own heating is switched off. Since 16:44 on 17 November Orrery holds the room that the fleet stands in at 80 °F by itself: every five minutes it reads two thermometers in the room and the weather at the airport, works out how many watts the room wants moved, and takes one step, a lane of work paused or resumed, or a whole machine finished, powered off and later woken by a network packet.
+!html(hearth-regulation/form/seal.html)
+
+**TL;DR.** For its first fifteen hours, Orrery held the fleet's room between 78.1 and 81.3 °F by itself, taking one step every five minutes from a watt budget worked out of one heat balance; one excursion to about 81.6 °F needed a person. Watching it run found eight faults in its law, seven corrected the same day and the eighth by the next morning; the house's loss per degree, 120 W/°C, is still a working value.
+
+**Question.** How does a person use, read and look after Orrery's thermal regulation, the controller that holds the fleet's room at 80 °F, and did it hold the room?
+
+**Summary.** A fleet of eight computers is the only heat in an apartment whose own heating is off, and since 16:44 on 17 November Orrery has held the room they stand in at 80 °F (26.7 °C) by itself. Every five minutes it reads two thermometers and the airport's weather, works out from one heat balance, C dT / dt = P + P0 − UA (T − To), how many watts the room wants moved, and takes one step: a lane paused or resumed, or a machine finished, powered off and later woken by a network packet. The budget is −(UA (T − target) + C dT / dt), held within 600 W either way; with C measured at 4.2 MJ/°C and UA a working 120 W/°C, the room's time constant is 9.7 hours. Seven calculations on the fleet's own logged numbers agree with the log and the screen within the rounding of the slope. Over the first fifteen hours the room stood between 78.1 and 81.3 °F, with one excursion to about 81.6 °F at 18:44 that a person ended; the controller made 13 changes and a person 6. Eight faults in the law were found by watching it run and seven were corrected the same day; by 09:15 the next morning the eighth was corrected, the law had a proof of 30 claims, and the jobs sent back as unreachable were traced to ssh's limit of ten sessions on one connection. Below about 6 °C outside the fleet cannot hold 80 °F, and the house's loss per degree is still not measured.
+
+!html(hearth-regulation/form/films.html)
+
+<!-- /form:front -->
+
+<!-- form:update -->
+
+**Update, 8 December 2026.** Later work changed several things this report rests on. The same day, *The Same Application Tomorrow* (18 November) found a second reason jobs came back as unreachable: macOS's local network privacy refused the ssh connections Orrery launched, because the app was signed ad hoc and its executable was a script; Orrery now signs with an identity of its own. On 27 November, *The House, Measured* fitted ten days of record: UA 63 W/°C where this report used 120 (the steady stretches had by then given 66), C 6.25 MJ/°C in place of 4.2, P0 154 W and the sun up to 540 W, a time constant of 27.5 hours in place of 9.7, and the outside air read at Boeing Field (KBFI) in place of SeaTac; the hold took those figures that day and fits them again daily. On 6 December, *The Soak* found that for the hours the hold acts in, the house holds about twice the heat the daily fit gives (12.3 MJ/°C against 6.85), and docs/plan.md (HT9) records that the budget's slope term has used 10 MJ/°C since that evening, on Paul's word. The hold's proof, 30 claims here, had 67 by then.
+
+<!-- /form:update -->
+
+**Abstract.** Paul, 18 November 2026: "Do a lab report about the maintenance, the visualization techniques. Do a lab report on the thermal regulation features of Orrery fleet management. Start with a how-to-use guide. Show pictures, annotate them and give descriptions ... Starting as a how-to guide, with science and formulas showing and some sample calculations."
+
+A fleet of eight computers heats an apartment whose own heating is switched off. Since 16:44 on 17 November, Orrery has held the room that the fleet stands in at 80 °F by itself: every five minutes it reads two thermometers in the room and the weather at the airport, works out how many watts the room wants moved, and takes one step, a lane of work paused or resumed, or a whole machine finished, powered off and later woken by a network packet.
+
+<!-- form:b1 -->
+
+!html(hearth-regulation/form/b1.html)
+
+<!-- /form:b1 -->
 
 Part One of this report is how to use it: where the panels are, what each control does, and the orders a person can give. Part Two is the science: the one heat balance everything is worked from, with seven calculations done on the fleet's own numbers. Part Three is what the first fifteen hours showed. The room was held between 78.1 and 81.3 °F, with one excursion to about 81.6 °F at 18:44 that a person had to end; eight faults in the law were found and seven were corrected the same day. Part Four is how the heat is drawn, and why. Part Five is its upkeep.
 
 The house's loss per degree is still not measured. The figure in use, 120 W/°C, is a working value, and everything that rests on it says so.
 
+<!-- form:passes -->
+
+## Three Passes: for a Five-Year-Old, for Everyone, for the Engineer
+
+**Like you are five.** Our computers work in one room, and working makes them warm. The apartment's own heater is switched off, so the computers are its only heat. A helper inside Orrery, the program that runs them, looks at two thermometers in the room every five minutes and checks how cold it is outside. If the room is getting too warm, it asks one computer to rest, or even to go to sleep. If the room is getting too cold, it wakes a sleeping computer with a special knock over the network and puts it back to work. It changes only one thing at a time and then waits, because a room warms and cools slowly. A person can still say how warm the room should be, and can always take over. (Figs. P1 and P2.)
+
+!html(hearth-regulation/form/pass1.html)
+
+**For everyone.** Four parties take part. Paul sets the target and the mode on the Hearth panel of Orrery's Heat page, and can switch a machine on or off by hand. Two thermometers on saskatchewan read the room, and the airport's weather service gives the outside air. The fleet's machines do the work that makes the heat. Every five minutes the controller reads the room and the weather, works out how many watts the room wants added or taken away, and, if a change is due, takes one step: a lane of work paused or resumed, or a whole machine finished, powered off and later woken by a network packet. In advise it only says what it would do. Its first fifteen hours held the room between 78.1 and 81.3 °F, with one excursion a person had to end, and watching it run found eight faults, seven corrected the same day. (Figs. P3 and P4.)
+
+!html(hearth-regulation/form/pass2.html)
+
+**For the engineer.** The controller takes the room as one lump of heat, C dT / dt = P + P0 − UA (T − To), where T is the room's temperature, To the weather's, P the fleet's watts, P0 all other heat, C the joules that warm the room one degree (measured, 4.2 MJ/°C) and UA the watts lost for each degree over the weather (a working 120 W/°C). Its budget is the watts that would stop the room at the target: budget = −(UA (T − target) + C dT / dt), held within 600 W. At 18:37 on 17 November, with T at 27.10 °C and dT / dt at +0.69 °C an hour, that is −(48 + 805) = −853 W, held at −600 W: nearly all slope. The time constant is τ = C / UA, 9.7 hours, and the room answers an hour late: it waits forty minutes between changes, fifteen for a budget of 400 W or more, ten at the ceiling. (Figs. P5 and P6.)
+
+!html(hearth-regulation/form/pass3.html)
+
+<!-- /form:passes -->
+
 ## I. The questions
+
+<!-- form:map1 -->
+
+!html(hearth-regulation/form/map1.html)
+
+<!-- /form:map1 -->
 
 1. How does a person use it: set a temperature, see what it is doing, take a machine in hand?
 2. What is it calculating, and can each number be checked by hand?
@@ -26,13 +76,31 @@ The house's loss per degree is still not measured. The figure in use, 120 W/°C,
 4. How is the heat shown, and what does each mark on the screen mean?
 5. What does it need from a person, daily and weekly?
 
+<!-- form:s1 -->
+
+!html(hearth-regulation/form/s1.html)
+
+<!-- /form:s1 -->
+
 ---
 
 # Part One: how to use it
 
 ## II. The five-minute guide
 
+<!-- form:map2 -->
+
+!html(hearth-regulation/form/map2.html)
+
+<!-- /form:map2 -->
+
 **Where.** In Orrery: **Queue**, then **Heat** in the left column. The Heat page has six panels in a row of chips; the first two are the ones for this.
+
+<!-- form:s2 -->
+
+!html(hearth-regulation/form/s2.html)
+
+<!-- /form:s2 -->
 
 | Panel | What it is for |
 |---|---|
@@ -41,7 +109,19 @@ The house's loss per degree is still not measured. The figure in use, 120 W/°C,
 
 **To set the temperature.** On the Hearth panel press **− 0.5** or **+ 0.5**, or type a number in the field and press Return. The field takes `26.7`, `26.7 C` or `80 F`.
 
+<!-- form:g1 -->
+
+!html(hearth-regulation/form/g1.html)
+
+<!-- /form:g1 -->
+
 **To switch regulation on or off.** Three mode buttons:
+
+<!-- form:g2 -->
+
+!html(hearth-regulation/form/g2.html)
+
+<!-- /form:g2 -->
 
 | Mode | What happens |
 |---|---|
@@ -51,13 +131,49 @@ The house's loss per degree is still not measured. The figure in use, 120 W/°C,
 
 **To take a machine in hand.** The **power** row has a cell for each machine and one button: **On** (send the wake packet; when the machine answers it is put to work) or **Off** (press twice; the machine finishes its job, leaves the queue and is powered off). The machine that carries the room's thermometers has no Off.
 
+<!-- form:g3 -->
+
+!html(hearth-regulation/form/g3.html)
+
+<!-- /form:g3 -->
+
+<!-- form:b2 -->
+
+!html(hearth-regulation/form/b2.html)
+
+<!-- /form:b2 -->
+
 **To see why it did something.** The **hold** line says the budget in watts and the last thing it said. The whole record is one file, a line a look: `QUEUE/hearth/hold.log`.
+
+<!-- form:g4 -->
+
+!html(hearth-regulation/form/g4.html)
+
+<!-- /form:g4 -->
 
 **If the room is too warm right now.** Lower the target by a degree. That sheds heat at the next pass. If the room is at the ceiling, the controller sheds without waiting. A door opened is faster than either.
 
+<!-- form:g5 -->
+
+!html(hearth-regulation/form/g5.html)
+
+<!-- /form:g5 -->
+
 **To stop it and take over.** Press **advise**. Lanes it paused stay paused until you resume them or set **act** again.
 
+<!-- form:g6 -->
+
+!html(hearth-regulation/form/g6.html)
+
+<!-- /form:g6 -->
+
 ## III. The Hearth panel, mark by mark
+
+<!-- form:map3 -->
+
+!html(hearth-regulation/form/map3.html)
+
+<!-- /form:map3 -->
 
 ![The Hearth panel at 08:19 on 18 November, in act, with ten numbered marks](hearth-regulation/hearth-marked.png)
 
@@ -76,14 +192,26 @@ The house's loss per degree is still not measured. The figure in use, 120 W/°C,
 
 The red paragraph under the mode buttons says, in words, exactly what act will do with the power switch as it stands. Read it before pressing act.
 
+<!-- form:s3 -->
+
+!html(hearth-regulation/form/s3.html)
+
+<!-- /form:s3 -->
+
 ## IV. The Diagram panel, mark by mark
+
+<!-- form:map4 -->
+
+!html(hearth-regulation/form/map4.html)
+
+<!-- /form:map4 -->
 
 ![The Diagram panel at 08:21 on 18 November, with fourteen numbered marks](hearth-regulation/diagram-marked.png)
 
 | Mark | What it is | How to read it |
 |---|---|---|
 | 1 | **The weather** | The outer frame is the outside air. The reading is the airport's, with its age |
-| 2 | **The walls** | The hatched band round the apartment. The heat that leaves crosses it |
+| 2 | **The walls** | The hatched band around the apartment. The heat that leaves crosses it |
 | 3 | **Zone 1, the fleet's room** | The room the thermometers are in, its temperature, and how far it is from the target |
 | 4 | **The machines** | A tile each: watts now as a bar and a number; the CPU's temperature and time constant (tau); the drives' temperature and lag; how many drives and sensors report. A dim tile is a machine that is off |
 | 5 | **The collector** | Every machine's heat runs to this bar. A pipe's thickness is its watts |
@@ -99,9 +227,27 @@ The red paragraph under the mode buttons says, in words, exactly what act will d
 
 The numbers are the controller's plan, so they change at each pass, about every five minutes. The bright marks in the pipes move continuously, in the direction the heat flows.
 
+<!-- form:s4 -->
+
+!html(hearth-regulation/form/s4.html)
+
+<!-- /form:s4 -->
+
 ## V. The command line
 
+<!-- form:map5 -->
+
+!html(hearth-regulation/form/map5.html)
+
+<!-- /form:map5 -->
+
 `QUEUE` is the queue's directory. Everything a button does, and the few things no button does:
+
+<!-- form:s5 -->
+
+!html(hearth-regulation/form/s5.html)
+
+<!-- /form:s5 -->
 
 | Command | What it does |
 |---|---|
@@ -121,12 +267,30 @@ The numbers are the controller's plan, so they change at each pass, about every 
 
 ## VI. Making a machine switchable
 
+<!-- form:map6 -->
+
+!html(hearth-regulation/form/map6.html)
+
+<!-- /form:map6 -->
+
 A machine is powered off by the controller only if it is known to come back. To prove one:
+
+<!-- form:s6 -->
+
+!html(hearth-regulation/form/s6.html)
+
+<!-- /form:s6 -->
 
 1. With it on, arm its network card (root, your password): `scp tools/fleet-wol.sh user@NAME: && ssh -t user@NAME 'doas sh fleet-wol.sh on'`
 2. Press **Off** twice on its cell. Wait until it is down.
 3. Press **On**. A server board tests its memory first; allow some minutes.
 4. If it answers, it is marked as waking by the packet and the controller may switch it from then on.
+
+<!-- form:g7 -->
+
+!html(hearth-regulation/form/g7.html)
+
+<!-- /form:g7 -->
 
 | Machine | Wakes by the packet | Seconds to answer |
 |---|---|---|
@@ -143,6 +307,12 @@ A machine is powered off by the controller only if it is known to come back. To 
 
 ## VII. One balance
 
+<!-- form:map7 -->
+
+!html(hearth-regulation/form/map7.html)
+
+<!-- /form:map7 -->
+
 The room is treated as one lump of heat:
 
     C dT/dt = P + P0 − UA (T − To)                                   (1)
@@ -157,15 +327,39 @@ The room is treated as one lump of heat:
 | UA | watts lost for each degree over the weather | W/°C | **not measured**: 120 is in use |
 | P0 | every watt that is not the fleet's | W | **not measured**: what is left over |
 
+<!-- form:s7 -->
+
+!html(hearth-regulation/form/s7.html)
+
+<!-- /form:s7 -->
+
 Three things follow from (1), and the screen draws all three.
+
+<!-- form:b3 -->
+
+!html(hearth-regulation/form/b3.html)
+
+<!-- /form:b3 -->
 
 **Where the room settles.** With dT/dt = 0:
 
     T_ss = To + (P + P0) / UA                                        (2)
 
+<!-- form:g8 -->
+
+!html(hearth-regulation/form/g8.html)
+
+<!-- /form:g8 -->
+
 **How fast it gets there.**
 
     τ = C / UA                                                       (3)
+
+<!-- form:g9 -->
+
+!html(hearth-regulation/form/g9.html)
+
+<!-- /form:g9 -->
 
 **The three flows on the Diagram.**
 
@@ -173,7 +367,19 @@ Three things follow from (1), and the screen draws all three.
     soak              = C dT/dt                                      (5)
     other heat        = walls + soak − P                             (6)
 
+<!-- form:g10 -->
+
+!html(hearth-regulation/form/g10.html)
+
+<!-- /form:g10 -->
+
 ## VIII. The budget
+
+<!-- form:map8 -->
+
+!html(hearth-regulation/form/map8.html)
+
+<!-- /form:map8 -->
 
 The controller does not use gains. It asks how many watts would have to be added or taken away for the room to stop where it is wanted:
 
@@ -181,19 +387,55 @@ The controller does not use gains. It asks how many watts would have to be added
 
 The first term is what the walls will lose more or less of once the room is at the target. The second is what the room is storing or giving up as it moves now; stopping the movement means taking that away. The budget is held within 600 W either way, because a thermometer that reads in tenths cannot justify more.
 
+<!-- form:s8 -->
+
+!html(hearth-regulation/form/s8.html)
+
+<!-- /form:s8 -->
+
+<!-- form:b4 -->
+
+!html(hearth-regulation/form/b4.html)
+
+<!-- /form:b4 -->
+
 Then one step: the first, in the order of preference, whose watts are no more than twice the budget.
+
+<!-- form:g11 -->
+
+!html(hearth-regulation/form/g11.html)
+
+<!-- /form:g11 -->
 
 | Preference | Rule |
 |---|---|
-| 1. Graphics machines are kept | Heat is shed from a machine without a card before one with, and from a CPU lane before a card's lane. Heat is added the other way about |
+| 1. Graphics machines are kept | Heat is shed from a machine without a card before one with, and from a CPU lane before a card's lane. Heat is added the other way around |
 | 2. Work for the joule | Among equals, the machine that spends most energy on a job goes first and comes back last |
 | At the ceiling | The preference gives way: the largest step that is no more than twice the budget |
 
 And the pace: forty minutes between changes, because the room answers about an hour late; fifteen when the budget is 400 W or more; ten at the ceiling.
 
+<!-- form:g12 -->
+
+!html(hearth-regulation/form/g12.html)
+
+<!-- /form:g12 -->
+
 ## IX. Seven calculations, on the fleet's own numbers
 
+<!-- form:map9 -->
+
+!html(hearth-regulation/form/map9.html)
+
+<!-- /form:map9 -->
+
 Each can be checked against `hold.log` or the picture it came from.
+
+<!-- form:s9 -->
+
+!html(hearth-regulation/form/s9.html)
+
+<!-- /form:s9 -->
 
 **1. A budget, on a quiet morning.** 06:37, 18 November: room 26.00 °C, target 26.7, slope −0.07 °C/h.
 
@@ -203,6 +445,12 @@ Each can be checked against `hold.log` or the picture it came from.
 
 The room wants 166 W more. Every machine was already on, so nothing was done.
 
+<!-- form:g13 -->
+
+!html(hearth-regulation/form/g13.html)
+
+<!-- /form:g13 -->
+
 **2. A budget at its limit.** 18:37, 17 November: room 27.10 °C, slope +0.69 °C/h.
 
     UA term:   120 × (27.10 − 26.7)          = +48 W
@@ -211,17 +459,41 @@ The room wants 166 W more. Every machine was already on, so nothing was done.
 
 Nearly all of it is the second term: the room was not far over its target, it was rising fast. This is why a law that looked only at the error would have done almost nothing.
 
+<!-- form:g14 -->
+
+!html(hearth-regulation/form/g14.html)
+
+<!-- /form:g14 -->
+
+<!-- form:b5 -->
+
+!html(hearth-regulation/form/b5.html)
+
+<!-- /form:b5 -->
+
 **3. The three flows on the Diagram.** 08:21, 18 November (the picture in section IV): fleet 1,209 W, room 26.8 °C, weather 11.0 °C, slope +0.60 °C/h.
 
     through the walls:  120 × (26.8 − 11.0)       = 1,896 W
     soak:               4.2×10⁶ × 0.60 / 3600     =   700 W        (drawn: 702)
     other heat:         1,896 + 700 − 1,209       = 1,387 W        (drawn: 1,389)
 
+<!-- form:g15 -->
+
+!html(hearth-regulation/form/g15.html)
+
+<!-- /form:g15 -->
+
 **4. The room's time constant.** By (3):
 
     τ = 4.2×10⁶ / 120 = 35,000 s = 9.7 hours
 
 So a change in the fleet's watts is two-thirds felt after ten hours, if UA is 120. The first hour of it is all the controller can wait for.
+
+<!-- form:g16 -->
+
+!html(hearth-regulation/form/g16.html)
+
+<!-- /form:g16 -->
 
 **5. What a night with every machine on says.** 02:00 to 07:00, 18 November: the room stood at 26.00 °C (25.75 to 26.10), the weather averaged 5.7 °C, the fleet 1,280 W, and nothing was changed. By (2):
 
@@ -232,17 +504,41 @@ So a change in the fleet's watts is two-thirds felt after ten hours, if UA is 12
 
 One steady night gives one equation in two unknowns. A second night at a different weather gives the second.
 
-**6. How cold it can be before the fleet cannot hold 80 °F.** The fleet's most is about 1,300 W. From the same night, each watt of (P + P0) is worth 20.3 / (1,280 + P0) degrees, so the coldest weather at which 26.7 °C can be held is
+<!-- form:g17 -->
+
+!html(hearth-regulation/form/g17.html)
+
+<!-- /form:g17 -->
+
+<!-- form:b6 -->
+
+!html(hearth-regulation/form/b6.html)
+
+<!-- /form:b6 -->
+
+**6. How cold it can be before the fleet cannot hold 80 °F.** The fleet's most is about 1,300 W. *[Correction, 8 December 2026: Section X gives the fleet between 240 and 1,420 W over the same fifteen hours, more than 1,300 W. With 1,420 W in the same formula the coldest weather held would be 26.7 − 20.3 × 1,420 / 1,280 ≈ 4.2 °C if P0 were nothing, and 26.7 − 20.3 × 2,576 / 2,436 ≈ 5.2 °C if P0 is 1,156 W. The report does not say whether 1,420 W can be held.]* From the same night, each watt of (P + P0) is worth 20.3 / (1,280 + P0) degrees, so the coldest weather at which 26.7 °C can be held is
 
     To = 26.7 − 20.3 × (1,300 + P0) / (1,280 + P0)   ≈   6.1 to 6.2 °C  (43 °F)
 
 and this hardly depends on P0. Below about 6 °C outside, the room falls short however the fleet is run. That night it went to 3 °C, and the room stood 0.7 °C under its target with every machine working.
 
-**7. Energy, and what it bought.** 16:44 on the 17th to 08:17 on the 18th, 15.6 hours:
+<!-- form:g18 -->
+
+!html(hearth-regulation/form/g18.html)
+
+<!-- /form:g18 -->
+
+**7. Energy, and what it bought.** 16:44 on the 17th to 08:17 on the 18th, 15.6 hours *[Correction, 8 December 2026: 16:44 to 08:17 is 15 hours 33 minutes, 15.55 hours. As written, 860 W × 15.6 h × 3,600 s is 48.3 MJ, and over 15.55 h it is 48.1 MJ; the 48.2 MJ given is 13.4 kWh × 3.6 MJ. The 834 W below is 46.7 MJ over 15.55 h (55,980 s); over 15.6 h it would be 832 W. The differences are rounding, about a tenth of a megajoule.]*:
 
     energy into the room:   860 W mean × 15.6 h × 3600 = 48.2 MJ = 13.4 kWh       (about $2.28 at 17 ¢/kWh)
     kept by the room:       4.2 MJ/°C × (26.90 − 26.55) = +1.5 MJ
     so through the walls:   46.7 MJ, a mean of 834 W, less whatever the other heat added
+
+<!-- form:g19 -->
+
+!html(hearth-regulation/form/g19.html)
+
+<!-- /form:g19 -->
 
 And the order of preference rests on this, from 25.5 hours on the 16th and 17th, the CPU side's energy for each job finished:
 
@@ -258,13 +554,31 @@ And the order of preference rests on this, from 25.5 hours on the 16th and 17th,
 
 The two Supermicros spend four to five times saskatchewan's energy on a job. Their watts are a model and not a counter's reading.
 
+<!-- form:g20 -->
+
+!html(hearth-regulation/form/g20.html)
+
+<!-- /form:g20 -->
+
 ---
 
 # Part Three: what the first fifteen hours showed
 
 ## X. The record
 
+<!-- form:map10 -->
+
+!html(hearth-regulation/form/map10.html)
+
+<!-- /form:map10 -->
+
 Orrery took over at 16:44 on 17 November with the room at 80.1 °F. The stretch before it was a script in a terminal, then the same script in the background; its rules are the law described here.
+
+<!-- form:s10 -->
+
+!html(hearth-regulation/form/s10.html)
+
+<!-- /form:s10 -->
 
 | Stretch | Room, °C | Weather, °C | What happened |
 |---|---|---|---|
@@ -277,7 +591,19 @@ Orrery took over at 16:44 on 17 November with the room at 80.1 °F. The stretch 
 
 Over the whole of it: the room between 25.60 and 27.40 °C by the controller's own reading (78.1 to 81.3 °F), a mean of 26.28 °C; the weather between 3 and 11 °C; the fleet between 240 and 1,420 W. The controller made 13 changes; a person made 6, and power-cycled calber once more to watch it wake.
 
+<!-- form:g21 -->
+
+!html(hearth-regulation/form/g21.html)
+
+<!-- /form:g21 -->
+
 ## XI. Eight faults, and what was done about each
+
+<!-- form:map11 -->
+
+!html(hearth-regulation/form/map11.html)
+
+<!-- /form:map11 -->
 
 Every one was found by watching it run.
 
@@ -288,13 +614,31 @@ Every one was found by watching it run.
 | 3 | Only named spares could be woken | calber, switched off by the law, was stranded; bosporus was woken in its place | **Corrected.** A machine the law switched off is the law's to wake |
 | 4 | Steps were chosen by preference alone, and the pace was forty minutes whatever the budget | Asked for 600 W, it shed 143 W, then 73 W, and the room went through 81 °F | **Corrected.** At the ceiling, the largest step; fifteen minutes when the budget is 400 W or more |
 | 5 | At the ceiling, a probe left out as a spike was not believed | A real rise read as 80.8 °F when it was over 81 °F | **Corrected.** For the ceiling the hotter reading is believed |
-| 6 | The machine that carries the thermometers was paused | Its corner cooled, the thermometers read low, and heat was added in another part of the apartment; Paul: "it got hot" | **Corrected.** That machine is left working |
+| 6 | The machine that carries the thermometers was paused | Its corner cooled, the thermometers read low, and heat was added in another part of the apartment; Paul: "It got hot" | **Corrected.** That machine is left working |
 | 7 | A large budget reached past small steps for a large one | It woke bosporus, the least efficient machine, over four paused card lanes | **Corrected.** The order of preference is kept whatever the size |
 | 8 | Heat is added only when the room reaches the foot of the band | The room dipped to 78.1 °F overnight though the fall was visible an hour earlier | **Open.** It should act on where the room is heading |
 
+<!-- form:s11 -->
+
+!html(hearth-regulation/form/s11.html)
+
+<!-- /form:s11 -->
+
 A ninth is the queue's, not the controller's: pausing a machine's first lane pauses all its lanes. The law now pauses one lane and puts the others back.
 
+<!-- form:g22 -->
+
+!html(hearth-regulation/form/g22.html)
+
+<!-- /form:g22 -->
+
 ## XII. What limits it
+
+<!-- form:map12 -->
+
+!html(hearth-regulation/form/map12.html)
+
+<!-- /form:map12 -->
 
 - **The thermometers are in one corner.** Both are on one machine. What is held at 80 °F is that corner. Zone 2 is not read at all.
 - **UA is not measured.** Calculation 5 gives one equation; the walls flow and the other heat on the Diagram move together with whatever UA is set to.
@@ -302,25 +646,43 @@ A ninth is the queue's, not the controller's: pausing a machine's first lane pau
 - **Something else heats the apartment in the evening.** On the 17th the room rose 0.6 °C an hour at 850 W; the morning before, that rate took 1,260 W.
 - **The law has no proof of its own.** The ladder, the older law, has sixty checked claims. The hold has two days of running.
 
+<!-- form:s12 -->
+
+!html(hearth-regulation/form/s12.html)
+
+<!-- /form:s12 -->
+
 ---
 
 # Part Four: how the heat is shown
 
 ## XIII. The techniques, and the reason for each
 
-The Diagram is a process diagram of the kind a plant's control room uses, drawn in the palette of a mathematics film: a dark ground, one colour for each kind of thing.
+<!-- form:map13 -->
+
+!html(hearth-regulation/form/map13.html)
+
+<!-- /form:map13 -->
+
+The Diagram is a process diagram of the kind a plant's control room uses, drawn in the palette of a mathematics film: a dark ground, one color for each kind of thing.
+
+<!-- form:s13 -->
+
+!html(hearth-regulation/form/s13.html)
+
+<!-- /form:s13 -->
 
 | Technique | What it is here | Why |
 |---|---|---|
 | **Nesting** | The weather encloses the walls, the walls the apartment, the apartment its two zones | The geometry is the physics: heat can only go outward through each frame |
-| **One colour, one meaning** | Yellow is the fleet's heat, orange the room, blue the weather, violet the heat that is not the fleet's, green the target, red the ceiling | A colour is never reused for a second thing, so a glance at a pipe says what is in it |
+| **One color, one meaning** | Yellow is the fleet's heat, orange the room, blue the weather, violet the heat that is not the fleet's, green the target, red the ceiling | A color is never reused for a second thing, so a glance at a pipe says what is in it |
 | **Width is watts** | A pipe is a pixel thick for each 70 W | The three flows of the balance can be compared without reading a number |
 | **Movement is direction** | Bright marks walk along each pipe | Which way the heat goes is seen, not read |
 | **A tank for what is stored** | The room's air and thermal mass, with a level and a word | Storage is the term people forget; SOAKING UP and GIVING BACK make the sign of dT/dt a thing that is happening |
 | **Hatching for the walls** | The band the heat crosses on its way out | The loss is located where it occurs |
 | **Dashes for what is not measured** | Zone 2's frame, and its empty instrument | A reader must be able to tell a reading from a guess at a glance |
 | **Instrument bubbles** | `JI` on a power, `TI` on a temperature | The convention of process diagrams: a ring is a thing that is read |
-| **Said in words, in the warning colour** | "UA IS A FIGURE IN USE, NOT A MEASUREMENT"; "IMPLIED, not read" | The two numbers that rest on a guess say so beside themselves |
+| **Said in words, in the warning color** | "UA IS A FIGURE IN USE, NOT A MEASUREMENT"; "IMPLIED, not read" | The two numbers that rest on a guess say so beside themselves |
 | **Thermometers as thermometers** | Glass, mercury, a scale, the target and the ceiling as marks | The one reading everyone can already read; the two tubes share a scale so the gap between room and weather is a height |
 | **Trends beside the numbers** | Heat in over six hours, the room over three | A number says where it is; a trend says where it is going |
 | **Lettering that grows** | Twice the size on a wide screen | The fonts are bitmaps of one size; at that size on a large display the picture was a stamp in a field |
@@ -328,7 +690,25 @@ The Diagram is a process diagram of the kind a plant's control room uses, drawn 
 
 The Hearth panel uses plainer means for a different job: it is where things are changed, so it is words, buttons and one bar. The dangerous button is framed in red and asks twice; the consequence of pressing it is written out above it before it is pressed.
 
+<!-- form:g23 -->
+
+!html(hearth-regulation/form/g23.html)
+
+<!-- /form:g23 -->
+
+<!-- form:b7 -->
+
+!html(hearth-regulation/form/b7.html)
+
+<!-- /form:b7 -->
+
 The charts of the report before this one use the same rules on paper: small panels on one time axis, never two scales on one chart, every line named at its end.
+
+<!-- form:g24 -->
+
+!html(hearth-regulation/form/g24.html)
+
+<!-- /form:g24 -->
 
 ![The fleet's watts, the room's two probes with the fitted balance, and the weather, on one time axis](hearth-response/step.png)
 
@@ -338,10 +718,16 @@ The charts of the report before this one use the same rules on paper: small pane
 
 ## XIV. What it needs from a person
 
+<!-- form:map14 -->
+
+!html(hearth-regulation/form/map14.html)
+
+<!-- /form:map14 -->
+
 | When | What | How |
 |---|---|---|
 | **Daily** | Look at the hold line | Its plan should be under fifteen minutes old and its last words should make sense |
-| **Daily** | Read the day's changes | `grep -E 'takes|switched|woken' QUEUE/hearth/hold.log \| tail` |
+| **Daily** | Read the day's changes | `grep -E 'takes\|switched\|woken' QUEUE/hearth/hold.log \| tail` |
 | **Weekly** | Save the weather and read the house's fit | `python3 tools/hearth-house.py QUEUE --table`. The weather service keeps seven days; a week missed is a week lost |
 | **Weekly** | Read the energy | `python3 tools/hearth-energy.py QUEUE`. The controller refreshes its own copy every twelve hours |
 | **After a power cut** | Nothing to set | The mode, the target and the list of what is paused are files and survive. A machine that was off stays off until the room wants it |
@@ -349,7 +735,19 @@ The charts of the report before this one use the same rules on paper: small pane
 | **When a machine is added** | Prove it wakes | Section VI |
 | **When a probe is moved** | Say so | Its usual place is learned again within the hour, and the first readings may be left out as a spike |
 
+<!-- form:s14 -->
+
+!html(hearth-regulation/form/s14.html)
+
+<!-- /form:s14 -->
+
 ## XV. When something is wrong
+
+<!-- form:map15 -->
+
+!html(hearth-regulation/form/map15.html)
+
+<!-- /form:map15 -->
 
 | What you see | What it means | What to do |
 |---|---|---|
@@ -361,9 +759,27 @@ The charts of the report before this one use the same rules on paper: small pane
 | A tile says "tau ?" or "no drive read" | The heat page's model did not finish that pass | It fills in at the next |
 | Jobs "sent back: host unreachable" every few minutes | The queue's shared connections are being closed. On three occasions this began when the Orrery app was opened and it stopped when the app was closed | Close the app when not looking. The cause is not found |
 
+<!-- form:s15 -->
+
+!html(hearth-regulation/form/s15.html)
+
+<!-- /form:s15 -->
+
 ## XVI. The files
 
+<!-- form:map16 -->
+
+!html(hearth-regulation/form/map16.html)
+
+<!-- /form:map16 -->
+
 All under `QUEUE/hearth/`:
+
+<!-- form:s16 -->
+
+!html(hearth-regulation/form/s16.html)
+
+<!-- /form:s16 -->
 
 | File | What it holds |
 |---|---|
@@ -379,9 +795,27 @@ All under `QUEUE/hearth/`:
 
 ## XVII. Method
 
+<!-- form:map17 -->
+
+!html(hearth-regulation/form/map17.html)
+
+<!-- /form:map17 -->
+
 Every figure is from the controller's own files or from the three read-only tools, run on 18 November between 08:00 and 08:30. The two annotated pictures are frames of the program drawn from the live plan at 08:19 and 08:21, with numbered marks added by `tools/report/hearth-annotate.py`. The calculations were done by hand from the logged values and compared with the logged or drawn result; where they differ in the last digit it is rounding of the slope. Nothing was changed on the fleet for this report.
 
+<!-- form:s17 -->
+
+!html(hearth-regulation/form/s17.html)
+
+<!-- /form:s17 -->
+
 ## XVIII. What is not done
+
+<!-- form:map18 -->
+
+!html(hearth-regulation/form/map18.html)
+
+<!-- /form:map18 -->
 
 - UA is not measured, and so neither is the other heat.
 - Zone 2 has no thermometer, and zone 1 has them in one corner.
@@ -391,9 +825,33 @@ Every figure is from the controller's own files or from the three read-only tool
 - The On and Off buttons have been pressed by a person on the command line and not in the app.
 - Why opening the app closes the queue's connections is not found.
 
+<!-- form:s18 -->
+
+!html(hearth-regulation/form/s18.html)
+
+<!-- /form:s18 -->
+
 ## XIX. Added later the same morning: four of the open items closed
 
-Paul, 18 November: "analyze conclusions and action items. Implement the best of your ideas." The sections above stand as they were written at 08:30, and the film was made from them. Between 08:40 and 09:15 four things changed.
+<!-- form:map19 -->
+
+!html(hearth-regulation/form/map19.html)
+
+<!-- /form:map19 -->
+
+Paul, 18 November: "Analyze conclusions and action items. Implement the best of your ideas." The sections above stand as they were written at 08:30, and the film was made from them. Between 08:40 and 09:15 four things changed.
+
+<!-- form:s19 -->
+
+!html(hearth-regulation/form/s19.html)
+
+<!-- /form:s19 -->
+
+<!-- form:b8 -->
+
+!html(hearth-regulation/form/b8.html)
+
+<!-- /form:b8 -->
 
 | Item above | What was done |
 |---|---|
@@ -403,6 +861,34 @@ Paul, 18 November: "analyze conclusions and action items. Implement the best of 
 | **UA is not measured** | **Begun.** Standing still is now the room not moving, wherever it stands, and each stretch is set against the weather the room has *felt* (its mean over the hours before, the newest counting most), not the weather of that minute. The night's two stretches, taken at the minute, said 58 and 68 W a degree; set against the weather felt, 68 and 67. `python3 tools/hearth.py QUEUE steady` lists them; with four stretches standing 3 °C apart the line through them gives UA and the other heat, and the hold takes that UA for its budget by itself |
 
 Still open: zone 2 has no thermometer; the thermometers of zone 1 are in one corner; the two Supermicros' watts are a model; the fleet cannot hold 80 °F below about 6 °C outside.
+
+<!-- form:g25 -->
+
+!html(hearth-regulation/form/g25.html)
+
+<!-- /form:g25 -->
+
+<!-- form:data -->
+
+## Test Data and Simulations
+
+Every figure is from the controller's own files (its log, its record of looks and its plan) or from the three read-only tools, run on 18 November between 08:00 and 08:30. The room is read by two thermometers every five seconds; the controller looks every five minutes, and its slope is a line through the last hour's looks. The weather is the airport's observation. The fleet's watts come from each machine's energy counter and card, and from a model where there is none. The seven calculations were done by hand from the logged values and compared with the logged or drawn result; where they differ in the last digit it is rounding of the slope. The energy a job is from 25.5 hours on 16 and 17 November. Nothing was changed on the fleet for the report.
+
+| Calculation | From | Result | Logged or drawn |
+|---|---|---|---|
+| 1. A budget, 06:37, 18 Nov | room 26.00 °C, target 26.7, slope −0.07 °C/h | +166 W | +164 W |
+| 2. A budget, 18:37, 17 Nov | room 27.10 °C, slope +0.69 °C/h | −853 W, held at −600 W |  |
+| 3. The three flows, 08:21, 18 Nov | fleet 1,209 W, room 26.8 °C, weather 11.0 °C, slope +0.60 °C/h | walls 1,896 W, soak 700 W, other heat 1,387 W | soak 702 W, other heat 1,389 W |
+| 4. The time constant | C 4.2 MJ/°C, UA 120 W/°C | 35,000 s = 9.7 hours |  |
+| 5. A still night, 02:00 to 07:00, 18 Nov | room 26.00 °C, weather 5.7 °C, fleet 1,280 W | UA at least 63 W/°C; P0 1,156 W if UA is 120 |  |
+| 6. The coldest weather held | the fleet's most, about 1,300 W | 6.1 to 6.2 °C (43 °F) |  |
+| 7. Energy, 16:44 to 08:17 | 860 W mean, 15.6 h | 48.2 MJ = 13.4 kWh, about $2.28 |  |
+
+!html(hearth-regulation/form/data.html)
+
+Fig. T1 is not a simulation: it is a replay of the measured energy a job in the table of Section IX, the numbers the order of preference rests on. Fig. T2 is computed from the report's own formula in calculation 6, To = 26.7 − 20.3 × (1,300 + P0) / (1,280 + P0), where 26.7 °C is the target, 20.3 °C the still night's rise over the weather, 1,300 W the fleet's most and 1,280 W what the fleet drew that night, run across P0, the heat that is not the fleet's, from nothing to 1,156 W, its value if UA is 120 W/°C. The coldest weather in which the fleet can hold 80 °F moves only from 6.08 to 6.23 °C, which is why the report says it hardly depends on P0.
+
+<!-- /form:data -->
 
 ## References
 

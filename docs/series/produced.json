@@ -854,10 +854,11 @@
    "blocks": 142,
    "films": 47,
    "spoken": 129,
-   "words": 7295
+   "words": 7322
   },
   "page": "orrery/docs/hearth-regulation-lab-report.html",
-  "page_built": "2026-12-08 05:05"
+  "page_built": "2026-12-08 05:06",
+  "ready": true
  },
  "hearth-response": {
   "lines": {

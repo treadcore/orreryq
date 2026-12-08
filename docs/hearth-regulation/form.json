@@ -1,0 +1,2402 @@
+{
+ "name": "hearth-regulation",
+ "category": "the-house",
+ "series_title": "How Orrery Keeps the Room Warm",
+ "one_line": "How to use, read and look after the controller that holds the fleet's room at 80 °F, the one heat balance it works from, and what its first fifteen hours showed.",
+ "prereqs": [
+  "hearth-auto",
+  "hearth-response"
+ ],
+ "keywords": [
+  "thermal regulation",
+  "heat balance",
+  "watt budget",
+  "time constant",
+  "wake by network packet",
+  "process diagram",
+  "controller faults",
+  "upkeep"
+ ],
+ "tldr": "For its first fifteen hours, Orrery held the fleet's room between 78.1 and 81.3 °F by itself, taking one step every five minutes from a watt budget worked out of one heat balance; one excursion to about 81.6 °F needed a person. Watching it run found eight faults in its law, seven corrected the same day and the eighth by the next morning; the house's loss per degree, 120 W/°C, is still a working value.",
+ "question": "How does a person use, read and look after Orrery's thermal regulation, the controller that holds the fleet's room at 80 °F, and did it hold the room?",
+ "summary": "A fleet of eight computers is the only heat in an apartment whose own heating is off, and since 16:44 on 17 November Orrery has held the room they stand in at 80 °F (26.7 °C) by itself. Every five minutes it reads two thermometers and the airport's weather, works out from one heat balance, C dT / dt = P + P0 − UA (T − To), how many watts the room wants moved, and takes one step: a lane paused or resumed, or a machine finished, powered off and later woken by a network packet. The budget is −(UA (T − target) + C dT / dt), held within 600 W either way; with C measured at 4.2 MJ/°C and UA a working 120 W/°C, the room's time constant is 9.7 hours. Seven calculations on the fleet's own logged numbers agree with the log and the screen within the rounding of the slope. Over the first fifteen hours the room stood between 78.1 and 81.3 °F, with one excursion to about 81.6 °F at 18:44 that a person ended; the controller made 13 changes and a person 6. Eight faults in the law were found by watching it run and seven were corrected the same day; by 09:15 the next morning the eighth was corrected, the law had a proof of 30 claims, and the jobs sent back as unreachable were traced to ssh's limit of ten sessions on one connection. Below about 6 °C outside the fleet cannot hold 80 °F, and the house's loss per degree is still not measured.",
+ "passes": [
+  {
+   "text": "Our computers work in one room, and working makes them warm. The apartment's own heater is switched off, so the computers are its only heat. A helper inside Orrery, the program that runs them, looks at two thermometers in the room every five minutes and checks how cold it is outside. If the room is getting too warm, it asks one computer to rest, or even to go to sleep. If the room is getting too cold, it wakes a sleeping computer with a special knock over the network and puts it back to work. It changes only one thing at a time and then waits, because a room warms and cools slowly. A person can still say how warm the room should be, and can always take over.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The room kept warm by its computers",
+     "caption": "The big picture: computers working make heat, two thermometers read the room, and Orrery rests or wakes one computer at a time.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Computers work and get warm"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Two thermometers read the room"
+      },
+      {
+       "icon": "brain",
+       "label": "Orrery decides: more or less"
+      },
+      {
+       "icon": "power",
+       "label": "One computer rests or wakes"
+      },
+      {
+       "icon": "house",
+       "label": "The room stays warm"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Too warm, too cold, and a person",
+     "caption": "A second picture: too warm, one computer rests; too cold, one wakes; one change, then a wait; and a person can always take over.",
+     "panels": [
+      {
+       "icon": "flame",
+       "label": "Too warm: one rests"
+      },
+      {
+       "icon": "snow",
+       "label": "Too cold: one wakes"
+      },
+      {
+       "icon": "clock",
+       "label": "One change, then wait"
+      },
+      {
+       "icon": "person",
+       "label": "A person can take over"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties take part. Paul sets the target and the mode on the Hearth panel of Orrery's Heat page, and can switch a machine on or off by hand. Two thermometers on saskatchewan read the room, and the airport's weather service gives the outside air. The fleet's machines do the work that makes the heat. Every five minutes the controller reads the room and the weather, works out how many watts the room wants added or taken away, and, if a change is due, takes one step: a lane of work paused or resumed, or a whole machine finished, powered off and later woken by a network packet. In advise it only says what it would do. Its first fifteen hours held the room between 78.1 and 81.3 °F, with one excursion a person had to end, and watching it run found eight faults, seven corrected the same day.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the regulation, and for what",
+     "caption": "UML use cases, the outside: Paul, the thermometers, the weather service and the fleet, and what each does with the regulation.",
+     "system": "Orrery's thermal regulation",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "probes",
+       "label": "two thermometers",
+       "side": "left"
+      },
+      {
+       "id": "weather",
+       "label": "the airport's weather",
+       "side": "right"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet's machines",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "target",
+       "label": "Set the target and mode"
+      },
+      {
+       "id": "hand",
+       "label": "Take a machine in hand"
+      },
+      {
+       "id": "read",
+       "label": "Read the room"
+      },
+      {
+       "id": "budget",
+       "label": "Work out the budget"
+      },
+      {
+       "id": "lane",
+       "label": "Pause or resume a lane"
+      },
+      {
+       "id": "power",
+       "label": "Power off, wake by packet"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "target"
+      ],
+      [
+       "paul",
+       "hand"
+      ],
+      [
+       "probes",
+       "read"
+      ],
+      [
+       "weather",
+       "budget"
+      ],
+      [
+       "fleet",
+       "lane"
+      ],
+      [
+       "fleet",
+       "power"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "One pass, every five minutes",
+     "caption": "UML activity, one level in: every five minutes a pass reads, works out the budget, and takes one step if a change is due.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Every five minutes",
+       "kind": "start"
+      },
+      {
+       "id": "read",
+       "label": "Read probes and weather",
+       "kind": "action"
+      },
+      {
+       "id": "budget",
+       "label": "Work out the budget",
+       "kind": "action",
+       "sub": "within 600 W"
+      },
+      {
+       "id": "due",
+       "label": "Is a change due?",
+       "kind": "decision"
+      },
+      {
+       "id": "pick",
+       "label": "Pick the first step",
+       "kind": "action",
+       "sub": "no more than 2 x budget"
+      },
+      {
+       "id": "act",
+       "label": "Pause, resume or power",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Next pass",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "read"
+      },
+      {
+       "from": "read",
+       "to": "budget"
+      },
+      {
+       "from": "budget",
+       "to": "due"
+      },
+      {
+       "from": "due",
+       "to": "pick",
+       "label": "yes"
+      },
+      {
+       "from": "due",
+       "to": "e",
+       "label": "no: wait"
+      },
+      {
+       "from": "pick",
+       "to": "act"
+      },
+      {
+       "from": "act",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The controller takes the room as one lump of heat, C dT / dt = P + P0 − UA (T − To), where T is the room's temperature, To the weather's, P the fleet's watts, P0 all other heat, C the joules that warm the room one degree (measured, 4.2 MJ/°C) and UA the watts lost for each degree over the weather (a working 120 W/°C). Its budget is the watts that would stop the room at the target: budget = −(UA (T − target) + C dT / dt), held within 600 W. At 18:37 on 17 November, with T at 27.10 °C and dT / dt at +0.69 °C an hour, that is −(48 + 805) = −853 W, held at −600 W: nearly all slope. The time constant is τ = C / UA, 9.7 hours, and the room answers an hour late: it waits forty minutes between changes, fifteen for a budget of 400 W or more, ten at the ceiling.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The controller's parts and what each hands on",
+     "caption": "UML components, two levels in: the probes and the weather feed the controller, the hold steps the fleet, and the panels draw the plan.",
+     "parts": [
+      {
+       "id": "probes",
+       "label": "two probes",
+       "sub": "saskatchewan"
+      },
+      {
+       "id": "weather",
+       "label": "the airport",
+       "sub": "weather.gov, KSEA"
+      },
+      {
+       "id": "hearth",
+       "label": "hearth.py",
+       "sub": "instruments"
+      },
+      {
+       "id": "hold",
+       "label": "the hold",
+       "sub": "the law"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "lanes and machines"
+      },
+      {
+       "id": "files",
+       "label": "QUEUE/hearth/",
+       "sub": "plan, log"
+      },
+      {
+       "id": "panel",
+       "label": "Heat page",
+       "sub": "Hearth, Diagram"
+      }
+     ],
+     "links": [
+      {
+       "from": "probes",
+       "to": "hearth",
+       "label": "T"
+      },
+      {
+       "from": "weather",
+       "to": "hearth",
+       "label": "To"
+      },
+      {
+       "from": "hearth",
+       "to": "hold"
+      },
+      {
+       "from": "hold",
+       "to": "fleet",
+       "label": "one step"
+      },
+      {
+       "from": "hold",
+       "to": "files",
+       "label": "words"
+      },
+      {
+       "from": "files",
+       "to": "panel",
+       "label": "plan"
+      }
+     ],
+     "system": "Orrery's thermal regulation",
+     "formulas": [
+      [
+       "C dT/dt = P + P0 − UA (T − To)",
+       "equation (1): the room as one lump of heat"
+      ],
+      [
+       "budget = −(UA (T − target) + C dT/dt)",
+       "watts to add or shed, within 600 W"
+      ],
+      [
+       "τ = C / UA = 35,000 s ≈ 9.7 h",
+       "the room's time constant"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A machine under the law",
+     "caption": "UML state machine, the innermost level: a machine working, a lane paused, finishing, powered off and woken by the packet.",
+     "states": [
+      {
+       "id": "work",
+       "label": "Working",
+       "initial": true
+      },
+      {
+       "id": "paused",
+       "label": "A lane paused"
+      },
+      {
+       "id": "finish",
+       "label": "Finishing its job"
+      },
+      {
+       "id": "off",
+       "label": "Powered off"
+      },
+      {
+       "id": "wake",
+       "label": "Waking"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "work",
+       "to": "paused",
+       "label": "shed a lane"
+      },
+      {
+       "from": "paused",
+       "to": "work",
+       "label": "resumed"
+      },
+      {
+       "from": "work",
+       "to": "finish",
+       "label": "Off, twice"
+      },
+      {
+       "from": "finish",
+       "to": "off",
+       "label": "leaves the queue"
+      },
+      {
+       "from": "off",
+       "to": "wake",
+       "label": "wake packet"
+      },
+      {
+       "from": "wake",
+       "to": "work",
+       "label": "answers: to work"
+      }
+     ],
+     "formulas": [
+      [
+       "T_ss = To + (P + P0) / UA",
+       "equation (2): where the room settles"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Every figure is from the controller's own files (its log, its record of looks and its plan) or from the three read-only tools, run on 18 November between 08:00 and 08:30. The room is read by two thermometers every five seconds; the controller looks every five minutes, and its slope is a line through the last hour's looks. The weather is the airport's observation. The fleet's watts come from each machine's energy counter and card, and from a model where there is none. The seven calculations were done by hand from the logged values and compared with the logged or drawn result; where they differ in the last digit it is rounding of the slope. The energy a job is from 25.5 hours on 16 and 17 November. Nothing was changed on the fleet for the report.",
+  "table": {
+   "head": [
+    "Calculation",
+    "From",
+    "Result",
+    "Logged or drawn"
+   ],
+   "rows": [
+    [
+     "1. A budget, 06:37, 18 Nov",
+     "room 26.00 °C, target 26.7, slope −0.07 °C/h",
+     "+166 W",
+     "+164 W"
+    ],
+    [
+     "2. A budget, 18:37, 17 Nov",
+     "room 27.10 °C, slope +0.69 °C/h",
+     "−853 W, held at −600 W",
+     ""
+    ],
+    [
+     "3. The three flows, 08:21, 18 Nov",
+     "fleet 1,209 W, room 26.8 °C, weather 11.0 °C, slope +0.60 °C/h",
+     "walls 1,896 W, soak 700 W, other heat 1,387 W",
+     "soak 702 W, other heat 1,389 W"
+    ],
+    [
+     "4. The time constant",
+     "C 4.2 MJ/°C, UA 120 W/°C",
+     "35,000 s = 9.7 hours",
+     ""
+    ],
+    [
+     "5. A still night, 02:00 to 07:00, 18 Nov",
+     "room 26.00 °C, weather 5.7 °C, fleet 1,280 W",
+     "UA at least 63 W/°C; P0 1,156 W if UA is 120",
+     ""
+    ],
+    [
+     "6. The coldest weather held",
+     "the fleet's most, about 1,300 W",
+     "6.1 to 6.2 °C (43 °F)",
+     ""
+    ],
+    [
+     "7. Energy, 16:44 to 08:17",
+     "860 W mean, 15.6 h",
+     "48.2 MJ = 13.4 kWh, about $2.28",
+     ""
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The CPU side's energy for each job finished",
+    "caption": "Test data: each machine's energy for a job over 25.5 hours on 16 and 17 November; the order of preference rests on it.",
+    "unit": "Wh a job",
+    "bars": [
+     {
+      "label": "columbia",
+      "value": 3.3
+     },
+     {
+      "label": "saskatchewan",
+      "value": 8.7
+     },
+     {
+      "label": "boburner",
+      "value": 11.3,
+      "note": "card"
+     },
+     {
+      "label": "calber",
+      "value": 18.7,
+      "note": "card"
+     },
+     {
+      "label": "whitewolf",
+      "value": 22.3,
+      "note": "card"
+     },
+     {
+      "label": "jaguaribe",
+      "value": 37.6,
+      "note": "Supermicro"
+     },
+     {
+      "label": "bosporus",
+      "value": 46.4,
+      "note": "Supermicro"
+     }
+    ],
+    "note": "The two Supermicros' watts are a model, not a counter's reading."
+   },
+   {
+    "kind": "line",
+    "title": "The coldest weather that still holds 80 °F",
+    "caption": "The simulation: calculation six's formula run across the other heat, from nothing to 1,156 watts; the coldest weather barely moves.",
+    "x_label": "P0, the heat that is not the fleet's (W)",
+    "y_label": "coldest weather held (°C)",
+    "series": [
+     {
+      "label": "To = 26.7 − 20.3 (1,300 + P0) / (1,280 + P0)",
+      "points": [
+       [
+        0,
+        6.08
+       ],
+       [
+        200,
+        6.13
+       ],
+       [
+        400,
+        6.16
+       ],
+       [
+        600,
+        6.18
+       ],
+       [
+        800,
+        6.21
+       ],
+       [
+        1000,
+        6.22
+       ],
+       [
+        1156,
+        6.23
+       ]
+      ]
+     }
+    ],
+    "note": "6.08 to 6.23 °C across the whole range: it hardly depends on P0."
+   }
+  ],
+  "simulation": "Fig. T1 is not a simulation: it is a replay of the measured energy a job in the table of Section IX, the numbers the order of preference rests on. Fig. T2 is computed from the report's own formula in calculation 6, To = 26.7 − 20.3 × (1,300 + P0) / (1,280 + P0), where 26.7 °C is the target, 20.3 °C the still night's rise over the weather, 1,300 W the fleet's most and 1,280 W what the fleet drew that night, run across P0, the heat that is not the fleet's, from nothing to 1,156 W, its value if UA is 120 W/°C. The coldest weather in which the fleet can hold 80 °F moves only from 6.08 to 6.23 °C, which is why the report says it hardly depends on P0."
+ },
+ "sections": [
+  {
+   "heading": "I. The questions",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five questions about keeping the room",
+     "caption": "The five questions: how it is used, what it calculates, whether it held the room, how heat is shown, and what upkeep it needs.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "How is it used?"
+      },
+      {
+       "icon": "chart",
+       "label": "What does it calculate?"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Did it hold the room?"
+      },
+      {
+       "icon": "eye",
+       "label": "How is the heat shown?"
+      },
+      {
+       "icon": "wrench",
+       "label": "What upkeep does it need?"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Five parts, in the order they are read",
+     "caption": "UML activity: the report's five parts in order, from the how-to guide to the science, the record, the pictures and the upkeep.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Paul's request",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "Part One: how to use it",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "Part Two: the science",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "Part Three: fifteen hours",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Part Four: how heat is shown",
+       "kind": "action"
+      },
+      {
+       "id": "e2",
+       "label": "Part Five: upkeep",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The report",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "e2"
+      },
+      {
+       "from": "e2",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The five-minute guide",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What a person does on the Hearth panel",
+     "caption": "UML use cases: what a person does on the Hearth panel, and the two things the controller answers with.",
+     "system": "The Hearth panel",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      },
+      {
+       "id": "ctl",
+       "label": "the controller",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "target",
+       "label": "Set the target"
+      },
+      {
+       "id": "mode",
+       "label": "Choose off, advise or act"
+      },
+      {
+       "id": "power",
+       "label": "Press On or Off"
+      },
+      {
+       "id": "why",
+       "label": "Read the hold line"
+      },
+      {
+       "id": "shed",
+       "label": "Lower the target a degree"
+      },
+      {
+       "id": "over",
+       "label": "Press advise to take over"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "target"
+      ],
+      [
+       "person",
+       "mode"
+      ],
+      [
+       "person",
+       "power"
+      ],
+      [
+       "person",
+       "why"
+      ],
+      [
+       "person",
+       "shed"
+      ],
+      [
+       "person",
+       "over"
+      ],
+      [
+       "ctl",
+       "why"
+      ],
+      [
+       "ctl",
+       "shed"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The three modes",
+     "caption": "UML state machine: off reads nothing, advise says what it would do, and act does it; act is pressed twice.",
+     "states": [
+      {
+       "id": "off",
+       "label": "off",
+       "initial": true
+      },
+      {
+       "id": "advise",
+       "label": "advise"
+      },
+      {
+       "id": "act",
+       "label": "act"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "off",
+       "to": "advise",
+       "label": "press advise"
+      },
+      {
+       "from": "advise",
+       "to": "act",
+       "label": "press act twice"
+      },
+      {
+       "from": "act",
+       "to": "advise",
+       "label": "take over"
+      },
+      {
+       "from": "advise",
+       "to": "off",
+       "label": "press off"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The Hearth panel, mark by mark",
+   "after": "The red paragraph under the mode buttons",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The Hearth panel: the marks that act",
+     "caption": "UML components: seven of the panel's ten marks, and what each hands the next, from the target to the balance.",
+     "parts": [
+      {
+       "id": "change",
+       "label": "2 Changing it",
+       "sub": "±0.5 or typed"
+      },
+      {
+       "id": "target",
+       "label": "1 The target",
+       "sub": "26.7 °C"
+      },
+      {
+       "id": "mode",
+       "label": "3 The mode",
+       "sub": "act asks twice"
+      },
+      {
+       "id": "sw",
+       "label": "4 Power switch",
+       "sub": "no button"
+      },
+      {
+       "id": "hold",
+       "label": "5 The hold",
+       "sub": "the budget"
+      },
+      {
+       "id": "row",
+       "label": "6 Power row",
+       "sub": "a cell each"
+      },
+      {
+       "id": "bal",
+       "label": "9 The balance",
+       "sub": "now vs wanted"
+      }
+     ],
+     "links": [
+      {
+       "from": "change",
+       "to": "target",
+       "label": "sets"
+      },
+      {
+       "from": "target",
+       "to": "hold"
+      },
+      {
+       "from": "mode",
+       "to": "hold"
+      },
+      {
+       "from": "sw",
+       "to": "row"
+      },
+      {
+       "from": "hold",
+       "to": "row",
+       "label": "a step"
+      },
+      {
+       "from": "hold",
+       "to": "bal"
+      }
+     ],
+     "system": "The Hearth panel"
+    },
+    {
+     "kind": "activity",
+     "title": "Before pressing act",
+     "caption": "UML activity: before act, read the red paragraph; the power switch decides whether act may power machines off and wake them.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Before act",
+       "kind": "start"
+      },
+      {
+       "id": "read",
+       "label": "Read the red paragraph",
+       "kind": "action"
+      },
+      {
+       "id": "sw",
+       "label": "Power switch on?",
+       "kind": "decision"
+      },
+      {
+       "id": "may",
+       "label": "May power off and wake",
+       "kind": "action"
+      },
+      {
+       "id": "not",
+       "label": "Does not switch machines",
+       "kind": "action"
+      },
+      {
+       "id": "press",
+       "label": "Press act twice",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "act in force",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "read"
+      },
+      {
+       "from": "read",
+       "to": "sw"
+      },
+      {
+       "from": "sw",
+       "to": "may",
+       "label": "on"
+      },
+      {
+       "from": "sw",
+       "to": "not",
+       "label": "off"
+      },
+      {
+       "from": "may",
+       "to": "press"
+      },
+      {
+       "from": "not",
+       "to": "press"
+      },
+      {
+       "from": "press",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The Diagram panel, mark by mark",
+   "after": "The numbers are the controller's plan",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The Diagram, nested like the physics",
+     "caption": "UML components: machines pipe heat to the collector, into the room's tank, through the walls to the weather; zone two adds other heat.",
+     "parts": [
+      {
+       "id": "mach",
+       "label": "4 The machines",
+       "sub": "a tile each"
+      },
+      {
+       "id": "coll",
+       "label": "5 The collector",
+       "sub": "6 HEAT IN"
+      },
+      {
+       "id": "tank",
+       "label": "8 Air and mass",
+       "sub": "a tank"
+      },
+      {
+       "id": "zone2",
+       "label": "11 Zone 2",
+       "sub": "no thermometer"
+      },
+      {
+       "id": "walls",
+       "label": "2 The walls",
+       "sub": "hatched"
+      },
+      {
+       "id": "weather",
+       "label": "1 The weather",
+       "sub": "the airport's"
+      }
+     ],
+     "links": [
+      {
+       "from": "mach",
+       "to": "coll",
+       "label": "watts"
+      },
+      {
+       "from": "coll",
+       "to": "tank"
+      },
+      {
+       "from": "zone2",
+       "to": "tank",
+       "label": "10 other heat"
+      },
+      {
+       "from": "tank",
+       "to": "walls"
+      },
+      {
+       "from": "walls",
+       "to": "weather"
+      }
+     ],
+     "system": "The Diagram panel"
+    },
+    {
+     "kind": "state",
+     "title": "The tank's three words",
+     "caption": "UML state machine: the tank says soaking up when the room warms, giving back when it cools, and holding when it is still.",
+     "states": [
+      {
+       "id": "hold",
+       "label": "HOLDING",
+       "initial": true
+      },
+      {
+       "id": "soak",
+       "label": "SOAKING UP"
+      },
+      {
+       "id": "give",
+       "label": "GIVING BACK"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "hold",
+       "to": "soak",
+       "label": "room warming"
+      },
+      {
+       "from": "soak",
+       "to": "hold",
+       "label": "room still"
+      },
+      {
+       "from": "hold",
+       "to": "give",
+       "label": "room cooling"
+      },
+      {
+       "from": "give",
+       "to": "hold",
+       "label": "room still"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The command line",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Every button has a command",
+     "caption": "Every button has a command: status changes nothing; target, mode and power each have one; and the log can be watched live.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "status: changes nothing"
+      },
+      {
+       "icon": "thermometer",
+       "label": "target 26.7"
+      },
+      {
+       "icon": "gear",
+       "label": "mode off, advise, act"
+      },
+      {
+       "icon": "power",
+       "label": "power-off, power-on"
+      },
+      {
+       "icon": "list",
+       "label": "tail -f the log"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What the command line is for",
+     "caption": "UML use cases: the things a person does only from the command line, and the weather the house's fit saves.",
+     "system": "The command line",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      },
+      {
+       "id": "nws",
+       "label": "the weather service",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ceil",
+       "label": "Set the ceiling"
+      },
+      {
+       "id": "law",
+       "label": "Choose the law"
+      },
+      {
+       "id": "ua",
+       "label": "Set UA when measured"
+      },
+      {
+       "id": "wol",
+       "label": "Mark a machine as waking"
+      },
+      {
+       "id": "energy",
+       "label": "Read each machine's joules"
+      },
+      {
+       "id": "fit",
+       "label": "Read the house's fit"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "ceil"
+      ],
+      [
+       "person",
+       "law"
+      ],
+      [
+       "person",
+       "ua"
+      ],
+      [
+       "person",
+       "wol"
+      ],
+      [
+       "person",
+       "energy"
+      ],
+      [
+       "person",
+       "fit"
+      ],
+      [
+       "nws",
+       "fit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Making a machine switchable",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Proving a machine wakes",
+     "caption": "UML activity: arm the card, press Off twice, press On, and if the machine answers it is marked as waking by the packet.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The machine on",
+       "kind": "start"
+      },
+      {
+       "id": "arm",
+       "label": "Arm its network card",
+       "kind": "action",
+       "sub": "fleet-wol.sh on"
+      },
+      {
+       "id": "off",
+       "label": "Press Off twice",
+       "kind": "action",
+       "sub": "wait until down"
+      },
+      {
+       "id": "on",
+       "label": "Press On",
+       "kind": "action",
+       "sub": "allow some minutes"
+      },
+      {
+       "id": "ans",
+       "label": "Does it answer?",
+       "kind": "decision"
+      },
+      {
+       "id": "mark",
+       "label": "Marked as waking",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Switchable, or not",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "arm"
+      },
+      {
+       "from": "arm",
+       "to": "off"
+      },
+      {
+       "from": "off",
+       "to": "on"
+      },
+      {
+       "from": "on",
+       "to": "ans"
+      },
+      {
+       "from": "ans",
+       "to": "mark",
+       "label": "yes"
+      },
+      {
+       "from": "ans",
+       "to": "e",
+       "label": "no"
+      },
+      {
+       "from": "mark",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Seconds to answer the wake packet",
+     "caption": "The seconds each proven machine took to answer the wake packet; bosporus once took 602.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "calber",
+       "value": 32
+      },
+      {
+       "label": "calber, again",
+       "value": 52
+      },
+      {
+       "label": "jaguaribe",
+       "value": 120,
+       "note": "about"
+      },
+      {
+       "label": "bosporus, fastest",
+       "value": 112
+      },
+      {
+       "label": "bosporus, slowest",
+       "value": 286
+      },
+      {
+       "label": "bosporus, once",
+       "value": 602
+      }
+     ],
+     "note": "A server board tests its memory first."
+    }
+   ]
+  },
+  {
+   "heading": "VII. One balance",
+   "after": "| Symbol | Meaning |",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One lump of heat: what goes in and out",
+     "caption": "UML components: the fleet's watts and the other heat go into the room's store, and the walls lose it to the weather.",
+     "parts": [
+      {
+       "id": "fleet",
+       "label": "P, the fleet",
+       "sub": "at the wall"
+      },
+      {
+       "id": "other",
+       "label": "P0, other heat",
+       "sub": "not measured"
+      },
+      {
+       "id": "room",
+       "label": "C, the room",
+       "sub": "4.2 MJ/°C"
+      },
+      {
+       "id": "walls",
+       "label": "UA, the walls",
+       "sub": "120 W/°C"
+      },
+      {
+       "id": "weather",
+       "label": "To, the weather",
+       "sub": "the airport"
+      }
+     ],
+     "links": [
+      {
+       "from": "fleet",
+       "to": "room",
+       "label": "P"
+      },
+      {
+       "from": "other",
+       "to": "room",
+       "label": "P0"
+      },
+      {
+       "from": "room",
+       "to": "walls"
+      },
+      {
+       "from": "walls",
+       "to": "weather"
+      }
+     ],
+     "system": "Equation (1)",
+     "formulas": [
+      [
+       "C dT/dt = P + P0 − UA (T − To)",
+       "equation (1): the room as one lump of heat"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Read, measured, in use, left over",
+     "caption": "Of the balance's symbols, three are read, one is measured, one is a working value, and one is what is left over.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "T, To, P: read"
+      },
+      {
+       "icon": "check",
+       "label": "C: measured, 4.2 MJ/°C"
+      },
+      {
+       "icon": "cross",
+       "label": "UA: 120 in use"
+      },
+      {
+       "icon": "search",
+       "label": "P0: what is left over"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The budget",
+   "after": "The first term is what the walls",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Two terms, one budget",
+     "caption": "The budget's two terms: what the walls will lose, and what the room is storing; the budget is minus their sum.",
+     "panels": [
+      {
+       "icon": "house",
+       "label": "Walls:\nUA (T − target)"
+      },
+      {
+       "icon": "battery",
+       "label": "Storing: C dT/dt"
+      },
+      {
+       "icon": "scale",
+       "label": "Budget: minus their sum"
+      },
+      {
+       "icon": "lock",
+       "label": "Held within 600 W"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the budget to one step",
+     "caption": "UML activity: from the budget to one step; at the ceiling the largest step, otherwise the first in the order of preference.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A budget in watts",
+       "kind": "start"
+      },
+      {
+       "id": "ceil",
+       "label": "At the ceiling?",
+       "kind": "decision"
+      },
+      {
+       "id": "big",
+       "label": "The largest step",
+       "kind": "action",
+       "sub": "no more than 2 x budget"
+      },
+      {
+       "id": "pref",
+       "label": "The first by preference",
+       "kind": "action",
+       "sub": "no more than 2 x budget"
+      },
+      {
+       "id": "take",
+       "label": "Take the step",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Wait 40, 15 or 10 min",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "ceil"
+      },
+      {
+       "from": "ceil",
+       "to": "big",
+       "label": "yes"
+      },
+      {
+       "from": "ceil",
+       "to": "pref",
+       "label": "no"
+      },
+      {
+       "from": "big",
+       "to": "take"
+      },
+      {
+       "from": "pref",
+       "to": "take"
+      },
+      {
+       "from": "take",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Seven calculations, on the fleet's own numbers",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Seven calculations, one balance",
+     "caption": "Seven calculations on the fleet's own numbers: two budgets, the three flows, the time constant, a still night, the cold limit and the energy.",
+     "panels": [
+      {
+       "icon": "scale",
+       "label": "1, 2: two budgets"
+      },
+      {
+       "icon": "wave",
+       "label": "3: the three flows"
+      },
+      {
+       "icon": "clock",
+       "label": "4: the time constant"
+      },
+      {
+       "icon": "snow",
+       "label": "5, 6: a still night"
+      },
+      {
+       "icon": "lightning",
+       "label": "7: the energy"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Where each calculation's numbers come from",
+     "caption": "UML components: the logged values and the drawn picture go into a calculation by hand, which is compared with what was logged or drawn.",
+     "parts": [
+      {
+       "id": "log",
+       "label": "the hold's log",
+       "sub": "room, slope, budget"
+      },
+      {
+       "id": "tsv",
+       "label": "the hold's table",
+       "sub": "room, weather, watts"
+      },
+      {
+       "id": "pic",
+       "label": "the Diagram, 08:21",
+       "sub": "drawn flows"
+      },
+      {
+       "id": "hand",
+       "label": "by hand",
+       "sub": "equations (1) to (7)"
+      },
+      {
+       "id": "cmp",
+       "label": "compared",
+       "sub": "last digit: rounding"
+      }
+     ],
+     "links": [
+      {
+       "from": "log",
+       "to": "hand",
+       "label": "values"
+      },
+      {
+       "from": "tsv",
+       "to": "hand",
+       "label": "values"
+      },
+      {
+       "from": "hand",
+       "to": "cmp",
+       "label": "result"
+      },
+      {
+       "from": "pic",
+       "to": "cmp",
+       "label": "drawn"
+      },
+      {
+       "from": "log",
+       "to": "cmp",
+       "label": "logged"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. The record",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The first fifteen hours in six stretches",
+     "caption": "UML state machine: the night of 17 November in six stretches, from held on target through the excursion and the cold to the morning.",
+     "states": [
+      {
+       "id": "held",
+       "label": "16:44 held",
+       "initial": true
+      },
+      {
+       "id": "rise",
+       "label": "18:20 rising"
+      },
+      {
+       "id": "fall",
+       "label": "19:10 falling"
+      },
+      {
+       "id": "add",
+       "label": "21:25 adding"
+      },
+      {
+       "id": "all",
+       "label": "02:00 all on"
+      },
+      {
+       "id": "morn",
+       "label": "07:00 morning",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "held",
+       "to": "rise"
+      },
+      {
+       "from": "rise",
+       "to": "fall"
+      },
+      {
+       "from": "fall",
+       "to": "add"
+      },
+      {
+       "from": "add",
+       "to": "all"
+      },
+      {
+       "from": "all",
+       "to": "morn"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Who made the changes",
+     "caption": "The changes over the fifteen hours: thirteen by the controller and six by a person, who also power-cycled calber once more.",
+     "unit": "changes",
+     "bars": [
+      {
+       "label": "the controller",
+       "value": 13
+      },
+      {
+       "label": "a person",
+       "value": 6,
+       "note": "and calber cycled once more"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. Eight faults, and what was done about each",
+   "after": "| # | Fault |",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Found by watching it run",
+     "caption": "Eight faults, every one found by watching the controller run; seven were corrected the same day, and the eighth was open until the addendum.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Watched it run"
+      },
+      {
+       "icon": "bug",
+       "label": "Eight faults found"
+      },
+      {
+       "icon": "check",
+       "label": "Seven corrected that day"
+      },
+      {
+       "icon": "cross",
+       "label": "One open: where it heads"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The evening excursion, and fault four",
+     "caption": "UML sequence: the room rising, the law shedding too little, a person shedding the rest, and the peak at 18:44.",
+     "lifelines": [
+      {
+       "id": "room",
+       "label": "the room"
+      },
+      {
+       "id": "law",
+       "label": "the law"
+      },
+      {
+       "id": "person",
+       "label": "a person"
+      }
+     ],
+     "messages": [
+      {
+       "from": "room",
+       "to": "law",
+       "label": "rising 0.6 °C an hour"
+      },
+      {
+       "from": "law",
+       "to": "room",
+       "label": "shed 143 W"
+      },
+      {
+       "from": "law",
+       "to": "room",
+       "label": "then 73 W"
+      },
+      {
+       "from": "room",
+       "to": "law",
+       "label": "through 81 °F",
+       "reply": true
+      },
+      {
+       "from": "person",
+       "to": "room",
+       "label": "sheds the rest, 18:39"
+      },
+      {
+       "from": "room",
+       "to": "person",
+       "label": "peak about 81.6 °F, 18:44",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. What limits it",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five limits",
+     "caption": "Five limits: thermometers in one corner, an unmeasured loss per degree, a fleet too small for a cold night, other heat, no proof.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "Probes in one corner"
+      },
+      {
+       "icon": "cross",
+       "label": "UA not measured"
+      },
+      {
+       "icon": "snow",
+       "label": "Too small for cold nights"
+      },
+      {
+       "icon": "flame",
+       "label": "Other heat in the evening"
+      },
+      {
+       "icon": "shield",
+       "label": "No proof of its own"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The same rise, two different wattages",
+     "caption": "The same rise of 0.6 degrees an hour took 850 watts on the evening of the seventeenth and 1,260 the morning before.",
+     "unit": "W",
+     "bars": [
+      {
+       "label": "evening of the 17th",
+       "value": 850
+      },
+      {
+       "label": "the morning before",
+       "value": 1260
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIII. The techniques, and the reason for each",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A few of the thirteen techniques",
+     "caption": "Some of the Diagram's techniques: nesting is the physics, one color one meaning, width is watts, movement is direction, dashes are guesses.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "Nesting is the physics"
+      },
+      {
+       "icon": "star",
+       "label": "One color, one meaning"
+      },
+      {
+       "icon": "wave",
+       "label": "Width is watts"
+      },
+      {
+       "icon": "arrow",
+       "label": "Movement is direction"
+      },
+      {
+       "icon": "eye",
+       "label": "Dashes: not measured"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Two panels, two jobs",
+     "caption": "UML use cases: the Hearth panel is where things are changed, and the Diagram is where the heat is seen.",
+     "system": "The Heat page",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      },
+      {
+       "id": "ctl",
+       "label": "the controller",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "change",
+       "label": "Change things: Hearth"
+      },
+      {
+       "id": "see",
+       "label": "See the heat: Diagram"
+      },
+      {
+       "id": "red",
+       "label": "Read what act will do"
+      },
+      {
+       "id": "twice",
+       "label": "Press act twice"
+      },
+      {
+       "id": "plan",
+       "label": "Draw the live plan"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "change"
+      ],
+      [
+       "person",
+       "see"
+      ],
+      [
+       "person",
+       "red"
+      ],
+      [
+       "person",
+       "twice"
+      ],
+      [
+       "ctl",
+       "plan"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIV. What it needs from a person",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Daily and weekly",
+     "caption": "The upkeep: daily, look at the hold line and read the changes; weekly, save the weather and read the energy.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Daily: look at the hold"
+      },
+      {
+       "icon": "list",
+       "label": "Daily: read the changes"
+      },
+      {
+       "icon": "cloud",
+       "label": "Weekly: save the weather"
+      },
+      {
+       "icon": "lightning",
+       "label": "Weekly: read the energy"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "After a power cut",
+     "caption": "UML activity: after a power cut nothing is set; the settings survive as files, and a machine that came back different waits for Accept.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The power back",
+       "kind": "start"
+      },
+      {
+       "id": "files",
+       "label": "Settings survive",
+       "kind": "action"
+      },
+      {
+       "id": "off",
+       "label": "Off machines stay off",
+       "kind": "action"
+      },
+      {
+       "id": "diff",
+       "label": "Came back different?",
+       "kind": "decision"
+      },
+      {
+       "id": "acc",
+       "label": "Press Accept",
+       "kind": "action"
+      },
+      {
+       "id": "none",
+       "label": "Nothing to set",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Back in the fleet",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "files"
+      },
+      {
+       "from": "files",
+       "to": "off"
+      },
+      {
+       "from": "off",
+       "to": "diff"
+      },
+      {
+       "from": "diff",
+       "to": "acc",
+       "label": "yes"
+      },
+      {
+       "from": "diff",
+       "to": "none",
+       "label": "no"
+      },
+      {
+       "from": "acc",
+       "to": "e"
+      },
+      {
+       "from": "none",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XV. When something is wrong",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What you see, and what to do",
+     "caption": "Four things that go wrong: an old plan, no fresh probe, a room too warm, and a cold room with nothing left to wake.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Old plan: is the keeper up?"
+      },
+      {
+       "icon": "thermometer",
+       "label": "No fresh probe: restart it"
+      },
+      {
+       "icon": "flame",
+       "label": "Over 81 °F: lower the target"
+      },
+      {
+       "icon": "snow",
+       "label": "SWITCH ON: press On"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "When the probes go quiet",
+     "caption": "UML sequence: when the probes' service stops, the controller says so and changes nothing until a person restarts it.",
+     "lifelines": [
+      {
+       "id": "rb",
+       "label": "radbeeper"
+      },
+      {
+       "id": "ctl",
+       "label": "the controller"
+      },
+      {
+       "id": "person",
+       "label": "a person"
+      }
+     ],
+     "messages": [
+      {
+       "from": "rb",
+       "to": "ctl",
+       "label": "readings every 5 s"
+      },
+      {
+       "from": "ctl",
+       "to": "person",
+       "label": "NO ROOM PROBE IS FRESH"
+      },
+      {
+       "from": "ctl",
+       "to": "person",
+       "label": "nothing is changed"
+      },
+      {
+       "from": "person",
+       "to": "rb",
+       "label": "restart radbeeper"
+      },
+      {
+       "from": "rb",
+       "to": "ctl",
+       "label": "fresh readings"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XVI. The files",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The files under the queue's hearth folder",
+     "caption": "UML components: the controller reads its settings and the energy a job, and writes its plan, its words, its record and what it holds.",
+     "parts": [
+      {
+       "id": "state",
+       "label": "state.json",
+       "sub": "target, mode"
+      },
+      {
+       "id": "energy",
+       "label": "energy.json",
+       "sub": "Wh a job"
+      },
+      {
+       "id": "ctl",
+       "label": "the controller",
+       "sub": "every pass"
+      },
+      {
+       "id": "plan",
+       "label": "plan.json",
+       "sub": "both panels"
+      },
+      {
+       "id": "hold",
+       "label": "hold.json",
+       "sub": "paused, off"
+      },
+      {
+       "id": "log",
+       "label": "hold.log",
+       "sub": "its words"
+      },
+      {
+       "id": "tsv",
+       "label": "hold.tsv",
+       "sub": "the record"
+      }
+     ],
+     "links": [
+      {
+       "from": "state",
+       "to": "ctl"
+      },
+      {
+       "from": "energy",
+       "to": "ctl"
+      },
+      {
+       "from": "ctl",
+       "to": "plan"
+      },
+      {
+       "from": "ctl",
+       "to": "hold"
+      },
+      {
+       "from": "ctl",
+       "to": "log"
+      },
+      {
+       "from": "ctl",
+       "to": "tsv"
+      }
+     ],
+     "system": "QUEUE/hearth/"
+    },
+    {
+     "kind": "story",
+     "title": "Three more files",
+     "caption": "Three more files: the still stretches that measure the house, each machine's card and wake, and the last power order.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "steady.tsv: still stretches"
+      },
+      {
+       "icon": "network",
+       "label": "machines.json: wake facts"
+      },
+      {
+       "icon": "power",
+       "label": "power.json: last On or Off"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XVII. Method",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How every figure was made",
+     "caption": "UML activity: the files and three read-only tools read on the morning of the eighteenth, two pictures framed and marked, and every calculation checked.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "18 Nov, 08:00",
+       "kind": "start"
+      },
+      {
+       "id": "files",
+       "label": "Read the controller's files",
+       "kind": "action"
+      },
+      {
+       "id": "tools",
+       "label": "Run three read-only tools",
+       "kind": "action"
+      },
+      {
+       "id": "pics",
+       "label": "Frame the two panels",
+       "kind": "action",
+       "sub": "08:19 and 08:21"
+      },
+      {
+       "id": "marks",
+       "label": "Number the marks",
+       "kind": "action"
+      },
+      {
+       "id": "calc",
+       "label": "Calculate by hand",
+       "kind": "action"
+      },
+      {
+       "id": "cmp",
+       "label": "Compare with the log",
+       "kind": "action",
+       "sub": "or the picture"
+      },
+      {
+       "id": "e",
+       "label": "Nothing changed",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "files"
+      },
+      {
+       "from": "files",
+       "to": "tools"
+      },
+      {
+       "from": "tools",
+       "to": "pics"
+      },
+      {
+       "from": "pics",
+       "to": "marks"
+      },
+      {
+       "from": "marks",
+       "to": "calc"
+      },
+      {
+       "from": "calc",
+       "to": "cmp"
+      },
+      {
+       "from": "cmp",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Read only",
+     "caption": "Everything was read and nothing was changed: the files, three read-only tools, two framed pictures, and the fleet left as it was.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "The controller's files"
+      },
+      {
+       "icon": "terminal",
+       "label": "Three read-only tools"
+      },
+      {
+       "icon": "camera",
+       "label": "Two framed pictures"
+      },
+      {
+       "icon": "check",
+       "label": "The fleet unchanged"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XVIII. What is not done",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is not done",
+     "caption": "Five of the seven items not done: the loss per degree, zone two's thermometer, the eighth fault, the proof, and the app's connections.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "UA not measured"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Zone 2 has no probe"
+      },
+      {
+       "icon": "target",
+       "label": "Fault 8 open"
+      },
+      {
+       "icon": "shield",
+       "label": "No proof script"
+      },
+      {
+       "icon": "bug",
+       "label": "The app's connections"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Still hours not written down",
+     "caption": "The night's still hours were outside the target's band, so the controller did not write them down; calculation five takes them from the log.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Five still hours"
+      },
+      {
+       "icon": "cross",
+       "label": "Outside the band"
+      },
+      {
+       "icon": "list",
+       "label": "Taken from the log"
+      },
+      {
+       "icon": "chart",
+       "label": "Calculation 5 uses them"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIX. Added later the same morning: four of the open items closed",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four items, by 09:15",
+     "caption": "Between 08:40 and 09:15: the app's dropped connections found, the eighth fault corrected, a proof of thirty claims, and the loss per degree begun.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Connections: found"
+      },
+      {
+       "icon": "target",
+       "label": "Fault 8: corrected"
+      },
+      {
+       "icon": "shield",
+       "label": "Proof: 30 claims"
+      },
+      {
+       "icon": "house",
+       "label": "UA: begun"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The eleventh session refused",
+     "caption": "UML sequence: jobs and housekeeping shared one connection, the eleventh session was refused, and the housekeeping now has its own.",
+     "lifelines": [
+      {
+       "id": "queue",
+       "label": "the queue"
+      },
+      {
+       "id": "tools",
+       "label": "housekeeping tools"
+      },
+      {
+       "id": "sshd",
+       "label": "sshd, ten at most"
+      }
+     ],
+     "messages": [
+      {
+       "from": "queue",
+       "to": "sshd",
+       "label": "jobs: one connection"
+      },
+      {
+       "from": "tools",
+       "to": "sshd",
+       "label": "the same connection"
+      },
+      {
+       "from": "sshd",
+       "to": "queue",
+       "label": "11th: no more sessions",
+       "reply": true
+      },
+      {
+       "from": "sshd",
+       "to": "queue",
+       "label": "exit 255: unreachable",
+       "reply": true
+      },
+      {
+       "from": "tools",
+       "to": "sshd",
+       "label": "now a second connection"
+      },
+      {
+       "from": "queue",
+       "to": "sshd",
+       "label": "a job never refused"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "16:44 on the 17th to 08:17 on the 18th, 15.6 hours",
+   "note": "16:44 to 08:17 is 15 hours 33 minutes, 15.55 hours. As written, 860 W × 15.6 h × 3,600 s is 48.3 MJ, and over 15.55 h it is 48.1 MJ; the 48.2 MJ given is 13.4 kWh × 3.6 MJ. The 834 W below is 46.7 MJ over 15.55 h (55,980 s); over 15.6 h it would be 832 W. The differences are rounding, about a tenth of a megajoule."
+  },
+  {
+   "find": "The fleet's most is about 1,300 W.",
+   "note": "Section X gives the fleet between 240 and 1,420 W over the same fifteen hours, more than 1,300 W. With 1,420 W in the same formula the coldest weather held would be 26.7 − 20.3 × 1,420 / 1,280 ≈ 4.2 °C if P0 were nothing, and 26.7 − 20.3 × 2,576 / 2,436 ≈ 5.2 °C if P0 is 1,156 W. The report does not say whether 1,420 W can be held."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "A fleet of eight computers heats an apartment",
+   "done": "what the controller does every five minutes",
+   "next": "the report's five parts",
+   "icon": "book"
+  },
+  {
+   "after": "**To take a machine in hand.**",
+   "done": "the target, the mode and the power buttons",
+   "next": "seeing why it acted, and stepping in",
+   "icon": "eye"
+  },
+  {
+   "after": "Three things follow from (1)",
+   "done": "the balance and its symbols",
+   "next": "where it settles, how fast, the flows",
+   "icon": "scale"
+  },
+  {
+   "after": "The first term is what the walls",
+   "done": "the budget in watts",
+   "next": "which one step it takes, and when",
+   "icon": "list"
+  },
+  {
+   "after": "Nearly all of it is the second term",
+   "done": "two budgets, worked by hand",
+   "next": "the flows, the time constant, a night",
+   "icon": "chart"
+  },
+  {
+   "after": "One steady night gives one equation",
+   "done": "what a still night says",
+   "next": "the coldest weather the fleet can hold",
+   "icon": "snow"
+  },
+  {
+   "after": "The Hearth panel uses plainer means",
+   "done": "how the Diagram draws the heat",
+   "next": "the same rules on paper",
+   "icon": "chart"
+  },
+  {
+   "after": "Paul, 18 November: \"Analyze conclusions",
+   "done": "the report as written at 08:30",
+   "next": "four open items, closed by 09:15",
+   "icon": "check"
+  }
+ ],
+ "update": "Later work changed several things this report rests on. The same day, *The Same Application Tomorrow* (18 November) found a second reason jobs came back as unreachable: macOS's local network privacy refused the ssh connections Orrery launched, because the app was signed ad hoc and its executable was a script; Orrery now signs with an identity of its own. On 27 November, *The House, Measured* fitted ten days of record: UA 63 W/°C where this report used 120 (the steady stretches had by then given 66), C 6.25 MJ/°C in place of 4.2, P0 154 W and the sun up to 540 W, a time constant of 27.5 hours in place of 9.7, and the outside air read at Boeing Field (KBFI) in place of SeaTac; the hold took those figures that day and fits them again daily. On 6 December, *The Soak* found that for the hours the hold acts in, the house holds about twice the heat the daily fit gives (12.3 MJ/°C against 6.85), and docs/plan.md (HT9) records that the budget's slope term has used 10 MJ/°C since that evening, on Paul's word. The hold's proof, 30 claims here, had 67 by then."
+}
