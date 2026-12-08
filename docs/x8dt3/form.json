@@ -1,0 +1,1150 @@
+{
+ "name": "x8dt3",
+ "category": "the-machines",
+ "series_title": "An Old Server, Warm Again",
+ "one_line": "How one jumper, a page of BIOS settings and a stick with boot code in its first sector brought a Supermicro X8DT3-LN4F back to booting Copal.",
+ "prereqs": [
+  "copal-legacy-bios",
+  "copal-machines"
+ ],
+ "keywords": [
+  "Supermicro X8DT3-LN4F",
+  "jumpers",
+  "legacy BIOS",
+  "MBR boot code",
+  "GRUB",
+  "USB boot",
+  "LSI 1068E SAS",
+  "AMI BIOS Setup"
+ ],
+ "tldr": "One jumper moved, JPS1 to pins 2 and 3 to turn off the onboard LSI SAS controller, and the BIOS set again from photographs of every Setup screen, brought the 24-thread Supermicro back. Its firmware is legacy BIOS only, with no UEFI, so it boots Copal from a stick that make sd-pc writes with GRUB's boot code in sector 0, with USB legacy support on and the stick in a rear port before power-on.",
+ "question": "What configuration of jumpers and BIOS settings makes the Supermicro X8DT3-LN4F boot again, and how does Copal boot from a USB stick on a board with no UEFI?",
+ "summary": "A Supermicro X8DT3-LN4F, with two six-core Xeon E5645 processors (24 threads) and 48 GB of memory (49,144 MB), had stopped booting after its BIOS settings were reset; it computes again. One jumper was moved: JPS1 to pins 2 and 3, which takes the onboard LSI 1068E SAS controller off the PCI bus; every other jumper is at its factory position. The BIOS, AMI build 2.1 of 17 March 2012, was set from photographs of the Setup screens taken from 22:45 to 22:48 on 3 November 2026: 56 settings on five screens. The firmware is legacy BIOS only, so a stick written for UEFI alone is invisible to it. Copal's make sd-pc writes an MBR stick whose partition 1, FAT32 at sector 2048, holds the UEFI GRUB as a file, while GRUB's BIOS boot code goes into sector 0 and its core image into the gap before partition 1; both read one grub.cfg. With the four USB settings on, Legacy USB Support among them, and the stick in a rear port before power-on, the board boots Copal. Two suspected faults were not faults: the Ethernet cable was in the wrong jack, and the disk timeouts that had stopped the old Ubuntu install came from a drive behind a separate add-in LSI card.",
+ "passes": [
+  {
+   "text": "A big old computer had stopped waking up, because its list of settings had been wiped clean. Inside it are tiny switches, little plastic caps that sit on pins, and a list of choices you change on its screen. We moved one cap, to switch off a part that had nothing plugged into it, and left every other cap where the factory put it. Then we set the choices again, one by one, copying them from photographs of each screen. This computer is old, so it knows only one way to start from a memory stick: it reads the very first piece of the stick and does what it says. So we used a stick that keeps its starting words right at the front, plugged it in at the back before pressing the button, and the computer woke up and started.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The old server, warm again",
+     "caption": "The big picture: the settings were wiped, one jumper moved, the settings put back from photographs, and the stick in at the back.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Settings wiped: no boot"
+      },
+      {
+       "icon": "wrench",
+       "label": "Move one jumper"
+      },
+      {
+       "icon": "camera",
+       "label": "Settings back from photos"
+      },
+      {
+       "icon": "usb",
+       "label": "Stick in at the back"
+      },
+      {
+       "icon": "check",
+       "label": "It starts Copal"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Why the old board could not see the stick",
+     "caption": "A second picture: a stick made only for new computers is invisible to this old board; one with starting code at its front works.",
+     "panels": [
+      {
+       "icon": "usb",
+       "label": "Stick made for UEFI only"
+      },
+      {
+       "icon": "cross",
+       "label": "Old board cannot see it"
+      },
+      {
+       "icon": "code",
+       "label": "Boot code in sector 0"
+      },
+      {
+       "icon": "check",
+       "label": "Old board starts it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The machine is a Supermicro X8DT3-LN4F: two Xeon E5645 processors with 24 threads, 48 GB of memory, and an AMI BIOS with no UEFI. Its settings had been reset, and it would not boot. By hand, at the board: with the AC cord out, one jumper, JPS1, went to pins 2 and 3, which turns off the onboard SAS controller, a chip with nothing on it. In Setup, reached with DEL, the BIOS was set from the photographs, the four USB settings among them. Copal's make sd-pc wrote the stick, which went into a rear port before power-on; the BIOS lists it under Hard Disk Drives, or F11 picks it once; then GRUB's menu, and Copal's login. Two suspected faults were not faults: the network cable was in the wrong jack, and the old disk timeouts came from a drive behind a separate add-in card. Joining the fleet was left open.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the board, and for what",
+     "caption": "UML use cases, the outside: the person at the board, Copal's build and orrery's Machines screen, and what each uses the server for.",
+     "system": "Supermicro X8DT3-LN4F",
+     "actors": [
+      {
+       "id": "op",
+       "label": "Person at the board",
+       "side": "left"
+      },
+      {
+       "id": "build",
+       "label": "make sd-pc",
+       "side": "right"
+      },
+      {
+       "id": "orr",
+       "label": "orrery's Machines screen",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "jump",
+       "label": "Move JPS1 to 2-3"
+      },
+      {
+       "id": "setup",
+       "label": "Set the BIOS in Setup"
+      },
+      {
+       "id": "boot",
+       "label": "Boot the stick"
+      },
+      {
+       "id": "write",
+       "label": "Write the boot stick"
+      },
+      {
+       "id": "join",
+       "label": "Join the fleet (open)"
+      }
+     ],
+     "links": [
+      [
+       "op",
+       "jump"
+      ],
+      [
+       "op",
+       "setup"
+      ],
+      [
+       "op",
+       "boot"
+      ],
+      [
+       "build",
+       "write"
+      ],
+      [
+       "orr",
+       "join"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a reset board to Copal's login",
+     "caption": "UML activity, one level in: the jumper, Setup, the stick in a rear port, and the one decision, every boot or just once.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "AC cord out",
+       "kind": "start"
+      },
+      {
+       "id": "j",
+       "label": "JPS1 to pins 2-3",
+       "sub": "SAS off",
+       "kind": "action"
+      },
+      {
+       "id": "set",
+       "label": "Set the BIOS",
+       "sub": "DEL at POST",
+       "kind": "action"
+      },
+      {
+       "id": "st",
+       "label": "Stick in a rear port",
+       "sub": "before power-on",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Every boot or once?",
+       "kind": "decision"
+      },
+      {
+       "id": "hd",
+       "label": "Hard Disk Drives, first",
+       "kind": "action"
+      },
+      {
+       "id": "f11",
+       "label": "F11, the stick",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "GRUB, then Copal",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "j"
+      },
+      {
+       "from": "j",
+       "to": "set"
+      },
+      {
+       "from": "set",
+       "to": "st"
+      },
+      {
+       "from": "st",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "hd",
+       "label": "every boot"
+      },
+      {
+       "from": "d",
+       "to": "f11",
+       "label": "once"
+      },
+      {
+       "from": "hd",
+       "to": "e"
+      },
+      {
+       "from": "f11",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The AMI BIOS runs the first 440 bytes of a stick's sector 0 and reads no file, so a UEFI-only stick is invisible to it. make sd-pc writes an MBR stick: partition 1, FAT32 at sector 2048, active, holds the UEFI GRUB as a file; GRUB's BIOS boot code fills sector 0, and its core image the gap before partition 1, G = 2048 − 1 = 2047 sectors long; both GRUBs read one grub.cfg. A USB boot needs U = L × S × R = 1, where L is Legacy USB Support enabled, S the stick present at POST and R a rear port, each 1 when it holds and 0 when not. The three-pin jumpers enable at pins 1 and 2 and disable at 2 and 3; JPS1 at 2 and 3 takes the LSI 1068E off the PCI bus. The processors: N = s × c × t = 24 logical, where s is 2 sockets, c 6 cores each and t 2 threads a core.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, and what each hands the next",
+     "caption": "UML components, two levels in: Copal's build, the stick, the legacy BIOS, GRUB and Copal, and the jumper that turns the SAS chip off.",
+     "system": "the board and its stick",
+     "parts": [
+      {
+       "id": "build",
+       "label": "make sd-pc",
+       "sub": "Copal's build"
+      },
+      {
+       "id": "stick",
+       "label": "USB stick",
+       "sub": "MBR"
+      },
+      {
+       "id": "bios",
+       "label": "AMI BIOS 2.1",
+       "sub": "legacy only, no UEFI"
+      },
+      {
+       "id": "grub",
+       "label": "GRUB",
+       "sub": "one grub.cfg"
+      },
+      {
+       "id": "copal",
+       "label": "Copal",
+       "sub": "login prompt"
+      },
+      {
+       "id": "jps1",
+       "label": "JPS1",
+       "sub": "pins 2-3"
+      },
+      {
+       "id": "lsi",
+       "label": "LSI 1068E",
+       "sub": "off the PCI bus"
+      }
+     ],
+     "links": [
+      {
+       "from": "build",
+       "to": "stick",
+       "label": "writes"
+      },
+      {
+       "from": "stick",
+       "to": "bios"
+      },
+      {
+       "from": "bios",
+       "to": "grub",
+       "label": "runs"
+      },
+      {
+       "from": "grub",
+       "to": "copal",
+       "label": "boots"
+      },
+      {
+       "from": "jps1",
+       "to": "lsi",
+       "label": "disables"
+      }
+     ],
+     "formulas": [
+      [
+       "G = 2048 − 1 = 2047 sectors",
+       "the gap before partition 1: GRUB's core image"
+      ],
+      [
+       "U = L × S × R",
+       "USB boot: legacy on, stick at POST, rear port"
+      ],
+      [
+       "N = s × c × t = 2 × 6 × 2 = 24",
+       "logical processors: sockets, cores, threads"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One boot from the stick, in order",
+     "caption": "UML sequence, the innermost level: the stick in before power-on, the BIOS runs sector 0, GRUB loads its core and boots Copal.",
+     "lifelines": [
+      {
+       "id": "op",
+       "label": "Person"
+      },
+      {
+       "id": "bios",
+       "label": "AMI BIOS 2.1"
+      },
+      {
+       "id": "s0",
+       "label": "Sector 0 code"
+      },
+      {
+       "id": "grub",
+       "label": "GRUB core"
+      },
+      {
+       "id": "copal",
+       "label": "Copal"
+      }
+     ],
+     "messages": [
+      {
+       "from": "op",
+       "to": "bios",
+       "label": "stick in, power on"
+      },
+      {
+       "from": "op",
+       "to": "bios",
+       "label": "F11: the stick"
+      },
+      {
+       "from": "bios",
+       "to": "s0",
+       "label": "run 440 bytes"
+      },
+      {
+       "from": "s0",
+       "to": "grub",
+       "label": "load from the gap"
+      },
+      {
+       "from": "grub",
+       "to": "op",
+       "label": "menu: Copal Linux (lts)",
+       "reply": true
+      },
+      {
+       "from": "grub",
+       "to": "copal",
+       "label": "boot the kernel"
+      },
+      {
+       "from": "copal",
+       "to": "op",
+       "label": "login prompt",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "B = 440 bytes",
+       "the boot code a BIOS runs from sector 0"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Nothing on this board was timed or benchmarked: the measurements are readings. The processors, the memory and the BIOS build were read on Setup's Main screen. Every BIOS setting was transcribed from photographs of the Setup screens, taken from 22:45 to 22:48 on 3 November 2026: the settings on the board when it booted the stick. The jumpers were read against the manual's drawings (Rev 2.01, chapter 2) and a photograph of the installed board, and the SAS controller's absence was seen at POST (no LSI banner), in lspci and on its LED header. The IDE/SATA screens and the boot order were not photographed, and the processor's CPUID and microcode revision are left out on purpose.",
+  "table": {
+   "head": [
+    "Reading",
+    "Value",
+    "Where it was read"
+   ],
+   "rows": [
+    [
+     "Processors",
+     "2 × Intel Xeon E5645 at 2.40 GHz, 24 logical",
+     "Setup, Main"
+    ],
+    [
+     "System memory",
+     "49,144 MB (48 GB)",
+     "Setup, Main"
+    ],
+    [
+     "BIOS",
+     "AMI build 2.1 of 17 March 2012, core v02.69; legacy only",
+     "Setup, Main"
+    ],
+    [
+     "Caches, L1, L2 and L3",
+     "384 KB, 1,536 KB and 12,288 KB",
+     "Processor and Clock Options"
+    ],
+    [
+     "Ratio",
+     "min 12, max 18, actual 18",
+     "Processor and Clock Options"
+    ],
+    [
+     "JPS1",
+     "pins 2 and 3: onboard LSI SAS disabled",
+     "the board, against the manual's SAS corner"
+    ],
+    [
+     "The stick's partition 1",
+     "FAT32 at sector 2048, active",
+     "Copal's make sd-pc"
+    ],
+    [
+     "Setup photographed",
+     "3 November 2026, 22:45 to 22:48",
+     "five Setup screens, 56 settings"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Settings transcribed, screen by screen",
+    "caption": "Test data: how many settings Section IV transcribes from each Setup screen's photographs; the IDE and SATA screens and the boot order were not photographed.",
+    "unit": "settings",
+    "bars": [
+     {
+      "label": "Main",
+      "value": 6
+     },
+     {
+      "label": "Boot Features, Power",
+      "value": 11
+     },
+     {
+      "label": "Processor and Clock",
+      "value": 23
+     },
+     {
+      "label": "USB",
+      "value": 7
+     },
+     {
+      "label": "PCI/PnP",
+      "value": 9
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The caches Setup reports",
+    "caption": "Test data: the cache sizes the Processor and Clock Options screen reports, level by level.",
+    "unit": "KB",
+    "bars": [
+     {
+      "label": "L1",
+      "value": 384
+     },
+     {
+      "label": "L2",
+      "value": 1536
+     },
+     {
+      "label": "L3",
+      "value": 12288
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 counts the rows of the five settings tables in Section IV, and Fig. T2 is a replay of the cache sizes in the table above, read from the Processor and Clock Options screen. The report runs no model and times nothing; its computed figures are counts: the gap before partition 1, 2048 − 1 = 2047 sectors, and the processors' 24 logical threads, 2 sockets of 6 cores with 2 threads a core (Pass 3)."
+ },
+ "sections": [
+  {
+   "heading": "I. The machine",
+   "after": "*Fig. 1. The manual's board layout",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The machine, in five parts",
+     "caption": "The big picture of Section I: the board, its two Xeons, 48 gigabytes of memory, four network ports, and the keys that reach Setup.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Supermicro X8DT3-LN4F"
+      },
+      {
+       "icon": "cpu",
+       "label": "Two Xeon E5645s, 24 threads"
+      },
+      {
+       "icon": "ram",
+       "label": "48 GB of memory"
+      },
+      {
+       "icon": "network",
+       "label": "Four gigabit ports, IPMI"
+      },
+      {
+       "icon": "key",
+       "label": "DEL, F11, F10"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The board's ports, by kind",
+     "caption": "Section I's ports: six SATA ports on the south bridge, eight SAS ports turned off by a jumper, and four gigabit ports beside the IPMI port.",
+     "unit": "ports",
+     "bars": [
+      {
+       "label": "I-SATA (ICH10R)",
+       "value": 6
+      },
+      {
+       "label": "LSI 1068E SAS",
+       "value": 8,
+       "note": "disabled by jumper"
+      },
+      {
+       "label": "Gigabit LAN",
+       "value": 4,
+       "note": "2 Intel 82576; IPMI apart"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Copal from a USB stick, on a board with no UEFI",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Two firmwares, one stick",
+     "caption": "UML activity of Section II: a UEFI firmware reads GRUB as a file, a legacy BIOS runs sector 0, and both reach one menu.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Power on",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "UEFI or legacy BIOS?",
+       "kind": "decision"
+      },
+      {
+       "id": "u",
+       "label": "GRUB as a file",
+       "sub": "partition 1, FAT32",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "Run sector 0",
+       "sub": "first 440 bytes",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "Core image",
+       "sub": "the gap",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "Read the menu",
+       "sub": "one grub.cfg",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Copal",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "u",
+       "label": "UEFI"
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "label": "BIOS"
+      },
+      {
+       "from": "b",
+       "to": "g"
+      },
+      {
+       "from": "u",
+       "to": "c"
+      },
+      {
+       "from": "g",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The stick, sector by sector",
+     "caption": "UML components of Section II: the stick that make sd-pc writes, with boot code in sector 0, the core in the gap, and one menu for both.",
+     "system": "an MBR stick from make sd-pc",
+     "parts": [
+      {
+       "id": "s0",
+       "label": "Sector 0",
+       "sub": "BIOS boot code"
+      },
+      {
+       "id": "gap",
+       "label": "The gap",
+       "sub": "GRUB core image"
+      },
+      {
+       "id": "p1",
+       "label": "Partition 1",
+       "sub": "FAT32 at 2048, active"
+      },
+      {
+       "id": "ug",
+       "label": "UEFI GRUB",
+       "sub": "a file"
+      },
+      {
+       "id": "cfg",
+       "label": "grub.cfg",
+       "sub": "one menu"
+      }
+     ],
+     "links": [
+      {
+       "from": "s0",
+       "to": "gap",
+       "label": "loads"
+      },
+      {
+       "from": "gap",
+       "to": "cfg",
+       "label": "reads"
+      },
+      {
+       "from": "p1",
+       "to": "ug",
+       "label": "holds"
+      },
+      {
+       "from": "ug",
+       "to": "cfg",
+       "label": "reads"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The jumpers, as set",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The SAS chip under JPS1",
+     "caption": "UML states of Section III: the SAS chip on and scanning, the AC cord out, the jumper moved, and the chip gone from the bus.",
+     "states": [
+      {
+       "id": "on",
+       "label": "SAS on, scans at POST",
+       "initial": true
+      },
+      {
+       "id": "cord",
+       "label": "AC cord out"
+      },
+      {
+       "id": "moved",
+       "label": "JPS1 at pins 2-3"
+      },
+      {
+       "id": "off",
+       "label": "Off the PCI bus",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "on",
+       "to": "cord",
+       "label": "unplug"
+      },
+      {
+       "from": "cord",
+       "to": "moved",
+       "label": "move it"
+      },
+      {
+       "from": "moved",
+       "to": "off",
+       "label": "power on"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Ten jumper rows, one moved",
+     "caption": "Section III's table as a picture: one jumper moved, the network, video and BMC enabled, the rest at the factory's place.",
+     "panels": [
+      {
+       "icon": "wrench",
+       "label": "JPS1: 2-3, SAS off"
+      },
+      {
+       "icon": "network",
+       "label": "JPL1, JPL2: LAN on"
+      },
+      {
+       "icon": "computer",
+       "label": "JPG1, JPB: VGA, BMC on"
+      },
+      {
+       "icon": "gear",
+       "label": "JPS2, JWD: factory"
+      },
+      {
+       "icon": "lock",
+       "label": "JI2C, JBT1, JL1: open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The BIOS settings, as set",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Setup, read from photographs",
+     "caption": "Section IV as a picture: the Setup screens photographed in three minutes, five screens transcribed, two not photographed.",
+     "panels": [
+      {
+       "icon": "camera",
+       "label": "Photos, 22:45 to 22:48"
+      },
+      {
+       "icon": "list",
+       "label": "Five screens, 56 settings"
+      },
+      {
+       "icon": "usb",
+       "label": "Four USB settings matter"
+      },
+      {
+       "icon": "cross",
+       "label": "IDE/SATA, Boot: not photographed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The BIOS settings, as set",
+   "after": "*The LAN option ROM rows",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What turns the network on",
+     "caption": "UML use cases of Section IV's note: the jumpers turn the network ports on; the option ROMs only load network-boot code.",
+     "system": "the X8DT3's network ports",
+     "actors": [
+      {
+       "id": "jump",
+       "label": "JPL1, JPL2",
+       "side": "left"
+      },
+      {
+       "id": "rom",
+       "label": "LAN option ROMs",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "on",
+       "label": "Turn the ports on"
+      },
+      {
+       "id": "pxe",
+       "label": "Load PXE at POST"
+      },
+      {
+       "id": "post",
+       "label": "Lengthen POST"
+      }
+     ],
+     "links": [
+      [
+       "jump",
+       "on"
+      ],
+      [
+       "rom",
+       "pxe"
+      ],
+      [
+       "rom",
+       "post"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. What decided the configuration",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four things that decided it",
+     "caption": "Section V's four findings: legacy BIOS only, USB from the back at POST, a cable in the wrong jack, and an empty SAS chip.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "Legacy only: sector 0"
+      },
+      {
+       "icon": "usb",
+       "label": "Rear port, in at POST"
+      },
+      {
+       "icon": "network",
+       "label": "Cable in the wrong jack"
+      },
+      {
+       "icon": "disk",
+       "label": "SAS chip: nothing on it"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "What each symptom really was",
+     "caption": "UML components of Section V: each symptom beside its cause; no setting was at fault, and the timeouts were not the board's.",
+     "parts": [
+      {
+       "id": "s1",
+       "label": "Stick not seen",
+       "sub": "symptom"
+      },
+      {
+       "id": "c1",
+       "label": "UEFI-only stick",
+       "sub": "no code in sector 0"
+      },
+      {
+       "id": "s2",
+       "label": "No Ethernet",
+       "sub": "symptom"
+      },
+      {
+       "id": "c2",
+       "label": "Wrong jack",
+       "sub": "port 0 is LAN1"
+      },
+      {
+       "id": "s3",
+       "label": "Disk timeouts",
+       "sub": "old Ubuntu install"
+      },
+      {
+       "id": "c3",
+       "label": "Add-in LSI card",
+       "sub": "a drive behind it"
+      }
+     ],
+     "links": [
+      {
+       "from": "s1",
+       "to": "c1",
+       "label": "was"
+      },
+      {
+       "from": "s2",
+       "to": "c2",
+       "label": "was"
+      },
+      {
+       "from": "s3",
+       "to": "c3",
+       "label": "came from"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Still open",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What is still open",
+     "caption": "UML use cases of Section VI: joining the fleet through orrery's Machines screen, a new CMOS battery if needed, and two screens to photograph.",
+     "system": "the X8DT3-LN4F, still open",
+     "actors": [
+      {
+       "id": "op",
+       "label": "Person at the board",
+       "side": "left"
+      },
+      {
+       "id": "orr",
+       "label": "orrery's Machines screen",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "join",
+       "label": "Join the fleet"
+      },
+      {
+       "id": "bat",
+       "label": "Replace the CR2032"
+      },
+      {
+       "id": "photo",
+       "label": "Photograph IDE/SATA, Boot"
+      }
+     ],
+     "links": [
+      [
+       "orr",
+       "join"
+      ],
+      [
+       "op",
+       "bat"
+      ],
+      [
+       "op",
+       "photo"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Joining the fleet",
+     "caption": "UML states of Section VI's first item: from not in the registry, through a probe and a recipe, to a machine of the fleet.",
+     "states": [
+      {
+       "id": "out",
+       "label": "Not in the registry",
+       "initial": true
+      },
+      {
+       "id": "probed",
+       "label": "Probed"
+      },
+      {
+       "id": "recipe",
+       "label": "Recipe applied"
+      },
+      {
+       "id": "in",
+       "label": "In the fleet",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "out",
+       "to": "probed",
+       "label": "probe"
+      },
+      {
+       "from": "probed",
+       "to": "recipe",
+       "label": "apply"
+      },
+      {
+       "from": "recipe",
+       "to": "in",
+       "label": "join"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Appendix A. Reading the model number",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The model number, piece by piece",
+     "caption": "UML components of Appendix A: each piece of the model number and the part of the board it names.",
+     "system": "the model number",
+     "parts": [
+      {
+       "id": "b",
+       "label": "X8DT3-LN4F",
+       "sub": "fully fitted"
+      },
+      {
+       "id": "x8",
+       "label": "X8",
+       "sub": "generation 8"
+      },
+      {
+       "id": "d",
+       "label": "D",
+       "sub": "two sockets"
+      },
+      {
+       "id": "t",
+       "label": "T",
+       "sub": "5520 IOH, ICH10R"
+      },
+      {
+       "id": "three",
+       "label": "3",
+       "sub": "LSI 1068E SAS"
+      },
+      {
+       "id": "ln4",
+       "label": "-LN4",
+       "sub": "four LAN ports"
+      },
+      {
+       "id": "f",
+       "label": "F",
+       "sub": "IPMI 2.0 BMC"
+      }
+     ],
+     "links": [
+      {
+       "from": "b",
+       "to": "x8"
+      },
+      {
+       "from": "b",
+       "to": "d"
+      },
+      {
+       "from": "b",
+       "to": "t"
+      },
+      {
+       "from": "b",
+       "to": "three"
+      },
+      {
+       "from": "b",
+       "to": "ln4"
+      },
+      {
+       "from": "b",
+       "to": "f"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "One image for a family of boards",
+     "caption": "Appendix A as a picture: one BIOS image names a family; one item from each group names a real board, told by its chips.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "One BIOS image"
+      },
+      {
+       "icon": "list",
+       "label": "One item from each group"
+      },
+      {
+       "icon": "server",
+       "label": "A real board"
+      },
+      {
+       "icon": "search",
+       "label": "Told by the chips that answer"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [],
+ "bridges": [
+  {
+   "after": "A UEFI firmware reads a file from a FAT partition",
+   "done": "two ways a firmware starts a stick",
+   "next": "what this board needs to start it",
+   "icon": "usb"
+  },
+  {
+   "after": "With JPS1 at 2-3 the LSI 1068E leaves the PCI bus",
+   "done": "one jumper moved, the SAS chip gone",
+   "next": "the board in drawings and a photograph",
+   "icon": "camera"
+  },
+  {
+   "after": "Transcribed from photographs of the Setup screens",
+   "done": "how the settings were read",
+   "next": "five Setup screens, setting by setting",
+   "icon": "list"
+  },
+  {
+   "after": "The BIOS shows one image for a family of boards",
+   "done": "one BIOS image names a family",
+   "next": "each piece of the name",
+   "icon": "search"
+  }
+ ],
+ "update": "Later work changed parts of this story. By 5 November the board was working in the fleet as bosporus: *Ninety-Eight Percent Busy* (5 November) counts it among the eight CPU machines that run treadcore's census, with two Xeon E5645s and 24 threads, which closes Section VI's first open item. On 8 November, *Every Part's Firmware* names bosporus a Supermicro X8DT3 and finds its BIOS, 2.1, behind version 2.2 (this report gives 2.1c as the family's last) and its microcode, 0x15, behind 0x1f; docs/plan.md (K6 and K7) still lists both updates. On 17 November it was switched off and woken again by a wake-on-LAN packet, with no BIOS setting for it (docs/hearth-power.md)."
+}

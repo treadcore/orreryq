@@ -1,0 +1,1360 @@
+{
+ "name": "storage-options",
+ "category": "the-fleet",
+ "series_title": "Shared Storage, Reconsidered: Nothing Decided Yet",
+ "one_line": "Why the fleet's full disks were already answered by recipes, prunes and a 20 GB flag, and what Ceph at three copies on NVMe would cost.",
+ "prereqs": [
+  "storage"
+ ],
+ "keywords": [
+  "Ceph",
+  "CephFS",
+  "rsync",
+  "SFTP",
+  "NVMe",
+  "replication",
+  "erasure coding",
+  "ZFS RAID-Z2"
+ ],
+ "tldr": "Nothing needs deciding yet: recipes that drop proved recordings, pruned builds and a flag at 20 GB already answer the full disks, and at 18:28 on 4 November the whole fleet's training data was 33.7 GB, with no place over the limit. Ceph at three copies would need three NVMe the fleet does not have free, and a third node on 10 Gb.",
+ "question": "Would a Ceph mount holding the recordings and builds at three copies on NVMe, or rsync in place of sftp, solve the problem of disks filled by recordings and builds, or does nothing need deciding yet?",
+ "summary": "On the morning of 4 November calber held 114.5 GB of recordings and whitewolf 18.9 GB: the rules playing, recorded to train nets by imitation, beside old builds on every machine. Three changes that day answered it: a recording is dropped once a recipe proves it can be made again byte for byte (two runs worth 87.5 GB were dropped), builds are pruned when main moves (the first prune freed 45.3 GB), and any place over 20 GB raises a flag. At 18:28 the whole fleet's training data was 33.7 GB, with no place over the limit. sftp is sound: its one failing test, about one full run in five, was two tests naming their temporary folders by the clock, fixed with a counter (four full runs, 397 tests passed each). rsync is on the seven Linux machines that answered; the Mac has Apple's openrsync. Ceph wants three monitors, about 4 GB of memory for each storage daemon, and links of 10 Gb; no NVMe in the fleet is free, so three would be added, leaving about 0.85 TB usable at three copies from drives of 1 TB, or 1.7 TB from drives of 2 TB. Only boburner and whitewolf are cabled at 10 Gb: jaguaribe's card has no cable, and calber would hold every write to about 110 MB/s. The Mac can reach Ceph only as a client, through an SMB or NFS gateway. Keeping copies by how replaceable the data is would store the recordings and builds once, since a recipe remakes them exactly. Nothing is decided.",
+ "passes": [
+  {
+   "text": "Our computers record games being played, to teach a small computer brain how to play, and they keep old copies of the game as well. One day the recordings filled one computer's disk, like a toy box so full the lid will not shut. Paul wondered about one big shared box that keeps three copies of everything, in case one copy breaks. But these toys can be made again: each recording has a recipe, and the same recipe makes the very same recording. So the computers keep the recipe, check it once, and throw the recording away, and they tidy up old games when a new one comes. Now every box has room, and nothing needs to be bought or built yet.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why nothing needs deciding yet",
+     "caption": "The big picture: recordings filled a disk, each has a recipe that makes it again, so the recording is dropped and there is room.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Recordings fill a disk"
+      },
+      {
+       "icon": "document",
+       "label": "Each has a recipe"
+      },
+      {
+       "icon": "loop",
+       "label": "Same recipe, same recording"
+      },
+      {
+       "icon": "cross",
+       "label": "Drop the recording"
+      },
+      {
+       "icon": "check",
+       "label": "Room to spare"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The big shared box, for later",
+     "caption": "A second picture: one big shared box with three copies of everything, which needs new drives and a cable, and is not needed yet.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "A shared box: Ceph"
+      },
+      {
+       "icon": "disk",
+       "label": "Three copies of each"
+      },
+      {
+       "icon": "cross",
+       "label": "No free fast drive"
+      },
+      {
+       "icon": "network",
+       "label": "A cable still missing"
+      },
+      {
+       "icon": "clock",
+       "label": "Not needed yet"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "On the morning of 4 November one machine, calber, held 114.5 GB of recordings, the rules playing, recorded to train nets by imitation, and old builds of the game lay on every machine. Three changes that day answered it: a recording is dropped once its recipe, the build and the seeds, is proved by making one shard again and finding it equal byte for byte; builds are pruned when main moves; and any place over 20 GB raises a flag. That evening the fleet's training data was 33.7 GB in all. Paul then asked about rsync, about another way than sftp, about a Ceph mount holding the recordings and builds at three copies on NVMe, and whether that would solve the problem. sftp is sound, and rsync is there for large copies. Ceph would work, but no NVMe is free and only two machines are cabled at 10 Gb, so the report lists the options and decides nothing.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the fleet's storage, and for what",
+     "caption": "UML use cases, the outside: Paul, Orrery on the Mac, the Linux machines and the six-hour sweep, and what each uses the fleet's storage for.",
+     "system": "the fleet's storage",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "orrery",
+       "label": "Orrery on the Mac",
+       "side": "left"
+      },
+      {
+       "id": "linux",
+       "label": "the Linux machines",
+       "side": "right"
+      },
+      {
+       "id": "sweep",
+       "label": "the six-hour sweep",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "move",
+       "label": "Move files"
+      },
+      {
+       "id": "flag",
+       "label": "Flag a place over 20 GB"
+      },
+      {
+       "id": "prune",
+       "label": "Prune old builds"
+      },
+      {
+       "id": "share",
+       "label": "Share a folder"
+      },
+      {
+       "id": "hold",
+       "label": "Hold recordings, builds"
+      },
+      {
+       "id": "drop",
+       "label": "Drop proved recordings"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "move"
+      ],
+      [
+       "paul",
+       "flag"
+      ],
+      [
+       "orrery",
+       "move"
+      ],
+      [
+       "orrery",
+       "prune"
+      ],
+      [
+       "orrery",
+       "flag"
+      ],
+      [
+       "linux",
+       "hold"
+      ],
+      [
+       "linux",
+       "share"
+      ],
+      [
+       "sweep",
+       "drop"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From full disks to nothing decided",
+     "caption": "UML activity, one level in: from full disks to nothing decided, with one decision, whether any of the four triggers holds.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "disks fill up",
+       "sub": "calber 114.5 GB",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "drop proved recordings",
+       "sub": "87.5 GB",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "prune old builds",
+       "sub": "45.3 GB",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "measure every place",
+       "sub": "33.7 GB in all",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "a trigger holds?",
+       "kind": "decision"
+      },
+      {
+       "id": "k",
+       "label": "keep what is built",
+       "sub": "today",
+       "kind": "action"
+      },
+      {
+       "id": "o",
+       "label": "choose an option",
+       "sub": "Section VIII",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the space answered",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "k",
+       "label": "no"
+      },
+      {
+       "from": "t",
+       "to": "o",
+       "label": "yes"
+      },
+      {
+       "from": "k",
+       "to": "e"
+      },
+      {
+       "from": "o",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A recording's recipe keeps the build, the seeds and hᵢ, the SHA-256 of each shard i; one shard is made again, and the shards are deleted only if r = hᵢ, where r is the new shard's SHA-256. Ceph would keep n = 3 copies, and every write would wait for all three, so w ≤ L, where w is the write rate and L the slowest of the three nodes' links: about 110 MB/s with calber's 1 Gb as the third. Usable space is U = f × N × C ÷ n, where N is the number of drives, C each drive's size and f = 0.85 the full ratio: three 1 TB NVMe give about 0.85 TB. Erasure coding with k data and m parity chunks keeps E = k ÷ (k + m) of raw space: 4 + 2 keeps 67% and survives two failures, but needs k + m = 6 machines with Ceph drives.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Ceph's parts, if it came",
+     "caption": "UML components, two levels in: Ceph's parts if it came, the Mac through a gateway, and three nodes each holding a copy.",
+     "system": "CephFS at three copies",
+     "parts": [
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "sub": "Finder or mount"
+      },
+      {
+       "id": "gw",
+       "label": "gateway",
+       "sub": "Samba or NFS-Ganesha"
+      },
+      {
+       "id": "fs",
+       "label": "CephFS",
+       "sub": "3 monitors, n = 3"
+      },
+      {
+       "id": "bob",
+       "label": "boburner",
+       "sub": "OSD, 10 Gb"
+      },
+      {
+       "id": "ww",
+       "label": "whitewolf",
+       "sub": "OSD, 10 Gb"
+      },
+      {
+       "id": "th",
+       "label": "third node",
+       "sub": "jaguaribe, calber"
+      }
+     ],
+     "links": [
+      {
+       "from": "mac",
+       "to": "gw",
+       "label": "SMB or NFS"
+      },
+      {
+       "from": "gw",
+       "to": "fs",
+       "label": "files"
+      },
+      {
+       "from": "fs",
+       "to": "bob",
+       "label": "copy"
+      },
+      {
+       "from": "fs",
+       "to": "ww",
+       "label": "copy"
+      },
+      {
+       "from": "fs",
+       "to": "th",
+       "label": "copy"
+      }
+     ],
+     "formulas": [
+      [
+       "U = f × N × C ÷ n ≈ 0.85 TB",
+       "usable: three 1 TB drives at three copies"
+      ],
+      [
+       "w ≤ L ≈ 110 MB/s",
+       "a write waits for all three; L, the slowest link"
+      ],
+      [
+       "E = k ÷ (k + m) = 4 ÷ 6 ≈ 67%",
+       "erasure coding's share of the raw space"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A recipe proved, message by message",
+     "caption": "UML sequence, the innermost level: a recipe proved in order, one shard made again and compared by SHA-256 before the shards are deleted.",
+     "lifelines": [
+      {
+       "id": "sweep",
+       "label": "the sweep"
+      },
+      {
+       "id": "recipe",
+       "label": "the recipe"
+      },
+      {
+       "id": "build",
+       "label": "the build"
+      },
+      {
+       "id": "shards",
+       "label": "the shards"
+      }
+     ],
+     "messages": [
+      {
+       "from": "sweep",
+       "to": "recipe",
+       "label": "keep build, seeds, SHA-256"
+      },
+      {
+       "from": "sweep",
+       "to": "build",
+       "label": "make one shard again"
+      },
+      {
+       "from": "build",
+       "to": "sweep",
+       "label": "the shard, remade",
+       "reply": true
+      },
+      {
+       "from": "sweep",
+       "to": "recipe",
+       "label": "compare SHA-256"
+      },
+      {
+       "from": "recipe",
+       "to": "sweep",
+       "label": "equal, byte for byte",
+       "reply": true
+      },
+      {
+       "from": "sweep",
+       "to": "shards",
+       "label": "delete the shards"
+      }
+     ],
+     "formulas": [
+      [
+       "SHA-256 again = SHA-256 kept",
+       "only then are the shards deleted"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "What was measured: the size of every place the fleet keeps its training data, read on 4 November at 18:28 from Results, Growth (Table I); which rsync each fleet machine has, on 4 November (Table II); and every NVMe in the fleet with its use, from the Machines, Storage survey, read as the user with nothing changed (Table IV). The sftp fix was tested by four full runs of the test suite, 397 tests passing each time. Ceph's needs come from its documentation, and the space three copies leave (Table V) is arithmetic on the drive sizes.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value",
+    "Where"
+   ],
+   "rows": [
+    [
+     "calber's recordings, morning of 4 November",
+     "114.5 GB",
+     "Section II"
+    ],
+    [
+     "whitewolf's recordings, the same morning",
+     "18.9 GB",
+     "Section II"
+    ],
+    [
+     "Two runs dropped with proved recipes",
+     "87.5 GB",
+     "Section II"
+    ],
+    [
+     "The first build prune",
+     "45.3 GB freed",
+     "Section II"
+    ],
+    [
+     "The fleet's training data, 18:28",
+     "33.7 GB, no place over 20 GB",
+     "Table I"
+    ],
+    [
+     "The sftp test after the fix",
+     "four full runs, 397 tests passed each",
+     "Section III"
+    ],
+    [
+     "Usable at three copies, 3 × 1 TB and 3 × 2 TB",
+     "about 0.85 TB and 1.7 TB",
+     "Table V"
+    ],
+    [
+     "Erasure coding, 4 + 2",
+     "67% of raw space, two failures survived",
+     "Section VI"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Every place at 18:28, against the 20 GB flag",
+    "caption": "Test data: the eight largest places on 4 November at 18:28, every one under the flag at 20 GB, 33.7 GB in all.",
+    "unit": "GB",
+    "bars": [
+     {
+      "label": "mac: the queue",
+      "value": 12.9,
+      "note": "game logs of the reads"
+     },
+     {
+      "label": "mac: builds",
+      "value": 4.5,
+      "note": "census, gauntlet"
+     },
+     {
+      "label": "macmini",
+      "value": 3.4
+     },
+     {
+      "label": "saskatchewan",
+      "value": 3.1
+     },
+     {
+      "label": "calber",
+      "value": 2.6
+     },
+     {
+      "label": "boburner",
+      "value": 2.4
+     },
+     {
+      "label": "whitewolf",
+      "value": 1.4
+     },
+     {
+      "label": "jaguaribe",
+      "value": 1.3
+     }
+    ],
+    "ref": {
+     "value": 20,
+     "label": "the 20 GB flag"
+    }
+   },
+   {
+    "kind": "bars",
+    "title": "Raw and usable space at three copies",
+    "caption": "Computed: the usable space at three copies with the 85% full ratio, from three drives of 1 TB and three of 2 TB.",
+    "unit": "TB",
+    "bars": [
+     {
+      "label": "1 TB drives: raw",
+      "value": 3
+     },
+     {
+      "label": "1 TB drives: usable",
+      "value": 0.85,
+      "note": "about"
+     },
+     {
+      "label": "2 TB drives: raw",
+      "value": 6
+     },
+     {
+      "label": "2 TB drives: usable",
+      "value": 1.7,
+      "note": "about"
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured numbers in Table I: the eight largest places, with the flag at 20 GB drawn across. Fig. T2 is computed, not measured: the usable space of Table V from U = f × N × C ÷ n, with N = 3 drives of C = 1 TB or 2 TB, n = 3 copies and f = 0.85, which leaves about 0.85 TB of 3 TB raw and 1.7 TB of 6 TB. No other run was made: the report measures sizes and versions, and its Ceph figures are arithmetic and documentation."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "after": "Talk about these suggestions.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Six messages, one evening",
+     "caption": "The big picture of Section I: Paul's questions in the order they came, from rsync to a Ceph mount to a report that decides nothing.",
+     "panels": [
+      {
+       "icon": "arrow",
+       "label": "rsync, or sftp?"
+      },
+      {
+       "icon": "network",
+       "label": "A Ceph mount between servers"
+      },
+      {
+       "icon": "disk",
+       "label": "Recordings and builds, three copies"
+      },
+      {
+       "icon": "search",
+       "label": "Would it solve the problem?"
+      },
+      {
+       "icon": "document",
+       "label": "A report; nothing decided"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Paul asked the report to weigh",
+     "caption": "UML use cases of the question: what Paul asked the report to weigh, and the Mac's own part in a Ceph mount.",
+     "system": "the fleet's storage",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "c1",
+       "label": "Compare rsync and sftp"
+      },
+      {
+       "id": "c2",
+       "label": "Find another way"
+      },
+      {
+       "id": "c3",
+       "label": "Mount Ceph between servers"
+      },
+      {
+       "id": "c4",
+       "label": "Three copies on NVMe"
+      },
+      {
+       "id": "c5",
+       "label": "Join the Ceph mount"
+      },
+      {
+       "id": "c6",
+       "label": "A better replication"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "c1"
+      ],
+      [
+       "paul",
+       "c2"
+      ],
+      [
+       "paul",
+       "c3"
+      ],
+      [
+       "paul",
+       "c4"
+      ],
+      [
+       "paul",
+       "c6"
+      ],
+      [
+       "mac",
+       "c5"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the problem was, and what already answers it",
+   "after": "**Recordings are dropped once a recipe is proved.**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What filled the disks",
+     "caption": "The big picture of Section II: the rules' recorded play and old builds filled the disks, 114.5 GB on calber alone.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "The rules play, recorded"
+      },
+      {
+       "icon": "document",
+       "label": "A few hundred bytes a decision"
+      },
+      {
+       "icon": "disk",
+       "label": "calber: 114.5 GB"
+      },
+      {
+       "icon": "disk",
+       "label": "whitewolf: 18.9 GB"
+      },
+      {
+       "icon": "box",
+       "label": "Old builds on every machine"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The life of a recording",
+     "caption": "UML state machine of a recording: its recipe kept, one shard made again, and the shards dropped when equal; a run marked keep stays.",
+     "states": [
+      {
+       "id": "rec",
+       "label": "recorded",
+       "initial": true
+      },
+      {
+       "id": "rcp",
+       "label": "recipe kept"
+      },
+      {
+       "id": "again",
+       "label": "one shard remade"
+      },
+      {
+       "id": "drop",
+       "label": "dropped",
+       "final": true
+      },
+      {
+       "id": "keep",
+       "label": "kept",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "rec",
+       "to": "rcp",
+       "label": "build, seeds, SHA-256"
+      },
+      {
+       "from": "rcp",
+       "to": "again",
+       "label": "the sweep"
+      },
+      {
+       "from": "again",
+       "to": "drop",
+       "label": "equal"
+      },
+      {
+       "from": "rec",
+       "to": "keep",
+       "label": "marked keep"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Moving files: sftp, scp, rsync, and the rest",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Why one test failed one run in five",
+     "caption": "UML sequence of the failing test: two tests on threads of one process took the same clock-named folder, and each listed the other's files.",
+     "lifelines": [
+      {
+       "id": "a",
+       "label": "test one"
+      },
+      {
+       "id": "b",
+       "label": "test two"
+      },
+      {
+       "id": "clock",
+       "label": "the Mac's clock"
+      },
+      {
+       "id": "dir",
+       "label": "temporary folder"
+      }
+     ],
+     "messages": [
+      {
+       "from": "a",
+       "to": "clock",
+       "label": "the time, for a name"
+      },
+      {
+       "from": "clock",
+       "to": "a",
+       "label": "t, to the microsecond",
+       "reply": true
+      },
+      {
+       "from": "b",
+       "to": "clock",
+       "label": "the time, for a name"
+      },
+      {
+       "from": "clock",
+       "to": "b",
+       "label": "the same t",
+       "reply": true
+      },
+      {
+       "from": "a",
+       "to": "dir",
+       "label": "make, then list"
+      },
+      {
+       "from": "b",
+       "to": "dir",
+       "label": "make, then list"
+      },
+      {
+       "from": "dir",
+       "to": "a",
+       "label": "the other's files too",
+       "reply": true
+      }
+     ],
+     "note": "The fix: a counter in the name; four full runs, 397 tests passed each."
+    },
+    {
+     "kind": "story",
+     "title": "The ways to move a file",
+     "caption": "Ways to move a file: sftp to browse, scp for a few, rsync for large copies, tar for many files, NFS to copy nothing.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "SFTP: browse, open, save"
+      },
+      {
+       "icon": "arrow",
+       "label": "scp: a file or a few"
+      },
+      {
+       "icon": "loop",
+       "label": "rsync: resume, send changes"
+      },
+      {
+       "icon": "box",
+       "label": "tar over SSH: one stream"
+      },
+      {
+       "icon": "network",
+       "label": "NFS: nothing copied"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Ceph for the recordings and builds, three copies on NVMe",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Ceph needs",
+     "caption": "What Ceph needs, from its documentation: three monitors for a quorum, memory for each storage daemon, whole devices, fast links, and cephadm.",
+     "panels": [
+      {
+       "icon": "people",
+       "label": "Three monitors, an odd number"
+      },
+      {
+       "icon": "ram",
+       "label": "About 4 GB a storage daemon"
+      },
+      {
+       "icon": "disk",
+       "label": "Whole devices"
+      },
+      {
+       "icon": "network",
+       "label": "10 Gb between nodes"
+      },
+      {
+       "icon": "gear",
+       "label": "cephadm: systemd, containers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Ceph for the recordings and builds, three copies on NVMe",
+   "after": "**One gain beyond space.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where the three copies would go",
+     "caption": "UML components of the candidate nodes: boburner and whitewolf on 10 Gb, jaguaribe not cabled, calber at 1 Gb, builds shared once a system.",
+     "system": "CephFS at three copies",
+     "parts": [
+      {
+       "id": "bld",
+       "label": "one build a system",
+       "sub": "Alpine, Ubuntu"
+      },
+      {
+       "id": "fs",
+       "label": "CephFS",
+       "sub": "recordings, builds"
+      },
+      {
+       "id": "bob",
+       "label": "boburner",
+       "sub": "10 Gb, 31 GB"
+      },
+      {
+       "id": "ww",
+       "label": "whitewolf",
+       "sub": "10 Gb, 63 GB"
+      },
+      {
+       "id": "jag",
+       "label": "jaguaribe",
+       "sub": "not cabled, 47 GB"
+      },
+      {
+       "id": "cal",
+       "label": "calber",
+       "sub": "1 Gb, 63 GB"
+      }
+     ],
+     "links": [
+      {
+       "from": "bld",
+       "to": "fs",
+       "label": "shared"
+      },
+      {
+       "from": "fs",
+       "to": "bob",
+       "label": "copy"
+      },
+      {
+       "from": "fs",
+       "to": "ww",
+       "label": "copy"
+      },
+      {
+       "from": "fs",
+       "to": "jag",
+       "label": "once cabled"
+      },
+      {
+       "from": "fs",
+       "to": "cal",
+       "label": "or 110 MB/s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The Mac and Ceph",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The Mac as a client, through a gateway",
+     "caption": "UML sequence of the Mac as a client: a Ceph node serves the file system over SMB or NFS, and the Mac mounts it.",
+     "lifelines": [
+      {
+       "id": "mac",
+       "label": "the Mac"
+      },
+      {
+       "id": "gw",
+       "label": "a Ceph node"
+      },
+      {
+       "id": "fs",
+       "label": "CephFS"
+      }
+     ],
+     "messages": [
+      {
+       "from": "mac",
+       "to": "gw",
+       "label": "mount, in the Finder"
+      },
+      {
+       "from": "gw",
+       "to": "mac",
+       "label": "SMB or NFS-Ganesha",
+       "reply": true
+      },
+      {
+       "from": "mac",
+       "to": "gw",
+       "label": "save a file"
+      },
+      {
+       "from": "gw",
+       "to": "fs",
+       "label": "write it"
+      },
+      {
+       "from": "fs",
+       "to": "gw",
+       "label": "three copies",
+       "reply": true
+      },
+      {
+       "from": "gw",
+       "to": "mac",
+       "label": "saved",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The Mac and Ceph",
+   "after": "**Not a server.**",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "An OSD in a VM on the Mac",
+     "caption": "UML state machine of a storage daemon in a virtual machine on the Mac: each restart for an update sets off a recovery.",
+     "states": [
+      {
+       "id": "in",
+       "label": "in the cluster",
+       "initial": true
+      },
+      {
+       "id": "restart",
+       "label": "the Mac restarts"
+      },
+      {
+       "id": "out",
+       "label": "OSD gone"
+      },
+      {
+       "id": "rec",
+       "label": "cluster recovers"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "in",
+       "to": "restart",
+       "label": "update"
+      },
+      {
+       "from": "restart",
+       "to": "out"
+      },
+      {
+       "from": "out",
+       "to": "rec",
+       "label": "recovery"
+      },
+      {
+       "from": "rec",
+       "to": "in",
+       "label": "back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Replication: copies by how replaceable the data is",
+   "after": "| Kind | What |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Copies by kind",
+     "caption": "Copies by kind: three for small irreplaceable data, one for large reproducible data, two for large irreplaceable data.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "small, irreplaceable",
+       "value": 3,
+       "note": "archive, films, vault"
+      },
+      {
+       "label": "large, reproducible",
+       "value": 1,
+       "note": "a recipe remakes them"
+      },
+      {
+       "label": "large, irreplaceable",
+       "value": 2,
+       "note": "nightly to the Asustor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Replication: copies by how replaceable the data is",
+   "after": "**The Supermicro as the large pool.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The Supermicro as the large pool",
+     "caption": "UML components of the Supermicro as the large pool: its drive cage behind an LSI card, ZFS in RAID-Z2, shared over NFS on bonded ports.",
+     "parts": [
+      {
+       "id": "cage",
+       "label": "drive cage",
+       "sub": "ZFS RAID-Z2"
+      },
+      {
+       "id": "lsi",
+       "label": "LSI card",
+       "sub": "add-in"
+      },
+      {
+       "id": "board",
+       "label": "X8DT3-LN4F",
+       "sub": "48 GB, 24 threads"
+      },
+      {
+       "id": "ports",
+       "label": "four 1 Gb ports",
+       "sub": "can be bonded"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "the large pool"
+      }
+     ],
+     "links": [
+      {
+       "from": "cage",
+       "to": "lsi",
+       "label": "drives"
+      },
+      {
+       "from": "lsi",
+       "to": "board"
+      },
+      {
+       "from": "board",
+       "to": "ports",
+       "label": "NFS"
+      },
+      {
+       "from": "ports",
+       "to": "fleet",
+       "label": "share"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. What would bring the question back",
+   "after": "Recordings are to be",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Any one would bring it back",
+     "caption": "What would bring it back: recordings kept, hundreds of gigabytes, the flag again, three Ubuntu nodes on 10 Gb, or data with no recipe.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Recordings kept long-term"
+      },
+      {
+       "icon": "chart",
+       "label": "A few hundred GB shared"
+      },
+      {
+       "icon": "flag",
+       "label": "20 GB flag after a sweep"
+      },
+      {
+       "icon": "network",
+       "label": "Three Ubuntu nodes on 10 Gb"
+      },
+      {
+       "icon": "cross",
+       "label": "Data with no copy, no recipe"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Answered today, reopened by a trigger",
+     "caption": "UML state machine of the question: answered today by recipes, prunes and the flag, reopened by any one of the four, and then a choice.",
+     "states": [
+      {
+       "id": "ans",
+       "label": "answered today",
+       "initial": true
+      },
+      {
+       "id": "trig",
+       "label": "a trigger holds"
+      },
+      {
+       "id": "open",
+       "label": "question reopened"
+      },
+      {
+       "id": "chosen",
+       "label": "an option chosen",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "ans",
+       "to": "trig"
+      },
+      {
+       "from": "trig",
+       "to": "open"
+      },
+      {
+       "from": "open",
+       "to": "chosen"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Discussion",
+   "after": "| Option | It costs",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five options, none chosen",
+     "caption": "The options side by side, none chosen: keep what is built, rsync, CephFS at three copies, ZFS on the Supermicro, or copies by kind.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Keep what is built"
+      },
+      {
+       "icon": "loop",
+       "label": "rsync for large copies"
+      },
+      {
+       "icon": "server",
+       "label": "CephFS, three copies"
+      },
+      {
+       "icon": "disk",
+       "label": "ZFS on the Supermicro"
+      },
+      {
+       "icon": "scale",
+       "label": "Copies by kind"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Discussion",
+   "after": "**One step costs nothing",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The one step that costs nothing",
+     "caption": "UML activity of the one free step: cabling jaguaribe's port at 10 Gb makes a third such machine, for NFS today and Ceph tomorrow.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "jaguaribe's 10 Gb port",
+       "kind": "start"
+      },
+      {
+       "id": "c",
+       "label": "cable it",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "a third 10 Gb machine",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Ceph chosen?",
+       "kind": "decision"
+      },
+      {
+       "id": "n",
+       "label": "NFS uses it today",
+       "kind": "action"
+      },
+      {
+       "id": "ceph",
+       "label": "Ceph needs it",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "either way",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "n",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "ceph",
+       "label": "yes"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      },
+      {
+       "from": "ceph",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "rsync is on every fleet machine but the Mac, which has Apple's openrsync.",
+   "note": "Table II shows rsync on seven fleet machines, the four Alpine and the three Ubuntu, and openrsync on the Mac; macmini did not answer, so its rsync was not checked."
+  },
+  {
+   "find": "where the fleet has three on 10 Gb.",
+   "note": "Table VI has two machines cabled at 10 Gb, boburner and whitewolf, and a third, jaguaribe, with a 10 Gb card not cabled; Section VIII says cabling it makes a third 10 Gb machine. The three counts jaguaribe's card: two are on 10 Gb today."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**Recordings are dropped once a recipe is proved.**",
+   "done": "three changes answered the full disks",
+   "next": "the sizes that evening, place by place",
+   "icon": "chart"
+  },
+  {
+   "after": "orrery's Files pane speaks SFTP itself",
+   "done": "sftp is sound; the test was at fault",
+   "next": "rsync on the fleet, and the other ways",
+   "icon": "arrow"
+  },
+  {
+   "after": "**What Ceph needs**",
+   "done": "what Ceph needs to run",
+   "next": "every NVMe in the fleet is in use",
+   "icon": "disk"
+  },
+  {
+   "after": "Against Table I's 33.7 GB",
+   "done": "the space three copies would leave",
+   "next": "where the three nodes would go",
+   "icon": "server"
+  },
+  {
+   "after": "The recordings and builds Paul named",
+   "done": "copies by how replaceable the data is",
+   "next": "erasure coding, and the Supermicro's pool",
+   "icon": "shield"
+  },
+  {
+   "after": "**One step costs nothing",
+   "done": "five options, and one free step",
+   "next": "what this report does not do",
+   "icon": "flag"
+  }
+ ],
+ "update": "Later work changed parts of this picture. On 7 November, *The Share and the Wire* shared calber's six SSDs, as mdadm RAID10 with ext4, over NFS and measured the share from the machines that use it: every 1 GbE client reached 117 MB/s, a sixteenth of the array's 1.9 GB/s; whitewolf and boburner carried 9,380 Mb/s between them on 10 GbE; and jaguaribe's 10 GbE card was still without a link. Section II's flag at 20 GB was raised again later: the queue folder was 40 GB on 19 November (*Winning Scalars*), and on 24 November the Mac's queue folder alone was 33.7 GB and macmini's ~/fleet 21.5 GB, with Paul to choose between a purge and higher limits (*The Screen That Moved by Itself*). docs/plan.md still lists, under Q6, cabling jaguaribe's ConnectX card at 10 Gb and Ceph with cephadm on the Ubuntu nodes, once three NVMe are added, as open."
+}

@@ -287,6 +287,25 @@
   "ready": "2026-12-07 19:20"
  },
  "diff": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/diff/diff-sheet.png",
+   "text": "diff-read-along.mp4: ok\n        43:39, 1280x720 at 15 frames a second, h264 yuv420p, 115.4 MB, 352 kbit/s\n        contact sheet, a frame every 87.3 s: /Users/user/code/orrery/output/youtube/diff/diff-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 23:39",
+   "mb": 115.4,
+   "path": "output/youtube/diff/diff-read-along.mp4",
+   "render_s": 674,
+   "said": "/Users/user/code/orrery/output/youtube/diff/diff-read-along.mp4: 43:38, 36 films played, 112669 KB (the page 52903 px, 180 words a minute, read by tinyvoca:nm2 (tables kokoro:bf_emma, figures kitten:expr-voice-5-m): 149 blocks spoken, latest 0.00s late)",
+   "seconds": 2619.3
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 10,
+   "text": "voice: heard 149 lines, 6.9% of words wrong overall; 10 lines over 25%\n   57.1% at   67.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1065.3s  said: in fly wing before\n                       heard: in flywing before\n   50.0% at 1014.7s  said: where we are section iv the wingmans numbers its stance the fourth of sixteen\n                       heard: where we are section four the wingman s numbers it stands the four th of sixteen\n   41.7% at 1415.2s  said: where we are section viii the maps scale the eighth of sixteen\n                       heard: where we are section finate the map s scale the eight th of sixteen\n   40.0% at 1301.0s  said: game five the pillboxs stock\n                       heard: game five the pillbox is stock\n   40.0% at 1011.2s  said: the wingmans numbers its stance\n                       heard: the wingmans numbers it starts\n   37.5% at 1999.6s  said: where we are section xii the programs flow as it now runs the twelfth of sixteen\n                       heard: where we are section twelve the program s flow as it now runs the twelve th of sixteen th\n   35.7% at 1304.7s  said: where we are section vii game five the pillboxs stock the seventh of sixteen\n                       heard: where we are section seven game five the pillbox s stock the seven th of sixteen\n   30.0% at 2270.6s  said: figure s twenty four test data the three suites after the day the simulators the brains the consoles a",
+   "wrong_pct": 6.9
+  },
   "lines": {
    "blocks": 110,
    "films": 36,
@@ -332,10 +351,10 @@
    "blocks": 483,
    "films": 103,
    "spoken": 470,
-   "words": 16448
+   "words": 16450
   },
   "page": "orrery/docs/double-lab-report.html",
-  "page_built": "2026-12-07 23:03",
+  "page_built": "2026-12-07 23:41",
   "ready": true
  },
  "economy": {
@@ -428,6 +447,17 @@
   },
   "page": "orrery/docs/howto-lab-report.html",
   "page_built": "2026-12-07 21:46",
+  "ready": true
+ },
+ "idle-fleet": {
+  "lines": {
+   "blocks": 125,
+   "films": 30,
+   "spoken": 124,
+   "words": 6281
+  },
+  "page": "orrery/docs/idle-fleet-lab-report.html",
+  "page_built": "2026-12-07 23:36",
   "ready": true
  },
  "jaguaribe-clock": {
@@ -587,6 +617,17 @@
   "page_built": "2026-12-07 21:24",
   "ready": true
  },
+ "storage-options": {
+  "lines": {
+   "blocks": 80,
+   "films": 24,
+   "spoken": 79,
+   "words": 3676
+  },
+  "page": "orrery/docs/storage-options-lab-report.html",
+  "page_built": "2026-12-07 23:39",
+  "ready": true
+ },
  "terrain": {
   "lines": {
    "blocks": 45,
@@ -648,6 +689,17 @@
   },
   "page": "orrery/docs/whole-line-lab-report.html",
   "page_built": "2026-12-07 23:15",
+  "ready": true
+ },
+ "x8dt3": {
+  "lines": {
+   "blocks": 55,
+   "films": 22,
+   "spoken": 54,
+   "words": 3191
+  },
+  "page": "orrery/docs/x8dt3-lab-report.html",
+  "page_built": "2026-12-07 23:44",
   "ready": true
  }
 }

@@ -1,0 +1,40 @@
+[
+ {"after": "What the board needs to start that code:", "diagrams": [
+  {"kind": "story", "title": "What the board needs", "caption": "What the board needs to start the stick's code: legacy USB support, a rear port, the stick in before power-on, and Hard Disk Drives first.",
+   "panels": [{"icon": "usb", "label": "Legacy USB on"}, {"icon": "arrow", "label": "A rear port"}, {"icon": "power", "label": "In before power-on"}, {"icon": "disk", "label": "Hard disks, first"}]}
+ ]},
+ {"after": "Then the GRUB menu", "diagrams": [
+  {"kind": "story", "title": "Then the menu and login", "caption": "Then the GRUB menu, Copal Linux (lts, real hardware), and Copal's login prompt with its first-login message.",
+   "panels": [{"icon": "list", "label": "The GRUB menu"}, {"icon": "terminal", "label": "Copal's login prompt"}, {"icon": "document", "label": "First-login message"}]}
+ ]},
+ {"after": "With JPS1 at 2-3 the LSI 1068E leaves the PCI bus", "diagrams": [
+  {"kind": "story", "title": "The SAS chip is gone", "caption": "With JPS1 at 2-3 the LSI 1068E leaves the PCI bus: no LSI banner at POST, no 1068E in lspci, no heartbeat on its LED header.",
+   "panels": [{"icon": "cross", "label": "No LSI banner"}, {"icon": "terminal", "label": "Not in lspci"}, {"icon": "lightning", "label": "No LED heartbeat"}]},
+  {"kind": "story", "title": "What the jumpers leave alone", "caption": "The two mini-SAS connectors are empty, and the six I-SATA ports of the ICH10R are untouched by either SAS jumper.",
+   "panels": [{"icon": "plug", "label": "JSM1, JSM2: empty"}, {"icon": "disk", "label": "Six I-SATA ports"}, {"icon": "check", "label": "Untouched"}]}
+ ]},
+ {"after": "**Main.**", "diagrams": [
+  {"kind": "story", "title": "The Main screen", "caption": "The Main screen: BIOS 2.1 of 03/17/12, two physical processors and 24 logical, 49,144 MB, and a date the reset left in 2009.",
+   "panels": [{"icon": "document", "label": "BIOS 2.1, 03/17/12"}, {"icon": "cpu", "label": "2 physical, 24 logical"}, {"icon": "ram", "label": "49,144 MB"}, {"icon": "clock", "label": "Date set: reset said 2009"}]}
+ ]},
+ {"after": "**Advanced > Boot Features and Power Configuration.**", "diagrams": [
+  {"kind": "story", "title": "Boot features and power", "caption": "Boot features and power: Quick Boot off so POST shows every device, wait for F1 on an error, last state after a power loss, watchdog off.",
+   "panels": [{"icon": "eye", "label": "Quick Boot off"}, {"icon": "key", "label": "Wait for F1"}, {"icon": "power", "label": "AC loss: last state"}, {"icon": "clock", "label": "Watchdog off"}]}
+ ]},
+ {"after": "**Advanced > Processor and Clock Options.**", "diagrams": [
+  {"kind": "story", "title": "Processor and clock", "caption": "Processor and clock options: the ratio at 18 of 18, Turbo Boost and EIST on, every core with its threads, and AES-NI off.",
+   "panels": [{"icon": "cpu", "label": "Ratio 18 of 18"}, {"icon": "lightning", "label": "Turbo, EIST on"}, {"icon": "people", "label": "All cores, SMT on"}, {"icon": "lock", "label": "AES-NI off"}]}
+ ]},
+ {"after": "**Advanced > South Bridge Chipset Configuration (USB).**", "diagrams": [
+  {"kind": "story", "title": "The four USB settings", "caption": "The USB screen: legacy support on, port 64/60 emulation for the keyboard, HiSpeed mode, and the EHCI hand-off to the kernel.",
+   "panels": [{"icon": "usb", "label": "Legacy USB on"}, {"icon": "terminal", "label": "64/60: the keyboard"}, {"icon": "lightning", "label": "HiSpeed mode"}, {"icon": "arrow", "label": "EHCI hand-off"}]}
+ ]},
+ {"after": "**Advanced > Advanced PCI/PnP Settings.**", "diagrams": [
+  {"kind": "story", "title": "PCI and the option ROMs", "caption": "PCI and Plug and Play: latency timer 64, SR-IOV off, every slot's option ROM on, and PXE on all four network ports.",
+   "panels": [{"icon": "clock", "label": "Latency timer 64"}, {"icon": "cross", "label": "SR-IOV off"}, {"icon": "box", "label": "Slot ROMs on"}, {"icon": "network", "label": "PXE on LAN1 to 4"}]}
+ ]},
+ {"after": "So the X8DT3-LN4F is the fully fitted member", "diagrams": [
+  {"kind": "story", "title": "The fully fitted member", "caption": "So the X8DT3-LN4F is the fully fitted member: two sockets, LSI SAS, four LAN ports, IPMI.",
+   "panels": [{"icon": "cpu", "label": "Two sockets"}, {"icon": "disk", "label": "LSI SAS"}, {"icon": "network", "label": "Four LAN ports"}, {"icon": "terminal", "label": "IPMI"}]}
+ ]}
+]

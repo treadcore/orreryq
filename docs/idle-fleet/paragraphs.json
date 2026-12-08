@@ -1,0 +1,1023 @@
+[
+ {
+  "after": "From 20:10 to 21:04 on 4 November all eight",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three faults, three guards",
+    "caption": "A reader replayed the line, two records disagreed, failed builds were never asked again; three guards went live at 21:00.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "A reader replayed"
+     },
+     {
+      "icon": "box",
+      "label": "Two records disagree"
+     },
+     {
+      "icon": "cross",
+      "label": "No retry: idle"
+     },
+     {
+      "icon": "shield",
+      "label": "Three guards, 21:00"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Two costs",
+    "caption": "54 idle minutes on one evening; and in a week, keeper restarts sent back 132 jobs, 7.7 machine-hours.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "54 idle\nminutes"
+     },
+     {
+      "icon": "loop",
+      "label": "132 jobs\nrun again"
+     },
+     {
+      "icon": "chart",
+      "label": "7.7\nmachine-hours"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Yeah. How's it going? I see it just transitioned",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Paul sees the bars stop",
+    "caption": "Paul saw the Pipeline change and asked what was happening.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "How's it going?"
+     },
+     {
+      "icon": "eye",
+      "label": "It just transitioned"
+     },
+     {
+      "icon": "search",
+      "label": "Tell me"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Write a lab report about the situation we won't",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Paul's two asks",
+    "caption": "Paul asked for a report on the fault, and whether Orrery can restart without trouble.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Write the report"
+     },
+     {
+      "icon": "shield",
+      "label": "Never again"
+     },
+     {
+      "icon": "loop",
+      "label": "Restart Orrery safely?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Side note — why a line at all.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why a line at all",
+    "caption": "Waiting for a proof would hold the search still an hour; the line lets work go on while the proof decides.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Proof first: an hour still"
+     },
+     {
+      "icon": "flag",
+      "label": "Line: newest at once"
+     },
+     {
+      "icon": "scale",
+      "label": "Proof decides, unhurried"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "When main moves under the line (someone commits",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A replay renames the line",
+    "caption": "When main moves, the line's commits are copied in order on top of it, and get new names.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Main moves"
+     },
+     {
+      "icon": "loop",
+      "label": "Line's commits copied"
+     },
+     {
+      "icon": "key",
+      "label": "New parent: new names"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The machines do not fetch the line from GitHub",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How the line reaches a machine",
+    "caption": "The Mac sends the line as a bundle with every build; a machine runs CPU work only once its build is done.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "The Mac"
+     },
+     {
+      "icon": "box",
+      "label": "The bundle"
+     },
+     {
+      "icon": "server",
+      "label": "A machine's build"
+     },
+     {
+      "icon": "cpu",
+      "label": "Then CPU work"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**THE COST WAS 7.2 MACHINE-HOURS OF CPU**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What it cost",
+    "caption": "Eight lanes for 54 minutes is 7.2 machine-hours; no result was wrong, and the GPU islands never stopped.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Eight lanes"
+     },
+     {
+      "icon": "clock",
+      "label": "54 minutes"
+     },
+     {
+      "icon": "chart",
+      "label": "7.2\nmachine-hours"
+     },
+     {
+      "icon": "check",
+      "label": "No result wrong"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Side note — why two copies of one commit.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two copies of one commit",
+    "caption": "The same files on the same parent, made forty seconds apart, are two commits.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Same files, parent"
+     },
+     {
+      "icon": "clock",
+      "label": "Forty seconds apart"
+     },
+     {
+      "icon": "box",
+      "label": "f04f157"
+     },
+     {
+      "icon": "box",
+      "label": "d821e7b"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**2. One fact was kept in two places.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One fact, two places",
+    "caption": "The state named f04f157 while the bundle held d821e7b, and nothing checked that they agreed.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "State: f04f157"
+     },
+     {
+      "icon": "box",
+      "label": "Bundle: d821e7b"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing checked"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**3. A failed build was never asked again.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Never asked again",
+    "caption": "With every build failed and none asked again, no machine was ready, so no CPU work was given.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Every build failed"
+     },
+     {
+      "icon": "lock",
+      "label": "Never asked again"
+     },
+     {
+      "icon": "server",
+      "label": "No machine ready"
+     },
+     {
+      "icon": "clock",
+      "label": "Wait till main moves"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The state is the line's truth.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The state is the truth",
+    "caption": "Each writer's pass compares the branch and bundle with the state, and sets both back if either differs.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "The state's head"
+     },
+     {
+      "icon": "search",
+      "label": "Check branch, bundle"
+     },
+     {
+      "icon": "wrench",
+      "label": "Set both back"
+     },
+     {
+      "icon": "flag",
+      "label": "A flag says so"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A failed build is asked again, once.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Asked again, once",
+    "caption": "A failed build of the current commit is asked once more; a real compile error fails twice and stops.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "A build fails"
+     },
+     {
+      "icon": "loop",
+      "label": "Asked once more"
+     },
+     {
+      "icon": "bug",
+      "label": "Compile error:\nfails twice"
+     },
+     {
+      "icon": "lock",
+      "label": "Then it stops"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Side note — the proof's reads are pooled now",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The proof's reads, pooled",
+    "caption": "Each proof of one line against one main now adds its seeds to those before; a commit on either side starts again.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Fresh seeds each hour"
+     },
+     {
+      "icon": "clock",
+      "label": "17 machine-\nminutes each"
+     },
+     {
+      "icon": "list",
+      "label": "Now seeds add up"
+     },
+     {
+      "icon": "document",
+      "label": "A commit:\nstart again"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "\"Orrery\" is three programs, and they restart differently.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three things called Orrery",
+    "caption": "Orrery is three programs: the application, the document its window runs, and the keeper.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "The application"
+     },
+     {
+      "icon": "document",
+      "label": "The window's document"
+     },
+     {
+      "icon": "queue",
+      "label": "The keeper"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The application** (`/Applications/Orrery.app`)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Quitting the application",
+    "caption": "Quitting the application leaves the keeper and every job alone; today's two launches cost nothing.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "Quit the window"
+     },
+     {
+      "icon": "queue",
+      "label": "Keeper runs on"
+     },
+     {
+      "icon": "network",
+      "label": "ssh stays up"
+     },
+     {
+      "icon": "check",
+      "label": "Two launches,\nno cost"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The document the window runs**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "While the window is open",
+    "caption": "While its window is open, the document starts the fleet's housekeeping whenever a file is old.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "Window open"
+     },
+     {
+      "icon": "eye",
+      "label": "Draws every\nfew seconds"
+     },
+     {
+      "icon": "gear",
+      "label": "Starts stale chores"
+     },
+     {
+      "icon": "cross",
+      "label": "Closed:\nnothing runs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| The keeper restarted for new code",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Jobs run again, by cause",
+    "caption": "From Table III: the jobs run again from 29 October to 4 November, by cause.",
+    "unit": "jobs",
+    "bars": [
+     {
+      "label": "restarts",
+      "value": 125
+     },
+     {
+      "label": "left running",
+      "value": 7
+     },
+     {
+      "label": "fleet off",
+      "value": 3
+     },
+     {
+      "label": "ssh failed",
+      "value": 36
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The keeper's events call the second and third rows",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "No keeper died",
+    "caption": "The events call two rows a keeper that died; no keeper died this week.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Events say: died"
+     },
+     {
+      "icon": "check",
+      "label": "No keeper died"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Tonight's 19:42 restart, for the console's verbs",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The 19:42 restart",
+    "caption": "The 19:42 restart sent back eleven jobs, the proof among them; editing the console's verbs no longer restarts the keeper.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "19:42 restart"
+     },
+     {
+      "icon": "queue",
+      "label": "Eleven jobs back"
+     },
+     {
+      "icon": "document",
+      "label": "Verbs moved out"
+     },
+     {
+      "icon": "check",
+      "label": "Their edits:\nno restart"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**C. The housekeeping moves from the window to the keeper",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Housekeeping to the keeper",
+    "caption": "The keeper would start the housekeeping on its own clock, and the window would only read the files.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "The keeper's clock"
+     },
+     {
+      "icon": "gear",
+      "label": "Runs the chores"
+     },
+     {
+      "icon": "laptop",
+      "label": "Window only reads"
+     },
+     {
+      "icon": "check",
+      "label": "Come and go freely"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**D. A fleet with nothing to do says so",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Tonight, with change D",
+    "caption": "Flagged after fifteen idle minutes, tonight's fault would have been named at 20:25, half an hour before anyone saw.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "20:10 lanes idle"
+     },
+     {
+      "icon": "flag",
+      "label": "20:25 flag raised"
+     },
+     {
+      "icon": "person",
+      "label": "20:55 Paul sees"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The order I would take: D (the cheapest",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The order to build",
+    "caption": "D first, the cheapest and the one that names the fault; then C, then A; and B only if a keeper ever dies.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "D first"
+     },
+     {
+      "icon": "gear",
+      "label": "Then C"
+     },
+     {
+      "icon": "loop",
+      "label": "Then A"
+     },
+     {
+      "icon": "disk",
+      "label": "B if a keeper dies"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The keeper's restarts are the other half of Paul's question.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Short work thrown away",
+    "caption": "The keeper waits so long work survives a restart, but short work is still thrown away every time.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Restarts for new code"
+     },
+     {
+      "icon": "clock",
+      "label": "Waits for long work"
+     },
+     {
+      "icon": "cross",
+      "label": "Short work thrown away"
+     },
+     {
+      "icon": "check",
+      "label": "Keep the children"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A new check, `tools/restart-check.sh`, runs a real keeper",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The handover's test bench",
+    "caption": "The check runs a real keeper with five lanes and five jobs that count their own runs, and presses Restart twice.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "This Mac"
+     },
+     {
+      "icon": "queue",
+      "label": "A real keeper,\nfive lanes"
+     },
+     {
+      "icon": "list",
+      "label": "Five jobs count\ntheir runs"
+     },
+     {
+      "icon": "loop",
+      "label": "Restart, twice"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "It passed three runs in a row",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every check passes",
+    "caption": "The check passed three runs in a row; the keeper's other checks and orrery's 397 tests pass.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Three runs in a row"
+     },
+     {
+      "icon": "check",
+      "label": "Keeper checks pass"
+     },
+     {
+      "icon": "check",
+      "label": "397 tests pass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**One more restart costs what they all did.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The last old-kind restart",
+    "caption": "The keeper's restart into the new code is the old kind, for the last time; B, C and D were not built yet.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Old code restarts"
+     },
+     {
+      "icon": "queue",
+      "label": "Running jobs\nrequeued"
+     },
+     {
+      "icon": "clock",
+      "label": "Delivering\nover 90 s"
+     },
+     {
+      "icon": "cross",
+      "label": "B, C, D\nnot built"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The night.** Under the handover's keeper",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The night's one fault",
+    "caption": "1,328 jobs ran with none sent back; the night's one promotion died on macmini, where the line is not a branch.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "1,328 jobs,\nnone sent back"
+     },
+     {
+      "icon": "box",
+      "label": "r0182 to macmini"
+     },
+     {
+      "icon": "cross",
+      "label": "invalid reference"
+     },
+     {
+      "icon": "map",
+      "label": "Line: a branch\nonly on the Mac"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Misread, so nothing landed",
+    "caption": "The failure was misread as failed tests, so the candidate waited for main, and no generation landed all night.",
+    "panels": [
+     {
+      "icon": "bug",
+      "label": "Misread:\ntests failed"
+     },
+     {
+      "icon": "clock",
+      "label": "Wait for main"
+     },
+     {
+      "icon": "cross",
+      "label": "No generation\nall night"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The promotion, fixed.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The promotion, fixed",
+    "caption": "The promotion carries the line's bundle and names it by commit; verdicts come from their own lines; a fault is retried once.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Bundle goes along"
+     },
+     {
+      "icon": "pin",
+      "label": "Line named by commit"
+     },
+     {
+      "icon": "list",
+      "label": "Verdicts on\ntheir own lines"
+     },
+     {
+      "icon": "loop",
+      "label": "Retried once"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "One real test fails",
+    "caption": "Retried as r0185 on bosporus, the candidate met one real failure: a test that builds from the code's defaults.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "r0185 on bosporus"
+     },
+     {
+      "icon": "bug",
+      "label": "One test fails"
+     },
+     {
+      "icon": "gear",
+      "label": "Settings::parse:\ncode's defaults"
+     },
+     {
+      "icon": "person",
+      "label": "Waits for Paul"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "a build that failed: on how many machines and which",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The flag's reasons, in order",
+    "caption": "The flag says what the keeper can see, in order: a failed build, builds not done, jobs waited on, nothing that fits.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "A build failed"
+     },
+     {
+      "icon": "clock",
+      "label": "Builds not done"
+     },
+     {
+      "icon": "queue",
+      "label": "Jobs waited on"
+     },
+     {
+      "icon": "search",
+      "label": "Nothing queued fits"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`analysis.py` every 10 minutes;",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The chores' clocks",
+    "caption": "The chores keep the window's old clocks: analysis every 10 minutes, nets and growth every 5, recordings every 30, the sweep every 6 hours.",
+    "panels": [
+     {
+      "icon": "graph",
+      "label": "analysis.py:\n10 minutes"
+     },
+     {
+      "icon": "disk",
+      "label": "nets, growth:\n5 minutes"
+     },
+     {
+      "icon": "list",
+      "label": "recordings list:\n30 minutes"
+     },
+     {
+      "icon": "cross",
+      "label": "sweep:\n6 hours"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A new check, `tools/idle-check.sh`, runs a real keeper",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The idle check's bench",
+    "caption": "The check runs a real keeper with two lanes and a stub planner that plans nothing and counts its chores.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "idle-check.sh"
+     },
+     {
+      "icon": "queue",
+      "label": "Real keeper,\ntwo lanes"
+     },
+     {
+      "icon": "gear",
+      "label": "Stub planner:\nplans nothing"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "each machine's build fails on git, with an error-like line",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the idle check saw",
+    "caption": "One flag naming the error the job wrote, raised once across a restart; work ends the spell; the chores asked with no window.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "One flag,\nthe true error"
+     },
+     {
+      "icon": "loop",
+      "label": "Once across\na restart"
+     },
+     {
+      "icon": "check",
+      "label": "Work arrives:\nspell ends"
+     },
+     {
+      "icon": "clock",
+      "label": "Chores every\ntwo seconds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "the chores' clocks and locks, with stand-in tools",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The board check's new checks",
+    "caption": "The board check gains checks for the chores, a promotion from a clone without the line's branch, verdicts, and one retry.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Clocks and locks"
+     },
+     {
+      "icon": "box",
+      "label": "Promotion without\nthe branch"
+     },
+     {
+      "icon": "list",
+      "label": "Verdicts on\nown lines"
+     },
+     {
+      "icon": "loop",
+      "label": "Fault retried once"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`fleet-queue-check.sh`, `breaker-check.sh`, `restart-check.sh` and `idle-check.sh` pass",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four checks and the tests",
+    "caption": "The keeper's four checks pass, and so do orrery's 397 tests.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Keeper check"
+     },
+     {
+      "icon": "check",
+      "label": "Breaker check"
+     },
+     {
+      "icon": "check",
+      "label": "Restart check"
+     },
+     {
+      "icon": "check",
+      "label": "Idle check"
+     },
+     {
+      "icon": "code",
+      "label": "397 tests"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Live.** Landing the keeper restarted it",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Live: the handover held",
+    "caption": "Landing the code restarted the keeper nine seconds after the file changed; 11 running jobs were adopted, none sent back.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "05:46:43 restart"
+     },
+     {
+      "icon": "queue",
+      "label": "11 jobs adopted"
+     },
+     {
+      "icon": "check",
+      "label": "None sent back"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The chores, on time",
+    "caption": "The chores began each document as it came due; a last refinement restarted the keeper again and handed over 11 more.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "nets.py\n05:48:30"
+     },
+     {
+      "icon": "chart",
+      "label": "growth.py\n05:49:36"
+     },
+     {
+      "icon": "graph",
+      "label": "analysis.py\n05:51:48"
+     },
+     {
+      "icon": "loop",
+      "label": "05:51:59:\n11 more"
+     }
+    ]
+   }
+  ]
+ }
+]

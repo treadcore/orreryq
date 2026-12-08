@@ -1,0 +1,1792 @@
+{
+ "name": "idle-fleet",
+ "category": "the-fleet",
+ "series_title": "Fifty-Four Idle Minutes and Safe Restarts",
+ "one_line": "How a report that only reads left eight machines idle for 54 minutes, the three guards that stop it, and how Orrery and its keeper learned to restart without losing work.",
+ "prereqs": [
+  "whole-line",
+  "double"
+ ],
+ "keywords": [
+  "idle fleet",
+  "line replay",
+  "git bundle",
+  "planner state",
+  "build retry",
+  "keeper restart",
+  "job handover",
+  "idle flag"
+ ],
+ "tldr": "From 20:10 to 21:04 on 4 November all eight CPU machines stood idle, 7.2 machine-hours, because a report that only reads replayed the line a second time and the eight failed builds were never asked again; three guards ended it. Restarting Orrery's application costs nothing, and the keeper, whose restarts had thrown away 132 jobs (7.7 machine-hours) in a week, now hands its running jobs over.",
+ "question": "Why did all eight of the fleet's CPU machines stand idle for fifty-four minutes on 4 November, and can Orrery be restarted without losing work?",
+ "summary": "At 20:04 on 4 November a commit to treadcore's main meant the fleet's line, the promotions it carries on top of main, had to be replayed. The keeper's planner replayed it as a new commit and saved that in its state; forty seconds later analysis.py, a report that only reads, replayed it again as a second commit, moved the line's branch and bundle to its copy, and saved nothing. The eight builds of the keeper's commit each failed in about a second, nothing asked for them again, and the eight CPU lanes stood idle from 20:10 to 21:04: 7.2 machine-hours and a proof twelve minutes late, with no result wrong and the three GPU islands working on. Three guards went live at 21:00: only a planner that saves its state moves the line, the saved state sets the branch and bundle back, and a failed build is asked again once; the builds passed by 21:03. The application is not the keeper's parent and restarts at no cost, but the housekeeping ran only while its window was open, and the keeper's own restarts had sent 132 running jobs back since 29 October, 7.7 machine-hours. That night the keeper learned to hand its running jobs over (11 adopted and none sent back at 05:46:44 the next morning); by morning an idle fleet raised a flag and the housekeeping was the keeper's. Change B, for a keeper that dies, was not built.",
+ "passes": [
+  {
+   "text": "Eight of the fleet's computers each build the game before they may play it, from a copy the Mac sends them in a box. One evening the game changed, and the planner, the only one meant to write things down, made a fresh copy and wrote its name in its notebook. A moment later a helper who was only meant to look made a second copy, with a different name, and put that one in the box. The notebook said one name and the box held the other, so every computer's build failed. Nobody asked them to try again and nobody was told, so all eight sat still for almost an hour. Now only the planner may write, the notebook wins when the two disagree, and a failed build is tried once more. Closing Orrery's window is safe, and the keeper, who hands out the work, now keeps its jobs running when it starts over.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why eight machines sat still",
+     "caption": "The big picture: the game changed, a second copy got into the box, every build failed, and the machines sat still until three guards fixed it.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "The game changed"
+      },
+      {
+       "icon": "box",
+       "label": "Two copies, two names"
+      },
+      {
+       "icon": "cross",
+       "label": "Every build failed"
+      },
+      {
+       "icon": "clock",
+       "label": "Idle almost an hour"
+      },
+      {
+       "icon": "shield",
+       "label": "Three guards: fixed"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Restarting Orrery: the window and the keeper",
+     "caption": "A second picture: closing the window stops no work; the keeper used to throw work away when it started over, and now it keeps it.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "Close the window: safe"
+      },
+      {
+       "icon": "queue",
+       "label": "The keeper hands out work"
+      },
+      {
+       "icon": "loop",
+       "label": "Restarts threw work away"
+      },
+      {
+       "icon": "check",
+       "label": "Now it keeps its jobs"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Main is treadcore's game as everyone gets it. The line is the fleet's short branch on top of main, where a promotion waits for its proof; the Mac sends it to every machine as a bundle with each build; and the planner, which the keeper runs every minute or two, decides it all and saves its memory in a state file. At 20:04 a commit moved main, so the line was replayed onto it. The keeper's planner replayed it and saved the result; forty seconds later analysis.py, a report that only reads, replayed it again under a new name and moved the bundle to its copy. All eight builds then asked for a commit the bundle did not hold, failed, and were never asked again: 54 idle minutes. Three guards close one link each. The application restarts freely; the keeper's restarts had cost 132 jobs in a week, until it learned to hand them over.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the planner, and for what",
+     "caption": "UML use cases, the outside: the keeper, the analysis report, the machines and Paul, and what each uses the planner and its line for.",
+     "system": "the planner and its line",
+     "actors": [
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "side": "left"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "reader",
+       "label": "analysis.py",
+       "side": "right"
+      },
+      {
+       "id": "machines",
+       "label": "eight machines",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "pass",
+       "label": "Run a pass, save"
+      },
+      {
+       "id": "replay",
+       "label": "Replay the line"
+      },
+      {
+       "id": "watch",
+       "label": "Watch the health line"
+      },
+      {
+       "id": "read",
+       "label": "Read for its pages"
+      },
+      {
+       "id": "build",
+       "label": "Build from the bundle"
+      }
+     ],
+     "links": [
+      [
+       "keeper",
+       "pass"
+      ],
+      [
+       "keeper",
+       "replay"
+      ],
+      [
+       "reader",
+       "read"
+      ],
+      [
+       "reader",
+       "replay"
+      ],
+      [
+       "machines",
+       "build"
+      ],
+      [
+       "paul",
+       "watch"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From main's move to every lane at work",
+     "caption": "UML activity, one level in: main moves, two replays, eight builds sent with the wrong bundle, failure, idle lanes, and the guards' retry.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "20:04: main moves",
+       "kind": "start"
+      },
+      {
+       "id": "k",
+       "label": "keeper's planner replays",
+       "kind": "action",
+       "sub": "f04f157, saved"
+      },
+      {
+       "id": "a",
+       "label": "analysis.py replays",
+       "kind": "action",
+       "sub": "d821e7b, saves nothing"
+      },
+      {
+       "id": "b",
+       "label": "eight builds sent",
+       "kind": "action",
+       "sub": "of f04f157"
+      },
+      {
+       "id": "d",
+       "label": "bundle holds it?",
+       "kind": "decision"
+      },
+      {
+       "id": "f",
+       "label": "build fails",
+       "kind": "action",
+       "sub": "in a second"
+      },
+      {
+       "id": "i",
+       "label": "lanes idle",
+       "kind": "action",
+       "sub": "no retry"
+      },
+      {
+       "id": "e",
+       "label": "21:04: lanes run",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "k"
+      },
+      {
+       "from": "k",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "e",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "f",
+       "label": "no"
+      },
+      {
+       "from": "f",
+       "to": "i"
+      },
+      {
+       "from": "i",
+       "to": "b",
+       "label": "21:00: heal, retry"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The planner's sha() replayed the line whenever main had moved. A commit's name is c = H(tree, parent, time), where H is git's hash, tree the files, parent the commit beneath and time when it was made: two replays forty seconds apart gave two commits, the keeper's and the reader's. The state S named the keeper's; the branch B and bundle U held the reader's; builds named S and fetched U, and failed. The guards: a replay only when writer is true; heal_line sets B and U to S whenever B ≠ S or U ≠ S; and retry_failed_builds allows n ≤ 2 asks for each machine and commit. The cost was C = L × t = 8 lanes × 54 minutes = 7.2 machine-hours, where L is the idle lanes and t the minutes. The restarts' cost is R = Σ rᵢ, where rᵢ is the time job i had run: 7.4 + 0.3 = 7.7 machine-hours.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts: planner, state, branch, bundle, builds",
+     "caption": "UML components, two levels in: the keeper, the planner, its state, the line's branch and bundle, the reader, and the machines' builds.",
+     "system": "the Mac and the fleet",
+     "parts": [
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "fleet-queue.py"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "sub": "sha(), heal_line"
+      },
+      {
+       "id": "state",
+       "label": "the state S",
+       "sub": "plan/state.json"
+      },
+      {
+       "id": "branch",
+       "label": "branch B",
+       "sub": "orrery/accepted"
+      },
+      {
+       "id": "bundle",
+       "label": "bundle U",
+       "sub": "accepted.bundle"
+      },
+      {
+       "id": "reader",
+       "label": "analysis.py",
+       "sub": "a reader"
+      },
+      {
+       "id": "builds",
+       "label": "eight builds",
+       "sub": "prep-MACHINE-COMMIT"
+      }
+     ],
+     "links": [
+      {
+       "from": "keeper",
+       "to": "planner",
+       "label": "runs a pass"
+      },
+      {
+       "from": "planner",
+       "to": "state",
+       "label": "saves"
+      },
+      {
+       "from": "planner",
+       "to": "branch",
+       "label": "replays"
+      },
+      {
+       "from": "planner",
+       "to": "bundle",
+       "label": "writes"
+      },
+      {
+       "from": "reader",
+       "to": "planner",
+       "label": "sha()"
+      },
+      {
+       "from": "state",
+       "to": "builds",
+       "label": "names"
+      },
+      {
+       "from": "bundle",
+       "to": "builds",
+       "label": "carries"
+      }
+     ],
+     "formulas": [
+      [
+       "c = H(tree, parent, time)",
+       "a commit's name: same files, new time, new name"
+      ],
+      [
+       "B ≠ S or U ≠ S → B, U := S",
+       "heal_line: the saved state wins"
+      ],
+      [
+       "C = 8 × 54 min = 7.2 h",
+       "the evening's cost in machine-hours"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The evening, message by message",
+     "caption": "UML sequence, the innermost level: two replays, the state saved, eight builds sent and failed, then the heal, one more ask, and every build passed.",
+     "lifelines": [
+      {
+       "id": "planner",
+       "label": "keeper's planner"
+      },
+      {
+       "id": "state",
+       "label": "state S"
+      },
+      {
+       "id": "reader",
+       "label": "analysis.py"
+      },
+      {
+       "id": "bundle",
+       "label": "branch, bundle"
+      },
+      {
+       "id": "machines",
+       "label": "machines"
+      }
+     ],
+     "messages": [
+      {
+       "from": "planner",
+       "to": "bundle",
+       "label": "replay f04f157, 20:08:40"
+      },
+      {
+       "from": "reader",
+       "to": "bundle",
+       "label": "replay d821e7b, 20:09:20"
+      },
+      {
+       "from": "planner",
+       "to": "state",
+       "label": "save f04f157, 20:09:38"
+      },
+      {
+       "from": "planner",
+       "to": "machines",
+       "label": "build f04f157, 20:09:50"
+      },
+      {
+       "from": "machines",
+       "to": "planner",
+       "label": "fatal: invalid reference",
+       "reply": true
+      },
+      {
+       "from": "planner",
+       "to": "bundle",
+       "label": "heal to f04f157, 21:00:33"
+      },
+      {
+       "from": "planner",
+       "to": "machines",
+       "label": "ask again, once"
+      },
+      {
+       "from": "machines",
+       "to": "planner",
+       "label": "passed by 21:03:21",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "n ≤ 2 asks a machine and commit",
+       "a failed build is asked again once"
+      ],
+      [
+       "R = Σ rᵢ = 7.4 + 0.3 = 7.7 h",
+       "what the keeper's restarts cost: 132 jobs"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The evening was read from the keeper's events (QUEUE/events.jsonl) and its log, the eight failed build logs, the git reflog of orrery/accepted in the Mac's treadcore checkout, and the bundle's file time. The restarts' cost, Table III, was counted from the keeper's events from 29 October to 4 November: the jobs sent back to run again, by cause, and the machine-hours lost. The guards were proved by board-check.py and fleet-queue-check.sh; the handover by restart-check.sh, which runs a real keeper on this Mac with five lanes and five jobs that count their own runs, three runs in a row; the idle flag and the chores by idle-check.sh, a real keeper with two lanes and a stub planner; and orrery's 397 tests passed. Each fix was then watched live on the fleet.",
+  "table": {
+   "head": [
+    "What was measured",
+    "Count",
+    "Cost"
+   ],
+   "rows": [
+    [
+     "Idle CPU lanes, 4 November, 20:10 to 21:04",
+     "8 lanes for 54 minutes",
+     "7.2 machine-hours"
+    ],
+    [
+     "Builds of the keeper's commit, sent with the reader's bundle",
+     "8, each failed in about a second",
+     "no CPU work could be given"
+    ],
+    [
+     "Keeper restarted for new code (13) or Restart pressed (1), 29 Oct to 4 Nov",
+     "125 jobs run again",
+     "7.4 machine-hours"
+    ],
+    [
+     "Left marked running across a restart",
+     "7 jobs run again",
+     "0.3 machine-hours"
+    ],
+    [
+     "ssh failed (host unreachable), 30 and 31 October",
+     "36 jobs run again",
+     "5.0, not a restart's"
+    ],
+    [
+     "The night under the handover's keeper, 21:52 to 05:29",
+     "1,328 jobs",
+     "no restart, nothing sent back"
+    ],
+    [
+     "The handover at 05:46:44, 5 November",
+     "11 jobs adopted",
+     "none sent back"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Jobs run again, 29 October to 4 November",
+    "caption": "Test data: the jobs sent back to run again in the keeper's week, by cause; its restarts were 125 of them.",
+    "unit": "jobs",
+    "bars": [
+     {
+      "label": "keeper restarts",
+      "value": 125,
+      "note": "13 for code, 1 pressed"
+     },
+     {
+      "label": "left running",
+      "value": 7,
+      "note": "past its wait"
+     },
+     {
+      "label": "fleet shut down",
+      "value": 3,
+      "note": "the fleet was off"
+     },
+     {
+      "label": "ssh failed",
+      "value": 36,
+      "note": "not a restart's"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Machine-hours lost, by cause",
+    "caption": "Test data: the machine-hours lost by the idle evening, beside the week's keeper restarts, jobs left running and failed connections.",
+    "unit": "machine-hours",
+    "bars": [
+     {
+      "label": "54 idle minutes",
+      "value": 7.2,
+      "note": "4 November"
+     },
+     {
+      "label": "keeper restarts",
+      "value": 7.4,
+      "note": "125 jobs"
+     },
+     {
+      "label": "left running",
+      "value": 0.3,
+      "note": "7 jobs"
+     },
+     {
+      "label": "ssh failed",
+      "value": 5.0,
+      "note": "36 jobs"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the jobs run again in Table III, by cause, and Fig. T2 a replay of the machine-hours lost: the 54 idle minutes of Table I beside Table III's rows. The one figure the report computes is the evening's cost, C = 8 lanes × 54 minutes = 432 lane-minutes = 7.2 machine-hours."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "after": "The \"transition\" Paul saw",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "An evening's question",
+     "caption": "The big picture of Section I: Paul saw eight bars stop, asked what happened, and asked whether Orrery can be restarted safely.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "Paul: how's it going?"
+      },
+      {
+       "icon": "chart",
+       "label": "Eight bars stopped"
+      },
+      {
+       "icon": "gpu",
+       "label": "Three islands moving"
+      },
+      {
+       "icon": "document",
+       "label": "Write the report"
+      },
+      {
+       "icon": "loop",
+       "label": "Restart Orrery safely?"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The transition on the Pipeline page",
+     "caption": "The transition Paul saw: eight CPU lanes stopped, and the three GPU islands kept moving.",
+     "unit": "lanes",
+     "bars": [
+      {
+       "label": "CPU lanes, stopped",
+       "value": 8
+      },
+      {
+       "label": "GPU islands, moving",
+       "value": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the reader needs: main, the line, the bundle, the builds",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A promotion's road to main",
+     "caption": "UML activity of Section II: a promotion passes its tests, goes on the line, and reaches main only when its proof clears three standard errors.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a better set found",
+       "kind": "start"
+      },
+      {
+       "id": "t",
+       "label": "tests, families, gauntlet",
+       "kind": "action"
+      },
+      {
+       "id": "l",
+       "label": "on the line",
+       "kind": "action",
+       "sub": "orrery/accepted"
+      },
+      {
+       "id": "p",
+       "label": "proof passes?",
+       "kind": "decision"
+      },
+      {
+       "id": "w",
+       "label": "stays on the line",
+       "kind": "action",
+       "sub": "the fleet builds on it"
+      },
+      {
+       "id": "e",
+       "label": "on main",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "e",
+       "label": "yes"
+      },
+      {
+       "from": "p",
+       "to": "w",
+       "label": "not yet"
+      },
+      {
+       "from": "w",
+       "to": "p",
+       "label": "next proof"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the reader needs: main, the line, the bundle, the builds",
+   "after": "The **planner** (`tools/plans/treadcore.py`) decides",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Main, the line, the bundle, the builds",
+     "caption": "UML components of Section II: main, the line on top of it, the bundle the Mac sends, the builds, and the planner that decides.",
+     "system": "the fleet and treadcore",
+     "parts": [
+      {
+       "id": "main",
+       "label": "main",
+       "sub": "on GitHub"
+      },
+      {
+       "id": "line",
+       "label": "the line",
+       "sub": "orrery/accepted"
+      },
+      {
+       "id": "bundle",
+       "label": "the bundle",
+       "sub": "accepted.bundle"
+      },
+      {
+       "id": "build",
+       "label": "a machine's build",
+       "sub": "prep-MACHINE-COMMIT"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "sub": "treadcore.py"
+      },
+      {
+       "id": "state",
+       "label": "its memory",
+       "sub": "plan/state.json"
+      }
+     ],
+     "links": [
+      {
+       "from": "main",
+       "to": "line",
+       "label": "replayed on"
+      },
+      {
+       "from": "line",
+       "to": "bundle",
+       "label": "own commits"
+      },
+      {
+       "from": "bundle",
+       "to": "build",
+       "label": "with every build"
+      },
+      {
+       "from": "planner",
+       "to": "line",
+       "label": "decides"
+      },
+      {
+       "from": "planner",
+       "to": "state",
+       "label": "saves"
+      },
+      {
+       "from": "line",
+       "to": "main",
+       "label": "after a proof"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. What happened",
+   "after": "| 19:31 | r0179",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The fleet's evening, state by state",
+     "caption": "UML states of Section III: from lanes at work, through two replays and failed builds, to idle lanes, the guards, and every lane at work again.",
+     "states": [
+      {
+       "id": "run",
+       "label": "lanes at work",
+       "initial": true
+      },
+      {
+       "id": "rep",
+       "label": "20:08:40: replayed, saved"
+      },
+      {
+       "id": "dis",
+       "label": "20:09:20: replayed again"
+      },
+      {
+       "id": "idle",
+       "label": "20:10: eight lanes idle"
+      },
+      {
+       "id": "heal",
+       "label": "21:00:33: healed"
+      },
+      {
+       "id": "back",
+       "label": "21:04: every lane runs",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "run",
+       "to": "rep"
+      },
+      {
+       "from": "rep",
+       "to": "dis"
+      },
+      {
+       "from": "dis",
+       "to": "idle"
+      },
+      {
+       "from": "idle",
+       "to": "heal"
+      },
+      {
+       "from": "heal",
+       "to": "back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. What happened",
+   "after": "**Side note — how the second replayer is known.**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Who replayed the line a second time?",
+     "caption": "How the second replayer is known: no log names it, so every other caller of the planner was ruled out, leaving the analysis report.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "No log names it"
+      },
+      {
+       "icon": "list",
+       "label": "Branch history: 20:09:20"
+      },
+      {
+       "icon": "queue",
+       "label": "Keeper's pass: till 20:09:38"
+      },
+      {
+       "icon": "gear",
+       "label": "Sync: never asks"
+      },
+      {
+       "icon": "check",
+       "label": "analysis.py, by elimination"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Why: three faults in a row, and a fourth that let it last",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three faults in a row, and a fourth",
+     "caption": "The big picture of Section IV: a reader that wrote, one fact in two places, a build never asked again, and nobody told.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "A reader wrote"
+      },
+      {
+       "icon": "document",
+       "label": "One fact, two places"
+      },
+      {
+       "icon": "cross",
+       "label": "Never asked again"
+      },
+      {
+       "icon": "flag",
+       "label": "Nobody was told"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Why: three faults in a row, and a fourth that let it last",
+   "after": "**4. Nobody was told.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The fault's parts, and what each handed on",
+     "caption": "UML components of the fault: the reader moved the branch and bundle, the state named the builds, and the bundle did not hold them.",
+     "system": "the fault, 4 November",
+     "parts": [
+      {
+       "id": "reader",
+       "label": "analysis.py",
+       "sub": "a reader"
+      },
+      {
+       "id": "sha",
+       "label": "sha()",
+       "sub": "replays the line"
+      },
+      {
+       "id": "state",
+       "label": "the state",
+       "sub": "f04f157"
+      },
+      {
+       "id": "bundle",
+       "label": "branch and bundle",
+       "sub": "d821e7b"
+      },
+      {
+       "id": "builds",
+       "label": "eight builds",
+       "sub": "fail in a second"
+      }
+     ],
+     "links": [
+      {
+       "from": "reader",
+       "to": "sha",
+       "label": "asks"
+      },
+      {
+       "from": "sha",
+       "to": "bundle",
+       "label": "moves"
+      },
+      {
+       "from": "state",
+       "to": "builds",
+       "label": "names"
+      },
+      {
+       "from": "bundle",
+       "to": "builds",
+       "label": "carries"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The guards (`b19b5c2`)",
+   "after": "**A failed build is asked again, once.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A planner's pass, with the three guards",
+     "caption": "UML activity of Section V: a reader reads the state's head and changes nothing; a writer replays, heals the branch and bundle, retries a failed build once, and saves.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a pass begins",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "a writer?",
+       "kind": "decision"
+      },
+      {
+       "id": "r",
+       "label": "read the state's head",
+       "kind": "action",
+       "sub": "touch nothing"
+      },
+      {
+       "id": "rep",
+       "label": "replay if main moved",
+       "kind": "action"
+      },
+      {
+       "id": "heal",
+       "label": "heal_line",
+       "kind": "action",
+       "sub": "the state wins"
+      },
+      {
+       "id": "retry",
+       "label": "retry_failed_builds",
+       "kind": "action",
+       "sub": "once a machine and commit"
+      },
+      {
+       "id": "save",
+       "label": "save the state",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "pass done",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "r",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "rep",
+       "label": "yes"
+      },
+      {
+       "from": "rep",
+       "to": "heal"
+      },
+      {
+       "from": "heal",
+       "to": "retry"
+      },
+      {
+       "from": "retry",
+       "to": "save"
+      },
+      {
+       "from": "save",
+       "to": "e"
+      },
+      {
+       "from": "r",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The guards (`b19b5c2`)",
+   "after": "**Proved.**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Proved, then live",
+     "caption": "Each guard has its check, the keeper's own check passes, and live, the first pass healed the line and the fleet was whole four minutes later.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Reader replays nothing"
+      },
+      {
+       "icon": "wrench",
+       "label": "Moved branch set back"
+      },
+      {
+       "icon": "loop",
+       "label": "Failed build: once more"
+      },
+      {
+       "icon": "clock",
+       "label": "21:00:33: line healed"
+      },
+      {
+       "icon": "server",
+       "label": "21:04: fleet whole"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Restarting Orrery: three things carry the name",
+   "after": "With the window closed, none of this runs",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Three programs carry the name Orrery",
+     "caption": "UML components of Section VI: the application runs the window's document, which starts the housekeeping; the keeper runs under the system, not the application.",
+     "system": "Orrery on the Mac",
+     "parts": [
+      {
+       "id": "app",
+       "label": "Orrery.app",
+       "sub": "the window"
+      },
+      {
+       "id": "view",
+       "label": "treadcore-view.py",
+       "sub": "every few seconds"
+      },
+      {
+       "id": "chores",
+       "label": "housekeeping",
+       "sub": "Table II"
+      },
+      {
+       "id": "sys",
+       "label": "the system"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "pid 1789"
+      },
+      {
+       "id": "jobs",
+       "label": "jobs on machines",
+       "sub": "over ssh"
+      }
+     ],
+     "links": [
+      {
+       "from": "app",
+       "to": "view",
+       "label": "while open"
+      },
+      {
+       "from": "view",
+       "to": "chores",
+       "label": "when stale"
+      },
+      {
+       "from": "sys",
+       "to": "keeper",
+       "label": "runs"
+      },
+      {
+       "from": "keeper",
+       "to": "jobs",
+       "label": "lanes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Restarting Orrery: three things carry the name",
+   "after": "**The keeper** (`tools/fleet-queue.py",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A keeper's restart, before the handover",
+     "caption": "UML states of a keeper's restart before the handover: it waits for a quiet moment, stops every job, re-executes, and the jobs run again from the start.",
+     "states": [
+      {
+       "id": "run",
+       "label": "jobs running",
+       "initial": true
+      },
+      {
+       "id": "wait",
+       "label": "new code: wait for quiet"
+      },
+      {
+       "id": "stop",
+       "label": "stop every job"
+      },
+      {
+       "id": "exec",
+       "label": "re-execute, same pid"
+      },
+      {
+       "id": "back",
+       "label": "jobs back on the queue"
+      },
+      {
+       "id": "again",
+       "label": "run again from the start",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "run",
+       "to": "wait"
+      },
+      {
+       "from": "wait",
+       "to": "stop"
+      },
+      {
+       "from": "stop",
+       "to": "exec"
+      },
+      {
+       "from": "exec",
+       "to": "back"
+      },
+      {
+       "from": "back",
+       "to": "again"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Restarting without losing work: four changes",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four changes, by what they save",
+     "caption": "The big picture of Section VII: A keeps jobs across a restart, B keeps a job's end on its machine, C moves the housekeeping, D flags idle lanes.",
+     "panels": [
+      {
+       "icon": "loop",
+       "label": "A: adopt across a restart"
+      },
+      {
+       "icon": "disk",
+       "label": "B: end kept on the machine"
+      },
+      {
+       "icon": "gear",
+       "label": "C: chores in the keeper"
+      },
+      {
+       "icon": "flag",
+       "label": "D: idle lanes flagged"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Restarting without losing work: four changes",
+   "after": "**B. The machine keeps the job's end.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Change B: the job's end on its machine",
+     "caption": "UML components of change B: the job's wrapper would keep the exit code and the output beside its pid, for a new keeper to ask.",
+     "system": "one machine",
+     "parts": [
+      {
+       "id": "wrap",
+       "label": "the job's wrapper",
+       "sub": "on each machine"
+      },
+      {
+       "id": "pid",
+       "label": "ID.pid",
+       "sub": "~/.fleet-queue/"
+      },
+      {
+       "id": "rc",
+       "label": "ID.rc",
+       "sub": "the exit code"
+      },
+      {
+       "id": "log",
+       "label": "the output",
+       "sub": "a log beside it"
+      },
+      {
+       "id": "newk",
+       "label": "a new keeper",
+       "sub": "after one dies"
+      }
+     ],
+     "links": [
+      {
+       "from": "wrap",
+       "to": "pid",
+       "label": "writes"
+      },
+      {
+       "from": "wrap",
+       "to": "rc",
+       "label": "would write"
+      },
+      {
+       "from": "wrap",
+       "to": "log",
+       "label": "would write"
+      },
+      {
+       "from": "newk",
+       "to": "rc",
+       "label": "running, ended, gone?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Discussion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "How a harmless repeat became an hour",
+     "caption": "The big picture of Section VIII: a replay twice was harmless, two records made it a contradiction, and no retry made it an hour.",
+     "panels": [
+      {
+       "icon": "loop",
+       "label": "Replay twice: harmless"
+      },
+      {
+       "icon": "scale",
+       "label": "Two records: a contradiction"
+      },
+      {
+       "icon": "clock",
+       "label": "No retry: an hour"
+      },
+      {
+       "icon": "shield",
+       "label": "Each guard closes a link"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Discussion",
+   "after": "The broader lesson is about where work lives.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Where the fleet's work lives",
+     "caption": "UML use cases of where work lives: the console draws and presses buttons; the keeper, the fleet's clock, does what must happen on time.",
+     "system": "the fleet's duties",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "console",
+       "label": "the console",
+       "side": "left"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "press",
+       "label": "Press buttons"
+      },
+      {
+       "id": "draw",
+       "label": "Draw the pages"
+      },
+      {
+       "id": "read",
+       "label": "Read the files"
+      },
+      {
+       "id": "chores",
+       "label": "Refresh and sweep"
+      },
+      {
+       "id": "plan",
+       "label": "Run the planner"
+      },
+      {
+       "id": "hand",
+       "label": "Restart, keep jobs"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "press"
+      ],
+      [
+       "console",
+       "press"
+      ],
+      [
+       "console",
+       "draw"
+      ],
+      [
+       "console",
+       "read"
+      ],
+      [
+       "keeper",
+       "chores"
+      ],
+      [
+       "keeper",
+       "plan"
+      ],
+      [
+       "keeper",
+       "hand"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. What Paul decides",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul decided, and what waits",
+     "caption": "What Paul decides: A was chosen the same night, D and C the next morning; B waits, and so does a treadcore test.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "Paul chooses"
+      },
+      {
+       "icon": "loop",
+       "label": "A: that night"
+      },
+      {
+       "icon": "flag",
+       "label": "D and C: next morning"
+      },
+      {
+       "icon": "clock",
+       "label": "B waits"
+      },
+      {
+       "icon": "bug",
+       "label": "A treadcore test waits"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Paul's decisions",
+     "caption": "UML use cases of Section IX: what Paul decides, and the one decision Section XI leaves him.",
+     "system": "what Paul decides",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "tc",
+       "label": "treadcore's tests",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "a",
+       "label": "Build A"
+      },
+      {
+       "id": "dc",
+       "label": "Build D and C"
+      },
+      {
+       "id": "b",
+       "label": "Hold B"
+      },
+      {
+       "id": "t",
+       "label": "Fix the defaults test"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "a"
+      ],
+      [
+       "paul",
+       "dc"
+      ],
+      [
+       "paul",
+       "b"
+      ],
+      [
+       "paul",
+       "t"
+      ],
+      [
+       "tc",
+       "t"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Addendum, the same night: A built",
+   "after": "**What was built.**",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The handover, as built",
+     "caption": "UML sequence of the handover: lanes park, the running jobs are written down, the keeper re-executes, and the new keeper waits on each job and finishes it.",
+     "lifelines": [
+      {
+       "id": "old",
+       "label": "keeper, old code"
+      },
+      {
+       "id": "lanes",
+       "label": "its lanes"
+      },
+      {
+       "id": "ho",
+       "label": "handover.json"
+      },
+      {
+       "id": "new",
+       "label": "keeper, new code"
+      }
+     ],
+     "messages": [
+      {
+       "from": "old",
+       "to": "lanes",
+       "label": "take no more work"
+      },
+      {
+       "from": "lanes",
+       "to": "old",
+       "label": "parked on its command",
+       "reply": true
+      },
+      {
+       "from": "old",
+       "to": "ho",
+       "label": "running jobs, pids"
+      },
+      {
+       "from": "old",
+       "to": "new",
+       "label": "re-execute in place"
+      },
+      {
+       "from": "new",
+       "to": "ho",
+       "label": "written by this process?"
+      },
+      {
+       "from": "ho",
+       "to": "new",
+       "label": "yes: take them up",
+       "reply": true
+      },
+      {
+       "from": "new",
+       "to": "lanes",
+       "label": "wait on pid, first clock"
+      },
+      {
+       "from": "lanes",
+       "to": "new",
+       "label": "exit code",
+       "reply": true
+      },
+      {
+       "from": "new",
+       "to": "lanes",
+       "label": "finish as any job"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Addendum, the same night: A built",
+   "after": "the same process re-executes, and all five jobs are taken up",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "How the handover was checked",
+     "caption": "The check pressed Restart under five jobs and again under the longest: every job was taken up, and each ran once.",
+     "panels": [
+      {
+       "icon": "loop",
+       "label": "Restart under five"
+      },
+      {
+       "icon": "check",
+       "label": "All five taken up"
+      },
+      {
+       "icon": "clock",
+       "label": "Timeout on first clock"
+      },
+      {
+       "icon": "cross",
+       "label": "Foreign handover refused"
+      },
+      {
+       "icon": "check",
+       "label": "Each job ran once"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. Addendum, the next morning: D and C built, and a fault the night found",
+   "after": "While the spell lasts, health shows",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Change D: an idle spell, one flag",
+     "caption": "UML activity of change D: after fifteen idle minutes the keeper raises one flag with its reason, health says BAD, and a minute at work ends the spell.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "CPU lanes idle",
+       "kind": "start"
+      },
+      {
+       "id": "d1",
+       "label": "idle 900 s?",
+       "kind": "decision"
+      },
+      {
+       "id": "flag",
+       "label": "raise one flag",
+       "kind": "action",
+       "sub": "the reason it sees"
+      },
+      {
+       "id": "bad",
+       "label": "health: BAD",
+       "kind": "action"
+      },
+      {
+       "id": "d2",
+       "label": "a minute at work?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "the spell ends",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "flag",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "s",
+       "label": "not yet"
+      },
+      {
+       "from": "flag",
+       "to": "bad"
+      },
+      {
+       "from": "bad",
+       "to": "d2"
+      },
+      {
+       "from": "d2",
+       "to": "e",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "bad",
+       "label": "no"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. Addendum, the next morning: D and C built, and a fault the night found",
+   "after": "The keeper asks for the chores every",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Change C: the housekeeping is the keeper's",
+     "caption": "UML components of change C: the keeper asks for the chores every minute, the planner begins what is stale, and the window only reads.",
+     "system": "the chores",
+     "parts": [
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "every 60 s"
+      },
+      {
+       "id": "chores",
+       "label": "chores",
+       "sub": "planner command"
+      },
+      {
+       "id": "an",
+       "label": "analysis.py",
+       "sub": "every 10 minutes"
+      },
+      {
+       "id": "ng",
+       "label": "nets.py, growth.py",
+       "sub": "every 5 minutes"
+      },
+      {
+       "id": "rec",
+       "label": "recordings.py",
+       "sub": "30 min; sweep 6 h"
+      },
+      {
+       "id": "win",
+       "label": "the window",
+       "sub": "only reads"
+      }
+     ],
+     "links": [
+      {
+       "from": "keeper",
+       "to": "chores",
+       "label": "asks"
+      },
+      {
+       "from": "chores",
+       "to": "an",
+       "label": "if stale"
+      },
+      {
+       "from": "chores",
+       "to": "ng",
+       "label": "if stale"
+      },
+      {
+       "from": "chores",
+       "to": "rec",
+       "label": "one at a time"
+      },
+      {
+       "from": "an",
+       "to": "win",
+       "label": "files"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "132 of the week's 172 requeues.",
+   "note": "Table III's four rows add up to 171 jobs run again (125 + 7 + 3 + 36), not 172."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "When main moves under the line (someone commits",
+   "done": "main, the line and its replay",
+   "next": "how the line reaches each machine",
+   "icon": "box"
+  },
+  {
+   "after": "**Side note — how the second replayer is known.**",
+   "done": "the timeline, and who replayed twice",
+   "next": "what the idle hour cost",
+   "icon": "clock"
+  },
+  {
+   "after": "**2. One fact was kept in two places.**",
+   "done": "a reader that wrote, one fact twice",
+   "next": "a build never retried, and nobody told",
+   "icon": "bug"
+  },
+  {
+   "after": "**A failed build is asked again, once.**",
+   "done": "the three guards",
+   "next": "how each guard was proved",
+   "icon": "check"
+  },
+  {
+   "after": "With the window closed, none of this runs",
+   "done": "the window and its housekeeping",
+   "next": "the keeper, where restarting costs",
+   "icon": "queue"
+  },
+  {
+   "after": "**B. The machine keeps the job's end.**",
+   "done": "changes A and B, for the keeper",
+   "next": "changes C and D: the window, idle lanes",
+   "icon": "wrench"
+  },
+  {
+   "after": "Tonight's fault had no single cause",
+   "done": "why the fault lasted an hour",
+   "next": "where the fleet's work belongs",
+   "icon": "house"
+  },
+  {
+   "after": "**What was built.**",
+   "done": "the handover, as built",
+   "next": "how it was checked",
+   "icon": "loop"
+  },
+  {
+   "after": "**The promotion, fixed.**",
+   "done": "the night's fault and its fix",
+   "next": "change D: idle lanes say so",
+   "icon": "flag"
+  },
+  {
+   "after": "The keeper asks for the chores every",
+   "done": "change C: the chores in the keeper",
+   "next": "how D and C were checked",
+   "icon": "gear"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 5 November, *Ninety-Eight Percent Busy* counted these 54 idle minutes among the week's few dips, and its keeper took new code by the handover of Section X again at 11:24: eleven jobs adopted, none run again. On 15 November, *The Orange Queue* found jobs sent back when the Mac's ssh connections dropped, some left running behind on their machines, and recommended change B of Section VII again, still not built, as the real fix. On 24 November, *The Screen That Moved by Itself* added a sweep of the flags to the keeper's housekeeping, every five minutes. And docs/plan.md (Q1) records that board-check.py now fails at line 954, because the chores also return telemetry and flags, so its later checks are not reached."
+}

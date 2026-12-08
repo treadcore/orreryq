@@ -1,0 +1,392 @@
+[
+ {
+  "after": "How about rsync?",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Would rsync do better?",
+    "caption": "Paul's first question: how about rsync, in place of sftp?",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Files to move"
+     },
+     {
+      "icon": "arrow",
+      "label": "sftp today"
+     },
+     {
+      "icon": "loop",
+      "label": "rsync instead?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Is there any other sftp solution?",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Another way than sftp?",
+    "caption": "Paul's second message: rsync given up, and is there any other sftp solution?",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "rsync given up"
+     },
+     {
+      "icon": "arrow",
+      "label": "sftp in use"
+     },
+     {
+      "icon": "search",
+      "label": "Any other way?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "What I had in mind was a Ceph mount",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A Ceph mount for the fleet",
+    "caption": "Paul's third message: a Ceph mount between the servers, the Mac's part in it, and a better replication strategy.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Servers share a mount"
+     },
+     {
+      "icon": "network",
+      "label": "Ceph, for the largest"
+     },
+     {
+      "icon": "laptop",
+      "label": "The Mac's part?"
+     },
+     {
+      "icon": "loop",
+      "label": "Better replication?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The recordings and builds, on CephFS x3.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three copies on NVMe",
+    "caption": "Paul's fourth message: the recordings and builds on CephFS at three copies, NVMe preferred.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "Recordings and builds"
+     },
+     {
+      "icon": "server",
+      "label": "On CephFS"
+     },
+     {
+      "icon": "disk",
+      "label": "Three copies"
+     },
+     {
+      "icon": "lightning",
+      "label": "NVMe preferred"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Would this solve our problem?",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Would it solve the problem?",
+    "caption": "Paul's fifth message: would this solve our problem, sftp seems fine, and what can be done to delay?",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Would it solve it?"
+     },
+     {
+      "icon": "check",
+      "label": "sftp seems fine"
+     },
+     {
+      "icon": "clock",
+      "label": "How to delay?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Recordings are dropped once a recipe is proved.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Freed on 4 November",
+    "caption": "Calber went from 114.5 GB to 6.5 GB, two runs worth 87.5 GB were dropped, and the first prune freed 45.3 GB.",
+    "unit": "GB",
+    "bars": [
+     {
+      "label": "two runs dropped",
+      "value": 87.5
+     },
+     {
+      "label": "first build prune",
+      "value": 45.3
+     },
+     {
+      "label": "calber, after",
+      "value": 6.5,
+      "note": "from 114.5 GB"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Three rules since 4 November",
+    "caption": "Recordings are dropped once a recipe is proved, builds are pruned when main moves, and a place over 20 GB raises a flag.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Recipe proved: drop"
+     },
+     {
+      "icon": "wrench",
+      "label": "Main moves: prune"
+     },
+     {
+      "icon": "flag",
+      "label": "Over 20 GB: flag"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The connections are shared",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One open connection, reused",
+    "caption": "The connections are shared, SSH ControlMaster since 4 November, so each copy reuses an open connection.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "First copy opens SSH"
+     },
+     {
+      "icon": "plug",
+      "label": "ControlMaster"
+     },
+     {
+      "icon": "loop",
+      "label": "Next copy reuses it"
+     },
+     {
+      "icon": "check",
+      "label": "Nothing slow to change"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**No NVMe in the fleet is free.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Every NVMe, by use",
+    "caption": "No NVMe in the fleet is free: of the eight in Table IV, five hold a system, one someone's encrypted data, two data volumes.",
+    "unit": "NVMe",
+    "bars": [
+     {
+      "label": "a system",
+      "value": 5
+     },
+     {
+      "label": "encrypted data",
+      "value": 1
+     },
+     {
+      "label": "data volumes",
+      "value": 2
+     },
+     {
+      "label": "free",
+      "value": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "So the plan of 29 October stands",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three NVMe, one a node",
+    "caption": "So the plan of 29 October stands: three NVMe would be added, one to each of three nodes.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Node one"
+     },
+     {
+      "icon": "server",
+      "label": "Node two"
+     },
+     {
+      "icon": "server",
+      "label": "Node three"
+     },
+     {
+      "icon": "disk",
+      "label": "One new NVMe each"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Against Table I's 33.7 GB",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Today's data against the space",
+    "caption": "Against Table I's 33.7 GB, 1 TB drives are ample while recordings are dropped; 2 TB would hold recordings kept.",
+    "unit": "GB",
+    "bars": [
+     {
+      "label": "data today",
+      "value": 33.7,
+      "note": "Table I"
+     },
+     {
+      "label": "usable,\n1 TB drives",
+      "value": 850,
+      "note": "about 0.85 TB"
+     },
+     {
+      "label": "usable,\n2 TB drives",
+      "value": 1700,
+      "note": "about 1.7 TB"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The recordings and builds Paul named",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Remake, rather than copy",
+    "caption": "Three copies would protect bytes a recipe can already remake; one copy and the recipe is the cheaper protection.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Three copies of bytes"
+     },
+     {
+      "icon": "document",
+      "label": "A recipe remakes them"
+     },
+     {
+      "icon": "check",
+      "label": "One copy, plus recipe"
+     },
+     {
+      "icon": "scale",
+      "label": "The cheaper protection"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Erasure coding** keeps parity",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four data, two parity",
+    "caption": "A pool of 4 data and 2 parity chunks keeps 67% of its raw space and survives two failures.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "4 data chunks"
+     },
+     {
+      "icon": "shield",
+      "label": "2 parity chunks"
+     },
+     {
+      "icon": "chart",
+      "label": "67% of raw kept"
+     },
+     {
+      "icon": "check",
+      "label": "Two failures survived"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Machines it would need",
+    "caption": "To survive a whole machine lost, each chunk sits on its own machine: six for 4+2; the fleet has three 10 Gb cards, two cabled.",
+    "unit": "machines",
+    "bars": [
+     {
+      "label": "needed for 4+2",
+      "value": 6
+     },
+     {
+      "label": "10 Gb cards",
+      "value": 3
+     },
+     {
+      "label": "cabled at 10 Gb",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What this report does not do.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What this report does not do",
+    "caption": "It formats no disk, buys nothing and changes no setting; it records the options and the evidence.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Formats no disk"
+     },
+     {
+      "icon": "cross",
+      "label": "Buys nothing"
+     },
+     {
+      "icon": "gear",
+      "label": "Changes no setting"
+     },
+     {
+      "icon": "document",
+      "label": "Records the options"
+     }
+    ]
+   }
+  ]
+ }
+]
