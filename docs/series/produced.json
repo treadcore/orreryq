@@ -787,6 +787,25 @@
   "ready": true
  },
  "forward": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/forward/forward-sheet.png",
+   "text": "forward-read-along.mp4: ok\n        72:04, 1280x720 at 15 frames a second, h264 yuv420p, 182.6 MB, 338 kbit/s\n        contact sheet, a frame every 144.1 s: /Users/user/code/orrery/output/youtube/forward/forward-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 04:44",
+   "mb": 182.6,
+   "path": "output/youtube/forward/forward-read-along.mp4",
+   "render_s": 1454,
+   "said": "/Users/user/code/orrery/output/youtube/forward/forward-read-along.mp4: 72:03, 32 films played, 178292 KB (the page 50223 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 173 blocks spoken, latest 0.00s late)",
+   "seconds": 4324.4
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 14,
+   "text": "voice: heard 173 lines, 7.7% of words wrong overall; 14 lines over 25%\n   57.1% at   53.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   53.8% at 2774.3s  said: mine plan two to one plus two five r zero zero six eight\n                       heard: mind plan two to one plus two points in five rs in six\n   42.3% at  607.1s  said: index terms winners curse optimizers curse empirical bayes sequential testing false discovery difficulty retargeting design of experiments coevolutionary cycling hall of fame variance reduction goodharts law\n                       heard: index terms winner s curse optimizer s curse empirical bays sequential testing false discovery difficulty retargeting design of experiments co evolutionary cycling hall of fame variance reduction good heart s lock\n   36.0% at 4080.9s  said: eight d manheim s garrabrant categorizing variants of goodharts law arxiv one thousand eight hundred three four thousand five hundred eighty five two thousand eighteen\n                       heard: eight d mannheim s garibundt categorizing variants of goodheart s law arcs of eighty three four thousand five hundred eighty five two thousand eighteen\n   34.5% at 4093.1s  said: nine c d rosin r k belew new methods for competitive coevolution evolutionary computation vol five no one pp one to twenty nine one thousand nine hundred ninety seven\n                       heard: nine cd rasin rkblue new methods for competitive co evolut",
+   "wrong_pct": 7.7
+  },
   "lines": {
    "blocks": 121,
    "films": 32,
@@ -802,10 +821,10 @@
    "blocks": 133,
    "films": 49,
    "spoken": 132,
-   "words": 6370
+   "words": 6402
   },
   "page": "orrery/docs/full-card-lab-report.html",
-  "page_built": "2026-12-08 00:08",
+  "page_built": "2026-12-08 04:46",
   "ready": true
  },
  "hearth": {
@@ -934,6 +953,17 @@
   },
   "page": "orrery/docs/line-film-lab-report.html",
   "page_built": "2026-12-07 23:59",
+  "ready": true
+ },
+ "local-signing": {
+  "lines": {
+   "blocks": 125,
+   "films": 42,
+   "spoken": 119,
+   "words": 5197
+  },
+  "page": "orrery/docs/local-signing-lab-report.html",
+  "page_built": "2026-12-08 04:56",
   "ready": true
  },
  "loop": {

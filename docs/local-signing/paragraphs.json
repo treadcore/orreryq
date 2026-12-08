@@ -1,0 +1,894 @@
+[
+ {
+  "after": "Paul, 18 November: \"The Mac keeps rejecting ssh.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Paul's two messages",
+    "caption": "Paul asks why the Mac keeps rejecting ssh, then for a fix that sticks, explained in a lab report and built.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "The Mac rejects ssh"
+     },
+     {
+      "icon": "clock",
+      "label": "Stale connections?"
+     },
+     {
+      "icon": "wrench",
+      "label": "Make it stick"
+     },
+     {
+      "icon": "document",
+      "label": "Explain, then build"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`codesign -dvvv APP` prints all four.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Reading a signature",
+    "caption": "One command prints all four parts; Apple's three technical notes give its own account.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "codesign -dvvv"
+     },
+     {
+      "icon": "list",
+      "label": "All four printed"
+     },
+     {
+      "icon": "book",
+      "label": "Apple's notes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The first names a signer.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Signer, or one build",
+    "caption": "A certificate's requirement names a signer every build satisfies; an ad hoc one names only the build, so the next is a stranger.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Certificate: a signer"
+     },
+     {
+      "icon": "check",
+      "label": "Every build matches"
+     },
+     {
+      "icon": "code",
+      "label": "Ad hoc: one hash"
+     },
+     {
+      "icon": "cross",
+      "label": "Next build: a stranger"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "It is enforced in the kernel, before a packet leaves.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three properties of the policy",
+    "caption": "Enforced in the kernel before a packet leaves; a process judged as the app that launched it; the first refusal meant to ask.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "In the kernel, first"
+     },
+     {
+      "icon": "person",
+      "label": "Judged as its launcher"
+     },
+     {
+      "icon": "eye",
+      "label": "Asks once, on screen"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The fleet's machines are all on 192.168.8.x",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every connection is checked",
+    "caption": "The fleet is all on the local network, so every connection Orrery makes is subject to the policy.",
+    "panels": [
+     {
+      "icon": "network",
+      "label": "192.168.8.x"
+     },
+     {
+      "icon": "server",
+      "label": "Every fleet machine"
+     },
+     {
+      "icon": "shield",
+      "label": "All under the policy"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The catcher was needed because a refused",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Catching a short life",
+    "caption": "A refused ssh lives a few milliseconds: ps in a loop saw none, the libproc loop saw every one.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Lives milliseconds"
+     },
+     {
+      "icon": "cross",
+      "label": "ps: none seen"
+     },
+     {
+      "icon": "search",
+      "label": "libproc: every one"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "In `zsh`, `log` is a shell builtin",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Which log",
+    "caption": "In zsh, log is a builtin; the system's own is /usr/bin/log.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "zsh: a builtin"
+     },
+     {
+      "icon": "check",
+      "label": "Use /usr/bin/log"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Four states of the same application on the same day",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How the states were read",
+    "caption": "Four states, each watched 70 to 180 seconds; refused means error 65 with reason NECP; launched by means the root of the chain.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Four states, one day"
+     },
+     {
+      "icon": "clock",
+      "label": "70 to 180 s each"
+     },
+     {
+      "icon": "cross",
+      "label": "Refused: error 65"
+     },
+     {
+      "icon": "person",
+      "label": "Launched by: the root"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "In A the 16 connections that succeeded",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Who still got through",
+    "caption": "In A the sixteen that connected came from a terminal; in C and D the keeper, started at 14:08, kept seven lanes running.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "A: 16, a terminal"
+     },
+     {
+      "icon": "clock",
+      "label": "Keeper of 14:08"
+     },
+     {
+      "icon": "server",
+      "label": "C, D: it connects"
+     },
+     {
+      "icon": "cpu",
+      "label": "Seven lanes ran"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "It held 69 application rules.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The Mac's local network rules",
+    "caption": "The Mac's list: 69 application rules, 38 of them Orrery, and one named org.copal.orrery with zero UUIDs.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "all apps",
+      "value": 69
+     },
+     {
+      "label": "Orrery,\nby build",
+      "value": 38
+     },
+     {
+      "label": "org.copal.\norrery",
+      "value": 1,
+      "note": "0 UUIDs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "macmini alone had 23 of its 260 jobs sent back.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "macmini's jobs sent back",
+    "caption": "macmini alone had 23 of its 260 jobs sent back.",
+    "unit": "jobs",
+    "bars": [
+     {
+      "label": "all its jobs",
+      "value": 260
+     },
+     {
+      "label": "sent back",
+      "value": 23
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "In A the far machines were up",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The refusal is the Mac's",
+    "caption": "The far machines were up; a terminal reached four; the first packet was dropped on the Mac, with zero bytes sent.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Far machines up"
+     },
+     {
+      "icon": "terminal",
+      "label": "A terminal reached four"
+     },
+     {
+      "icon": "cross",
+      "label": "Dropped on the Mac"
+     },
+     {
+      "icon": "check",
+      "label": "Not stale links"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "That also explains two things",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Back when opened by hand",
+    "caption": "boburner and saskatchewan came back ten seconds after their shared connections were opened by hand; macmini only when its one was.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Opened by hand"
+     },
+     {
+      "icon": "clock",
+      "label": "Back in 10 seconds"
+     },
+     {
+      "icon": "server",
+      "label": "macmini waited"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "State C shows what happens next.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The daemon's loop in C",
+    "caption": "Found by path, matched to the old rule, UUIDs compared and found different, cache cleared: about every ten seconds.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Found by path"
+     },
+     {
+      "icon": "check",
+      "label": "Old rule: allowed"
+     },
+     {
+      "icon": "cross",
+      "label": "UUIDs differ"
+     },
+     {
+      "icon": "loop",
+      "label": "Every ten seconds"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Nothing to answer",
+    "caption": "It neither allowed nor asked, so System Settings could not fix it: no question was ever raised.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Not allowed"
+     },
+     {
+      "icon": "cross",
+      "label": "Not asked"
+     },
+     {
+      "icon": "gear",
+      "label": "Settings can't help"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "State D is the same signature with the binary",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "State D: asked by name",
+    "caption": "With the binary named, the daemon found the app by its bundle, found no answer kept, and asked under the name Orrery.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Binary named"
+     },
+     {
+      "icon": "search",
+      "label": "Found by its bundle"
+     },
+     {
+      "icon": "list",
+      "label": "No answer kept"
+     },
+     {
+      "icon": "speaker",
+      "label": "Asks, as Orrery"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The lower right is the only cell",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The only cell that works",
+    "caption": "Only the lower right lets macOS find the app and know the next build; the upper right was not tried.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Identity, binary"
+     },
+     {
+      "icon": "cross",
+      "label": "Ad hoc, binary"
+     },
+     {
+      "icon": "wrench",
+      "label": "Not tried: known wrong"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Making the identity is seven steps",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Seven steps, in four",
+    "caption": "A key pair and a certificate with three extensions, joined in one file, imported into a keychain of its own, then locked.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Key pair, certificate"
+     },
+     {
+      "icon": "list",
+      "label": "Three extensions"
+     },
+     {
+      "icon": "box",
+      "label": "Its own keychain"
+     },
+     {
+      "icon": "lock",
+      "label": "Locked till signing"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Signing then joins the keychain",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One signing, start to end",
+    "caption": "Join the keychain to the search list, unlock it, sign, then put the list back and lock it, whatever happened.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Join the list"
+     },
+     {
+      "icon": "key",
+      "label": "Unlock it"
+     },
+     {
+      "icon": "seal",
+      "label": "codesign --sign"
+     },
+     {
+      "icon": "lock",
+      "label": "List back, locked"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Nothing more is wanted.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the requirement asks",
+    "caption": "The requirement does not ask whether the certificate is trusted; it asks whether it is the same one, by its hash.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Trusted? Not asked"
+     },
+     {
+      "icon": "key",
+      "label": "The same one? Asked"
+     },
+     {
+      "icon": "check",
+      "label": "By its hash"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What it gives, and not",
+    "caption": "It gives a requirement that names a signer, at no cost; it gives nothing from Gatekeeper and no way to another Mac.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "One requirement"
+     },
+     {
+      "icon": "check",
+      "label": "No cost, no account"
+     },
+     {
+      "icon": "cross",
+      "label": "No Gatekeeper"
+     },
+     {
+      "icon": "cross",
+      "label": "No other Mac"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Rejected: the login keychain.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why not the login keychain",
+    "caption": "The login keychain wants a password before codesign may use a new key; an install that stops is not run, and ad hoc returns.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Login keychain"
+     },
+     {
+      "icon": "person",
+      "label": "Wants a password"
+     },
+     {
+      "icon": "cross",
+      "label": "Install not run"
+     },
+     {
+      "icon": "loop",
+      "label": "Ad hoc returns"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "What that costs:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What keeping the key costs",
+    "caption": "Whoever reads this account's files can sign as the identity, but could already replace the app; the key signs one name on one Mac.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Reads the account"
+     },
+     {
+      "icon": "key",
+      "label": "Could sign as it"
+     },
+     {
+      "icon": "wrench",
+      "label": "Could already replace"
+     },
+     {
+      "icon": "pin",
+      "label": "One name, one Mac"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Rejected: leaving the keychain on the search list.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "On the list only while signing",
+    "caption": "codesign with the keychain flag alone found no identity, so it joins the list to sign; left there, others meet a locked keychain.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Flag alone: none"
+     },
+     {
+      "icon": "list",
+      "label": "On the list to sign"
+     },
+     {
+      "icon": "lock",
+      "label": "Others meet a lock"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Started with arguments of its own",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "From a terminal",
+    "caption": "Started with its own arguments from a terminal, the binary reads no file and redirects nothing; six tests cover it.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "From a terminal"
+     },
+     {
+      "icon": "cross",
+      "label": "No file, no redirect"
+     },
+     {
+      "icon": "check",
+      "label": "Six tests"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Rejected: `LSEnvironment` in `Info.plist`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two ways, rejected",
+    "caption": "LSEnvironment cannot say the home folder and does nothing for the options or the log; a compiled launcher would hide the bundle's UUID again.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "LSEnvironment: no $HOME"
+     },
+     {
+      "icon": "cross",
+      "label": "A compiled launcher"
+     },
+     {
+      "icon": "code",
+      "label": "exec: wrong UUID"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`ORRERY_SIGN=adhoc make install` is the old signature",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The old way, on request",
+    "caption": "Ad hoc signing is kept for a Mac where no key may be kept, and it says what it costs.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "ORRERY_SIGN=adhoc"
+     },
+     {
+      "icon": "cross",
+      "label": "The old signature"
+     },
+     {
+      "icon": "document",
+      "label": "Says what it costs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Nothing changes in the ordinary case",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The ordinary case",
+    "caption": "Nothing changes in the ordinary case: make install, and the first run makes the identity and says so.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "make install"
+     },
+     {
+      "icon": "key",
+      "label": "First run: identity"
+     },
+     {
+      "icon": "check",
+      "label": "Nothing else changes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "That is state D, with the question unanswered.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "One watch, 30 seconds",
+    "caption": "The watch in state D: 99 ssh processes in 30 seconds, a connection recorded for 53, and 39 that Orrery launched refused.",
+    "unit": "ssh",
+    "bars": [
+     {
+      "label": "processes",
+      "value": 99
+     },
+     {
+      "label": "a connection",
+      "value": 53
+     },
+     {
+      "label": "refused",
+      "value": 39
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Reading the watch",
+    "caption": "That is state D, the question unanswered; the watch needs no root and ends with ok when nothing Orrery launched was refused.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "State D, unanswered"
+     },
+     {
+      "icon": "lock",
+      "label": "No root needed"
+     },
+     {
+      "icon": "check",
+      "label": "Ends ok when clear"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "If the identity is ever lost",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "If the identity is lost",
+    "caption": "A new Mac or a deleted keychain: the next install makes another identity, and macOS asks once.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "New Mac, lost key"
+     },
+     {
+      "icon": "key",
+      "label": "Next install: new one"
+     },
+     {
+      "icon": "eye",
+      "label": "macOS asks once"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Allowed.** Paul answered the question Allow",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Allowed",
+    "caption": "Paul answered Allow and ran the watch twice: 113 ssh in 40 seconds, none refused by the policy; then every connection made.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Paul: Allow"
+     },
+     {
+      "icon": "terminal",
+      "label": "Watch run twice"
+     },
+     {
+      "icon": "check",
+      "label": "None refused"
+     },
+     {
+      "icon": "server",
+      "label": "calber off, then on"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Under ad hoc signing this was a new application.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Reopened, no question",
+    "caption": "Under ad hoc signing a new application; reopened at 16:39:23, and the daemon raised no question.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Ad hoc: a new app"
+     },
+     {
+      "icon": "clock",
+      "label": "Reopened 16:39:23"
+     },
+     {
+      "icon": "eye",
+      "label": "No question raised"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The first watches after the reopen proved less",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the first watches saw",
+    "caption": "The first watches saw only the keeper's connections, and the new console's ssh riding shared connections, which are not checked.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "The keeper's links"
+     },
+     {
+      "icon": "loop",
+      "label": "Shared, already open"
+     },
+     {
+      "icon": "eye",
+      "label": "Not checked"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The forced connection",
+    "caption": "The shared connections closed, the app started through open, and the disk report's fresh connection was allowed.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Shared links closed"
+     },
+     {
+      "icon": "laptop",
+      "label": "Started through open"
+     },
+     {
+      "icon": "check",
+      "label": "Fresh link: allowed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "That is the claim the report was written for",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One forced connection",
+    "caption": "The claim rests on one forced connection; forcing more would have requeued every job in hand, and was not done.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Rests on one"
+     },
+     {
+      "icon": "queue",
+      "label": "More: requeue all"
+     },
+     {
+      "icon": "cross",
+      "label": "Not done"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,2103 @@
+{
+ "name": "local-signing",
+ "category": "the-app",
+ "series_title": "Why macOS Refused Every Machine",
+ "one_line": "How an ad hoc signature and a launcher script made every build of Orrery a stranger to macOS's local network privacy, and how a signing identity of its own and the binary as the executable made the grant stick.",
+ "prereqs": [
+  "mac-app",
+  "orange-queue"
+ ],
+ "keywords": [
+  "code signing",
+  "ad hoc signature",
+  "designated requirement",
+  "self-signed certificate",
+  "local network privacy",
+  "nehelper",
+  "Mach-O UUID",
+  "app bundle"
+ ],
+ "tldr": "macOS's local network privacy refused 333 of 349 ssh connections in three minutes because Orrery.app was signed ad hoc and its bundle named a shell script as its executable. With a self-signed identity of its own and the binary as the executable, macOS asked once, and the next build, with another hash and the same requirement, was allowed with no question.",
+ "question": "Why did macOS refuse the connections Orrery launched to the fleet, and what must the application be for a grant, once given, to be kept from one install to the next?",
+ "summary": "On 18 November the queue called machines unreachable that answered a terminal at once. The Mac refused the connections itself: macOS's local network privacy, enforced in the kernel, dropped the first packet of 333 of 349 ssh connections in the three minutes after the console opened at 13:47, with error 65, No route to host, and the reason NECP; the 16 that connected came from a terminal. Four states of the same application separated two faults. Signed ad hoc, its designated requirement was one build's hash, and the Mac's list held 38 rules for 38 builds of Orrery; and the bundle named a shell script as its executable, which has no Mach-O UUID, so the bundle was on record with no code. Signed by the identity with the script, 105 of 105 connections were refused; with the binary as the executable, 85 of 85 were refused while macOS, for the first time, asked under the name Orrery. make install now signs with one self-signed identity in a keychain of its own, and the binary does the script's three jobs. Paul answered Allow: 113 ssh processes in 40 seconds, none refused by the policy; and the next build, with a new hash and the same requirement, opened a fresh connection that was allowed with no question.",
+ "passes": [
+  {
+   "text": "Our Mac sends work to a room of other computers, and Orrery is the program on the Mac that does the sending. Inside the Mac is a guard who checks every program before it may talk to the computers in the house. The guard keeps a list of the programs it has said yes to. But every time we built Orrery again, it looked like a stranger to the guard, and Orrery's front door was a little note, not the program itself. So the guard stopped Orrery's messages before they left, and Orrery thought every computer had gone away. We gave Orrery a name badge that stays the same every time, and made the program its own front door. The guard asked once, Paul said yes, and the next new Orrery was let through without asking.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why every machine looked unreachable",
+     "caption": "The big picture: Orrery calls the fleet, macOS checks who is asking, takes the new build for a stranger, and refuses.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "Orrery calls the fleet"
+      },
+      {
+       "icon": "shield",
+       "label": "macOS checks who asks"
+      },
+      {
+       "icon": "cross",
+       "label": "A stranger: refused"
+      },
+      {
+       "icon": "server",
+       "label": "Queue: host unreachable"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before the fix, and after it",
+     "caption": "A second picture: before, every build was a stranger and the app was a script; after, one signer, the program itself, asked once.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Before: each build new"
+      },
+      {
+       "icon": "document",
+       "label": "The app: a script"
+      },
+      {
+       "icon": "key",
+       "label": "After: one signer"
+      },
+      {
+       "icon": "gear",
+       "label": "The app: the program"
+      },
+      {
+       "icon": "check",
+       "label": "Asked once, allowed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Orrery, the console on Paul's Mac, runs the fleet's work by opening ssh connections to machines on the home network, 192.168.8.x. Since macOS 15 every such connection is checked by local network privacy: the kernel judges the process as the application that launched it, and a permission daemon, nehelper, keeps each answer against that application's identity. On 18 November the kernel refused 333 of 349 connections in three minutes, and the queue called the machines unreachable. Two faults were separated by experiment. Orrery.app was signed ad hoc, so its identity was one build's hash, and the Mac's list held 38 Orrery rules, one for each past build. And the bundle's executable was a shell script, which gives macOS no code to file a grant under. make install now signs with a self-signed identity of Orrery's own, and the binary is the executable. macOS asked once, by name; Paul answered Allow; the next build was allowed with no question.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the local network policy, and for what",
+     "caption": "UML use cases, the outside: Orrery opens ssh, Paul answers the question, the install signs, and the daemon finds, asks and keeps.",
+     "system": "macOS local network privacy",
+     "actors": [
+      {
+       "id": "orrery",
+       "label": "Orrery",
+       "side": "left"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "install",
+       "label": "make install",
+       "side": "right"
+      },
+      {
+       "id": "daemon",
+       "label": "nehelper",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "open",
+       "label": "Open ssh to the fleet"
+      },
+      {
+       "id": "answer",
+       "label": "Answer Allow"
+      },
+      {
+       "id": "sign",
+       "label": "Sign with the identity"
+      },
+      {
+       "id": "find",
+       "label": "Find the app by bundle"
+      },
+      {
+       "id": "ask",
+       "label": "Raise the question"
+      },
+      {
+       "id": "keep",
+       "label": "Keep the grant"
+      }
+     ],
+     "links": [
+      [
+       "orrery",
+       "open"
+      ],
+      [
+       "paul",
+       "answer"
+      ],
+      [
+       "install",
+       "sign"
+      ],
+      [
+       "daemon",
+       "find"
+      ],
+      [
+       "daemon",
+       "ask"
+      ],
+      [
+       "daemon",
+       "keep"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "One connection under the policy",
+     "caption": "UML activity, one level in: a connection Orrery launched is refused unless macOS finds the app by its bundle and holds an answer for it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Orrery starts ssh",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "connect to the fleet",
+       "kind": "action",
+       "sub": "192.168.8.x"
+      },
+      {
+       "id": "d1",
+       "label": "found by bundle?",
+       "kind": "decision"
+      },
+      {
+       "id": "r",
+       "label": "refused",
+       "kind": "action",
+       "sub": "error 65"
+      },
+      {
+       "id": "d2",
+       "label": "answer kept?",
+       "kind": "decision"
+      },
+      {
+       "id": "q",
+       "label": "ask: Orrery",
+       "kind": "action"
+      },
+      {
+       "id": "p",
+       "label": "Paul: Allow",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "connected",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "r",
+       "label": "no"
+      },
+      {
+       "from": "r",
+       "to": "s",
+       "label": "sent back"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "e",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "q",
+       "label": "no"
+      },
+      {
+       "from": "q",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The parts: tools/mac-app.sh builds Orrery.app and signs the binary and the bundle through tools/mac-sign.sh; the kernel checks each connect() against the policy, NECP, and returns error 65 on a refusal; nehelper files the grant under the Mach-O UUID of the bundle's executable and keeps it against the designated requirement R. The cdhash is c = H(D), where D is the code directory, one hash for each page of the program, and H the hash over it. Signed ad hoc, R(b) = cdhash c(b) for a build b, so a later build b₂ satisfies the requirement of b₁ only if c(b₂) = c(b₁), which a rebuild never gives. Signed by the identity, R = identifier I and certificate root K, where I is org.copal.orrery and K the certificate's hash, the same for every build. In state A the share refused was m / n = 333 / 349 ≈ 0.95, where m counts refused connections and n every ssh connection.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, and what each hands the next",
+     "caption": "UML components, two levels in: the install signs the app, the kernel asks the daemon about each connection, and only an allowed one reaches the fleet.",
+     "system": "The Mac and the fleet",
+     "parts": [
+      {
+       "id": "install",
+       "label": "make install",
+       "sub": "mac-app.sh"
+      },
+      {
+       "id": "sign",
+       "label": "the identity",
+       "sub": "mac-sign.sh"
+      },
+      {
+       "id": "app",
+       "label": "Orrery.app",
+       "sub": "org.copal.orrery"
+      },
+      {
+       "id": "kernel",
+       "label": "the kernel",
+       "sub": "NECP"
+      },
+      {
+       "id": "daemon",
+       "label": "nehelper",
+       "sub": "the grants"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "192.168.8.x"
+      }
+     ],
+     "links": [
+      {
+       "from": "install",
+       "to": "app",
+       "label": "builds"
+      },
+      {
+       "from": "sign",
+       "to": "app",
+       "label": "signs"
+      },
+      {
+       "from": "app",
+       "to": "kernel",
+       "label": "connect()"
+      },
+      {
+       "from": "kernel",
+       "to": "daemon",
+       "label": "which app?"
+      },
+      {
+       "from": "kernel",
+       "to": "fleet",
+       "label": "if allowed"
+      }
+     ],
+     "formulas": [
+      [
+       "c = H(D)",
+       "the cdhash: one hash over the code directory"
+      ],
+      [
+       "ad hoc: R(b) = cdhash c(b)",
+       "satisfied by that one build alone"
+      ],
+      [
+       "identity: R = identifier I and root K",
+       "satisfied by every build the identity signs"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "Asked once, then kept for the next build",
+     "caption": "UML sequence, the innermost level: the daemon asks Paul by name, a connection waits refused, and after Allow the next build is let through.",
+     "lifelines": [
+      {
+       "id": "ssh",
+       "label": "Orrery's ssh"
+      },
+      {
+       "id": "kernel",
+       "label": "the kernel"
+      },
+      {
+       "id": "daemon",
+       "label": "nehelper"
+      },
+      {
+       "id": "paul",
+       "label": "Paul"
+      }
+     ],
+     "messages": [
+      {
+       "from": "ssh",
+       "to": "kernel",
+       "label": "connect()"
+      },
+      {
+       "from": "kernel",
+       "to": "daemon",
+       "label": "which app?"
+      },
+      {
+       "from": "daemon",
+       "to": "paul",
+       "label": "allow Orrery?"
+      },
+      {
+       "from": "kernel",
+       "to": "ssh",
+       "label": "error 65",
+       "reply": true
+      },
+      {
+       "from": "paul",
+       "to": "daemon",
+       "label": "Allow"
+      },
+      {
+       "from": "ssh",
+       "to": "kernel",
+       "label": "connect(), next build"
+      },
+      {
+       "from": "kernel",
+       "to": "daemon",
+       "label": "same requirement?"
+      },
+      {
+       "from": "daemon",
+       "to": "kernel",
+       "label": "yes: allowed",
+       "reply": true
+      },
+      {
+       "from": "kernel",
+       "to": "ssh",
+       "label": "connected",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "m / n = 333 / 349 ≈ 0.95",
+       "the share refused in state A"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "What was measured, and how: four states of the same application on the same day, each watched for 70 to 180 seconds, through the kernel's own lines in /usr/bin/log (tcp connect and tcp drop, reason NECP), the permission daemon nehelper's lines at info level, and tools/mac-ssh-watch.py, a libproc loop that caught each ssh process with its chain of parents and joined it to the kernel's line; the Mac's list of local network rules, read from its preference file; the queue's \"host unreachable\" send-backs, counted by the hour; and after the change, mac-sign.sh prove and check, cargo test, two watches after Paul's Allow, and a new build reopened with a fresh connection forced from it.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value",
+    "Source"
+   ],
+   "rows": [
+    [
+     "State A, ad hoc and the script: ssh refused",
+     "333 of 349",
+     "the kernel's log"
+    ],
+    [
+     "State C, the identity and the script",
+     "105 of 105 refused",
+     "the kernel's log"
+    ],
+    [
+     "State D, the identity and the binary",
+     "85 of 85 refused, a question pending",
+     "the kernel's log, nehelper"
+    ],
+    [
+     "Orrery's rules on the Mac's list",
+     "38 of 69",
+     "the preference file"
+    ],
+    [
+     "Refused ssh caught: ps, then libproc",
+     "0 of 76; 223 of 223",
+     "mac-ssh-watch.py"
+    ],
+    [
+     "After Allow: ssh processes in 40 s",
+     "113, none refused by the policy",
+     "mac-ssh-watch.py"
+    ],
+    [
+     "The bundle's tests",
+     "6 of 6",
+     "cargo test"
+    ],
+    [
+     "The next install",
+     "a new hash, the same requirement, no question",
+     "Section X"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Share of ssh refused, by state",
+    "caption": "The share of ssh connections refused by the policy in each state, from the counts in Section IV and the watch after Allow.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "A: ad hoc,\nscript",
+      "value": 95.4,
+      "note": "333 of 349"
+     },
+     {
+      "label": "B: after\nrestart",
+      "value": 0,
+      "note": "none"
+     },
+     {
+      "label": "C: identity,\nscript",
+      "value": 100,
+      "note": "105 of 105"
+     },
+     {
+      "label": "D: identity,\nbinary",
+      "value": 100,
+      "note": "85 of 85"
+     },
+     {
+      "label": "after\nAllow",
+      "value": 0,
+      "note": "none of 113"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Jobs sent back as host unreachable",
+    "caption": "The queue's record of the same morning, before any of this was understood: jobs sent back as host unreachable, by the hour.",
+    "unit": "jobs",
+    "bars": [
+     {
+      "label": "00:00",
+      "value": 23
+     },
+     {
+      "label": "01:00",
+      "value": 15
+     },
+     {
+      "label": "08:00",
+      "value": 10
+     },
+     {
+      "label": "09:00",
+      "value": 6
+     },
+     {
+      "label": "11:00",
+      "value": 15
+     },
+     {
+      "label": "12:00",
+      "value": 14
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is computed from the counts in Section IV's table and Section X: 333 of 349 is 95.4 percent; 105 of 105 and 85 of 85 are all; in state B and in the 113 ssh processes after Paul's Allow, none was refused by the policy. Fig. T2 is a replay of the measured numbers in the table of the morning's send-backs in Section IV."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "after": "Three questions follow from that.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three questions",
+     "caption": "Three questions follow: what refuses the connections, why a reboot or an install changes it, and what keeps a grant.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "What refuses?"
+      },
+      {
+       "icon": "loop",
+       "label": "Why does a restart change it?"
+      },
+      {
+       "icon": "key",
+       "label": "What keeps a grant?"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The report's road",
+     "caption": "UML activity: find what refuses, separate the two faults by experiment, build the fix, measure after Allow, and keep it across an install.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the Mac refuses ssh",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "find what refuses",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "separate two faults",
+       "kind": "action",
+       "sub": "four states"
+      },
+      {
+       "id": "c",
+       "label": "build the fix",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "measure after Allow",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "kept across an install",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the reader needs",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the reader needs, in four parts",
+     "caption": "Four ideas come first: what a code signature is, ad hoc signing, the designated requirement, and local network privacy.",
+     "panels": [
+      {
+       "icon": "seal",
+       "label": "A code signature"
+      },
+      {
+       "icon": "cross",
+       "label": "Ad hoc: no signer"
+      },
+      {
+       "icon": "scale",
+       "label": "The designated requirement"
+      },
+      {
+       "icon": "network",
+       "label": "Local network privacy"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "From a build to a grant",
+     "caption": "UML components: a program's pages are hashed into a code directory, which is signed, and the requirement a grant is kept against comes from the signature.",
+     "parts": [
+      {
+       "id": "prog",
+       "label": "the program",
+       "sub": "its pages"
+      },
+      {
+       "id": "cd",
+       "label": "code directory",
+       "sub": "a hash a page"
+      },
+      {
+       "id": "cdh",
+       "label": "the cdhash",
+       "sub": "one number"
+      },
+      {
+       "id": "sig",
+       "label": "the signature",
+       "sub": "key and certificate"
+      },
+      {
+       "id": "req",
+       "label": "the requirement",
+       "sub": "who it must be"
+      },
+      {
+       "id": "grant",
+       "label": "the grant"
+      }
+     ],
+     "links": [
+      {
+       "from": "prog",
+       "to": "cd",
+       "label": "hashed"
+      },
+      {
+       "from": "cd",
+       "to": "cdh",
+       "label": "hashed"
+      },
+      {
+       "from": "cd",
+       "to": "sig",
+       "label": "signed"
+      },
+      {
+       "from": "sig",
+       "to": "req",
+       "label": "derived"
+      },
+      {
+       "from": "req",
+       "to": "grant",
+       "label": "keeps"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. What a code signature is",
+   "after": "| The code directory |",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The four parts of a signature",
+     "caption": "UML components: the code directory, its hash the cdhash, the identifier, and the signature that seals them with a key.",
+     "parts": [
+      {
+       "id": "cd",
+       "label": "code directory",
+       "sub": "a hash a page"
+      },
+      {
+       "id": "cdh",
+       "label": "the cdhash",
+       "sub": "this exact build"
+      },
+      {
+       "id": "id",
+       "label": "the identifier",
+       "sub": "org.copal.orrery"
+      },
+      {
+       "id": "sig",
+       "label": "the signature",
+       "sub": "key, certificate"
+      }
+     ],
+     "links": [
+      {
+       "from": "cd",
+       "to": "cdh",
+       "label": "hashed"
+      },
+      {
+       "from": "cd",
+       "to": "sig",
+       "label": "signed"
+      },
+      {
+       "from": "id",
+       "to": "sig",
+       "label": "inside"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Ad hoc: a signature with no signer",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Ad hoc: sealed, but by nobody",
+     "caption": "Ad hoc: the code directory is made and sealed, with no key or certificate; the linker does this for every program on Apple silicon.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "The code directory"
+      },
+      {
+       "icon": "lock",
+       "label": "Sealed against change"
+      },
+      {
+       "icon": "cross",
+       "label": "No key, no certificate"
+      },
+      {
+       "icon": "cpu",
+       "label": "Apple silicon needs it"
+      },
+      {
+       "icon": "gear",
+       "label": "Linker signs it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The designated requirement",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "What a grant writes down",
+     "caption": "UML activity: a grant writes down a requirement; with a certificate it names the signer, and ad hoc only the one build's hash.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a grant is given",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "write the requirement",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "a certificate?",
+       "kind": "decision"
+      },
+      {
+       "id": "y",
+       "label": "name the signer",
+       "kind": "action",
+       "sub": "identifier, root"
+      },
+      {
+       "id": "n",
+       "label": "name the build",
+       "kind": "action",
+       "sub": "its cdhash"
+      },
+      {
+       "id": "e",
+       "label": "the next build checked",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "y",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "n",
+       "label": "ad hoc"
+      },
+      {
+       "from": "y",
+       "to": "e"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Local network privacy",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A refusal, before a packet leaves",
+     "caption": "UML sequence: ssh asks the kernel to connect, the policy judges the app that launched it, and a refusal returns error 65 at once.",
+     "lifelines": [
+      {
+       "id": "ssh",
+       "label": "ssh"
+      },
+      {
+       "id": "kernel",
+       "label": "the kernel"
+      },
+      {
+       "id": "policy",
+       "label": "the policy"
+      },
+      {
+       "id": "far",
+       "label": "fleet machine"
+      }
+     ],
+     "messages": [
+      {
+       "from": "ssh",
+       "to": "kernel",
+       "label": "connect()"
+      },
+      {
+       "from": "kernel",
+       "to": "policy",
+       "label": "judge the launcher"
+      },
+      {
+       "from": "policy",
+       "to": "kernel",
+       "label": "refused",
+       "reply": true
+      },
+      {
+       "from": "kernel",
+       "to": "ssh",
+       "label": "error 65, no route",
+       "reply": true
+      }
+     ],
+     "note": "Nothing reaches the wire: the far machine logs nothing."
+    }
+   ]
+  },
+  {
+   "heading": "III. Materials",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What was watched",
+     "caption": "UML components: Orrery and the fleet, the kernel's record, the permission daemon's record, and a process catcher that joins them.",
+     "parts": [
+      {
+       "id": "app",
+       "label": "Orrery.app",
+       "sub": "org.copal.orrery"
+      },
+      {
+       "id": "kernel",
+       "label": "the kernel's record",
+       "sub": "/usr/bin/log"
+      },
+      {
+       "id": "daemon",
+       "label": "nehelper",
+       "sub": "info level"
+      },
+      {
+       "id": "catch",
+       "label": "the catcher",
+       "sub": "mac-ssh-watch.py"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "192.168.8.x"
+      }
+     ],
+     "links": [
+      {
+       "from": "app",
+       "to": "fleet",
+       "label": "ssh"
+      },
+      {
+       "from": "app",
+       "to": "kernel",
+       "label": "connect lines"
+      },
+      {
+       "from": "kernel",
+       "to": "daemon",
+       "label": "which app?"
+      },
+      {
+       "from": "catch",
+       "to": "kernel",
+       "label": "joins its line"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Refused ssh caught, by method",
+     "caption": "The catcher: ps in a loop caught none of 76 refused processes; the libproc loop caught 223 of 223.",
+     "unit": "% caught",
+     "bars": [
+      {
+       "label": "ps in a loop",
+       "value": 0,
+       "note": "0 of 76"
+      },
+      {
+       "label": "libproc loop",
+       "value": 100,
+       "note": "223 of 223"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. What was observed",
+   "after": "| A | 13:47 to 13:50",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "Four states of one application",
+     "caption": "UML state: the same application in four states on one day, each change made by an update, an install with the identity, or the binary named.",
+     "states": [
+      {
+       "id": "a",
+       "label": "A: ad hoc, script",
+       "initial": true
+      },
+      {
+       "id": "b",
+       "label": "B: after restart"
+      },
+      {
+       "id": "c",
+       "label": "C: identity, script"
+      },
+      {
+       "id": "d",
+       "label": "D: identity, binary",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "a",
+       "to": "b",
+       "label": "restart"
+      },
+      {
+       "from": "b",
+       "to": "c",
+       "label": "signed"
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "label": "binary"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the permission daemon said",
+     "caption": "What the daemon said: not read in A, nothing in B, a UUID that did not match in C, and in D a question by name.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "A: not read"
+      },
+      {
+       "icon": "check",
+       "label": "B: nothing"
+      },
+      {
+       "icon": "cross",
+       "label": "C: UUID mismatch"
+      },
+      {
+       "icon": "speaker",
+       "label": "D: prompting for Orrery"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. What it means",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the observations mean",
+     "caption": "What it means: the refusal is the Mac's, the name was the build, the bundle had no code, both changes are needed, and one thing is unexplained.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "The Mac refuses"
+      },
+      {
+       "icon": "document",
+       "label": "The name was the build"
+      },
+      {
+       "icon": "box",
+       "label": "The bundle had no code"
+      },
+      {
+       "icon": "check",
+       "label": "Both changes needed"
+      },
+      {
+       "icon": "search",
+       "label": "One thing unexplained"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who is judged as whom",
+     "caption": "UML use cases: Orrery and Terminal launch ssh, the keeper rides a shared connection, and the daemon keeps grants and raises the question.",
+     "system": "local network privacy",
+     "actors": [
+      {
+       "id": "orrery",
+       "label": "Orrery",
+       "side": "left"
+      },
+      {
+       "id": "term",
+       "label": "Terminal",
+       "side": "left"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "side": "right"
+      },
+      {
+       "id": "daemon",
+       "label": "nehelper",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "launch",
+       "label": "Launch ssh to the fleet"
+      },
+      {
+       "id": "shared",
+       "label": "Ride a shared connection"
+      },
+      {
+       "id": "keep",
+       "label": "Keep a grant per app"
+      },
+      {
+       "id": "ask",
+       "label": "Raise the question"
+      }
+     ],
+     "links": [
+      [
+       "orrery",
+       "launch"
+      ],
+      [
+       "term",
+       "launch"
+      ],
+      [
+       "keeper",
+       "shared"
+      ],
+      [
+       "daemon",
+       "keep"
+      ],
+      [
+       "daemon",
+       "ask"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The refusal is the Mac's",
+   "after": "That also explains two things",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A shared connection the policy does not see",
+     "caption": "UML sequence: a shared connection opened from a terminal carries the keeper's jobs through a local socket, until it ends.",
+     "lifelines": [
+      {
+       "id": "term",
+       "label": "a terminal"
+      },
+      {
+       "id": "master",
+       "label": "shared connection"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper"
+      },
+      {
+       "id": "far",
+       "label": "a machine"
+      }
+     ],
+     "messages": [
+      {
+       "from": "term",
+       "to": "master",
+       "label": "opened by hand"
+      },
+      {
+       "from": "master",
+       "to": "far",
+       "label": "connected"
+      },
+      {
+       "from": "keeper",
+       "to": "master",
+       "label": "a job, local socket"
+      },
+      {
+       "from": "master",
+       "to": "far",
+       "label": "the job runs"
+      },
+      {
+       "from": "master",
+       "to": "keeper",
+       "label": "it ends",
+       "reply": true
+      }
+     ],
+     "note": "The policy does not see a local socket; a new connection is refused."
+    }
+   ]
+  },
+  {
+   "heading": "B. The first fault: the name was the build",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A new rule for every build",
+     "caption": "Each install gave the program a new UUID and a new rule: thirty-eight rules on the list, and the grant went to one of them.",
+     "panels": [
+      {
+       "icon": "wrench",
+       "label": "Each install"
+      },
+      {
+       "icon": "code",
+       "label": "A new Mach-O UUID"
+      },
+      {
+       "icon": "list",
+       "label": "38 rules, one app"
+      },
+      {
+       "icon": "check",
+       "label": "The grant: one of 38"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The second fault: the bundle had no code",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The bundle that named a script",
+     "caption": "UML components: the bundle named a script as its executable; a script has no UUID, so the daemon found none for the bundle.",
+     "parts": [
+      {
+       "id": "bundle",
+       "label": "Orrery.app",
+       "sub": "org.copal.orrery"
+      },
+      {
+       "id": "plist",
+       "label": "Info.plist",
+       "sub": "executable: launch"
+      },
+      {
+       "id": "script",
+       "label": "launch",
+       "sub": "a script, no UUID"
+      },
+      {
+       "id": "bin",
+       "label": "the binary",
+       "sub": "has a UUID"
+      },
+      {
+       "id": "daemon",
+       "label": "nehelper",
+       "sub": "0 UUIDs"
+      }
+     ],
+     "links": [
+      {
+       "from": "bundle",
+       "to": "plist",
+       "label": "names"
+      },
+      {
+       "from": "plist",
+       "to": "script",
+       "label": "executable"
+      },
+      {
+       "from": "script",
+       "to": "bin",
+       "label": "runs"
+      },
+      {
+       "from": "daemon",
+       "to": "script",
+       "label": "reads its UUID"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Why both changes are needed",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four cells, one that works",
+     "caption": "Of the four cells, only the identity with the binary lets macOS both find the application and know the next build.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Ad hoc, script: stray"
+      },
+      {
+       "icon": "cross",
+       "label": "Ad hoc, binary: one build"
+      },
+      {
+       "icon": "cross",
+       "label": "Identity, script: stray"
+      },
+      {
+       "icon": "check",
+       "label": "Identity, binary: both"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. What is not explained",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Refused at 13:47, allowed at 14:36",
+     "caption": "The same ad hoc build was refused at 13:47 and allowed at 14:36, after an update and a restart; why is only a guess.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "13:47: refused"
+      },
+      {
+       "icon": "gear",
+       "label": "Update, restart"
+      },
+      {
+       "icon": "check",
+       "label": "14:36: allowed"
+      },
+      {
+       "icon": "search",
+       "label": "Cache rebuilt? A guess"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What was built",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What was built",
+     "caption": "UML components: the identity, the install that uses it, the binary doing the launcher's jobs, and the watch that says who was refused.",
+     "parts": [
+      {
+       "id": "install",
+       "label": "the install",
+       "sub": "mac-app.sh"
+      },
+      {
+       "id": "sign",
+       "label": "the identity",
+       "sub": "mac-sign.sh"
+      },
+      {
+       "id": "bundle",
+       "label": "the launcher's jobs",
+       "sub": "bundle.rs"
+      },
+      {
+       "id": "app",
+       "label": "Orrery.app",
+       "sub": "signed"
+      },
+      {
+       "id": "watch",
+       "label": "the watch",
+       "sub": "mac-ssh-watch.py"
+      }
+     ],
+     "links": [
+      {
+       "from": "install",
+       "to": "sign",
+       "label": "sign"
+      },
+      {
+       "from": "install",
+       "to": "app",
+       "label": "builds"
+      },
+      {
+       "from": "bundle",
+       "to": "app",
+       "label": "inside the binary"
+      },
+      {
+       "from": "watch",
+       "to": "app",
+       "label": "watches its ssh"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "make install, now",
+     "caption": "UML activity: make install makes the identity if it is absent, writes the options, signs the binary and then the bundle, and says who signed.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "make install",
+       "kind": "start"
+      },
+      {
+       "id": "m",
+       "label": "the identity, if absent",
+       "kind": "action"
+      },
+      {
+       "id": "w",
+       "label": "write the options",
+       "kind": "action",
+       "sub": "arguments"
+      },
+      {
+       "id": "g",
+       "label": "sign binary, bundle",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "print who signed",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The identity: `tools/mac-sign.sh`",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The identity's life",
+     "caption": "UML state: the identity is made once, unlocked and on the search list only while signing, locked again, and deleted by forget.",
+     "states": [
+      {
+       "id": "absent",
+       "label": "absent",
+       "initial": true
+      },
+      {
+       "id": "locked",
+       "label": "made, locked"
+      },
+      {
+       "id": "open",
+       "label": "unlocked, on the list"
+      },
+      {
+       "id": "gone",
+       "label": "forgotten",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "absent",
+       "to": "locked",
+       "label": "identity"
+      },
+      {
+       "from": "locked",
+       "to": "open",
+       "label": "sign"
+      },
+      {
+       "from": "open",
+       "to": "locked",
+       "label": "list back, lock"
+      },
+      {
+       "from": "locked",
+       "to": "gone",
+       "label": "forget"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. What \"self-signed\" gives and does not give",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A chain one link long",
+     "caption": "A certificate is usually vouched for up to a trusted root; this one is signed by its own key, untrusted, and that is enough.",
+     "panels": [
+      {
+       "icon": "crown",
+       "label": "Usually: a trusted root"
+      },
+      {
+       "icon": "key",
+       "label": "Here: signed by itself"
+      },
+      {
+       "icon": "cross",
+       "label": "Not trusted: correct"
+      },
+      {
+       "icon": "check",
+       "label": "The same one: enough"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Where the key lives, and what was rejected",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where the key lives",
+     "caption": "UML components: the key lives in a keychain of its own, unlocked by a password file only this account reads, and used by codesign.",
+     "parts": [
+      {
+       "id": "pw",
+       "label": "its password",
+       "sub": "a file, mode 600"
+      },
+      {
+       "id": "kc",
+       "label": "its own keychain",
+       "sub": "orrery-signing"
+      },
+      {
+       "id": "cs",
+       "label": "codesign",
+       "sub": "may use the key"
+      },
+      {
+       "id": "login",
+       "label": "login keychain",
+       "sub": "not used"
+      }
+     ],
+     "links": [
+      {
+       "from": "pw",
+       "to": "kc",
+       "label": "unlocks"
+      },
+      {
+       "from": "kc",
+       "to": "cs",
+       "label": "the key"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The binary as the bundle's executable: `src/bundle.rs`",
+   "after": "| put `~/.local/bin` and Homebrew",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The binary, started by Finder",
+     "caption": "UML activity: started with no arguments inside a bundle, the binary sets its PATH, opens its log and reads its options; from a terminal, none of it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "orrery starts",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "no arguments, a bundle?",
+       "kind": "decision"
+      },
+      {
+       "id": "p",
+       "label": "set the PATH",
+       "kind": "action"
+      },
+      {
+       "id": "l",
+       "label": "open the log",
+       "kind": "action"
+      },
+      {
+       "id": "a",
+       "label": "read the options",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "as it is",
+       "kind": "action",
+       "sub": "from a terminal"
+      },
+      {
+       "id": "e",
+       "label": "run",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "p",
+       "label": "yes"
+      },
+      {
+       "from": "p",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "e"
+      },
+      {
+       "from": "d",
+       "to": "t",
+       "label": "no"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. The install: `tools/mac-app.sh`",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The install's three changes",
+     "caption": "The install's three changes: the binary as the executable, the options in a file, the identity's signature, and a last line saying who signed.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Executable: orrery"
+      },
+      {
+       "icon": "list",
+       "label": "Options in a file"
+      },
+      {
+       "icon": "key",
+       "label": "Signed by the identity"
+      },
+      {
+       "icon": "terminal",
+       "label": "Prints who signed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. How to use it",
+   "after": "The ad hoc lines show two hashes",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The proof: requirements for two builds",
+     "caption": "The proof: two builds signed by the identity share one requirement; two signed ad hoc have two.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "identity,\ntwo builds",
+       "value": 1,
+       "note": "one requirement"
+      },
+      {
+       "label": "ad hoc,\ntwo builds",
+       "value": 2,
+       "note": "two requirements"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Signing, day to day",
+     "caption": "UML use cases: Paul installs as ever, checks the signature, watches for refusals and reads the daemon; the install makes a new identity if one is lost.",
+     "system": "Orrery's signing, day to day",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "install",
+       "label": "make install",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "inst",
+       "label": "Install as ever"
+      },
+      {
+       "id": "check",
+       "label": "Check the signature"
+      },
+      {
+       "id": "watch",
+       "label": "Watch for refusals"
+      },
+      {
+       "id": "read",
+       "label": "Read the daemon's view"
+      },
+      {
+       "id": "make",
+       "label": "Make a new identity"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "inst"
+      ],
+      [
+       "paul",
+       "check"
+      ],
+      [
+       "paul",
+       "watch"
+      ],
+      [
+       "paul",
+       "read"
+      ],
+      [
+       "install",
+       "make"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Results",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Every claim passed",
+     "caption": "Results: one requirement for two builds, no dialog during an install, found by its bundle, six tests of six, and the grant kept across an install.",
+     "panels": [
+      {
+       "icon": "key",
+       "label": "One requirement, two hashes"
+      },
+      {
+       "icon": "lock",
+       "label": "No dialog, no password"
+      },
+      {
+       "icon": "search",
+       "label": "Found by its bundle"
+      },
+      {
+       "icon": "check",
+       "label": "Tests: 6 of 6"
+      },
+      {
+       "icon": "loop",
+       "label": "Kept across an install"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What checked which claim",
+     "caption": "UML use cases: which tool checked which claim: the signing script, the tests, the watch, and the daemon's own log.",
+     "system": "The results",
+     "actors": [
+      {
+       "id": "sign",
+       "label": "mac-sign.sh",
+       "side": "left"
+      },
+      {
+       "id": "cargo",
+       "label": "cargo test",
+       "side": "left"
+      },
+      {
+       "id": "watch",
+       "label": "mac-ssh-watch.py",
+       "side": "right"
+      },
+      {
+       "id": "daemon",
+       "label": "nehelper",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "one",
+       "label": "One requirement, two hashes"
+      },
+      {
+       "id": "names",
+       "label": "Names the identity"
+      },
+      {
+       "id": "tests",
+       "label": "Six bundle tests"
+      },
+      {
+       "id": "allowed",
+       "label": "Allowed after Allow"
+      },
+      {
+       "id": "kept",
+       "label": "Kept after an install"
+      },
+      {
+       "id": "found",
+       "label": "Found by its bundle"
+      }
+     ],
+     "links": [
+      [
+       "sign",
+       "one"
+      ],
+      [
+       "sign",
+       "names"
+      ],
+      [
+       "cargo",
+       "tests"
+      ],
+      [
+       "watch",
+       "allowed"
+      ],
+      [
+       "watch",
+       "kept"
+      ],
+      [
+       "daemon",
+       "found"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. What Paul decides, and what is not done",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Done, and not done",
+     "caption": "What Paul decides: the question answered, both measurements made, the keeper left running, the old rules still listed, and no film yet.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Allow: answered"
+      },
+      {
+       "icon": "check",
+       "label": "Both measured"
+      },
+      {
+       "icon": "clock",
+       "label": "Keeper left running"
+      },
+      {
+       "icon": "list",
+       "label": "38 old rules stay"
+      },
+      {
+       "icon": "film",
+       "label": "Film: not then"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Why the old rules stay",
+     "caption": "The old rules stay: they do not match the new application, removing them wants root, and Settings can only switch a row off.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "38 old rules"
+      },
+      {
+       "icon": "search",
+       "label": "Match nothing now"
+      },
+      {
+       "icon": "lock",
+       "label": "Removal wants root"
+      },
+      {
+       "icon": "gear",
+       "label": "Settings: off, not delete"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Addendum, 16:00 to 16:50 the same day: allowed, and kept across an install",
+   "after": "| CDHash |",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Across the install",
+     "caption": "Across the install: a new hash and a new UUID, the same requirement, and macOS asked no question.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "A new CDHash"
+      },
+      {
+       "icon": "code",
+       "label": "A new Mach-O UUID"
+      },
+      {
+       "icon": "key",
+       "label": "The same requirement"
+      },
+      {
+       "icon": "check",
+       "label": "No question asked"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A connection forced from the new build",
+     "caption": "UML sequence: the new build, started through open, launches the disk report, whose fresh connection the kernel allows.",
+     "lifelines": [
+      {
+       "id": "open",
+       "label": "open"
+      },
+      {
+       "id": "app",
+       "label": "Orrery, new build"
+      },
+      {
+       "id": "dr",
+       "label": "disk-report.py"
+      },
+      {
+       "id": "kernel",
+       "label": "the kernel"
+      }
+     ],
+     "messages": [
+      {
+       "from": "open",
+       "to": "app",
+       "label": "start, one frame"
+      },
+      {
+       "from": "app",
+       "to": "dr",
+       "label": "launch"
+      },
+      {
+       "from": "dr",
+       "to": "kernel",
+       "label": "fresh connect()"
+      },
+      {
+       "from": "kernel",
+       "to": "dr",
+       "label": "allowed",
+       "reply": true
+      }
+     ],
+     "note": "The shared connections had been closed just before."
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "refused: 333 of 349 never connected",
+   "note": "the column is headed ssh launched by Orrery, but 349 counts every ssh connection in those three minutes: 349 − 333 = 16, and the 16 that connected were opened from a terminal (the Abstract, and the paragraph under this table). Every other one of the 349, 333 of 333, was refused."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "When macOS grants an application something",
+   "done": "a grant must name an application",
+   "next": "the two kinds of requirement",
+   "icon": "key"
+  },
+  {
+   "after": "In A the 16 connections that succeeded",
+   "done": "four states, and who was refused",
+   "next": "the Mac's own list of rules",
+   "icon": "list"
+  },
+  {
+   "after": "In A the far machines were up",
+   "done": "the refusal is the Mac's own",
+   "next": "why the queue half worked",
+   "icon": "network"
+  },
+  {
+   "after": "Signing with the identity (state C) did not help",
+   "done": "a script gives the bundle no code",
+   "next": "the binary named, the question asked",
+   "icon": "gear"
+  },
+  {
+   "after": "Rejected: the login keychain.",
+   "done": "why not the login keychain",
+   "next": "what keeping the key costs",
+   "icon": "lock"
+  },
+  {
+   "after": "Started with arguments of its own",
+   "done": "the binary does the script's jobs",
+   "next": "two other ways, both rejected",
+   "icon": "cross"
+  },
+  {
+   "after": "That is state D, with the question unanswered.",
+   "done": "the watch: who was refused",
+   "next": "the permission daemon's own view",
+   "icon": "eye"
+  },
+  {
+   "after": "Under ad hoc signing this was a new application.",
+   "done": "a new build, and no question",
+   "next": "why one connection was forced",
+   "icon": "search"
+  }
+ ],
+ "update": "The work was committed on 19 November at 19:09, as orrery 6eef5c2, so the last item of Section IX no longer holds; nothing since has changed the signing script, the install, the bundle code or the watch. Earlier on 18 November, between 08:40 and 09:15, *Keeping the Room* (Section XIX) had found a second cause of \"host unreachable\": an ssh server allows ten sessions on one connection and refuses the eleventh, and the housekeeping tools were given a connection of their own. Section IV's count of the morning's send-backs was made before either cause was known, and does not separate them. *The Orange Queue* (its update of 8 December) and *The Orrery Q Process* (19 November) name both."
+}
