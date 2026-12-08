@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 77 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 46 read-alongs are made, 47.1 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 80 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 46 read-alongs are made, 47.1 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -99,16 +99,16 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### treadcore
 
-8 reports, 3 in the form, 0 read-alongs made; the game and its brain; its pages here are orreryq.com's copies, each reading itself aloud.
+8 reports, 6 in the form, 0 read-alongs made; the game and its brain; its pages here are orreryq.com's copies, each reading itself aloud.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
 | 2026-12-02 | [Lab report](treadcore/lab-report-deployables.html) | The game | not yet | not yet |  |
-| 2026-10-28 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | not yet | not yet |  |
-| 2026-10-28 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | not yet | not yet |  |
+| 2026-10-28 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | given | being made |  |
+| 2026-10-28 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | given | being made |  |
 | 2026-10-18 | [The brain](treadcore/lab-report-brain.html) | The brain | not yet | not yet |  |
 | 2026-10-13 | [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html) | The game | given | being made |  |
-| 2026-10-13 | [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html) | The game | not yet | not yet |  |
+| 2026-10-13 | [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html) | The game | given | being made |  |
 | 2026-10-12 | [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html) | The game | given | being made |  |
 | 2026-10-12 | [A Walk Through treadcore's Code](treadcore/lab-report.html) | The game | given | being made |  |
 
@@ -198,7 +198,7 @@ What Orreryq is, how to use it, and how the whole system fits together: the repo
 The neural nets that play treadcore: how they are built, trained, measured, compared and promoted.
 
 1. [The brain](treadcore/lab-report-brain.html). The brain: lab report and design. Video: not yet.
-2. [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html). Why the learned tank's three weight matrices look pale, striped and noisy in orrery's Training view, and what the view needs to show how training goes. Watch first: [The brain](treadcore/lab-report-brain.html), [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: not yet.
+2. [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html). Why the learned tank's three weight matrices look pale, striped and noisy in orrery's Training view, and what the view needs to show how training goes. Watch first: [The brain](treadcore/lab-report-brain.html), [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: being made.
 3. [How Often the Brain Should Change](difficulty-lab-report.html). Why a bar that lowers itself buys promotions but not improvements, and how a simulation of the fleet's own trials set its floor at an ease of 1.5 instead of a promotion every 20 minutes. Watch first: [The brain](treadcore/lab-report-brain.html), [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: 46:52.
 4. [Many Versions of One Brain, Checked](brain-versions-lab-report.html). How a check of the brain's whole-number choices found that no switch could ever be promoted, the second fault behind it, and the rules for rewritten functions. Watch first: [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html), [How Often the Brain Should Change](difficulty-lab-report.html). Video: 38:21.
 5. [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html). How a tank's brain is built like a synthesizer patch: hand-written functions chosen by whole-number switches, tuned by dials, and overridden by a learned stage only when it is sure. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html). Video: 54:47.
@@ -231,7 +231,7 @@ treadcore itself: its rules, its balance, its economy, its maps and the tasks th
 1. [A Walk Through treadcore's Code](treadcore/lab-report.html). How treadcore's Rust crates split a tank game into a deterministic world, a wire format, a network, bots, a server and a window, and the Rust technique behind each. Video: being made.
 2. [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html). How an audit of a tutorial for an older tank game became the requirement for treadcore's Pillboys, and what treadcore already did, decided and left to build. Watch first: [A Walk Through treadcore's Code](treadcore/lab-report.html). Video: being made.
 3. [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html). How treadcore's window first opened in the Alpine VM it is built in, a solo match held 20 ticks a second on the CPU, and three peers met through an introducer and played with prediction that never mismatched. Watch first: [A Walk Through treadcore's Code](treadcore/lab-report.html). Video: being made.
-4. [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html). How treadcore builds a package for every system on that system, installs and plays each one where its users are, and releases nothing until every test passes and a day has gone by. Watch first: [A Walk Through treadcore's Code](treadcore/lab-report.html), [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html). Video: not yet.
+4. [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html). How treadcore builds a package for every system on that system, installs and plays each one where its users are, and releases nothing until every test passes and a day has gone by. Watch first: [A Walk Through treadcore's Code](treadcore/lab-report.html), [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html). Video: being made.
 5. [Lab report](treadcore/lab-report-deployables.html). Lab report: deployables, settlements and loadouts — a plan in phases. Video: not yet.
 6. [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html). Why cutting ammunition and adding walls barely reduced the shooting in treadcore, why almost every shot was a mortar, and what a slower mortar did instead. Watch first: [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html), [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: 38:42.
 7. [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). How treadcore's shells, fuel and supply came to be made from finite ore and oil and carried on the roads, and why the scripted brain plays it while the nets mine and do not deliver. Watch first: [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html), [The Day's Difference, in Exact Code](diff-lab-report.html). Video: 48:50.
@@ -241,7 +241,7 @@ treadcore itself: its rules, its balance, its economy, its maps and the tasks th
 
 The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong.
 
-1. [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). How spare machines record a scripted brain's matches through an ssh star, how one graphics card trains a new net on them, and what it takes for that net to become official. Watch first: [The brain](treadcore/lab-report-brain.html), [Making calber a CUDA Node over SSH](cuda-node-lab-report.html). Video: not yet.
+1. [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). How spare machines record a scripted brain's matches through an ssh star, how one graphics card trains a new net on them, and what it takes for that net to become official. Watch first: [The brain](treadcore/lab-report-brain.html), [Making calber a CUDA Node over SSH](cuda-node-lab-report.html). Video: being made.
 2. [The Double Report: the Road to the Game](double-lab-report.html). How the fleet's nine training methods do or do not reach treadcore's bots, why half the promotions stopped at tests, one number's life from a match to a shell, and a guide to every screen of Orrery. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html), [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html). Video: 3:08:18.
 3. [The Whole Line: What Reaches the Game](whole-line-lab-report.html). How each of the fleet's nine training methods connects to treadcore, why half of all promotions stopped at a unit test, and what the difficulty's values buy. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html), [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html). Video: being made.
 4. [Fifty-Four Idle Minutes and Safe Restarts](idle-fleet-lab-report.html). How a report that only reads left eight machines idle for 54 minutes, the three guards that stop it, and how Orrery and its keeper learned to restart without losing work. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [The Double Report: the Road to the Game](double-lab-report.html). Video: 53:04.
@@ -353,7 +353,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 2 | [A Walk Through treadcore's Code](treadcore/lab-report.html) | The game | treadcore | 2026-10-12 |  | being made |
 | 3 | [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html) | The game | treadcore | 2026-10-12 | 2 | being made |
 | 4 | [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html) | The game | treadcore | 2026-10-13 | 2 | being made |
-| 5 | [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html) | The game | treadcore | 2026-10-13 | 2, 4 | not yet |
+| 5 | [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html) | The game | treadcore | 2026-10-13 | 2, 4 | being made |
 | 6 | [Lab report](treadcore/lab-report-deployables.html) | The game | treadcore | 2026-12-02 |  | not yet |
 | 7 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | 36:38 |
 | 8 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 7 | 1:03:32 |
@@ -376,8 +376,8 @@ Each report comes after every report it names as *watch first*; among those free
 | 25 | [The Console on a Screen That Is Not There](https://github.com/copallinux/copal/blob/main/docs/console-wrong-screen-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
 | 26 | [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
 | 27 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | orrery | 2026-10-28 | 26, 24 | 55:29 |
-| 28 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | treadcore | 2026-10-28 | 1, 27 | not yet |
-| 29 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | treadcore | 2026-10-28 | 1, 28 | not yet |
+| 28 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | treadcore | 2026-10-28 | 1, 27 | being made |
+| 29 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | treadcore | 2026-10-28 | 1, 28 | being made |
 | 30 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | orrery | 2026-10-29 | 1, 28 | 46:52 |
 | 31 | [Many Versions of One Brain, Checked](brain-versions-lab-report.html) | The brain | orrery | 2026-10-30 | 28, 30 | 38:21 |
 | 32 | [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html) | The brain | orrery | 2026-10-30 | 30, 31 | 54:47 |

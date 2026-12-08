@@ -610,11 +610,12 @@ def main(a):
     for par in spec.get("paragraphs", []):
         par["_where"] = where_of(text0, par.get("after") or "\x00")
     # A section of the form whose heading is a ### with a bare letter numeral (### I., the ninth subsection) is not
-    # Section I: its kicker is its heading (8 December: The Known Tree's "### I." was labeled Section I).
+    # Section I, nor a "### 1." Section 1: its kicker is its heading (8 December: The Known Tree's "### I." and
+    # treadcore's fleet report's "### 1." were labeled as sections).
     levels = {plain(m.group(2)): len(m.group(1)) for m in re.finditer(r"^(#{2,3}) +(.+?)\s*$", text0, re.M)}
     for sec in spec.get("sections", []):
         h = plain(sec.get("heading", ""))
-        if levels.get(h) == 3 and re.match(r"^[IVXL]+\.\s", h + " "):
+        if levels.get(h) == 3 and re.match(r"^(?:[IVXL]+|[0-9]+)\.\s", h + " "):
             sec["_where"] = clip_words(h)
     bad = check(spec)
     if bad:
