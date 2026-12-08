@@ -1,0 +1,746 @@
+[
+ {
+  "after": "The operator named six levers",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Supply and trips",
+    "caption": "The first three levers: less ammunition, rewards for leaving full and returning low, and rotation between bases.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Less ammunition"
+     },
+     {
+      "icon": "arrow",
+      "label": "Leave full, return low"
+     },
+     {
+      "icon": "loop",
+      "label": "Rotate between bases"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Senses and castles",
+    "caption": "The other three: a sensor for base ammunition, distance and direction; a soft limit past two per castle; and walls.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Sense the best base"
+     },
+     {
+      "icon": "shield",
+      "label": "Soft limit past two"
+     },
+     {
+      "icon": "house",
+      "label": "Walls stop direct shots"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Bolo (1987) |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Walls in five other games",
+    "caption": "Table I in five pictures: Bolo's trees hide tanks, Red Alert's walls stop cannon, CoH 2's cover halves damage, StarCraft hits by chance, palisades buy time.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Bolo: trees hide tanks"
+     },
+     {
+      "icon": "shield",
+      "label": "Red Alert: cannon blocked"
+     },
+     {
+      "icon": "lock",
+      "label": "CoH 2: half damage"
+     },
+     {
+      "icon": "dice",
+      "label": "StarCraft: a hit chance"
+     },
+     {
+      "icon": "clock",
+      "label": "Palisades buy time"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Three patterns recur.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three patterns",
+    "caption": "Walls differ by weapon class, cover works best when it is easy to see, and walls buy time as much as protection.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Walls differ by weapon"
+     },
+     {
+      "icon": "eye",
+      "label": "Cover easy to see"
+     },
+     {
+      "icon": "clock",
+      "label": "Walls buy time"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Sources and sinks",
+    "caption": "For supply: underpriced actions get overused, and cutting ammunition drew complaints of scarcity in Deus Ex.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Sources and sinks"
+     },
+     {
+      "icon": "target",
+      "label": "Underpriced: overused"
+     },
+     {
+      "icon": "cross",
+      "label": "Cut too far: scarcity"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "For rewards, Ng, Harada and Russell",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Rewards that can be farmed",
+    "caption": "Shaping of the form γΦ(s′) − Φ(s) leaves optimal policies unchanged; the new rewards are not of that form, so they can be farmed.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "γΦ(s′) − Φ(s)"
+     },
+     {
+      "icon": "check",
+      "label": "Best policy unchanged"
+     },
+     {
+      "icon": "cross",
+      "label": "Ours: not that form"
+     },
+     {
+      "icon": "loop",
+      "label": "So they can be farmed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Walls.** A wall already blocked",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a wall stops",
+    "caption": "A wall blocks flat shots and pillbox fire, indirect shells are unchanged, and a tank in a castle takes half drone damage, an untuned figure.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "Flat shots blocked"
+     },
+     {
+      "icon": "target",
+      "label": "Mortars pass over"
+     },
+     {
+      "icon": "lightning",
+      "label": "Drones: half in castle"
+     },
+     {
+      "icon": "wrench",
+      "label": "50%: not yet tuned"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The soft limit.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A soft limit, not a refusal",
+    "caption": "Nothing refuses a build; held score stops counting guns past two in a group, but depot holdings still count in full.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Nothing refuses a build"
+     },
+     {
+      "icon": "chart",
+      "label": "Score counts two guns"
+     },
+     {
+      "icon": "box",
+      "label": "Depots count in full"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Full sortie |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Rewards for a supply trip",
+    "caption": "Table III's trip rewards: a full sortie 0.5, a low return 0.5, a rotation 0.75.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Leave full:\n0.5"
+     },
+     {
+      "icon": "target",
+      "label": "Return low:\n0.5"
+     },
+     {
+      "icon": "loop",
+      "label": "Rotate bases:\n0.75"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Rewards for castles and raids",
+    "caption": "Table III's other rewards: a castle standing 3.0, a raid 1.5, a mine hit 1.0, an enemy base entry 0.5.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "Castle standing:\n3.0"
+     },
+     {
+      "icon": "tank",
+      "label": "Raid, home alive:\n1.5"
+     },
+     {
+      "icon": "flag",
+      "label": "Mine hit:\n1.0"
+     },
+     {
+      "icon": "map",
+      "label": "Enemy base entry:\n0.5"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "These weights are starting guesses.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A reward for firing wildly",
+    "caption": "A tank can earn the low return by firing wildly, because the reward never asks whether its shots hit.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Fire wildly"
+     },
+     {
+      "icon": "arrow",
+      "label": "Return low"
+     },
+     {
+      "icon": "trophy",
+      "label": "Low return paid"
+     },
+     {
+      "icon": "cross",
+      "label": "Hits never asked"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The sensor.** Four new inputs",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The best base, sensed",
+    "caption": "Four inputs give the best base's shells, distance and bearing: the transform takes 153, the nets keep 143, and the rule brain uses it.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Best base: four inputs"
+     },
+     {
+      "icon": "gear",
+      "label": "Transform:\n153 inputs"
+     },
+     {
+      "icon": "net",
+      "label": "Nets keep 143"
+     },
+     {
+      "icon": "brain",
+      "label": "Rule brain: home_pick"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Battle lines and mines.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where mines go",
+    "caption": "The choice mine_plan lays mines on the approach, across the battle line, or in a raid into an enemy base, and stays off until a census.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "A line: equal distance"
+     },
+     {
+      "icon": "flag",
+      "label": "On the approach"
+     },
+     {
+      "icon": "arrow",
+      "label": "Across the line"
+     },
+     {
+      "icon": "tank",
+      "label": "Raid: lay, run"
+     },
+     {
+      "icon": "lock",
+      "label": "Off until a census"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Shots per tank-minute | 5.53 | 4.72 | -15% |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Old game against game 3",
+    "caption": "Table IV, old game against game 3: indirect shots 700 to 600, direct 7.6 to 4.8, strikes 63 to 95, tanks destroyed 29 to 35.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Indirect:\n700 to 600"
+     },
+     {
+      "icon": "arrow",
+      "label": "Direct:\n7.6 to 4.8"
+     },
+     {
+      "icon": "lightning",
+      "label": "Strikes:\n63 to 95"
+     },
+     {
+      "icon": "cross",
+      "label": "Destroyed:\n29 to 35"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The drop in shots is -0.80",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Computed, not by hand",
+    "caption": "The commit message gave 4.85 and 56 from arithmetic by hand; the report's figures are computed from the raw counts.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Commit: 4.85 and 56"
+     },
+     {
+      "icon": "wrench",
+      "label": "Done by hand"
+     },
+     {
+      "icon": "code",
+      "label": "Raw counts: 4.72, 63"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A chaotic match",
+    "caption": "One test swung from 0 to 8 seats answering a ping as tree regrowth moved between 100 s and 180 s.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "A match is chaotic"
+     },
+     {
+      "icon": "clock",
+      "label": "Regrowth:\n100 s to 180 s"
+     },
+     {
+      "icon": "people",
+      "label": "0 to 8 seats answer"
+     },
+     {
+      "icon": "map",
+      "label": "A rough figure"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Almost every shot is a mortar.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Shots in a match, old game",
+    "caption": "About 99% of shots are indirect: 700 a match against 7.6 direct, in the old game.",
+    "unit": "shots",
+    "bars": [
+     {
+      "label": "Indirect",
+      "value": 700
+     },
+     {
+      "label": "Direct",
+      "value": 7.6
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Shells a second, at most",
+    "caption": "Twenty pillboxes could supply up to 2 shells a second; ten depots, round six kinds, about 1.7.",
+    "unit": "a second",
+    "bars": [
+     {
+      "label": "20 pillboxes",
+      "value": 2.0
+     },
+     {
+      "label": "10 depots",
+      "value": 1.7
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Ammunition is a weak lever here",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why ammunition is weak",
+    "caption": "Tanks start with 24 shells and a mortar shot is cheap; cutting supply further risks players who simply feel starved.",
+    "panels": [
+     {
+      "icon": "battery",
+      "label": "Start: 24 shells"
+     },
+     {
+      "icon": "target",
+      "label": "A mortar shot: cheap"
+     },
+     {
+      "icon": "cross",
+      "label": "Cut more: starved"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Price the mortar.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three options, in order",
+    "caption": "The order to test: price the mortar, reward hits and not firing, and count the pillboxes' shells first.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "1. Price the mortar"
+     },
+     {
+      "icon": "target",
+      "label": "2. Reward hits"
+     },
+     {
+      "icon": "search",
+      "label": "3. Count pillbox shells"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Walls may also need more.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Red Alert's answer",
+    "caption": "If mortars dominate, nothing protects against shells, and the counter is to go out and kill the artillery.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Mortars dominate"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing stops shells"
+     },
+     {
+      "icon": "tank",
+      "label": "Kill the artillery"
+     },
+     {
+      "icon": "flag",
+      "label": "Leave the base"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "We chose 12 s, because",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "12 s against the old game",
+    "caption": "Against the old game, a 12 s reload halves the shots, but strike hits rise 37.5 and tanks destroyed 12.4.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "12 s: half the shots"
+     },
+     {
+      "icon": "lightning",
+      "label": "Strikes: +37.5"
+     },
+     {
+      "icon": "cross",
+      "label": "Destroyed: +12.4"
+     },
+     {
+      "icon": "person",
+      "label": "Fun? A person decides"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "One gun, two modes",
+    "caption": "The mortar and the direct shot share one gun, so a lob also delays the direct shot; a reload is only a cap.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "One gun, two modes"
+     },
+     {
+      "icon": "target",
+      "label": "A lob fired"
+     },
+     {
+      "icon": "clock",
+      "label": "Direct shot waits too"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Ranges.** The operator replaced",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Ranges, and one decree",
+    "caption": "Every number may have a minimum and a maximum, a decree is min = max, and today's one decree is castle_inside = 2.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Every number: min, max"
+     },
+     {
+      "icon": "lock",
+      "label": "Never outside them"
+     },
+     {
+      "icon": "crown",
+      "label": "Decree: min = max"
+     },
+     {
+      "icon": "pin",
+      "label": "castle_inside = 2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The advance.** New rewards pay",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The advance's rewards",
+    "caption": "Rewards for the advance: 0.25 a tile gained, 1.0 more with a chain, 0.5 for building near the line, 3.0 a stage within 90 s.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Tile gained:\n0.25"
+     },
+     {
+      "icon": "loop",
+      "label": "With a chain:\n1.0 more"
+     },
+     {
+      "icon": "wrench",
+      "label": "Build near line:\n0.5"
+     },
+     {
+      "icon": "clock",
+      "label": "Stage in 90 s:\n3.0"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Four stages after a capture",
+    "caption": "The four stages, each within 90 s of a capture: a call for help, a chain, wood cut, a road built.",
+    "panels": [
+     {
+      "icon": "speaker",
+      "label": "Call for help"
+     },
+     {
+      "icon": "loop",
+      "label": "A chain"
+     },
+     {
+      "icon": "wrench",
+      "label": "Wood cut"
+     },
+     {
+      "icon": "map",
+      "label": "Road built"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Both plans on.** The operator then",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Both plans on",
+    "caption": "The operator made advance_plan forward and mine_plan raid the defaults, ahead of a census, and the same 8 seeds were measured again.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "advance_plan: forward"
+     },
+     {
+      "icon": "tank",
+      "label": "mine_plan: raid"
+     },
+     {
+      "icon": "gear",
+      "label": "Default, before a census"
+     },
+     {
+      "icon": "map",
+      "label": "Same 8 seeds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Shots per tank-minute | 2.74 | 1.88 |",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Plans off and on, at 12 s",
+    "caption": "Table VI: shots per tank-minute 2.74 with the plans off, 1.88 with them on.",
+    "unit": "shots",
+    "bars": [
+     {
+      "label": "Plans off",
+      "value": 2.74
+     },
+     {
+      "label": "Plans on",
+      "value": 1.88
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Shots fell again, but strike hits",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Drones, the next thing",
+    "caption": "Shots fell again, but strike hits rose 70%; strikes are now about 70% as common as shells.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Shots fell again"
+     },
+     {
+      "icon": "lightning",
+      "label": "Strikes up 70%"
+     },
+     {
+      "icon": "scale",
+      "label": "Strikes: 70% of shells"
+     },
+     {
+      "icon": "eye",
+      "label": "Drones: next to notice"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Paul Richeson set the direction",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Who did what",
+    "caption": "Paul Richeson set the direction and chose the rules; Claude wrote the code, ran the measurements and drafted the report.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Paul: direction, rules"
+     },
+     {
+      "icon": "robot",
+      "label": "Claude: code, measures, draft"
+     }
+    ]
+   }
+  ]
+ }
+]

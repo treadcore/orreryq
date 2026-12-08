@@ -1,0 +1,1544 @@
+{
+ "name": "algorhythm",
+ "category": "the-brain",
+ "series_title": "Algorhythm: the Brain as a Synthesizer Patch",
+ "one_line": "How a tank's brain is built like a synthesizer patch: hand-written functions chosen by whole-number switches, tuned by dials, and overridden by a learned stage only when it is sure.",
+ "prereqs": [
+  "difficulty",
+  "brain-versions"
+ ],
+ "keywords": [
+  "programming by optimization",
+  "algorithm selection",
+  "residual learning",
+  "confidence gate",
+  "FM synthesis",
+  "Monte Carlo census",
+  "SPSA",
+  "biorhythm oscillator"
+ ],
+ "tldr": "Algorhythm builds a game brain like a synthesizer patch: whole-number switches choose among hand-written functions, dials tune them, and a learned transform overrides the rules only when it is confident. Every new layer is silent by default, shown by identical results on nine scenario families; in a GPU test, a hybrid built the same way went from ties to about 60% wins while overriding on about 4% of steps.",
+ "question": "Can a game agent be built like a synthesizer patch, with hand-written functions chosen by switches, tuned by dials and overridden by a learned stage only when it is confident, while leaving today's brain unchanged until a choice proves itself?",
+ "summary": "Algorhythm treats treadcore's tank brain as a patch: 143 senses and 3 slow waves feed 122 dials; 6 whole-number choices and 18 on/off capabilities select which hand-written function runs; and a multi-step transform reads the senses and the rules' own answer and moves that answer only when its confidence passes a gate. The 6 choices, of 8, 4, 5, 5, 8 and 4 versions, and the 18 capabilities make 25,600 times 2 to the 18th, about 10 to the 9.8 programs before a dial is turned, so each version is read one at a time against today's defaults. A five-way ping switch, A to E, and a biorhythm input were built as worked examples. With every new layer at its default, nine scenario families read exactly as before, number for number, and all treadcore tests pass, with 12 new ones. A smoke test on one Mac, 9 seeds of 900-second games on three maps, showed that the new switches change games: the ping switch set to all read +2.16 ± 2.29, and +9.43 ± 3.19 on the naval map's three seeds; it did not show that they are stronger. In crucible, a GPU arena, a hybrid whose net overrides a scripted tank only when confident went from 5% wins at generation 24 to 61% on average over generations 2,000 to 3,000, overriding on about 4% of steps, while a plain net from scratch stayed at 4 to 5%. No transform has yet been trained to a result in treadcore, and the new choices have not been read over a full census.",
+ "passes": [
+  {
+   "text": "A tank in a computer game needs a brain to choose what to do. You can write its rules by hand: they play well from the start, but they never get better by themselves. Or a computer can learn, but it starts out knowing nothing. Paul's idea is to build the brain like a music synthesizer. For each job there are several hand-written ways to do it, and a switch picks one, like the knob that picks a sound. Dials make each way a little more or a little less. Then the computers play many pretend games and listen for which settings win. Last, a small learning part may nudge the tank's move, but only when it is sure. When it is not sure, it stays quiet, and the rules play just as they always did.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A tank's brain, built like a synthesizer",
+     "caption": "The big picture: a switch picks one hand-written way, dials adjust it, pretend games choose, and a learner nudges only when sure.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "A tank must choose"
+      },
+      {
+       "icon": "gear",
+       "label": "A switch picks a way"
+      },
+      {
+       "icon": "wave",
+       "label": "Dials: a little more or less"
+      },
+      {
+       "icon": "dice",
+       "label": "Pretend games listen"
+      },
+      {
+       "icon": "net",
+       "label": "A learner nudges, if sure"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "When the learner is not sure",
+     "caption": "A second picture: the rules always answer, and the learner changes the move only when it is sure; otherwise the rules play as always.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "The tank sees"
+      },
+      {
+       "icon": "list",
+       "label": "The rules answer"
+      },
+      {
+       "icon": "net",
+       "label": "The learner: sure?"
+      },
+      {
+       "icon": "check",
+       "label": "Sure: nudge the move"
+      },
+      {
+       "icon": "shield",
+       "label": "Not sure: rules as always"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties use Algorhythm. Paul writes many interchangeable functions for each decision and reads the brain on Orrery's Algorhythm page. The fleet, nine machines, tests each choice in a census: one team on trial settings against the rest, on paired seeds, so two settings meet the same games. A player plays the brain in treadcore, the tank game, and a person's pings are always answered. In a game the signal runs one way: the tank's senses and three slow waves go in; dials, continuous numbers such as the engage odds, scale; switches, whole numbers such as the ping style, choose exactly one function; the rules give a deterministic answer; and the learned transform may move that answer when it is confident. With every new layer at its default, nine scenario families read exactly as before. In crucible, a GPU arena, the same kind of gate took a hybrid from ties to about 60% wins.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses Algorhythm, and for what",
+     "caption": "UML use cases, the outside: Paul, the fleet, a player and crucible, and what each uses Algorhythm for.",
+     "system": "Algorhythm in treadcore's brain",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "player",
+       "label": "a player",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      },
+      {
+       "id": "crucible",
+       "label": "crucible",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "write",
+       "label": "Write many functions"
+      },
+      {
+       "id": "inspect",
+       "label": "Read the Algorhythm page"
+      },
+      {
+       "id": "play",
+       "label": "Play, and ping"
+      },
+      {
+       "id": "census",
+       "label": "Read each version by census"
+      },
+      {
+       "id": "promote",
+       "label": "Promote on held-out reads"
+      },
+      {
+       "id": "hybrid",
+       "label": "Test a confident override"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "write"
+      ],
+      [
+       "paul",
+       "inspect"
+      ],
+      [
+       "fleet",
+       "census"
+      ],
+      [
+       "fleet",
+       "promote"
+      ],
+      [
+       "player",
+       "play"
+      ],
+      [
+       "crucible",
+       "hybrid"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "One Move, through the patch",
+     "caption": "UML activity, one level in: a Move from the senses to the move, with confidence as the one decision.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a Move",
+       "kind": "start"
+      },
+      {
+       "id": "in",
+       "label": "Senses and waves in",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Dials and switches set",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "The rules answer",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "Transform reads it all",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "Confident?",
+       "kind": "decision"
+      },
+      {
+       "id": "y",
+       "label": "Yes: move the answer",
+       "kind": "action"
+      },
+      {
+       "id": "n",
+       "label": "No: the rules' move",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the move",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "in"
+      },
+      {
+       "from": "in",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "y"
+      },
+      {
+       "from": "c",
+       "to": "n"
+      },
+      {
+       "from": "y",
+       "to": "e"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ],
+     "note": "At patch 0 there is no transform, and nothing is read for it."
+    }
+   ]
+  },
+  {
+   "text": "Six whole-number choices of 8, 4, 5, 5, 8 and 4 versions and 18 on/off capabilities give N = 25,600 times 2 to the 18th, about 10 to the 9.8 programs before a dial turns, where N counts the programs, so each version is read alone against today's defaults. The transform reads x: 143 senses, 3 waves and the rules' answer, a direction of 2 and a distance. With y₀ = 0, step k gives y(k+1) = y(k) + tanh(A(k)[x; y(k)] + b(k)), where A(k) is 3 outputs by 152 inputs and b(k) its 3 biases: 459 numbers a step; two steps make the 918 the trainer moves. The move m becomes m + r(a, d) only if c ≥ θ, where a, d and c are the last step's across, down and confidence, θ the patch confidence dial and r the patch reach dial. At zero weights tanh(0) = 0: the rules play unchanged. SPSA moves all 918 at one paired census a step.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The programs, and what each hands the next",
+     "caption": "UML components, two levels in: the brain's programs, the dials, the waves, the rules and the transform, and what each hands the next.",
+     "parts": [
+      {
+       "id": "weights",
+       "label": "weights.rs",
+       "sub": "dials and switches"
+      },
+      {
+       "id": "bio",
+       "label": "bio.rs",
+       "sub": "three waves"
+      },
+      {
+       "id": "cmd",
+       "label": "commander.rs",
+       "sub": "the rules, pings"
+      },
+      {
+       "id": "patch",
+       "label": "patch.rs",
+       "sub": "transform, gate"
+      }
+     ],
+     "links": [
+      {
+       "from": "weights",
+       "to": "cmd",
+       "label": "settings"
+      },
+      {
+       "from": "weights",
+       "to": "bio",
+       "label": "bio_period"
+      },
+      {
+       "from": "bio",
+       "to": "patch",
+       "label": "3 waves"
+      },
+      {
+       "from": "cmd",
+       "to": "patch",
+       "label": "the answer"
+      }
+     ],
+     "system": "treadcore's brain",
+     "formulas": [
+      [
+       "N = 25,600 × 2^18 ≈ 10^9.8",
+       "programs before a dial is turned"
+      ],
+      [
+       "y(k+1) = y(k) + tanh(A(k)[x; y(k)] + b(k))",
+       "one step, from y₀ = 0; A(k) is 3 by 152"
+      ],
+      [
+       "m′ = m + r(a, d) if c ≥ θ",
+       "the gate: θ patch_confidence, r patch_reach"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A transform, from zeros to a slot",
+     "caption": "UML state, the innermost level: a transform's life, from all zeros through training to a slot, where its promotion waits for a person.",
+     "states": [
+      {
+       "id": "zero",
+       "label": "All zeros: rules unchanged",
+       "initial": true
+      },
+      {
+       "id": "train",
+       "label": "SPSA: a census a step"
+      },
+      {
+       "id": "slot",
+       "label": "Finished: in a slot"
+      },
+      {
+       "id": "read",
+       "label": "Read like any version"
+      },
+      {
+       "id": "wait",
+       "label": "Promotion waits for a person",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "zero",
+       "to": "train"
+      },
+      {
+       "from": "train",
+       "to": "slot"
+      },
+      {
+       "from": "slot",
+       "to": "read"
+      },
+      {
+       "from": "read",
+       "to": "wait"
+      }
+     ],
+     "formulas": [
+      [
+       "tanh(0) = 0",
+       "so a zero transform changes nothing"
+      ],
+      [
+       "3 × 152 + 3 = 459",
+       "numbers a step: weights and biases"
+      ],
+      [
+       "2 × 459 = 918",
+       "the numbers SPSA moves, a census a step"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Three sets of measurements stand behind the report. First, the check that nothing changed: the nine scenario families were read with every new layer at its default and compared with their reads before the change, number for number, and treadcore's tests were run, with 12 new ones in the brain. Second, a smoke test on one Mac: 9 seeds of 900-second games on three maps, three seeds a map, each trial against the defaults; an earlier one of 300-second games on one map was set aside when even engage_odds read exactly zero. Third, crucible, a fast GPU arena with simple tanks: each population trained against varied opponents, and its best net was then read against the fixed scripted tank, at generations 24, 99 and 299 of one 300-generation run of each kind, and as means over a separate 3,000-generation hybrid run on another seed.",
+  "table": {
+   "head": [
+    "Generation",
+    "Hybrid: won, drawn, lost",
+    "Plain, from scratch: won, drawn, lost",
+    "Hybrid overrides"
+   ],
+   "rows": [
+    [
+     "24",
+     "5, 89, 5%",
+     "5, 6, 89%",
+     "0.2%"
+    ],
+    [
+     "99",
+     "22, 70, 8%",
+     "5, 4, 91%",
+     "9.3%"
+    ],
+    [
+     "299",
+     "37, 53, 10%",
+     "4, 7, 88%",
+     "4.6%"
+    ],
+    [
+     "1,000 to 2,000, mean",
+     "58, 34, 8%",
+     "not run",
+     "about 4%"
+    ],
+    [
+     "2,000 to 3,000, mean",
+     "61, 32, 7%",
+     "not run",
+     "4.4%"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The hybrid's wins against the scripted tank",
+    "caption": "Test data: the hybrid's share of wins against the scripted tank, by generation, beside the plain net's four to five percent.",
+    "unit": "% wins",
+    "bars": [
+     {
+      "label": "Gen 24",
+      "value": 5,
+      "note": "overrides 0.2%"
+     },
+     {
+      "label": "Gen 99",
+      "value": 22,
+      "note": "overrides 9.3%"
+     },
+     {
+      "label": "Gen 299",
+      "value": 37,
+      "note": "overrides 4.6%"
+     },
+     {
+      "label": "Gens 1,000\nto 2,000",
+      "value": 58,
+      "note": "mean; about 4%"
+     },
+     {
+      "label": "Gens 2,000\nto 3,000",
+      "value": 61,
+      "note": "mean; 4.4%"
+     }
+    ],
+    "ref": {
+     "value": 5,
+     "label": "plain, gens 24 to 299: 4 to 5%"
+    }
+   },
+   {
+    "kind": "line",
+    "title": "The first 300 generations: hybrid and plain",
+    "caption": "Test data: wins against the scripted tank over one 300-generation run of each kind; the hybrid climbs, the plain net stays near five percent.",
+    "x_label": "generation",
+    "y_label": "% wins",
+    "series": [
+     {
+      "label": "hybrid",
+      "points": [
+       [
+        24,
+        5
+       ],
+       [
+        99,
+        22
+       ],
+       [
+        299,
+        37
+       ]
+      ]
+     },
+     {
+      "label": "plain, from scratch",
+      "points": [
+       [
+        24,
+        5
+       ],
+       [
+        99,
+        5
+       ],
+       [
+        299,
+        4
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation of a model. Fig. T1 is a replay of the hybrid's wins in the table above, and Fig. T2 a replay of its first three rows for both kinds, drawn left to right. The games behind them are the simulations: crucible's populations played them on the GPU, and the smoke test's 9 seeds were games of treadcore on one Mac. The report's own computed figures are the size of the search, 25,600 times 2 to the 18th, about 10 to the 9.8 programs, and the transform's numbers: 3 outputs by 152 inputs, plus 3 biases, make 459 a step (Pass 3)."
+ },
+ "sections": [
+  {
+   "heading": "I. Introduction",
+   "after": "Paul Richeson's proposal is to stop choosing",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Stop choosing: a program as a synthesizer",
+     "caption": "The big picture of Section I: Paul's proposal, a program as a synthesizer, with dials, switches, patches and simulated games as the ear.",
+     "panels": [
+      {
+       "icon": "speaker",
+       "label": "A program as a synthesizer"
+      },
+      {
+       "icon": "wave",
+       "label": "Analog dials: weights"
+      },
+      {
+       "icon": "gear",
+       "label": "Switch: 0 to 7"
+      },
+      {
+       "icon": "star",
+       "label": "Some patches: more than the sum"
+      },
+      {
+       "icon": "dice",
+       "label": "Monte Carlo: the ear"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "The author and the ear",
+     "caption": "UML use cases of the proposal: the author supplies many of each component, and simulated games run the combinations and decide.",
+     "system": "a program as a synthesizer",
+     "actors": [
+      {
+       "id": "author",
+       "label": "the author",
+       "side": "left"
+      },
+      {
+       "id": "ear",
+       "label": "Monte Carlo games",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "supply",
+       "label": "Supply many of each part"
+      },
+      {
+       "id": "run",
+       "label": "Run any combination"
+      },
+      {
+       "id": "hear",
+       "label": "Hear which patch is better"
+      }
+     ],
+     "links": [
+      [
+       "author",
+       "supply"
+      ],
+      [
+       "ear",
+       "run"
+      ],
+      [
+       "ear",
+       "hear"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Prior Work",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where each idea comes from",
+     "caption": "UML components of the prior work: five lines of research, and what each hands Algorhythm.",
+     "parts": [
+      {
+       "id": "pbo",
+       "label": "Programming by Optimization",
+       "sub": "Hoos, 2012"
+      },
+      {
+       "id": "sel",
+       "label": "Algorithm configuration",
+       "sub": "Rice; SMAC"
+      },
+      {
+       "id": "res",
+       "label": "Residual learning",
+       "sub": "Silver; Johannink"
+      },
+      {
+       "id": "seq",
+       "label": "Sequential testing",
+       "sub": "Fishtest, SPRT"
+      },
+      {
+       "id": "fm",
+       "label": "FM synthesis",
+       "sub": "Chowning; Horner"
+      },
+      {
+       "id": "alg",
+       "label": "Algorhythm",
+       "sub": "all combined"
+      }
+     ],
+     "links": [
+      {
+       "from": "pbo",
+       "to": "alg",
+       "label": "a space of programs"
+      },
+      {
+       "from": "sel",
+       "to": "alg",
+       "label": "dials and switches"
+      },
+      {
+       "from": "res",
+       "to": "alg",
+       "label": "a correction"
+      },
+      {
+       "from": "seq",
+       "to": "alg",
+       "label": "paired reads"
+      },
+      {
+       "from": "fm",
+       "to": "alg",
+       "label": "the analogy"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "A long history, in years",
+     "caption": "A second picture of Section II: the parts have a long history, from FM synthesis in 1973 to residual learning in 2018.",
+     "panels": [
+      {
+       "icon": "speaker",
+       "label": "1973: FM synthesis"
+      },
+      {
+       "icon": "book",
+       "label": "1976: algorithm selection"
+      },
+      {
+       "icon": "gear",
+       "label": "2011: SMAC"
+      },
+      {
+       "icon": "search",
+       "label": "2012: Programming by Optimization"
+      },
+      {
+       "icon": "net",
+       "label": "2018: residual learning"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Evolution to This Phase",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "From fixed rules to a patch",
+     "caption": "UML state of the brain's evolution: from fixed rules through dials, switches, enumerations and a learned league to Algorhythm.",
+     "states": [
+      {
+       "id": "fixed",
+       "label": "Fixed rules",
+       "initial": true
+      },
+      {
+       "id": "dials",
+       "label": "Dials: about 120"
+      },
+      {
+       "id": "sw",
+       "label": "Switches: 18 on/off"
+      },
+      {
+       "id": "enum",
+       "label": "Enumerations"
+      },
+      {
+       "id": "league",
+       "label": "A learned league"
+      },
+      {
+       "id": "alg",
+       "label": "Algorhythm",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "fixed",
+       "to": "dials"
+      },
+      {
+       "from": "dials",
+       "to": "sw"
+      },
+      {
+       "from": "sw",
+       "to": "enum"
+      },
+      {
+       "from": "enum",
+       "to": "league"
+      },
+      {
+       "from": "league",
+       "to": "alg"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The verification of 30 October",
+     "caption": "The verification of 30 October: no switch could be promoted until two faults were mended; then pings off became the first, at plus 1.99 a seat.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "No switch promoted"
+      },
+      {
+       "icon": "bug",
+       "label": "Two faults"
+      },
+      {
+       "icon": "wrench",
+       "label": "Mended"
+      },
+      {
+       "icon": "check",
+       "label": "Pings off: the first"
+      },
+      {
+       "icon": "chart",
+       "label": "+1.99 a seat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The Design",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The signal path, left to right",
+     "caption": "UML components of the design: the signal path from senses and waves through dials, switches and the rules to a gated transform and the move.",
+     "parts": [
+      {
+       "id": "in",
+       "label": "senses + waves",
+       "sub": "143 + 3"
+      },
+      {
+       "id": "dials",
+       "label": "dials",
+       "sub": "122"
+      },
+      {
+       "id": "sw",
+       "label": "switches",
+       "sub": "6 + 18"
+      },
+      {
+       "id": "rules",
+       "label": "the rules",
+       "sub": "one function"
+      },
+      {
+       "id": "tr",
+       "label": "transform",
+       "sub": "steps, gated"
+      },
+      {
+       "id": "move",
+       "label": "the move"
+      }
+     ],
+     "links": [
+      {
+       "from": "in",
+       "to": "dials"
+      },
+      {
+       "from": "dials",
+       "to": "sw"
+      },
+      {
+       "from": "sw",
+       "to": "rules"
+      },
+      {
+       "from": "rules",
+       "to": "tr"
+      },
+      {
+       "from": "tr",
+       "to": "move"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who sets which knob",
+     "caption": "UML use cases of the design: the author writes the functions, the fleet sets dials and switches, and the transform learns to override.",
+     "system": "the patch",
+     "actors": [
+      {
+       "id": "author",
+       "label": "the author",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "fn",
+       "label": "Write the functions"
+      },
+      {
+       "id": "ds",
+       "label": "Fit dials, read switches"
+      },
+      {
+       "id": "tr",
+       "label": "Train the transform"
+      }
+     ],
+     "links": [
+      [
+       "author",
+       "fn"
+      ],
+      [
+       "fleet",
+       "ds"
+      ],
+      [
+       "fleet",
+       "tr"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The signal path",
+   "after": "**Dials** (weights) are continuous",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A switch runs exactly one function",
+     "caption": "UML activity of a switch: its number is rounded and clamped, each site is one match, and exactly one function runs.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a switch",
+       "kind": "start"
+      },
+      {
+       "id": "w",
+       "label": "A whole number",
+       "kind": "action"
+      },
+      {
+       "id": "rc",
+       "label": "Rounded and clamped",
+       "kind": "action",
+       "sub": "Settings::choice"
+      },
+      {
+       "id": "m",
+       "label": "One match at each site",
+       "kind": "action"
+      },
+      {
+       "id": "one",
+       "label": "Exactly one function runs",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "done",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "rc"
+      },
+      {
+       "from": "rc",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "one"
+      },
+      {
+       "from": "one",
+       "to": "e"
+      }
+     ],
+     "note": "The rules are deterministic: the same seed plays the same game."
+    }
+   ]
+  },
+  {
+   "heading": "B. How the variables compound",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three kinds of compounding",
+     "caption": "The three kinds of compounding: choices multiply, a dial means something only through its switch, and pairs hide from one-at-a-time reads.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Choices multiply"
+      },
+      {
+       "icon": "wave",
+       "label": "Dials depend on switches"
+      },
+      {
+       "icon": "people",
+       "label": "Pairs hide from single reads"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. A/B/C/D/E: pings as a worked example",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five ways to ping, A to E",
+     "caption": "The five positions of the ping switch: as built, help, warn, defend and all, each a different way for a team to talk.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "A: as built, all help"
+      },
+      {
+       "icon": "person",
+       "label": "B: help, outnumbered only"
+      },
+      {
+       "icon": "eye",
+       "label": "C: warn, nobody summoned"
+      },
+      {
+       "icon": "house",
+       "label": "D: defend a base"
+      },
+      {
+       "icon": "network",
+       "label": "E: all kinds"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Intuition: a biorhythm sense",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Biorhythm, a slow oscillator",
+     "caption": "The biorhythm switch: five wave shapes, three waves in the ratio 23 to 28 to 33, each seat at its own phase, swinging boldness and feeding the transform.",
+     "panels": [
+      {
+       "icon": "wave",
+       "label": "Five shapes, off to saw"
+      },
+      {
+       "icon": "clock",
+       "label": "Three waves: 23, 28, 33"
+      },
+      {
+       "icon": "tank",
+       "label": "Each seat its own phase"
+      },
+      {
+       "icon": "scale",
+       "label": "Swings engage_odds"
+      },
+      {
+       "icon": "net",
+       "label": "Inputs to the transform"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. The transform, and multi-step",
+   "after": "y[0] = 0",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "One Move through the transform",
+     "caption": "UML state of one Move: the rules answer, one step proposes, the next corrects, and the gate either stays shut or moves the answer.",
+     "states": [
+      {
+       "id": "ans",
+       "label": "The rules' answer",
+       "initial": true
+      },
+      {
+       "id": "s1",
+       "label": "Step 1 proposes"
+      },
+      {
+       "id": "s2",
+       "label": "Step 2 corrects"
+      },
+      {
+       "id": "shut",
+       "label": "Unsure: the rules' move",
+       "final": true
+      },
+      {
+       "id": "open",
+       "label": "Confident: answer moved",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "ans",
+       "to": "s1"
+      },
+      {
+       "from": "s1",
+       "to": "s2"
+      },
+      {
+       "from": "s2",
+       "to": "shut"
+      },
+      {
+       "from": "s2",
+       "to": "open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "F. The inspector",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The Algorhythm page, from the brain itself",
+     "caption": "UML components of the inspector: the page is drawn from the brain's own weights, so it cannot describe a different brain.",
+     "parts": [
+      {
+       "id": "w",
+       "label": "weights.rs",
+       "sub": "the brain's own"
+      },
+      {
+       "id": "path",
+       "label": "Signal path",
+       "sub": "left to right"
+      },
+      {
+       "id": "rot",
+       "label": "Switches as rotaries",
+       "sub": "position lit"
+      },
+      {
+       "id": "waves",
+       "label": "Waves, plotted"
+      },
+      {
+       "id": "dial",
+       "label": "Dial movement",
+       "sub": "in doublings"
+      },
+      {
+       "id": "blk",
+       "label": "Transform blocks",
+       "sub": "3 by 152"
+      }
+     ],
+     "links": [
+      {
+       "from": "w",
+       "to": "path"
+      },
+      {
+       "from": "w",
+       "to": "rot"
+      },
+      {
+       "from": "w",
+       "to": "waves"
+      },
+      {
+       "from": "w",
+       "to": "dial"
+      },
+      {
+       "from": "w",
+       "to": "blk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Implementation",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where each part was built",
+     "caption": "UML components of the implementation: the rules and their pings, the waves and the trainer, each feeding the transform and its gate.",
+     "parts": [
+      {
+       "id": "cmd",
+       "label": "commander.rs",
+       "sub": "rules, ping_style"
+      },
+      {
+       "id": "bio",
+       "label": "bio.rs",
+       "sub": "three waves"
+      },
+      {
+       "id": "py",
+       "label": "treadcore.py",
+       "sub": "SPSA trainer"
+      },
+      {
+       "id": "patch",
+       "label": "patch.rs",
+       "sub": "transform, gate"
+      }
+     ],
+     "links": [
+      {
+       "from": "cmd",
+       "to": "patch",
+       "label": "the answer"
+      },
+      {
+       "from": "bio",
+       "to": "patch",
+       "label": "waves"
+      },
+      {
+       "from": "py",
+       "to": "patch",
+       "label": "trains"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Built, and what waits",
+     "caption": "What stands: the parts are built and tested, training has no result yet, promotion waits for a person, and crucible cannot read the game's senses.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Pings, waves, transform: built"
+      },
+      {
+       "icon": "loop",
+       "label": "Training: no result yet"
+      },
+      {
+       "icon": "lock",
+       "label": "Promotion waits for a person"
+      },
+      {
+       "icon": "cross",
+       "label": "crucible senses: not built"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Results",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The results at a glance",
+     "caption": "The big picture of Section VI: today's brains are intact, the new switches change games, short games mislead, and strength is not yet measured.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Brains intact"
+      },
+      {
+       "icon": "dice",
+       "label": "New switches alive"
+      },
+      {
+       "icon": "clock",
+       "label": "A trap: short games"
+      },
+      {
+       "icon": "search",
+       "label": "Strength: not yet"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "How intact was checked",
+     "caption": "UML activity of the check: every new layer at its default, nine scenario families read, compared with before, and every test run.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "check",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "New layers at defaults",
+       "kind": "action"
+      },
+      {
+       "id": "fam",
+       "label": "Nine scenario families",
+       "kind": "action"
+      },
+      {
+       "id": "cmp",
+       "label": "Compare with before",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "All tests: 12 new",
+       "kind": "action"
+      },
+      {
+       "id": "same",
+       "label": "Same, number for number",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "done",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "fam"
+      },
+      {
+       "from": "fam",
+       "to": "cmp"
+      },
+      {
+       "from": "cmp",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "same"
+      },
+      {
+       "from": "same",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A first test of confident overrides",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The hybrid in crucible",
+     "caption": "UML components of crucible's hybrid: a scripted tank decides, a net reads the senses and that answer, and its gate stays shut below zero.",
+     "parts": [
+      {
+       "id": "script",
+       "label": "Scripted tank decides"
+      },
+      {
+       "id": "net",
+       "label": "Net reads it all",
+       "sub": "senses + answer"
+      },
+      {
+       "id": "gate",
+       "label": "Gate: shut below zero",
+       "sub": "else a correction"
+      },
+      {
+       "id": "move",
+       "label": "The move"
+      }
+     ],
+     "links": [
+      {
+       "from": "script",
+       "to": "net"
+      },
+      {
+       "from": "net",
+       "to": "gate"
+      },
+      {
+       "from": "gate",
+       "to": "move"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Discussion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five limits",
+     "caption": "The limits: pairs are missed, the space is sampled sparsely, a census cannot value a person, positions cost seeds, and a score may be overfit.",
+     "panels": [
+      {
+       "icon": "people",
+       "label": "Pairs missed"
+      },
+      {
+       "icon": "search",
+       "label": "A huge space, sparsely read"
+      },
+      {
+       "icon": "person",
+       "label": "Bots can't value a person"
+      },
+      {
+       "icon": "dice",
+       "label": "Every position costs seeds"
+      },
+      {
+       "icon": "target",
+       "label": "May overfit a score"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Next steps",
+     "caption": "Future work: train a first transform, read the pings and the waves on the fleet, test pairs, give each tank its own path, and connect crucible.",
+     "panels": [
+      {
+       "icon": "net",
+       "label": "Train a first transform"
+      },
+      {
+       "icon": "flag",
+       "label": "Read pings and bio"
+      },
+      {
+       "icon": "people",
+       "label": "Test pairs of switches"
+      },
+      {
+       "icon": "tank",
+       "label": "Each tank its own path"
+      },
+      {
+       "icon": "gpu",
+       "label": "Connect crucible"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Conclusion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A game agent as a patch",
+     "caption": "The conclusion's picture: many functions by hand, dials and switches set by simulation, and a learned stage that overrides only when sure.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Functions by hand"
+      },
+      {
+       "icon": "gear",
+       "label": "Dials and switches by simulation"
+      },
+      {
+       "icon": "net",
+       "label": "Overrides when sure"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Where Algorhythm stands",
+     "caption": "Where it stands: the structure is in place and proven silent; what it can achieve remains to be measured.",
+     "states": [
+      {
+       "id": "built",
+       "label": "Structure in place",
+       "initial": true
+      },
+      {
+       "id": "silent",
+       "label": "Proven silent"
+      },
+      {
+       "id": "measure",
+       "label": "Strength: to be measured",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "built",
+       "to": "silent"
+      },
+      {
+       "from": "silent",
+       "to": "measure"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "Writing game AI usually forces a choice.",
+   "done": "rules or a learner, a forced choice",
+   "next": "Paul's proposal, a program as a synthesizer",
+   "icon": "speaker"
+  },
+  {
+   "after": "**Synthesis.**",
+   "done": "the prior work, one layer at a time",
+   "next": "what we believe is different",
+   "icon": "search"
+  },
+  {
+   "after": "**Dials that mean different things by position.**",
+   "done": "choices multiply, and dials hang on switches",
+   "next": "pairs that help only together",
+   "icon": "people"
+  },
+  {
+   "after": "**Combinations that do not work**",
+   "done": "five ways to ping, and bad patches",
+   "next": "a person is always answered",
+   "icon": "person"
+  },
+  {
+   "after": "`bio` is a switch over wave shape",
+   "done": "three slow waves that swing boldness",
+   "next": "a note on the name",
+   "icon": "book"
+  },
+  {
+   "after": "**Multi-step** means each step reads",
+   "done": "steps that chain, behind a gate",
+   "next": "what runs, and what reads what",
+   "icon": "gear"
+  },
+  {
+   "after": "These show that games change, and no more",
+   "done": "the smoke test, where games change",
+   "next": "a trap, and what is not yet shown",
+   "icon": "clock"
+  },
+  {
+   "after": "With its gates almost always shut",
+   "done": "ties first, then gains on few overrides",
+   "next": "the limits of one arena",
+   "icon": "target"
+  },
+  {
+   "after": "**Limitations.**",
+   "done": "the method's limits",
+   "next": "the work that comes next",
+   "icon": "flag"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 1 November, *The Double Report* corrected the transform's size to 942 numbers, not 918: four base senses had joined its inputs on 30 October, making 3 × (153 + 3) + 3 = 471 numbers a step, over 2 steps. It also told that `bio` was promoted from off to square by generation r0073 and then undone, with generations 1 to 4, by an anchor. The same day, *Eight Named Minds* made the game read a transform: slot 1 ships in the binary as the style Overrider, which read +0.28 ± 0.72, near zero, as expected so early in its training; and it built the bridge from crucible, so a GPU champion plays in real matches. On 4 November, *Fifty-Four Idle Minutes* records the ping style switch moved from 0 to 2, `warn`, as the night's one promotion (census +2.05 ± 1.31, held out +0.69 ± 0.44); on 5 November, *Three Generations, Filmed* names it main's last generation, r0186."
+}

@@ -1,0 +1,448 @@
+[
+ {
+  "after": "The operator asked for that view",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the operator asked to see",
+    "caption": "The operator asked for 3D local maxima, something like a spectrogram, the matrix tables and their transform, and the sensors as the inputs see them.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "3D local maxima"
+     },
+     {
+      "icon": "wave",
+      "label": "Like a spectrogram"
+     },
+     {
+      "icon": "list",
+      "label": "Matrix tables, transformed"
+     },
+     {
+      "icon": "eye",
+      "label": "As the inputs see"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "We borrow a form from each, and three differences matter",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three differences, one analogy",
+    "caption": "Reads the search had already made, a noisy game result, and weight magnitudes, not occlusion; and a spectrogram whose vertical axis is rank.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Reads already made"
+     },
+     {
+      "icon": "dice",
+      "label": "A noisy game result"
+     },
+     {
+      "icon": "eye",
+      "label": "Weights, not occlusion"
+     },
+     {
+      "icon": "wave",
+      "label": "Rank, not frequency"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "z(x, y) = sum(k_i w_i d_i)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A ledger row becomes ground",
+    "caption": "Each usable row gives a dial vector and a gain; each dial is measured in doublings from today's value, on a 30 by 30 grid.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "A row: 12 seeds or more"
+     },
+     {
+      "icon": "gear",
+      "label": "Five dials, six pairs"
+     },
+     {
+      "icon": "scale",
+      "label": "Doublings from today"
+     },
+     {
+      "icon": "map",
+      "label": "A 30 by 30 grid"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Reads were taken against whatever the defaults were",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "One baseline, by subtraction",
+    "caption": "Each read's gain, less the held-out gains of every promotion since, is brought to today's baseline; that gains add is untested.",
+    "states": [
+     {
+      "id": "r",
+      "label": "A read on its day",
+      "initial": true
+     },
+     {
+      "id": "m",
+      "label": "Later gains subtracted"
+     },
+     {
+      "id": "t",
+      "label": "On today's baseline",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "r",
+      "to": "m"
+     },
+     {
+      "from": "m",
+      "to": "t"
+     }
+    ],
+    "note": "Assumes gains add, held-out gains unbiased: untested."
+   }
+  ]
+ },
+ {
+  "after": "The surface is drawn by the painter's algorithm",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Drawing the surface",
+    "caption": "Isometric, back to front, in filled triangles, with quarter-point terraces, floored at minus 3, and faded where support is thin.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Back to front"
+     },
+     {
+      "icon": "graph",
+      "label": "Quarter-point terraces"
+     },
+     {
+      "icon": "flag",
+      "label": "Floored at −3"
+     },
+     {
+      "icon": "eye",
+      "label": "Faded where thin"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Across all six pairs the height never exceeded",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Six pairs, one interior maximum",
+    "caption": "The height never exceeded +0.062; five pairs have no interior maximum, and the sixth has one, at -0.183 with support 78.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Highest: +0.062"
+     },
+     {
+      "icon": "cross",
+      "label": "Five pairs: none inside"
+     },
+     {
+      "icon": "pin",
+      "label": "One at −0.183"
+     },
+     {
+      "icon": "target",
+      "label": "Support 78"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The valley the search left",
+    "caption": "Lowering longshot_every and kite_in together costs up to about 6.7 points a seat, so the search's movement there looks well founded.",
+    "panels": [
+     {
+      "icon": "graph",
+      "label": "Lower both dials"
+     },
+     {
+      "icon": "cross",
+      "label": "Up to 6.7\na seat lost"
+     },
+     {
+      "icon": "check",
+      "label": "The search's move: sound"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The tempting reading is that today's defaults sit",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why no summit is claimed",
+    "caption": "Shrinkage lowers peaks, the correction pushes older reads down, a slice averages the other dials, and reads cluster where the search went.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Shrinkage lowers peaks"
+     },
+     {
+      "icon": "arrow",
+      "label": "Correction pushes reads down"
+     },
+     {
+      "icon": "search",
+      "label": "A slice averages others"
+     },
+     {
+      "icon": "pin",
+      "label": "Reads cluster where searched"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The cosine is computed from the norms and drift",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Cosine, first net to last",
+    "caption": "By the law of cosines from Table I: 0.27 for the plain lineage, 0.02 for the hybrid, nearly unrelated and almost orthogonal.",
+    "unit": "cosine",
+    "bars": [
+     {
+      "label": "Plain",
+      "value": 0.27,
+      "note": "nearly unrelated"
+     },
+     {
+      "label": "Hybrid",
+      "value": 0.02,
+      "note": "almost orthogonal"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Bigger is not yet better",
+    "caption": "The whole spectrum brightens as the norm rises; growth in scale alone could do this, and norm was not compared with strength.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "The norm grew"
+     },
+     {
+      "icon": "sun",
+      "label": "Spectrum brightens together"
+     },
+     {
+      "icon": "scale",
+      "label": "Scale alone could"
+     },
+     {
+      "icon": "search",
+      "label": "Strength not compared"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The gap between stable and effective rank",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Few strong, many weak",
+    "caption": "Each layer has a few strong directions and many weak but non-zero ones; this does not show the weak ones unused, or safe to prune.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "A few strong directions"
+     },
+     {
+      "icon": "wave",
+      "label": "Many weak, not zero"
+     },
+     {
+      "icon": "check",
+      "label": "Layer 3 uses all 47"
+     },
+     {
+      "icon": "cross",
+      "label": "Not proof to prune"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Directions under the 1% line",
+    "caption": "Layers 1 and 2 each have six directions under the one percent line; layer 3 has none.",
+    "unit": "directions",
+    "bars": [
+     {
+      "label": "Layer 1",
+      "value": 6,
+      "note": "58 of 64 above"
+     },
+     {
+      "label": "Layer 2",
+      "value": 6,
+      "note": "58 of 64 above"
+     },
+     {
+      "label": "Layer 3",
+      "value": 0,
+      "note": "47 of 47 above"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The hint inputs are the faintest group",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Faint is not unused",
+    "caption": "The hints are faintest, no input is silent, and an input with large values can matter with small weights; the occlusion test was not run.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Hints: faintest, 0.38"
+     },
+     {
+      "icon": "speaker",
+      "label": "No input silent"
+     },
+     {
+      "icon": "scale",
+      "label": "Big inputs, small weights"
+     },
+     {
+      "icon": "search",
+      "label": "Occlusion test: not run"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "The test that would measure it",
+    "caption": "An occlusion test in the manner of Zeiler and Fergus: blank each group, run a census, and read what is lost.",
+    "steps": [
+     {
+      "id": "s0",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "a0",
+      "label": "a sense group",
+      "kind": "action"
+     },
+     {
+      "id": "a1",
+      "label": "blank it",
+      "kind": "action"
+     },
+     {
+      "id": "a2",
+      "label": "run a census",
+      "kind": "action"
+     },
+     {
+      "id": "a3",
+      "label": "read what is lost",
+      "kind": "action"
+     },
+     {
+      "id": "e0",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s0",
+      "to": "a0"
+     },
+     {
+      "from": "a0",
+      "to": "a1"
+     },
+     {
+      "from": "a1",
+      "to": "a2"
+     },
+     {
+      "from": "a2",
+      "to": "a3"
+     },
+     {
+      "from": "a3",
+      "to": "e0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "At this reading the road held 38",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The road to main, at 17:18",
+    "caption": "38 waiting on a first read, 38 reading on, 43 dropped, 9 passed, 2 waiting on a held-out read, and 5 promoted.",
+    "unit": "candidates",
+    "bars": [
+     {
+      "label": "Waiting",
+      "value": 38
+     },
+     {
+      "label": "Reading on",
+      "value": 38
+     },
+     {
+      "label": "Dropped",
+      "value": 43
+     },
+     {
+      "label": "Passed",
+      "value": 9
+     },
+     {
+      "label": "Held-out",
+      "value": 2
+     },
+     {
+      "label": "Promoted",
+      "value": 5
+     }
+    ],
+    "note": "Transform trainer: step 5 of 30, no slot filled."
+   }
+  ]
+ }
+]

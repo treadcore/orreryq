@@ -1,0 +1,836 @@
+[
+ {
+  "after": "Writing game AI usually forces a choice.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Rules or a learner",
+    "caption": "Hand-written rules start competent but stop improving; a learned network starts at nothing; the rules lead by about twenty points a seat.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Rules: competent at once"
+     },
+     {
+      "icon": "cross",
+      "label": "Stop with their author"
+     },
+     {
+      "icon": "net",
+      "label": "Learner: starts at nothing"
+     },
+     {
+      "icon": "trophy",
+      "label": "Rules lead by 20"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Algorithm selection and configuration.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Choosing an algorithm",
+    "caption": "Rice posed algorithm selection in 1976; SMAC handles many categorical parameters; here a fit sets the dials and A/B reads the switches.",
+    "panels": [
+     {
+      "icon": "book",
+      "label": "Rice, 1976"
+     },
+     {
+      "icon": "gear",
+      "label": "SMAC: many categorical"
+     },
+     {
+      "icon": "chart",
+      "label": "Ours: a fit for dials"
+     },
+     {
+      "icon": "check",
+      "label": "A/B for switches"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Residual learning.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A correction on a controller",
+    "caption": "Residual learning adds a learned correction to a hand-designed controller; Algorhythm adds a confidence gate and several steps.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "A hand controller"
+     },
+     {
+      "icon": "net",
+      "label": "Plus a learned correction"
+     },
+     {
+      "icon": "lock",
+      "label": "Ours: a confidence gate"
+     },
+     {
+      "icon": "loop",
+      "label": "Ours: several steps"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Programmatic policies.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The opposite direction",
+    "caption": "Verma et al. search for a program that imitates a trained network, the opposite direction, sharing the belief that the two should be combined.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "A trained network"
+     },
+     {
+      "icon": "search",
+      "label": "Search for a program"
+     },
+     {
+      "icon": "code",
+      "label": "It imitates the net"
+     },
+     {
+      "icon": "scale",
+      "label": "Combine both"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Sequential testing in engines.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every change, on many games",
+    "caption": "Stockfish's Fishtest runs every change over many games on volunteers' machines and reads it by SPRT; Population Based Training is the learned counterpart.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Every change"
+     },
+     {
+      "icon": "people",
+      "label": "Volunteers' machines"
+     },
+     {
+      "icon": "chart",
+      "label": "SPRT: accept or reject"
+     },
+     {
+      "icon": "dna",
+      "label": "PBT: the learned cousin"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Synthesis.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the name comes from",
+    "caption": "Chowning's FM synthesis gives the vocabulary, Horner et al. searched FM parameters by genetic algorithm, and the DX7 calls its operator arrangements algorithms.",
+    "panels": [
+     {
+      "icon": "speaker",
+      "label": "Chowning: FM, 1973"
+     },
+     {
+      "icon": "dna",
+      "label": "Horner: GA finds FM"
+     },
+     {
+      "icon": "gear",
+      "label": "DX7: each arrangement, an algorithm"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What we believe is different.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Claimed with caution",
+    "caption": "What is different is the whole arrangement, claimed with caution: the search was brief, and a real publication would need a proper review.",
+    "panels": [
+     {
+      "icon": "star",
+      "label": "The whole arrangement"
+     },
+     {
+      "icon": "search",
+      "label": "The search: brief"
+     },
+     {
+      "icon": "book",
+      "label": "The parts: long history"
+     },
+     {
+      "icon": "document",
+      "label": "A paper: full review"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Is there a name?**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Neighbors, and one difference",
+    "caption": "Hyper-heuristics choose among heuristics and architecture search among operations; DARTS relaxes the choice into a blend, which Algorhythm never does.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Hyper-heuristics: pick heuristics"
+     },
+     {
+      "icon": "net",
+      "label": "NAS: pick operations"
+     },
+     {
+      "icon": "wave",
+      "label": "DARTS: a blend"
+     },
+     {
+      "icon": "gear",
+      "label": "Ours: never a blend"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Two working titles",
+    "caption": "Patch programming found no established use as a method's name; Algorhythm is already in use and needs a trademark check; the DX7 has 32 algorithms.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Patch programming: unused"
+     },
+     {
+      "icon": "cross",
+      "label": "Algorhythm: in use"
+     },
+     {
+      "icon": "lock",
+      "label": "Trademark check: not done"
+     },
+     {
+      "icon": "speaker",
+      "label": "DX7: 32 algorithms"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The claim, stated precisely.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The combination claimed",
+    "caption": "The claim is the combination: many hand-written implementations, switches and dials optimized together, paired Monte Carlo games, and an override only when confident.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "Many hand-written implementations"
+     },
+     {
+      "icon": "gear",
+      "label": "Switches and dials together"
+     },
+     {
+      "icon": "dice",
+      "label": "Paired Monte Carlo games"
+     },
+     {
+      "icon": "lock",
+      "label": "Override when confident"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Multiplicative choice.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Choices multiply",
+    "caption": "Six choices give 25,600 programs, 18 on/off capabilities multiply that by 2 to the 18th, about 10 to the 9.8, so each version is read alone.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "6 choices: 25,600"
+     },
+     {
+      "icon": "power",
+      "label": "18 on/off: 2^18"
+     },
+     {
+      "icon": "search",
+      "label": "About 10^9.8 programs"
+     },
+     {
+      "icon": "list",
+      "label": "Read one at a time"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Dials that mean different things by position.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A knob with nothing routed",
+    "caption": "A dial scales the function its switch chose: ping_warn_flee is silent unless the ping style carries warnings, and the fleet now flags exact-zero reads.",
+    "panels": [
+     {
+      "icon": "wave",
+      "label": "ping_warn_flee: a dial"
+     },
+     {
+      "icon": "cross",
+      "label": "No warnings: silent"
+     },
+     {
+      "icon": "target",
+      "label": "Reads exactly zero"
+     },
+     {
+      "icon": "flag",
+      "label": "Fleet flags exact zeros"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Interactions found by promotion.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Promotion moves the baseline",
+    "caption": "A promoted version becomes the baseline, so the next read depends on it, and a pair that helps only together stays invisible to single reads.",
+    "panels": [
+     {
+      "icon": "star",
+      "label": "A version promoted"
+     },
+     {
+      "icon": "flag",
+      "label": "The new baseline"
+     },
+     {
+      "icon": "search",
+      "label": "Next read: conditional"
+     },
+     {
+      "icon": "people",
+      "label": "Pairs stay unseen"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Each may lose, and that is fine.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "help is the test",
+    "caption": "A team with no pings beat one where every ping summons; help tests whether that kind was bad, and the dials can then find a better reach.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "No pings beat summons"
+     },
+     {
+      "icon": "search",
+      "label": "No value, or bad kind?"
+     },
+     {
+      "icon": "person",
+      "label": "help tests it"
+     },
+     {
+      "icon": "wave",
+      "label": "Reach: 60 or 40?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Combinations that do not work**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Bad patches are not promoted",
+    "caption": "Some combinations will not work, such as warn with a large flee or all with three guards; they run, they read badly, and they are not promoted.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "warn, large flee: scattered"
+     },
+     {
+      "icon": "shield",
+      "label": "all, three guards: unanswered"
+     },
+     {
+      "icon": "cross",
+      "label": "They read badly"
+     },
+     {
+      "icon": "check",
+      "label": "Not promoted"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A person is always answered.**",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "A person's ping",
+    "caption": "Whatever the bots do among themselves, a person's ping now works with the kind the person gives it; a census has no people, so it is unchanged.",
+    "system": "a team's pings",
+    "actors": [
+     {
+      "id": "person",
+      "label": "a person",
+      "side": "left"
+     },
+     {
+      "id": "bots",
+      "label": "the bots",
+      "side": "right"
+     }
+    ],
+    "cases": [
+     {
+      "id": "ping",
+      "label": "Ping with a kind"
+     },
+     {
+      "id": "answer",
+      "label": "Answer the person"
+     },
+     {
+      "id": "talk",
+      "label": "Talk among themselves"
+     }
+    ],
+    "links": [
+     [
+      "person",
+      "ping"
+     ],
+     [
+      "bots",
+      "answer"
+     ],
+     [
+      "bots",
+      "talk"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A note on the name.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "An oscillator, not a theory",
+    "caption": "Biorhythm theory is unsupported and nothing here depends on it; to a tank this is an LFO that varies boldness, perhaps keeping a team from one choice.",
+    "panels": [
+     {
+      "icon": "book",
+      "label": "The theory: unsupported"
+     },
+     {
+      "icon": "wave",
+      "label": "For a tank: an LFO"
+     },
+     {
+      "icon": "tank",
+      "label": "Boldness varies over time"
+     },
+     {
+      "icon": "people",
+      "label": "Not all one choice"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Multi-step** means each step reads",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Propose, correct, then gate",
+    "caption": "Each step reads the steps before, one proposing and the next correcting; at all zeros nothing changes; and the transform stays silent until confident.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "A step proposes"
+     },
+     {
+      "icon": "wrench",
+      "label": "The next corrects"
+     },
+     {
+      "icon": "check",
+      "label": "All zeros: no change"
+     },
+     {
+      "icon": "lock",
+      "label": "A gate, not a blend"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Only the chosen one runs.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Off costs nothing",
+    "caption": "At patch zero no senses are read for the transform and no time is spent, and the same goes for each ping style and each wave.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "patch = 0"
+     },
+     {
+      "icon": "eye",
+      "label": "No senses read"
+     },
+     {
+      "icon": "clock",
+      "label": "No time spent"
+     },
+     {
+      "icon": "gear",
+      "label": "Same for pings, waves"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What reads what.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Replace the rules, or extend them",
+    "caption": "The learned nets in model replace the rules and lose by about 20 a seat; the transform inherits the rules' strength, expected to matter, not yet shown.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "model: nets replace rules"
+     },
+     {
+      "icon": "cross",
+      "label": "Every slot: −20 a seat"
+     },
+     {
+      "icon": "list",
+      "label": "Transform keeps the rules"
+     },
+     {
+      "icon": "search",
+      "label": "Expected, not yet shown"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The trainer is SPSA over the transform's",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One census a step",
+    "caption": "SPSA moves all 918 numbers at one paired census a step; each step is noisy, so the finished transform is read in a slot like any version.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "918 numbers"
+     },
+     {
+      "icon": "dice",
+      "label": "One census a step"
+     },
+     {
+      "icon": "search",
+      "label": "Steps are not judged"
+     },
+     {
+      "icon": "check",
+      "label": "Judged in a slot"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Why crucible cannot train it",
+    "caption": "crucible cannot train the transform, because its arena has its own senses and its own net.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "crucible: own senses, net"
+     },
+     {
+      "icon": "cross",
+      "label": "Cannot train it"
+     },
+     {
+      "icon": "tank",
+      "label": "treadcore: 143 senses"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The new switches are alive.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Games change",
+    "caption": "Against the defaults on 9 seeds of 900-second games, ping style all read +2.16 over every map and +9.43 at naval, on three seeds.",
+    "panels": [
+     {
+      "icon": "network",
+      "label": "ping_style = all: +2.16"
+     },
+     {
+      "icon": "flag",
+      "label": "Naval: +9.43, 3 seeds"
+     },
+     {
+      "icon": "wave",
+      "label": "bio = sine: −0.69"
+     },
+     {
+      "icon": "scale",
+      "label": "engage_odds 0.9: −1.29"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "These show that games change, and no more",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The fleet's bar",
+    "caption": "These show only that games change: the fleet's first read is 55 seeds and its bar two held-out reads of 400, while the naval figure is three seeds.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Smoke test: 9 seeds"
+     },
+     {
+      "icon": "chart",
+      "label": "First read: 55 seeds"
+     },
+     {
+      "icon": "trophy",
+      "label": "Bar: two reads of 400"
+     },
+     {
+      "icon": "eye",
+      "label": "Naval: three seeds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A trap we fell into.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Five-minute games mislead",
+    "caption": "A first smoke test of 300-second games on one map read even engage_odds as exactly zero: in five minutes those tanks barely fight.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "300 s, one map"
+     },
+     {
+      "icon": "tank",
+      "label": "Tanks barely fight"
+     },
+     {
+      "icon": "target",
+      "label": "engage_odds reads 0"
+     },
+     {
+      "icon": "check",
+      "label": "Judge full-length games"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Nothing here is a measurement of strength yet.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not yet known",
+    "caption": "Nothing here measures strength: whether typed pings, intuition or a transform beat what they extend is not yet known.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Typed pings: better?"
+     },
+     {
+      "icon": "wave",
+      "label": "Intuition: better?"
+     },
+     {
+      "icon": "net",
+      "label": "Transform: better?"
+     },
+     {
+      "icon": "search",
+      "label": "Not measured yet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "With its gates almost always shut",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "How often the hybrid overrides",
+    "caption": "The hybrid overrides on few steps: 0.2% at generation 24, 9.3% at 99, 4.6% at 299, then about 4% from generation 1,000.",
+    "unit": "% of steps",
+    "bars": [
+     {
+      "label": "Gen 24",
+      "value": 0.2
+     },
+     {
+      "label": "Gen 99",
+      "value": 9.3
+     },
+     {
+      "label": "Gen 299",
+      "value": 4.6
+     },
+     {
+      "label": "Gens 1,000\nto 2,000",
+      "value": 4,
+      "note": "about"
+     },
+     {
+      "label": "Gens 2,000\nto 3,000",
+      "value": 4.4
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Ties first, then gains",
+    "caption": "With its gates almost always shut the hybrid ties the rules, as designed; it then gains while overriding on few steps.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Gates shut: ties"
+     },
+     {
+      "icon": "net",
+      "label": "Then overrides a little"
+     },
+     {
+      "icon": "trophy",
+      "label": "Wins: 58 to 61%"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Limits.** One simple arena",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What it does not show",
+    "caption": "One arena and one opponent; wins level near 60% from generation 1,000; plain islands reached about 95% after 100,000 generations; the nets cannot move to treadcore.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "One arena, one opponent"
+     },
+     {
+      "icon": "chart",
+      "label": "Wins level near 60%"
+     },
+     {
+      "icon": "trophy",
+      "label": "Plain: 95%, much later"
+     },
+     {
+      "icon": "cross",
+      "label": "Nets can't reach treadcore"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Future work.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "And two more next steps",
+    "caption": "Also next: find why ladder hunt_first plays identical games, and rewrite functions such as target_pick.",
+    "panels": [
+     {
+      "icon": "bug",
+      "label": "hunt_first: identical games"
+     },
+     {
+      "icon": "code",
+      "label": "Rewrite target_pick"
+     }
+    ]
+   }
+  ]
+ }
+]

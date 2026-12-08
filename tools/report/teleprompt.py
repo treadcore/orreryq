@@ -165,6 +165,7 @@ SAID = [(r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a
         (r"~~", ""), (r"(?<![\w~])~/", "home/"), (r"\s*#(?=[0-9]*[a-fA-F])[0-9a-fA-F]{6}\b", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "),           # struck-through, PR #2, -9.4
         (r"(\d)\s*\u00d7\s*(\d)", r"\1 by \2"), (r"(\d)\s*\u00d7", r"\1 times"), (r"\s*\u00d7\s*", " times "), (r"\b(\d+)x\b", r"\1 times"),
         (r"\bGb/s\b", "gigabits a second"), (r"\bMb/s\b", "megabits a second"), (r"\b(KB|MB|GB|TB|kB)/s\b", r"\1 a second"),
+        (r"(\d) ([a-z]+)/s\b", r"\1 \2 a second"), (r"(\d) ([a-z]+)/min\b", r"\1 \2 a minute"), (r"(\d) ([a-z]+)/h\b", r"\1 \2 an hour"),   # 2 shells/s
         (r"(?<![\w:.])(\d+(?:\.\d+)?)e-0*(\d{1,3})(?![\w:])", r"\1 times ten to the minus \2"), (r"(?<![\w:.])(\d+(?:\.\d+)?)e\+?0*([1-9]\d{0,2})(?![\w:])", r"\1 times ten to the \2"),
         (r"(\d)\s?KB\b", r"\1 kilobytes"), (r"(\d)\s?MB\b", r"\1 megabytes"), (r"(\d)\s?GB\b", r"\1 gigabytes"), (r"(\d)\s?TB\b", r"\1 terabytes"),
         (r"(\d)\s?GiB\b", r"\1 gibibytes"), (r"(\d)\s?MiB\b", r"\1 mebibytes"), (r"(\d)\s?KiB\b", r"\1 kibibytes"),
@@ -183,9 +184,10 @@ SAID = [(r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a
         (r"\u0394", "delta "), (r"\s*\u00f7\s*", " divided by "), (r"\u221a\s*", "the square root of "), (r"\u2211|\u03a3", "the sum of "),
         (r"\u03bc", "mu "), (r"\u03c3", "sigma "), (r"\u03c4", "tau "), (r"\u03b1", "alpha "), (r"\u03b2", "beta "), (r"\u03b3", "gamma "),
         (r"\u03bb", "lambda "), (r"\u03b8", "theta "), (r"\u03b5", "epsilon "), (r"\u03c0", "pi "), (r"\u03c1", "rho "), (r"\u03c9", "omega "),
-        (r"\u03b4", "delta "), (r"\u03b7", "eta "), (r"\u2260\s*", "is not "), (r"\u221d\s*", "is proportional to "), (r"(\w)\u00b3", r"\1 cubed"),
+        (r"\u03b4", "delta "), (r"\u03b7", "eta "), (r"[\u03a6\u03c6]", "phi "), (r"\u2032", " prime"), (r"\u2260\s*", "is not "), (r"\u221d\s*", "is proportional to "), (r"(\w)\u00b3", r"\1 cubed"),
         (r"\u2080", " zero"), (r"\u2081", " one"), (r"\u2082", " two"), (r"\u2083", " three"), (r"\u2099", " n"), (r"\u1d62", " i"), (r"\u209c", " t"),
-        (r"\s*Available:\s*\S+", ""), (r"https?://\S+", ""), (r"~/", ""), (r"(?<!\w)--(?=\w)", ""),
+        (r"\s*Available:\s*\S+", ""), (r"https?://[^\s)]+", ""), (r"\s*\(\s*[,;.]?\s*\)", ""),
+        (r"(\w)\^\(?(-?[\d.]+)\)?", r"\1 to the \2"),                 # 2^18: "2 to the 18" (r"~/", ""), (r"(?<!\w)--(?=\w)", ""),
         (r"(?<=\w)/(?=[\w.])", " "),                                    # tools/voice/run: "tools voice run"
         (r"(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b", r" dot \1")]
 

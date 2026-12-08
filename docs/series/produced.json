@@ -1,4 +1,26 @@
 {
+ "algorhythm": {
+  "lines": {
+   "blocks": 103,
+   "films": 31,
+   "spoken": 100,
+   "words": 4876
+  },
+  "page": "orrery/docs/algorhythm-lab-report.html",
+  "page_built": "2026-12-07 22:06",
+  "ready": true
+ },
+ "analysis": {
+  "lines": {
+   "blocks": 76,
+   "films": 29,
+   "spoken": 75,
+   "words": 3665
+  },
+  "page": "orrery/docs/analysis-lab-report.html",
+  "page_built": "2026-12-07 22:05",
+  "ready": true
+ },
  "appkit-gui": {
   "check": {
    "ok": true,
@@ -36,6 +58,17 @@
   },
   "page": "orrery/docs/appkit-gui-lab-report.html",
   "page_built": "2026-12-07 20:59",
+  "ready": true
+ },
+ "balance": {
+  "lines": {
+   "blocks": 87,
+   "films": 24,
+   "spoken": 86,
+   "words": 4014
+  },
+  "page": "orrery/docs/balance-lab-report.html",
+  "page_built": "2026-12-07 22:03",
   "ready": true
  },
  "copal-machines": {
@@ -185,6 +218,15 @@
   }
  },
  "howto": {
+  "film": {
+   "made": "2026-12-07 22:06",
+   "mb": 190.7,
+   "path": "output/youtube/howto/howto-read-along.mp4",
+   "render_s": 1196,
+   "said": "/Users/user/code/orrery/output/youtube/howto/howto-read-along.mp4: 74:36, 34 films played, 186268 KB (the page 70715 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 198 blocks spoken, latest 0.00s late)",
+   "seconds": 4477.6
+  },
+  "film_error": null,
   "lines": {
    "blocks": 134,
    "films": 34,
@@ -192,7 +234,7 @@
    "words": 6257
   },
   "page": "orrery/docs/howto-lab-report.html",
-  "page_built": "2026-12-07 21:42",
+  "page_built": "2026-12-07 21:46",
   "ready": true
  },
  "jaguaribe-clock": {
@@ -342,6 +384,25 @@
   "ready": true
  },
  "the-net": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/the-net/the-net-sheet.png",
+   "text": "the-net-read-along.mp4: ok\n        51:31, 1280x720 at 15 frames a second, h264 yuv420p, 134.4 MB, 348 kbit/s\n        contact sheet, a frame every 103.0 s: /Users/user/code/orrery/output/youtube/the-net/the-net-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 21:43",
+   "mb": 134.4,
+   "path": "output/youtube/the-net/the-net-read-along.mp4",
+   "render_s": 770,
+   "said": "/Users/user/code/orrery/output/youtube/the-net/the-net-read-along.mp4: 51:30, 22 films played, 131231 KB (the page 53791 px, 180 words a minute, read by kokoro:af_heart (tables tinyvoca:nm2, figures kokoro:bf_emma): 139 blocks spoken, latest 0.00s late)",
+   "seconds": 3091.3
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 5,
+   "text": "voice: heard 139 lines, 5.4% of words wrong overall; 5 lines over 25%\n   57.1% at   38.4s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   33.3% at 2841.4s  said: two p richeson claude code where the tank looks attention a locked generation a world for every tank orrery docs attention lab report dot md four december two thousand twenty six fourth edition\n                       heard: two p rich essen claude code where the tank looks attention a locked generation a world for every tank oridocks attentionlabreport md for december two thousand twenty six four th edition\n   29.7% at 2888.2s  said: five p richeson claude code halfway to one net the generations timed the walls mended a gpu champion at tread cores wheel orrery docs one net mid lab report dot md three december two thousand twenty six\n                       heard: five p richardson claude code halfway to one net the generations timed the walls mended a gpu champion at treadcores wheel orarydocs onenetmidlabreport md three december two thousand twenty six\n   26.7% at   42.9s  said: the von glurt seal of approval von glurt approved seven december two thousand twenty six\n                       heard: the vongluati seal of approval vongluati approved seven december two thousand twenty six\n   25.7% at 2826.2s  said: one p richeson claude code the orrery q process a fleet two learners a warm room traced from the outside in orrery docs orrery queue lab report dot md nin",
+   "wrong_pct": 5.4
+  },
   "lines": {
    "blocks": 101,
    "films": 22,

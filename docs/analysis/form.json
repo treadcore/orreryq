@@ -1,0 +1,1507 @@
+{
+ "name": "analysis",
+ "category": "the-brain",
+ "series_title": "Five Views of a Growing Brain",
+ "one_line": "How a fleet's own records become a terrain, a spectrogram, matrix tables and a sensor compass, and why each only says where to look.",
+ "prereqs": [
+  "algorhythm",
+  "brain-versions"
+ ],
+ "keywords": [
+  "fitness landscape",
+  "kernel regression",
+  "singular value decomposition",
+  "stable rank",
+  "weight norm growth",
+  "sensor map",
+  "visual analytics"
+ ],
+ "tldr": "From 1430 past reads, the terrain shows no hill above today's defaults and one interior maximum, at −0.183; the shipped net's first layer has 85% of its entries near zero, and the plain champions' weight norm grew from 118 to 563. These views say where to look; only a census proves a change.",
+ "question": "What can a fleet's own records show about the shape of its search and about what its game brain has become, and how far can each view be trusted?",
+ "summary": "Five analysis views were added to the console, all computed from existing records, with no new games and no added dependencies. The terrain, a precision-weighted Gaussian-kernel average of 1430 census reads with a constant that shrinks thin ground toward zero, shows no local maximum above today's defaults on six dial pairs: the height never exceeded +0.062, the one interior maximum, kite_in by castle_inside, stands at −0.183 with support 78, and lowering longshot_every and kite_in together costs up to about 6.7 points a seat. Shrinkage, an untested additive correction and reads that cluster where the search went make the absence of a peak weak evidence. Across 1091 plain champions the weight norm grew from 118.2 to 563.1, and across 45 hybrid champions from 14.3 to 58.3, with the first and last nets nearly unrelated in direction (cosines 0.27 and 0.02); that this growth produced skill is not shown. The shipped net's first layer, 143 by 64, has 85% of its entries near zero, a stable rank of 3.4 and an effective rank of 58. The hint inputs are the faintest group, at a mean norm of 0.38. Three follow-ups need games: a census at the interior maximum, a test of norm against strength, and an occlusion census of the sensor groups.",
+ "passes": [
+  {
+   "text": "A team of computers plays a tank game over and over, looking for a better way for the tank to think. Most of the time they ask just one thing: is this new way better than the old one? Paul wanted to see more than yes or no. So we made five new pictures, all from games already played. One is a map of hills, where high ground means the tank did better. One shows the tank's brain growing, a stripe for each new champion. One looks inside the brain's tables of numbers. One shows what the tank can hear, drawn like its own compass. And one shows the computers' work on its way. The map had no hill higher than where the tank stands now, and the brain's numbers had grown much bigger, but bigger is not the same as better. The pictures show where to look; only more games can prove it.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five pictures from games already played",
+     "caption": "The big picture: computers play the game, every game is written down, and five pictures from those records show where to look.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Computers play tank games"
+      },
+      {
+       "icon": "document",
+       "label": "Every game written down"
+      },
+      {
+       "icon": "chart",
+       "label": "Five pictures from the records"
+      },
+      {
+       "icon": "search",
+       "label": "They show where to look"
+      },
+      {
+       "icon": "dice",
+       "label": "Only more games prove it"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after: more than yes or no",
+     "caption": "A second picture: before, the computers asked only whether a new brain was better; now they also see the land, the growth and the senses.",
+     "panels": [
+      {
+       "icon": "scale",
+       "label": "Before: better or not?"
+      },
+      {
+       "icon": "map",
+       "label": "Now: the hills around today"
+      },
+      {
+       "icon": "graph",
+       "label": "How the brains grew"
+      },
+      {
+       "icon": "eye",
+       "label": "What the tank hears"
+      },
+      {
+       "icon": "check",
+       "label": "Then games decide"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The fleet judges a candidate brain by a census: paired games against today's settings, on shared seeds, giving a gain in points a seat. Orrery, the console that runs the fleet, now also reads the records it already has in five ways, with no new games. The Terrain tab maps the gain over pairs of dials from 1430 past reads: no hill rises above today's defaults, and the one interior maximum stands at −0.183. The Spectrum tab follows the nets across champions: in 1091 plain champions, the weight norm grew from 118 to 563. The Matrices tab reads each layer of the shipped net: 85% of the first layer's entries are near zero. The Senses tab draws what the first layer hears, as the tank's own compass, and the hints are the faintest. The Fleet tab draws the road to main. Each view says where to look; only a census proves a change.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the analysis views, and for what",
+     "caption": "UML use cases, the outside: Paul reads the four views, the fleet's queue feeds the road to main, and the census proves a change.",
+     "system": "the console's analysis tabs",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "queue",
+       "label": "the fleet's queue",
+       "side": "right"
+      },
+      {
+       "id": "census",
+       "label": "the census",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "terrain",
+       "label": "Find local maxima"
+      },
+      {
+       "id": "grow",
+       "label": "See the nets grow"
+      },
+      {
+       "id": "matrix",
+       "label": "Read each matrix"
+      },
+      {
+       "id": "senses",
+       "label": "See what the tank hears"
+      },
+      {
+       "id": "road",
+       "label": "Show the road to main"
+      },
+      {
+       "id": "prove",
+       "label": "Prove a change"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "terrain"
+      ],
+      [
+       "paul",
+       "grow"
+      ],
+      [
+       "paul",
+       "matrix"
+      ],
+      [
+       "paul",
+       "senses"
+      ],
+      [
+       "queue",
+       "road"
+      ],
+      [
+       "census",
+       "prove"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the records to a proved change",
+     "caption": "UML activity, one level in: the records become five views, a view points to a place, and only a census there proves a change.",
+     "steps": [
+      {
+       "id": "s0",
+       "label": "",
+       "kind": "start"
+      },
+      {
+       "id": "a0",
+       "label": "the fleet's records",
+       "kind": "action"
+      },
+      {
+       "id": "a1",
+       "label": "compute five views",
+       "kind": "action"
+      },
+      {
+       "id": "a2",
+       "label": "read the pictures",
+       "kind": "action"
+      },
+      {
+       "id": "a3",
+       "label": "a place to look",
+       "kind": "action"
+      },
+      {
+       "id": "a4",
+       "label": "run a census there",
+       "kind": "action"
+      },
+      {
+       "id": "a5",
+       "label": "proved, or not",
+       "kind": "action"
+      },
+      {
+       "id": "e0",
+       "label": "",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s0",
+       "to": "a0"
+      },
+      {
+       "from": "a0",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "a3"
+      },
+      {
+       "from": "a3",
+       "to": "a4"
+      },
+      {
+       "from": "a4",
+       "to": "a5"
+      },
+      {
+       "from": "a5",
+       "to": "e0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The terrain measures a dial in doublings, x = log₂(v ÷ v₀), where v is its value in a read and v₀ is today's. On a 30 by 30 grid, its height is z = Σ kᵢ × wᵢ × dᵢ ÷ (Σ kᵢ × wᵢ + 2), where dᵢ is read i's gain, corrected for later promotions, wᵢ = 1 ÷ (sᵢ² + 0.25) is its precision weight from its standard error sᵢ, and kᵢ is a Gaussian kernel; the 2 pulls thin ground toward zero. A weight matrix with largest singular value s₁ has stable rank F² ÷ s₁², where F is its Frobenius norm; its effective rank counts the singular values above 0.01 s₁: 3.4 and 58 for the shipped first layer. Between the first champion and the last, cos θ = (a² + b² − δ²) ÷ (2 × a × b), where a and b are their norms and δ the drift between them: 0.27 for the plain lineage, 0.02 for the hybrid.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts: records, estimators and the tabs",
+     "caption": "UML components, two levels in: the ledger feeds the kernel estimator, the nets feed the singular values, and both reach the console's tabs.",
+     "system": "the console and its records",
+     "parts": [
+      {
+       "id": "ledger",
+       "label": "census ledger",
+       "sub": "1430 reads"
+      },
+      {
+       "id": "kernel",
+       "label": "kernel estimator",
+       "sub": "30 × 30 grid"
+      },
+      {
+       "id": "champs",
+       "label": "champion nets",
+       "sub": "1091 plain, 45 hybrid"
+      },
+      {
+       "id": "shipped",
+       "label": "shipped net",
+       "sub": "bc2.bin"
+      },
+      {
+       "id": "svd",
+       "label": "Jacobi SVD",
+       "sub": "pure Python"
+      },
+      {
+       "id": "tabs",
+       "label": "the console's tabs",
+       "sub": "src/analysis.rs"
+      }
+     ],
+     "links": [
+      {
+       "from": "ledger",
+       "to": "kernel",
+       "label": "gains"
+      },
+      {
+       "from": "champs",
+       "to": "svd",
+       "label": "weights"
+      },
+      {
+       "from": "shipped",
+       "to": "svd",
+       "label": "layers"
+      },
+      {
+       "from": "kernel",
+       "to": "tabs",
+       "label": "heights"
+      },
+      {
+       "from": "svd",
+       "to": "tabs",
+       "label": "spectra"
+      }
+     ],
+     "formulas": [
+      [
+       "z = Σ kᵢwᵢdᵢ ÷ (Σ kᵢwᵢ + 2)",
+       "the terrain's height at a grid point"
+      ],
+      [
+       "wᵢ = 1 ÷ (sᵢ² + 0.25)",
+       "a read's precision, from its standard error"
+      ],
+      [
+       "stable rank = (F ÷ s₁)²",
+       "Frobenius norm over the largest singular value"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A grid point, from thin ground to a proof",
+     "caption": "UML states, the innermost level: a point on the terrain is pulled to zero, then supported, then a maximum, and only then sent to a census.",
+     "states": [
+      {
+       "id": "thin",
+       "label": "Thin: pulled to zero",
+       "initial": true
+      },
+      {
+       "id": "held",
+       "label": "Supported by reads"
+      },
+      {
+       "id": "max",
+       "label": "Interior maximum"
+      },
+      {
+       "id": "census",
+       "label": "Census at the point"
+      },
+      {
+       "id": "proved",
+       "label": "Proved or refused",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "thin",
+       "to": "held"
+      },
+      {
+       "from": "held",
+       "to": "max"
+      },
+      {
+       "from": "max",
+       "to": "census"
+      },
+      {
+       "from": "census",
+       "to": "proved"
+      }
+     ],
+     "formulas": [
+      [
+       "z ≥ all 8 neighbors, support ≥ 2",
+       "the rule for a local maximum"
+      ],
+      [
+       "cos θ = (a² + b² − δ²) ÷ (2ab)",
+       "first net against last, from norms and drift"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Every view was computed on 30 October 2026 at 17:18 from records the fleet already kept, with no new games, while only one machine could be reached, so every count is a snapshot. The terrain used 1430 census reads, each usable row with at least 12 seeds and a baseline at the plain defaults, averaged on a 30 by 30 grid for six pairs of the five most-moved dials. The spectrum took up to 48 champion files, evenly spaced in time, from 1091 plain and 45 hybrid champions, and found their singular values by Jacobi rotation in pure Python. The matrix tables and the senses read the three layers of the shipped net, bc2.bin; the fleet's counts came from the queue. No reading was repeated, so how these numbers vary between runs was not measured.",
+  "table": {
+   "head": [
+    "View",
+    "What was read",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Terrain",
+     "Highest point over six dial pairs, from 1430 reads",
+     "+0.062"
+    ],
+    [
+     "Terrain",
+     "The one interior maximum, kite_in by castle_inside, support 78",
+     "−0.183"
+    ],
+    [
+     "Terrain",
+     "Lowering longshot_every and kite_in together",
+     "costs up to about 6.7 points a seat"
+    ],
+    [
+     "Spectrum",
+     "Weight norm, first to last: plain (1091 champions), hybrid (45)",
+     "118.2 to 563.1; 14.3 to 58.3"
+    ],
+    [
+     "Spectrum",
+     "Cosine, first net to last: plain, hybrid",
+     "0.27; 0.02"
+    ],
+    [
+     "Matrices",
+     "First layer of bc2.bin, 143 × 64: near zero, stable rank, effective rank",
+     "85%; 3.4; 58 of 64"
+    ],
+    [
+     "Senses",
+     "Mean first-layer weight norm: strongest and faintest group",
+     "Air 8.36; Hints 0.38"
+    ],
+    [
+     "Fleet",
+     "Road to main: waiting, reading on, dropped, passed, held-out, promoted",
+     "38, 38, 43, 9, 2, 5"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Stable rank of each layer of the shipped net",
+    "caption": "Test data: each layer's stable rank, a few strong directions, against effective ranks of 58, 58 and 47.",
+    "unit": "stable rank",
+    "bars": [
+     {
+      "label": "Layer 1",
+      "value": 3.4,
+      "note": "effective 58 of 64"
+     },
+     {
+      "label": "Layer 2",
+      "value": 6.3,
+      "note": "effective 58 of 64"
+     },
+     {
+      "label": "Layer 3",
+      "value": 4.8,
+      "note": "effective 47 of 47"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "How much of a gain the terrain keeps",
+    "caption": "A simulation of the report's estimator: the share of a gain the terrain keeps as the weight of nearby reads grows; at two, half.",
+    "x_label": "W, the sum of kernel times precision",
+    "y_label": "share kept, W ÷ (W + 2)",
+    "series": [
+     {
+      "label": "W ÷ (W + 2)",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0.2
+       ],
+       [
+        1,
+        0.333
+       ],
+       [
+        2,
+        0.5
+       ],
+       [
+        4,
+        0.667
+       ],
+       [
+        8,
+        0.8
+       ],
+       [
+        16,
+        0.889
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is not a simulation: it is a replay of the stable ranks in Table II of the report, with each layer's effective rank beside it. Fig. T2 is computed, not measured: it runs the terrain's estimator, z = Σ kᵢ × wᵢ × dᵢ ÷ (Σ kᵢ × wᵢ + 2), forward for ground where every nearby read has the same gain d. Then z = d × W ÷ (W + 2), where W, the sum of kᵢ × wᵢ, is the weight of the reads near the point, kᵢ their kernel and wᵢ their precision. It shows how the constant 2 holds a thinly supported hill down: at W = 2, half the gain is kept; at W = 16, about 0.89 of it."
+ },
+ "sections": [
+  {
+   "heading": "I. Introduction",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What a census answers, and what it does not",
+     "caption": "The big picture of Section I: a census says whether a candidate is better, and says little about the shape of the search.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "A candidate brain"
+      },
+      {
+       "icon": "dice",
+       "label": "Paired games, shared seeds"
+      },
+      {
+       "icon": "scale",
+       "label": "Gain a seat, and its error"
+      },
+      {
+       "icon": "check",
+       "label": "Better or not: answered"
+      },
+      {
+       "icon": "map",
+       "label": "The shape: unseen"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The road a candidate survives",
+     "caption": "UML activity of the promotion road: a census, a sequential read, a held-out read and a families gate, then promoted.",
+     "steps": [
+      {
+       "id": "s0",
+       "label": "",
+       "kind": "start"
+      },
+      {
+       "id": "a0",
+       "label": "a candidate",
+       "kind": "action"
+      },
+      {
+       "id": "a1",
+       "label": "census: paired games",
+       "kind": "action"
+      },
+      {
+       "id": "a2",
+       "label": "sequential read",
+       "kind": "action"
+      },
+      {
+       "id": "a3",
+       "label": "held-out read",
+       "kind": "action"
+      },
+      {
+       "id": "a4",
+       "label": "families gate",
+       "kind": "action"
+      },
+      {
+       "id": "a5",
+       "label": "promoted",
+       "kind": "action"
+      },
+      {
+       "id": "e0",
+       "label": "",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s0",
+       "to": "a0"
+      },
+      {
+       "from": "a0",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "a3"
+      },
+      {
+       "from": "a3",
+       "to": "a4"
+      },
+      {
+       "from": "a4",
+       "to": "a5"
+      },
+      {
+       "from": "a5",
+       "to": "e0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Prior Work",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five kinds of prior work",
+     "caption": "The big picture of Section II: landscape surveys, optima networks, loss surfaces, weight spectra and occlusion maps.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "Landscape surveys"
+      },
+      {
+       "icon": "network",
+       "label": "Local optima networks"
+      },
+      {
+       "icon": "graph",
+       "label": "Loss surfaces"
+      },
+      {
+       "icon": "wave",
+       "label": "Weight spectra"
+      },
+      {
+       "icon": "eye",
+       "label": "Occlusion maps"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "A form borrowed from each",
+     "caption": "UML components of what was borrowed: landscapes give the terrain, singular values give the spectrum, and occlusion gives the senses, as weights.",
+     "system": "prior work and the views",
+     "parts": [
+      {
+       "id": "land",
+       "label": "Landscape analysis",
+       "sub": "Pitzer, Malan, Li"
+      },
+      {
+       "id": "sv",
+       "label": "Singular values",
+       "sub": "Martin, Mahoney"
+      },
+      {
+       "id": "occ",
+       "label": "Occlusion",
+       "sub": "Zeiler, Fergus"
+      },
+      {
+       "id": "terrain",
+       "label": "Terrain",
+       "sub": "from past reads"
+      },
+      {
+       "id": "spec",
+       "label": "Spectrum, Matrices",
+       "sub": "rank, not frequency"
+      },
+      {
+       "id": "senses",
+       "label": "Senses",
+       "sub": "weights only"
+      }
+     ],
+     "links": [
+      {
+       "from": "land",
+       "to": "terrain"
+      },
+      {
+       "from": "sv",
+       "to": "spec"
+      },
+      {
+       "from": "occ",
+       "to": "senses"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Method",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five views from records already kept",
+     "caption": "The big picture of Section III: each view comes from a record the fleet already holds, with no new games.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "Terrain: census reads"
+      },
+      {
+       "icon": "wave",
+       "label": "Spectrum: champions in time"
+      },
+      {
+       "icon": "list",
+       "label": "Matrices: the shipped net"
+      },
+      {
+       "icon": "target",
+       "label": "Senses: a compass"
+      },
+      {
+       "icon": "queue",
+       "label": "Fleet: the queue"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From records to pictures",
+     "caption": "UML activity of the method: usable records are chosen, the numbers computed, the pictures drawn, and each says where to look.",
+     "steps": [
+      {
+       "id": "s0",
+       "label": "",
+       "kind": "start"
+      },
+      {
+       "id": "a0",
+       "label": "existing records",
+       "kind": "action"
+      },
+      {
+       "id": "a1",
+       "label": "keep usable rows and files",
+       "kind": "action"
+      },
+      {
+       "id": "a2",
+       "label": "kernel average, singular values",
+       "kind": "action"
+      },
+      {
+       "id": "a3",
+       "label": "draw terrain, heat maps, disc",
+       "kind": "action"
+      },
+      {
+       "id": "a4",
+       "label": "a place to look",
+       "kind": "action"
+      },
+      {
+       "id": "e0",
+       "label": "",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s0",
+       "to": "a0"
+      },
+      {
+       "from": "a0",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "a3"
+      },
+      {
+       "from": "a3",
+       "to": "a4"
+      },
+      {
+       "from": "a4",
+       "to": "e0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The fitness terrain",
+   "after": "Here d_i is the read's gain",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The terrain's estimator, part by part",
+     "caption": "UML components of the estimator: each read is weighted by its precision and its distance, and the added two pulls thin ground toward zero.",
+     "parts": [
+      {
+       "id": "read",
+       "label": "a ledger read",
+       "sub": "gain dᵢ"
+      },
+      {
+       "id": "prec",
+       "label": "precision",
+       "sub": "weight wᵢ"
+      },
+      {
+       "id": "kern",
+       "label": "Gaussian kernel",
+       "sub": "kᵢ"
+      },
+      {
+       "id": "z",
+       "label": "height z",
+       "sub": "shrunk by + 2"
+      },
+      {
+       "id": "max",
+       "label": "local maximum",
+       "sub": "support ≥ 2"
+      }
+     ],
+     "links": [
+      {
+       "from": "read",
+       "to": "prec"
+      },
+      {
+       "from": "prec",
+       "to": "kern"
+      },
+      {
+       "from": "kern",
+       "to": "z"
+      },
+      {
+       "from": "z",
+       "to": "max"
+      }
+     ],
+     "formulas": [
+      [
+       "z = Σ kᵢwᵢdᵢ ÷ (Σ kᵢwᵢ + 2)",
+       "a precision- and kernel-weighted mean, shrunk"
+      ],
+      [
+       "x = log₂(v ÷ v₀), within ±2.5",
+       "a dial in doublings from today's value"
+      ],
+      [
+       "h = max(0.15, wider axis ÷ 10)",
+       "the kernel's bandwidth, in doublings"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The weight spectrogram",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The spectrogram's parts",
+     "caption": "UML components of the spectrogram: champion files become columns of singular values and lines of norm and drift; promotions become a heat map.",
+     "parts": [
+      {
+       "id": "files",
+       "label": "champion files",
+       "sub": "up to 48"
+      },
+      {
+       "id": "jac",
+       "label": "Jacobi rotation",
+       "sub": "32 × 32 layer"
+      },
+      {
+       "id": "cols",
+       "label": "spectrogram",
+       "sub": "a column each"
+      },
+      {
+       "id": "lines",
+       "label": "norm and drift",
+       "sub": "whole net"
+      },
+      {
+       "id": "proms",
+       "label": "promotions",
+       "sub": "each dial"
+      },
+      {
+       "id": "heat",
+       "label": "dial heat map",
+       "sub": "in doublings"
+      }
+     ],
+     "links": [
+      {
+       "from": "files",
+       "to": "jac"
+      },
+      {
+       "from": "jac",
+       "to": "cols"
+      },
+      {
+       "from": "files",
+       "to": "lines"
+      },
+      {
+       "from": "proms",
+       "to": "heat"
+      }
+     ],
+     "formulas": [
+      [
+       "norm = |w(t)|",
+       "the size of champion t's whole net"
+      ],
+      [
+       "drift = |w(t) − w(0)|",
+       "its distance from the first champion"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Matrix tables and their transform",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Three layers, and the map they make",
+     "caption": "UML components of the matrix tables: three layers, and their product, a linear map from senses to outputs that ignores the activations.",
+     "parts": [
+      {
+       "id": "w1",
+       "label": "W1",
+       "sub": "143 × 64"
+      },
+      {
+       "id": "w2",
+       "label": "W2",
+       "sub": "64 × 64"
+      },
+      {
+       "id": "w3",
+       "label": "W3",
+       "sub": "64 × 47"
+      },
+      {
+       "id": "prod",
+       "label": "W3 W2 W1",
+       "sub": "senses to outputs"
+      },
+      {
+       "id": "grid",
+       "label": "group grid",
+       "sub": "groups by outputs"
+      }
+     ],
+     "links": [
+      {
+       "from": "w1",
+       "to": "prod"
+      },
+      {
+       "from": "w2",
+       "to": "prod"
+      },
+      {
+       "from": "w3",
+       "to": "prod"
+      },
+      {
+       "from": "prod",
+       "to": "grid"
+      }
+     ],
+     "formulas": [
+      [
+       "stable rank = (F ÷ s₁)²",
+       "F the Frobenius norm, s₁ the largest value"
+      ],
+      [
+       "effective rank = count of sᵢ > 0.01 s₁",
+       "directions above the 1% line"
+      ],
+      [
+       "near zero: |entry| < 1% of the largest",
+       "the share of entries that are faint"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The senses and the fleet",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The senses as the tank has them",
+     "caption": "The senses drawn as the tank's compass, forward at the top, a ring per channel, and the fleet drawn as boxes and arrows.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "8 sectors, forward on top"
+      },
+      {
+       "icon": "loop",
+       "label": "A ring per channel: 11"
+      },
+      {
+       "icon": "sun",
+       "label": "Lit by weight norm"
+      },
+      {
+       "icon": "thermometer",
+       "label": "The rest: instruments"
+      },
+      {
+       "icon": "network",
+       "label": "Fleet: boxes and arrows"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Results",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One reading, one moment",
+     "caption": "The big picture of Section IV: one reading on the evening of 30 October, with one machine reached, so every count is a snapshot.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "30 October, 17:18"
+      },
+      {
+       "icon": "server",
+       "label": "One machine reached"
+      },
+      {
+       "icon": "camera",
+       "label": "The counts: a snapshot"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Five tabs, and what each showed first",
+     "caption": "The five results: no hill above today, norms grown, most first-layer entries near zero, the hints faintest, and five promoted.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "Terrain: no hill above today"
+      },
+      {
+       "icon": "graph",
+       "label": "Spectrum: norm 118 to 563"
+      },
+      {
+       "icon": "list",
+       "label": "Matrices: 85% near zero"
+      },
+      {
+       "icon": "eye",
+       "label": "Senses: hints faintest"
+      },
+      {
+       "icon": "queue",
+       "label": "Fleet: 5 promoted"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Terrain",
+   "after": "*Fig. 1. Gain over today's defaults",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "How to read the terrain",
+     "caption": "How to read Figure 1: the ring is today's defaults, height is the gain, the bright corner is the floor, and red is loss.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "The ring: today's defaults"
+      },
+      {
+       "icon": "map",
+       "label": "Height: gain over today"
+      },
+      {
+       "icon": "flag",
+       "label": "Bright corner: the floor"
+      },
+      {
+       "icon": "flame",
+       "label": "Red is loss"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Growth",
+   "after": "| Champions | 1091 | 45 |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Weight norm, first champion and last",
+     "caption": "Table I's norms: the plain lineage, over 1091 champions, from 118.2 to 563.1; the hybrid, over 45, from 14.3 to 58.3.",
+     "unit": "norm",
+     "bars": [
+      {
+       "label": "Plain, first",
+       "value": 118.2,
+       "note": "118.2"
+      },
+      {
+       "label": "Plain, last",
+       "value": 563.1,
+       "note": "563.1"
+      },
+      {
+       "label": "Hybrid, first",
+       "value": 14.3,
+       "note": "14.3"
+      },
+      {
+       "label": "Hybrid, last",
+       "value": 58.3,
+       "note": "58.3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The matrices",
+   "after": "| 1 | 143 × 64 |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Entries near zero, by layer",
+     "caption": "Table II's last column: the share of entries under one percent of the largest, falling from the first layer to the last.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Layer 1",
+       "value": 85,
+       "note": "143 by 64"
+      },
+      {
+       "label": "Layer 2",
+       "value": 39,
+       "note": "64 by 64"
+      },
+      {
+       "label": "Layer 3",
+       "value": 15,
+       "note": "64 by 47"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The senses",
+   "after": "| Air | 8.36 |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Mean first-layer weight norm, by group",
+     "caption": "Table III drawn: air is the strongest group and the hints the faintest, at 0.38.",
+     "unit": "mean norm",
+     "bars": [
+      {
+       "label": "Air",
+       "value": 8.36
+      },
+      {
+       "label": "Body",
+       "value": 5.68
+      },
+      {
+       "label": "Compass",
+       "value": 3.6
+      },
+      {
+       "label": "Navigation",
+       "value": 3.57
+      },
+      {
+       "label": "Contacts",
+       "value": 2.9
+      },
+      {
+       "label": "Shells",
+       "value": 2.2
+      },
+      {
+       "label": "Hints",
+       "value": 0.38
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. The fleet",
+   "after": "*Fig. 5. How the new fleet orchestrates",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A candidate's states on the road to main",
+     "caption": "UML states of a candidate on the road: waiting on a first read, reading on, passed or dropped, waiting on a held-out read, promoted.",
+     "states": [
+      {
+       "id": "wait",
+       "label": "Waiting: first read",
+       "initial": true
+      },
+      {
+       "id": "read",
+       "label": "Reading on"
+      },
+      {
+       "id": "drop",
+       "label": "Dropped",
+       "final": true
+      },
+      {
+       "id": "pass",
+       "label": "Passed"
+      },
+      {
+       "id": "held",
+       "label": "Waiting: held-out read"
+      },
+      {
+       "id": "prom",
+       "label": "Promoted",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "wait",
+       "to": "read"
+      },
+      {
+       "from": "read",
+       "to": "drop"
+      },
+      {
+       "from": "read",
+       "to": "pass"
+      },
+      {
+       "from": "pass",
+       "to": "held"
+      },
+      {
+       "from": "held",
+       "to": "prom"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Limits",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five limits on what the views say",
+     "caption": "The big picture of Section V: the terrain's biases, numerical care, linear readings, lineages not ranked, and one snapshot.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "Any peak needs a census"
+      },
+      {
+       "icon": "wrench",
+       "label": "Numerical care"
+      },
+      {
+       "icon": "graph",
+       "label": "Linear: no activations"
+      },
+      {
+       "icon": "scale",
+       "label": "Lineages not ranked"
+      },
+      {
+       "icon": "camera",
+       "label": "One snapshot"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The singular-value routine, fixed",
+     "caption": "UML activity of the numerical fix: the first routine stopped too early and read too many values; now it runs to convergence.",
+     "steps": [
+      {
+       "id": "s0",
+       "label": "",
+       "kind": "start"
+      },
+      {
+       "id": "a0",
+       "label": "first routine: five sweeps",
+       "kind": "action"
+      },
+      {
+       "id": "a1",
+       "label": "rank 48 from 47 outputs",
+       "kind": "action"
+      },
+      {
+       "id": "a2",
+       "label": "now the smaller Gram matrix",
+       "kind": "action"
+      },
+      {
+       "id": "a3",
+       "label": "run to convergence",
+       "kind": "action"
+      },
+      {
+       "id": "a4",
+       "label": "known answers on tests",
+       "kind": "action"
+      },
+      {
+       "id": "e0",
+       "label": "",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s0",
+       "to": "a0"
+      },
+      {
+       "from": "a0",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "a3"
+      },
+      {
+       "from": "a3",
+       "to": "a4"
+      },
+      {
+       "from": "a4",
+       "to": "e0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Conclusion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Records hold more than verdicts",
+     "caption": "The big picture of Section VI: for no added games, the console shows the terrain, the growth, the matrices and the senses.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "The fleet's records"
+      },
+      {
+       "icon": "chart",
+       "label": "Four new views"
+      },
+      {
+       "icon": "check",
+       "label": "No added games"
+      },
+      {
+       "icon": "search",
+       "label": "Three questions raised"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Three follow-ups only games can answer",
+     "caption": "UML use cases of what comes next: Paul chooses and the fleet plays a census at the maximum, a norm test and an occlusion census.",
+     "system": "the next censuses",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "max",
+       "label": "Census at the maximum"
+      },
+      {
+       "id": "norm",
+       "label": "Norm against strength"
+      },
+      {
+       "id": "occ",
+       "label": "Occlusion census, hints first"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "max"
+      ],
+      [
+       "paul",
+       "norm"
+      ],
+      [
+       "paul",
+       "occ"
+      ],
+      [
+       "fleet",
+       "max"
+      ],
+      [
+       "fleet",
+       "norm"
+      ],
+      [
+       "fleet",
+       "occ"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "the hybrid's almost orthogonal.",
+   "note": "The norm grew about fourfold in the hybrid lineage, 58.3 ÷ 14.3 = 4.08, but nearly fivefold in the plain one, 563.1 ÷ 118.2 = 4.76."
+  },
+  {
+   "find": "and no input is fully silent.",
+   "note": "Against the next faintest group, Shells at 2.20, the hints' 0.38 is a factor of 5.8, short of ten; against the mean of the other six groups, 4.385, it is a factor of 11.5."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "The fleet evaluates a candidate by a census",
+   "done": "what a census answers, and what it misses",
+   "next": "the views the operator asked for",
+   "icon": "eye"
+  },
+  {
+   "after": "Fitness landscape analysis treats a search space",
+   "done": "five kinds of prior work",
+   "next": "what we borrow, and three differences",
+   "icon": "book"
+  },
+  {
+   "after": "Reads were taken against whatever the defaults were",
+   "done": "the estimate, brought to one baseline",
+   "next": "how the surface is drawn",
+   "icon": "map"
+  },
+  {
+   "after": "Across all six pairs the height never exceeded",
+   "done": "no hill above today's defaults",
+   "next": "why that does not prove a summit",
+   "icon": "search"
+  }
+ ],
+ "update": "Later work changed this story in four places. Also on 30 October, *Too Many Shots* changed the game (version 3) and moved castle_inside's default from 6.53 to 2, where a decree now holds it: the one interior maximum found here, at castle_inside 9.23, stands on a dial the search no longer moves. On 1 November, *A Terrain for Each Dataset* rebuilt the Terrain tab, which by then drew on 76 to 109 reads, from rows that mostly carried no commit and a ledger that stopped on 28 October, with heights set by the gains promotions claimed; it now reads 2,675 reads from every census's own directory, counts on a pair only the reads that moved one of its two dials, and draws sixteen datasets. On 3 December the brain's version 2 was declared, one net for the CPU and the cards, and from 4 December the tank reads 71 senses through two layers of 48, not the shipped net's 143 inputs (*The Net, Explained*, 7 December). And on 4 December, *Where the Tank Looks* took up two of Section VI's follow-ups for a later net, M0083: its weights grew as mutation alone would grow them, so their sizes do not say which senses it uses, and its sense census measured that instead, by taking each group of senses away."
+}

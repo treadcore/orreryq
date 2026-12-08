@@ -1,0 +1,1109 @@
+{
+ "name": "balance",
+ "category": "the-game",
+ "series_title": "Too Many Shots: Ammunition, Walls, Castles",
+ "one_line": "Why cutting ammunition and adding walls barely reduced the shooting in treadcore, why almost every shot was a mortar, and what a slower mortar did instead.",
+ "prereqs": [
+  "treadcore-playtest",
+  "treadcore-fleet"
+ ],
+ "keywords": [
+  "game balance",
+  "ammunition supply",
+  "line of sight",
+  "reward shaping",
+  "mortar reload",
+  "paired standard error",
+  "real-time strategy"
+ ],
+ "tldr": "Less depot supply, walls, a castle limit and trip rewards cut shots only from 5.53 to 4.72 a tank-minute (1.9 standard errors, just under the bar of two), while strike drone hits rose from 63 to 95, and about 99% of shots were mortars. A 12-second mortar reload then halved shots to 2.74, with more strikes and more tanks destroyed.",
+ "question": "Can less ammunition, walls and castle limits answer an operator's complaint of too many shots in a tank game, and if not, what does?",
+ "summary": "An operator watching bot matches of treadcore, a tank game, reported too many shots. Game 3 answered with supply, walls and scoring: depots now make one item a second, shared, with a store of 20 of each kind, in place of an unlimited two shells and two drones a second per tank; a tank in a castle takes half damage from drones; each turret past two within 12 tiles adds half a reload to all; new rewards pay for full sorties, low returns, rotation between bases and standing castles; and a new sensor names the best base. Over eight 8-minute matches of 16 tanks on one map, naval, on the same seeds, shots fell from 5.53 to 4.72 per tank-minute: a drop of 0.80 with a paired standard error of 0.42, or 1.9 standard errors, just under the project's bar of two. Strike drone hits rose from 63 to 95 a match, 2.5 standard errors. About 99% of shots are indirect, which walls do not stop, and 20 pillboxes could supply up to 2 shells a second against about 1.7 from ten depots. The operator then chose a longer mortar reload: at 12 s, shots halved to 2.74 a tank-minute, but strike hits rose to 100 and tanks destroyed to 41, from 63 and 29 in the old game. With both new plans on as well, shots fell to 1.88 and strike hits rose to 170. No census has read these changes, and no person has played them.",
+ "passes": [
+  {
+   "text": "Little tanks drive around a map and shoot at each other, and computers drive them all. Someone watching said: too much shooting! So we changed the game. The places where tanks fill up on shells, the depots, now hand out less, and everyone shares. A tank hiding inside its castle walls gets hurt less by the flying drones. Tanks get prizes for good trips out and back. Then we counted the shots. There were a few fewer, but not enough to be sure, and the drones hit more. Almost every shot was a lob, which flies over walls, so walls could not stop it. So we made the lobbing gun wait longer between shots. That cut the shots in half, but the drones got busier. Next, a real person needs to play it and say whether it is fun.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Too many shots, and what we tried",
+     "caption": "The big picture: too many shots, so the depots give less, walls guard the castle, good trips earn prizes, and shots fell a little.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Someone sees too many shots"
+      },
+      {
+       "icon": "box",
+       "label": "The depots give less"
+      },
+      {
+       "icon": "shield",
+       "label": "Walls guard the castle"
+      },
+      {
+       "icon": "trophy",
+       "label": "Prizes for good trips"
+      },
+      {
+       "icon": "chart",
+       "label": "Shots: only a few fewer"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Why walls were not enough",
+     "caption": "A second picture: almost every shot is a lob that walls cannot stop, so the lobbing gun waits longer, and the shots halve.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "Almost every shot is a lob"
+      },
+      {
+       "icon": "cross",
+       "label": "Walls cannot stop a lob"
+      },
+      {
+       "icon": "clock",
+       "label": "The lobbing gun waits longer"
+      },
+      {
+       "icon": "check",
+       "label": "Half the shots, busier drones"
+      },
+      {
+       "icon": "person",
+       "label": "A person must play it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties are in this story. The operator, Paul, watched bot matches, named the levers and chose the rules; Claude wrote the code and ran the measurements; the rule brain drives every tank; and the fleet's search tunes the brain's numbers by the score each seat earns. Game 3 made depots make one item a second for all who draw on them, gave a tank in a castle half damage from drones, slowed a castle's guns past two, and paid new rewards for whole supply trips, rotation and standing castles. We played eight 8-minute matches of 16 tanks on one map, old game and new, on the same seeds, and counted. Shots fell 15%, too little to be sure, and strike drone hits rose by about half. Nearly every shot was a mortar, which walls do not stop. So the operator lengthened the mortar's reload: at 12 s, shots halved, but strikes and kills rose.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the game's balance, and for what",
+     "caption": "UML use cases, the outside: the operator, Claude, the rule brain and the fleet's search, and what each uses game 3 for.",
+     "system": "treadcore, game 3",
+     "actors": [
+      {
+       "id": "op",
+       "label": "the operator",
+       "side": "left"
+      },
+      {
+       "id": "cl",
+       "label": "Claude",
+       "side": "left"
+      },
+      {
+       "id": "br",
+       "label": "the rule brain",
+       "side": "right"
+      },
+      {
+       "id": "se",
+       "label": "the fleet's search",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "watch",
+       "label": "Watch bot matches"
+      },
+      {
+       "id": "rules",
+       "label": "Choose the rules"
+      },
+      {
+       "id": "count",
+       "label": "Count shots, 8 seeds"
+      },
+      {
+       "id": "drive",
+       "label": "Drive to the best base"
+      },
+      {
+       "id": "fire",
+       "label": "Fire shells and drones"
+      },
+      {
+       "id": "score",
+       "label": "Select by score"
+      }
+     ],
+     "links": [
+      [
+       "op",
+       "watch"
+      ],
+      [
+       "op",
+       "rules"
+      ],
+      [
+       "cl",
+       "count"
+      ],
+      [
+       "br",
+       "drive"
+      ],
+      [
+       "br",
+       "fire"
+      ],
+      [
+       "se",
+       "score"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From too many shots to a slower mortar",
+     "caption": "UML activity, one level in: game 3's levers, a count over eight seeds, the bar of two standard errors, and then the mortar's price.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Too many shots",
+       "kind": "start"
+      },
+      {
+       "id": "g",
+       "label": "Game 3: supply, walls, rewards",
+       "kind": "action"
+      },
+      {
+       "id": "m",
+       "label": "Count 8 seeds",
+       "sub": "old against game 3",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Two standard errors?",
+       "kind": "decision"
+      },
+      {
+       "id": "y",
+       "label": "Read as established",
+       "kind": "action"
+      },
+      {
+       "id": "n",
+       "label": "Price the mortar",
+       "sub": "8 s, then 12 s",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "y",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "n",
+       "label": "no: 1.9"
+      },
+      {
+       "from": "y",
+       "to": "e"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ],
+     "note": "Next, either way: a census of game 4, and a person plays it."
+    }
+   ]
+  },
+  {
+   "text": "Shots are a rate, r = N ÷ (n × T): N shots in a match of n = 16 tanks over T = 8 minutes. A change is read as z = Δ ÷ SE, where Δ is the mean paired difference over the 8 seeds and SE its standard error: shots give 0.80 ÷ 0.42, about 1.9, under the bar of 2; strike hits 32 ÷ 13, about 2.5. Supply adds rates: 20 pillboxes at one shell in 10 s give 2 shells a second; ten depots at one item a second, round six kinds, give 10 ÷ 6, about 1.7. The hit rate h = hits ÷ shots stays between 0.26 and 0.31, so a 12-second reload cuts r to 2.74 without better aim. Shaping F = γP(s₁) − P(s₀), with P a potential over states, s₀ and s₁ the states before and after a step and γ the discount, leaves the best policy unchanged; these rewards are not of that form, so they can be farmed.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The game, the brain, the ledger and the search",
+     "caption": "UML components, two levels in: the simulator, the best-base sense, the rule brain, the transform, the ledger and the search.",
+     "system": "treadcore and orrery",
+     "parts": [
+      {
+       "id": "sim",
+       "label": "simulator",
+       "sub": "rules.rs"
+      },
+      {
+       "id": "front",
+       "label": "best base, lines",
+       "sub": "front.rs"
+      },
+      {
+       "id": "brain",
+       "label": "rule brain",
+       "sub": "home_pick"
+      },
+      {
+       "id": "tf",
+       "label": "transform",
+       "sub": "153 inputs"
+      },
+      {
+       "id": "led",
+       "label": "ledger",
+       "sub": "ledger.rs"
+      },
+      {
+       "id": "search",
+       "label": "fleet's search",
+       "sub": "plans/treadcore.py"
+      }
+     ],
+     "links": [
+      {
+       "from": "sim",
+       "to": "front",
+       "label": "bases"
+      },
+      {
+       "from": "front",
+       "to": "brain",
+       "label": "best base"
+      },
+      {
+       "from": "front",
+       "to": "tf",
+       "label": "4 inputs"
+      },
+      {
+       "from": "sim",
+       "to": "led",
+       "label": "events"
+      },
+      {
+       "from": "led",
+       "to": "search",
+       "label": "score"
+      },
+      {
+       "from": "search",
+       "to": "brain",
+       "label": "weights"
+      }
+     ],
+     "formulas": [
+      [
+       "r = N ÷ (n × T)",
+       "shots a tank-minute; n = 16 tanks, T = 8 min"
+      ],
+      [
+       "z = Δ ÷ SE = 0.80 ÷ 0.42 ≈ 1.9",
+       "the drop in shots, under the bar of 2"
+      ],
+      [
+       "20 × 0.1 = 2  against  10 ÷ 6 ≈ 1.7",
+       "shells a second: pillboxes against depots"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One supply trip, reward by reward",
+     "caption": "UML sequence, the innermost level: one supply trip in time, and the reward the ledger pays at each step, with its guard.",
+     "lifelines": [
+      {
+       "id": "tank",
+       "label": "a tank"
+      },
+      {
+       "id": "a",
+       "label": "its base"
+      },
+      {
+       "id": "b",
+       "label": "another base"
+      },
+      {
+       "id": "led",
+       "label": "the ledger"
+      }
+     ],
+     "messages": [
+      {
+       "from": "a",
+       "to": "tank",
+       "label": "shells: 90% or more"
+      },
+      {
+       "from": "tank",
+       "to": "led",
+       "label": "full sortie: +0.5"
+      },
+      {
+       "from": "tank",
+       "to": "b",
+       "label": "arrive at 25% or less"
+      },
+      {
+       "from": "tank",
+       "to": "led",
+       "label": "low return: +0.5"
+      },
+      {
+       "from": "b",
+       "to": "led",
+       "label": "holds 5 shells or more"
+      },
+      {
+       "from": "led",
+       "to": "tank",
+       "label": "rotation: +0.75",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "F = γP(s₁) − P(s₀)",
+       "shaping that leaves the best policy unchanged"
+      ],
+      [
+       "h = hits ÷ shots ≈ 0.27",
+       "the old game's hit rate; no reward asks it"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "We counted events over eight 8-minute matches of 16 tanks on one map, naval, on the same eight seeds for every version: the old game, before the ammunition change; game 3, with every change of Section III; the mortar reload at 8 s and at 12 s; and 12 s with both new plans on. Each figure is a mean over the 8 seeds, and a change is read as the paired difference over the seeds against its standard error, with the project's bar at two. The hit rate is shells that hit a target, over all shots. Bots only: no census and no person has read these versions.",
+  "table": {
+   "head": [
+    "Measure",
+    "Old game",
+    "4 s, game 3",
+    "8 s",
+    "12 s",
+    "12 s, plans on"
+   ],
+   "rows": [
+    [
+     "Shots per tank-minute",
+     "5.53",
+     "4.72",
+     "3.65",
+     "2.74",
+     "1.88"
+    ],
+    [
+     "Strike drone hits",
+     "63",
+     "95",
+     "143",
+     "100",
+     "170"
+    ],
+    [
+     "Tanks destroyed",
+     "29",
+     "35",
+     "50",
+     "41",
+     "47"
+    ],
+    [
+     "Hit rate",
+     "0.27",
+     "0.26",
+     "0.29",
+     "0.30",
+     "0.31"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Shots per tank-minute, version by version",
+    "caption": "Test data: shots per tank-minute in each version measured, from the old game to the 12 second reload with both plans on.",
+    "unit": "shots",
+    "bars": [
+     {
+      "label": "Old game",
+      "value": 5.53
+     },
+     {
+      "label": "Game 3, 4 s reload",
+      "value": 4.72
+     },
+     {
+      "label": "8 s reload",
+      "value": 3.65
+     },
+     {
+      "label": "12 s reload",
+      "value": 2.74
+     },
+     {
+      "label": "12 s, both plans on",
+      "value": 1.88
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Strike drone hits a match, version by version",
+    "caption": "Test data: strike drone hits a match in the same versions; as the shots fell, the strikes mostly rose.",
+    "unit": "hits",
+    "bars": [
+     {
+      "label": "Old game",
+      "value": 63
+     },
+     {
+      "label": "Game 3, 4 s reload",
+      "value": 95
+     },
+     {
+      "label": "8 s reload",
+      "value": 143
+     },
+     {
+      "label": "12 s reload",
+      "value": 100
+     },
+     {
+      "label": "12 s, both plans on",
+      "value": 170
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the shots per tank-minute measured in Tables IV, V and VI, and Fig. T2 a replay of the strike drone hits in the same tables. The report's computed figures are its supply arithmetic, 20 pillboxes at one shell in 10 s against ten depots at one item a second round six kinds (Pass 3), and its standard errors, each change read as a paired difference over the 8 seeds."
+ },
+ "sections": [
+  {
+   "heading": "I. Introduction",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The complaint, and the ask",
+     "caption": "The big picture of Section I: the operator watches bot matches, sees too many shots, and asks for a balance play that stays fun.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "The operator watches bot matches"
+      },
+      {
+       "icon": "target",
+       "label": "Too many shots"
+      },
+      {
+       "icon": "scale",
+       "label": "Asks for a balance play"
+      },
+      {
+       "icon": "star",
+       "label": "Still shooting, still fun"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Between free shots and scarce shots",
+     "caption": "If shots are free, position and timing stop mattering; if they are too scarce, a match becomes a drive to supply.",
+     "panels": [
+      {
+       "icon": "lightning",
+       "label": "Free shots: timing stops mattering"
+      },
+      {
+       "icon": "scale",
+       "label": "Balance between the two"
+      },
+      {
+       "icon": "map",
+       "label": "Scarce shots: a drive to supply"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. How Other Games Treat Walls and Occlusion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Where the rules of other games come from",
+     "caption": "The sources of Section II: project documents, community wikis, forums and patch notes, and none of the games played or tested here.",
+     "panels": [
+      {
+       "icon": "book",
+       "label": "Project documents: Bolo"
+      },
+      {
+       "icon": "globe",
+       "label": "Community wikis"
+      },
+      {
+       "icon": "people",
+       "label": "Forums and patch notes"
+      },
+      {
+       "icon": "cross",
+       "label": "Not played or tested here"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Red Alert: which weapons a wall stops",
+     "caption": "UML components of Red Alert's rule: a concrete wall stops direct fire such as tank cannon, while artillery and aircraft are unaffected.",
+     "system": "Red Alert, from a community wiki",
+     "parts": [
+      {
+       "id": "dir",
+       "label": "Direct fire",
+       "sub": "tank cannon"
+      },
+      {
+       "id": "art",
+       "label": "Artillery"
+      },
+      {
+       "id": "air",
+       "label": "Aircraft"
+      },
+      {
+       "id": "wall",
+       "label": "Concrete wall"
+      },
+      {
+       "id": "behind",
+       "label": "Behind the wall"
+      }
+     ],
+     "links": [
+      {
+       "from": "dir",
+       "to": "wall",
+       "label": "blocked"
+      },
+      {
+       "from": "art",
+       "to": "behind",
+       "label": "unaffected"
+      },
+      {
+       "from": "air",
+       "to": "behind",
+       "label": "unaffected"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The Changes",
+   "after": "| Lever | Before | Now |",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Game 3's changes, part by part",
+     "caption": "UML components of game 3: depots, pillboxes, trees, the castle and its guns, and what each now hands a tank.",
+     "system": "game version 3",
+     "parts": [
+      {
+       "id": "dep",
+       "label": "Depots: 1 item a second"
+      },
+      {
+       "id": "pill",
+       "label": "Pillboxes: unchanged"
+      },
+      {
+       "id": "tree",
+       "label": "Trees: regrow in 2 min"
+      },
+      {
+       "id": "tank",
+       "label": "Tank in a castle",
+       "sub": "half drone damage"
+      },
+      {
+       "id": "castle",
+       "label": "Castle: 8 walls"
+      },
+      {
+       "id": "guns",
+       "label": "Turrets past two",
+       "sub": "slower reload"
+      }
+     ],
+     "links": [
+      {
+       "from": "dep",
+       "to": "tank",
+       "label": "shells, drones"
+      },
+      {
+       "from": "pill",
+       "to": "tank",
+       "label": "shells"
+      },
+      {
+       "from": "castle",
+       "to": "tank",
+       "label": "shelter"
+      },
+      {
+       "from": "guns",
+       "to": "castle",
+       "label": "slower guns"
+      },
+      {
+       "from": "tree",
+       "to": "castle",
+       "label": "wood"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Depot supply, before and after",
+     "caption": "Depot supply before and after: an unlimited two shells and two drones a second per tank, now one shared item a second.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "Before: unlimited, each tank"
+      },
+      {
+       "icon": "clock",
+       "label": "Now: one item a second"
+      },
+      {
+       "icon": "people",
+       "label": "Shared: a store of 20"
+      },
+      {
+       "icon": "battery",
+       "label": "Starts empty"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Results",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The same seeds, the old game and game 3",
+     "caption": "UML activity of the method: eight seeds of one map, played on the old game and on game 3, paired seed by seed.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "8 seeds of naval",
+       "kind": "start"
+      },
+      {
+       "id": "o",
+       "label": "Play the old game",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "Play game 3",
+       "kind": "action"
+      },
+      {
+       "id": "p",
+       "label": "Pair seed by seed",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Mean and its error",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "o"
+      },
+      {
+       "from": "o",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ],
+     "note": "Eight 8-minute matches of 16 tanks, the same seeds for both games."
+    },
+    {
+     "kind": "bars",
+     "title": "How many standard errors each change is",
+     "caption": "Each change in standard errors against the bar of two: fewer shots 1.9, more strike hits 2.5, more tanks destroyed 1.7.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "Fewer shots",
+       "value": 1.9
+      },
+      {
+       "label": "More strike hits",
+       "value": 2.5
+      },
+      {
+       "label": "More tanks destroyed",
+       "value": 1.7
+      }
+     ],
+     "note": "The project's bar is two standard errors."
+    }
+   ]
+  },
+  {
+   "heading": "V. Discussion: Allowing Shooting and Keeping It Fun",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "When a shot is fun",
+     "caption": "The big picture of Section V: a shot is fun when it was a choice, when it can hit, and when missing costs something.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "It was a choice"
+      },
+      {
+       "icon": "target",
+       "label": "It can hit"
+      },
+      {
+       "icon": "scale",
+       "label": "A miss costs something"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The air full of misses",
+     "caption": "At five shots a tank-minute, each tank fires about every twelve seconds, sixteen tanks over once a second, and about one in four hits.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "One tank: a shot in 12 s"
+      },
+      {
+       "icon": "people",
+       "label": "16 tanks: over one a second"
+      },
+      {
+       "icon": "target",
+       "label": "About one in four hits"
+      },
+      {
+       "icon": "cloud",
+       "label": "The air full of misses"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Update: The Mortar, Ranges and the Advance",
+   "diagrams": [
+    {
+     "kind": "line",
+     "title": "Shots per tank-minute against the mortar's reload",
+     "caption": "Test data from Table V: shots per tank-minute fall from 4.72 at a 4 second reload to 2.74 at 12 seconds.",
+     "x_label": "mortar reload (s)",
+     "y_label": "shots per tank-minute",
+     "series": [
+      {
+       "label": "shots per tank-minute",
+       "points": [
+        [
+         4,
+         4.72
+        ],
+        [
+         8,
+         3.65
+        ],
+        [
+         12,
+         2.74
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "line",
+     "title": "Strikes and tanks destroyed against the reload",
+     "caption": "Test data from Table V: strike drone hits peak at 143 at an 8 second reload, and tanks destroyed at 50.",
+     "x_label": "mortar reload (s)",
+     "y_label": "a match",
+     "series": [
+      {
+       "label": "strike drone hits",
+       "points": [
+        [
+         4,
+         95
+        ],
+        [
+         8,
+         143
+        ],
+        [
+         12,
+         100
+        ]
+       ]
+      },
+      {
+       "label": "tanks destroyed",
+       "points": [
+        [
+         4,
+         35
+        ],
+        [
+         8,
+         50
+        ],
+        [
+         12,
+         41
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Limits",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What this report cannot say yet",
+     "caption": "The limits of Section VII: no census, one map and eight seeds, all changes measured together, workers not seen, and thin sources.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "No census"
+      },
+      {
+       "icon": "map",
+       "label": "One map, eight seeds"
+      },
+      {
+       "icon": "box",
+       "label": "All changes at once"
+      },
+      {
+       "icon": "eye",
+       "label": "Workers not seen"
+      },
+      {
+       "icon": "book",
+       "label": "Thin sources"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who has read the new game, and who has not",
+     "caption": "UML use cases of the limits: the bots have played eight seeds; the census has tested no weight; no person has played it.",
+     "system": "game 4",
+     "actors": [
+      {
+       "id": "bots",
+       "label": "the bots",
+       "side": "left"
+      },
+      {
+       "id": "census",
+       "label": "the census",
+       "side": "right"
+      },
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "play",
+       "label": "Play 8 seeds: done"
+      },
+      {
+       "id": "weights",
+       "label": "Test the weights: not yet"
+      },
+      {
+       "id": "fun",
+       "label": "Say if it is fun: not yet"
+      }
+     ],
+     "links": [
+      [
+       "bots",
+       "play"
+      ],
+      [
+       "census",
+       "weights"
+      ],
+      [
+       "person",
+       "fun"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Conclusion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What was found",
+     "caption": "The conclusion: the depots alone did not clearly cut shots, a 12 second reload halves them, and strikes and kills rose.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "Depots alone: not clearly fewer"
+      },
+      {
+       "icon": "clock",
+       "label": "12 s reload: half the shots"
+      },
+      {
+       "icon": "lightning",
+       "label": "More strikes, more destroyed"
+      },
+      {
+       "icon": "eye",
+       "label": "Drones: next to watch"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Before it is called balanced",
+     "caption": "UML activity of what comes next: a census of game 4 reads shots, strikes and kills together, then a person plays it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Game 4",
+       "kind": "start"
+      },
+      {
+       "id": "c",
+       "label": "Census: shots, strikes, kills",
+       "kind": "action"
+      },
+      {
+       "id": "p",
+       "label": "A person plays it",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Then call it balanced",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ],
+     "note": "Shots, strike hits and kills read together, then a person plays it."
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "Three patterns recur.",
+   "done": "how other games use walls and supply",
+   "next": "what reward theory warns about",
+   "icon": "book"
+  },
+  {
+   "after": "**The soft limit.**",
+   "done": "walls and the soft limit on guns",
+   "next": "the new rewards and their guards",
+   "icon": "trophy"
+  },
+  {
+   "after": "The drop in shots is -0.80",
+   "done": "shots down 15%, not yet established",
+   "next": "three things that stand out",
+   "icon": "search"
+  },
+  {
+   "after": "Ammunition is a weak lever here",
+   "done": "why less ammunition is a weak lever",
+   "next": "three ways to price the shot itself",
+   "icon": "target"
+  },
+  {
+   "after": "We chose 12 s, because",
+   "done": "a 12-second mortar reload halves the shots",
+   "next": "ranges: limits on every number",
+   "icon": "scale"
+  },
+  {
+   "after": "**No census.** The fleet began",
+   "done": "what this report cannot yet say",
+   "next": "both plans on, measured again",
+   "icon": "flag"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 2 November, *The Day's Difference* reports game 5: a pillbox that is hit loses the shells it held and is refilled by a depot of its side within 12 tiles, so pillboxes no longer stand as Table II leaves them. On 6 November, *Every Generation on Film* and *Round the Corner* report game 9, in which a wall falls to the gun: two direct hits aimed at a wall tile bring it and its neighbor down, and a mortar's splash still fells a wall at once. On 13 November, *Always Forward* reports that a seed's swing in the census, 4.6 to 5.3 a seat until then, rose to 10 to 12 when `advance_plan` forward and `mine_plan` raid became the defaults on the evening of 30 October, and settled at about 7 to 8 after game 8; it and *Winning Scalars* (20 November) record the search moving `mine_plan` from 2 to 1, raid to line, credited with +2.05 held out. No later report measures shots per tank-minute again."
+}

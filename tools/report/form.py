@@ -343,7 +343,7 @@ def the_form(text, spec, rel, ds):
         pair = [d for d in ds if d["pass_no"] == k + 1]
         figs = " and ".join("Fig. %s" % d["fig"] for d in pair)
         body = p["text"].strip()
-        if figs and "Fig. P" not in body:
+        if figs and "Fig. P" not in body and "Figs. P" not in body:
             body = body.rstrip() + " (%s.)" % figs.replace("Fig. P%d and Fig. P" % (2 * k + 1), "Figs. P%d and P" % (2 * k + 1))
         parts += ["**%s** %s" % (PASSES[k][0], body), "", "!html(%s/pass%d.html)" % (rel, k + 1), ""]
     passes = "\n".join(parts)
