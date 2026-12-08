@@ -29,7 +29,23 @@ form.json, as uml.py draws it (every diagram there):
   {"name", "category", "series_title", "one_line", "prereqs": [NAME, ...], "keywords": [...],
    "tldr", "question", "summary",
    "passes": [{"text": "...", "diagrams": [D, D]} x 3],          pass 1 for a five-year-old, 2 for everyone, 3 the engineer
-   "data": {"text", "table": {"head": [...], "rows": [[...]]}?, "charts": [D, ...], "simulation": "..."}}
+   "data": {"text", "table": {"head": [...], "rows": [[...]]}?, "charts": [D, ...], "simulation": "..."},
+   "sections": [{"heading": "III. Results", "after": "first words of a paragraph"?, "diagrams": [D, D]}, ...],
+   "corrections": [{"find": "exact words in the report", "note": "what is wrong, with the arithmetic"}, ...],
+   "update": "what changed since the report was written, and where it is told"}
+
+Paul, 7 December, after the first films: "We need many more diagrams per page, and corrections inline, maybe an update
+paragraph if needed." So every section of the report's own body carries its diagrams too (Figs. S1...: two to a
+section, one to a subsection), each placed after the paragraph it draws, between <!-- form:sN --> markers; a number that
+does not add up keeps its place and is followed by *[Correction, DATE: ...]* (after its table, for a number in one); and
+what later work changed is said in one **Update, DATE.** paragraph under the video, between <!-- form:update -->.
+
+And: "Like it's a visual story. Add more intermittent reminders during the read, that show between paragraphs, and maybe
+even a separation of the two concepts between two paragraphs as a separator." So each numbered section of the body opens
+with a card of where we are (every section, this one lit; <!-- form:mapN -->), drawn from the headings with nothing to
+write; and "bridges": [{"after": "first words of a paragraph", "done": "what was just told", "next": "what comes",
+"icon": NAME}] put a separator after that paragraph (<!-- form:bN -->): an icon, "So far: ... Next: ...", which the
+read-along says in its figure voice, as it says each card's "Where we are".
 
 The pictures go in NAME/form/: p1..p6 (the passes) and t1.. (the data), each ID.mp4 (a silent loop) and ID.png (its
 poster), and the fragments the Markdown pastes: seal.html, films.html, pass1-3.html, data.html. A picture is drawn
@@ -83,12 +99,21 @@ def name_of(md, given=None):
 def diagrams(spec):
     """Every diagram of the form, with its id, its pass and its figure label: P1..P6, then T1.."""
     out = []
-    for k, p in enumerate(spec["passes"][:3]):
+    for k, p in enumerate(spec.get("passes", [])[:3]):
         for j, d in enumerate(p.get("diagrams", [])[:2]):
             d = dict(d, id="p%d" % (2 * k + j + 1), pass_no=k + 1, fig="P%d" % (2 * k + j + 1))
             out.append(d)
     for j, d in enumerate((spec.get("data") or {}).get("charts", [])[:3]):
         out.append(dict(d, id="t%d" % (j + 1), pass_no=0, fig="T%d" % (j + 1)))
+    n = 0
+    for i, sec in enumerate(spec.get("sections", [])):
+        num = re.match(r"^([IVXL]+\.(?:[A-Z]\.)?|[0-9]+(?:\.[0-9]+)*\.?)\s", sec.get("heading", "") + " ")
+        where = ("Section " + num.group(1).rstrip(".")) if num else (sec.get("heading", "")[:28])
+        for j, d in enumerate(sec.get("diagrams", [])[:2]):
+            n += 1
+            d = dict(d, id="s%d%s" % (i + 1, "ab"[j]), pass_no=100 + i, fig="S%d" % n)
+            d.setdefault("kicker", "%s · %s" % (where, uml.KIND_NAME[d.get("kind", "story")]))
+            out.append(d)
     return out
 
 
@@ -118,9 +143,54 @@ def figure_pair(rel, ds):
     for d in ds:
         s += ('<figure style="margin:0"><video autoplay muted loop playsinline preload="metadata" poster="%s/%s.png" '
               'style="width:100%%;border-radius:6px;background:#000" src="%s/%s.mp4"></video>\n'
-              '<figcaption style="font:13px var(--cond);color:var(--dim);margin-top:6px">Fig. %s. %s</figcaption></figure>\n') % (
+              '<figcaption style="font-family:var(--cond);font-size:var(--step--1);color:var(--dim);margin-top:6px">Fig. %s. %s</figcaption></figure>\n') % (
             rel, d["id"], rel, d["id"], d["fig"], html.escape(d.get("caption", "").strip()))
     return s + "</div>\n"
+
+
+SECTION = re.compile(r"^## +((?:[IVXL]+|[0-9]+)\.) +(.+?)\s*$", re.M)
+ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"]
+
+
+def body_sections(text):
+    """The report's own numbered sections (I., II. ... or 1., 2. ...), outside the blocks this file wrote."""
+    spans = [(m.start(), text.find("<!-- /form:%s -->" % m.group(1), m.end())) for m in re.finditer(r"<!-- form:([a-z0-9]+) -->", text)]
+    return [m for m in SECTION.finditer(text) if not any(a <= m.start() < b for a, b in spans if b > 0)]
+
+
+def section_map(secs, k):
+    """Where we are: every section a pill, this one lit; for a long report the nearest seven."""
+    n = len(secs)
+    lo = max(0, min(k - 3, n - 7)) if n > 7 else 0
+    show = list(range(lo, min(n, lo + 7)))
+    w = 1200.0 / len(show)
+    g = ""
+    for j, i in enumerate(show):
+        num, title = secs[i]
+        x = j * w
+        on = i == k
+        short = title if len(title) <= int(w / 11) else title[:max(4, int(w / 11) - 1)].rstrip() + "…"
+        g += ('<rect x="%.1f" y="8" width="%.1f" height="80" rx="10" style="fill:%s;stroke:var(--accent);stroke-width:%s;opacity:%s"/>'
+              % (x + 4, w - 8, "var(--accent)" if on else "none", "2" if on else "1", "1" if on or i < k else ".45"))
+        g += ('<text x="%.1f" y="42" text-anchor="middle" style="font:700 26px var(--cond);fill:%s">%s</text>'
+              % (x + w / 2, "var(--base)" if on else "var(--ink)", html.escape(num.rstrip("."))))
+        g += ('<text x="%.1f" y="70" text-anchor="middle" style="font:500 16px var(--cond);fill:%s">%s</text>'
+              % (x + w / 2, "var(--base)" if on else "var(--dim)", html.escape(short)))
+    num, title = secs[k]
+    nth = ORD[k] if k < len(ORD) else "%d%s" % (k + 1, "th")
+    cap = "Where we are: Section %s, %s, the %s of %d." % (num.rstrip("."), title.rstrip("."), nth, n)
+    return ('<figure class="tele-map" style="margin:.6em 0 1.4em"><svg viewBox="0 0 1200 96" width="100%%" role="img" aria-label="%s">%s</svg>'
+            '<figcaption style="font:600 var(--step--1) var(--mono);letter-spacing:.06em;color:var(--accent);margin-top:6px">%s</figcaption></figure>\n'
+            % (html.escape(cap), g, html.escape(cap)))
+
+
+def bridge(b):
+    """A separator between two paragraphs: what was just told, and what comes."""
+    ic = uml.icon(b.get("icon", "arrow"), 32, 32, 52, "currentColor")
+    cap = "So far: %s. Next: %s." % (b["done"].strip().rstrip("."), b["next"].strip().rstrip("."))
+    return ('<figure class="tele-bridge" style="margin:1.8em 0;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);'
+            'display:flex;align-items:center;gap:18px"><svg viewBox="0 0 64 64" width="56" height="56" style="flex:none;color:var(--accent)" aria-hidden="true">%s</svg>'
+            '<figcaption style="font:600 var(--step-0) var(--cond);color:var(--ink);margin:0">%s</figcaption></figure>\n' % (ic, html.escape(cap)))
 
 
 def seal(date):
@@ -140,7 +210,7 @@ def films(docs, name, rel):
         poster = next((p for p in ("poster.png", "poster.jpg", "thumbnail.png") if os.path.exists(os.path.join(docs, name, p))), "")
         return ('<div class="plf" style="margin:1em 0">\n<figure style="margin:0"><video controls preload="metadata"%s '
                 'style="width:100%%;border-radius:6px;background:#000" src="%s/film.mp4"></video>\n'
-                '<figcaption style="font:13px var(--cond);color:var(--dim);margin-top:6px">The video: the report\'s film, drawn from its '
+                '<figcaption style="font-family:var(--cond);font-size:var(--step--1);color:var(--dim);margin-top:6px">The video: the report\'s film, drawn from its '
                 'storyboard (silent here; its YouTube copy is spoken).</figcaption></figure>\n</div>\n') % (
             (' poster="%s/%s"' % (name, poster)) if poster else "", name)
     return ('<div class="form-video" style="margin:1.2em 0;padding:16px 18px;border:1px solid var(--line);border-radius:8px;'
@@ -178,7 +248,15 @@ def between(text, tag, block, where):
 
 def apply(md, spec, name, rel):
     text = open(md).read()
-    lines = text.split("\n")
+    ds = diagrams(spec)
+    if not spec.get("native"):
+        text = the_form(text, spec, rel, ds)
+    text = the_body(text, spec, rel, ds)
+    open(md, "w").write(text if text.endswith("\n") else text + "\n")
+
+
+def the_form(text, spec, rel, ds):
+    """The front, the passes and the data (a report whose form was written by hand, "native", keeps its own)."""
     # 1. the front: the seal, TL;DR, Question, Summary, then the video
     front = "!html(%s/seal.html)\n\n**TL;DR.** %s\n\n**Question.** %s\n\n**Summary.** %s\n\n!html(%s/films.html)" % (
         rel, spec["tldr"].strip(), spec["question"].strip(), spec["summary"].strip(), rel)
@@ -200,7 +278,6 @@ def apply(md, spec, name, rel):
         return t[:at] + "## Abstract: TL;DR, Question, Summary\n\n" + block + "\n\n" + t[at:]
     text = between(text, "front", front, put_front)
     # 2. the three passes, after the abstract
-    ds = diagrams(spec)
     parts = [PASSES_HEAD, ""]
     for k, p in enumerate(spec["passes"][:3]):
         pair = [d for d in ds if d["pass_no"] == k + 1]
@@ -237,11 +314,119 @@ def apply(md, spec, name, rel):
             at = m.start() if m else len(t.rstrip("\n")) + 1
             return t[:at].rstrip("\n") + "\n\n" + block + "\n\n" + t[at:]
         text = between(text, "data", block, put_data)
-    open(md, "w").write(text if text.endswith("\n") else text + "\n")
+    return text
+
+
+def the_body(text, spec, rel, ds):
+    """The update under the video, the sections' diagrams, the corrections inline."""
+    # 4. the update, under the video
+    if (spec.get("update") or "").strip():
+        upd = "**Update, %s.** %s" % (today(), spec["update"].strip())
+
+        def put_update(t, block):
+            b = "<!-- /form:front -->"
+            at = t.index(b) + len(b) if b in t else 0
+            return t[:at] + "\n\n" + block + "\n\n" + t[at:].lstrip("\n")
+        text = between(text, "update", upd, put_update)
+    # 5. the sections' diagrams, each after the paragraph it draws
+    for i, sec in enumerate(spec.get("sections", [])):
+        if not [d for d in ds if d["pass_no"] == 100 + i]:
+            continue
+        tag = "s%d" % (i + 1)
+
+        def put_sec(t, block, sec=sec):
+            m = re.search(r"^#{2,4} +" + re.escape(sec["heading"].strip()) + r"[ \t]*$", t, re.M)
+            if not m:
+                heads = re.findall(r"^#{2,4} +(.+)$", t, re.M)
+                raise SystemExit("form.py: no heading %r; the report's are: %s" % (sec["heading"], " | ".join(heads)))
+            at = block_end(t, m.end(), sec.get("after"))
+            return t[:at] + "\n\n" + block + "\n\n" + t[at:].lstrip("\n")
+        text = between(text, tag, "!html(%s/%s.html)" % (rel, tag), put_sec)
+    # 6. where we are, at the head of each numbered section; and the bridges between paragraphs
+    secs = [(m.group(1), m.group(2)) for m in body_sections(text)]
+    if len(secs) >= 2:
+        for k in range(len(secs)):
+            def put_map(t, block, k=k):
+                m = body_sections(t)[k]
+                return t[:m.end()] + "\n\n" + block + "\n\n" + t[m.end():].lstrip("\n")
+            text = between(text, "map%d" % (k + 1), "!html(%s/map%d.html)" % (rel, k + 1), put_map)
+    for k, b in enumerate(spec.get("bridges", [])):
+        def put_bridge(t, block, b=b):
+            i = own_find(t, b["after"])
+            if i < 0:
+                raise SystemExit("form.py: bridge: paragraph %r is not in the report's own text" % b["after"][:60])
+            at = block_end(t, t.rfind("\n", 0, i) + 1)
+            return t[:at] + "\n\n" + block + "\n\n" + t[at:].lstrip("\n")
+        text = between(text, "b%d" % (k + 1), "!html(%s/b%d.html)" % (rel, k + 1), put_bridge)
+    # 7. the corrections, where the number stands
+    text = CORR.sub("", text)
+    for c in spec.get("corrections", []):
+        find, note = c["find"], " ".join(c["note"].split()).replace("]*", "]")
+        k = own_find(text, find)
+        if k < 0:
+            raise SystemExit("form.py: correction: %r is not in the report's own text" % find[:60])
+        say = "*[Correction, %s: %s]*" % (today(), note)
+        ls = text.rfind("\n", 0, k) + 1
+        if text[ls:ls + 1] == "|":           # in a table: after the table, as its own paragraph
+            e = ls
+            while True:
+                nl = text.find("\n", e)
+                if nl < 0 or not text[nl + 1:nl + 2] == "|":
+                    e = len(text) if nl < 0 else nl
+                    break
+                e = nl + 1
+            text = text[:e] + "\n\n" + say + "\n" + text[e:]
+        else:
+            k += len(find)
+            text = text[:k] + " " + say + text[k:]
+    return re.sub(r"\n{3,}", "\n\n", text)
+
+
+CORR = re.compile(r"(\n\n\*\[Correction, [0-9]{1,2} [A-Z][a-z]+ [0-9]{4}: [^\n]*?\]\*(?=\n)| \*\[Correction, [0-9]{1,2} [A-Z][a-z]+ [0-9]{4}: [^\n]*?\]\*)")
+
+
+def own_find(t, find):
+    """The first place `find` stands in the report's own words, outside every block this file wrote."""
+    spans = [(m.start(), t.find("<!-- /form:%s -->" % m.group(1), m.end())) for m in re.finditer(r"<!-- form:([a-z0-9]+) -->", t)]
+    k = t.find(find)
+    while k >= 0:
+        if not any(a <= k < b for a, b in spans if b > 0):
+            return k
+        k = t.find(find, k + 1)
+    return -1
+
+
+def today():
+    import time
+    t = time.localtime()
+    return "%d %s %d" % (t.tm_mday, MONTHS[t.tm_mon - 1], t.tm_year)
+
+
+def block_end(t, i, after=None):
+    """Where the paragraph (or list, table or code) that follows position i ends; with `after`, the block that starts
+    with those words. Before a subheading when the section opens with one."""
+    if after:
+        k = t.find(after, i)
+        if k < 0:
+            raise SystemExit("form.py: section paragraph %r is not in the report" % after[:60])
+        i = t.rfind("\n", 0, k) + 1
+    else:
+        while t[i:i + 1] == "\n":
+            i += 1
+        if t[i:i + 1] == "#":
+            return i
+    if t.startswith("```", i):
+        j = t.find("\n```", i + 3)
+        j = t.find("\n", j + 4) if j >= 0 else len(t)
+        return len(t) if j < 0 else j
+    j = t.find("\n\n", i)
+    return len(t) if j < 0 else j
 
 
 def check(spec):
     bad = []
+    if spec.get("native"):
+        spec = dict(spec, tldr="-", question="-", summary="-", passes=[{"text": "-", "diagrams": [{"kind": "story", "caption": "-"}] * 2}] * 3)
     for k in ("tldr", "question", "summary"):
         if not str(spec.get(k, "")).strip():
             bad.append("no %s" % k)
@@ -257,6 +442,22 @@ def check(spec):
                 bad.append("pass %d: kind %r" % (k + 1, d.get("kind")))
             if not d.get("caption"):
                 bad.append("pass %d: a diagram without a caption" % (k + 1))
+    for k, sec in enumerate(spec.get("sections", [])):
+        if not sec.get("heading"):
+            bad.append("section %d has no heading" % (k + 1))
+        for d in sec.get("diagrams", []):
+            if d.get("kind") not in uml.DRAW:
+                bad.append("section %r: kind %r" % (sec.get("heading"), d.get("kind")))
+            if not d.get("caption"):
+                bad.append("section %r: a diagram without a caption" % sec.get("heading"))
+    for c in spec.get("corrections", []):
+        if not (c.get("find") and c.get("note")):
+            bad.append("a correction without find and note")
+    for b in spec.get("bridges", []):
+        if not (b.get("after") and b.get("done") and b.get("next")):
+            bad.append("a bridge without after, done and next")
+        if b.get("icon") and b["icon"] not in uml.ICONS:
+            bad.append("bridge icon %r is not one of uml.py's" % b["icon"])
     return bad
 
 
@@ -279,17 +480,28 @@ def main(a):
         made = draw(spec, out, "--still" in a)
         print("form: %s: drew %s" % (name, ", ".join(made) or "nothing new"))
     date = report_date(open(md).read().split("\n"))
-    open(os.path.join(out, "seal.html"), "w").write(seal(date))
-    open(os.path.join(out, "films.html"), "w").write(films(docs, name, rel))
+    if not spec.get("native"):
+        open(os.path.join(out, "seal.html"), "w").write(seal(date))
+        open(os.path.join(out, "films.html"), "w").write(films(docs, name, rel))
     ds = diagrams(spec)
-    for k in range(3):
+    for k in range(3 if not spec.get("native") else 0):
         open(os.path.join(out, "pass%d.html" % (k + 1)), "w").write(figure_pair(rel, [d for d in ds if d["pass_no"] == k + 1]))
     data = [d for d in ds if d["pass_no"] == 0]
     if data:
         open(os.path.join(out, "data.html"), "w").write(figure_pair(rel, data))
+    for i in range(len(spec.get("sections", []))):
+        sd = [d for d in ds if d["pass_no"] == 100 + i]
+        if sd:
+            open(os.path.join(out, "s%d.html" % (i + 1)), "w").write(figure_pair(rel, sd))
+    secs = [(m.group(1), m.group(2)) for m in body_sections(open(md).read())]
+    for k in range(len(secs) if len(secs) >= 2 else 0):
+        open(os.path.join(out, "map%d.html" % (k + 1)), "w").write(section_map(secs, k))
+    for k, b in enumerate(spec.get("bridges", [])):
+        open(os.path.join(out, "b%d.html" % (k + 1)), "w").write(bridge(b))
     if "--still" not in a:
         apply(md, spec, name, rel)
-        print("form: %s: the report has its front, its passes and its data" % md)
+        print("form: %s: the report has its front, its passes, its data, %d section diagrams, %d corrections%s" % (
+            md, sum(1 for d in ds if d["pass_no"] >= 100), len(spec.get("corrections", [])), ", an update" if spec.get("update") else "") + ", %d bridges" % len(spec.get("bridges", [])))
 
 
 if __name__ == "__main__":

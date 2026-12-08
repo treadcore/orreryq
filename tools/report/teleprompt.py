@@ -56,6 +56,13 @@ import film as voicing  # noqa: E402  (the narrator's door: voice_ready, voices,
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 HIDE = "<style>.bar,.tele-line{display:none!important} html{scroll-behavior:auto!important}</style>"
+# THE FILM'S TYPE. Paul, 7 December: "We also want the words to be almost double the size. The scrolling text should be
+# full width for the normal width of the text column." So the page the film photographs is set larger than the page a
+# browser shows: the root size 28 px (the body's text about 29 px against 17), and the column, its paragraphs, captions
+# and tables the frame's whole width less a margin. The timeline and the photograph both see it, so they agree.
+FILM = ("<style>html{font-size:28px!important} body{padding-left:44px!important;padding-right:44px!important}"
+        " .wrap,.bar-in{max-width:none!important} p,ul,ol,blockquote,figcaption,h1,.front p,.front li{max-width:none!important}"
+        " table{min-width:0!important;width:100%} .table{overflow:visible!important} .code pre{font-size:.72rem!important}</style>")
 
 
 def chrome(args, timeout=180):
@@ -84,7 +91,8 @@ def prepared(page, dark, extra=""):
         return tag.replace("<video", '<video data-duration="%.3f"' % d, 1)
     html = re.sub(r"<video\b[^>]*>", dur, html)
     html = re.sub(r"(<video\b[^>]*?)\s+autoplay\b", r"\1", html)   # an animated diagram plays when zoomed to, not before
-    html = html.replace("</head>", HIDE + "</head>", 1) if "</head>" in html else HIDE + html
+    look = HIDE + ("" if os.environ.get("TELEPROMPT_PAGE_TYPE") == "page" else FILM)
+    html = html.replace("</head>", look + "</head>", 1) if "</head>" in html else look + html
     if dark:
         html = '<script>document.documentElement.setAttribute("data-theme","dark")</script>' + html
     return html + extra
@@ -145,6 +153,7 @@ SAID = [(r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a
         (r"~~", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "),           # struck-through, PR #2, -9.4
         (r"(\d)\s*\u00d7\s*(\d)", r"\1 by \2"), (r"(\d)\s*\u00d7", r"\1 times"), (r"\s*\u00d7\s*", " times "), (r"\b(\d+)x\b", r"\1 times"),
         (r"\bGb/s\b", "gigabits a second"), (r"\bMb/s\b", "megabits a second"), (r"\b(KB|MB|GB|TB|kB)/s\b", r"\1 a second"),
+        (r"(?<![\w:.])(\d+(?:\.\d+)?)e-0*(\d{1,3})(?![\w:])", r"\1 times ten to the minus \2"), (r"(?<![\w:.])(\d+(?:\.\d+)?)e\+?0*([1-9]\d{0,2})(?![\w:])", r"\1 times ten to the \2"),
         (r"(\d)\s?KB\b", r"\1 kilobytes"), (r"(\d)\s?MB\b", r"\1 megabytes"), (r"(\d)\s?GB\b", r"\1 gigabytes"), (r"(\d)\s?TB\b", r"\1 terabytes"),
         (r"(\d)\s?GiB\b", r"\1 gibibytes"), (r"(\d)\s?MiB\b", r"\1 mebibytes"), (r"(\d)\s?KiB\b", r"\1 kibibytes"),
         (r"\bkWh\b", "kilowatt hours"), (r"(\d)\s?°C\b", r"\1 degrees Celsius"), (r"(\d)\s?°F\b", r"\1 degrees Fahrenheit"),
@@ -166,7 +175,11 @@ SAID = [(r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a
         (r"(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b", r" dot \1")]
 
 
+DASH = re.compile(r"^[\s\-\u2010-\u2015\u2212]*$")   # a cell of only a dash says "nothing here": skipped
+
+
 def table_said(rows, has_head=True):
+    rows = [["" if DASH.match(c or "") else c for c in r] for r in rows]
     """A table as a person reads one aloud: row by row, the row's name, then each cell after its column's heading. A
     table without headings (a list of names and values) is read a row at a time as "name: value"."""
     if not has_head:
@@ -368,8 +381,11 @@ def film(page, tl, shot, out, fps, av1):
                 f.write("%.4f crop y %d;\n" % (k / fps, y))
                 last = y
     base = os.path.dirname(os.path.abspath(page))
-    ins = ["-loop", "1", "-framerate", str(fps), "-i", shot]
-    fc = ["[0:v]sendcmd=f=%s,crop=%d:%d:0:%d[s0]" % (cmds.replace(":", "\\:"), w, h, ys[0] if ys else 0)]
+    # The page is decoded once and held by the loop filter: "-loop 1" on the image decoded the whole photograph (35,000
+    # pixels tall for a long report) for every frame, five times the work of the film itself (7 December: 9.5 s
+    # against 1.8 s for 8 s of video, the frames identical).
+    ins = ["-i", shot]
+    fc = ["[0:v]loop=loop=-1:size=1:start=0,setpts=N/%d/TB,sendcmd=f=%s,crop=%d:%d:0:%d[s0]" % (fps, cmds.replace(":", "\\:"), w, h, ys[0] if ys else 0)]
     cur, k, zooms = "s0", 0, []
     for s in tl["segments"]:
         if s["kind"] != "film":

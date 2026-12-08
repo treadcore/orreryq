@@ -823,15 +823,25 @@ def line(d, t):
     ylo, yhi = (ylo - pad if ylo != 0 else 0.0), yhi + pad
     if ymin >= 0:
         ylo = max(0.0, ylo)                                # never a tick below zero for numbers that are not
+    # Ticks on round numbers (1, 2, 2.5 or 5 times a power of ten), the smallest step that covers the data in at most
+    # five, the axis widened to whole steps: numbers a reader says, not 2.46 and 0.803 (7 December).
+    steps = sorted(m * 10.0 ** e for e in range(-6, 12) for m in (1, 2, 2.5, 5))
+    for step in steps:
+        a, z = math.floor(ylo / step + 1e-9), math.ceil(yhi / step - 1e-9)
+        if z - a <= 5:
+            break
+    ny = max(1, z - a)
+    ylo, yhi = a * step, z * step
     l, r, top, bot = bx + 90, bx + bw - 110, by + 24, by + bh - 50
     X = lambda v: l + (r - l) * (v - xlo) / (xhi - xlo)  # noqa: E731
     Y = lambda v: bot - (bot - top) * (v - ylo) / (yhi - ylo)  # noqa: E731
     op = seg(t, 0.3, 0.8)
     b = '<path d="M%.1f,%.1f V%.1f H%.1f" fill="none" stroke="%s" stroke-width="1.6" opacity="%.3f"/>' % (l, top, bot, r, DIM, op)
-    for k in range(5):
-        v = ylo + (yhi - ylo) * k / 4
+    for k in range(ny + 1):
+        v = ylo + (yhi - ylo) * k / ny
         b += text(l - 10, Y(v) + 5, nice(v), 13, DIM, op, "end", 400, MONO)
         b += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1" opacity="%.3f"/>' % (l, Y(v), r, Y(v), FAINT, 0.5 * op)
+    for k in range(5):
         u = xlo + (xhi - xlo) * k / 4
         b += text(X(u), bot + 22, nice(u), 13, DIM, op, "middle", 400, MONO)
     b += text((l + r) / 2, bot + 46, d.get("x_label", ""), 15, DIM, op, "middle", 600)
@@ -853,8 +863,18 @@ def line(d, t):
         for x, y in P:
             if x <= upto and len(P) <= 40:
                 b += '<circle cx="%.1f" cy="%.1f" r="4" fill="%s"/>' % (X(x), Y(y), col)
-        if path:
-            b += text(min(path[-1][0] + 8, r - 90), path[-1][1] - 8 + 16 * i, s.get("label", ""), 14, col, seg(t, 1.0 + i * 0.5, 1.5 + i * 0.5), "start", 600)
+    # The key in one row above the plot, at its right, a swatch before each name (7 December: a name at the line's
+    # end was drawn across the line itself).
+    kx = r
+    for i in reversed(range(len(S))):
+        lab, col = S[i].get("label", ""), PALETTE[i % 4]
+        if not lab:
+            continue
+        kop = seg(t, 1.0 + i * 0.5, 1.5 + i * 0.5)
+        b += text(kx, top - 18, lab, 14, col, kop, "end", 600)
+        kx -= width_of(lab, 14) + 8
+        b += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="3" opacity="%.3f"/>' % (kx - 22, top - 23, kx, top - 23, col, kop)
+        kx -= 40
     lifeT = t - 5.0
     if lifeT >= 0 and S:
         P = sorted((float(p[0]), float(p[1])) for p in S[0].get("points", []))

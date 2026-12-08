@@ -73,15 +73,32 @@ Every diagram must be true to the report: its actors, steps, parts and messages 
 
 **3.4 The test data and the simulations.** `text`: what was measured, how, how often. `table`: the report's key measurements, 3 to 8 rows, numbers exactly as the report gives them. `charts`: one or two `bars` or `line` diagrams (uml.py) of numbers from the report only, `"title"` and `"caption"` as above, with `"unit"` for bars. `simulation`: say plainly what the chart is. If it is computed from a formula the report states (a model run forward, a fitted curve), say so and name the formula: that is a simulation. If it is the report's measured numbers drawn again, say "a replay of the measured numbers in Table N", not a simulation. Never invent data.
 
+**3.6 The body: diagrams in every section, corrections inline, an update.** Paul, 7 December: "We need many more diagrams per page, and corrections inline, maybe an update paragraph if needed." Three more keys in form.json:
+
+```json
+ "sections": [
+  {"heading": "II. Method", "diagrams": [D, D]},
+  {"heading": "A. The clock", "after": "The first words of the paragraph it draws", "diagrams": [D]}
+ ],
+ "corrections": [{"find": "exact words in the report", "note": "what does not add up, with the arithmetic"}],
+ "bridges": [{"after": "first words of a paragraph", "done": "what was just told", "next": "what comes now", "icon": "clock"}],
+ "update": "what changed after the report was written, and where that is told"
+```
+
+- **sections**: every `##` section of the report's own body (I., II., ... and the appendices that are prose) gets **two** diagrams, and every `###` subsection **one**; a section that is only a reference list, a code listing or one sentence may have none. `heading` is the heading's exact text without the `#`s. They go after the section's first paragraph, or after the paragraph that starts with `after` (use it to put a diagram beside what it draws). Choose the kind that draws what the section says: a method as an `activity`, a design as a `component`, an exchange as a `sequence`, a lifecycle as a `state`, who-does-what as a `usecase`, an idea as a `story`, the section's own numbers as `bars` or `line`. The same size rules as 3.3; every one true to its section, named as the section names things, with a caption that will be read aloud. They are Figs. S1, S2, ... in order. A typical report has 15 to 30 of them.
+- **corrections**: a number that demonstrably does not add up (arithmetic, units, a time zone, two places in the report that disagree) is never changed; it is followed by `*[Correction, DATE: ...]*`. `find` is a short exact phrase from the report's own text that ends where the note should go (a number in a table puts the note after the table). The note says plainly what is wrong and shows the arithmetic ("30 × 6.4 MB a second is 192 MB a second, more than the 150 measured"). Only what you can show; no guesses about the cause.
+- **bridges** (Paul: "like it's a visual story ... intermittent reminders during the read ... a separation of the two concepts between two paragraphs as a separator"): `[{"after": "first words of a paragraph", "done": "what was just told", "next": "what comes now", "icon": "clock"}]`. Each puts a separator card after that paragraph, with an icon and "So far: ... Next: ...", which the read-along says in its figure voice. Put one where the story turns from one idea to the next inside a section: about one for every three to five paragraphs of the body, never two in a row, never just before a heading. `done` and `next` three to nine plain words each, true to the paragraphs around it; `icon` from the list in 3.3. (Each numbered section also opens with a "Where we are" card, drawn by form.py from the headings: nothing to write.)
+- **update**: if later work changed what the report says (a later report in the catalog on the same machine, program or question; `docs/plan.md`), one paragraph of what changed, when, and where it is told ("The signing was replaced on 18 November by ...: see *Local Signing*, 18 November 2026."). Search for it: grep the later reports' Markdown for this report's subject words. Leave `update` out if nothing changed.
+
 **3.5 The index.** `category` from the list; `prereqs`: zero to three NAMEs from the catalog that a viewer should watch first to follow this one (older reports this one builds on; never a later one); `series_title` and `one_line` for the index page.
 
 ## 4. Draw, look, fix
 
-1. `python3 -I tools/report/form.py REPORT --still` draws the posters: `docs/NAME/form/p1.png` ... `p6.png`, `t1.png`.
+1. `python3 -I tools/report/form.py REPORT --still` draws the posters: `docs/NAME/form/p1.png` ... `p6.png`, `t1.png`, and the sections' `s1a.png`, `s1b.png`, ... Montage them to look at them a sheet at a time: `magick montage docs/NAME/form/*.png -tile 2x4 -geometry 640x360+3+3 /tmp-dir/sheet-%d.png` (in your scratchpad).
 2. **Look at every one** (open the PNG). Fix what is wrong by changing the words in form.json, not the drawing code: a label cut off or too small, boxes crowded, an arrow through text, a panel word wrapped badly, an empty picture. Draw again and look again.
-3. When they are right: `python3 -I tools/report/form.py REPORT` draws the loops and puts the form into the report between its markers (`<!-- form:front -->`, `<!-- form:passes -->`, `<!-- form:data -->`). Run it again after any change to form.json; it replaces only what lies between its markers.
+3. When they are right: `python3 -I tools/report/form.py REPORT` draws the loops and puts the form into the report between its markers (`<!-- form:front -->`, `<!-- form:update -->`, `<!-- form:passes -->`, `<!-- form:sN -->`, `<!-- form:data -->`). Run it again after any change to form.json; it replaces only what lies between its markers.
 4. `python3 -I tools/report/produce.py page NAME` builds the page, then `python3 -I tools/report/produce.py lines NAME` writes what the voice will say (`output/youtube/NAME/NAME-lines.txt`). Read the new blocks (the front, the passes, the data) as they will be said; fix any word that would be said wrong (a formula the reader cannot say, a symbol with no words).
 
 ## 5. Report back
 
-In under 250 words: the typos and grammar you fixed (a short list), how many US spellings the tool changed, the TL;DR, the category and prereqs, anything in the report you could not make into the form and why, and anything that looked wrong in the diagrams that you could not fix.
+In under 250 words: the typos and grammar you fixed (a short list), how many US spellings the tool changed, the TL;DR, the category and prereqs, how many section diagrams, each correction (the phrase and the arithmetic), the update if any (and its source), anything in the report you could not make into the form and why, and anything that looked wrong in the diagrams that you could not fix.
