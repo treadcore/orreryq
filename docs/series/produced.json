@@ -347,6 +347,8 @@
   "ready": true
  },
  "double": {
+  "film_error": null,
+  "film_tried": null,
   "lines": {
    "blocks": 483,
    "films": 103,
@@ -357,6 +359,17 @@
   "page_built": "2026-12-07 23:41",
   "ready": true
  },
+ "duty-cycle": {
+  "lines": {
+   "blocks": 183,
+   "films": 53,
+   "spoken": 182,
+   "words": 12773
+  },
+  "page": "orrery/docs/duty-cycle-lab-report.html",
+  "page_built": "2026-12-08 00:03",
+  "ready": true
+ },
  "economy": {
   "lines": {
    "blocks": 67,
@@ -365,7 +378,7 @@
    "words": 6146
   },
   "page": "orrery/docs/economy-lab-report.html",
-  "page_built": "2026-12-07 23:22",
+  "page_built": "2026-12-07 23:59",
   "ready": true
  },
  "endless": {
@@ -498,6 +511,17 @@
   "page": "orrery/docs/jaguaribe-clock-lab-report.html",
   "page_built": "2026-12-07 19:58",
   "ready": "2026-12-07 19:19"
+ },
+ "line-film": {
+  "lines": {
+   "blocks": 80,
+   "films": 31,
+   "spoken": 79,
+   "words": 5131
+  },
+  "page": "orrery/docs/line-film-lab-report.html",
+  "page_built": "2026-12-07 23:59",
+  "ready": true
  },
  "mac-app": {
   "check": {

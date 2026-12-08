@@ -1,0 +1,427 @@
+[
+ {
+  "after": "Three questions to answer from the record",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three questions, four builds",
+    "caption": "Three questions answered from the record, four things built, and every picture a frame drawn from them.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Questions: III to V"
+     },
+     {
+      "icon": "wrench",
+      "label": "Builds: VI to IX"
+     },
+     {
+      "icon": "queue",
+      "label": "Queue records and git"
+     },
+     {
+      "icon": "camera",
+      "label": "Every picture a frame"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table I. Where the day's commits stand",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Main is still r0186's",
+    "caption": "Main is 0dd8b5a, last moved by r0186; a new generation on the line starts its proof's pool again.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Main: 0dd8b5a"
+     },
+     {
+      "icon": "dna",
+      "label": "Last: r0186"
+     },
+     {
+      "icon": "loop",
+      "label": "New generation: pool restarts"
+     },
+     {
+      "icon": "clock",
+      "label": "r0201: one read"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The proof has not passed, and that is the rule working.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Passed alone, noise together",
+    "caption": "Three generations each passed their own held-out read; read together against main they are, so far, inside the noise.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Three held-out reads passed"
+     },
+     {
+      "icon": "scale",
+      "label": "Together: inside the noise"
+     },
+     {
+      "icon": "dice",
+      "label": "One may be luck"
+     },
+     {
+      "icon": "clock",
+      "label": "The proof reads hourly"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Two bars, two heights",
+    "caption": "A held-out read passes at z 1.65; the proof, which moves main, asks for z 3.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Held-out bar",
+      "value": 1.65
+     },
+     {
+      "label": "Proof's bar",
+      "value": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "One fault was in the words, and it was found",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A word fixed: on the line",
+    "caption": "The record said on main for a commit on the line; the planner now writes on the line at, and two records were corrected.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Record said: on main"
+     },
+     {
+      "icon": "bug",
+      "label": "A phrase from before"
+     },
+     {
+      "icon": "check",
+      "label": "Now: on the line"
+     },
+     {
+      "icon": "wrench",
+      "label": "r0196, r0199 corrected"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**r0196 · w10839.** `ping_defend_reach`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What each generation moved",
+    "caption": "Read as a whole: r0196 answers defense from further, r0199 plans crossings more freely, r0201 halves an idle posture's pull.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "r0196: defend from further"
+     },
+     {
+      "icon": "map",
+      "label": "r0199: bridges more freely"
+     },
+     {
+      "icon": "target",
+      "label": "r0201: idle pull halved"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "r0201's four dials",
+    "caption": "r0201's four dials, in the weights table's words: connect_idle, jitter, landfall_wait and w_site_forest.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "connect_idle 1 → 0.5"
+     },
+     {
+      "icon": "wave",
+      "label": "jitter 3 → 2.81"
+     },
+     {
+      "icon": "clock",
+      "label": "landfall_wait 10 → 10.20"
+     },
+     {
+      "icon": "house",
+      "label": "w_site_forest 1 → 0.5"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The success story is the same three times",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The same story, different margins",
+    "caption": "All three passed every family, the gauntlet and 168 tests; r0199 was the cleanest, and r0201 passed exactly at the bar.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "All passed, all auto"
+     },
+     {
+      "icon": "star",
+      "label": "r0199: z 2.78"
+     },
+     {
+      "icon": "scale",
+      "label": "r0201: exactly the bar"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "r0201's four held-out pieces",
+    "caption": "r0201's four held-out pieces of 100 seeds, two a little below zero, pooled to plus 0.56, z 1.65.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Piece 1: +2.12"
+     },
+     {
+      "icon": "chart",
+      "label": "Piece 2: −0.29"
+     },
+     {
+      "icon": "chart",
+      "label": "Piece 3: −0.27"
+     },
+     {
+      "icon": "chart",
+      "label": "Piece 4: +0.66"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**r0193, 11:09, failed at the writer.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "r0193: stopped at the writer",
+    "caption": "r0193 stopped at the writer: wing_leash's default was a constant's name, read as no default; LR 149 wrote every default as a number.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "set-defaults.py writes"
+     },
+     {
+      "icon": "code",
+      "label": "wing_leash: a name"
+     },
+     {
+      "icon": "cross",
+      "label": "Read as no default"
+     },
+     {
+      "icon": "wrench",
+      "label": "LR 149: numbers"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**r0194, 12:23, failed at the commit.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "r0194: stopped at the commit",
+    "caption": "r0194 passed every test on calber, then calber's git refused the commit; fa0d075 commits in the coordinator's name.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Tests, families, gauntlet"
+     },
+     {
+      "icon": "server",
+      "label": "calber: no git identity"
+     },
+     {
+      "icon": "loop",
+      "label": "r0196 three minutes later"
+     },
+     {
+      "icon": "key",
+      "label": "Coordinator's name"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Neither failure was the candidate's.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The planner's rule for a failure",
+    "caption": "A failure before the numbers are judged is tried again at once, once; a judged failure waits for main; two in a row pause.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Before judging: retry once"
+     },
+     {
+      "icon": "scale",
+      "label": "Judged: wait for main"
+     },
+     {
+      "icon": "power",
+      "label": "Two failures: pause"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table II. Distinct duels among 128",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Sixteen on one path",
+    "caption": "At the first clip of chapter 12, sixteen learners stood within a tile of the followed one, all on the same path.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "The followed learner"
+     },
+     {
+      "icon": "people",
+      "label": "16 within a tile"
+     },
+     {
+      "icon": "arrow",
+      "label": "All on one path"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The answer is permutations, not copies.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The spread: permutations",
+    "caption": "The spread moves each duel's tanks up to three tiles and a fifth of a turn, by dice that are the duel's index.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Dice: the duel's index"
+     },
+     {
+      "icon": "arrow",
+      "label": "Up to 3 tiles"
+     },
+     {
+      "icon": "loop",
+      "label": "Turned a fifth"
+     },
+     {
+      "icon": "globe",
+      "label": "Still one world"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Two more kinds of ghost were added.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Ghosts of the generations before",
+    "caption": "The champions of the five chapters before play the same duel, drawn lavender, the older the fainter.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "Five champions before"
+     },
+     {
+      "icon": "eye",
+      "label": "Lavender, older fainter"
+     },
+     {
+      "icon": "person",
+      "label": "The learner only"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The standing stay",
+    "caption": "A tank still standing when its duel ended stays at half strength, so the crowd thins by the dead, not the clock.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "Standing at the end"
+     },
+     {
+      "icon": "tank",
+      "label": "Stays at half strength"
+     },
+     {
+      "icon": "clock",
+      "label": "Thins by the dead"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table III. Every chapter's 128 duels",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The last four chapters are short",
+    "caption": "The last four milestones fought no pillbox in their best duel and won no kill against a milestone: a hit and a kill.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Only hit and kill"
+     },
+     {
+      "icon": "shield",
+      "label": "No pillbox fought"
+     },
+     {
+      "icon": "trophy",
+      "label": "No hardest win"
+     },
+     {
+      "icon": "check",
+      "label": "Three lost nothing"
+     }
+    ]
+   }
+  ]
+ }
+]

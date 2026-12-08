@@ -1,0 +1,1487 @@
+{
+ "name": "line-film",
+ "category": "the-films",
+ "series_title": "Three Generations of the Line, Filmed",
+ "one_line": "How the day's three generations of the game's brain went from question to commit and waited for main, and how montage 4 shows them, with 128 duels a chapter that are really different and every wire in its node's color.",
+ "prereqs": [
+  "whole-line",
+  "visual",
+  "duty-cycle"
+ ],
+ "keywords": [
+  "neuroevolution",
+  "visualization of neural networks",
+  "provenance",
+  "continuous delivery",
+  "statistical acceptance testing",
+  "inverse-variance pooling",
+  "small multiples",
+  "deterministic simulation"
+ ],
+ "tldr": "On 5 November the auto mode committed three generations of the game's brain to the line, r0196, r0199 and r0201, and none is on main: the hourly proof read the line at z 1.87, then z 0.25, short of its bar of z 3. Montage 4 films them, and its 128 duels a chapter, once only eight to twelve different games, are now 120 to 128.",
+ "question": "How did the day's three generations go from question to commit, were they pushed and were they the auto mode's own, and how can montage 4 show that story with a crowd of duels that are really different?",
+ "summary": "On the evening of 5 November the line committed its third generation of the day. r0196 (w10839), r0199 (w11139) and r0201 (w11352) are committed to the line, the branch orrery/accepted that all nine machines build, and none is pushed: main is still r0186's, and takes the line only when the hourly proof reads it past main at z 3. The proof read the line at r0199's head +0.33 ± 0.18 over 2,400 seeds (z 1.87), and at r0201's head, its first read, +0.08 ± 0.31 over 800 (z 0.25). Each generation passed its own held-out read: r0196 at z 2.04, r0199 at z 2.78 in thirty-one minutes from question to commit, r0201 at z 1.65, exactly the bar. All five promotion tries were asked by the auto mode; w10839's first two failed, at the writer and at the commit, neither its numbers' fault, and three commits mended them. Montage 4 opens on the line, its chains, dials and investigation, then twelve crucible chapters. A count showed that the old films' 64 duels were only eight to twelve different games, because the nets are deterministic; a new crucible flag moves each duel's start by up to three tiles, and each chapter is now 120 to 128 different duels, with lavender ghosts of the five champions before, a half-speed kill shot, the hardest win and a loss, and every wire in its source node's color. The film is 275 s long, 12.8 MB, and took 353 s to make.",
+ "update": "The line reached main the next morning. On 6 November at 11:17 the proof read the line past main at +0.54 ± 0.15 over 4,000 seeds, z 3.73, five reads pooled, and main took the line's four generations, r0196, r0199, r0201 and r0209, after 20 hours on the line: see *One Rule, Two Machines*, 6 November 2026. *Outgrowing Yourself*, the same day, read what the three had kept: r0196 alone +0.00 ± 0.18 over 2,400 seeds, and the three together +0.27 ± 0.11 over 6,400 seeds against the +2.02 their held-out reads claimed; a generation keeps about 0.28 of its claim. The films went on too: *Every Generation on Film*, 6 November 2026, shows montage 5, to M0015, and the first trailer, forty seconds of the line's newest two generations.",
+ "passes": [
+  {
+   "text": "A game has a brain made of hundreds of little knobs. Every day a room of computers tries turning a few knobs and plays thousands of games to see whether the brain got better. When a change wins, it is written in a notebook called the line, which every computer uses, but not yet in the book every player gets, called main. Main waits until the whole notebook wins again and again. On this day three changes went into the notebook and none into the book yet, and that is the rule working. Then we made a movie of it. The movie also shows little tank robots that learn. Before, most of their games were secretly the same game, stacked on top of one another. Now each game starts a little differently, so the crowd is a real crowd, and each wire in a robot's brain has its own color, so you can follow it.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three changes, written in the notebook",
+     "caption": "The big picture: computers try a few knobs, a winner goes in the notebook, the line, and the book players get waits for proof.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Computers try knobs"
+      },
+      {
+       "icon": "check",
+       "label": "A change wins"
+      },
+      {
+       "icon": "document",
+       "label": "Written on the line"
+      },
+      {
+       "icon": "lock",
+       "label": "Main waits for proof"
+      },
+      {
+       "icon": "film",
+       "label": "A movie tells it"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after: a real crowd",
+     "caption": "A second picture: the old crowd was a dozen games stacked; now each game starts a little apart, and each wire has a color.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "128 games filmed"
+      },
+      {
+       "icon": "cross",
+       "label": "Only a dozen different"
+      },
+      {
+       "icon": "dice",
+       "label": "Each start moved a little"
+      },
+      {
+       "icon": "people",
+       "label": "120 to 128 different"
+      },
+      {
+       "icon": "net",
+       "label": "Each wire its color"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Two things grow in this fleet. The line grows the game's own brain, treadcore's rules with about three hundred dials. A trial moves a few dials; it is read on 55 seeds, read on while it stays above a bar, then read on 400 seeds no search has seen; it must pass nine scenario families, a gauntlet of 22 tests and 168 unit tests; then the auto mode commits it to the line, a branch every machine builds. Main, the game a player installs, takes the line only when an hourly proof reads it far past main. On 5 November three generations were committed this way; none is on main yet. One, w10839, failed twice first, at the writer and at the commit, faults of the machinery, mended in code. The other thing is crucible: small neural networks evolving on the GPUs. Montage 4 films both, with duels that are really different.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the line and the film, and for what",
+     "caption": "UML use cases, the outside: Paul, the auto mode, the nine machines and crucible's islands, and what each does with the line.",
+     "system": "orrery: the line and montage 4",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "auto",
+       "label": "the auto mode",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the nine machines",
+       "side": "right"
+      },
+      {
+       "id": "gpu",
+       "label": "crucible's islands",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask for the film"
+      },
+      {
+       "id": "trial",
+       "label": "Propose and read trials"
+      },
+      {
+       "id": "commit",
+       "label": "Commit to the line"
+      },
+      {
+       "id": "build",
+       "label": "Build and play the line"
+      },
+      {
+       "id": "proof",
+       "label": "Prove the line hourly"
+      },
+      {
+       "id": "trace",
+       "label": "Trace 128 duels"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "auto",
+       "trial"
+      ],
+      [
+       "auto",
+       "commit"
+      ],
+      [
+       "fleet",
+       "build"
+      ],
+      [
+       "fleet",
+       "proof"
+      ],
+      [
+       "gpu",
+       "trace"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From question to commit, and on to main",
+     "caption": "UML activity, one level in: a trial's reads, its held-out bar, the families, gauntlet and tests, the commit, and the proof.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Trial proposed",
+       "sub": "suggest.py",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "First read",
+       "sub": "55 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "Read-ons",
+       "sub": "about 190",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "Held-out read",
+       "sub": "400 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "d1",
+       "label": "z 1.65?",
+       "kind": "decision"
+      },
+      {
+       "id": "t",
+       "label": "Families, gauntlet, tests",
+       "sub": "9, 22, 168",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "Committed to the line",
+       "sub": "orrery/accepted",
+       "kind": "action"
+      },
+      {
+       "id": "d2",
+       "label": "Proof z 3?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "Main, pushed",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "t",
+       "label": "yes"
+      },
+      {
+       "from": "t",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d2"
+      },
+      {
+       "from": "d2",
+       "to": "e",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "c",
+       "label": "hourly"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A read gives a trial's mean margin μ over the defaults and its standard error σ, and z = μ ÷ σ. A held-out read passes at z ≥ 1.65; the proof of the line against main, at z ≥ 3. Reads are pooled by inverse variance: μ = Σ wᵢ μᵢ ÷ Σ wᵢ and σ = 1 ÷ √(Σ wᵢ), where wᵢ = 1 ÷ σᵢ² is read i's weight. r0199's four held-out pieces of 100 seeds pooled to +0.50 ± 0.18, z 2.78; r0201's to +0.56 ± 0.34, z 1.65, exactly the bar. The proof read the line at r0199's head +0.33 ± 0.18 over 2,400 seeds, z 1.87, short of 3. In the film, a deterministic net from one start plays only as many games as it has opponents; the spread moves each tank up to S = 3 tiles, by dice that are the duel's index. The hue of node k is k × 137.5 degrees, modulo 360 degrees: the golden angle.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts of the line, and what each hands on",
+     "caption": "UML components, two levels in: the suggested trial, the fleet's reads, the writer, the promotion job, the line and the proof.",
+     "parts": [
+      {
+       "id": "sg",
+       "label": "suggest.py",
+       "sub": "a few dials"
+      },
+      {
+       "id": "fl",
+       "label": "the fleet",
+       "sub": "reads on seeds"
+      },
+      {
+       "id": "pl",
+       "label": "the planner",
+       "sub": "plans/treadcore.py"
+      },
+      {
+       "id": "sd",
+       "label": "set-defaults.py",
+       "sub": "writes weights.rs"
+      },
+      {
+       "id": "pj",
+       "label": "promotion job",
+       "sub": "168 tests, commit"
+      },
+      {
+       "id": "ln",
+       "label": "the line",
+       "sub": "orrery/accepted"
+      },
+      {
+       "id": "mn",
+       "label": "main",
+       "sub": "0dd8b5a, r0186"
+      }
+     ],
+     "links": [
+      {
+       "from": "sg",
+       "to": "fl",
+       "label": "trial"
+      },
+      {
+       "from": "fl",
+       "to": "pl",
+       "label": "reads"
+      },
+      {
+       "from": "pl",
+       "to": "sd",
+       "label": "values"
+      },
+      {
+       "from": "sd",
+       "to": "pj",
+       "label": "table"
+      },
+      {
+       "from": "pj",
+       "to": "ln",
+       "label": "commit"
+      },
+      {
+       "from": "ln",
+       "to": "mn",
+       "label": "proof z 3"
+      }
+     ],
+     "formulas": [
+      [
+       "z = μ / σ",
+       "a read's strength: margin over its error"
+      ],
+      [
+       "μ = Σ w·μ / Σ w,  w = 1 / σ²",
+       "reads pooled by inverse variance"
+      ],
+      [
+       "σ = 1 / √(Σ w)",
+       "the pooled read's standard error"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "w10839's three tries, in time",
+     "caption": "UML sequence, the innermost level: r0193 stops at the writer, r0194 at calber's commit, and r0196 lands on macmini.",
+     "lifelines": [
+      {
+       "id": "pl",
+       "label": "the planner"
+      },
+      {
+       "id": "sd",
+       "label": "set-defaults.py"
+      },
+      {
+       "id": "cb",
+       "label": "calber"
+      },
+      {
+       "id": "mm",
+       "label": "macmini"
+      }
+     ],
+     "messages": [
+      {
+       "from": "pl",
+       "to": "sd",
+       "label": "r0193, 11:09: write"
+      },
+      {
+       "from": "sd",
+       "to": "pl",
+       "label": "wing_leash: no default",
+       "reply": true
+      },
+      {
+       "from": "pl",
+       "to": "cb",
+       "label": "r0194, 12:23: promote"
+      },
+      {
+       "from": "cb",
+       "to": "pl",
+       "label": "Author identity unknown",
+       "reply": true
+      },
+      {
+       "from": "pl",
+       "to": "mm",
+       "label": "r0196, 12:26: promote"
+      },
+      {
+       "from": "mm",
+       "to": "pl",
+       "label": "committed, 44 s",
+       "reply": true
+      }
+     ],
+     "note": "Mended by LR 149, 546756a and fa0d075."
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything was read from the queue's own records and from git, and every picture is a frame of the film or of orrery drawn from them. Each trial was read on 55 seeds, read on to about 190, then on 400 seeds no search had seen, in four pieces of 100 since the morning; its census and held-out margins are given with their standard errors. The proof reads main's values against the line's every hour on 800 seeds, pooled by inverse variance for one line against one main. The distinct duels were counted by their length and fitness in two traces of the same twelve champions on boburner, one from one start and one spread by 3 tiles; each chapter's 128 duels were counted as won, lost and drawn.",
+  "table": {
+   "head": [
+    "generation",
+    "census",
+    "held out",
+    "commit",
+    "its proof"
+   ],
+   "rows": [
+    [
+     "r0196 · w10839",
+     "+1.41 ± 0.93",
+     "+0.96 ± 0.47, z 2.04",
+     "7c64198",
+     "pooled with r0199's head"
+    ],
+    [
+     "r0199 · w11139",
+     "+0.85 ± 0.45",
+     "+0.50 ± 0.18, z 2.78",
+     "ea41f83",
+     "+0.33 ± 0.18 over 2,400 seeds, z 1.87"
+    ],
+    [
+     "r0201 · w11352",
+     "+0.92 ± 1.03",
+     "+0.56 ± 0.34, z 1.65",
+     "a96baf9",
+     "+0.08 ± 0.31 over 800 seeds, z 0.25"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Each generation's held-out z, against its bar",
+    "caption": "Test data: the held-out z of r0196, r0199 and r0201, against the bar of 1.65 they had to pass.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "r0196 · w10839",
+      "value": 2.04
+     },
+     {
+      "label": "r0199 · w11139",
+      "value": 2.78
+     },
+     {
+      "label": "r0201 · w11352",
+      "value": 1.65
+     }
+    ],
+    "ref": {
+     "value": 1.65,
+     "label": "bar z 1.65"
+    }
+   },
+   {
+    "kind": "bars",
+    "title": "Distinct duels among 128, before and after",
+    "caption": "Test data: distinct duels among 128 from one start, and with the start spread by 3 tiles, in chapters 1, 7 and 12.",
+    "unit": "duels",
+    "bars": [
+     {
+      "label": "Chapter 1: one start",
+      "value": 8
+     },
+     {
+      "label": "Chapter 1: spread",
+      "value": 122
+     },
+     {
+      "label": "Chapter 7: one start",
+      "value": 11
+     },
+     {
+      "label": "Chapter 7: spread",
+      "value": 128
+     },
+     {
+      "label": "Chapter 12: one start",
+      "value": 12
+     },
+     {
+      "label": "Chapter 12: spread",
+      "value": 120
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the held-out reads in the table above, each z the margin over its standard error, against the held-out bar of 1.65. Fig. T2 is a replay of the measured counts in Table II: the distinct duels among 128, counted by their length and fitness, in two traces of the same twelve champions on boburner, one from one start and one spread by 3 tiles."
+ },
+ "corrections": [
+  {
+   "find": "| 12 (the newest) | 12 of 128",
+   "note": "Six milestones and five sparring styles are eleven opponents, and the abstract says that eleven opponents from one start can play only eleven ways; this table counts 12 distinct duels from one start in chapter 12. Counted by length and fitness, 12 distinct duels need at least 12 different games, one more than eleven, so the two do not agree as written."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "A promotion that passes its tests is committed at once",
+   "done": "the line, and the proof that takes it to main",
+   "next": "where the day's commits stand",
+   "icon": "list"
+  },
+  {
+   "after": "Each generation begins as a **trial**",
+   "done": "the road every trial walks",
+   "next": "the three chains, as the film draws them",
+   "icon": "film"
+  },
+  {
+   "after": "**r0194, 12:23, failed at the commit.**",
+   "done": "two failed tries, both mended in code",
+   "next": "the third try, and the planner's rule",
+   "icon": "check"
+  },
+  {
+   "after": "*Table II. Distinct duels among 128",
+   "done": "the crowd was a dozen games, stacked",
+   "next": "the answer: permutations, not copies",
+   "icon": "dice"
+  },
+  {
+   "after": "- **The kill shot again, at half speed and closer.**",
+   "done": "three new clips in every chapter",
+   "next": "the battles, frame by frame",
+   "icon": "camera"
+  }
+ ],
+ "sections": [
+  {
+   "heading": "I. The question",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Paul's four asks, at 19:31",
+     "caption": "Paul's four asks at 19:31: each generation's move, whether it was committed and pushed, the chain and battles, and ghosts and colored wires.",
+     "panels": [
+      {
+       "icon": "dna",
+       "label": "Each generation's move"
+      },
+      {
+       "icon": "check",
+       "label": "Committed? Pushed? Auto?"
+      },
+      {
+       "icon": "film",
+       "label": "Chain, arrows, battles"
+      },
+      {
+       "icon": "net",
+       "label": "Ghosts, colored wires"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who asked, and who answers",
+     "caption": "UML use cases for Section One: the queue and git answer three questions; montage 4 shows the chain, the ghosts and the wires.",
+     "system": "Paul's asks of 5 November",
+     "actors": [
+      {
+       "id": "rec",
+       "label": "the queue and git",
+       "side": "left"
+      },
+      {
+       "id": "film",
+       "label": "montage 4",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "m",
+       "label": "What each moved"
+      },
+      {
+       "id": "c",
+       "label": "Committed or pushed"
+      },
+      {
+       "id": "a",
+       "label": "Auto or corrected"
+      },
+      {
+       "id": "ch",
+       "label": "Show the chain"
+      },
+      {
+       "id": "g",
+       "label": "More ghosts"
+      },
+      {
+       "id": "w",
+       "label": "Colored wires"
+      }
+     ],
+     "links": [
+      [
+       "rec",
+       "m"
+      ],
+      [
+       "rec",
+       "c"
+      ],
+      [
+       "rec",
+       "a"
+      ],
+      [
+       "film",
+       "ch"
+      ],
+      [
+       "film",
+       "g"
+      ],
+      [
+       "film",
+       "w"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The film",
+   "after": "The film is in two acts.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The film's two acts, by the clock",
+     "caption": "The film in two acts: the line from nineteen seconds to one fifty-five, then the chapters to four fourteen.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "0:19 the line begins"
+      },
+      {
+       "icon": "brain",
+       "label": "The game's brain, 300 dials"
+      },
+      {
+       "icon": "clock",
+       "label": "1:55 the chapters begin"
+      },
+      {
+       "icon": "gpu",
+       "label": "GPU islands' nets"
+      },
+      {
+       "icon": "film",
+       "label": "4:14 the chapters end"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Two things grow, and are kept apart",
+     "caption": "UML components: the line's generation is a commit to treadcore; crucible's milestone plays in the game only as the Gladiator style.",
+     "parts": [
+      {
+       "id": "ln",
+       "label": "the line",
+       "sub": "300 dials"
+      },
+      {
+       "id": "gen",
+       "label": "a generation",
+       "sub": "a commit"
+      },
+      {
+       "id": "cr",
+       "label": "crucible",
+       "sub": "GPU islands"
+      },
+      {
+       "id": "ms",
+       "label": "a milestone",
+       "sub": "a chapter"
+      },
+      {
+       "id": "gl",
+       "label": "the Gladiator style",
+       "sub": "in the game"
+      }
+     ],
+     "links": [
+      {
+       "from": "ln",
+       "to": "gen",
+       "label": "commits"
+      },
+      {
+       "from": "cr",
+       "to": "ms",
+       "label": "evolves"
+      },
+      {
+       "from": "ms",
+       "to": "gl",
+       "label": "plays as"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Committed, and not yet pushed",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A generation's states, from commit to main",
+     "caption": "UML state machine: a promotion that passes is committed to the line, every machine builds it, and the proof reads hourly until z 3.",
+     "states": [
+      {
+       "id": "p",
+       "label": "Promotion passes",
+       "initial": true
+      },
+      {
+       "id": "l",
+       "label": "On the line, built by all"
+      },
+      {
+       "id": "r",
+       "label": "The proof reads hourly"
+      },
+      {
+       "id": "m",
+       "label": "On main, pushed",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "p",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "m",
+       "label": "z 3"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The proof's reads of the line, against z 3",
+     "caption": "The proof's reads of the line: z 1.87 at r0199's head, z 0.25 at r0201's first read, both short of the bar of 3.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "Line at r0199's head",
+       "value": 1.87
+      },
+      {
+       "label": "Line at r0201's head",
+       "value": 0.25
+      }
+     ],
+     "ref": {
+      "value": 3,
+      "label": "main takes it at z 3"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "IV. Three generations, each from its question to its commit",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Each generation, from its question to its commit",
+     "caption": "UML activity of Section Four: the first read, the read-ons, the held-out read, families, gauntlet and tests, then the commit.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A trial",
+       "sub": "suggest.py",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "First read",
+       "sub": "55 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "Read-ons",
+       "sub": "about 190",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "Held-out read",
+       "sub": "400 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "fa",
+       "label": "Families",
+       "sub": "nine floors",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "Gauntlet",
+       "sub": "22 tests",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "Unit tests",
+       "sub": "168",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Committed",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "fa"
+      },
+      {
+       "from": "fa",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Census and held out, each generation",
+     "caption": "Each generation's census margin and its held-out margin: the held-out read, on seeds no search has seen, is lower all three times.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "r0196: census",
+       "value": 1.41
+      },
+      {
+       "label": "r0196: held out",
+       "value": 0.96
+      },
+      {
+       "label": "r0199: census",
+       "value": 0.85
+      },
+      {
+       "label": "r0199: held out",
+       "value": 0.5
+      },
+      {
+       "label": "r0201: census",
+       "value": 0.92
+      },
+      {
+       "label": "r0201: held out",
+       "value": 0.56
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The investigation: w10839's three tries",
+   "after": "**r0196, 12:26, landed**",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Three tries, and the commits that mended them",
+     "caption": "UML sequence of the investigation: each failed try, then the commit in orrery or treadcore that mended its fault.",
+     "lifelines": [
+      {
+       "id": "tc",
+       "label": "treadcore"
+      },
+      {
+       "id": "pl",
+       "label": "the planner"
+      },
+      {
+       "id": "or",
+       "label": "orrery"
+      },
+      {
+       "id": "mm",
+       "label": "the machines"
+      }
+     ],
+     "messages": [
+      {
+       "from": "pl",
+       "to": "mm",
+       "label": "11:09 r0193: stops at the writer"
+      },
+      {
+       "from": "tc",
+       "to": "pl",
+       "label": "12:11 LR 149: numbers"
+      },
+      {
+       "from": "or",
+       "to": "pl",
+       "label": "12:11 546756a: retry"
+      },
+      {
+       "from": "pl",
+       "to": "mm",
+       "label": "12:23 r0194: stops at the commit"
+      },
+      {
+       "from": "pl",
+       "to": "mm",
+       "label": "12:26 r0196: lands"
+      },
+      {
+       "from": "or",
+       "to": "pl",
+       "label": "12:36 fa0d075: one name"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Three faults' mends, in code",
+     "caption": "The mends: every default in the table a number, a retry when main moves, and the commit made in the coordinator's name.",
+     "panels": [
+      {
+       "icon": "wrench",
+       "label": "LR 149: defaults as numbers"
+      },
+      {
+       "icon": "loop",
+       "label": "546756a: retry when main moves"
+      },
+      {
+       "icon": "key",
+       "label": "fa0d075: coordinator's name"
+      },
+      {
+       "icon": "check",
+       "label": "r0196 lands, 44 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The chain on orrery's own screens",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The Flow lights the road w11352 walked",
+     "caption": "UML activity of the Flow's lit road: seven stages numbered in the Timeline's amber, and the line against main framed as next.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "1. Propose",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "2. First read",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "3. Read on",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "4. Held out",
+       "kind": "action"
+      },
+      {
+       "id": "fa",
+       "label": "5. Families",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "6. Tests",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "7. Every machine builds",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Next: line against main",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "fa"
+      },
+      {
+       "from": "fa",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What the Flow and the Timeline show",
+     "caption": "UML use cases of orrery's screens: a click, or a trial named for a frame, chooses the trial whose road is lit.",
+     "system": "orrery's Flow and Timeline",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "a click",
+       "side": "left"
+      },
+      {
+       "id": "film",
+       "label": "ORRERY_FRAME_TRACE",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "road",
+       "label": "Light a trial's road"
+      },
+      {
+       "id": "jobs",
+       "label": "Follow a trial's jobs"
+      },
+      {
+       "id": "day",
+       "label": "Show the day's generations"
+      },
+      {
+       "id": "num",
+       "label": "Number its stages"
+      },
+      {
+       "id": "next",
+       "label": "Mark the stage next"
+      },
+      {
+       "id": "red",
+       "label": "Frame a failed try red"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "road"
+      ],
+      [
+       "paul",
+       "jobs"
+      ],
+      [
+       "paul",
+       "day"
+      ],
+      [
+       "film",
+       "num"
+      ],
+      [
+       "film",
+       "next"
+      ],
+      [
+       "film",
+       "red"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. More ghosts: a dozen games in 128 duels, and the spread",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why the crowd was a dozen games",
+     "caption": "Why the crowd was a dozen games: one start, an opponent drawn by index, deterministic nets, so the same opponent played the same game.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "One start for every duel"
+      },
+      {
+       "icon": "dice",
+       "label": "Opponent drawn by index"
+      },
+      {
+       "icon": "brain",
+       "label": "The nets are deterministic"
+      },
+      {
+       "icon": "cross",
+       "label": "Same opponent, same game"
+      },
+      {
+       "icon": "eye",
+       "label": "Ghosts stand on one another"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Duels a chapter, film 3 and film 4",
+     "caption": "Film three played 64 duels a chapter from one start; film four plays 128, spread, and the trace can hold 256.",
+     "unit": "duels",
+     "bars": [
+      {
+       "label": "Film 3: one start",
+       "value": 64
+      },
+      {
+       "label": "Film 4: spread",
+       "value": 128
+      },
+      {
+       "label": "The trace's limit",
+       "value": 256
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. More battles",
+   "after": "- **The kill shot again, at half speed and closer.**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three things each chapter now shows",
+     "caption": "The new battles: the kill shot again at half speed and closer, the hardest win, and a loss, its last second and a half.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "Kill shot, half speed"
+      },
+      {
+       "icon": "trophy",
+       "label": "The hardest win"
+      },
+      {
+       "icon": "cross",
+       "label": "A loss, its last 1.5 s"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The replay, against the first showing",
+     "caption": "The replay of the kill shot: six frames a step instead of three, and twenty tiles across instead of thirty.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "Frames a step: first",
+       "value": 3
+      },
+      {
+       "label": "Frames a step: replay",
+       "value": 6
+      },
+      {
+       "label": "Tiles across: first",
+       "value": 30
+      },
+      {
+       "label": "Tiles across: replay",
+       "value": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Every wire in its node's color",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Before and after: wires you can follow",
+     "caption": "Before, every wire was green or amber by its sign; now each wears its source node's hue, from a dot to a ring.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Green or amber by sign"
+      },
+      {
+       "icon": "net",
+       "label": "Each node its own hue"
+      },
+      {
+       "icon": "arrow",
+       "label": "A dot to a ring"
+      },
+      {
+       "icon": "wave",
+       "label": "Dotted: it inhibits"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The corner's net, and the wires drawn",
+     "caption": "UML components of the corner: two hidden layers of 48 and four outputs, the strongest 18 and 9 wires, and the Mind player agreeing.",
+     "parts": [
+      {
+       "id": "h1",
+       "label": "Hidden layer 1",
+       "sub": "48 nodes"
+      },
+      {
+       "id": "h2",
+       "label": "Hidden layer 2",
+       "sub": "48 nodes"
+      },
+      {
+       "id": "o",
+       "label": "The decisions",
+       "sub": "four outputs"
+      },
+      {
+       "id": "mp",
+       "label": "Mind player",
+       "sub": "src/montage.rs"
+      },
+      {
+       "id": "fm",
+       "label": "The film's corner",
+       "sub": "tools/montage.py"
+      }
+     ],
+     "links": [
+      {
+       "from": "h1",
+       "to": "h2",
+       "label": "strongest 18"
+      },
+      {
+       "from": "h2",
+       "to": "o",
+       "label": "strongest 9"
+      },
+      {
+       "from": "fm",
+       "to": "mp",
+       "label": "same hues"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. What is not shown, and what is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the report does not claim",
+     "caption": "What is open: the line is not on main, the lavender ghosts are the learner only, and the spread acts on the film alone.",
+     "panels": [
+      {
+       "icon": "lock",
+       "label": "The line is not on main"
+      },
+      {
+       "icon": "person",
+       "label": "Ghosts: the learner only"
+      },
+      {
+       "icon": "film",
+       "label": "Spread: the film, not training"
+      },
+      {
+       "icon": "list",
+       "label": "Newest chapters thin"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Captions, the Flow, the window",
+     "caption": "Film four's long captions, now a point smaller and centered; the Flow's last eight trials; the window shows it all after an install.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Captions a point smaller"
+      },
+      {
+       "icon": "queue",
+       "label": "The Flow: last eight trials"
+      },
+      {
+       "icon": "laptop",
+       "label": "Window after make install"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. How to make it again",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How a montage is made",
+     "caption": "UML activity of a montage: traced on a GPU island, drawn in plain Python, joined and lettered, written to the archive, then cleaned up.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "montage make",
+       "kind": "start"
+      },
+      {
+       "id": "t",
+       "label": "Trace on a GPU island",
+       "sub": "boburner, 156 s",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "Render frames",
+       "sub": "about 0.04 s a frame",
+       "kind": "action"
+      },
+      {
+       "id": "j",
+       "label": "Join with FFmpeg",
+       "kind": "action"
+      },
+      {
+       "id": "l",
+       "label": "Letter with ImageMagick",
+       "kind": "action"
+      },
+      {
+       "id": "w",
+       "label": "Write the archive",
+       "sub": "archive/montages",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Trace and frames deleted",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "j"
+      },
+      {
+       "from": "j",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The film's seconds",
+     "caption": "The seconds: the trace on boburner, the line's act alone and the time it takes to render, the whole film and its making.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "Trace on boburner",
+       "value": 156
+      },
+      {
+       "label": "Line act: film",
+       "value": 96
+      },
+      {
+       "label": "Line act: render",
+       "value": 22
+      },
+      {
+       "label": "Montage 4: film",
+       "value": 275
+      },
+      {
+       "label": "Montage 4: made in",
+       "value": 353
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

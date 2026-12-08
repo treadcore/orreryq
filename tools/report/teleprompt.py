@@ -158,12 +158,14 @@ def pace(vid):
 
 
 LEAD, TAIL = 0.25, 0.5          # a block has arrived at the reading line before it is read; a breath after it
-SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^\s().,;:]|\([^\s()]*\))", ""), (r"\u00a7\s*", "Section "),                                   # a link first, before its = and / are said
+SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^\s().,;:]|\([^\s()]*\))", ""), (r"\s*,\s*(?=\.(?!\.))", ""), (r"\u00a7\s*", "Section "),                                   # a link first, before its = and / are said
         (r"\[(\d+)\] and \[(\d+)\]", r"sources \1 and \2"),         # "[1] and [2] give different dates"
         (r"\s*>=\s*", " is at least "), (r"\s*<=\s*", " is at most "), (r"\s*!=\s*", " is not "), (r"\s*==\s*", " equals "),
         (r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a citation is for the eye
         (r"\s*\[\d+(?:\s*[,\u2013-]\s*\d+)+\]", ""),            # [2, 3]
         (r"\bFigs\.\s*", "Figures "), (r"\bFig\.\s*", "Figure "),
+        (r"(?<=[\w)])\u00b7(?=[\w(])", " times "),                   # X·S, a product, unspaced
+        (r"\b([A-Za-z])/(\d+)\b", r"\1 over \2"),                   # P/2
         (r"\s*[\u00b7\u2014]\s*", ", "),                           # a middle dot or an em dash is a pause
         (r"~~", ""), (r"(?<![\w~])~/", "home/"), (r"\s*#(?=[0-9]*[a-fA-F])[0-9a-fA-F]{6}\b", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "), (r"\s*\+/-\s*", " plus or minus "), (r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{4,40}\u2026", "a commit"), (r"\s*\u2026\s*", ", "), (r"\s*->\s*", " to "), (r"(\d)\s+x\s+(?=\d)", r"\1 by "), (r"(?<![\w).])-(?=\d)", "minus "), (r"(?<![\w/.])(\d+)/(\d+)\b(?![/.]\d)", lambda m: "%s %s %s" % (m.group(1), "of" if int(m.group(1)) <= int(m.group(2)) < 1000 else "or", m.group(2))),   # 77/77, 0/4; 5500/5520           # struck-through, PR #2, -9.4
         (r"(\d)\s*\u00d7\s*(\d)", r"\1 by \2"), (r"(\d)\s*\u00d7", r"\1 times"), (r"\s*\u00d7\s*", " times "), (r"\b(\d+)x\b", r"\1 times"),
@@ -171,7 +173,7 @@ SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^
         (r"(\d) ([a-z]+)/s\b", r"\1 \2 a second"), (r"(\d) ([a-z]+)/min\b", r"\1 \2 a minute"), (r"(\d) ([a-z]+)/h\b", r"\1 \2 an hour"),   # 2 shells/s
         (r"(?<![\w:.])(\d+(?:\.\d+)?)e-0*(\d{1,3})(?![\w:])", r"\1 times ten to the minus \2"), (r"(?<![\w:.])(\d+(?:\.\d+)?)e\+?0*([1-9]\d{0,2})(?![\w:])", r"\1 times ten to the \2"),
         (r"(\d)\s?KB\b", r"\1 kilobytes"), (r"(\d)\s?MB\b", r"\1 megabytes"), (r"(\d)\s?GB\b", r"\1 gigabytes"), (r"(\d)\s?TB\b", r"\1 terabytes"),
-        (r"(\d)\+(\d)", r"\1 plus \2"), (r"\bKB\b", "kilobytes"), (r"\bMB\b", "megabytes"), (r"\bGB\b", "gigabytes"), (r"\bTB\b", "terabytes"), (r"(\d)\s?GiB\b", r"\1 gibibytes"), (r"(\d)\s?MiB\b", r"\1 mebibytes"), (r"(\d)\s?KiB\b", r"\1 kibibytes"),
+        (r"(?<=[\w)])\+(?=[\w(])", " plus "), (r"\bKB\b", "kilobytes"), (r"\bMB\b", "megabytes"), (r"\bGB\b", "gigabytes"), (r"\bTB\b", "terabytes"), (r"(\d)\s?GiB\b", r"\1 gibibytes"), (r"(\d)\s?MiB\b", r"\1 mebibytes"), (r"(\d)\s?KiB\b", r"\1 kibibytes"),
         (r"(\d)\s?GbE\b", r"\1 gigabit Ethernet"), (r"(\d)\s?Gb\b", r"\1 gigabits"), (r"(\d)\s?Mb\b", r"\1 megabits"),
         (r"\bkWh\b", "kilowatt hours"), (r"(\d)\s?°C\b", r"\1 degrees Celsius"), (r"(\d)\s?°F\b", r"\1 degrees Fahrenheit"),
         (r"(\d) s\b", r"\1 seconds"), (r"(\d) ms\b", r"\1 milliseconds"),
@@ -473,24 +475,67 @@ def scroll_expr(tl, t0, t1):
     return "round(clip(%s,0,%d))" % (ex, hi)
 
 
+TILE = 100000       # rows between the tops of the page's tiles; each tile is that and one frame more
+
+
+def page_tiles(shot, ys, w, h, fps, work):
+    """The page as the film's ground: its inputs and the filters that make [s0], the window at each frame.
+
+    FFmpeg will not decode a picture much over 190,000 pixels tall at this width (8 December: The Double Report's page,
+    213,357 pixels, failed to load at all), so a taller page is cut into tiles TILE apart, each a frame taller than its
+    stride: any window lies wholly in one tile. Each tile is held and cropped as the one picture was; a tile is laid
+    over the first for the frames whose window it holds."""
+    tall = int(subprocess.run(["magick", "identify", "-format", "%h", shot], capture_output=True, text=True, check=True).stdout)
+    n = 1 if tall <= TILE + h else -(-(tall - h) // TILE)
+    tops = [m * TILE for m in range(n)]
+    lows = [min(tall, t + TILE + h) for t in tops]
+    tile = [min(n - 1, y // TILE) for y in ys] or [0]
+    ins, fc = [], []
+    for m in range(n):
+        path = shot
+        if n > 1:
+            path = os.path.join(work, "tile%d.png" % m)
+            subprocess.run(["magick", shot, "-crop", "%dx%d+0+%d" % (w, lows[m] - tops[m], tops[m]), "+repage", path], check=True)
+        cmds = os.path.join(work, "scroll%d.cmd" % m)
+        first, last = None, None
+        with open(cmds, "w") as f:
+            for k, y in enumerate(ys):
+                if tile[k] != m:
+                    continue
+                y = min(max(0, y - tops[m]), lows[m] - tops[m] - h)
+                first = y if first is None else first
+                if y != last:
+                    f.write("%.4f crop@t%d y %d;\n" % (max(0, (k - 0.5) / fps), m, y))   # half a frame early: at k/fps, rounded up, it came a frame late
+                    last = y
+        ins += ["-i", path]
+        fc.append("[%d:v]loop=loop=-1:size=1:start=0,setpts=N/%d/TB,sendcmd=f=%s,crop@t%d=%d:%d:0:%d%s"
+                  % (m, fps, cmds.replace(":", "\\:"), m, w, h, first or 0, "[s0]" if n == 1 else "[t%d]" % m))
+    if n > 1:
+        cur = "t0"
+        for m in range(1, n):
+            on, a = [], None
+            for k, tm in enumerate(tile + [-1]):
+                if tm == m and a is None:
+                    a = k
+                elif tm != m and a is not None:
+                    on.append("between(t,%.4f,%.4f)" % ((a - 0.5) / fps, (k - 0.5) / fps))
+                    a = None
+            nxt = "s0" if m == n - 1 else "u%d" % m
+            fc.append("[%s][t%d]overlay=0:0:eof_action=pass:enable='%s'[%s]" % (cur, m, "+".join(on) or "0", nxt))
+            cur = nxt
+    return ins, fc
+
+
 def film(page, tl, shot, out, fps, av1):
     w, h = tl["width"], tl["height"]
     ys = positions(tl, fps)
     work = tempfile.mkdtemp(prefix="tele-")
-    cmds = os.path.join(work, "scroll.cmd")
-    with open(cmds, "w") as f:
-        last = None
-        for k, y in enumerate(ys):
-            if y != last:
-                f.write("%.4f crop y %d;\n" % (k / fps, y))
-                last = y
     base = os.path.dirname(os.path.abspath(page))
     # The page is decoded once and held by the loop filter: "-loop 1" on the image decoded the whole photograph (35,000
     # pixels tall for a long report) for every frame, five times the work of the film itself (7 December: 9.5 s
     # against 1.8 s for 8 s of video, the frames identical).
-    ins = ["-i", shot]
-    fc = ["[0:v]loop=loop=-1:size=1:start=0,setpts=N/%d/TB,sendcmd=f=%s,crop=%d:%d:0:%d[s0]" % (fps, cmds.replace(":", "\\:"), w, h, ys[0] if ys else 0)]
-    cur, k, zooms = "s0", 0, []
+    ins, fc = page_tiles(shot, ys, w, h, fps, work)
+    cur, k, zooms = "s0", len(ins) // 2 - 1, []
     # The paragraphs' diagrams, played where they stand while the page scrolls: each lane a run of loops and black
     # (the black never shows: the lane is drawn only in a diagram's window), laid at the diagram's place on the page.
     for j, ln in enumerate(in_place(tl, ys, fps)):

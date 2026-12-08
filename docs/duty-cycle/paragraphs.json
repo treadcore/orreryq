@@ -1,0 +1,1214 @@
+[
+ {
+  "after": "Then, for this report: \"If we can't improve",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The spare time, asked for",
+    "caption": "Paul asks for a constant low-priority background job, worked piecemeal, with no circular dependencies.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Use the spare time"
+     },
+     {
+      "icon": "box",
+      "label": "A low-priority job"
+     },
+     {
+      "icon": "scale",
+      "label": "Start times, weights"
+     },
+     {
+      "icon": "cross",
+      "label": "No circular dependency"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **The utilization law,** U = X·S",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four laws of the queue",
+    "caption": "The four results that frame the report: utilization, Little's law, the polling server and the critical path.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "U = X·S"
+     },
+     {
+      "icon": "queue",
+      "label": "L = λW"
+     },
+     {
+      "icon": "clock",
+      "label": "A look: P/2 wait"
+     },
+     {
+      "icon": "list",
+      "label": "Chain: N·(h + q + w)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Five sixths of the CPU is the search",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Where the CPU's time went",
+    "caption": "Five sixths of the CPU is the search: first reads and read-ons, from Table III.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "First read",
+      "value": 46.1
+     },
+     {
+      "label": "Read-on",
+      "value": 37.9
+     },
+     {
+      "label": "Held-out",
+      "value": 7.8
+     },
+     {
+      "label": "Proof",
+      "value": 3.1
+     },
+     {
+      "label": "Transform",
+      "value": 2.9
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The day's funnel",
+    "caption": "1,520 first reads, 652 read on, 75 reach a held-out read, and three become generations.",
+    "unit": "trials",
+    "bars": [
+     {
+      "label": "First read",
+      "value": 1520
+     },
+     {
+      "label": "Read on",
+      "value": 652
+     },
+     {
+      "label": "Held-out",
+      "value": 75
+     },
+     {
+      "label": "Generations",
+      "value": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **A GPU segment waiting its turn",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The GPU buffer, by Little's law",
+    "caption": "Five queued a card, one every twelve minutes: the last waits sixty minutes, a buffer by design.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Five queued a card"
+     },
+     {
+      "icon": "clock",
+      "label": "One every 12 min"
+     },
+     {
+      "icon": "queue",
+      "label": "W = 60 min"
+     },
+     {
+      "icon": "shield",
+      "label": "A buffer, by design"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**\"This one run is going very long\": the transform.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The transform, r0187",
+    "caption": "r0187: thirty SPSA steps over 942 numbers, each a census of 24 seeds, starting about ten minutes apart.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "30 SPSA steps"
+     },
+     {
+      "icon": "brain",
+      "label": "942 numbers"
+     },
+     {
+      "icon": "dice",
+      "label": "24 seeds a step"
+     },
+     {
+      "icon": "clock",
+      "label": "About 10 min apart"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "A transform run",
+    "caption": "The critical path predicts 3.8 hours; r0184 took 3.4 and r0187 is on course for 3.9, for 0.9 hours of work.",
+    "unit": "h",
+    "bars": [
+     {
+      "label": "Predicted",
+      "value": 3.8
+     },
+     {
+      "label": "r0184",
+      "value": 3.4
+     },
+     {
+      "label": "r0187",
+      "value": 3.9
+     },
+     {
+      "label": "Work alone",
+      "value": 0.9
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A trial's path, from its first read to its last",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A trial's path",
+    "caption": "A median 36 minutes from first read to last held-out read, 15 of them between its own jobs.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "Whole path",
+      "value": 36
+     },
+     {
+      "label": "Between jobs",
+      "value": 15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The page Paul asked for is the Pipeline's sixth",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A seat at the table",
+    "caption": "Each machine sits round the table with what it runs, its busy share over six hours, and its help.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "Machines round the edge"
+     },
+     {
+      "icon": "gear",
+      "label": "What it runs now"
+     },
+     {
+      "icon": "chart",
+      "label": "Busy over six hours"
+     },
+     {
+      "icon": "check",
+      "label": "Help: small reads"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A. The low water counted by kind",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A: count by kind",
+    "caption": "Count CPU jobs against CPU lanes and the GPU buffer against GPU lanes, so a low CPU queue calls the planner at once.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "CPU jobs, CPU lanes"
+     },
+     {
+      "icon": "gpu",
+      "label": "GPU buffer apart"
+     },
+     {
+      "icon": "lightning",
+      "label": "Low: planner at once"
+     },
+     {
+      "icon": "chart",
+      "label": "4 lane-hours a day"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**B. Chains advance when they return",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "B's estimate for the transform",
+    "caption": "Thirty steps of 7.6 minutes take 228 minutes; B's estimate is 96, and the floor, the work alone, is 54.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "Today",
+      "value": 228
+     },
+     {
+      "label": "With B",
+      "value": 96
+     },
+     {
+      "label": "Floor",
+      "value": 54
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "B's cost, in passes",
+    "caption": "Passes rise from twelve an hour to thirty or forty; triggering on two kinds alone takes most of the gain.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "12 passes an hour"
+     },
+     {
+      "icon": "lightning",
+      "label": "B: 30 to 40"
+     },
+     {
+      "icon": "target",
+      "label": "Two kinds: about 10"
+     },
+     {
+      "icon": "check",
+      "label": "Build that first"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**C. The held-out read in four pieces",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A held-out read's wall clock",
+    "caption": "One job of 400 seeds takes about twelve minutes; four pieces of 100 on four lanes, about 3.5.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "One job",
+      "value": 12
+     },
+     {
+      "label": "Four pieces",
+      "value": 3.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**D. Generations a day.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Generations a day",
+    "caption": "About 8% more generations, 4.2 a day for 3.9, with the CPU used no differently.",
+    "unit": "a day",
+    "bars": [
+     {
+      "label": "Today",
+      "value": 3.9
+     },
+     {
+      "label": "A to C",
+      "value": 4.2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**E. The GPUs: nothing to take.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The GPUs: nothing to take",
+    "caption": "At 99.8% busy with a population on each card, the islands have no slack; six ahead could be three.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "99.8% busy"
+     },
+     {
+      "icon": "lock",
+      "label": "Population on its card"
+     },
+     {
+      "icon": "queue",
+      "label": "Three ahead would do"
+     },
+     {
+      "icon": "clock",
+      "label": "Still a 36-min buffer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it computes: held-out reads ahead of time.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "If we guess right",
+    "caption": "A background piece reads 25 unseen seeds of a likely trial: right, the read is part done; wrong, only CPU is lost.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Strongest read-on z first"
+     },
+     {
+      "icon": "dice",
+      "label": "25 unseen seeds"
+     },
+     {
+      "icon": "check",
+      "label": "Right: part done"
+     },
+     {
+      "icon": "box",
+      "label": "Wrong: kept for later"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Three read-ons, then held-out",
+    "caption": "A trial with three read-ons reached a held-out read 74 times of 269 in the day: 28%.",
+    "unit": "trials",
+    "bars": [
+     {
+      "label": "Three read-ons",
+      "value": 269
+     },
+     {
+      "label": "Reached held-out",
+      "value": 74
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **The stamp.** Every piece carries its question",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Stamped, and pooled by stamp",
+    "caption": "A piece is stamped when asked, takes the next seed block, pools only when stamps match, and weighs nothing on moved defaults.",
+    "panels": [
+     {
+      "icon": "seal",
+      "label": "Stamped when asked"
+     },
+     {
+      "icon": "list",
+      "label": "Next seed block"
+     },
+     {
+      "icon": "scale",
+      "label": "Pooled by matching stamp"
+     },
+     {
+      "icon": "cross",
+      "label": "Moved defaults: no weight"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**No circular dependencies.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "No circle in the queue",
+    "caption": "A piece depends only on its machine's build; nothing waits on it; a lint sorts the after graph at every pass.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Only its build"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing waits on it"
+     },
+     {
+      "icon": "search",
+      "label": "Planner reads, never waits"
+     },
+     {
+      "icon": "check",
+      "label": "Lint: sorts cleanly"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Its budget.** One piece queued for each",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Its budget, and its rule",
+    "caption": "One piece queued a CPU lane, or 5% of the CPU, about 230 pieces a day; it stays only if the path falls by two standard errors.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "One a lane at most"
+     },
+     {
+      "icon": "cpu",
+      "label": "5%: about 230 a day"
+     },
+     {
+      "icon": "scale",
+      "label": "Path falls 2 se?"
+     },
+     {
+      "icon": "check",
+      "label": "Then it stays"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Other background work considered and set aside:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Set aside",
+    "caption": "Set aside: more proof seeds for a tie, the families read again, and a drift sentinel that is already the proof's job.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "More seeds: a tie"
+     },
+     {
+      "icon": "people",
+      "label": "Families again: minutes"
+     },
+     {
+      "icon": "eye",
+      "label": "Drift sentinel: the proof"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A, in the keeper.** The low water counts",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A, as built",
+    "caption": "The low water counts only what a CPU machine could take, and passes it starts are at least twenty seconds apart.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "cpu_queued"
+     },
+     {
+      "icon": "gpu",
+      "label": "GPU buffer not counted"
+     },
+     {
+      "icon": "clock",
+      "label": "20 s between passes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Checked.** A new check, `tools/plan-check.sh`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A real keeper, a stub planner",
+    "caption": "With the CPU queue empty the keeper asked four times in twelve seconds; a marked step was answered two seconds later.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Stub planner logs asks"
+     },
+     {
+      "icon": "queue",
+      "label": "CPU queue empty"
+     },
+     {
+      "icon": "check",
+      "label": "4 asks in 12 s"
+     },
+     {
+      "icon": "loop",
+      "label": "Replan: 2 s later"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Live, from 10:26.** The keeper took",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Live, from 10:26",
+    "caption": "The keeper took the new code at 10:26:23 and handed over its eleven running jobs; none ran again.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "New code, 10:26:23"
+     },
+     {
+      "icon": "people",
+      "label": "Eleven jobs handed over"
+     },
+     {
+      "icon": "check",
+      "label": "None ran again"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the estimate missed: the pass.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A planner pass",
+    "caption": "A pass took 105 seconds; each result read once a pass, it took 43.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "Before",
+      "value": 105
+     },
+     {
+      "label": "After",
+      "value": 43
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Where the pass went",
+    "caption": "The profile found half the pass in the file system: censuses globbed sixteen times, and records loaded over and over.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "Globbing\ncensuses",
+      "value": 44
+     },
+     {
+      "label": "Loading\nrecords",
+      "value": 25
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What stays open.** C (the held-out read",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What stays open",
+    "caption": "Still open: C and the background job; the planner passes about every one and a half minutes, half the Mac's core.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "C: held-out pieces"
+     },
+     {
+      "icon": "loop",
+      "label": "The background job"
+     },
+     {
+      "icon": "clock",
+      "label": "Pass every 1.5 min"
+     },
+     {
+      "icon": "cpu",
+      "label": "Half the Mac's core"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Checked.** `board-check.py`: the four pieces",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The pieces, checked",
+    "caption": "The checks hold the four pieces and their seeds, a failed piece asked again, the merge, and a circle refused.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Four pieces, their seeds"
+     },
+     {
+      "icon": "loop",
+      "label": "Failed piece: again"
+     },
+     {
+      "icon": "box",
+      "label": "Merge: 400 seeds"
+     },
+     {
+      "icon": "cross",
+      "label": "Circle refused"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Live, from 11:24.** The keeper took",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The first read in pieces",
+    "caption": "Each piece's work on its machine: macmini read its 100 seeds in 2.0 minutes, jaguaribe in 6.9.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "macmini",
+      "value": 2.0
+     },
+     {
+      "label": "boburner",
+      "value": 4.0
+     },
+     {
+      "label": "calber",
+      "value": 6.2
+     },
+     {
+      "label": "jaguaribe",
+      "value": 6.9
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the estimate missed.** Section VI",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Asked to merged",
+    "caption": "The estimate was 3.5 minutes; asked to merged took 7.1, against a whole read's 9.6 of work alone.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "Estimate",
+      "value": 3.5
+     },
+     {
+      "label": "Asked to\nmerged",
+      "value": 7.1
+     },
+     {
+      "label": "Whole read,\nwork",
+      "value": 9.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The background job, honestly.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The background job, honestly",
+    "caption": "Ten pieces asked in twenty minutes, one a machine; with the CPU at 99%, none had run by 11:41.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Ten pieces, 20 min"
+     },
+     {
+      "icon": "queue",
+      "label": "One a machine"
+     },
+     {
+      "icon": "cpu",
+      "label": "CPU at 99%"
+     },
+     {
+      "icon": "clock",
+      "label": "None run by 11:41"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**No trial uses a GPU.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two lines that do not cross",
+    "caption": "The trials are the CPU's search; the islands are crucible, a line of its own; an island's chain is its own row.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "Trials: CPU search"
+     },
+     {
+      "icon": "gpu",
+      "label": "Islands: crucible"
+     },
+     {
+      "icon": "list",
+      "label": "Own row, own chain"
+     },
+     {
+      "icon": "flag",
+      "label": "One road to treadcore"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The last time that road was traveled",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "M0015, and none since",
+    "caption": "M0015 was made at 05:42 on 4 November and shipped at 10:31; in the 32 hours since, none passed it.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "M0015 made, 05:42"
+     },
+     {
+      "icon": "check",
+      "label": "Shipped at 10:31"
+     },
+     {
+      "icon": "clock",
+      "label": "32 hours since"
+     },
+     {
+      "icon": "cross",
+      "label": "None has passed it"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Exams since M0015",
+    "caption": "502 segments examined against M0015, by island.",
+    "unit": "segments",
+    "bars": [
+     {
+      "label": "calber",
+      "value": 215
+     },
+     {
+      "label": "whitewolf",
+      "value": 152
+     },
+     {
+      "label": "boburner",
+      "value": 135
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Margins in standard errors of the exam's",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A guess: hours to +2",
+    "caption": "The planner's guess from each island's trend: hours until its median margin crosses +2. A climb can stall.",
+    "unit": "h",
+    "bars": [
+     {
+      "label": "calber",
+      "value": 21.5
+     },
+     {
+      "label": "whitewolf",
+      "value": 22.6
+     },
+     {
+      "label": "boburner",
+      "value": 31.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Lines with tags mark what happened",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The milestones drawn",
+    "caption": "Tags on three months of the Timeline: generations, landings on main, stopped candidates, rule changes and GPU milestones.",
+    "unit": "marks",
+    "bars": [
+     {
+      "label": "Generations",
+      "value": 29
+     },
+     {
+      "label": "On main",
+      "value": 13
+     },
+     {
+      "label": "Stopped",
+      "value": 22
+     },
+     {
+      "label": "Rules, score",
+      "value": 8
+     },
+     {
+      "label": "GPU milestones",
+      "value": 15
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "pipeline.json, written compact",
+    "caption": "With the bins, pipeline.json was 889 KB indented and 327 KB written compact.",
+    "unit": "KB",
+    "bars": [
+     {
+      "label": "Indented",
+      "value": 889
+     },
+     {
+      "label": "Compact",
+      "value": 327
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**At 13:42 no job waited on another machine:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every wait a machine's own",
+    "caption": "At 13:42 every wait was a machine's own turn: two or three on each CPU machine, five on each GPU island.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "CPU: two or three"
+     },
+     {
+      "icon": "gpu",
+      "label": "GPU islands: five"
+     },
+     {
+      "icon": "check",
+      "label": "None on another"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The last 24 hours drew 30.7 kWh",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a day costs",
+    "caption": "The last 24 hours drew 30.7 kWh, $5.22 at $0.17 a kWh: about $157 a month.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "30.7 kWh a day"
+     },
+     {
+      "icon": "battery",
+      "label": "$5.22 at $0.17"
+     },
+     {
+      "icon": "chart",
+      "label": "About $157 a month"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The fleet's watts at 14:56",
+    "caption": "Table X's fleet at the wall: 1,635 W at full tilt and 1,340 W at 14:56.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "Full tilt",
+      "value": 1635
+     },
+     {
+      "label": "Now",
+      "value": 1340
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Two findings.** First, a busy machine",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Cores busy in a job",
+    "caption": "A busy machine is not at full tilt: the two Xeon servers use about a third of their threads in a job.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "jaguaribe",
+      "value": 33
+     },
+     {
+      "label": "bosporus",
+      "value": 29
+     },
+     {
+      "label": "saskatchewan",
+      "value": 50
+     },
+     {
+      "label": "calber",
+      "value": 93
+     },
+     {
+      "label": "whitewolf",
+      "value": 91
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Energy a job",
+    "caption": "Energy a job is lopsided: the Mac mini drew 0.72 Wh a job, bosporus 13.9.",
+    "unit": "Wh",
+    "bars": [
+     {
+      "label": "Mac mini",
+      "value": 0.72
+     },
+     {
+      "label": "columbia",
+      "value": 1.68
+     },
+     {
+      "label": "calber",
+      "value": 7.44
+     },
+     {
+      "label": "jaguaribe",
+      "value": 11.2
+     },
+     {
+      "label": "bosporus",
+      "value": 13.9
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Each job reports its part as it is handed off.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Each job charged its watts",
+    "caption": "A job is charged its lane's watts for its minutes; the fleet's watts stand under the Timeline from blue to red.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "Lane's watts, its minutes"
+     },
+     {
+      "icon": "list",
+      "label": "Totals by lane, kind"
+     },
+     {
+      "icon": "chart",
+      "label": "Blue to red underlay"
+     },
+     {
+      "icon": "power",
+      "label": "Off: counts zero"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Not done, and Paul's to decide:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Paul's to decide",
+    "caption": "The CPUs' own counters need a rule as root on five machines; the two Xeons need a meter at the wall.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Five boxes: RAPL, root"
+     },
+     {
+      "icon": "plug",
+      "label": "Xeons: a wall meter"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How the 364 trials died:**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Dropped, after how many reads",
+    "caption": "343 trials dropped after their reads: 200 after one read, then fewer after each.",
+    "unit": "trials",
+    "bars": [
+     {
+      "label": "1 read",
+      "value": 200
+     },
+     {
+      "label": "2",
+      "value": 51
+     },
+     {
+      "label": "3",
+      "value": 40
+     },
+     {
+      "label": "4",
+      "value": 22
+     },
+     {
+      "label": "5 to 9",
+      "value": 30
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Held-out reads, six hours",
+    "caption": "A trial that reaches a held-out read passes about one time in eleven: two against 21.",
+    "unit": "trials",
+    "bars": [
+     {
+      "label": "Won or\ncandidate",
+      "value": 2
+     },
+     {
+      "label": "Did not pass",
+      "value": 21
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Today the Mac mini did the most:**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Jobs done today",
+    "caption": "Today the Mac mini did the most: 607 jobs, then saskatchewan 433 and boburner 330.",
+    "unit": "jobs",
+    "bars": [
+     {
+      "label": "Mac mini",
+      "value": 607
+     },
+     {
+      "label": "saskatchewan",
+      "value": 433
+     },
+     {
+      "label": "boburner",
+      "value": 330
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The wall's weakest counters",
+    "caption": "Since the log began: the Mac's promotions 64% back done, held-out reads on whitewolf 79%, columbia 87%, calber 91%.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Mac:\npromotions",
+      "value": 64
+     },
+     {
+      "label": "whitewolf:\nheld-out",
+      "value": 79
+     },
+     {
+      "label": "columbia:\nheld-out",
+      "value": 87
+     },
+     {
+      "label": "calber:\nheld-out",
+      "value": 91
+     }
+    ]
+   }
+  ]
+ }
+]

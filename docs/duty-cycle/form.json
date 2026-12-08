@@ -1,0 +1,2472 @@
+{
+ "name": "duty-cycle",
+ "category": "the-fleet",
+ "series_title": "Where the Fleet's Waiting Goes",
+ "one_line": "Why a fleet that is 98% busy still makes its best work wait, and the changes that took the wait back.",
+ "prereqs": [
+  "whole-line",
+  "idle-fleet"
+ ],
+ "keywords": [
+  "duty cycle",
+  "utilization",
+  "Little's law",
+  "polling server",
+  "critical path",
+  "work-conserving schedule",
+  "Blame page",
+  "background job"
+ ],
+ "tldr": "The machines do not wait: over twelve hours the eight CPU lanes were 97.7% busy and the three GPU lanes 99.8%, and no job waited on another machine. The work waits instead, between a chain's own steps at the planner's five-minute pass; two changes built the same morning took the CPU from 95.0% busy to 99.3% and a transform's step from 7.6 minutes to about 2.3.",
+ "question": "Is the fleet's waiting a backlog of CUDA work that will clean up with time, or will it always be there, and can the waiting time be put to use?",
+ "summary": "Over the twelve hours to 10:00 on 5 November, the eight CPU lanes were busy 97.7% of the time (96.2% to 98.5% each) and the three GPU lanes 99.8%, and no job waited on a job another machine was running. The week's lower share, 69.6% of the CPU, came from the outages of 29 to 31 October, which are over. The waiting is in three places: fifteen queued GPU segments, a buffer of six ahead a card that Little's law puts at an hour and that should never clear; the chains, asked their next step only at the planner's five-minute pass, so the transform's thirty steps took 3.8 hours for 54 minutes of work and a trial's 36-minute path spent 15 minutes between its own jobs; and the CPU's last two percent, idle about a minute at a time, because the keeper's low water counted the GPU buffer. A new Pipeline page, Blame, draws every wait as an arrow round a table, and showed none between two machines. Built the same morning: the low water counted by kind (A) and chains that ask for their next step when they return (B) took the CPU from 95.0% to 99.3% busy and a transform's step from 7.6 minutes to about 2.3, with the planner's pass cut from 105 seconds to 43. The held-out read in four pieces (C) went from asked to merged in 7.1 minutes, against a whole read's 9.6 of work alone, and a background job of held-out pieces asked ahead of time now waits last in the queue, depended on by nothing.",
+ "passes": [
+  {
+   "text": "Eleven computers work day and night on a tank game, trying out new ways for its players to play. Paul saw lists of jobs waiting and asked: are the computers stuck? No. Almost every minute, every computer is busy. What waits is some of the work. A few jobs come in a line, one after another, like a relay race, and each runner must wait for a helper who looks up only every few minutes to say who runs next. So the race is slow even though nobody rests. The fix: the runner who comes back taps the helper on the shoulder, and the next runner goes at once. A new page draws the computers round a table, with arrows for who waits on whom, and no computer waits on another.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Busy machines, waiting work",
+     "caption": "The big picture: every computer is busy, but a line of jobs waits for a helper who looks up only every few minutes.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Eleven computers, all busy"
+      },
+      {
+       "icon": "list",
+       "label": "Some jobs come in a line"
+      },
+      {
+       "icon": "clock",
+       "label": "The helper looks up slowly"
+      },
+      {
+       "icon": "loop",
+       "label": "A runner back: next goes"
+      },
+      {
+       "icon": "check",
+       "label": "The line runs faster"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The round table",
+     "caption": "A second picture: the computers sit round a table with the jobs in the middle, and the arrows show who waits on whom.",
+     "panels": [
+      {
+       "icon": "people",
+       "label": "Computers round a table"
+      },
+      {
+       "icon": "queue",
+       "label": "The jobs in the middle"
+      },
+      {
+       "icon": "arrow",
+       "label": "Arrows: who waits on whom"
+      },
+      {
+       "icon": "check",
+       "label": "Nobody waits on another"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The fleet is eleven lanes: eight CPU machines that run the census of treadcore's tank brain (first reads, read-ons, held-out reads, the transform's steps, builds) and three GPU cards that run crucible's islands. The keeper hands each free lane the first job it can run; the planner decides what is queued, once a pass, every five minutes. Over twelve hours the CPU lanes were 97.7% busy and the GPU lanes 99.8%, and no job waited on another machine. The waiting is in three places: fifteen GPU segments kept queued on purpose, as a buffer; the chains, whose next step is asked only at the next pass, so the transform's thirty steps take 3.8 hours for 54 minutes of work; and the CPU's last two percent. Two changes built the same morning, the low water counted by kind and chains that ask when they return, took the CPU from 95.0% to 99.3% busy and a transform's step from 7.6 minutes to about 2.3.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the fleet, and for what",
+     "caption": "UML use cases, the outside: Paul, the planner, the keeper and the GPU islands, and what each uses the fleet's queue for.",
+     "system": "the fleet: eleven lanes",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "keep",
+       "label": "the keeper",
+       "side": "right"
+      },
+      {
+       "id": "isl",
+       "label": "the GPU islands",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "blame",
+       "label": "See who waits: Blame"
+      },
+      {
+       "id": "order",
+       "label": "Choose A to C"
+      },
+      {
+       "id": "queue",
+       "label": "Queue the next jobs"
+      },
+      {
+       "id": "hand",
+       "label": "Hand a free lane a job"
+      },
+      {
+       "id": "ahead",
+       "label": "Keep six segments ahead"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "blame"
+      ],
+      [
+       "paul",
+       "order"
+      ],
+      [
+       "plan",
+       "queue"
+      ],
+      [
+       "keep",
+       "hand"
+      ],
+      [
+       "isl",
+       "ahead"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A chain's step, from return to start",
+     "caption": "UML activity, one level in: a transform's step comes back, waits for the next pass, waits for a lane, works, and the chain goes on.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a step returns",
+       "kind": "start"
+      },
+      {
+       "id": "poll",
+       "label": "wait for the next pass",
+       "sub": "P/2 = 2.5 min",
+       "kind": "action"
+      },
+      {
+       "id": "pass",
+       "label": "the planner's pass",
+       "sub": "about 0.7 min",
+       "kind": "action"
+      },
+      {
+       "id": "q",
+       "label": "wait for a lane",
+       "sub": "q = 2.6 min",
+       "kind": "action"
+      },
+      {
+       "id": "w",
+       "label": "the step works",
+       "sub": "w = 1.8 min",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "thirty steps done?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "run done, 3.8 h",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "poll"
+      },
+      {
+       "from": "poll",
+       "to": "pass"
+      },
+      {
+       "from": "pass",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "poll",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "e",
+       "label": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The utilization law, U = X × S, where U is a lane's busy share, X its jobs a minute and S the minutes a job takes, puts the CPU lanes at U = 0.977: little is left to harvest. Little's law, L = λW, where L is the jobs waiting, λ the rate they arrive and W each one's wait, reads the GPU list as a buffer: L = 5 segments a card and λ = one every 12 minutes give W = 60 minutes, by design. The planner is a polling server of period P = 300 s, so a returned step waits P ÷ 2 = 2.5 minutes for the next pass, plus about 0.7 for the pass: h ≈ 3.2. A chain of N steps takes T = N × (h + q + w), where h is the handoff, q the queue wait and w the work: 30 × (3.2 + 2.6 + 1.8) = 228 minutes, against a floor of N × w = 54. Asked on return, the step measured h = 1.2, q = 0.2 and w = 0.8 minutes.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, and what each hands the next",
+     "caption": "UML components, two levels in: the planner queues, the keeper hands lanes their jobs, results come back, and the planner writes the Blame page.",
+     "system": "orrery's queue, on the Mac",
+     "parts": [
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "treadcore.py, 43 s"
+      },
+      {
+       "id": "queue",
+       "label": "the queue",
+       "sub": "QUEUE/queue/"
+      },
+      {
+       "id": "keep",
+       "label": "the keeper",
+       "sub": "fleet-queue.py"
+      },
+      {
+       "id": "cpu",
+       "label": "8 CPU lanes",
+       "sub": "the census"
+      },
+      {
+       "id": "gpu",
+       "label": "3 GPU lanes",
+       "sub": "crucible's islands"
+      },
+      {
+       "id": "page",
+       "label": "Blame page",
+       "sub": "pipeline.json"
+      }
+     ],
+     "links": [
+      {
+       "from": "plan",
+       "to": "queue",
+       "label": "jobs"
+      },
+      {
+       "from": "queue",
+       "to": "keep",
+       "label": "first it can run"
+      },
+      {
+       "from": "keep",
+       "to": "cpu",
+       "label": "ssh"
+      },
+      {
+       "from": "keep",
+       "to": "gpu",
+       "label": "segments"
+      },
+      {
+       "from": "cpu",
+       "to": "keep",
+       "label": "results"
+      },
+      {
+       "from": "plan",
+       "to": "page",
+       "label": "blame"
+      }
+     ],
+     "formulas": [
+      [
+       "U = X × S",
+       "busy share = jobs a minute × minutes a job"
+      ],
+      [
+       "L = λW",
+       "jobs waiting = arrival rate × each one's wait"
+      ],
+      [
+       "T = N × (h + q + w)",
+       "a chain: handoff, queue wait and work, N times"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One transform step, after B",
+     "caption": "UML sequence, the innermost level: a marked step comes back, the planner is asked fifteen seconds later, and the next step goes first.",
+     "lifelines": [
+      {
+       "id": "lane",
+       "label": "a CPU lane"
+      },
+      {
+       "id": "keep",
+       "label": "the keeper"
+      },
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "queue",
+       "label": "the queue"
+      }
+     ],
+     "messages": [
+      {
+       "from": "lane",
+       "to": "keep",
+       "label": "step 16 back, replan"
+      },
+      {
+       "from": "keep",
+       "to": "plan",
+       "label": "a pass, 15 s on"
+      },
+      {
+       "from": "plan",
+       "to": "queue",
+       "label": "step 17, first"
+      },
+      {
+       "from": "keep",
+       "to": "queue",
+       "label": "claim step 17"
+      },
+      {
+       "from": "keep",
+       "to": "lane",
+       "label": "start it over ssh"
+      },
+      {
+       "from": "lane",
+       "to": "keep",
+       "label": "step 17 back",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "h = 1.2 min",
+       "the planner's handoff, after B (3.2 before)"
+      ],
+      [
+       "q = 0.2 min",
+       "the queue wait (2.6 before)"
+      ],
+      [
+       "w = 0.8 min",
+       "the work, medians of seven"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything was read from the queue's own records, nothing sampled by hand. A job's work is its span in the event log, from started to done, failed, stopped or requeued; a lane's busy share in a window is the sum of its spans clipped to the window; a job's asked time is its queue file's name. The windows are twelve hours, a day and a week to 10:00 on 5 November, and each day from 29 October. A handoff is the minutes from one job's return to the next one's asking, and its queue wait the minutes from asking to starting. After A and B went live at 10:26, the same counts were taken for 09:45 to 10:25 and from 10:27 on; each pass's length was written into the keeper's events; and the first held-out read in pieces was timed from its asking at 11:34:05 to its merge.",
+  "table": {
+   "head": [
+    "Measure",
+    "Before",
+    "After"
+   ],
+   "rows": [
+    [
+     "CPU busy",
+     "95.0% (09:45 to 10:25)",
+     "99.3% (10:27 on)"
+    ],
+    [
+     "CPU gaps over 30 s",
+     "6, 8.7 lane-minutes",
+     "0"
+    ],
+    [
+     "A transform step: planner, queue, work",
+     "3.2 + 2.6 + 1.8 min",
+     "1.2 + 0.2 + 0.8 min (medians of seven)"
+    ],
+    [
+     "A transform step, end to end",
+     "7.6 min",
+     "about 2.3 min"
+    ],
+    [
+     "A planner pass",
+     "105 s",
+     "43 s"
+    ],
+    [
+     "A held-out read",
+     "a whole read's median 9.6 min of work alone",
+     "7.1 min, asked to merged, in four pieces"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "CPU busy, day by day",
+    "caption": "Test data: the CPU lanes' busy share each day from 29 October, the outages of the first three days, then a steady fleet.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Thu\n29 Oct",
+      "value": 72.7
+     },
+     {
+      "label": "Fri\n30 Oct",
+      "value": 53.2
+     },
+     {
+      "label": "Sat\n31 Oct",
+      "value": 31.7
+     },
+     {
+      "label": "Sun\n1 Nov",
+      "value": 95.7
+     },
+     {
+      "label": "Mon\n2 Nov",
+      "value": 97.6
+     },
+     {
+      "label": "Tue\n3 Nov",
+      "value": 87.1
+     },
+     {
+      "label": "Wed\n4 Nov",
+      "value": 93.1
+     },
+     {
+      "label": "Thu 5 Nov\nto 10:00",
+      "value": 97.6
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "A transform's thirty steps, by the critical path",
+    "caption": "A simulation: the critical path's formula run over thirty steps, today, with B's estimate, and with the work alone.",
+    "x_label": "steps",
+    "y_label": "minutes",
+    "series": [
+     {
+      "label": "today, 7.6 min a step",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        5,
+        38.0
+       ],
+       [
+        10,
+        76.0
+       ],
+       [
+        15,
+        114.0
+       ],
+       [
+        20,
+        152.0
+       ],
+       [
+        25,
+        190.0
+       ],
+       [
+        30,
+        228.0
+       ]
+      ]
+     },
+     {
+      "label": "B's estimate, 3.2",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        5,
+        16.0
+       ],
+       [
+        10,
+        32.0
+       ],
+       [
+        15,
+        48.0
+       ],
+       [
+        20,
+        64.0
+       ],
+       [
+        25,
+        80.0
+       ],
+       [
+        30,
+        96.0
+       ]
+      ]
+     },
+     {
+      "label": "the floor, work 1.8",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        5,
+        9.0
+       ],
+       [
+        10,
+        18.0
+       ],
+       [
+        15,
+        27.0
+       ],
+       [
+        20,
+        36.0
+       ],
+       [
+        25,
+        45.0
+       ],
+       [
+        30,
+        54.0
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured CPU busy shares of Table I. Fig. T2 is a simulation: the critical path's formula, T = N × (h + q + w), run forward over a transform's thirty steps with the report's own figures: today's h, q and w of 3.2, 2.6 and 1.8 minutes; Section VI's estimate for B, 0.9, 0.5 and 1.8; and the floor, the work alone, N × w. At thirty steps it reaches 228, 96 and 54 minutes. The measured runs took 3.4 hours (r0184) and about 3.9 (r0187) before B, and after B its steps were measured at 1.2, 0.2 and 0.8 minutes."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked",
+     "caption": "Section I as a picture: four screenshots, a question about waiting, a Blame tab, and a background job for the spare time.",
+     "panels": [
+      {
+       "icon": "camera",
+       "label": "Four Pipeline screenshots"
+      },
+      {
+       "icon": "clock",
+       "label": "Will waiting clean up?"
+      },
+      {
+       "icon": "arrow",
+       "label": "A Blame tab"
+      },
+      {
+       "icon": "loop",
+       "label": "A background job"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "I. The question",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Four questions about the fleet",
+     "caption": "UML use cases of the question: what Paul wants to know about the fleet, in four parts.",
+     "system": "the fleet's duty cycle",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "busy",
+       "label": "How busy is it?"
+      },
+      {
+       "id": "wait",
+       "label": "What is the waiting?"
+      },
+      {
+       "id": "short",
+       "label": "Can it be shortened?"
+      },
+      {
+       "id": "use",
+       "label": "Can the rest be used?"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "busy"
+      ],
+      [
+       "paul",
+       "wait"
+      ],
+      [
+       "paul",
+       "short"
+      ],
+      [
+       "paul",
+       "use"
+      ]
+     ]
+    }
+   ],
+   "after": "Four questions, then:"
+  },
+  {
+   "heading": "II. Background: the fleet as a queueing system",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The fleet as a queueing system",
+     "caption": "UML components of the background: the planner fills the queue once a pass, and the keeper hands each free lane the first job it can run.",
+     "system": "eleven lanes",
+     "parts": [
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "treadcore.py"
+      },
+      {
+       "id": "queue",
+       "label": "the queue"
+      },
+      {
+       "id": "keep",
+       "label": "the keeper",
+       "sub": "fleet-queue.py"
+      },
+      {
+       "id": "cpu",
+       "label": "8 CPU lanes",
+       "sub": "the census"
+      },
+      {
+       "id": "gpu",
+       "label": "3 GPU lanes",
+       "sub": "crucible's islands"
+      }
+     ],
+     "links": [
+      {
+       "from": "plan",
+       "to": "queue",
+       "label": "once a pass"
+      },
+      {
+       "from": "queue",
+       "to": "keep"
+      },
+      {
+       "from": "keep",
+       "to": "cpu",
+       "label": "first it can run"
+      },
+      {
+       "from": "keep",
+       "to": "gpu",
+       "label": "a segment"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What a CPU lane runs",
+     "caption": "What the eight CPU lanes run: first reads of 55 seeds, read-ons, held-out reads of 400, the transform's steps and builds.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "First read: 55 seeds"
+      },
+      {
+       "icon": "loop",
+       "label": "Read-ons: 27 to 42"
+      },
+      {
+       "icon": "shield",
+       "label": "Held-out: 400 seeds"
+      },
+      {
+       "icon": "gear",
+       "label": "Transform's SPSA steps"
+      },
+      {
+       "icon": "wrench",
+       "label": "Builds of each commit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Method",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "From the event log to a busy share",
+     "caption": "UML activity of the method: each job's span is read from the event log, clipped to a window, and summed by lane.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "events.jsonl",
+       "kind": "start"
+      },
+      {
+       "id": "span",
+       "label": "a job's span",
+       "sub": "started to done",
+       "kind": "action"
+      },
+      {
+       "id": "end",
+       "label": "an ending?",
+       "kind": "decision"
+      },
+      {
+       "id": "skip",
+       "label": "not counted",
+       "sub": "one, 31 Oct",
+       "kind": "action"
+      },
+      {
+       "id": "clip",
+       "label": "clip to the window",
+       "sub": "three windows",
+       "kind": "action"
+      },
+      {
+       "id": "sum",
+       "label": "sum by lane",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "busy share",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "span"
+      },
+      {
+       "from": "span",
+       "to": "end"
+      },
+      {
+       "from": "end",
+       "to": "skip",
+       "label": "no"
+      },
+      {
+       "from": "end",
+       "to": "clip",
+       "label": "yes"
+      },
+      {
+       "from": "clip",
+       "to": "sum"
+      },
+      {
+       "from": "sum",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "A handoff and a queue wait",
+     "caption": "How a chain's minutes are split: the handoff from a return to the next asking, then the queue wait from asking to starting.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "A job returns"
+      },
+      {
+       "icon": "clock",
+       "label": "Handoff: until asked"
+      },
+      {
+       "icon": "queue",
+       "label": "Queue wait: until started"
+      },
+      {
+       "icon": "gear",
+       "label": "Work: started to done"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Results",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The results, in four parts",
+     "caption": "Section IV in four parts: the machines are busy, three kinds of wait, the chains' minutes, and the CPU's last two percent.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Machines: 97.7% busy"
+      },
+      {
+       "icon": "queue",
+       "label": "Three kinds of wait"
+      },
+      {
+       "icon": "clock",
+       "label": "Chains: waiting between steps"
+      },
+      {
+       "icon": "pin",
+       "label": "CPU's last two percent"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "CPU busy, three windows",
+     "caption": "Table Two's CPU busy share over twelve hours, a day and a week; the week holds the outages of the end of October.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "12 h",
+       "value": 97.7
+      },
+      {
+       "label": "24 h",
+       "value": 93.1
+      },
+      {
+       "label": "7 days",
+       "value": 69.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The duty cycle",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Lane-hours lost, day by day",
+     "caption": "Lane-hours of work sent back, failed or stopped each day: thirty-one in the outages of 29 to 31 October, then almost none.",
+     "unit": "lane-h",
+     "bars": [
+      {
+       "label": "29 Oct",
+       "value": 7.2
+      },
+      {
+       "label": "30 Oct",
+       "value": 11.1
+      },
+      {
+       "label": "31 Oct",
+       "value": 13.1
+      },
+      {
+       "label": "1 Nov",
+       "value": 3.6
+      },
+      {
+       "label": "2 Nov",
+       "value": 0.1
+      },
+      {
+       "label": "3 Nov",
+       "value": 4.2
+      },
+      {
+       "label": "4 Nov",
+       "value": 4.1
+      },
+      {
+       "label": "5 Nov",
+       "value": 0.0
+      }
+     ]
+    }
+   ],
+   "after": "**The week had an unnatural part"
+  },
+  {
+   "heading": "B. What waits, and on what",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three kinds of wait",
+     "caption": "Every wait of the morning was one of three kinds: a GPU segment on its own card, a build, or a run handed back to the planner.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Segment waits its card"
+      },
+      {
+       "icon": "wrench",
+       "label": "A build waits its turn"
+      },
+      {
+       "icon": "queue",
+       "label": "Run handed back"
+      },
+      {
+       "icon": "cross",
+       "label": "No machine waits on another"
+      }
+     ]
+    }
+   ],
+   "after": "**No job waited on a job another machine"
+  },
+  {
+   "heading": "C. The chains: where the minutes go",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "A transform step's minutes",
+     "caption": "Table Four's medians for the transform: the planner's handoff, the queue wait and the work; three quarters of it is waiting.",
+     "unit": "min",
+     "bars": [
+      {
+       "label": "Planner, h",
+       "value": 3.2
+      },
+      {
+       "label": "Queue, q",
+       "value": 2.6
+      },
+      {
+       "label": "Work, w",
+       "value": 1.8
+      }
+     ]
+    }
+   ],
+   "after": "**The planner's handoff is the polling server's"
+  },
+  {
+   "heading": "D. The CPU's last two percent",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Why a CPU lane idles a minute",
+     "caption": "UML activity of the gap: the CPU queue drains, but the count holds fifteen GPU segments, so only the starved path calls the planner.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "two jobs a machine",
+       "kind": "start"
+      },
+      {
+       "id": "drain",
+       "label": "CPU queue drains",
+       "sub": "about 6 min",
+       "kind": "action"
+      },
+      {
+       "id": "low",
+       "label": "queue under 7?",
+       "kind": "decision"
+      },
+      {
+       "id": "plan",
+       "label": "planner called",
+       "kind": "action"
+      },
+      {
+       "id": "starve",
+       "label": "lane starves",
+       "sub": "30 s, then 60 s",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "about a minute idle",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "drain"
+      },
+      {
+       "from": "drain",
+       "to": "low"
+      },
+      {
+       "from": "low",
+       "to": "plan",
+       "label": "yes"
+      },
+      {
+       "from": "low",
+       "to": "starve",
+       "label": "no: 15 GPU"
+      },
+      {
+       "from": "starve",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The round table (built)",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The four marks",
+     "caption": "The round table's four marks: a red arrow between machines, an amber arrow to the table, a loop of turns, and a green arrow of help.",
+     "panels": [
+      {
+       "icon": "arrow",
+       "label": "Red: waits on a machine"
+      },
+      {
+       "icon": "queue",
+       "label": "Amber: handed back"
+      },
+      {
+       "icon": "loop",
+       "label": "Loop: waits its turn"
+      },
+      {
+       "icon": "check",
+       "label": "Green: its help"
+      }
+     ]
+    }
+   ],
+   "after": "- a **red arrow** from one"
+  },
+  {
+   "heading": "V. The round table (built)",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where the round table's data comes from",
+     "caption": "UML components of the page: the planner writes the blame at each pass, the page counts nothing, and the checks hold it.",
+     "parts": [
+      {
+       "id": "fc",
+       "label": "Timeline forecast",
+       "sub": "who gets each job"
+      },
+      {
+       "id": "bv",
+       "label": "blame_view",
+       "sub": "a quarter second"
+      },
+      {
+       "id": "pj",
+       "label": "pipeline.json",
+       "sub": "plan/"
+      },
+      {
+       "id": "page",
+       "label": "the Blame page",
+       "sub": "src/pipeline.rs"
+      },
+      {
+       "id": "bc",
+       "label": "board-check.py",
+       "sub": "a fixed queue"
+      }
+     ],
+     "links": [
+      {
+       "from": "fc",
+       "to": "bv",
+       "label": "deals"
+      },
+      {
+       "from": "bv",
+       "to": "pj",
+       "label": "each pass"
+      },
+      {
+       "from": "pj",
+       "to": "page",
+       "label": "draws"
+      },
+      {
+       "from": "bc",
+       "to": "bv",
+       "label": "checks"
+      }
+     ]
+    }
+   ],
+   "after": "A queued job belongs to the machine"
+  },
+  {
+   "heading": "VI. Improving the bottleneck: four changes, estimated",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "A trial's path, each change",
+     "caption": "Table Five's estimate for a trial's path from first read to held-out verdict, today and with each change.",
+     "unit": "min",
+     "bars": [
+      {
+       "label": "Today",
+       "value": 36
+      },
+      {
+       "label": "A",
+       "value": 36
+      },
+      {
+       "label": "B",
+       "value": 25
+      },
+      {
+       "label": "C",
+       "value": 28
+      },
+      {
+       "label": "A to C",
+       "value": 17
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The transform's run, today and with B",
+     "caption": "Table Five's transform run of thirty steps: 3.8 hours today and about 1.6 with chains that advance on return.",
+     "unit": "h",
+     "bars": [
+      {
+       "label": "Today",
+       "value": 3.8
+      },
+      {
+       "label": "With B",
+       "value": 1.6
+      }
+     ]
+    }
+   ],
+   "after": "| Measure | Today | A: low water"
+  },
+  {
+   "heading": "VII. The background job: using the time \"if we guess right\"",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Spending the spare time",
+     "caption": "The background job's idea: a lowest-priority job, worked piece by piece, that takes only the time the line leaves.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "About 4.4 lane-hours a day"
+      },
+      {
+       "icon": "box",
+       "label": "Small returnable pieces"
+      },
+      {
+       "icon": "list",
+       "label": "Last in the queue"
+      },
+      {
+       "icon": "search",
+       "label": "Guess the next held-out"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A background piece's life",
+     "caption": "UML states of a background piece: stamped when asked, queued last, run, then pooled when its stamp matches, or archived.",
+     "states": [
+      {
+       "id": "ask",
+       "label": "Asked, stamped",
+       "initial": true
+      },
+      {
+       "id": "q",
+       "label": "Queued last"
+      },
+      {
+       "id": "run",
+       "label": "Running"
+      },
+      {
+       "id": "pool",
+       "label": "Pooled",
+       "final": true
+      },
+      {
+       "id": "arch",
+       "label": "Archived",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "ask",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "run",
+       "label": "a free lane"
+      },
+      {
+       "from": "run",
+       "to": "pool",
+       "label": "stamps match"
+      },
+      {
+       "from": "run",
+       "to": "arch",
+       "label": "defaults moved"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Discussion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The questions, answered",
+     "caption": "The discussion's answers: not a CUDA backlog; the GPU list stays by design; last week's backlog is over; and waiting always happens.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "CUDA backlog? No"
+      },
+      {
+       "icon": "loop",
+       "label": "GPU list: by design"
+      },
+      {
+       "icon": "check",
+       "label": "Last week's backlog: over"
+      },
+      {
+       "icon": "queue",
+       "label": "Waiting: always, rightly"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Discussion",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Spare time: machines or chains",
+     "caption": "The spare time is in the chains, not the machines: two percent of the CPU, against three quarters of the transform's time.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "CPU idle",
+       "value": 2.3
+      },
+      {
+       "label": "Transform waiting",
+       "value": 76
+      }
+     ]
+    }
+   ],
+   "after": "The answer to \"can we use the wait time\""
+  },
+  {
+   "heading": "IX. What Paul decides",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul chose",
+     "caption": "Paul's choices the same morning: build A, then B; accept them once measured; then build C and the background job.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Recommended: A to C"
+      },
+      {
+       "icon": "wrench",
+       "label": "Build A, then B"
+      },
+      {
+       "icon": "check",
+       "label": "Measured: accepted"
+      },
+      {
+       "icon": "wrench",
+       "label": "Build C, background job"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Addendum: the Values page had stopped",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why the Values page was empty",
+     "caption": "A value added on 4 November had no attribute name, the planner's ask for it failed, and the whole table was dropped.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "New value, 4 Nov"
+      },
+      {
+       "icon": "cross",
+       "label": "No attribute name"
+      },
+      {
+       "icon": "bug",
+       "label": "Asked by name: failed"
+      },
+      {
+       "icon": "list",
+       "label": "Whole table dropped"
+      },
+      {
+       "icon": "check",
+       "label": "Default read: 37 back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. Addendum, the same morning: A and B built",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "A and B, in the keeper and the planner",
+     "caption": "UML components of A and B: the keeper counts only CPU work, and a marked step's return asks for a pass fifteen seconds later.",
+     "system": "the keeper and the planner",
+     "parts": [
+      {
+       "id": "cq",
+       "label": "cpu_queued",
+       "sub": "A: CPU jobs only"
+      },
+      {
+       "id": "lm",
+       "label": "low_min_s",
+       "sub": "20 s apart"
+      },
+      {
+       "id": "cm",
+       "label": "chain_marks",
+       "sub": "B: replan"
+      },
+      {
+       "id": "ra",
+       "label": "replan_after_s",
+       "sub": "15 s"
+      },
+      {
+       "id": "plan",
+       "label": "a planner pass"
+      }
+     ],
+     "links": [
+      {
+       "from": "cq",
+       "to": "lm",
+       "label": "low water"
+      },
+      {
+       "from": "lm",
+       "to": "plan",
+       "label": "asks"
+      },
+      {
+       "from": "cm",
+       "to": "ra",
+       "label": "a marked return"
+      },
+      {
+       "from": "ra",
+       "to": "plan",
+       "label": "asks"
+      }
+     ]
+    }
+   ],
+   "after": "**B, in the keeper and the planner.**"
+  },
+  {
+   "heading": "XI. Addendum, the same morning: A and B built",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "A transform step, end to end",
+     "caption": "Table Six, measured: a transform's step took 7.6 minutes end to end before A and B, and about 2.3 after.",
+     "unit": "min",
+     "bars": [
+      {
+       "label": "Before",
+       "value": 7.6
+      },
+      {
+       "label": "After",
+       "value": 2.3
+      }
+     ]
+    }
+   ],
+   "after": "| Measure | Before (09:45"
+  },
+  {
+   "heading": "XII. The solutions, accepted",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Each problem, solved",
+     "caption": "Table Seven's problems and their solutions, all built and live: the round table, the Values page, A, B and a faster pass.",
+     "panels": [
+      {
+       "icon": "arrow",
+       "label": "Blame: who waits"
+      },
+      {
+       "icon": "list",
+       "label": "Values: 37 back"
+      },
+      {
+       "icon": "queue",
+       "label": "A: low water by kind"
+      },
+      {
+       "icon": "loop",
+       "label": "B: ask on return"
+      },
+      {
+       "icon": "clock",
+       "label": "Pass: 105 s to 43"
+      }
+     ]
+    }
+   ],
+   "after": "| Problem | Solution |"
+  },
+  {
+   "heading": "XII. The solutions, accepted",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three waits removed",
+     "caption": "What the solutions share: each removes a wait between two pieces of work, and none adds a machine.",
+     "panels": [
+      {
+       "icon": "cpu",
+       "label": "Lane waited for planner"
+      },
+      {
+       "icon": "loop",
+       "label": "Chain waited for pass"
+      },
+      {
+       "icon": "disk",
+       "label": "Pass waited on disk"
+      },
+      {
+       "icon": "check",
+       "label": "No machine added"
+      }
+     ]
+    }
+   ],
+   "after": "**What the solutions share.**"
+  },
+  {
+   "heading": "XIII. The data flow, as it runs now",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "One job's road through the cycle",
+     "caption": "UML sequence of the cycle: a pass queues the job, a lane claims and starts it, it comes back, and the keeper asks again.",
+     "lifelines": [
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "queue",
+       "label": "the queue"
+      },
+      {
+       "id": "lane",
+       "label": "a lane"
+      },
+      {
+       "id": "mach",
+       "label": "a machine"
+      }
+     ],
+     "messages": [
+      {
+       "from": "plan",
+       "to": "queue",
+       "label": "jobs as JSON"
+      },
+      {
+       "from": "lane",
+       "to": "queue",
+       "label": "claim the first"
+      },
+      {
+       "from": "lane",
+       "to": "mach",
+       "label": "start over ssh"
+      },
+      {
+       "from": "mach",
+       "to": "lane",
+       "label": "results back",
+       "reply": true
+      },
+      {
+       "from": "lane",
+       "to": "plan",
+       "label": "replan, 15 s on"
+      }
+     ]
+    }
+   ],
+   "after": "1. **A plan pass**"
+  },
+  {
+   "heading": "XIII. The data flow, as it runs now",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The only waits left",
+     "caption": "The only waits that remain: a job on its machine's build, a segment on the one before, and the planner's read of what came back.",
+     "panels": [
+      {
+       "icon": "wrench",
+       "label": "A job on its build"
+      },
+      {
+       "icon": "gpu",
+       "label": "Segment after segment"
+      },
+      {
+       "icon": "search",
+       "label": "Planner reads results"
+      },
+      {
+       "icon": "lock",
+       "label": "Never a lock"
+      }
+     ]
+    }
+   ],
+   "after": "**No step waits on a later one,**"
+  },
+  {
+   "heading": "XIV. Addendum, the same day: C and the background job built",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A held-out read in four pieces",
+     "caption": "UML activity of C: four pieces of a hundred seeds on any CPU machines, then the next pass merges them into the read's own census.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a held-out read asked",
+       "kind": "start"
+      },
+      {
+       "id": "four",
+       "label": "four pieces",
+       "sub": "100 seeds each",
+       "kind": "action"
+      },
+      {
+       "id": "run",
+       "label": "on any CPU machine",
+       "kind": "action"
+      },
+      {
+       "id": "back",
+       "label": "all four back?",
+       "kind": "decision"
+      },
+      {
+       "id": "copy",
+       "label": "copy per-seed logs",
+       "sub": "the read's own id",
+       "kind": "action"
+      },
+      {
+       "id": "pool",
+       "label": "pool.sh",
+       "sub": "400 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the same census",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "four"
+      },
+      {
+       "from": "four",
+       "to": "run"
+      },
+      {
+       "from": "run",
+       "to": "back"
+      },
+      {
+       "from": "back",
+       "to": "run",
+       "label": "no"
+      },
+      {
+       "from": "back",
+       "to": "copy",
+       "label": "yes"
+      },
+      {
+       "from": "copy",
+       "to": "pool"
+      },
+      {
+       "from": "pool",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "after": "**C, in the planner.**"
+  },
+  {
+   "heading": "XIV. Addendum, the same day: C and the background job built",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A piece asked ahead of time",
+     "caption": "UML states of a background piece as built: low priority until its trial's read is asked, then raised to the front.",
+     "states": [
+      {
+       "id": "ask",
+       "label": "Asked ahead, stamped",
+       "initial": true
+      },
+      {
+       "id": "low",
+       "label": "Queued low"
+      },
+      {
+       "id": "front",
+       "label": "Raised to the front"
+      },
+      {
+       "id": "run",
+       "label": "Run"
+      },
+      {
+       "id": "gone",
+       "label": "Forgotten",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "ask",
+       "to": "low"
+      },
+      {
+       "from": "low",
+       "to": "front",
+       "label": "its read asked"
+      },
+      {
+       "from": "low",
+       "to": "run",
+       "label": "a spare lane"
+      },
+      {
+       "from": "front",
+       "to": "run"
+      },
+      {
+       "from": "low",
+       "to": "gone",
+       "label": "dropped, or 3 days"
+      }
+     ]
+    }
+   ],
+   "after": "**The background job, in the planner and the keeper.**"
+  },
+  {
+   "heading": "XV. Addendum, the same afternoon: the Timeline zoomed, its milestones, and each machine's queue at the round table",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Paul's four asks of the afternoon",
+     "caption": "UML use cases of Section Fifteen: what Paul asked the Timeline and the round table to show.",
+     "system": "the Pipeline's pages",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "chain",
+       "label": "Follow a job's chain"
+      },
+      {
+       "id": "cuda",
+       "label": "See when CUDA returns"
+      },
+      {
+       "id": "zoom",
+       "label": "Zoom months to an hour"
+      },
+      {
+       "id": "grow",
+       "label": "Does the GPU queue grow?"
+      },
+      {
+       "id": "queues",
+       "label": "Each machine's queue"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "chain"
+      ],
+      [
+       "paul",
+       "cuda"
+      ],
+      [
+       "paul",
+       "zoom"
+      ],
+      [
+       "paul",
+       "grow"
+      ],
+      [
+       "paul",
+       "queues"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What was built that afternoon",
+     "caption": "What was built: chains that light, each GPU row's next milestone, six zooms, and each machine's queue at the round table.",
+     "panels": [
+      {
+       "icon": "arrow",
+       "label": "Chains light up"
+      },
+      {
+       "icon": "flag",
+       "label": "GPU milestones forecast"
+      },
+      {
+       "icon": "search",
+       "label": "Six zooms"
+      },
+      {
+       "icon": "queue",
+       "label": "Each machine's queue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Following a chain",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Point at a block",
+     "caption": "Point at a block and its chain lights: the rest steps back, each job is framed in amber, and arrows join link to link.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "Point at a block"
+      },
+      {
+       "icon": "eye",
+       "label": "The rest steps back"
+      },
+      {
+       "icon": "arrow",
+       "label": "Arrows link to link"
+      },
+      {
+       "icon": "pin",
+       "label": "A click keeps it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Why the GPU rows join no chain, and when the GPU hands the game anything",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The one road from an island to the game",
+     "caption": "UML activity of the road: a champion must beat the milestone, then read better than the shipped Gladiator, before it ships.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a segment's champion",
+       "kind": "start"
+      },
+      {
+       "id": "m",
+       "label": "beats the milestone?",
+       "kind": "decision"
+      },
+      {
+       "id": "ms",
+       "label": "the next milestone",
+       "kind": "action"
+      },
+      {
+       "id": "br",
+       "label": "the bridge read",
+       "sub": "48 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "b2",
+       "label": "better by two errors?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "nets/gladiator.bin",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "ms",
+       "label": "2 se"
+      },
+      {
+       "from": "ms",
+       "to": "br"
+      },
+      {
+       "from": "br",
+       "to": "b2"
+      },
+      {
+       "from": "b2",
+       "to": "e",
+       "label": "yes"
+      }
+     ]
+    }
+   ],
+   "after": "1. **A milestone.**"
+  },
+  {
+   "heading": "C. The islands and the game's rules: a side channel",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the islands share with the game",
+     "caption": "Sixteen of the game's constants reach the islands at the fleet's commit; the economy and the score do not.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "16 constants: rules.rs"
+      },
+      {
+       "icon": "flag",
+       "label": "A change: rebuild, flag"
+      },
+      {
+       "icon": "cross",
+       "label": "Economy: not in islands"
+      },
+      {
+       "icon": "clock",
+       "label": "Five queued: an hour late"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The GPU's queue is a buffer, and it does not grow",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Six segments, in minutes",
+     "caption": "The same six segments ahead: a quarter of an hour on 28 October, 52 to 80 minutes since the world build; twenty is proposed.",
+     "unit": "min",
+     "bars": [
+      {
+       "label": "28 Oct",
+       "value": 15
+      },
+      {
+       "label": "calber\ntoday",
+       "value": 52
+      },
+      {
+       "label": "boburner\ntoday",
+       "value": 80
+      },
+      {
+       "label": "Proposed",
+       "value": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. The Timeline zoomed, and the milestones drawn through it",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Each zoom's bin",
+     "caption": "The Timeline's four long zooms draw bins of the event log: five minutes, thirty, two hours and six hours wide.",
+     "unit": "min",
+     "bars": [
+      {
+       "label": "A day",
+       "value": 5
+      },
+      {
+       "label": "A week",
+       "value": 30
+      },
+      {
+       "label": "4 weeks",
+       "value": 120
+      },
+      {
+       "label": "3 months",
+       "value": 360
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "F. Each machine's queue at the round table",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Point at a machine",
+     "caption": "Point at a machine and its jobs are laid out at the table: gray to the job ahead, amber to its build, red to another machine.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "Point at a machine"
+      },
+      {
+       "icon": "list",
+       "label": "Its jobs, in order"
+      },
+      {
+       "icon": "arrow",
+       "label": "Gray: the job ahead"
+      },
+      {
+       "icon": "wrench",
+       "label": "Amber: its build"
+      },
+      {
+       "icon": "cross",
+       "label": "Red: another machine"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "G. Checked",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the checks hold",
+     "caption": "What the checks hold: each job named to its chain, the bins read on, the twenty-five-hour day, and 401 console tests.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Each job's chain"
+      },
+      {
+       "icon": "chart",
+       "label": "Bins read on"
+      },
+      {
+       "icon": "clock",
+       "label": "The 25-hour day"
+      },
+      {
+       "icon": "check",
+       "label": "401 console tests"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XVI. Addendum, the same evening: the fleet's watts, the Lineup and the Hit Parade",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Paul's three asks of the evening",
+     "caption": "UML use cases of Section Sixteen: the fleet's watts under the Timeline, each chain as its own chart, and a wall of success.",
+     "system": "the Pipeline's pages",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "w",
+       "label": "Watts under the Timeline"
+      },
+      {
+       "id": "c",
+       "label": "Cost per kWh"
+      },
+      {
+       "id": "g",
+       "label": "Each chain its own rows"
+      },
+      {
+       "id": "h",
+       "label": "A wall of success"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "w"
+      ],
+      [
+       "paul",
+       "c"
+      ],
+      [
+       "paul",
+       "g"
+      ],
+      [
+       "paul",
+       "h"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XVI. Addendum, the same evening: the fleet's watts, the Lineup and the Hit Parade",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Two tabs from the 1950s",
+     "caption": "Two new tabs, named for the television of the 1950s: the Lineup, where every chain stands in its own row, and the Hit Parade.",
+     "panels": [
+      {
+       "icon": "film",
+       "label": "The Lineup, 1954"
+      },
+      {
+       "icon": "list",
+       "label": "Every chain, its own row"
+      },
+      {
+       "icon": "trophy",
+       "label": "Your Hit Parade"
+      },
+      {
+       "icon": "chart",
+       "label": "A wall of counters"
+      }
+     ]
+    }
+   ],
+   "after": "Two new tabs, named for the television"
+  },
+  {
+   "heading": "A. The fleet's watts, and what they cost",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "How a box's watts are found",
+     "caption": "UML components of the power model: the keeper samples each box's use and each card's draw, and the model gives its watts at the wall.",
+     "system": "the fleet's watts",
+     "parts": [
+      {
+       "id": "ps",
+       "label": "power.py sample",
+       "sub": "every five minutes"
+      },
+      {
+       "id": "stat",
+       "label": "CPU use",
+       "sub": "/proc/stat, top"
+      },
+      {
+       "id": "smi",
+       "label": "a card's draw",
+       "sub": "nvidia-smi"
+      },
+      {
+       "id": "pj",
+       "label": "power.json",
+       "sub": "maker's figures"
+      },
+      {
+       "id": "wall",
+       "label": "watts at the wall",
+       "sub": "÷ 0.88, Gold"
+      }
+     ],
+     "links": [
+      {
+       "from": "stat",
+       "to": "ps"
+      },
+      {
+       "from": "smi",
+       "to": "ps"
+      },
+      {
+       "from": "ps",
+       "to": "wall",
+       "label": "use"
+      },
+      {
+       "from": "pj",
+       "to": "wall",
+       "label": "model"
+      }
+     ],
+     "formulas": [
+      [
+       "wall = (rest + idle + u × (full − idle) + GPU) ÷ η",
+       "u the CPU use measured, η = 0.88"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The Lineup: every chain in its own rows",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "How a trial's chain ends",
+     "caption": "UML states of a trial's chain: reading, its held-out read, a candidate; won when promoted, a dead end when dropped or failed.",
+     "states": [
+      {
+       "id": "r",
+       "label": "Reading",
+       "initial": true
+      },
+      {
+       "id": "d",
+       "label": "Dead end",
+       "final": true
+      },
+      {
+       "id": "h",
+       "label": "Held-out read"
+      },
+      {
+       "id": "c",
+       "label": "Candidate"
+      },
+      {
+       "id": "w",
+       "label": "Won",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "r",
+       "to": "h",
+       "label": "past the bar"
+      },
+      {
+       "from": "r",
+       "to": "d",
+       "label": "dropped"
+      },
+      {
+       "from": "h",
+       "to": "c",
+       "label": "passed"
+      },
+      {
+       "from": "h",
+       "to": "d",
+       "label": "did not pass"
+      },
+      {
+       "from": "c",
+       "to": "w",
+       "label": "promoted"
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "label": "promotion failed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The Hit Parade: a wall of counters",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The wall of counters",
+     "caption": "The Hit Parade's wall: a row a machine, a column a kind of job, each counter green, amber or red by the share that came back done.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "A row a machine"
+      },
+      {
+       "icon": "list",
+       "label": "A column a kind"
+      },
+      {
+       "icon": "check",
+       "label": "Green at 99%"
+      },
+      {
+       "icon": "star",
+       "label": "A lamp by its count"
+      },
+      {
+       "icon": "seal",
+       "label": "Von Glurt approved"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Checked",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the evening's checks hold",
+     "caption": "What the checks hold: the model's watts, the probe on Linux and the Mac, an off machine at zero, each trial's end, and 403 tests.",
+     "panels": [
+      {
+       "icon": "plug",
+       "label": "The model's watts"
+      },
+      {
+       "icon": "search",
+       "label": "Probe: Linux and Mac"
+      },
+      {
+       "icon": "power",
+       "label": "Off machine: zero"
+      },
+      {
+       "icon": "flag",
+       "label": "Each trial's end said"
+      },
+      {
+       "icon": "check",
+       "label": "403 console tests"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "each CPU lane was idle 8 to 27 minutes",
+   "note": "The abstract and Table II give each lane busy 96.2% to 98.5% of these twelve hours. 1.5% of 720 minutes is 10.8 minutes and 3.8% is 27.4, so the least idle lane was idle about 11 minutes, not 8; 8 idle minutes would be 98.9% busy."
+  },
+  {
+   "find": "(100 trials in the day reached a held-out read)",
+   "note": "Section IV-A's funnel counts 75 trials reaching a held-out read in the day, and Section VII 74 of the 269 with three read-ons; the report does not say why this count is 100."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "The fleet is eleven lanes. Eight are CPU",
+   "done": "eleven lanes, a keeper and a planner",
+   "next": "four results of queueing theory",
+   "icon": "server"
+  },
+  {
+   "after": "**The week had an unnatural part",
+   "done": "the week, day by day",
+   "next": "the last twelve hours, a day, a week",
+   "icon": "chart"
+  },
+  {
+   "after": "1. **A GPU segment waiting its turn",
+   "done": "three kinds of wait in the queue",
+   "next": "whether any machine waits on another",
+   "icon": "queue"
+  },
+  {
+   "after": "**The planner's handoff is the polling server's",
+   "done": "the planner's handoff, measured",
+   "next": "the run that is going very long",
+   "icon": "clock"
+  },
+  {
+   "after": "**C. The held-out read in four pieces",
+   "done": "three changes, each estimated",
+   "next": "what they mean for generations",
+   "icon": "chart"
+  },
+  {
+   "after": "**What it computes: held-out reads ahead of time.**",
+   "done": "what the background job computes",
+   "next": "how its pieces stay consistent",
+   "icon": "box"
+  },
+  {
+   "after": "**No circular dependencies.**",
+   "done": "no circle in the queue's graph",
+   "next": "its budget, and the rule it must meet",
+   "icon": "scale"
+  },
+  {
+   "after": "**Live, from 10:26.**",
+   "done": "A and B built, checked and live",
+   "next": "before and after, measured",
+   "icon": "check"
+  },
+  {
+   "after": "**C, in the planner.**",
+   "done": "the held-out read in four pieces",
+   "next": "the background job, as built",
+   "icon": "box"
+  },
+  {
+   "after": "**What the estimate missed.** Section VI",
+   "done": "the first split read: 7.1 minutes",
+   "next": "the background job, honestly",
+   "icon": "clock"
+  },
+  {
+   "after": "The last time that road was traveled",
+   "done": "the one road from an island to the game",
+   "next": "when each island might hand over",
+   "icon": "flag"
+  },
+  {
+   "after": "Six zooms: the hour and the six hours",
+   "done": "six zooms of the Timeline",
+   "next": "the milestones drawn through it",
+   "icon": "search"
+  },
+  {
+   "after": "**The last 24 hours drew 30.7 kWh",
+   "done": "the fleet's watts and what they cost",
+   "next": "two findings: busy, and energy a job",
+   "icon": "plug"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 13 November, *The First Morning* records first reads of 150 seeds from 08:50 that morning, where this report's are 55. On 19 November, *The Orrery Q Process* counts 582 planner passes in a day at 15 seconds each, against the 43 seconds of Section XI (docs/plan.md, in December: 10 seconds); it finds that the GPU islands' six segments ahead had grown to about four hours, so that a segment trained against a ladder four hours old, and it recommends sizing crucible's `ahead` in minutes, about an hour, the next step Section XV-D named; and it recommends sizing a proof's jobs by each lane's speed, as Section XIV proposed for held-out pieces. Neither the later reports nor the plan say what the background job's experiment of Section VII found."
+}
