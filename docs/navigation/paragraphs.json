@@ -1,0 +1,611 @@
+[
+ {
+  "after": "> Please look at the file structure.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The first message",
+    "caption": "Paul's first message: loading errors, screens that flip with no click, a hierarchy to rework, and a lab report.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "Loading errors"
+     },
+     {
+      "icon": "loop",
+      "label": "Screens flip"
+     },
+     {
+      "icon": "list",
+      "label": "Tabs and pages"
+     },
+     {
+      "icon": "document",
+      "label": "Write a lab report"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "> The Watch button is broken.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Watch button",
+    "caption": "The second message: the Watch button is broken; fix its file path.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Watch button"
+     },
+     {
+      "icon": "cross",
+      "label": "It is broken"
+     },
+     {
+      "icon": "wrench",
+      "label": "Fix the path"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "> Look at all the flags.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every flag, one at a time",
+    "caption": "The third message: look at every flag, one at a time, with suggestions forward; should all be acknowledged?",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "All the flags"
+     },
+     {
+      "icon": "list",
+      "label": "One at a time"
+     },
+     {
+      "icon": "arrow",
+      "label": "Suggestions forward"
+     },
+     {
+      "icon": "check",
+      "label": "Acknowledge them all?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "> Implement a solution for addressing the flags.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Tend, or promote by hand?",
+    "caption": "The fourth message: build a way to address the flags, and say whether a person must tend them or promote.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Tend the flags"
+     },
+     {
+      "icon": "person",
+      "label": "Tend them routinely?"
+     },
+     {
+      "icon": "trophy",
+      "label": "Promote by hand?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Two of five over 20 s.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "One status under cProfile",
+    "caption": "Under cProfile one status took 27.2 s, and 25.7 s of it was jobs_in, called 13 times.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "whole\nstatus",
+      "value": 27.2
+     },
+     {
+      "label": "in\njobs_in",
+      "value": 25.7
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Every job file, again",
+    "caption": "One status opened and parsed 314,978 files, the done folder of 75,764 jobs read several times over.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "done/: 75,764 jobs"
+     },
+     {
+      "icon": "loop",
+      "label": "Read 13 times"
+     },
+     {
+      "icon": "document",
+      "label": "314,978 files parsed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The header changed with it.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The header changed too",
+    "caption": "The keeper's switch is drawn from the same answer; with no queue it left every header, and the readout slid into its place.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "Keeper's switch"
+     },
+     {
+      "icon": "cross",
+      "label": "None: no queue"
+     },
+     {
+      "icon": "arrow",
+      "label": "Readout slides right"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Only a hand moves the console.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Only a hand moves it",
+    "caption": "A move names its hand: a tab, a key, a digit, the menu, a link or a notice; work that finished has no move.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Tab, key, digit"
+     },
+     {
+      "icon": "list",
+      "label": "Menu, link, notice"
+     },
+     {
+      "icon": "cross",
+      "label": "No move for work"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A notice waits",
+    "caption": "The staged recipe types its command and posts a notice, which waits in the header until it is pressed or Sessions is visited.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Command typed"
+     },
+     {
+      "icon": "flag",
+      "label": "Lamp in the readout"
+     },
+     {
+      "icon": "check",
+      "label": "Pressed, or visited"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Every chapter and every page remembers.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every page remembers",
+    "caption": "A tab opens its chapter's last page; the place is kept by its words between runs, and a page renamed opens the default.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Tab: its last page"
+     },
+     {
+      "icon": "disk",
+      "label": "Kept in a file"
+     },
+     {
+      "icon": "loop",
+      "label": "Relaunch: same place"
+     },
+     {
+      "icon": "cross",
+      "label": "Renamed: the default"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "10:34:40 move Queue",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every move written down",
+    "caption": "Every move is logged with its time, where it went from and to, and its cause: here a chapter tab, then a column key.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Time on every line"
+     },
+     {
+      "icon": "arrow",
+      "label": "From page, to page"
+     },
+     {
+      "icon": "person",
+      "label": "Cause: tab or key"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`nav.rs` still draws the strip",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Drawn here, moved there",
+    "caption": "nav.rs still draws the strip, the column and the header; a click leaves its ask, and the navigator takes it after the frame.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "nav.rs draws"
+     },
+     {
+      "icon": "pin",
+      "label": "Ask in ui.s.go"
+     },
+     {
+      "icon": "gear",
+      "label": "Navigator takes it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The first sweep the housekeeping ran",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The first sweep, 10:45:57",
+    "caption": "The first sweep closed 101 of the 111 and left 10; two were saskatchewan-2's, held by a rule too narrow, leaving 8.",
+    "unit": "flags",
+    "bars": [
+     {
+      "label": "open",
+      "value": 111
+     },
+     {
+      "label": "closed",
+      "value": 101
+     },
+     {
+      "label": "left",
+      "value": 10
+     },
+     {
+      "label": "need Paul",
+      "value": 8
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The lane rule widened",
+    "caption": "saskatchewan-2's lane said delivering, a state the rule did not name; now any state but unreachable means it answers.",
+    "panels": [
+     {
+      "icon": "network",
+      "label": "Lane says delivering"
+     },
+     {
+      "icon": "cross",
+      "label": "Rule wanted running"
+     },
+     {
+      "icon": "check",
+      "label": "Any but unreachable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Every move is a column key or a tab",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Thirteen minutes, no move",
+    "caption": "Every logged move was Paul's click; the window sat thirteen minutes on Generations without moving, and held the queue at 10:44:42.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Every move a click"
+     },
+     {
+      "icon": "clock",
+      "label": "13 minutes still"
+     },
+     {
+      "icon": "check",
+      "label": "10:44:42: queue held"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*The test.* Two censuses",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two censuses, one second",
+    "caption": "Two censuses begun in one second got the same stamp, each landed in its own folder, and the live censuses were untouched.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Same second, same stamp"
+     },
+     {
+      "icon": "disk",
+      "label": "Each its own folder"
+     },
+     {
+      "icon": "check",
+      "label": "Both pooled"
+     },
+     {
+      "icon": "shield",
+      "label": "Live censuses untouched"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*The error the test caught.*",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The error the test caught",
+    "caption": "The judge's template is formatted twice; a fourth placeholder would have crashed the planner, and rendering the commands found it.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Template formatted twice"
+     },
+     {
+      "icon": "bug",
+      "label": "A fourth placeholder"
+     },
+     {
+      "icon": "check",
+      "label": "Rendering caught it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The two queued jobs still carrying",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Old jobs, new command",
+    "caption": "Two queued jobs were rewritten in place; since then censuses have finished on both lanes at once, every result fetched.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Two jobs rewritten"
+     },
+     {
+      "icon": "server",
+      "label": "Both lanes at once"
+     },
+     {
+      "icon": "check",
+      "label": "Every result fetched"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Saved at 11:00:32.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The handover",
+    "caption": "Saved at 11:00:32; the keeper handed over at 11:02:51, the same process on new code, and adopted all seven running jobs.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Saved 11:00:32"
+     },
+     {
+      "icon": "loop",
+      "label": "Handover 11:02:51"
+     },
+     {
+      "icon": "check",
+      "label": "Seven jobs adopted"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The live status since",
+    "caption": "The live status since the handover took 4.8, 5.2 and 5.7 s; the window waits 120 s, about twenty times that.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "first",
+      "value": 4.8
+     },
+     {
+      "label": "second",
+      "value": 5.2
+     },
+     {
+      "label": "third",
+      "value": 5.7
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`tools/growth.py` now sends the paths",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The second purge, by machine",
+    "caption": "The second purge freed 45.3 GB: columbia 3.4, macmini 15.8, whitewolf 4.0, boburner 8.8 and saskatchewan 13.3.",
+    "unit": "GB",
+    "bars": [
+     {
+      "label": "columbia",
+      "value": 3.4
+     },
+     {
+      "label": "macmini",
+      "value": 15.8
+     },
+     {
+      "label": "whitewolf",
+      "value": 4.0
+     },
+     {
+      "label": "boburner",
+      "value": 8.8
+     },
+     {
+      "label": "saskatchewan",
+      "value": 13.3
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Paths on standard input",
+    "caption": "The paths now go on standard input to xargs, which every machine has; a folder of 20,000 entries was removed whole.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Paths on stdin"
+     },
+     {
+      "icon": "terminal",
+      "label": "xargs -0 rm -rf"
+     },
+     {
+      "icon": "check",
+      "label": "20,000 entries removed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The limit is one number for every place",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The Mac's queue and its limit",
+    "caption": "The Mac's queue, 33.8 GB, is the results the ledger reads; the limit went from 20 GB to 40 GB, and no place is over.",
+    "unit": "GB",
+    "bars": [
+     {
+      "label": "the Mac's\nqueue",
+      "value": 33.8
+     },
+     {
+      "label": "old\nlimit",
+      "value": 20
+     },
+     {
+      "label": "new\nlimit",
+      "value": 40
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Of the 111 flags of the morning, five stand:**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Flags standing, through the morning",
+    "caption": "Of the 111 flags open that morning, 8 stood after the sweep and 5 at 11:27: calber's island segments, waiting for calber.",
+    "unit": "flags",
+    "bars": [
+     {
+      "label": "open",
+      "value": 111
+     },
+     {
+      "label": "standing,\nafter sweep",
+      "value": 8
+     },
+     {
+      "label": "standing,\n11:27",
+      "value": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A minute after restarts came back on",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A sixth flag: boburner",
+    "caption": "saskatchewan restarted first; boburner still asks for a boot, its driver held for a person, and its log sorts versions as text.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "saskatchewan restarts first"
+     },
+     {
+      "icon": "flag",
+      "label": "boburner still asks"
+     },
+     {
+      "icon": "gpu",
+      "label": "Driver held: by hand"
+     },
+     {
+      "icon": "bug",
+      "label": "Versions sorted as text"
+     }
+    ]
+   }
+  ]
+ }
+]

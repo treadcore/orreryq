@@ -1,0 +1,2648 @@
+{
+ "name": "navigation",
+ "category": "the-app",
+ "series_title": "Why Orrery's Screen Flipped by Itself",
+ "one_line": "How a status that outran its timeout made every page draw the same screen, and how one table of pages, a navigator only a hand moves, and a held queue ended the flip.",
+ "prereqs": [
+  "orange-queue",
+  "local-signing",
+  "orreryq"
+ ],
+ "keywords": [
+  "navigation",
+  "immediate-mode drawing",
+  "page table",
+  "status timeout",
+  "held queue",
+  "move log",
+  "flag sweep",
+  "census folder"
+ ],
+ "tldr": "The screens flipped because the keeper's status opened 314,978 job files and took 15 to 35 s against a timeout of 20 s, so about two answers in five had no queue and every page drew the same no-queue screen. One table of 39 pages, a navigator only a hand moves, and a feed that holds the last good queue ended it; the status now answers in about 5 s.",
+ "question": "Why did Orrery's screen change when nobody clicked, and what must a navigation module own so that only a hand moves it?",
+ "summary": "On 24 November Paul reported loading errors, screens that flip with no click, and strange buttons. Nothing moved the page; what it drew changed. The Queue, Results, Settings, Heat and Projects draw from one document, which asks the keeper for its status within 20 s; that status opened 314,978 job files and took 15 to 35 s, so about two answers in five had no queue, and one branch drew the same screen for every page until the next answer put it back. Of 57 pictures of the live window, the 36 from that document were one picture. Beside it stood a hierarchy written in four places that disagreed, one page number shared by three views, a staged recipe that threw the window to Sessions, and a log of 138 lines with no time. A navigator now keeps one table of 39 pages, moves only for a hand and logs every move; a feed parses each answer once and holds the last good queue; 451 tests pass. Of 111 open flags, 103 were over, and a sweep now closes such flags. The same morning the status was made to read each folder once (26.7 s to 8.0 s, about 5 s since), each census got its own folder, the purge freed 45.3 GB, and automatic restarts came back on; calber's five segments wait on Paul.",
+ "passes": [
+  {
+   "text": "Orrery is a window on Paul's computer that shows what all the other computers are doing. Every few seconds it asks a helper for the news, and then it draws the page Paul picked. But the helper had so many papers to read that it often ran out of time and came back with nothing. When the news came back empty, every page showed the same empty picture, so it looked as if the screen had jumped by itself. A little later the next news came, and the page came back. Nobody had moved it. Now, when the news comes back empty, the window keeps the last good news and says so. It only changes page when a hand clicks, and it writes down every move, with the time, so we can always check. (Figs. P1 and P2.)",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why the screen seemed to jump",
+     "caption": "The big picture: the window asks for news, the news often comes back empty, and every page looks the same until the next.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "Paul picks a page"
+      },
+      {
+       "icon": "queue",
+       "label": "The window asks for news"
+      },
+      {
+       "icon": "clock",
+       "label": "Too slow: empty news"
+      },
+      {
+       "icon": "cross",
+       "label": "Every page looks the same"
+      },
+      {
+       "icon": "check",
+       "label": "Next news: page is back"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after the change",
+     "caption": "Before, empty news erased the page and the log was silent; after, the last good news is kept and only a hand moves it.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Empty news erased the page"
+      },
+      {
+       "icon": "list",
+       "label": "Pages listed in four places"
+      },
+      {
+       "icon": "document",
+       "label": "A log with no times"
+      },
+      {
+       "icon": "check",
+       "label": "Last good news kept"
+      },
+      {
+       "icon": "person",
+       "label": "Only a hand moves it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Orrery draws its whole window twelve times a second from what it holds, so a page changes in only two ways: a person changed it, or its document did. The Queue, Results, Settings, Heat and Projects all draw from one document, which asks the keeper, the program that runs the fleet's queue, for its status and waits 20 seconds. That status read every job file, several times over, and took 15 to 35 seconds, so about two answers in five had no queue in them. With no queue, one branch drew the same screen whatever page was chosen, and half a minute later the next answer put the page back: that was the flip. Three smaller faults stood beside it: the pages listed in four places that disagreed, one page number shared by three views, and a staged recipe that threw the window to Sessions. (Figs. P3 and P4.)",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the console, and for what",
+     "caption": "UML use cases, the outside: Paul chooses pages and reads the log, the keeper answers the status, and a staged recipe only posts a notice.",
+     "system": "Orrery, the console",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "recipe",
+       "label": "a staged recipe",
+       "side": "right"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "side": "right"
+      },
+      {
+       "id": "view",
+       "label": "the view's thread",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "choose",
+       "label": "Choose a chapter and page"
+      },
+      {
+       "id": "press",
+       "label": "Press a waiting notice"
+      },
+      {
+       "id": "log",
+       "label": "Read the log of moves"
+      },
+      {
+       "id": "post",
+       "label": "Post a notice"
+      },
+      {
+       "id": "status",
+       "label": "Answer the status"
+      },
+      {
+       "id": "doc",
+       "label": "Build the document"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "choose"
+      ],
+      [
+       "paul",
+       "press"
+      ],
+      [
+       "paul",
+       "log"
+      ],
+      [
+       "recipe",
+       "post"
+      ],
+      [
+       "keeper",
+       "status"
+      ],
+      [
+       "view",
+       "doc"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "One answer, taken or held",
+     "caption": "UML activity, one level in: an answer with the queue is taken; one without it, which once drew one screen for all, is now held.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "An answer arrives",
+       "kind": "start"
+      },
+      {
+       "id": "t",
+       "label": "A queue in it?",
+       "kind": "decision"
+      },
+      {
+       "id": "take",
+       "label": "Take its queue",
+       "kind": "action"
+      },
+      {
+       "id": "parse",
+       "label": "Parse it once",
+       "kind": "action"
+      },
+      {
+       "id": "hold",
+       "label": "Hold the last queue",
+       "kind": "action",
+       "sub": "before: one screen"
+      },
+      {
+       "id": "say",
+       "label": "Say Held, and why",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Draw the page chosen",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The page asked for",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "take",
+       "label": "yes"
+      },
+      {
+       "from": "t",
+       "to": "hold",
+       "label": "no: 2 in 5"
+      },
+      {
+       "from": "take",
+       "to": "parse"
+      },
+      {
+       "from": "hold",
+       "to": "say"
+      },
+      {
+       "from": "parse",
+       "to": "d"
+      },
+      {
+       "from": "say",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The parts: the loop in main.rs draws twelve frames a second, each F = draw(D, S, I), where F is the frame, D the documents the threads post, S the state a person set, and I the frame's input; so a page changes only when D or S does. treadcore-view.py runs the status with a timeout τ = 20 s, and the queue is null when T > τ, where T is the status's time. Five runs gave T = 28.4, 34.7, 15.8, 15.6 and 15.0 s, so p = 2/5, where p is the share of answers with no queue. Under cProfile, T = 27.2 s, 25.7 s of it in jobs_in, called 13 times. Now the feed holds the last queue when an answer has none, route.rs moves only by go(ask, by), and with each folder read once T is about 5 s against τ = 120 s, about twenty times T. (Figs. P5 and P6.)",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, and what each hands the next",
+     "caption": "UML components, two levels in: the keeper answers the view's thread, the feed takes each answer once, and the navigator chooses the page.",
+     "parts": [
+      {
+       "id": "keeper",
+       "label": "the status",
+       "sub": "fleet-queue.py"
+      },
+      {
+       "id": "nav",
+       "label": "tabs and keys",
+       "sub": "nav.rs"
+      },
+      {
+       "id": "view",
+       "label": "the view",
+       "sub": "treadcore-view.py"
+      },
+      {
+       "id": "route",
+       "label": "the navigator",
+       "sub": "route.rs"
+      },
+      {
+       "id": "feed",
+       "label": "the feed",
+       "sub": "feed.rs"
+      },
+      {
+       "id": "log",
+       "label": "the log",
+       "sub": "orrery.log"
+      },
+      {
+       "id": "loop",
+       "label": "the loop",
+       "sub": "main.rs"
+      }
+     ],
+     "links": [
+      {
+       "from": "keeper",
+       "to": "view",
+       "label": "JSON"
+      },
+      {
+       "from": "nav",
+       "to": "route",
+       "label": "ask"
+      },
+      {
+       "from": "view",
+       "to": "feed",
+       "label": "answer"
+      },
+      {
+       "from": "route",
+       "to": "log",
+       "label": "move"
+      },
+      {
+       "from": "feed",
+       "to": "loop",
+       "label": "queue"
+      },
+      {
+       "from": "route",
+       "to": "loop",
+       "label": "page"
+      }
+     ],
+     "formulas": [
+      [
+       "F = draw(D, S, I)",
+       "a frame from documents, state and input"
+      ],
+      [
+       "no queue when T > τ, τ = 20 s",
+       "T the status's time, τ its timeout"
+      ],
+      [
+       "p = 2/5",
+       "share of five timed answers over τ"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A click, then an answer with no queue",
+     "caption": "UML sequence, the innermost level: Paul clicks, the navigator moves and logs it; an answer with no queue is held, and the page stays.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "win",
+       "label": "the window"
+      },
+      {
+       "id": "nav",
+       "label": "the navigator"
+      },
+      {
+       "id": "feed",
+       "label": "the feed"
+      },
+      {
+       "id": "log",
+       "label": "the log"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "win",
+       "label": "clicks Generations"
+      },
+      {
+       "from": "win",
+       "to": "nav",
+       "label": "go(page, column key)"
+      },
+      {
+       "from": "nav",
+       "to": "log",
+       "label": "move, time, cause"
+      },
+      {
+       "from": "feed",
+       "to": "win",
+       "label": "answer: no queue"
+      },
+      {
+       "from": "feed",
+       "to": "log",
+       "label": "held: queue of 10:43:29"
+      },
+      {
+       "from": "win",
+       "to": "paul",
+       "label": "same page, a Held line",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "What was measured: the keeper's status, timed five times as the window runs it, once in the view at 10:20 and once under cProfile; every page pictured from the live queue by the program's own renderer, 57 pictures; one saved answer with no queue, drawn by the old binary and the new; the log while Paul used the new build from 10:34 to 10:49; the 111 open flags, each read against the files the keeper keeps; cargo test and the flags check; and, in the addendum, the status before and after on the live queue and on a still snapshot, and the gigabytes the purge freed on each machine.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value",
+    "Source"
+   ],
+   "rows": [
+    [
+     "The status, five runs",
+     "28.4, 34.7, 15.8, 15.6, 15.0 s",
+     "Section IV-B"
+    ],
+    [
+     "Job files opened in one status",
+     "314,978",
+     "cProfile"
+    ],
+    [
+     "Pictures that were one picture",
+     "36 of 57",
+     "the renderer"
+    ],
+    [
+     "Open flags: over, standing",
+     "111: 103, 8",
+     "Section VII-A"
+    ],
+    [
+     "cargo test",
+     "451 passed, 1 ignored",
+     "Section VIII"
+    ],
+    [
+     "The status, live queue, old and new",
+     "26.7 s and 8.0 s",
+     "Section X-B"
+    ],
+    [
+     "The status, still snapshot, old and new",
+     "50.8 s and 13.1 s",
+     "Section X-B"
+    ],
+    [
+     "The second purge freed",
+     "45.3 GB",
+     "Section X-C"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The status's time, against its timeout",
+    "caption": "The five timed statuses and the one in the view at 10:20, against the window's timeout of twenty seconds: two of five over it.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "Run 1",
+      "value": 28.4
+     },
+     {
+      "label": "Run 2",
+      "value": 34.7
+     },
+     {
+      "label": "Run 3",
+      "value": 15.8
+     },
+     {
+      "label": "Run 4",
+      "value": 15.6
+     },
+     {
+      "label": "Run 5",
+      "value": 15.0
+     },
+     {
+      "label": "In view,\n10:20",
+      "value": 17.0
+     }
+    ],
+    "ref": {
+     "value": 20,
+     "label": "the timeout, 20 s"
+    }
+   },
+   {
+    "kind": "bars",
+    "title": "The status, before and after one read a folder",
+    "caption": "The status before and after each folder was read once, on the live queue and on a still snapshot of its folders.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "Live,\nold",
+      "value": 26.7
+     },
+     {
+      "label": "Live,\nnew",
+      "value": 8.0
+     },
+     {
+      "label": "Snapshot,\nold",
+      "value": 50.8
+     },
+     {
+      "label": "Snapshot,\nnew",
+      "value": 13.1
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the measured numbers in Section IV-B's table: five statuses timed as the window runs it and one in the view at 10:20, against the timeout of 20 seconds; two of the five are over it. Fig. T2 is a replay of the measured numbers in Section X-B's table: the status before and after each folder was read once a status, on the live queue and on a still snapshot of the queue's folders."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "after": "So: what changes the screen",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Paul's four messages",
+     "caption": "Paul's four messages of 24 November: screens that flip with loading errors, a broken Watch button, the flags, and what needs a person.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Screens flip, loading errors"
+      },
+      {
+       "icon": "wrench",
+       "label": "Watch is broken"
+      },
+      {
+       "icon": "flag",
+       "label": "Look at every flag"
+      },
+      {
+       "icon": "person",
+       "label": "Tend flags or promote?"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The report's road",
+     "caption": "UML activity: read the source, picture every page, time the status, build the navigator and the feed, sweep the flags, then act.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Paul's messages",
+       "kind": "start"
+      },
+      {
+       "id": "a1",
+       "label": "Read the source",
+       "kind": "action"
+      },
+      {
+       "id": "a2",
+       "label": "Picture every page",
+       "kind": "action"
+      },
+      {
+       "id": "a3",
+       "label": "Time the status",
+       "kind": "action"
+      },
+      {
+       "id": "a4",
+       "label": "Build navigator and feed",
+       "kind": "action"
+      },
+      {
+       "id": "a5",
+       "label": "Sweep the flags",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The actions, carried out",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "a3"
+      },
+      {
+       "from": "a3",
+       "to": "a4"
+      },
+      {
+       "from": "a4",
+       "to": "a5"
+      },
+      {
+       "from": "a5",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the reader needs",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three things to know first",
+     "caption": "Three things come first: how Orrery draws its window, how its pages are arranged, and where its log is written.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "How Orrery draws"
+      },
+      {
+       "icon": "list",
+       "label": "The hierarchy of pages"
+      },
+      {
+       "icon": "document",
+       "label": "Where the log goes"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The window's parts in this report",
+     "caption": "UML components: a tab chooses the chapter, the column a page, a view draws it from a document, and the app appends to a log.",
+     "parts": [
+      {
+       "id": "header",
+       "label": "the header",
+       "sub": "seven chapter tabs"
+      },
+      {
+       "id": "column",
+       "label": "the column",
+       "sub": "the chapter's pages"
+      },
+      {
+       "id": "views",
+       "label": "the views",
+       "sub": "15 of them"
+      },
+      {
+       "id": "docs",
+       "label": "the documents",
+       "sub": "read on threads"
+      },
+      {
+       "id": "app",
+       "label": "Orrery.app",
+       "sub": "bundle.rs"
+      },
+      {
+       "id": "log",
+       "label": "orrery.log",
+       "sub": "standard error"
+      }
+     ],
+     "links": [
+      {
+       "from": "header",
+       "to": "column",
+       "label": "chapter"
+      },
+      {
+       "from": "column",
+       "to": "views",
+       "label": "page"
+      },
+      {
+       "from": "docs",
+       "to": "views",
+       "label": "drawn from"
+      },
+      {
+       "from": "app",
+       "to": "log",
+       "label": "appends"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. How Orrery draws",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "One frame, twelve times a second",
+     "caption": "UML activity: twelve times a second the loop takes the input and the documents posted, draws the whole window from them, and shows it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A frame begins",
+       "kind": "start"
+      },
+      {
+       "id": "in",
+       "label": "Take the input",
+       "kind": "action"
+      },
+      {
+       "id": "docs",
+       "label": "Take posted documents",
+       "kind": "action"
+      },
+      {
+       "id": "draw",
+       "label": "Draw the whole window",
+       "kind": "action"
+      },
+      {
+       "id": "show",
+       "label": "Show it",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The next frame",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "in"
+      },
+      {
+       "from": "in",
+       "to": "docs"
+      },
+      {
+       "from": "docs",
+       "to": "draw"
+      },
+      {
+       "from": "draw",
+       "to": "show"
+      },
+      {
+       "from": "show",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The hierarchy",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The hierarchy, counted",
+     "caption": "The hierarchy counted: seven chapter tabs, fifteen views, the Pipeline's eight pages by index, and thirty-nine pages in all.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "chapter\ntabs",
+       "value": 7
+      },
+      {
+       "label": "views",
+       "value": 15
+      },
+      {
+       "label": "Pipeline\npages",
+       "value": 8
+      },
+      {
+       "label": "pages\nin all",
+       "value": 39
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The log",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Where the log is written",
+     "caption": "The application starts the binary with the arguments in its bundle, and its standard error is appended to the log.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "Orrery.app starts"
+      },
+      {
+       "icon": "list",
+       "label": "Its arguments file"
+      },
+      {
+       "icon": "terminal",
+       "label": "The binary runs"
+      },
+      {
+       "icon": "document",
+       "label": "Errors to orrery.log"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Materials and method",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What the method read",
+     "caption": "UML components: the source, the log, the renderer's pictures, the timed status, both binaries and the open flags each feed the report.",
+     "parts": [
+      {
+       "id": "src",
+       "label": "the source",
+       "sub": "every view"
+      },
+      {
+       "id": "log",
+       "label": "the log",
+       "sub": "10:00"
+      },
+      {
+       "id": "shots",
+       "label": "the renderer",
+       "sub": "57 pictures"
+      },
+      {
+       "id": "status",
+       "label": "the status",
+       "sub": "timed"
+      },
+      {
+       "id": "bins",
+       "label": "two binaries",
+       "sub": "one answer"
+      },
+      {
+       "id": "flags",
+       "label": "the flags",
+       "sub": "111"
+      },
+      {
+       "id": "rep",
+       "label": "this report"
+      }
+     ],
+     "links": [
+      {
+       "from": "src",
+       "to": "rep"
+      },
+      {
+       "from": "log",
+       "to": "rep"
+      },
+      {
+       "from": "shots",
+       "to": "rep"
+      },
+      {
+       "from": "status",
+       "to": "rep"
+      },
+      {
+       "from": "bins",
+       "to": "rep"
+      },
+      {
+       "from": "flags",
+       "to": "rep"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The method in order",
+     "caption": "UML activity: the seven steps of the method, from the source and the log to the pictures, the timings, both binaries and the flags.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Read the source",
+       "kind": "start"
+      },
+      {
+       "id": "a1",
+       "label": "Read the log",
+       "kind": "action"
+      },
+      {
+       "id": "a2",
+       "label": "Picture every page",
+       "kind": "action"
+      },
+      {
+       "id": "a3",
+       "label": "Time the status",
+       "kind": "action"
+      },
+      {
+       "id": "a4",
+       "label": "Draw old and new",
+       "kind": "action"
+      },
+      {
+       "id": "a5",
+       "label": "Open the new build",
+       "kind": "action"
+      },
+      {
+       "id": "a6",
+       "label": "Read every flag",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The findings",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "a3"
+      },
+      {
+       "from": "a3",
+       "to": "a4"
+      },
+      {
+       "from": "a4",
+       "to": "a5"
+      },
+      {
+       "from": "a5",
+       "to": "a6"
+      },
+      {
+       "from": "a6",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. What was observed",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The observations in short",
+     "caption": "In short: a silent log, a status slower than its timeout, one screen for every page, a hierarchy at odds, and a moved launcher.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "The log said nothing"
+      },
+      {
+       "icon": "clock",
+       "label": "Status outran its timeout"
+      },
+      {
+       "icon": "cross",
+       "label": "Every page one screen"
+      },
+      {
+       "icon": "list",
+       "label": "Column, number, menu"
+      },
+      {
+       "icon": "terminal",
+       "label": "Watch's launcher moved"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Pictures of the live window",
+     "caption": "Of the 57 pictures of the live window, the 36 drawn from one document were all one and the same picture.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "all\npictures",
+       "value": 57
+      },
+      {
+       "label": "from the\none document",
+       "value": 36
+      },
+      {
+       "label": "different\namong those",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The log said nothing",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A log of 138 lines",
+     "caption": "The log held 138 lines, each saying the window opened, none with a time, and nothing about what was shown or why.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "138 lines"
+      },
+      {
+       "icon": "list",
+       "label": "All say window open"
+      },
+      {
+       "icon": "clock",
+       "label": "No time on any"
+      },
+      {
+       "icon": "search",
+       "label": "Nothing to prove"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The status outruns its timeout",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Asking the keeper's status",
+     "caption": "UML sequence: the view asks for the status and waits twenty seconds; the status walks the job folders thirteen times and often answers too late.",
+     "lifelines": [
+      {
+       "id": "view",
+       "label": "the view's thread"
+      },
+      {
+       "id": "status",
+       "label": "the status"
+      },
+      {
+       "id": "files",
+       "label": "the job folders"
+      },
+      {
+       "id": "win",
+       "label": "the window"
+      }
+     ],
+     "messages": [
+      {
+       "from": "view",
+       "to": "status",
+       "label": "status, wait 20 s"
+      },
+      {
+       "from": "status",
+       "to": "files",
+       "label": "jobs_in, 13 calls"
+      },
+      {
+       "from": "files",
+       "to": "status",
+       "label": "314,978 files parsed",
+       "reply": true
+      },
+      {
+       "from": "status",
+       "to": "view",
+       "label": "answer, 15 to 35 s",
+       "reply": true
+      },
+      {
+       "from": "view",
+       "to": "win",
+       "label": "late: queue null"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. One answer without a queue: every page the same screen",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "One answer without a queue",
+     "caption": "UML activity: with no queue, the one branch drew the same screen for every page, until the next answer put each page back.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "An answer, no queue",
+       "kind": "start"
+      },
+      {
+       "id": "br",
+       "label": "One branch, any page",
+       "kind": "action"
+      },
+      {
+       "id": "drw",
+       "label": "Headline, steps, machines",
+       "kind": "action"
+      },
+      {
+       "id": "all",
+       "label": "Every page this screen",
+       "kind": "action",
+       "sub": "36 pictures"
+      },
+      {
+       "id": "next",
+       "label": "Next answer, 30 s on",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Each page put back",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "br"
+      },
+      {
+       "from": "br",
+       "to": "drw"
+      },
+      {
+       "from": "drw",
+       "to": "all"
+      },
+      {
+       "from": "all",
+       "to": "next"
+      },
+      {
+       "from": "next",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The column changed shape",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The column changed shape",
+     "caption": "The Queue chapter's two views drew different columns, so Board was the fourth key in one and the third in the other.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Queue view: Fleet, Runs, Heat"
+      },
+      {
+       "icon": "list",
+       "label": "Pipeline view: Fleet, Runs"
+      },
+      {
+       "icon": "cross",
+       "label": "Board fourth, then third"
+      },
+      {
+       "icon": "cross",
+       "label": "A click one row off"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. Three views, one page number",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "One page number, three views",
+     "caption": "UML state: reading Nets, a glance at the Queue resets the shared page number, and coming back opens Candidates instead.",
+     "states": [
+      {
+       "id": "nets",
+       "label": "Results: Nets",
+       "initial": true
+      },
+      {
+       "id": "queue",
+       "label": "Queue: reset to 0"
+      },
+      {
+       "id": "cand",
+       "label": "Results: Candidates",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "nets",
+       "to": "queue",
+       "label": "glance at the Queue"
+      },
+      {
+       "from": "queue",
+       "to": "cand",
+       "label": "come back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "F. The four tables",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One hierarchy, written four times",
+     "caption": "UML components: the hierarchy was written four times, in the views, the page arrays, the Pipeline's keys and the menu, which guessed.",
+     "parts": [
+      {
+       "id": "nav",
+       "label": "nav.rs",
+       "sub": "chapters' views"
+      },
+      {
+       "id": "train",
+       "label": "training.rs",
+       "sub": "page arrays"
+      },
+      {
+       "id": "pipe",
+       "label": "pipeline.rs",
+       "sub": "its keys"
+      },
+      {
+       "id": "menu",
+       "label": "commands.rs",
+       "sub": "the menu"
+      }
+     ],
+     "links": [
+      {
+       "from": "menu",
+       "to": "train",
+       "label": "guesses the view"
+      }
+     ],
+     "system": "the hierarchy"
+    }
+   ]
+  },
+  {
+   "heading": "G. Work that moved the window",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The one move without a hand",
+     "caption": "UML sequence: a recipe staged on a thread comes back a minute later, and the loop throws the window to Sessions.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "rec",
+       "label": "a staged recipe"
+      },
+      {
+       "id": "loop",
+       "label": "the loop"
+      },
+      {
+       "id": "win",
+       "label": "the window"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "rec",
+       "label": "stage it on Machines"
+      },
+      {
+       "from": "paul",
+       "to": "win",
+       "label": "go on to another page"
+      },
+      {
+       "from": "rec",
+       "to": "loop",
+       "label": "ssh back, a minute on"
+      },
+      {
+       "from": "loop",
+       "to": "win",
+       "label": "type it, view = Sessions"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "H. The Watch chapter's Lab",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The Watch chapter's Lab",
+     "caption": "The Lab ran the copal launcher, which named a checkout that had moved, so every read failed and the Lab showed the error.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "copal fleet state"
+      },
+      {
+       "icon": "map",
+       "label": "Launcher names old checkout"
+      },
+      {
+       "icon": "cross",
+       "label": "No such file"
+      },
+      {
+       "icon": "eye",
+       "label": "A sentence, not the room"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "I. The document parsed twelve times a second",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Parsed on every frame",
+     "caption": "The five views parsed the queue's document on every frame they drew; macOS filed a CPU report on Orrery on 22 November.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "A 1.96 MB document"
+      },
+      {
+       "icon": "loop",
+       "label": "Parsed every frame"
+      },
+      {
+       "icon": "cpu",
+       "label": "90 s of CPU in 180"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. What it means",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What it means",
+     "caption": "The flip and the loading error were one fault; the buttons were the hierarchy at odds; one move had no hand; the log proved nothing.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Flip and error: one fault"
+      },
+      {
+       "icon": "list",
+       "label": "Buttons: hierarchy at odds"
+      },
+      {
+       "icon": "person",
+       "label": "One move without a hand"
+      },
+      {
+       "icon": "document",
+       "label": "The log proved nothing"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the cause to the flip",
+     "caption": "UML activity: the status reads every job file, outruns its timeout, the answer lacks the queue, and one branch draws every page alike.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Status reads every file",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "It outruns its timeout",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "The answer has no queue",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "One branch, one screen",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Every page flips",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What was built",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What was built",
+     "caption": "UML components: the navigator and the feed, the pages that draw what was chosen, the view's longer timeout, a timed log, and the launcher rewritten.",
+     "parts": [
+      {
+       "id": "view",
+       "label": "the view",
+       "sub": "120 s timeout"
+      },
+      {
+       "id": "route",
+       "label": "the navigator",
+       "sub": "route.rs"
+      },
+      {
+       "id": "launcher",
+       "label": "copal launcher",
+       "sub": "~/code/copal"
+      },
+      {
+       "id": "feed",
+       "label": "the feed",
+       "sub": "feed.rs"
+      },
+      {
+       "id": "log",
+       "label": "the log",
+       "sub": "timed lines"
+      },
+      {
+       "id": "pages",
+       "label": "the pages",
+       "sub": "training.rs"
+      }
+     ],
+     "links": [
+      {
+       "from": "view",
+       "to": "feed",
+       "label": "answer"
+      },
+      {
+       "from": "route",
+       "to": "log",
+       "label": "moves"
+      },
+      {
+       "from": "feed",
+       "to": "pages",
+       "label": "queue"
+      },
+      {
+       "from": "route",
+       "to": "pages",
+       "label": "page"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who moves the console now",
+     "caption": "UML use cases: Paul's tab, key, digit, menu, link or notice moves the console; a recipe only posts a notice; the feed only holds.",
+     "system": "the console, Orrery",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "recipe",
+       "label": "a staged recipe",
+       "side": "right"
+      },
+      {
+       "id": "feed",
+       "label": "the feed",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "tab",
+       "label": "Tab, key or digit"
+      },
+      {
+       "id": "menu",
+       "label": "Menu or a link"
+      },
+      {
+       "id": "press",
+       "label": "Press a notice"
+      },
+      {
+       "id": "post",
+       "label": "Post a notice"
+      },
+      {
+       "id": "hold",
+       "label": "Hold the last queue"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "tab"
+      ],
+      [
+       "paul",
+       "menu"
+      ],
+      [
+       "paul",
+       "press"
+      ],
+      [
+       "recipe",
+       "post"
+      ],
+      [
+       "feed",
+       "hold"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. `src/route.rs`: the navigation module",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One table, read by all",
+     "caption": "UML components: the column, the page lists, the Pipeline's keys and the menu are all read from one table of 39 pages.",
+     "parts": [
+      {
+       "id": "pages",
+       "label": "PAGES",
+       "sub": "39 rows"
+      },
+      {
+       "id": "col",
+       "label": "the column"
+      },
+      {
+       "id": "lists",
+       "label": "the page lists",
+       "sub": "training.rs"
+      },
+      {
+       "id": "keys",
+       "label": "the Pipeline's keys"
+      },
+      {
+       "id": "menu",
+       "label": "the menu"
+      },
+      {
+       "id": "test",
+       "label": "a test"
+      }
+     ],
+     "links": [
+      {
+       "from": "pages",
+       "to": "col",
+       "label": "read"
+      },
+      {
+       "from": "pages",
+       "to": "lists",
+       "label": "read"
+      },
+      {
+       "from": "pages",
+       "to": "keys",
+       "label": "read"
+      },
+      {
+       "from": "pages",
+       "to": "menu",
+       "label": "read"
+      },
+      {
+       "from": "test",
+       "to": "menu",
+       "label": "checks"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. `src/feed.rs`: an answer taken once, a missing queue held",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The feed's three states",
+     "caption": "UML state: the feed shows the newest queue, holds the last when an answer has none, and keeps the whole picture when one fails.",
+     "states": [
+      {
+       "id": "fresh",
+       "label": "The newest queue",
+       "initial": true
+      },
+      {
+       "id": "held",
+       "label": "Holding the last"
+      },
+      {
+       "id": "failed",
+       "label": "The whole last picture"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "fresh",
+       "to": "held",
+       "label": "answer, no queue"
+      },
+      {
+       "from": "held",
+       "to": "fresh",
+       "label": "answer with a queue"
+      },
+      {
+       "from": "fresh",
+       "to": "failed",
+       "label": "answer failed"
+      },
+      {
+       "from": "failed",
+       "to": "fresh",
+       "label": "a good answer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The pages draw whether or not the queue answered",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Drawing the page asked for",
+     "caption": "UML activity: a page that reads the status draws it, or says there is none yet; every other page draws from its own part.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The column chooses",
+       "kind": "start"
+      },
+      {
+       "id": "d1",
+       "label": "Reads the status?",
+       "kind": "decision"
+      },
+      {
+       "id": "own",
+       "label": "Draw from its own part",
+       "kind": "action"
+      },
+      {
+       "id": "d2",
+       "label": "A queue to read?",
+       "kind": "decision"
+      },
+      {
+       "id": "draw",
+       "label": "Draw the page",
+       "kind": "action"
+      },
+      {
+       "id": "none",
+       "label": "Say there is none yet",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The page asked for",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "own",
+       "label": "no"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "draw",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "none",
+       "label": "no"
+      },
+      {
+       "from": "own",
+       "to": "e"
+      },
+      {
+       "from": "draw",
+       "to": "e"
+      },
+      {
+       "from": "none",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The rest",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The timeout, raised twice",
+     "caption": "The status's timeout went from 20 to 60 seconds, then to 120, after one status at a load average of 15 took 81.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "first\ntimeout",
+       "value": 20
+      },
+      {
+       "label": "raised\nto",
+       "value": 60
+      },
+      {
+       "label": "a status at\nload 15",
+       "value": 81
+      },
+      {
+       "label": "now",
+       "value": 120
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. The flags",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "111 open flags, by kind",
+     "caption": "The 111 flags open on 24 November, by kind: most were lanes that could not be reached and machines that ran hot.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "host",
+       "value": 63
+      },
+      {
+       "label": "heat",
+       "value": 29
+      },
+      {
+       "label": "crucible",
+       "value": 6
+      },
+      {
+       "label": "stranded",
+       "value": 5
+      },
+      {
+       "label": "size",
+       "value": 3
+      },
+      {
+       "label": "boot",
+       "value": 2
+      },
+      {
+       "label": "watch",
+       "value": 2
+      },
+      {
+       "label": "restart",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A flag's life",
+     "caption": "UML state: a flag is raised; when its condition ends it is over and the sweep closes it; one that waits on a person stands.",
+     "states": [
+      {
+       "id": "raised",
+       "label": "Raised",
+       "initial": true
+      },
+      {
+       "id": "over",
+       "label": "Over"
+      },
+      {
+       "id": "stand",
+       "label": "Standing"
+      },
+      {
+       "id": "closed",
+       "label": "Acknowledged",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "raised",
+       "to": "over",
+       "label": "condition ended"
+      },
+      {
+       "from": "raised",
+       "to": "stand",
+       "label": "waits on a person"
+      },
+      {
+       "from": "over",
+       "to": "closed",
+       "label": "the sweep"
+      },
+      {
+       "from": "stand",
+       "to": "closed",
+       "label": "a person decides"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. 111 flags, eight things",
+   "after": "| Kind | Open |",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One flag an hour",
+     "caption": "A flag is raised once a key, and the key carries the hour, so a lane down for a night raised one flag an hour.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "The key carries the hour"
+      },
+      {
+       "icon": "network",
+       "label": "A lane down a night"
+      },
+      {
+       "icon": "flag",
+       "label": "One flag an hour"
+      },
+      {
+       "icon": "list",
+       "label": "63 host flags"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. One at a time, with what to do next",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Two lanes, one checkout",
+     "caption": "UML sequence: two lanes share one checkout; one takes the newest census folder and deletes it, and that is the other lane's running census.",
+     "lifelines": [
+      {
+       "id": "l1",
+       "label": "lane one"
+      },
+      {
+       "id": "l2",
+       "label": "lane two"
+      },
+      {
+       "id": "dir",
+       "label": "build/census/"
+      }
+     ],
+     "messages": [
+      {
+       "from": "l2",
+       "to": "dir",
+       "label": "census in a new folder"
+      },
+      {
+       "from": "l1",
+       "to": "dir",
+       "label": "its census ends"
+      },
+      {
+       "from": "l1",
+       "to": "dir",
+       "label": "take newest, delete it"
+      },
+      {
+       "from": "dir",
+       "to": "l2",
+       "label": "pooled.txt: no such file",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Should we acknowledge all the flags?",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why not acknowledge all",
+     "caption": "Acknowledge all would close the 103 flags that are over, but also unpin calber's five segments and close the restart flag undecided.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Closes 103 that are over"
+      },
+      {
+       "icon": "cross",
+       "label": "Unpins calber's five"
+      },
+      {
+       "icon": "cross",
+       "label": "Closes restart undecided"
+      },
+      {
+       "icon": "flag",
+       "label": "The red count meant nothing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The sweep: `tools/flags.py`",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The sweep, every five minutes",
+     "caption": "UML activity: every five minutes, if the keeper's heartbeat is fresh, the sweep closes each flag whose condition has ended and leaves the rest standing.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Every five minutes",
+       "kind": "start"
+      },
+      {
+       "id": "hb",
+       "label": "Read the keeper's files",
+       "kind": "action",
+       "sub": "if heartbeat fresh"
+      },
+      {
+       "id": "d2",
+       "label": "Condition ended?",
+       "kind": "decision"
+      },
+      {
+       "id": "ack",
+       "label": "Acknowledge, say why",
+       "kind": "action"
+      },
+      {
+       "id": "stand",
+       "label": "Leave it standing",
+       "kind": "action"
+      },
+      {
+       "id": "acc",
+       "label": "Write its account",
+       "kind": "action",
+       "sub": "flags.json"
+      },
+      {
+       "id": "e",
+       "label": "Only decisions left",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "hb"
+      },
+      {
+       "from": "hb",
+       "to": "d2"
+      },
+      {
+       "from": "d2",
+       "to": "ack",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "stand",
+       "label": "no"
+      },
+      {
+       "from": "ack",
+       "to": "acc"
+      },
+      {
+       "from": "stand",
+       "to": "acc"
+      },
+      {
+       "from": "acc",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. Must a person tend the flags, or promote?",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "No hand needed",
+     "caption": "No person needs to tend the flags or promote: auto mode is on, it promoted on 21 November, and nothing has passed the bar since.",
+     "panels": [
+      {
+       "icon": "flag",
+       "label": "Flags: only 8 decisions"
+      },
+      {
+       "icon": "robot",
+       "label": "Auto mode is on"
+      },
+      {
+       "icon": "trophy",
+       "label": "Last promoted 21 Nov"
+      },
+      {
+       "icon": "scale",
+       "label": "Nothing passed the bar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Results",
+   "after": "- Two runs of 75 s",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Tests, before and after",
+     "caption": "Cargo's tests: 437 before and 14 new, for the table, the navigator, the notice, the kept place, the feed and the menu; 451 passed.",
+     "unit": "tests",
+     "bars": [
+      {
+       "label": "before",
+       "value": 437
+      },
+      {
+       "label": "new",
+       "value": 14
+      },
+      {
+       "label": "passed\nnow",
+       "value": 451
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Two runs of 75 seconds",
+     "caption": "Two 75-second runs on the Queue page: the new binary used less CPU and memory; one run each, so only less is claimed.",
+     "panels": [
+      {
+       "icon": "cpu",
+       "label": "Less CPU: 10.8 s"
+      },
+      {
+       "icon": "ram",
+       "label": "Less RAM: 0.41 GB"
+      },
+      {
+       "icon": "scale",
+       "label": "One run each"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. What is not done, and what Paul decides",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Not done at first",
+     "caption": "Not done at first: the status's cost, two lanes on one checkout, a click that only brings the window forward, and a page's inner state.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "The status's cost"
+      },
+      {
+       "icon": "server",
+       "label": "Two lanes, one checkout"
+      },
+      {
+       "icon": "person",
+       "label": "A click that only focuses"
+      },
+      {
+       "icon": "pin",
+       "label": "The place, not the state"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Paul decides, and what waits",
+     "caption": "UML use cases: Paul decides the limits, calber's segments and the restarts; a later session the status and the census; the keeper its flag keys.",
+     "system": "what is open",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "later",
+       "label": "a later session",
+       "side": "right"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "size",
+       "label": "Size limits or a purge"
+      },
+      {
+       "id": "calber",
+       "label": "Calber's five segments"
+      },
+      {
+       "id": "restart",
+       "label": "Restarts after the fix"
+      },
+      {
+       "id": "status",
+       "label": "Read each folder once"
+      },
+      {
+       "id": "census",
+       "label": "A census folder each"
+      },
+      {
+       "id": "keys",
+       "label": "Flag keys by the hour"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "size"
+      ],
+      [
+       "paul",
+       "calber"
+      ],
+      [
+       "paul",
+       "restart"
+      ],
+      [
+       "later",
+       "status"
+      ],
+      [
+       "later",
+       "census"
+      ],
+      [
+       "keeper",
+       "keys"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Addendum, 10:52 to 11:30: the recommended actions, carried out",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Each action, proved first",
+     "caption": "UML activity: each recommendation was proved on a scratch copy or a test first, and only then applied to the live fleet.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Paul's word",
+       "kind": "start"
+      },
+      {
+       "id": "prove",
+       "label": "Prove it first",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Does it hold?",
+       "kind": "decision"
+      },
+      {
+       "id": "fix",
+       "label": "Fix, try again",
+       "kind": "action"
+      },
+      {
+       "id": "live",
+       "label": "Apply to the live fleet",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Four done; calber's left",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "prove"
+      },
+      {
+       "from": "prove",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "fix",
+       "label": "no"
+      },
+      {
+       "from": "fix",
+       "to": "prove"
+      },
+      {
+       "from": "d",
+       "to": "live",
+       "label": "yes"
+      },
+      {
+       "from": "live",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Four actions that morning",
+     "caption": "Four actions that morning: a census folder for each job, the status reading each folder once, the purge mended, and restarts on again.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "A census folder each"
+      },
+      {
+       "icon": "clock",
+       "label": "Status reads folders once"
+      },
+      {
+       "icon": "wrench",
+       "label": "The purge mended"
+      },
+      {
+       "icon": "power",
+       "label": "Restarts back on"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. A census folder of its own",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "A census folder of its own",
+     "caption": "UML components: the planner's three census commands each give the census script a folder of the job's own, read it back, and remove only that.",
+     "parts": [
+      {
+       "id": "cmd",
+       "label": "census_cmd",
+       "sub": "a weights read"
+      },
+      {
+       "id": "job",
+       "label": "census_job",
+       "sub": "a census job"
+      },
+      {
+       "id": "one",
+       "label": "census_one",
+       "sub": "a round's judge"
+      },
+      {
+       "id": "sh",
+       "label": "census.sh",
+       "sub": "writes census/STAMP"
+      },
+      {
+       "id": "dir",
+       "label": "build/j/<job id>",
+       "sub": "one job's folder"
+      }
+     ],
+     "links": [
+      {
+       "from": "cmd",
+       "to": "sh"
+      },
+      {
+       "from": "job",
+       "to": "sh"
+      },
+      {
+       "from": "one",
+       "to": "sh",
+       "label": "BUILDDIR per job"
+      },
+      {
+       "from": "sh",
+       "to": "dir",
+       "label": "writes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The keeper's status, each folder read once",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "One status, each folder once",
+     "caption": "UML sequence: within one status call each folder is read from the disk once and remembered; the memory is dropped when the call returns.",
+     "lifelines": [
+      {
+       "id": "view",
+       "label": "the view"
+      },
+      {
+       "id": "status",
+       "label": "status()"
+      },
+      {
+       "id": "mem",
+       "label": "the memory"
+      },
+      {
+       "id": "disk",
+       "label": "the disk"
+      }
+     ],
+     "messages": [
+      {
+       "from": "view",
+       "to": "status",
+       "label": "status --json"
+      },
+      {
+       "from": "status",
+       "to": "mem",
+       "label": "jobs_in(folder)"
+      },
+      {
+       "from": "mem",
+       "to": "disk",
+       "label": "first call: read"
+      },
+      {
+       "from": "mem",
+       "to": "status",
+       "label": "later calls: remembered",
+       "reply": true
+      },
+      {
+       "from": "status",
+       "to": "view",
+       "label": "answer, about 5 s",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The purge, and why it had never freed the machines",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Why the purge failed",
+     "caption": "UML sequence: the purge sent each machine one remove command, which ssh handed to the shell as one argument longer than Linux allows.",
+     "lifelines": [
+      {
+       "id": "purge",
+       "label": "the purge"
+      },
+      {
+       "id": "ssh",
+       "label": "ssh"
+      },
+      {
+       "id": "sh",
+       "label": "the machine's shell"
+      }
+     ],
+     "messages": [
+      {
+       "from": "purge",
+       "to": "ssh",
+       "label": "one rm -rf, every path"
+      },
+      {
+       "from": "ssh",
+       "to": "sh",
+       "label": "one argument, 162 to 570 KB"
+      },
+      {
+       "from": "sh",
+       "to": "purge",
+       "label": "Argument list too long",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Automatic restarts, and the flags",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "Automatic restarts",
+     "caption": "UML state: with restarts on, the keeper restarts one machine at a time, and turns restarts off, with a flag, if one fails a job.",
+     "states": [
+      {
+       "id": "off",
+       "label": "Off",
+       "initial": true
+      },
+      {
+       "id": "on",
+       "label": "On"
+      },
+      {
+       "id": "rest",
+       "label": "Restarting one"
+      },
+      {
+       "id": "offf",
+       "label": "Off, with a flag"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "off",
+       "to": "on",
+       "label": "turned on"
+      },
+      {
+       "from": "on",
+       "to": "rest",
+       "label": "boot asked"
+      },
+      {
+       "from": "rest",
+       "to": "on",
+       "label": "fails none"
+      },
+      {
+       "from": "rest",
+       "to": "offf",
+       "label": "a failure"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. Not done",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Seen since: saskatchewan",
+     "caption": "Seen since: saskatchewan was back in 87 seconds, and its two lanes' censuses, begun a second apart, finished in 423 and 425 seconds.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "reboot",
+       "value": 87
+      },
+      {
+       "label": "census\nw26591",
+       "value": 423
+      },
+      {
+       "label": "census\nw26592",
+       "value": 425
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "> The Watch button is broken.",
+   "done": "the flip, and the broken Watch",
+   "next": "the flags, and who must tend them",
+   "icon": "flag"
+  },
+  {
+   "after": "**Every chapter and every page remembers.**",
+   "done": "one table, a hand's moves, a kept place",
+   "next": "every move written down, with its time",
+   "icon": "document"
+  },
+  {
+   "after": "**A flag whose condition has ended is over",
+   "done": "the sweep's rule, every five minutes",
+   "next": "its first run on the live queue",
+   "icon": "flag"
+  },
+  {
+   "after": "Every move is a column key or a tab",
+   "done": "Paul's clicks, and no move by itself",
+   "next": "the CPU and memory of two runs",
+   "icon": "cpu"
+  },
+  {
+   "after": "*The error the test caught.*",
+   "done": "each census in a folder of its own",
+   "next": "the jobs rewritten, and the proof since",
+   "icon": "check"
+  },
+  {
+   "after": "The first press of the purge listed",
+   "done": "why the purge never freed the machines",
+   "next": "the fix, and 45.3 GB freed",
+   "icon": "disk"
+  },
+  {
+   "after": "**Of the 111 flags of the morning, five stand:**",
+   "done": "restarts on, and five flags standing",
+   "next": "a sixth flag: boburner's boot",
+   "icon": "power"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "saskatchewan 13.3.",
+   "note": "The two purges together freed 4.1 + 45.3 = 49.4 GB, 3.2 GB more than the 46.2 GB the first press listed; the report does not give what the second purge listed, so the two figures are not reconciled here."
+  }
+ ],
+ "update": "Later work changed one part of this story. At 16:28:57 the same day, after this report, Acknowledge all on the Flags page unpinned calber's five queued island segments, the move Section VII-B advised against; since 26 November an island segment keeps its pin when it is acknowledged. Both are told in *How to Use Orrery*, 7 December 2026 (UC6)."
+}

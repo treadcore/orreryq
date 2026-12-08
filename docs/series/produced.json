@@ -1042,6 +1042,17 @@
   "page_built": "2026-12-07 20:03",
   "ready": true
  },
+ "navigation": {
+  "lines": {
+   "blocks": 150,
+   "films": 55,
+   "spoken": 147,
+   "words": 7027
+  },
+  "page": "orrery/docs/navigation-lab-report.html",
+  "page_built": "2026-12-08 05:24",
+  "ready": true
+ },
  "nets": {
   "lines": {
    "blocks": 62,
