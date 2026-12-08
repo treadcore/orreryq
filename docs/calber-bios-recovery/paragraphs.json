@@ -1,0 +1,862 @@
+[
+ {
+  "after": "NumLock toggled, and DEL and Ctrl+Alt+Del",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Alive, not dead",
+    "caption": "NumLock toggled, the memory trained, and pulling the card alone did not help: a stale-configuration hang, not dead hardware.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "NumLock toggles"
+     },
+     {
+      "icon": "ram",
+      "label": "Memory trained"
+     },
+     {
+      "icon": "box",
+      "label": "Card out: no help"
+     },
+     {
+      "icon": "gear",
+      "label": "Stale configuration"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**On calber, the clear reset some state and kept the rest.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Reset, and kept",
+    "caption": "The clear turned the firmware TPM and SGX off and probably CSM on, but the boot entries and the clock survived.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "TPM, SGX: off"
+     },
+     {
+      "icon": "gear",
+      "label": "CSM: probably on"
+     },
+     {
+      "icon": "clock",
+      "label": "Clock: kept"
+     },
+     {
+      "icon": "list",
+      "label": "Boot entries: kept"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The machine, as read from Linux on 7 November:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "calber, read from Linux",
+    "caption": "A Z370 AORUS Gaming WIFI, an i7-9700F without integrated graphics, four 16 GB sticks at 2400, and a GTX 1080 Ti.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Z370 AORUS Gaming WIFI"
+     },
+     {
+      "icon": "cpu",
+      "label": "i7-9700F, no graphics"
+     },
+     {
+      "icon": "ram",
+      "label": "4 × 16 GB\nat 2400"
+     },
+     {
+      "icon": "gpu",
+      "label": "GTX 1080 Ti"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The jumper is the method that worked",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Finding CLR_CMOS",
+    "caption": "Gigabyte's CLR_CMOS is a bare two-pin header, usually without a cap, near the bottom edge by the front panel and the coin battery.",
+    "panels": [
+     {
+      "icon": "pin",
+      "label": "Bare 2-pin header"
+     },
+     {
+      "icon": "cross",
+      "label": "Usually no cap"
+     },
+     {
+      "icon": "map",
+      "label": "Near the bottom edge"
+     },
+     {
+      "icon": "battery",
+      "label": "By the coin battery"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "After any of these the BIOS is at factory defaults",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "After any clear",
+    "caption": "After any clear the BIOS is at factory defaults and Section IV goes back; the guide expected the clock and boot list lost, but calber kept both.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Factory defaults"
+     },
+     {
+      "icon": "wrench",
+      "label": "Settings put back"
+     },
+     {
+      "icon": "cross",
+      "label": "Guide: clock, list lost"
+     },
+     {
+      "icon": "check",
+      "label": "calber: both kept"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The menu paths in this guide are for Advanced Mode",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Gigabyte's tabs",
+    "caption": "The paths are for Advanced Mode, F2 from Easy Mode; the tabs are Favorites, Tweaker, Settings, System Info, Boot, and Save and Exit.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "F2: Advanced Mode"
+     },
+     {
+      "icon": "gear",
+      "label": "Tweaker"
+     },
+     {
+      "icon": "wrench",
+      "label": "Settings"
+     },
+     {
+      "icon": "power",
+      "label": "Boot"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Save a profile once everything is right.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One profile restores it all",
+    "caption": "Once everything is right, save a profile with F11 and export it to USB; after the next clear, one load restores it all.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "F11: Save Profile"
+     },
+     {
+      "icon": "usb",
+      "label": "Export to USB"
+     },
+     {
+      "icon": "lightning",
+      "label": "The next clear"
+     },
+     {
+      "icon": "loop",
+      "label": "F11: Load Profile"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**XMP is off, and the board runs the sticks",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The memory's speeds",
+    "caption": "XMP is off, so the sticks run at their own standard 2400, below the processor's rated 2666 and the 3200 they are sold as.",
+    "unit": "MT/s",
+    "bars": [
+     {
+      "label": "Running now",
+      "value": 2400
+     },
+     {
+      "label": "Sticks' standard",
+      "value": 2400
+     },
+     {
+      "label": "CPU's rating",
+      "value": 2666
+     },
+     {
+      "label": "Sold as (XMP)",
+      "value": 3200
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Over the same hour the rest of the fleet slowed",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "calber against the fleet",
+    "caption": "The fleet slowed by a median of 4.7%; calber's seconds per seed fell to 0.862 of before, 0.82 relative to the fleet.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Fleet median",
+      "value": 1.047,
+      "note": "1.047"
+     },
+     {
+      "label": "calber",
+      "value": 0.862
+     },
+     {
+      "label": "calber ÷ fleet",
+      "value": 0.82
+     }
+    ],
+    "ref": {
+     "value": 1.0,
+     "label": "no change"
+    }
+   },
+   {
+    "kind": "story",
+    "title": "Why faster? Not known",
+    "caption": "The cause is not known: the likeliest are the defaults' unlimited CPU power limit and the new kernel; sixteen jobs is a small sample.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "No CPU power limit"
+     },
+     {
+      "icon": "terminal",
+      "label": "A new kernel"
+     },
+     {
+      "icon": "dice",
+      "label": "Only 16 jobs"
+     },
+     {
+      "icon": "clock",
+      "label": "A day will settle it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it means for XMP.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What it means for XMP",
+    "caption": "Either the memory ran at 2400 before too, or the jobs hardly feel its speed; either way, expect little from XMP and measure it.",
+    "panels": [
+     {
+      "icon": "ram",
+      "label": "2400 before too?"
+     },
+     {
+      "icon": "chart",
+      "label": "Or jobs barely feel it"
+     },
+     {
+      "icon": "cpu",
+      "label": "Memory not the limit"
+     },
+     {
+      "icon": "search",
+      "label": "Measure, don't assume"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For a machine that runs unattended around the clock",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Choice 2 first",
+    "caption": "For a machine that runs unattended, choice 2 first: a third of the step to 3200, within the processor's rating; further only if measured.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Unattended, all day"
+     },
+     {
+      "icon": "shield",
+      "label": "Choice 2: 2666"
+     },
+     {
+      "icon": "arrow",
+      "label": "A third of the step"
+     },
+     {
+      "icon": "chart",
+      "label": "Further only if measured"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "If calber ever fails a job with an unfamiliar error",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Undo the memory first",
+    "caption": "If calber fails a job with an unfamiliar error, crashes, or writes an island state the next segment refuses, undo the memory change first.",
+    "panels": [
+     {
+      "icon": "bug",
+      "label": "Unfamiliar error"
+     },
+     {
+      "icon": "cross",
+      "label": "A crash"
+     },
+     {
+      "icon": "disk",
+      "label": "Island state refused"
+     },
+     {
+      "icon": "wrench",
+      "label": "Undo the memory"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The memory got a quarter faster",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Memory faster, work barely",
+    "caption": "The memory got a quarter faster and calber's census about one percent, because the census lives in the processor's caches.",
+    "panels": [
+     {
+      "icon": "ram",
+      "label": "Memory: a quarter faster"
+     },
+     {
+      "icon": "chart",
+      "label": "Census: about 1%"
+     },
+     {
+      "icon": "cpu",
+      "label": "It lives in the caches"
+     },
+     {
+      "icon": "clock",
+      "label": "4.5 GHz in both"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "XMP Profile 1 set the speed and the DRAM voltage",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The voltage, and an hour owed",
+    "caption": "Profile 1 set 1.35 V by itself; dmidecode still shows the sticks' 1.2 V rating; and two minutes of the hour's memory test ran.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "Profile 1: 1.35 V"
+     },
+     {
+      "icon": "terminal",
+      "label": "dmidecode: 1.2 V"
+     },
+     {
+      "icon": "eye",
+      "label": "Read it in the BIOS"
+     },
+     {
+      "icon": "clock",
+      "label": "Test: 2 min of 1 h"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A one-percent gain does not pay for silent errors",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The fallback",
+    "caption": "A one-percent gain does not pay for silent errors, so 2666 at 1.2 V stays the fallback if the hour does not pass.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "A 1% gain"
+     },
+     {
+      "icon": "bug",
+      "label": "Silent errors"
+     },
+     {
+      "icon": "shield",
+      "label": "Fallback: 2666\nat 1.2 V"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "calber's journal shows this order was followed.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "calber's boots, from the journal",
+    "caption": "The journal: a first boot at 08:28 with no SATA drive and no network, a clean shutdown at 08:30, and all but the card at 08:35.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "08:28: no SATA, no carrier"
+     },
+     {
+      "icon": "check",
+      "label": "08:30: clean shutdown"
+     },
+     {
+      "icon": "computer",
+      "label": "08:35: all but the card"
+     },
+     {
+      "icon": "queue",
+      "label": "08:36: in the fleet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**RAM:** all sticks back in the slots",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One piece per boot, in order",
+    "caption": "The order: the RAM at stock speed, the Ethernet cable, the six SATA ports, the GPU already in, and the add-in card last.",
+    "panels": [
+     {
+      "icon": "ram",
+      "label": "RAM, stock speed"
+     },
+     {
+      "icon": "network",
+      "label": "Ethernet cable"
+     },
+     {
+      "icon": "disk",
+      "label": "Six SATA ports"
+     },
+     {
+      "icon": "box",
+      "label": "The card, last"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Put it back as the last step, and boot twice cleanly first.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "If the card goes back",
+    "caption": "If the card goes back: last, after two clean boots; if the hang returns, CSM off so its ROM cannot run, or the DVD writer on USB.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Last, two clean boots"
+     },
+     {
+      "icon": "bug",
+      "label": "Hang: its option ROM"
+     },
+     {
+      "icon": "lock",
+      "label": "CSM off: ROM stays out"
+     },
+     {
+      "icon": "usb",
+      "label": "Or the DVD on USB"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The HBA advice, kept for a machine that does have one",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "For a machine with an HBA",
+    "caption": "For a machine with an HBA: a CPU-attached slot, its own setup page, Boot Support at OS only, and Linux finds the drives anyway.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "CPU-attached slot"
+     },
+     {
+      "icon": "eye",
+      "label": "Its own setup page"
+     },
+     {
+      "icon": "check",
+      "label": "Boot Support: OS only"
+     },
+     {
+      "icon": "disk",
+      "label": "mpt3sas finds the drives"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "After the last step, save a BIOS profile (F11)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Then save a profile",
+    "caption": "After the last step, save a BIOS profile with F11, so the whole configuration can be restored in one step.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Last piece in"
+     },
+     {
+      "icon": "key",
+      "label": "F11: save profile"
+     },
+     {
+      "icon": "loop",
+      "label": "Restore in one step"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`fwupdmgr get-updates` can list several kinds of entry.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What fwupd lists",
+    "caption": "Each fwupd entry shows the device, the versions, an urgency, flags and notes; most Ubuntu desktops see one entry, and calber does: the dbx.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Device and versions"
+     },
+     {
+      "icon": "flag",
+      "label": "Urgency and flags"
+     },
+     {
+      "icon": "book",
+      "label": "Release notes"
+     },
+     {
+      "icon": "shield",
+      "label": "calber: one, the dbx"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "CPU microcode is not fwupd's either.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Microcode comes through apt",
+    "caption": "CPU microcode comes with apt's intel-microcode package, not fwupd; calber's is loaded early at each boot, from 0xca to 0x104.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "intel-microcode, via apt"
+     },
+     {
+      "icon": "power",
+      "label": "Loaded early, each boot"
+     },
+     {
+      "icon": "cpu",
+      "label": "0xca to 0x104"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "If the tools are missing:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Resume from the checkpoint",
+    "caption": "Resume from the last checkpoint, not the final seconds' files: calber's island resumed from 07:13:00; the last half-minute's files are empty.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Resume from checkpoint"
+     },
+     {
+      "icon": "clock",
+      "label": "Checkpoint: 07:13:00"
+     },
+     {
+      "icon": "disk",
+      "label": "Last half-minute: 0 bytes"
+     },
+     {
+      "icon": "check",
+      "label": "Island resumed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The PCB revision matters",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The revision picks the file",
+    "caption": "Each PCB revision has its own BIOS list, a wrong file is refused, and calber's revision is not in DMI: it must be read off the board.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "REV 1.0, 1.1 or 2.0"
+     },
+     {
+      "icon": "book",
+      "label": "Each its own list"
+     },
+     {
+      "icon": "cross",
+      "label": "Wrong: BIOS ID error"
+     },
+     {
+      "icon": "eye",
+      "label": "calber: read the board"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "What to do with the comparison",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "When to update",
+    "caption": "One or two releases behind for CPUs you do not need: stay; update for memory, PCIe, microcode or security fixes, and only on a UPS.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "One or two behind: stay"
+     },
+     {
+      "icon": "shield",
+      "label": "Fixes that matter: update"
+     },
+     {
+      "icon": "battery",
+      "label": "Only on a UPS"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**UPS:** a line-interactive, pure-sine-wave unit",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Limiting the next cut",
+    "caption": "Beyond the UPS: AC BACK chosen with care, a checkpoint every few minutes, firmware updated on a UPS, and the CLR_CMOS header marked.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "AC BACK"
+     },
+     {
+      "icon": "disk",
+      "label": "Checkpoint often"
+     },
+     {
+      "icon": "usb",
+      "label": "Q-Flash on a UPS"
+     },
+     {
+      "icon": "pin",
+      "label": "Tape by CLR_CMOS"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Watts at the wall",
+    "caption": "A compute GPU and a CPU typically draw 500 to 900 W at the wall; calber's GPU draws about 140 W under the island.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "Typical, low",
+      "value": 500
+     },
+     {
+      "label": "Typical, high",
+      "value": 900
+     },
+     {
+      "label": "UPS class",
+      "value": 900
+     },
+     {
+      "label": "calber's GPU",
+      "value": 140
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Is the firmware alive?**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Rung 1: is it alive?",
+    "caption": "Press NumLock: if the LED toggles, the firmware is waiting on a device or the display froze; if it is frozen, it is a hard hang.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Press NumLock"
+     },
+     {
+      "icon": "clock",
+      "label": "Toggles: waiting"
+     },
+     {
+      "icon": "cross",
+      "label": "Or frozen: hard hang"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "No card, no picture",
+    "caption": "On calber, booting without the card gives no picture, since the i7-9700F has no integrated graphics: listen for the POST beep.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Card out"
+     },
+     {
+      "icon": "cpu",
+      "label": "No integrated graphics"
+     },
+     {
+      "icon": "eye",
+      "label": "Dark, even on a good POST"
+     },
+     {
+      "icon": "speaker",
+      "label": "Listen for the beep"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The card is a JMicron SATA card with a DVD writer",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What calber's logs showed",
+    "caption": "What the logs showed: a JMicron card with a DVD writer, no integrated graphics, the clock and boot list kept, PTT and SGX reset.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Card: JMicron, DVD"
+     },
+     {
+      "icon": "cpu",
+      "label": "9700F: no graphics"
+     },
+     {
+      "icon": "clock",
+      "label": "Clock, boot list kept"
+     },
+     {
+      "icon": "lock",
+      "label": "PTT, SGX reset"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What the guide now says",
+    "caption": "And what the guide now says: the crashed session is two boots back, rung 2 goes to rung 6, XMP is a choice of four.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "journalctl -b -2"
+     },
+     {
+      "icon": "arrow",
+      "label": "Rung 2 to rung 6"
+     },
+     {
+      "icon": "ram",
+      "label": "XMP: four choices"
+     },
+     {
+      "icon": "shield",
+      "label": "Pending: the dbx"
+     }
+    ]
+   }
+  ]
+ }
+]

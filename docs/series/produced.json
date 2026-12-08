@@ -188,6 +188,28 @@
   "page_built": "2026-12-07 23:13",
   "ready": true
  },
+ "calber-bios-recovery": {
+  "lines": {
+   "blocks": 146,
+   "films": 37,
+   "spoken": 145,
+   "words": 8264
+  },
+  "page": "orrery/docs/calber-bios-recovery-lab-report.html",
+  "page_built": "2026-12-08 00:30",
+  "ready": true
+ },
+ "calber-power-cut": {
+  "lines": {
+   "blocks": 96,
+   "films": 29,
+   "spoken": 95,
+   "words": 5020
+  },
+  "page": "orrery/docs/calber-power-cut-lab-report.html",
+  "page_built": "2026-12-08 00:36",
+  "ready": true
+ },
  "copal-machines": {
   "check": {
    "ok": true,

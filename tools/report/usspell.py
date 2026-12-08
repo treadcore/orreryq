@@ -87,6 +87,9 @@ def prose_spans(text):
     end_all = refs.start() if refs else len(text)
     fence = re.compile(r"^```.*?^```[^\n]*$", re.S | re.M)
     blocks = [(m.start(), m.end()) for m in fence.finditer(text[:end_all])]
+    # An indented listing is code too (8 December: calber-power-cut's `line::colour` became `line::color`): lines
+    # of four spaces or a tab after a blank line, the first not an item of a list.
+    blocks += [(m.start(1), m.end(1)) for m in re.finditer(r"\n\n((?:(?: {4}|\t)(?![ \t]*(?:[-*+]|\d+[.)])\s)[^\n]*\n?)+)", text[:end_all])]
     cuts = []
     for a, b in blocks:
         cuts.append((a, b))

@@ -1,0 +1,2099 @@
+{
+ "name": "calber-bios-recovery",
+ "category": "the-machines",
+ "series_title": "calber's Recovery After a Power Cut",
+ "one_line": "How a CMOS clear brought calber back from a hang after a power cut, what the clear reset and kept, and what calber's own logs changed in the guide.",
+ "prereqs": [
+  "cuda-node",
+  "calber-power-cut"
+ ],
+ "keywords": [
+  "CMOS clear",
+  "Gigabyte Z370 AORUS",
+  "UEFI NVRAM",
+  "power cut recovery",
+  "XMP and memory speed",
+  "BIOS F15a",
+  "post-recovery checks",
+  "troubleshooting ladder"
+ ],
+ "tldr": "After a power cut in the middle of a CUDA run, calber hung at its boot banner; shorting the CLR_CMOS jumper fixed it, and after about three power cycles it booted and was back in the fleet at 08:36. Read against calber's own logs, the clear kept the clock and the boot entries but turned off the firmware TPM and SGX; the memory, at 2400 MT/s, measured 24% more bandwidth at 3200 but only a 1.1% faster census.",
+ "question": "How does a CMOS clear bring a Gigabyte Z370 AORUS back from a hang after a power cut, and what must be put back and checked afterward?",
+ "summary": "calber, a Gigabyte Z370 AORUS Gaming WIFI with an i7-9700F and a GTX 1080 Ti, lost mains power at about 07:27 PST on 7 November in the middle of a full-load CUDA run, and then hung at the AMI boot banner with its firmware still alive: NumLock toggled and DEL was acted on. Shorting the CLR_CMOS jumper fixed it; the board power-cycled about three times, booted, and was back in the fleet at 08:36. Read against calber's own logs, the clear kept the clock and the boot entries, turned off the firmware TPM and SGX, and probably turned CSM on; the card that was pulled is a two-port JMicron SATA card carrying only a DVD writer, not an LSI SAS HBA. The checks that need no root found no filesystem errors and no GPU faults, and the island ran 49 generations in 13¾ minutes at the normal pace; the NVMe and SATA health checks still need root. The memory ran at 2400 MT/s with XMP off, and calber's seconds per seed after the clear were 0.862 of before, while the rest of the fleet slowed by a median of 4.7%. At 3200 MT/s the bandwidth rose 24% and the census ran 1.1% faster. The BIOS is F15a, a beta; F15, of November 2021, is the one to flash.",
+ "passes": [
+  {
+   "text": "calber is one of our computers, and it was working as hard as it could when its power went out. When the power came back, calber began to wake up and then got stuck on its very first screen. It was not broken: its keyboard light still blinked when pressed. Inside, it keeps a little notebook about every part plugged into it, and the sudden stop probably left that notebook muddled. Paul touched a screwdriver across two tiny pins, which wipes the notebook clean. calber blinked off and on about three times while it got to know its memory again, and then it woke up properly. Its clock and its list of ways to start were still there. Then Paul put its settings back, checked that nothing was hurt, and wrote down how to keep it safe the next time the power goes.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Stuck after the power cut, and back again",
+     "caption": "The big picture: the power goes mid-work, calber sticks at its first screen, two pins are touched, and it works again.",
+     "panels": [
+      {
+       "icon": "lightning",
+       "label": "The power goes mid-work"
+      },
+      {
+       "icon": "computer",
+       "label": "Stuck at the first screen"
+      },
+      {
+       "icon": "wrench",
+       "label": "Two tiny pins touched"
+      },
+      {
+       "icon": "loop",
+       "label": "Blinks about three times"
+      },
+      {
+       "icon": "check",
+       "label": "Back at work"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the checks found afterward",
+     "caption": "A second picture: what the checks found after the clear, from the disks and the graphics card to the memory and the BIOS.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Disks: no errors"
+      },
+      {
+       "icon": "gpu",
+       "label": "GPU: no faults"
+      },
+      {
+       "icon": "chart",
+       "label": "Island: normal pace"
+      },
+      {
+       "icon": "ram",
+       "label": "Memory: 2400, not 3200"
+      },
+      {
+       "icon": "flag",
+       "label": "BIOS: F15a, a beta"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Three parties use calber. Paul works at the machine: he clears the CMOS, puts the BIOS settings back, and adds the hardware back one piece at a time. A reader over SSH checks it from Ubuntu, without root, against its own logs. The fleet's queue sends calber its work, and those jobs double as a measurement. In order: the power went at about 07:27 on 7 November, mid CUDA run; the machine hung at the boot banner, but NumLock still answered, so the firmware was alive; shorting the CLR_CMOS jumper wiped the stored settings, and after about three power cycles it booted; the settings went back, the checks that need no root came up clean, and calber rejoined the fleet at 08:36. The logs showed that the clear kept the clock and the boot entries but turned off the firmware TPM and SGX, and that the pulled card was a SATA card for a DVD writer.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses calber in the recovery, and for what",
+     "caption": "UML use cases, the outside: Paul at the machine, a reader over SSH, and the fleet's queue, and what each uses calber for.",
+     "system": "calber, Z370 AORUS Gaming WIFI",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "ssh",
+       "label": "reader over SSH",
+       "side": "right"
+      },
+      {
+       "id": "queue",
+       "label": "the fleet's queue",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "clear",
+       "label": "Clear the CMOS"
+      },
+      {
+       "id": "set",
+       "label": "Put the settings back"
+      },
+      {
+       "id": "hw",
+       "label": "Re-add the hardware"
+      },
+      {
+       "id": "logs",
+       "label": "Read the logs, no root"
+      },
+      {
+       "id": "checks",
+       "label": "Run the Ubuntu checks"
+      },
+      {
+       "id": "jobs",
+       "label": "Run census and island jobs"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "clear"
+      ],
+      [
+       "paul",
+       "set"
+      ],
+      [
+       "paul",
+       "hw"
+      ],
+      [
+       "ssh",
+       "logs"
+      ],
+      [
+       "ssh",
+       "checks"
+      ],
+      [
+       "queue",
+       "jobs"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the power cut back to the fleet",
+     "caption": "UML activity, one level in: from the cut to the fleet, with one decision: is the firmware alive, or is it a hard hang?",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Power cut, 07:27",
+       "kind": "start"
+      },
+      {
+       "id": "h",
+       "label": "Hangs at the banner",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "NumLock answers?",
+       "kind": "decision"
+      },
+      {
+       "id": "a",
+       "label": "Alive: stale state",
+       "sub": "clear the CMOS",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "Hard hang: the ladder",
+       "sub": "rung 4, the same clear",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "About three cycles",
+       "sub": "memory retraining",
+       "kind": "action"
+      },
+      {
+       "id": "p",
+       "label": "Settings put back",
+       "kind": "action"
+      },
+      {
+       "id": "k",
+       "label": "Checks in Ubuntu",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "In the fleet, 08:36",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "a",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "label": "no"
+      },
+      {
+       "from": "a",
+       "to": "r"
+      },
+      {
+       "from": "b",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "k"
+      },
+      {
+       "from": "k",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The likely mechanism, unproven: the UEFI keeps per-device state in NVRAM, keyed to PCIe slot paths; a cut mid-run can leave that state inconsistent with what the devices report at the next POST, and the firmware then waits forever in late POST. A CMOS clear discards it, so every device is enumerated fresh. On calber the clear reset setup's choices (PTT and SGX off, and CSM probably on, since a legacy MP table appears) and kept the clock and the Ubuntu boot entry. The jobs measure the memory: r = t₁ ÷ t₀, where t₀ is calber's seconds per seed in the 24 hours before the cut and t₁ after; r = 0.862 against the fleet's median m = 1.047, so r ÷ m ≈ 0.82. At 3200 MT/s the triad gain is g = (B₁ − B₀) ÷ B₀ ≈ 24%, where B₀ and B₁ are the bandwidths at 2400 and 3200, while the census ran 1.1% faster.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts of the hang, the clear and the measure",
+     "caption": "UML components, two levels in: the cut, the stored device state, the clear, the firmware, Ubuntu and the jobs, each handing on.",
+     "system": "calber after the cut",
+     "parts": [
+      {
+       "id": "cut",
+       "label": "the power cut",
+       "sub": "07:27, mid-run"
+      },
+      {
+       "id": "nv",
+       "label": "NVRAM state",
+       "sub": "keyed to slot paths"
+      },
+      {
+       "id": "clr",
+       "label": "CMOS clear",
+       "sub": "CLR_CMOS jumper"
+      },
+      {
+       "id": "fw",
+       "label": "the firmware",
+       "sub": "late POST"
+      },
+      {
+       "id": "ubu",
+       "label": "Ubuntu",
+       "sub": "the journal"
+      },
+      {
+       "id": "jobs",
+       "label": "the queue's jobs",
+       "sub": "seconds per seed"
+      }
+     ],
+     "links": [
+      {
+       "from": "cut",
+       "to": "nv",
+       "label": "leaves it stale"
+      },
+      {
+       "from": "clr",
+       "to": "nv",
+       "label": "discards it"
+      },
+      {
+       "from": "nv",
+       "to": "fw"
+      },
+      {
+       "from": "fw",
+       "to": "ubu"
+      },
+      {
+       "from": "ubu",
+       "to": "jobs"
+      }
+     ],
+     "formulas": [
+      [
+       "r = t₁ ÷ t₀ = 0.862",
+       "calber's seconds per seed, after over before"
+      ],
+      [
+       "r ÷ m = 0.862 ÷ 1.047 ≈ 0.82",
+       "calber against the fleet's median change m"
+      ],
+      [
+       "g = (27,686 − 22,284) ÷ 22,284 ≈ 24%",
+       "the triad's gain from 2400 to 3200 MT/s"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "calber's states through the morning of 7 November",
+     "caption": "UML states, the innermost level: the full-load run, the cut, the hang, the clear, the retraining, and back in the fleet at 08:36.",
+     "states": [
+      {
+       "id": "run",
+       "label": "Full-load CUDA run",
+       "initial": true
+      },
+      {
+       "id": "cut",
+       "label": "Power lost"
+      },
+      {
+       "id": "hang",
+       "label": "Hung in late POST"
+      },
+      {
+       "id": "clr",
+       "label": "CMOS cleared"
+      },
+      {
+       "id": "re",
+       "label": "Retraining memory"
+      },
+      {
+       "id": "back",
+       "label": "Back in the fleet",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "run",
+       "to": "cut",
+       "label": "07:27"
+      },
+      {
+       "from": "cut",
+       "to": "hang"
+      },
+      {
+       "from": "hang",
+       "to": "clr"
+      },
+      {
+       "from": "clr",
+       "to": "re"
+      },
+      {
+       "from": "re",
+       "to": "back",
+       "label": "08:36"
+      }
+     ],
+     "formulas": [
+      [
+       "L ≈ 07:27 − 07:13 = 14 min",
+       "island work lost: the cut minus the last checkpoint"
+      ],
+      [
+       "c = (2666 − 2400) ÷ (3200 − 2400) ≈ 1/3",
+       "choice 2's share of the step to 3200"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Two kinds of measurement, both read from calber and the fleet. First, the jobs already done: every census and weights job records its seeds and its seconds, and, taking 900-second games only, each machine's seconds per seed in the 24 hours before the cut were set against those from 08:36 to 09:28 after (Section V.B). Second, tools/ram-bench.sh on calber, out of the queue and idle, on the same frozen inputs and a few minutes from cold, once at 2400 MT/s and again after Paul set 3200 MT/s at about 11:00: the triad bandwidth on all eight cores and on one, the latency of one load over 512 MiB, and the census itself, 16 seeds on 8 cores three times and 2 seeds on one core twice (Section V.E). The post-recovery checks were read without root at about 08:50.",
+  "table": {
+   "head": [
+    "Measure",
+    "2400 MT/s",
+    "3200 MT/s",
+    "Change"
+   ],
+   "rows": [
+    [
+     "Bandwidth, all 8 cores (triad)",
+     "22,284 MB/s",
+     "27,686 MB/s",
+     "+24%"
+    ],
+    [
+     "Bandwidth, one core (triad)",
+     "20,291 MB/s",
+     "24,436 MB/s",
+     "+20%"
+    ],
+    [
+     "Latency, one load over 512 MiB",
+     "69.6 ns",
+     "61.5 ns",
+     "12% quicker"
+    ],
+    [
+     "Census, 16 seeds on 8 cores",
+     "72.2, 71.8, 72.1 s",
+     "71.2, 71.4, 71.1 s",
+     "1.1% faster"
+    ],
+    [
+     "Census, 2 seeds on one core",
+     "16.1, 16.2 s",
+     "16.0, 16.0 s",
+     "0.9% faster"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Seconds per seed, after over before",
+    "caption": "Test data: each machine's seconds per seed after the clear over before; calber alone got faster, the rest slowed by a median 4.7 percent.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "calber",
+      "value": 0.862,
+      "note": "422 jobs before, 16 after"
+     },
+     {
+      "label": "boburner",
+      "value": 1.047,
+      "note": "1.047; 17 jobs after"
+     },
+     {
+      "label": "saskatchewan",
+      "value": 1.047,
+      "note": "1.047; 31 jobs after"
+     },
+     {
+      "label": "columbia",
+      "value": 1.041,
+      "note": "1.041; 10 jobs after"
+     },
+     {
+      "label": "macmini",
+      "value": 1.009,
+      "note": "1.009; 36 jobs after"
+     },
+     {
+      "label": "bosporus",
+      "value": 1.08
+     },
+     {
+      "label": "jaguaribe",
+      "value": 1.11
+     },
+     {
+      "label": "whitewolf",
+      "value": 1.1
+     }
+    ],
+    "ref": {
+     "value": 1.0,
+     "label": "no change"
+    }
+   },
+   {
+    "kind": "bars",
+    "title": "What 3200 gained over 2400",
+    "caption": "Test data: from 2400 to 3200, bandwidth rose a fifth to a quarter, latency was 12 percent quicker, the census one percent faster.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Triad, 8 cores",
+      "value": 24,
+      "note": "more bandwidth"
+     },
+     {
+      "label": "Triad, 1 core",
+      "value": 20,
+      "note": "more bandwidth"
+     },
+     {
+      "label": "Latency",
+      "value": 12,
+      "note": "quicker"
+     },
+     {
+      "label": "Census, 8 cores",
+      "value": 1.1,
+      "note": "faster"
+     },
+     {
+      "label": "Census, 1 core",
+      "value": 0.9,
+      "note": "faster"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the after-over-before ratios in Section V.B's table, one bar for each machine, with a line at 1, no change; Fig. T2 is a replay of the Change column of the table above. The report's own computed figures are calber's ratio against the fleet's median, 0.862 ÷ 1.047 ≈ 0.82, and the share of the step to 3200 that choice 2 takes, (2666 − 2400) ÷ (3200 − 2400) ≈ one third."
+ },
+ "sections": [
+  {
+   "heading": "I. What Happened",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From the cut back to the fleet",
+     "caption": "The big picture of Section I: the power cut, the hang at the banner, the jumper, the power cycles, and calber back at 08:36.",
+     "panels": [
+      {
+       "icon": "lightning",
+       "label": "Power cut, 07:27"
+      },
+      {
+       "icon": "computer",
+       "label": "Hung at the banner"
+      },
+      {
+       "icon": "wrench",
+       "label": "CLR_CMOS shorted"
+      },
+      {
+       "icon": "loop",
+       "label": "About three power cycles"
+      },
+      {
+       "icon": "check",
+       "label": "In the fleet, 08:36"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "I. What Happened",
+   "after": "**Why a power cut does this.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Why a power cut can hang the board",
+     "caption": "UML components of the likely explanation: a cut leaves the stored device state out of step with the devices, and a clear discards it.",
+     "system": "the likely explanation",
+     "parts": [
+      {
+       "id": "cut",
+       "label": "a power cut",
+       "sub": "mid-run"
+      },
+      {
+       "id": "nv",
+       "label": "NVRAM device state",
+       "sub": "keyed to slot paths"
+      },
+      {
+       "id": "dev",
+       "label": "the PCIe devices",
+       "sub": "report at POST"
+      },
+      {
+       "id": "fw",
+       "label": "late POST",
+       "sub": "waits forever"
+      },
+      {
+       "id": "clr",
+       "label": "CMOS clear",
+       "sub": "fresh enumeration"
+      }
+     ],
+     "links": [
+      {
+       "from": "cut",
+       "to": "nv",
+       "label": "leaves it stale"
+      },
+      {
+       "from": "nv",
+       "to": "fw",
+       "label": "out of step"
+      },
+      {
+       "from": "dev",
+       "to": "fw",
+       "label": "what they report"
+      },
+      {
+       "from": "clr",
+       "to": "nv",
+       "label": "discards it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Clearing CMOS on a Gigabyte Aorus Board",
+   "after": "PSU rocker switch to O",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Clearing CMOS with the jumper",
+     "caption": "UML activity of the clear: power off, discharge, short the two pins, power on, and expect two or three cycles before the banner.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "PSU off, cord out",
+       "kind": "start"
+      },
+      {
+       "id": "hold",
+       "label": "Hold power button",
+       "sub": "20 seconds",
+       "kind": "action"
+      },
+      {
+       "id": "touch",
+       "label": "Touch chassis metal",
+       "kind": "action"
+      },
+      {
+       "id": "short",
+       "label": "Short CLR_CMOS",
+       "sub": "5 to 10 seconds",
+       "kind": "action"
+      },
+      {
+       "id": "on",
+       "label": "Plug in, power on",
+       "kind": "action"
+      },
+      {
+       "id": "cyc",
+       "label": "Two or three cycles",
+       "sub": "memory retraining",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Banner or setup",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "hold"
+      },
+      {
+       "from": "hold",
+       "to": "touch"
+      },
+      {
+       "from": "touch",
+       "to": "short"
+      },
+      {
+       "from": "short",
+       "to": "on"
+      },
+      {
+       "from": "on",
+       "to": "cyc"
+      },
+      {
+       "from": "cyc",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Clearing CMOS on a Gigabyte Aorus Board",
+   "after": "**Rear-panel CLR CMOS button:**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three other ways to clear",
+     "caption": "Three alternatives to the jumper: the rear-panel button, the battery pulled for ten minutes, and the blind reset from inside setup.",
+     "panels": [
+      {
+       "icon": "power",
+       "label": "Rear button: 5 s"
+      },
+      {
+       "icon": "battery",
+       "label": "Battery out: a full 10 min"
+      },
+      {
+       "icon": "terminal",
+       "label": "Blind: DEL, F7, F10"
+      },
+      {
+       "icon": "check",
+       "label": "Factory defaults"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Gigabyte BIOS Hotkeys",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The keys that matter on a Gigabyte board",
+     "caption": "The keys of Section III: DEL for setup, F12 for the boot menu, F7 for defaults, F8 for Q-Flash, and F10 to save.",
+     "panels": [
+      {
+       "icon": "key",
+       "label": "DEL: enter setup"
+      },
+      {
+       "icon": "list",
+       "label": "F12: boot menu"
+      },
+      {
+       "icon": "wrench",
+       "label": "F7: optimized defaults"
+      },
+      {
+       "icon": "usb",
+       "label": "F8: Q-Flash"
+      },
+      {
+       "icon": "check",
+       "label": "F10: save and exit"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Moving through setup with the keys",
+     "caption": "UML states of setup: DEL from the banner, F2 to Advanced Mode, F7 for the defaults, and F10 to save and exit.",
+     "states": [
+      {
+       "id": "post",
+       "label": "POST banner",
+       "initial": true
+      },
+      {
+       "id": "easy",
+       "label": "Easy Mode"
+      },
+      {
+       "id": "adv",
+       "label": "Advanced Mode"
+      },
+      {
+       "id": "def",
+       "label": "Optimized defaults"
+      },
+      {
+       "id": "save",
+       "label": "Saved, rebooting",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "post",
+       "to": "easy",
+       "label": "DEL"
+      },
+      {
+       "from": "easy",
+       "to": "adv",
+       "label": "F2"
+      },
+      {
+       "from": "adv",
+       "to": "def",
+       "label": "F7"
+      },
+      {
+       "from": "def",
+       "to": "save",
+       "label": "F10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Reconfiguring the BIOS After a Clear",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "calber's settings after the clear",
+     "caption": "UML use cases of Section IV: what Linux can read of the settings after the clear, and what only Paul can see in setup.",
+     "system": "calber's BIOS settings",
+     "actors": [
+      {
+       "id": "linux",
+       "label": "read from Linux",
+       "side": "left"
+      },
+      {
+       "id": "paul",
+       "label": "Paul, in setup",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "clock",
+       "label": "Clock, boot list: kept"
+      },
+      {
+       "id": "ptt",
+       "label": "PTT, SGX: now off"
+      },
+      {
+       "id": "csm",
+       "label": "CSM: probably on"
+      },
+      {
+       "id": "sata",
+       "label": "SATA: AHCI"
+      },
+      {
+       "id": "fast",
+       "label": "Fast Boot, ErP"
+      },
+      {
+       "id": "acb",
+       "label": "AC BACK"
+      }
+     ],
+     "links": [
+      [
+       "linux",
+       "clock"
+      ],
+      [
+       "linux",
+       "ptt"
+      ],
+      [
+       "linux",
+       "csm"
+      ],
+      [
+       "linux",
+       "sata"
+      ],
+      [
+       "paul",
+       "fast"
+      ],
+      [
+       "paul",
+       "acb"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Reconfiguring the BIOS After a Clear",
+   "after": "**Boot entries.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "After a clear: will it still boot?",
+     "caption": "UML activity of the boot entries: an empty list falls back to Ubuntu's default loader; on calber the list was kept.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "After a clear",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "Boot list empty?",
+       "kind": "decision"
+      },
+      {
+       "id": "ok",
+       "label": "Boots Ubuntu",
+       "sub": "calber: list kept",
+       "kind": "action"
+      },
+      {
+       "id": "fb",
+       "label": "Falls back",
+       "sub": "BOOTX64.EFI",
+       "kind": "action"
+      },
+      {
+       "id": "f12",
+       "label": "F12: pick the drive",
+       "sub": "if no boot device",
+       "kind": "action"
+      },
+      {
+       "id": "gi",
+       "label": "grub-install",
+       "sub": "then efibootmgr",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Ubuntu first",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "ok",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "fb",
+       "label": "yes"
+      },
+      {
+       "from": "fb",
+       "to": "f12"
+      },
+      {
+       "from": "f12",
+       "to": "gi"
+      },
+      {
+       "from": "gi",
+       "to": "e"
+      },
+      {
+       "from": "ok",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. XMP on calber: the Memory, What the Jobs Already Say, and Steps to Consider",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The memory, from the sticks to the measure",
+     "caption": "The big picture of Section V: sticks sold as 3200 run at 2400, the jobs are no slower, and 3200 gains little.",
+     "panels": [
+      {
+       "icon": "ram",
+       "label": "Sold as 3200"
+      },
+      {
+       "icon": "clock",
+       "label": "Running at 2400"
+      },
+      {
+       "icon": "queue",
+       "label": "Jobs: no slower"
+      },
+      {
+       "icon": "scale",
+       "label": "Try 2666 first"
+      },
+      {
+       "icon": "chart",
+       "label": "At 3200: +24%, census 1.1%"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The memory's settings through the day",
+     "caption": "UML states of the memory: 2400 after the clear, 3200 from eleven, 2666 if the hour fails, and 2400 after any future clear.",
+     "states": [
+      {
+       "id": "a",
+       "label": "2400, XMP off",
+       "initial": true
+      },
+      {
+       "id": "b",
+       "label": "3200, Profile 1"
+      },
+      {
+       "id": "c",
+       "label": "2666 at 1.2 V"
+      },
+      {
+       "id": "d",
+       "label": "2400 again",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "a",
+       "to": "b",
+       "label": "Paul, about 11:00"
+      },
+      {
+       "from": "b",
+       "to": "c",
+       "label": "if the hour fails"
+      },
+      {
+       "from": "b",
+       "to": "d",
+       "label": "a future clear"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The memory",
+   "after": "The layout is a fair case",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Single-rank sticks, two to a channel",
+     "caption": "UML components of the layout: four single-rank sticks, two on each channel, so each channel carries two ranks, a light load.",
+     "system": "calber's memory",
+     "parts": [
+      {
+       "id": "mc",
+       "label": "memory controller",
+       "sub": "i7-9700F, DDR4-2666"
+      },
+      {
+       "id": "ca",
+       "label": "Channel A",
+       "sub": "DIMM0, DIMM1"
+      },
+      {
+       "id": "cb",
+       "label": "Channel B",
+       "sub": "DIMM0, DIMM1"
+      },
+      {
+       "id": "st",
+       "label": "four 16 GB sticks",
+       "sub": "single rank"
+      }
+     ],
+     "links": [
+      {
+       "from": "mc",
+       "to": "ca",
+       "label": "two ranks"
+      },
+      {
+       "from": "mc",
+       "to": "cb",
+       "label": "two ranks"
+      },
+      {
+       "from": "st",
+       "to": "ca",
+       "label": "two sticks"
+      },
+      {
+       "from": "st",
+       "to": "cb",
+       "label": "two sticks"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. What the jobs already done say",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Reading the jobs already done",
+     "caption": "UML activity of the reading: seconds per seed from jobs already run, before and after, each machine set against the fleet's median.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Census, weights jobs",
+       "kind": "start"
+      },
+      {
+       "id": "rec",
+       "label": "Seeds and seconds",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "900-second games only",
+       "kind": "action"
+      },
+      {
+       "id": "win",
+       "label": "24 h before; 08:36 to 09:28",
+       "kind": "action"
+      },
+      {
+       "id": "rat",
+       "label": "After ÷ before",
+       "kind": "action"
+      },
+      {
+       "id": "cmp",
+       "label": "Against fleet median",
+       "sub": "1.047",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "calber: 0.82 of the fleet",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "rec"
+      },
+      {
+       "from": "rec",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "win"
+      },
+      {
+       "from": "win",
+       "to": "rat"
+      },
+      {
+       "from": "rat",
+       "to": "cmp"
+      },
+      {
+       "from": "cmp",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The choices, least risk first",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four choices, least risk first",
+     "caption": "The four choices, from no risk to the highest: 2400 as it is, the processor's 2666, one step under the profile, or 3200.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "1. Leave it: 2400"
+      },
+      {
+       "icon": "shield",
+       "label": "2. CPU's rating: 2666"
+      },
+      {
+       "icon": "gear",
+       "label": "3. One step under: 3000"
+      },
+      {
+       "icon": "flame",
+       "label": "4. Full profile: 3200"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Steps to consider in the BIOS",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Changing the memory speed, step by step",
+     "caption": "UML activity of the steps: pause, save a stock profile, set the speed, let it train, confirm, measure a day of jobs, save.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Pause calber",
+       "kind": "start"
+      },
+      {
+       "id": "prep",
+       "label": "Section IV settings",
+       "sub": "F11: profile stock",
+       "kind": "action"
+      },
+      {
+       "id": "tw",
+       "label": "Tweaker: set speed",
+       "kind": "action"
+      },
+      {
+       "id": "f10",
+       "label": "F10: first POST",
+       "sub": "the memory trains",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Trained?",
+       "kind": "decision"
+      },
+      {
+       "id": "back",
+       "label": "F11: load stock",
+       "sub": "next choice down",
+       "kind": "action"
+      },
+      {
+       "id": "conf",
+       "label": "Ubuntu confirms",
+       "sub": "all four sticks",
+       "kind": "action"
+      },
+      {
+       "id": "meas",
+       "label": "A day of jobs",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "F11: save result",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "prep"
+      },
+      {
+       "from": "prep",
+       "to": "tw"
+      },
+      {
+       "from": "tw",
+       "to": "f10"
+      },
+      {
+       "from": "f10",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "conf",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "back",
+       "label": "no"
+      },
+      {
+       "from": "back",
+       "to": "tw"
+      },
+      {
+       "from": "conf",
+       "to": "meas"
+      },
+      {
+       "from": "meas",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. Measured: 2400 against 3200",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Triad bandwidth at 2400 and 3200",
+     "caption": "Section V.E's bandwidth: the triad on all eight cores and on one core, at 2400 and at 3200 MT/s.",
+     "unit": "MB/s",
+     "bars": [
+      {
+       "label": "8 cores, 2400",
+       "value": 22284
+      },
+      {
+       "label": "8 cores, 3200",
+       "value": 27686,
+       "note": "+24%"
+      },
+      {
+       "label": "1 core, 2400",
+       "value": 20291
+      },
+      {
+       "label": "1 core, 3200",
+       "value": 24436,
+       "note": "+20%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Re-adding Hardware One Piece at a Time",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "One piece per boot",
+     "caption": "UML states of re-adding hardware: one piece a boot; if the hang returns, that piece is the problem, and a second clear without it.",
+     "states": [
+      {
+       "id": "clean",
+       "label": "Booted clean",
+       "initial": true
+      },
+      {
+       "id": "add",
+       "label": "One piece added"
+      },
+      {
+       "id": "ubu",
+       "label": "Into Ubuntu"
+      },
+      {
+       "id": "hang",
+       "label": "Hang returns"
+      },
+      {
+       "id": "clr",
+       "label": "Cleared, piece out"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "clean",
+       "to": "add",
+       "label": "add one"
+      },
+      {
+       "from": "add",
+       "to": "ubu",
+       "label": "boots"
+      },
+      {
+       "from": "ubu",
+       "to": "clean",
+       "label": "next piece"
+      },
+      {
+       "from": "add",
+       "to": "hang",
+       "label": "hangs"
+      },
+      {
+       "from": "hang",
+       "to": "clr",
+       "label": "second clear"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Re-adding Hardware One Piece at a Time",
+   "after": "Put it back as the last step, and boot twice cleanly first.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The card that was pulled",
+     "caption": "UML components of the pulled card: a JMicron SATA card carrying only the DVD writer; the six SSDs are on the board's own ports.",
+     "system": "calber's SATA",
+     "parts": [
+      {
+       "id": "drv",
+       "label": "Linux ahci driver"
+      },
+      {
+       "id": "card",
+       "label": "JMicron SATA card",
+       "sub": "197b:0585, 2 of 5 ports"
+      },
+      {
+       "id": "dvd",
+       "label": "DVD writer",
+       "sub": "GH24NS95, 1.5 Gbps"
+      },
+      {
+       "id": "ports",
+       "label": "the board's ports",
+       "sub": "six SSDs, 6 Gbps"
+      },
+      {
+       "id": "mpt",
+       "label": "mpt3sas",
+       "sub": "does not apply"
+      }
+     ],
+     "links": [
+      {
+       "from": "drv",
+       "to": "card",
+       "label": "drives"
+      },
+      {
+       "from": "drv",
+       "to": "ports",
+       "label": "drives"
+      },
+      {
+       "from": "card",
+       "to": "dvd",
+       "label": "its only device"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Ubuntu Post-Recovery Checks",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three things a cut can hurt",
+     "caption": "The big picture of Section VII: the cut interrupted writes, the clear could have reset the clock, and the GPU was at full load.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Writes cut off"
+      },
+      {
+       "icon": "clock",
+       "label": "Clock maybe reset"
+      },
+      {
+       "icon": "gpu",
+       "label": "GPU at full load"
+      },
+      {
+       "icon": "eye",
+       "label": "Read at 08:50, no root"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What was checked, and what needs root",
+     "caption": "UML use cases of the checks: what was read without root came up clean; the NVMe and SATA health checks still need root.",
+     "system": "calber's checks, 08:50",
+     "actors": [
+      {
+       "id": "user",
+       "label": "read without root",
+       "side": "left"
+      },
+      {
+       "id": "root",
+       "label": "needs root",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "clk",
+       "label": "Clock synced: yes"
+      },
+      {
+       "id": "boot",
+       "label": "Boot entry: yes"
+      },
+      {
+       "id": "fs",
+       "label": "Filesystems: no errors"
+      },
+      {
+       "id": "gpu",
+       "label": "GPU: no Xid faults"
+      },
+      {
+       "id": "nvme",
+       "label": "NVMe health"
+      },
+      {
+       "id": "smart",
+       "label": "SATA SMART"
+      }
+     ],
+     "links": [
+      [
+       "user",
+       "clk"
+      ],
+      [
+       "user",
+       "boot"
+      ],
+      [
+       "user",
+       "fs"
+      ],
+      [
+       "user",
+       "gpu"
+      ],
+      [
+       "root",
+       "nvme"
+      ],
+      [
+       "root",
+       "smart"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. BIOS Version: Current Versus Newest",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Where the F number is read",
+     "caption": "UML use cases of the version: the F number read in setup, in Q-Flash, from Ubuntu, and on Gigabyte's list of every release.",
+     "system": "the BIOS version",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul, at the board",
+       "side": "left"
+      },
+      {
+       "id": "ubu",
+       "label": "Ubuntu",
+       "side": "right"
+      },
+      {
+       "id": "web",
+       "label": "Gigabyte's page",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "sys",
+       "label": "System Info or F9"
+      },
+      {
+       "id": "qf",
+       "label": "Q-Flash, F8"
+      },
+      {
+       "id": "dmi",
+       "label": "dmidecode or DMI files"
+      },
+      {
+       "id": "list",
+       "label": "Every release, newest first"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "sys"
+      ],
+      [
+       "paul",
+       "qf"
+      ],
+      [
+       "ubu",
+       "dmi"
+      ],
+      [
+       "web",
+       "list"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. BIOS Version: Current Versus Newest",
+   "after": "**Answered for calber:**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "F15a, F15b and F15",
+     "caption": "calber's BIOS and the two releases after it: F15a, a beta of 2019; F15b, for Resizable BAR; and F15, the one to flash.",
+     "panels": [
+      {
+       "icon": "flag",
+       "label": "F15a: 2019, a beta"
+      },
+      {
+       "icon": "gpu",
+       "label": "F15b: 2021, Resizable BAR"
+      },
+      {
+       "icon": "shield",
+       "label": "F15: Nov 2021, security"
+      },
+      {
+       "icon": "check",
+       "label": "F15 is the one to flash"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Where the Island's Checkpoint Stands",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The checkpoint, written in place",
+     "caption": "The big picture of Section IX: the checkpoint is written in place every 32 minutes, so a badly timed cut loses 14 hours.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Every 32 minutes"
+      },
+      {
+       "icon": "disk",
+       "label": "Written in place"
+      },
+      {
+       "icon": "cross",
+       "label": "No temp file, no fsync"
+      },
+      {
+       "icon": "lightning",
+       "label": "A cut then: refused"
+      },
+      {
+       "icon": "gpu",
+       "label": "About 14 hours lost"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "One save, and the half-minute that matters",
+     "caption": "UML states of one save: written in place, on the disk half a minute later; a cut leaves a file the next segment refuses.",
+     "states": [
+      {
+       "id": "run",
+       "label": "Segment running",
+       "initial": true
+      },
+      {
+       "id": "wr",
+       "label": "Writing in place"
+      },
+      {
+       "id": "ok",
+       "label": "On the disk"
+      },
+      {
+       "id": "short",
+       "label": "Short file"
+      },
+      {
+       "id": "ref",
+       "label": "Next segment refuses",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "run",
+       "to": "wr",
+       "label": "every 32 min"
+      },
+      {
+       "from": "wr",
+       "to": "ok",
+       "label": "about 30 s"
+      },
+      {
+       "from": "ok",
+       "to": "run",
+       "label": "work goes on"
+      },
+      {
+       "from": "wr",
+       "to": "short",
+       "label": "a cut"
+      },
+      {
+       "from": "short",
+       "to": "ref",
+       "label": "load"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Preventing a Repeat",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "A UPS, and a clean shutdown on battery",
+     "caption": "UML components of the real fix: a UPS between the mains and calber, and nut or apcupsd to shut Ubuntu down cleanly on battery.",
+     "system": "the real fix",
+     "parts": [
+      {
+       "id": "mains",
+       "label": "mains"
+      },
+      {
+       "id": "ups",
+       "label": "UPS",
+       "sub": "1500 VA / 900 W class"
+      },
+      {
+       "id": "cal",
+       "label": "calber",
+       "sub": "GPU about 140 W"
+      },
+      {
+       "id": "nut",
+       "label": "nut or apcupsd"
+      },
+      {
+       "id": "ubu",
+       "label": "Ubuntu",
+       "sub": "clean shutdown"
+      }
+     ],
+     "links": [
+      {
+       "from": "mains",
+       "to": "ups",
+       "label": "power"
+      },
+      {
+       "from": "ups",
+       "to": "cal",
+       "label": "power"
+      },
+      {
+       "from": "ups",
+       "to": "nut",
+       "label": "on battery"
+      },
+      {
+       "from": "nut",
+       "to": "ubu",
+       "label": "shut down"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "AC BACK: when the power returns",
+     "caption": "UML states of AC BACK: when the power returns, Always On boots by itself, right on a UPS; Always Off waits for a person.",
+     "states": [
+      {
+       "id": "run",
+       "label": "Running",
+       "initial": true
+      },
+      {
+       "id": "cut",
+       "label": "Power cut"
+      },
+      {
+       "id": "back",
+       "label": "Power returns"
+      },
+      {
+       "id": "on",
+       "label": "Boots unattended"
+      },
+      {
+       "id": "off",
+       "label": "Waits for a person",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "run",
+       "to": "cut"
+      },
+      {
+       "from": "cut",
+       "to": "back"
+      },
+      {
+       "from": "back",
+       "to": "on",
+       "label": "Always On"
+      },
+      {
+       "from": "back",
+       "to": "off",
+       "label": "Always Off"
+      },
+      {
+       "from": "on",
+       "to": "run",
+       "label": "on a UPS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. Troubleshooting Ladder if It Hangs Again",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The ladder, cheapest rung first",
+     "caption": "The big picture of Section XI: eight rungs, each cheaper and more reversible than the next; stop at the first that reaches setup.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "1 and 2: is it alive?"
+      },
+      {
+       "icon": "wrench",
+       "label": "3 and 4: defaults, clear"
+      },
+      {
+       "icon": "plug",
+       "label": "5: unplug everything"
+      },
+      {
+       "icon": "gpu",
+       "label": "6 and 7: GPU, then RAM"
+      },
+      {
+       "icon": "battery",
+       "label": "8: battery, reflash"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The first rungs: alive or a hard hang",
+     "caption": "UML activity of the first rungs: NumLock tells a waiting firmware from a hard hang; both roads reach the jumper, then unplugging.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Hangs again",
+       "kind": "start"
+      },
+      {
+       "id": "d1",
+       "label": "NumLock toggles?",
+       "kind": "decision"
+      },
+      {
+       "id": "w",
+       "label": "Waiting on a device",
+       "sub": "rungs 2 and 3",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "Hard hang",
+       "sub": "rung 4 next",
+       "kind": "action"
+      },
+      {
+       "id": "clr",
+       "label": "4. Clear CMOS",
+       "kind": "action"
+      },
+      {
+       "id": "un",
+       "label": "5. Unplug the rest",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Setup or Ubuntu",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "w",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "h",
+       "label": "frozen"
+      },
+      {
+       "from": "w",
+       "to": "clr"
+      },
+      {
+       "from": "h",
+       "to": "clr"
+      },
+      {
+       "from": "clr",
+       "to": "un"
+      },
+      {
+       "from": "un",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. Where This Report Departs from the Guide as First Written",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The guide, checked against the logs",
+     "caption": "The big picture of Section XII: the general guide read against calber's logs, twelve places where calber differs, and the rest kept.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "The guide as first written"
+      },
+      {
+       "icon": "search",
+       "label": "calber's logs, 7 November"
+      },
+      {
+       "icon": "list",
+       "label": "Twelve departures"
+      },
+      {
+       "icon": "check",
+       "label": "General advice kept"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Three differences that change advice",
+     "caption": "UML components of the three that change advice: the card, the processor without graphics, and what the clear kept and reset.",
+     "system": "what changes the advice",
+     "parts": [
+      {
+       "id": "logs",
+       "label": "calber's logs",
+       "sub": "7 November"
+      },
+      {
+       "id": "card",
+       "label": "the pulled card",
+       "sub": "JMicron, not LSI"
+      },
+      {
+       "id": "cpu",
+       "label": "i7-9700F",
+       "sub": "no graphics"
+      },
+      {
+       "id": "clr",
+       "label": "the clear",
+       "sub": "kept the clock"
+      },
+      {
+       "id": "guide",
+       "label": "the guide's advice"
+      }
+     ],
+     "links": [
+      {
+       "from": "logs",
+       "to": "card",
+       "label": "kernel log"
+      },
+      {
+       "from": "logs",
+       "to": "cpu",
+       "label": "processor"
+      },
+      {
+       "from": "logs",
+       "to": "clr",
+       "label": "first boot"
+      },
+      {
+       "from": "card",
+       "to": "guide",
+       "label": "no HBA steps"
+      },
+      {
+       "from": "cpu",
+       "to": "guide",
+       "label": "no picture"
+      },
+      {
+       "from": "clr",
+       "to": "guide",
+       "label": "PTT, SGX, CSM"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "run at 2400 MT/s and 1.2 V.",
+   "note": "Section V.E, written later the same day, says Paul set XMP Profile 1 at about 11:00 on 7 November: 3200 MT/s at 1.35 V, confirmed by dmidecode on all four sticks. The 2400 MT/s and 1.2 V here, and in Section I's table, Section IV's table and Section XII, item 12, are the memory as it was read before that change; dmidecode's 1.2 V is the sticks' standard rating, not the live voltage (Section V.E)."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "NumLock toggled, and DEL and Ctrl+Alt+Del",
+   "done": "the clues: the firmware was alive",
+   "next": "why a power cut does this",
+   "icon": "search"
+  },
+  {
+   "after": "**Rear-panel CLR CMOS button:**",
+   "done": "the jumper and three other ways",
+   "next": "what a clear leaves to put back",
+   "icon": "wrench"
+  },
+  {
+   "after": "Over the same hour the rest of the fleet slowed",
+   "done": "calber no slower at 2400",
+   "next": "what that means for XMP",
+   "icon": "ram"
+  },
+  {
+   "after": "**The memory got a quarter faster",
+   "done": "memory a quarter faster, census one percent",
+   "next": "the voltage, and the hour still owed",
+   "icon": "clock"
+  },
+  {
+   "after": "**RAM:** all sticks back",
+   "done": "one piece per boot, in order",
+   "next": "the pulled card is not a SAS HBA",
+   "icon": "box"
+  },
+  {
+   "after": "CPU microcode is not fwupd's either.",
+   "done": "firmware and microcode updates",
+   "next": "resume from the last checkpoint",
+   "icon": "loop"
+  },
+  {
+   "after": "**Answered for calber:**",
+   "done": "calber runs F15a, a beta",
+   "next": "the board's revision picks the file",
+   "icon": "pin"
+  }
+ ],
+ "update": "Later work changed parts of this story. The same day, 7 November, Paul flashed F15 with Q-Flash (its BIOS date reads 11/13/2021); it brought ME firmware 11.8.81.3807. He then set XMP Profile 1 again (3200 MT/s), turned CSM Support off (the boot list fell from ten entries to two), set AC BACK, turned off the logo and PXE, and saved a settings profile named \"F15\": see *F15 on calber*, 7 November 2026. The memory at 3200 is told in *Memory at Its Rated Speed*, 7 November 2026, where the stress-ng check had passed twice, for 42 s and for a minute, and the hour was still owed. The checklist `docs/calber-todo.md` was removed on 4 December; its open items are now in `docs/plan.md`: root on calber, to read the NVMe and SATA health (K5, CB1); at the machine, confirming AC BACK, reading the PCB revision and exporting the profile to USB (K7); a UPS (K8); and the atomic save of `island.state` (Q5), still not built."
+}

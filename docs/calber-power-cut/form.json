@@ -1,0 +1,1569 @@
+{
+ "name": "calber-power-cut",
+ "category": "the-machines",
+ "series_title": "The Orange Bar Was the Power Cut",
+ "one_line": "How calber's own disk dated a power cut to half a minute, why the Timeline drew the interrupted GPU job orange, and how the island resumed from its last checkpoint.",
+ "prereqs": [
+  "cuda-node",
+  "duty-cycle",
+  "jaguaribe-clock"
+ ],
+ "keywords": [
+  "power cut",
+  "ext4 writeback",
+  "SSH ControlMaster",
+  "requeue",
+  "Timeline colors",
+  "checkpoint",
+  "CMOS clear",
+  "crucible island"
+ ],
+ "tldr": "The orange bar was crucible segment 3341, 14 minutes into 32, sent back when calber lost power between 07:26:47.68 and about 07:27:18; calber did not cause the cut. The island resumed at generation 282,400 from its 07:13 checkpoint, about 49 generations lost.",
+ "question": "What was calber doing when it lost power on 7 November, and did the fleet pick up again where it left off?",
+ "summary": "calber lost power on 7 November with both lanes busy. Its GPU lane was 14 minutes into the 32-minute crucible segment 3341, drawing 140.6 W at 100% busy in the last sample, like every segment before it; its CPU lane had started census e12793 at 07:26:43. The journal holds no error after 04:11 and the kernel logged no GPU fault, so calber did not cause the cut. The files the census created reached the disk with their names and times but 0 bytes of data, which dates the cut between 07:26:47.68 and about 07:27:18. The keeper, which allows up to 90 seconds of silence on one shared SSH connection, sent both jobs back at 07:27:50, and the Timeline paints any job that failed or was sent back in its alarm color: that is the orange bar. The census was rerun on jaguaribe within two minutes. After the CMOS clear, segment 3341 restarted at 08:36:15 and resumed at generation 282,400 from the checkpoint of 07:13:00.98: about 49 generations, 14 minutes and 39 watt-hours of the GTX 1080 Ti's work were lost, and 68 minutes passed with nothing on either lane. Between the two screenshots only the six-hour window slid and the tooltip's clock read up to a minute early. One risk is open: crucible writes the island's only checkpoint in place, so a cut in the half-minute after a save would lose about 14 hours of the island's work.",
+ "passes": [
+  {
+   "text": "One morning a computer in our fleet, called calber, lost its power, like a lamp when the plug is pulled. It was doing two jobs. The big one was on its picture card: teaching a crowd of little game players to find their way through a maze, one round after another. On the screen that shows everyone's work, that job turned orange. Orange did not mean calber broke anything. It meant the job stopped before it was done and had to go back in line. calber keeps a bookmark: after each long piece of work, it writes down where it is. When Paul fixed it and turned it back on, it opened at the bookmark and kept going. Only a little work was lost, the bit since the last bookmark.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "calber lost its power",
+     "caption": "The big picture: calber was at work, the power went, its job went back in line, and after Paul's repair it started again.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "calber at work"
+      },
+      {
+       "icon": "power",
+       "label": "The power goes"
+      },
+      {
+       "icon": "queue",
+       "label": "The job goes back in line"
+      },
+      {
+       "icon": "wrench",
+       "label": "Paul fixes it"
+      },
+      {
+       "icon": "loop",
+       "label": "It starts again"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The bookmark",
+     "caption": "A second picture: calber writes a bookmark after each long piece of work, so after the cut it opens there and only a little is lost.",
+     "panels": [
+      {
+       "icon": "book",
+       "label": "A bookmark written"
+      },
+      {
+       "icon": "power",
+       "label": "The lights go out"
+      },
+      {
+       "icon": "loop",
+       "label": "Open at the bookmark"
+      },
+      {
+       "icon": "check",
+       "label": "Only a little lost"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "calber runs two lanes: a CPU lane for census and weights jobs, and calber-cuda, which runs crucible's maze-navigation island on a GTX 1080 Ti, 100 generations to a segment of about 32 minutes. The keeper on the Mac hands out the jobs over one shared SSH connection and logs each start, end and send-back; the Timeline draws them. At about 07:27 on 7 November the power went. The GPU was 14 minutes into segment 3341, working as it always did; the CPU lane had just started a census. Hearing nothing, the keeper gave up at 07:27:50 and sent both jobs back as \"host unreachable\". The Timeline paints any job that failed or was sent back in its alarm color: that is the orange bar. The census was rerun on jaguaribe within two minutes. After Paul's CMOS clear, segment 3341 restarted at 08:36:15 from the checkpoint saved at 07:13, generation 282,400.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses calber, and for what",
+     "caption": "UML use cases, the outside: Paul, the keeper, the Timeline and jaguaribe, and what each did with calber around the cut.",
+     "system": "calber in the fleet",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "jag",
+       "label": "jaguaribe",
+       "side": "left"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "side": "right"
+      },
+      {
+       "id": "tl",
+       "label": "the Timeline",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "read",
+       "label": "Read the orange bar"
+      },
+      {
+       "id": "clear",
+       "label": "Clear CMOS, bring it back"
+      },
+      {
+       "id": "rerun",
+       "label": "Rerun the census"
+      },
+      {
+       "id": "hand",
+       "label": "Hand out segments, census"
+      },
+      {
+       "id": "back",
+       "label": "Send jobs back on silence"
+      },
+      {
+       "id": "draw",
+       "label": "Draw each job's ending"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "read"
+      ],
+      [
+       "paul",
+       "clear"
+      ],
+      [
+       "keeper",
+       "hand"
+      ],
+      [
+       "keeper",
+       "back"
+      ],
+      [
+       "tl",
+       "draw"
+      ],
+      [
+       "jag",
+       "rerun"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the cut to where it left off",
+     "caption": "UML activity, one level in: from the cut to the resume, with the keeper's one decision, how the job ended.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Power cut, about 07:27",
+       "kind": "start"
+      },
+      {
+       "id": "wait",
+       "label": "Keeper waits",
+       "sub": "up to 90 s",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "ssh exit 255?",
+       "kind": "decision"
+      },
+      {
+       "id": "back",
+       "label": "Send both jobs back",
+       "sub": "host unreachable",
+       "kind": "action"
+      },
+      {
+       "id": "fail",
+       "label": "Log it failed",
+       "sub": "its own exit code",
+       "kind": "action"
+      },
+      {
+       "id": "red",
+       "label": "Bar in alarm color",
+       "kind": "action"
+      },
+      {
+       "id": "rerun",
+       "label": "Census to jaguaribe",
+       "sub": "07:28:39",
+       "kind": "action"
+      },
+      {
+       "id": "resume",
+       "label": "3341 from checkpoint",
+       "sub": "08:36:15, at 282,400",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Where it left off",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "wait"
+      },
+      {
+       "from": "wait",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "back",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "fail",
+       "label": "no"
+      },
+      {
+       "from": "back",
+       "to": "red"
+      },
+      {
+       "from": "fail",
+       "to": "red"
+      },
+      {
+       "from": "red",
+       "to": "rerun"
+      },
+      {
+       "from": "rerun",
+       "to": "resume"
+      },
+      {
+       "from": "resume",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "On calber's ext4 disk, a file's name and times are written at the next journal commit, within 5 s; its data only after 30 s dirty, checked every 5 s. Census e12793 created its files at W = 07:26:43, the last time written is L = 07:26:47.68, and every file is 0 bytes. So the cut C falls in L ≤ C < W + 30 s + 5 s, which is about 07:27:18. The keeper allows T = I × n = 30 s × 3 = 90 s of silence, where I is ServerAliveInterval and n is ssh's default count; at 07:27:50 ssh exited 255 and both jobs went back. The rerun resumed at generation 282,400; at its pace, 49 generations in 13 minutes 45 seconds, the first attempt's 14 minutes were about 49 generations lost. A save in place is exposed for w ≈ 30 s in every P ≈ 32 minutes, so a cut lands inside it with probability p ≈ w ÷ P, roughly one in sixty.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts that dated the cut",
+     "caption": "UML components, two levels in: the keeper, its shared connection, calber's two lanes, the disk's journal and the checkpoint, and what each hands the next.",
+     "system": "the Mac and calber",
+     "parts": [
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "on the Mac"
+      },
+      {
+       "id": "ssh",
+       "label": "shared ssh",
+       "sub": "ControlMaster auto"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU lane",
+       "sub": "census e12793"
+      },
+      {
+       "id": "cuda",
+       "label": "calber-cuda",
+       "sub": "segment 3341"
+      },
+      {
+       "id": "ext4",
+       "label": "ext4 journal",
+       "sub": "5 s and 30 s"
+      },
+      {
+       "id": "state",
+       "label": "island.state",
+       "sub": "gen 282,400"
+      },
+      {
+       "id": "tl",
+       "label": "the Timeline",
+       "sub": "alarm color"
+      }
+     ],
+     "links": [
+      {
+       "from": "keeper",
+       "to": "ssh",
+       "label": "jobs"
+      },
+      {
+       "from": "ssh",
+       "to": "cpu",
+       "label": "census"
+      },
+      {
+       "from": "ssh",
+       "to": "cuda",
+       "label": "segment"
+      },
+      {
+       "from": "cpu",
+       "to": "ext4",
+       "label": "13 files"
+      },
+      {
+       "from": "cuda",
+       "to": "state",
+       "label": "save, load"
+      },
+      {
+       "from": "keeper",
+       "to": "tl",
+       "label": "sent back"
+      }
+     ],
+     "formulas": [
+      [
+       "L ≤ C < W + 30 s + 5 s ≈ 07:27:18",
+       "the cut C: after the last time L, before the flush"
+      ],
+      [
+       "T = I × n = 30 s × 3 = 90 s",
+       "the keeper's allowance of silence"
+      ],
+      [
+       "p ≈ w ÷ P = 30 s ÷ 32 min ≈ 1/64",
+       "the chance a cut falls inside an in-place save"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "From the save to the resume, in order",
+     "caption": "UML sequence, the innermost level: the save, the start, the census, the cut, the send-back, the reruns and the resume, in time.",
+     "lifelines": [
+      {
+       "id": "keeper",
+       "label": "the keeper"
+      },
+      {
+       "id": "cuda",
+       "label": "calber-cuda"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU lane"
+      },
+      {
+       "id": "disk",
+       "label": "calber's disk"
+      },
+      {
+       "id": "jag",
+       "label": "jaguaribe"
+      }
+     ],
+     "messages": [
+      {
+       "from": "cuda",
+       "to": "disk",
+       "label": "save, 07:13:00.98"
+      },
+      {
+       "from": "keeper",
+       "to": "cuda",
+       "label": "start 3341, 07:13:08"
+      },
+      {
+       "from": "keeper",
+       "to": "cpu",
+       "label": "census, 07:26:43"
+      },
+      {
+       "from": "cpu",
+       "to": "disk",
+       "label": "last time, 07:26:47.68"
+      },
+      {
+       "from": "cuda",
+       "to": "keeper",
+       "label": "sent back, 07:27:50",
+       "reply": true
+      },
+      {
+       "from": "keeper",
+       "to": "jag",
+       "label": "census again, 07:28:39"
+      },
+      {
+       "from": "keeper",
+       "to": "cuda",
+       "label": "3341 again, 08:36:15"
+      },
+      {
+       "from": "disk",
+       "to": "cuda",
+       "label": "resume at 282,400",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "08:36:15 − 07:27:50 ≈ 68 min",
+       "the time with nothing on either lane"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything was read without root and without changing calber: the queue's events, its 5-minute power samples and the log of both attempts of segment 3341; calber's journal for three boots; file times on calber to the nanosecond, and the header of each island checkpoint; the kernel's boot log before and after the clear, with nvidia-smi, efibootmgr and the memory counters; and the code of the Timeline, the keeper and crucible. Every time is PST. The table is the minute of the cut, from Table III.A and Section III.E; the charts replay the GPU's power samples and the segments' lengths.",
+  "table": {
+   "head": [
+    "Time (PST)",
+    "Event",
+    "Basis"
+   ],
+   "rows": [
+    [
+     "07:13:00.98",
+     "Segment 3340 saves island.state, generation 282,400",
+     "file time on calber"
+    ],
+    [
+     "07:13:08",
+     "3341 starts on calber-cuda",
+     "event"
+    ],
+    [
+     "07:25:52",
+     "GPU 140.6 W, 100% busy: the last sample answered",
+     "power sample"
+    ],
+    [
+     "07:26:43",
+     "Census e12793 starts on calber's CPU lane",
+     "event; file times"
+    ],
+    [
+     "07:26:47.68",
+     "The last time written to calber's disk",
+     "file times"
+    ],
+    [
+     "about 07:26:48 to 07:27:18",
+     "The cut",
+     "inferred"
+    ],
+    [
+     "07:27:50",
+     "Both jobs sent back, \"host unreachable\"",
+     "event"
+    ],
+    [
+     "08:36:15",
+     "3341 restarts, resumes at generation 282,400",
+     "event; its console"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The GPU's watts in segment 3341's samples",
+    "caption": "Test data: the GPU's watts in segment 3341's three power samples before the cut, the last at 140.6 watts and fully busy.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "07:14:09",
+      "value": 21.2,
+      "note": "0% busy: loading"
+     },
+     {
+      "label": "07:19:39",
+      "value": 85.0,
+      "note": "85.0 W, 100% busy"
+     },
+     {
+      "label": "07:25:52",
+      "value": 140.6,
+      "note": "140.6 W: the last answered"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "How long each segment ran",
+    "caption": "Test data: segments 3339 and 3340 ran about 32 minutes each; the first attempt of 3341 had run at most 14 minutes when the power went.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "3339",
+      "value": 1933.5,
+      "note": "1,933.5 s, done"
+     },
+     {
+      "label": "3340",
+      "value": 1911.7,
+      "note": "1,911.7 s, done at 07:13:01"
+     },
+     {
+      "label": "3341, first",
+      "value": 850,
+      "note": "at most 14 min 10 s: cut"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the GPU power samples in Table III.A, and Fig. T2 a replay of the segment lengths in Section III.C, with the first attempt of 3341 drawn at its longest possible run, 14 minutes 10 seconds. The report's computed figures are the window of the cut, from ext4's 5-second commit and 30-second expiry (Pass 3); the keeper's 90 seconds of allowed silence, 30 s × 3; the loss, about 49 generations at the rerun's pace; and the in-place save's exposure, about 30 seconds in every 32 minutes, roughly one cut in sixty."
+ },
+ "sections": [
+  {
+   "heading": "I. Introduction",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three questions about one orange bar",
+     "caption": "The big picture of Section I: after the power cut, Paul asked three questions about the orange on calber's Timeline rows.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Orange on calber"
+      },
+      {
+       "icon": "search",
+       "label": "Did calber cause it?"
+      },
+      {
+       "icon": "loop",
+       "label": "Back where it left off?"
+      },
+      {
+       "icon": "clock",
+       "label": "Did the picture change?"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "calber: one box, two lanes",
+     "caption": "UML components of Section I: calber's two lanes, the keeper that feeds them, and the Timeline that draws their jobs.",
+     "system": "calber and the Mac",
+     "parts": [
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "on the Mac"
+      },
+      {
+       "id": "cpu",
+       "label": "CPU lane",
+       "sub": "census, weights"
+      },
+      {
+       "id": "cuda",
+       "label": "calber-cuda",
+       "sub": "crucible's island"
+      },
+      {
+       "id": "gpu",
+       "label": "GTX 1080 Ti",
+       "sub": "100 per segment"
+      },
+      {
+       "id": "tl",
+       "label": "the Timeline",
+       "sub": "draws every job"
+      }
+     ],
+     "links": [
+      {
+       "from": "keeper",
+       "to": "cpu",
+       "label": "jobs"
+      },
+      {
+       "from": "keeper",
+       "to": "cuda",
+       "label": "segments"
+      },
+      {
+       "from": "cuda",
+       "to": "gpu",
+       "label": "runs on"
+      },
+      {
+       "from": "keeper",
+       "to": "tl",
+       "label": "events"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Method",
+   "after": "**What could not be read.**",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What was read, without root",
+     "caption": "UML use cases of the method: what was read from the queue, from calber and from the code, without root and changing nothing.",
+     "system": "read only, nothing changed",
+     "actors": [
+      {
+       "id": "queue",
+       "label": "the queue",
+       "side": "left"
+      },
+      {
+       "id": "code",
+       "label": "the code",
+       "side": "left"
+      },
+      {
+       "id": "calber",
+       "label": "calber",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ev",
+       "label": "Events, power samples"
+      },
+      {
+       "id": "log",
+       "label": "The segment's log"
+      },
+      {
+       "id": "rules",
+       "label": "Color and requeue rules"
+      },
+      {
+       "id": "jr",
+       "label": "Journals of three boots"
+      },
+      {
+       "id": "ft",
+       "label": "File times, state header"
+      },
+      {
+       "id": "kl",
+       "label": "Boot logs compared"
+      }
+     ],
+     "links": [
+      [
+       "queue",
+       "ev"
+      ],
+      [
+       "queue",
+       "log"
+      ],
+      [
+       "calber",
+       "jr"
+      ],
+      [
+       "calber",
+       "ft"
+      ],
+      [
+       "calber",
+       "kl"
+      ],
+      [
+       "code",
+       "rules"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What could not be read",
+     "caption": "What could not be read: the root-only checks, the BIOS screens, and the first attempt's own output, overwritten by the rerun.",
+     "panels": [
+      {
+       "icon": "lock",
+       "label": "SMART logs: root only"
+      },
+      {
+       "icon": "lock",
+       "label": "sshd settings: root only"
+      },
+      {
+       "icon": "gear",
+       "label": "The BIOS screens"
+      },
+      {
+       "icon": "document",
+       "label": "First attempt: overwritten"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Results",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The results at a glance",
+     "caption": "The big picture of the results: the cut dated to half a minute, the orange bar explained, calber cleared, and the island resumed.",
+     "panels": [
+      {
+       "icon": "power",
+       "label": "Cut: 07:26:48 to 07:27:18"
+      },
+      {
+       "icon": "flag",
+       "label": "Orange: 3341 sent back"
+      },
+      {
+       "icon": "check",
+       "label": "Not calber's doing"
+      },
+      {
+       "icon": "loop",
+       "label": "Resumed at 282,400"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Segment 3341, state by state",
+     "caption": "UML states of segment 3341: running, cut off at about 07:27, sent back at 07:27:50, waiting for calber, and running again at 08:36.",
+     "states": [
+      {
+       "id": "run",
+       "label": "running",
+       "initial": true
+      },
+      {
+       "id": "cut",
+       "label": "power gone"
+      },
+      {
+       "id": "back",
+       "label": "sent back"
+      },
+      {
+       "id": "wait",
+       "label": "waiting on calber"
+      },
+      {
+       "id": "again",
+       "label": "running again",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "run",
+       "to": "cut",
+       "label": "07:27"
+      },
+      {
+       "from": "cut",
+       "to": "back",
+       "label": "07:27:50"
+      },
+      {
+       "from": "back",
+       "to": "wait"
+      },
+      {
+       "from": "wait",
+       "to": "again",
+       "label": "08:36"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The minute of the cut",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The minute of the cut, in calber's files",
+     "caption": "UML sequence of Section A: the census's names and times reached the disk, its data never did, so the cut fell between.",
+     "lifelines": [
+      {
+       "id": "census",
+       "label": "census e12793"
+      },
+      {
+       "id": "journal",
+       "label": "ext4 journal"
+      },
+      {
+       "id": "disk",
+       "label": "calber's disk"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper"
+      }
+     ],
+     "messages": [
+      {
+       "from": "census",
+       "to": "journal",
+       "label": "create 13 files, 07:26:43"
+      },
+      {
+       "from": "journal",
+       "to": "disk",
+       "label": "names, times: within 5 s"
+      },
+      {
+       "from": "census",
+       "to": "journal",
+       "label": "last time, 07:26:47.68"
+      },
+      {
+       "from": "journal",
+       "to": "disk",
+       "label": "data after 30 s: never"
+      },
+      {
+       "from": "keeper",
+       "to": "census",
+       "label": "ssh gives up, 07:27:50"
+      }
+     ],
+     "formulas": [
+      [
+       "L ≤ C < W + 30 s + 5 s ≈ 07:27:18",
+       "the cut C, between the last time and the flush"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. What the orange bar is",
+   "after": "ui.c.rect(r.x",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How the Timeline colors a bar",
+     "caption": "UML activity of Section B: a job that failed or was sent back is drawn in the alarm color, any other in its stage's color.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a job's bar",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "ok is 0?",
+       "kind": "decision"
+      },
+      {
+       "id": "alarm",
+       "label": "the alarm color",
+       "sub": "#ff723e",
+       "kind": "action"
+      },
+      {
+       "id": "stage",
+       "label": "its stage's color",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "drawn",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "alarm",
+       "label": "failed or sent back"
+      },
+      {
+       "from": "d",
+       "to": "stage",
+       "label": "done or running"
+      },
+      {
+       "from": "alarm",
+       "to": "e"
+      },
+      {
+       "from": "stage",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Did calber cause it, or had the job just finished?",
+   "after": "| Question | Reading |",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Did calber cause it? Neither",
+     "caption": "Section C's evidence: the job had not finished, the GPU was ordinary, nothing faulted, Linux saw nothing coming, and only calber went down.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Finished? No"
+      },
+      {
+       "icon": "gpu",
+       "label": "Unusual load? No"
+      },
+      {
+       "icon": "bug",
+       "label": "GPU fault? No"
+      },
+      {
+       "icon": "terminal",
+       "label": "Linux warned? No"
+      },
+      {
+       "icon": "network",
+       "label": "Whole fleet? No"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Did the picture change after the fact?",
+   "after": "| Row | Fig. 1 | Fig. 2 | Why |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The two rows that moved, in watt-hours",
+     "caption": "Section D's numbers: the window's edge trimmed job 3332 and the running rerun grew, so the total barely moved.",
+     "unit": "Wh",
+     "bars": [
+      {
+       "label": "3332,\nFig. 1",
+       "value": 31.8
+      },
+      {
+       "label": "3332,\nFig. 2",
+       "value": 28.3,
+       "note": "window's edge"
+      },
+      {
+       "label": "rerun,\nFig. 1",
+       "value": 27.2
+      },
+      {
+       "label": "rerun,\nFig. 2",
+       "value": 30.6,
+       "note": "still running"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. Are we recovering where we left off?",
+   "after": "| Check | Reading |",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The rerun resumes from its checkpoint",
+     "caption": "UML activity of Section E: the rerun loads the checkpoint of 07:13, resumes at generation 282,400, and keeps the normal pace.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Rerun, 08:36:15",
+       "kind": "start"
+      },
+      {
+       "id": "load",
+       "label": "Load the checkpoint",
+       "sub": "of 07:13",
+       "kind": "action"
+      },
+      {
+       "id": "res",
+       "label": "Resume at 282,400",
+       "sub": "hall of 4,096",
+       "kind": "action"
+      },
+      {
+       "id": "pace",
+       "label": "49 generations",
+       "sub": "by 08:50:00",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Where it left off",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "load"
+      },
+      {
+       "from": "load",
+       "to": "res"
+      },
+      {
+       "from": "res",
+       "to": "pace"
+      },
+      {
+       "from": "pace",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "F. What the 69 minutes held",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "calber through the 69 minutes",
+     "caption": "UML states of Section F: from the cut through the hang, the clear, a short first boot and a power-off, to the boot that came back.",
+     "states": [
+      {
+       "id": "cut",
+       "label": "power gone",
+       "initial": true
+      },
+      {
+       "id": "hang",
+       "label": "hung at the banner"
+      },
+      {
+       "id": "b1",
+       "label": "first boot, minimal"
+      },
+      {
+       "id": "off",
+       "label": "orderly power-off"
+      },
+      {
+       "id": "back",
+       "label": "the boot that came back",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "cut",
+       "to": "hang"
+      },
+      {
+       "from": "hang",
+       "to": "b1",
+       "label": "the clear"
+      },
+      {
+       "from": "b1",
+       "to": "off",
+       "label": "08:30:43"
+      },
+      {
+       "from": "off",
+       "to": "back",
+       "label": "08:35:48"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "G. What changed under the clear",
+   "after": "| Setting or part |",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The hardware, before and after the clear",
+     "caption": "Section G's hardware: the memory ran at 2400 with XMP off, the SATA card was out, a newer kernel booted, and the driver stayed.",
+     "panels": [
+      {
+       "icon": "ram",
+       "label": "Memory: 2400, XMP off"
+      },
+      {
+       "icon": "usb",
+       "label": "SATA card: out"
+      },
+      {
+       "icon": "code",
+       "label": "Kernel: 7.0.0-42"
+      },
+      {
+       "icon": "gpu",
+       "label": "Driver: unchanged"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Findings",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The findings",
+     "caption": "The big picture of the findings: calber did not cause the cut, the job had not finished, the orange is the alarm color, and the island resumed.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "calber did not cause it"
+      },
+      {
+       "icon": "clock",
+       "label": "3341: 14 of 32 minutes"
+      },
+      {
+       "icon": "flag",
+       "label": "Orange: the alarm color"
+      },
+      {
+       "icon": "loop",
+       "label": "Resumed at 282,400"
+      },
+      {
+       "icon": "disk",
+       "label": "One checkpoint, in place"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "If the power goes during a save",
+     "caption": "UML activity of Finding 7: a cut in the half-minute after a save leaves the only checkpoint short, and the island stops.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Segment saves",
+       "kind": "start"
+      },
+      {
+       "id": "tr",
+       "label": "Truncate, write",
+       "sub": "141.7 MB",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Cut in 30 s?",
+       "kind": "decision"
+      },
+      {
+       "id": "safe",
+       "label": "Whole on disk",
+       "kind": "action"
+      },
+      {
+       "id": "short",
+       "label": "Short or empty file",
+       "kind": "action"
+      },
+      {
+       "id": "stop",
+       "label": "Island stops",
+       "sub": "load refuses",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Next segment",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "tr"
+      },
+      {
+       "from": "tr",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "safe",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "short",
+       "label": "yes"
+      },
+      {
+       "from": "short",
+       "to": "stop"
+      },
+      {
+       "from": "safe",
+       "to": "e"
+      },
+      {
+       "from": "stop",
+       "to": "e"
+      }
+     ],
+     "formulas": [
+      [
+       "p ≈ 30 s ÷ 32 min ≈ 1/64",
+       "a cut lands in the exposed half-minute"
+      ],
+      [
+       "282,400 − 279,800 = 2,600",
+       "generations back to the fallback: about 14 hours"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. What Needs a Person",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What needs a person",
+     "caption": "UML use cases of Section V: six proposals, for crucible's save, the Timeline's colors and clock, and Paul's checks on calber.",
+     "system": "proposals, none built",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "crucible",
+       "label": "crucible",
+       "side": "right"
+      },
+      {
+       "id": "tl",
+       "label": "the Timeline",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "root",
+       "label": "Root checks: SMART"
+      },
+      {
+       "id": "fw",
+       "label": "Put settings back"
+      },
+      {
+       "id": "debris",
+       "label": "Remove the debris"
+      },
+      {
+       "id": "atomic",
+       "label": "Atomic checkpoint"
+      },
+      {
+       "id": "sent",
+       "label": "Sent back apart from failed"
+      },
+      {
+       "id": "clock",
+       "label": "Round the tooltip's clock"
+      }
+     ],
+     "links": [
+      [
+       "crucible",
+       "atomic"
+      ],
+      [
+       "tl",
+       "sent"
+      ],
+      [
+       "tl",
+       "clock"
+      ],
+      [
+       "paul",
+       "root"
+      ],
+      [
+       "paul",
+       "fw"
+      ],
+      [
+       "paul",
+       "debris"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The atomic checkpoint, proposed",
+     "caption": "UML sequence of the first proposal: write a temporary file, flush it to disk, keep the previous one, and rename over the checkpoint.",
+     "lifelines": [
+      {
+       "id": "cr",
+       "label": "crucible"
+      },
+      {
+       "id": "tmp",
+       "label": "island.state.tmp"
+      },
+      {
+       "id": "st",
+       "label": "island.state"
+      },
+      {
+       "id": "prev",
+       "label": "island.state.prev"
+      }
+     ],
+     "messages": [
+      {
+       "from": "cr",
+       "to": "tmp",
+       "label": "write 141.7 MB"
+      },
+      {
+       "from": "cr",
+       "to": "tmp",
+       "label": "fflush, fsync"
+      },
+      {
+       "from": "st",
+       "to": "prev",
+       "label": "keep the previous"
+      },
+      {
+       "from": "tmp",
+       "to": "st",
+       "label": "rename over"
+      },
+      {
+       "from": "st",
+       "to": "cr",
+       "label": "load",
+       "reply": true
+      },
+      {
+       "from": "prev",
+       "to": "cr",
+       "label": "fall back if damaged",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Limitations",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five limits",
+     "caption": "The limits: the cut's minute rests on ext4's timings, the causes look alike, the generations are estimated, CSM is inferred, one power-off unexplained.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Cut from ext4's timings"
+      },
+      {
+       "icon": "plug",
+       "label": "Mains, strip or supply?"
+      },
+      {
+       "icon": "chart",
+       "label": "Generations: estimated"
+      },
+      {
+       "icon": "gear",
+       "label": "CSM: inferred"
+      },
+      {
+       "icon": "power",
+       "label": "08:29 power-off: why?"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What would narrow each limit",
+     "caption": "What bears on each limit: other writes only narrow the window, Paul's account is mains, and the BIOS screen would settle CSM.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Other writes: narrower only"
+      },
+      {
+       "icon": "person",
+       "label": "Paul's account: mains"
+      },
+      {
+       "icon": "gear",
+       "label": "BIOS screen: settles CSM"
+      },
+      {
+       "icon": "document",
+       "label": "Lost output: overwritten"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Future Work",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Future work",
+     "caption": "Future work: an atomic checkpoint, a daily copy of each island to the Mac, a machine-lost mark, and a UPS for calber.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Atomic checkpoint"
+      },
+      {
+       "icon": "laptop",
+       "label": "Daily copy to the Mac"
+      },
+      {
+       "icon": "flag",
+       "label": "Machine-lost mark"
+      },
+      {
+       "icon": "battery",
+       "label": "A UPS for calber"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The future work, as parts",
+     "caption": "UML components of the future work: a UPS tells the keeper it is on battery, the keeper shuts calber down, and states copy to the Mac.",
+     "system": "proposed, not built",
+     "parts": [
+      {
+       "id": "ups",
+       "label": "a UPS",
+       "sub": "on battery"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper"
+      },
+      {
+       "id": "calber",
+       "label": "calber",
+       "sub": "island state"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "sub": "a daily copy"
+      },
+      {
+       "id": "tl",
+       "label": "the Timeline",
+       "sub": "machine lost"
+      }
+     ],
+     "links": [
+      {
+       "from": "ups",
+       "to": "keeper",
+       "label": "on battery"
+      },
+      {
+       "from": "keeper",
+       "to": "calber",
+       "label": "clean shutdown"
+      },
+      {
+       "from": "calber",
+       "to": "mac",
+       "label": "state, daily"
+      },
+      {
+       "from": "keeper",
+       "to": "tl",
+       "label": "machine lost"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "left twelve files whose names and times reached the disk but whose contents never did.",
+   "note": "Section III.A counts the trial file and all twelve files of the census folder, every one 0 bytes, and Section III.E lists them as thirteen 0-byte files: one trial file and twelve in the folder make thirteen, not twelve."
+  },
+  {
+   "find": "read 136.3 to 144.1 W at 100% busy",
+   "note": "Table III.A has two samples inside segment 3341 outside this range: 21.2 W at 0% busy at 07:14:09, while the segment loaded, and 85.0 W at 100% busy at 07:19:39."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "calber's own disk dates the cut more closely",
+   "done": "what calber was doing at the cut",
+   "next": "how the fleet picked up again",
+   "icon": "loop"
+  },
+  {
+   "after": "calber keeps its clock in UTC",
+   "done": "what was read, in one time zone",
+   "next": "what could not be read",
+   "icon": "lock"
+  },
+  {
+   "after": "calber's disk records the cut",
+   "done": "calber's own disk dates the cut",
+   "next": "why the keeper heard it late",
+   "icon": "network"
+  },
+  {
+   "after": "The key under the hour zoom says so",
+   "done": "the orange bar is segment 3341",
+   "next": "what the color cannot tell",
+   "icon": "eye"
+  },
+  {
+   "after": "The clock is a small fault of its own",
+   "done": "a sliding window and an early clock",
+   "next": "the one true repaint",
+   "icon": "clock"
+  }
+ ],
+ "update": "Later on 7 November, Paul set XMP Profile 1, which brought the memory from 2400 to its rated 3200 MT/s at 1.35 V (*Memory at Its Rated Speed*, 7 November 2026). He then flashed BIOS F15: a check from Linux found CSM still on, as Section III.G inferred, and he turned it off; the boot list fell from ten entries to two, and the firmware TPM now reads on, F15's default (*F15 on calber*, 7 November 2026). The checklist that Section V names, calber-todo.md, was folded into docs/plan.md on 4 December and removed: the root checks are K5 and CB1, the BIOS visit and the UPS are under K7, and the leftover files are CB6. In that plan the atomic checkpoint (Q5) and \"sent back\" drawn apart from \"failed\", with the tooltip's clock (Q3), are still to be built."
+}

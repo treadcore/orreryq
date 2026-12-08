@@ -1,0 +1,496 @@
+[
+ {
+  "after": "He means the black stretch on both calber lanes",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The black stretch",
+    "caption": "He means the black stretch on both calber lanes: the time between the cut and the repair.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "The power cut"
+     },
+     {
+      "icon": "eye",
+      "label": "Black on both lanes"
+     },
+     {
+      "icon": "wrench",
+      "label": "Until the repair"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "the queue's `events.jsonl`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three boots read",
+    "caption": "calber's journal was read for three boots: the one that lost power, a two-minute boot at 08:28, and the boot that came back.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "Boot -2: lost power"
+     },
+     {
+      "icon": "clock",
+      "label": "Boot -1: two minutes"
+     },
+     {
+      "icon": "check",
+      "label": "Boot 0: came back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "calber keeps its clock in UTC",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two clocks, one zone",
+    "caption": "calber keeps its clock in UTC and the fleet's records use the Mac's PST, eight hours behind; every time here is PST.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "calber: UTC"
+     },
+     {
+      "icon": "laptop",
+      "label": "The Mac: PST"
+     },
+     {
+      "icon": "clock",
+      "label": "Eight hours apart"
+     },
+     {
+      "icon": "check",
+      "label": "Every time: PST"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "calber's disk records the cut in the files",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Names saved, contents lost",
+    "caption": "The trial file and all twelve files of the census folder exist with correct names and times, and every one of them is 0 bytes.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Files created"
+     },
+     {
+      "icon": "disk",
+      "label": "Names, times: on disk"
+     },
+     {
+      "icon": "cross",
+      "label": "Contents: 0 bytes"
+     },
+     {
+      "icon": "power",
+      "label": "Power gone first"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The disk's timers, in seconds",
+    "caption": "A file's name and times reach the disk within 5 seconds; its data only after 30 seconds dirty, checked every 5.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "journal\ncommit",
+      "value": 5
+     },
+     {
+      "label": "data\nexpiry",
+      "value": 30
+     },
+     {
+      "label": "expiry\ncheck",
+      "value": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The keeper heard about the cut late",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Heard late, both at once",
+    "caption": "Every ssh to calber shares one connection; after up to 90 seconds of silence it gave up, and both jobs went back on the queue.",
+    "panels": [
+     {
+      "icon": "network",
+      "label": "One shared connection"
+     },
+     {
+      "icon": "clock",
+      "label": "Up to 90 s"
+     },
+     {
+      "icon": "cross",
+      "label": "ssh exits 255"
+     },
+     {
+      "icon": "queue",
+      "label": "Both jobs sent back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The key under the hour zoom says so",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One CUDA job, two attempts",
+    "caption": "The orange-red bar is the CUDA job of segment 3341; calber's GPU never ran anything else.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Segment 3341"
+     },
+     {
+      "icon": "flag",
+      "label": "07:12: sent back"
+     },
+     {
+      "icon": "loop",
+      "label": "08:35: running"
+     },
+     {
+      "icon": "check",
+      "label": "Nothing else ran"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The color cannot say which of the two endings happened",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Which ending? The events say",
+    "caption": "The color cannot say which of the two endings happened; the events can: this one was sent back for host unreachable.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Red: either ending"
+     },
+     {
+      "icon": "list",
+      "label": "The events know"
+     },
+     {
+      "icon": "network",
+      "label": "Here: host unreachable"
+     },
+     {
+      "icon": "cross",
+      "label": "A failure: exit code"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "From the logs, a mains cut",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three causes, one look",
+    "caption": "From the logs, a mains cut, a tripped strip or breaker, and a supply that switched itself off all look the same.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "Mains cut"
+     },
+     {
+      "icon": "lightning",
+      "label": "Strip or breaker"
+     },
+     {
+      "icon": "power",
+      "label": "Supply off"
+     },
+     {
+      "icon": "person",
+      "label": "Paul's reading: mains"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Nothing in the past was rewritten",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A sliding window",
+    "caption": "Nothing in the past was rewritten between the two pictures: the window slides, and the job at its edge shrinks.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Six-hour window"
+     },
+     {
+      "icon": "arrow",
+      "label": "Slides forward"
+     },
+     {
+      "icon": "chart",
+      "label": "Edge job shrinks"
+     },
+     {
+      "icon": "check",
+      "label": "Past unchanged"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The clock is a small fault of its own",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A minute early",
+    "caption": "The tooltip's clock drops the planner's seconds and truncates, so a start time reads up to a minute early.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Started 07:13:08"
+     },
+     {
+      "icon": "cross",
+      "label": "Seconds dropped"
+     },
+     {
+      "icon": "arrow",
+      "label": "Truncated"
+     },
+     {
+      "icon": "eye",
+      "label": "Reads 07:12"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**There is one true repaint after the fact.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The one true repaint",
+    "caption": "A bar's color depends on how the job ended: running until 07:27:50, the alarm color after, and the arrow with the rerun at 08:36.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Running: island's color"
+     },
+     {
+      "icon": "power",
+      "label": "07:27:50: sent back"
+     },
+     {
+      "icon": "flag",
+      "label": "Redrawn: alarm color"
+     },
+     {
+      "icon": "arrow",
+      "label": "08:36: arrow to rerun"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The black on both calber rows",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Black: no job ran",
+    "caption": "The black is the background where no job ran: to 08:36:15 on the GPU lane and to 08:36:28 on the CPU lane.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Background, not a color"
+     },
+     {
+      "icon": "gpu",
+      "label": "GPU lane: to 08:36:15"
+     },
+     {
+      "icon": "cpu",
+      "label": "CPU lane: to 08:36:28"
+     },
+     {
+      "icon": "chart",
+      "label": "Fleet watts drop"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The rerun is not a copy of the lost attempt.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Same point, new run",
+    "caption": "The rerun reads the same checkpoint with the same seed, but its two champions come fresh from the Mac: a new run from the same point.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Same checkpoint"
+     },
+     {
+      "icon": "dice",
+      "label": "Same seed: 8275"
+     },
+     {
+      "icon": "mail",
+      "label": "Fresh champions"
+     },
+     {
+      "icon": "loop",
+      "label": "A new run"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "From power back to work was 23 seconds",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Back to work",
+    "caption": "Once Ubuntu was up, the keeper's lanes took calber at once: 23 seconds from the boot to host back.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "Up: 08:35:48"
+     },
+     {
+      "icon": "check",
+      "label": "Host back: 08:36:11"
+     },
+     {
+      "icon": "gpu",
+      "label": "3341: 08:36:15"
+     },
+     {
+      "icon": "cpu",
+      "label": "w13686: 08:36:32"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "So the clear reset setup's own choices",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Reset, and kept",
+    "caption": "The clear reset the TPM, SGX and probably CSM to Gigabyte's defaults, and left the boot list and the clock alone.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "TPM, SGX: off"
+     },
+     {
+      "icon": "gear",
+      "label": "CSM: probably on"
+     },
+     {
+      "icon": "list",
+      "label": "Boot list: kept"
+     },
+     {
+      "icon": "clock",
+      "label": "Clock: kept"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The TPM, unused",
+    "caption": "Nothing on calber uses the TPM, and the guide does not mention the TPM or SGX, so the companion report adds them.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Nothing uses the TPM"
+     },
+     {
+      "icon": "disk",
+      "label": "EX900: not opened"
+     },
+     {
+      "icon": "book",
+      "label": "Companion adds them"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**An atomic checkpoint (crucible).**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Clearer colors, a true clock",
+    "caption": "The bar could be hollow for sent back and solid for failed, and the tooltip's clock could round, so 07:13:08 reads 07:13.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Hollow: sent back"
+     },
+     {
+      "icon": "cross",
+      "label": "Solid: failed"
+     },
+     {
+      "icon": "clock",
+      "label": "07:13:08 reads 07:13"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "For Paul's hands",
+    "caption": "The root checks need Paul's password, CSM and XMP are the settings to put back first, and the debris is optional.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Root: SMART, NVMe"
+     },
+     {
+      "icon": "gear",
+      "label": "CSM, XMP first"
+     },
+     {
+      "icon": "disk",
+      "label": "Debris: optional"
+     }
+    ]
+   }
+  ]
+ }
+]
