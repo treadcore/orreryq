@@ -390,6 +390,16 @@
   "page_built": "2026-12-08 10:55",
   "ready": true
  },
+ "copal-lab": {
+  "lines": {
+   "blocks": 170,
+   "films": 34,
+   "spoken": 164,
+   "words": 7751
+  },
+  "page": "copal-forms/docs/copal-lab-lab-report.html",
+  "page_built": "2026-12-08 10:59"
+ },
  "copal-machines": {
   "check": {
    "ok": true,
@@ -1672,10 +1682,11 @@
    "blocks": 251,
    "films": 48,
    "spoken": 250,
-   "words": 12446
+   "words": 12311
   },
   "page": "treadcore-forms/documentation/treadcore-deployables-lab-report.html",
-  "page_built": "2026-12-08 10:55"
+  "page_built": "2026-12-08 10:58",
+  "ready": true
  },
  "treadcore-fleet": {
   "lines": {
