@@ -1,0 +1,377 @@
+[
+ {
+  "after": "**A trial on the clock.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One map, twelve generations",
+    "caption": "The film lays twelve generations over one map from one start: six old in blue, six new in red, green for a new one that beats every old.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Same map, same start"
+     },
+     {
+      "icon": "tank",
+      "label": "Six old, blue"
+     },
+     {
+      "icon": "tank",
+      "label": "Six new, red"
+     },
+     {
+      "icon": "star",
+      "label": "Green beats every old"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Beside the map",
+    "caption": "Down the left runs the followed net: its senses round the hull, its two layers, its decisions; a board and a clock beside.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Senses round the hull"
+     },
+     {
+      "icon": "net",
+      "label": "Two layers of 48"
+     },
+     {
+      "icon": "list",
+      "label": "A board of stages"
+     },
+     {
+      "icon": "clock",
+      "label": "A clock from 30"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The yardstick, as a fixed opponent.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The yardstick breaks the tie",
+    "caption": "Every duel meets the same scripted tank from the same start; all win 16 of 16 from M0043 on, so the seconds a win takes decide.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "One scripted opponent"
+     },
+     {
+      "icon": "dice",
+      "label": "The same start"
+     },
+     {
+      "icon": "trophy",
+      "label": "16 of 16 for all"
+     },
+     {
+      "icon": "clock",
+      "label": "Seconds break the tie"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why vest.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Pay over a 900 s game",
+    "caption": "Before vesting, a base traded every 30 seconds pays each side about 465; one defended all game pays about 205.",
+    "unit": "points",
+    "bars": [
+     {
+      "label": "traded every 30 s",
+      "value": 465,
+      "note": "each side"
+     },
+     {
+      "label": "defended all game",
+      "value": 205
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Vesting at the even point",
+    "caption": "A capture pays 25 and a hold 2 every 10 seconds, so the even point is 125 seconds, and a capture vests only once held that long.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "A capture pays 25"
+     },
+     {
+      "icon": "clock",
+      "label": "Hold: 2 a 10 s"
+     },
+     {
+      "icon": "scale",
+      "label": "Even at 125 s"
+     },
+     {
+      "icon": "lock",
+      "label": "Vest: paid when held"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The house is not taken.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why the house stands",
+    "caption": "The learner reaches the gate and fires once or twice, the castle tank takes the shells, and the stage's 45 seconds run out.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "At the gate, 7 to 9 tiles"
+     },
+     {
+      "icon": "shield",
+      "label": "Castle tank takes shells"
+     },
+     {
+      "icon": "flag",
+      "label": "The pillbox stays whole"
+     },
+     {
+      "icon": "clock",
+      "label": "45 seconds run out"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The hull's test: a waypoint is one the whole hull",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The mend, in three steps",
+    "caption": "The whole hull must reach a waypoint; a pressed tank is asked only that its room grow; the smooth line comes first.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "The whole hull reaches"
+     },
+     {
+      "icon": "arrow",
+      "label": "Pressed: room must grow"
+     },
+     {
+      "icon": "map",
+      "label": "Smooth line first"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Speed through turns",
+    "caption": "Tiles a second through the turns: the best cell alone was slower, and the latest route the fastest of any.",
+    "unit": "tiles/s",
+    "bars": [
+     {
+      "label": "main",
+      "value": 0.77
+     },
+     {
+      "label": "where it stands",
+      "value": 1.59
+     },
+     {
+      "label": "best cell alone",
+      "value": 0.91
+     },
+     {
+      "label": "latest",
+      "value": 2.34
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The gauntlet caught what the pac-maze hid.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two passes to hold every file",
+    "caption": "The first route broke the trees and M0, the way out broke the narrow mazes, the tiers left the trees, and the second pass held all.",
+    "panels": [
+     {
+      "icon": "bug",
+      "label": "First: F2 and M0 break"
+     },
+     {
+      "icon": "cross",
+      "label": "Way out: narrow mazes"
+     },
+     {
+      "icon": "map",
+      "label": "Tiers: trees still worse"
+     },
+     {
+      "icon": "check",
+      "label": "Second pass: all 24"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "F3, the lurker in the trees",
+    "caption": "F3's share on main, after the first mend and after the second pass: 0.42 against main's 0.31 is within the noise.",
+    "unit": "share",
+    "bars": [
+     {
+      "label": "main",
+      "value": 0.31
+     },
+     {
+      "label": "first mend",
+      "value": 0.03
+     },
+     {
+      "label": "second pass",
+      "value": 0.42
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Proved, first: the switches off.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The switches off, proved",
+    "caption": "With CLEARANCE off, and with NEAR on, crucible on the branch gives every gauntlet file and the K3 trace bit for bit what main gives.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "CLEARANCE off"
+     },
+     {
+      "icon": "eye",
+      "label": "NEAR on too"
+     },
+     {
+      "icon": "list",
+      "label": "24 files and K3"
+     },
+     {
+      "icon": "check",
+      "label": "Bit for bit main"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**NEAR, the closest radius.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Seven senses for the corners",
+    "caption": "Five whiskers over the front half and the route's next bend, its turn and distance: seven new senses.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Five whiskers ahead"
+     },
+     {
+      "icon": "arrow",
+      "label": "The next bend"
+     },
+     {
+      "icon": "target",
+      "label": "Its turn, distance"
+     },
+     {
+      "icon": "brain",
+      "label": "Old nets: zeros"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Two nets in 48 KB",
+    "caption": "Two nets of 74 inputs need 49,968 bytes, more than 48 KB; 71 inputs need 48,816, the most that fit.",
+    "unit": "bytes",
+    "bars": [
+     {
+      "label": "74 inputs",
+      "value": 49968
+     },
+     {
+      "label": "71 inputs",
+      "value": 48816
+     }
+    ],
+    "ref": {
+     "value": 49152,
+     "label": "48 KB"
+    }
+   }
+  ]
+ },
+ {
+  "after": "**A GPU champion at treadcore's wheel.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A GPU champion in treadcore",
+    "caption": "M0020, M0054 and M0083 each play two minutes of treadcore against its rule bot without a crash, but none goes far or fires.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "Three champions"
+     },
+     {
+      "icon": "clock",
+      "label": "1,200 moves, no crash"
+     },
+     {
+      "icon": "map",
+      "label": "Not past 10 tiles"
+     },
+     {
+      "icon": "cross",
+      "label": "Never fires"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Where the fault is",
+    "caption": "The fault is in turning crucible's continuous steering into treadcore's point-to-point Moves.",
+    "panels": [
+     {
+      "icon": "wave",
+      "label": "Continuous steering"
+     },
+     {
+      "icon": "pin",
+      "label": "Point-to-point Moves"
+     },
+     {
+      "icon": "arrow",
+      "label": "Near waypoint passed"
+     },
+     {
+      "icon": "loop",
+      "label": "Turn laid too short"
+     }
+    ]
+   }
+  ]
+ }
+]

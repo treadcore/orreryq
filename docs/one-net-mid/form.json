@@ -1,0 +1,1481 @@
+{
+ "name": "one-net-mid",
+ "category": "the-brain",
+ "series_title": "Halfway to One Net: Walls and Parity",
+ "one_line": "How a timed trial told the generations apart, how a route that asks for the whole hull's room took the tanks off the walls, and how one net's weights came to drive both crucible and treadcore.",
+ "prereqs": [
+  "full-card",
+  "round-corner",
+  "economy"
+ ],
+ "keywords": [
+  "neuroevolution",
+  "timed trial",
+  "motion planning",
+  "configuration space",
+  "reward shaping",
+  "parity testing",
+  "CUDA and Rust",
+  "shared memory"
+ ],
+ "tldr": "A route that asks for the whole hull's room cut the time the tanks spent pressed on walls from 69.0 seconds a run to 3.3 and holds all 24 gauntlet files against main, and the same weights give the same answers on the GPU and the CPU to 2.83e-7. A GPU champion now drives a treadcore tank, though it does not yet fight.",
+ "question": "Halfway to one net, what has been built and proved: can a timed trial tell the generations apart, can the route keep the tanks off the walls, and can the same weights drive a tank on the GPU and on the CPU?",
+ "summary": "On 3 December, twelve generations of the GPU's maze home were played side by side. Since M0024 nearly every generation passes all 96 footage runs, so a 30-second timed trial on one map from one seed, and the yardstick head to head counted in seconds to the win (M0082 fastest, 11.2 s), tell them apart. Three Pac-Man maps and the game's economy came into crucible: shells, depots, ore, pellets, a pillbox raised by deliveries, and captures that vest after 125 seconds; the generations fetch the refugees, bring them home and deliver eight ore, but none takes the house. The films showed the best tanks pressed on walls for 44 to 66 seconds of 120, steered by the rules' route with the net's gate shut 93 to 98% of the time. A route that asks for the whole hull's room, from where the tank stands, cut pressed time from 69.0 seconds a run to 3.3; the gauntlet caught two regressions on the way, and the final route holds all 24 files against main, a mean share of 0.844 against 0.840. The forward pass agrees on the GPU and the CPU to 2.83e-7 over 1,000 inputs, and crucible's senses, route and rules run in Rust on treadcore's map: M0020, M0054 and M0083 each play 1,200 moves of a treadcore game without a crash, though none goes more than 10 tiles from its start or fires. The branch was merged to treadcore main, and the brain's version 2 declared.",
+ "passes": [
+  {
+   "text": "Our computers play a game where little tanks drive through mazes, and every day they make new tank brains. Almost every brain now passes every test, so the tests could not say which one is best. So we raced them: twelve brains on the same map at the same time, old ones blue, new ones red, and a new one green when it beats all the old ones. The race showed a problem: the tanks kept rubbing on walls and getting stuck at corners. The helper that picks the tank's next spot only checked whether a thin line fit, not the whole wide tank. Now it checks the whole tank, and the tanks stopped getting stuck. And one brain can now drive a tank in both of our games, the fast one on the graphics card and the big one on an ordinary computer. It drives there, but it does not fight yet.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Halfway to one net, as a picture",
+     "caption": "The big picture: twelve brains race on one map, the tanks come off the walls, and one brain drives in both games.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Twelve brains race"
+      },
+      {
+       "icon": "tank",
+       "label": "Stuck on the walls"
+      },
+      {
+       "icon": "wrench",
+       "label": "Check the whole tank"
+      },
+      {
+       "icon": "brain",
+       "label": "One brain, two games"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "One brain, two games",
+     "caption": "A second picture: the same brain drives on the graphics card and in the game on an ordinary computer, but does not fight yet.",
+     "panels": [
+      {
+       "icon": "brain",
+       "label": "One set of weights"
+      },
+      {
+       "icon": "gpu",
+       "label": "Drives on the card"
+      },
+      {
+       "icon": "cpu",
+       "label": "Drives in treadcore"
+      },
+      {
+       "icon": "cross",
+       "label": "Does not fight yet"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Two programs share the work: crucible breeds tank brains, small nets, on the fleet's graphics cards, and treadcore is the game they are meant to play. Since M0024 nearly every generation passes every footage test, so orrery's gen_trial.py builds crucible on a GPU island and plays twelve generations on one map from one start for 30 seconds, and against the yardstick, a fixed scripted tank, counting the seconds to each win. Three Pac-Man maps brought the game's economy into crucible: shells, depots, ore, pellets, and captures that pay only once held. The films showed the best tanks pressed on walls for 44 to 66 seconds of 120: the rules' route was steering, and it chose waypoints the tank's hull could not reach. The mended route asks for the whole hull's room, and the full gauntlet of 24 files caught two regressions before it was kept. And the same weights give the same answers in CUDA and in Rust.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the trials and the one net",
+     "caption": "UML use cases, the outside: Paul, orrery's trial, the GPU islands and treadcore, and what each uses the work for.",
+     "system": "crucible and treadcore, 3 December",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "trial",
+       "label": "gen_trial.py",
+       "side": "left"
+      },
+      {
+       "id": "isl",
+       "label": "the GPU islands",
+       "side": "right"
+      },
+      {
+       "id": "tc",
+       "label": "treadcore",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "film",
+       "label": "Film the generations"
+      },
+      {
+       "id": "time",
+       "label": "Time a 30 s trial"
+      },
+      {
+       "id": "yard",
+       "label": "Duel the yardstick"
+      },
+      {
+       "id": "gaunt",
+       "label": "Run the 24-file gauntlet"
+      },
+      {
+       "id": "train",
+       "label": "Breed the nets"
+      },
+      {
+       "id": "play",
+       "label": "Play a GPU champion"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "film"
+      ],
+      [
+       "trial",
+       "time"
+      ],
+      [
+       "trial",
+       "yard"
+      ],
+      [
+       "isl",
+       "gaunt"
+      ],
+      [
+       "isl",
+       "train"
+      ],
+      [
+       "tc",
+       "play"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a film to the merge, 3 December",
+     "caption": "UML activity, one level in: the trial, the maps that pay, the walls, the route mended until every gauntlet file holds, then one net.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A film is asked",
+       "kind": "start"
+      },
+      {
+       "id": "a1",
+       "label": "Time 12 generations",
+       "sub": "30 s, one seed",
+       "kind": "action"
+      },
+      {
+       "id": "a2",
+       "label": "Pac-Man maps that pay",
+       "sub": "P1 to P3",
+       "kind": "action"
+      },
+      {
+       "id": "a3",
+       "label": "Films show the walls",
+       "sub": "44 to 66 s of 120",
+       "kind": "action"
+      },
+      {
+       "id": "a4",
+       "label": "Route asks the hull's room",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "All 24 files hold?",
+       "kind": "decision"
+      },
+      {
+       "id": "a5",
+       "label": "One net: GPU = CPU",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Merged to main",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "a3"
+      },
+      {
+       "from": "a3",
+       "to": "a4"
+      },
+      {
+       "from": "a4",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "a4",
+       "label": "no: mend"
+      },
+      {
+       "from": "d",
+       "to": "a5",
+       "label": "yes"
+      },
+      {
+       "from": "a5",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The old route took a waypoint w whenever a line of no width reached it. The mend asks that min d(p) ≥ r on the path to w, where d(p) is the distance from a point p to the nearest wall or pillar and r is the tank's radius, plus a margin past the first tiles; a pressed tank's room may only grow. Pressed time fell from 69.0 to 3.3 s a run. A capture vests at V = C / h = 25 / 0.2 = 125 s, where C is its pay and h the hold's pay a second. Two nets of n inputs take B = 8 × (48 × n + 2,694) bytes of shared memory, 4-byte weights twice over, and B ≤ 49,152 gives n ≤ 71. Parity is the largest gap ε between y, crucible's output on the GPU, and z, onenet.rs's on the CPU, over 1,000 inputs: ε = 2.83e-7, under a bar of 1e-5.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One spec, two targets, one weights file",
+     "caption": "UML components, two levels in: the spec, crucible on the GPU, the Rust brain on the CPU, the shared weights file and the game.",
+     "system": "the one net, 3 December",
+     "parts": [
+      {
+       "id": "spec",
+       "label": "net-spec.toml",
+       "sub": "186 inputs, the union"
+      },
+      {
+       "id": "w",
+       "label": "TCNET2",
+       "sub": "one weights file"
+      },
+      {
+       "id": "cru",
+       "label": "crucible",
+       "sub": "CUDA, GPU islands"
+      },
+      {
+       "id": "one",
+       "label": "onenet.rs",
+       "sub": "Rust, the CPU"
+      },
+      {
+       "id": "brain",
+       "label": "OneNetBrain",
+       "sub": "senses, rules"
+      },
+      {
+       "id": "game",
+       "label": "treadcore game",
+       "sub": "1,200 moves, no crash"
+      }
+     ],
+     "links": [
+      {
+       "from": "spec",
+       "to": "cru",
+       "label": "the spec"
+      },
+      {
+       "from": "spec",
+       "to": "one",
+       "label": "the spec"
+      },
+      {
+       "from": "w",
+       "to": "cru",
+       "label": "reads"
+      },
+      {
+       "from": "one",
+       "to": "brain",
+       "label": "forward pass"
+      },
+      {
+       "from": "brain",
+       "to": "game",
+       "label": "Moves"
+      }
+     ],
+     "formulas": [
+      [
+       "ε = max |y − z| = 2.83e-7",
+       "GPU against CPU over 1,000 inputs; bar 1e-5"
+      ],
+      [
+       "V = C / h = 25 / 0.2 = 125 s",
+       "a capture vests once held that long"
+      ],
+      [
+       "B = 8 × (48n + 2,694) ≤ 49,152",
+       "two nets of n inputs in 48 KB: n ≤ 71"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The mended route, asked in tiers",
+     "caption": "UML sequence, the innermost level: each step the route asks the hull's test in tiers, and the old route answers only last.",
+     "lifelines": [
+      {
+       "id": "tank",
+       "label": "the tank"
+      },
+      {
+       "id": "route",
+       "label": "the route"
+      },
+      {
+       "id": "hull",
+       "label": "the hull's test"
+      },
+      {
+       "id": "old",
+       "label": "the old route"
+      }
+     ],
+     "messages": [
+      {
+       "from": "tank",
+       "to": "route",
+       "label": "where next?"
+      },
+      {
+       "from": "route",
+       "to": "hull",
+       "label": "tier 1: hull and margin?"
+      },
+      {
+       "from": "hull",
+       "to": "route",
+       "label": "none clear",
+       "reply": true
+      },
+      {
+       "from": "route",
+       "to": "hull",
+       "label": "tier 2: the hull alone?"
+      },
+      {
+       "from": "hull",
+       "to": "route",
+       "label": "none clear",
+       "reply": true
+      },
+      {
+       "from": "route",
+       "to": "old",
+       "label": "the last fallback"
+      },
+      {
+       "from": "old",
+       "to": "route",
+       "label": "line of no width",
+       "reply": true
+      },
+      {
+       "from": "route",
+       "to": "tank",
+       "label": "the waypoint",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "min d(p) ≥ r + m",
+       "clearance on the path: radius r, margin m"
+      ],
+      [
+       "pressed: d must grow",
+       "a pressed tank only leaves the wall"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "What was measured: the trials of 3 December, each played on a GPU island by gen_trial.py from one seed, so run k is the same start for every generation. Trial 0002 timed twelve generations, six old and six new, for 30 seconds on four maps, eight runs each, and in 16 duels each against the yardstick. On the pac-maze, trials 0003 to 0009 played the same twelve generations eight times for 120 seconds under five versions of the route, and counted the seconds each run spent pressed on a wall, the stages reached and the speed through turns; Table III gives their means, from the report's data file, read at 14:30. The gauntlet reads played every one of crucible's 24 files 64 times against main, first on calber and then on whitewolf. The forward pass was compared over 1,000 inputs on boburner's GTX 1070 Ti and on the Mac.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Pressed on walls, main (trial 0003)",
+     "69.0 s a run"
+    ],
+    [
+     "Pressed on walls, from where it stands (trial 0006)",
+     "3.3 s a run"
+    ],
+    [
+     "Pressed on walls, the latest route (trial 0009)",
+     "7.7 s a run; 2.34 tiles/s through turns"
+    ],
+    [
+     "The latest route against main, 24 files, 64 runs each (whitewolf)",
+     "23 files exact; mean share 0.844 against 0.840"
+    ],
+    [
+     "F3, the lurker in the trees",
+     "0.31 on main, 0.42 on the branch"
+    ],
+    [
+     "GPU against CPU, the forward pass, 1,000 inputs",
+     "2.83e-7 at worst (the bar 1e-5)"
+    ],
+    [
+     "Two nets in 48 KB of shared memory",
+     "74 inputs 49,968 bytes; 71 inputs 48,816"
+    ],
+    [
+     "The yardstick, M0043 on",
+     "16 of 16; M0082 fastest, 11.2 s a win"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Seconds pressed on walls, a 120 s run",
+    "caption": "Test data: the mean seconds a run pressed on a wall, twelve generations on the pac-maze, for each version of the route.",
+    "unit": "s a run",
+    "bars": [
+     {
+      "label": "main, 0003",
+      "value": 69.0
+     },
+     {
+      "label": "hull's test, 0004",
+      "value": 41.5
+     },
+     {
+      "label": "where it stands, 0006",
+      "value": 3.3
+     },
+     {
+      "label": "best cell alone, 0007",
+      "value": 2.2
+     },
+     {
+      "label": "latest, 0009",
+      "value": 7.7,
+      "note": "fastest turns"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "A capture's pay over a 900 s game",
+    "caption": "A simulation: the game's pay rules run forward over 900 seconds, for a base defended all game and one traded every 30 seconds.",
+    "x_label": "seconds into the game",
+    "y_label": "pay to one side",
+    "series": [
+     {
+      "label": "defended all game",
+      "points": [
+       [
+        0,
+        25
+       ],
+       [
+        150,
+        55
+       ],
+       [
+        300,
+        85
+       ],
+       [
+        450,
+        115
+       ],
+       [
+        600,
+        145
+       ],
+       [
+        750,
+        175
+       ],
+       [
+        900,
+        205
+       ]
+      ]
+     },
+     {
+      "label": "traded every 30 s",
+      "points": [
+       [
+        0,
+        25
+       ],
+       [
+        150,
+        93
+       ],
+       [
+        300,
+        155
+       ],
+       [
+        450,
+        248
+       ],
+       [
+        600,
+        310
+       ],
+       [
+        750,
+        403
+       ],
+       [
+        900,
+        465
+       ]
+      ]
+     },
+     {
+      "label": "traded, vest 125 s",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        150,
+        18
+       ],
+       [
+        300,
+        30
+       ],
+       [
+        450,
+        48
+       ],
+       [
+        600,
+        60
+       ],
+       [
+        750,
+        78
+       ],
+       [
+        900,
+        90
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured means in Table III. Fig. T2 is a simulation: the pay rules the report states, run forward over a 900-second game. A capture pays C = 25, and a held base h = 0.2 a second, 2 every 10 seconds. A side that trades its base every 30 seconds captures 15 times and holds for 450 seconds, so its pay is P = 15 × C + 450 × h = 375 + 90 = 465 by the end; a base defended all game earns P = C + 900 × h = 25 + 180 = 205. With vest = 125 a capture pays only once held 125 seconds, so the trader's captures, each held 30 seconds, never pay, and it keeps only its 90 of hold, while the defended base still earns 205."
+ },
+ "sections": [
+  {
+   "heading": "I. What was asked",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked for, 3 December",
+     "caption": "The big picture of Section I: a film of the generations, a maze that pays, the tanks off the walls, the nets shown, one net.",
+     "panels": [
+      {
+       "icon": "film",
+       "label": "Film the generations"
+      },
+      {
+       "icon": "map",
+       "label": "A Pac-Man map"
+      },
+      {
+       "icon": "scale",
+       "label": "Pay for holding"
+      },
+      {
+       "icon": "tank",
+       "label": "Off the walls"
+      },
+      {
+       "icon": "net",
+       "label": "One net, both games"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The asks, in the order Paul made them",
+     "caption": "UML activity of the day's asks, in order: from a film of the generations to this lab report.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A film of generations",
+       "kind": "start"
+      },
+      {
+       "id": "a1",
+       "label": "A 30 s timed trial",
+       "kind": "action"
+      },
+      {
+       "id": "a2",
+       "label": "A Pac-Man map",
+       "kind": "action"
+      },
+      {
+       "id": "a3",
+       "label": "Pay for holding",
+       "kind": "action"
+      },
+      {
+       "id": "a4",
+       "label": "Off the walls",
+       "sub": "more sensors",
+       "kind": "action"
+      },
+      {
+       "id": "a5",
+       "label": "Show the nets",
+       "kind": "action"
+      },
+      {
+       "id": "a6",
+       "label": "One weights for both",
+       "kind": "action"
+      },
+      {
+       "id": "a7",
+       "label": "A backlog of prompts",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "This lab report",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "a3"
+      },
+      {
+       "from": "a3",
+       "to": "a4"
+      },
+      {
+       "from": "a4",
+       "to": "a5"
+      },
+      {
+       "from": "a5",
+       "to": "a6"
+      },
+      {
+       "from": "a6",
+       "to": "a7"
+      },
+      {
+       "from": "a7",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The generations, timed",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why pass and fail stopped measuring",
+     "caption": "The big picture of Section II: from M0024 on nearly all pass every test, so the clock and the seconds to a win tell them apart.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "From M0024: 96 of 96"
+      },
+      {
+       "icon": "cross",
+       "label": "Pass tells none apart"
+      },
+      {
+       "icon": "clock",
+       "label": "30 s on the clock"
+      },
+      {
+       "icon": "trophy",
+       "label": "Seconds to the win"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "How a trial is played and filmed",
+     "caption": "UML sequence: orrery's trial patches a copy of crucible, has a GPU island build and play it, and draws the film.",
+     "lifelines": [
+      {
+       "id": "gt",
+       "label": "gen_trial.py"
+      },
+      {
+       "id": "cp",
+       "label": "crucible's copy"
+      },
+      {
+       "id": "isl",
+       "label": "a GPU island"
+      },
+      {
+       "id": "film",
+       "label": "the film"
+      }
+     ],
+     "messages": [
+      {
+       "from": "gt",
+       "to": "cp",
+       "label": "add --trace-yardstick"
+      },
+      {
+       "from": "gt",
+       "to": "isl",
+       "label": "the copy, 12 generations"
+      },
+      {
+       "from": "isl",
+       "to": "cp",
+       "label": "build with the home's flags"
+      },
+      {
+       "from": "cp",
+       "to": "isl",
+       "label": "each map, one seed",
+       "reply": true
+      },
+      {
+       "from": "cp",
+       "to": "isl",
+       "label": "16 duels, the yardstick",
+       "reply": true
+      },
+      {
+       "from": "isl",
+       "to": "gt",
+       "label": "the traces",
+       "reply": true
+      },
+      {
+       "from": "gt",
+       "to": "film",
+       "label": "old blue, new red"
+      },
+      {
+       "from": "gt",
+       "to": "film",
+       "label": "green: beats every old"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The maze that pays, and the game's economy in crucible",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three maps in orrery's trial folder",
+     "caption": "The big picture of Section III: the pac-maze with its refugees, the pac-mine with pellets and ore, and the empty gun.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "P1: the pac-maze"
+      },
+      {
+       "icon": "box",
+       "label": "P2: pellets and ore"
+      },
+      {
+       "icon": "tank",
+       "label": "P3: the empty gun"
+      },
+      {
+       "icon": "house",
+       "label": "The house to take"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The economy in crucible's files",
+     "caption": "UML components of the economy: ore mined and hauled to the depot, shells from it, pellets eaten, and a pillbox raised by deliveries.",
+     "system": "crucible's economy, by treadcore's numbers",
+     "parts": [
+      {
+       "id": "ore",
+       "label": "ore deposit",
+       "sub": "4 ore in 6 s"
+      },
+      {
+       "id": "pel",
+       "label": "pellets",
+       "sub": "paid once"
+      },
+      {
+       "id": "tank",
+       "label": "the learner",
+       "sub": "8 ore at most"
+      },
+      {
+       "id": "depot",
+       "label": "home depot",
+       "sub": "shells, armor"
+      },
+      {
+       "id": "pill",
+       "label": "own pillbox",
+       "sub": "raised by ore"
+      }
+     ],
+     "links": [
+      {
+       "from": "ore",
+       "to": "tank",
+       "label": "mined"
+      },
+      {
+       "from": "pel",
+       "to": "tank",
+       "label": "eaten"
+      },
+      {
+       "from": "tank",
+       "to": "depot",
+       "label": "delivered"
+      },
+      {
+       "from": "depot",
+       "to": "tank",
+       "label": "rearms"
+      },
+      {
+       "from": "depot",
+       "to": "pill",
+       "label": "every N ore"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The walls",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What held the tanks on the walls",
+     "caption": "The big picture of Section IV: M0080 stuck at the east bar, the rules steering, a line of no width, and every graze halving speed.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "M0080: 170 steps stuck"
+      },
+      {
+       "icon": "lock",
+       "label": "Net's gate shut 93 to 98%"
+      },
+      {
+       "icon": "map",
+       "label": "A line of no width"
+      },
+      {
+       "icon": "clock",
+       "label": "Each graze halves speed"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A tank at a corner, before and after the mend",
+     "caption": "UML states of a tank at a corner: the old route grazes and the tank is pressed; the mend lets it leave only as its room grows.",
+     "states": [
+      {
+       "id": "d",
+       "label": "Driving",
+       "initial": true
+      },
+      {
+       "id": "g",
+       "label": "Grazing\na corner"
+      },
+      {
+       "id": "p",
+       "label": "Pressed\non a wall"
+      },
+      {
+       "id": "l",
+       "label": "Leaving\nthe wall",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "d",
+       "to": "g",
+       "label": "no-width line"
+      },
+      {
+       "from": "g",
+       "to": "p",
+       "label": "speed halved"
+      },
+      {
+       "from": "p",
+       "to": "l",
+       "label": "room must grow"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The senses round the hull",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the sensor projection draws",
+     "caption": "The big picture of Section V: twelve rays round the hull, the route's arrow, the three arcs ahead, and NEAR's whiskers.",
+     "panels": [
+      {
+       "icon": "sun",
+       "label": "12 rays, every 30°"
+      },
+      {
+       "icon": "arrow",
+       "label": "The route's arrow"
+      },
+      {
+       "icon": "wave",
+       "label": "Three arcs ahead"
+      },
+      {
+       "icon": "eye",
+       "label": "NEAR's whiskers, bend"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The net's inputs, block by block",
+     "caption": "UML components of the net: the world's senses, the maze's and NEAR's feed two layers of 48 and six outputs.",
+     "system": "a NEAR net, 71 inputs",
+     "parts": [
+      {
+       "id": "world",
+       "label": "world senses",
+       "sub": "55"
+      },
+      {
+       "id": "maze",
+       "label": "maze senses",
+       "sub": "9"
+      },
+      {
+       "id": "near",
+       "label": "NEAR senses",
+       "sub": "7: whiskers, bend"
+      },
+      {
+       "id": "l1",
+       "label": "layer 1",
+       "sub": "48 units"
+      },
+      {
+       "id": "l2",
+       "label": "layer 2",
+       "sub": "48 units"
+      },
+      {
+       "id": "out",
+       "label": "outputs",
+       "sub": "6, all named"
+      }
+     ],
+     "links": [
+      {
+       "from": "world",
+       "to": "l1"
+      },
+      {
+       "from": "maze",
+       "to": "l1"
+      },
+      {
+       "from": "near",
+       "to": "l1"
+      },
+      {
+       "from": "l1",
+       "to": "l2"
+      },
+      {
+       "from": "l2",
+       "to": "out"
+      }
+     ],
+     "formulas": [
+      [
+       "55 + 9 + 7 = 71 inputs",
+       "the world's, the maze's and NEAR's senses"
+      ],
+      [
+       "64 > 48 > 48 > 6",
+       "the hybrid's shape, read from the data"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. One net, two targets",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The plan: one spec, two targets, one election",
+     "caption": "UML components of the plan: one spec, one weights file, CUDA and Rust targets, and an election from both yardsticks.",
+     "system": "the one-net plan",
+     "parts": [
+      {
+       "id": "spec",
+       "label": "One spec",
+       "sub": "senses and actions"
+      },
+      {
+       "id": "w",
+       "label": "One weights file",
+       "sub": "TCNET2"
+      },
+      {
+       "id": "cuda",
+       "label": "CUDA target",
+       "sub": "crucible, the GPU"
+      },
+      {
+       "id": "rust",
+       "label": "Rust target",
+       "sub": "treadcore, the CPU"
+      },
+      {
+       "id": "el",
+       "label": "The election",
+       "sub": "the effective front"
+      }
+     ],
+     "links": [
+      {
+       "from": "spec",
+       "to": "w",
+       "label": "its shape"
+      },
+      {
+       "from": "w",
+       "to": "cuda",
+       "label": "loads"
+      },
+      {
+       "from": "w",
+       "to": "rust",
+       "label": "loads"
+      },
+      {
+       "from": "cuda",
+       "to": "el",
+       "label": "y: GPU yardstick"
+      },
+      {
+       "from": "rust",
+       "to": "el",
+       "label": "x: CPU yardstick"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The plan's phases, 3 December",
+     "caption": "Where the phases stand: the spec written, the forward pass proved, the senses built in Rust, the weights file half, the rest next.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "U0 the spec: written"
+      },
+      {
+       "icon": "check",
+       "label": "U1 forward pass: proved"
+      },
+      {
+       "icon": "wrench",
+       "label": "U2 senses in Rust: built"
+      },
+      {
+       "icon": "battery",
+       "label": "U4 weights file: half"
+      },
+      {
+       "icon": "queue",
+       "label": "U3, U5, U6: next"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. The road from here",
+   "after": "In order: film the route",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The road from here, in order",
+     "caption": "UML activity of the road ahead, in the report's order: from filming the route to the reward in the game.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "3 December",
+       "kind": "start"
+      },
+      {
+       "id": "a1",
+       "label": "Film the route",
+       "kind": "action"
+      },
+      {
+       "id": "a2",
+       "label": "Teach the house taken",
+       "kind": "action"
+      },
+      {
+       "id": "a3",
+       "label": "A selector for corners",
+       "kind": "action"
+      },
+      {
+       "id": "a4",
+       "label": "The champion fights",
+       "kind": "action"
+      },
+      {
+       "id": "a5",
+       "label": "The rules' parity",
+       "kind": "action"
+      },
+      {
+       "id": "a6",
+       "label": "Shared file, election",
+       "sub": "then one line",
+       "kind": "action"
+      },
+      {
+       "id": "a7",
+       "label": "The reward in the game",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The last lab report",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "a3"
+      },
+      {
+       "from": "a3",
+       "to": "a4"
+      },
+      {
+       "from": "a4",
+       "to": "a5"
+      },
+      {
+       "from": "a5",
+       "to": "a6"
+      },
+      {
+       "from": "a6",
+       "to": "a7"
+      },
+      {
+       "from": "a7",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The work, in Fig. 2's four columns",
+     "caption": "The work in four columns, as Fig. 2 counts it: ten items done, one running, six next and three for Paul.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "Done",
+       "value": 10
+      },
+      {
+       "label": "Running",
+       "value": 1
+      },
+      {
+       "label": "Next",
+       "value": 6,
+       "note": "each a prompt"
+      },
+      {
+       "label": "Paul's",
+       "value": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What went wrong, and was caught",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five things caught",
+     "caption": "The big picture of Section VIII: a hidden regression, shells read from a ray, a ray that read nothing, slow turns, a test of the route.",
+     "panels": [
+      {
+       "icon": "bug",
+       "label": "A hidden regression"
+      },
+      {
+       "icon": "cross",
+       "label": "Shells read from a ray"
+      },
+      {
+       "icon": "eye",
+       "label": "A ray read nothing"
+      },
+      {
+       "icon": "clock",
+       "label": "Slow through turns"
+      },
+      {
+       "icon": "flag",
+       "label": "N4 timed the route"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Every change to the route, before it is kept",
+     "caption": "UML activity of the rule that came of it: switches off proved to the bit, then all 24 files against main.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A change to the route",
+       "kind": "start"
+      },
+      {
+       "id": "a1",
+       "label": "Switches off",
+       "sub": "main to the bit",
+       "kind": "action"
+      },
+      {
+       "id": "a2",
+       "label": "24 files against main",
+       "sub": "64 runs each",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Every file holds?",
+       "kind": "decision"
+      },
+      {
+       "id": "m",
+       "label": "Mend on the branch",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Kept",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "m",
+       "label": "no"
+      },
+      {
+       "from": "m",
+       "to": "a2"
+      },
+      {
+       "from": "d",
+       "to": "e",
+       "label": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Paul's to decide",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three for Paul",
+     "caption": "The big picture of Section IX: the merge, done on 3 December; a NEAR home; and the reward in the game.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Merge: done, 3 Dec"
+      },
+      {
+       "icon": "brain",
+       "label": "A NEAR home"
+      },
+      {
+       "icon": "scale",
+       "label": "The reward in the game"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The branch, from crucible-pac to main",
+     "caption": "UML states of the branch: it holds every gauntlet file, goes to main, the brain's version 2 is declared, and the islands build it.",
+     "states": [
+      {
+       "id": "b",
+       "label": "On the\nbranch",
+       "initial": true
+      },
+      {
+       "id": "m",
+       "label": "On main,\n868bb6d"
+      },
+      {
+       "id": "v",
+       "label": "Brain\nversion 2"
+      },
+      {
+       "id": "i",
+       "label": "Built by\nthe islands",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "b",
+       "to": "m",
+       "label": "24 files hold"
+      },
+      {
+       "from": "m",
+       "to": "v",
+       "label": "declared"
+      },
+      {
+       "from": "v",
+       "to": "i",
+       "label": "next segment"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "every generation laps in 72.5 s)",
+   "note": "Section VIII and the report's data give 72.5 to 73 s: of the eleven generations that lapped, M0031 took 73.0 s and the other ten 72.5 s."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**A trial on the clock.**",
+   "done": "the trial film, twelve generations on one map",
+   "next": "the yardstick as a fixed opponent",
+   "icon": "clock"
+  },
+  {
+   "after": "**Why vest.**",
+   "done": "why a capture should vest",
+   "next": "the house the learner could not take",
+   "icon": "house"
+  },
+  {
+   "after": "**The gauntlet caught what the pac-maze hid.**",
+   "done": "the gauntlet caught the route's regressions",
+   "next": "the switches off, proved bit for bit",
+   "icon": "check"
+  },
+  {
+   "after": "**The sensor projection.**",
+   "done": "the senses drawn round the hull",
+   "next": "NEAR, seven senses for the corners",
+   "icon": "eye"
+  },
+  {
+   "after": "**The plan** (`docs/one-net-plan.md`)",
+   "done": "the plan: one spec, two targets",
+   "next": "how far each phase has come",
+   "icon": "list"
+  }
+ ],
+ "update": "Later on 3 December the house was taken. Taking the House (3 December 2026) laid crates of shells on the roads, had the learner fight the guard first, and put a watchdog on the net's gate; on the siege, seven generations of twelve took the house, where one had. Ready before the Fight (3 December 2026) sent the learner home to rearm and mend before the house; on the empty gun, eleven generations of twelve took it, in 80 runs of 96. The same day the version brain-2 moved the GPU islands to the NEAR home, 71 inputs, at 16:02, with M0083 as the maze home's last generation; and the hull's route was found to have slowed the islands' training, mended with the same answers in 44% less time, as Ready before the Fight tells. On 4 December, Where the Tank Looks found the NEAR home's candidates beating M0083 head to head but falling under two of its gauntlet floors, C7 and T3. The plan and the prompt backlog this report names were folded into docs/plan.md, Section 3B, the same day: there U3, U5 and U6 are not started, and the GPU champion in treadcore's game still does not fight."
+}
