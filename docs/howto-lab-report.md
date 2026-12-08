@@ -22,6 +22,12 @@ Companions: orrery `docs/howto/usage.json` and `docs/howto/use-cases.md` (every 
 
 <!-- /form:front -->
 
+<!-- form:update -->
+
+**Update, 7 December 2026.** Later the same day, 7 December, two things changed what this report says (orrery's git log). Section VII's last sentence was overtaken that afternoon: the page was committed with the series index at 15:58 and pushed to main, the road to orreryq.com in Section VII's table; its read-along has not yet been filmed. And the form that Section VI describes grew. From 16:39 a report's form also holds two diagrams for each section of its body and one for each subsection; cards between paragraphs where the story turns, said as "So far ... Next"; corrections beside a number that does not add up, the number itself never changed; and an update like this one. Each numbered section opens with a "Where we are" card, and the film's text is set almost twice as large. From 20:23 one or two diagrams sit under every paragraph, played in place as the page is read, neither zoomed to nor captioned aloud. The form brief, tools/report/form-brief.md, tells both in its sections 3.6 and 3.7, and this report now has them.
+
+<!-- /form:update -->
+
 **Abstract.** This is the user's guide to Orrery, the program that runs Orreryq's fleet, written from two kinds of evidence and nothing else: the program's own drawing of its pages, made today from the live queue, and the queue's own record, 242,703 events from 28 October to 7 December 2026. It says what Orrery is and who uses it; how to build it and begin a session; what each of the window's seven chapters shows; fourteen use cases with their real counts; the patterns of use; how a report becomes a page that reads itself aloud, a video and a place in the series; how a page reaches its site; and what is not known.
 
 *Index Terms*: user guide, operator console, job queue, fleet scheduling, use cases, event log analysis, read-along video.
@@ -46,7 +52,19 @@ Companions: orrery `docs/howto/usage.json` and `docs/howto/use-cases.md` (every 
 
 ## I. What Orrery Is, and Who Uses It
 
+<!-- form:map1 -->
+
+!html(howto/form/map1.html)
+
+<!-- /form:map1 -->
+
 **Orrery is one window onto one queue.** Orreryq is the project: the fleet of ordinary machines that trains the bots of treadcore, a tank game, with its site at orreryq.com. The program is still called `orrery`, and on this Mac it is installed as Orrery.app [1]. Every job is a file in one folder, `~/code/treadcore/build/queue/grove`, and every answer comes back as a file: there is no server, no database and no message bus [1]. The same queue also runs crucible's islands on CUDA cards and Parliament Chess's net generations [2].
+
+<!-- form:s1 -->
+
+!html(howto/form/s1.html)
+
+<!-- /form:s1 -->
 
 | Piece | Where | What it does |
 |---|---|---|
@@ -57,13 +75,55 @@ Companions: orrery `docs/howto/usage.json` and `docs/howto/use-cases.md` (every 
 | The hearth controller | `tools/hearth.py` | since 17 November, holds the room's temperature with the fleet's heat |
 | The console | `src`, Orrery.app | one window, with a button for each thing a person may do and none for anything else |
 
+<!-- form:g1 -->
+
+!html(howto/form/g1.html)
+
+<!-- /form:g1 -->
+
+<!-- form:g2 -->
+
+!html(howto/form/g2.html)
+
+<!-- /form:g2 -->
+
 **Who uses it.** From 28 October to 7 December 2026 [6], a person acted 474 times in 127 sittings, on 29 of the 41 days. The keeper started 98,302 jobs, and itself 55 times. The planner made 30,262 passes and asked for 268 runs by itself. The lanes finished 97,189 jobs, 8,735 machine-hours. The hearth controller made 517 machine moves from 17 November.
+
+<!-- form:g3 -->
+
+!html(howto/form/g3.html)
+
+<!-- /form:g3 -->
+
+<!-- form:b1 -->
+
+!html(howto/form/b1.html)
+
+<!-- /form:b1 -->
 
 **The log does not say whether Paul or Claude acted.** It names the hand only for acknowledgments and purges, so the rest was inferred [6]. The hearth controller is credited with a machine event within 60 seconds of its own log line naming that machine; the keeper with what it writes by itself; and a person with everything else: Paul at the window, or Claude in a session typing the same verb at his word. Of the acknowledgments that carry a name, 18 say "operator", 5 "user", 3 "claude" and 2 "orrery session, Paul: fix it and resume".
 
+<!-- form:g4 -->
+
+!html(howto/form/g4.html)
+
+<!-- /form:g4 -->
+
 **Every button is a verb a person could type**: `tools/fleet-queue.py QUEUE VERB`, or `tools/fleet-verbs.py` for the verbs that only run a tool, so that a new button does not restart the keeper [5]. A press and a typed verb leave the same event. Without the `--operator` flag and an operator key, the window opens in the gallery posture: the same pages, and no verb to call [1], [3].
 
+<!-- form:g5 -->
+
+!html(howto/form/g5.html)
+
+<!-- /form:g5 -->
+
 ## II. Getting It Running
+
+<!-- form:map2 -->
+
+!html(howto/form/map2.html)
+
+<!-- /form:map2 -->
 
 The Makefile is the front door [12]:
 
@@ -76,9 +136,33 @@ make voice        # the narrator for every film: espeak-ng, its own Python (1.4 
 make voice-check  # is the narrator ready
 ```
 
+<!-- form:s2 -->
+
+!html(howto/form/s2.html)
+
+<!-- /form:s2 -->
+
 **Orrery has no dependencies.** Its `Cargo.toml` names no dependencies, and cargo is all it needs [1]. The films are the exception: no kit for YouTube is made without the narrator, which `make voice` sets up once [7].
 
+<!-- form:g6 -->
+
+!html(howto/form/g6.html)
+
+<!-- /form:g6 -->
+
 **Opening it.** Orrery.app opens with the options it was last installed with, and it starts the keeper unless a person stopped it (the verb `autostart`). The header then says "keeper running", with a Stop button beside it (Fig. 1).
+
+<!-- form:g7 -->
+
+!html(howto/form/g7.html)
+
+<!-- /form:g7 -->
+
+<!-- form:b2 -->
+
+!html(howto/form/b2.html)
+
+<!-- /form:b2 -->
 
 **A session starts with health** [4]:
 
@@ -87,13 +171,43 @@ make voice-check  # is the narrator ready
 3. Take Paul's items to him first, then the work, top-down.
 4. Keep the plan's rules, in its Section 6.
 
+<!-- form:g8 -->
+
+!html(howto/form/g8.html)
+
+<!-- /form:g8 -->
+
 **Where things are** [4]: the live queue, `~/code/treadcore/build/queue/grove`; the keeper and the planner, `tools/fleet-queue.py` and `tools/plans/treadcore.py`, both live, so edit a copy, test it, and copy it in; machines and recipes, `tools/machines.py`; report pages, `tools/report/all.sh`; the one plan, `docs/plan.md`.
+
+<!-- form:g9 -->
+
+!html(howto/form/g9.html)
+
+<!-- /form:g9 -->
 
 **Moving around.** Command and a digit opens a chapter: 1 Machines, 2 Projects, 3 Queue, 4 Results, 5 Watch, 6 Fleet, 7 Settings, in the order of the work [1]. The rail down the left holds a chapter's pages; a page's lamp is green when it has news and red when it wants a person [2].
 
+<!-- form:g10 -->
+
+!html(howto/form/g10.html)
+
+<!-- /form:g10 -->
+
 ## III. The Screens, Chapter by Chapter
 
+<!-- form:map3 -->
+
+!html(howto/form/map3.html)
+
+<!-- /form:map3 -->
+
 **Every picture here was drawn today**, 7 December 2026, at about 15:06, by the installed Orrery.app's own `--frame` renderer from the live queue, through `tools/report/double-shots.sh` with `SHOTS=tools/report/feature-shots.list`: 46 frames at 1,400 by 860 pixels. Orrery.app was not open. These are not grabs of a window on the screen; they are the program's own drawing of each page from the live state, with the window's own drawing code. Fourteen are shown.
+
+<!-- form:s3 -->
+
+!html(howto/form/s3.html)
+
+<!-- /form:s3 -->
 
 ### The page a person uses most, and what every page has
 
@@ -103,7 +217,19 @@ make voice-check  # is the narrator ready
 
 **The header** holds the seven chapters, the fleet and how many machines answer ("7 of 11"), and the keeper's switch. **About this screen**, the line under it, opens six short answers: what the screen does, where it ties in, why it is drawn this way, what to look for, what is simulated, and why it helps. **Inspector on** means that pointing at almost anything says what it is, where its number came from and which file holds it (Fig. 5) [2].
 
+<!-- form:g11 -->
+
+!html(howto/form/g11.html)
+
+<!-- /form:g11 -->
+
 **Queue, Fleet** (Fig. 1) is where a person acts most. Its head is the queue's state, the last job finished, the last sync and the newest change read, with four switches for the whole fleet: Stop adding, Collect results and stop now, Sync now, and Shut the fleet down. Then a row a machine: columbia paused; nasser, xianjiang and bosporus unreachable ("its lane waits, and takes work when it answers"); xinanjiang and jaguaribe removed ("Add brings it back with its old settings"). A row's buttons are its CPU limit, Restart, Finish then out, Pause or Resume, Stop now and Remove, and the footer says what each does.
+
+<!-- form:s4 -->
+
+!html(howto/form/s4.html)
+
+<!-- /form:s4 -->
 
 ### Machines and Projects
 
@@ -113,11 +239,29 @@ make voice-check  # is the narrator ready
 
 **Machines** adds a computer: probe it, apply a recipe, join it to the queue. In Fig. 2, jaguaribe reads Alpine Linux v3.24 on a Xeon X5670, 24 threads, no GPU; its CUDA recipes read "not for it", PHP for Parliament Chess "not applied", and a package update "ready to run". **Apply is hard to press on purpose**: the machine's name must be typed, and the command runs in a terminal of its own, where the operator types the password; orrery never holds one [1]. The chapter's other pages: **Media**, the cards and images; **Storage**, the disks and shares; **Bench**, which layout of a machine's spare disks is fastest; **Firmware**, every part's firmware against its maker's; **Heat**, the temperatures and watts, and the Hearth, where the room's target and the controller's mode are set.
 
+<!-- form:s5 -->
+
+!html(howto/form/s5.html)
+
+<!-- /form:s5 -->
+
+<!-- form:b3 -->
+
+!html(howto/form/b3.html)
+
+<!-- /form:b3 -->
+
 ![Projects: three project cards, each machine's switch for each project, and crucible's ladder](howto/live/2-projects.png)
 
 *Fig. 3. Projects: treadcore on the CPUs, crucible on the GPUs, Parliament Chess; each machine's switch for each project; crucible's ladder at the foot.*
 
 **Projects** says which machine works on what (Fig. 3): a card a project, with its own Pause and Stop now; a switch for each machine and project; crucible's ladder of milestones, M0076 to M0083. Its verb, `assign NAME PROJECT on` or `off`, was used 14 times: 12 for crucible, 2 for Parliament Chess [6].
+
+<!-- form:g12 -->
+
+!html(howto/form/g12.html)
+
+<!-- /form:g12 -->
 
 ### Queue: Runs, and the Pipeline's eight pages
 
@@ -127,11 +271,23 @@ make voice-check  # is the narrator ready
 
 **Runs** asks for a one-off run, cancels one or accepts one (Fig. 4). The rotation reads "ON, one of each in turn". On the left, a button for each kind: spsa, tune, census, parts, switches, roundrobin, record, gauntlet, train, school, clips, families, promote; a run asked here goes first. On the right, every run: the placement runs `r0346` to `r0360` asked for a treadcore session on 2 December, `r0368` failed in red, and the newest promotions, each with a To main button.
 
+<!-- form:s6 -->
+
+!html(howto/form/s6.html)
+
+<!-- /form:s6 -->
+
 ![Queue, Board: the line's tasks as a Gantt chart and a kanban, with the inspector open over one task](howto/live/0-inspector.png)
 
 *Fig. 5. Queue, Board, with the inspector over one task: its state, machines, expected time and its source, what it waits on, and the file that holds it.*
 
 **Board** is the whole line as tasks, a Gantt chart over a kanban, with the next essential task in red: "Build the generation. 9 depend on it" (Fig. 5). The inspector, over "Read on until decided", says it is running on calber and macmini, takes about 6 minutes ("the median the fleet measured in the last day"), waits on the search, and comes from `plan/pipeline.json`. **Flow** traces one real trial through the stages.
+
+<!-- form:g13 -->
+
+!html(howto/form/g13.html)
+
+<!-- /form:g13 -->
 
 ![Queue, Timeline: six hours of every lane, measured left of now and forecast right of it, with the fleet's watts below](howto/live/3-timeline.png)
 
@@ -139,11 +295,29 @@ make voice-check  # is the narrator ready
 
 **Timeline** is every lane at six zooms, from the hour to months (Fig. 6). Left of now is measured; right of now is a forecast from medians, drawn hollow. Under it, the fleet's watts: 932 watts now, of 1,657 watts at full tilt. **Queued** lists what waits and runs, each with why: today, the build of `d584315` waits on each of the three unreachable machines.
 
+<!-- form:g14 -->
+
+!html(howto/form/g14.html)
+
+<!-- /form:g14 -->
+
+<!-- form:b4 -->
+
+!html(howto/form/b4.html)
+
+<!-- /form:b4 -->
+
 ![Queue, Values: the numbers that set how hard a generation is, with ranges, defaults and buttons](howto/live/3-values.png)
 
 *Fig. 7. Queue, Values: the numbers that set how hard a generation is, each with its range and default; two are marked moved.*
 
 **Values** holds the numbers that set how hard a generation is: "A press is live at the next plan, about a minute; no job restarts" (Fig. 7). Two are moved: Ease now, 0.45 errors (default 0.50), and Queue depth a machine, 2 jobs (default 4). A person moved a value 24 times, from 1 to 24 November, 9 of them back to the default [6].
+
+<!-- form:g15 -->
+
+!html(howto/form/g15.html)
+
+<!-- /form:g15 -->
 
 ![Queue, Blame: every machine around the queue and its planner, with its busy and help shares](howto/live/3-blame.png)
 
@@ -151,15 +325,33 @@ make voice-check  # is the narrator ready
 
 **Blame** answers who waits on whom (Fig. 8): "No machine waits on another: each wait is its own queue, its build, or the planner." Each box gives a machine's busy share and its help share, the small reads it took from the queue. A red arrow is the only real blame; a busy share under 90% is time to find [2]. **Lineup** gives every chain its own Gantt rows: today 138 trials, 12 going and 126 dead ends.
 
+<!-- form:g16 -->
+
+!html(howto/form/g16.html)
+
+<!-- /form:g16 -->
+
 ![Queue, Hit Parade: today's tally, a row a lane and a column a kind of job](howto/live/3-parade.png)
 
 *Fig. 9. Queue, Hit Parade, today: 1,242 jobs done, none failed, 82 an hour; a row a lane, a column a kind of job, a bar a day.*
 
-**Hit Parade** tallies every job handed off, a row a lane and a column a kind, with the share that came back done (Fig. 9). Today: 1,242 done, 100.0% came back done, 82 an hour, 14.2 kWh over 15 hours. Look for a share under 99% in amber or red [2].
+**Hit Parade** tallies every job handed off, a row a lane and a column a kind, with the share that came back done (Fig. 9). Today: 1,242 done, 100.0% came back done, 82 an hour, 14.2 kWh over 15 hours. *[Correction, 7 December 2026: The record counts 984 jobs done on 7 December to 15:16 (the table under Test Data), 258 fewer than the Hit Parade's 1,242 for the same day. The Hit Parade also counts each planner pass as a job done, in a row of its own for the orchestrator (the treadcore planner's tally, tools/plans/treadcore.py); in the record, the jobs done and the planner's passes of 7 December reach 1,242 together at 15:05, just before the planner's pass of 15:06 that these frames show.]* Look for a share under 99% in amber or red [2].
+
+<!-- form:g17 -->
+
+!html(howto/form/g17.html)
+
+<!-- /form:g17 -->
 
 ### Results: what the fleet found
 
 Fourteen pages, under one headline: "grove found: 18 candidates (0 on today's defaults), 1496 improvements; auto mode on", beside the button Do it now: sync, promote, push.
+
+<!-- form:s7 -->
+
+!html(howto/form/s7.html)
+
+<!-- /form:s7 -->
 
 ![Results, Generations, Roads: the GPU's road and the CPU's road to the game](howto/live/4-generations.png)
 
@@ -167,17 +359,41 @@ Fourteen pages, under one headline: "grove found: 18 candidates (0 on today's de
 
 **Generations** (Fig. 10) draws the two roads into the game. On the GPUs: a segment of 100 generations; a milestone that holds every floor and clears the bar (1.00 z today); a bridge read as the Gladiator; a net file on main. On the CPUs: a trial; its reads on 55 seeds, then about 190, then 400 no search has seen; 9 families, 22 gauntlets and 168 tests; the line, 4 generations on it; and main, reached at z of 3 or more (the last proof, z 3.86). No GPU number reaches the line's dials [1].
 
+<!-- form:g18 -->
+
+!html(howto/form/g18.html)
+
+<!-- /form:g18 -->
+
+<!-- form:b5 -->
+
+!html(howto/form/b5.html)
+
+<!-- /form:b5 -->
+
 ![Results, Flags: nothing needs attention](howto/live/4-flags.png)
 
 *Fig. 11. Results, Flags, today: nothing needs attention; every flag is acknowledged.*
 
 **Flags** is what needs a person, each acknowledged with a press. Fig. 11 is the page empty, as the record says: of 4,352 flag files, 916 needed a person, and none of those is open [6].
 
+<!-- form:g19 -->
+
+!html(howto/form/g19.html)
+
+<!-- /form:g19 -->
+
 ![Results, Videos: the films in orrery's output folder, newest first](howto/live/4-videos.png)
 
 *Fig. 12. Results, Videos: 65 films, newest first; trailer 17 selected, with its description and the text file to paste.*
 
 **Videos** lists the 65 films in orrery's output folder, 411.1 megabytes, each with Open and Show (Fig. 12); selected is trailer 17, made on 6 December, 30 seconds long, with "the title, description and chapter marks, to paste". The other pages: Candidates, Found, Net, Nets, Growth (Measure and Purge), Lineage, Recordings (Keep, Drop), Montage, Algorhythm, Personas and Gauntlet [2].
+
+<!-- form:g20 -->
+
+!html(howto/form/g20.html)
+
+<!-- /form:g20 -->
 
 ### Watch, Fleet and Settings
 
@@ -187,15 +403,39 @@ Fourteen pages, under one headline: "grove found: 18 candidates (0 on today's de
 
 **Sessions** is a terminal for each machine (Fig. 13). columbia's tile holds a recipe's command, stopped at its password prompt: this is where the operator types the password that orrery never holds. **Lab** is the room as a tile a machine. **Fleet, Orchestrate** says who may command the fleet: the certificate authority, the operator's certificate (651 hours left today), machines selected by a question, and verbs that report per machine. **Fleet, Chat** was used once, on 30 October, for test messages [6].
 
+<!-- form:g21 -->
+
+!html(howto/form/g21.html)
+
+<!-- /form:g21 -->
+
 ![Settings, Keeper: every check a line, and the buttons Plan now, Sync now and Restart the keeper](howto/live/7-keeper.png)
 
 *Fig. 14. Settings, Keeper: health in the window, every check a line with its lamp, and the buttons Plan now, Sync now and Restart the keeper.*
 
 **Keeper** is health in the window (Fig. 14): "4 things want a look: boots, machines, boots, difficulty", then the keeper (pid 974 since 10:16, on the code on disk), the heartbeat, the certificate, the planning (a pass takes 27 s), the lanes (8 of 15 running), the line and the bar. **Plan now** asks the planner for work at the next beat; **Sync now** gathers every machine's record; **Restart the keeper** hands the running jobs to a new keeper on the code on disk. The chapter's other pages: After a cut, Long run, Ranges (only Paul decrees) and Commits.
 
+<!-- form:s8 -->
+
+!html(howto/form/s8.html)
+
+<!-- /form:s8 -->
+
 ## IV. The Use Cases, From the Logs
 
+<!-- form:map4 -->
+
+!html(howto/form/map4.html)
+
+<!-- /form:map4 -->
+
 **Fourteen ways Orrery has been used**, read from the record of 28 October to 7 December 2026 [6]; "a person" is Paul, or Claude at his word.
+
+<!-- form:s9 -->
+
+!html(howto/form/s9.html)
+
+<!-- /form:s9 -->
 
 | Use case | Who | Where | What the logs show |
 |---|---|---|---|
@@ -214,7 +454,43 @@ Fourteen pages, under one headline: "grove found: 18 candidates (0 on today's de
 | UC13. Clear disks, make films | the chores | Growth, Recordings, Montage | 126 of 129 purges, 151.0 GB; 18 montages, 17 trailers |
 | UC14. Stop the whole fleet | a person | Fleet: the four switches | 18 times, all 28 to 31 October; none since |
 
+<!-- form:g22 -->
+
+!html(howto/form/g22.html)
+
+<!-- /form:g22 -->
+
+<!-- form:g23 -->
+
+!html(howto/form/g23.html)
+
+<!-- /form:g23 -->
+
+<!-- form:g24 -->
+
+!html(howto/form/g24.html)
+
+<!-- /form:g24 -->
+
+<!-- form:g25 -->
+
+!html(howto/form/g25.html)
+
+<!-- /form:g25 -->
+
+<!-- form:b6 -->
+
+!html(howto/form/b6.html)
+
+<!-- /form:b6 -->
+
 Five of them in full: the one that is nearly all of the work, and four a person meets most.
+
+<!-- form:g26 -->
+
+!html(howto/form/g26.html)
+
+<!-- /form:g26 -->
 
 ### UC1. Let the fleet run by itself
 
@@ -224,6 +500,12 @@ Five of them in full: the one that is nearly all of the work, and four a person 
 - **Example:** on 7 December at 15:06:39, saskatchewan-2 finished `e36605` after 260.7 s and started `w33404` in the same second.
 - **Outcome:** the fleet works around the clock without a person.
 
+<!-- form:s10 -->
+
+!html(howto/form/s10.html)
+
+<!-- /form:s10 -->
+
 ### UC3 and UC4. Pause one machine, or take it out and bring it back
 
 - **Actor and trigger:** a person, and since 17 November the hearth; maintenance, a hot or failing machine, or a run that must wait.
@@ -231,6 +513,12 @@ Five of them in full: the one that is nearly all of the work, and four a person 
 - **What the logs show:** a person made 106 machine moves: 23 pauses, 30 resumes, 22 Finishes, 10 Removes, 21 Adds. The keeper completed 156 Finishes, a median 7.0 minutes after the request.
 - **Example:** on 5 December at 06:54:02, saskatchewan-cuda was paused for a test; at 09:57:26, on Paul's "resume it", it was resumed and took segment `x-saskatchewan-cuda-0011` in the same second.
 - **Outcome:** no job is lost, and a machine on the bench comes back with its old settings.
+
+<!-- form:s11 -->
+
+!html(howto/form/s11.html)
+
+<!-- /form:s11 -->
 
 ### UC6. Read and acknowledge flags
 
@@ -240,6 +528,12 @@ Five of them in full: the one that is nearly all of the work, and four a person 
 - **Example:** on 24 November at 16:28:57, Acknowledge all unpinned five queued island segments, `x-calber-cuda-4048` to `4052`. Since 26 November an island segment keeps its pin.
 - **Outcome:** every flag that needed a person was answered (Fig. 11).
 
+<!-- form:s12 -->
+
+!html(howto/form/s12.html)
+
+<!-- /form:s12 -->
+
 ### UC7. Hold the room's temperature with the fleet's heat
 
 - **Actor and trigger:** the hearth controller, with Paul setting its mode; the room against its target of 26.7 °C (80.1 °F), read about every 5 minutes.
@@ -247,6 +541,12 @@ Five of them in full: the one that is nearly all of the work, and four a person 
 - **What the logs show:** 12 mode changes, all by a person (act 7, full tilt 5); 517 machine moves by the controller, 132, 214 and 152 a week.
 - **Example:** on 7 December at 15:07:12 its log says "too cold and not rising, 235 W to add: whitewolf-cuda takes work again", and the queue says "machine resume whitewolf-cuda" in the same second.
 - **Outcome:** since 17 November the hearth has made 517 of the 556 machine moves.
+
+<!-- form:s13 -->
+
+!html(howto/form/s13.html)
+
+<!-- /form:s13 -->
 
 ### UC9. Ride out a lost machine or a power cut
 
@@ -256,35 +556,143 @@ Five of them in full: the one that is nearly all of the work, and four a person 
 - **Example:** on 5 December the Mac booted at 10:15:12, and at 10:16:45 autostart started the keeper, pid 974, which put back 12 jobs. It is the keeper of Fig. 14, still running.
 - **Outcome:** the work resumes with no action but opening the console.
 
+<!-- form:s14 -->
+
+!html(howto/form/s14.html)
+
+<!-- /form:s14 -->
+
 ## V. How It Is Actually Used
+
+<!-- form:map5 -->
+
+!html(howto/form/map5.html)
+
+<!-- /form:map5 -->
 
 **Almost everything runs unattended**: 98,302 jobs, 30,262 planner passes, 82 of the 87 promotions, 430 stranded flags cleared by the keeper, 319 heat cutbacks, 549 jobs put back from lost machines, 275 jobs handed across keeper restarts, 126 of the 129 purges, 18 montages and 17 trailers, and since 17 November, 517 machine moves by the hearth [6].
 
+<!-- form:s15 -->
+
+!html(howto/form/s15.html)
+
+<!-- /form:s15 -->
+
 **A person acts in sittings.** The 474 actions came in 127 sittings (actions under 30 minutes apart), about 3.7 a sitting, on 29 of the 41 days. The busiest hours were 16:00 (59 actions), 12:00 (53) and 18:00 (48); 345 of the 474 fell between 09:00 and 18:59. Friday had the most, 137.
+
+<!-- form:g27 -->
+
+!html(howto/form/g27.html)
+
+<!-- /form:g27 -->
 
 **Hands-on fell as the fleet learned to run itself.** A person's actions a week went 145, 109, 69, 32, 49, 70. The first two weeks were for building and testing; from 17 November the hearth took over the machine moves (Fig. T1).
 
+<!-- form:g28 -->
+
+!html(howto/form/g28.html)
+
+<!-- /form:g28 -->
+
+<!-- form:b7 -->
+
+!html(howto/form/b7.html)
+
+<!-- /form:b7 -->
+
 **What a person does most** (Fig. T2): machine moves (106), runs asked (92), queued jobs stopped (64), Plan now (44), acknowledgments (28), values moved (24), project assignments (14) and hearth mode changes (12).
+
+<!-- form:g29 -->
+
+!html(howto/form/g29.html)
+
+<!-- /form:g29 -->
 
 **Some things were tried and left.** Chat was used once, approval by hand once (4 November), and the fleet-wide stops last on 31 October. Since then a person has acted on one machine or one job at a time.
 
+<!-- form:g30 -->
+
+!html(howto/form/g30.html)
+
+<!-- /form:g30 -->
+
 **So use it the way it has been used.** Open the window and let it start the keeper. Read health first. Look at Flags for anything red. Act on one machine at a time on Queue, Fleet, and ask for a run when there is a question to read. Move a value only on Paul's word, and leave the rest to the keeper, the planner and the hearth.
+
+<!-- form:g31 -->
+
+!html(howto/form/g31.html)
+
+<!-- /form:g31 -->
 
 ## VI. The Reports, the Videos and the Series
 
+<!-- form:map6 -->
+
+!html(howto/form/map6.html)
+
+<!-- /form:map6 -->
+
 **A lab report is one question, answered in IEEE form**: `docs/NAME-lab-report.md`, with its title, masthead, byline, companions, Abstract, sections in Roman numerals and References, in US English, Paul's words quoted corrected [7].
+
+<!-- form:s16 -->
+
+!html(howto/form/s16.html)
+
+<!-- /form:s16 -->
 
 **Its form is written as data and drawn.** `docs/NAME/form.json` holds the front, the three passes with two diagrams each, and the test data. `tools/report/form.py` draws the diagrams with `tools/report/uml.py`, outside in, each a short silent loop, and puts the form into the report between its markers [8].
 
+<!-- form:g32 -->
+
+!html(howto/form/g32.html)
+
+<!-- /form:g32 -->
+
 **The page.** A report's line in `tools/report/all.sh` names its title and eyebrow, and `build.py` makes its page; `produce.py page NAME` does the same for one report, and `collect.py` lists every page in `docs/reports.html` [7].
+
+<!-- form:g33 -->
+
+!html(howto/form/g33.html)
+
+<!-- /form:g33 -->
+
+<!-- form:b8 -->
+
+!html(howto/form/b8.html)
+
+<!-- /form:b8 -->
 
 **The page reads itself aloud.** Its bar has a Read aloud button: the page scrolls as it is read in the browser's voices, the report in one, the tables in a second, the figures' captions in a third, each film and diagram played as it is reached. Escape, the wheel or a touch stops it; **Shift-click scrolls at reading pace without the voice** (`tools/report/page.html`).
 
+<!-- form:g34 -->
+
+!html(howto/form/g34.html)
+
+<!-- /form:g34 -->
+
 **The video is the page, read along.** `tools/report/teleprompt.py` films the page as orrery's narrator reads it, a voice from a rotation of ten on three engines, the ledger in `docs/voices.json`; each film is zoomed to full screen and played. `produce.py lines NAME` prints what will be said before the render; `tools/voice/run hear` hears it back after. The read-along goes to `output/youtube/NAME`, outside the repository, for Paul to take to YouTube [7], [9].
+
+<!-- form:g35 -->
+
+!html(howto/form/g35.html)
+
+<!-- /form:g35 -->
 
 **The series.** `tools/report/series.py --build` writes `docs/series.md` and `docs/series.html` from `docs/series/catalog.json`: ten topics, where to start, and each topic's watch order, each report after the ones it names to watch first [10]. This report is in Start here, after *The Orrery Q Process* [11].
 
+<!-- form:g36 -->
+
+!html(howto/form/g36.html)
+
+<!-- /form:g36 -->
+
 ## VII. Deployment: How a Page Reaches Its Site
+
+<!-- form:map7 -->
+
+!html(howto/form/map7.html)
+
+<!-- /form:map7 -->
 
 | Site | Repository | How a page gets there |
 |---|---|---|
@@ -293,18 +701,48 @@ Five of them in full: the one that is nearly all of the work, and four a person 
 | copallinux.org | copal, `docs` | commit on `main` from a worktree; push |
 | Parliament Chess | chess, `docs` | a worktree; fast-forward `main`; push with the `gh` credential helper |
 
+<!-- form:s17 -->
+
+!html(howto/form/s17.html)
+
+<!-- /form:s17 -->
+
+<!-- form:b9 -->
+
+!html(howto/form/b9.html)
+
+<!-- /form:b9 -->
+
 The table is the directive's [7]. **What is never done:** a video is never uploaded; it waits in the `output` folder for Paul. `~/code/treadcore` is never edited in place: it is the live queue's checkout, and its `crucible` folder ships to the islands. `~/code/chess` is never edited in place either, because the planner commits and pushes it each pass. Root is Paul's, and reboots, queue changes and mode changes are his word [4]. This report's page is built here, and is not committed, pushed or filmed.
 
+<!-- form:g37 -->
+
+!html(howto/form/g37.html)
+
+<!-- /form:g37 -->
+
 ## VIII. What Is Not Known, and What Is Open
+
+<!-- form:map8 -->
+
+!html(howto/form/map8.html)
+
+<!-- /form:map8 -->
 
 - **Who pressed what.** The record does not tell Paul from Claude, except in 5 acknowledgments; every "person" count here is the two together.
 - **The hearth's moves are inferred** from its own log, whose times carry no dates; the dates were rebuilt from the clock passing midnight [6].
 - **Where Heat lives.** The use-case notes place Heat under Queue; the program's page table, `src/route.rs`, and today's Machines frame place it under Machines. This report follows the program. No frame shows Bench, Firmware, Heat or After a cut: the shot list has no line for them.
 - **Two counts of jobs done.** The Queue pages say 97,116 at about 15:11; the record says 97,189 by 15:16. They were read minutes apart and by different counts, and are not reconciled here.
-- **The sync interval.** `config.json` sets 300 s; the Keeper page's note under Sync now says "each half hour". Which is meant was not checked.
+- **The sync interval.** `config.json` sets 300 s; the Keeper page's note under Sync now says "each half hour". Which is meant was not checked. *[Correction, 7 December 2026: Checked since: the keeper reads its sync interval from config.json, 300 s here, and takes its own default of 1,800 s, the half hour, only when config.json sets none (tools/fleet-queue.py); the note on the Keeper page is fixed text that names that default (src/training.rs). The record agrees with 300 s: 9,920 syncs (use-cases.md) in 965.7 hours, which is 3,476,520 s, is one every 350 s on average, and on 7 December they came five minutes apart (15:01:04, 15:06:04, 15:11:12).]*
 - **A lane that cannot run.** `xianjiang` is in `config.json`, but its name does not resolve, and it has never run a job; the machine that ran jobs is `xinanjiang`, now on the bench.
 - **Two frames not checked against the window**: Projects shows Parliament Chess with "no plan", and every Lab tile reads "off bus".
 - **This report's diagrams** were looked at as stills; their motion, and its read-along, were not checked.
+
+<!-- form:s18 -->
+
+!html(howto/form/s18.html)
+
+<!-- /form:s18 -->
 
 <!-- form:data -->
 

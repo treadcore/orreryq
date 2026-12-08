@@ -1,7 +1,18 @@
 {
  "appkit-gui": {
-  "check": null,
-  "film": null,
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/appkit-gui/appkit-gui-sheet.png",
+   "text": "appkit-gui-read-along.mp4: ok\n        63:32, 1280x720 at 15 frames a second, h264 yuv420p, 161.2 MB, 338 kbit/s\n        contact sheet, a frame every 127.1 s: /Users/user/code/orrery/output/youtube/appkit-gui/appkit-gui-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 21:09",
+   "mb": 161.2,
+   "path": "output/youtube/appkit-gui/appkit-gui-read-along.mp4",
+   "render_s": 606,
+   "said": "/Users/user/code/orrery/output/youtube/appkit-gui/appkit-gui-read-along.mp4: 63:31, 35 films played, 157386 KB (the page 93013 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 251 blocks spoken, latest 0.00s late)",
+   "seconds": 3812.5
+  },
   "film_before": {
    "made": "2026-12-07 19:45",
    "mb": 161.3,
@@ -12,7 +23,11 @@
   },
   "film_error": null,
   "film_tried": null,
-  "hear": null,
+  "hear": {
+   "lines_over": 59,
+   "text": "voice: heard 251 lines, 15.8% of words wrong overall; 59 lines over 25%\n  410.0% at 3250.8s  said: when to choose otherwise use winit or objc two if\n                       heard: when to choose otherwise used wingit or obshkit two if you need this behavior by intermediary to order you can copy our conditions apply them by lugians design memory configuring the potentiose memory as well is best tooling your mobile keyboard part choose if you should true whereask\n  325.0% at 2437.6s  said: settitle setacceptsmousemovedevents setreleasedwhenclosed no\n                       heard: sit riddle set except smouser move at event set released one closed note\n  250.0% at 2389.7s  said: objc autoreleasepoolpush objc autoreleasepoolpop\n                       heard: abhijk auto release bull push abhijk auto release bull pop\n  200.0% at 2429.4s  said: finishlaunching\n                       heard: finish launching\n  200.0% at 2420.2s  said: sharedapplication\n                       heard: shared application\n  200.0% at  981.3s  said: materials\n                       heard: vm machines\n  183.3% at 2431.7s  said: nswindow alloc initwithcontentrect stylemask backing defer\n                       heard: an s window alok in a knit with contantect style mask backing defer\n  137.5% at 1830.9s  said: mouse moved nseventtypemousemoved five it needs setacceptsmousemovedevents yes\n                       heard: mouse moved e seven tight mouse moved five it needs set except mouse move at events yes\n  100.0%",
+   "wrong_pct": 15.8
+  },
   "lines": {
    "blocks": 216,
    "films": 35,
@@ -122,6 +137,25 @@
   "ready": "2026-12-07 19:20"
  },
  "difficulty": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/difficulty/difficulty-sheet.png",
+   "text": "difficulty-read-along.mp4: ok\n        46:52, 1280x720 at 15 frames a second, h264 yuv420p, 116.6 MB, 331 kbit/s\n        contact sheet, a frame every 93.8 s: /Users/user/code/orrery/output/youtube/difficulty/difficulty-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 21:22",
+   "mb": 116.6,
+   "path": "output/youtube/difficulty/difficulty-read-along.mp4",
+   "render_s": 586,
+   "said": "/Users/user/code/orrery/output/youtube/difficulty/difficulty-read-along.mp4: 46:51, 24 films played, 113823 KB (the page 44539 px, 180 words a minute, read by kokoro:bm_george (tables kokoro:af_bella, figures tinyvoca:sm3): 140 blocks spoken, latest 0.00s late)",
+   "seconds": 2812.9
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 7,
+   "text": "voice: heard 140 lines, 6.1% of words wrong overall; 7 lines over 25%\n   57.1% at   40.3s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   55.0% at 1097.7s  said: fifty five read on when z at least zero five eighty two read on when z at least zero eight one hundred twenty four read on when z at least one one one hundred eighty seven read on when z at least one four passes when z at least two six two hundred seventy five read on when z at least one seven passes when z at least two six four hundred eighteen passes when z at least two zero\n                       heard: fifty five read on manzi at least zero badly to read on manzi at least zero eight one hundred twenty four read on manseat least one one one hundred eighty seven read on man two six four hundred eighteen passes manz at least thank you\n   50.0% at 2215.4s  said: so far a measurement held to fresh seeds next what the simulation leaves out\n                       heard: so far a measurement held to fresh seeds next what the simulation leaves out the the the the the the the\n   31.2% at   45.0s  said: the von glurt seal of approval von glurt approved twenty nine october two thousand twenty six\n                       heard: the vonglurtc of approval vonglurtc approved twenty nine october two thousand twenty six\n   30.0% at 2123.9s  said: where we are section vi discussion the sixth of eight\n                       heard: where we are section six discussion six th of e",
+   "wrong_pct": 6.1
+  },
   "lines": {
    "blocks": 100,
    "films": 24,
@@ -129,7 +163,7 @@
    "words": 5026
   },
   "page": "orrery/docs/difficulty-lab-report.html",
-  "page_built": "2026-12-07 20:57",
+  "page_built": "2026-12-07 21:12",
   "ready": true
  },
  "endless": {
@@ -152,14 +186,14 @@
  },
  "howto": {
   "lines": {
-   "blocks": 133,
-   "films": 8,
-   "spoken": 131,
-   "words": 5881
+   "blocks": 134,
+   "films": 34,
+   "spoken": 132,
+   "words": 6257
   },
   "page": "orrery/docs/howto-lab-report.html",
-  "page_built": "2026-12-07 16:38",
-  "ready": null
+  "page_built": "2026-12-07 21:42",
+  "ready": true
  },
  "jaguaribe-clock": {
   "check": {
@@ -270,8 +304,19 @@
   "ready": "2026-12-07 19:19"
  },
  "storage": {
-  "check": null,
-  "film": null,
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/storage/storage-sheet.png",
+   "text": "storage-read-along.mp4: ok\n        45:58, 1280x720 at 15 frames a second, h264 yuv420p, 112.7 MB, 327 kbit/s\n        contact sheet, a frame every 92.0 s: /Users/user/code/orrery/output/youtube/storage/storage-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 21:29",
+   "mb": 112.7,
+   "path": "output/youtube/storage/storage-read-along.mp4",
+   "render_s": 309,
+   "said": "/Users/user/code/orrery/output/youtube/storage/storage-read-along.mp4: 45:57, 25 films played, 110016 KB (the page 49705 px, 180 words a minute, read by tinyvoca:sm3 (tables kokoro:af_heart, figures tinyvoca:nm2): 165 blocks spoken, latest 0.00s late)",
+   "seconds": 2758.9
+  },
   "film_before": {
    "made": "2026-12-07 20:21",
    "mb": 113.2,
@@ -281,7 +326,11 @@
    "seconds": 2771.7
   },
   "film_error": null,
-  "hear": null,
+  "hear": {
+   "lines_over": 31,
+   "text": "voice: heard 165 lines, 15.4% of words wrong overall; 31 lines over 25%\n   75.0% at 1900.9s  said: nfs nfs four vers equals four two nconnect equals eight hardnoatime netdev\n                       heard: fs nfs four vs four two connect equals eight hard noa time net def\n   75.0% at 1792.3s  said: tools storage dot py\n                       heard: toolsstorage py\n   57.1% at   43.7s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   51.7% at  331.4s  said: nine machines forty five disks twenty ceph candidates among them twelve disks in two btrfs pools that are not mounted calbers six sata ssds whitewolfs six one terabyte drives\n                       heard: nine machines forty five discs twenty sef candidates among them twelve discs tube tefs pools that are not mounted with culbers six s ada s sds white wolf six one tb drives\n   50.0% at 1948.3s  said: the storage view src storage dot rs machines to storage\n                       heard: the storageview sarc storage res machines to storage\n   50.0% at 1853.9s  said: tools share nfs dot sh path net root\n                       heard: tools share f stodge path net route\n   50.0% at  741.2s  said: where we are section i objective the first of eight\n                       heard: where we are section one objective one\n   42.9% at 1864.6s  said: writes one export line rwsyncno subtree checkroot squash for the fleets twenty four alone\n                       heard: rights one export ",
+   "wrong_pct": 15.4
+  },
   "lines": {
    "blocks": 125,
    "films": 25,
@@ -289,18 +338,18 @@
    "words": 4779
   },
   "page": "orrery/docs/storage-lab-report.html",
-  "page_built": "2026-12-07 20:16",
+  "page_built": "2026-12-07 21:24",
   "ready": true
  },
  "the-net": {
   "lines": {
    "blocks": 101,
-   "films": 8,
+   "films": 22,
    "spoken": 100,
-   "words": 5703
+   "words": 5737
   },
   "page": "orrery/docs/the-net-lab-report.html",
-  "page_built": "2026-12-07 16:35",
-  "ready": null
+  "page_built": "2026-12-07 21:31",
+  "ready": true
  }
 }

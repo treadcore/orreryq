@@ -1,0 +1,1623 @@
+[
+ {
+  "after": "**Why a net.** \"Writing a good driver by hand",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Paul's ask, 28 October",
+    "caption": "On 28 October Paul asked for a net that keeps its generations within itself, fed by sensor data, in a CUDA program that stresses the cards.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Paul wants a net"
+     },
+     {
+      "icon": "loop",
+      "label": "Retrain within itself"
+     },
+     {
+      "icon": "eye",
+      "label": "Sensor data"
+     },
+     {
+      "icon": "gpu",
+      "label": "Stress the cards"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "crucible: all on the card",
+    "caption": "crucible keeps the world, the senses, the net and the breeding on the graphics card, and reads a few numbers back each generation.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "The world"
+     },
+     {
+      "icon": "eye",
+      "label": "The senses"
+     },
+     {
+      "icon": "brain",
+      "label": "The net"
+     },
+     {
+      "icon": "dna",
+      "label": "The breeding"
+     },
+     {
+      "icon": "chart",
+      "label": "A few numbers back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The goal** is a tank that plays the way a good player does",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The goal: a good player",
+    "caption": "The goal is a tank that finds its way round walls and trees, takes a pillbox from outside its reach, builds a base, and wins a duel.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Finds its way round"
+     },
+     {
+      "icon": "target",
+      "label": "Takes a pillbox"
+     },
+     {
+      "icon": "house",
+      "label": "Builds a base"
+     },
+     {
+      "icon": "trophy",
+      "label": "Wins a duel"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Learned, then measured",
+    "caption": "It learns this on the fleet's GPUs instead of having it written by hand, and every new version is measured against the one before.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Learns on the GPUs"
+     },
+     {
+      "icon": "cross",
+      "label": "Not written by hand"
+     },
+     {
+      "icon": "scale",
+      "label": "Each version measured"
+     },
+     {
+      "icon": "check",
+      "label": "Against the one before"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A net beside rules, not instead of them.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A net beside the rules",
+    "caption": "The scripted rules answer every step; the net reads the world and the rules' answer together, and its gate decides whether its corrections are added.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "The rules answer"
+     },
+     {
+      "icon": "eye",
+      "label": "Net reads world, rules"
+     },
+     {
+      "icon": "key",
+      "label": "Gate open: corrections added"
+     },
+     {
+      "icon": "lock",
+      "label": "Gate shut: rules alone"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A fresh net plays the rules",
+    "caption": "A fresh net with a shut gate already plays the rules, so learning starts from competent play.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Fresh net, gate shut"
+     },
+     {
+      "icon": "document",
+      "label": "The rules drive alone"
+     },
+     {
+      "icon": "check",
+      "label": "Competent play at once"
+     },
+     {
+      "icon": "dna",
+      "label": "Learning starts there"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| rays | 0–23 | twelve feelers round the hull",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Rays, body, rules",
+    "caption": "The first groups: twelve rays round the hull, the body and the enemy's compass, and what the scripted rules would do now.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Rays: twelve feelers"
+     },
+     {
+      "icon": "tank",
+      "label": "Body: speed, armor, gun"
+     },
+     {
+      "icon": "target",
+      "label": "Compass: enemy's bearing"
+     },
+     {
+      "icon": "document",
+      "label": "Rules: turn, speed, fire"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| pillbox rays | 35–46 | twelve rays to the pillboxes",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Pillboxes, slot and route",
+    "caption": "Then twelve rays to the pillboxes, a slot for the nearest pillbox and the gun's state, and the route's waypoint, length and walls.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Twelve pillbox rays"
+     },
+     {
+      "icon": "pin",
+      "label": "Slot: nearest pillbox"
+     },
+     {
+      "icon": "clock",
+      "label": "The gun's state"
+     },
+     {
+      "icon": "map",
+      "label": "Route: the waypoint"
+     },
+     {
+      "icon": "lock",
+      "label": "Goal walled off?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| arcs | 59–61 | how far it could drive",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Arcs, memory, NEAR",
+    "caption": "Last come the three arcs, the net's two memory outputs from the step before, and NEAR's whiskers, the route's bend and the waypoint's distance.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Arcs: left, straight, right"
+     },
+     {
+      "icon": "ram",
+      "label": "Memory: last step's two"
+     },
+     {
+      "icon": "search",
+      "label": "NEAR: five whiskers"
+     },
+     {
+      "icon": "map",
+      "label": "Bend and distance"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The rays.** Twelve rays leave the tank",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Twelve rays round the hull",
+    "caption": "Twelve rays leave the tank 30° apart; each gives the nearest wall, pillar or tank, and the enemy, seen only within 10 tiles.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Twelve rays, 30° apart"
+     },
+     {
+      "icon": "cross",
+      "label": "Nearest wall, pillar, tank"
+     },
+     {
+      "icon": "target",
+      "label": "The enemy on it"
+     },
+     {
+      "icon": "eye",
+      "label": "Enemy: within 10 tiles"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "A ray's reading by distance",
+    "caption": "A ray reads 1 − t ÷ 40, where t is the distance in tiles: 1 at the hull and 0 at the ray's range of 40.",
+    "x_label": "distance t, tiles",
+    "y_label": "reading",
+    "series": [
+     {
+      "label": "1 − t ÷ 40",
+      "points": [
+       [
+        0,
+        1
+       ],
+       [
+        10,
+        0.75
+       ],
+       [
+        20,
+        0.5
+       ],
+       [
+        30,
+        0.25
+       ],
+       [
+        40,
+        0
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The body and the compass.** Its own speed over its top speed",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Body and compass",
+    "caption": "Its own speed, armor and gun, then the enemy's armor and the sine and cosine of its bearing, at any range, through walls and trees.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Own speed, armor"
+     },
+     {
+      "icon": "check",
+      "label": "Gun ready or not"
+     },
+     {
+      "icon": "shield",
+      "label": "Enemy's armor"
+     },
+     {
+      "icon": "target",
+      "label": "Compass: sine, cosine"
+     },
+     {
+      "icon": "eye",
+      "label": "Through walls, trees"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The rules' own answer.** Inputs 32 to 34",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "It sees what it corrects",
+    "caption": "Inputs 32 to 34 are the turn, throttle and fire the script decided this step, before the net is asked: it sees what it corrects.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "The script decides"
+     },
+     {
+      "icon": "list",
+      "label": "Turn, throttle, fire"
+     },
+     {
+      "icon": "arrow",
+      "label": "Inputs 32 to 34"
+     },
+     {
+      "icon": "brain",
+      "label": "Then the net"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The world around it.** Twelve more rays find live pillboxes",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "The slot, inputs 47–54",
+    "caption": "The nearest pillbox gets a slot: its bearing, nearness, reload and health, and \"it has you\", with the tank's own shells and reload.",
+    "parts": [
+     {
+      "id": "s",
+      "label": "The slot"
+     },
+     {
+      "id": "a",
+      "label": "Pillbox bearing, nearness"
+     },
+     {
+      "id": "b",
+      "label": "Its reload, health"
+     },
+     {
+      "id": "c",
+      "label": "\"It has you\""
+     },
+     {
+      "id": "d",
+      "label": "Own shells, reload"
+     }
+    ],
+    "links": [
+     {
+      "from": "s",
+      "to": "a"
+     },
+     {
+      "from": "s",
+      "to": "b"
+     },
+     {
+      "from": "s",
+      "to": "c"
+     },
+     {
+      "from": "s",
+      "to": "d"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "\"It has you\"",
+    "caption": "\"It has you\" is true inside the pillbox's 8-tile ring with a clear line.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Inside its 8-tile ring"
+     },
+     {
+      "icon": "eye",
+      "label": "A clear line"
+     },
+     {
+      "icon": "flag",
+      "label": "\"It has you\": true"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The road ahead.** The route gives the next waypoint's bearing",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The route",
+    "caption": "The route gives the waypoint's bearing, its length and whether the goal is walled off: a straight line when clear, else a breadth-first search.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Waypoint's bearing"
+     },
+     {
+      "icon": "list",
+      "label": "Length over 40"
+     },
+     {
+      "icon": "lock",
+      "label": "Goal walled off?"
+     },
+     {
+      "icon": "arrow",
+      "label": "Clear: straight line"
+     },
+     {
+      "icon": "search",
+      "label": "Else: breadth-first"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Three arcs, 1.5 seconds",
+    "caption": "The three arcs are the share of 1.5 seconds the tank could drive turning one way, straight, or the other.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Turning one way"
+     },
+     {
+      "icon": "arrow",
+      "label": "Straight ahead"
+     },
+     {
+      "icon": "arrow",
+      "label": "Turning the other"
+     },
+     {
+      "icon": "clock",
+      "label": "Share of 1.5 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Memory and NEAR.** Inputs 62 and 63",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Its only memory",
+    "caption": "Inputs 62 and 63 are the net's own outputs 4 and 5 from the step before: its only memory.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "Outputs 4 and 5"
+     },
+     {
+      "icon": "clock",
+      "label": "One step later"
+     },
+     {
+      "icon": "ram",
+      "label": "Inputs 62 and 63"
+     },
+     {
+      "icon": "loop",
+      "label": "Its only memory"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "NEAR, 3 December",
+    "caption": "NEAR's seven came on 3 December: five whiskers 45° apart, each the clear share of 4 tiles, the route's bend and the waypoint's distance.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Five whiskers, 45° apart"
+     },
+     {
+      "icon": "target",
+      "label": "Clear share, 4 tiles"
+     },
+     {
+      "icon": "map",
+      "label": "The route's bend"
+     },
+     {
+      "icon": "pin",
+      "label": "Waypoint's distance"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "h₁ = tanh(W₁ x + b₁), where x is the 71 senses",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "71 → 48 → 48 → 6",
+    "caption": "The net is a multilayer perceptron with no attention: 71 senses through two layers of 48 tanh units to six outputs.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "71 senses in"
+     },
+     {
+      "icon": "net",
+      "label": "48 tanh units"
+     },
+     {
+      "icon": "net",
+      "label": "48 more"
+     },
+     {
+      "icon": "gear",
+      "label": "Six outputs"
+     },
+     {
+      "icon": "cross",
+      "label": "No attention"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "tanh squeezes to −1, 1",
+    "caption": "Here tanh, the hyperbolic tangent, squeezes any number into the range −1 to 1.",
+    "x_label": "a unit's sum",
+    "y_label": "tanh of it",
+    "series": [
+     {
+      "label": "tanh",
+      "points": [
+       [
+        -4,
+        -0.999
+       ],
+       [
+        -3,
+        -0.995
+       ],
+       [
+        -2,
+        -0.964
+       ],
+       [
+        -1,
+        -0.762
+       ],
+       [
+        0,
+        0.0
+       ],
+       [
+        1,
+        0.762
+       ],
+       [
+        2,
+        0.964
+       ],
+       [
+        3,
+        0.995
+       ],
+       [
+        4,
+        0.999
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**That is 6,102 weights**: 71 × 48",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Where the 6,102 weights are",
+    "caption": "That is 6,102 weights: 71 × 48 + 48 in the first layer, 48 × 48 + 48 in the second, and 48 × 6 + 6 to the outputs.",
+    "unit": "weights",
+    "bars": [
+     {
+      "label": "layer 1\n71 × 48 + 48",
+      "value": 3456
+     },
+     {
+      "label": "layer 2\n48 × 48 + 48",
+      "value": 2352
+     },
+     {
+      "label": "outputs\n48 × 6 + 6",
+      "value": 294
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Two nets in 48 KB",
+    "caption": "Two such nets, the learner and its opponent, fit in a Pascal card's 48 KB of shared memory; 71 inputs is the most that fit.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "48 KB shared memory"
+     },
+     {
+      "icon": "brain",
+      "label": "The learner"
+     },
+     {
+      "icon": "tank",
+      "label": "Its opponent"
+     },
+     {
+      "icon": "check",
+      "label": "71 inputs: the most"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The six outputs** are y₀, a correction to the turn",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Six outputs",
+    "caption": "The six outputs: corrections to the turn, the throttle and the fire, the gate, and two numbers of memory.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "y₀: turn"
+     },
+     {
+      "icon": "tank",
+      "label": "y₁: throttle"
+     },
+     {
+      "icon": "target",
+      "label": "y₂: fire"
+     },
+     {
+      "icon": "key",
+      "label": "y₃: the gate"
+     },
+     {
+      "icon": "ram",
+      "label": "y₄, y₅: memory"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The gate.** Call the rules' answer",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The gate, open or shut",
+    "caption": "If y₃ is above 0 the tank does the rules' answer plus the net's corrections; otherwise the rules alone.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "y₃ ≤ 0: shut"
+     },
+     {
+      "icon": "document",
+      "label": "The rules alone"
+     },
+     {
+      "icon": "key",
+      "label": "y₃ > 0: open"
+     },
+     {
+      "icon": "brain",
+      "label": "Rules plus the net"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "One output at a time",
+    "caption": "Open, each action is the rules' plus the net's, clamped: a₀ = clamp(r₀ + y₀, −1, 1), and so on.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "r₀: the rules' turn"
+     },
+     {
+      "icon": "brain",
+      "label": "y₀: the correction"
+     },
+     {
+      "icon": "scale",
+      "label": "Clamp to −1, 1"
+     },
+     {
+      "icon": "tank",
+      "label": "a₀: the tank's turn"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How the answer becomes a tank's action.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "From answer to action",
+    "caption": "The turn is a heading error of a₀ × π, the speed is max(a₁, 0) × 4 tiles a second with no reverse, and the memory is always written.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Turn: a₀ × π"
+     },
+     {
+      "icon": "tank",
+      "label": "Speed: 4 tiles/s top"
+     },
+     {
+      "icon": "cross",
+      "label": "No reverse"
+     },
+     {
+      "icon": "ram",
+      "label": "Memory: always written"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "When it fires",
+    "caption": "The tank fires when a₂ is above 0, its gun is ready, it has no shell of its own in flight, and it has a shell.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "a₂ above 0"
+     },
+     {
+      "icon": "check",
+      "label": "Gun ready"
+     },
+     {
+      "icon": "cross",
+      "label": "No shell in flight"
+     },
+     {
+      "icon": "box",
+      "label": "A shell left"
+     },
+     {
+      "icon": "lightning",
+      "label": "Fire"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A watchdog on the gate.** On the pac-maze's empty gun",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The spin",
+    "caption": "On the pac-maze's empty gun, M0083 once opened its gate and asked for a full turn every step for 150 seconds.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Pac-maze, empty gun"
+     },
+     {
+      "icon": "key",
+      "label": "Gate open"
+     },
+     {
+      "icon": "loop",
+      "label": "Full turn, 150 s"
+     },
+     {
+      "icon": "cross",
+      "label": "Spun on one spot"
+     }
+    ]
+   },
+   {
+    "kind": "state",
+    "title": "The watchdog",
+    "caption": "Now a net-made spin that holds the tank in place for 1.5 seconds shuts the gate for 2 seconds, and the rules drive it out.",
+    "states": [
+     {
+      "id": "s0",
+      "label": "Net spins in place",
+      "initial": true
+     },
+     {
+      "id": "s1",
+      "label": "Held 1.5 s"
+     },
+     {
+      "id": "s2",
+      "label": "Gate shut 2 s"
+     },
+     {
+      "id": "s3",
+      "label": "Rules drive out",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "s0",
+      "to": "s1"
+     },
+     {
+      "from": "s1",
+      "to": "s2"
+     },
+     {
+      "from": "s2",
+      "to": "s3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it listens to is measured by taking senses away.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "What M0083 leans on",
+    "caption": "Taking a group away costs M0083 0.34 of its gauntlet share for its body, 0.18 for its memory and 0.15 for its rays.",
+    "unit": "share lost",
+    "bars": [
+     {
+      "label": "body",
+      "value": 0.34
+     },
+     {
+      "label": "memory",
+      "value": 0.18
+     },
+     {
+      "label": "rays",
+      "value": 0.15
+     },
+     {
+      "label": "rays\nshuffled",
+      "value": 0.075
+     },
+     {
+      "label": "rays turned\n30°",
+      "value": 0.064
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "It reads levels",
+    "caption": "Of 100 errors put into its senses, 84 cost it at 2 standard errors or more: it reads levels.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "100 errors put in"
+     },
+     {
+      "icon": "cross",
+      "label": "84 cost it"
+     },
+     {
+      "icon": "scale",
+      "label": "It reads levels"
+     },
+     {
+      "icon": "lightning",
+      "label": "50% off: units switch"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Attention, on trial.** ATTEND-plus turns the senses",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "ATTEND-plus",
+    "caption": "ATTEND-plus turns the senses into 23 tokens plus 8 remembered moments, and four heads learn which tokens to read for the step.",
+    "parts": [
+     {
+      "id": "s",
+      "label": "The senses"
+     },
+     {
+      "id": "t",
+      "label": "23 tokens"
+     },
+     {
+      "id": "m",
+      "label": "8 remembered moments"
+     },
+     {
+      "id": "h",
+      "label": "Four heads"
+     },
+     {
+      "id": "o",
+      "label": "Tokens read"
+     }
+    ],
+    "links": [
+     {
+      "from": "s",
+      "to": "t"
+     },
+     {
+      "from": "t",
+      "to": "h"
+     },
+     {
+      "from": "m",
+      "to": "h"
+     },
+     {
+      "from": "h",
+      "to": "o"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Generation 0 is M0083",
+    "caption": "Its generation 0 is M0083 itself, with 8,298 weights; it reproduced twelve recorded generations bit for bit, and its trial began on boburner.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "M0083's matrix"
+     },
+     {
+      "icon": "net",
+      "label": "Heads at zero"
+     },
+     {
+      "icon": "check",
+      "label": "12 generations replayed"
+     },
+     {
+      "icon": "gpu",
+      "label": "boburner, 4 December"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The population.** 2,048 nets, one CUDA block each",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One generation, on one card",
+    "caption": "2,048 nets play 256 runs each against one opponent; fitness is the mean pay; 16 are kept and the best 512 are parents.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "2,048 nets"
+     },
+     {
+      "icon": "dice",
+      "label": "256 runs each"
+     },
+     {
+      "icon": "tank",
+      "label": "One opponent"
+     },
+     {
+      "icon": "chart",
+      "label": "Pay: mean of 256"
+     },
+     {
+      "icon": "dna",
+      "label": "16 kept, 512 parents"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Who the opponent is",
+    "caption": "The opponent: half the time a scripted bot, a fifth of the time a ladder milestone, otherwise a net from the hall of fame.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "scripted bot",
+      "value": 50
+     },
+     {
+      "label": "ladder\nmilestone",
+      "value": 20
+     },
+     {
+      "label": "hall of fame",
+      "value": 30
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The islands.** Three cards, calber, whitewolf and boburner",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four islands",
+    "caption": "Three cards, calber, whitewolf and boburner, each breed their own population; saskatchewan-cuda was added at 22:47 on 4 December.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "calber"
+     },
+     {
+      "icon": "gpu",
+      "label": "whitewolf"
+     },
+     {
+      "icon": "gpu",
+      "label": "boburner"
+     },
+     {
+      "icon": "gpu",
+      "label": "saskatchewan, 4 Dec"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A migrant after each segment",
+    "caption": "After each segment an island's newest champion goes to the others as eight copies, unless it would carry away a floor the receiver holds.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "Newest champion"
+     },
+     {
+      "icon": "people",
+      "label": "Eight copies"
+     },
+     {
+      "icon": "arrow",
+      "label": "To the others"
+     },
+     {
+      "icon": "shield",
+      "label": "Unless a floor goes"
+     },
+     {
+      "icon": "dice",
+      "label": "Own seed each"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Homes.** The islands train in homes",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A home per build",
+    "caption": "Each home begins from its parent's milestones and population, widened with zeros; six homes ran 1,357,324 generations in 37 days.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "A home per build"
+     },
+     {
+      "icon": "arrow",
+      "label": "From its parent"
+     },
+     {
+      "icon": "box",
+      "label": "Zeros for new senses"
+     },
+     {
+      "icon": "list",
+      "label": "Six homes so far"
+     },
+     {
+      "icon": "clock",
+      "label": "37 days"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The maze home alone",
+    "caption": "The maze home alone played 247,632 generations of 524,288 runs each, about 130 billion runs.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "247,632 generations"
+     },
+     {
+      "icon": "dice",
+      "label": "524,288 runs each"
+     },
+     {
+      "icon": "star",
+      "label": "About 130 billion runs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Mutation sets how far a weight moves",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Drift, not use",
+    "caption": "Noise of σ 0.03 on every weight, with nothing pulling back, makes a weight wander as σ × √G, so its size says its age.",
+    "panels": [
+     {
+      "icon": "dna",
+      "label": "σ 0.03, every weight"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing pulls back"
+     },
+     {
+      "icon": "graph",
+      "label": "Wanders as σ√G"
+     },
+     {
+      "icon": "clock",
+      "label": "Size tells age"
+     },
+     {
+      "icon": "lightning",
+      "label": "Big sums: switches"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Route, arc, memory weights",
+    "caption": "The route, arc and memory weights stood at 8.1 to 8.8 per weight by 30 November; σ × √66,000 is 7.7.",
+    "unit": "per weight",
+    "bars": [
+     {
+      "label": "measured,\nlow",
+      "value": 8.1,
+      "color": "blue"
+     },
+     {
+      "label": "measured,\nhigh",
+      "value": 8.8,
+      "color": "blue"
+     },
+     {
+      "label": "σ × √66,000",
+      "value": 7.7,
+      "color": "yellow"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the selection can see.** A bench scored",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Top quarters' overlap, of 512",
+    "caption": "The top quarters overlapped in 117 of 512 as training draws its dice, against 128 by chance, and in 198 with common dice.",
+    "unit": "nets",
+    "bars": [
+     {
+      "label": "training's\ndice",
+      "value": 117,
+      "color": "blue"
+     },
+     {
+      "label": "by chance",
+      "value": 128,
+      "color": "yellow"
+     },
+     {
+      "label": "common\ndice",
+      "value": 198,
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The dice decide",
+    "caption": "The rankings correlated at −0.050 on training's dice and 0.454 on common dice; the members are near copies, so the dice decide.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Training's dice: −0.050"
+     },
+     {
+      "icon": "dice",
+      "label": "Common dice: 0.454"
+     },
+     {
+      "icon": "people",
+      "label": "Near copies"
+     },
+     {
+      "icon": "clock",
+      "label": "200 gens: no gain"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The CPU line tunes the other brain's numbers.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The CPU line's stages",
+    "caption": "A trial moves one number and is read in stages: 150 seeds, read-ons, held-out reads, families with floors, then a proof to z 3.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "A trial moves one"
+     },
+     {
+      "icon": "dice",
+      "label": "First read: 150 seeds"
+     },
+     {
+      "icon": "search",
+      "label": "Held-out reads"
+     },
+     {
+      "icon": "shield",
+      "label": "Families with floors"
+     },
+     {
+      "icon": "check",
+      "label": "Proved to z 3"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "w21532, 15 November",
+    "caption": "On 15 November w21532's held-out reads pooled z 3.13 and its proof read z 4.27, and main moved to 81e0df3.",
+    "unit": "z",
+    "bars": [
+     {
+      "label": "held-out\n1,128 seeds",
+      "value": 3.13
+     },
+     {
+      "label": "proof\n7,200 seeds",
+      "value": 4.27
+     }
+    ],
+    "ref": {
+     "value": 3,
+     "label": "proof's bar, z 3"
+    }
+   }
+  ]
+ },
+ {
+  "after": "**The gauntlet.** 24 fixed tests in seven families",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The gauntlet",
+    "caption": "The gauntlet is 24 fixed tests in seven families, each file played 256 times on the same runs as the milestone.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "24 fixed tests"
+     },
+     {
+      "icon": "list",
+      "label": "Seven families"
+     },
+     {
+      "icon": "flag",
+      "label": "Breach to territory"
+     },
+     {
+      "icon": "dice",
+      "label": "256 runs a file"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The floors.** A floor is the milestone's share",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "M0083's two hardest floors",
+    "caption": "M0083 holds C7 at 0.945 and T3 at 1.000, so its floors are about 0.88 and 0.94.",
+    "unit": "share",
+    "bars": [
+     {
+      "label": "C7 share",
+      "value": 0.945,
+      "color": "blue"
+     },
+     {
+      "label": "C7 floor",
+      "value": 0.88,
+      "color": "yellow"
+     },
+     {
+      "label": "T3 share",
+      "value": 1.0,
+      "color": "blue"
+     },
+     {
+      "label": "T3 floor",
+      "value": 0.94,
+      "color": "yellow"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A floor, in one line",
+    "caption": "A floor is the milestone's share of a file less 1 ÷ √256 = 0.0625; a successor may lose no skill.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "256 runs a file"
+     },
+     {
+      "icon": "scale",
+      "label": "Less 1 ÷ √256"
+     },
+     {
+      "icon": "shield",
+      "label": "No skill lost"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The yardstick and the ladder.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Yardstick and ladder",
+    "caption": "The yardstick is a fixed scripted tank every champion duels; the ladder's exam plays 2,048 duels against each of 8 rungs.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "A fixed scripted tank"
+     },
+     {
+      "icon": "trophy",
+      "label": "Win rate: learning"
+     },
+     {
+      "icon": "list",
+      "label": "Ladder: 8 rungs"
+     },
+     {
+      "icon": "dice",
+      "label": "2,048 duels a rung"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The z and the standard error.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "z = d ÷ se",
+    "caption": "Every comparison is read as z = d ÷ se, with se = s ÷ √n for paired runs; a z of 2 is about 95% sure.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "d: the difference"
+     },
+     {
+      "icon": "graph",
+      "label": "se = s÷√n"
+     },
+     {
+      "icon": "target",
+      "label": "z = d÷se"
+     },
+     {
+      "icon": "check",
+      "label": "z 2: about 95%"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The bridge, the game's own verdict.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The game's own verdict",
+    "caption": "On 15 November M0049 was forced in on the gauntlet and refused by the game, 8.84 ± 1.22 a seat worse than M0030.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "192 seeds, real game"
+     },
+     {
+      "icon": "scale",
+      "label": "Against the shipped net"
+     },
+     {
+      "icon": "cross",
+      "label": "M0049: refused"
+     },
+     {
+      "icon": "chart",
+      "label": "8.84 ± 1.22 worse"
+     },
+     {
+      "icon": "crown",
+      "label": "M0030 still ships"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The record.** The ladder has 83 milestones",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "How the 83 milestones came",
+    "caption": "The ladder has 83 milestones: 35 made by the rule, 33 forced in, and 15 from before the gauntlet's elections began.",
+    "unit": "milestones",
+    "bars": [
+     {
+      "label": "by the rule",
+      "value": 35,
+      "color": "green"
+     },
+     {
+      "label": "forced in",
+      "value": 33,
+      "color": "yellow"
+     },
+     {
+      "label": "before\nelections",
+      "value": 15,
+      "color": "blue"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Since M0083",
+    "caption": "Since M0083, 282 candidates in a row were refused; the NEAR home's beat it by 27.3 to 33.4 standard errors and fall under C7 and T3.",
+    "panels": [
+     {
+      "icon": "crown",
+      "label": "M0083, 30 November"
+     },
+     {
+      "icon": "cross",
+      "label": "282 candidates refused"
+     },
+     {
+      "icon": "chart",
+      "label": "Ahead by 27–33 se"
+     },
+     {
+      "icon": "shield",
+      "label": "Under C7, T3 floors"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| 28 October | crucible's duel home, 32-32-32-3",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The first three homes",
+    "caption": "The duel home came on 28 October, the hybrid home with the rules' answer and the gate on 30 October, and the world home on 3 November.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "28 Oct: duel home"
+     },
+     {
+      "icon": "key",
+      "label": "30 Oct: hybrid, gate"
+     },
+     {
+      "icon": "globe",
+      "label": "3 Nov: world home"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| 6 November | the forest home for 7 hours",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "To the maze and M0083",
+    "caption": "On 6 November the forest home, then the maze home; on 10 November M0030, the last net the game credited; on 30 November M0083.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "6 Nov: forest, maze"
+     },
+     {
+      "icon": "trophy",
+      "label": "10 Nov: M0030 credited"
+     },
+     {
+      "icon": "crown",
+      "label": "30 Nov: M0083"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| 3 December | the brain's version 2 declared",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Version 2, then the lock",
+    "caption": "On 3 December version 2 and the NEAR home; on 4 December SENSES-71 locked and the ATTEND trial begun; on 5 December the D14 test.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "3 Dec: brain v2"
+     },
+     {
+      "icon": "search",
+      "label": "3 Dec: NEAR home"
+     },
+     {
+      "icon": "lock",
+      "label": "4 Dec: SENSES-71"
+     },
+     {
+      "icon": "eye",
+      "label": "4 Dec: ATTEND begun"
+     },
+     {
+      "icon": "check",
+      "label": "5 Dec: D14 test"
+     }
+    ]
+   }
+  ]
+ }
+]

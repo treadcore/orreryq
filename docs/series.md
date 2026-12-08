@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 12 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 8 read-alongs are made, 5.0 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 12 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 11 read-alongs are made, 7.6 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,11 +18,11 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 12 in the form, 8 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 12 in the form, 11 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
-| 2026-12-07 | [The Net, Explained](the-net-lab-report.html) | The brain | given | being made |  |
+| 2026-12-07 | [The Net, Explained](the-net-lab-report.html) | The brain | given | being made | af_heart; tables nm2; figures bf_emma |
 | 2026-12-07 | [How to Use Orrery](howto-lab-report.html) | Start here | given | being made |  |
 | 2026-12-06 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | not yet | not yet |  |
 | 2026-12-06 | [The Soak](hearth-soak-lab-report.html) | The house | not yet | not yet |  |
@@ -88,14 +88,14 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-10-30 | [Too Many Shots](balance-lab-report.html) | The game | not yet | not yet |  |
 | 2026-10-30 | [Reading a Growing Game Brain](analysis-lab-report.html) | The app | not yet | not yet |  |
 | 2026-10-30 | [Algorhythm](algorhythm-lab-report.html) | The brain | not yet | not yet |  |
-| 2026-10-29 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | given | being made | sm3; tables af_heart; figures nm2 |
-| 2026-10-29 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | given | being made |  |
+| 2026-10-29 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | given | 45:58 | sm3; tables af_heart; figures nm2 |
+| 2026-10-29 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | given | 46:52 | bm_george; tables af_bella; figures sm3 |
 | 2026-10-29 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | given | 43:03 | sf1; tables am_michael; figures expr-voice-2-f |
 | 2026-10-29 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | given | 39:41 | af_bella; tables sm3; figures af_heart |
 | 2026-10-28 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | given | 33:45 | nm2; tables bf_emma; figures expr-voice-5-m |
 | 2026-10-28 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | given | 36:38 | am_michael; tables expr-voice-2-f; figures bm_george |
 | 2026-10-28 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | given | 55:29 | bf_emma; tables expr-voice-5-m; figures sf1 |
-| 2026-10-28 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | given | being made | expr-voice-2-f; tables bm_george; figures af_bella |
+| 2026-10-28 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | given | 1:03:32 | expr-voice-2-f; tables bm_george; figures af_bella |
 
 ### treadcore
 
@@ -158,11 +158,11 @@ Every report is in exactly one topic, the one it is mostly about.
 | Topic | What it covers | Reports | Video made |
 |---|---|---|---|
 | Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | none yet |
-| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 19 | none yet |
+| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 19 | 46:52 |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 9 | 17:39 |
-| The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 18 | none yet |
+| The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 18 | 45:58 |
 | The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 16 | 3:30:06 |
-| The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | 36:38 |
+| The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | 1:40:11 |
 | The house | The fleet as the house's heater: the hearth controller, the room's model and the long soaks. | 7 | none yet |
 | The films and the reports | How every report becomes a film and a read-along: the drawings, the voices, the form. | 6 | 33:25 |
 | Copal Linux | Copal, the Linux the fleet's machines run: its desktop, its installer, its console and its tools. | 24 | none yet |
@@ -215,7 +215,7 @@ The neural nets that play treadcore: how they are built, trained, measured, comp
 16. [Where the Tank Looks](attention-lab-report.html). Where the Tank Looks: Attention, a Locked Generation, and a World for Every Tank. Video: not yet.
 17. [Every Test, and What It Says About the Nets](tests-lab-report.html). Every Test, and What It Says About the Nets: the Compilers, the Card, the Census and the Training. Video: not yet.
 18. [The Net, Explained](the-net-lab-report.html). What the neural net that plays treadcore sees, how it decides, how it is bred on the fleet's graphics cards, and how a champion is judged. Watch first: [The Orrery Q Process](orreryq-lab-report.html). Video: being made.
-19. [How Often the Brain Should Change](difficulty-lab-report.html). Why a bar that lowers itself buys promotions but not improvements, and how a simulation of the fleet's own trials set its floor at an ease of 1.5 instead of a promotion every 20 minutes. Watch first: [The brain](treadcore/lab-report-brain.html), [Lab report](treadcore/lab-report-fleet.html). Video: being made.
+19. [How Often the Brain Should Change](difficulty-lab-report.html). Why a bar that lowers itself buys promotions but not improvements, and how a simulation of the fleet's own trials set its floor at an ease of 1.5 instead of a promotion every 20 minutes. Watch first: [The brain](treadcore/lab-report-brain.html), [Lab report](treadcore/lab-report-fleet.html). Video: 46:52.
 
 ### The game
 
@@ -252,7 +252,7 @@ The queue, the keeper and the planner: how a room of machines is kept busy, and 
 15. [The Orange Queue](orange-queue-lab-report.html). The Orange Queue: Seven Hours of Dropped Connections, Jobs Left Running Behind, and Three Cards Busy with Nothing. Video: not yet.
 16. [The Screen That Moved by Itself](navigation-lab-report.html). The Screen That Moved by Itself: One Table of Pages, a Navigator Only a Hand Moves, and an Answer That Knows Less No Longer Erasing One That Knew More. Video: not yet.
 17. [Read for Another Session](placement-fleet-lab-report.html). Read for Another Session: Fifteen Placement Reads, Two Fits Caught Out, and a Default the Games Seldom Reach. Video: not yet.
-18. [Shared Storage for the Fleet](storage-lab-report.html). What the fleet's disks and links are, why the links decide, the one way through for each sharing job, and the three NVMe a small Ceph needs. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: being made.
+18. [Shared Storage for the Fleet](storage-lab-report.html). What the fleet's disks and links are, why the links decide, the one way through for each sharing job, and the three NVMe a small Ceph needs. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: 45:58.
 
 ### The machines
 
@@ -280,7 +280,7 @@ The hardware and the systems under it: CUDA, firmware, disks, memory, networks, 
 Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames.
 
 1. [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html). How two command-line programs became Mac applications with their own icons and an ad-hoc signature, and how far that signature reaches. Video: 36:38.
-2. [From Cargo to a Mac Application](appkit-gui-lab-report.html). How a Rust program with no crates opens a native AppKit window, runs its own loop, becomes a signed Mac application, and why every turn of its loop needs an autorelease pool. Watch first: [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html). Video: being made.
+2. [From Cargo to a Mac Application](appkit-gui-lab-report.html). How a Rust program with no crates opens a native AppKit window, runs its own loop, becomes a signed Mac application, and why every turn of its loop needs an autorelease pool. Watch first: [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html). Video: 1:03:32.
 3. [Reading a Growing Game Brain](analysis-lab-report.html). Reading a Growing Game Brain: Terrain, Spectrum, Matrix and Sensor Views of a Fleet's Search. Video: not yet.
 4. [The Nets Explorer](nets-lab-report.html). The Nets Explorer: Every Learned Net, Where It Has Been, and a Vault That Keeps Only on Request. Video: not yet.
 5. [The Same Application Tomorrow](local-signing-lab-report.html). The Same Application Tomorrow: a Signing Identity of Orrery's Own, the Binary as the Bundle's Executable, and Why macOS Called Every Machine Unreachable. Video: not yet.
@@ -380,7 +380,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 29 | [Ready before the Fight](ready-lab-report.html) | The game | orrery | 2026-12-03 |  | not yet |
 | 30 | [Lab report](treadcore/lab-report-packages.html) | The fleet | treadcore | 2026-10-13 |  | not yet |
 | 31 | [Lab report](treadcore/lab-report-fleet.html) | The fleet | treadcore | 2026-10-28 |  | not yet |
-| 32 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | orrery | 2026-10-29 | 3, 31 | being made |
+| 32 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | orrery | 2026-10-29 | 3, 31 | 46:52 |
 | 33 | [Fleet Commanders](fleet-commanders-lab-report.html) | The fleet | orrery | 2026-10-30 |  | not yet |
 | 34 | [Commanding the Fleet](fleet-orchestration-lab-report.html) | The fleet | orrery | 2026-10-30 |  | not yet |
 | 35 | [The Double Report](double-lab-report.html) | The fleet | orrery | 2026-11-01 |  | not yet |
@@ -408,7 +408,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 57 | [Alpine CUDA Mode](alpine-cuda-lab-report.html) | The machines | orrery | 2026-12-04 |  | not yet |
 | 58 | [Two Worlds on One Kernel](cuda-shim-lab-report.html) | The machines | orrery | 2026-12-04 |  | not yet |
 | 59 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | 36:38 |
-| 60 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 59 | being made |
+| 60 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 59 | 1:03:32 |
 | 61 | [Reading a Growing Game Brain](analysis-lab-report.html) | The app | orrery | 2026-10-30 |  | not yet |
 | 62 | [The Nets Explorer](nets-lab-report.html) | The app | orrery | 2026-11-03 |  | not yet |
 | 63 | [The Same Application Tomorrow](local-signing-lab-report.html) | The app | orrery | 2026-11-18 |  | not yet |
@@ -445,7 +445,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 94 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | orrery | 2026-10-28 | 93, 91 | 55:29 |
 | 95 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | orrery | 2026-10-28 | 94 | 33:45 |
 | 96 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | orrery | 2026-10-29 | 94, 31 | 39:41 |
-| 97 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | orrery | 2026-10-29 | 96 | being made |
+| 97 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | orrery | 2026-10-29 | 96 | 45:58 |
 | 98 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | orrery | 2026-10-29 | 94, 95 | 43:03 |
 | 99 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | orrery | 2026-11-01 | 96, 34 | 38:07 |
 | 100 | [Two Machines Called Saskatchewan](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |

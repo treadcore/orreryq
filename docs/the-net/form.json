@@ -613,5 +613,868 @@
    }
   ],
   "simulation": "Both charts are computed by tools/report/the_net_sim.py. Fig. T1 is the size formula W = n × H + H + H² + H + H × m + m, for n inputs, H hidden units a layer and m outputs (crucible's NW_MLP), worked for each home's shape, and ATTEND-plus from crucible.cu's own layout. It gives back every count the sources state (2,340; 5,766; 6,102; 8,298), and it shows that 71 is the most inputs that fit beside a second net at 48 units: 74 would take 49,968 bytes of the 49,152. Fig. T2 is a simulation of mutation alone, 0.03 × √G after G generations, against M0083's own first-layer weights read from the vault (their sha256 e51b1df9edd0, as SPEC-BRAIN-2 gives it), grouped by the age the Orrery Q report gives each block. The route, arc and memory block measures 8.40 against 7.65, the world's 10.35 against 9.13; the oldest block, dated only as about generation 0, is 17.90 against 12.65, and a line that crosses islands has no exact count of its mutations. The script also works treadcore's own test of the forward pass by hand, a net of one unit a layer (x = 0.8 gives y = −0.5078, which as a gate would be shut), the floor (1 ÷ √256 = 0.0625), and the z of stated reads: 0.47 ÷ 0.15 = 3.13, as stated; 0.59 ÷ 0.14 = 4.21, where the Orrery Q report gives 4.27 from unrounded numbers."
- }
+ },
+ "sections": [
+  {
+   "heading": "I. What the Net Is For",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why the net exists",
+     "caption": "The big picture of Section I: a game of tanks needs drivers; one brain is written by hand, and the other is a net bred on the GPUs.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "A game of tanks"
+      },
+      {
+       "icon": "people",
+       "label": "Its players need drivers"
+      },
+      {
+       "icon": "document",
+       "label": "One brain by hand"
+      },
+      {
+       "icon": "brain",
+       "label": "One net, bred"
+      },
+      {
+       "icon": "gpu",
+       "label": "On the fleet's GPUs"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "I. What the Net Is For",
+   "after": "**The game's players have two brains.**",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Two brains, and who makes each",
+     "caption": "UML use cases of Section I: the CPUs tune the hand-written brain, the rules answer every step, and crucible breeds the net on the GPUs.",
+     "system": "treadcore's players",
+     "actors": [
+      {
+       "id": "cpus",
+       "label": "the fleet's CPUs",
+       "side": "left"
+      },
+      {
+       "id": "rules",
+       "label": "the scripted rules",
+       "side": "left"
+      },
+      {
+       "id": "gpus",
+       "label": "crucible, on the GPUs",
+       "side": "right"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "tune",
+       "label": "Tune 940 numbers"
+      },
+      {
+       "id": "answer",
+       "label": "Answer every step"
+      },
+      {
+       "id": "breed",
+       "label": "Breed the net"
+      },
+      {
+       "id": "ask",
+       "label": "Ask for a bred net"
+      }
+     ],
+     "links": [
+      [
+       "cpus",
+       "tune"
+      ],
+      [
+       "rules",
+       "answer"
+      ],
+      [
+       "gpus",
+       "breed"
+      ],
+      [
+       "paul",
+       "ask"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What It Sees",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "71 senses, group by group",
+     "caption": "Section II's Table I in numbers: how many of the 71 inputs each group takes, with the pillbox rays and the slot drawn as one.",
+     "unit": "inputs",
+     "bars": [
+      {
+       "label": "rays",
+       "value": 24,
+       "note": "0–23"
+      },
+      {
+       "label": "body",
+       "value": 8,
+       "note": "24–31"
+      },
+      {
+       "label": "rules",
+       "value": 3,
+       "note": "32–34"
+      },
+      {
+       "label": "pillboxes,\nslot",
+       "value": 20,
+       "note": "35–54"
+      },
+      {
+       "label": "route",
+       "value": 4,
+       "note": "55–58"
+      },
+      {
+       "label": "arcs",
+       "value": 3,
+       "note": "59–61"
+      },
+      {
+       "label": "memory",
+       "value": 2,
+       "note": "62–63"
+      },
+      {
+       "label": "NEAR",
+       "value": 7,
+       "note": "64–70"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What It Sees",
+   "after": "**The senses are locked.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A change to the senses, after the lock",
+     "caption": "UML activity of Section II's lock: a new sense goes at its block's end and an older net widens with zeros; a new meaning is a new version.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A change to a sense",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "A new meaning?",
+       "kind": "decision"
+      },
+      {
+       "id": "ver",
+       "label": "A new brain version",
+       "kind": "action"
+      },
+      {
+       "id": "add",
+       "label": "Added at its block's end",
+       "kind": "action"
+      },
+      {
+       "id": "wid",
+       "label": "Older net widens",
+       "kind": "action",
+       "sub": "with zeros"
+      },
+      {
+       "id": "e",
+       "label": "end",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "ver",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "add",
+       "label": "no"
+      },
+      {
+       "from": "add",
+       "to": "wid"
+      },
+      {
+       "from": "wid",
+       "to": "e"
+      },
+      {
+       "from": "ver",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. What It Does With Them",
+   "after": "Here tanh, the hyperbolic tangent",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "One step through the net",
+     "caption": "UML sequence of Section III: each tenth of a second the senses pass through two layers to six outputs; two come back as memory.",
+     "lifelines": [
+      {
+       "id": "x",
+       "label": "71 senses"
+      },
+      {
+       "id": "l1",
+       "label": "Layer 1"
+      },
+      {
+       "id": "l2",
+       "label": "Layer 2"
+      },
+      {
+       "id": "y",
+       "label": "Six outputs"
+      },
+      {
+       "id": "g",
+       "label": "The gate"
+      }
+     ],
+     "messages": [
+      {
+       "from": "x",
+       "to": "l1",
+       "label": "x: 71 numbers"
+      },
+      {
+       "from": "l1",
+       "to": "l2",
+       "label": "h₁: 48, tanh"
+      },
+      {
+       "from": "l2",
+       "to": "y",
+       "label": "h₂: 48, tanh"
+      },
+      {
+       "from": "y",
+       "to": "g",
+       "label": "y₀ to y₃"
+      },
+      {
+       "from": "y",
+       "to": "x",
+       "label": "y₄, y₅ as 62, 63",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "h₁ = tanh(W₁ x + b₁)",
+       "the first layer's 48 values"
+      ],
+      [
+       "y = tanh(W₃ h₂ + b₃)",
+       "the six outputs"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. What It Does With Them",
+   "after": "**Switches, not dials.**",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "M0083's units: switches, not dials",
+     "caption": "Section III's numbers: nearly every unit sits at its ends, the memory cells sit at ±1, and the gate was open in 42% of the steps.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "layer 1\npast ±0.99",
+       "value": 97.5,
+       "note": "1,292 steps"
+      },
+      {
+       "label": "layer 2\npast ±0.99",
+       "value": 98.5,
+       "note": "1,292 steps"
+      },
+      {
+       "label": "memory\nat ±1",
+       "value": 98.6,
+       "note": "6,447 steps"
+      },
+      {
+       "label": "gate open",
+       "value": 42,
+       "note": "that trial"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. How It Learns",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A member's life on an island",
+     "caption": "UML state machine of Section IV: a child plays its 256 runs and is ranked; the best 16 are kept, the best quarter may be parents.",
+     "states": [
+      {
+       "id": "child",
+       "label": "A child",
+       "initial": true
+      },
+      {
+       "id": "play",
+       "label": "Playing 256 runs"
+      },
+      {
+       "id": "rank",
+       "label": "Ranked by mean pay"
+      },
+      {
+       "id": "elite",
+       "label": "Kept: the best 16"
+      },
+      {
+       "id": "parent",
+       "label": "A parent: top 512"
+      },
+      {
+       "id": "gone",
+       "label": "Gone",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "child",
+       "to": "play"
+      },
+      {
+       "from": "play",
+       "to": "rank"
+      },
+      {
+       "from": "rank",
+       "to": "elite"
+      },
+      {
+       "from": "rank",
+       "to": "parent"
+      },
+      {
+       "from": "rank",
+       "to": "gone"
+      },
+      {
+       "from": "parent",
+       "to": "gone"
+      }
+     ],
+     "note": "A child: a parent's weights plus noise of σ 0.03. The best 16 play on as they are."
+    }
+   ]
+  },
+  {
+   "heading": "IV. How It Learns",
+   "after": "**The slower loops.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A segment: 100 generations on an island",
+     "caption": "UML activity of Section IV's slower loops: a segment loads the island, runs 100 generations, saves, examines its champion and sends it out.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A segment begins",
+       "kind": "start"
+      },
+      {
+       "id": "load",
+       "label": "Load the population",
+       "kind": "action",
+       "sub": "the island's own"
+      },
+      {
+       "id": "run",
+       "label": "Run 100 generations",
+       "kind": "action",
+       "sub": "hall of fame every 5"
+      },
+      {
+       "id": "save",
+       "label": "Save the population",
+       "kind": "action"
+      },
+      {
+       "id": "exam",
+       "label": "Examine the champion",
+       "kind": "action"
+      },
+      {
+       "id": "mig",
+       "label": "Send it as a migrant",
+       "kind": "action",
+       "sub": "8 copies"
+      },
+      {
+       "id": "e",
+       "label": "end",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "load"
+      },
+      {
+       "from": "load",
+       "to": "run"
+      },
+      {
+       "from": "run",
+       "to": "save"
+      },
+      {
+       "from": "save",
+       "to": "exam"
+      },
+      {
+       "from": "exam",
+       "to": "mig"
+      },
+      {
+       "from": "mig",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. How It Is Judged",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Fixed measures beside the pay",
+     "caption": "Section V's picture: the pay stayed flat while the ladder climbed, so a champion is judged on fixed tests, a yardstick and the game.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "Pay: 1.8 to 2.4"
+      },
+      {
+       "icon": "trophy",
+       "label": "Ladder: M0020 to M0083"
+      },
+      {
+       "icon": "loop",
+       "label": "The Red Queen"
+      },
+      {
+       "icon": "target",
+       "label": "24 fixed tests"
+      },
+      {
+       "icon": "scale",
+       "label": "Yardstick, ladder, game"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. How It Is Judged",
+   "after": "**The election.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The election at a segment's end",
+     "caption": "UML activity of Section V's election: a champion must hold every floor, read −2 z or more on the yardstick, and step forward.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Meets the milestone",
+       "kind": "start"
+      },
+      {
+       "id": "play",
+       "label": "Plays the 24 files",
+       "kind": "action",
+       "sub": "and the yardstick"
+      },
+      {
+       "id": "fl",
+       "label": "Every floor held?",
+       "kind": "decision"
+      },
+      {
+       "id": "fw",
+       "label": "Steps forward?",
+       "kind": "decision"
+      },
+      {
+       "id": "mile",
+       "label": "A new milestone",
+       "kind": "action"
+      },
+      {
+       "id": "ref",
+       "label": "Refused",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "end",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "play"
+      },
+      {
+       "from": "play",
+       "to": "fl"
+      },
+      {
+       "from": "fl",
+       "to": "fw",
+       "label": "yes"
+      },
+      {
+       "from": "fl",
+       "to": "ref",
+       "label": "no"
+      },
+      {
+       "from": "fw",
+       "to": "mile",
+       "label": "yes"
+      },
+      {
+       "from": "fw",
+       "to": "ref",
+       "label": "no"
+      },
+      {
+       "from": "mile",
+       "to": "e"
+      },
+      {
+       "from": "ref",
+       "to": "e"
+      }
+     ],
+     "note": "Also: −2 z or more on the yardstick. The bar starts at 2.0 z."
+    }
+   ]
+  },
+  {
+   "heading": "VI. How It Got Here",
+   "diagrams": [
+    {
+     "kind": "line",
+     "title": "The net's senses, home by home",
+     "caption": "Section VI's Table II drawn: the net's inputs grew from 32 in the duel home to 71 in the NEAR home, 36 days later.",
+     "x_label": "days since 28 October",
+     "y_label": "inputs, units a layer",
+     "series": [
+      {
+       "label": "inputs",
+       "points": [
+        [
+         0,
+         32
+        ],
+        [
+         2,
+         35
+        ],
+        [
+         6,
+         55
+        ],
+        [
+         9,
+         64
+        ],
+        [
+         36,
+         71
+        ]
+       ]
+      },
+      {
+       "label": "units a layer",
+       "points": [
+        [
+         0,
+         32
+        ],
+        [
+         2,
+         32
+        ],
+        [
+         6,
+         48
+        ],
+        [
+         9,
+         48
+        ],
+        [
+         36,
+         48
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. How It Got Here",
+   "after": "**Version 2 is one net with two targets**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Version 2: one net, two targets",
+     "caption": "UML components of Section VI: one spec and one weights file, read by the CPU's onenet.rs and the GPU's think, held equal by tests.",
+     "parts": [
+      {
+       "id": "spec",
+       "label": "One spec, one file",
+       "sub": "TCNET2 weights"
+      },
+      {
+       "id": "cpu",
+       "label": "onenet.rs",
+       "sub": "the CPU"
+      },
+      {
+       "id": "gpu",
+       "label": "think",
+       "sub": "crucible, the GPU"
+      },
+      {
+       "id": "tests",
+       "label": "The tests",
+       "sub": "1,000 inputs agree"
+      },
+      {
+       "id": "game",
+       "label": "A treadcore tank",
+       "sub": "1,200 moves"
+      }
+     ],
+     "links": [
+      {
+       "from": "spec",
+       "to": "cpu"
+      },
+      {
+       "from": "spec",
+       "to": "gpu"
+      },
+      {
+       "from": "cpu",
+       "to": "tests"
+      },
+      {
+       "from": "gpu",
+       "to": "tests"
+      },
+      {
+       "from": "cpu",
+       "to": "game",
+       "label": "drives"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. What Is Not Known",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "C7 and T3, each trained alone",
+     "caption": "Section VII's first question: trained on one file alone, C7 climbed from 0.457 to 0.63 and T3 from 0.828 to 0.867, both under M0083.",
+     "unit": "share",
+     "bars": [
+      {
+       "label": "C7 before",
+       "value": 0.457,
+       "color": "blue"
+      },
+      {
+       "label": "C7 after\n200 gens",
+       "value": 0.63,
+       "color": "blue"
+      },
+      {
+       "label": "C7, M0083",
+       "value": 0.945,
+       "color": "yellow"
+      },
+      {
+       "label": "T3 before",
+       "value": 0.828,
+       "color": "green"
+      },
+      {
+       "label": "T3 after\n200 gens",
+       "value": 0.867,
+       "color": "green"
+      },
+      {
+       "label": "T3, M0083",
+       "value": 1.0,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "kind": "line",
+     "title": "ATTEND's first four segments",
+     "caption": "Section VII's second question: the attention trial's first four segments read 0.811 to 0.802 on the gauntlet, under M0083's 0.843.",
+     "x_label": "generations of the trial, 100 a segment",
+     "y_label": "gauntlet mean",
+     "series": [
+      {
+       "label": "ATTEND",
+       "points": [
+        [
+         100,
+         0.811
+        ],
+        [
+         200,
+         0.805
+        ],
+        [
+         300,
+         0.809
+        ],
+        [
+         400,
+         0.802
+        ]
+       ]
+      },
+      {
+       "label": "M0083",
+       "points": [
+        [
+         0,
+         0.843
+        ],
+        [
+         400,
+         0.843
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**Why a net.**",
+   "done": "the game, two brains, why a net",
+   "next": "the goal, and a net beside rules",
+   "icon": "target"
+  },
+  {
+   "after": "**The rules' own answer.**",
+   "done": "the rays, the body, the rules' answer",
+   "next": "the world, the road, memory, NEAR",
+   "icon": "eye"
+  },
+  {
+   "after": "**Memory and NEAR.**",
+   "done": "all 71 senses, group by group",
+   "next": "why the 71 are locked",
+   "icon": "lock"
+  },
+  {
+   "after": "**The six outputs**",
+   "done": "the shape, the weights, six outputs",
+   "next": "the gate, and how the tank acts",
+   "icon": "gear"
+  },
+  {
+   "after": "**A watchdog on the gate.**",
+   "done": "the gate, the action, the watchdog",
+   "next": "what the units do, what they use",
+   "icon": "brain"
+  },
+  {
+   "after": "**The slower loops.**",
+   "done": "one generation, then one segment",
+   "next": "islands, homes and drifting weights",
+   "icon": "loop"
+  },
+  {
+   "after": "**Mutation sets how far a weight moves",
+   "done": "islands, homes, the weights' drift",
+   "next": "what selection sees; the CPU line",
+   "icon": "dna"
+  },
+  {
+   "after": "**The floors.**",
+   "done": "the pay, the gauntlet, the floors",
+   "next": "the yardstick, the z, the election",
+   "icon": "scale"
+  },
+  {
+   "after": "**The bridge, the game's own verdict.**",
+   "done": "the election, and the game's verdict",
+   "next": "the record since M0083",
+   "icon": "trophy"
+  }
+ ]
 }

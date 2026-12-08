@@ -626,5 +626,1496 @@
    }
   ],
   "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the person and hearth columns of the table above for the five full weeks from 2 November, and Fig. T2 a replay of a person's actions by kind (Section V). Two columns of the table are computed, not counted, each from one stated formula: minutes a job, W = 60 × H ÷ N, and lanes busy, B = H ÷ T, where H is the week's machine-hours, N its jobs done and T its hours (168 for a full week, 110.4 for the first and 15.3 for the last). They show what the bare counts hide: the jobs grew from about 3.5 minutes to over 8 while the machine-hours a week held between 1,400 and 1,692, so the fall in jobs a week after early November was longer jobs, not fewer hours of work. No model is run forward here."
- }
+ },
+ "sections": [
+  {
+   "heading": "I. What Orrery Is, and Who Uses It",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Orreryq, orrery and Orrery.app",
+     "caption": "The big picture of Section I: Orreryq is the project, orrery the program, Orrery.app its window on this Mac; it trains treadcore's bots, and runs crucible and Parliament Chess too.",
+     "panels": [
+      {
+       "icon": "globe",
+       "label": "Orreryq: the project"
+      },
+      {
+       "icon": "code",
+       "label": "orrery: the program"
+      },
+      {
+       "icon": "laptop",
+       "label": "Orrery.app: this Mac's window"
+      },
+      {
+       "icon": "tank",
+       "label": "Trains treadcore's bots"
+      },
+      {
+       "icon": "gpu",
+       "label": "crucible and Parliament Chess too"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The queue is one folder",
+     "caption": "UML components of Section I: the queue is one folder, a job a file, with its results, flags and runs, and the record this report counts.",
+     "system": "~/code/treadcore/build/queue/grove",
+     "parts": [
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "sub": "fleet-queue.py"
+      },
+      {
+       "id": "person",
+       "label": "a person",
+       "sub": "the buttons"
+      },
+      {
+       "id": "jobs",
+       "label": "a job a file",
+       "sub": "the queue"
+      },
+      {
+       "id": "runs",
+       "label": "runs/",
+       "sub": "the runs asked"
+      },
+      {
+       "id": "results",
+       "label": "results/",
+       "sub": "every answer"
+      },
+      {
+       "id": "flags",
+       "label": "flags/",
+       "sub": "needs a person"
+      },
+      {
+       "id": "events",
+       "label": "events.jsonl",
+       "sub": "242,703 events"
+      }
+     ],
+     "links": [
+      {
+       "from": "keeper",
+       "to": "jobs",
+       "label": "hands out"
+      },
+      {
+       "from": "person",
+       "to": "runs",
+       "label": "asks"
+      },
+      {
+       "from": "jobs",
+       "to": "results",
+       "label": "answered"
+      },
+      {
+       "from": "keeper",
+       "to": "flags",
+       "label": "raises"
+      },
+      {
+       "from": "keeper",
+       "to": "events",
+       "label": "records"
+      }
+     ],
+     "note": "No server, no database, no message bus"
+    }
+   ]
+  },
+  {
+   "heading": "II. Getting It Running",
+   "after": "make build        # cargo build --release",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "From the Makefile to a running window",
+     "caption": "UML activity of Section II: build, install, check the signature, set up the narrator once, then open Orrery.app, which starts the keeper.",
+     "steps": [
+      {
+       "id": "b",
+       "label": "make build",
+       "sub": "cargo build --release",
+       "kind": "start"
+      },
+      {
+       "id": "i",
+       "label": "make install",
+       "sub": "Orrery.app",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "make sign-check",
+       "sub": "signed",
+       "kind": "action"
+      },
+      {
+       "id": "v",
+       "label": "make voice",
+       "sub": "once",
+       "kind": "action"
+      },
+      {
+       "id": "o",
+       "label": "Open Orrery.app",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "keeper running",
+       "sub": "Stop beside it",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "b",
+       "to": "i"
+      },
+      {
+       "from": "i",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "v"
+      },
+      {
+       "from": "v",
+       "to": "o"
+      },
+      {
+       "from": "o",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "What the Makefile puts where",
+     "caption": "UML components of Section II: the Makefile builds orrery and installs it, Orrery.app keeps its options and this Mac's signature, and make voice sets up the narrator.",
+     "parts": [
+      {
+       "id": "mk",
+       "label": "Makefile",
+       "sub": "the front door"
+      },
+      {
+       "id": "bin",
+       "label": "orrery",
+       "sub": "~/.local/bin"
+      },
+      {
+       "id": "app",
+       "label": "Orrery.app",
+       "sub": "/Applications"
+      },
+      {
+       "id": "opt",
+       "label": "OPTIONS",
+       "sub": "--operator paul"
+      },
+      {
+       "id": "id",
+       "label": "this Mac's identity",
+       "sub": "make sign-check"
+      },
+      {
+       "id": "nar",
+       "label": "the narrator",
+       "sub": "1.4 GB + 650 MB"
+      }
+     ],
+     "links": [
+      {
+       "from": "mk",
+       "to": "bin",
+       "label": "make install"
+      },
+      {
+       "from": "mk",
+       "to": "app",
+       "label": "on a Mac"
+      },
+      {
+       "from": "opt",
+       "to": "app",
+       "label": "kept"
+      },
+      {
+       "from": "id",
+       "to": "app",
+       "label": "signs"
+      },
+      {
+       "from": "mk",
+       "to": "nar",
+       "label": "make voice"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The Screens, Chapter by Chapter",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How every frame here was drawn",
+     "caption": "UML activity of Section III: from the live queue, double-shots.sh runs the program's own frame renderer: 46 frames at 1,400 by 860 pixels, fourteen shown.",
+     "steps": [
+      {
+       "id": "q",
+       "label": "The live queue",
+       "sub": "7 December, about 15:06",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "double-shots.sh",
+       "sub": "feature-shots.list",
+       "kind": "action"
+      },
+      {
+       "id": "f",
+       "label": "orrery --frame",
+       "sub": "the window's own code",
+       "kind": "action"
+      },
+      {
+       "id": "n",
+       "label": "46 frames",
+       "sub": "1,400 by 860 px",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "14 shown here",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "q",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ],
+     "note": "Orrery.app was not open: no grabs of a screen"
+    },
+    {
+     "kind": "component",
+     "title": "Seven chapters, and the figures of each",
+     "caption": "UML components of Section III: the window's seven chapters in the order of the work, Command 1 to 7, and the figures that show each.",
+     "parts": [
+      {
+       "id": "m",
+       "label": "1 Machines",
+       "sub": "Fig. 2"
+      },
+      {
+       "id": "p",
+       "label": "2 Projects",
+       "sub": "Fig. 3"
+      },
+      {
+       "id": "q",
+       "label": "3 Queue",
+       "sub": "Figs. 1, 4 to 9"
+      },
+      {
+       "id": "r",
+       "label": "4 Results",
+       "sub": "Figs. 10 to 12"
+      },
+      {
+       "id": "w",
+       "label": "5 Watch",
+       "sub": "Fig. 13"
+      },
+      {
+       "id": "f",
+       "label": "6 Fleet",
+       "sub": "Orchestrate, Chat"
+      },
+      {
+       "id": "s",
+       "label": "7 Settings",
+       "sub": "Fig. 14"
+      }
+     ],
+     "links": [
+      {
+       "from": "m",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The page a person uses most, and what every page has",
+   "after": "**Queue, Fleet** (Fig. 1) is where a person acts most.",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A machine's row on Queue, Fleet",
+     "caption": "UML states of Queue, Fleet: a machine is running, paused, finishing, on the bench or unreachable, and the row's buttons move it between them.",
+     "states": [
+      {
+       "id": "run",
+       "label": "running",
+       "initial": true
+      },
+      {
+       "id": "pause",
+       "label": "paused"
+      },
+      {
+       "id": "fin",
+       "label": "finishing"
+      },
+      {
+       "id": "bench",
+       "label": "removed: on the bench"
+      },
+      {
+       "id": "unr",
+       "label": "unreachable: its lane waits"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "run",
+       "to": "pause",
+       "label": "Pause"
+      },
+      {
+       "from": "pause",
+       "to": "run",
+       "label": "Resume"
+      },
+      {
+       "from": "run",
+       "to": "fin",
+       "label": "Finish then out"
+      },
+      {
+       "from": "fin",
+       "to": "bench",
+       "label": "its jobs end"
+      },
+      {
+       "from": "bench",
+       "to": "run",
+       "label": "Add"
+      },
+      {
+       "from": "run",
+       "to": "unr",
+       "label": "no answer"
+      },
+      {
+       "from": "unr",
+       "to": "run",
+       "label": "answers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Machines and Projects",
+   "after": "**Machines** adds a computer",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Adding a computer on Machines",
+     "caption": "UML activity of Machines: probe a computer, choose a recipe, type the machine's name, and the operator types the password in a terminal of its own; then it joins the queue.",
+     "steps": [
+      {
+       "id": "p",
+       "label": "Probe it",
+       "sub": "jaguaribe: Alpine, X5670",
+       "kind": "start"
+      },
+      {
+       "id": "r",
+       "label": "Choose a recipe",
+       "sub": "ready to run",
+       "kind": "action"
+      },
+      {
+       "id": "n",
+       "label": "Type the machine's name",
+       "sub": "on purpose",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "A terminal of its own",
+       "sub": "the password",
+       "kind": "action"
+      },
+      {
+       "id": "j",
+       "label": "Join the queue",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "p",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "j"
+      }
+     ],
+     "note": "orrery never holds a password"
+    }
+   ]
+  },
+  {
+   "heading": "Queue: Runs, and the Pipeline's eight pages",
+   "after": "**Runs** asks for a one-off run",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The Queue chapter, and what it is for",
+     "caption": "UML use cases of the Queue chapter: a person asks for runs, reads the line, moves a value and reads the tallies; the planner takes the runs and the values at its next plan.",
+     "system": "Queue: Runs and the Pipeline",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "runs",
+       "label": "Ask for a run"
+      },
+      {
+       "id": "board",
+       "label": "See the line as tasks"
+      },
+      {
+       "id": "tl",
+       "label": "See every lane in time"
+      },
+      {
+       "id": "val",
+       "label": "Move a value"
+      },
+      {
+       "id": "blame",
+       "label": "Find who waits on whom"
+      },
+      {
+       "id": "hp",
+       "label": "Tally the jobs"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "runs"
+      ],
+      [
+       "person",
+       "board"
+      ],
+      [
+       "person",
+       "tl"
+      ],
+      [
+       "person",
+       "val"
+      ],
+      [
+       "person",
+       "blame"
+      ],
+      [
+       "person",
+       "hp"
+      ],
+      [
+       "planner",
+       "runs"
+      ],
+      [
+       "planner",
+       "val"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Results: what the fleet found",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Results: what the fleet found",
+     "caption": "The big picture of Results: 18 candidates and 1,496 improvements in its headline, the two roads into the game, every flag answered, 65 films, and Do it now.",
+     "panels": [
+      {
+       "icon": "trophy",
+       "label": "18 candidates, 1,496 improvements"
+      },
+      {
+       "icon": "graph",
+       "label": "Generations: two roads"
+      },
+      {
+       "icon": "flag",
+       "label": "Flags: none open"
+      },
+      {
+       "icon": "film",
+       "label": "Videos: 65 films"
+      },
+      {
+       "icon": "arrow",
+       "label": "Do it now: sync, promote, push"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Watch, Fleet and Settings",
+   "after": "**Keeper** is health in the window",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The Keeper page's three buttons",
+     "caption": "UML sequence of Settings, Keeper: Plan now asks the planner at the next beat, Sync now gathers every machine's record, and Restart hands the running jobs to a new keeper.",
+     "lifelines": [
+      {
+       "id": "person",
+       "label": "a person"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper"
+      },
+      {
+       "id": "planner",
+       "label": "the planner"
+      },
+      {
+       "id": "machines",
+       "label": "the machines"
+      },
+      {
+       "id": "nk",
+       "label": "a new keeper"
+      }
+     ],
+     "messages": [
+      {
+       "from": "person",
+       "to": "keeper",
+       "label": "Plan now"
+      },
+      {
+       "from": "keeper",
+       "to": "planner",
+       "label": "a pass, next beat"
+      },
+      {
+       "from": "planner",
+       "to": "keeper",
+       "label": "new jobs",
+       "reply": true
+      },
+      {
+       "from": "person",
+       "to": "keeper",
+       "label": "Sync now"
+      },
+      {
+       "from": "keeper",
+       "to": "machines",
+       "label": "gather every record"
+      },
+      {
+       "from": "machines",
+       "to": "keeper",
+       "label": "records",
+       "reply": true
+      },
+      {
+       "from": "person",
+       "to": "keeper",
+       "label": "Restart the keeper"
+      },
+      {
+       "from": "keeper",
+       "to": "nk",
+       "label": "running jobs handed over"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The Use Cases, From the Logs",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What runs by itself",
+     "caption": "UML use cases of Section IV, the unattended half: the keeper, planner and lanes, the hearth controller and the chores, and the use cases each carries.",
+     "system": "Orrery, unattended",
+     "actors": [
+      {
+       "id": "kp",
+       "label": "keeper, planner, lanes",
+       "side": "left"
+      },
+      {
+       "id": "hearth",
+       "label": "the hearth",
+       "side": "right"
+      },
+      {
+       "id": "chores",
+       "label": "the chores",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "uc1",
+       "label": "UC1. Run by itself"
+      },
+      {
+       "id": "uc2",
+       "label": "UC2. Promote in auto mode"
+      },
+      {
+       "id": "uc8",
+       "label": "UC8. Cool a hot machine"
+      },
+      {
+       "id": "uc9",
+       "label": "UC9. Ride out a cut"
+      },
+      {
+       "id": "uc7",
+       "label": "UC7. Hold the room's heat"
+      },
+      {
+       "id": "uc13",
+       "label": "UC13. Clear disks, make films"
+      }
+     ],
+     "links": [
+      [
+       "kp",
+       "uc1"
+      ],
+      [
+       "kp",
+       "uc2"
+      ],
+      [
+       "kp",
+       "uc8"
+      ],
+      [
+       "kp",
+       "uc9"
+      ],
+      [
+       "hearth",
+       "uc7"
+      ],
+      [
+       "chores",
+       "uc13"
+      ]
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What a person does",
+     "caption": "UML use cases of Section IV, the person's half: Paul, or Claude at his word, moves machines, asks for work, acknowledges flags and stopped the whole fleet; Paul decides the values and projects.",
+     "system": "Orrery, by hand",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person: Paul or Claude",
+       "side": "left"
+      },
+      {
+       "id": "paul",
+       "label": "Paul decides",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "uc3",
+       "label": "UC3. Pause and resume"
+      },
+      {
+       "id": "uc4",
+       "label": "UC4. Out and back"
+      },
+      {
+       "id": "uc5",
+       "label": "UC5. Ask for work"
+      },
+      {
+       "id": "uc6",
+       "label": "UC6. Acknowledge flags"
+      },
+      {
+       "id": "uc14",
+       "label": "UC14. Stop the whole fleet"
+      },
+      {
+       "id": "uc12",
+       "label": "UC12. Steer values, projects"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "uc3"
+      ],
+      [
+       "person",
+       "uc4"
+      ],
+      [
+       "person",
+       "uc5"
+      ],
+      [
+       "person",
+       "uc6"
+      ],
+      [
+       "person",
+       "uc14"
+      ],
+      [
+       "paul",
+       "uc12"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "UC1. Let the fleet run by itself",
+   "diagrams": [
+    {
+     "kind": "line",
+     "title": "UC1: the jobs grew longer",
+     "caption": "Test data for UC1: minutes a job in each full week from 2 November; the jobs grew from 3.4 minutes to 8.3 while the machine-hours a week held.",
+     "x_label": "the week starting on this day of November",
+     "y_label": "minutes a job",
+     "series": [
+      {
+       "label": "minutes a job",
+       "points": [
+        [
+         2,
+         3.4
+        ],
+        [
+         9,
+         5.2
+        ],
+        [
+         16,
+         7.2
+        ],
+        [
+         23,
+         7.4
+        ],
+        [
+         30,
+         8.3
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "UC3 and UC4. Pause one machine, or take it out and bring it back",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "5 December: paused, then resumed",
+     "caption": "UML sequence of UC3: on 5 December saskatchewan-cuda was paused for a test at 06:54, and resumed at 09:57 on Paul's word, taking segment 11 in the same second.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "person",
+       "label": "a person, at the verb"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper"
+      },
+      {
+       "id": "sc",
+       "label": "saskatchewan-cuda"
+      }
+     ],
+     "messages": [
+      {
+       "from": "person",
+       "to": "keeper",
+       "label": "machine pause, 06:54:02"
+      },
+      {
+       "from": "keeper",
+       "to": "sc",
+       "label": "paused, for a test"
+      },
+      {
+       "from": "paul",
+       "to": "person",
+       "label": "\"resume it\""
+      },
+      {
+       "from": "person",
+       "to": "keeper",
+       "label": "machine resume, 09:57:26"
+      },
+      {
+       "from": "keeper",
+       "to": "sc",
+       "label": "segment 0011, same second"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "UC6. Read and acknowledge flags",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A flag's life",
+     "caption": "UML states of UC6: a flag that needs a person lights a red lamp until it is acknowledged, which rehomes a stranded job; the keeper and the sweep clear others themselves.",
+     "states": [
+      {
+       "id": "raised",
+       "label": "raised",
+       "initial": true
+      },
+      {
+       "id": "red",
+       "label": "red lamp: needs a person"
+      },
+      {
+       "id": "ack",
+       "label": "acknowledged; a stranded job rehomed",
+       "final": true
+      },
+      {
+       "id": "clr",
+       "label": "cleared: keeper or sweep",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "raised",
+       "to": "red"
+      },
+      {
+       "from": "red",
+       "to": "ack",
+       "label": "Acknowledge, or all"
+      },
+      {
+       "from": "raised",
+       "to": "clr",
+       "label": "no longer stranded"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "UC7. Hold the room's temperature with the fleet's heat",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "15:07:12: too cold, a machine resumed",
+     "caption": "UML sequence of UC7: at 15:07:12 on 7 December the hearth controller read the room too cold and not rising, with 235 watts to add, and resumed whitewolf-cuda through the queue's own command.",
+     "lifelines": [
+      {
+       "id": "room",
+       "label": "the room, 26.7 °C target"
+      },
+      {
+       "id": "hearth",
+       "label": "the hearth controller"
+      },
+      {
+       "id": "queue",
+       "label": "the queue"
+      },
+      {
+       "id": "ww",
+       "label": "whitewolf-cuda"
+      }
+     ],
+     "messages": [
+      {
+       "from": "room",
+       "to": "hearth",
+       "label": "too cold and not rising"
+      },
+      {
+       "from": "hearth",
+       "to": "queue",
+       "label": "235 W to add: machine resume"
+      },
+      {
+       "from": "queue",
+       "to": "ww",
+       "label": "takes work again"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "UC9. Ride out a lost machine or a power cut",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "5 December: back after a cut",
+     "caption": "UML activity of UC9: on 5 December the Mac booted at 10:15:12, the console's autostart started the keeper at 10:16:45, and it put back 12 jobs; the work resumed.",
+     "steps": [
+      {
+       "id": "c",
+       "label": "A power cut",
+       "kind": "start"
+      },
+      {
+       "id": "b",
+       "label": "The Mac boots",
+       "sub": "10:15:12",
+       "kind": "action"
+      },
+      {
+       "id": "a",
+       "label": "Autostart",
+       "sub": "Orrery opens",
+       "kind": "action"
+      },
+      {
+       "id": "k",
+       "label": "The keeper starts",
+       "sub": "10:16:45, pid 974",
+       "kind": "action"
+      },
+      {
+       "id": "j",
+       "label": "12 jobs put back",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The work resumes",
+       "sub": "the keeper of Fig. 14",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "c",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "k"
+      },
+      {
+       "from": "k",
+       "to": "j"
+      },
+      {
+       "from": "j",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. How It Is Actually Used",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Nearly all of it runs by itself",
+     "caption": "The big picture of Section V: 98,302 jobs, 82 of 87 promotions and 517 hearth moves ran by themselves, while a person acted 474 times in 127 sittings.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "98,302 jobs, unattended"
+      },
+      {
+       "icon": "trophy",
+       "label": "82 of 87 promotions"
+      },
+      {
+       "icon": "flame",
+       "label": "517 hearth moves"
+      },
+      {
+       "icon": "person",
+       "label": "474 actions by a person"
+      },
+      {
+       "icon": "clock",
+       "label": "127 sittings, 29 days"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "What ran unattended, in counts",
+     "caption": "Test data of Section V: what ran unattended over the 41 days: jobs put back, hearth moves, flags cleared, heat cutbacks, jobs handed over and purges.",
+     "unit": "times",
+     "bars": [
+      {
+       "label": "jobs put back",
+       "value": 549,
+       "note": "from lost machines"
+      },
+      {
+       "label": "hearth moves",
+       "value": 517,
+       "note": "since 17 November"
+      },
+      {
+       "label": "flags cleared",
+       "value": 430,
+       "note": "by the keeper"
+      },
+      {
+       "label": "heat cutbacks",
+       "value": 319
+      },
+      {
+       "label": "jobs handed over",
+       "value": 275,
+       "note": "across keeper restarts"
+      },
+      {
+       "label": "purges",
+       "value": 126,
+       "note": "of 129"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The Reports, the Videos and the Series",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "From a report to its video",
+     "caption": "UML activity of Section VI: a report in IEEE form, its form written as data and drawn, its page built and read aloud, filmed as the read-along and left for Paul.",
+     "steps": [
+      {
+       "id": "r",
+       "label": "The lab report",
+       "sub": "IEEE form",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "Its form, drawn",
+       "sub": "form.py",
+       "kind": "action"
+      },
+      {
+       "id": "p",
+       "label": "The page",
+       "sub": "build.py",
+       "kind": "action"
+      },
+      {
+       "id": "a",
+       "label": "Read aloud",
+       "sub": "three voices",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "The read-along",
+       "sub": "teleprompt.py",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Left for Paul",
+       "sub": "output/youtube",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "r",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The tools behind a report's video",
+     "caption": "UML components of Section VI: form.py draws the report's form, the page is built from the report, teleprompt.py films it as the narrator reads, and series.py lists it.",
+     "parts": [
+      {
+       "id": "form",
+       "label": "form.py",
+       "sub": "form.json, uml.py"
+      },
+      {
+       "id": "rep",
+       "label": "the report",
+       "sub": "the Markdown"
+      },
+      {
+       "id": "page",
+       "label": "the page",
+       "sub": "build.py"
+      },
+      {
+       "id": "tele",
+       "label": "teleprompt.py",
+       "sub": "the narrator reads"
+      },
+      {
+       "id": "ser",
+       "label": "series.py",
+       "sub": "catalog.json"
+      }
+     ],
+     "links": [
+      {
+       "from": "form",
+       "to": "rep",
+       "label": "between markers"
+      },
+      {
+       "from": "rep",
+       "to": "page",
+       "label": "built"
+      },
+      {
+       "from": "page",
+       "to": "tele",
+       "label": "filmed"
+      },
+      {
+       "from": "rep",
+       "to": "ser",
+       "label": "listed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Deployment: How a Page Reaches Its Site",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four sites, four roads",
+     "caption": "The big picture of Section VII: orreryq.com by a push to main, treadcore.org by a pull request Paul merges, copallinux.org and Parliament Chess from worktrees.",
+     "panels": [
+      {
+       "icon": "globe",
+       "label": "orreryq.com: push main"
+      },
+      {
+       "icon": "tank",
+       "label": "treadcore.org: Paul merges"
+      },
+      {
+       "icon": "computer",
+       "label": "copallinux.org: push main"
+      },
+      {
+       "icon": "chess",
+       "label": "Parliament Chess: fast-forward"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A page to orreryq.com",
+     "caption": "UML activity of Section VII: commit the page and its form folder, run collect.py, commit, push main, and GitHub Pages builds it.",
+     "steps": [
+      {
+       "id": "c",
+       "label": "Commit the page",
+       "sub": "and its NAME/form",
+       "kind": "start"
+      },
+      {
+       "id": "l",
+       "label": "collect.py",
+       "sub": "docs/reports.html",
+       "kind": "action"
+      },
+      {
+       "id": "m",
+       "label": "Commit",
+       "kind": "action"
+      },
+      {
+       "id": "p",
+       "label": "Push main",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "GitHub Pages builds it",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "c",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What Is Not Known, and What Is Open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the record cannot say",
+     "caption": "The big picture of Section VIII, the record's limits: Paul told from Claude only five times, the hearth's dates rebuilt, two counts of jobs done, and two sync intervals.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "Paul or Claude?\n5 named"
+      },
+      {
+       "icon": "clock",
+       "label": "The hearth's dates, rebuilt"
+      },
+      {
+       "icon": "scale",
+       "label": "97,116 or 97,189 done"
+      },
+      {
+       "icon": "loop",
+       "label": "Sync: 300 s or\na half hour"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the frames leave open",
+     "caption": "Section VIII, the frames' limits: Heat placed under Machines, four pages with no frame, a lane that cannot run, two frames and the diagrams' motion not checked.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "Heat: under Machines"
+      },
+      {
+       "icon": "camera",
+       "label": "Four pages, no frame"
+      },
+      {
+       "icon": "cross",
+       "label": "xianjiang: never ran"
+      },
+      {
+       "icon": "eye",
+       "label": "Two frames unchecked"
+      },
+      {
+       "icon": "film",
+       "label": "Motion not checked"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**Who uses it.** From 28 October",
+   "done": "the pieces, and what 41 days of them counted",
+   "next": "how the log tells who acted",
+   "icon": "search"
+  },
+  {
+   "after": "**Opening it.** Orrery.app opens",
+   "done": "building, installing and opening it",
+   "next": "how a session starts, and where things are",
+   "icon": "check"
+  },
+  {
+   "after": "**Machines** adds a computer",
+   "done": "adding a computer, and the chapter's pages",
+   "next": "which machine works on what",
+   "icon": "box"
+  },
+  {
+   "after": "**Timeline** is every lane at six zooms",
+   "done": "the runs, the line as tasks, the lanes in time",
+   "next": "the values, who waits, and the tally",
+   "icon": "gear"
+  },
+  {
+   "after": "**Generations** (Fig. 10) draws the two roads",
+   "done": "the two roads into the game",
+   "next": "what needs a person, and the films",
+   "icon": "flag"
+  },
+  {
+   "after": "| Use case | Who | Where | What the logs show |",
+   "done": "fourteen use cases and their counts",
+   "next": "five of them, told in full",
+   "icon": "list"
+  },
+  {
+   "after": "**Hands-on fell as the fleet learned to run itself.**",
+   "done": "what runs unattended, and when a person acts",
+   "next": "what a person does, and how to use it",
+   "icon": "person"
+  },
+  {
+   "after": "**The page.** A report's line",
+   "done": "the report, its form and its page",
+   "next": "how the page reads itself and becomes a video",
+   "icon": "speaker"
+  },
+  {
+   "after": "| Site | Repository | How a page gets there |",
+   "done": "the four sites, and how a page gets to each",
+   "next": "what is never done",
+   "icon": "lock"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "82 an hour, 14.2 kWh over 15 hours.",
+   "note": "The record counts 984 jobs done on 7 December to 15:16 (the table under Test Data), 258 fewer than the Hit Parade's 1,242 for the same day. The Hit Parade also counts each planner pass as a job done, in a row of its own for the orchestrator (the treadcore planner's tally, tools/plans/treadcore.py); in the record, the jobs done and the planner's passes of 7 December reach 1,242 together at 15:05, just before the planner's pass of 15:06 that these frames show."
+  },
+  {
+   "find": "Which is meant was not checked.",
+   "note": "Checked since: the keeper reads its sync interval from config.json, 300 s here, and takes its own default of 1,800 s, the half hour, only when config.json sets none (tools/fleet-queue.py); the note on the Keeper page is fixed text that names that default (src/training.rs). The record agrees with 300 s: 9,920 syncs (use-cases.md) in 965.7 hours, which is 3,476,520 s, is one every 350 s on average, and on 7 December they came five minutes apart (15:01:04, 15:06:04, 15:11:12)."
+  }
+ ],
+ "update": "Later the same day, 7 December, two things changed what this report says (orrery's git log). Section VII's last sentence was overtaken that afternoon: the page was committed with the series index at 15:58 and pushed to main, the road to orreryq.com in Section VII's table; its read-along has not yet been filmed. And the form that Section VI describes grew. From 16:39 a report's form also holds two diagrams for each section of its body and one for each subsection; cards between paragraphs where the story turns, said as \"So far ... Next\"; corrections beside a number that does not add up, the number itself never changed; and an update like this one. Each numbered section opens with a \"Where we are\" card, and the film's text is set almost twice as large. From 20:23 one or two diagrams sit under every paragraph, played in place as the page is read, neither zoomed to nor captioned aloud. The form brief, tools/report/form-brief.md, tells both in its sections 3.6 and 3.7, and this report now has them."
 }

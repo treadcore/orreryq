@@ -1,0 +1,1288 @@
+[
+ {
+  "after": "| The queue | `~/code/treadcore/build/queue/grove`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Queue, keeper and planner",
+    "caption": "The queue is a job a file; the keeper hands each free lane its next job, syncs every 300 s and runs the chores every 60 s; the planner is read fresh each pass.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "A job a file"
+     },
+     {
+      "icon": "robot",
+      "label": "Keeper:\nhands out jobs"
+     },
+     {
+      "icon": "clock",
+      "label": "Sync 300 s,\nchores 60 s"
+     },
+     {
+      "icon": "brain",
+      "label": "Planner: read fresh"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| The lanes | 15 in `config.json`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Lanes, hearth and console",
+    "caption": "Seventeen lanes on 11 machines have run a job, four of them CUDA lanes for crucible's islands; the hearth holds the room since 17 November; the console has a button for each thing a person may do.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "17 lanes,\n11 machines"
+     },
+     {
+      "icon": "gpu",
+      "label": "4 CUDA lanes: islands"
+     },
+     {
+      "icon": "flame",
+      "label": "Hearth: since\n17 November"
+     },
+     {
+      "icon": "laptop",
+      "label": "Console: a button each"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Who uses it.** From 28 October",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Who did what in 41 days",
+    "caption": "From 28 October to 7 December a person acted 474 times; the keeper started 98,302 jobs, the planner made 30,262 passes, the lanes finished 97,189, and the hearth made 517 moves.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "A person:\n474 actions"
+     },
+     {
+      "icon": "robot",
+      "label": "Keeper:\n98,302 started"
+     },
+     {
+      "icon": "brain",
+      "label": "Planner:\n30,262 passes"
+     },
+     {
+      "icon": "server",
+      "label": "Lanes:\n97,189 done"
+     },
+     {
+      "icon": "flame",
+      "label": "Hearth:\n517 moves"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The log does not say whether Paul or Claude acted.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How each act is credited",
+    "caption": "The hearth controller is credited within 60 seconds of its own log line, the keeper with what it writes by itself, and a person with everything else.",
+    "panels": [
+     {
+      "icon": "flame",
+      "label": "Hearth: its log,\n60 s"
+     },
+     {
+      "icon": "robot",
+      "label": "Keeper:\nwhat it writes"
+     },
+     {
+      "icon": "person",
+      "label": "A person: the rest"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Names on 28 acknowledgments",
+    "caption": "Of the acknowledgments that carry a name, 18 say operator, 5 user, 3 claude and 2 orrery session.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "operator",
+      "value": 18
+     },
+     {
+      "label": "user",
+      "value": 5
+     },
+     {
+      "label": "claude",
+      "value": 3
+     },
+     {
+      "label": "orrery session",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Every button is a verb a person could type**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A press is a verb",
+    "caption": "Every button is a verb a person could type, and a press and a typed verb leave the same event.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "A button press"
+     },
+     {
+      "icon": "terminal",
+      "label": "Or a typed verb"
+     },
+     {
+      "icon": "document",
+      "label": "The same event"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Operator or gallery",
+    "caption": "Without the operator flag and an operator key, the window opens in the gallery posture: the same pages, and no verb to call.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "--operator and a key"
+     },
+     {
+      "icon": "eye",
+      "label": "Without: the gallery"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Orrery has no dependencies.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "No dependencies, one exception",
+    "caption": "Orrery's Cargo.toml names no dependencies; the films are the exception, and make voice sets up their narrator once.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Cargo.toml: no dependencies"
+     },
+     {
+      "icon": "gear",
+      "label": "cargo is all"
+     },
+     {
+      "icon": "speaker",
+      "label": "Films need the narrator"
+     },
+     {
+      "icon": "check",
+      "label": "make voice, once"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Opening it.** Orrery.app opens",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Opening Orrery.app",
+    "caption": "Orrery.app opens with the options it was last installed with and starts the keeper unless a person stopped it; the header then says keeper running.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "Orrery.app opens"
+     },
+     {
+      "icon": "gear",
+      "label": "Last install's options"
+     },
+     {
+      "icon": "check",
+      "label": "Starts the keeper"
+     },
+     {
+      "icon": "cross",
+      "label": "Unless someone stopped it"
+     },
+     {
+      "icon": "power",
+      "label": "Header: keeper running"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Run `python3 tools/fleet-queue.py ~/code/treadcore/build/queue/grove health`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A session starts with health",
+    "caption": "A session starts with health, a BAD line first; then Section 1 of the plan, Paul's items before the work, top-down, and the plan's rules in its Section 6.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Health: BAD first"
+     },
+     {
+      "icon": "list",
+      "label": "The plan:\nSection 1"
+     },
+     {
+      "icon": "person",
+      "label": "Paul's items first"
+     },
+     {
+      "icon": "arrow",
+      "label": "The work, top-down"
+     },
+     {
+      "icon": "scale",
+      "label": "Its rules:\nSection 6"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Where things are** [4]:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where things are",
+    "caption": "The live queue is grove; the keeper and the planner are fleet-queue.py and treadcore.py; machines and recipes are machines.py; the one plan is docs/plan.md.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "Live queue: grove"
+     },
+     {
+      "icon": "robot",
+      "label": "Keeper: fleet-queue.py"
+     },
+     {
+      "icon": "brain",
+      "label": "Planner: treadcore.py"
+     },
+     {
+      "icon": "server",
+      "label": "Machines: machines.py"
+     },
+     {
+      "icon": "list",
+      "label": "One plan: plan.md"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Both live: edit a copy",
+    "caption": "The keeper and the planner are both live, so edit a copy, test it, and copy it in.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Edit a copy"
+     },
+     {
+      "icon": "check",
+      "label": "Test it"
+     },
+     {
+      "icon": "arrow",
+      "label": "Copy it in"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Moving around.** Command and a digit",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Moving around the window",
+    "caption": "Command and a digit opens a chapter, 1 Machines to 7 Settings; the rail holds a chapter's pages, each lamp green with news and red when it wants a person.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Command and a digit"
+     },
+     {
+      "icon": "list",
+      "label": "Chapters\n1 to 7"
+     },
+     {
+      "icon": "map",
+      "label": "The rail: its pages"
+     },
+     {
+      "icon": "check",
+      "label": "Green lamp: news"
+     },
+     {
+      "icon": "flag",
+      "label": "Red: wants\na person"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The header** holds the seven chapters",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What every page has",
+    "caption": "The header holds the chapters, how many machines answer and the keeper's switch; About this screen opens six answers, and the inspector says where a number came from.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Seven chapters"
+     },
+     {
+      "icon": "server",
+      "label": "7 of 11 answer"
+     },
+     {
+      "icon": "power",
+      "label": "The keeper's switch"
+     },
+     {
+      "icon": "document",
+      "label": "About: six answers"
+     },
+     {
+      "icon": "search",
+      "label": "Inspector: where from"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Projects** says which machine works on what",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "14 project assignments",
+    "caption": "The assign verb was used 14 times: 12 for crucible and 2 for Parliament Chess.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "crucible",
+      "value": 12
+     },
+     {
+      "label": "Parliament Chess",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Board** is the whole line as tasks",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Board: the line as tasks",
+    "caption": "Board draws the line as tasks, the next essential in red; the inspector over one says it takes about 6 minutes and comes from plan/pipeline.json.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Gantt over a kanban"
+     },
+     {
+      "icon": "target",
+      "label": "Next essential, in red"
+     },
+     {
+      "icon": "eye",
+      "label": "Inspector over a task"
+     },
+     {
+      "icon": "clock",
+      "label": "About\n6 minutes"
+     },
+     {
+      "icon": "document",
+      "label": "plan/pipeline.json"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Timeline** is every lane at six zooms",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Timeline: measured, then forecast",
+    "caption": "Timeline shows every lane at six zooms, measured left of now and forecast from medians to the right; Queued says why each job waits.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Six zooms, to months"
+     },
+     {
+      "icon": "chart",
+      "label": "Left of now: measured"
+     },
+     {
+      "icon": "graph",
+      "label": "Right: a forecast"
+     },
+     {
+      "icon": "queue",
+      "label": "Queued: why it waits"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The fleet's watts",
+    "caption": "Under the Timeline, the fleet's watts: 932 now, of 1,657 at full tilt.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "now",
+      "value": 932
+     },
+     {
+      "label": "at full tilt",
+      "value": 1657
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Values** holds the numbers that set how hard",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Values: two moved",
+    "caption": "A value pressed is live at the next plan; two are moved, Ease to 0.45 and queue depth to 2, and a person moved a value 24 times, 9 back to the default.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Live at next plan"
+     },
+     {
+      "icon": "scale",
+      "label": "Ease: 0.45,\nnot 0.50"
+     },
+     {
+      "icon": "queue",
+      "label": "Depth: 2, not 4"
+     },
+     {
+      "icon": "person",
+      "label": "24 moves, 9 back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Blame** answers who waits on whom",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Blame: who waits on whom",
+    "caption": "Blame sets every machine around the queue and its planner; none waits on another, each box gives its busy and help shares, and a red arrow is the only real blame.",
+    "panels": [
+     {
+      "icon": "network",
+      "label": "Round table:\nthe queue"
+     },
+     {
+      "icon": "check",
+      "label": "None waits on another"
+     },
+     {
+      "icon": "chart",
+      "label": "Busy and help shares"
+     },
+     {
+      "icon": "flag",
+      "label": "Red arrow:\nreal blame"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Lineup today: 138 trials",
+    "caption": "Lineup gives every chain its own rows: today 138 trials, 12 going and 126 dead ends.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "going",
+      "value": 12
+     },
+     {
+      "label": "dead ends",
+      "value": 126
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Hit Parade** tallies every job handed off",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Hit Parade's tally",
+    "caption": "The Hit Parade tallies every job handed off, a row a lane and a column a kind; today 100.0% came back done, and a share under 99% shows amber or red.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "A row a lane"
+     },
+     {
+      "icon": "chart",
+      "label": "A column a kind"
+     },
+     {
+      "icon": "check",
+      "label": "100.0% came back"
+     },
+     {
+      "icon": "lightning",
+      "label": "14.2 kWh,\n15 hours"
+     },
+     {
+      "icon": "flag",
+      "label": "Under 99%: look"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Generations** (Fig. 10) draws the two roads",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The GPUs' road",
+    "caption": "On the GPUs: a segment of 100 generations, a milestone that holds every floor and clears the bar, a bridge read as the Gladiator, and a net file on main.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Segment:\n100 generations"
+     },
+     {
+      "icon": "flag",
+      "label": "Milestone: floors, bar"
+     },
+     {
+      "icon": "shield",
+      "label": "Bridge: the Gladiator"
+     },
+     {
+      "icon": "net",
+      "label": "Net file on main"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The CPUs' road",
+    "caption": "On the CPUs: a trial, its reads on 55 seeds, then about 190, then 400; families, gauntlets and tests; the line; and main, reached at z of 3 or more.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "A trial"
+     },
+     {
+      "icon": "search",
+      "label": "Reads: 55,\n190, 400 seeds"
+     },
+     {
+      "icon": "shield",
+      "label": "Families, gauntlets,\ntests"
+     },
+     {
+      "icon": "list",
+      "label": "The line:\n4 generations"
+     },
+     {
+      "icon": "trophy",
+      "label": "Main:\nz 3.86"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Flags** is what needs a person",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "4,352 flags, none open",
+    "caption": "Of 4,352 flag files, 916 needed a person, and none of those is open.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "flag files",
+      "value": 4352
+     },
+     {
+      "label": "needed a person",
+      "value": 916
+     },
+     {
+      "label": "open now",
+      "value": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Videos** lists the 65 films",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Videos: 65 films",
+    "caption": "Videos lists 65 films, 411.1 megabytes; trailer 17 is 30 seconds, with its title, description and chapter marks to paste; eleven other pages follow.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "65 films,\n411.1 MB"
+     },
+     {
+      "icon": "star",
+      "label": "Trailer 17: 30 s"
+     },
+     {
+      "icon": "document",
+      "label": "Text to paste"
+     },
+     {
+      "icon": "list",
+      "label": "Eleven other pages"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Sessions** is a terminal for each machine",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Sessions: a terminal each",
+    "caption": "Sessions is a terminal for each machine; columbia's waits at a password prompt, where the operator types the password that orrery never holds.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "A tmux session each"
+     },
+     {
+      "icon": "lock",
+      "label": "columbia: password prompt"
+     },
+     {
+      "icon": "person",
+      "label": "Operator types it"
+     },
+     {
+      "icon": "cross",
+      "label": "orrery holds none"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Lab, Orchestrate and Chat",
+    "caption": "Lab is the room as a tile a machine; Orchestrate holds the operator's certificate, 651 hours left; Chat was used once, on 30 October.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Lab: the room"
+     },
+     {
+      "icon": "key",
+      "label": "Orchestrate:\n651 hours left"
+     },
+     {
+      "icon": "mail",
+      "label": "Chat: once,\n30 October"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| UC1. Let the fleet run by itself |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "UC1 and UC2: by themselves",
+    "caption": "UC1: 98,302 jobs started and 97,189 done, on all 41 days; UC2: 82 of the 87 promotion runs asked by auto mode.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "98,302 started"
+     },
+     {
+      "icon": "check",
+      "label": "97,189 done"
+     },
+     {
+      "icon": "clock",
+      "label": "All 41 days"
+     },
+     {
+      "icon": "trophy",
+      "label": "Auto: 82 of 87"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| UC3. Pause and resume a machine |",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "UC3: pauses and resumes",
+    "caption": "UC3: a person paused 23 times and resumed 30; the hearth paused 112 and resumed 127.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "pauses, a person",
+      "value": 23
+     },
+     {
+      "label": "pauses, the hearth",
+      "value": 112
+     },
+     {
+      "label": "resumes, a person",
+      "value": 30
+     },
+     {
+      "label": "resumes, the hearth",
+      "value": 127
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| UC6. Acknowledge flags |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "UC6 to UC9: answered",
+    "caption": "UC6 to UC9: 916 flags needed a person and none is open; 517 hearth moves; 315 of 319 hot machines cooled; 549 jobs put back.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "916 flags answered"
+     },
+     {
+      "icon": "flame",
+      "label": "517 hearth moves"
+     },
+     {
+      "icon": "thermometer",
+      "label": "315 of 319 cooled"
+     },
+     {
+      "icon": "power",
+      "label": "549 jobs put back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| UC10. Change the keeper's code |",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "UC10 to UC14, in counts",
+    "caption": "UC10 to UC14: 38 keeper restarts for new code, 24 values moved, 18 montages, 18 fleet-wide stops, 17 trailers, 14 project assignments and 10 machine restarts.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "keeper restarts",
+      "value": 38
+     },
+     {
+      "label": "values moved",
+      "value": 24
+     },
+     {
+      "label": "montages",
+      "value": 18
+     },
+     {
+      "label": "fleet-wide stops",
+      "value": 18
+     },
+     {
+      "label": "trailers",
+      "value": 17
+     },
+     {
+      "label": "project assignments",
+      "value": 14
+     },
+     {
+      "label": "machine restarts",
+      "value": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Five of them in full:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Five, told in full",
+    "caption": "Five use cases in full: the one that is nearly all of the work, and four a person meets most.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "UC1: the work"
+     },
+     {
+      "icon": "person",
+      "label": "UC3, UC4: machines"
+     },
+     {
+      "icon": "flag",
+      "label": "UC6: flags"
+     },
+     {
+      "icon": "flame",
+      "label": "UC7: the heat"
+     },
+     {
+      "icon": "power",
+      "label": "UC9: a cut"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A person acts in sittings.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The busiest hours",
+    "caption": "The busiest hours were 16:00 with 59 actions, 12:00 with 53 and 18:00 with 48.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "16:00",
+      "value": 59
+     },
+     {
+      "label": "12:00",
+      "value": 53
+     },
+     {
+      "label": "18:00",
+      "value": 48
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Sittings",
+    "caption": "The 474 actions came in 127 sittings, about 3.7 a sitting, on 29 of the 41 days; Friday had the most, 137.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "127 sittings"
+     },
+     {
+      "icon": "person",
+      "label": "3.7 actions a sitting"
+     },
+     {
+      "icon": "list",
+      "label": "29 of 41 days"
+     },
+     {
+      "icon": "star",
+      "label": "Friday: 137"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Hands-on fell as the fleet learned to run itself.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "A person's actions a week",
+    "caption": "A person's actions a week: 145, 109, 69, 32, 49 and 70.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "from 28 October",
+      "value": 145
+     },
+     {
+      "label": "2 November",
+      "value": 109
+     },
+     {
+      "label": "9 November",
+      "value": 69
+     },
+     {
+      "label": "16 November",
+      "value": 32
+     },
+     {
+      "label": "23 November",
+      "value": 49
+     },
+     {
+      "label": "30 November",
+      "value": 70
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Building, then the hearth",
+    "caption": "The first two weeks were for building and testing; from 17 November the hearth took over the machine moves.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Two weeks: building, testing"
+     },
+     {
+      "icon": "flame",
+      "label": "17 November:\nthe hearth"
+     },
+     {
+      "icon": "server",
+      "label": "It moves\nthe machines"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What a person does most** (Fig. T2)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a person does most",
+    "caption": "What a person does most: 106 machine moves, 92 runs asked, 64 queued jobs stopped and 44 Plan now.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "106 machine moves"
+     },
+     {
+      "icon": "search",
+      "label": "92 runs asked"
+     },
+     {
+      "icon": "cross",
+      "label": "64 jobs stopped"
+     },
+     {
+      "icon": "list",
+      "label": "44 Plan now"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Some things were tried and left.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Tried and left",
+    "caption": "Chat was used once and approval by hand once; the fleet-wide stops last on 31 October; since then a person has acted on one machine or one job at a time.",
+    "panels": [
+     {
+      "icon": "mail",
+      "label": "Chat: once"
+     },
+     {
+      "icon": "check",
+      "label": "Approval by hand:\n4 November"
+     },
+     {
+      "icon": "power",
+      "label": "Fleet stops:\n31 October"
+     },
+     {
+      "icon": "person",
+      "label": "One at a time"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**So use it the way it has been used.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Use it as it was used",
+    "caption": "Open the window, read health first, look at Flags, act on one machine at a time, ask for a run when there is a question, and leave the rest to the keeper, the planner and the hearth.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "Open the window"
+     },
+     {
+      "icon": "check",
+      "label": "Health, then Flags"
+     },
+     {
+      "icon": "server",
+      "label": "Act on one machine"
+     },
+     {
+      "icon": "search",
+      "label": "Ask for a run"
+     },
+     {
+      "icon": "robot",
+      "label": "Leave the rest"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Its form is written as data and drawn.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The form, as data",
+    "caption": "form.json holds the front, the passes and the test data; form.py draws them with uml.py as short silent loops and puts them in the report between its markers.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "form.json: the form"
+     },
+     {
+      "icon": "code",
+      "label": "form.py, uml.py"
+     },
+     {
+      "icon": "loop",
+      "label": "Short silent loops"
+     },
+     {
+      "icon": "pin",
+      "label": "Between its markers"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The page.** A report's line",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "From a line to a page",
+    "caption": "A report's line in all.sh names its title and eyebrow, build.py makes its page, and collect.py lists every page in docs/reports.html.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "all.sh: title,\neyebrow"
+     },
+     {
+      "icon": "code",
+      "label": "build.py:\nthe page"
+     },
+     {
+      "icon": "document",
+      "label": "collect.py:\nreports.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The page reads itself aloud.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three voices, one page",
+    "caption": "Read aloud scrolls the page as it reads, the report in one voice, the tables in a second, the captions in a third, each film played as it is reached.",
+    "panels": [
+     {
+      "icon": "speaker",
+      "label": "The report: one voice"
+     },
+     {
+      "icon": "list",
+      "label": "Tables: a second"
+     },
+     {
+      "icon": "document",
+      "label": "Captions: a third"
+     },
+     {
+      "icon": "film",
+      "label": "Films play when reached"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Stop, or read silently",
+    "caption": "Escape, the wheel or a touch stops it; Shift-click scrolls at reading pace without the voice.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Escape, wheel, touch: stop"
+     },
+     {
+      "icon": "eye",
+      "label": "Shift-click: no voice"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The video is the page, read along.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The read-along, checked",
+    "caption": "produce.py prints what will be said before the render, teleprompt.py films the page as the narrator reads, run hear hears it back after, and the film waits for Paul.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "produce.py lines: before"
+     },
+     {
+      "icon": "film",
+      "label": "teleprompt.py:\nthe film"
+     },
+     {
+      "icon": "speaker",
+      "label": "run hear: after"
+     },
+     {
+      "icon": "box",
+      "label": "Waits for Paul"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Ten voices, three engines",
+    "caption": "The narrator's voice comes from a rotation of ten on three engines, with its ledger in docs/voices.json.",
+    "panels": [
+     {
+      "icon": "speaker",
+      "label": "Ten voices"
+     },
+     {
+      "icon": "gear",
+      "label": "Three engines"
+     },
+     {
+      "icon": "document",
+      "label": "voices.json: the ledger"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The series.** `tools/report/series.py --build`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The series, built",
+    "caption": "series.py builds the series from its catalog: ten topics, each with its watch order; this report is in Start here, after The Orrery Q Process.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "catalog.json"
+     },
+     {
+      "icon": "code",
+      "label": "series.py --build"
+     },
+     {
+      "icon": "map",
+      "label": "Ten topics,\nwatch order"
+     },
+     {
+      "icon": "pin",
+      "label": "This one: Start here"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The table is the directive's [7].",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What is never done",
+    "caption": "A video is never uploaded; treadcore's and chess's checkouts are never edited in place; root, reboots, queue changes and mode changes are Paul's word.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Never uploaded: waits"
+     },
+     {
+      "icon": "lock",
+      "label": "treadcore:\nnot in place"
+     },
+     {
+      "icon": "chess",
+      "label": "chess:\nnot in place"
+     },
+     {
+      "icon": "key",
+      "label": "Root: Paul's word"
+     }
+    ]
+   }
+  ]
+ }
+]
