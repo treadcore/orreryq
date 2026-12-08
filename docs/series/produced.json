@@ -447,10 +447,11 @@
    "blocks": 62,
    "films": 26,
    "spoken": 60,
-   "words": 3085
+   "words": 3096
   },
   "page": "copal-forms/docs/menu-lab-report.html",
-  "page_built": "2026-12-08 11:23"
+  "page_built": "2026-12-08 11:24",
+  "ready": true
  },
  "cuda-hybrid": {
   "check": {
