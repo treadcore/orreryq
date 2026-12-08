@@ -1513,12 +1513,13 @@
  "parliament-chess": {
   "lines": {
    "blocks": 437,
-   "films": 114,
+   "films": 115,
    "spoken": 435,
-   "words": 18301
+   "words": 18315
   },
-  "page": "chess-forms/docs/parliament-chess-lab-report.html",
-  "page_built": "2026-12-08 11:34"
+  "page": "chess-forms/docs/parliament-chess-form.html",
+  "page_built": "2026-12-08 11:39",
+  "ready": true
  },
  "pascal-versions": {
   "check": {

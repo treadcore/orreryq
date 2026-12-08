@@ -57,7 +57,8 @@ def inline(t):
         t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", pic, t)
     t = t.replace("\\|", "|")
     t = html.escape(t, quote=False)
-    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
+    # A link's address may hold a pair of parentheses, as Wikipedia's do: Chess_(game) (8 December: Parliament Chess).
+    t = re.sub(r"\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     # ~~struck~~ is struck through, as Markdown has it (8 December: The Endless Siege's Section VII showed the "~~").
     t = re.sub(r"~~(?!\s)(.+?)(?<!\s)~~", r"<del>\1</del>", t)

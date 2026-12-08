@@ -205,7 +205,10 @@ def where_of(text, find):
     return "The body"
 
 
-SECTION = re.compile(r"^## +((?:[IVXL]+|[0-9]+)\.) +(.+?)\s*$", re.M)
+# A section is "## IV. Title", or "## Lab Report IV — Title" as Parliament Chess numbers its parts (8 December: its
+# eleven sections had no "Where we are" cards).
+SECTION = re.compile(r"^## +(?:(?:Lab Report|Part|Chapter) +(?=(?:[IVXL]+|[0-9]+)\b(?!\.))|(?=(?:[IVXL]+|[0-9]+)\.))"
+                     r"((?:[IVXL]+|[0-9]+)\.?)(?:\s*[\u2014\u2013:-])? +(.+?)\s*$", re.M)
 ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"]
 
 
@@ -267,19 +270,23 @@ def seal(date):
     return s
 
 
-def films(docs, name, rel, where=None):
+def films(docs, name, rel, where=None, path=None):
     """The video up front: the report's drawn film when it has one; otherwise the read-along itself, which the page
     plays here in the browser's voices (the YouTube copy is made by teleprompt.py and taken there by hand). A film kept
-    in a folder of another name is named by form.json's "film_dir" (calber-ssd's is docs/calber-disks/film.mp4)."""
+    in a folder of another name is named by form.json's "film_dir" (calber-ssd's is docs/calber-disks/film.mp4); one
+    kept under another file name by form.json's "film", a path beside the report (Parliament Chess's is
+    media/parliament_chess.mp4)."""
     name = where or name
     film = os.path.join(docs, name, "film.mp4")
+    if path and os.path.exists(os.path.join(docs, path)):
+        name, film = os.path.dirname(path), os.path.join(docs, path)
     if os.path.exists(film):
         poster = next((p for p in ("poster.png", "poster.jpg", "thumbnail.png") if os.path.exists(os.path.join(docs, name, p))), "")
         return ('<div class="plf" style="margin:1em 0">\n<figure style="margin:0"><video controls preload="metadata"%s '
-                'style="width:100%%;border-radius:6px;background:#000" src="%s/film.mp4"></video>\n'
+                'style="width:100%%;border-radius:6px;background:#000" src="%s"></video>\n'
                 '<figcaption style="font-family:var(--cond);font-size:var(--step--1);color:var(--dim);margin-top:6px">The video: the report\'s film, drawn from its '
                 'storyboard (silent here; its YouTube copy is spoken).</figcaption></figure>\n</div>\n') % (
-            (' poster="%s/%s"' % (name, poster)) if poster else "", name)
+            (' poster="%s/%s"' % (name, poster)) if poster else "", os.path.relpath(film, docs))
     return ('<div class="form-video" style="margin:1.2em 0;padding:16px 18px;border:1px solid var(--line);border-radius:8px;'
             'display:flex;gap:16px;align-items:center;flex-wrap:wrap">'
             '<button type="button" class="tele-voice" onclick="window.teleprompt&amp;&amp;window.teleprompt.play({voice:true})" '
@@ -628,7 +635,7 @@ def main(a):
     date = report_date(open(md).read().split("\n"))
     if not spec.get("native"):
         open(os.path.join(out, "seal.html"), "w").write(seal(date))
-        open(os.path.join(out, "films.html"), "w").write(films(docs, name, rel, spec.get("film_dir")))
+        open(os.path.join(out, "films.html"), "w").write(films(docs, name, rel, spec.get("film_dir"), spec.get("film")))
     ds = diagrams(spec)
     for k in range(3 if not spec.get("native") else 0):
         open(os.path.join(out, "pass%d.html" % (k + 1)), "w").write(figure_pair(rel, [d for d in ds if d["pass_no"] == k + 1]))

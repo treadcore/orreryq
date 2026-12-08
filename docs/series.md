@@ -149,7 +149,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
-| 2026-11-20 | [Parliament Chess: the Crown by Vote](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html) | Parliament Chess | given | being made |  |
+| 2026-11-20 | [Parliament Chess: the Crown by Vote](https://github.com/vonglurt/parliamentchess/blob/main/docs/parliament-chess-lab-report.md) | Parliament Chess | given | being made |  |
 
 ## II. The topics
 
@@ -182,7 +182,7 @@ If you watch nothing else: the start-here reports, then the first report of each
 - [The Fleet as the Hearth](hearth-lab-report.html) (The house): Why a fleet of computers is the house's heater, why the mesh radios on the desk could not read the room, and what each CPU's time constant says.
 - [Everything Read](everything-read-lab-report.html) (The films and the reports): Everything Read: The Page Read Aloud as It Scrolls, Every Film Zoomed to Full Screen in Its Own Voice, the Read-Along as the Standard, and This Report Read by Its Own Method
 - [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) (Copal Linux): How Alpine Linux was brought up on two Raspberry Pi Zeros: why the card must be copied, not imaged, why each board needs its own port, and why a desktop needs its root on the card.
-- [Parliament Chess: the Crown by Vote](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html) (Parliament Chess): How chess takes a crown that passes by vote, why the game keeps its shape, and how a net learned to play it on the fleet.
+- [Parliament Chess: the Crown by Vote](https://github.com/vonglurt/parliamentchess/blob/main/docs/parliament-chess-lab-report.md) (Parliament Chess): How chess takes a crown that passes by vote, why the game keeps its shape, and how a net learned to play it on the fleet.
 
 ## IV. Watch order, by topic
 
@@ -305,7 +305,7 @@ How every report becomes a film and a read-along: the drawings, the voices, the 
 4. [Every Generation on Film](full-card-lab-report.html). How the maze home went to the fleet, with one wall rule in both games, a full card, a camp of rewards, every new generation filmed, and a page that scrolls itself into a video. Watch first: [Three Generations of the Line, Filmed](line-film-lab-report.html), [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html), [Round the Corner: Passing a Maze](round-corner-lab-report.html). Video: 1:15:23.
 5. [A Film Beside Every Report](film-lab-report.html). How one storyboard file became a film of 12 minutes 44 seconds twice, drawn and in Blender, timed by its own words, and why every lab report now gets a film beside it. Watch first: [Three Generations of the Line, Filmed](line-film-lab-report.html), [Always Forward: Why the Line Stalled](forward-lab-report.html), [Where the Fleet's Seeds Went](seeds-lab-report.html). Video: 54:13.
 6. [A Voice for Every Film](voice-lab-report.html). How three small speech engines on the Mac give every film and report page a voice, spoken at the film's own seconds. Watch first: [A Film Beside Every Report](film-lab-report.html), [Three Generations of the Line, Filmed](line-film-lab-report.html). Video: being made.
-7. [Three Lineages, One Page](demonstrations-lab-report.html). How one Orrery page draws the generations of treadcore, crucible and Parliament Chess from one shape of document, and what the pictures say: Parliament Chess has stood at parity since g015. Watch first: [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html), [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html), [Parliament Chess: the Crown by Vote](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html). Video: 1:39:46.
+7. [Three Lineages, One Page](demonstrations-lab-report.html). How one Orrery page draws the generations of treadcore, crucible and Parliament Chess from one shape of document, and what the pictures say: Parliament Chess has stood at parity since g015. Watch first: [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html), [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html), [Parliament Chess: the Crown by Vote](https://github.com/vonglurt/parliamentchess/blob/main/docs/parliament-chess-lab-report.md). Video: 1:39:46.
 
 ### Copal Linux
 
@@ -316,7 +316,7 @@ Copal, the Linux the fleet's machines run: its desktop, its installer, its conso
 3. [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md). What a stock Alpine KiCad 10 lacks, why its library's old path names are not a fault, and how a script installs plugins exactly as KiCad's own dialog does. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md). Video: being made.
 4. [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). How launching every program on a fully installed Copal guest, instead of reading package lists, found what the packages left out, and how each fix went into the installer. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md), [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md). Video: being made.
 5. [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md). How one slow menu on Copal's Antiquity desktop hid three more faults behind it, and how a cache, a fixed height, a Hyprland submap and a new asker fixed all four. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md). Video: being made.
-6. [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md). One Console for a Room of Machines: What Timbuktu, Veyon and Xen Orchestra Each Got Right, and the Interface a Copal Fleet Should Have. Video: not yet.
+6. [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md). What Timbuktu, Veyon, FOG, Xen Orchestra and BOINC each got right about running a room of machines, and the wall-and-seat console a Copal fleet takes from them. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Video: not yet.
 7. [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md). Grabbing Every YouTube Link from the Clipboard: A Regex Front Door for the ytq Download Queue. Video: not yet.
 8. [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md). Stopping a Stream: A Static Stream File Format That Records Like Tape and Plays Like a Broadcast. Video: not yet.
 9. [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md). One Workspace for Streams: Considering staticstream as a Rust Project That Joins Static Stream and ytq. Video: not yet.
@@ -340,8 +340,8 @@ Copal, the Linux the fleet's machines run: its desktop, its installer, its conso
 
 Parliament Chess (Vote King): the game, its nets and how they are elected.
 
-1. [Parliament Chess: the Crown by Vote](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html). How chess takes a crown that passes by vote, why the game keeps its shape, and how a net learned to play it on the fleet. Watch first: [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: being made.
-2. [The Known Tree of Parliament Chess](known-tree-lab-report.html). What Parliament Chess's book holds as a B-tree, why steering toward solved positions would not make its players stronger, and how seven rules name the style of a branch. Watch first: [Parliament Chess: the Crown by Vote](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html). Video: 1:41:04.
+1. [Parliament Chess: the Crown by Vote](https://github.com/vonglurt/parliamentchess/blob/main/docs/parliament-chess-lab-report.md). How chess takes a crown that passes by vote, why the game keeps its shape, and how a net learned to play it on the fleet. Watch first: [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: being made.
+2. [The Known Tree of Parliament Chess](known-tree-lab-report.html). What Parliament Chess's book holds as a B-tree, why steering toward solved positions would not make its players stronger, and how seven rules name the style of a branch. Watch first: [Parliament Chess: the Crown by Vote](https://github.com/vonglurt/parliamentchess/blob/main/docs/parliament-chess-lab-report.md). Video: 1:41:04.
 
 ## V. The whole series in dependency order
 
@@ -362,7 +362,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 11 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md) | Copal Linux | copal | 2026-09-02 | 9, 10 | being made |
 | 12 | [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | copal | 2026-09-02 | 9, 10, 11 | being made |
 | 13 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | copal | 2026-09-02 | 9, 10 | being made |
-| 14 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md) | Copal Linux | copal | 2026-09-08 |  | not yet |
+| 14 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md) | Copal Linux | copal | 2026-09-08 | 9, 12 | not yet |
 | 15 | [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | copal | 2026-09-14 |  | not yet |
 | 16 | [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
 | 17 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
@@ -453,7 +453,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 102 | [Putting virgl Into the Installer](https://github.com/copallinux/copal/blob/main/docs/virgl-installer-lab-report.md) | Copal Linux | copal | 2026-12-01 |  | not yet |
 | 103 | [Typing That Runs Backwards on a Server's Console](https://github.com/copallinux/copal/blob/main/docs/bosporus-display-lab-report.md) | Copal Linux | copal | 2026-12-05 |  | not yet |
 | 104 | [The Ping-Pong](https://github.com/copallinux/copal/blob/main/docs/ping-pong-postmortem-lab-report.md) | Copal Linux | copal | 2026-12-05 |  | not yet |
-| 105 | [Parliament Chess: the Crown by Vote](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html) | Parliament Chess | chess | 2026-11-20 | 78 | being made |
+| 105 | [Parliament Chess: the Crown by Vote](https://github.com/vonglurt/parliamentchess/blob/main/docs/parliament-chess-lab-report.md) | Parliament Chess | chess | 2026-11-20 | 78 | being made |
 | 106 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | orrery | 2026-11-26 | 51, 78, 105 | 1:39:46 |
 | 107 | [The Known Tree of Parliament Chess](known-tree-lab-report.html) | Parliament Chess | orrery | 2026-11-26 | 105 | 1:41:04 |
 
