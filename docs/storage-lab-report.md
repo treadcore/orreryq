@@ -137,6 +137,24 @@ Nothing in it formats a disk.
 
 <!-- /form:s2 -->
 
+<!-- form:g1 -->
+
+!html(storage/form/g1.html)
+
+<!-- /form:g1 -->
+
+<!-- form:g2 -->
+
+!html(storage/form/g2.html)
+
+<!-- /form:g2 -->
+
+<!-- form:g3 -->
+
+!html(storage/form/g3.html)
+
+<!-- /form:g3 -->
+
 Read by `tools/storage.py survey` over SSH (`lsblk -J`,
 `/sys/class/net/*/speed`, `zpool list`, `/proc/mounts`, `/etc/exports`)
 in about 5 seconds for all eight Linux machines. The card names come from
@@ -176,6 +194,12 @@ pool** (amber), not candidate. The first step is to mount them and look
 3.32 TB used, ONLINE, on the 10 Gb machine. It is the fleet's best
 existing share source.
 
+<!-- form:g4 -->
+
+!html(storage/form/g4.html)
+
+<!-- /form:g4 -->
+
 <!-- form:b1 -->
 
 !html(storage/form/b1.html)
@@ -186,11 +210,23 @@ existing share source.
 480 GB SSDs hold partitions but nothing mounted. They are the largest pool
 of free capacity: 12 TB raw on HDD, 0.96 TB on SSD.
 
+<!-- form:g5 -->
+
+!html(storage/form/g5.html)
+
+<!-- /form:g5 -->
+
 **saskatchewan's flash is mounted but empty.** It has 3.7 TB free of 4 TB
 on one NVMe, 932 GB of 1 TB on another, and 1.9 TB of 2 TB on a SATA SSD.
 They are mounted under Windows-style "New Volume" names, which suggests
 filesystems from another system. They are "in use", so they are not
 candidates until a person decides otherwise.
+
+<!-- form:g6 -->
+
+!html(storage/form/g6.html)
+
+<!-- /form:g6 -->
 
 <!-- form:b2 -->
 
@@ -208,6 +244,12 @@ candidates until a person decides otherwise.
 | a SATA SSD | ~550 | 47% |
 | **10 Gb Ethernet** | **~1,170** | 100% |
 | an NVMe (PCIe 3) | ~3,000 | 256% |
+
+<!-- form:g7 -->
+
+!html(storage/form/g7.html)
+
+<!-- /form:g7 -->
 
 On 1 Gb, any one disk outruns the network. Only boburner and whitewolf
 can move more than one SATA SSD's worth of data. A Ceph write with three
@@ -242,6 +284,24 @@ write tops out near 40–55 MB/s.
 !html(storage/form/s6.html)
 
 <!-- /form:s6 -->
+
+<!-- form:g8 -->
+
+!html(storage/form/g8.html)
+
+<!-- /form:g8 -->
+
+<!-- form:g9 -->
+
+!html(storage/form/g9.html)
+
+<!-- /form:g9 -->
+
+<!-- form:g10 -->
+
+!html(storage/form/g10.html)
+
+<!-- /form:g10 -->
 
 **Why not iSCSI on the 10 Gb backbone for XCP-ng?** It works: LIO
 (`targetcli`) can export a ZFS zvol from boburner. But an XCP-ng iSCSI
@@ -287,6 +347,12 @@ standard tool, cephadm, wants systemd and containers. So:
 - 4–6 CPU threads for each NVMe OSD;
 - 10 Gb between the nodes at least.
 
+<!-- form:g11 -->
+
+!html(storage/form/g11.html)
+
+<!-- /form:g11 -->
+
 <!-- form:b3 -->
 
 !html(storage/form/b3.html)
@@ -303,6 +369,12 @@ whole device each, BlueStore:
 | jaguaribe | 10 Gb once cabled | 1 TB, PCIe ×4 | an OSD (by hand on Alpine, or a client); a MON |
 | calber | 1 Gb (a 10 Gb card wanted) | its six SATA SSDs, if the btrfs pool is retired | six OSDs; or a client |
 
+<!-- form:g12 -->
+
+!html(storage/form/g12.html)
+
+<!-- /form:g12 -->
+
 | Measure | 3 × 1 TB NVMe, replicated ×3 |
 | --- | --- |
 | Raw | 3 TB |
@@ -317,6 +389,12 @@ whole device each, BlueStore:
 
 <!-- /form:s9 -->
 
+<!-- form:g13 -->
+
+!html(storage/form/g13.html)
+
+<!-- /form:g13 -->
+
 **"Each keeps a small amount" maps to Ceph this way.** Every server gives
 one device (or an LVM volume of one) as an OSD. The pool keeps three
 copies spread across hosts (`failure domain: host`). Every machine, server
@@ -324,6 +402,12 @@ or client, mounts the same CephFS tree. A machine on 1 Gb can be a client
 but should not hold an OSD. Its replica traffic, and its share of
 recovery after a failure, would run at a tenth of the speed and hold the
 rest back.
+
+<!-- form:g14 -->
+
+!html(storage/form/g14.html)
+
+<!-- /form:g14 -->
 
 <!-- form:b4 -->
 
@@ -336,6 +420,12 @@ queue's results, census binaries, model slots, configuration and
 datasets that every machine reads. It should not hold bulk assets: those
 stay on Hexamir and the btrfs pools, shared over NFS and mirrored to the
 Asustor.
+
+<!-- form:g15 -->
+
+!html(storage/form/g15.html)
+
+<!-- /form:g15 -->
 
 ## VI. What was built: the Storage view and its tools
 
@@ -360,6 +450,12 @@ Asustor.
 
 Each mount uses the address on the server's fastest link. That puts
 whitewolf at .195, so its 10 Gb port carries the data.
+
+<!-- form:g16 -->
+
+!html(storage/form/g16.html)
+
+<!-- /form:g16 -->
 
 <!-- form:b5 -->
 
@@ -386,9 +482,21 @@ whitewolf at .195, so its 10 Gb port carries the data.
 - **sshfs:** with the user's key, `allow_other`, `reconnect`;
 - **smb:** SMB 3.1.1, with a credentials file the person writes first.
 
+<!-- form:g17 -->
+
+!html(storage/form/g17.html)
+
+<!-- /form:g17 -->
+
 One `fstab` line each, mounted now and at every boot (OpenRC's netmount,
 or systemd). The mount point must be under `/mnt`, `/media` or `/srv`,
 and `--undo` takes it away.
+
+<!-- form:g18 -->
+
+!html(storage/form/g18.html)
+
+<!-- /form:g18 -->
 
 <!-- form:b6 -->
 
@@ -406,11 +514,29 @@ and `--undo` takes it away.
 | The patch bay (below) | a row a share, a column a machine: "source", "● mounted", or **+** to mount it there, by nfs, sshfs or smb |
 | The bottom line | what the last step did: "surveyed 8 machine(s): 45 disks, 20 Ceph candidates, 0 shares", or "…copied; its command is typed in whitewolf's Sessions tile, for the password" |
 
+<!-- form:g19 -->
+
+!html(storage/form/g19.html)
+
+<!-- /form:g19 -->
+
+<!-- form:g20 -->
+
+!html(storage/form/g20.html)
+
+<!-- /form:g20 -->
+
 **Every change is confirmed and staged, never run from the console.**
 Share…, + and Unmount… open a confirmation that says what will happen and
 on which machine. Stage it copies the script and types its command into
 that machine's Sessions tile, where the person types the password. That is
 the rule the Machines view already keeps.
+
+<!-- form:g21 -->
+
+!html(storage/form/g21.html)
+
+<!-- /form:g21 -->
 
 ### Tests
 
@@ -429,9 +555,27 @@ the rule the Machines view already keeps.
 
 <!-- /form:s12 -->
 
+<!-- form:g22 -->
+
+!html(storage/form/g22.html)
+
+<!-- /form:g22 -->
+
+<!-- form:g23 -->
+
+!html(storage/form/g23.html)
+
+<!-- /form:g23 -->
+
 The NFS server and the mounts were not run against a real kernel here,
 because a container has no NFS server to run. The first real run is
 boburner's `/Hexamir`, which is staged and waiting.
+
+<!-- form:g24 -->
+
+!html(storage/form/g24.html)
+
+<!-- /form:g24 -->
 
 ## VII. The order of work
 
@@ -500,6 +644,12 @@ for the backbone are three facts about links:
 
 Each costs a cable or an address, not money.
 
+<!-- form:g25 -->
+
+!html(storage/form/g25.html)
+
+<!-- /form:g25 -->
+
 <!-- form:b7 -->
 
 !html(storage/form/b7.html)
@@ -513,6 +663,12 @@ the console lists candidates and says why. It does not offer to format
 them. The Ceph buttons come after a person has deployed the first cluster
 by hand and the steps are known on this hardware.
 
+<!-- form:g26 -->
+
+!html(storage/form/g26.html)
+
+<!-- /form:g26 -->
+
 **Still open:**
 - Filesystems on Copal disks need root's `blkid`. A root survey would
   replace "unknown".
@@ -521,6 +677,12 @@ by hand and the steps are known on this hardware.
 - No mount is watched for health between surveys. A stale NFS mount
   (`hard`) hangs the processes that touch it, so the survey should report
   mount health.
+
+<!-- form:g27 -->
+
+!html(storage/form/g27.html)
+
+<!-- /form:g27 -->
 
 <!-- form:data -->
 

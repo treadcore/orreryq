@@ -1,27 +1,72 @@
 {
  "appkit-gui": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/appkit-gui/appkit-gui-sheet.png",
+   "text": "appkit-gui-read-along.mp4: ok\n        63:31, 1280x720 at 15 frames a second, h264 yuv420p, 161.3 MB, 338 kbit/s\n        contact sheet, a frame every 127.1 s: /Users/user/code/orrery/output/youtube/appkit-gui/appkit-gui-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 19:45",
+   "mb": 161.3,
+   "path": "output/youtube/appkit-gui/appkit-gui-read-along.mp4",
+   "render_s": 612,
+   "said": "/Users/user/code/orrery/output/youtube/appkit-gui/appkit-gui-read-along.mp4: 63:30, 35 films played, 157501 KB (the page 93013 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 251 blocks spoken, latest 0.00s late)",
+   "seconds": 3811.7
+  },
+  "film_before": {
+   "made": "2026-12-07 18:20",
+   "mb": 167.3,
+   "path": "output/youtube/appkit-gui/appkit-gui-read-along.mp4",
+   "render_s": 701,
+   "said": "/Users/user/code/orrery/output/youtube/appkit-gui/appkit-gui-read-along.mp4: 70:03, 35 films played, 163392 KB (the page 71802 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 251 blocks spoken, latest 0.00s late)",
+   "seconds": 4204.5
+  },
   "film_error": null,
   "film_tried": null,
+  "hear": {
+   "lines_over": 59,
+   "text": "voice: heard 251 lines, 15.4% of words wrong overall; 59 lines over 25%\n  1600.0% at  981.4s  said: materials\n                       heard: returns results materials are measured discovered medium value butterfly player yollette terrace head his lobster ekrail cannon\n  325.0% at 2438.1s  said: settitle setacceptsmousemovedevents setreleasedwhenclosed no\n                       heard: sit riddle set except smouser move at evinth set released one closed note\n  250.0% at 2390.2s  said: objc autoreleasepoolpush objc autoreleasepoolpop\n                       heard: abhijk auto release bull push abhijk auto release bull pop\n  200.0% at 2429.9s  said: finishlaunching\n                       heard: finish launching\n  200.0% at 2420.7s  said: sharedapplication\n                       heard: shared application\n  183.3% at 2432.2s  said: nswindow alloc initwithcontentrect stylemask backing defer\n                       heard: an s window alok in a knit with contantect style mask backing defer\n  166.7% at 3673.2s  said: apple core graphics cgimagecreate cgdataprovidercreatewithdata cgbitmapinfo\n                       heard: apple core graphics seagumitrate cg data proveder create with date cg bitmap info\n  125.0% at 1831.7s  said: mouse moved nseventtypemousemoved five it needs setacceptsmousemovedevents yes\n                       heard: mouse movedy seven tight mouse removed five it needs set accepts mouse removed evidence yes\n  100.0% at 3763.6s  said: src draw dot rs\n                     ",
+   "wrong_pct": 15.4
+  },
   "lines": {
    "blocks": 216,
    "films": 35,
    "spoken": 195,
-   "words": 4897
+   "words": 4898
   },
   "page": "orrery/docs/appkit-gui-lab-report.html",
-  "page_built": "2026-12-07 17:22",
-  "ready": "2026-12-07 17:22"
+  "page_built": "2026-12-07 19:35",
+  "ready": "2026-12-07 19:34"
  },
  "copal-machines": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/copal-machines/copal-machines-sheet.png",
+   "text": "copal-machines-read-along.mp4: ok\n        39:41, 1280x720 at 15 frames a second, h264 yuv420p, 99.7 MB, 335 kbit/s\n        contact sheet, a frame every 79.4 s: /Users/user/code/orrery/output/youtube/copal-machines/copal-machines-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 19:33",
+   "mb": 99.7,
+   "path": "output/youtube/copal-machines/copal-machines-read-along.mp4",
+   "render_s": 649,
+   "said": "/Users/user/code/orrery/output/youtube/copal-machines/copal-machines-read-along.mp4: 39:40, 30 films played, 97360 KB (the page 49658 px, 180 words a minute, read by kokoro:af_bella (tables tinyvoca:sm3, figures kokoro:af_heart): 146 blocks spoken, latest 0.00s late)",
+   "seconds": 2381.2
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 12,
+   "text": "voice: heard 146 lines, 9.3% of words wrong overall; 12 lines over 25%\n  122.2% at 2346.6s  said: three systemd systemd timer five oncalendar onbootsec randomizeddelaysec persistent\n                       heard: three systemed system d timer five on calendar on boot sack randomized delay sack persistent\n   57.1% at   42.1s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   55.6% at 1827.4s  said: saskatchewan daily at boot yes power off in the queue doas n sbin poweroff recipes left none columbia daily at boot yes power off in the queue doas n sbin poweroff recipes left none nasser daily at boot yes power off in the queue doas n sbin poweroff recipes left none xinanjiang daily at boot yes power off in the queue doas n sbin poweroff recipes left none jaguaribe daily at boot yes power off in the queue doas n sbin poweroff recipes left none boburner daily at boot yes power off in the queue sudo n usr bin systemctl poweroff recipes left none calber daily at boot yes power off in the queue sudo n usr bin systemctl poweroff recipes left none whitewolf daily at boot yes power off in the queue sudo n usr bin systemctl poweroff recipes left none\n                       heard: yes power off in the queue those n spin power off recipes left none jagrib daily n at boot yes power off in the queue those n spin power off recipes left none oberner daily n at boot yes power off in the queue sudo usar bins systemptal power off recipes left no",
+   "wrong_pct": 9.3
+  },
   "lines": {
-   "blocks": 99,
-   "films": 8,
-   "spoken": 97,
-   "words": 3555
+   "blocks": 100,
+   "films": 30,
+   "spoken": 98,
+   "words": 3829
   },
   "page": "orrery/docs/copal-machines-lab-report.html",
-  "page_built": "2026-12-07 16:10",
-  "ready": null
+  "page_built": "2026-12-07 19:22",
+  "ready": "2026-12-07 19:15"
  },
  "cuda-hybrid": {
   "lines": {
@@ -35,15 +80,42 @@
   "ready": null
  },
  "cuda-node": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/cuda-node/cuda-node-sheet.png",
+   "text": "cuda-node-read-along.mp4: ok\n        55:29, 1280x720 at 15 frames a second, h264 yuv420p, 135.4 MB, 325 kbit/s\n        contact sheet, a frame every 111.0 s: /Users/user/code/orrery/output/youtube/cuda-node/cuda-node-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 19:56",
+   "mb": 135.4,
+   "path": "output/youtube/cuda-node/cuda-node-read-along.mp4",
+   "render_s": 511,
+   "said": "/Users/user/code/orrery/output/youtube/cuda-node/cuda-node-read-along.mp4: 55:28, 31 films played, 132264 KB (the page 53053 px, 180 words a minute, read by kokoro:bf_emma (tables kitten:expr-voice-5-m, figures tinyvoca:sf1): 164 blocks spoken, latest 0.00s late)",
+   "seconds": 3329.1
+  },
+  "film_before": {
+   "made": "2026-12-07 18:05",
+   "mb": 135.7,
+   "path": "output/youtube/cuda-node/cuda-node-read-along.mp4",
+   "render_s": 993,
+   "said": "/Users/user/code/orrery/output/youtube/cuda-node/cuda-node-read-along.mp4: 59:46, 31 films played, 132479 KB (the page 39783 px, 180 words a minute, read by kokoro:bf_emma (tables kitten:expr-voice-5-m, figures tinyvoca:sf1): 164 blocks spoken, latest 0.00s late)",
+   "seconds": 3587.1
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 24,
+   "text": "voice: heard 164 lines, 12.6% of words wrong overall; 24 lines over 25%\n  200.0% at 2236.1s  said: topnotch\n                       heard: top notch\n   83.3% at 2980.7s  said: kooda node dot sh v boburner\n                       heard: kudanode sh v bob earner\n   66.7% at 2608.5s  said: no dist upgrade\n                       heard: no distupgrade\n   57.1% at 1875.7s  said: the login copal fleet not ubuntus advertising\n                       heard: the log in copal fleet nottubunters advertising\n   57.1% at   41.4s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 2513.9s  said: the second node boburner\n                       heard: the second node bob earner\n   50.0% at 1201.4s  said: paths etc profile d kooda dot sh puts usr local kooda twelve nine bin on every logins path etc ld so conf d kooda orrery conf ldconfig for the libraries\n                       heard: paths etc profoldicuda sh put slash us a local kooda twelve nine bin on every logins path etc ldso comfdy kooda rorary comf ld config for the libraries\n   47.8% at 2746.5s  said: four kooda node dot sh right result wrong report it ran twice fifteen thirty eight z fifteen fifty six z both runs printed\n                       heard: four kudano sh right result wrong report it ran twice one thousand five hundred thirty eight z one thousand five hundred fifty six z both runs printed\n   47.1% at 2796.9s  said: its own nvidia smi line two steps later says five h",
+   "wrong_pct": 12.6
+  },
   "lines": {
-   "blocks": 121,
-   "films": 8,
-   "spoken": 115,
-   "words": 4350
+   "blocks": 122,
+   "films": 31,
+   "spoken": 116,
+   "words": 4626
   },
   "page": "orrery/docs/cuda-node-lab-report.html",
-  "page_built": "2026-12-07 15:43",
-  "ready": null
+  "page_built": "2026-12-07 19:47",
+  "ready": "2026-12-07 19:20"
  },
  "difficulty": {
   "lines": {
@@ -86,78 +158,140 @@
  },
  "jaguaribe-clock": {
   "check": {
-   "ok": false,
+   "ok": true,
    "sheet": "output/youtube/jaguaribe-clock/jaguaribe-clock-sheet.png",
-   "text": "jaguaribe-clock-read-along.mp4: 1 wrong\n        43:22, 1280x720 at 15 frames a second, h264 yuv420p, 103.7 MB, 319 kbit/s\n  WRONG the picture is frozen for 18 s from 42:26 (a card held on purpose is twelve at most)\n        contact sheet, a frame every 86.7 s: /Users/user/code/orrery/output/youtube/jaguaribe-clock/jaguaribe-clock-sheet.png"
+   "text": "jaguaribe-clock-read-along.mp4: ok\n        38:07, 1280x720 at 15 frames a second, h264 yuv420p, 94.1 MB, 329 kbit/s\n        contact sheet, a frame every 76.3 s: /Users/user/code/orrery/output/youtube/jaguaribe-clock/jaguaribe-clock-sheet.png"
   },
   "film": {
-   "made": "2026-12-07 17:10",
-   "mb": 103.7,
+   "made": "2026-12-07 20:02",
+   "mb": 94.1,
    "path": "output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4",
-   "render_s": 410,
-   "said": "/Users/user/code/orrery/output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4: 43:21, 27 films played, 101243 KB (the page 26082 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 105 blocks spoken, latest 0.00s late)",
-   "seconds": 2602.1
+   "render_s": 263,
+   "said": "/Users/user/code/orrery/output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4: 38:06, 27 films played, 91927 KB (the page 32767 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 105 blocks spoken, latest 0.00s late)",
+   "seconds": 2287.5
   },
   "film_before": {
-   "made": "2026-12-07 15:37",
-   "mb": 64.9,
+   "made": "2026-12-07 19:10",
+   "mb": 92.9,
    "path": "output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4",
-   "render_s": 834,
-   "said": "/Users/user/code/orrery/output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4: 34:04, 8 films played, 63424 KB (the page 12003 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 72 blocks spoken, latest 0.00s late)",
-   "seconds": 2045.6
+   "render_s": 721,
+   "said": "/Users/user/code/orrery/output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4: 37:48, 27 films played, 90689 KB (the page 30122 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 105 blocks spoken, latest 0.00s late)",
+   "seconds": 2269.7
   },
   "film_error": null,
   "film_tried": "2026-12-07 15:22",
   "hear": {
-   "lines_over": 10,
-   "text": "voice: heard 105 lines, 13.4% of words wrong overall; 10 lines over 25%\n   57.1% at   51.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   40.0% at 2070.0s  said: where we are section vi limitations the sixth of seven\n                       heard: where we are section vi limitations vi\n   36.4% at 2175.0s  said: where we are section vii future work the seventh of seven\n                       heard: where we are section vii future work vii\n   33.3% at 1351.4s  said: correction seven december two thousand twenty six the two inferred times in this table sixteen fifty two seventeen thirty eight are on standard time pst counted back from the boot at seven fifty five fifty six pst on one november which is fifteen fifty five fifty six utc the chip ran about fifteen hours four minutes from its reset sixteen zero on its two thousand twelve clock to that boot about seven four which puts the reset at about zero fifty two utc on one november the clocks of thirty one october which read fourteen two fourteen four above were on daylight time seven hours behind utc the reset was about seventeen fifty two pdt the first boot seventeen thirty eight pst was about eighteen thirty eight pdt the report does not say on which clock saskatchewans about sixteen fifty two below was read\n                       heard: correct seven december two thousand twenty six the two inferred times in this table one thousand six hundred fifty two one thousand ",
-   "wrong_pct": 13.4
+   "lines_over": 12,
+   "text": "voice: heard 105 lines, 13.0% of words wrong overall; 12 lines over 25%\n   71.4% at   42.3s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   50.0% at 1080.2s  said: b a probable timeline\n                       heard: be a probable\n   40.0% at 1822.2s  said: where we are section vi limitations the sixth of seven\n                       heard: where we are section vi limitations vi\n   36.4% at 1913.9s  said: where we are section vii future work the seventh of seven\n                       heard: where we are section vii future work vii\n   33.3% at 1170.3s  said: correction seven december two thousand twenty six the two inferred times in this table sixteen fifty two seventeen thirty eight are on standard time pst counted back from the boot at seven fifty five fifty six pst on one november which is fifteen fifty five fifty six utc the chip ran about fifteen hours four minutes from its reset sixteen zero on its two thousand twelve clock to that boot about seven four which puts the reset at about zero fifty two utc on one november the clocks of thirty one october which read fourteen two fourteen four above were on daylight time seven hours behind utc the reset was about seventeen fifty two pdt the first boot seventeen thirty eight pst was about eighteen thirty eight pdt the report does not say on which clock saskatchewans about sixteen fifty two below was read\n                       heard: correction seven december two thousand",
+   "wrong_pct": 13.0
   },
   "lines": {
    "blocks": 66,
    "films": 27,
    "spoken": 65,
-   "words": 3025
+   "words": 3028
   },
   "page": "orrery/docs/jaguaribe-clock-lab-report.html",
-  "page_built": "2026-12-07 17:03",
-  "ready": "2026-12-07 17:01"
+  "page_built": "2026-12-07 19:58",
+  "ready": "2026-12-07 19:19"
  },
  "mac-app": {
-  "lines": {
-   "blocks": 69,
-   "films": 8,
-   "spoken": 63,
-   "words": 2651
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/mac-app/mac-app-sheet.png",
+   "text": "mac-app-read-along.mp4: ok\n        36:38, 1280x720 at 15 frames a second, h264 yuv420p, 90.3 MB, 328 kbit/s\n        contact sheet, a frame every 73.3 s: /Users/user/code/orrery/output/youtube/mac-app/mac-app-sheet.png"
   },
-  "page": "orrery/docs/mac-app-lab-report.html",
-  "page_built": "2026-12-07 15:53",
-  "ready": null
- },
- "pascal-versions": {
-  "lines": {
-   "blocks": 67,
-   "films": 8,
-   "spoken": 65,
-   "words": 2865
+  "film": {
+   "made": "2026-12-07 20:08",
+   "mb": 90.3,
+   "path": "output/youtube/mac-app/mac-app-read-along.mp4",
+   "render_s": 297,
+   "said": "/Users/user/code/orrery/output/youtube/mac-app/mac-app-read-along.mp4: 36:37, 26 films played, 88159 KB (the page 34963 px, 180 words a minute, read by kokoro:am_michael (tables kitten:expr-voice-2-f, figures kokoro:bm_george): 103 blocks spoken, latest 0.00s late)",
+   "seconds": 2198.7
   },
-  "page": "orrery/docs/pascal-versions-lab-report.html",
-  "page_built": "2026-12-07 16:39",
-  "ready": null
- },
- "storage": {
-  "check": null,
-  "film": null,
   "film_before": {
-   "made": "2026-12-07 16:55",
-   "mb": 112.9,
-   "path": "output/youtube/storage/storage-read-along.mp4",
-   "render_s": 502,
-   "said": "/Users/user/code/orrery/output/youtube/storage/storage-read-along.mp4: 51:30, 25 films played, 110229 KB (the page 38267 px, 180 words a minute, read by tinyvoca:sm3 (tables kokoro:af_heart, figures tinyvoca:nm2): 165 blocks spoken, latest 0.00s late)",
-   "seconds": 3091.5
+   "made": "2026-12-07 19:21",
+   "mb": 90.5,
+   "path": "output/youtube/mac-app/mac-app-read-along.mp4",
+   "render_s": 397,
+   "said": "/Users/user/code/orrery/output/youtube/mac-app/mac-app-read-along.mp4: 36:52, 26 films played, 88383 KB (the page 34963 px, 180 words a minute, read by kokoro:am_michael (tables kitten:expr-voice-2-f, figures kokoro:bm_george): 103 blocks spoken, latest 0.00s late)",
+   "seconds": 2213.3
   },
   "film_error": null,
-  "hear": null,
+  "film_tried": "2026-12-07 18:32",
+  "hear": {
+   "lines_over": 16,
+   "text": "voice: heard 103 lines, 12.9% of words wrong overall; 16 lines over 25%\n  100.0% at 1476.0s  said: results\n                       heard: result\n   57.1% at   49.5s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at  817.2s  said: pauls prompts\n                       heard: pauls prompt\n   40.0% at 1697.9s  said: proc pidinfo proc pidtbsdinfo refused two hundred twenty one of five hundred fifty eight processes\n                       heard: proc padinfo proc pidtb as dinf o refuse two hundred twenty one of five hundred fifty eight processes\n   40.0% at  902.0s  said: where we are section ii materials the second of seven\n                       heard: where we are section ii materials ii\n   37.5% at 1372.4s  said: orrery no makefile the script builds installs bundles\n                       heard: orin no make fail the script builds installs bundles\n   37.5% at  861.7s  said: the same for orrery which has no makefile\n                       heard: the same for orary which has no make phone\n   32.9% at  338.5s  said: what it is orrery app orrerys native appkit window started with the grove consoles options copal tm app a launcher terminal opens a window running copal tm how it is made orrery app tools mac app dot sh options copal tm app make install app equals zero skips it size orrery app one four megabytes copal tm app nine hundred sixty eight kilobytes signature orrery app ad hoc sealed codesign v deep passes copal tm",
+   "wrong_pct": 12.9
+  },
+  "lines": {
+   "blocks": 70,
+   "films": 26,
+   "spoken": 64,
+   "words": 2956
+  },
+  "page": "orrery/docs/mac-app-lab-report.html",
+  "page_built": "2026-12-07 20:03",
+  "ready": true
+ },
+ "pascal-versions": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/pascal-versions/pascal-versions-sheet.png",
+   "text": "pascal-versions-read-along.mp4: ok\n        33:45, 1280x720 at 15 frames a second, h264 yuv420p, 86.8 MB, 343 kbit/s\n        contact sheet, a frame every 67.5 s: /Users/user/code/orrery/output/youtube/pascal-versions/pascal-versions-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 20:14",
+   "mb": 86.8,
+   "path": "output/youtube/pascal-versions/pascal-versions-read-along.mp4",
+   "render_s": 274,
+   "said": "/Users/user/code/orrery/output/youtube/pascal-versions/pascal-versions-read-along.mp4: 33:44, 29 films played, 84765 KB (the page 33387 px, 180 words a minute, read by tinyvoca:nm2 (tables kokoro:bf_emma, figures kitten:expr-voice-5-m): 107 blocks spoken, latest 0.00s late)",
+   "seconds": 2025.1
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 12,
+   "text": "voice: heard 107 lines, 10.1% of words wrong overall; 12 lines over 25%\n   60.0% at 1406.6s  said: where we are section vi recommendations the sixth of eight\n                       heard: where we are section six recommendations the six th of eight th eight th\n   57.1% at   40.9s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1811.0s  said: the release upgrade prompt off on calber in kooda node dot sh\n                       heard: the release upgrade prompted off on colber in kudano\n   42.9% at 1479.6s  said: where we are section vii nix pinning the build dependencies the seventh of eight\n                       heard: where we are section three of a nix pinning the build dependencies the seven th of eight th\n   40.0% at 1807.6s  said: done the burn probe v\n                       heard: done the burn probed fee\n   40.0% at  733.6s  said: why pascal forces old versions\n                       heard: wipos gal forces old versions\n   36.4% at 1802.2s  said: where we are section viii open items the eighth of eight\n                       heard: where we are section finate open items the eight th of eight th\n   33.7% at 1519.8s  said: rust toolchain cargo pkg config c libraries nix can pin it yes why ordinary packages kooda toolkit pieces nvcc cudart nvrtc cublas nix can pin it yes why nixpkgs packages nvidias redistributable kooda by version a cudapackages twelve x set unfree so allowunfree cudasupport must be set th",
+   "wrong_pct": 10.1
+  },
+  "lines": {
+   "blocks": 68,
+   "films": 29,
+   "spoken": 66,
+   "words": 3283
+  },
+  "page": "orrery/docs/pascal-versions-lab-report.html",
+  "page_built": "2026-12-07 20:10",
+  "ready": "2026-12-07 19:19"
+ },
+ "storage": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/storage/storage-sheet.png",
+   "text": "storage-read-along.mp4: ok\n        46:11, 1280x720 at 15 frames a second, h264 yuv420p, 113.2 MB, 327 kbit/s\n        contact sheet, a frame every 92.4 s: /Users/user/code/orrery/output/youtube/storage/storage-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 20:21",
+   "mb": 113.2,
+   "path": "output/youtube/storage/storage-read-along.mp4",
+   "render_s": 329,
+   "said": "/Users/user/code/orrery/output/youtube/storage/storage-read-along.mp4: 46:10, 25 films played, 110505 KB (the page 49705 px, 180 words a minute, read by tinyvoca:sm3 (tables kokoro:af_heart, figures tinyvoca:nm2): 165 blocks spoken, latest 0.00s late)",
+   "seconds": 2771.7
+  },
+  "film_before": {
+   "made": "2026-12-07 17:23",
+   "mb": 112.9,
+   "path": "output/youtube/storage/storage-read-along.mp4",
+   "render_s": 686,
+   "said": "/Users/user/code/orrery/output/youtube/storage/storage-read-along.mp4: 48:22, 25 films played, 110270 KB (the page 38267 px, 180 words a minute, read by tinyvoca:sm3 (tables kokoro:af_heart, figures tinyvoca:nm2): 165 blocks spoken, latest 0.00s late)",
+   "seconds": 2904.0
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 32,
+   "text": "voice: heard 165 lines, 15.5% of words wrong overall; 32 lines over 25%\n   75.0% at 1910.4s  said: nfs nfs four vers equals four two nconnect equals eight hardnoatime netdev\n                       heard: fs nfs four vs four two connect equals eight hard noa time net def\n   75.0% at 1799.8s  said: tools storage dot py\n                       heard: toolsstorage py\n   57.1% at   43.7s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   52.5% at 1129.9s  said: jaguaribe has eight unclaimed disks six two terabytes sas drives two four hundred eighty gigabytes ssds hold partitions but nothing mounted they are the largest pool of free capacity twelve terabytes raw on hdd zero ninety six terabytes on ssd\n                       heard: jagrib has eight unclaimed disks six two terabytes of saas drives two four hundred eighty gigabytes ssds hold partitions but nothing mounted they are the largest pool of free capacity twelve terabytes raw on hdd zero ninety six terabytes on ssd saas drives two terabytes on ssd saas drives two terabytes on ssd saas drives two terabytes on ssd\n   51.7% at  331.4s  said: nine machines forty five disks twenty ceph candidates among them twelve disks in two btrfs pools that are not mounted calbers six sata ssds whitewolfs six one terabyte drives\n                       heard: nine machines forty five discs twenty sef candidates among them twelve discs tube tefs pools that are not mounted with culbers six s ada",
+   "wrong_pct": 15.5
+  },
   "lines": {
    "blocks": 125,
    "films": 25,
@@ -165,8 +299,8 @@
    "words": 4779
   },
   "page": "orrery/docs/storage-lab-report.html",
-  "page_built": "2026-12-07 17:12",
-  "ready": "2026-12-07 16:46"
+  "page_built": "2026-12-07 20:16",
+  "ready": "2026-12-07 19:10"
  },
  "the-net": {
   "lines": {

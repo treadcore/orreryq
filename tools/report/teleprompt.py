@@ -63,7 +63,8 @@ HIDE = "<style>.bar,.tele-line{display:none!important} html{scroll-behavior:auto
 FILM = ("<style>html{font-size:28px!important} body{padding-left:44px!important;padding-right:44px!important}"
         " .wrap,.bar-in{max-width:none!important} p,ul,ol,blockquote,figcaption,h1,.front p,.front li{max-width:none!important}"
         " table{min-width:0!important;width:100%} .table{overflow:visible!important} .code pre{font-size:.72rem!important}"
-        " footer{padding-bottom:60vh!important}</style>")   # room below the end, so the last lines still scroll up as they are read
+        " footer{padding-bottom:60vh!important} .pf{grid-template-columns:1fr 1fr!important}"
+        " .pf figure[style*='grid-column']{grid-template-columns:1fr 1fr!important}</style>")   # room below the end, so the last lines still scroll up as they are read
 
 
 def chrome(args, timeout=180):
@@ -146,12 +147,22 @@ def timeline(page, w, h, wpm, dark, reads=False):
 
 # ---- the voice ---------------------------------------------------------------------------------------------------
 
+# EACH ENGINE'S PACE. Measured 7 December on one paragraph of 49 words: Kitten about 110 words a minute at its own
+# speed, Tiny Voca about 126, Kokoro about 160; the films ran 58 to 99 a minute in Kitten and Tiny Voca's turns, and an
+# hour for a report of 4,900 words. A read-along is said at about 140: Kitten at 1.25, Tiny Voca at 1.1, Kokoro as is.
+PACE = {"kitten": 1.25, "tinyvoca": 1.1, "kokoro": 1.0}
+
+
+def pace(vid):
+    return PACE.get((vid or "").split(":")[0], 1.0)
+
+
 LEAD, TAIL = 0.25, 0.5          # a block has arrived at the reading line before it is read; a breath after it
 SAID = [(r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a citation is for the eye
         (r"\s*\[\d+(?:\s*[,\u2013-]\s*\d+)+\]", ""),            # [2, 3]
         (r"\bFigs\.\s*", "Figures "), (r"\bFig\.\s*", "Figure "),
         (r"\s*[\u00b7\u2014]\s*", ", "),                           # a middle dot or an em dash is a pause
-        (r"~~", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "),           # struck-through, PR #2, -9.4
+        (r"~~", ""), (r"(?<![\w~])~/", "home/"), (r"\s*#(?=[0-9]*[a-fA-F])[0-9a-fA-F]{6}\b", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "),           # struck-through, PR #2, -9.4
         (r"(\d)\s*\u00d7\s*(\d)", r"\1 by \2"), (r"(\d)\s*\u00d7", r"\1 times"), (r"\s*\u00d7\s*", " times "), (r"\b(\d+)x\b", r"\1 times"),
         (r"\bGb/s\b", "gigabits a second"), (r"\bMb/s\b", "megabits a second"), (r"\b(KB|MB|GB|TB|kB)/s\b", r"\1 a second"),
         (r"(?<![\w:.])(\d+(?:\.\d+)?)e-0*(\d{1,3})(?![\w:])", r"\1 times ten to the minus \2"), (r"(?<![\w:.])(\d+(?:\.\d+)?)e\+?0*([1-9]\d{0,2})(?![\w:])", r"\1 times ten to the \2"),
@@ -284,7 +295,8 @@ def spoken_timeline(tl, reads, vid, scratch, base, vtab=None, vfig=None):
     vtab, vfig = vtab or vid, vfig or vid
     says = [said(r) for r in reads]
     who = [vtab if r["tag"] == "TABLE" else vid for r in reads]
-    caps = {src: film_said(c) for src, c in tl.get("caps", {}).items()}
+    inpl = {d["src"] for d in tl.get("inplace", [])}       # a paragraph's diagrams play in place, their captions unsaid
+    caps = {src: film_said(c) for src, c in tl.get("caps", {}).items() if src not in inpl}
     lines = [{"id": str(i), "text": t, "voice": who[i]} for i, t in enumerate(says) if t]
     lines += [{"id": "cap:" + src, "text": c, "voice": vfig} for src, c in caps.items() if c]
     figs, firsts = [said({"tag": "FIGCAPTION", "text": v["cap"], "refs": False, "mast": False, "cls": "", "rows": None})
@@ -292,21 +304,33 @@ def spoken_timeline(tl, reads, vid, scratch, base, vtab=None, vfig=None):
     for v in tl.get("looks", []):
         firsts += [True, False] if v["tall"] else [True]
     lines += [{"id": "fig:%d" % i, "text": c, "voice": vfig} for i, c in enumerate(figs) if c]
+    for x in lines:
+        x["speed"] = pace(x["voice"])
     secs = voicing.spoken_seconds(lines, scratch)
     segs, rows, t, k, lk, fig = [], [], 0.0, 0, 0, -1
     for s in tl["segments"]:
         d, s = s["t1"] - s["t0"], dict(s)
+        # What is for the eye alone (a code listing, a picture with no caption) passes at three seconds and 800 pixels
+        # a second, not at a reader's pace: 7 December, the appendix of From Cargo to a Mac Application held 29 of its
+        # 97 minutes silent on its listings, src/mac.rs alone for 12.
+        brisk = lambda d: min(d, 3.0 + abs(s.get("y1", 0) - s.get("y0", 0)) / 800.0)  # noqa: E731
         if s["kind"] == "look":
+            said_here = False
             if firsts[lk]:
                 fig += 1
                 if figs[fig]:                      # a figure that carries its caption: held while it is read
-                    d = max(d, LEAD + secs["fig:%d" % fig] + TAIL)
+                    d = max(brisk(d), LEAD + secs["fig:%d" % fig] + TAIL)
                     rows.append({"at": round(t + LEAD, 3), "text": figs[fig], "voice": vfig})
+                    said_here = True
+            if not said_here:
+                d = brisk(d)
             lk += 1
         elif s["kind"] == "read":
             if says[k]:
                 d = max(d, LEAD + secs[str(k)] + TAIL)
                 rows.append({"at": round(t + LEAD, 3), "text": says[k], "voice": who[k]})
+            else:
+                d = brisk(d)
             k += 1
         elif s["kind"] == "film":
             fl = tl["films"][s["film"]]
@@ -336,6 +360,15 @@ def spoken_timeline(tl, reads, vid, scratch, base, vtab=None, vfig=None):
             if own:
                 rows.append({"at": round(start, 3), "wav": own[0], "voice": own[1], "text": ""})
             d = out + ZOOM + 0.5 + eye - t
+        if s["kind"] == "look" and d > 10.0 and s["y0"] == s["y1"]:
+            # A still picture held past ten seconds while its caption is said drifts a little down and back, so the
+            # picture is never frozen (7 December: the two icons held 36 s, flagged frozen at 19 and 18 s).
+            dy = min(48.0, d * 2.0) * (1 if s["y0"] + 48 <= tl["page"] - tl["height"] else -1)
+            mid = round(t + d / 2.0, 3)
+            segs.append(dict(s, t0=round(t, 3), t1=mid, y1=round(s["y0"] + dy)))
+            segs.append(dict(s, t0=mid, t1=round(t + d, 3), y0=round(s["y0"] + dy), y1=s["y0"]))
+            t += d
+            continue
         s["t0"], s["t1"] = round(t, 3), round(t + d, 3)
         t += d
         segs.append(s)
@@ -346,6 +379,9 @@ def spoken_timeline(tl, reads, vid, scratch, base, vtab=None, vfig=None):
         if s["y0"] >= bottom and s["t0"] > last:
             segs, t = segs[:i] + [{"t0": s["t0"], "t1": round(s["t0"] + 3.0, 3), "y0": bottom, "y1": bottom, "kind": "look"}], s["t0"] + 3.0
             break
+    for r in rows:
+        if r.get("text"):
+            r["speed"] = pace(r["voice"])
     return dict(tl, segments=segs, duration=t), rows
 
 
@@ -386,6 +422,48 @@ def positions(tl, fps):
     return ys
 
 
+def in_place(tl, ys, fps):
+    """The paragraphs' diagrams (tl["inplace"]), each with its window, the frames from when its top comes into the
+    picture to when its bottom leaves, dealt into lanes: a lane holds diagrams of one size whose windows do not meet,
+    so a few overlays carry hundreds of loops (7 December: 300 overlays in a chain cost 105 s for every 10 minutes of
+    film; a lane is one overlay)."""
+    h, items = tl["height"], []
+    for d in tl.get("inplace", []):
+        top, bot = d["y"], d["y"] + d["h"]
+        a = next((f for f, y in enumerate(ys) if y < bot and y + h > top), None)
+        if a is None:
+            continue
+        b = a
+        for f in range(a, len(ys)):
+            if ys[f] < bot and ys[f] + h > top:
+                b = f
+            elif ys[f] >= bot:
+                break
+        items.append(dict(d, a=a, b=b, w=int(d["w"]) // 2 * 2, h=int(d["h"]) // 2 * 2))
+    lanes = []
+    for it in sorted(items, key=lambda x: x["a"]):
+        for ln in lanes:
+            if (ln["w"], ln["h"]) == (it["w"], it["h"]) and ln["end"] + 1 < it["a"]:
+                ln["items"].append(it)
+                ln["end"] = it["b"]
+                break
+        else:
+            lanes.append({"w": it["w"], "h": it["h"], "end": it["b"], "items": [it]})
+    return lanes
+
+
+def scroll_expr(tl, t0, t1):
+    """The window's top as an expression of t over [t0, t1], as positions() reckons it (held, clamped, rounded)."""
+    hi = max(0, tl["page"] - tl["height"])
+    segs = [s for s in tl["segments"] if s["t1"] > t0 - 0.5 and s["t0"] < t1 + 0.5] or tl["segments"][-1:]
+    ex = None
+    for s in reversed(segs):
+        span = max(1e-6, s["t1"] - s["t0"])
+        e = "%.3f+%.4f*clip((t-%.4f)/%.4f,0,1)" % (s["y0"], s["y1"] - s["y0"], s["t0"], span)
+        ex = e if ex is None else "if(lt(t,%.4f),%s,%s)" % (s["t1"], e, ex)
+    return "round(clip(%s,0,%d))" % (ex, hi)
+
+
 def film(page, tl, shot, out, fps, av1):
     w, h = tl["width"], tl["height"]
     ys = positions(tl, fps)
@@ -404,6 +482,31 @@ def film(page, tl, shot, out, fps, av1):
     ins = ["-i", shot]
     fc = ["[0:v]loop=loop=-1:size=1:start=0,setpts=N/%d/TB,sendcmd=f=%s,crop=%d:%d:0:%d[s0]" % (fps, cmds.replace(":", "\\:"), w, h, ys[0] if ys else 0)]
     cur, k, zooms = "s0", 0, []
+    # The paragraphs' diagrams, played where they stand while the page scrolls: each lane a run of loops and black
+    # (the black never shows: the lane is drawn only in a diagram's window), laid at the diagram's place on the page.
+    for j, ln in enumerate(in_place(tl, ys, fps)):
+        parts, at, xs, yx, on = [], 0, [], [], []
+        for it in ln["items"]:
+            if it["a"] > at:
+                fc.append("color=c=black:s=%dx%d:r=%d,format=yuv420p,setsar=1,trim=end_frame=%d,setpts=PTS-STARTPTS[l%dg%d]"
+                          % (ln["w"], ln["h"], fps, it["a"] - at, j, len(parts)))
+                parts.append("[l%dg%d]" % (j, len(parts)))
+            n = it["b"] - it["a"] + 1
+            loops = int(math.ceil(n / (it["dur"] * fps))) + 1
+            ins += ["-threads", "1", "-stream_loop", str(loops), "-i", os.path.join(base, it["src"])]
+            k += 1
+            fc.append("[%d:v]fps=%d,scale=%d:%d,format=yuv420p,setsar=1,trim=end_frame=%d,setpts=PTS-STARTPTS[l%dd%d]"
+                      % (k, fps, ln["w"], ln["h"], n, j, len(parts)))
+            parts.append("[l%dd%d]" % (j, len(parts)))
+            at = it["b"] + 1
+            t0, t1 = (it["a"] - 0.5) / fps, (it["b"] + 0.5) / fps
+            on.append("between(t,%.4f,%.4f)" % (t0, t1))
+            xs.append("%s*%d" % (on[-1], int(it["x"])))
+            yx.append("%s*(%d-%s)" % (on[-1], int(round(it["y"])), scroll_expr(tl, t0, t1)))
+        fc.append("%sconcat=n=%d:v=1:a=0,setpts=N/%d/TB[lane%d]" % ("".join(parts), len(parts), fps, j))
+        fc.append("[%s][lane%d]overlay=x='%s':y='%s':eval=frame:eof_action=pass:enable='%s'[ip%d]"
+                  % (cur, j, "+".join(xs), "+".join(yx), "+".join(on), j))
+        cur = "ip%d" % j
     for s in tl["segments"]:
         if s["kind"] != "film":
             continue
@@ -449,7 +552,9 @@ def film(page, tl, shot, out, fps, av1):
             cur = "o%d" % k
     enc = (["-c:v", "libsvtav1", "-crf", "42", "-preset", "6", "-svtav1-params", "scm=1:tune=0", "-g", str(fps * 20)] if av1
            else ["-c:v", "libx264", "-preset", os.environ.get("TELEPROMPT_PRESET", "veryslow"), "-crf", "27", "-tune", "animation", "-g", str(fps * 20), "-bf", "4"])
-    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", ";".join(fc), "-map", "[%s]" % cur,
+    graph = os.path.join(work, "graph.txt")         # hundreds of loops make a graph too long for a command line
+    open(graph, "w").write(";\n".join(fc))
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-/filter_complex", graph, "-map", "[%s]" % cur,
                         "-t", "%.2f" % (len(ys) / fps), "-r", str(fps), "-pix_fmt", "yuv420p"] + enc + ["-movflags", "+faststart", out],
                        capture_output=True, text=True)
     shutil.rmtree(work, ignore_errors=True)
@@ -516,8 +621,12 @@ def main(a):
         for r in reads:
             t = said(r)
             print("%-10s %s" % (r["tag"] + ("*" if r["tag"] == "TABLE" else ""), t if t else "(to the eye) " + " ".join(r["text"].split())[:90]))
+        inpl = {d["src"] for d in tl.get("inplace", [])}
         for src, c in tl.get("caps", {}).items():
-            print("%-10s %s" % ("FILM", "%s, then zoomed to: %s" % (film_said(c) or "(no caption)", src)))
+            if src not in inpl:
+                print("%-10s %s" % ("FILM", "%s, then zoomed to: %s" % (film_said(c) or "(no caption)", src)))
+        if inpl:
+            print("%-10s %d paragraph diagrams, played in place as the page passes, captions to the eye" % ("INPLACE", len(inpl)))
         for v in tl.get("looks", []):          # a picture held on screen while its caption is said: cards, bridges, images
             if v.get("cap"):
                 print("%-10s %s" % ("LOOK", said({"tag": "FIGCAPTION", "text": v["cap"], "refs": False, "mast": False, "cls": "", "rows": None})))

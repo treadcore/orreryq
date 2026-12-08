@@ -1,0 +1,695 @@
+[
+ {
+  "after": "After make install, how do I get an application launcher",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "Paul's first ask: a launcher",
+    "caption": "Paul asked how, after make install, to get an application launcher in the Applications folder, and the same install for Orrery.",
+    "system": "Applications folder",
+    "actors": [
+     {
+      "id": "paul",
+      "label": "Paul",
+      "side": "left"
+     },
+     {
+      "id": "make",
+      "label": "make install",
+      "side": "right"
+     }
+    ],
+    "cases": [
+     {
+      "id": "ctm",
+      "label": "Launch copal-tm"
+     },
+     {
+      "id": "orr",
+      "label": "Launch Orrery"
+     }
+    ],
+    "links": [
+     [
+      "paul",
+      "ctm"
+     ],
+     [
+      "paul",
+      "orr"
+     ],
+     [
+      "make",
+      "ctm"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Write a lab report about making orrery and copal-tm",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "Paul's second ask, in order",
+    "caption": "Paul asked for a lab report on making orrery and copal-tm into signed Mac applications, with the documentation placed in both projects.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "Make signed Mac apps",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "Write a lab report",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "Place in both projects",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Machine |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Mac that coordinates grove",
+    "caption": "The machine is an Apple M1 iMac on macOS 26.6.2, with 4 Efficiency and 4 Performance cores, 16 GB, and a case-insensitive APFS disk.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "M1 iMac, macOS 26.6.2"
+     },
+     {
+      "icon": "cpu",
+      "label": "4 + 4 cores"
+     },
+     {
+      "icon": "ram",
+      "label": "16 GB"
+     },
+     {
+      "icon": "disk",
+      "label": "Case-insensitive APFS disk"
+     }
+    ]
+   },
+   {
+    "kind": "component",
+    "title": "Two programs, no dependencies",
+    "caption": "orrery's --gui opens an AppKit window through the Objective-C runtime; copal-tm 0.1.4, a terminal program, reads macOS natively since commit 0a8730f.",
+    "parts": [
+     {
+      "id": "o",
+      "label": "orrery --gui"
+     },
+     {
+      "id": "rt",
+      "label": "Objective-C runtime"
+     },
+     {
+      "id": "w",
+      "label": "AppKit window"
+     },
+     {
+      "id": "c",
+      "label": "copal-tm 0.1.4"
+     },
+     {
+      "id": "m",
+      "label": "macOS, read natively"
+     }
+    ],
+    "links": [
+     {
+      "from": "o",
+      "to": "rt"
+     },
+     {
+      "from": "rt",
+      "to": "w"
+     },
+     {
+      "from": "c",
+      "to": "m"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Precedent |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The precedent: Treadcore.app",
+    "caption": "treadcore's scripts/install.sh already builds ~/Applications/Treadcore.app.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "treadcore's install.sh"
+     },
+     {
+      "icon": "box",
+      "label": "Builds Treadcore.app"
+     },
+     {
+      "icon": "pin",
+      "label": "In ~/Applications"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| `/Applications` or",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "Why ~/Applications",
+    "caption": "~/Applications needs no administrator, already holds Treadcore.app, and Finder, Launchpad and Spotlight index it the same.",
+    "system": "~/Applications",
+    "actors": [
+     {
+      "id": "paul",
+      "label": "Paul",
+      "side": "left"
+     },
+     {
+      "id": "idx",
+      "label": "Finder, Launchpad, Spotlight",
+      "side": "right"
+     }
+    ],
+    "cases": [
+     {
+      "id": "inst",
+      "label": "Install, no administrator"
+     },
+     {
+      "id": "tc",
+      "label": "Beside Treadcore.app"
+     },
+     {
+      "id": "find",
+      "label": "Index the apps"
+     }
+    ],
+    "links": [
+     [
+      "paul",
+      "inst"
+     ],
+     [
+      "paul",
+      "tc"
+     ],
+     [
+      "idx",
+      "find"
+     ]
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Why the bundle carries its code",
+    "caption": "A bundle that carries its own copy can be signed and sealed whole, and it does not break when ~/.local/bin changes.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Its own copy"
+     },
+     {
+      "icon": "lock",
+      "label": "Signed and sealed whole"
+     },
+     {
+      "icon": "disk",
+      "label": "~/.local/bin changes"
+     },
+     {
+      "icon": "check",
+      "label": "The app does not break"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Does the launcher app need a Dock icon?",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "A Dock icon, or none",
+    "caption": "Copal TM's launcher exits once Terminal has the window, so it has no Dock icon; Orrery's launcher execs the window, so the Dock icon is orrery's own.",
+    "states": [
+     {
+      "id": "s",
+      "label": "launch starts",
+      "initial": true
+     },
+     {
+      "id": "t",
+      "label": "Copal TM: Terminal opens"
+     },
+     {
+      "id": "x",
+      "label": "Exits: no Dock icon",
+      "final": true
+     },
+     {
+      "id": "e",
+      "label": "Orrery: exec the window"
+     },
+     {
+      "id": "d",
+      "label": "Dock icon: orrery's own",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "s",
+      "to": "t"
+     },
+     {
+      "from": "t",
+      "to": "x"
+     },
+     {
+      "from": "s",
+      "to": "e"
+     },
+     {
+      "from": "e",
+      "to": "d"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What Finder does not give",
+    "caption": "An app opened from Finder has no command line and a bare PATH, so the launcher holds orrery's options, puts PATH back and appends its output to orrery.log.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "No command line"
+     },
+     {
+      "icon": "code",
+      "label": "Options in the launcher"
+     },
+     {
+      "icon": "wrench",
+      "label": "Bare PATH put back"
+     },
+     {
+      "icon": "document",
+      "label": "Output to orrery.log"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| How are the icons made?",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "An icon, with no library",
+    "caption": "The icon is drawn in Python at 1,024 pixels, written as an RGBA PNG with zlib, scaled by sips to the ten iconset sizes, and made an .icns by iconutil.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "Draw at 1,024 px",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "RGBA PNG via zlib",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "sips: ten sizes",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "iconutil: the .icns",
+      "kind": "action"
+     },
+     {
+      "id": "f",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     },
+     {
+      "from": "e",
+      "to": "f"
+     }
+    ]
+   },
+   {
+    "kind": "state",
+    "title": "A failed build breaks nothing",
+    "caption": "Each bundle is built as NAME.app.new and then moved over the old one, so a failure leaves the working bundle in place.",
+    "states": [
+     {
+      "id": "n",
+      "label": "Build NAME.app.new",
+      "initial": true
+     },
+     {
+      "id": "m",
+      "label": "Built: moved over old",
+      "final": true
+     },
+     {
+      "id": "k",
+      "label": "Failed: old app stays",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "n",
+      "to": "m"
+     },
+     {
+      "from": "n",
+      "to": "k"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Fig. 1. The icons at 256 px. orrery's (left)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What each icon draws",
+    "caption": "orrery's icon is a brass sun and three tilted orbits; copal-tm's is the CPU history's green trace over its grid and four ladder meters.",
+    "panels": [
+     {
+      "icon": "sun",
+      "label": "A brass sun"
+     },
+     {
+      "icon": "loop",
+      "label": "Three tilted orbits"
+     },
+     {
+      "icon": "graph",
+      "label": "A green CPU trace"
+     },
+     {
+      "icon": "chart",
+      "label": "Four ladder meters"
+     }
+    ]
+   },
+   {
+    "kind": "component",
+    "title": "Where the icons' colors come from",
+    "caption": "orrery's icon takes its base, line and accent from draw.rs's light theme; copal-tm's takes green, cyan, orange and yellow from the program's own hues.",
+    "parts": [
+     {
+      "id": "draw",
+      "label": "draw.rs light theme"
+     },
+     {
+      "id": "oi",
+      "label": "orrery's icon"
+     },
+     {
+      "id": "ctm",
+      "label": "copal-tm's own hues"
+     },
+     {
+      "id": "ci",
+      "label": "copal-tm's icon"
+     }
+    ],
+    "links": [
+     {
+      "from": "draw",
+      "to": "oi"
+     },
+     {
+      "from": "ctm",
+      "to": "ci"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "It runs `cargo build --release` and installs",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What mac-app.sh leaves behind",
+    "caption": "The script installs ~/.local/bin/orrery, swaps in a signed Orrery.app, registers it with Launch Services, and prints the command line the app will run.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "~/.local/bin/orrery installed"
+     },
+     {
+      "icon": "box",
+      "label": "Orrery.app, signed"
+     },
+     {
+      "icon": "search",
+      "label": "Registered with Launch Services"
+     },
+     {
+      "icon": "terminal",
+      "label": "The command line, printed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| `codesign -v --deep` |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What codesign -dv reports",
+    "caption": "For Orrery.app, codesign -dv reports Identifier=org.copal.orrery, Signature=adhoc, TeamIdentifier=not set and sealed resources v2; Copal TM.app's differ only in the identifier.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Identifier org.copal.orrery"
+     },
+     {
+      "icon": "seal",
+      "label": "Signature=adhoc"
+     },
+     {
+      "icon": "cross",
+      "label": "TeamIdentifier not set"
+     },
+     {
+      "icon": "lock",
+      "label": "Sealed resources v2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Opened with `open` |",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "What open started",
+    "caption": "open started Orrery.app's window, backing scale 2, posture operator, and Copal TM.app's Terminal window running copal-tm, pid 35522.",
+    "parts": [
+     {
+      "id": "op",
+      "label": "open"
+     },
+     {
+      "id": "oa",
+      "label": "Orrery.app"
+     },
+     {
+      "id": "ow",
+      "label": "Window, backing scale 2"
+     },
+     {
+      "id": "ca",
+      "label": "Copal TM.app"
+     },
+     {
+      "id": "ct",
+      "label": "Terminal: copal-tm"
+     }
+    ],
+    "links": [
+     {
+      "from": "op",
+      "to": "oa"
+     },
+     {
+      "from": "oa",
+      "to": "ow"
+     },
+     {
+      "from": "op",
+      "to": "ca"
+     },
+     {
+      "from": "ca",
+      "to": "ct"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The Gatekeeper verdict and the launches were checked",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Checked here, documented elsewhere",
+    "caption": "The Gatekeeper verdict and the launches were checked on this one Mac; nothing was tried on a second Mac.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "This one Mac"
+     },
+     {
+      "icon": "check",
+      "label": "Verdict and launches checked"
+     },
+     {
+      "icon": "laptop",
+      "label": "No second Mac tried"
+     },
+     {
+      "icon": "book",
+      "label": "Apple's documented behavior"
+     }
+    ]
+   },
+   {
+    "kind": "component",
+    "title": "Where each account comes from",
+    "caption": "Section VI's verdict and launches were measured on this one Mac; Section VII's account of a second Mac is Apple's documented behavior, not a measurement.",
+    "parts": [
+     {
+      "id": "mac",
+      "label": "This one Mac"
+     },
+     {
+      "id": "s6",
+      "label": "Section VI: measured"
+     },
+     {
+      "id": "apple",
+      "label": "Apple's documentation"
+     },
+     {
+      "id": "s7",
+      "label": "Section VII: documented"
+     }
+    ],
+    "links": [
+     {
+      "from": "mac",
+      "to": "s6"
+     },
+     {
+      "from": "apple",
+      "to": "s7"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| **Ad hoc** (these)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What each level gives",
+    "caption": "Ad hoc runs the code and seals the bundle; a Developer ID gives a named, revocable signer; notarization has spctl accept it, with no warning after a download.",
+    "panels": [
+     {
+      "icon": "seal",
+      "label": "Ad hoc: runs, sealed"
+     },
+     {
+      "icon": "person",
+      "label": "Developer ID: named signer"
+     },
+     {
+      "icon": "check",
+      "label": "Notarized: no warning"
+     }
+    ]
+   }
+  ]
+ }
+]

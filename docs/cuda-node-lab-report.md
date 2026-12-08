@@ -25,6 +25,12 @@ menu, for a CUDA machine"); `tools/cuda-node.sh`, the script this records.
 
 <!-- /form:front -->
 
+<!-- form:update -->
+
+**Update, 7 December 2026.** Later work kept this report's findings and moved what stands around them. On 29 October, *One Source for Two CUDAs* gave tools/cuda-node.sh one table for Ubuntu 24.04 and 26.04, with the card's generation read from its PCI ID before any driver: 26.04, with the 595-server branch and CUDA 13, now takes a Turing or newer card, so Section IV's "26.04 is refused" holds for a Pascal card only. The same day, *Two Copal Machines Join the Fleet* listed calber, boburner and whitewolf, with a third Pascal card (a GTX 1080), as the fleet's Ubuntu machines, all on driver 580 and CUDA 12.9. Section VI's fleet verb became orrery's: an Ubuntu machine joins through the fleet-node setup recipe, and a daily update holds its NVIDIA driver and CUDA back on the automatic runs. Open item 2 is done: *Held Back on Purpose* (28 October) trained Burn 0.22.1 on calber's card in a probe, and the three cards train treadcore's crucible in orrery's queue. On 4 December, *Alpine CUDA Mode* and *Two Worlds on One Kernel* ran CUDA 12.9 under Copal's Alpine on saskatchewan's RTX 4060 Ti, through NVIDIA's open kernel module and Ubuntu's glibc in a sandbox; the open module starts at Turing, so the Pascal cards stay on Ubuntu with the proprietary 580, as Section III chose. docs/plan.md (4 December) records boburner and whitewolf back from a boot on driver 580.196.07, from 580.178.04, still the 580 branch, accepted on Paul's word. Open item 5's first half is still open: tools/cuda-node.sh still takes the branch from the first nvidia-kernel-common package it lists.
+
+<!-- /form:update -->
+
 **Abstract.** A GTX 1080 Ti machine was taken from Omarchy (Arch) to Ubuntu 24.04 LTS,
 installed over the network from a Copal stick's boot menu, and made a CUDA
 node with one script, `tools/cuda-node.sh`, run over SSH from the Mac. The
@@ -61,13 +67,31 @@ downloaded at 7.7 MB/s with its progress hidden; the script now shows it.
 
 ## I. Objective
 
+<!-- form:map1 -->
+
+!html(cuda-node/form/map1.html)
+
+<!-- /form:map1 -->
+
 1. Make the 1080 Ti machine run CUDA, on a setup NVIDIA supports for
    Pascal.
 2. Do it from the fleet's console machine over SSH, with one script that can
    be run again, on this node and the next.
 3. Record why each choice was made, for the next card.
 
+<!-- form:s1 -->
+
+!html(cuda-node/form/s1.html)
+
+<!-- /form:s1 -->
+
 ## II. Materials
+
+<!-- form:map2 -->
+
+!html(cuda-node/form/map2.html)
+
+<!-- /form:map2 -->
 
 | Item | Detail |
 | --- | --- |
@@ -76,7 +100,31 @@ downloaded at 7.7 MB/s with its progress hidden; the script now shows it.
 | Console | the iMac, `ssh user@calber` with Paul's key (`ssh-copy-id`) |
 | Script | `tools/cuda-node.sh`, copied to the node and run as `sudo bash cuda-node.sh` |
 
+<!-- form:s2 -->
+
+!html(cuda-node/form/s2.html)
+
+<!-- /form:s2 -->
+
+<!-- form:g1 -->
+
+!html(cuda-node/form/g1.html)
+
+<!-- /form:g1 -->
+
+<!-- form:g2 -->
+
+!html(cuda-node/form/g2.html)
+
+<!-- /form:g2 -->
+
 ## III. Why these choices
+
+<!-- form:map3 -->
+
+!html(cuda-node/form/map3.html)
+
+<!-- /form:map3 -->
 
 | Question | Answer | Because |
 | --- | --- | --- |
@@ -88,12 +136,54 @@ downloaded at 7.7 MB/s with its progress hidden; the script now shows it.
 | Which CUDA? | **12.9** (`cuda-toolkit-12-9`, 12.9.2) | the newest CUDA 12; settable (`CUDA=13-0` for a Turing or newer card) |
 | `ubuntu-drivers` recommends `nvidia-driver-470`. Why not? | ignored | 470 is older; 580 is newer and still supports Pascal, and is what CUDA 12.9 needs |
 
+<!-- form:s3 -->
+
+!html(cuda-node/form/s3.html)
+
+<!-- /form:s3 -->
+
+<!-- form:g3 -->
+
+!html(cuda-node/form/g3.html)
+
+<!-- /form:g3 -->
+
+<!-- form:g4 -->
+
+!html(cuda-node/form/g4.html)
+
+<!-- /form:g4 -->
+
+<!-- form:g5 -->
+
+!html(cuda-node/form/g5.html)
+
+<!-- /form:g5 -->
+
 ## IV. The script, `tools/cuda-node.sh`
+
+<!-- form:map4 -->
+
+!html(cuda-node/form/map4.html)
+
+<!-- /form:map4 -->
 
 Run on the node as root; every step checks before it acts, so it can be run
 again; everything it prints also goes to `/var/log/cuda-node.log`; a
 failed command that ends it prints `STOPPED at line N` with the command, as
 Copal's card build does.
+
+<!-- form:g6 -->
+
+!html(cuda-node/form/g6.html)
+
+<!-- /form:g6 -->
+
+<!-- form:b1 -->
+
+!html(cuda-node/form/b1.html)
+
+<!-- /form:b1 -->
 
 1. **Checks:** root; `ID=ubuntu`, `VERSION_ID=24.04` (26.04 is refused,
    with the reason); an NVIDIA GPU on the PCI bus.
@@ -112,12 +202,30 @@ Copal's card build does.
    and run: the device's name, compute capability, SM count and memory, and
    a vector add of 2^20 floats in managed memory, every element checked.
 
+<!-- form:s4 -->
+
+!html(cuda-node/form/s4.html)
+
+<!-- /form:s4 -->
+
 ## V. The run
+
+<!-- form:map5 -->
+
+!html(cuda-node/form/map5.html)
+
+<!-- /form:map5 -->
 
 From the Mac, after `ssh-copy-id user@192.168.8.181`. Paul ran it from a
 login on calber itself (`ssh -t user@192.168.8.181 sudo bash cuda-node.sh`,
 which connects calber to itself; it works, with one more host key and
 password). From its output:
+
+<!-- form:g7 -->
+
+!html(cuda-node/form/g7.html)
+
+<!-- /form:g7 -->
 
 | Step | Result |
 | --- | --- |
@@ -129,10 +237,34 @@ password). From its output:
 | CUDA program | `device: NVIDIA GeForce GTX 1080 Ti, compute 6.1, 28 SMs, 10.9 GB`; `vector add of 1048576 floats: correct` |
 | end | `Done: calber is a CUDA node (driver 580-server, CUDA 12.9)` |
 
+<!-- form:g8 -->
+
+!html(cuda-node/form/g8.html)
+
+<!-- /form:g8 -->
+
+<!-- form:g9 -->
+
+!html(cuda-node/form/g9.html)
+
+<!-- /form:g9 -->
+
+<!-- form:b2 -->
+
+!html(cuda-node/form/b2.html)
+
+<!-- /form:b2 -->
+
 `nvcc` warned while compiling: "Support for offline compilation for
 architectures prior to `sm_75` will be removed in a future release". That is
 NVIDIA's own statement of the boundary this report chose around: CUDA 12.9
 still compiles for Pascal (`sm_61`), and the toolkit after it will not.
+
+<!-- form:s5 -->
+
+!html(cuda-node/form/s5.html)
+
+<!-- /form:s5 -->
 
 ### What the toolkit brought with it
 
@@ -148,15 +280,45 @@ From the run's full output (Paul's terminal) and the node:
 | from NVIDIA's repository besides the toolkit | `cuda-toolkit-config-common` 13.4.92, a shared configuration package (no driver), which the low pin allows because only that repository has it |
 | left for later | `needrestart` deferred restarts of `dbus`, `systemd-logind` and `unattended-upgrades`, and named the login session as running outdated binaries; a reboot or a new login clears it |
 
+<!-- form:g10 -->
+
+!html(cuda-node/form/g10.html)
+
+<!-- /form:g10 -->
+
+<!-- form:g11 -->
+
+!html(cuda-node/form/g11.html)
+
+<!-- /form:g11 -->
+
+<!-- form:b3 -->
+
+!html(cuda-node/form/b3.html)
+
+<!-- /form:b3 -->
+
 A headless compute node has no use for the graphical profilers or their Java
 and desktop libraries. A lighter set is possible (`cuda-compiler-12-9`,
 `cuda-libraries-dev-12-9`, `cuda-command-line-tools-12-9`), at the cost of
 those tools; open item 4.
 
+<!-- form:s6 -->
+
+!html(cuda-node/form/s6.html)
+
+<!-- /form:s6 -->
+
 ### The toolkit step that looked stopped
 
 After `==> CUDA toolkit 12.9` the screen showed nothing for five minutes, and
 Paul could find no activity. Read over SSH:
+
+<!-- form:g12 -->
+
+!html(cuda-node/form/g12.html)
+
+<!-- /form:g12 -->
 
 - the processes: `apt-get install -y -qq cuda-toolkit-12-9`, running 5 min
   13 s, with apt's `https` and `http` fetch methods alive;
@@ -165,10 +327,28 @@ Paul could find no activity. Read over SSH:
 - measured over ten seconds: **77 MB received (7.7 MB/s)**, packages
   239 → 244.
 
+<!-- form:g13 -->
+
+!html(cuda-node/form/g13.html)
+
+<!-- /form:g13 -->
+
+<!-- form:b4 -->
+
+!html(cuda-node/form/b4.html)
+
+<!-- /form:b4 -->
+
 It was downloading, at a steady rate, with nothing on the screen: the script
 passed `-qq` to `apt-get`, which hides apt's own fetch lines. The script now
 installs the toolkit without `-qq` and says first that it is about 4 GB.
 The first run kept the old behavior and finished normally.
+
+<!-- form:s7 -->
+
+!html(cuda-node/form/s7.html)
+
+<!-- /form:s7 -->
 
 ### After a reboot
 
@@ -184,7 +364,31 @@ over the network and checked as `user`, without root:
 | services | 0 failed units (the deferred restarts cleared) |
 | CUDA | `nvcc` on a new login's PATH (`/usr/local/cuda-12.9/bin/nvcc`); a program compiled for the card and run as `user`: `CUDA after reboot: NVIDIA GeForce GTX 1080 Ti, compute 6.1: correct` |
 
+<!-- form:s8 -->
+
+!html(cuda-node/form/s8.html)
+
+<!-- /form:s8 -->
+
+<!-- form:g14 -->
+
+!html(cuda-node/form/g14.html)
+
+<!-- /form:g14 -->
+
+<!-- form:g15 -->
+
+!html(cuda-node/form/g15.html)
+
+<!-- /form:g15 -->
+
 The node keeps all of it across a reboot, with nothing to do by hand.
+
+<!-- form:g16 -->
+
+!html(cuda-node/form/g16.html)
+
+<!-- /form:g16 -->
 
 ### The login: Copal fleet, not Ubuntu's advertising
 
@@ -193,6 +397,18 @@ Apps to receive additional future security updates", and "New release
 '26.04.1 LTS' available. Run 'do-release-upgrade'": the last one the very
 upgrade this node must not take. `tools/fleet-login.sh --role cuda`, run on
 the node as root:
+
+<!-- form:g17 -->
+
+!html(cuda-node/form/g17.html)
+
+<!-- /form:g17 -->
+
+<!-- form:b5 -->
+
+!html(cuda-node/form/b5.html)
+
+<!-- /form:b5 -->
 
 - **turns off**, with `chmod -x` and a list kept for `--undo`:
   `10-help-text`, `50-motd-news` (and `ENABLED=0` for its timer),
@@ -207,7 +423,19 @@ the node as root:
 - **holds the release** for a CUDA node: `Prompt=never` (section VI of the
   version report's recommendations).
 
+<!-- form:s9 -->
+
+!html(cuda-node/form/s9.html)
+
+<!-- /form:s9 -->
+
 Previewed on calber as `user` before installing:
+
+<!-- form:g18 -->
+
+!html(cuda-node/form/g18.html)
+
+<!-- /form:g18 -->
 
 ```
   Copal fleet · orrery
@@ -237,6 +465,12 @@ files, run to the end (five silenced, news off, `Prompt=never`, `node.conf`,
 `fleet-status`, the banner; exit 0), the banner run, and `--undo` run (all
 five back, news on). Only then was it handed back to be run as root.
 
+<!-- form:s10 -->
+
+!html(cuda-node/form/s10.html)
+
+<!-- /form:s10 -->
+
 ### The node at a glance: `fleet-status`
 
 Paul asked for the login to show the node's address, the GPU, and what is
@@ -245,6 +479,12 @@ running, `htop`-like, especially scripts started remotely. That is
 `/usr/local/bin/fleet-status` and run by the login banner; also a command
 (`watch -c -n 2 fleet-status` keeps it live). Ubuntu's own
 `50-landscape-sysinfo` is now silenced too, since the panel says it.
+
+<!-- form:g19 -->
+
+!html(cuda-node/form/g19.html)
+
+<!-- /form:g19 -->
 
 | Panel | From |
 | --- | --- |
@@ -255,8 +495,32 @@ running, `htop`-like, especially scripts started remotely. That is
 | **started over SSH**: every process under an SSH connection that is not sshd or a bare shell, with user, source address, age, CPU, command | the process tree; the address from the process's own `SSH_CONNECTION`, or the connection's `sshd` as `ss` names it (root) |
 | busiest five by CPU | `ps` |
 
+<!-- form:g20 -->
+
+!html(cuda-node/form/g20.html)
+
+<!-- /form:g20 -->
+
+<!-- form:g21 -->
+
+!html(cuda-node/form/g21.html)
+
+<!-- /form:g21 -->
+
+<!-- form:b6 -->
+
+!html(cuda-node/form/b6.html)
+
+<!-- /form:b6 -->
+
 **Tested on calber** from the Mac: two SSH sessions each ran a CPU-bound
 job (`yes`, and `bash -c "while :; do :; done"`), and a third ran the panel:
+
+<!-- form:g22 -->
+
+!html(cuda-node/form/g22.html)
+
+<!-- /form:g22 -->
 
 ```
   CPU   ██████░░░░░░░░░░░░░░░░░░  24%   load 0.93 1.24 1.44 · 8 cores
@@ -275,12 +539,24 @@ filter that dropped every `bash` without a `.sh`), and listed its own `sed`;
 the environment's `SSH_CONNECTION`, a filter for bare shells only, and
 skipping its own session fixed all three. The whole panel takes about 1.3 s.
 
+<!-- form:s11 -->
+
+!html(cuda-node/form/s11.html)
+
+<!-- /form:s11 -->
+
 ### `topnotch`
 
 Paul named the panel **topnotch** ("like the simple script to show me system
 resources ... especially if they are more than 10% CPU"), and asked for
 copal-tm beside it: copal-tm (vonglurt/copal-tm) is the Copal task manager,
 a full-screen instrument panel and process browser; topnotch is the glance.
+
+<!-- form:g23 -->
+
+!html(cuda-node/form/g23.html)
+
+<!-- /form:g23 -->
 
 What changed from `fleet-status`:
 
@@ -297,7 +573,25 @@ What changed from `fleet-status`:
   it (`cargo install copal-tm`; installing from crates.io on the node was left
   to Paul, who wrote it).
 
+<!-- form:g24 -->
+
+!html(cuda-node/form/g24.html)
+
+<!-- /form:g24 -->
+
+<!-- form:b7 -->
+
+!html(cuda-node/form/b7.html)
+
+<!-- /form:b7 -->
+
 Tested on calber with two CPU-bound jobs started over SSH from the Mac:
+
+<!-- form:g25 -->
+
+!html(cuda-node/form/g25.html)
+
+<!-- /form:g25 -->
 
 ```
   Busy now (over 10% of a core, measured over half a second)
@@ -311,7 +605,19 @@ little over 100%.) `fleet-login.sh` installs it as `/usr/local/bin/topnotch`,
 removes the old `fleet-status`, and the banner runs it; rehearsed on calber
 in a scratch tree, install and undo.
 
+<!-- form:s12 -->
+
+!html(cuda-node/form/s12.html)
+
+<!-- /form:s12 -->
+
 ## VI. Discussion
+
+<!-- form:map6 -->
+
+!html(cuda-node/form/map6.html)
+
+<!-- /form:map6 -->
 
 **Ubuntu's installer did half the work.** "Third-party" put in the right
 driver branch, built and signed by Ubuntu for the running kernel, which is
@@ -320,11 +626,29 @@ the part Ubuntu does not ship (NVIDIA's toolkit) and a guard against the part
 that could go wrong later (NVIDIA's repository offering a driver without
 Pascal).
 
+<!-- form:s13 -->
+
+!html(cuda-node/form/s13.html)
+
+<!-- /form:s13 -->
+
 **Silence is not a stop, and a stop is not silence.** The same lesson as the
 card build on saskatchewan the same day, from the other side: there, a
 stop printed nothing; here, progress printed nothing. Both are answered the
 same way: say what is happening, keep a log, and when unsure, measure the
 machine (bytes received, packages fetched) before concluding.
+
+<!-- form:g26 -->
+
+!html(cuda-node/form/g26.html)
+
+<!-- /form:g26 -->
+
+<!-- form:b8 -->
+
+!html(cuda-node/form/b8.html)
+
+<!-- /form:b8 -->
 
 **Toward a fleet verb.** The node is Ubuntu, so it is not in `copal fleet
 state` and orrery cannot see it. The script is the first form of a verb
@@ -333,6 +657,12 @@ console, the fleet needs a way to hold a non-Copal node, its address,
 account and role, and that is a decision for the fleet's design, not this
 script.
 
+<!-- form:g27 -->
+
+!html(cuda-node/form/g27.html)
+
+<!-- /form:g27 -->
+
 ### The second node, boburner
 
 28 October 2026. boburner is 192.168.8.113:
@@ -340,7 +670,19 @@ script.
 - GTX 1070 Ti (Pascal, compute 6.1, 8 GB);
 - an Ubuntu 24.04 desktop with a ZFS pool (`Hexamir`) and VirtualBox.
 
+<!-- form:g28 -->
+
+!html(cuda-node/form/g28.html)
+
+<!-- /form:g28 -->
+
 It came with Ubuntu's 535 driver and was months behind.
+
+<!-- form:g29 -->
+
+!html(cuda-node/form/g29.html)
+
+<!-- /form:g29 -->
 
 **1. The upgrade that would not finish.**
 - `apt-get upgrade` held back the NVIDIA packages and the HWE kernel
@@ -354,6 +696,12 @@ It came with Ubuntu's 535 driver and was months behind.
   purged, and `linux-generic` (6.8.0-147) put in their place.
 - No dist-upgrade.
 
+<!-- form:g30 -->
+
+!html(cuda-node/form/g30.html)
+
+<!-- /form:g30 -->
+
 **2. The driver: 535 is now a name for 580.**
 - Ubuntu's `nvidia-driver-535`, `nvidia-utils-535`,
   `nvidia-kernel-common-535` and `linux-modules-nvidia-535-generic`
@@ -362,6 +710,12 @@ It came with Ubuntu's 535 driver and was months behind.
   nvidia-driver-535` (08:33, from `/var/log/apt/history.log`) installed
   driver 580.178.04, with Ubuntu's prebuilt, signed module for
   6.8.0-147 (`linux-modules-nvidia-580-generic`). After the reboot:
+
+<!-- form:g31 -->
+
+!html(cuda-node/form/g31.html)
+
+<!-- /form:g31 -->
 
 ```
 $ uname -r
@@ -374,14 +728,38 @@ This is the desktop 580 branch, not calber's 580-server. Both are the
 same driver version, from Ubuntu's archive. ZFS and VirtualBox rebuilt
 for 6.8.0-147, and the pool is mounted.
 
+<!-- form:g32 -->
+
+!html(cuda-node/form/g32.html)
+
+<!-- /form:g32 -->
+
+<!-- form:b9 -->
+
+!html(cuda-node/form/b9.html)
+
+<!-- /form:b9 -->
+
 **3. Chrome's repository.** It failed its signature check
 (`NO_PUBKEY FD533C07C264648F`) and served a 404 for a version that is
 gone. `apt-get purge google-chrome-stable` removed the package and its
 repository list. Then `apt-get upgrade` finished, leaving 2 packages
 phased: fwupd and linux-firmware.
 
+<!-- form:s14 -->
+
+!html(cuda-node/form/s14.html)
+
+<!-- /form:s14 -->
+
 **4. `cuda-node.sh`: right result, wrong report.** It ran twice
 (15:38Z and 15:56Z). Both runs printed:
+
+<!-- form:g33 -->
+
+!html(cuda-node/form/g33.html)
+
+<!-- /form:g33 -->
 
 ```
     installed branch: 535 (asked for 580-server); keeping what is there
@@ -410,6 +788,12 @@ vector add of 1048576 floats: correct
   will be removed in a future release. On a Pascal card CUDA 12.9 is
   the last toolkit, as section III says.
 
+<!-- form:s15 -->
+
+!html(cuda-node/form/s15.html)
+
+<!-- /form:s15 -->
+
 **What is left behind, harmless.**
 - **The four transitional 535 packages.** To remove them, mark the 580
   ones manual first (`apt-mark manual nvidia-driver-580 nvidia-utils-580
@@ -421,7 +805,19 @@ vector add of 1048576 floats: correct
   differs from the installed one. The kernel ships its own zfs 2.2.2
   module beside zfs-dkms's.
 
+<!-- form:g34 -->
+
+!html(cuda-node/form/g34.html)
+
+<!-- /form:g34 -->
+
 ## VII. Open items
+
+<!-- form:map7 -->
+
+!html(cuda-node/form/map7.html)
+
+<!-- /form:map7 -->
 
 1. Done: the toolkit and the CUDA check (V).
 2. Running treadcore's GPU work on it (Burn, `AI-BRAINZ-PLAN.md` section 8)
@@ -433,6 +829,12 @@ vector add of 1048576 floats: correct
 5. `cuda-node.sh` (V, boburner):
    - Read the driver branch from the loaded module, not the first `nvidia-kernel-common-*` package (Ubuntu's 535 names are now transitional to 580).
    - When no driver is present, choose the module package by the kernel line, not always HWE: a node with DKMS modules (ZFS, VirtualBox) stays on 6.8, since 24.04's HWE kernel is now 7.0.
+
+<!-- form:s16 -->
+
+!html(cuda-node/form/s16.html)
+
+<!-- /form:s16 -->
 
 <!-- form:data -->
 

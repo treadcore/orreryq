@@ -1,0 +1,735 @@
+[
+ {
+  "after": "Everything was read as the ordinary user",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "Read only, then compare",
+    "caption": "Everything was read as the ordinary user, with no change to the machine, and the other machines' logs and ssh -V for comparison.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "ordinary user",
+      "kind": "start"
+     },
+     {
+      "id": "jag",
+      "label": "jaguaribe's own files",
+      "kind": "action"
+     },
+     {
+      "id": "q",
+      "label": "the queue's events",
+      "kind": "action"
+     },
+     {
+      "id": "o",
+      "label": "the others' logs",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "no change",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "jag"
+     },
+     {
+      "from": "jag",
+      "to": "q"
+     },
+     {
+      "from": "q",
+      "to": "o"
+     },
+     {
+      "from": "o",
+      "to": "e"
+     }
+    ],
+    "note": "Read only, with no change; others' ssh -V for comparison."
+   }
+  ]
+ },
+ {
+  "after": "BIOS 2.1b",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The board and its first line",
+    "caption": "The board is a Supermicro X8DTL with BIOS 2.1b, dated 11/16/2012, and this boot's first log line is Nov 16 07:03:59, 2012.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Supermicro X8DTL"
+     },
+     {
+      "icon": "gear",
+      "label": "BIOS 2.1b"
+     },
+     {
+      "icon": "document",
+      "label": "Dated 11/16/2012"
+     },
+     {
+      "icon": "clock",
+      "label": "First log: 2012"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "chronyd, 07:56:22",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The step, 26 seconds in",
+    "caption": "The true boot was at 07:55:56 PST on 1 November 2026, and at 07:56:22 chronyd found the clock wrong by 440,470,337.786 seconds and stepped it.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "Boot: 07:55:56 PST"
+     },
+     {
+      "icon": "clock",
+      "label": "chronyd: 07:56:22"
+     },
+     {
+      "icon": "lightning",
+      "label": "440,470,337.786 s step"
+     },
+     {
+      "icon": "check",
+      "label": "About 13.96 years"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Chip against system, after",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "makestep, then rtcsync",
+    "caption": "With makestep 1.0 3, chronyd steps the clock if it is over 1.0 s wrong in its first three updates, and rtcsync keeps the chip set.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "f",
+      "label": "first three updates",
+      "kind": "action"
+     },
+     {
+      "id": "st",
+      "label": "over 1.0 s: step",
+      "kind": "action"
+     },
+     {
+      "id": "rtc",
+      "label": "rtcsync sets the chip",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "f"
+     },
+     {
+      "from": "f",
+      "to": "st"
+     },
+     {
+      "from": "st",
+      "to": "rtc"
+     },
+     {
+      "from": "rtc",
+      "to": "e"
+     }
+    ],
+    "note": "After the step: chip against system, 0 s."
+   }
+  ]
+ },
+ {
+  "after": "The date the clock fell back to is the BIOS's own build date.",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "A chip that lost its contents",
+    "caption": "The date the clock fell back to is the BIOS's own build date, the usual sign of a chip that lost its contents.",
+    "states": [
+     {
+      "id": "keep",
+      "label": "chip keeps the date",
+      "initial": true
+     },
+     {
+      "id": "lost",
+      "label": "contents lost"
+     },
+     {
+      "id": "bios",
+      "label": "BIOS build date",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "keep",
+      "to": "lost"
+     },
+     {
+      "from": "lost",
+      "to": "bios"
+     }
+    ],
+    "note": "The usual sign of a chip that lost its contents."
+   }
+  ]
+ },
+ {
+  "after": "Files under `/etc` carry two wrong dates",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "Two wrong dates, two boots",
+    "caption": "Files under /etc carry two wrong dates, so there were two boots on the wrong clock, about 14 h 18 min apart.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "files under /etc",
+      "kind": "start"
+     },
+     {
+      "id": "a",
+      "label": "15 Nov 2012, 16:46",
+      "kind": "action"
+     },
+     {
+      "id": "b",
+      "label": "16 Nov 2012, 07:03",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "two wrong-clock boots",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "a"
+     },
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "e"
+     }
+    ],
+    "note": "Two boots on the wrong clock, about 14 h 18 min apart."
+   }
+  ]
+ },
+ {
+  "after": "Last job, `w2224`, starts",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Before the shutdown, measured",
+    "caption": "At 14:02 on 31 October the last job, w2224, started, its pid file never removed; at 14:04 came shutdown now for the fleet.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "14:02: w2224 starts"
+     },
+     {
+      "icon": "document",
+      "label": "Its pid file stays"
+     },
+     {
+      "icon": "power",
+      "label": "14:04: shutdown now"
+     },
+     {
+      "icon": "check",
+      "label": "Both measured"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Mains back; the chip resets",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The hours that were inferred",
+    "caption": "About 16:52 the mains came back and the chip reset to 15 November 2012; about 17:38 a first boot on the wrong clock wrote /etc/hostname.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "Mains back: about 16:52"
+     },
+     {
+      "icon": "clock",
+      "label": "Chip: 15 Nov 2012"
+     },
+     {
+      "icon": "document",
+      "label": "17:38: /etc/hostname written"
+     },
+     {
+      "icon": "search",
+      "label": "Both inferred"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The boot that came back",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "1 November, measured",
+    "caption": "On 1 November the boot came back at 07:55:56, chronyd corrected the clock at 07:56:22, and at 07:58:01 jaguaribe was rebuilt and took a census.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "boot came back",
+      "sub": "07:55:56",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "clock corrected",
+      "sub": "07:56:22",
+      "kind": "action"
+     },
+     {
+      "id": "r",
+      "label": "rebuilt, takes a census",
+      "sub": "07:58:01",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "r"
+     },
+     {
+      "from": "r",
+      "to": "e"
+     }
+    ],
+    "note": "Rebuilt on 7a0ca91; all three times measured."
+   }
+  ]
+ },
+ {
+  "after": "The inferred times count back from the measured boot",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "Counting back on the chip",
+    "caption": "The inferred times count back from the measured boot and assume the chip ran steadily; saskatchewan's boot fits but does not prove it.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "measured boot B",
+      "kind": "action"
+     },
+     {
+      "id": "x",
+      "label": "chip's run X − Y",
+      "kind": "action"
+     },
+     {
+      "id": "r",
+      "label": "R ≈ B − (X − Y)",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "x"
+     },
+     {
+      "from": "x",
+      "to": "r"
+     },
+     {
+      "from": "r",
+      "to": "e"
+     }
+    ],
+    "note": "Assumes a steady chip; saskatchewan's 16:52 boot fits, not proof."
+   },
+   {
+    "kind": "story",
+    "title": "Why the 17:38 boot was silent",
+    "caption": "Why the 17:38 boot never answered is unknown; a BIOS waiting for a key at a CMOS error explains the hours after, not the boot.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "17:38 boot: no answer"
+     },
+     {
+      "icon": "cross",
+      "label": "Its logs died"
+     },
+     {
+      "icon": "key",
+      "label": "CMOS error: key wait"
+     },
+     {
+      "icon": "clock",
+      "label": "Explains the hours after"
+     },
+     {
+      "icon": "search",
+      "label": "Not the boot itself"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "338 in 29 minutes",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Which OpenSSH drops connections",
+    "caption": "The three machines on OpenSSH 10.3p1 logged refusals and penalty drops; calber, boburner and whitewolf, on 9.6p1, logged none in an hour.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Three on 10.3p1"
+     },
+     {
+      "icon": "cross",
+      "label": "Refusals, penalty drops"
+     },
+     {
+      "icon": "server",
+      "label": "Three on 9.6p1"
+     },
+     {
+      "icon": "check",
+      "label": "None in an hour"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Penalty drops in each sshd log",
+    "caption": "Penalty drops in each sshd log: 104 on saskatchewan, 26 on columbia, 6 on jaguaribe, and none on the OpenSSH 9.6p1 machines.",
+    "unit": "drops",
+    "bars": [
+     {
+      "label": "saskatchewan",
+      "value": 104,
+      "color": "red"
+     },
+     {
+      "label": "columbia",
+      "value": 26,
+      "color": "red"
+     },
+     {
+      "label": "jaguaribe",
+      "value": 6,
+      "color": "red"
+     },
+     {
+      "label": "calber, boburner, whitewolf",
+      "value": 0,
+      "note": "9.6p1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The log lines are exact:",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "Two log lines, in order",
+    "caption": "The two exact log lines: sshd refused the expired certificate, then dropped the Mac's connection for a failed authentication.",
+    "states": [
+     {
+      "id": "dial",
+      "label": "the Mac dials",
+      "sub": "192.168.8.143",
+      "initial": true
+     },
+     {
+      "id": "ref",
+      "label": "certificate refused",
+      "sub": "invalid: expired"
+     },
+     {
+      "id": "pen",
+      "label": "penalty",
+      "sub": "failed authentication"
+     },
+     {
+      "id": "drop",
+      "label": "connection dropped",
+      "sub": "drop connection #0",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "dial",
+      "to": "ref"
+     },
+     {
+      "from": "ref",
+      "to": "pen"
+     },
+     {
+      "from": "pen",
+      "to": "drop"
+     }
+    ],
+    "note": "OpenSSH 10.3p1: a refusal, then a penalty drop."
+   }
+  ]
+ },
+ {
+  "after": "2 | 91",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Unreachable, before and after expiry",
+    "caption": "The keeper's host unreachable events, before and after the certificate's expiry at 30 October 19:30, on the three OpenSSH 10.3p1 machines.",
+    "unit": "events",
+    "bars": [
+     {
+      "label": "saskatchewan, before",
+      "value": 2,
+      "color": "lavender"
+     },
+     {
+      "label": "saskatchewan, after",
+      "value": 91,
+      "color": "red"
+     },
+     {
+      "label": "columbia, before",
+      "value": 2,
+      "color": "lavender"
+     },
+     {
+      "label": "columbia, after",
+      "value": 34,
+      "color": "red"
+     },
+     {
+      "label": "jaguaribe, before",
+      "value": 2,
+      "color": "lavender"
+     },
+     {
+      "label": "jaguaribe, after",
+      "value": 14,
+      "color": "red"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The windows are about equal in length",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two windows, about equal",
+    "caption": "The two windows are about equal in length, though the fleet was stopped for part of each.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Before: from 29 October"
+     },
+     {
+      "icon": "key",
+      "label": "Expiry: 30 Oct 19:30"
+     },
+     {
+      "icon": "clock",
+      "label": "After: until 1 November"
+     },
+     {
+      "icon": "power",
+      "label": "Fleet stopped in each"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The queue took jaguaribe back by itself",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Back in the queue, by itself",
+    "caption": "The queue took jaguaribe back by itself, with no change to any record.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "The queue took it back"
+     },
+     {
+      "icon": "robot",
+      "label": "By itself"
+     },
+     {
+      "icon": "document",
+      "label": "No record changed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "No `ssh-copy-id` is needed anywhere",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The user key, already accepted",
+    "caption": "No ssh-copy-id is needed anywhere: the fleet's user key is accepted on every machine read here.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "The fleet's user key"
+     },
+     {
+      "icon": "server",
+      "label": "Every machine read here"
+     },
+     {
+      "icon": "check",
+      "label": "Accepted on each"
+     },
+     {
+      "icon": "cross",
+      "label": "No ssh-copy-id needed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Until the battery is in, leave the machine's mains power on",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "Why mains power stays on",
+    "caption": "Until the battery is in, the machine's mains power stays on, since the chip is kept by standby power.",
+    "states": [
+     {
+      "id": "on",
+      "label": "mains on",
+      "initial": true
+     },
+     {
+      "id": "off",
+      "label": "mains off",
+      "sub": "dead battery"
+     },
+     {
+      "id": "reset",
+      "label": "chip resets to 2012"
+     },
+     {
+      "id": "bat",
+      "label": "battery in",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "on",
+      "to": "off"
+     },
+     {
+      "from": "off",
+      "to": "reset"
+     },
+     {
+      "from": "on",
+      "to": "bat"
+     }
+    ],
+    "note": "Until the battery is in, standby power keeps the chip."
+   }
+  ]
+ }
+]

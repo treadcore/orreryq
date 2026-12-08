@@ -503,5 +503,1014 @@
    }
   ],
   "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the process counts in the table above, and Fig. T2 a replay of its two icon sizes. The report runs no model forward; what it computes is the icon itself, each of its 1,024² pixels given its cover from its distance to an edge (Pass 3)."
- }
+ },
+ "sections": [
+  {
+   "heading": "I. Objective",
+   "after": "1. After `make install`, copal-tm should also",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Paul's two prompts, as three objectives",
+     "caption": "The big picture of Section I: an application after make install, the same for orrery, both signed, and the method recorded in both projects.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "An app after make install?"
+      },
+      {
+       "icon": "terminal",
+       "label": "copal-tm in Applications"
+      },
+      {
+       "icon": "sun",
+       "label": "The same for orrery"
+      },
+      {
+       "icon": "seal",
+       "label": "Sign both"
+      },
+      {
+       "icon": "document",
+       "label": "Record how, in both"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "One report, kept in both projects",
+     "caption": "UML components of Section I: this report and its companions, kept in orrery and in copal-tm alike.",
+     "parts": [
+      {
+       "id": "report",
+       "label": "this report",
+       "sub": "docs/, in each"
+      },
+      {
+       "id": "orrery",
+       "label": "orrery",
+       "sub": "~/code/orrery"
+      },
+      {
+       "id": "ctm",
+       "label": "copal-tm",
+       "sub": "~/code/copal-tm"
+      },
+      {
+       "id": "otools",
+       "label": "mac-app.sh, mac-icon.py",
+       "sub": "orrery's tools/"
+      },
+      {
+       "id": "ctools",
+       "label": "mac-app.sh, Makefile",
+       "sub": "copal-tm's make install"
+      },
+      {
+       "id": "design",
+       "label": "design report",
+       "sub": "§X-B, macOS"
+      }
+     ],
+     "links": [
+      {
+       "from": "report",
+       "to": "orrery",
+       "label": "kept in"
+      },
+      {
+       "from": "report",
+       "to": "ctm",
+       "label": "kept in"
+      },
+      {
+       "from": "orrery",
+       "to": "otools",
+       "label": "Orrery.app"
+      },
+      {
+       "from": "ctm",
+       "to": "ctools",
+       "label": "Copal TM.app"
+      },
+      {
+       "from": "ctm",
+       "to": "design"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Materials",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One Mac, two programs, a precedent",
+     "caption": "UML components of Section II: the M1 iMac, its case-insensitive disk and its own tools, the two programs, and Treadcore.app before them.",
+     "parts": [
+      {
+       "id": "mac",
+       "label": "iMac, Apple M1",
+       "sub": "16 GB, macOS 26.6.2"
+      },
+      {
+       "id": "disk",
+       "label": "APFS disk",
+       "sub": "case-insensitive"
+      },
+      {
+       "id": "orrery",
+       "label": "orrery",
+       "sub": "--gui: src/mac.rs"
+      },
+      {
+       "id": "ctm",
+       "label": "copal-tm 0.1.4",
+       "sub": "a terminal program"
+      },
+      {
+       "id": "tools",
+       "label": "macOS's own tools",
+       "sub": "sips, codesign, spctl"
+      },
+      {
+       "id": "tc",
+       "label": "Treadcore.app",
+       "sub": "scripts/install.sh"
+      }
+     ],
+     "links": [
+      {
+       "from": "mac",
+       "to": "disk",
+       "label": "one disk"
+      },
+      {
+       "from": "mac",
+       "to": "tools",
+       "label": "its own"
+      },
+      {
+       "from": "tc",
+       "to": "tools",
+       "label": "the precedent"
+      },
+      {
+       "from": "tools",
+       "to": "orrery",
+       "label": "bundle"
+      },
+      {
+       "from": "tools",
+       "to": "ctm",
+       "label": "bundle"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "macOS's tools, each with one job",
+     "caption": "Section II's tools by job: sips and iconutil make the icons, codesign and spctl sign and check, lsregister and open register and start.",
+     "panels": [
+      {
+       "icon": "star",
+       "label": "sips, iconutil: the icons"
+      },
+      {
+       "icon": "seal",
+       "label": "codesign: the signature"
+      },
+      {
+       "icon": "shield",
+       "label": "spctl: Gatekeeper's check"
+      },
+      {
+       "icon": "list",
+       "label": "lsregister: Launch Services"
+      },
+      {
+       "icon": "computer",
+       "label": "open: start the app"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Why these choices",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The choices, as the two apps have them",
+     "caption": "The big picture of Section III: in Paul's own Applications folder, its own copy, options in the launcher, a drawn icon, an ad-hoc signature.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "~/Applications: no admin"
+      },
+      {
+       "icon": "code",
+       "label": "Its own copy, sealed whole"
+      },
+      {
+       "icon": "terminal",
+       "label": "Options in the launcher"
+      },
+      {
+       "icon": "sun",
+       "label": "An icon drawn in Python"
+      },
+      {
+       "icon": "seal",
+       "label": "Ad hoc: no certificate"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "How a terminal program becomes an app",
+     "caption": "UML sequence of Section III: Copal TM's launcher asks Terminal to open copal-tm in a new window, then exits, so it needs no Dock icon.",
+     "lifelines": [
+      {
+       "id": "finder",
+       "label": "Finder"
+      },
+      {
+       "id": "launch",
+       "label": "Copal TM's launch"
+      },
+      {
+       "id": "term",
+       "label": "Terminal"
+      },
+      {
+       "id": "ctm",
+       "label": "copal-tm"
+      }
+     ],
+     "messages": [
+      {
+       "from": "finder",
+       "to": "launch",
+       "label": "open Copal TM.app"
+      },
+      {
+       "from": "launch",
+       "to": "term",
+       "label": "open -a Terminal FILE"
+      },
+      {
+       "from": "term",
+       "to": "ctm",
+       "label": "run, in a new window"
+      },
+      {
+       "from": "launch",
+       "to": "finder",
+       "label": "exits: no Dock icon",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The bundles",
+   "after": "```\nOrrery.app/Contents/",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Inside Orrery.app/Contents",
+     "caption": "UML components of Section IV: the signature seals the bundle, Info.plist names launch, launch starts orrery, and the icon file sits beside them.",
+     "parts": [
+      {
+       "id": "plist",
+       "label": "Info.plist",
+       "sub": "org.copal.orrery"
+      },
+      {
+       "id": "launch",
+       "label": "MacOS/launch",
+       "sub": "PATH, the log, exec"
+      },
+      {
+       "id": "bin",
+       "label": "MacOS/orrery",
+       "sub": "the release binary"
+      },
+      {
+       "id": "icns",
+       "label": "orrery.icns",
+       "sub": "486,037 bytes"
+      },
+      {
+       "id": "sig",
+       "label": "_CodeSignature",
+       "sub": "the seal"
+      }
+     ],
+     "links": [
+      {
+       "from": "sig",
+       "to": "plist",
+       "label": "seals all"
+      },
+      {
+       "from": "plist",
+       "to": "launch",
+       "label": "CFBundleExecutable"
+      },
+      {
+       "from": "launch",
+       "to": "bin",
+       "label": "exec --gui"
+      },
+      {
+       "from": "plist",
+       "to": "icns",
+       "label": "the icon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The bundles",
+   "after": "```sh\n#!/bin/sh\n# Copal TM.app's launcher",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "What Orrery's launcher does, from Finder",
+     "caption": "UML activity of Section IV: Finder starts launch, which puts PATH back, makes the log folder, and becomes orrery with grove's options.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Finder opens Orrery.app",
+       "kind": "start"
+      },
+      {
+       "id": "path",
+       "label": "Put PATH back",
+       "sub": "~/.local/bin",
+       "kind": "action"
+      },
+      {
+       "id": "logs",
+       "label": "Make the log folder",
+       "sub": "~/Library/Logs",
+       "kind": "action"
+      },
+      {
+       "id": "exec",
+       "label": "exec orrery --gui",
+       "sub": "grove's options",
+       "kind": "action"
+      },
+      {
+       "id": "log",
+       "label": "Output to orrery.log",
+       "sub": "appended",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The window opens",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "path"
+      },
+      {
+       "from": "path",
+       "to": "logs"
+      },
+      {
+       "from": "logs",
+       "to": "exec"
+      },
+      {
+       "from": "exec",
+       "to": "log"
+      },
+      {
+       "from": "log",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Method, to repeat",
+   "after": "```sh\ncd ~/code/orrery",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "tools/mac-app.sh, from build to printout",
+     "caption": "UML activity of Section V: build, install the binary, write the bundle, draw the icon, sign, swap in, register, and print the command line.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "tools/mac-app.sh",
+       "kind": "start"
+      },
+      {
+       "id": "build",
+       "label": "cargo build --release",
+       "kind": "action"
+      },
+      {
+       "id": "inst",
+       "label": "Install the binary",
+       "sub": "~/.local/bin/orrery",
+       "kind": "action"
+      },
+      {
+       "id": "write",
+       "label": "Write the bundle",
+       "sub": "Orrery.app.new",
+       "kind": "action"
+      },
+      {
+       "id": "icon",
+       "label": "Draw the icon",
+       "sub": "tools/mac-icon.py",
+       "kind": "action"
+      },
+      {
+       "id": "sign",
+       "label": "Sign binary, then bundle",
+       "sub": "codesign --sign -",
+       "kind": "action"
+      },
+      {
+       "id": "swap",
+       "label": "Swap in, register",
+       "sub": "lsregister",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Print the command line",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "build"
+      },
+      {
+       "from": "build",
+       "to": "inst"
+      },
+      {
+       "from": "inst",
+       "to": "write"
+      },
+      {
+       "from": "write",
+       "to": "icon"
+      },
+      {
+       "from": "icon",
+       "to": "sign"
+      },
+      {
+       "from": "sign",
+       "to": "swap"
+      },
+      {
+       "from": "swap",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Method, to repeat",
+   "after": "```sh\ncd ~/code/copal-tm",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "copal-tm, installed by make",
+     "caption": "UML states of Section V: make install puts in the binary and Copal TM.app, with APP=0 the binary only, and make uninstall takes both away.",
+     "states": [
+      {
+       "id": "none",
+       "label": "Not installed",
+       "initial": true
+      },
+      {
+       "id": "bin",
+       "label": "The binary only"
+      },
+      {
+       "id": "both",
+       "label": "Binary and Copal TM.app"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "none",
+       "to": "bin",
+       "label": "make install APP=0"
+      },
+      {
+       "from": "none",
+       "to": "both",
+       "label": "make install"
+      },
+      {
+       "from": "both",
+       "to": "none",
+       "label": "make uninstall"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Method, to repeat",
+   "after": "```sh\ncodesign -v --deep",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Checking a bundle, in four commands",
+     "caption": "UML sequence of Section V: codesign checks the seal and its kind, spctl gives Gatekeeper's verdict, open starts the app, and the log says so.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "cs",
+       "label": "codesign"
+      },
+      {
+       "id": "sp",
+       "label": "spctl"
+      },
+      {
+       "id": "app",
+       "label": "Orrery.app"
+      },
+      {
+       "id": "log",
+       "label": "orrery.log"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "cs",
+       "label": "-v --deep"
+      },
+      {
+       "from": "cs",
+       "to": "paul",
+       "label": "silent and 0: sealed",
+       "reply": true
+      },
+      {
+       "from": "paul",
+       "to": "cs",
+       "label": "-dv"
+      },
+      {
+       "from": "cs",
+       "to": "paul",
+       "label": "Signature=adhoc",
+       "reply": true
+      },
+      {
+       "from": "paul",
+       "to": "sp",
+       "label": "-a -vv"
+      },
+      {
+       "from": "sp",
+       "to": "paul",
+       "label": "Gatekeeper's verdict",
+       "reply": true
+      },
+      {
+       "from": "paul",
+       "to": "app",
+       "label": "open"
+      },
+      {
+       "from": "app",
+       "to": "log",
+       "label": "what orrery says"
+      },
+      {
+       "from": "paul",
+       "to": "log",
+       "label": "tail"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Results",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Four checks, the same verdicts for both",
+     "caption": "UML activity of Section VI: both bundles pass codesign's deep check, are signed ad hoc, are rejected by spctl, and open on this Mac.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Each bundle",
+       "kind": "start"
+      },
+      {
+       "id": "v",
+       "label": "codesign -v --deep",
+       "sub": "passes",
+       "kind": "action"
+      },
+      {
+       "id": "dv",
+       "label": "codesign -dv",
+       "sub": "Signature=adhoc",
+       "kind": "action"
+      },
+      {
+       "id": "sp",
+       "label": "spctl -a -vv",
+       "sub": "rejected",
+       "kind": "action"
+      },
+      {
+       "id": "op",
+       "label": "Opened with open",
+       "sub": "window, Terminal",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Opens on this Mac",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "v"
+      },
+      {
+       "from": "v",
+       "to": "dv"
+      },
+      {
+       "from": "dv",
+       "to": "sp"
+      },
+      {
+       "from": "sp",
+       "to": "op"
+      },
+      {
+       "from": "op",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The icon's drawing, inside the build",
+     "caption": "Section VI's times: Orrery's icon, 1,024 pixels square, took 16.5 seconds in Python, most of a bundle build of under a minute.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "Icon drawing, Orrery.app",
+       "value": 16.5,
+       "note": "1,024² pixels in Python"
+      }
+     ],
+     "ref": {
+      "value": 60,
+      "label": "the build: under a minute"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "VI. Results",
+   "after": "1. *The launcher overwrote the binary.*",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Fault 1: Orrery and orrery, one file",
+     "caption": "Section VI's first fault: on the case-insensitive disk the launcher Orrery replaced the binary orrery, and codesign refused the bundle.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "The binary: orrery"
+      },
+      {
+       "icon": "document",
+       "label": "The launcher: Orrery"
+      },
+      {
+       "icon": "disk",
+       "label": "One 409-byte file"
+      },
+      {
+       "icon": "cross",
+       "label": "codesign: not signed at all"
+      },
+      {
+       "icon": "check",
+       "label": "Both now named launch"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "Fault 2: what an unprivileged reader sees",
+     "caption": "UML sequence of Section VI's second fault: proc_pidinfo refuses 221 of 558 processes, sysctl lists them all, and root's CPU and memory show a dash.",
+     "lifelines": [
+      {
+       "id": "ctm",
+       "label": "copal-tm"
+      },
+      {
+       "id": "pid",
+       "label": "proc_pidinfo"
+      },
+      {
+       "id": "sys",
+       "label": "sysctl"
+      },
+      {
+       "id": "tbl",
+       "label": "the process table"
+      }
+     ],
+     "messages": [
+      {
+       "from": "ctm",
+       "to": "pid",
+       "label": "PROC_PIDTBSDINFO"
+      },
+      {
+       "from": "pid",
+       "to": "ctm",
+       "label": "221 of 558 refused",
+       "reply": true
+      },
+      {
+       "from": "ctm",
+       "to": "sys",
+       "label": "KERN_PROC_ALL"
+      },
+      {
+       "from": "sys",
+       "to": "ctm",
+       "label": "all of them, as ps",
+       "reply": true
+      },
+      {
+       "from": "ctm",
+       "to": "tbl",
+       "label": "root's CPU, memory: a dash"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Discussion: what \"signed\" means here",
+   "after": "A bundle that is downloaded, mailed or AirDropped",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Three levels of signature, what each takes",
+     "caption": "UML components of Section VII: ad hoc takes no certificate, a Developer ID a membership, and notarization Apple's notarytool and stapler.",
+     "parts": [
+      {
+       "id": "adhoc",
+       "label": "Ad hoc (these)",
+       "sub": "codesign --sign -"
+      },
+      {
+       "id": "mac",
+       "label": "this Mac, or a copy",
+       "sub": "by scp, rsync"
+      },
+      {
+       "id": "member",
+       "label": "Developer Program",
+       "sub": "a membership"
+      },
+      {
+       "id": "devid",
+       "label": "Developer ID",
+       "sub": "a named signer"
+      },
+      {
+       "id": "notar",
+       "label": "Notarized by Apple",
+       "sub": "notarytool, stapler"
+      },
+      {
+       "id": "other",
+       "label": "another Mac",
+       "sub": "after a download"
+      }
+     ],
+     "links": [
+      {
+       "from": "adhoc",
+       "to": "mac",
+       "label": "opens"
+      },
+      {
+       "from": "adhoc",
+       "to": "devid",
+       "label": "an identity for -"
+      },
+      {
+       "from": "member",
+       "to": "devid",
+       "label": "costs"
+      },
+      {
+       "from": "devid",
+       "to": "notar",
+       "label": "submit, staple"
+      },
+      {
+       "from": "notar",
+       "to": "other",
+       "label": "no warning"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A bundle that arrives from elsewhere",
+     "caption": "UML activity of Section VII: a copy without the quarantine flag opens; a quarantined one opens freely only if notarized, else after Control-click, Open.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A bundle arrives",
+       "kind": "start"
+      },
+      {
+       "id": "q",
+       "label": "Quarantined?",
+       "kind": "decision"
+      },
+      {
+       "id": "n",
+       "label": "Notarized?",
+       "kind": "decision"
+      },
+      {
+       "id": "cp",
+       "label": "Copied, no flag",
+       "sub": "scp, rsync",
+       "kind": "action"
+      },
+      {
+       "id": "ok",
+       "label": "Opens, no warning",
+       "kind": "action"
+      },
+      {
+       "id": "ref",
+       "label": "Gatekeeper refuses",
+       "sub": "Control-click",
+       "kind": "action"
+      },
+      {
+       "id": "plain",
+       "label": "Opens: ad hoc is enough",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "It opens",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "n",
+       "label": "yes"
+      },
+      {
+       "from": "q",
+       "to": "cp",
+       "label": "no"
+      },
+      {
+       "from": "n",
+       "to": "ok",
+       "label": "yes"
+      },
+      {
+       "from": "n",
+       "to": "ref",
+       "label": "no"
+      },
+      {
+       "from": "cp",
+       "to": "plain"
+      },
+      {
+       "from": "ok",
+       "to": "e"
+      },
+      {
+       "from": "ref",
+       "to": "e",
+       "label": "Open, confirm"
+      },
+      {
+       "from": "plain",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Discussion: what \"signed\" means here",
+   "after": "Two smaller points remain open:",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Two smaller points, still open",
+     "caption": "Section VII's two open points: Copal TM always opens Terminal, and Orrery's options are fixed when the app is made.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "Copal TM uses Terminal"
+      },
+      {
+       "icon": "wrench",
+       "label": "iTerm or Ghostty: name it"
+      },
+      {
+       "icon": "lock",
+       "label": "Orrery's options fixed"
+      },
+      {
+       "icon": "box",
+       "label": "A second fleet, a second app"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "> Write a lab report about making orrery and copal-tm into signed Mac",
+   "done": "Paul's two prompts, an app and a report",
+   "next": "the three objectives they set",
+   "icon": "target"
+  },
+  {
+   "after": "*Fig. 1. The icons at 256 px.",
+   "done": "the two icons, in each program's colors",
+   "next": "what each bundle holds, and its launcher",
+   "icon": "box"
+  },
+  {
+   "after": "It runs `cargo build --release` and installs",
+   "done": "orrery's script, from build to printout",
+   "next": "copal-tm's make install, then the checks",
+   "icon": "list"
+  },
+  {
+   "after": "| Level | What it takes | What it gives |",
+   "done": "three levels, these bundles on the first",
+   "next": "a bundle that is mailed or downloaded",
+   "icon": "mail"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "`codesign` and Python's `zlib`, all part of macOS.",
+   "note": "Python 3 is not part of macOS itself. On this Mac, checked today, the python3 that comes with macOS is only Apple's shim, the same file as its git, and it runs the Python 3.9.6 of Apple's Command Line Tools, with that Python's own zlib; sips, iconutil and codesign are macOS's own. No dependency was gained all the same: the Command Line Tools were already on the Mac for cargo's linker (From Cargo to a Mac Application, Section II)."
+  }
+ ],
+ "update": "Later work changed how Orrery.app is installed, signed and started; no later report in the series covers Copal TM.app. The same afternoon, 28 October, orrery got a Makefile (its git history, 14:03): make install builds the binary and makes Orrery.app, and keeps the app's options from one install to the next. At 16:02 the app moved to the Applications folder every account shares, where it may be written, and to the home folder's own Applications folder otherwise. On 18 November, *The Same Application Tomorrow* replaced the ad-hoc signature and the launcher script of Sections III and IV. Signed ad hoc, every build was a new application to macOS's local network privacy, and a bundle whose executable was a script gave it no code to file the grant under, so the Mac refused 333 of 349 of the console's ssh connections in three minutes. Now make install signs Orrery.app with a self-signed identity of orrery's own (tools/mac-sign.sh); the binary is the bundle's executable and does the launcher's three jobs itself (src/bundle.rs), reading its options from Contents/Resources/arguments. Gatekeeper's verdict is unchanged: handing the app to another Mac still wants a Developer ID and notarization (that report's Section VI-B)."
 }

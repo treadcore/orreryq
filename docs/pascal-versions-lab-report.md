@@ -25,6 +25,12 @@ Companions: `docs/cuda-node-lab-report.md` (setting up calber);
 
 <!-- /form:front -->
 
+<!-- form:update -->
+
+**Update, 7 December 2026.** Later work kept every hold and saw one at work. Recommendation 1 and the first half of open item 2 were done the same day, in tools/fleet-login.sh with its cuda role rather than in cuda-node.sh: *A CUDA Node for the Fleet* (28 October) has it set Prompt=never on calber, under a login banner that names what is held and warns against do-release-upgrade. Also on 28 October, treadcore's *From Spare Cores to the Official Net* put the card to training the tank's net and met a limit the probe had not: CubeCL refused a buffer of 3.7 GB, so no single upload goes above 2 million samples. On 29 October, *One Source for Two CUDAs* put Ubuntu 24.04 and 26.04 in one table in tools/cuda-node.sh, reading the card's generation from its PCI ID before any driver: on 26.04 a card older than Turing stops the run, and a newer one takes the 595-server branch and CUDA 13.4. The same day, *Two Copal Machines Join the Fleet* had the daily update hold the NVIDIA packages back on its automatic runs. On 7 November, calber's reports still show driver 580.178.04, "held on purpose for the Pascal card" (*F15 on calber*). On 4 December, docs/plan.md records boburner and whitewolf back from a boot on 580.196.07, from 580.178.04: a move within the 580 series, as Section III's hold allows. The same day, *Alpine CUDA Mode* and *Two Worlds on One Kernel* ran CUDA 12.9 under Copal's Alpine on saskatchewan's RTX 4060 Ti, through NVIDIA's open module 595.45.04 and a sandbox of Ubuntu 24.04's glibc, not Nix; so Section VII's "a Copal node has no NVIDIA driver" now holds only for a card older than Turing, which the open module refuses. No later report, nor docs/plan.md, takes up the Nix experiment or the CubeCL exit noise.
+
+<!-- /form:update -->
+
 **Abstract.** A GTX 1080 Ti is a Pascal card (compute capability 6.1), and NVIDIA is
 retiring Pascal. Almost every version on the CUDA node calber was chosen
 *older* than the newest, because the newest would not run CUDA on this card:
@@ -67,6 +73,12 @@ the host, which is where it has to stay.
 2. Say how each is held, and what to watch.
 3. Weigh Nix flakes and `nix shell` for the build dependencies.
 
+<!-- form:s1 -->
+
+!html(pascal-versions/form/s1.html)
+
+<!-- /form:s1 -->
+
 ## II. Why Pascal forces old versions
 
 <!-- form:map2 -->
@@ -82,6 +94,24 @@ the host, which is where it has to stay.
 | NVIDIA's apt repository for **Ubuntu 26.04** has `cuda-toolkit-13-3` and `13-4` only, and no driver packages | read from `developer.download.nvidia.com/compute/cuda/repos/ubuntu2604/x86_64/`, 27 October 2026 |
 | NVIDIA's repository for **Ubuntu 24.04** has drivers 550 to **580** and `cuda-toolkit-12-5` to **`12-9`** (and 13.x) | `.../ubuntu2404/x86_64/`, the same day |
 | Arch moved Pascal off its default NVIDIA packages with 590 | reported when calber still ran Omarchy, which is part of why it was replaced |
+
+<!-- form:s2 -->
+
+!html(pascal-versions/form/s2.html)
+
+<!-- /form:s2 -->
+
+<!-- form:g1 -->
+
+!html(pascal-versions/form/g1.html)
+
+<!-- /form:g1 -->
+
+<!-- form:g2 -->
+
+!html(pascal-versions/form/g2.html)
+
+<!-- /form:g2 -->
 
 ## III. The versions, layer by layer
 
@@ -101,9 +131,33 @@ the host, which is where it has to stay.
 | Rust | 1.99.1 (rustup, user's) | — | current; nothing about Pascal holds it | rustup, per user |
 | Training library | **Burn 0.22.1**, CubeCL 0.11.3, CUDA backend | — | the newest, and **it runs on compute 6.1** (V) | `tools/burn-probe/Cargo.lock`, which records every crate's version as it ran |
 
+<!-- form:g3 -->
+
+!html(pascal-versions/form/g3.html)
+
+<!-- /form:g3 -->
+
+<!-- form:g4 -->
+
+!html(pascal-versions/form/g4.html)
+
+<!-- /form:g4 -->
+
+<!-- form:b1 -->
+
+!html(pascal-versions/form/b1.html)
+
+<!-- /form:b1 -->
+
 `ubuntu-drivers` recommends `nvidia-driver-470` for the card. That is an
 *older* series and was not taken: 580 is newer, still supports Pascal, and is
 what CUDA 12.9 needs.
+
+<!-- form:s3 -->
+
+!html(pascal-versions/form/s3.html)
+
+<!-- /form:s3 -->
 
 ## IV. What ends each hold
 
@@ -123,6 +177,12 @@ what CUDA 12.9 needs.
 - **The card itself:** a Turing or newer card (compute 7.5 and up) lifts
   every hold in this report.
 
+<!-- form:s4 -->
+
+!html(pascal-versions/form/s4.html)
+
+<!-- /form:s4 -->
+
 ## V. Burn on Pascal: the probe
 
 <!-- form:map5 -->
@@ -137,11 +197,29 @@ for the card in front of it. Whether that path still accepts `sm_61` is not
 something the documentation settles, so it is measured: a Rust program on
 calber (`~/code/burnprobe`), Burn 0.22.1 with `cuda` and `autodiff`:
 
+<!-- form:g5 -->
+
+!html(pascal-versions/form/g5.html)
+
+<!-- /form:g5 -->
+
 1. a 256x256 matrix product on the GPU, compared with the same product
    done on the CPU (ok if the largest difference is under 1e-3);
 2. 200 Adam steps on a net of the learned tank's shape (143 -> 64 -> 64 ->
    8) fitting a fixed random target (learning if the loss falls by more than
-   a fifth).
+   a fifth). *[Correction, 7 December 2026: The learned tank's net of this date is 143 → 64 → 64 → 47, with 47 outputs, not 8: treadcore's "Lab report: from spare cores to the official net" (28 October 2026), Section VII, stores it as 16,431 numbers. The probe's net has the tank's 143 inputs and two layers of 64, but its last layer holds 64 × 8 weights and 8 biases, 520 numbers, against 64 × 47 and 47, 3,055: 13,896 numbers in all, not 16,431 (the probe's source, tools/burn-probe, ends in a layer of 64 to 8).]*
+
+<!-- form:g6 -->
+
+!html(pascal-versions/form/g6.html)
+
+<!-- /form:g6 -->
+
+<!-- form:b2 -->
+
+!html(pascal-versions/form/b2.html)
+
+<!-- /form:b2 -->
 
 Result, on calber, 28 October 2026 (`tools/burn-probe`, with its
 `Cargo.lock`):
@@ -155,10 +233,28 @@ step 150: loss 0.1229
 200 Adam steps in 4.02 s: loss 1.0365 -> 0.0446 -> learning
 ```
 
+<!-- form:s5 -->
+
+!html(pascal-versions/form/s5.html)
+
+<!-- /form:s5 -->
+
 **Burn 0.22.1 and CubeCL 0.11.3 run on `sm_61`.** The arithmetic agrees
 with the CPU to 6e-6, and a net of the learned tank's shape cut its loss
 23-fold in 200 steps on the card; the 4.02 s includes CubeCL compiling its
 kernels for the card the first time.
+
+<!-- form:g7 -->
+
+!html(pascal-versions/form/g7.html)
+
+<!-- /form:g7 -->
+
+<!-- form:b3 -->
+
+!html(pascal-versions/form/b3.html)
+
+<!-- /form:b3 -->
 
 Two things learned on the way:
 
@@ -173,10 +269,22 @@ Two things learned on the way:
   at exit, to be quieted in the trainer (by synchronizing and dropping the
   device's work before `main` returns).
 
+<!-- form:s6 -->
+
+!html(pascal-versions/form/s6.html)
+
+<!-- /form:s6 -->
+
 Had it failed, the alternatives were weaker than expected: Burn 0.22.0
 deprecated its LibTorch backend ("will be removed in a future release"),
 leaving an older Burn and CubeCL pinned to the last versions that worked, or
 a newer card.
+
+<!-- form:g8 -->
+
+!html(pascal-versions/form/g8.html)
+
+<!-- /form:g8 -->
 
 ## VI. Recommendations
 
@@ -194,6 +302,12 @@ a newer card.
 3. **Record the version of everything a GPU program links** (Burn, CubeCL,
    the CUDA libraries) beside its results, as the census records its binary.
 
+<!-- form:s7 -->
+
+!html(pascal-versions/form/s7.html)
+
+<!-- /form:s7 -->
+
 ## VII. Nix: pinning the build dependencies
 
 <!-- form:map7 -->
@@ -201,6 +315,12 @@ a newer card.
 !html(pascal-versions/form/map7.html)
 
 <!-- /form:map7 -->
+
+<!-- form:s8 -->
+
+!html(pascal-versions/form/s8.html)
+
+<!-- /form:s8 -->
 
 ### What it would pin, and what it cannot
 
@@ -210,6 +330,18 @@ a newer card.
 | CUDA toolkit pieces (`nvcc`, `cudart`, `nvrtc`, cuBLAS) | yes | nixpkgs packages NVIDIA's redistributable CUDA by version (a `cudaPackages_12_x` set); unfree, so `allowUnfree` and `cudaSupport` must be set |
 | The kernel driver and `libcuda.so` | **no, on Ubuntu** | the user-space driver must match the loaded kernel module exactly; it comes from the host. A Nix shell on a non-NixOS host is pointed at the host's driver libraries (a wrapper such as nixGL, or the host's `libcuda` on `LD_LIBRARY_PATH`) |
 
+<!-- form:s9 -->
+
+!html(pascal-versions/form/s9.html)
+
+<!-- /form:s9 -->
+
+<!-- form:g9 -->
+
+!html(pascal-versions/form/g9.html)
+
+<!-- /form:g9 -->
+
 ### Flake or `nix shell`
 
 | | `nix shell` / `nix-shell -p ...` | a flake (`flake.nix` + `flake.lock`) with a `devShell` |
@@ -218,6 +350,18 @@ a newer card.
 | Pinned | to whatever nixpkgs the machine has | to one nixpkgs commit, in `flake.lock`, in git |
 | Same on every machine | no | yes: `nix develop` on calber, the Mac, a fleet node gives the same toolchain |
 | Good for | trying something once | treadcore's GPU crate, so a result can be rebuilt with the exact toolchain that made it |
+
+<!-- form:s10 -->
+
+!html(pascal-versions/form/s10.html)
+
+<!-- /form:s10 -->
+
+<!-- form:g10 -->
+
+!html(pascal-versions/form/g10.html)
+
+<!-- /form:g10 -->
 
 ### Why it fits this project
 
@@ -234,6 +378,12 @@ a newer card.
   can provide glibc toolchains there; not CUDA, since a Copal node has no
   NVIDIA driver.
 
+<!-- form:s11 -->
+
+!html(pascal-versions/form/s11.html)
+
+<!-- /form:s11 -->
+
 ### Costs
 
 - Nix's store is large, and a first `nix develop` with CUDA downloads
@@ -245,6 +395,12 @@ a newer card.
 - Another tool to learn and keep; and the driver half stays outside it,
   which is where most of the CUDA trouble lives.
 
+<!-- form:s12 -->
+
+!html(pascal-versions/form/s12.html)
+
+<!-- /form:s12 -->
+
 ### Proposed experiment
 
 A `flake.nix` for treadcore's GPU crate: Rust (pinned), `cudaPackages_12_x`
@@ -252,6 +408,12 @@ with `nvcc` and `nvrtc`, `pkg-config`; the host's driver libraries passed
 in; `nix develop` on calber builds the same Burn program as the probe, and
 the probe's result must match. If it does, the GPU work is built that way
 from then on.
+
+<!-- form:s13 -->
+
+!html(pascal-versions/form/s13.html)
+
+<!-- /form:s13 -->
 
 ## VIII. Open items
 
@@ -265,6 +427,12 @@ from then on.
 2. The release upgrade prompt off on calber, and in `cuda-node.sh`.
 3. The Nix experiment (VII).
 4. The CubeCL exit noise, in the trainer.
+
+<!-- form:s14 -->
+
+!html(pascal-versions/form/s14.html)
+
+<!-- /form:s14 -->
 
 <!-- form:data -->
 

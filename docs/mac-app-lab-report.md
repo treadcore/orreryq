@@ -30,6 +30,12 @@ in each. Companions:
 
 <!-- /form:front -->
 
+<!-- form:update -->
+
+**Update, 7 December 2026.** Later work changed how Orrery.app is installed, signed and started; no later report in the series covers Copal TM.app. The same afternoon, 28 October, orrery got a Makefile (its git history, 14:03): make install builds the binary and makes Orrery.app, and keeps the app's options from one install to the next. At 16:02 the app moved to the Applications folder every account shares, where it may be written, and to the home folder's own Applications folder otherwise. On 18 November, *The Same Application Tomorrow* replaced the ad-hoc signature and the launcher script of Sections III and IV. Signed ad hoc, every build was a new application to macOS's local network privacy, and a bundle whose executable was a script gave it no code to file the grant under, so the Mac refused 333 of 349 of the console's ssh connections in three minutes. Now make install signs Orrery.app with a self-signed identity of orrery's own (tools/mac-sign.sh); the binary is the bundle's executable and does the launcher's three jobs itself (src/bundle.rs), reading its options from Contents/Resources/arguments. Gatekeeper's verdict is unchanged: handing the app to another Mac still wants a Developer ID and notarization (that report's Section VI-B).
+
+<!-- /form:update -->
+
 **Abstract.** orrery and copal-tm were installed on the Mac that coordinates the fleet as
 command-line programs. Each was started from a terminal, and orrery with a
 command line five options long. Both are now also Mac applications in
@@ -50,7 +56,7 @@ Each bundle has:
 - an ad-hoc code signature.
 
 Neither project gained a dependency: the tools used are `sips`,
-`iconutil`, `codesign` and Python's `zlib`, all part of macOS.
+`iconutil`, `codesign` and Python's `zlib`, all part of macOS. *[Correction, 7 December 2026: Python 3 is not part of macOS itself. On this Mac, checked today, the python3 that comes with macOS is only Apple's shim, the same file as its git, and it runs the Python 3.9.6 of Apple's Command Line Tools, with that Python's own zlib; sips, iconutil and codesign are macOS's own. No dependency was gained all the same: the Command Line Tools were already on the Mac for cargo's linker (From Cargo to a Mac Application, Section II).]*
 
 Two faults were found and fixed on the way:
 - on a Mac's case-insensitive disk, a launcher named `Orrery` overwrote the
@@ -84,20 +90,56 @@ not yet ones to hand to another person's Mac (§VII).
 
 ## I. Objective
 
+<!-- form:map1 -->
+
+!html(mac-app/form/map1.html)
+
+<!-- /form:map1 -->
+
 Paul's prompts:
 
 > After make install, how do I get an application launcher, like in the
 > Applications folder? Can I also get this install for Orrery?
 
+<!-- form:g1 -->
+
+!html(mac-app/form/g1.html)
+
+<!-- /form:g1 -->
+
 > Write a lab report about making orrery and copal-tm into signed Mac
 > applications. Place documentation in both projects.
+
+<!-- form:g2 -->
+
+!html(mac-app/form/g2.html)
+
+<!-- /form:g2 -->
+
+<!-- form:b1 -->
+
+!html(mac-app/form/b1.html)
+
+<!-- /form:b1 -->
 
 1. After `make install`, copal-tm should also be an application in the
    Applications folder.
 2. The same for orrery, which has no Makefile.
 3. Sign both, and record how, in both projects.
 
+<!-- form:s1 -->
+
+!html(mac-app/form/s1.html)
+
+<!-- /form:s1 -->
+
 ## II. Materials
+
+<!-- form:map2 -->
+
+!html(mac-app/form/map2.html)
+
+<!-- /form:map2 -->
 
 | Item | Detail |
 | --- | --- |
@@ -107,7 +149,31 @@ Paul's prompts:
 | Tools | `sips` and `iconutil` (icons), `codesign` and `spctl` (signing and its check), `lsregister` (Launch Services), `open` |
 | Precedent | treadcore's `scripts/install.sh`, which builds `~/Applications/Treadcore.app` |
 
+<!-- form:s2 -->
+
+!html(mac-app/form/s2.html)
+
+<!-- /form:s2 -->
+
+<!-- form:g3 -->
+
+!html(mac-app/form/g3.html)
+
+<!-- /form:g3 -->
+
+<!-- form:g4 -->
+
+!html(mac-app/form/g4.html)
+
+<!-- /form:g4 -->
+
 ## III. Why these choices
+
+<!-- form:map3 -->
+
+!html(mac-app/form/map3.html)
+
+<!-- /form:map3 -->
 
 | Question | Answer | Because |
 | --- | --- | --- |
@@ -121,7 +187,37 @@ Paul's prompts:
 | Which signature? | **ad hoc** (`codesign --sign -`), the binary and then the bundle | Apple silicon runs only signed code. Ad hoc needs no certificate, and is what the Rust linker already applies. A Developer ID costs an Apple Developer Program membership and is Paul's decision (§VII) |
 | How is a failed build kept from breaking the app? | built as `NAME.app.new`, then moved over the old | a failure leaves the working bundle in place |
 
+<!-- form:s3 -->
+
+!html(mac-app/form/s3.html)
+
+<!-- /form:s3 -->
+
+<!-- form:g5 -->
+
+!html(mac-app/form/g5.html)
+
+<!-- /form:g5 -->
+
+<!-- form:g6 -->
+
+!html(mac-app/form/g6.html)
+
+<!-- /form:g6 -->
+
+<!-- form:g7 -->
+
+!html(mac-app/form/g7.html)
+
+<!-- /form:g7 -->
+
 ## IV. The bundles
+
+<!-- form:map4 -->
+
+!html(mac-app/form/map4.html)
+
+<!-- /form:map4 -->
 
 ![orrery's icon](mac-app/orrery-icon.png) ![copal-tm's icon](mac-app/copal-tm-icon.png)
 
@@ -130,6 +226,18 @@ orbits on the window's paper (`draw.rs`, light theme: base `#fce2ab`, line
 `#c4a870`, accent `#87704f`). copal-tm's (right): the CPU history's green
 trace over its grid and four ladder meters, in the program's own hues
 (green `#7cf05a`, cyan `#4fe3e8`, orange `#f0a03a`, yellow `#f2e34a`).*
+
+<!-- form:g8 -->
+
+!html(mac-app/form/g8.html)
+
+<!-- /form:g8 -->
+
+<!-- form:b2 -->
+
+!html(mac-app/form/b2.html)
+
+<!-- /form:b2 -->
 
 ```
 Orrery.app/Contents/
@@ -147,6 +255,12 @@ Copal TM.app/Contents/
   _CodeSignature/
 ```
 
+<!-- form:s4 -->
+
+!html(mac-app/form/s4.html)
+
+<!-- /form:s4 -->
+
 The launchers, as written:
 
 ```sh
@@ -163,7 +277,19 @@ exec "$(dirname "$0")/orrery" --gui '--operator' 'paul' '--fleet' 'grove' '--fle
 exec open -a Terminal "$(dirname "$0")/copal-tm"
 ```
 
+<!-- form:s5 -->
+
+!html(mac-app/form/s5.html)
+
+<!-- /form:s5 -->
+
 ## V. Method, to repeat
+
+<!-- form:map5 -->
+
+!html(mac-app/form/map5.html)
+
+<!-- /form:map5 -->
 
 **orrery** (no Makefile; the script builds, installs and bundles):
 
@@ -177,10 +303,28 @@ tools/mac-app.sh --operator paul --fleet grove \
 #       tools/mac-app.sh --uninstall
 ```
 
+<!-- form:s6 -->
+
+!html(mac-app/form/s6.html)
+
+<!-- /form:s6 -->
+
 It runs `cargo build --release` and installs `~/.local/bin/orrery`. It
 writes the bundle, draws the icon, signs the binary and then the bundle,
 swaps the bundle in, and registers it with Launch Services. It ends by
 printing the command line the app will run.
+
+<!-- form:g9 -->
+
+!html(mac-app/form/g9.html)
+
+<!-- /form:g9 -->
+
+<!-- form:b3 -->
+
+!html(mac-app/form/b3.html)
+
+<!-- /form:b3 -->
 
 **copal-tm:**
 
@@ -191,6 +335,12 @@ make install APP=0      # the binary only
 make uninstall          # both
 ```
 
+<!-- form:s7 -->
+
+!html(mac-app/form/s7.html)
+
+<!-- /form:s7 -->
+
 **Checking a bundle:**
 
 ```sh
@@ -200,7 +350,19 @@ spctl -a -vv ~/Applications/Orrery.app            # Gatekeeper's verdict
 open ~/Applications/Orrery.app; tail ~/Library/Logs/orrery.log
 ```
 
+<!-- form:s8 -->
+
+!html(mac-app/form/s8.html)
+
+<!-- /form:s8 -->
+
 ## VI. Results
+
+<!-- form:map6 -->
+
+!html(mac-app/form/map6.html)
+
+<!-- /form:map6 -->
 
 | Check | Orrery.app | Copal TM.app |
 | --- | --- | --- |
@@ -210,6 +372,24 @@ open ~/Applications/Orrery.app; tail ~/Library/Logs/orrery.log
 | Opened with `open` | the window opened; the log: `orrery: window open, backing scale 2  posture: operator`; the process is `Orrery.app/Contents/MacOS/orrery --gui --operator paul --fleet grove …` | a Terminal window running `Copal TM.app/Contents/MacOS/copal-tm` (pid 35522) |
 | Icon drawing | 16.5 s for 1,024² pixels in Python | about the same |
 | Build of the bundle after the binary | under a minute, mostly the icon | the same |
+
+<!-- form:s9 -->
+
+!html(mac-app/form/s9.html)
+
+<!-- /form:s9 -->
+
+<!-- form:g10 -->
+
+!html(mac-app/form/g10.html)
+
+<!-- /form:g10 -->
+
+<!-- form:g11 -->
+
+!html(mac-app/form/g11.html)
+
+<!-- /form:g11 -->
 
 **The faults, in the order found:**
 
@@ -229,11 +409,29 @@ open ~/Applications/Orrery.app; tail ~/Library/Logs/orrery.log
    - their CPU and memory stay unreadable (`/bin/ps` is setuid root to get
      them), and Copal TM draws a dash there, not a zero.
 
+<!-- form:s10 -->
+
+!html(mac-app/form/s10.html)
+
+<!-- /form:s10 -->
+
 **Errors and limits.** The Gatekeeper verdict and the launches were checked
 on this one Mac. Nothing was tried on a second Mac, so §VII's account of one
 is Apple's documented behavior, not a measurement.
 
+<!-- form:g12 -->
+
+!html(mac-app/form/g12.html)
+
+<!-- /form:g12 -->
+
 ## VII. Discussion: what "signed" means here
+
+<!-- form:map7 -->
+
+!html(mac-app/form/map7.html)
+
+<!-- /form:map7 -->
 
 macOS has three levels, and these bundles are on the first:
 
@@ -242,6 +440,18 @@ macOS has three levels, and these bundles are on the first:
 | **Ad hoc** (these) | `codesign --sign -`; no certificate | Apple silicon runs the code; the bundle is sealed, so a changed file is detected (`codesign -v` fails). Opens on the Mac that built it, and on a Mac it is copied to without the quarantine flag (`scp`, `rsync`) |
 | Developer ID | an Apple Developer Program membership; `codesign --sign "Developer ID Application: …" --options runtime` | a named, revocable signer; Gatekeeper still asks for notarization |
 | Notarized | Developer ID, then `xcrun notarytool submit … --wait` and `xcrun stapler staple` | `spctl` accepts; opens with no warning after a download |
+
+<!-- form:g13 -->
+
+!html(mac-app/form/g13.html)
+
+<!-- /form:g13 -->
+
+<!-- form:b4 -->
+
+!html(mac-app/form/b4.html)
+
+<!-- /form:b4 -->
 
 A bundle that is downloaded, mailed or AirDropped arrives quarantined.
 Gatekeeper refuses an ad-hoc one: the person must Control-click, choose
@@ -252,11 +462,23 @@ the next step is a Developer ID. The scripts' two `codesign` lines take an
 identity in place of `-` and are otherwise ready for it. That is Paul's
 decision, and it costs a membership.
 
+<!-- form:s11 -->
+
+!html(mac-app/form/s11.html)
+
+<!-- /form:s11 -->
+
 Two smaller points remain open:
 - Copal TM uses Terminal. A person who lives in iTerm or Ghostty would want
   the launcher to name that program instead.
 - Orrery's options are fixed when the app is made. A second fleet would
   want a second app, or a choice in the window.
+
+<!-- form:s12 -->
+
+!html(mac-app/form/s12.html)
+
+<!-- /form:s12 -->
 
 <!-- form:data -->
 

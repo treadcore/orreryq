@@ -1,0 +1,1141 @@
+[
+ {
+  "after": "jaguaribe, 2 × Xeon X5670, 24 threads, 47 GB",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The two new machines' threads",
+    "caption": "xinanjiang is an i5-7200U with 4 threads and 7 GB; jaguaribe, two Xeon X5670s with 24 threads and 47 GB.",
+    "unit": "threads",
+    "bars": [
+     {
+      "label": "xinanjiang",
+      "value": 4,
+      "note": "7 GB"
+     },
+     {
+      "label": "jaguaribe",
+      "value": 24,
+      "note": "47 GB, 438 GB disk"
+     }
+    ],
+    "note": "jaguaribe: 24 threads, 47 GB; xinanjiang: 4, 7 GB"
+   },
+   {
+    "kind": "story",
+    "title": "Copal's full install, on both",
+    "caption": "Both new machines run Alpine 3.24, Copal's full install, with Rust 1.96.1, git, tmux and doas.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "xinanjiang: a laptop"
+     },
+     {
+      "icon": "server",
+      "label": "jaguaribe: two Xeons"
+     },
+     {
+      "icon": "lock",
+      "label": "Alpine 3.24, Copal"
+     },
+     {
+      "icon": "terminal",
+      "label": "Rust, git, tmux, doas"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "orrery's Machines view (`machines.rs`) and Media pane",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The app under test",
+    "caption": "The app is orrery's Machines view (machines.rs) and Media pane (media.rs), with frames rendered with --frame.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "Machines view: machines.rs"
+     },
+     {
+      "icon": "film",
+      "label": "Media pane: media.rs"
+     },
+     {
+      "icon": "camera",
+      "label": "Frames: --frame"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The new machines trusted saskatchewan's key only.",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "The one trusted path",
+    "caption": "The new machines trusted saskatchewan's key only, so the Mac's public key went along that trusted path.",
+    "parts": [
+     {
+      "id": "m",
+      "label": "the Mac"
+     },
+     {
+      "id": "s",
+      "label": "saskatchewan: trusted"
+     },
+     {
+      "id": "n",
+      "label": "new machines: keys only"
+     }
+    ],
+    "links": [
+     {
+      "from": "m",
+      "to": "s",
+      "label": "public key"
+     },
+     {
+      "from": "s",
+      "to": "n",
+      "label": "its own key"
+     }
+    ],
+    "note": "Only saskatchewan's key was trusted"
+   }
+  ]
+ },
+ {
+  "after": "The Mac pipes its public key to saskatchewan.",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "The new machine's authorized_keys",
+    "caption": "Saskatchewan appends what it was given; after that, the Mac logs in directly.",
+    "states": [
+     {
+      "id": "a",
+      "label": "saskatchewan's key only",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "the Mac's key appended"
+     },
+     {
+      "id": "c",
+      "label": "the Mac logs in directly",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     }
+    ],
+    "note": "saskatchewan appends it; then the Mac logs in"
+   }
+  ]
+ },
+ {
+  "after": "the loop was run on saskatchewan, so it tried",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What each slip did",
+    "caption": "Three attempts failed on how a command was typed, not on the lockdown.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Logged into itself"
+     },
+     {
+      "icon": "terminal",
+      "label": "An unfinished command"
+     },
+     {
+      "icon": "cross",
+      "label": "Outer hop: wrong machine"
+     },
+     {
+      "icon": "lock",
+      "label": "Not the lockdown"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The lesson for the instructions:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Pasted from a wrapped message",
+    "caption": "Commands pasted from a wrapped message pick up line breaks.",
+    "panels": [
+     {
+      "icon": "mail",
+      "label": "A wrapped message"
+     },
+     {
+      "icon": "terminal",
+      "label": "Pasted into a shell"
+     },
+     {
+      "icon": "cross",
+      "label": "Line breaks picked up"
+     }
+    ]
+   },
+   {
+    "kind": "component",
+    "title": "The working form: one line",
+    "caption": "The working forms were one line, and short: ssh -t, then doas sh, then the recipe.",
+    "parts": [
+     {
+      "id": "a",
+      "label": "ssh -t"
+     },
+     {
+      "id": "b",
+      "label": "doas sh"
+     },
+     {
+      "id": "c",
+      "label": "fleet-auto-update.sh"
+     }
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     }
+    ],
+    "system": "one line, and short",
+    "note": "One line: ssh -t … doas sh fleet-auto-update.sh"
+   }
+  ]
+ },
+ {
+  "after": "**What a node needs.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a node needs",
+    "caption": "Copal's full install has all a node needs but the checkout, ~/fleet and the power-off rule.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Rust, git, tmux: there"
+     },
+     {
+      "icon": "code",
+      "label": "Checkout: not there"
+     },
+     {
+      "icon": "box",
+      "label": "~/fleet: not there"
+     },
+     {
+      "icon": "power",
+      "label": "The rule: not there"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "The first pair, by hand",
+    "caption": "For this first pair the checkout was cloned by hand, and the two joined at once.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "a0",
+      "label": "The first pair",
+      "kind": "action"
+     },
+     {
+      "id": "a1",
+      "label": "Checkout cloned by hand",
+      "kind": "action"
+     },
+     {
+      "id": "a2",
+      "label": "Joined at once",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "a0"
+     },
+     {
+      "from": "a0",
+      "to": "a1"
+     },
+     {
+      "from": "a1",
+      "to": "a2"
+     },
+     {
+      "from": "a2",
+      "to": "e"
+     }
+    ],
+    "note": "Checkout cloned by hand; the two joined at once"
+   }
+  ]
+ },
+ {
+  "after": "It changes nothing else: no service",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Copal's lockdown stays",
+    "caption": "It changes no service, firewall or SSH setting, so Copal's lockdown stays as it is.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "No service"
+     },
+     {
+      "icon": "shield",
+      "label": "No firewall"
+     },
+     {
+      "icon": "key",
+      "label": "No SSH setting"
+     },
+     {
+      "icon": "lock",
+      "label": "Lockdown stays"
+     }
+    ]
+   },
+   {
+    "kind": "component",
+    "title": "On both new machines",
+    "caption": "On both new machines it reported the build tools there, found the checkout, and wrote the rule.",
+    "parts": [
+     {
+      "id": "a",
+      "label": "build tools: there"
+     },
+     {
+      "id": "b",
+      "label": "checkout: found"
+     },
+     {
+      "id": "c",
+      "label": "rule: written"
+     }
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     }
+    ],
+    "system": "xinanjiang and jaguaribe",
+    "note": "Build tools there, checkout found, rule written"
+   }
+  ]
+ },
+ {
+  "after": "A fleet shutdown (`shutdown-now`) powers each machine",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "What a shutdown reads",
+    "caption": "A fleet shutdown powers each machine off by the command in that machine's config.json entry.",
+    "parts": [
+     {
+      "id": "a",
+      "label": "shutdown-now"
+     },
+     {
+      "id": "b",
+      "label": "config.json entry"
+     },
+     {
+      "id": "c",
+      "label": "each machine"
+     }
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "b",
+      "label": "reads"
+     },
+     {
+      "from": "b",
+      "to": "c",
+      "label": "the command"
+     }
+    ],
+    "note": "Powered off by its config.json command"
+   },
+   {
+    "kind": "activity",
+    "title": "A machine without a command",
+    "caption": "It leaves a machine without a command running, and says so.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "q",
+      "label": "a command?",
+      "kind": "decision"
+     },
+     {
+      "id": "y",
+      "label": "powered off by it",
+      "kind": "action"
+     },
+     {
+      "id": "n",
+      "label": "left running, says so",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "q"
+     },
+     {
+      "from": "q",
+      "to": "y",
+      "label": "yes"
+     },
+     {
+      "from": "q",
+      "to": "n",
+      "label": "no"
+     },
+     {
+      "from": "y",
+      "to": "e"
+     },
+     {
+      "from": "n",
+      "to": "e"
+     }
+    ],
+    "note": "No command: left running, and it says so"
+   }
+  ]
+ },
+ {
+  "after": "Update the system's packages, **Run…**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two errands, two kinds of access",
+    "caption": "Update runs as root, typed in the machine's Sessions tile; Pull needs no root and moves checkouts fast-forward only.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Update: root, typed"
+     },
+     {
+      "icon": "box",
+      "label": "apk or apt-get"
+     },
+     {
+      "icon": "code",
+      "label": "Pull: no root"
+     },
+     {
+      "icon": "arrow",
+      "label": "Fast-forward only"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**An errand is not a state.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A recipe, and an errand",
+    "caption": "An errand has no \"applied\", only a last run, so its button says Run…, not Apply….",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "A recipe: Apply…"
+     },
+     {
+      "icon": "check",
+      "label": "Its state: applied"
+     },
+     {
+      "icon": "wrench",
+      "label": "An errand: Run…"
+     },
+     {
+      "icon": "clock",
+      "label": "Only a last run"
+     }
+    ]
+   },
+   {
+    "kind": "state",
+    "title": "An errand's button",
+    "caption": "The recipe's state reads \"ready to run\", and each Run… leaves only a last run.",
+    "states": [
+     {
+      "id": "a",
+      "label": "ready to run",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "a last run"
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b",
+      "label": "Run…"
+     },
+     {
+      "from": "b",
+      "to": "a"
+     }
+    ],
+    "note": "No \"applied\": ready to run, then a last run"
+   }
+  ]
+ },
+ {
+  "after": "**Neither restarts anything.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Neither restarts anything",
+    "caption": "Neither errand restarts anything: a new kernel waits for the next boot, and the output says so.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "No restart"
+     },
+     {
+      "icon": "clock",
+      "label": "New kernel waits"
+     },
+     {
+      "icon": "power",
+      "label": "The next boot"
+     },
+     {
+      "icon": "document",
+      "label": "The output says so"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "busybox crond's `/etc/periodic/daily`, at 2:00",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Minutes after a boot",
+    "caption": "After a boot, Alpine runs the update after 2 minutes and Ubuntu's timer after 5.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "Alpine (Copal)",
+      "value": 2,
+      "note": "OpenRC local"
+     },
+     {
+      "label": "Ubuntu",
+      "value": 5,
+      "note": "systemd timer"
+     }
+    ],
+    "note": "Alpine after 2 minutes; Ubuntu after 5"
+   },
+   {
+    "kind": "story",
+    "title": "The daily run",
+    "caption": "Alpine runs daily at 2:00 from busybox crond; Ubuntu at 3:00, spread over an hour, and a day missed while off is made up.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Alpine: crond, 2:00"
+     },
+     {
+      "icon": "clock",
+      "label": "Ubuntu: timer, 3:00"
+     },
+     {
+      "icon": "dice",
+      "label": "Spread over an hour"
+     },
+     {
+      "icon": "loop",
+      "label": "Missed day made up"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Each run leaves one line**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One line a run",
+    "caption": "Each run leaves one line in /var/log/fleet-update.log, the probe shows it, and --undo takes it all away.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Each run"
+     },
+     {
+      "icon": "document",
+      "label": "One log line"
+     },
+     {
+      "icon": "eye",
+      "label": "Probe shows: updated"
+     },
+     {
+      "icon": "cross",
+      "label": "--undo removes it all"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "the units pass `systemd-analyze verify`",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "Alpine: install, run, again",
+    "caption": "On Alpine the install wrote the files, both runs were logged, and a second install changed nothing.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "a0",
+      "label": "the files written",
+      "kind": "action"
+     },
+     {
+      "id": "a1",
+      "label": "both runs logged",
+      "kind": "action"
+     },
+     {
+      "id": "a2",
+      "label": "again: no change",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "a0"
+     },
+     {
+      "from": "a0",
+      "to": "a1"
+     },
+     {
+      "from": "a1",
+      "to": "a2"
+     },
+     {
+      "from": "a2",
+      "to": "e"
+     }
+    ],
+    "note": "Alpine: files written, logged, again no change"
+   },
+   {
+    "kind": "story",
+    "title": "Ubuntu 24.04, in a container",
+    "caption": "On Ubuntu the units passed systemd-analyze verify, and a run left it up to date and logged.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Units pass verify"
+     },
+     {
+      "icon": "document",
+      "label": "Up to date, logged"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Alpine's line added, once",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "Alpine's crontab, then --undo",
+    "caption": "A root crontab with no daily line was given Alpine's line, once; --undo left every file gone and the log kept.",
+    "states": [
+     {
+      "id": "a",
+      "label": "no daily line",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "Alpine's line added"
+     },
+     {
+      "id": "c",
+      "label": "--undo: log kept",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b",
+      "label": "once"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     }
+    ],
+    "note": "Line added once; --undo: files gone, log kept"
+   },
+   {
+    "kind": "story",
+    "title": "The NVIDIA hold, with a stand-in",
+    "caption": "A stand-in nvidia-dummy-580 was held during the run and released; a libc6 held before stayed held.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "nvidia-dummy-580"
+     },
+     {
+      "icon": "lock",
+      "label": "Held during the run"
+     },
+     {
+      "icon": "key",
+      "label": "Released after"
+     },
+     {
+      "icon": "lock",
+      "label": "libc6: stayed held"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`answers.txt` in `~/code/copal-alpine-linux` had",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One standalone machine",
+    "caption": "answers.txt had COPAL_FLEET empty: it described one standalone machine.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "answers.txt"
+     },
+     {
+      "icon": "cross",
+      "label": "COPAL_FLEET empty"
+     },
+     {
+      "icon": "computer",
+      "label": "One standalone machine"
+     }
+    ]
+   },
+   {
+    "kind": "state",
+    "title": "The pane, before the fix",
+    "caption": "The pane read that as \"the card ledger cannot be read\" and stopped.",
+    "states": [
+     {
+      "id": "a",
+      "label": "reads answers.txt",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "ledger cannot be read"
+     },
+     {
+      "id": "c",
+      "label": "stopped",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     }
+    ],
+    "note": "\"The card ledger cannot be read\": stopped"
+   }
+  ]
+ },
+ {
+  "after": "Rendered with `--frame`, the first version",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "Rendered with --frame",
+    "caption": "Rendered with --frame, the first version cut off three lines at the right edge, and they were shortened.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "a0",
+      "label": "Rendered with --frame",
+      "kind": "action"
+     },
+     {
+      "id": "a1",
+      "label": "Three lines cut off",
+      "kind": "action"
+     },
+     {
+      "id": "a2",
+      "label": "Lines shortened",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "a0"
+     },
+     {
+      "from": "a0",
+      "to": "a1"
+     },
+     {
+      "from": "a1",
+      "to": "a2"
+     },
+     {
+      "from": "a2",
+      "to": "e"
+     }
+    ],
+    "note": "Three lines cut off at the right; shortened"
+   },
+   {
+    "kind": "story",
+    "title": "The interview, not yet run",
+    "caption": "The interview has not yet been run through to the end: its answers are the operator's to type.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "The interview"
+     },
+     {
+      "icon": "person",
+      "label": "The operator's answers"
+     },
+     {
+      "icon": "clock",
+      "label": "Not yet run through"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "saskatchewan | yes |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Five Copal machines: doas",
+    "caption": "The five Copal machines update daily and at boot, and the queue holds doas -n /sbin/poweroff for each.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "saskatchewan"
+     },
+     {
+      "icon": "server",
+      "label": "columbia"
+     },
+     {
+      "icon": "server",
+      "label": "nasser"
+     },
+     {
+      "icon": "laptop",
+      "label": "xinanjiang"
+     },
+     {
+      "icon": "server",
+      "label": "jaguaribe"
+     }
+    ],
+    "note": "Each: doas -n /sbin/poweroff"
+   }
+  ]
+ },
+ {
+  "after": "boburner | yes |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three Ubuntu machines: sudo",
+    "caption": "The three Ubuntu machines update daily and at boot, and the queue holds sudo -n /usr/bin/systemctl poweroff for each.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "boburner"
+     },
+     {
+      "icon": "gpu",
+      "label": "calber"
+     },
+     {
+      "icon": "gpu",
+      "label": "whitewolf"
+     },
+     {
+      "icon": "check",
+      "label": "Recipes left: none"
+     }
+    ],
+    "note": "Each: sudo -n systemctl poweroff"
+   },
+   {
+    "kind": "bars",
+    "title": "Machines by power-off command",
+    "caption": "Of the eight Linux machines, five power off by doas and three by sudo.",
+    "unit": "machines",
+    "bars": [
+     {
+      "label": "doas (Copal)",
+      "value": 5
+     },
+     {
+      "label": "sudo (Ubuntu)",
+      "value": 3
+     }
+    ],
+    "note": "Five by doas, three by sudo"
+   }
+  ]
+ },
+ {
+  "after": "961 seeds an hour (saskatchewan 2,158)",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "jaguaribe's share of the fleet",
+    "caption": "jaguaribe's census rate is about 18% of the fleet's before it.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "the fleet before it",
+      "value": 100
+     },
+     {
+      "label": "jaguaribe",
+      "value": 18,
+      "note": "about"
+     }
+    ],
+    "note": "jaguaribe: about 18% of the fleet's before it"
+   },
+   {
+    "kind": "story",
+    "title": "xinanjiang, and orrery's tests",
+    "caption": "xinanjiang built treadcore in 98 s and has no census finished yet; orrery's 352 tests pass.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "Treadcore built: 98 s"
+     },
+     {
+      "icon": "clock",
+      "label": "No census yet"
+     },
+     {
+      "icon": "check",
+      "label": "352 tests pass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A button that is absent is only honest",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "An absent button, honestly",
+    "caption": "A grayed button is a promise it cannot keep, but a Copal machine then had nothing to press.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "No button: right"
+     },
+     {
+      "icon": "cross",
+      "label": "Grayed: a promise unkept"
+     },
+     {
+      "icon": "computer",
+      "label": "Copal: nothing to press"
+     },
+     {
+      "icon": "document",
+      "label": "Join: \"not for it\""
+     }
+    ]
+   },
+   {
+    "kind": "state",
+    "title": "The fault: no recipe fitted",
+    "caption": "The fault was not the absent button but that no recipe fitted; every system the fleet runs now has one.",
+    "states": [
+     {
+      "id": "a",
+      "label": "no recipe fitted",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "every system has one",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     }
+    ],
+    "note": "Every system the fleet runs now has one"
+   }
+  ]
+ },
+ {
+  "after": "**A copy taken once is a copy that goes stale.**",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "A copy taken once",
+    "caption": "Join copied the power-off command as a convenience, and nothing ever looked at it again until a shutdown would have left five on.",
+    "states": [
+     {
+      "id": "a",
+      "label": "copied at Join",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "never looked at"
+     },
+     {
+      "id": "c",
+      "label": "five left on",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     }
+    ],
+    "note": "Copied once; five machines would stay on"
+   },
+   {
+    "kind": "story",
+    "title": "Keep the copy in step",
+    "caption": "The probe already read the truth every time it ran; the fix was to keep the copy in step with it.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Probe reads the truth"
+     },
+     {
+      "icon": "loop",
+      "label": "Every time it runs"
+     },
+     {
+      "icon": "check",
+      "label": "Copy kept in step"
+     }
+    ]
+   }
+  ]
+ }
+]

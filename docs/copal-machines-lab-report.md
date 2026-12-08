@@ -27,6 +27,12 @@ Companions: `docs/fleet-train.md` (the machines' bullets); `tools/machines.py`;
 
 <!-- /form:front -->
 
+<!-- form:update -->
+
+**Update, 7 December 2026.** Later work changed parts of this story. After the fleet's shutdown of 31 October, jaguaribe did no work until the morning of 1 November: its clock battery was dead, and the queue took it back by itself (*A Dead Clock Battery and an Expired Certificate*, 1 November). On 8 November, *Every Part's Firmware* made the daily update also run the firmware scan as root, with SMART, so "Update daily and at boot" must be applied again on each machine, and until then the Machines screen shows it "not applied"; docs/plan.md (4 December, K6) still lists that round for columbia, jaguaribe, bosporus and boburner. The power-off rule became the hold's switch: docs/calber-poweroff.md (26 November) counts 27 power-offs of jaguaribe and 17 of calber since 17 November, and calber hung at its power-off about one time in six (plan, CB4, still open). On 4 December, *Alpine CUDA Mode* put an NVIDIA card under Alpine on saskatchewan, where the automatic run, which holds NVIDIA back only on Ubuntu, may bring a newer NVIDIA driver source, from which the module is rebuilt at the next boot. A kernel waiting for its boot is now flagged by the queue's health (columbia's kernel 6.18.66, in the plan of 4 December). xinanjiang was on the bench by December: silent in *Taking the House* (3 December), and with no address on record, so only its power button wakes it (plan, 4 December). The probe on a schedule is still open (plan, Q4), and no later record says the private key copied to saskatchewan was removed.
+
+<!-- /form:update -->
+
 **Abstract.** Two machines with Copal's full install were added to the fleet:
 - **xinanjiang** (192.168.8.217): an i5-7200U laptop, 4 threads, 7 GB;
 - **jaguaribe** (192.168.8.245): two Xeon X5670s, 24 threads, 47 GB.
@@ -72,6 +78,12 @@ have a working power-off command.
 
 ## I. Objective
 
+<!-- form:map1 -->
+
+!html(copal-machines/form/map1.html)
+
+<!-- /form:map1 -->
+
 1. Let Paul's Mac log into the two new machines.
 2. Make them fleet nodes and join them to the queue.
 3. Give a Copal machine the same setup buttons an Ubuntu machine has, and
@@ -80,7 +92,19 @@ have a working power-off command.
 5. Keep every machine up to date by itself, daily and after a boot.
 6. Turn the Media pane's dead end into steps a person can follow.
 
+<!-- form:s1 -->
+
+!html(copal-machines/form/s1.html)
+
+<!-- /form:s1 -->
+
 ## II. Materials
+
+<!-- form:map2 -->
+
+!html(copal-machines/form/map2.html)
+
+<!-- /form:map2 -->
 
 | Item | Detail |
 | --- | --- |
@@ -89,18 +113,66 @@ have a working power-off command.
 | Test beds | colima on the Mac: `alpine:3.22` with OpenRC, `ubuntu:24.04` with systemd |
 | The app | orrery's Machines view (`machines.rs`) and Media pane (`media.rs`); frames rendered with `--frame` |
 
+<!-- form:s2 -->
+
+!html(copal-machines/form/s2.html)
+
+<!-- /form:s2 -->
+
+<!-- form:g1 -->
+
+!html(copal-machines/form/g1.html)
+
+<!-- /form:g1 -->
+
+<!-- form:g2 -->
+
+!html(copal-machines/form/g2.html)
+
+<!-- /form:g2 -->
+
 ## III. The key, through the one machine that was let in
+
+<!-- form:map3 -->
+
+!html(copal-machines/form/map3.html)
+
+<!-- /form:map3 -->
 
 The new machines trusted saskatchewan's key only. The method used sends
 the Mac's **public** key along that trusted path:
+
+<!-- form:g3 -->
+
+!html(copal-machines/form/g3.html)
+
+<!-- /form:g3 -->
 
 ```
 ssh user@192.168.8.235 "ssh user@192.168.8.217 'cat >> ~/.ssh/authorized_keys'" < ~/.ssh/id_ed25519.pub
 ```
 
+<!-- form:s3 -->
+
+!html(copal-machines/form/s3.html)
+
+<!-- /form:s3 -->
+
 The Mac pipes its public key to saskatchewan. Saskatchewan logs into the
 new machine with its own key and appends what it was given. After that
 the Mac logs in directly.
+
+<!-- form:g4 -->
+
+!html(copal-machines/form/g4.html)
+
+<!-- /form:g4 -->
+
+<!-- form:b1 -->
+
+!html(copal-machines/form/b1.html)
+
+<!-- /form:b1 -->
 
 Three attempts failed before this one, each on how a command was typed,
 not on the lockdown:
@@ -110,20 +182,50 @@ not on the lockdown:
 - the two addresses were swapped, so the outer hop went to the machine
   that did not yet know the key.
 
+<!-- form:g5 -->
+
+!html(copal-machines/form/g5.html)
+
+<!-- /form:g5 -->
+
 One attempt did succeed unintentionally: the Mac's private key was copied
 to saskatchewan as `~/.ssh/id_mac`. That copy is not needed, and it
 should be removed (`ssh user@192.168.8.235 'rm ~/.ssh/id_mac'`).
+
+<!-- form:s4 -->
+
+!html(copal-machines/form/s4.html)
+
+<!-- /form:s4 -->
 
 **The lesson for the instructions:** commands pasted from a wrapped
 message pick up line breaks. The working forms were one line, and short:
 `ssh -t user@192.168.8.$h doas sh orrery-recipes/fleet-auto-update.sh`.
 
+<!-- form:g6 -->
+
+!html(copal-machines/form/g6.html)
+
+<!-- /form:g6 -->
+
 ## IV. Making a Copal machine a node
+
+<!-- form:map4 -->
+
+!html(copal-machines/form/map4.html)
+
+<!-- /form:map4 -->
 
 **What a node needs.** Rust, git, tmux, the treadcore checkout, `~/fleet`
 and the power-off rule. Copal's full install has all of these but the
 checkout, `~/fleet` and the rule. For this first pair the checkout was
 cloned by hand, and the two joined at once.
+
+<!-- form:g7 -->
+
+!html(copal-machines/form/g7.html)
+
+<!-- /form:g7 -->
 
 **The recipe** `copal-node.sh` (**Make it a fleet node (Copal)**) does the
 same on any Copal machine. Each step is checked first, so running it
@@ -132,18 +234,54 @@ again is safe:
 2. as the user, it clones treadcore over HTTPS and makes `~/fleet`;
 3. it adds the power-off rule.
 
+<!-- form:s5 -->
+
+!html(copal-machines/form/s5.html)
+
+<!-- /form:s5 -->
+
 It changes nothing else: no service, firewall or SSH setting, so
 Copal's lockdown stays as it is. On both new machines it reported "the
 build tools are there", found the checkout, and wrote the rule.
 
+<!-- form:g8 -->
+
+!html(copal-machines/form/g8.html)
+
+<!-- /form:g8 -->
+
+<!-- form:b2 -->
+
+!html(copal-machines/form/b2.html)
+
+<!-- /form:b2 -->
+
 **Join's advice** now names the recipe that fits the machine's system:
 `copal-node` on Alpine, `fleet-node` on Ubuntu.
 
+<!-- form:s6 -->
+
+!html(copal-machines/form/s6.html)
+
+<!-- /form:s6 -->
+
 ## V. The power-off command, which only one machine had
+
+<!-- form:map5 -->
+
+!html(copal-machines/form/map5.html)
+
+<!-- /form:map5 -->
 
 A fleet shutdown (`shutdown-now`) powers each machine off by the command
 in that machine's `config.json` entry. It leaves a machine without one
 running, and says so.
+
+<!-- form:g9 -->
+
+!html(copal-machines/form/g9.html)
+
+<!-- /form:g9 -->
 
 Join copied the command into that entry at the moment of joining, from
 the probe's reading. A rule applied after joining was never copied. When
@@ -152,21 +290,63 @@ whitewolf alone. Saskatchewan, boburner, columbia, calber and nasser all
 had working rules, and the queue would have left every one of them
 running.
 
+<!-- form:s7 -->
+
+!html(copal-machines/form/s7.html)
+
+<!-- /form:s7 -->
+
 **The fix** (`sync_poweroff`): every probe writes the command the
 machine's rule allows into its entry, and removes it if the rule is gone.
 After one probe of all machines, every machine but the Mac has its
 command.
 
+<!-- form:s8 -->
+
+!html(copal-machines/form/s8.html)
+
+<!-- /form:s8 -->
+
 ## VI. Errands: update the packages, pull the projects
+
+<!-- form:map6 -->
+
+!html(copal-machines/form/map6.html)
+
+<!-- /form:map6 -->
 
 | Button | Script | Root | What it does |
 | --- | --- | --- | --- |
 | Update the system's packages, **Run…** | `fleet-update.sh` | yes, typed in the machine's Sessions tile | `apk update` and `apk upgrade`, or `apt-get update` and `upgrade` |
 | **Pull projects** | `fleet-pull.sh`, fed over ssh on stdin | no | every git checkout in the home, fast-forward only |
 
+<!-- form:s9 -->
+
+!html(copal-machines/form/s9.html)
+
+<!-- /form:s9 -->
+
+<!-- form:g10 -->
+
+!html(copal-machines/form/g10.html)
+
+<!-- /form:g10 -->
+
 **An errand is not a state.** It has no "applied", only a last run, so the
 recipe's state reads "ready to run" and its button says **Run…**, not
 **Apply…**.
+
+<!-- form:g11 -->
+
+!html(copal-machines/form/g11.html)
+
+<!-- /form:g11 -->
+
+<!-- form:b3 -->
+
+!html(copal-machines/form/b3.html)
+
+<!-- /form:b3 -->
 
 **Pull never merges, rebases, stashes or resets.** A checkout with
 changes of its own, no upstream, or a branch that has diverged is left
@@ -174,19 +354,55 @@ as it is, and its line says so. The script is sent on stdin, so nothing
 is left on the machine. Its lines go into the machine's log under "Done
 here". jaguaribe's first pull: `code/treadcore: up to date (37b6b65)`.
 
+<!-- form:s10 -->
+
+!html(copal-machines/form/s10.html)
+
+<!-- /form:s10 -->
+
 **Neither restarts anything.** A new kernel waits for the next boot, and
 the output says so.
 
+<!-- form:g12 -->
+
+!html(copal-machines/form/g12.html)
+
+<!-- /form:g12 -->
+
 ## VII. Up to date by itself, daily and at boot
+
+<!-- form:map7 -->
+
+!html(copal-machines/form/map7.html)
+
+<!-- /form:map7 -->
 
 `fleet-auto-update.sh` (**Update daily and at boot**) is run once as
 root. It installs `fleet-update.sh --auto` at `/usr/local/sbin` and
 schedules it:
 
+<!-- form:s11 -->
+
+!html(copal-machines/form/s11.html)
+
+<!-- /form:s11 -->
+
 | System | Daily | After a boot |
 | --- | --- | --- |
 | Alpine (Copal) | busybox crond's `/etc/periodic/daily`, at 2:00; the root crontab is given Alpine's daily line if it lacks one | OpenRC's `local` service, `/etc/local.d/fleet-update.start`, after 2 minutes, in the background |
 | Ubuntu | a systemd timer at 3:00, spread over an hour | the same timer, 5 minutes after the boot; a day missed while off is made up (`Persistent`) |
+
+<!-- form:g13 -->
+
+!html(copal-machines/form/g13.html)
+
+<!-- /form:g13 -->
+
+<!-- form:b4 -->
+
+!html(copal-machines/form/b4.html)
+
+<!-- /form:b4 -->
 
 **The automatic runs hold back the NVIDIA driver and CUDA on Ubuntu.** A
 driver upgraded under a running machine leaves its library out of step
@@ -196,9 +412,21 @@ overnight for an update no one chose that day. The packages are held for
 the run and released after it. A package held before the run stays held.
 A by-hand Run upgrades everything.
 
+<!-- form:s12 -->
+
+!html(copal-machines/form/s12.html)
+
+<!-- /form:s12 -->
+
 **Each run leaves one line** in `/var/log/fleet-update.log`. The probe
 shows it as **updated**, and the daily job as **daily update**.
 `--undo` takes it all away.
+
+<!-- form:g14 -->
+
+!html(copal-machines/form/g14.html)
+
+<!-- /form:g14 -->
 
 ### Tests
 
@@ -213,11 +441,35 @@ In containers on the Mac, before any machine ran it:
 | `--undo` | every file gone, the log kept | — |
 | the NVIDIA hold | — | a stand-in `nvidia-dummy-580` held during the run and released; a `libc6` held before stayed held |
 
+<!-- form:g15 -->
+
+!html(copal-machines/form/g15.html)
+
+<!-- /form:g15 -->
+
+<!-- form:g16 -->
+
+!html(copal-machines/form/g16.html)
+
+<!-- /form:g16 -->
+
+<!-- form:b5 -->
+
+!html(copal-machines/form/b5.html)
+
+<!-- /form:b5 -->
+
 **The first test caught a fault.** Busybox's `install` does not create a
 missing directory, and `/usr/local/sbin` did not exist. That turned out
 to be true on Copal too (saskatchewan and jaguaribe have none). Without
 the test the recipe would have failed on every Copal machine. It now
 makes the directory.
+
+<!-- form:s13 -->
+
+!html(copal-machines/form/s13.html)
+
+<!-- /form:s13 -->
 
 **On the machines:** all five Copal machines reported the daily job and
 the boot run, and all three Ubuntu machines enabled their timers. The
@@ -227,11 +479,35 @@ held back (65 on boburner, 49 on calber and whitewolf) and released.
 calber's card still reports driver 580.178.04. The Copal machines' first
 run is at 2:00.
 
+<!-- form:s14 -->
+
+!html(copal-machines/form/s14.html)
+
+<!-- /form:s14 -->
+
 ## VIII. Media: the steps where there was a dead end
+
+<!-- form:map8 -->
+
+!html(copal-machines/form/map8.html)
+
+<!-- /form:map8 -->
 
 `answers.txt` in `~/code/copal-alpine-linux` had `COPAL_FLEET` empty: it
 described one standalone machine. The pane read that as "the card ledger
 cannot be read" and stopped.
+
+<!-- form:g17 -->
+
+!html(copal-machines/form/g17.html)
+
+<!-- /form:g17 -->
+
+<!-- form:b6 -->
+
+!html(copal-machines/form/b6.html)
+
+<!-- /form:b6 -->
 
 It now shows the five steps, the one to take now lit:
 1. the checkout (done);
@@ -240,6 +516,12 @@ It now shows the five steps, the one to take now lit:
 4. writing card 1 (`make sd-BOARD`, `ERASE` typed twice);
 5. the next card (`make answers-node N=2`).
 
+<!-- form:s15 -->
+
+!html(copal-machines/form/s15.html)
+
+<!-- /form:s15 -->
+
 **Start the interview** runs `make answers` in the pane's own terminal,
 the one `ERASE` already reaches. So the questions are answered by the
 operator, typed there, and nothing is answered on their behalf. **Show
@@ -247,12 +529,30 @@ what is on file** runs `make answers-show` first, so a standalone answers
 file is seen before the interview replaces it. Once a fleet is named, the
 card table and its existing buttons take steps 3 to 5.
 
+<!-- form:s16 -->
+
+!html(copal-machines/form/s16.html)
+
+<!-- /form:s16 -->
+
 Rendered with `--frame`, the first version cut off three lines at the
 right edge (the fault `docs/` calls the drawing traps), and they were
 shortened. The interview itself has not yet been run through to the end:
 its answers are the operator's to type.
 
+<!-- form:g18 -->
+
+!html(copal-machines/form/g18.html)
+
+<!-- /form:g18 -->
+
 ## IX. Results
+
+<!-- form:map9 -->
+
+!html(copal-machines/form/map9.html)
+
+<!-- /form:map9 -->
 
 | Machine | Daily and at boot | Power-off in the queue | Recipes left |
 | --- | --- | --- | --- |
@@ -265,6 +565,24 @@ its answers are the operator's to type.
 | calber | yes | `sudo -n /usr/bin/systemctl poweroff` | none |
 | whitewolf | yes | `sudo -n /usr/bin/systemctl poweroff` | none |
 
+<!-- form:s17 -->
+
+!html(copal-machines/form/s17.html)
+
+<!-- /form:s17 -->
+
+<!-- form:g19 -->
+
+!html(copal-machines/form/g19.html)
+
+<!-- /form:g19 -->
+
+<!-- form:g20 -->
+
+!html(copal-machines/form/g20.html)
+
+<!-- /form:g20 -->
+
 | Measure | Value |
 | --- | --- |
 | Lanes in the queue | 12, all running (9 CPU, 3 CUDA) |
@@ -272,7 +590,25 @@ its answers are the operator's to type.
 | xinanjiang | built treadcore in 98 s; no census finished yet |
 | orrery's tests | 352 pass |
 
+<!-- form:s18 -->
+
+!html(copal-machines/form/s18.html)
+
+<!-- /form:s18 -->
+
+<!-- form:g21 -->
+
+!html(copal-machines/form/g21.html)
+
+<!-- /form:g21 -->
+
 ## X. Discussion
+
+<!-- form:map10 -->
+
+!html(copal-machines/form/map10.html)
+
+<!-- /form:map10 -->
 
 **A button that is absent is only honest if its absence has a way
 forward.** The Machines view draws no button for a recipe that does not
@@ -282,17 +618,41 @@ the operator to a recipe the view had just said was "not for it". The
 fault was not the absent button. It was that no recipe fitted. Every
 system the fleet runs now has one.
 
+<!-- form:g22 -->
+
+!html(copal-machines/form/g22.html)
+
+<!-- /form:g22 -->
+
+<!-- form:b7 -->
+
+!html(copal-machines/form/b7.html)
+
+<!-- /form:b7 -->
+
 **A copy taken once is a copy that goes stale.** Join copied the
 power-off command as a convenience, and nothing ever looked at it again.
 The cost stayed invisible until a shutdown would have left five machines
 on. The probe already read the truth every time it ran. The fix was to
 keep the copy in step with it, not to read it more carefully once.
 
+<!-- form:g23 -->
+
+!html(copal-machines/form/g23.html)
+
+<!-- /form:g23 -->
+
 **An automatic update is a change no one chose that day.** So the
 automatic runs do less than a person pressing Run. They never restart
 anything, and they leave alone the one package set whose upgrade breaks a
 running GPU. The by-hand run does everything, because a person running
 it is there to restart.
+
+<!-- form:s19 -->
+
+!html(copal-machines/form/s19.html)
+
+<!-- /form:s19 -->
 
 **Still open:**
 - **Kernel modules on Alpine.** An Alpine kernel upgrade replaces the
@@ -303,6 +663,12 @@ it is there to restart.
   as of its last probe, and nothing probes on a schedule yet.
 - **The copied private key** `~/.ssh/id_mac` on saskatchewan should be
   removed.
+
+<!-- form:s20 -->
+
+!html(copal-machines/form/s20.html)
+
+<!-- /form:s20 -->
 
 <!-- form:data -->
 

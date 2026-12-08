@@ -1,0 +1,1552 @@
+[
+ {
+  "after": "192.168.8.181: Intel Core i7-9700F",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "calber, the node itself",
+    "caption": "calber is an Intel Core i7-9700F with 62 GB, a 1.8 TB NVMe and a GTX 1080 Ti, running Ubuntu 24.04.5 LTS.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "i7-9700F, 8 cores"
+     },
+     {
+      "icon": "ram",
+      "label": "62 GB memory"
+     },
+     {
+      "icon": "disk",
+      "label": "1.8 TB NVMe"
+     },
+     {
+      "icon": "gpu",
+      "label": "GTX 1080 Ti, GP102"
+     },
+     {
+      "icon": "terminal",
+      "label": "Ubuntu 24.04.5 LTS"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "the iMac, `ssh user@calber` with Paul's key",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "From the iMac to the node",
+    "caption": "The iMac reaches calber with Paul's key; the script is copied to the node and run as sudo bash cuda-node.sh.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "k",
+      "label": "ssh-copy-id: Paul's key",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "Copied to the node",
+      "kind": "action"
+     },
+     {
+      "id": "r",
+      "label": "sudo bash cuda-node.sh",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "k"
+     },
+     {
+      "from": "k",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "r"
+     },
+     {
+      "from": "r",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Why not Copal?",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why Ubuntu, not Copal",
+    "caption": "NVIDIA's driver user space and CUDA are built for glibc, and Copal is Alpine with musl, so the node runs Ubuntu.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "NVIDIA's driver and CUDA"
+     },
+     {
+      "icon": "code",
+      "label": "Built for glibc"
+     },
+     {
+      "icon": "cross",
+      "label": "Copal: Alpine, musl"
+     },
+     {
+      "icon": "check",
+      "label": "So: Ubuntu"
+     }
+    ]
+   },
+   {
+    "kind": "component",
+    "title": "Which Ubuntu: what NVIDIA offers",
+    "caption": "For 26.04 NVIDIA's repository has CUDA 13.3 and 13.4 only; for 24.04, drivers to 580 and CUDA 12.5 to 12.9; CUDA 13 does not target Pascal.",
+    "parts": [
+     {
+      "id": "nv",
+      "label": "NVIDIA's repository"
+     },
+     {
+      "id": "r26",
+      "label": "26.04: CUDA 13.3, 13.4"
+     },
+     {
+      "id": "r24",
+      "label": "24.04: CUDA 12.5–12.9"
+     },
+     {
+      "id": "card",
+      "label": "GTX 1080 Ti, Pascal"
+     }
+    ],
+    "links": [
+     {
+      "from": "nv",
+      "to": "r26"
+     },
+     {
+      "from": "nv",
+      "to": "r24"
+     },
+     {
+      "from": "card",
+      "to": "r24",
+      "label": "CUDA 12"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Which driver?",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Ubuntu's driver kept, NVIDIA's not",
+    "caption": "Ubuntu builds and signs the 580-server modules for each kernel, so an update needs no rebuild; NVIDIA's cuda-drivers-580 would build with DKMS on the node.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "580-server, kept"
+     },
+     {
+      "icon": "shield",
+      "label": "Signed by Ubuntu"
+     },
+     {
+      "icon": "loop",
+      "label": "Kernel update: no rebuild"
+     },
+     {
+      "icon": "cross",
+      "label": "Not NVIDIA's own"
+     },
+     {
+      "icon": "wrench",
+      "label": "It builds with DKMS"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "How is NVIDIA's repository kept from replacing it?",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "Which source supplies each package",
+    "caption": "Ubuntu's archive is 500 and NVIDIA's repository 100, so a package both have comes from Ubuntu, and one only NVIDIA has installs when named.",
+    "system": "apt on calber",
+    "actors": [
+     {
+      "id": "ub",
+      "label": "Ubuntu's archive, 500",
+      "side": "left"
+     },
+     {
+      "id": "nv",
+      "label": "NVIDIA's repo, 100",
+      "side": "right"
+     }
+    ],
+    "cases": [
+     {
+      "id": "both",
+      "label": "A package both have"
+     },
+     {
+      "id": "tk",
+      "label": "cuda-toolkit-12-9, named"
+     }
+    ],
+    "links": [
+     [
+      "ub",
+      "both"
+     ],
+     [
+      "nv",
+      "tk"
+     ]
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "CUDA 12.9, and not 470",
+    "caption": "CUDA 12.9 is the newest CUDA 12, settable for a Turing or newer card; ubuntu-drivers' 470 is older, and 580 supports Pascal and is what CUDA 12.9 needs.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "CUDA 12.9: newest 12"
+     },
+     {
+      "icon": "gear",
+      "label": "CUDA=13-0 for Turing"
+     },
+     {
+      "icon": "cross",
+      "label": "470: recommended, older"
+     },
+     {
+      "icon": "check",
+      "label": "580: Pascal, CUDA 12.9"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Run on the node as root; every step checks",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The script's four rules",
+    "caption": "The script runs as root, checks before it acts so it can be run again, logs to /var/log/cuda-node.log, and on a failure prints STOPPED at line N.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Run as root"
+     },
+     {
+      "icon": "loop",
+      "label": "Safe to run again"
+     },
+     {
+      "icon": "document",
+      "label": "Also in the log"
+     },
+     {
+      "icon": "cross",
+      "label": "STOPPED at line N"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "From the Mac, after `ssh-copy-id user@192.168.8.181`.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "calber, connected to itself",
+    "caption": "Paul ran the script from a login on calber itself, which connects calber to itself; it works, with one more host key and password.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "ssh-copy-id from the Mac"
+     },
+     {
+      "icon": "server",
+      "label": "A login on calber"
+     },
+     {
+      "icon": "loop",
+      "label": "ssh -t to itself"
+     },
+     {
+      "icon": "key",
+      "label": "One more host key"
+     },
+     {
+      "icon": "lock",
+      "label": "And a password"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "GPU: NVIDIA Corporation GP102",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "What the run installed",
+    "caption": "The run added nvidia-utils-580-server beside nvidia-kernel-common-580-server of the same version, matched the keyring's sha256, and installed CUDA 12.9.2.",
+    "note": "Same version: 580.178.04-0ubuntu0.24.04.1",
+    "parts": [
+     {
+      "id": "kc",
+      "label": "kernel-common 580-server"
+     },
+     {
+      "id": "ut",
+      "label": "utils 580-server, added"
+     },
+     {
+      "id": "kr",
+      "label": "Keyring: sha256 matched"
+     },
+     {
+      "id": "tk",
+      "label": "Toolkit 12.9.2"
+     }
+    ],
+    "links": [
+     {
+      "from": "kc",
+      "to": "ut"
+     },
+     {
+      "from": "kr",
+      "to": "tk"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "580.178.04, 11264 MiB, 36",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The card, as the run read it",
+    "caption": "nvidia-smi read the GTX 1080 Ti on driver 580.178.04 with 11264 MiB at 36 °C, and the vector add of 1048576 floats was correct.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "GTX 1080 Ti"
+     },
+     {
+      "icon": "gear",
+      "label": "Driver 580.178.04"
+     },
+     {
+      "icon": "ram",
+      "label": "11264 MiB"
+     },
+     {
+      "icon": "thermometer",
+      "label": "36 °C"
+     },
+     {
+      "icon": "check",
+      "label": "1048576 floats: correct"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "started 00:30:28 UTC; the toolkit's directory written",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "The toolkit step, by the clock",
+    "caption": "The toolkit step started at 00:30:28 UTC and its directory was written at 00:38:40: about 8 to 9 minutes, most of it the download.",
+    "note": "About 8 to 9 minutes; 7.3 GB on disk; about 215 packages",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "a",
+      "label": "Started 00:30:28 UTC",
+      "kind": "action"
+     },
+     {
+      "id": "b",
+      "label": "Mostly the download",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "Written 00:38:40",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "a"
+     },
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`update-alternatives` points `/usr/local/cuda`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Links, a config, deferred restarts",
+    "caption": "update-alternatives points /usr/local/cuda at cuda-12.9, NVIDIA's shared configuration package 13.4.92 came in, and needrestart deferred restarts until a reboot or a new login.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "cuda → cuda-12.9"
+     },
+     {
+      "icon": "box",
+      "label": "config-common 13.4.92"
+     },
+     {
+      "icon": "loop",
+      "label": "Restarts deferred"
+     },
+     {
+      "icon": "power",
+      "label": "A reboot clears it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "After `==> CUDA toolkit 12.9` the screen showed nothing",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "Nothing on screen; read over SSH",
+    "caption": "After the toolkit's heading the screen showed nothing for five minutes and Paul could find no activity, so the machine was read over SSH.",
+    "system": "calber, the toolkit step",
+    "actors": [
+     {
+      "id": "paul",
+      "label": "Paul",
+      "side": "left"
+     },
+     {
+      "id": "mac",
+      "label": "the Mac, over SSH",
+      "side": "right"
+     }
+    ],
+    "cases": [
+     {
+      "id": "scr",
+      "label": "Watch the screen"
+     },
+     {
+      "id": "act",
+      "label": "Look for activity"
+     },
+     {
+      "id": "pr",
+      "label": "Read the processes"
+     },
+     {
+      "id": "ce",
+      "label": "Read cache and eno1"
+     }
+    ],
+    "links": [
+     [
+      "paul",
+      "scr"
+     ],
+     [
+      "paul",
+      "act"
+     ],
+     [
+      "mac",
+      "pr"
+     ],
+     [
+      "mac",
+      "ce"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "after": "the processes: `apt-get install -y -qq cuda-toolkit-12-9`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four readings over SSH",
+    "caption": "Read over SSH: apt-get running 5 min 13 s, 3.1 GB in the apt cache, 3.16 GB on eno1, then 77 MB in ten seconds and packages 239 to 244.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "apt-get: 5 min 13 s"
+     },
+     {
+      "icon": "disk",
+      "label": "Cache: 3.1 GB"
+     },
+     {
+      "icon": "network",
+      "label": "eno1: 3.16 GB"
+     },
+     {
+      "icon": "wave",
+      "label": "77 MB in 10 s"
+     },
+     {
+      "icon": "box",
+      "label": "Packages 239 → 244"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "down 17:41:37 (Mac's clock); SSH answering",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "Checked as user, without root",
+    "caption": "After the reboot the console checked as user, without root: SSH answering 25 s later, the same kernel, and nvidia in use with no nouveau.",
+    "system": "calber, after the reboot",
+    "actors": [
+     {
+      "id": "con",
+      "label": "the console",
+      "side": "left"
+     }
+    ],
+    "cases": [
+     {
+      "id": "ssh",
+      "label": "SSH in 25 s"
+     },
+     {
+      "id": "ker",
+      "label": "Kernel as before"
+     },
+     {
+      "id": "drv",
+      "label": "nvidia in use"
+     },
+     {
+      "id": "nou",
+      "label": "No nouveau"
+     }
+    ],
+    "links": [
+     [
+      "con",
+      "ssh"
+     ],
+     [
+      "con",
+      "ker"
+     ],
+     [
+      "con",
+      "drv"
+     ],
+     [
+      "con",
+      "nou"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "after": "580.178.04, 11264 MiB, 35, P0",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Still a CUDA node",
+    "caption": "After the reboot nvidia-smi read the card at 35 °C in P0, no unit had failed, nvcc was on a new login's PATH, and a CUDA program ran correctly as user.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "nvidia-smi: 35 °C, P0"
+     },
+     {
+      "icon": "check",
+      "label": "0 failed units"
+     },
+     {
+      "icon": "terminal",
+      "label": "nvcc on PATH"
+     },
+     {
+      "icon": "person",
+      "label": "CUDA correct, as user"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The node keeps all of it across a reboot",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "Kept across a reboot",
+    "caption": "The node keeps all of it across a reboot, with nothing to do by hand.",
+    "note": "Nothing to do by hand",
+    "states": [
+     {
+      "id": "a",
+      "label": "Set up",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "Rebooted"
+     },
+     {
+      "id": "c",
+      "label": "All of it kept",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Ubuntu's login offered help links, news from",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What Ubuntu's login offered",
+    "caption": "Ubuntu's login offered help links, news from motd.ubuntu.com, ESM advertising, and the upgrade to 26.04.1 that this node must not take.",
+    "panels": [
+     {
+      "icon": "book",
+      "label": "Help links"
+     },
+     {
+      "icon": "globe",
+      "label": "News from motd"
+     },
+     {
+      "icon": "mail",
+      "label": "Enable ESM Apps"
+     },
+     {
+      "icon": "cross",
+      "label": "Release 26.04.1 offered"
+     }
+    ]
+   },
+   {
+    "kind": "state",
+    "title": "From Ubuntu's login to the fleet's",
+    "caption": "tools/fleet-login.sh --role cuda, run on the node as root, gives the node the fleet's login; --undo turns the silenced scripts back on.",
+    "states": [
+     {
+      "id": "u",
+      "label": "Ubuntu's advertising",
+      "initial": true
+     },
+     {
+      "id": "f",
+      "label": "Copal fleet login"
+     }
+    ],
+    "transitions": [
+     {
+      "from": "u",
+      "to": "f",
+      "label": "fleet-login.sh"
+     },
+     {
+      "from": "f",
+      "to": "u",
+      "label": "--undo"
+     }
+    ],
+    "note": "fleet-login.sh --role cuda, as root; --undo turns it back"
+   }
+  ]
+ },
+ {
+  "after": "Previewed on calber as `user` before installing:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The banner, previewed as user",
+    "caption": "Previewed on calber as user: the fleet's name, the GPU at 33°C and 0% busy, CUDA 12.9, what is held, and a warning against do-release-upgrade.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Copal fleet · orrery"
+     },
+     {
+      "icon": "gpu",
+      "label": "1080 Ti, 33°C, 0% busy"
+     },
+     {
+      "icon": "code",
+      "label": "CUDA 12.9"
+     },
+     {
+      "icon": "lock",
+      "label": "Held for Pascal"
+     },
+     {
+      "icon": "cross",
+      "label": "No release upgrade"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Paul asked for the login to show the node's address",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "What Paul asked the login for",
+    "caption": "Paul asked for the login to show the node's address, the GPU, and what is running, htop-like, especially scripts started remotely.",
+    "system": "the login: fleet-status",
+    "actors": [
+     {
+      "id": "paul",
+      "label": "Paul",
+      "side": "left"
+     }
+    ],
+    "cases": [
+     {
+      "id": "a",
+      "label": "The node's address"
+     },
+     {
+      "id": "g",
+      "label": "The GPU"
+     },
+     {
+      "id": "r",
+      "label": "What is running"
+     },
+     {
+      "id": "s",
+      "label": "Scripts started remotely"
+     }
+    ],
+    "links": [
+     [
+      "paul",
+      "a"
+     ],
+     [
+      "paul",
+      "g"
+     ],
+     [
+      "paul",
+      "r"
+     ],
+     [
+      "paul",
+      "s"
+     ]
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Installed, run, and kept live",
+    "caption": "fleet-login.sh installs it as /usr/local/bin/fleet-status, the login banner runs it, watch -c -n 2 keeps it live, and 50-landscape-sysinfo is silenced.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "fleet-login.sh installs it"
+     },
+     {
+      "icon": "eye",
+      "label": "The banner runs it"
+     },
+     {
+      "icon": "loop",
+      "label": "watch -c -n 2"
+     },
+     {
+      "icon": "cross",
+      "label": "Ubuntu's sysinfo silenced"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "CPU, memory, disk as colored bars",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Bar colors: yellow, then red",
+    "caption": "CPU, memory and disk show as colored bars: green, yellow at 60%, red at 85%.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "yellow at",
+      "value": 60,
+      "color": "yellow"
+     },
+     {
+      "label": "red at",
+      "value": 85,
+      "color": "red"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "remote sessions: who, from where, since when",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "Started over SSH: what is listed",
+    "caption": "Every process under an SSH connection that is not sshd or a bare shell is listed, with its user, source address, age, CPU and command.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "a",
+      "label": "Under an SSH connection",
+      "kind": "action"
+     },
+     {
+      "id": "b",
+      "label": "Not sshd, not a shell",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "User, address, age, CPU",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "a"
+     },
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "from the Mac: two SSH sessions each ran",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The test: three SSH sessions",
+    "caption": "Two SSH sessions from the Mac each ran a CPU-bound job, yes and a bash loop, and a third ran the panel.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "From the Mac"
+     },
+     {
+      "icon": "terminal",
+      "label": "Session 1: yes"
+     },
+     {
+      "icon": "terminal",
+      "label": "Session 2: bash loop"
+     },
+     {
+      "icon": "eye",
+      "label": "Session 3: the panel"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "What the panel listed, by CPU",
+    "caption": "The panel listed both jobs at 99% CPU and their timeout wrappers at 0%, all from 192.168.8.143, the Mac.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "bash -c loop",
+      "value": 99
+     },
+     {
+      "label": "yes",
+      "value": 99
+     },
+     {
+      "label": "timeout 25 bash",
+      "value": 0
+     },
+     {
+      "label": "bash -c timeout yes",
+      "value": 0
+     },
+     {
+      "label": "timeout 25 yes",
+      "value": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Paul named the panel **topnotch**",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "topnotch, and copal-tm beside it",
+    "caption": "Paul named the panel topnotch and asked for copal-tm beside it: copal-tm is a full-screen instrument panel and process browser, topnotch the glance.",
+    "system": "the node's panels",
+    "actors": [
+     {
+      "id": "paul",
+      "label": "Paul",
+      "side": "left"
+     }
+    ],
+    "cases": [
+     {
+      "id": "tn",
+      "label": "A glance: topnotch"
+     },
+     {
+      "id": "ct",
+      "label": "Full screen: copal-tm"
+     }
+    ],
+    "links": [
+     [
+      "paul",
+      "tn"
+     ],
+     [
+      "paul",
+      "ct"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**CPU now, measured.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why ps's %CPU missed it",
+    "caption": "ps's %CPU is a process's average over its life, so a job that went flat out a minute ago after an hour idle barely shows.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "ps: average over life"
+     },
+     {
+      "icon": "snow",
+      "label": "An hour idle"
+     },
+     {
+      "icon": "flame",
+      "label": "Flat out a minute ago"
+     },
+     {
+      "icon": "cross",
+      "label": "Barely shows"
+     }
+    ]
+   },
+   {
+    "kind": "component",
+    "title": "What changed from fleet-status",
+    "caption": "topnotch reads every process's CPU ticks twice, half a second apart, and shows Busy now, the SSH table sorted by CPU now, and a hint for copal-tm.",
+    "parts": [
+     {
+      "id": "st",
+      "label": "/proc/PID/stat"
+     },
+     {
+      "id": "tn",
+      "label": "topnotch"
+     },
+     {
+      "id": "bn",
+      "label": "Busy now: over 10%"
+     },
+     {
+      "id": "ss",
+      "label": "SSH table: CPU now"
+     },
+     {
+      "id": "ct",
+      "label": "copal-tm hint"
+     }
+    ],
+    "links": [
+     {
+      "from": "st",
+      "to": "tn"
+     },
+     {
+      "from": "tn",
+      "to": "bn"
+     },
+     {
+      "from": "tn",
+      "to": "ss"
+     },
+     {
+      "from": "tn",
+      "to": "ct"
+     }
+    ],
+    "note": "utime + stime, read twice, half a second apart"
+   }
+  ]
+ },
+ {
+  "after": "Tested on calber with two CPU-bound jobs started",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Busy now: two jobs at 102%",
+    "caption": "Two CPU-bound jobs started over SSH from the Mac each read 102% of a core, measured over half a second.",
+    "unit": "% of a core",
+    "bars": [
+     {
+      "label": "bash -c loop",
+      "value": 102
+     },
+     {
+      "label": "yes",
+      "value": 102
+     }
+    ],
+    "ref": {
+     "value": 100,
+     "label": "one core"
+    }
+   }
+  ]
+ },
+ {
+  "after": "**Silence is not a stop, and a stop is not silence.**",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "When the screen is silent",
+    "caption": "Both silences are answered the same way: say what is happening, keep a log, and when unsure, measure the machine before concluding.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "a",
+      "label": "Say what is happening",
+      "kind": "action"
+     },
+     {
+      "id": "b",
+      "label": "Keep a log",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "Measure the machine",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "a"
+     },
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "e"
+     }
+    ],
+    "note": "Bytes received, packages fetched: then conclude"
+   }
+  ]
+ },
+ {
+  "after": "**Toward a fleet verb.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why orrery cannot see it",
+    "caption": "The node is Ubuntu, so it is not in copal fleet state and orrery cannot see it; the script is run by hand over SSH.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "The node is Ubuntu"
+     },
+     {
+      "icon": "cross",
+      "label": "Not in fleet state"
+     },
+     {
+      "icon": "eye",
+      "label": "orrery cannot see it"
+     },
+     {
+      "icon": "terminal",
+      "label": "Run by hand, SSH"
+     }
+    ]
+   },
+   {
+    "kind": "state",
+    "title": "From a script to a verb",
+    "caption": "To be a verb of the console, the fleet needs a way to hold a non-Copal node, its address, account and role: a decision for the fleet's design.",
+    "note": "Address, account, role: the fleet's design",
+    "states": [
+     {
+      "id": "a",
+      "label": "Run by hand",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "Fleet holds the node"
+     },
+     {
+      "id": "c",
+      "label": "A console verb",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "28 October 2026. boburner is 192.168.8.113:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "boburner, the second node",
+    "caption": "boburner is a Ryzen 7 3700X with 31 GB and a GTX 1070 Ti, an Ubuntu 24.04 desktop with a ZFS pool and VirtualBox.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "Ryzen 7 3700X, 31 GB"
+     },
+     {
+      "icon": "gpu",
+      "label": "GTX 1070 Ti, Pascal"
+     },
+     {
+      "icon": "disk",
+      "label": "ZFS pool Hexamir"
+     },
+     {
+      "icon": "box",
+      "label": "VirtualBox"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "It came with Ubuntu's 535 driver and was months behind.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How boburner came",
+    "caption": "boburner came with Ubuntu's 535 driver and was months behind.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "boburner"
+     },
+     {
+      "icon": "gpu",
+      "label": "Ubuntu's 535 driver"
+     },
+     {
+      "icon": "clock",
+      "label": "Months behind"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**1. The upgrade that would not finish.**",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "Why it stays on 6.8",
+    "caption": "zfs-dkms 2.2.2 does not configure on the 7.0 kernel and virtualbox-dkms 7.0.16 does not build, so a machine whose pool and VMs need them stays on 6.8, with linux-generic 6.8.0-147.",
+    "note": "zfs-dkms 2.2.2, virtualbox-dkms 7.0.16; no dist-upgrade",
+    "parts": [
+     {
+      "id": "pv",
+      "label": "ZFS pool and VMs"
+     },
+     {
+      "id": "dk",
+      "label": "DKMS modules"
+     },
+     {
+      "id": "k7",
+      "label": "HWE 7.0: fails"
+     },
+     {
+      "id": "k6",
+      "label": "6.8.0-147: kept"
+     }
+    ],
+    "links": [
+     {
+      "from": "pv",
+      "to": "dk"
+     },
+     {
+      "from": "dk",
+      "to": "k7"
+     },
+     {
+      "from": "dk",
+      "to": "k6"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**2. The driver: 535 is now a name for 580.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "535 is now a name for 580",
+    "caption": "Ubuntu's four 535 packages are now transitional, each depending on its 580 counterpart, so installing them gave driver 580.178.04 with Ubuntu's signed module for 6.8.0-147.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Four 535 names"
+     },
+     {
+      "icon": "arrow",
+      "label": "Each depends on 580"
+     },
+     {
+      "icon": "gpu",
+      "label": "Driver 580.178.04"
+     },
+     {
+      "icon": "shield",
+      "label": "Signed module, 6.8.0-147"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "This is the desktop 580 branch, not calber's",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "One driver version, two branches",
+    "caption": "boburner has the desktop 580 branch and calber the 580-server; both are the same driver version, from Ubuntu's archive.",
+    "note": "Both: 580.178.04",
+    "parts": [
+     {
+      "id": "ar",
+      "label": "Ubuntu's archive"
+     },
+     {
+      "id": "dk",
+      "label": "580, desktop"
+     },
+     {
+      "id": "sv",
+      "label": "580-server"
+     },
+     {
+      "id": "bo",
+      "label": "boburner"
+     },
+     {
+      "id": "ca",
+      "label": "calber"
+     }
+    ],
+    "links": [
+     {
+      "from": "ar",
+      "to": "dk"
+     },
+     {
+      "from": "ar",
+      "to": "sv"
+     },
+     {
+      "from": "dk",
+      "to": "bo"
+     },
+     {
+      "from": "sv",
+      "to": "ca"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "Rebuilt for 6.8.0-147",
+    "caption": "ZFS and VirtualBox rebuilt for 6.8.0-147, and the pool is mounted.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "z",
+      "label": "ZFS rebuilt",
+      "kind": "action"
+     },
+     {
+      "id": "v",
+      "label": "VirtualBox rebuilt",
+      "kind": "action"
+     },
+     {
+      "id": "m",
+      "label": "Pool mounted",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "z"
+     },
+     {
+      "from": "z",
+      "to": "v"
+     },
+     {
+      "from": "v",
+      "to": "m"
+     },
+     {
+      "from": "m",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**4. `cuda-node.sh`: right result, wrong report.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What both runs printed",
+    "caption": "Both runs printed nvidia-smi's 580.178.04 and a correct vector add on 19 SMs, then ended Done with driver 535.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Ran 15:38Z, 15:56Z"
+     },
+     {
+      "icon": "gpu",
+      "label": "nvidia-smi: 580.178.04"
+     },
+     {
+      "icon": "check",
+      "label": "19 SMs: correct"
+     },
+     {
+      "icon": "cross",
+      "label": "Done: driver 535"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What is left behind, harmless.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Left behind, harmless",
+    "caption": "Left behind: the four transitional 535 packages, the module for the fallback kernel 6.8.0-52, config-only entries, and a dkms status warning about zfs.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Four 535 names"
+     },
+     {
+      "icon": "gear",
+      "label": "Module for 6.8.0-52"
+     },
+     {
+      "icon": "document",
+      "label": "rc config entries"
+     },
+     {
+      "icon": "disk",
+      "label": "dkms zfs warning"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "Removing the 535 names",
+    "caption": "To remove the four 535 packages, mark the 580 ones manual first, then purge the 535 names.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "m",
+      "label": "apt-mark manual 580",
+      "kind": "action"
+     },
+     {
+      "id": "p",
+      "label": "Purge the 535 names",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "m"
+     },
+     {
+      "from": "m",
+      "to": "p"
+     },
+     {
+      "from": "p",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ }
+]

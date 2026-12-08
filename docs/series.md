@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 12 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 3 read-alongs are made, 1.6 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 12 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 9 read-alongs are made, 6.1 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 12 in the form, 3 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 12 in the form, 9 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -78,7 +78,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-01 | [The Whole Line](whole-line-lab-report.html) | The fleet | not yet | not yet |  |
 | 2026-11-01 | [Waves, Width and Waiting](waves-lab-report.html) | The brain | not yet | not yet |  |
 | 2026-11-01 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | not yet | not yet |  |
-| 2026-11-01 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | given | 43:22 | expr-voice-5-m; tables sf1; figures am_michael |
+| 2026-11-01 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | given | 38:07 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-11-01 | [A Stale Dial](fortify-lab-report.html) | The brain | not yet | not yet |  |
 | 2026-11-01 | [The Double Report](double-lab-report.html) | The fleet | not yet | not yet |  |
 | 2026-11-01 | [Eight Named Minds](bot-styles-lab-report.html) | The brain | not yet | not yet |  |
@@ -88,14 +88,14 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-10-30 | [Too Many Shots](balance-lab-report.html) | The game | not yet | not yet |  |
 | 2026-10-30 | [Reading a Growing Game Brain](analysis-lab-report.html) | The app | not yet | not yet |  |
 | 2026-10-30 | [Algorhythm](algorhythm-lab-report.html) | The brain | not yet | not yet |  |
-| 2026-10-29 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | given | being made | sm3; tables af_heart; figures nm2 |
+| 2026-10-29 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | given | 46:11 | sm3; tables af_heart; figures nm2 |
 | 2026-10-29 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | given | being made |  |
 | 2026-10-29 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | given | being made |  |
-| 2026-10-29 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | given | being made |  |
-| 2026-10-28 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | given | being made |  |
-| 2026-10-28 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | given | being made |  |
-| 2026-10-28 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | given | being made |  |
-| 2026-10-28 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | given | being made | expr-voice-2-f; tables bm_george; figures af_bella |
+| 2026-10-29 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | given | 39:41 | af_bella; tables sm3; figures af_heart |
+| 2026-10-28 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | given | 33:45 | nm2; tables bf_emma; figures expr-voice-5-m |
+| 2026-10-28 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | given | 36:38 | am_michael; tables expr-voice-2-f; figures bm_george |
+| 2026-10-28 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | given | 55:29 | bf_emma; tables expr-voice-5-m; figures sf1 |
+| 2026-10-28 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | given | 1:03:31 | expr-voice-2-f; tables bm_george; figures af_bella |
 
 ### treadcore
 
@@ -160,9 +160,9 @@ Every report is in exactly one topic, the one it is mostly about.
 | Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | none yet |
 | The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 19 | none yet |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 9 | 17:39 |
-| The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 18 | none yet |
-| The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 16 | 43:22 |
-| The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | none yet |
+| The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 18 | 46:11 |
+| The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 16 | 2:47:02 |
+| The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | 1:40:10 |
 | The house | The fleet as the house's heater: the hearth controller, the room's model and the long soaks. | 7 | none yet |
 | The films and the reports | How every report becomes a film and a read-along: the drawings, the voices, the form. | 6 | 33:25 |
 | Copal Linux | Copal, the Linux the fleet's machines run: its desktop, its installer, its console and its tools. | 24 | none yet |
@@ -252,7 +252,7 @@ The queue, the keeper and the planner: how a room of machines is kept busy, and 
 15. [The Orange Queue](orange-queue-lab-report.html). The Orange Queue: Seven Hours of Dropped Connections, Jobs Left Running Behind, and Three Cards Busy with Nothing. Video: not yet.
 16. [The Screen That Moved by Itself](navigation-lab-report.html). The Screen That Moved by Itself: One Table of Pages, a Navigator Only a Hand Moves, and an Answer That Knows Less No Longer Erasing One That Knew More. Video: not yet.
 17. [Read for Another Session](placement-fleet-lab-report.html). Read for Another Session: Fifteen Placement Reads, Two Fits Caught Out, and a Default the Games Seldom Reach. Video: not yet.
-18. [Shared Storage for the Fleet](storage-lab-report.html). What the fleet's disks and links are, why the links decide, the one way through for each sharing job, and the three NVMe a small Ceph needs. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: being made.
+18. [Shared Storage for the Fleet](storage-lab-report.html). What the fleet's disks and links are, why the links decide, the one way through for each sharing job, and the three NVMe a small Ceph needs. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: 46:11.
 
 ### The machines
 
@@ -269,18 +269,18 @@ The hardware and the systems under it: CUDA, firmware, disks, memory, networks, 
 9. [Every Part's Firmware](firmware-lab-report.html). Every Part's Firmware: a Scan of the Fleet, What Is Current, and How Each Part Is Updated. Video: not yet.
 10. [Alpine CUDA Mode](alpine-cuda-lab-report.html). Alpine CUDA Mode: an RTX 4060 Ti under Copal's Alpine, NVIDIA's Open Module Compiled on the Machine, CUDA 12.9 in a glibc Sandbox. Video: not yet.
 11. [Two Worlds on One Kernel](cuda-shim-lab-report.html). Two Worlds on One Kernel: CUDA 12.9 on Alpine Linux through an Ubuntu Shim of glibc, and What It Is For. Video: not yet.
-12. [Making calber a CUDA Node over SSH](cuda-node-lab-report.html). How one script, run over SSH, made a GTX 1080 Ti machine on Ubuntu 24.04 a CUDA node, and why each version was held back for a Pascal card. Watch first: [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md), [Writing a Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md). Video: being made.
-13. [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html). Why calber's GTX 1080 Ti runs Ubuntu 24.04, driver 580 and CUDA 12.9 rather than the newest, how each is held, and what Nix could pin. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html). Video: being made.
-14. [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). How two locked-down Copal machines let the Mac in through the one machine they trusted, and the three faults in orrery their joining exposed and fixed. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Lab report](treadcore/lab-report-fleet.html). Video: being made.
+12. [Making calber a CUDA Node over SSH](cuda-node-lab-report.html). How one script, run over SSH, made a GTX 1080 Ti machine on Ubuntu 24.04 a CUDA node, and why each version was held back for a Pascal card. Watch first: [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md), [Writing a Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md). Video: 55:29.
+13. [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html). Why calber's GTX 1080 Ti runs Ubuntu 24.04, driver 580 and CUDA 12.9 rather than the newest, how each is held, and what Nix could pin. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html). Video: 33:45.
+14. [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). How two locked-down Copal machines let the Mac in through the one machine they trusted, and the three faults in orrery their joining exposed and fixed. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Lab report](treadcore/lab-report-fleet.html). Video: 39:41.
 15. [One Source for Two CUDAs](cuda-hybrid-lab-report.html). How one crucible source and one Makefile serve the fleet's Pascal cards on CUDA 12.9 and a new Ada card on CUDA 13, and why a Mac with no NVIDIA card can prove the CUDA 13 build. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html). Video: being made.
-16. [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html). How a dead clock battery sent one machine back to 2012, and how an expired certificate made three machines turn the Mac away. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html), [Commanding the Fleet](fleet-orchestration-lab-report.html). Video: 43:22.
+16. [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html). How a dead clock battery sent one machine back to 2012, and how an expired certificate made three machines turn the Mac away. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html), [Commanding the Fleet](fleet-orchestration-lab-report.html). Video: 38:07.
 
 ### The app
 
 Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames.
 
-1. [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html). How two command-line programs became Mac applications with their own icons and an ad-hoc signature, and how far that signature reaches. Video: being made.
-2. [From Cargo to a Mac Application](appkit-gui-lab-report.html). How a Rust program with no crates opens a native AppKit window, runs its own loop, becomes a signed Mac application, and why every turn of its loop needs an autorelease pool. Watch first: [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html). Video: being made.
+1. [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html). How two command-line programs became Mac applications with their own icons and an ad-hoc signature, and how far that signature reaches. Video: 36:38.
+2. [From Cargo to a Mac Application](appkit-gui-lab-report.html). How a Rust program with no crates opens a native AppKit window, runs its own loop, becomes a signed Mac application, and why every turn of its loop needs an autorelease pool. Watch first: [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html). Video: 1:03:31.
 3. [Reading a Growing Game Brain](analysis-lab-report.html). Reading a Growing Game Brain: Terrain, Spectrum, Matrix and Sensor Views of a Fleet's Search. Video: not yet.
 4. [The Nets Explorer](nets-lab-report.html). The Nets Explorer: Every Learned Net, Where It Has Been, and a Vault That Keeps Only on Request. Video: not yet.
 5. [The Same Application Tomorrow](local-signing-lab-report.html). The Same Application Tomorrow: a Signing Identity of Orrery's Own, the Binary as the Bundle's Executable, and Why macOS Called Every Machine Unreachable. Video: not yet.
@@ -407,8 +407,8 @@ Each report comes after every report it names as *watch first*; among those free
 | 56 | [Every Part's Firmware](firmware-lab-report.html) | The machines | orrery | 2026-11-08 |  | not yet |
 | 57 | [Alpine CUDA Mode](alpine-cuda-lab-report.html) | The machines | orrery | 2026-12-04 |  | not yet |
 | 58 | [Two Worlds on One Kernel](cuda-shim-lab-report.html) | The machines | orrery | 2026-12-04 |  | not yet |
-| 59 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | being made |
-| 60 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 59 | being made |
+| 59 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | 36:38 |
+| 60 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 59 | 1:03:31 |
 | 61 | [Reading a Growing Game Brain](analysis-lab-report.html) | The app | orrery | 2026-10-30 |  | not yet |
 | 62 | [The Nets Explorer](nets-lab-report.html) | The app | orrery | 2026-11-03 |  | not yet |
 | 63 | [The Same Application Tomorrow](local-signing-lab-report.html) | The app | orrery | 2026-11-18 |  | not yet |
@@ -442,12 +442,12 @@ Each report comes after every report it names as *watch first*; among those free
 | 91 | [Writing a Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
 | 92 | [The Console on a Screen That Is Not There](https://github.com/copallinux/copal/blob/main/docs/console-wrong-screen-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
 | 93 | [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
-| 94 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | orrery | 2026-10-28 | 93, 91 | being made |
-| 95 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | orrery | 2026-10-28 | 94 | being made |
-| 96 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | orrery | 2026-10-29 | 94, 31 | being made |
-| 97 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | orrery | 2026-10-29 | 96 | being made |
+| 94 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | orrery | 2026-10-28 | 93, 91 | 55:29 |
+| 95 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | orrery | 2026-10-28 | 94 | 33:45 |
+| 96 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | orrery | 2026-10-29 | 94, 31 | 39:41 |
+| 97 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | orrery | 2026-10-29 | 96 | 46:11 |
 | 98 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | orrery | 2026-10-29 | 94, 95 | being made |
-| 99 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | orrery | 2026-11-01 | 96, 34 | 43:22 |
+| 99 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | orrery | 2026-11-01 | 96, 34 | 38:07 |
 | 100 | [Two Machines Called Saskatchewan](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
 | 101 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md) | Copal Linux | copal | 2026-11-30 |  | not yet |
 | 102 | [Giving Hyprland the Host's GPU on Alpine](https://github.com/copallinux/copal/blob/main/docs/virgl-hyprland-lab-report.md) | Copal Linux | copal | 2026-11-30 |  | not yet |

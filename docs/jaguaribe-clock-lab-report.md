@@ -100,6 +100,12 @@ Everything was read as the ordinary user, with no change to the machine:
 times under `/etc` and `~/.fleet-queue`, `/proc/stat`, and the queue's `events.jsonl`. The
 other machines' logs and `ssh -V` were read for comparison.
 
+<!-- form:g1 -->
+
+!html(jaguaribe-clock/form/g1.html)
+
+<!-- /form:g1 -->
+
 <!-- form:b2 -->
 
 !html(jaguaribe-clock/form/b2.html)
@@ -147,8 +153,32 @@ router's leases were refused by this session's permission system and not attempt
 
 <!-- /form:s4 -->
 
+<!-- form:g2 -->
+
+!html(jaguaribe-clock/form/g2.html)
+
+<!-- /form:g2 -->
+
+<!-- form:g3 -->
+
+!html(jaguaribe-clock/form/g3.html)
+
+<!-- /form:g3 -->
+
+<!-- form:g4 -->
+
+!html(jaguaribe-clock/form/g4.html)
+
+<!-- /form:g4 -->
+
 The date the clock fell back to is the BIOS's own build date. That is the usual sign of a chip
 that lost its contents.
+
+<!-- form:g5 -->
+
+!html(jaguaribe-clock/form/g5.html)
+
+<!-- /form:g5 -->
 
 <!-- form:b3 -->
 
@@ -158,6 +188,12 @@ that lost its contents.
 
 Files under `/etc` carry two wrong dates: 15 November 2012 at 16:46 PST, and 16 November at
 07:03 PST. So there were **two boots on the wrong clock**, about 14 h 18 min apart.
+
+<!-- form:g6 -->
+
+!html(jaguaribe-clock/form/g6.html)
+
+<!-- /form:g6 -->
 
 ### B. A probable timeline
 
@@ -179,10 +215,34 @@ Files under `/etc` carry two wrong dates: 15 November 2012 at 16:46 PST, and 16 
 
 <!-- /form:s5 -->
 
+<!-- form:g7 -->
+
+!html(jaguaribe-clock/form/g7.html)
+
+<!-- /form:g7 -->
+
+<!-- form:g8 -->
+
+!html(jaguaribe-clock/form/g8.html)
+
+<!-- /form:g8 -->
+
+<!-- form:g9 -->
+
+!html(jaguaribe-clock/form/g9.html)
+
+<!-- /form:g9 -->
+
 The inferred times count back from the measured boot, and assume the chip ran steadily. saskatchewan
 also booted about 16:52, which fits but does not prove it. Why the 17:38 boot never answered the
 keeper is unknown: its logs died with it. A BIOS waiting for a key at a CMOS error, which is
 what Paul saw, would explain the hours after it. It does not explain that boot itself.
+
+<!-- form:g10 -->
+
+!html(jaguaribe-clock/form/g10.html)
+
+<!-- /form:g10 -->
 
 ### C. What the wrong clock can break
 
@@ -213,7 +273,19 @@ files in `/etc` keep 2012 dates, harmlessly, and the build ran after the step.
 
 <!-- /form:s7 -->
 
+<!-- form:g11 -->
+
+!html(jaguaribe-clock/form/g11.html)
+
+<!-- /form:g11 -->
+
 The log lines are exact:
+
+<!-- form:g12 -->
+
+!html(jaguaribe-clock/form/g12.html)
+
+<!-- /form:g12 -->
 
     error: Refusing certificate ID "user@users-iMac.lan" ... Certificate invalid: expired
     drop connection #0 from [192.168.8.143]:60164 ... penalty: failed authentication
@@ -235,7 +307,19 @@ to that time and from then until today:
 | calber | 2 | 1 |
 | boburner | 3 | 0 |
 
+<!-- form:g13 -->
+
+!html(jaguaribe-clock/form/g13.html)
+
+<!-- /form:g13 -->
+
 The windows are about equal in length, though the fleet was stopped for part of each.
+
+<!-- form:g14 -->
+
+!html(jaguaribe-clock/form/g14.html)
+
+<!-- /form:g14 -->
 
 ### E. The false "host back"
 
@@ -276,6 +360,12 @@ off. The health line "every machine answers" at about 07:13 was probably the sam
 
 The queue took jaguaribe back by itself, with no change to any record.
 
+<!-- form:g15 -->
+
+!html(jaguaribe-clock/form/g15.html)
+
+<!-- /form:g15 -->
+
 ## V. What Needs a Person
 
 <!-- form:map5 -->
@@ -298,6 +388,12 @@ The queue took jaguaribe back by itself, with no change to any record.
 
 No `ssh-copy-id` is needed anywhere: the fleet's user key is accepted on every machine read here.
 
+<!-- form:g16 -->
+
+!html(jaguaribe-clock/form/g16.html)
+
+<!-- /form:g16 -->
+
 <!-- form:b5 -->
 
 !html(jaguaribe-clock/form/b5.html)
@@ -305,6 +401,12 @@ No `ssh-copy-id` is needed anywhere: the fleet's user key is accepted on every m
 <!-- /form:b5 -->
 
 Until the battery is in, leave the machine's mains power on, since the chip is kept by standby power.
+
+<!-- form:g17 -->
+
+!html(jaguaribe-clock/form/g17.html)
+
+<!-- /form:g17 -->
 
 ## VI. Limitations
 

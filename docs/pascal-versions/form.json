@@ -515,5 +515,1182 @@
    }
   ],
   "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the loss the probe printed every 50 steps, in the table above, and Fig. T2 a replay of its first and last values, against the test's line at four fifths of the starting loss of 1.0365, about 0.829; the loss is under that line by step 50 and ends 23-fold lower. The report runs no model forward. Its computed figures are the 23-fold fall, 1.0365 ÷ 0.0446, and the matrix product checked against the CPU's."
- }
+ },
+ "sections": [
+  {
+   "heading": "I. Objective",
+   "after": "1. Say, for each layer",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the report sets out to do",
+     "caption": "Section I as a picture: each layer's version and why not the newer, how each is held, and Nix weighed for the build.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Each layer's version"
+      },
+      {
+       "icon": "cross",
+       "label": "Why not the newer"
+      },
+      {
+       "icon": "lock",
+       "label": "How each is held"
+      },
+      {
+       "icon": "box",
+       "label": "Nix for the build"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The road from Section I's objectives",
+     "caption": "UML activity, one level in: the report's road, from the card's evidence through each version, its end and the probe, to Nix.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a Pascal card",
+       "kind": "start",
+       "sub": "GTX 1080 Ti, compute 6.1"
+      },
+      {
+       "id": "ev",
+       "label": "the evidence",
+       "kind": "action",
+       "sub": "Section II"
+      },
+      {
+       "id": "ver",
+       "label": "each layer's version",
+       "kind": "action",
+       "sub": "Section III"
+      },
+      {
+       "id": "end4",
+       "label": "what ends each hold",
+       "kind": "action",
+       "sub": "Section IV"
+      },
+      {
+       "id": "probe",
+       "label": "Burn, measured",
+       "kind": "action",
+       "sub": "Section V: the probe"
+      },
+      {
+       "id": "rec",
+       "label": "recommendations",
+       "kind": "action",
+       "sub": "Section VI"
+      },
+      {
+       "id": "nix",
+       "label": "Nix for the build",
+       "kind": "action",
+       "sub": "Section VII"
+      },
+      {
+       "id": "e",
+       "label": "the open items",
+       "kind": "end",
+       "sub": "Section VIII"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "ev"
+      },
+      {
+       "from": "ev",
+       "to": "ver"
+      },
+      {
+       "from": "ver",
+       "to": "end4"
+      },
+      {
+       "from": "end4",
+       "to": "probe"
+      },
+      {
+       "from": "probe",
+       "to": "rec"
+      },
+      {
+       "from": "rec",
+       "to": "nix"
+      },
+      {
+       "from": "nix",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Why Pascal forces old versions",
+   "after": "| Evidence | Where it came from |",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three doors closed to Pascal, one still open",
+     "caption": "Section II as a picture: driver 590, CUDA 13 and Ubuntu 26.04 each leave Pascal out; Ubuntu 24.04 still has 580 and 12.9.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "590 drops Pascal"
+      },
+      {
+       "icon": "cross",
+       "label": "CUDA 13 skips Pascal"
+      },
+      {
+       "icon": "cross",
+       "label": "26.04: CUDA 13 only"
+      },
+      {
+       "icon": "check",
+       "label": "24.04: 580 and 12.9"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From NVIDIA's notice to Ubuntu 24.04",
+     "caption": "UML activity of Section II: NVIDIA's notice makes 580 and CUDA 12 the last for Pascal; only the 24.04 repository has both.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "GTX 1080 Ti",
+       "kind": "start"
+      },
+      {
+       "id": "n",
+       "label": "NVIDIA's notice",
+       "kind": "action",
+       "sub": "July 2025"
+      },
+      {
+       "id": "d",
+       "label": "580: the last driver",
+       "kind": "action",
+       "sub": "590 drops Pascal"
+      },
+      {
+       "id": "c",
+       "label": "CUDA 12: the last",
+       "kind": "action",
+       "sub": "13 skips Pascal"
+      },
+      {
+       "id": "r26",
+       "label": "26.04's repository",
+       "kind": "action",
+       "sub": "CUDA 13; no drivers"
+      },
+      {
+       "id": "r24",
+       "label": "24.04's repository",
+       "kind": "action",
+       "sub": "580 and 12-9"
+      },
+      {
+       "id": "e",
+       "label": "24.04, 580, CUDA 12.9",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "r26"
+      },
+      {
+       "from": "r26",
+       "to": "r24"
+      },
+      {
+       "from": "r24",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The versions, layer by layer",
+   "after": "`ubuntu-drivers` recommends",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "calber's layers, each at its version",
+     "caption": "UML components of Section III: calber's layers from Ubuntu to Burn, each at the version it runs, down to the card.",
+     "system": "calber",
+     "parts": [
+      {
+       "id": "os",
+       "label": "Ubuntu 24.04.5",
+       "sub": "LTS, not 26.04.1"
+      },
+      {
+       "id": "kern",
+       "label": "Kernel 7.0.0-38",
+       "sub": "24.04's HWE kernel"
+      },
+      {
+       "id": "drv",
+       "label": "Driver 580",
+       "sub": "580.178.04"
+      },
+      {
+       "id": "cuda",
+       "label": "CUDA 12.9.2",
+       "sub": "nvcc 12.9.86"
+      },
+      {
+       "id": "rust",
+       "label": "Rust 1.99.1",
+       "sub": "rustup, user's"
+      },
+      {
+       "id": "burn",
+       "label": "Burn 0.22.1",
+       "sub": "CubeCL 0.11.3"
+      },
+      {
+       "id": "gpu",
+       "label": "GTX 1080 Ti",
+       "sub": "sm_61"
+      }
+     ],
+     "links": [
+      {
+       "from": "os",
+       "to": "kern",
+       "label": "HWE"
+      },
+      {
+       "from": "kern",
+       "to": "drv",
+       "label": "signed module"
+      },
+      {
+       "from": "drv",
+       "to": "gpu",
+       "label": "runs"
+      },
+      {
+       "from": "cuda",
+       "to": "drv",
+       "label": "needs"
+      },
+      {
+       "from": "burn",
+       "to": "cuda",
+       "label": "NVRTC"
+      },
+      {
+       "from": "rust",
+       "to": "burn",
+       "label": "builds"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Why not the 470 ubuntu-drivers recommends",
+     "caption": "UML activity of Section III's last paragraph: ubuntu-drivers recommends 470, an older series; 580 is newer, Pascal's, and what CUDA 12.9 needs.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "ubuntu-drivers",
+       "kind": "start",
+       "sub": "for the GTX 1080 Ti"
+      },
+      {
+       "id": "r",
+       "label": "recommends 470",
+       "kind": "action",
+       "sub": "nvidia-driver-470"
+      },
+      {
+       "id": "o",
+       "label": "an older series",
+       "kind": "action",
+       "sub": "not taken"
+      },
+      {
+       "id": "n",
+       "label": "580: newer, for Pascal",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "CUDA 12.9 needs it",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "580 kept, not 470",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "o"
+      },
+      {
+       "from": "o",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. What ends each hold",
+   "after": "- **Driver 580:**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What ends each hold",
+     "caption": "Section IV as a picture: 580's security updates, 24.04's support to April 2029, CUDA 13 libraries, and a Turing card.",
+     "panels": [
+      {
+       "icon": "shield",
+       "label": "580: a security question"
+      },
+      {
+       "icon": "clock",
+       "label": "24.04: to April 2029"
+      },
+      {
+       "icon": "code",
+       "label": "CUDA 13 libraries"
+      },
+      {
+       "icon": "gpu",
+       "label": "Turing lifts every hold"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The holds, and what moves them",
+     "caption": "UML state machine of Section IV: from held, what moves calber: 580's end, a CUDA 13 library, April 2029, or a Turing card.",
+     "states": [
+      {
+       "id": "held",
+       "label": "Held: 24.04, 580, 12.9",
+       "initial": true
+      },
+      {
+       "id": "sec",
+       "label": "A security question"
+      },
+      {
+       "id": "lib",
+       "label": "Hold that library too"
+      },
+      {
+       "id": "eol",
+       "label": "Standard support ends"
+      },
+      {
+       "id": "free",
+       "label": "Every hold lifted",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "held",
+       "to": "sec",
+       "label": "580's updates stop"
+      },
+      {
+       "from": "held",
+       "to": "lib",
+       "label": "needs CUDA 13"
+      },
+      {
+       "from": "held",
+       "to": "eol",
+       "label": "April 2029"
+      },
+      {
+       "from": "held",
+       "to": "free",
+       "label": "compute ≥ 7.5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Burn on Pascal: the probe",
+   "after": "```\nmatmul 256x256",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The probe's two tests, and their bars",
+     "caption": "UML activity of Section V: the product checked against the CPU, then 200 Adam steps; both passed, so no fallback was needed.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "burnprobe on calber",
+       "kind": "start"
+      },
+      {
+       "id": "mm",
+       "label": "matmul 256 × 256",
+       "kind": "action",
+       "sub": "GPU against CPU"
+      },
+      {
+       "id": "adam",
+       "label": "200 Adam steps",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "both tests pass?",
+       "kind": "decision"
+      },
+      {
+       "id": "ok",
+       "label": "runs and learns",
+       "kind": "action",
+       "sub": "23-fold"
+      },
+      {
+       "id": "alt",
+       "label": "older Burn, newer card",
+       "kind": "action",
+       "sub": "had it failed"
+      },
+      {
+       "id": "e",
+       "label": "verdict",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "mm"
+      },
+      {
+       "from": "mm",
+       "to": "adam"
+      },
+      {
+       "from": "adam",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "ok",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "alt",
+       "label": "no"
+      },
+      {
+       "from": "ok",
+       "to": "e"
+      },
+      {
+       "from": "alt",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Burn on Pascal: the probe",
+   "after": "- **Burn 0.22 changed its API.**",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The probe's life, from first draft to exit",
+     "caption": "UML state machine of Section V's lessons: the probe failed on Burn's old API, ran once rewritten, and panicked harmlessly at exit.",
+     "states": [
+      {
+       "id": "draft",
+       "label": "Written for old API",
+       "initial": true
+      },
+      {
+       "id": "fail",
+       "label": "Did not compile"
+      },
+      {
+       "id": "new",
+       "label": "Rewritten from 0.22"
+      },
+      {
+       "id": "ran",
+       "label": "Ran: ok, learning"
+      },
+      {
+       "id": "exit",
+       "label": "Exit 0, 8 panics",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "draft",
+       "to": "fail"
+      },
+      {
+       "from": "fail",
+       "to": "new"
+      },
+      {
+       "from": "new",
+       "to": "ran"
+      },
+      {
+       "from": "ran",
+       "to": "exit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Recommendations",
+   "after": "1. **Turn off the release upgrade prompt**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three recommendations for calber",
+     "caption": "Section VI as a picture: turn the release prompt off, never install the unversioned cuda packages, and record versions beside results.",
+     "panels": [
+      {
+       "icon": "power",
+       "label": "Release prompt off"
+      },
+      {
+       "icon": "cross",
+       "label": "No unversioned cuda"
+      },
+      {
+       "icon": "document",
+       "label": "Versions beside results"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "What the first two recommendations prevent",
+     "caption": "UML state machine of Section VI: a release upgrade or the unversioned cuda package leads to CUDA 13; the two rules keep it held.",
+     "states": [
+      {
+       "id": "held",
+       "label": "24.04, CUDA 12.9",
+       "initial": true
+      },
+      {
+       "id": "up",
+       "label": "Ubuntu 26.04"
+      },
+      {
+       "id": "c13",
+       "label": "CUDA 13, no Pascal",
+       "final": true
+      },
+      {
+       "id": "safe",
+       "label": "Held, as meant",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "held",
+       "to": "up",
+       "label": "release upgrade"
+      },
+      {
+       "from": "up",
+       "to": "c13",
+       "label": "CUDA 13 only"
+      },
+      {
+       "from": "held",
+       "to": "c13",
+       "label": "unversioned cuda"
+      },
+      {
+       "from": "held",
+       "to": "safe",
+       "label": "Prompt=never, 12-9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Nix: pinning the build dependencies",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Nix beside the host",
+     "caption": "Section VII as a picture: a flake in the repository, locked to one nixpkgs commit, its store beside apt; the driver stays the host's.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "flake.nix in the repo"
+      },
+      {
+       "icon": "lock",
+       "label": "flake.lock: one commit"
+      },
+      {
+       "icon": "box",
+       "label": "/nix/store beside apt"
+      },
+      {
+       "icon": "server",
+       "label": "The driver: the host's"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who would use a flake, and for what",
+     "caption": "UML use cases of Section VII: treadcore pins its toolchain and rebuilds results; calber, the Mac and a fleet node get the same shell.",
+     "system": "a flake for the GPU crate",
+     "actors": [
+      {
+       "id": "tc",
+       "label": "treadcore",
+       "side": "left"
+      },
+      {
+       "id": "calber",
+       "label": "calber",
+       "side": "right"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "side": "right"
+      },
+      {
+       "id": "node",
+       "label": "a fleet node",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "pin",
+       "label": "Pin the toolchain"
+      },
+      {
+       "id": "rebuild",
+       "label": "Rebuild a result"
+      },
+      {
+       "id": "old",
+       "label": "Keep CUDA 12 later"
+      },
+      {
+       "id": "same",
+       "label": "Same shell everywhere"
+      }
+     ],
+     "links": [
+      [
+       "tc",
+       "pin"
+      ],
+      [
+       "tc",
+       "rebuild"
+      ],
+      [
+       "calber",
+       "same"
+      ],
+      [
+       "mac",
+       "same"
+      ],
+      [
+       "node",
+       "same"
+      ],
+      [
+       "calber",
+       "old"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What it would pin, and what it cannot",
+   "after": "| | Nix can pin it | Why |",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What Nix pins, and what stays the host's",
+     "caption": "UML components of the first subsection: the lock pins Rust and CUDA's toolkit; libcuda and the module stay the host's, matched exactly.",
+     "system": "a Nix shell on Ubuntu",
+     "parts": [
+      {
+       "id": "lock",
+       "label": "flake.lock",
+       "sub": "one nixpkgs commit"
+      },
+      {
+       "id": "rust",
+       "label": "Rust toolchain",
+       "sub": "cargo, pkg-config"
+      },
+      {
+       "id": "cuda",
+       "label": "cudaPackages_12_x",
+       "sub": "nvcc, cudart, nvrtc"
+      },
+      {
+       "id": "wrap",
+       "label": "a wrapper",
+       "sub": "such as nixGL"
+      },
+      {
+       "id": "libcuda",
+       "label": "libcuda.so",
+       "sub": "the host's"
+      },
+      {
+       "id": "mod",
+       "label": "kernel module",
+       "sub": "Ubuntu's 580-server"
+      }
+     ],
+     "links": [
+      {
+       "from": "lock",
+       "to": "rust",
+       "label": "pins"
+      },
+      {
+       "from": "lock",
+       "to": "cuda",
+       "label": "pins"
+      },
+      {
+       "from": "cuda",
+       "to": "wrap",
+       "label": "finds the driver"
+      },
+      {
+       "from": "wrap",
+       "to": "libcuda",
+       "label": "points at"
+      },
+      {
+       "from": "libcuda",
+       "to": "mod",
+       "label": "matches"
+      }
+     ],
+     "formulas": [
+      [
+       "allowUnfree = true; cudaSupport = true",
+       "both set, since nixpkgs' CUDA is unfree"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Flake or `nix shell`",
+   "after": "| | `nix shell` / `nix-shell -p ...`",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Flake or nix shell: which, and when",
+     "caption": "UML activity of the second subsection: nix shell for trying something once; a locked flake and nix develop for one toolchain everywhere.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a build need",
+       "kind": "start"
+      },
+      {
+       "id": "q",
+       "label": "trying it once?",
+       "kind": "decision"
+      },
+      {
+       "id": "sh",
+       "label": "nix shell -p ...",
+       "kind": "action",
+       "sub": "machine's nixpkgs"
+      },
+      {
+       "id": "fl",
+       "label": "a locked flake",
+       "kind": "action",
+       "sub": "flake.lock in git"
+      },
+      {
+       "id": "dv",
+       "label": "nix develop",
+       "kind": "action",
+       "sub": "on every machine"
+      },
+      {
+       "id": "e",
+       "label": "the toolchain to use",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "sh",
+       "label": "yes"
+      },
+      {
+       "from": "q",
+       "to": "fl",
+       "label": "no: a project"
+      },
+      {
+       "from": "fl",
+       "to": "dv"
+      },
+      {
+       "from": "sh",
+       "to": "e",
+       "label": "for now"
+      },
+      {
+       "from": "dv",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Why it fits this project",
+   "after": "- **It is the census's own rule",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Why a lock fits: the census's own rule",
+     "caption": "UML components of the third subsection: a result names its census binary and its flake.lock; the store sits beside Ubuntu's driver.",
+     "system": "treadcore and calber",
+     "parts": [
+      {
+       "id": "res",
+       "label": "a result",
+       "sub": "its commit"
+      },
+      {
+       "id": "bin",
+       "label": "census binary",
+       "sub": "frozen by treadcore"
+      },
+      {
+       "id": "lock",
+       "label": "flake.lock",
+       "sub": "toolchain, frozen"
+      },
+      {
+       "id": "store",
+       "label": "/nix/store",
+       "sub": "can be removed"
+      },
+      {
+       "id": "drv",
+       "label": "Ubuntu's driver",
+       "sub": "held as in III"
+      }
+     ],
+     "links": [
+      {
+       "from": "res",
+       "to": "bin",
+       "label": "names"
+      },
+      {
+       "from": "res",
+       "to": "lock",
+       "label": "names"
+      },
+      {
+       "from": "lock",
+       "to": "store",
+       "label": "fills"
+      },
+      {
+       "from": "store",
+       "to": "drv",
+       "label": "beside it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Costs",
+   "after": "- Nix's store is large",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Nix would cost",
+     "caption": "The fourth subsection as a picture: a large store, gigabytes at first, unfree CUDA, names checked at the pin, and the driver outside.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "A large store"
+      },
+      {
+       "icon": "cloud",
+       "label": "Gigabytes at first"
+      },
+      {
+       "icon": "lock",
+       "label": "Unfree CUDA, NVIDIA's"
+      },
+      {
+       "icon": "search",
+       "label": "Check the pinned commit"
+      },
+      {
+       "icon": "wrench",
+       "label": "The driver, still outside"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Proposed experiment",
+   "after": "A `flake.nix` for treadcore's GPU crate",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The proposed experiment, in order",
+     "caption": "UML sequence of the last subsection: the flake and the host's driver meet in nix develop on calber; the probe's result must match.",
+     "lifelines": [
+      {
+       "id": "flake",
+       "label": "flake.nix"
+      },
+      {
+       "id": "dev",
+       "label": "nix develop"
+      },
+      {
+       "id": "host",
+       "label": "host driver libs"
+      },
+      {
+       "id": "probe",
+       "label": "the Burn probe"
+      },
+      {
+       "id": "gpu",
+       "label": "the GPU work"
+      }
+     ],
+     "messages": [
+      {
+       "from": "flake",
+       "to": "dev",
+       "label": "Rust, cudaPackages_12_x"
+      },
+      {
+       "from": "host",
+       "to": "dev",
+       "label": "driver libraries in"
+      },
+      {
+       "from": "dev",
+       "to": "probe",
+       "label": "build the same program"
+      },
+      {
+       "from": "probe",
+       "to": "dev",
+       "label": "must match the probe",
+       "reply": true
+      },
+      {
+       "from": "dev",
+       "to": "gpu",
+       "label": "if it does: built so"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Open items",
+   "after": "1. Done: the Burn probe (V).",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four open items, one done",
+     "caption": "Section VIII as a picture: the Burn probe is done; the prompt, the Nix experiment and the exit noise are open.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Burn probe: done"
+      },
+      {
+       "icon": "power",
+       "label": "Prompt off: open"
+      },
+      {
+       "icon": "box",
+       "label": "Nix experiment: open"
+      },
+      {
+       "icon": "bug",
+       "label": "Exit noise: open"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Where each open item lands",
+     "caption": "UML use cases of Section VIII: the prompt goes off on calber and in cuda-node.sh; the GPU crate takes Nix; the trainer, the exit noise.",
+     "system": "the open items",
+     "actors": [
+      {
+       "id": "calber",
+       "label": "calber",
+       "side": "left"
+      },
+      {
+       "id": "script",
+       "label": "cuda-node.sh",
+       "side": "left"
+      },
+      {
+       "id": "crate",
+       "label": "the GPU crate",
+       "side": "right"
+      },
+      {
+       "id": "trainer",
+       "label": "the trainer",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "pc",
+       "label": "Prompt off on calber"
+      },
+      {
+       "id": "ps",
+       "label": "Prompt off in the script"
+      },
+      {
+       "id": "nix",
+       "label": "The Nix experiment"
+      },
+      {
+       "id": "noise",
+       "label": "Quiet the exit noise"
+      }
+     ],
+     "links": [
+      [
+       "calber",
+       "pc"
+      ],
+      [
+       "script",
+       "ps"
+      ],
+      [
+       "crate",
+       "nix"
+      ],
+      [
+       "trainer",
+       "noise"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "| Layer | On calber |",
+   "done": "every layer, its version and its hold",
+   "next": "the older driver ubuntu-drivers recommends",
+   "icon": "list"
+  },
+  {
+   "after": "1. a 256x256 matrix product",
+   "done": "the probe's two tests and their bars",
+   "next": "what calber printed on 28 October",
+   "icon": "terminal"
+  },
+  {
+   "after": "**Burn 0.22.1 and CubeCL 0.11.3 run on",
+   "done": "Burn 0.22.1 runs and learns on Pascal",
+   "next": "two things learned on the way",
+   "icon": "check"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "a fifth).",
+   "note": "The learned tank's net of this date is 143 → 64 → 64 → 47, with 47 outputs, not 8: treadcore's \"Lab report: from spare cores to the official net\" (28 October 2026), Section VII, stores it as 16,431 numbers. The probe's net has the tank's 143 inputs and two layers of 64, but its last layer holds 64 × 8 weights and 8 biases, 520 numbers, against 64 × 47 and 47, 3,055: 13,896 numbers in all, not 16,431 (the probe's source, tools/burn-probe, ends in a layer of 64 to 8)."
+  }
+ ],
+ "update": "Later work kept every hold and saw one at work. Recommendation 1 and the first half of open item 2 were done the same day, in tools/fleet-login.sh with its cuda role rather than in cuda-node.sh: *A CUDA Node for the Fleet* (28 October) has it set Prompt=never on calber, under a login banner that names what is held and warns against do-release-upgrade. Also on 28 October, treadcore's *From Spare Cores to the Official Net* put the card to training the tank's net and met a limit the probe had not: CubeCL refused a buffer of 3.7 GB, so no single upload goes above 2 million samples. On 29 October, *One Source for Two CUDAs* put Ubuntu 24.04 and 26.04 in one table in tools/cuda-node.sh, reading the card's generation from its PCI ID before any driver: on 26.04 a card older than Turing stops the run, and a newer one takes the 595-server branch and CUDA 13.4. The same day, *Two Copal Machines Join the Fleet* had the daily update hold the NVIDIA packages back on its automatic runs. On 7 November, calber's reports still show driver 580.178.04, \"held on purpose for the Pascal card\" (*F15 on calber*). On 4 December, docs/plan.md records boburner and whitewolf back from a boot on 580.196.07, from 580.178.04: a move within the 580 series, as Section III's hold allows. The same day, *Alpine CUDA Mode* and *Two Worlds on One Kernel* ran CUDA 12.9 under Copal's Alpine on saskatchewan's RTX 4060 Ti, through NVIDIA's open module 595.45.04 and a sandbox of Ubuntu 24.04's glibc, not Nix; so Section VII's \"a Copal node has no NVIDIA driver\" now holds only for a card older than Turing, which the open module refuses. No later report, nor docs/plan.md, takes up the Nix experiment or the CubeCL exit noise."
 }

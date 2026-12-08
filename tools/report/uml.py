@@ -905,15 +905,17 @@ def picture(d, t):
     return frame(d, DRAW[d["kind"]](d, t), t)
 
 
-def render_one(d, out_dir, still=False):
-    """ID.png, the last frame; and ID.mp4, the loop, unless still."""
+def render_one(d, out_dir, still=False, size=None):
+    """ID.png, the last frame; and ID.mp4, the loop, unless still. `size` (w, h) draws the same picture smaller: a
+    paragraph's diagram, shown at half the column, is drawn at 640 by 360 (a quarter of the pixels, the same words)."""
     os.makedirs(out_dir, exist_ok=True)
+    w, h = size or (W, H)
     png = os.path.join(out_dir, d["id"] + ".png")
-    F.render(picture(d, LEN - 0.01), png, W, H)
+    F.render(picture(d, LEN - 0.01), png, w, h)
     if still:
         return png, None
     mp4 = os.path.join(out_dir, d["id"] + ".mp4")
-    F.render_film(lambda t: picture(d, t), LEN, FPS, (W, H), mp4, crf=30)
+    F.render_film(lambda t: picture(d, t), LEN, FPS, (w, h), mp4, crf=30)
     return png, mp4
 
 

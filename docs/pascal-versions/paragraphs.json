@@ -1,0 +1,585 @@
+[
+ {
+  "after": "NVIDIA's **580** driver series is the last for Maxwell",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "What the next version drops",
+    "caption": "NVIDIA's 580 driver series is the last for Maxwell, Pascal and Volta, and 590 drops them; CUDA 12.x is the last toolkit for them.",
+    "note": "NVIDIA's deprecation notice, July 2025",
+    "states": [
+     {
+      "id": "d580",
+      "label": "Driver 580",
+      "initial": true
+     },
+     {
+      "id": "d590",
+      "label": "590: no Pascal",
+      "final": true
+     },
+     {
+      "id": "c12",
+      "label": "CUDA 12.x",
+      "initial": true
+     },
+     {
+      "id": "c13",
+      "label": "CUDA 13: no Pascal",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "d580",
+      "to": "d590",
+      "label": "next series"
+     },
+     {
+      "from": "c12",
+      "to": "c13",
+      "label": "next toolkit"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "nvcc 12.9's own warning",
+    "caption": "On calber, nvcc 12.9 itself warns that offline compilation for architectures prior to sm_75 will be removed in a future release.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "nvcc 12.9 on calber"
+     },
+     {
+      "icon": "document",
+      "label": "Prior to sm_75"
+     },
+     {
+      "icon": "cross",
+      "label": "To be removed"
+     },
+     {
+      "icon": "gpu",
+      "label": "The card: sm_61"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "NVIDIA's apt repository for **Ubuntu 26.04**",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "Two repositories, read 27 October",
+    "caption": "NVIDIA's repository for Ubuntu 26.04 has cuda-toolkit-13-3 and 13-4 only and no drivers; the one for 24.04 has drivers 550 to 580 and CUDA 12.5 to 12.9.",
+    "note": "26.04's repository has no driver packages",
+    "parts": [
+     {
+      "id": "r26",
+      "label": "26.04 repository"
+     },
+     {
+      "id": "r24",
+      "label": "24.04 repository"
+     },
+     {
+      "id": "c13",
+      "label": "CUDA 13.3, 13.4"
+     },
+     {
+      "id": "drv",
+      "label": "Drivers 550 to 580"
+     },
+     {
+      "id": "c12",
+      "label": "CUDA 12.5 to 12.9"
+     }
+    ],
+    "links": [
+     {
+      "from": "r26",
+      "to": "c13"
+     },
+     {
+      "from": "r24",
+      "to": "drv"
+     },
+     {
+      "from": "r24",
+      "to": "c12"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Arch at 590, and Omarchy",
+    "caption": "Arch moved Pascal off its default NVIDIA packages with 590, reported when calber still ran Omarchy, part of why it was replaced.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "calber ran Omarchy"
+     },
+     {
+      "icon": "cross",
+      "label": "590: Pascal off defaults"
+     },
+     {
+      "icon": "loop",
+      "label": "Part of why: replaced"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Ubuntu 24.04.5 LTS** | 26.04.1 LTS",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How the bottom three hold",
+    "caption": "The OS is held by not upgrading, the signed module follows the kernel, and the 580-server branch only ever upgrades within 580, NVIDIA's repository pinned to priority 100.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "24.04: not upgrading"
+     },
+     {
+      "icon": "gear",
+      "label": "Module follows kernel"
+     },
+     {
+      "icon": "lock",
+      "label": "580-server: within 580"
+     },
+     {
+      "icon": "pin",
+      "label": "NVIDIA repo: priority 100"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**12.9.2** (`nvcc` 12.9.86)",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "Who holds the upper layers",
+    "caption": "CUDA 12.9.2 is held by its versioned package, sm_61 by nvcc -arch=native, Rust 1.99.1 by rustup, and Burn 0.22.1 by the probe's Cargo.lock.",
+    "note": "Rust and Burn are the newest; CUDA is held at 12.9",
+    "system": "calber's upper layers",
+    "actors": [
+     {
+      "id": "apt",
+      "label": "apt",
+      "side": "left"
+     },
+     {
+      "id": "nvcc",
+      "label": "nvcc",
+      "side": "left"
+     },
+     {
+      "id": "rustup",
+      "label": "rustup",
+      "side": "right"
+     },
+     {
+      "id": "lock",
+      "label": "Cargo.lock",
+      "side": "right"
+     }
+    ],
+    "cases": [
+     {
+      "id": "cuda",
+      "label": "CUDA 12.9.2"
+     },
+     {
+      "id": "sm",
+      "label": "sm_61 code"
+     },
+     {
+      "id": "rust",
+      "label": "Rust 1.99.1"
+     },
+     {
+      "id": "burn",
+      "label": "Burn 0.22.1"
+     }
+    ],
+    "links": [
+     [
+      "apt",
+      "cuda"
+     ],
+     [
+      "nvcc",
+      "sm"
+     ],
+     [
+      "rustup",
+      "rust"
+     ],
+     [
+      "lock",
+      "burn"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Burn's CUDA backend does not ship precompiled kernels; CubeCL generates",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Kernels made at run time",
+    "caption": "Burn's CUDA backend ships no precompiled kernels: CubeCL generates them at run time, and NVRTC compiles them for the card in front of it.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "No precompiled kernels"
+     },
+     {
+      "icon": "gear",
+      "label": "CubeCL generates them"
+     },
+     {
+      "icon": "wrench",
+      "label": "NVRTC compiles them"
+     },
+     {
+      "icon": "gpu",
+      "label": "For this card: sm_61"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "sm_61: not settled, so measured",
+    "caption": "Whether that path still accepts sm_61 is not something the documentation settles, so it is measured by a Rust program on calber.",
+    "note": "~/code/burnprobe: Burn 0.22.1 with cuda and autodiff",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "docs",
+      "label": "Docs leave it open",
+      "kind": "action"
+     },
+     {
+      "id": "probe",
+      "label": "A Rust probe",
+      "kind": "action"
+     },
+     {
+      "id": "run",
+      "label": "Run it on calber",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "docs"
+     },
+     {
+      "from": "docs",
+      "to": "probe"
+     },
+     {
+      "from": "probe",
+      "to": "run"
+     },
+     {
+      "from": "run",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. a 256x256 matrix product on the GPU, compared with the same product",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Test 1: GPU against CPU",
+    "caption": "Test 1: a 256 × 256 matrix product on the GPU, compared with the same product done on the CPU, is ok if the largest difference is under 1e-3.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "256 × 256 on the GPU"
+     },
+     {
+      "icon": "cpu",
+      "label": "Same on the CPU"
+     },
+     {
+      "icon": "scale",
+      "label": "Largest difference"
+     },
+     {
+      "icon": "check",
+      "label": "Ok if under 1e-3"
+     }
+    ]
+   },
+   {
+    "kind": "component",
+    "title": "Test 2: the probe's net",
+    "caption": "Test 2: 200 Adam steps on a 143 → 64 → 64 → 8 net fitting a fixed random target, learning if the loss falls by more than a fifth.",
+    "note": "200 Adam steps: learning if the loss falls by more than a fifth",
+    "parts": [
+     {
+      "id": "in",
+      "label": "143 inputs"
+     },
+     {
+      "id": "h1",
+      "label": "Layer of 64"
+     },
+     {
+      "id": "h2",
+      "label": "Layer of 64"
+     },
+     {
+      "id": "out",
+      "label": "8 outputs"
+     },
+     {
+      "id": "t",
+      "label": "Fixed random target"
+     }
+    ],
+    "links": [
+     {
+      "from": "in",
+      "to": "h1"
+     },
+     {
+      "from": "h1",
+      "to": "h2"
+     },
+     {
+      "from": "h2",
+      "to": "out"
+     },
+     {
+      "from": "out",
+      "to": "t",
+      "label": "loss"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Burn 0.22.1 and CubeCL 0.11.3 run on `sm_61`.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Burn runs on sm_61",
+    "caption": "Burn 0.22.1 and CubeCL 0.11.3 run on sm_61: the arithmetic agrees with the CPU to 6e-6, and the net cut its loss 23-fold in 200 steps.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Runs on sm_61"
+     },
+     {
+      "icon": "scale",
+      "label": "Within 6e-6 of CPU"
+     },
+     {
+      "icon": "chart",
+      "label": "Loss 23-fold lower"
+     },
+     {
+      "icon": "clock",
+      "label": "200 steps, 4.02 s"
+     }
+    ]
+   },
+   {
+    "kind": "state",
+    "title": "What the 4.02 s includes",
+    "caption": "The 4.02 s includes CubeCL compiling its kernels for the card the first time.",
+    "note": "4.02 s in all, first compiles included",
+    "states": [
+     {
+      "id": "raw",
+      "label": "Kernels not built",
+      "initial": true
+     },
+     {
+      "id": "built",
+      "label": "Compiled for the card"
+     },
+     {
+      "id": "done",
+      "label": "200 steps done",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "raw",
+      "to": "built",
+      "label": "first time only"
+     },
+     {
+      "from": "built",
+      "to": "done",
+      "label": "200 Adam steps"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Had it failed, the alternatives were weaker than expected",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Had the probe failed",
+    "caption": "Had it failed, the alternatives were weaker than expected: Burn 0.22.0 deprecated its LibTorch backend, leaving an older Burn and CubeCL pinned, or a newer card.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Had it failed"
+     },
+     {
+      "icon": "document",
+      "label": "LibTorch: deprecated"
+     },
+     {
+      "icon": "pin",
+      "label": "Older Burn, pinned"
+     },
+     {
+      "icon": "gpu",
+      "label": "Or a newer card"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "CUDA toolkit pieces (`nvcc`, `cudart`, `nvrtc`, cuBLAS)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "CUDA in nixpkgs is unfree",
+    "caption": "nixpkgs packages NVIDIA's redistributable CUDA by version, a cudaPackages_12_x set; it is unfree, so allowUnfree and cudaSupport must be set.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "NVIDIA's redistributable CUDA"
+     },
+     {
+      "icon": "list",
+      "label": "cudaPackages_12_x"
+     },
+     {
+      "icon": "key",
+      "label": "Set allowUnfree"
+     },
+     {
+      "icon": "gear",
+      "label": "Set cudaSupport"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "libcuda comes from the host",
+    "caption": "The user-space driver must match the loaded kernel module exactly, so a Nix shell on a non-NixOS host is pointed at the host's driver libraries.",
+    "note": "it must match the loaded kernel module exactly",
+    "steps": [
+     {
+      "id": "s",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "sh",
+      "label": "Nix shell on Ubuntu",
+      "kind": "action"
+     },
+     {
+      "id": "w",
+      "label": "nixGL or LD_LIBRARY_PATH",
+      "kind": "action"
+     },
+     {
+      "id": "h",
+      "label": "The host's libcuda.so",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "sh"
+     },
+     {
+      "from": "sh",
+      "to": "w"
+     },
+     {
+      "from": "w",
+      "to": "h"
+     },
+     {
+      "from": "h",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "a shell with the named packages, for now",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "For now, or locked in git",
+    "caption": "nix shell gives the named packages for now, pinned to whatever nixpkgs the machine has; a flake pins one nixpkgs commit in flake.lock, the same on every machine.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "nix shell: for now"
+     },
+     {
+      "icon": "cross",
+      "label": "Machine's own nixpkgs"
+     },
+     {
+      "icon": "lock",
+      "label": "Flake: one commit"
+     },
+     {
+      "icon": "check",
+      "label": "Same on every machine"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,2524 @@
+[
+ {
+  "after": "Write a lab report about making orrery a Mac kit GUI",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The report Paul asked for",
+    "caption": "Paul asked for sample code, enough to start an example project, taught in sections, with a working structure and architecture, as an IEEE lab report.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Sample code to start"
+     },
+     {
+      "icon": "book",
+      "label": "Taught in sections"
+     },
+     {
+      "icon": "gear",
+      "label": "A working structure"
+     },
+     {
+      "icon": "document",
+      "label": "Lab report, IEEE"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "From Cargo to a launcher",
+    "caption": "Paul asked for the procedure of a Rust application, from Cargo to a Mac kit GUI with an application launcher.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "Cargo",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "A Mac kit GUI",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "An app launcher",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ],
+    "note": "A Rust application, from Cargo to a launcher"
+   }
+  ]
+ },
+ {
+  "after": "Xcode itself is not needed",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The tools, and no Xcode",
+    "caption": "Apple's Command Line Tools give the linker, the SDK's frameworks and codesign, Xcode itself is not needed, and sips, iconutil and PlistBuddy make the icon.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Command Line Tools"
+     },
+     {
+      "icon": "cross",
+      "label": "Xcode not needed"
+     },
+     {
+      "icon": "star",
+      "label": "Icon: sips, iconutil, PlistBuddy"
+     },
+     {
+      "icon": "lock",
+      "label": "Signature: codesign, spctl"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "orrery and orbit keep the first two",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two kept, one replaced",
+    "caption": "orrery and orbit keep NSApplication and their NSWindow, and replace the third connection, the event loop, with their own (Section III-E).",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "NSApplication: kept"
+     },
+     {
+      "icon": "check",
+      "label": "NSWindow: kept"
+     },
+     {
+      "icon": "cross",
+      "label": "[NSApp run]: replaced"
+     },
+     {
+      "icon": "loop",
+      "label": "Their own loop"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "is how Finder and the Dock know the process",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "Bundle or terminal: one window",
+    "caption": "The .app bundle is how Finder and the Dock know the process as an application; run from a terminal, the same binary opens the same window.",
+    "system": "the same binary",
+    "actors": [
+     {
+      "id": "f",
+      "label": "Finder, the Dock",
+      "side": "left"
+     },
+     {
+      "id": "t",
+      "label": "a terminal",
+      "side": "right"
+     }
+    ],
+    "cases": [
+     {
+      "id": "app",
+      "label": "Known as an app"
+     },
+     {
+      "id": "win",
+      "label": "Opens the window"
+     }
+    ],
+    "links": [
+     [
+      "f",
+      "app"
+     ],
+     [
+      "f",
+      "win"
+     ],
+     [
+      "t",
+      "win"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "after": "AppKit is written in Objective-C.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A method call compiles to C",
+    "caption": "Every method call in Objective-C, such as [window setTitle:@\"orbit\"], compiles to a C call to objc_msgSend.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "An Objective-C method call"
+     },
+     {
+      "icon": "gear",
+      "label": "Compiled"
+     },
+     {
+      "icon": "code",
+      "label": "A C call: objc_msgSend"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "must be called through the exact signature of each",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why a variadic call fails",
+    "caption": "objc_msgSend is a trampoline that jumps to the method with the registers as they are, so a variadic call puts floating-point and struct arguments in the wrong places.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "A trampoline"
+     },
+     {
+      "icon": "arrow",
+      "label": "Registers as they are"
+     },
+     {
+      "icon": "cross",
+      "label": "Variadic: arguments misplaced"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "send1: a cast at every call",
+    "caption": "So objc_msgSend is declared with no arguments and cast, at each call, to the message's real signature, as send1 does.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "No arguments declared",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "Cast to the signature",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "f(o, s, a)",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ],
+    "note": "objc_msgSend, cast to each message's signature"
+   }
+  ]
+ },
+ {
+  "after": "One such helper per argument count",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "Four helpers, one entry point",
+    "caption": "One helper per argument count, send, send1, send2 and send4, covers every message the program sends.",
+    "parts": [
+     {
+      "id": "s0",
+      "label": "send: none"
+     },
+     {
+      "id": "s1",
+      "label": "send1: one"
+     },
+     {
+      "id": "s2",
+      "label": "send2: two"
+     },
+     {
+      "id": "s4",
+      "label": "send4: four"
+     },
+     {
+      "id": "m",
+      "label": "objc_msgSend"
+     }
+    ],
+    "links": [
+     {
+      "from": "s0",
+      "to": "m"
+     },
+     {
+      "from": "s1",
+      "to": "m"
+     },
+     {
+      "from": "s2",
+      "to": "m"
+     },
+     {
+      "from": "s4",
+      "to": "m"
+     }
+    ],
+    "note": "One helper per argument count"
+   }
+  ]
+ },
+ {
+  "after": "this one entry point is correct even for messages that return",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "arm64: a struct in registers",
+    "caption": "On arm64 the one entry point is right even for messages that return structs: an NSRect, four f64, comes back in registers v0 to v3.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "arm64: objc_msgSend"
+     },
+     {
+      "icon": "box",
+      "label": "NSRect: four f64"
+     },
+     {
+      "icon": "check",
+      "label": "Back in v0 to v3"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "Intel: a second entry point",
+    "caption": "On Intel a struct larger than 16 bytes is returned through memory, by objc_msgSend_stret; orbit and orrery are built and tested on Apple silicon only.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "Which chip?",
+      "kind": "decision"
+     },
+     {
+      "id": "c",
+      "label": "arm64: objc_msgSend",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "Intel: objc_msgSend_stret",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "b",
+      "to": "d"
+     },
+     {
+      "from": "c",
+      "to": "e"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ],
+    "note": "Intel: a struct over 16 bytes comes back through memory"
+   }
+  ]
+ },
+ {
+  "after": "orrery's rule is an empty `[dependencies]` table",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "No network, so no crates",
+    "caption": "orrery's software must build on a node with no network, so a crate fetch is a failure, while the frameworks are on every Mac and only declared.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "A node, no network"
+     },
+     {
+      "icon": "cross",
+      "label": "A crate fetch fails"
+     },
+     {
+      "icon": "computer",
+      "label": "Frameworks on every Mac"
+     },
+     {
+      "icon": "check",
+      "label": "Declared, not fetched"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Message sends by hand** (this report)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "By hand, or objc2",
+    "caption": "Message sends by hand fetch nothing but are unsafe throughout; objc2 with objc2-app-kit gives typed bindings for all of AppKit and a large dependency tree.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "By hand: nothing fetched"
+     },
+     {
+      "icon": "wrench",
+      "label": "By hand: unsafe throughout"
+     },
+     {
+      "icon": "check",
+      "label": "objc2: typed bindings"
+     },
+     {
+      "icon": "cross",
+      "label": "objc2: large dependency tree"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "a window and a pixel buffer on Mac, Windows, Linux",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "winit, or your own class",
+    "caption": "winit and softbuffer give a window and a pixel buffer on three systems but own the loop; objc_allocateClassPair gives your own NSView subclass, the most delicate unsafe code.",
+    "parts": [
+     {
+      "id": "w",
+      "label": "winit, softbuffer"
+     },
+     {
+      "id": "os",
+      "label": "Mac, Windows, Linux"
+     },
+     {
+      "id": "cb",
+      "label": "The loop: winit's"
+     },
+     {
+      "id": "cp",
+      "label": "objc_allocateClassPair"
+     },
+     {
+      "id": "v",
+      "label": "Your own NSView"
+     }
+    ],
+    "links": [
+     {
+      "from": "w",
+      "to": "os"
+     },
+     {
+      "from": "w",
+      "to": "cb"
+     },
+     {
+      "from": "cp",
+      "to": "v"
+     }
+    ],
+    "note": "A class pair: the most delicate unsafe code of all"
+   }
+  ]
+ },
+ {
+  "after": "orrery chose the first. It needs no callbacks",
+  "diagrams": [
+   {
+    "kind": "sequence",
+    "title": "No callbacks: sends and polls",
+    "caption": "orrery needs no callbacks: everything it wants from AppKit is a message it sends or a fact it polls (Table 1).",
+    "lifelines": [
+     {
+      "id": "o",
+      "label": "orrery: sends, polls"
+     },
+     {
+      "id": "k",
+      "label": "AppKit: never calls"
+     }
+    ],
+    "messages": [
+     {
+      "from": "o",
+      "to": "k",
+      "label": "a message it sends"
+     },
+     {
+      "from": "o",
+      "to": "k",
+      "label": "a fact it polls"
+     },
+     {
+      "from": "k",
+      "to": "o",
+      "label": "the fact",
+      "reply": true
+     }
+    ],
+    "note": "AppKit never calls orrery back"
+   }
+  ]
+ },
+ {
+  "after": "| events |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three facts, polled",
+    "caption": "Events come from nextEventMatchingMask: with a date in the past, a close is isVisible gone false, and a resize is the view's frame no longer matching the canvas.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "Events: returns at once"
+     },
+     {
+      "icon": "eye",
+      "label": "Closed: isVisible false"
+     },
+     {
+      "icon": "search",
+      "label": "Resized: frame differs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The drawing is a `Vec<u32>`, a word a pixel",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A word a pixel, no copy",
+    "caption": "Each pixel is a word, 0x00RRGGBB, which a little-endian machine keeps as the bytes B G R 0, and Core Graphics is told exactly that, so nothing is converted or copied.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "0x00RRGGBB, one word"
+     },
+     {
+      "icon": "cpu",
+      "label": "Little-endian memory"
+     },
+     {
+      "icon": "list",
+      "label": "Bytes B G R 0"
+     },
+     {
+      "icon": "check",
+      "label": "No conversion, no copy"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "This is the one constant that must be exact.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One constant, exact",
+    "caption": "BITMAP_INFO is the one constant that must be exact: get it wrong and the picture is blue, or black.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "6 | 2<<12"
+     },
+     {
+      "icon": "check",
+      "label": "Exact: the picture"
+     },
+     {
+      "icon": "cross",
+      "label": "Wrong: blue, or black"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A window's size is in **points**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Points, then device pixels",
+    "caption": "A window's size is in points and its backing store in device pixels, twice as many on every current Mac; the canvas is in device pixels, the NSImage sized in points.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "800 × 500 points"
+     },
+     {
+      "icon": "gear",
+      "label": "Scale factor: 2"
+     },
+     {
+      "icon": "eye",
+      "label": "1,600 × 1,000 pixels"
+     },
+     {
+      "icon": "document",
+      "label": "NSImage in points"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "orrery's zoom",
+    "caption": "orrery adds a zoom: it draws at the logical size and repeats each pixel, so its bitmap fonts keep their designed size.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "Draw at logical size",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "Repeat each pixel",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "Fonts keep their size",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The program's loop, at a fixed frame rate:",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Frame rate, set by the sleep",
+    "caption": "The loop polls, updates, draws, presents and sleeps, 1/30 s for orbit and 1/12 s for orrery: 30 and 12 frames a second.",
+    "unit": "frames a second",
+    "bars": [
+     {
+      "label": "orbit, sleep 1/30 s",
+      "value": 30
+     },
+     {
+      "label": "orrery, sleep 1/12 s",
+      "value": 12
+     }
+    ],
+    "note": "poll, update, draw, present, sleep"
+   }
+  ]
+ },
+ {
+  "after": "Every turn needs an autorelease pool.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three things autoreleased",
+    "caption": "Objective-C methods return many objects autoreleased, such as the event, a key's characters and the copy of the frame NSImageView keeps, freed when the pool is drained.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "The next event"
+     },
+     {
+      "icon": "key",
+      "label": "A key's characters"
+     },
+     {
+      "icon": "camera",
+      "label": "The view's frame copy"
+     },
+     {
+      "icon": "check",
+      "label": "Freed when drained"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "Who drains the pool",
+    "caption": "[NSApp run] pushes and pops a pool every turn; a program that runs its own loop must do the same, or everything autoreleased since launch stays.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "Whose loop?",
+      "kind": "decision"
+     },
+     {
+      "id": "c",
+      "label": "AppKit's: [NSApp run] pops",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "Own loop: program pops",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "b",
+      "to": "d"
+     },
+     {
+      "from": "c",
+      "to": "e"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ],
+    "note": "Or everything autoreleased since launch stays"
+   }
+  ]
+ },
+ {
+  "after": "This was missed in orrery for months.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Missed for months, then found",
+    "caption": "The missing pool was missed in orrery for months, showing only as a console that grew, until 28 October, when Orrery.app filled the Mac.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Missed for months"
+     },
+     {
+      "icon": "graph",
+      "label": "A console that grew"
+     },
+     {
+      "icon": "flag",
+      "label": "Found 28 October"
+     },
+     {
+      "icon": "computer",
+      "label": "Orrery.app filled the Mac"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "returns the next event or nil, without blocking",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "Three events, orbit's Input",
+    "caption": "orbit translates the few events it uses into its own Input enum: mouse moved, type 5; left button down, 1; and key down, 10, where Escape is 53.",
+    "parts": [
+     {
+      "id": "m",
+      "label": "5: mouse moved"
+     },
+     {
+      "id": "l",
+      "label": "1: left button down"
+     },
+     {
+      "id": "k",
+      "label": "10: key down"
+     },
+     {
+      "id": "i",
+      "label": "Input, orbit's own"
+     }
+    ],
+    "links": [
+     {
+      "from": "m",
+      "to": "i",
+      "label": "Moved"
+     },
+     {
+      "from": "l",
+      "to": "i",
+      "label": "Clicked"
+     },
+     {
+      "from": "k",
+      "to": "i",
+      "label": "Key, Escape"
+     }
+    ],
+    "note": "Escape is key code 53"
+   }
+  ]
+ },
+ {
+  "after": "A bundle is a folder with a fixed shape, which Launch Services",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "Who reads the bundle",
+    "caption": "A bundle is a folder with a fixed shape, which Launch Services reads for Finder, the Dock and Spotlight.",
+    "parts": [
+     {
+      "id": "f",
+      "label": "Finder"
+     },
+     {
+      "id": "d",
+      "label": "the Dock"
+     },
+     {
+      "id": "s",
+      "label": "Spotlight"
+     },
+     {
+      "id": "ls",
+      "label": "Launch Services"
+     },
+     {
+      "id": "app",
+      "label": "Orbit.app, a folder"
+     }
+    ],
+    "links": [
+     {
+      "from": "f",
+      "to": "ls"
+     },
+     {
+      "from": "d",
+      "to": "ls"
+     },
+     {
+      "from": "s",
+      "to": "ls"
+     },
+     {
+      "from": "ls",
+      "to": "app",
+      "label": "reads"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "When the program needs arguments, a PATH, or its output",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "A script, or the binary",
+    "caption": "When the program needs arguments, a PATH or its output kept, the bundle's executable is a small shell script that execs the binary; orbit needs none.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "Arguments, PATH, a log",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "A launcher script",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "exec: the binary",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ],
+    "note": "orbit needs none: its binary is the executable"
+   },
+   {
+    "kind": "sequence",
+    "title": "orrery's launcher",
+    "caption": "orrery's launcher sets PATH, then execs the binary with --gui and its options, its output appended to ~/Library/Logs/orrery.log.",
+    "lifelines": [
+     {
+      "id": "dock",
+      "label": "the Dock"
+     },
+     {
+      "id": "sh",
+      "label": "the script"
+     },
+     {
+      "id": "bin",
+      "label": "orrery"
+     },
+     {
+      "id": "log",
+      "label": "orrery.log"
+     }
+    ],
+    "messages": [
+     {
+      "from": "dock",
+      "to": "sh",
+      "label": "open"
+     },
+     {
+      "from": "sh",
+      "to": "bin",
+      "label": "exec --gui"
+     },
+     {
+      "from": "bin",
+      "to": "log",
+      "label": "output appended"
+     }
+    ],
+    "note": "PATH set, the binary exec'd, its output kept"
+   }
+  ]
+ },
+ {
+  "after": "makes the binary the bundle's process",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "exec: one process",
+    "caption": "exec makes the binary the bundle's process, so the Dock icon is the window's.",
+    "states": [
+     {
+      "id": "s",
+      "label": "The script runs",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "The binary, same process"
+     },
+     {
+      "id": "d",
+      "label": "Dock icon: the window's",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "s",
+      "to": "b",
+      "label": "exec"
+     },
+     {
+      "from": "b",
+      "to": "d"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Orrery and orrery: one file",
+    "caption": "The script must not share the binary's name in any case: Orrery and orrery are one file on a Mac's case-insensitive disk.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Script: Orrery"
+     },
+     {
+      "icon": "code",
+      "label": "Binary: orrery"
+     },
+     {
+      "icon": "disk",
+      "label": "Case-insensitive disk"
+     },
+     {
+      "icon": "cross",
+      "label": "One file"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "is a 1,024-pixel PNG.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One PNG, the icon",
+    "caption": "The icon is a 1,024-pixel PNG, which orrery draws in Python with zlib alone; sips makes the iconset's ten sizes, and iconutil makes the .icns.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Python, zlib alone"
+     },
+     {
+      "icon": "star",
+      "label": "A 1,024-pixel PNG"
+     },
+     {
+      "icon": "wrench",
+      "label": "sips: ten sizes"
+     },
+     {
+      "icon": "box",
+      "label": "iconutil: the .icns"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "has six methods: `pixels`, `size`, `poll`,",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "Surface: what the loop asks",
+    "caption": "Surface has six methods, pixels, size, poll, apply_resize, present and, in orrery, closed; the loop is written once against it.",
+    "system": "the Surface trait",
+    "actors": [
+     {
+      "id": "l",
+      "label": "the loop",
+      "side": "left"
+     }
+    ],
+    "cases": [
+     {
+      "id": "px",
+      "label": "pixels, size"
+     },
+     {
+      "id": "po",
+      "label": "poll, apply_resize"
+     },
+     {
+      "id": "pr",
+      "label": "present"
+     }
+    ],
+    "links": [
+     [
+      "l",
+      "px"
+     ],
+     [
+      "l",
+      "po"
+     ],
+     [
+      "l",
+      "pr"
+     ]
+    ],
+    "note": "orrery adds a sixth: closed"
+   },
+   {
+    "kind": "story",
+    "title": "Written once, a file a platform",
+    "caption": "The drawing and the loop are written once; a platform is one new file, and Offscreen makes every picture in orrery's documents without a screen.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Drawing: written once"
+     },
+     {
+      "icon": "loop",
+      "label": "Loop: written once"
+     },
+     {
+      "icon": "plug",
+      "label": "A platform: one file"
+     },
+     {
+      "icon": "camera",
+      "label": "Offscreen: no screen"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The project layout**, to start from",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "The platform, chosen by #[cfg]",
+    "caption": "In the layout, main.rs holds the loop, the --frame mode and the platform choice, and mac.rs, the AppKit window, is built only on macOS.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "Which system?",
+      "kind": "decision"
+     },
+     {
+      "id": "c",
+      "label": "macOS: the window",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "Anywhere: --frame",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "b",
+      "to": "d"
+     },
+     {
+      "from": "c",
+      "to": "e"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ],
+    "note": "main.rs: the loop, --frame, the platform choice"
+   }
+  ]
+ },
+ {
+  "after": "Then `Cargo.toml` as in Appendix A",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Step 1: the project",
+    "caption": "Step 1 is cargo new orbit, then a Cargo.toml with no dependencies and the release profile lto = true, codegen-units = 1, strip = true.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "cargo new orbit"
+     },
+     {
+      "icon": "box",
+      "label": "No dependencies"
+     },
+     {
+      "icon": "gear",
+      "label": "lto = true"
+     },
+     {
+      "icon": "gear",
+      "label": "codegen-units = 1"
+     },
+     {
+      "icon": "gear",
+      "label": "strip = true"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Step 2. The seam**",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "Step 2: the seam",
+    "caption": "Step 2, the seam in src/surface.rs: the Input enum in the program's own words, the Surface trait, and Offscreen, with write_ppm.",
+    "parts": [
+     {
+      "id": "in",
+      "label": "Input, its own words"
+     },
+     {
+      "id": "tr",
+      "label": "Surface, the trait"
+     },
+     {
+      "id": "off",
+      "label": "Offscreen, a buffer"
+     },
+     {
+      "id": "ppm",
+      "label": "write_ppm: a PPM"
+     }
+    ],
+    "links": [
+     {
+      "from": "tr",
+      "to": "in"
+     },
+     {
+      "from": "off",
+      "to": "tr"
+     },
+     {
+      "from": "off",
+      "to": "ppm"
+     }
+    ],
+    "system": "src/surface.rs"
+   }
+  ]
+ },
+ {
+  "after": "**Step 3. The drawing**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Step 3: a frame, no window",
+    "caption": "Step 3: frame() writes every pixel from the state alone, and cargo run -- --frame frame.ppm checks it before any window exists.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "State"
+     },
+     {
+      "icon": "code",
+      "label": "frame(): every pixel"
+     },
+     {
+      "icon": "document",
+      "label": "--frame frame.ppm"
+     },
+     {
+      "icon": "eye",
+      "label": "open frame.ppm"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "drawn with no window, written as a PPM",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "One frame(), two places",
+    "caption": "orbit --frame draws with no window and writes a PPM; the same code draws the window.",
+    "parts": [
+     {
+      "id": "f",
+      "label": "draw::frame"
+     },
+     {
+      "id": "o",
+      "label": "Offscreen"
+     },
+     {
+      "id": "w",
+      "label": "mac::Window"
+     },
+     {
+      "id": "p",
+      "label": "a PPM file"
+     },
+     {
+      "id": "s",
+      "label": "the window"
+     }
+    ],
+    "links": [
+     {
+      "from": "f",
+      "to": "o"
+     },
+     {
+      "from": "f",
+      "to": "w"
+     },
+     {
+      "from": "o",
+      "to": "p",
+      "label": "--frame"
+     },
+     {
+      "from": "w",
+      "to": "s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Step 4. The runtime declarations**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Step 4: the declarations",
+    "caption": "Step 4 declares, at the top of src/mac.rs, the frameworks, objc_msgSend with no arguments, the pool functions, five Core Graphics functions and the repr(C) structs.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "Three frameworks linked"
+     },
+     {
+      "icon": "code",
+      "label": "msgSend, no arguments"
+     },
+     {
+      "icon": "loop",
+      "label": "Pool push and pop"
+     },
+     {
+      "icon": "graph",
+      "label": "Five Core Graphics functions"
+     },
+     {
+      "icon": "box",
+      "label": "repr(C) Point, Size, Rect"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Step 5. The window** (`Window::open`)",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "Step 5: the app first",
+    "caption": "Step 5 opens the window: sharedApplication, the regular activation policy for a Dock icon and the keyboard, finishLaunching, then NSWindow alloc and init.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "sharedApplication",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "Policy: regular",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "finishLaunching",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "NSWindow, alloc, init",
+      "kind": "action"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ],
+    "note": "Regular: a Dock icon, and the keyboard"
+   },
+   {
+    "kind": "story",
+    "title": "Step 5: then the window",
+    "caption": "Then the title and mouse moves are set, an NSImageView becomes the content view, the window is centered and activated, and backingScaleFactor sizes the canvas.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Title, mouse moves, kept"
+     },
+     {
+      "icon": "eye",
+      "label": "NSImageView as content"
+     },
+     {
+      "icon": "target",
+      "label": "Centered, key, in front"
+     },
+     {
+      "icon": "lightning",
+      "label": "Activated, not behind"
+     },
+     {
+      "icon": "gear",
+      "label": "Scale: device pixels"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Step 6. Events**",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "Step 6: events, in a pool",
+    "caption": "Step 6: poll and translate run inside a pool, as Section III-F tells: each event becomes an Input or goes on to AppKit.",
+    "parts": [
+     {
+      "id": "p",
+      "label": "poll()"
+     },
+     {
+      "id": "t",
+      "label": "translate()"
+     },
+     {
+      "id": "i",
+      "label": "Input, if used"
+     },
+     {
+      "id": "k",
+      "label": "sendEvent:, if not"
+     }
+    ],
+    "links": [
+     {
+      "from": "p",
+      "to": "t"
+     },
+     {
+      "from": "t",
+      "to": "i"
+     },
+     {
+      "from": "t",
+      "to": "k"
+     }
+    ],
+    "system": "inside a pool"
+   }
+  ]
+ },
+ {
+  "after": "**Step 7. Showing a frame**",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "Step 7: present, in a pool",
+    "caption": "Step 7: present shows a frame inside a pool, as Sections III-D and III-E tell.",
+    "states": [
+     {
+      "id": "a",
+      "label": "Pool pushed",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "CGImage, no copy"
+     },
+     {
+      "id": "c",
+      "label": "NSImage to the view"
+     },
+     {
+      "id": "d",
+      "label": "Pool popped",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Step 8. The loop**",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "Step 8: the loop and main",
+    "caption": "Step 8: run, in src/main.rs, is written against Surface, and main chooses mac::Window on macOS.",
+    "parts": [
+     {
+      "id": "m",
+      "label": "main(): chooses"
+     },
+     {
+      "id": "w",
+      "label": "mac::Window, on macOS"
+     },
+     {
+      "id": "r",
+      "label": "run(): the loop"
+     },
+     {
+      "id": "s",
+      "label": "Surface, the trait"
+     }
+    ],
+    "links": [
+     {
+      "from": "m",
+      "to": "w"
+     },
+     {
+      "from": "m",
+      "to": "r"
+     },
+     {
+      "from": "r",
+      "to": "s"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Three ways to quit",
+    "caption": "Run it with cargo run --release; Escape, Command-Q or the close button quits.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Escape"
+     },
+     {
+      "icon": "key",
+      "label": "Command-Q"
+     },
+     {
+      "icon": "cross",
+      "label": "The close button"
+     },
+     {
+      "icon": "power",
+      "label": "Quits"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A leak in this kind of program is",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A leak shows in seconds",
+    "caption": "A leak in this kind of program is megabytes a frame, not bytes, and it shows within seconds.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "Megabytes a frame"
+     },
+     {
+      "icon": "clock",
+      "label": "Shows within seconds"
+     },
+     {
+      "icon": "search",
+      "label": "So watch it once"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "Step 9: six samples",
+    "caption": "Step 9 starts orbit in the background, reads its resident memory with ps every 5 seconds, six times, then kills it.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "orbit, in background",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "ps: six samples,\n5 s apart",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "kill",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ],
+    "note": "Every 5 seconds, six samples, then kill"
+   }
+  ]
+ },
+ {
+  "after": "Flat is right. If it climbs every sample",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "Flat, or a pool missing",
+    "caption": "Flat is right; if it climbs at every sample, a pool is missing.",
+    "states": [
+     {
+      "id": "s",
+      "label": "Six samples",
+      "initial": true
+     },
+     {
+      "id": "f",
+      "label": "Flat: right",
+      "final": true
+     },
+     {
+      "id": "c",
+      "label": "Climbs: a pool missing",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "s",
+      "to": "f"
+     },
+     {
+      "from": "s",
+      "to": "c"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Step 10. The application**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Step 10: mac-app.sh",
+    "caption": "Step 10, mac-app.sh: cargo build --release, the bundle's folders, the binary and Info.plist, the icon if icon.png is there, codesign, and the swap into ~/Applications.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "cargo build --release"
+     },
+     {
+      "icon": "box",
+      "label": "Folders, binary, Info.plist"
+     },
+     {
+      "icon": "star",
+      "label": "Icon, if icon.png"
+     },
+     {
+      "icon": "lock",
+      "label": "codesign: binary, bundle"
+     },
+     {
+      "icon": "pin",
+      "label": "Into ~/Applications"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "Made, checked, opened",
+    "caption": "sh mac-app.sh makes ~/Applications/Orbit.app; codesign -v --deep checks it, and open starts it.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "sh mac-app.sh",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "codesign -v --deep",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "open Orbit.app",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Binary / bundle |",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "orbit's binary and bundle",
+    "caption": "orbit's release binary is 320,304 bytes, and its bundle, with the icon, 816 KB.",
+    "unit": "KB",
+    "bars": [
+     {
+      "label": "the binary",
+      "value": 320,
+      "note": "320,304 bytes"
+     },
+     {
+      "label": "the bundle, with its icon",
+      "value": 816
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The 284 MB is mostly AppKit's",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the 284 MB is",
+    "caption": "The 284 MB is mostly AppKit's and the window server's shared pages, which ps counts as resident; the test is that it does not change.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "AppKit's shared pages"
+     },
+     {
+      "icon": "server",
+      "label": "Window server's pages"
+     },
+     {
+      "icon": "terminal",
+      "label": "ps: resident"
+     },
+     {
+      "icon": "check",
+      "label": "Test: no change"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Six samples, all 284 MB",
+    "caption": "orbit's window, with its pools, read 284 MB at all six samples over 30 seconds.",
+    "unit": "MB",
+    "bars": [
+     {
+      "label": "sample 1",
+      "value": 284
+     },
+     {
+      "label": "sample 2",
+      "value": 284
+     },
+     {
+      "label": "sample 3",
+      "value": 284
+     },
+     {
+      "label": "sample 4",
+      "value": 284
+     },
+     {
+      "label": "sample 5",
+      "value": 284
+     },
+     {
+      "label": "sample 6",
+      "value": 284
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "150 MB a second is 30 frames of a 6.4 MB frame",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One frame: 6.4 MB",
+    "caption": "One frame of the window is 1,600 × 1,000 pixels of 4 bytes, 6.4 MB, and orbit drew 30 frames a second.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "1,600 × 1,000 pixels"
+     },
+     {
+      "icon": "cpu",
+      "label": "4 bytes a pixel"
+     },
+     {
+      "icon": "film",
+      "label": "6.4 MB a frame"
+     },
+     {
+      "icon": "clock",
+      "label": "30 frames a second"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The rate, against the arithmetic",
+    "caption": "The measured rate, about 150 MB a second, is less than 30 × 6.4 = 192 MB a second, and far less than 384 with the view's copy, as the correction shows.",
+    "unit": "MB/s",
+    "bars": [
+     {
+      "label": "measured",
+      "value": 150,
+      "note": "(2,013 − 510) ÷ 10 s"
+     },
+     {
+      "label": "30 × 6.4 MB",
+      "value": 192
+     },
+     {
+      "label": "with the view's copy",
+      "value": 384
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Errors and limits.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Errors and limits",
+    "caption": "All measurements are single runs on one M1, resident memory moves by a few MB between samples, nothing was run on Intel, and the no-pool build was not kept.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "One M1, single runs"
+     },
+     {
+      "icon": "wave",
+      "label": "A few MB of noise"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing run on Intel"
+     },
+     {
+      "icon": "box",
+      "label": "No-pool build not kept"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The pool is the one that fails silently and expensively.",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "Silent, and expensive",
+    "caption": "The pool is the convention that fails silently and expensively, and Section V's step 9 is there because of it.",
+    "states": [
+     {
+      "id": "m",
+      "label": "A pool missing",
+      "initial": true
+     },
+     {
+      "id": "s",
+      "label": "Silent: no error"
+     },
+     {
+      "id": "e",
+      "label": "Expensive: memory"
+     },
+     {
+      "id": "w",
+      "label": "Step 9 watches",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "m",
+      "to": "s"
+     },
+     {
+      "from": "s",
+      "to": "e"
+     },
+     {
+      "from": "e",
+      "to": "w"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Every one of those needs AppKit to call",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "Called back: class or crate",
+    "caption": "Every one of those needs AppKit to call the program back, and so either objc_allocateClassPair or a crate; orrery has needed none of them.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "Calls back?",
+      "kind": "decision"
+     },
+     {
+      "id": "c",
+      "label": "Yes: class or crate",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "No: sends by hand",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "b",
+      "to": "d"
+     },
+     {
+      "from": "c",
+      "to": "e"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ],
+    "note": "orrery has needed none of them"
+   },
+   {
+    "kind": "story",
+    "title": "Light work for an M1",
+    "caption": "A software canvas at 12 frames a second is light work for an M1.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "A software canvas"
+     },
+     {
+      "icon": "clock",
+      "label": "12 frames a second"
+     },
+     {
+      "icon": "cpu",
+      "label": "Light work, an M1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**When to choose otherwise.**",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "When to choose a crate",
+    "caption": "Use winit or objc2 if the project may take dependencies, must run on Windows and Linux from one event loop, or needs real text input or accessibility.",
+    "system": "winit or objc2",
+    "actors": [
+     {
+      "id": "p",
+      "label": "a project",
+      "side": "left"
+     }
+    ],
+    "cases": [
+     {
+      "id": "d",
+      "label": "Takes dependencies"
+     },
+     {
+      "id": "w",
+      "label": "Windows and Linux too"
+     },
+     {
+      "id": "t",
+      "label": "Text input, accessibility"
+     }
+    ],
+    "links": [
+     [
+      "p",
+      "d"
+     ],
+     [
+      "p",
+      "w"
+     ],
+     [
+      "p",
+      "t"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "after": "This method suits a tool with its own loop",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What this method suits",
+    "caption": "This method suits a tool with its own loop and its own pixels, where nothing may be fetched.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "Its own loop"
+     },
+     {
+      "icon": "eye",
+      "label": "Its own pixels"
+     },
+     {
+      "icon": "lock",
+      "label": "Nothing fetched"
+     },
+     {
+      "icon": "check",
+      "label": "Sends by hand"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Pixels |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Pixels, Retina, the y axis",
+    "caption": "The checklist's pixels: 0x00RRGGBB words with no copy, a canvas in device pixels, an NSImage sized in points, and the y axis flipped once.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "0x00RRGGBB, no copy"
+     },
+     {
+      "icon": "eye",
+      "label": "Canvas: device pixels"
+     },
+     {
+      "icon": "document",
+      "label": "NSImage: points"
+     },
+     {
+      "icon": "arrow",
+      "label": "Y flipped once"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Ownership |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Who releases what",
+    "caption": "Release what you alloc, call the matching Release on what you Create, and release the previous CGImage when it is replaced.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "alloc: release"
+     },
+     {
+      "icon": "gear",
+      "label": "Create: …Release"
+     },
+     {
+      "icon": "film",
+      "label": "Old CGImage: released"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "edition = \"2021\"",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Cargo.toml: empty, on purpose",
+    "caption": "Cargo.toml leaves [dependencies] empty: AppKit, Foundation, CoreGraphics and the Objective-C runtime are on every Mac, and src/mac.rs declares what it uses.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Cargo.toml"
+     },
+     {
+      "icon": "cross",
+      "label": "[dependencies]: empty"
+     },
+     {
+      "icon": "computer",
+      "label": "Frameworks on every Mac"
+     },
+     {
+      "icon": "code",
+      "label": "mac.rs declares them"
+     }
+    ],
+    "kicker": "Appendix A · Cargo.toml"
+   }
+  ]
+ },
+ {
+  "after": "fn run<S: Surface>(mut s: S) {",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "main.rs: each Input, handled",
+    "caption": "main.rs runs the loop against Surface: Closed, Escape or Command-Q returns, a move sets the pointer, a click stops or starts the turning, and a resize is applied.",
+    "parts": [
+     {
+      "id": "p",
+      "label": "poll()"
+     },
+     {
+      "id": "q",
+      "label": "Quit: closed, Escape, Command-Q"
+     },
+     {
+      "id": "m",
+      "label": "Moved: the pointer"
+     },
+     {
+      "id": "c",
+      "label": "Clicked: pause"
+     },
+     {
+      "id": "r",
+      "label": "Resized: apply"
+     }
+    ],
+    "links": [
+     {
+      "from": "p",
+      "to": "q"
+     },
+     {
+      "from": "p",
+      "to": "m"
+     },
+     {
+      "from": "p",
+      "to": "c"
+     },
+     {
+      "from": "p",
+      "to": "r"
+     }
+    ],
+    "note": "Then turn, draw, present, sleep 1/30 s",
+    "kicker": "Appendix A · src/main.rs"
+   }
+  ]
+ },
+ {
+  "after": "//! The seam between the drawing and whatever shows it.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "surface.rs: the seam",
+    "caption": "surface.rs holds Input, what the person did in the program's own words; the Surface trait; and Offscreen, a buffer that write_ppm writes as a PPM.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Input: what was done"
+     },
+     {
+      "icon": "plug",
+      "label": "Surface: the seam"
+     },
+     {
+      "icon": "box",
+      "label": "Offscreen: only a buffer"
+     },
+     {
+      "icon": "document",
+      "label": "write_ppm: a PPM"
+     }
+    ],
+    "kicker": "Appendix A · src/surface.rs"
+   }
+  ]
+ },
+ {
+  "after": "pub fn frame(px: &mut [u32], w: usize, h: usize, st: &State) {",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "draw.rs: an orrery",
+    "caption": "draw.rs paints an orrery: a sun and three bodies on their orbits, turning with time, and a ring where the pointer is; a click stops and starts it.",
+    "panels": [
+     {
+      "icon": "sun",
+      "label": "A sun"
+     },
+     {
+      "icon": "loop",
+      "label": "Three bodies, orbiting"
+     },
+     {
+      "icon": "clock",
+      "label": "Turning with time"
+     },
+     {
+      "icon": "target",
+      "label": "A ring at the pointer"
+     }
+    ],
+    "kicker": "Appendix A · src/draw.rs"
+   }
+  ]
+ },
+ {
+  "after": "//! An AppKit window, by message sends alone.",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "mac.rs: one Window's life",
+    "caption": "mac.rs opens the window, then polls and presents, each inside a pool, until isVisible goes false and the window is closed.",
+    "states": [
+     {
+      "id": "o",
+      "label": "open()",
+      "initial": true
+     },
+     {
+      "id": "p",
+      "label": "poll(), in a pool"
+     },
+     {
+      "id": "r",
+      "label": "present(), in a pool"
+     },
+     {
+      "id": "c",
+      "label": "Closed: not visible",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "o",
+      "to": "p"
+     },
+     {
+      "from": "p",
+      "to": "r"
+     },
+     {
+      "from": "r",
+      "to": "p",
+      "label": "next turn"
+     },
+     {
+      "from": "p",
+      "to": "c"
+     }
+    ],
+    "note": "An AppKit window, by message sends alone",
+    "kicker": "Appendix A · src/mac.rs"
+   }
+  ]
+ },
+ {
+  "after": "APP=\"$APPDIR/Orbit.app\"",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "mac-app.sh: built beside, moved in",
+    "caption": "mac-app.sh builds the bundle as Orbit.app.new, signs the binary and then the bundle ad hoc, removes the old Orbit.app and moves the new one into its place.",
+    "steps": [
+     {
+      "id": "a",
+      "label": "",
+      "kind": "start"
+     },
+     {
+      "id": "b",
+      "label": "Orbit.app.new built",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "Signed: binary, bundle",
+      "kind": "action"
+     },
+     {
+      "id": "d",
+      "label": "Old Orbit.app removed",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "Moved into place",
+      "kind": "action"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "e"
+     }
+    ],
+    "note": "Ad hoc: no certificate",
+    "kicker": "Appendix A · mac-app.sh"
+   }
+  ]
+ }
+]

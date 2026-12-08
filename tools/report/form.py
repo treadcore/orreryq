@@ -47,6 +47,12 @@ write; and "bridges": [{"after": "first words of a paragraph", "done": "what was
 "icon": NAME}] put a separator after that paragraph (<!-- form:bN -->): an icon, "So far: ... Next: ...", which the
 read-along says in its figure voice, as it says each card's "Where we are".
 
+Paul, 7 December, the films being made: "We need to add more diagrams for every document we are about to record.
+Every paragraph, add a diagram, maybe two." So "paragraphs": [{"after": "words of the paragraph", "diagrams": [D] or
+[D, D]}, ...] (in form.json, or a list of them in NAME/paragraphs.json beside it, in the report's order) puts one or two
+diagrams under each paragraph of the body (Figs. D1...; <!-- form:gN -->), half the column each, drawn at 640 by 360:
+on the page they loop where they stand, and the read-along plays them in place as the page scrolls past while the
+paragraph is read, neither zoomed nor captioned aloud, so a film grows by a breath a paragraph, not a minute.
 The pictures go in NAME/form/: p1..p6 (the passes) and t1.. (the data), each ID.mp4 (a silent loop) and ID.png (its
 poster), and the fragments the Markdown pastes: seal.html, films.html, pass1-3.html, data.html. A picture is drawn
 again only when its description changed (form/hashes.json). --still draws only the posters, to look at first.
@@ -108,11 +114,18 @@ def diagrams(spec):
     n = 0
     for i, sec in enumerate(spec.get("sections", [])):
         num = re.match(r"^([IVXL]+\.(?:[A-Z]\.)?|[0-9]+(?:\.[0-9]+)*\.?)\s", sec.get("heading", "") + " ")
-        where = ("Section " + num.group(1).rstrip(".")) if num else (sec.get("heading", "")[:28])
+        where = ("Section " + num.group(1).rstrip(".")) if num else clip_words(plain(sec.get("heading", "")))
         for j, d in enumerate(sec.get("diagrams", [])[:2]):
             n += 1
             d = dict(d, id="s%d%s" % (i + 1, "ab"[j]), pass_no=100 + i, fig="S%d" % n)
             d.setdefault("kicker", "%s · %s" % (where, uml.KIND_NAME[d.get("kind", "story")]))
+            out.append(d)
+    n = 0
+    for i, par in enumerate(spec.get("paragraphs", [])):
+        for j, d in enumerate(par.get("diagrams", [])[:2]):
+            n += 1
+            d = dict(d, id="g%d%s" % (i + 1, "ab"[j]), pass_no=1000 + i, fig="D%d" % n)
+            d.setdefault("kicker", "%s · %s" % (par.get("_where") or "The body", uml.KIND_NAME[d.get("kind", "story")]))
             out.append(d)
     return out
 
@@ -124,11 +137,12 @@ def draw(spec, out, still=False):
     made = []
     for d in diagrams(spec):
         nd = uml.normalized({k: v for k, v in d.items() if k not in ("pass_no", "fig")}, d["pass_no"])
-        h = hashlib.sha1((json.dumps(nd, sort_keys=True) + open(uml.__file__).read()).encode()).hexdigest()[:16]
+        small = (640, 360) if d["pass_no"] >= 1000 else None
+        h = hashlib.sha1((json.dumps(nd, sort_keys=True) + open(uml.__file__).read() + str(small)).encode()).hexdigest()[:16]
         have = os.path.exists(os.path.join(out, d["id"] + ".png")) and (still or os.path.exists(os.path.join(out, d["id"] + ".mp4")))
         if have and hashes.get(d["id"]) == h:
             continue
-        uml.render_one(nd, out, still)
+        uml.render_one(nd, out, still, small)
         if not still:
             hashes[d["id"]] = h
         made.append(d["id"])
@@ -146,6 +160,45 @@ def figure_pair(rel, ds):
               '<figcaption style="font-family:var(--cond);font-size:var(--step--1);color:var(--dim);margin-top:6px">Fig. %s. %s</figcaption></figure>\n') % (
             rel, d["id"], rel, d["id"], d["fig"], html.escape(d.get("caption", "").strip()))
     return s + "</div>\n"
+
+
+def figure_para(rel, ds):
+    """A paragraph's diagrams, under it: two side by side, or one beside its caption; each half the column, playing
+    where it stands (the read-along neither zooms to them nor reads their captions: class "pf")."""
+    one = len(ds) == 1
+    s = '<div class="plf pf" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:.6em 0 1.2em">\n'
+    for d in ds:
+        vid = ('<video autoplay muted loop playsinline preload="metadata" poster="%s/%s.png" style="width:100%%;aspect-ratio:16/9;'
+               'border-radius:6px;background:#000" src="%s/%s.mp4"></video>' % (rel, d["id"], rel, d["id"]))
+        cap = ('<figcaption style="font-family:var(--cond);font-size:var(--step-%s);color:var(--dim);%s">Fig. %s. %s</figcaption>'
+               % ("0" if one else "-1", "align-self:center" if one else "margin-top:6px", d["fig"], html.escape(d.get("caption", "").strip())))
+        if one:
+            s += ('<figure style="margin:0;grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));'
+                  'gap:16px;align-items:center">%s\n%s</figure>\n' % (vid, cap))
+        else:
+            s += '<figure style="margin:0">%s\n%s</figure>\n' % (vid, cap)
+    return s + "</div>\n"
+
+
+def clip_words(h, n=40):
+    """A heading short enough for a kicker, cut at a word ("What the toolkit brought wit" was a heading cut at 28)."""
+    if len(h) <= n:
+        return h
+    return h[:n + 1].rsplit(" ", 1)[0].rstrip(",;:-–— ") + "…"
+
+
+def where_of(text, find):
+    """"Section IV" (or a heading's first words): the numbered section a paragraph stands in, for its kicker."""
+    k = own_find(text, find)
+    heads = [m for m in re.finditer(r"^#{2,3} +(.+?)\s*$", text[:max(0, k)], re.M)]
+    for m in reversed(heads):
+        h = plain(m.group(1))
+        num = re.match(r"^([IVXL]+\.(?:[A-Z]\.)?|[0-9]+(?:\.[0-9]+)*\.?)\s", h + " ")
+        if num:
+            return "Section " + num.group(1).rstrip(".")
+        if not h.lower().startswith(("three passes", "test data", "abstract")):
+            return clip_words(h)
+    return "The body"
 
 
 SECTION = re.compile(r"^## +((?:[IVXL]+|[0-9]+)\.) +(.+?)\s*$", re.M)
@@ -335,7 +388,10 @@ def the_body(text, spec, rel, ds):
             at = t.index(b) + len(b) if b in t else 0
             return t[:at] + "\n\n" + block + "\n\n" + t[at:].lstrip("\n")
         text = between(text, "update", upd, put_update)
-    # 5. the sections' diagrams, each after the paragraph it draws
+    # 5. the sections' diagrams, each after the paragraph it draws. The blocks keyed by their place in a list (sN, bN,
+    # gN) are taken out and put back every time: one added in the middle of a list renumbers those after it, and a
+    # block left where it was would carry the next one's pictures (7 December).
+    text = re.sub(r"\n*<!-- form:([sbg][0-9]+) -->.*?<!-- /form:\1 -->\n*", "\n\n", text, flags=re.S)
     for i, sec in enumerate(spec.get("sections", [])):
         if not [d for d in ds if d["pass_no"] == 100 + i]:
             continue
@@ -362,9 +418,37 @@ def the_body(text, spec, rel, ds):
             i = own_find(t, b["after"])
             if i < 0:
                 raise SystemExit("form.py: bridge: paragraph %r is not in the report's own text" % b["after"][:60])
-            at = block_end(t, t.rfind("\n", 0, i) + 1)
+            at = past(t, block_end(t, t.rfind("\n", 0, i) + 1), "[sg][0-9]+")   # after the paragraph's own diagrams
             return t[:at] + "\n\n" + block + "\n\n" + t[at:].lstrip("\n")
         text = between(text, "b%d" % (k + 1), "!html(%s/b%d.html)" % (rel, k + 1), put_bridge)
+    # 6b. a diagram or two under each paragraph (Paul, 7 December: "every paragraph, add a diagram, maybe two")
+    for i, par in enumerate(spec.get("paragraphs", [])):
+        if not [d for d in ds if d["pass_no"] == 1000 + i]:
+            continue
+
+        def put_par(t, block, par=par):
+            k = own_find(t, par["after"])
+            if k < 0:
+                raise SystemExit("form.py: paragraph %r is not in the report's own text" % par["after"][:60])
+            ls = t.rfind("\n", 0, k) + 1
+            if t.startswith("```", ls) or t.count("\n```", 0, ls) % 2:    # a code listing's line: under the listing
+                j = t.find("\n```", ls + 3)
+                at = len(t) if j < 0 else (t.find("\n", j + 4) if t.find("\n", j + 4) >= 0 else len(t))
+            elif t[ls:ls + 1] == "#":
+                raise SystemExit("form.py: paragraph %r is in a heading: anchor it in prose, a list, a table or code" % par["after"][:60])
+            elif t[ls:ls + 1] == "|":          # a table's row: under the whole table
+                at = ls
+                while True:
+                    nl = t.find("\n", at)
+                    if nl < 0 or t[nl + 1:nl + 2] != "|":
+                        at = len(t) if nl < 0 else nl
+                        break
+                    at = nl + 1
+            else:
+                at = block_end(t, ls)
+            at = past(t, at, "[sg][0-9]+")   # after the section's own diagrams (outside in), and in order in one table
+            return t[:at] + "\n\n" + block + "\n\n" + t[at:].lstrip("\n")
+        text = between(text, "g%d" % (i + 1), "!html(%s/g%d.html)" % (rel, i + 1), put_par)
     # 7. the corrections, where the number stands
     text = CORR.sub("", text)
     for c in spec.get("corrections", []):
@@ -390,6 +474,18 @@ def the_body(text, spec, rel, ds):
 
 
 CORR = re.compile(r"(\n\n\*\[Correction, [0-9]{1,2} [A-Z][a-z]+ [0-9]{4}: [^\n]*?\]\*(?=\n)| \*\[Correction, [0-9]{1,2} [A-Z][a-z]+ [0-9]{4}: [^\n]*?\]\*)")
+
+
+def past(t, at, tags):
+    """Past the blocks this file wrote right at `at` whose tags match `tags` (a regular expression)."""
+    while True:
+        m = re.match(r"\s*<!-- form:(%s) -->" % tags, t[at:])
+        if not m:
+            return at
+        e = t.find("<!-- /form:%s -->" % m.group(1), at)
+        if e < 0:
+            return at
+        at = e + len("<!-- /form:%s -->" % m.group(1))
 
 
 def own_find(t, find):
@@ -418,8 +514,18 @@ def block_end(t, i, after=None):
             raise SystemExit("form.py: section paragraph %r is not in the report" % after[:60])
         i = t.rfind("\n", 0, k) + 1
     else:
-        while t[i:i + 1] == "\n":
-            i += 1
+        # Past blank lines and past any block this file wrote there (a "Where we are" card under the heading): a
+        # section's diagrams placed inside a card's markers were lost when the card was written again (7 December).
+        while True:
+            while t[i:i + 1] == "\n":
+                i += 1
+            m = re.match(r"<!-- form:([a-z0-9]+) -->", t[i:])
+            if not m:
+                break
+            e = t.find("<!-- /form:%s -->" % m.group(1), i)
+            if e < 0:
+                break
+            i = e + len("<!-- /form:%s -->" % m.group(1))
         if t[i:i + 1] == "#":
             return i
     if t.startswith("```", i):
@@ -457,6 +563,16 @@ def check(spec):
                 bad.append("section %r: kind %r" % (sec.get("heading"), d.get("kind")))
             if not d.get("caption"):
                 bad.append("section %r: a diagram without a caption" % sec.get("heading"))
+    for k, par in enumerate(spec.get("paragraphs", [])):
+        if not par.get("after"):
+            bad.append("paragraph %d has no after" % (k + 1))
+        if not 1 <= len(par.get("diagrams", [])) <= 2:
+            bad.append("paragraph %d (%r) has %d diagrams, not one or two" % (k + 1, par.get("after", "")[:30], len(par.get("diagrams", []))))
+        for d in par.get("diagrams", []):
+            if d.get("kind") not in uml.DRAW:
+                bad.append("paragraph %d: kind %r" % (k + 1, d.get("kind")))
+            if not d.get("caption"):
+                bad.append("paragraph %d: a diagram without a caption" % (k + 1))
     for c in spec.get("corrections", []):
         if not (c.get("find") and c.get("note")):
             bad.append("a correction without find and note")
@@ -478,6 +594,12 @@ def main(a):
     docs = os.path.dirname(os.path.abspath(md))
     spec_path = os.path.join(docs, name, "form.json")
     spec = json.load(open(spec_path))
+    extra = os.path.join(docs, name, "paragraphs.json")
+    if os.path.exists(extra):
+        spec["paragraphs"] = spec.get("paragraphs", []) + json.load(open(extra))
+    text0 = open(md).read()
+    for par in spec.get("paragraphs", []):
+        par["_where"] = where_of(text0, par.get("after") or "\x00")
     bad = check(spec)
     if bad:
         raise SystemExit("form.py: %s: %s" % (spec_path, "; ".join(bad)))
@@ -505,10 +627,21 @@ def main(a):
         open(os.path.join(out, "map%d.html" % (k + 1)), "w").write(section_map(secs, k))
     for k, b in enumerate(spec.get("bridges", [])):
         open(os.path.join(out, "b%d.html" % (k + 1)), "w").write(bridge(b))
+    keep = {d["id"] for d in ds}                # a list renumbered leaves pictures and fragments no block points at
+    for f in os.listdir(out):
+        m = re.match(r"^(g[0-9]+)([ab])?\.(png|mp4|html)$", f)
+        if m and ((m.group(2) and m.group(1) + m.group(2) not in keep) or (not m.group(2) and m.group(1) + "a" not in keep)):
+            os.remove(os.path.join(out, f))
+    for i in range(len(spec.get("paragraphs", []))):
+        gd = [d for d in ds if d["pass_no"] == 1000 + i]
+        if gd:
+            open(os.path.join(out, "g%d.html" % (i + 1)), "w").write(figure_para(rel, gd))
     if "--still" not in a:
         apply(md, spec, name, rel)
         print("form: %s: the report has its front, its passes, its data, %d section diagrams, %d corrections%s" % (
-            md, sum(1 for d in ds if d["pass_no"] >= 100), len(spec.get("corrections", [])), ", an update" if spec.get("update") else "") + ", %d bridges" % len(spec.get("bridges", [])))
+            md, sum(1 for d in ds if 100 <= d["pass_no"] < 1000), len(spec.get("corrections", [])), ", an update" if spec.get("update") else "")
+            + ", %d bridges, %d paragraph diagrams under %d paragraphs" % (len(spec.get("bridges", [])), sum(1 for d in ds if d["pass_no"] >= 1000),
+                                                                        len(spec.get("paragraphs", []))))
 
 
 if __name__ == "__main__":

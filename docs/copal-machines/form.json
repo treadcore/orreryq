@@ -500,5 +500,1310 @@
    }
   ],
   "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the census rates in the table above, and Fig. T2 a replay of the power-off counts the report gives for the command and in its results. The report runs no model forward; its one computed figure is jaguaribe's share, 961 ÷ F ≈ 0.18 (Pass 3). The nearest thing it has to a simulation is its test bed: the update recipe ran first on stand-in machines, Alpine 3.22 and Ubuntu 24.04 containers on the Mac, with a stand-in NVIDIA package, and that run caught the one fault that would have failed the recipe on every Copal machine: Busybox's install does not create a missing directory."
- }
+ },
+ "sections": [
+  {
+   "heading": "I. Objective",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Six objectives, from the key to the Media pane",
+     "caption": "The big picture of Section I: the six objectives, from letting the Mac in to steps where the Media pane stopped.",
+     "panels": [
+      {
+       "icon": "key",
+       "label": "Let the Mac log in"
+      },
+      {
+       "icon": "server",
+       "label": "Make them fleet nodes"
+      },
+      {
+       "icon": "wrench",
+       "label": "A button for each system"
+      },
+      {
+       "icon": "loop",
+       "label": "Errands, and updates by themselves"
+      },
+      {
+       "icon": "map",
+       "label": "Steps, not a dead end"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What the objectives let each one do",
+     "caption": "UML use cases of Section I: what Paul, the two new machines and every machine in the fleet use orrery's Machines view for.",
+     "system": "orrery's Machines view",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "new",
+       "label": "the two new machines",
+       "side": "right"
+      },
+      {
+       "id": "every",
+       "label": "every machine",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "login",
+       "label": "Log in from the Mac"
+      },
+      {
+       "id": "join",
+       "label": "Join the queue"
+      },
+      {
+       "id": "setup",
+       "label": "Set up any system"
+      },
+      {
+       "id": "errand",
+       "label": "Run an errand"
+      },
+      {
+       "id": "update",
+       "label": "Update by itself"
+      },
+      {
+       "id": "media",
+       "label": "Follow the Media steps"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "login"
+      ],
+      [
+       "paul",
+       "setup"
+      ],
+      [
+       "paul",
+       "errand"
+      ],
+      [
+       "paul",
+       "media"
+      ],
+      [
+       "new",
+       "login"
+      ],
+      [
+       "new",
+       "join"
+      ],
+      [
+       "every",
+       "errand"
+      ],
+      [
+       "every",
+       "update"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Materials",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The fleet the two new machines joined",
+     "caption": "UML components of Section II: the Mac coordinates the Copal and Ubuntu machines; saskatchewan's key is the one the new pair trusted.",
+     "system": "the fleet, 29 October",
+     "parts": [
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "sub": "the coordinator"
+      },
+      {
+       "id": "sk",
+       "label": "saskatchewan",
+       "sub": "Copal"
+      },
+      {
+       "id": "cn",
+       "label": "columbia, nasser",
+       "sub": "Copal"
+      },
+      {
+       "id": "ub",
+       "label": "boburner, calber, whitewolf",
+       "sub": "Ubuntu 24.04, NVIDIA"
+      },
+      {
+       "id": "xin",
+       "label": "xinanjiang",
+       "sub": "4 threads, 7 GB"
+      },
+      {
+       "id": "jag",
+       "label": "jaguaribe",
+       "sub": "24 threads, 47 GB"
+      }
+     ],
+     "links": [
+      {
+       "from": "mac",
+       "to": "sk",
+       "label": "ssh"
+      },
+      {
+       "from": "mac",
+       "to": "cn",
+       "label": "ssh"
+      },
+      {
+       "from": "mac",
+       "to": "ub",
+       "label": "ssh"
+      },
+      {
+       "from": "sk",
+       "to": "xin",
+       "label": "trusted key"
+      },
+      {
+       "from": "sk",
+       "to": "jag",
+       "label": "trusted key"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The test beds, before any machine",
+     "caption": "The big picture of Section II's test beds: containers on the Mac for both systems, and the app's frames rendered to be checked.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "colima on the Mac"
+      },
+      {
+       "icon": "box",
+       "label": "Alpine 3.22, OpenRC"
+      },
+      {
+       "icon": "box",
+       "label": "Ubuntu 24.04, systemd"
+      },
+      {
+       "icon": "eye",
+       "label": "The app's frames rendered"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The key, through the one machine that was let in",
+   "after": "```\nssh user@192.168.8.235",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The public key's path, message by message",
+     "caption": "UML sequence of Section III: the Mac pipes its public key to saskatchewan, which appends it on the new machine; then the Mac logs in.",
+     "lifelines": [
+      {
+       "id": "mac",
+       "label": "the Mac"
+      },
+      {
+       "id": "sk",
+       "label": "saskatchewan"
+      },
+      {
+       "id": "new",
+       "label": "the new machine"
+      }
+     ],
+     "messages": [
+      {
+       "from": "mac",
+       "to": "sk",
+       "label": "its public key, on stdin"
+      },
+      {
+       "from": "sk",
+       "to": "new",
+       "label": "ssh, with its own key"
+      },
+      {
+       "from": "sk",
+       "to": "new",
+       "label": "append to authorized_keys"
+      },
+      {
+       "from": "mac",
+       "to": "new",
+       "label": "ssh, directly"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The key, through the one machine that was let in",
+   "after": "One attempt did succeed unintentionally",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three slips in typing, and one stray copy",
+     "caption": "The big picture of the failures: each attempt failed on how a command was typed, and one left a private key to remove.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "The loop ran on saskatchewan"
+      },
+      {
+       "icon": "cross",
+       "label": "A line broke after cat >>"
+      },
+      {
+       "icon": "cross",
+       "label": "The addresses swapped"
+      },
+      {
+       "icon": "key",
+       "label": "A private key copied: remove it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Making a Copal machine a node",
+   "after": "**The recipe** `copal-node.sh`",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "copal-node.sh: three steps, each checked first",
+     "caption": "UML states of Section IV: the recipe takes a Copal install to a fleet node in three steps, each checked first, so running it again is safe.",
+     "states": [
+      {
+       "id": "full",
+       "label": "Copal's full install",
+       "initial": true
+      },
+      {
+       "id": "tools",
+       "label": "1. build tools there"
+      },
+      {
+       "id": "clone",
+       "label": "2. treadcore and ~/fleet"
+      },
+      {
+       "id": "rule",
+       "label": "3. the power-off rule",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "full",
+       "to": "tools"
+      },
+      {
+       "from": "tools",
+       "to": "clone"
+      },
+      {
+       "from": "clone",
+       "to": "rule"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Making a Copal machine a node",
+   "after": "**Join's advice**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Join's advice: the recipe that fits",
+     "caption": "UML activity of Section IV: Join's advice now names the recipe that fits the machine's system, copal-node on Alpine, fleet-node on Ubuntu.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Join a machine",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "its system?",
+       "kind": "decision"
+      },
+      {
+       "id": "c",
+       "label": "copal-node",
+       "kind": "action",
+       "sub": "the Copal recipe"
+      },
+      {
+       "id": "f",
+       "label": "fleet-node",
+       "kind": "action",
+       "sub": "the Ubuntu recipe"
+      },
+      {
+       "id": "e",
+       "label": "a fleet node",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "c",
+       "label": "Alpine"
+      },
+      {
+       "from": "d",
+       "to": "f",
+       "label": "Ubuntu"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      },
+      {
+       "from": "f",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The power-off command, which only one machine had",
+   "after": "Join copied the command into that entry",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Before the fix: a copy taken once",
+     "caption": "UML sequence of Section V: Join copied the command once; the probe read later rules but never copied them, so whitewolf's stood alone.",
+     "note": "A fleet shutdown would have left five machines running.",
+     "lifelines": [
+      {
+       "id": "join",
+       "label": "Join"
+      },
+      {
+       "id": "probe",
+       "label": "the probe"
+      },
+      {
+       "id": "cfg",
+       "label": "config.json"
+      },
+      {
+       "id": "shut",
+       "label": "shutdown-now"
+      },
+      {
+       "id": "m",
+       "label": "five machines"
+      }
+     ],
+     "messages": [
+      {
+       "from": "probe",
+       "to": "join",
+       "label": "the command, at joining"
+      },
+      {
+       "from": "join",
+       "to": "cfg",
+       "label": "copied, once"
+      },
+      {
+       "from": "probe",
+       "to": "m",
+       "label": "read the rule"
+      },
+      {
+       "from": "m",
+       "to": "probe",
+       "label": "a working rule",
+       "reply": true
+      },
+      {
+       "from": "shut",
+       "to": "cfg",
+       "label": "each machine's command"
+      },
+      {
+       "from": "cfg",
+       "to": "shut",
+       "label": "whitewolf's alone",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The power-off command, which only one machine had",
+   "after": "**The fix** (`sync_poweroff`)",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "sync_poweroff, on every probe",
+     "caption": "UML activity of Section V: every probe writes the command a machine's rule allows into its entry, or removes it when the rule is gone.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "probe a machine",
+       "kind": "start"
+      },
+      {
+       "id": "r",
+       "label": "read its rule",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "a rule there?",
+       "kind": "decision"
+      },
+      {
+       "id": "w",
+       "label": "write the command",
+       "kind": "action",
+       "sub": "in config.json"
+      },
+      {
+       "id": "x",
+       "label": "remove the command",
+       "kind": "action",
+       "sub": "from its entry"
+      },
+      {
+       "id": "e",
+       "label": "entry and rule agree",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "w",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "x",
+       "label": "gone"
+      },
+      {
+       "from": "w",
+       "to": "e"
+      },
+      {
+       "from": "x",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Errands: update the packages, pull the projects",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two errands, and where each runs",
+     "caption": "UML components of Section VI: the update runs as root, typed in the Sessions tile; Pull is fed over ssh and logs its lines.",
+     "system": "the errands",
+     "parts": [
+      {
+       "id": "view",
+       "label": "Machines view",
+       "sub": "the buttons"
+      },
+      {
+       "id": "tile",
+       "label": "Sessions tile",
+       "sub": "root typed here"
+      },
+      {
+       "id": "upd",
+       "label": "fleet-update.sh",
+       "sub": "apk, or apt-get"
+      },
+      {
+       "id": "pull",
+       "label": "fleet-pull.sh",
+       "sub": "fed on stdin"
+      },
+      {
+       "id": "git",
+       "label": "git checkouts",
+       "sub": "in the home"
+      },
+      {
+       "id": "log",
+       "label": "the machine's log",
+       "sub": "under Done here"
+      }
+     ],
+     "links": [
+      {
+       "from": "view",
+       "to": "tile",
+       "label": "Run…"
+      },
+      {
+       "from": "tile",
+       "to": "upd",
+       "label": "as root"
+      },
+      {
+       "from": "view",
+       "to": "pull",
+       "label": "Pull projects"
+      },
+      {
+       "from": "pull",
+       "to": "git",
+       "label": "fast-forward only"
+      },
+      {
+       "from": "pull",
+       "to": "log",
+       "label": "its lines"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Errands: update the packages, pull the projects",
+   "after": "**Pull never merges",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Pull: fast-forward, or leave it as it is",
+     "caption": "UML activity of Section VI: Pull fast-forwards each checkout or leaves it as it is, and never merges, rebases, stashes or resets.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "each git checkout",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "can it fast-forward?",
+       "kind": "decision"
+      },
+      {
+       "id": "ff",
+       "label": "fast-forward",
+       "kind": "action",
+       "sub": "up to date (37b6b65)"
+      },
+      {
+       "id": "lv",
+       "label": "left as it is",
+       "kind": "action",
+       "sub": "own changes"
+      },
+      {
+       "id": "log",
+       "label": "its line in the log",
+       "kind": "action",
+       "sub": "under Done here"
+      },
+      {
+       "id": "e",
+       "label": "no script left behind",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "ff",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "lv",
+       "label": "no"
+      },
+      {
+       "from": "ff",
+       "to": "log"
+      },
+      {
+       "from": "lv",
+       "to": "log"
+      },
+      {
+       "from": "log",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Up to date by itself, daily and at boot",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Installed once, run daily and at boot",
+     "caption": "UML components of Section VII: the recipe installs the update once; crond and OpenRC on Alpine, a systemd timer on Ubuntu, start it.",
+     "system": "Update daily and at boot",
+     "parts": [
+      {
+       "id": "auto",
+       "label": "fleet-auto-update.sh",
+       "sub": "run once as root"
+      },
+      {
+       "id": "upd",
+       "label": "fleet-update.sh --auto",
+       "sub": "/usr/local/sbin"
+      },
+      {
+       "id": "crond",
+       "label": "Alpine's crond",
+       "sub": "daily, 2:00"
+      },
+      {
+       "id": "local",
+       "label": "Alpine's OpenRC local",
+       "sub": "2 min after boot"
+      },
+      {
+       "id": "timer",
+       "label": "Ubuntu's systemd timer",
+       "sub": "3:00; 5 min after boot"
+      },
+      {
+       "id": "log",
+       "label": "fleet-update.log",
+       "sub": "one line a run"
+      }
+     ],
+     "links": [
+      {
+       "from": "auto",
+       "to": "upd",
+       "label": "installs"
+      },
+      {
+       "from": "crond",
+       "to": "upd",
+       "label": "daily"
+      },
+      {
+       "from": "local",
+       "to": "upd",
+       "label": "at boot"
+      },
+      {
+       "from": "timer",
+       "to": "upd",
+       "label": "daily, at boot"
+      },
+      {
+       "from": "upd",
+       "to": "log",
+       "label": "one line"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Up to date by itself, daily and at boot",
+   "after": "**The automatic runs hold back the NVIDIA driver",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "An automatic run, or one by hand",
+     "caption": "UML activity of Section VII: an automatic run on Ubuntu holds the NVIDIA driver and CUDA, upgrades the rest, then releases them.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a run starts",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "automatic, on Ubuntu?",
+       "kind": "decision"
+      },
+      {
+       "id": "hold",
+       "label": "hold NVIDIA and CUDA",
+       "kind": "action",
+       "sub": "for this run"
+      },
+      {
+       "id": "up",
+       "label": "upgrade the rest",
+       "kind": "action"
+      },
+      {
+       "id": "rel",
+       "label": "release the hold",
+       "kind": "action",
+       "sub": "old holds stay"
+      },
+      {
+       "id": "all",
+       "label": "upgrade everything",
+       "kind": "action",
+       "sub": "by hand or Alpine"
+      },
+      {
+       "id": "e",
+       "label": "one line logged",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "hold",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "all",
+       "label": "no"
+      },
+      {
+       "from": "hold",
+       "to": "up"
+      },
+      {
+       "from": "up",
+       "to": "rel"
+      },
+      {
+       "from": "rel",
+       "to": "e"
+      },
+      {
+       "from": "all",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Tests",
+   "after": "**The first test caught a fault.**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The test that caught Busybox's install",
+     "caption": "UML activity of the tests: Busybox's install does not create a missing directory; Copal lacks it too, so the recipe now makes it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "an Alpine 3.22 container",
+       "kind": "start"
+      },
+      {
+       "id": "i",
+       "label": "install the update",
+       "kind": "action",
+       "sub": "busybox install"
+      },
+      {
+       "id": "d",
+       "label": "/usr/local/sbin there?",
+       "kind": "decision"
+      },
+      {
+       "id": "f",
+       "label": "would fail on Copal",
+       "kind": "action",
+       "sub": "no such directory"
+      },
+      {
+       "id": "m",
+       "label": "the recipe makes it",
+       "kind": "action"
+      },
+      {
+       "id": "ok",
+       "label": "the files written",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "installed",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "i"
+      },
+      {
+       "from": "i",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "f",
+       "label": "no"
+      },
+      {
+       "from": "f",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "ok"
+      },
+      {
+       "from": "d",
+       "to": "ok",
+       "label": "yes"
+      },
+      {
+       "from": "ok",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Tests",
+   "after": "**On the machines:**",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "NVIDIA packages held in the first automatic run",
+     "caption": "Test data from the machines: the NVIDIA packages each Ubuntu machine held back in its first automatic run, then released.",
+     "unit": "packages",
+     "bars": [
+      {
+       "label": "boburner",
+       "value": 65
+      },
+      {
+       "label": "calber",
+       "value": 49
+      },
+      {
+       "label": "whitewolf",
+       "value": 49
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Media: the steps where there was a dead end",
+   "after": "It now shows the five steps",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The Media pane's five steps",
+     "caption": "UML states of Section VIII: the five steps the pane now shows, from the checkout, done, through the interview and the image to the cards.",
+     "states": [
+      {
+       "id": "co",
+       "label": "1. the checkout",
+       "initial": true
+      },
+      {
+       "id": "ans",
+       "label": "2. make answers"
+      },
+      {
+       "id": "img",
+       "label": "3. the image"
+      },
+      {
+       "id": "c1",
+       "label": "4. card 1"
+      },
+      {
+       "id": "nx",
+       "label": "5. the next card",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "co",
+       "to": "ans"
+      },
+      {
+       "from": "ans",
+       "to": "img"
+      },
+      {
+       "from": "img",
+       "to": "c1"
+      },
+      {
+       "from": "c1",
+       "to": "nx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Media: the steps where there was a dead end",
+   "after": "**Start the interview**",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The interview, typed by the operator",
+     "caption": "UML sequence of Section VIII, as designed and not yet run to the end: the operator reads what is on file, then types every answer.",
+     "lifelines": [
+      {
+       "id": "op",
+       "label": "the operator"
+      },
+      {
+       "id": "pane",
+       "label": "Media pane"
+      },
+      {
+       "id": "term",
+       "label": "the pane's terminal"
+      },
+      {
+       "id": "file",
+       "label": "answers.txt"
+      }
+     ],
+     "messages": [
+      {
+       "from": "op",
+       "to": "pane",
+       "label": "Show what is on file"
+      },
+      {
+       "from": "pane",
+       "to": "term",
+       "label": "make answers-show"
+      },
+      {
+       "from": "term",
+       "to": "op",
+       "label": "the standalone file",
+       "reply": true
+      },
+      {
+       "from": "op",
+       "to": "pane",
+       "label": "Start the interview"
+      },
+      {
+       "from": "pane",
+       "to": "term",
+       "label": "make answers"
+      },
+      {
+       "from": "op",
+       "to": "term",
+       "label": "types the answers"
+      },
+      {
+       "from": "term",
+       "to": "file",
+       "label": "the fleet, named"
+      },
+      {
+       "from": "file",
+       "to": "pane",
+       "label": "the card table: steps 3 to 5",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Results",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Eight machines, two power-off commands",
+     "caption": "UML components of Section IX: the probe keeps each command in config.json, and a fleet shutdown reaches all five Copal and three Ubuntu machines.",
+     "system": "the power-off, after the fix",
+     "parts": [
+      {
+       "id": "probe",
+       "label": "the probe",
+       "sub": "keeps each current"
+      },
+      {
+       "id": "cfg",
+       "label": "config.json",
+       "sub": "a command each"
+      },
+      {
+       "id": "shut",
+       "label": "shutdown-now",
+       "sub": "the fleet's shutdown"
+      },
+      {
+       "id": "cop",
+       "label": "five Copal machines",
+       "sub": "doas -n /sbin/poweroff"
+      },
+      {
+       "id": "ubu",
+       "label": "three Ubuntu machines",
+       "sub": "sudo and systemctl"
+      }
+     ],
+     "links": [
+      {
+       "from": "probe",
+       "to": "cfg",
+       "label": "writes"
+      },
+      {
+       "from": "shut",
+       "to": "cfg",
+       "label": "reads"
+      },
+      {
+       "from": "shut",
+       "to": "cop",
+       "label": "power off"
+      },
+      {
+       "from": "shut",
+       "to": "ubu",
+       "label": "power off"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Results",
+   "after": "| Measure | Value |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Lanes in the queue, all running",
+     "caption": "Test data of Section IX: twelve lanes in the queue, all running, nine of them CPU lanes and three CUDA lanes.",
+     "unit": "lanes",
+     "bars": [
+      {
+       "label": "CPU lanes",
+       "value": 9
+      },
+      {
+       "label": "CUDA lanes",
+       "value": 3
+      },
+      {
+       "label": "all lanes",
+       "value": 12,
+       "note": "all running"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Discussion",
+   "after": "**An automatic update is a change no one chose",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three lessons from two machines joining",
+     "caption": "The big picture of Section X's three lessons: an absent button needs a way forward, a copy goes stale, an automatic run does less.",
+     "panels": [
+      {
+       "icon": "flag",
+       "label": "No button, but a way forward"
+      },
+      {
+       "icon": "clock",
+       "label": "A copy taken once goes stale"
+      },
+      {
+       "icon": "shield",
+       "label": "An automatic run does less"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. Discussion",
+   "after": "**Still open:**",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Alpine's modules after a kernel upgrade",
+     "caption": "UML activity of an open item: after an Alpine kernel upgrade the log says a boot is due, and a module not yet loaded cannot load until then.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "an Alpine kernel upgrade",
+       "kind": "start"
+      },
+      {
+       "id": "r",
+       "label": "modules replaced on disk",
+       "kind": "action"
+      },
+      {
+       "id": "log",
+       "label": "the log: a boot is due",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "already loaded?",
+       "kind": "decision"
+      },
+      {
+       "id": "ok",
+       "label": "keeps working",
+       "kind": "action"
+      },
+      {
+       "id": "no",
+       "label": "its module cannot load",
+       "kind": "action",
+       "sub": "a USB device"
+      },
+      {
+       "id": "e",
+       "label": "the boot",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "log"
+      },
+      {
+       "from": "log",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "ok",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "no",
+       "label": "no"
+      },
+      {
+       "from": "ok",
+       "to": "e"
+      },
+      {
+       "from": "no",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "The Mac pipes its public key to saskatchewan.",
+   "done": "the public key, carried in by saskatchewan",
+   "next": "three attempts that failed on typing",
+   "icon": "key"
+  },
+  {
+   "after": "It changes nothing else: no service",
+   "done": "a recipe that is safe to run again",
+   "next": "which recipe Join now names",
+   "icon": "gear"
+  },
+  {
+   "after": "**An errand is not a state.**",
+   "done": "two errands, each with only a last run",
+   "next": "how Pull leaves a checkout alone",
+   "icon": "list"
+  },
+  {
+   "after": "| System | Daily | After a boot |",
+   "done": "when each system runs its update",
+   "next": "why Ubuntu's automatic runs hold NVIDIA back",
+   "icon": "clock"
+  },
+  {
+   "after": "| Test | Alpine 3.22 | Ubuntu 24.04 |",
+   "done": "the tests in containers, Alpine and Ubuntu",
+   "next": "the fault the first test caught",
+   "icon": "bug"
+  },
+  {
+   "after": "`answers.txt` in `~/code",
+   "done": "a standalone file read as a dead end",
+   "next": "five steps, the one to take lit",
+   "icon": "map"
+  },
+  {
+   "after": "**A button that is absent is only honest",
+   "done": "an absent button needs a way forward",
+   "next": "a copy that goes stale",
+   "icon": "flag"
+  }
+ ],
+ "update": "Later work changed parts of this story. After the fleet's shutdown of 31 October, jaguaribe did no work until the morning of 1 November: its clock battery was dead, and the queue took it back by itself (*A Dead Clock Battery and an Expired Certificate*, 1 November). On 8 November, *Every Part's Firmware* made the daily update also run the firmware scan as root, with SMART, so \"Update daily and at boot\" must be applied again on each machine, and until then the Machines screen shows it \"not applied\"; docs/plan.md (4 December, K6) still lists that round for columbia, jaguaribe, bosporus and boburner. The power-off rule became the hold's switch: docs/calber-poweroff.md (26 November) counts 27 power-offs of jaguaribe and 17 of calber since 17 November, and calber hung at its power-off about one time in six (plan, CB4, still open). On 4 December, *Alpine CUDA Mode* put an NVIDIA card under Alpine on saskatchewan, where the automatic run, which holds NVIDIA back only on Ubuntu, may bring a newer NVIDIA driver source, from which the module is rebuilt at the next boot. A kernel waiting for its boot is now flagged by the queue's health (columbia's kernel 6.18.66, in the plan of 4 December). xinanjiang was on the bench by December: silent in *Taking the House* (3 December), and with no address on record, so only its power button wakes it (plan, 4 December). The probe on a schedule is still open (plan, Q4), and no later record says the private key copied to saskatchewan was removed."
 }
