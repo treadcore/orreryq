@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 24 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 17 read-alongs are made, 12.9 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 27 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 18 read-alongs are made, 13.5 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 24 in the form, 17 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 27 in the form, 18 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -71,10 +71,10 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-04 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | not yet | not yet |  |
 | 2026-11-04 | [visual-lab-report.md](visual-lab-report.html) | The films and the reports | not yet | not yet |  |
 | 2026-11-04 | [Shared Storage, Reconsidered](storage-options-lab-report.html) | The machines | not yet | not yet |  |
-| 2026-11-04 | [Fifty-Four Idle Minutes](idle-fleet-lab-report.html) | The fleet | not yet | not yet |  |
-| 2026-11-03 | [The Nets Explorer](nets-lab-report.html) | The app | not yet | not yet |  |
-| 2026-11-02 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | not yet | not yet |  |
-| 2026-11-02 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | not yet | not yet |  |
+| 2026-11-04 | [Fifty-Four Idle Minutes and Safe Restarts](idle-fleet-lab-report.html) | The fleet | not yet | not yet |  |
+| 2026-11-03 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | given | being made |  |
+| 2026-11-02 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | given | being made |  |
+| 2026-11-02 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | given | being made | nm2; tables bf_emma; figures expr-voice-5-m |
 | 2026-11-01 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | given | being made |  |
 | 2026-11-01 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | given | being made |  |
 | 2026-11-01 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | given | being made |  |
@@ -84,7 +84,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-01 | [Eight Named Minds: Bot Styles](bot-styles-lab-report.html) | The brain | given | 1:01:59 | am_michael; tables expr-voice-2-f; figures bm_george |
 | 2026-10-30 | [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html) | The fleet | given | being made |  |
 | 2026-10-30 | [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html) | The fleet | given | being made |  |
-| 2026-10-30 | [Many Versions of One Brain, Checked](brain-versions-lab-report.html) | The brain | given | being made | af_bella; tables sm3; figures af_heart |
+| 2026-10-30 | [Many Versions of One Brain, Checked](brain-versions-lab-report.html) | The brain | given | 38:21 | af_bella; tables sm3; figures af_heart |
 | 2026-10-30 | [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html) | The game | given | 38:42 | bf_emma; tables expr-voice-5-m; figures sf1 |
 | 2026-10-30 | [Five Views of a Growing Brain](analysis-lab-report.html) | The brain | given | 37:32 | sm3; tables af_heart; figures nm2 |
 | 2026-10-30 | [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html) | The brain | given | 54:47 | expr-voice-2-f; tables bm_george; figures af_bella |
@@ -158,7 +158,7 @@ Every report is in exactly one topic, the one it is mostly about.
 | Topic | What it covers | Reports | Video made |
 |---|---|---|---|
 | Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | 1:14:37 |
-| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 21 | 4:12:44 |
+| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 21 | 4:51:05 |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 9 | 56:21 |
 | The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 17 | 45:58 |
 | The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 16 | 3:30:06 |
@@ -210,14 +210,14 @@ The neural nets that play treadcore: how they are built, trained, measured, comp
 11. [Every Test, and What It Says About the Nets](tests-lab-report.html). Every Test, and What It Says About the Nets: the Compilers, the Card, the Census and the Training. Video: not yet.
 12. [The Net, Explained](the-net-lab-report.html). What the neural net that plays treadcore sees, how it decides, how it is bred on the fleet's graphics cards, and how a champion is judged. Watch first: [The Orrery Q Process](orreryq-lab-report.html). Video: 51:31.
 13. [How Often the Brain Should Change](difficulty-lab-report.html). Why a bar that lowers itself buys promotions but not improvements, and how a simulation of the fleet's own trials set its floor at an ease of 1.5 instead of a promotion every 20 minutes. Watch first: [The brain](treadcore/lab-report-brain.html), [Lab report](treadcore/lab-report-fleet.html). Video: 46:52.
-14. [Many Versions of One Brain, Checked](brain-versions-lab-report.html). How a check of the brain's whole-number choices found that no switch could ever be promoted, the second fault behind it, and the rules for rewritten functions. Watch first: [Lab report](treadcore/lab-report-fleet.html), [How Often the Brain Should Change](difficulty-lab-report.html). Video: being made.
+14. [Many Versions of One Brain, Checked](brain-versions-lab-report.html). How a check of the brain's whole-number choices found that no switch could ever be promoted, the second fault behind it, and the rules for rewritten functions. Watch first: [Lab report](treadcore/lab-report-fleet.html), [How Often the Brain Should Change](difficulty-lab-report.html). Video: 38:21.
 15. [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html). How a tank's brain is built like a synthesizer patch: hand-written functions chosen by whole-number switches, tuned by dials, and overridden by a learned stage only when it is sure. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html). Video: 54:47.
 16. [Five Views of a Growing Brain](analysis-lab-report.html). How a fleet's own records become a terrain, a spectrogram, matrix tables and a sensor compass, and why each only says where to look. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html). Video: 37:32.
 17. [Eight Named Minds: Bot Styles](bot-styles-lab-report.html). How treadcore's bots got eight named styles of four kinds, how a GPU champion reached the game, and how the census found one stale dial behind the best of them. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [The Double Report: the Road to the Game](double-lab-report.html). Video: 1:01:59.
 18. [A Stale Dial, Measured and Refused](fortify-lab-report.html). How a +3.65 gain from one stale dial turned out to be mostly the score paying for walking, and why rules written before the breakdown held it back. Watch first: [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [The Double Report: the Road to the Game](double-lab-report.html). Video: being made.
 19. [A Terrain for Each Dataset](terrain-lab-report.html). How the terrain was rebuilt on every census read, drawn for sixteen datasets, and made to say whether work stands on each of its maxima. Watch first: [Five Views of a Growing Brain](analysis-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: being made.
 20. [Waves, Width and Waiting, Measured](waves-lab-report.html). How three slow waves of mood move a tank's stances but not yet its score, why the net need not be wider yet, and how putting read-ons first cut a winner's wait from 57 minutes to 25. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: being made.
-21. [The Day's Difference, in Exact Code](diff-lab-report.html). What twelve changes of 2 November 2026 did to treadcore and orrery, shown as before-and-after code, with the program's flow and its UML. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: not yet.
+21. [The Day's Difference, in Exact Code](diff-lab-report.html). What twelve changes of 2 November 2026 did to treadcore and orrery, shown as before-and-after code, with the program's flow and its UML. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: being made.
 
 ### The game
 
@@ -231,7 +231,7 @@ treadcore itself: its rules, its balance, its economy, its maps and the tasks th
 6. [The Endless Siege](endless-lab-report.html). The Endless Siege: Pillboxes That Rise Again, a Learner That Rises Too, and Crates in the Game. Video: 17:39.
 7. [Ready before the Fight](ready-lab-report.html). Ready before the Fight: the Empty Gun's House Taken. Video: not yet.
 8. [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html). Why cutting ammunition and adding walls barely reduced the shooting in treadcore, why almost every shot was a mortar, and what a slower mortar did instead. Watch first: [treadcore](treadcore/lab-report-playtest.html), [Lab report](treadcore/lab-report-fleet.html). Video: 38:42.
-9. [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). How treadcore's shells, fuel and supply came to be made from finite ore and oil and carried on the roads, and why the scripted brain plays it while the nets mine and do not deliver. Watch first: [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html), [The Day's Difference, in Exact Code](diff-lab-report.html). Video: not yet.
+9. [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). How treadcore's shells, fuel and supply came to be made from finite ore and oil and carried on the roads, and why the scripted brain plays it while the nets mine and do not deliver. Watch first: [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html), [The Day's Difference, in Exact Code](diff-lab-report.html). Video: being made.
 
 ### The fleet
 
@@ -241,7 +241,7 @@ The queue, the keeper and the planner: how a room of machines is kept busy, and 
 2. [Lab report](treadcore/lab-report-fleet.html). Lab report: from spare cores to the official net. Video: not yet.
 3. [The Double Report: the Road to the Game](double-lab-report.html). How the fleet's nine training methods do or do not reach treadcore's bots, why half the promotions stopped at tests, one number's life from a match to a shell, and a guide to every screen of Orrery. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html), [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html). Video: being made.
 4. [The Whole Line: What Reaches the Game](whole-line-lab-report.html). How each of the fleet's nine training methods connects to treadcore, why half of all promotions stopped at a unit test, and what the difficulty's values buy. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html), [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html). Video: being made.
-5. [Fifty-Four Idle Minutes](idle-fleet-lab-report.html). Fifty-Four Idle Minutes: the Line Replayed Twice, Three Guards, and Restarting Orrery Without Losing Work. Video: not yet.
+5. [Fifty-Four Idle Minutes and Safe Restarts](idle-fleet-lab-report.html). How a report that only reads left eight machines idle for 54 minutes, the three guards that stop it, and how Orrery and its keeper learned to restart without losing work. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [The Double Report: the Road to the Game](double-lab-report.html). Video: not yet.
 6. [Ninety-Eight Percent Busy](duty-cycle-lab-report.html). Ninety-Eight Percent Busy: Where the Fleet's Waiting Goes, a Round Table to See It, and a Background Job That Asks for Nothing. Video: not yet.
 7. [One Rule, Two Machines](one-rule-lab-report.html). One Rule, Two Machines: Trees, Mazes and Takeovers on the Card, a Gauntlet Both Can Read, and Generations the GPU Can Earn. Video: not yet.
 8. [Every Block Checked](checked-lab-report.html). Every Block Checked: A Line That Settles, a Block That Comes Off, One Dial at a Time, a Cliff Explained, `w_smooth` Split, and a Fixed Yardstick. Video: not yet.
@@ -282,7 +282,7 @@ Orrery.app on the Mac: the AppKit program without crates, its pages, its signing
 
 1. [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html). How two command-line programs became Mac applications with their own icons and an ad-hoc signature, and how far that signature reaches. Video: 36:38.
 2. [From Cargo to a Mac Application](appkit-gui-lab-report.html). How a Rust program with no crates opens a native AppKit window, runs its own loop, becomes a signed Mac application, and why every turn of its loop needs an autorelease pool. Watch first: [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html). Video: 1:03:32.
-3. [The Nets Explorer](nets-lab-report.html). The Nets Explorer: Every Learned Net, Where It Has Been, and a Vault That Keeps Only on Request. Video: not yet.
+3. [The Nets Explorer and Its Vault](nets-lab-report.html). How Orrery registers every learned net the fleet makes, draws each one as a card with its journey, reads and weights, and keeps a copy only when asked. Watch first: [Five Views of a Growing Brain](analysis-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html). Video: being made.
 4. [The Same Application Tomorrow](local-signing-lab-report.html). The Same Application Tomorrow: a Signing Identity of Orrery's Own, the Binary as the Bundle's Executable, and Why macOS Called Every Machine Unreachable. Video: not yet.
 
 ### The house
@@ -373,7 +373,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 22 | [Lab report](treadcore/lab-report-packages.html) | The fleet | treadcore | 2026-10-13 |  | not yet |
 | 23 | [Lab report](treadcore/lab-report-fleet.html) | The fleet | treadcore | 2026-10-28 |  | not yet |
 | 24 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | orrery | 2026-10-29 | 3, 23 | 46:52 |
-| 25 | [Many Versions of One Brain, Checked](brain-versions-lab-report.html) | The brain | orrery | 2026-10-30 | 23, 24 | being made |
+| 25 | [Many Versions of One Brain, Checked](brain-versions-lab-report.html) | The brain | orrery | 2026-10-30 | 23, 24 | 38:21 |
 | 26 | [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html) | The brain | orrery | 2026-10-30 | 24, 25 | 54:47 |
 | 27 | [Five Views of a Growing Brain](analysis-lab-report.html) | The brain | orrery | 2026-10-30 | 26, 25 | 37:32 |
 | 28 | [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html) | The game | orrery | 2026-10-30 | 17, 23 | 38:42 |
@@ -383,9 +383,9 @@ Each report comes after every report it names as *watch first*; among those free
 | 32 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | orrery | 2026-11-01 | 27, 31 | being made |
 | 33 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | orrery | 2026-11-01 | 24, 25, 26 | being made |
 | 34 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | orrery | 2026-11-01 | 26, 33, 31 | being made |
-| 35 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | orrery | 2026-11-02 | 33, 30, 31 | not yet |
-| 36 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | orrery | 2026-11-02 | 28, 35 | not yet |
-| 37 | [Fifty-Four Idle Minutes](idle-fleet-lab-report.html) | The fleet | orrery | 2026-11-04 |  | not yet |
+| 35 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | orrery | 2026-11-02 | 33, 30, 31 | being made |
+| 36 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | orrery | 2026-11-02 | 28, 35 | being made |
+| 37 | [Fifty-Four Idle Minutes and Safe Restarts](idle-fleet-lab-report.html) | The fleet | orrery | 2026-11-04 | 33, 29 | not yet |
 | 38 | [Ninety-Eight Percent Busy](duty-cycle-lab-report.html) | The fleet | orrery | 2026-11-05 |  | not yet |
 | 39 | [One Rule, Two Machines](one-rule-lab-report.html) | The fleet | orrery | 2026-11-06 |  | not yet |
 | 40 | [Every Block Checked](checked-lab-report.html) | The fleet | orrery | 2026-11-13 |  | not yet |
@@ -408,7 +408,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 57 | [Two Worlds on One Kernel](cuda-shim-lab-report.html) | The machines | orrery | 2026-12-04 |  | not yet |
 | 58 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | 36:38 |
 | 59 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 58 | 1:03:32 |
-| 60 | [The Nets Explorer](nets-lab-report.html) | The app | orrery | 2026-11-03 |  | not yet |
+| 60 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | orrery | 2026-11-03 | 27, 30, 33 | being made |
 | 61 | [The Same Application Tomorrow](local-signing-lab-report.html) | The app | orrery | 2026-11-18 |  | not yet |
 | 62 | [The Fleet as the Hearth](hearth-lab-report.html) | The house | orrery | 2026-11-15 |  | not yet |
 | 63 | [Holding the Room](hearth-auto-lab-report.html) | The house | orrery | 2026-11-16 |  | not yet |

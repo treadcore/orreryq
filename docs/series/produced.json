@@ -159,6 +159,25 @@
   "ready": true
  },
  "brain-versions": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/brain-versions/brain-versions-sheet.png",
+   "text": "brain-versions-read-along.mp4: ok\n        38:21, 1280x720 at 15 frames a second, h264 yuv420p, 96.4 MB, 335 kbit/s\n        contact sheet, a frame every 76.7 s: /Users/user/code/orrery/output/youtube/brain-versions/brain-versions-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 23:26",
+   "mb": 96.4,
+   "path": "output/youtube/brain-versions/brain-versions-read-along.mp4",
+   "render_s": 775,
+   "said": "/Users/user/code/orrery/output/youtube/brain-versions/brain-versions-read-along.mp4: 38:20, 32 films played, 94166 KB (the page 40167 px, 180 words a minute, read by kokoro:af_bella (tables tinyvoca:sm3, figures kokoro:af_heart): 135 blocks spoken, latest 0.00s late)",
+   "seconds": 2301.3
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 7,
+   "text": "voice: heard 135 lines, 4.6% of words wrong overall; 7 lines over 25%\n   60.0% at 1699.0s  said: d a b a b c d up to eight\n                       heard: dab a bcd up to eight\n   57.1% at   42.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1803.3s  said: e order of work\n                       heard: eorder of work\n   40.0% at 1958.0s  said: where we are section vii discussion the seventh of seven\n                       heard: where we are section vii discussion vii\n   40.0% at  918.1s  said: weights set writes one word\n                       heard: wait set rights one word\n   33.3% at 1536.3s  said: b the rules\n                       heard: be the rules\n   26.7% at   47.1s  said: the von glurt seal of approval von glurt approved thirty october two thousand twenty six\n                       heard: the vongl yorty seal of approval vongl yorty approved thirty october two thousand twenty six",
+   "wrong_pct": 4.6
+  },
   "lines": {
    "blocks": 94,
    "films": 32,
@@ -267,6 +286,17 @@
   "page_built": "2026-12-07 19:47",
   "ready": "2026-12-07 19:20"
  },
+ "diff": {
+  "lines": {
+   "blocks": 110,
+   "films": 36,
+   "spoken": 84,
+   "words": 4016
+  },
+  "page": "orrery/docs/diff-lab-report.html",
+  "page_built": "2026-12-07 23:27",
+  "ready": true
+ },
  "difficulty": {
   "check": {
    "ok": true,
@@ -306,6 +336,17 @@
   },
   "page": "orrery/docs/double-lab-report.html",
   "page_built": "2026-12-07 23:03",
+  "ready": true
+ },
+ "economy": {
+  "lines": {
+   "blocks": 67,
+   "films": 26,
+   "spoken": 67,
+   "words": 6146
+  },
+  "page": "orrery/docs/economy-lab-report.html",
+  "page_built": "2026-12-07 23:22",
   "ready": true
  },
  "endless": {
@@ -465,6 +506,17 @@
   },
   "page": "orrery/docs/mac-app-lab-report.html",
   "page_built": "2026-12-07 20:03",
+  "ready": true
+ },
+ "nets": {
+  "lines": {
+   "blocks": 62,
+   "films": 22,
+   "spoken": 61,
+   "words": 4450
+  },
+  "page": "orrery/docs/nets-lab-report.html",
+  "page_built": "2026-12-07 23:30",
   "ready": true
  },
  "pascal-versions": {

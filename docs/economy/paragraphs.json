@@ -1,0 +1,704 @@
+[
+ {
+  "after": "**The rule.** On an ore map",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A shell needs ore now",
+    "caption": "A squad mines four ore in six seconds, a tank carries up to eight, and a working smelter makes a shell a second.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "Squad mines 4"
+     },
+     {
+      "icon": "clock",
+      "label": "In six seconds"
+     },
+     {
+      "icon": "tank",
+      "label": "Carries up to 8"
+     },
+     {
+      "icon": "gear",
+      "label": "A shell a second"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The works at their resource.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Works beside their resource",
+    "caption": "The smelter and the harvester stand within three tiles of ore or forest, on their own crew, for four and three material.",
+    "panels": [
+     {
+      "icon": "pin",
+      "label": "Within 3 tiles"
+     },
+     {
+      "icon": "gear",
+      "label": "Smelter: 4 material"
+     },
+     {
+      "icon": "wrench",
+      "label": "Harvester: 3 material"
+     },
+     {
+      "icon": "loop",
+      "label": "Tree back in a minute"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "A harvest, with a harvester",
+    "caption": "A harvest yields four alone and six within eight tiles of a working harvester.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Alone",
+      "value": 4
+     },
+     {
+      "label": "Near a\nharvester",
+      "value": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Read.** Simulator: the mine",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "End to end, game 6",
+    "caption": "Nine bots on the naval map for ten minutes: five smelters, forty ore, thirty-six smelted.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Smelters",
+      "value": 5
+     },
+     {
+      "label": "Ore mined",
+      "value": 40
+     },
+     {
+      "label": "Shells smelted",
+      "value": 36
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Not yet the score",
+    "caption": "In a two-seed census the team that neither mined nor smelted scored between the two that did.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Two-seed census"
+     },
+     {
+      "icon": "chart",
+      "label": "Smelted 12 and 20"
+     },
+     {
+      "icon": "scale",
+      "label": "Non-miner scored between"
+     },
+     {
+      "icon": "flag",
+      "label": "Not yet the score"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A fault found.** The hunter",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The blind lob is gone",
+    "caption": "The hunter's blind shell at a neutral pillbox was hidden by the depot's free shell; game 6 makes none, so the lob is gone.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "A blind lob"
+     },
+     {
+      "icon": "box",
+      "label": "Depot replaced it"
+     },
+     {
+      "icon": "cross",
+      "label": "Game 6: none free"
+     },
+     {
+      "icon": "check",
+      "label": "The lob is gone"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The workers.** A number moved",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A worker on the road",
+    "caption": "Every ten seconds a worker leaves the smelter with up to five shells for the nearest depot with room.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "The smelter's store"
+     },
+     {
+      "icon": "person",
+      "label": "Up to five"
+     },
+     {
+      "icon": "clock",
+      "label": "Every ten seconds"
+     },
+     {
+      "icon": "map",
+      "label": "A road is faster"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Cutting the road",
+    "caption": "A splash loses a worker, a hostile tank within two tiles takes one, and cutting the road is a siege.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "A splash loses one"
+     },
+     {
+      "icon": "tank",
+      "label": "A tank takes one"
+     },
+     {
+      "icon": "shield",
+      "label": "A cut road: siege"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Supply.** PROPOSAL-UPGRADES",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Supply earned, by source",
+    "caption": "A pillbox pays one every ten seconds, a depot two, a powered structure one every twenty, a kill ten, a capture five.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Pillbox, 10 s",
+      "value": 1
+     },
+     {
+      "label": "Depot, 10 s",
+      "value": 2
+     },
+     {
+      "label": "Powered, 20 s",
+      "value": 1
+     },
+     {
+      "label": "A kill",
+      "value": 10
+     },
+     {
+      "label": "A capture",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The one upgrade: stores",
+    "caption": "The depot's stores cost sixty supply: the depot holds thirty of each kind and makes twice a second.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Sixty supply"
+     },
+     {
+      "icon": "box",
+      "label": "Holds thirty each"
+     },
+     {
+      "icon": "clock",
+      "label": "Twice a second"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Read.** Simulator: the oil chain",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "End to end, game 7",
+    "caption": "Under game 7: two smelters, 28 ore, 24 smelted, seven workers left, and seven of the city's works.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Smelters",
+      "value": 2
+     },
+     {
+      "label": "Ore mined",
+      "value": 28
+     },
+     {
+      "label": "Shells smelted",
+      "value": 24
+     },
+     {
+      "label": "Workers left",
+      "value": 7
+     },
+     {
+      "label": "City's works",
+      "value": 7
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Supply, in a short census",
+    "caption": "In a short census a team earned 258 to 583 supply in five minutes, with one thing to buy.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "A short census"
+     },
+     {
+      "icon": "chart",
+      "label": "258 to 583 a team"
+     },
+     {
+      "icon": "clock",
+      "label": "In five minutes"
+     },
+     {
+      "icon": "key",
+      "label": "One thing to buy"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "To write them the scenario form grew",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "G17 pays each leg",
+    "caption": "In G17 a training course pays a quarter an ore, a half a shell smelted, a half a shell delivered, one a convoy.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "An ore",
+      "value": 0.25
+     },
+     {
+      "label": "A shell smelted",
+      "value": 0.5
+     },
+     {
+      "label": "A shell delivered",
+      "value": 0.5
+     },
+     {
+      "label": "A convoy",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**For the learned tank** the senses",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Seventeen new senses",
+    "caption": "The seventeen senses: the nearest deposit and well, four each; smelter and refinery, three each; ore and oil aboard; supply.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Deposit",
+      "value": 4
+     },
+     {
+      "label": "Well",
+      "value": 4
+     },
+     {
+      "label": "Smelter",
+      "value": 3
+     },
+     {
+      "label": "Refinery",
+      "value": 3
+     },
+     {
+      "label": "Ore, oil aboard",
+      "value": 2
+     },
+     {
+      "label": "Supply",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Widened, not yet taught",
+    "caption": "An old net of 143 inputs is widened with zeros to 160, but no net has a trained squad head.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "143 old inputs"
+     },
+     {
+      "icon": "arrow",
+      "label": "Zeros for the new"
+     },
+     {
+      "icon": "brain",
+      "label": "160 in all"
+     },
+     {
+      "icon": "people",
+      "label": "No trained squad head"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The scripted brain passes all five.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why the nets pass G15, G16",
+    "caption": "Any gun kills a sitter with a fifth of its armor, and any wandering tank meets a convoy; G15 took four tries to write.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Any gun kills a sitter"
+     },
+     {
+      "icon": "map",
+      "label": "Wanderers meet convoys"
+     },
+     {
+      "icon": "wrench",
+      "label": "G15: four tries"
+     },
+     {
+      "icon": "lock",
+      "label": "Needs capture forbidden"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Addendum, the night of 2 November",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The head that never acted",
+    "caption": "The zeros were the mask's: map7 scored hold at −9 and mine at −238, and a head begun at zero passed by generation 20.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Head never acted"
+     },
+     {
+      "icon": "scale",
+      "label": "Hold −9, mine −238"
+     },
+     {
+      "icon": "wrench",
+      "label": "Head reset to zero"
+     },
+     {
+      "icon": "check",
+      "label": "Passed by gen 20"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Held out at 300, of 20",
+    "caption": "Every course held out at generation 300: G13 19 of 20, G14 20, G15 20, G16 17, G17 20.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "G13",
+      "value": 19
+     },
+     {
+      "label": "G14",
+      "value": 20
+     },
+     {
+      "label": "G15",
+      "value": 20
+     },
+     {
+      "label": "G16",
+      "value": 17
+     },
+     {
+      "label": "G17",
+      "value": 20
+     }
+    ],
+    "ref": {
+     "value": 20,
+     "label": "all 20"
+    }
+   }
+  ]
+ },
+ {
+  "after": "**Second addendum, the small hours",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "From a field of two to nine",
+    "caption": "On the fleet's maps the logistics net read 0 of 10, dead in the first minute on two maps and idle on the third.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "A mask byte: TCBC3"
+     },
+     {
+      "icon": "people",
+      "label": "Clone learned hold"
+     },
+     {
+      "icon": "map",
+      "label": "Fleet maps: 0 of 10"
+     },
+     {
+      "icon": "cross",
+      "label": "Dead in first minute"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Third addendum, the morning",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Mines, and builds no smelter",
+    "caption": "The Quartermaster census read −30.7 a seat: its team mines more and smelts a tenth, because nets build no smelter.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "−30.7 a seat"
+     },
+     {
+      "icon": "box",
+      "label": "More ore mined"
+     },
+     {
+      "icon": "cross",
+      "label": "No smelter built"
+     },
+     {
+      "icon": "check",
+      "label": "bc4 mines, at last"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Mines in the recording",
+    "caption": "The scripted brain mined 169 times in 1.7 million samples of matches, and 1,023 times in 119,700 on the courses.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Dealt matches",
+      "value": 169,
+      "note": "in 1.7 million samples"
+     },
+     {
+      "label": "On the courses",
+      "value": 1023,
+      "note": "in 119,700 samples"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Fourth addendum, the afternoon",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "bc5 on the gauntlet, of ten",
+    "caption": "The clone bc5 mines, G17 9 of 10, G14 3, G13 2, and loses the lone fight, G3 0.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "G17",
+      "value": 9
+     },
+     {
+      "label": "G14",
+      "value": 3
+     },
+     {
+      "label": "G13",
+      "value": 2
+     },
+     {
+      "label": "G3",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A clone's heads pull apart",
+    "caption": "A clone's heads pull against each other through the shared layers; the net trained by reward has no such seam.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "Shared layers"
+     },
+     {
+      "icon": "scale",
+      "label": "Heads pull apart"
+     },
+     {
+      "icon": "check",
+      "label": "Reward-trained: no seam"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Fifth addendum, later on 3 November",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One net beside two rules seats",
+    "caption": "One Quartermaster beside two seats of the rules read −5.05 a seat: the smelter stands, but the net's ore is not delivered.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "One net, two rules"
+     },
+     {
+      "icon": "chart",
+      "label": "−5.05 a seat"
+     },
+     {
+      "icon": "gear",
+      "label": "The smelter stands"
+     },
+     {
+      "icon": "cross",
+      "label": "Ore not delivered"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The team's ore and shells",
+    "caption": "With the rules' leader and guard the team mines 4.0 ore for the rules' 4.3 and smelts 2.25 for 3.42.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Ore: net's team",
+      "value": 4.0
+     },
+     {
+      "label": "Ore: rules' team",
+      "value": 4.3
+     },
+     {
+      "label": "Smelted: net's team",
+      "value": 2.25
+     },
+     {
+      "label": "Smelted: rules' team",
+      "value": 3.42
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Game 7's fewer smelters are",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Workers left and arrived",
+    "caption": "Under game 7 seven workers left and six arrived; under game 8 sixty-three left and sixty-two arrived.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Game 7: left",
+      "value": 7
+     },
+     {
+      "label": "Game 7: arrived",
+      "value": 6
+     },
+     {
+      "label": "Game 8: left",
+      "value": 63
+     },
+     {
+      "label": "Game 8: arrived",
+      "value": 62
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "No oil in ten minutes",
+    "caption": "No oil was pumped: the zone's refineries are neutral and want their plant taken first, and ten minutes is short.",
+    "panels": [
+     {
+      "icon": "flame",
+      "label": "Refineries neutral"
+     },
+     {
+      "icon": "power",
+      "label": "Plant taken first"
+     },
+     {
+      "icon": "clock",
+      "label": "Ten minutes is short"
+     }
+    ]
+   }
+  ]
+ }
+]

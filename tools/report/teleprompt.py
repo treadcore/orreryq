@@ -165,7 +165,7 @@ SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^
         (r"\s*\[\d+(?:\s*[,\u2013-]\s*\d+)+\]", ""),            # [2, 3]
         (r"\bFigs\.\s*", "Figures "), (r"\bFig\.\s*", "Figure "),
         (r"\s*[\u00b7\u2014]\s*", ", "),                           # a middle dot or an em dash is a pause
-        (r"~~", ""), (r"(?<![\w~])~/", "home/"), (r"\s*#(?=[0-9]*[a-fA-F])[0-9a-fA-F]{6}\b", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "), (r"\s*\+/-\s*", " plus or minus "), (r"\s*->\s*", " to "), (r"(\d)\s+x\s+(?=\d)", r"\1 by "), (r"(?<![\w).])-(?=\d)", "minus "), (r"(?<![\w/.])(\d+)/(\d+)\b(?!/)", r"\1 of \2"),           # struck-through, PR #2, -9.4
+        (r"~~", ""), (r"(?<![\w~])~/", "home/"), (r"\s*#(?=[0-9]*[a-fA-F])[0-9a-fA-F]{6}\b", ""), (r"#(?=\d)", "number "), (r"\u2212\s*", "minus "), (r"\s*\+/-\s*", " plus or minus "), (r"\s*\u2026\s*", ", "), (r"\s*->\s*", " to "), (r"(\d)\s+x\s+(?=\d)", r"\1 by "), (r"(?<![\w).])-(?=\d)", "minus "), (r"(?<![\w/.])(\d+)/(\d+)\b(?!/)", r"\1 of \2"),           # struck-through, PR #2, -9.4
         (r"(\d)\s*\u00d7\s*(\d)", r"\1 by \2"), (r"(\d)\s*\u00d7", r"\1 times"), (r"\s*\u00d7\s*", " times "), (r"\b(\d+)x\b", r"\1 times"),
         (r"\bGb/s\b", "gigabits a second"), (r"\bMb/s\b", "megabits a second"), (r"\b(KB|MB|GB|TB|kB)/s\b", r"\1 a second"),
         (r"(\d) ([a-z]+)/s\b", r"\1 \2 a second"), (r"(\d) ([a-z]+)/min\b", r"\1 \2 a minute"), (r"(\d) ([a-z]+)/h\b", r"\1 \2 an hour"),   # 2 shells/s

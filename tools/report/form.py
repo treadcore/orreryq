@@ -375,7 +375,7 @@ def the_form(text, spec, rel, ds):
 
         def put_data(t, block):
             # before the references, whatever the heading calls them ("VII. Acknowledgment and References", 7 December)
-            m = re.search(r"^## (?:[^\n]*\s)?References\s*$", t, re.M)
+            m = re.search(r"^## (?:[^\n]*\s)?(?:References|Links)\s*$", t, re.M)
             at = m.start() if m else len(t.rstrip("\n")) + 1
             return t[:at].rstrip("\n") + "\n\n" + block + "\n\n" + t[at:]
         text = re.sub(r"\n*<!-- form:data -->.*?<!-- /form:data -->\n*", "\n\n", text, flags=re.S)   # placed afresh each run

@@ -1,0 +1,403 @@
+[
+ {
+  "after": "Paul, 3 November: \"A design implementation of those",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What Paul asked for",
+    "caption": "Paul asked for an explorer of the .bin files, a scroll window, why each is useful, and keeping by request, with promotion.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Where .bin files travel"
+     },
+     {
+      "icon": "eye",
+      "label": "A scroll window"
+     },
+     {
+      "icon": "document",
+      "label": "Why each is useful"
+     },
+     {
+      "icon": "box",
+      "label": "Save, capture, expire"
+     },
+     {
+      "icon": "star",
+      "label": "By request, with promotion"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Discovery is narrow on purpose.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the tool looks",
+    "caption": "The tool reads nets/, the model slots, the vault and only the train and school results; the census directories are never listed.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "nets/ and patches/"
+     },
+     {
+      "icon": "star",
+      "label": "models/ slots"
+     },
+     {
+      "icon": "lock",
+      "label": "the vault"
+     },
+     {
+      "icon": "disk",
+      "label": "train, school results"
+     },
+     {
+      "icon": "cross",
+      "label": "census: never listed"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Hash once, then cache",
+    "caption": "Every file is hashed once, its first twelve hex digits its name, and cached by path, size and mtime: a refresh takes 1.0 to 2.2 s.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "sha256, once"
+     },
+     {
+      "icon": "search",
+      "label": "Twelve hex digits: name"
+     },
+     {
+      "icon": "disk",
+      "label": "Cache: path, size, mtime"
+     },
+     {
+      "icon": "clock",
+      "label": "Refresh: 1.0 to 2.2 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**One record a sha.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One record a sha",
+    "caption": "The same bytes in three places are one net that traveled: one record carries every copy and takes the shipped name first.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Same bytes in nets/"
+     },
+     {
+      "icon": "star",
+      "label": "In a model slot"
+     },
+     {
+      "icon": "disk",
+      "label": "In its results"
+     },
+     {
+      "icon": "document",
+      "label": "One record, every copy"
+     },
+     {
+      "icon": "flag",
+      "label": "Shipped name first"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What a record holds.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a record holds",
+    "caption": "A record holds the run that made the net, its parent, its reads, the numbers from its file, and the vault's copy and notes.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "run: who made it"
+     },
+     {
+      "icon": "dna",
+      "label": "parent: its start"
+     },
+     {
+      "icon": "check",
+      "label": "reads: held out, gauntlet"
+     },
+     {
+      "icon": "chart",
+      "label": "numbers: from the file"
+     },
+     {
+      "icon": "lock",
+      "label": "vault: copy, notes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The window scrolls in pixels,",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "It scrolls in pixels",
+    "caption": "A card's height is its own, so the window scrolls in pixels: three a wheel unit, with a thumb the window's share of the whole.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "A card's own height"
+     },
+     {
+      "icon": "arrow",
+      "label": "Three pixels a unit"
+     },
+     {
+      "icon": "list",
+      "label": "Thumb: the window's share"
+     },
+     {
+      "icon": "target",
+      "label": "A press jumps"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The clip, in the canvas",
+    "caption": "The canvas took a clip rectangle: every pixel falls in the window, so a card half scrolled off paints only its visible half.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Pixels only inside"
+     },
+     {
+      "icon": "document",
+      "label": "Half a card, half painted"
+     },
+     {
+      "icon": "shield",
+      "label": "Header keeps its paint"
+     },
+     {
+      "icon": "code",
+      "label": "Glyphs: the same setter"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The name, in the large face",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "JOURNEY: a ribbon of stations",
+    "caption": "Journey: a disc for each station the net has reached, present stations only, so the ribbon's length is the story.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Run on its machine"
+     },
+     {
+      "icon": "disk",
+      "label": "results"
+     },
+     {
+      "icon": "box",
+      "label": "nets/"
+     },
+     {
+      "icon": "lock",
+      "label": "vault"
+     },
+     {
+      "icon": "star",
+      "label": "slot K, style S"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "READS: the strip's colors",
+    "caption": "Reads: G1 to G17 as a strip, green at nine tenths passed or better, a blend toward red below, red at nothing.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Green: nine tenths up"
+     },
+     {
+      "icon": "scale",
+      "label": "Below: toward red"
+     },
+     {
+      "icon": "cross",
+      "label": "Red: nothing passed"
+     },
+     {
+      "icon": "search",
+      "label": "Tile color: unread"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The lineage rail**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How the rail draws",
+    "caption": "The rail draws a line from parent to child, a disc at the parent and a ring at the child, a color a family.",
+    "panels": [
+     {
+      "icon": "pin",
+      "label": "Parent: a disc"
+     },
+     {
+      "icon": "target",
+      "label": "Child: a ring"
+     },
+     {
+      "icon": "people",
+      "label": "A color a family"
+     },
+     {
+      "icon": "arrow",
+      "label": "Not shown: \"from\""
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "This fleet's lineage",
+    "caption": "On this fleet it draws logistics to first-minute, and will draw first-minute to r0163's net and logistics to r0164's.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "logistics"
+     },
+     {
+      "icon": "brain",
+      "label": "first-minute"
+     },
+     {
+      "icon": "clock",
+      "label": "r0163's net, to land"
+     },
+     {
+      "icon": "clock",
+      "label": "r0164's, from logistics"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Every element has a tip",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A tip on everything",
+    "caption": "Every element has a tip that says what it is and where it came from: the page describes itself.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Strip cell: its file"
+     },
+     {
+      "icon": "map",
+      "label": "Station: its path"
+     },
+     {
+      "icon": "eye",
+      "label": "Fingerprint: rows, columns"
+     },
+     {
+      "icon": "chart",
+      "label": "Layer: singular trio"
+     },
+     {
+      "icon": "check",
+      "label": "Describes itself"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A trained net, shipped in treadcore's nets/. Made by run r0158",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Two sentences, on the gauntlet",
+    "caption": "The two sentences count the gauntlets each net holds and has nothing on: seven and seven for slot 5's milestone, nine and six for r0158's net.",
+    "unit": "gauntlets",
+    "bars": [
+     {
+      "label": "slot 5 holds",
+      "value": 7
+     },
+     {
+      "label": "slot 5 nothing",
+      "value": 7
+     },
+     {
+      "label": "r0158 holds",
+      "value": 9
+     },
+     {
+      "label": "r0158 nothing",
+      "value": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The policy, in the register's own line",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The policy in one line",
+    "caption": "The register points; the vault copies only on capture; expire needs 14 days and --do; nothing runs on a timer.",
+    "panels": [
+     {
+      "icon": "pin",
+      "label": "The register points"
+     },
+     {
+      "icon": "box",
+      "label": "Copies only on capture"
+     },
+     {
+      "icon": "clock",
+      "label": "Expire: 14 days, --do"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing on a timer"
+     },
+     {
+      "icon": "check",
+      "label": "Not asking: zero bytes"
+     }
+    ]
+   }
+  ]
+ }
+]

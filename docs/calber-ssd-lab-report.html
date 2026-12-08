@@ -454,7 +454,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
     [/\s*>=\s*/g, " is at least "], [/\s*<=\s*/g, " is at most "], [/\s*!=\s*/g, " is not "], [/\s*==\s*/g, " equals "],
     [/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
     [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/(^|[^\w~])~\//g, "$1home/"], [/\s*#(?=[0-9]*[a-fA-F])[0-9a-fA-F]{6}\b/g, ""], [/#(?=\d)/g, "number "],
-    [/−\s*/g, "minus "], [/\s*\+\/-\s*/g, " plus or minus "], [/\s*->\s*/g, " to "], [/(\d)\s+x\s+(?=\d)/g, "$1 by "], [/(?<![\w).])-(?=\d)/g, "minus "], [/(?<![\w\/.])(\d+)\/(\d+)\b(?!\/)/g, "$1 of $2"], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
+    [/−\s*/g, "minus "], [/\s*\+\/-\s*/g, " plus or minus "], [/\s*…\s*/g, ", "], [/\s*->\s*/g, " to "], [/(\d)\s+x\s+(?=\d)/g, "$1 by "], [/(?<![\w).])-(?=\d)/g, "minus "], [/(?<![\w\/.])(\d+)\/(\d+)\b(?!\/)/g, "$1 of $2"], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
     [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
     [/(\d) ([a-z]+)\/s\b/g, "$1 $2 a second"], [/(\d) ([a-z]+)\/min\b/g, "$1 $2 a minute"], [/(\d) ([a-z]+)\/h\b/g, "$1 $2 an hour"],
     [/(?<![\w:.])(\d+(?:\.\d+)?)e-0*(\d{1,3})(?![\w:])/g, "$1 times ten to the minus $2"], [/(?<![\w:.])(\d+(?:\.\d+)?)e\+?0*([1-9]\d{0,2})(?![\w:])/g, "$1 times ten to the $2"], [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],

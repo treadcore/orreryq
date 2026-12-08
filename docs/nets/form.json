@@ -1,0 +1,1382 @@
+{
+ "name": "nets",
+ "category": "the-app",
+ "series_title": "The Nets Explorer and Its Vault",
+ "one_line": "How Orrery registers every learned net the fleet makes, draws each one as a card with its journey, reads and weights, and keeps a copy only when asked.",
+ "prereqs": [
+  "analysis",
+  "bot-styles",
+  "whole-line"
+ ],
+ "keywords": [
+  "model registry",
+  "learned nets",
+  "sha256",
+  "vault",
+  "milestones",
+  "lineage",
+  "weight fingerprint",
+  "singular values"
+ ],
+ "tldr": "One register, tools/nets.py, now records every learned net the fleet made or keeps, twenty-one on this fleet, one record a sha, refreshed in about a second; the Nets page draws each net as a card, and the vault copies a net only on request: it holds one copy, the first-minute net, a milestone by request.",
+ "question": "Where has each learned net been, what has read it, and how can the ones that matter be kept without copying every net or slowing the fleet down?",
+ "summary": "A learned net is a .bin file the fleet makes at the end of every train run and every school, and six records in six forms said where one had gone, none pointing at the others. tools/nets.py builds one register, plan/nets.json: it lists treadcore's nets folder, the model slots, the vault and only the train and school results, never the twenty thousand census directories; it hashes each file once with sha256, keeps one record a sha, and refreshes in 1.0 to 2.2 s. A record holds the run that made the net, its parent, its held-out and gauntlet reads, the lab report sections that name it, and numbers read from the TCNET1 file: each layer's Frobenius norm and first three singular values, a sixteen by sixteen fingerprint, the listening by sense group and the speaking by head. The Nets page, Results page 13, draws the register as one window of cards that scrolls in pixels, with a lineage rail and one generated sentence a net. The vault's verbs, capture, promote, expire and note, with demote and forget beside them, copy nothing unasked. The first refresh found twenty-one nets, one lineage edge, logistics to first-minute, and the same bytes promoted twice under two names. Run in order on the live queue, the verbs left one copy, the first-minute milestone, and a note on bc1, whose copy was expired.",
+ "passes": [
+  {
+   "text": "When the computers practice the tank game, each practice ends with a new little brain, saved as a file. There were lots of these files, left all over the place like toys in every room, and nobody wrote down where each one came from, what had tested it, or why it was kept. So we made one list of every brain: where it was born, where it went, how it did on its tests, and what it listens to most. Then we made a page that shows each brain as a card you can scroll through, with a little map of its trip and a picture of its insides. And we made a box, the vault, that keeps a copy of a brain only when someone asks. Nothing is copied just because it is there, so the computers stay quick.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Every brain, found and explained",
+     "caption": "The big picture: practice makes a brain, one list finds them all, each gets a card, and a copy is kept only when asked.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Practice makes a brain"
+      },
+      {
+       "icon": "list",
+       "label": "One list of every brain"
+      },
+      {
+       "icon": "map",
+       "label": "A card with its trip"
+      },
+      {
+       "icon": "eye",
+       "label": "What it listens to"
+      },
+      {
+       "icon": "box",
+       "label": "Kept only when asked"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after",
+     "caption": "A second picture: before, files lay everywhere with notes that did not meet; after, one list points at each, and the box keeps a copy on request.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Before: files everywhere"
+      },
+      {
+       "icon": "cross",
+       "label": "Six notes, none linked"
+      },
+      {
+       "icon": "list",
+       "label": "After: one list"
+      },
+      {
+       "icon": "eye",
+       "label": "A card for each"
+      },
+      {
+       "icon": "lock",
+       "label": "A copy on request"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A learned net is made by the fleet's runs: a train run or a school writes a .bin file into its results. The planner promotes the best into a model slot, a person copies one into treadcore's nets folder and names a style, and the gauntlet scores the nets it is told to on seventeen tests. Each kept its own record, and none pointed at the others. Now one program, tools/nets.py, looks in a few chosen places, never in the twenty thousand census directories, and builds one register, with a record for each distinct file: every place a copy lies, the run that made it, the net it began from, its test scores, and numbers read from its weights. Orrery's Nets page draws the register as cards in one scrolling window, each with a sentence of what the net is for. The vault copies a net only when someone captures or promotes it, and removes old copies only when told.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the nets explorer, and for what",
+     "caption": "UML use cases, the outside: the operator at the page, a person at the shell and the view script, and what each uses the explorer for.",
+     "system": "the nets explorer",
+     "actors": [
+      {
+       "id": "op",
+       "label": "the operator",
+       "side": "left"
+      },
+      {
+       "id": "shell",
+       "label": "a person at the shell",
+       "side": "left"
+      },
+      {
+       "id": "view",
+       "label": "the view script",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "browse",
+       "label": "Browse the cards"
+      },
+      {
+       "id": "note",
+       "label": "Note a net"
+      },
+      {
+       "id": "keep",
+       "label": "Capture or promote"
+      },
+      {
+       "id": "expire",
+       "label": "Expire old copies"
+      },
+      {
+       "id": "slot",
+       "label": "Promote to slot K"
+      },
+      {
+       "id": "refresh",
+       "label": "Refresh the register"
+      }
+     ],
+     "links": [
+      [
+       "op",
+       "browse"
+      ],
+      [
+       "op",
+       "note"
+      ],
+      [
+       "op",
+       "keep"
+      ],
+      [
+       "op",
+       "expire"
+      ],
+      [
+       "shell",
+       "note"
+      ],
+      [
+       "shell",
+       "keep"
+      ],
+      [
+       "shell",
+       "expire"
+      ],
+      [
+       "shell",
+       "slot"
+      ],
+      [
+       "view",
+       "refresh"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a new .bin to a card",
+     "caption": "UML activity, one level in: a new file is listed, hashed once, given one record a sha, and copied only if someone asks.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a run writes a .bin",
+       "kind": "start"
+      },
+      {
+       "id": "list",
+       "label": "the refresh lists it",
+       "kind": "action"
+      },
+      {
+       "id": "new",
+       "label": "a new file?",
+       "kind": "decision"
+      },
+      {
+       "id": "hash",
+       "label": "hash it once",
+       "sub": "sha256",
+       "kind": "action"
+      },
+      {
+       "id": "rec",
+       "label": "one record a sha",
+       "kind": "action"
+      },
+      {
+       "id": "ask",
+       "label": "asked to keep?",
+       "kind": "decision"
+      },
+      {
+       "id": "copy",
+       "label": "copy to the vault",
+       "kind": "action"
+      },
+      {
+       "id": "point",
+       "label": "point at it only",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "a card on the page",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "list"
+      },
+      {
+       "from": "list",
+       "to": "new"
+      },
+      {
+       "from": "new",
+       "to": "hash",
+       "label": "yes"
+      },
+      {
+       "from": "new",
+       "to": "rec",
+       "label": "no: cached"
+      },
+      {
+       "from": "hash",
+       "to": "rec"
+      },
+      {
+       "from": "rec",
+       "to": "ask"
+      },
+      {
+       "from": "ask",
+       "to": "copy",
+       "label": "yes"
+      },
+      {
+       "from": "ask",
+       "to": "point",
+       "label": "no"
+      },
+      {
+       "from": "copy",
+       "to": "e"
+      },
+      {
+       "from": "point",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The view script starts tools/nets.py refresh when plan/nets.json is over five minutes old, never waiting. nets.py lists only the nets and models folders, the vault, and train and school results, and caches each sha256 by path, size and mtime, so a refresh hashes only new files: 1.0 to 2.2 s. A TCNET1 file holds a magic, its sizes, then each layer's weights and biases as little-endian f32: a × b + b floats for a layer of a inputs and b outputs. For a layer's weights w, the norm is √(Σ w²), and the sparsity the share under 0.001; a sense group's listening is the mean absolute weight of its first-layer columns. Three singular values, σ₁ ≥ σ₂ ≥ σ₃, come by power iteration with deflation, twelve steps each; σ₁ far above σ₂ marks a layer of one direction. Expire removes a copy only if it is no milestone, slot or style, older than N = 14 days, and given --do.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The register's parts, and what each hands the next",
+     "caption": "UML components, two levels in: the view script, the refresh tool, the register, the page, the verbs and the vault, and what each hands the next.",
+     "system": "orrery and the queue",
+     "parts": [
+      {
+       "id": "bins",
+       "label": "the .bin files",
+       "sub": "nets/, models/, results"
+      },
+      {
+       "id": "verbs",
+       "label": "the nets verb",
+       "sub": "fleet-queue.py"
+      },
+      {
+       "id": "tool",
+       "label": "nets.py",
+       "sub": "refresh, verbs"
+      },
+      {
+       "id": "reg",
+       "label": "the register",
+       "sub": "plan/nets.json"
+      },
+      {
+       "id": "vault",
+       "label": "the vault",
+       "sub": "vault/vault.json"
+      },
+      {
+       "id": "view",
+       "label": "view script",
+       "sub": "treadcore-view.py"
+      },
+      {
+       "id": "page",
+       "label": "the Nets page",
+       "sub": "src/nets.rs"
+      }
+     ],
+     "links": [
+      {
+       "from": "bins",
+       "to": "tool",
+       "label": "hashed"
+      },
+      {
+       "from": "verbs",
+       "to": "tool",
+       "label": "delegated"
+      },
+      {
+       "from": "tool",
+       "to": "reg",
+       "label": "records"
+      },
+      {
+       "from": "tool",
+       "to": "vault",
+       "label": "copies"
+      },
+      {
+       "from": "reg",
+       "to": "view",
+       "label": "nets"
+      },
+      {
+       "from": "view",
+       "to": "page",
+       "label": "status"
+      }
+     ],
+     "formulas": [
+      [
+       "floats = a × b + b",
+       "a layer of a inputs and b outputs"
+      ],
+      [
+       "norm = √(Σ w²)",
+       "a layer's Frobenius norm, over its weights w"
+      ],
+      [
+       "σ₁ ≥ σ₂ ≥ σ₃, twelve steps each",
+       "power iteration with deflation"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A net's copy in the vault",
+     "caption": "UML state machine, the innermost level: a net pointed at, then kept, made a milestone, expired to its record and notes, or forgotten.",
+     "states": [
+      {
+       "id": "point",
+       "label": "pointed at, no copy",
+       "initial": true
+      },
+      {
+       "id": "kept",
+       "label": "a kept copy"
+      },
+      {
+       "id": "mile",
+       "label": "a milestone"
+      },
+      {
+       "id": "notes",
+       "label": "notes, no copy"
+      },
+      {
+       "id": "gone",
+       "label": "forgotten",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "point",
+       "to": "kept",
+       "label": "capture"
+      },
+      {
+       "from": "kept",
+       "to": "mile",
+       "label": "promote"
+      },
+      {
+       "from": "mile",
+       "to": "kept",
+       "label": "demote"
+      },
+      {
+       "from": "kept",
+       "to": "notes",
+       "label": "expire --do"
+      },
+      {
+       "from": "kept",
+       "to": "gone",
+       "label": "forget"
+      }
+     ],
+     "formulas": [
+      [
+       "no milestone, slot or style; age > 14 days",
+       "what expire may remove, and only with --do"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The register was measured on this fleet's live queue on 3 November: its first refresh, which listed the narrow places and hashed every file it found, and the refreshes after it, which hash new files only and took 1.0 to 2.2 s. Its records were read for what they hold: the copies of each sha, the lineage, and the older runs whose records carry no start. The vault's verbs were then run through in order on the live queue, a note, two captures, a promotion and two expires at zero days, the second with --do, and the vault filter was drawn to check both cards and their buttons.",
+  "table": {
+   "head": [
+    "Step, in order, on the live queue",
+    "What it did"
+   ],
+   "rows": [
+    [
+     "note on bc1, with no copy",
+     "a note in the register"
+    ],
+    [
+     "capture first-minute, with a reason",
+     "a copy in the vault"
+    ],
+    [
+     "promote first-minute",
+     "a milestone by request"
+    ],
+    [
+     "expire at zero days",
+     "kept the milestone, listed nothing"
+    ],
+    [
+     "capture bc1",
+     "a copy in the vault"
+    ],
+    [
+     "expire at zero days, with --do",
+     "removed bc1's copy and left its two notes"
+    ],
+    [
+     "the vault filter on the page",
+     "both cards: Demote on the milestone, Capture on the expired"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The register's first refresh, by kind",
+    "caption": "Test data: the first refresh found thirteen nets shipped, six in slots, one only in its results directory, and two files that are not nets.",
+    "bars": [
+     {
+      "label": "shipped",
+      "value": 13,
+      "note": "in treadcore's nets/"
+     },
+     {
+      "label": "in slots",
+      "value": 6,
+      "note": "two also shipped"
+     },
+     {
+      "label": "results only",
+      "value": 1,
+      "note": "r0021's phase1"
+     },
+     {
+      "label": "not nets",
+      "value": 2,
+      "note": "duelist.bin, patches/1.bin"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The outputs each head owns",
+    "caption": "Test data: the last layer's rows by head, forty-seven in all, over which the speaking is averaged.",
+    "unit": "outputs",
+    "bars": [
+     {
+      "label": "drive",
+      "value": 10
+     },
+     {
+      "label": "gun",
+      "value": 11
+     },
+     {
+      "label": "lead",
+      "value": 3
+     },
+     {
+      "label": "mortar",
+      "value": 11
+     },
+     {
+      "label": "drone",
+      "value": 5
+     },
+     {
+      "label": "squad",
+      "value": 4
+     },
+     {
+      "label": "signal",
+      "value": 3
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the first refresh's count in Section VI, and Fig. T2 of the last layer's rows by head, as Section II lays them out. The numbers the register computes from each file are measurements of its weights, not a model run forward: each layer's norm, √(Σ w²); its sparsity, the share of weights under 0.001 in size; and its first three singular values, by power iteration with deflation, twelve steps each (Pass 3)."
+ },
+ "sections": [
+  {
+   "heading": "I. The ask, and what stood in its way",
+   "after": "Four things, then",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What stood in the way",
+     "caption": "The obstacles: no single record said where a net had gone, and a vault that copied every net would double the largest directory on the disk.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "No single record"
+      },
+      {
+       "icon": "document",
+       "label": "Six records, six forms"
+      },
+      {
+       "icon": "disk",
+       "label": "Results: the largest thing"
+      },
+      {
+       "icon": "lightning",
+       "label": "Copy all: twice the disk"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Six records of one net, none linked",
+     "caption": "UML components: one learned net, written down in six records in six forms, and no record pointing at another.",
+     "system": "before the register",
+     "parts": [
+      {
+       "id": "net",
+       "label": "a learned net",
+       "sub": ".bin"
+      },
+      {
+       "id": "h",
+       "label": "train harness",
+       "sub": "harness.log"
+      },
+      {
+       "id": "s",
+       "label": "the school",
+       "sub": "a round a file"
+      },
+      {
+       "id": "p",
+       "label": "the planner",
+       "sub": "models.tsv"
+      },
+      {
+       "id": "x",
+       "label": "a person",
+       "sub": "styles.tsv"
+      },
+      {
+       "id": "g",
+       "label": "the gauntlet",
+       "sub": "gauntlet.tsv"
+      },
+      {
+       "id": "l",
+       "label": "the lab report",
+       "sub": "prose"
+      }
+     ],
+     "links": [
+      {
+       "from": "net",
+       "to": "h"
+      },
+      {
+       "from": "net",
+       "to": "s"
+      },
+      {
+       "from": "net",
+       "to": "p"
+      },
+      {
+       "from": "net",
+       "to": "x"
+      },
+      {
+       "from": "net",
+       "to": "g"
+      },
+      {
+       "from": "net",
+       "to": "l"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The register: `tools/nets.py`",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A refresh, message by message",
+     "caption": "UML sequence: the view script starts a refresh in the background when the register is over five minutes old, and reads it without waiting.",
+     "lifelines": [
+      {
+       "id": "view",
+       "label": "view script"
+      },
+      {
+       "id": "tool",
+       "label": "nets.py refresh"
+      },
+      {
+       "id": "files",
+       "label": "the .bin files"
+      },
+      {
+       "id": "reg",
+       "label": "plan/nets.json"
+      }
+     ],
+     "messages": [
+      {
+       "from": "view",
+       "to": "tool",
+       "label": "start, in the background"
+      },
+      {
+       "from": "tool",
+       "to": "files",
+       "label": "list the narrow places"
+      },
+      {
+       "from": "files",
+       "to": "tool",
+       "label": "path, size, mtime",
+       "reply": true
+      },
+      {
+       "from": "tool",
+       "to": "files",
+       "label": "hash the new only"
+      },
+      {
+       "from": "tool",
+       "to": "reg",
+       "label": "one record a sha"
+      },
+      {
+       "from": "view",
+       "to": "reg",
+       "label": "read under nets"
+      },
+      {
+       "from": "reg",
+       "to": "view",
+       "label": "the records",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The register: `tools/nets.py`",
+   "after": "**The numbers.**",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The inputs each sense group owns",
+     "caption": "The first layer's inputs as each sense group owns them, as the analysis lays them out; the listening is the mean weight over each group's columns.",
+     "unit": "inputs",
+     "bars": [
+      {
+       "label": "compass",
+       "value": 88
+      },
+      {
+       "label": "body",
+       "value": 12
+      },
+      {
+       "label": "nav",
+       "value": 6
+      },
+      {
+       "label": "contacts",
+       "value": 18
+      },
+      {
+       "label": "hints",
+       "value": 9
+      },
+      {
+       "label": "shells",
+       "value": 5
+      },
+      {
+       "label": "air",
+       "value": 5
+      },
+      {
+       "label": "economy",
+       "value": 17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The window: `src/nets.rs`",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The Nets page, from the top",
+     "caption": "UML components: the Nets page from the top, under the chapter's strip, down to the one window of cards.",
+     "system": "Results, page 13",
+     "parts": [
+      {
+       "id": "filter",
+       "label": "the filter row"
+      },
+      {
+       "id": "vault",
+       "label": "the vault's line"
+      },
+      {
+       "id": "verbs",
+       "label": "Expire..., Refresh",
+       "sub": "an operator only"
+      },
+      {
+       "id": "reg",
+       "label": "the register's line"
+      },
+      {
+       "id": "win",
+       "label": "the window",
+       "sub": "cards, in pixels"
+      }
+     ],
+     "links": [
+      {
+       "from": "filter",
+       "to": "vault"
+      },
+      {
+       "from": "vault",
+       "to": "verbs"
+      },
+      {
+       "from": "verbs",
+       "to": "reg"
+      },
+      {
+       "from": "reg",
+       "to": "win"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The window: `src/nets.rs`",
+   "after": "**The card** is a black readout",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "A card, from the top",
+     "caption": "UML components: a card from the top, its name and sentence, three columns of journey, reads and weights, and then its notes.",
+     "system": "one card",
+     "parts": [
+      {
+       "id": "name",
+       "label": "name and badges",
+       "sub": "sha, size, sizes"
+      },
+      {
+       "id": "sent",
+       "label": "the sentence",
+       "sub": "3 lines, 6 open"
+      },
+      {
+       "id": "jour",
+       "label": "JOURNEY",
+       "sub": "stations"
+      },
+      {
+       "id": "reads",
+       "label": "READS",
+       "sub": "G1 to G17"
+      },
+      {
+       "id": "wts",
+       "label": "WEIGHTS",
+       "sub": "fingerprint"
+      },
+      {
+       "id": "notes",
+       "label": "notes and verbs",
+       "sub": "six at most"
+      }
+     ],
+     "links": [
+      {
+       "from": "name",
+       "to": "sent"
+      },
+      {
+       "from": "sent",
+       "to": "jour"
+      },
+      {
+       "from": "sent",
+       "to": "reads"
+      },
+      {
+       "from": "sent",
+       "to": "wts"
+      },
+      {
+       "from": "wts",
+       "to": "notes"
+      }
+     ],
+     "note": "Left edge: accent a milestone, green a slot, amber a style."
+    }
+   ]
+  },
+  {
+   "heading": "IV. The sentence: why it is useful, for what and where",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The sentence, clause by clause",
+     "caption": "UML activity: the generated sentence, built from the net's record in a fixed order of clauses, each one a person can check.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a record",
+       "kind": "start"
+      },
+      {
+       "id": "what",
+       "label": "what it is, where held",
+       "kind": "action"
+      },
+      {
+       "id": "run",
+       "label": "the run that made it",
+       "kind": "action"
+      },
+      {
+       "id": "style",
+       "label": "its style or slot",
+       "kind": "action"
+      },
+      {
+       "id": "mile",
+       "label": "a milestone's standing",
+       "kind": "action"
+      },
+      {
+       "id": "gaunt",
+       "label": "holds, and nothing on",
+       "kind": "action"
+      },
+      {
+       "id": "held",
+       "label": "held out: passed, not yet",
+       "kind": "action"
+      },
+      {
+       "id": "from",
+       "label": "runs from it, sections",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "one sentence",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "what"
+      },
+      {
+       "from": "what",
+       "to": "run"
+      },
+      {
+       "from": "run",
+       "to": "style"
+      },
+      {
+       "from": "style",
+       "to": "mile"
+      },
+      {
+       "from": "mile",
+       "to": "gaunt"
+      },
+      {
+       "from": "gaunt",
+       "to": "held"
+      },
+      {
+       "from": "held",
+       "to": "from"
+      },
+      {
+       "from": "from",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The sentence: why it is useful, for what and where",
+   "after": "The sentence is generated and says so",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The two halves of annotate",
+     "caption": "UML use cases: the generated sentence says what a net is for, and a person checks it and writes the notes, the other half of annotate.",
+     "system": "a card's words",
+     "actors": [
+      {
+       "id": "why",
+       "label": "the sentence maker",
+       "side": "left"
+      },
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "say",
+       "label": "Say what it is for"
+      },
+      {
+       "id": "name",
+       "label": "Name its run and reads"
+      },
+      {
+       "id": "check",
+       "label": "Check each clause"
+      },
+      {
+       "id": "note",
+       "label": "Write a note"
+      }
+     ],
+     "links": [
+      [
+       "why",
+       "say"
+      ],
+      [
+       "why",
+       "name"
+      ],
+      [
+       "person",
+       "check"
+      ],
+      [
+       "person",
+       "note"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The vault: capture, promote, expire, note",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The vault's verbs, on the page and the shell",
+     "caption": "UML use cases: the page's buttons are one verb each, and the shell has the same ones, with a slot promotion and forget beside them.",
+     "system": "the vault",
+     "actors": [
+      {
+       "id": "op",
+       "label": "the operator, on the page",
+       "side": "left"
+      },
+      {
+       "id": "shell",
+       "label": "a person at the shell",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "cap",
+       "label": "Capture"
+      },
+      {
+       "id": "pro",
+       "label": "Promote or demote"
+      },
+      {
+       "id": "note",
+       "label": "Note"
+      },
+      {
+       "id": "exp",
+       "label": "Expire"
+      },
+      {
+       "id": "slot",
+       "label": "Promote to slot K"
+      },
+      {
+       "id": "forget",
+       "label": "Forget"
+      }
+     ],
+     "links": [
+      [
+       "op",
+       "cap"
+      ],
+      [
+       "op",
+       "pro"
+      ],
+      [
+       "op",
+       "note"
+      ],
+      [
+       "op",
+       "exp"
+      ],
+      [
+       "shell",
+       "cap"
+      ],
+      [
+       "shell",
+       "pro"
+      ],
+      [
+       "shell",
+       "note"
+      ],
+      [
+       "shell",
+       "exp"
+      ],
+      [
+       "shell",
+       "slot"
+      ],
+      [
+       "shell",
+       "forget"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The vault: capture, promote, expire, note",
+   "after": "**capture PATH|NAME",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Expire: list first, remove only when told",
+     "caption": "UML activity: expire keeps every milestone, slot and style, lists the older copies, and removes them only when told, leaving the record and its notes.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "expire, N = 14 days",
+       "kind": "start"
+      },
+      {
+       "id": "find",
+       "label": "not milestone, slot or style",
+       "sub": "older than N days",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "--do given?",
+       "kind": "decision"
+      },
+      {
+       "id": "rm",
+       "label": "remove, add a dated line",
+       "kind": "action"
+      },
+      {
+       "id": "ls",
+       "label": "list them only",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "record and notes stay",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "find"
+      },
+      {
+       "from": "find",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "rm",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "ls",
+       "label": "no"
+      },
+      {
+       "from": "rm",
+       "to": "e"
+      },
+      {
+       "from": "ls",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What was read while building it",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The verbs, run in order on the live queue",
+     "caption": "UML sequence: the vault's verbs run in order on the live queue, ending with one milestone kept and one copy expired with its notes.",
+     "lifelines": [
+      {
+       "id": "verbs",
+       "label": "the verbs"
+      },
+      {
+       "id": "reg",
+       "label": "the register"
+      },
+      {
+       "id": "vault",
+       "label": "the vault's copies"
+      },
+      {
+       "id": "page",
+       "label": "the Nets page"
+      }
+     ],
+     "messages": [
+      {
+       "from": "verbs",
+       "to": "reg",
+       "label": "note on bc1, no copy"
+      },
+      {
+       "from": "verbs",
+       "to": "vault",
+       "label": "capture first-minute"
+      },
+      {
+       "from": "verbs",
+       "to": "reg",
+       "label": "promote first-minute"
+      },
+      {
+       "from": "verbs",
+       "to": "vault",
+       "label": "expire, 0 days"
+      },
+      {
+       "from": "vault",
+       "to": "verbs",
+       "label": "milestone kept, none listed",
+       "reply": true
+      },
+      {
+       "from": "verbs",
+       "to": "vault",
+       "label": "capture bc1"
+      },
+      {
+       "from": "verbs",
+       "to": "vault",
+       "label": "expire, 0 days, --do"
+      },
+      {
+       "from": "vault",
+       "to": "reg",
+       "label": "bc1's copy gone, notes stay",
+       "reply": true
+      },
+      {
+       "from": "page",
+       "to": "reg",
+       "label": "vault filter: two cards"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The same bytes, two names, one card",
+     "caption": "The planner promoted the same bytes twice under two names, and the one-record-a-sha rule shows them as a single card with four copies.",
+     "panels": [
+      {
+       "icon": "star",
+       "label": "Slot 2: r0037's phase1"
+      },
+      {
+       "icon": "star",
+       "label": "Slot 7: g6-r0045-phase1"
+      },
+      {
+       "icon": "key",
+       "label": "The same sha"
+      },
+      {
+       "icon": "document",
+       "label": "One card, four copies"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Limits, and what is next",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four limits",
+     "caption": "The limits: the fingerprint reads the first layer only, old runs lose their machine, a slot promotion stays at the shell, and lineage goes by name.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Fingerprint: first layer only"
+      },
+      {
+       "icon": "server",
+       "label": "Old runs: a fleet machine"
+      },
+      {
+       "icon": "lock",
+       "label": "Slot promotion: the shell"
+      },
+      {
+       "icon": "map",
+       "label": "Lineage matched by name"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Not built yet",
+     "caption": "What is next: a per-column rank, two fingerprints side by side, the vault on the fleet's share, and a card for a crucible hybrid's weights.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "A per-column rank"
+      },
+      {
+       "icon": "eye",
+       "label": "Two fingerprints, side by side"
+      },
+      {
+       "icon": "network",
+       "label": "Vault on the fleet's share"
+      },
+      {
+       "icon": "gpu",
+       "label": "A card for crucible weights"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "the fleet makes one at the end of every train run and every school.",
+   "note": "Section III's example net, of sizes 160-64-64-47, holds 160 × 64 + 64 × 64 + 64 × 47 = 17,344 weights and 64 + 64 + 47 = 175 biases: 17,519 floats in all, some seventeen thousand, not a few thousand."
+  },
+  {
+   "find": "capture, promote, expire and note, THAT COPIES NOTHING UNASKED.",
+   "note": "Section V lists six verbs, not four: capture, promote, demote, expire, note and forget."
+  },
+  {
+   "find": "and the two that are not nets.",
+   "note": "As listed, the parts do not make twenty-one. Thirteen shipped, plus the six in slots less the two also shipped, plus the one in its results directory, plus the two that are not nets, is 13 + 4 + 1 + 2 = 20; counted with no overlap, it is 13 + 6 + 1 + 2 = 22."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**One record a sha.**",
+   "done": "where it looks, and one record a sha",
+   "next": "what a record holds, and its numbers",
+   "icon": "list"
+  },
+  {
+   "after": "**The window scrolls in pixels",
+   "done": "a window that scrolls and clips",
+   "next": "the card, from the top",
+   "icon": "document"
+  },
+  {
+   "after": "**The lineage rail**",
+   "done": "the card and the lineage rail",
+   "next": "a tip on every element",
+   "icon": "map"
+  },
+  {
+   "after": "A trained net, shipped in treadcore's nets/. Made by run r0158",
+   "done": "two sentences the register wrote",
+   "next": "a person's half: the notes",
+   "icon": "person"
+  },
+  {
+   "after": "**capture PATH|NAME",
+   "done": "the vault's six verbs",
+   "next": "the policy, in one line",
+   "icon": "key"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 4 November, *Fifty-Four Idle Minutes* moved the register's refresh out of the window: the planner's chores, asked for by the keeper every minute, start nets.py every 5 minutes whether Orrery's window is open or closed, and the window now only reads. On 24 November, *The Screen That Moved by Itself* drew Results, Nets with a register of 23 nets. On 4 December, *Where the Tank Looks* taught nets.py to read a TCNET2 file's shape from its header and put the GPU's anchor, M0083, and calber's challenger, segment 4348, in the vault as TCNET2 files."
+}

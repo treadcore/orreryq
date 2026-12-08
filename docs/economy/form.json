@@ -1,0 +1,1397 @@
+{
+ "name": "economy",
+ "category": "the-game",
+ "series_title": "The Zero-Sum Economy, Built in an Evening",
+ "one_line": "How treadcore's shells, fuel and supply came to be made from finite ore and oil and carried on the roads, and why the scripted brain plays it while the nets mine and do not deliver.",
+ "prereqs": [
+  "balance",
+  "diff"
+ ],
+ "keywords": [
+  "zero-sum economy",
+  "logistics",
+  "resource scarcity",
+  "game design",
+  "scripted agents",
+  "gauntlet tests",
+  "reward shaping",
+  "neuroevolution"
+ ],
+ "tldr": "In one evening treadcore became a zero-sum economy in three game versions: ore makes every shell (game 6); oil, workers and supply follow (game 7); and convoys trade between depots (game 8). The scripted brain passes all five new logistics gauntlets at ten of ten; the nets passed none that needs the squad until a squad head reset to zero learned them that night, and among the fleet's maps the trained net still mines and does not deliver.",
+ "question": "Can treadcore's game be made a zero-sum economy of ore, oil, workers, supply and trade in one evening, and can both of its brains, the scripted one and the nets, play it?",
+ "summary": "Paul asked for a fun zero-sum economy in which every mineral but the growing trees is finite. Three game versions landed on 2 November. Game 6 put ore in finite deposits of 120, a smelter that makes a shell an ore, a harvester by the wood, and depots that make no shells of their own. Game 7 added oil in wells for the refineries and the depots' fuel, workers who carry up to five shells on the roads, supply earned by holding and destroying, and the base's guard as quartermaster building the town, the works and the city. Game 8 added convoys of supply between a side's depots, a raider that takes them and a cover that drives at the raider. In one ten-minute match on the naval map under game 8, the fleet's own bots built three smelters, mined 36 ore, smelted 32 shells and sent 63 workers, of which 62 arrived, and no tank waited at a dry depot past five seconds. The scripted brain passes all five logistics gauntlets at ten of ten; the nets passed none that needs the squad. That night the cause was found: the squad head was never acted on. Wired, and reset to zero, it passed every course held out, G13 19 of 20 and G16 17 of 20 at the lowest. Among the fleet's maps a team of these Quartermasters read −30.7 a seat, mining more ore than the rules' teams and smelting a tenth as much; one beside two seats of the rules read −5.05 ± 0.47, its team smelting two thirds of the rules' shells: it mines, and does not deliver.",
+ "passes": [
+  {
+   "text": "Little tanks play a game on a computer. Before, their shells came from nowhere, as many as they wanted, forever. Now every shell has to be made. Helpers dig rocks called ore from a few places on the map, a tank carries the rocks to a factory, and the factory turns each rock into one shell. Little walkers carry the shells down the roads to the tanks' homes, and an enemy tank can catch a walker and take its load. Oil is dug the same way, for fuel. Because the rocks run out, the teams must fight over a small pile. The computer's own player learned it all at once. The learning players needed help: their hands for digging had never been switched on. Once they were, they learned to dig, but they still forget to bring the rocks to the factory.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The game becomes an economy",
+     "caption": "The big picture: ore is dug from the map, made into shells at a factory, and carried to the tanks, and the ore runs out.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "Rocks on the map"
+      },
+      {
+       "icon": "people",
+       "label": "Helpers dig the ore"
+      },
+      {
+       "icon": "gear",
+       "label": "A factory makes shells"
+      },
+      {
+       "icon": "person",
+       "label": "Walkers carry them home"
+      },
+      {
+       "icon": "tank",
+       "label": "Tanks fire them"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after the evening",
+     "caption": "A second picture: before, shells came forever; now ore is finite, the scripted brain plays it, and the nets mine but do not deliver.",
+     "panels": [
+      {
+       "icon": "loop",
+       "label": "Before: shells forever"
+      },
+      {
+       "icon": "lock",
+       "label": "Now: ore runs out"
+      },
+      {
+       "icon": "robot",
+       "label": "Scripted brain plays it all"
+      },
+      {
+       "icon": "brain",
+       "label": "Nets dig, but do not deliver"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "In treadcore, teams of tanks fight on a map. Three rules came in one evening, each a game version. In game 6, ore lies in a few deposits between the bases; a tank's squad mines it, the tank brings it to a smelter, and the smelter makes a shell a second, so a side without ore loses its guns within minutes. In game 7, oil is pumped for the refineries and the depots' fuel; workers walk the roads with up to five shells, and an enemy tank can take them; supply is earned by holding and destroying and spent on the depot's stores; and the base's guard, as quartermaster, builds the town, the works and the city. In game 8, convoys of supply run between depots, a raider takes them, and a cover drives at the raider. Five gauntlets test each leg: the scripted brain passes all five; the nets, only the two that need no squad.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the economy, and for what",
+     "caption": "UML use cases, the outside: Paul, the scripted brain, the nets and the fleet, and what each uses the zero-sum economy for.",
+     "system": "treadcore's economy, games 6 to 8",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "script",
+       "label": "the scripted brain",
+       "side": "left"
+      },
+      {
+       "id": "nets",
+       "label": "the nets",
+       "side": "right"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask for zero-sum"
+      },
+      {
+       "id": "mine",
+       "label": "Mine ore, smelt shells"
+      },
+      {
+       "id": "oil",
+       "label": "Pump oil for fuel"
+      },
+      {
+       "id": "carry",
+       "label": "Send workers and convoys"
+      },
+      {
+       "id": "raid",
+       "label": "Raid and cover convoys"
+      },
+      {
+       "id": "gaunt",
+       "label": "Read the gauntlets"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "script",
+       "mine"
+      ],
+      [
+       "script",
+       "oil"
+      ],
+      [
+       "script",
+       "raid"
+      ],
+      [
+       "nets",
+       "mine"
+      ],
+      [
+       "nets",
+       "gaunt"
+      ],
+      [
+       "fleet",
+       "gaunt"
+      ],
+      [
+       "fleet",
+       "carry"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A shell's road, from the deposit to a gun",
+     "caption": "UML activity, one level in: ore mined, unloaded at the smelter, made a shell, carried by a worker, and taken or delivered.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Ore in a deposit",
+       "kind": "start"
+      },
+      {
+       "id": "m",
+       "label": "Squad mines 4",
+       "sub": "six seconds",
+       "kind": "action"
+      },
+      {
+       "id": "u",
+       "label": "Tank unloads",
+       "sub": "within 3 tiles",
+       "kind": "action"
+      },
+      {
+       "id": "sm",
+       "label": "Smelter makes shells",
+       "sub": "one a second",
+       "kind": "action"
+      },
+      {
+       "id": "w",
+       "label": "Worker carries 5",
+       "sub": "every 10 s",
+       "kind": "action"
+      },
+      {
+       "id": "q",
+       "label": "Hostile tank near?",
+       "kind": "decision"
+      },
+      {
+       "id": "t",
+       "label": "Taken by the tank",
+       "kind": "action"
+      },
+      {
+       "id": "a",
+       "label": "Arrives at the depot",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Shells in a gun",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "u"
+      },
+      {
+       "from": "u",
+       "to": "sm"
+      },
+      {
+       "from": "sm",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "t",
+       "label": "yes"
+      },
+      {
+       "from": "q",
+       "to": "a",
+       "label": "no"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      },
+      {
+       "from": "a",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A deposit is seeded for every second start at x = s + 0.6 × (c − s), where s is the start and c the map's center, with 120 ore. A smelter makes one shell a second from its ore, so the shells smelted never exceed the ore mined. A worker leaves it every ten seconds with up to five, so one road carries at most 5 ÷ 10 = 0.5 shells a second. Every ten seconds a side's supply grows by ΔS = p + 2 × d + w ÷ 2, where p, d and w count its live pillboxes, depots and powered structures, plus 10 a kill and 5 a capture. A convoy carries L = r × n, where n is the route's length in tiles and r is 0.25 or 0.5 a tile. The net map7's squad head scored hold at −9 and mine at −238, a margin no step of the search crossed; reset to zero, it passed by generation 20.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts of the economy, and what each hands on",
+     "caption": "UML components, two levels in: the map, the simulator, the brains, the gauntlets and the census line, with the pass's formulas.",
+     "system": "treadcore, game 8",
+     "parts": [
+      {
+       "id": "map",
+       "label": "map file",
+       "sub": "deposit, well"
+      },
+      {
+       "id": "gnt",
+       "label": "gauntlets",
+       "sub": "G13 to G17"
+      },
+      {
+       "id": "sim",
+       "label": "treadcore-sim",
+       "sub": "carries, trade"
+      },
+      {
+       "id": "brain",
+       "label": "scripted brain",
+       "sub": "ore_run, city.rs"
+      },
+      {
+       "id": "net",
+       "label": "the nets",
+       "sub": "160 inputs"
+      },
+      {
+       "id": "led",
+       "label": "census line",
+       "sub": "ore, smelted, oil"
+      },
+      {
+       "id": "orr",
+       "label": "Orrery",
+       "sub": "reads the line"
+      }
+     ],
+     "links": [
+      {
+       "from": "map",
+       "to": "sim",
+       "label": "deposits"
+      },
+      {
+       "from": "gnt",
+       "to": "sim",
+       "label": "scenarios"
+      },
+      {
+       "from": "sim",
+       "to": "brain",
+       "label": "the world"
+      },
+      {
+       "from": "sim",
+       "to": "net",
+       "label": "17 senses"
+      },
+      {
+       "from": "brain",
+       "to": "led",
+       "label": "the ledger"
+      },
+      {
+       "from": "led",
+       "to": "orr",
+       "label": "counts"
+      }
+     ],
+     "formulas": [
+      [
+       "x = s + 0.6 × (c − s)",
+       "a deposit, six tenths from a start to the center"
+      ],
+      [
+       "ΔS = p + 2 × d + w ÷ 2",
+       "supply every 10 s: pillboxes, depots, powered works"
+      ],
+      [
+       "L = r × n",
+       "a convoy's load: n tiles, r is 0.25 or 0.5 a tile"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The squad head, scored, reset and passed",
+     "caption": "UML sequence, the innermost level: the trainer's course, a squad head that scored hold over mine, the reset to zero, and the pass.",
+     "lifelines": [
+      {
+       "id": "tr",
+       "label": "the trainer"
+      },
+      {
+       "id": "net",
+       "label": "the net"
+      },
+      {
+       "id": "hd",
+       "label": "its squad head"
+      },
+      {
+       "id": "g",
+       "label": "the gauntlets"
+      }
+     ],
+     "messages": [
+      {
+       "from": "tr",
+       "to": "net",
+       "label": "five files, one course"
+      },
+      {
+       "from": "net",
+       "to": "hd",
+       "label": "score the orders"
+      },
+      {
+       "from": "hd",
+       "to": "net",
+       "label": "hold −9, mine −238",
+       "reply": true
+      },
+      {
+       "from": "net",
+       "to": "g",
+       "label": "the raid, never the mine"
+      },
+      {
+       "from": "tr",
+       "to": "hd",
+       "label": "RESET=squad: begin at zero"
+      },
+      {
+       "from": "hd",
+       "to": "g",
+       "label": "mine within 8 tiles"
+      },
+      {
+       "from": "g",
+       "to": "tr",
+       "label": "passed 1.00 by generation 20",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "mine − hold = −238 − (−9) = −229",
+       "map7's squad head: the margin no step crossed"
+      ],
+      [
+       "143 + 17 = 160",
+       "the nets' inputs, with the seventeen new senses"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Every stage was read four ways: by the simulator's unit tests; by one end-to-end match of nine of the fleet's team brains in three teams on the naval map for ten minutes, one seed, the same match under games 6, 7 and 8; by a short census of two seeds and five minutes on the generated island; and, for the last stage, by the five logistics gauntlets on ten seeds a cell, for the scripted brain, the untrained net and every net in nets/. That night and the next day the nets were trained on the gauntlets, held out at 300 generations on twenty seeds a course, and read in censuses of 400 seeds on the fleet.",
+  "table": {
+   "head": [
+    "The same match, naval map, ten minutes",
+    "game 6",
+    "game 7",
+    "game 8"
+   ],
+   "rows": [
+    [
+     "smelters built",
+     "5",
+     "2",
+     "3"
+    ],
+    [
+     "ore mined",
+     "40",
+     "28",
+     "36"
+    ],
+    [
+     "shells smelted",
+     "36",
+     "24",
+     "32"
+    ],
+    [
+     "workers left, then arrived",
+     "–",
+     "7, then 6",
+     "63, then 62"
+    ],
+    [
+     "the city's works",
+     "–",
+     "7",
+     "7"
+    ],
+    [
+     "stores bought",
+     "–",
+     "0",
+     "2"
+    ],
+    [
+     "supply a seat at the end",
+     "–",
+     "10 to 291",
+     "10 to 376"
+    ],
+    [
+     "longest wait at a dry depot",
+     "8 s",
+     "3 s",
+     "5 s"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Ore mined and shells smelted, by game",
+    "caption": "Test data: the ore mined and the shells smelted in the same naval-map match under games 6, 7 and 8.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Game 6: ore",
+      "value": 40
+     },
+     {
+      "label": "Game 6: shells",
+      "value": 36
+     },
+     {
+      "label": "Game 7: ore",
+      "value": 28
+     },
+     {
+      "label": "Game 7: shells",
+      "value": 24
+     },
+     {
+      "label": "Game 8: ore",
+      "value": 36
+     },
+     {
+      "label": "Game 8: shells",
+      "value": 32
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "A team of Quartermasters against the rules' teams",
+    "caption": "Test data: the census of style 16 over 400 seeds; its team mines more ore, pumps oil, and smelts a tenth of the rules' shells.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Ore: nets' team",
+      "value": 7.8
+     },
+     {
+      "label": "Ore: rules' teams",
+      "value": 6.0
+     },
+     {
+      "label": "Oil: nets' team",
+      "value": 5.1
+     },
+     {
+      "label": "Oil: rules' teams",
+      "value": 0.0
+     },
+     {
+      "label": "Smelted: nets' team",
+      "value": 0.5
+     },
+     {
+      "label": "Smelted: rules' teams",
+      "value": 5.1
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the measured numbers in the table above: the ore mined and the shells smelted in the one match on the naval map under each game. Fig. T2 is a replay of the census of the Quartermaster, style 16, over 400 seeds, as the third addendum of Section VI gives it: a team of nets against the rules' teams, a team each."
+ },
+ "sections": [
+  {
+   "heading": "I. Method",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Each stage, built and read",
+     "caption": "UML activity of the method: the design first, then each stage in the simulator, the scripted brain and the window, then read, and the game version bumped.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Chapter 13 written",
+       "sub": "four stages, a proof each",
+       "kind": "start"
+      },
+      {
+       "id": "sim",
+       "label": "The simulator",
+       "sub": "with its tests",
+       "kind": "action"
+      },
+      {
+       "id": "br",
+       "label": "The scripted brain",
+       "kind": "action"
+      },
+      {
+       "id": "win",
+       "label": "The window",
+       "kind": "action"
+      },
+      {
+       "id": "rd",
+       "label": "Read",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "GAME_VERSION bumped",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "sim"
+      },
+      {
+       "from": "sim",
+       "to": "br"
+      },
+      {
+       "from": "br",
+       "to": "win"
+      },
+      {
+       "from": "win",
+       "to": "rd"
+      },
+      {
+       "from": "rd",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Four ways each stage was read",
+     "caption": "The four reads of Section One: unit tests, one ten-minute match on the naval map, a short census, and the gauntlet on ten seeds.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "The simulator's unit tests"
+      },
+      {
+       "icon": "map",
+       "label": "One match: naval, ten minutes"
+      },
+      {
+       "icon": "dice",
+       "label": "A census: two seeds, five minutes"
+      },
+      {
+       "icon": "target",
+       "label": "The gauntlet: ten seeds"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The economy as it was",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Before: nothing was finite",
+     "caption": "The economy as it was: trees grew back, depots made shells from nothing, and nothing ran out.",
+     "panels": [
+      {
+       "icon": "loop",
+       "label": "Trees grow back"
+      },
+      {
+       "icon": "box",
+       "label": "Depots make one a second"
+      },
+      {
+       "icon": "shield",
+       "label": "Pillboxes hold eight shells"
+      },
+      {
+       "icon": "flame",
+       "label": "A refinery halves fuel burn"
+      },
+      {
+       "icon": "cross",
+       "label": "Nothing finite"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The old rules, in seconds",
+     "caption": "The old timings: a tree felled in four seconds and grown back in two minutes, a depot's one a second, a pillbox's one in ten.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "Fell a forest tile",
+       "value": 4
+      },
+      {
+       "label": "Tree grows back",
+       "value": 120
+      },
+      {
+       "label": "Depot makes one",
+       "value": 1
+      },
+      {
+       "label": "Pillbox regains one",
+       "value": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Game 6: ore, the smelter, the harvester",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Deposits, placed by rule",
+     "caption": "Game six's deposits: one for every second start, six tenths of the way to the center, on open ground, with 120 ore.",
+     "panels": [
+      {
+       "icon": "flag",
+       "label": "One for every second start"
+      },
+      {
+       "icon": "arrow",
+       "label": "Six tenths toward the center"
+      },
+      {
+       "icon": "pin",
+       "label": "On the nearest open ground"
+      },
+      {
+       "icon": "box",
+       "label": "120 ore each"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Game 6: ore, the smelter, the harvester",
+   "after": "**The brain.** Two weights",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The ore run, a small state machine",
+     "caption": "UML state machine of the ore run: with no smelter in reach, build one; when the depot is short, drive to the deposit, mine, and unload at the smelter.",
+     "states": [
+      {
+       "id": "i",
+       "label": "Idle",
+       "initial": true
+      },
+      {
+       "id": "b",
+       "label": "Build a smelter"
+      },
+      {
+       "id": "d",
+       "label": "To the deposit"
+      },
+      {
+       "id": "m",
+       "label": "Squad mines"
+      },
+      {
+       "id": "s",
+       "label": "To the smelter"
+      },
+      {
+       "id": "u",
+       "label": "Unload"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "i",
+       "to": "b",
+       "label": "no smelter in reach"
+      },
+      {
+       "from": "b",
+       "to": "i"
+      },
+      {
+       "from": "i",
+       "to": "d",
+       "label": "depot short"
+      },
+      {
+       "from": "d",
+       "to": "m",
+       "label": "send the squad"
+      },
+      {
+       "from": "m",
+       "to": "s"
+      },
+      {
+       "from": "s",
+       "to": "u"
+      },
+      {
+       "from": "u",
+       "to": "i"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Game 7: oil, the workers, supply, the quartermaster",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Oil, from the well to the depot's fuel",
+     "caption": "UML components of game seven's oil: a well pumped like ore, unloaded at a refinery, and the depot's fuel drawn from it, or a trickle.",
+     "parts": [
+      {
+       "id": "w",
+       "label": "well",
+       "sub": "pumped"
+      },
+      {
+       "id": "t",
+       "label": "tank, squad",
+       "sub": "unload in 3"
+      },
+      {
+       "id": "r",
+       "label": "refinery",
+       "sub": "burn halved"
+      },
+      {
+       "id": "d",
+       "label": "depot",
+       "sub": "an oil a stop"
+      },
+      {
+       "id": "k",
+       "label": "the trickle",
+       "sub": "ten a stop"
+      }
+     ],
+     "links": [
+      {
+       "from": "w",
+       "to": "t",
+       "label": "oil"
+      },
+      {
+       "from": "t",
+       "to": "r",
+       "label": "unloaded"
+      },
+      {
+       "from": "r",
+       "to": "d",
+       "label": "within 30"
+      },
+      {
+       "from": "k",
+       "to": "d",
+       "label": "with none"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Game 7: oil, the workers, supply, the quartermaster",
+   "after": "**The quartermaster.** `city.rs`",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The city, stage by stage",
+     "caption": "UML state machine of the quartermaster's plan: a camp, then a town with a harvester, the works, and the city.",
+     "states": [
+      {
+       "id": "c",
+       "label": "Camp",
+       "initial": true
+      },
+      {
+       "id": "t",
+       "label": "Town"
+      },
+      {
+       "id": "w",
+       "label": "Works"
+      },
+      {
+       "id": "ci",
+       "label": "City",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "c",
+       "to": "t",
+       "label": "harvester"
+      },
+      {
+       "from": "t",
+       "to": "w",
+       "label": "stores"
+      },
+      {
+       "from": "w",
+       "to": "ci",
+       "label": "workshop"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Game 8: trade, the raider, the cover",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A convoy, from depot to partner",
+     "caption": "UML sequence of a convoy: a depot sends it each minute, it travels by road or water, both ends are paid, or a raider takes it.",
+     "lifelines": [
+      {
+       "id": "d",
+       "label": "depot"
+      },
+      {
+       "id": "c",
+       "label": "convoy"
+      },
+      {
+       "id": "p",
+       "label": "partner depot"
+      },
+      {
+       "id": "r",
+       "label": "raider"
+      }
+     ],
+     "messages": [
+      {
+       "from": "d",
+       "to": "c",
+       "label": "every minute: a load"
+      },
+      {
+       "from": "c",
+       "to": "p",
+       "label": "by road, or over water"
+      },
+      {
+       "from": "p",
+       "to": "d",
+       "label": "both ends paid",
+       "reply": true
+      },
+      {
+       "from": "r",
+       "to": "c",
+       "label": "drives up: taken"
+      },
+      {
+       "from": "c",
+       "to": "r",
+       "label": "the supply to the taker",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Game 8: trade, the raider, the cover",
+   "after": "The scripted brain, on Auto",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Cover your own, or raid theirs",
+     "caption": "UML activity of the scripted brain on Auto: cover its own convoy when a hostile is near, else raid another side's within sixteen tiles.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "On Auto or the hunt",
+       "kind": "start"
+      },
+      {
+       "id": "q1",
+       "label": "Hostile near our convoy?",
+       "kind": "decision"
+      },
+      {
+       "id": "c",
+       "label": "Cover",
+       "sub": "0.7 of range",
+       "kind": "action"
+      },
+      {
+       "id": "q2",
+       "label": "Their convoy within 16?",
+       "kind": "decision"
+      },
+      {
+       "id": "r",
+       "label": "Raid",
+       "sub": "meet it ahead",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Back to the doctrine",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q1"
+      },
+      {
+       "from": "q1",
+       "to": "c",
+       "label": "yes"
+      },
+      {
+       "from": "q1",
+       "to": "q2",
+       "label": "no"
+      },
+      {
+       "from": "q2",
+       "to": "r",
+       "label": "yes"
+      },
+      {
+       "from": "q2",
+       "to": "e",
+       "label": "no"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      },
+      {
+       "from": "r",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The gauntlets: from the refinery to the factory, the port and the city",
+   "after": "| gauntlet | the decision |",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five gauntlets, from the deposit to the city",
+     "caption": "The five logistics gauntlets, G13 to G17, each one decision on the chain from the deposit to the city.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "G13: ore to the smelter"
+      },
+      {
+       "icon": "flame",
+       "label": "G14: oil to the refinery"
+      },
+      {
+       "icon": "queue",
+       "label": "G15: the convoy comes through"
+      },
+      {
+       "icon": "target",
+       "label": "G16: the raider takes it"
+      },
+      {
+       "icon": "house",
+       "label": "G17: the chain to the city"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The gauntlets: from the refinery to the factory, the port and the city",
+   "after": "| gauntlet | scripted |",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The logistics net's road, night to afternoon",
+     "caption": "UML state machine of the nets on the gauntlets: the mask found, the head reset, every course passed, then the fleet's maps and the census.",
+     "states": [
+      {
+       "id": "z",
+       "label": "Zero on G13, G14, G17",
+       "initial": true
+      },
+      {
+       "id": "m",
+       "label": "Mask found, head wired"
+      },
+      {
+       "id": "r",
+       "label": "Head reset: all pass"
+      },
+      {
+       "id": "f",
+       "label": "Fleet maps: 0 of 10"
+      },
+      {
+       "id": "c",
+       "label": "Census: mines, no delivery",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "z",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "c"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. The end-to-end read, stage by stage",
+   "after": "| | game 6 | game 7 | game 8 |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Smelters built, by game",
+     "caption": "The same naval-map match under each game: five smelters under game six, two under game seven, three under game eight.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "Game 6",
+       "value": 5
+      },
+      {
+       "label": "Game 7",
+       "value": 2
+      },
+      {
+       "label": "Game 8",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Longest wait at a dry depot",
+     "caption": "The longest wait at a dry depot in the same match: eight seconds under game six, three under game seven, five under game eight.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "Game 6",
+       "value": 8
+      },
+      {
+       "label": "Game 7",
+       "value": 3
+      },
+      {
+       "label": "Game 8",
+       "value": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What changed in the code",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What changed, and where",
+     "caption": "UML components of what changed: the simulator, the brain, the window, the census line, and Orrery, which reads it.",
+     "parts": [
+      {
+       "id": "sim",
+       "label": "treadcore-sim",
+       "sub": "game 8"
+      },
+      {
+       "id": "br",
+       "label": "treadcore-brain",
+       "sub": "city.rs"
+      },
+      {
+       "id": "win",
+       "label": "the window",
+       "sub": "the worker"
+      },
+      {
+       "id": "led",
+       "label": "census line",
+       "sub": "ore, smelted"
+      },
+      {
+       "id": "orr",
+       "label": "Orrery",
+       "sub": "reads it"
+      }
+     ],
+     "links": [
+      {
+       "from": "sim",
+       "to": "br",
+       "label": "the world"
+      },
+      {
+       "from": "sim",
+       "to": "win",
+       "label": "events"
+      },
+      {
+       "from": "br",
+       "to": "led",
+       "label": "the ledger"
+      },
+      {
+       "from": "led",
+       "to": "orr",
+       "label": "the line"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the window shows now",
+     "caption": "The window's new things: the heap, the derrick, the smelter and harvester, the worker, and the top strip's stocks.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "The heap"
+      },
+      {
+       "icon": "flame",
+       "label": "The derrick"
+      },
+      {
+       "icon": "gear",
+       "label": "Smelter and harvester"
+      },
+      {
+       "icon": "person",
+       "label": "The worker and its load"
+      },
+      {
+       "icon": "chart",
+       "label": "The top strip's stocks"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Limits, and Paul's decisions",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The first guesses",
+     "caption": "The numbers that are first guesses: 120 ore a deposit, a shell an ore, five a worker, a quarter and a half a tile, sixty for the stores.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "120 ore a deposit"
+      },
+      {
+       "icon": "gear",
+       "label": "A shell an ore"
+      },
+      {
+       "icon": "person",
+       "label": "Five a worker, every 10 s"
+      },
+      {
+       "icon": "scale",
+       "label": "A quarter, a half a tile"
+      },
+      {
+       "icon": "key",
+       "label": "Sixty for the stores"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What is left to decide, and by whom",
+     "caption": "UML use cases of the limits: Paul decides the trickle and what supply buys; the fleet reads the guesses and the net's next course.",
+     "system": "what game 8 leaves open",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "tr",
+       "label": "Keep the fuel trickle?"
+      },
+      {
+       "id": "up",
+       "label": "More to buy, or a steeper price"
+      },
+      {
+       "id": "cen",
+       "label": "Census the first guesses"
+      },
+      {
+       "id": "fl",
+       "label": "ore and smelted as floors"
+      },
+      {
+       "id": "del",
+       "label": "The delivery course"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "tr"
+      ],
+      [
+       "paul",
+       "up"
+      ],
+      [
+       "fleet",
+       "cen"
+      ],
+      [
+       "fleet",
+       "fl"
+      ],
+      [
+       "fleet",
+       "del"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "smelts two thirds of it (2.25 for 3.42)",
+   "note": "2.25 is two thirds of the 3.42 shells the rules' team smelted (2.25 ÷ 3.42 ≈ 0.66), as Section IX says; of the 4.0 ore the team itself mined it is 2.25 ÷ 4.0 ≈ 0.56, a little over half."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**The works at their resource.**",
+   "done": "deposits, the rule, the smelter and the harvester",
+   "next": "the brain that runs the ore",
+   "icon": "brain"
+  },
+  {
+   "after": "**Supply.** PROPOSAL-UPGRADES",
+   "done": "oil, the workers and supply",
+   "next": "the quartermaster who builds the city",
+   "icon": "house"
+  },
+  {
+   "after": "The scripted brain passes all five.",
+   "done": "the scripted brain passes; the nets do not",
+   "next": "training the nets that night",
+   "icon": "brain"
+  },
+  {
+   "after": "**Third addendum, the morning",
+   "done": "the trained net mines, but builds no smelter",
+   "next": "the clones, and the fleet's two runs",
+   "icon": "film"
+  }
+ ],
+ "update": "Later work changed one number in this story. On 20 November, *Winning Scalars* found that halving `ore_reach`, the ore run's reach, from 40 tiles to 20 was the one scalar that wins on that day's brain, +0.43 ± 0.03 a seat a halving (z 17), and that orrery's guard had held 21 trials carrying it at 20 or under on one gauntlet file: G17, the chain to the city, at 77% against a floor of 95%, because its deposit sat 28 tiles from the tank's base. Paul chose to move the deposit to 16 tiles from the port, and with it the rules pass G17 at 100% with a reach of 20 and of 40. The change is on treadcore's branch `g17-reach`; *Read for Another Session*, 3 December 2026, records that it was still not pushed."
+}

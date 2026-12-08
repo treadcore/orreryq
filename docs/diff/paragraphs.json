@@ -1,0 +1,635 @@
+[
+ {
+  "after": "def gives_up(self, dirs, sign=1):",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three sides, three floors",
+    "caption": "The guard reads each census's per-seed team lines, trial less the rest, pools them, and compares three sides to a floor.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Per-seed team lines"
+     },
+     {
+      "icon": "scale",
+      "label": "Pooled by variance"
+     },
+     {
+      "icon": "target",
+      "label": "Each side to a floor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "lost = self.gives_up(ds, sign=-1)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The same read before main",
+    "caption": "Before the proof lands a line on main, the same reading runs; a line that gives something up stays for a person.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "The line leads main"
+     },
+     {
+      "icon": "search",
+      "label": "Gives anything up?"
+     },
+     {
+      "icon": "person",
+      "label": "Yes: a person decides"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The three floors are values in",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The three floors",
+    "caption": "The three floors, rows on Values: 1.0 built a team, 0.5 road a team, 0.10 kills less deaths a seat.",
+    "bars": [
+     {
+      "label": "built",
+      "value": 1.0
+     },
+     {
+      "label": "road",
+      "value": 0.5
+     },
+     {
+      "label": "kills less deaths",
+      "value": 0.1
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Sixteen candidates, replayed",
+    "caption": "Replayed over the sixteen candidates since the evening before, the guard would have held eleven.",
+    "unit": "candidates",
+    "bars": [
+     {
+      "label": "held",
+      "value": 11
+     },
+     {
+      "label": "not held",
+      "value": 5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Nothing in the brain changed to read it",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One file, three readers",
+    "caption": "The brain's hold, the far read's doublings and suggest.py's draws are all bounded by the same file.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Settings::hold()"
+     },
+     {
+      "icon": "search",
+      "label": "The far read"
+     },
+     {
+      "icon": "dice",
+      "label": "suggest.py's draws"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "let behind = match self.settings.choice",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three places to stand",
+    "caption": "The station is now a choice: behind the leader, off a side and half back, or ahead of it.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "0, shadow: behind"
+     },
+     {
+      "icon": "tank",
+      "label": "1, flank: off a side"
+     },
+     {
+      "icon": "tank",
+      "label": "2, screen: ahead"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Six sliders on the U page followed",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Weights, before and after",
+    "caption": "Six new weights, 135 to 141, gave six sliders on the U page without a line of window code.",
+    "unit": "weights",
+    "bars": [
+     {
+      "label": "before",
+      "value": 135
+     },
+     {
+      "label": "after",
+      "value": 141
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "w_pos_economy = 2.1",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Rome, in seven lines",
+    "caption": "A persona is a short file over today's defaults: Rome is seven lines.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "Today's defaults"
+     },
+     {
+      "icon": "document",
+      "label": "Seven lines over them"
+     },
+     {
+      "icon": "flag",
+      "label": "Rome"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The launch menu's team rows",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One roster, read everywhere",
+    "caption": "The launch menu, the census trial and orrery's Personas page all read the roster, so the sixteen appeared everywhere at once.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "One roster"
+     },
+     {
+      "icon": "terminal",
+      "label": "Launch menu rows"
+     },
+     {
+      "icon": "chart",
+      "label": "The census trial"
+     },
+     {
+      "icon": "computer",
+      "label": "The Personas page"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "goal = \"escort:1\"",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "G10: keep station",
+    "caption": "G10, the keep-station file: seat 1 defends a depot, seat 0, a net, escorts it, and must stay within 8 tiles half the time.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Seat 1 defends a depot"
+     },
+     {
+      "icon": "net",
+      "label": "Seat 0 escorts it"
+     },
+     {
+      "icon": "pin",
+      "label": "Within 8, half the time"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The scripted wingman read 57 to 59%",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Seeds passed, of thirty",
+    "caption": "The scripted wingman: no seed at the first bar of seven-tenths, every seed at a half, 29 of 30 covering and 30 of 30 coming back.",
+    "unit": "of 30",
+    "bars": [
+     {
+      "label": "G10 at 0.7",
+      "value": 0
+     },
+     {
+      "label": "G10 at 0.5",
+      "value": 30,
+      "note": "57 to 59% each"
+     },
+     {
+      "label": "G11 cover",
+      "value": 29
+     },
+     {
+      "label": "G12 come back",
+      "value": 30
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Two constants in `rules.rs` carry the numbers",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The test, after ten seconds",
+    "caption": "The test hits a pillbox four tiles from a stocked depot, beside another forty from any: after ten seconds, at least five and one.",
+    "bars": [
+     {
+      "label": "shells near a depot",
+      "value": 5,
+      "note": "at least five"
+     },
+     {
+      "label": "shells alone",
+      "value": 1,
+      "note": "one of its own"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The reads start anew",
+    "caption": "Every census read before this commit is of game 4, and the planner, keyed by the game version, started the reads anew by itself.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Reads of game 4"
+     },
+     {
+      "icon": "flag",
+      "label": "GAME_VERSION 5"
+     },
+     {
+      "icon": "loop",
+      "label": "Reads start anew"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "scale must be above nothing",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two header words",
+    "caption": "Two header words join size and seed: scale and tempo, each read only if it is above nothing.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "size and seed"
+     },
+     {
+      "icon": "document",
+      "label": "and scale, tempo"
+     },
+     {
+      "icon": "check",
+      "label": "Above nothing"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "and `class()`, `metres()` and `real_seconds()` on the map",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A label, not a rule",
+    "caption": "The HUD's top strip reads field 25 m a tile; the world maps declare 12,000 to 40,000; no tile and no number of the game changed.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Field: 25 m a tile"
+     },
+     {
+      "icon": "globe",
+      "label": "World maps: 12,000 to 40,000"
+     },
+     {
+      "icon": "terminal",
+      "label": "On the top strip"
+     },
+     {
+      "icon": "check",
+      "label": "No rule changed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "(A::FormUp, me.pos, PingKind::Help)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Five keys, five pings",
+    "caption": "Each key is a typed ping at a place: form up and screen ahead ask for help, hold here and go home say defend, spread out warns.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "F1 form up: help"
+     },
+     {
+      "icon": "pin",
+      "label": "F2 hold here: defend"
+     },
+     {
+      "icon": "eye",
+      "label": "F3 screen ahead: help"
+     },
+     {
+      "icon": "house",
+      "label": "F4 go home: defend"
+     },
+     {
+      "icon": "network",
+      "label": "F5 spread out: warning"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "(Some(f), _) if !ally =>",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A learned tank from a file",
+    "caption": "One flag and one arm: with a brain file, the bots against the person are a learned net loaded from it.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "--brain-file FILE"
+     },
+     {
+      "icon": "net",
+      "label": "A learned net"
+     },
+     {
+      "icon": "tank",
+      "label": "Against the person"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The person's own side stays the rules",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The person's side stays rules",
+    "caption": "The person's own side stays the rules, so the wingmen follow and the builder builds.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "The person's side"
+     },
+     {
+      "icon": "list",
+      "label": "Stays the rules"
+     },
+     {
+      "icon": "tank",
+      "label": "Wingmen follow"
+     },
+     {
+      "icon": "wrench",
+      "label": "The builder builds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "WIDTHS = (\"32\", \"64\", \"128\", \"64x3\")",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A shape is a string",
+    "caption": "The width watch became a shape watch by letting a shape be a string: 64x3 joins 32, 64 and 128.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "32, 64, 128"
+     },
+     {
+      "icon": "code",
+      "label": "Now strings"
+     },
+     {
+      "icon": "net",
+      "label": "And 64x3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "hidden: Vec<Linear>,",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Hidden layers as a list",
+    "caption": "The trainer's hidden layers became a list, DEPTH of them at WIDTH each, two of 64 as ever.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "143 in"
+     },
+     {
+      "icon": "box",
+      "label": "DEPTH layers of WIDTH"
+     },
+     {
+      "icon": "target",
+      "label": "47 out: the heads"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The net file it writes already carried",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Drive at three epochs",
+    "caption": "At three epochs the deeper net had not left the floor: drive 46.6%, the commonest label's share, against 56.2% for two layers.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "64×3",
+      "value": 46.6,
+      "note": "the commonest label"
+     },
+     {
+      "label": "64×2",
+      "value": 56.2
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The gauntlet, 20 runs",
+    "caption": "In the gauntlet, 64×3 passed G3 18 of 20 and G7 11 of 20 and lost G2, where 64×2 kept 20 of 20.",
+    "unit": "of 20",
+    "bars": [
+     {
+      "label": "64×3 on G3",
+      "value": 18
+     },
+     {
+      "label": "64×3 on G7",
+      "value": 11
+     },
+     {
+      "label": "64×2 on G2",
+      "value": 20
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The nightly gauntlet is a job the planner",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The nightly gauntlet",
+    "caption": "Once every gauntlet_every_h hours, on this Mac's lane, the gauntlet runs and writes the record the Results page draws.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Every 24 hours"
+     },
+     {
+      "icon": "laptop",
+      "label": "This Mac's lane"
+     },
+     {
+      "icon": "terminal",
+      "label": "GAUNTLET=1 cargo test"
+     },
+     {
+      "icon": "chart",
+      "label": "Results, Gauntlet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "pub held: Vec<(String, f64)>,",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The hold, now a row",
+    "caption": "Each page is about forty lines over one JSON value; the hold, which was a file, is a row on Values with a Release button.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "One JSON value"
+     },
+     {
+      "icon": "computer",
+      "label": "Forty-line pages"
+     },
+     {
+      "icon": "list",
+      "label": "The hold: a row"
+     },
+     {
+      "icon": "check",
+      "label": "Release"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "and `fleet-tune.py` took the verb",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "hold DIAL VALUE, or off",
+    "caption": "fleet-tune.py took the verb, writing hold.json, which the planner has read since 1 November.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "hold DIAL VALUE | off"
+     },
+     {
+      "icon": "document",
+      "label": "hold.json"
+     },
+     {
+      "icon": "gear",
+      "label": "The planner reads it"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Amber a day before",
+    "caption": "The keeper's health reads the operator certificate and turns amber a day before it runs out.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Operator certificate"
+     },
+     {
+      "icon": "terminal",
+      "label": "ssh-keygen -L"
+     },
+     {
+      "icon": "clock",
+      "label": "A day before"
+     },
+     {
+      "icon": "flag",
+      "label": "Health turns amber"
+     }
+    ]
+   }
+  ]
+ }
+]

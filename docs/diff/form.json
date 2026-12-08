@@ -1,0 +1,1905 @@
+{
+ "name": "diff",
+ "category": "the-brain",
+ "series_title": "The Day's Difference, in Exact Code",
+ "one_line": "What twelve changes of 2 November 2026 did to treadcore and orrery, shown as before-and-after code, with the program's flow and its UML.",
+ "prereqs": [
+  "whole-line",
+  "bot-styles",
+  "fortify"
+ ],
+ "keywords": [
+  "git diff",
+  "promotion gate",
+  "trade guard",
+  "RANGES",
+  "wingman",
+  "personas",
+  "game 5",
+  "shape watch"
+ ],
+ "tldr": "On 2 November 2026, twelve steps of the plan went into treadcore and orrery as code: 5,840 lines added in treadcore and about 1,400 in orrery. The new trade guard, replayed over the sixteen candidates since the evening before, would have held eleven, and the tests stand at 61, 152 and 391, all passing.",
+ "question": "What changed in treadcore and orrery on 2 November 2026, exactly, and where does each change sit in the program's flow and architecture?",
+ "summary": "Twelve changes went in on 2 November 2026, each a step the plan's chapters 9 to 15 had named. The planner's promotion gate now reads each candidate's composition from the census logs, pooled by inverse variance, against three floors (built 1.0, road 0.5, kills less deaths 0.10); replayed over sixteen candidates it would have held eleven, among them the one that turned the base cycle off, which read +0.33 ± 0.49 on score and −5.03 ± 0.39 built at 400 seeds. RANGES gained physical limits for every distance, time and count of the brain. The wingman's five constants became weights, with a stance beside them; the roster grew from 8 styles to 16, eight of them personas; and three escort gauntlets measure station: the scripted wingman stayed within eight tiles 57 to 59% of the time, covered its leader on 29 of 30 seeds and came back on 30 of 30. In game 5, a hit pillbox loses its stock, and a depot of its side within 12 tiles sends a shell every 2 seconds. A map carries its scale, F1 to F5 send fleet messages, a learned tank plays from a file, a lint catches tests that pin the search, a shape watch trains 64×3, a gauntlet runs nightly, and the console gained three pages and a Release button. In treadcore, 71 files changed, 5,840 lines added and 53 removed; in orrery, about 1,400 added; the tests stand at 61, 152 and 391, all passing.",
+ "passes": [
+  {
+   "text": "Think of a tank game, and a room full of computers that play it all night to find better ways for the computer players to play. On one day, the builders made twelve small changes, and this report shows every one, line by line, before and after. A guard now stops a new way of playing that wins by skipping the building. Every number the players use got a fence, so it cannot wander off. The helper tanks that follow you can choose where to stand. Eight computer players got their own personalities. A little gun tower now loses its shells when it is hit, and gets more from its home base. The control screen got new pages. Then the report draws the whole program as a map, so you can see where each change sits.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One day, twelve changes",
+     "caption": "The big picture: computers play the game all night, a plan names twelve changes, and each goes in as code that passes its tests.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Computers play all night"
+      },
+      {
+       "icon": "book",
+       "label": "A plan in chapters"
+      },
+      {
+       "icon": "code",
+       "label": "Twelve changes in code"
+      },
+      {
+       "icon": "check",
+       "label": "Every test passes"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What goes in, and what comes out",
+     "caption": "A second picture: the plan's chapters go in; twelve changes, their exact code before and after, and a map of the program come out.",
+     "panels": [
+      {
+       "icon": "book",
+       "label": "Seven chapters of the plan"
+      },
+      {
+       "icon": "code",
+       "label": "Twelve changes"
+      },
+      {
+       "icon": "document",
+       "label": "Before and after, exact"
+      },
+      {
+       "icon": "map",
+       "label": "The flow and the UML"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Two programs changed. In treadcore, the tank game and its scripted brain, every distance, time and count of the brain got a range; the wingman's five fixed numbers became weights the search can move, with a stance beside them; eight named personas joined the roster; three escort gauntlets measure whether a wingman keeps its station; in game 5, a hit pillbox loses its shells and its depot sends more; F1 to F5 send fleet messages; a learned tank can play from a file; and a lint catches tests that pin the search. In orrery, the console that runs the fleet's search, the planner no longer promotes a candidate that wins by giving up building, road or fights: replayed over sixteen candidates, the guard would have held eleven. A shape watch and a nightly gauntlet joined the planner, the console gained three pages and a button, and every test passes.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the day's changes, and for what",
+     "caption": "UML use cases, the outside: Paul, the keeper, a player and the planner, and what each uses the day's changes for.",
+     "system": "treadcore and orrery, 2 November",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "side": "left"
+      },
+      {
+       "id": "player",
+       "label": "a player",
+       "side": "right"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "decree",
+       "label": "Decree a range"
+      },
+      {
+       "id": "release",
+       "label": "Release a held dial"
+      },
+      {
+       "id": "cert",
+       "label": "Warn on the certificate"
+      },
+      {
+       "id": "keys",
+       "label": "Send F1 to F5"
+      },
+      {
+       "id": "persona",
+       "label": "Play against a persona"
+      },
+      {
+       "id": "guard",
+       "label": "Guard a promotion"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "decree"
+      ],
+      [
+       "paul",
+       "release"
+      ],
+      [
+       "player",
+       "keys"
+      ],
+      [
+       "player",
+       "persona"
+      ],
+      [
+       "planner",
+       "guard"
+      ],
+      [
+       "keeper",
+       "cert"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A trial's road to main, with the new gates",
+     "caption": "UML activity, one level in: a trial is read inside its ranges, held out twice, held for a person if it gives up too much, else promoted and proved.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A trial",
+       "kind": "start",
+       "sub": "inside RANGES"
+      },
+      {
+       "id": "r",
+       "label": "Read until decided",
+       "kind": "action",
+       "sub": "55 to 440 seeds"
+      },
+      {
+       "id": "h",
+       "label": "Two held-out reads",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "Gives up past a floor?",
+       "kind": "decision"
+      },
+      {
+       "id": "p",
+       "label": "Held for a person",
+       "kind": "action",
+       "sub": "a trade flag"
+      },
+      {
+       "id": "m",
+       "label": "Promoted to the line",
+       "kind": "action",
+       "sub": "tests and the lint"
+      },
+      {
+       "id": "e",
+       "label": "Main",
+       "kind": "end",
+       "sub": "proof: 800 seeds"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "p",
+       "label": "yes"
+      },
+      {
+       "from": "g",
+       "to": "m",
+       "label": "no"
+      },
+      {
+       "from": "m",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The trade guard pools each side of a census by inverse variance: m = σ × Σ(xᵢ ÷ sᵢ²) ÷ Σ(1 ÷ sᵢ²) and se = 1 ÷ √Σ(1 ÷ sᵢ²), where xᵢ is held-out read i's difference, trial less the rest, in what a team built, the road it laid, or kills less deaths a seat; sᵢ is that read's standard error; and σ is +1, or −1 in the proof, where main is the trial. A side is given up when m is below −f and below −2 × se, where f is its floor: 1.0, 0.5 or 0.10. The proof lands the line only if −d ÷ se is at least 3, where −d is the line's lead over main, and nothing is given up. Game 5 runs inside World::step: every 2 s, an owned pillbox short of its 8 shells takes one from the nearest allied depot within 12 tiles with stock, and a hit sets its shells to 0.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The trade guard's parts, and the floors",
+     "caption": "UML components, two levels in: the census logs are read by side, pooled, and held against the floors before a promotion and before the proof.",
+     "system": "the planner, tools/plans/treadcore.py",
+     "parts": [
+      {
+       "id": "logs",
+       "label": "census logs",
+       "sub": "g-*.log files"
+      },
+      {
+       "id": "side",
+       "label": "side_read()",
+       "sub": "built, road, kd"
+      },
+      {
+       "id": "floors",
+       "label": "line.json",
+       "sub": "1.0, 0.5, 0.10"
+      },
+      {
+       "id": "gives",
+       "label": "gives_up()",
+       "sub": "pooled"
+      },
+      {
+       "id": "trades",
+       "label": "trades_away()",
+       "sub": "auto_promote"
+      },
+      {
+       "id": "proof",
+       "label": "line_proof()",
+       "sub": "main, sign −1"
+      }
+     ],
+     "links": [
+      {
+       "from": "logs",
+       "to": "side",
+       "label": "per seed"
+      },
+      {
+       "from": "side",
+       "to": "gives",
+       "label": "reads"
+      },
+      {
+       "from": "floors",
+       "to": "gives",
+       "label": "floors"
+      },
+      {
+       "from": "gives",
+       "to": "trades",
+       "label": "a candidate"
+      },
+      {
+       "from": "gives",
+       "to": "proof",
+       "label": "the line"
+      }
+     ],
+     "formulas": [
+      [
+       "m = σ·Σ(xᵢ/sᵢ²) / Σ(1/sᵢ²)",
+       "a side's pooled loss, by inverse variance"
+      ],
+      [
+       "se = 1/√Σ(1/sᵢ²)",
+       "its standard error"
+      ],
+      [
+       "held if m < −f and m < −2·se",
+       "past the floor f, and past noise"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A pillbox's stock in game 5",
+     "caption": "UML states, the innermost level: a hit empties a pillbox, and its depot refills it a shell every two seconds until it is full.",
+     "states": [
+      {
+       "id": "full",
+       "label": "Full: 8 shells",
+       "initial": true
+      },
+      {
+       "id": "empty",
+       "label": "Empty: 0 shells"
+      },
+      {
+       "id": "fill",
+       "label": "Filling from its depot"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "full",
+       "to": "empty",
+       "label": "a hit"
+      },
+      {
+       "from": "empty",
+       "to": "fill",
+       "label": "a depot in reach"
+      },
+      {
+       "from": "fill",
+       "to": "fill",
+       "label": "+1 every 2 s"
+      },
+      {
+       "from": "fill",
+       "to": "full",
+       "label": "8 shells"
+      }
+     ],
+     "formulas": [
+      [
+       "every 2 s: s ← s + 1",
+       "if s < 8 and a stocked depot is within 12 tiles"
+      ],
+      [
+       "a hit: s ← 0",
+       "what it held goes up with the hit"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The diffs were taken with git diff against the last commit before the day's work in each repository, and the counts below are the before and after of each table and constant (Section XIV); the tests are the three suites' counts, all passing. The trade guard was replayed over the sixteen candidates since the evening before, and the trial that turned the base cycle off was read at 400 seeds. The escort gauntlets were played by the scripted wingman on thirty seeds each. The trainer's depth was walked on a recording of four seeds of 120 s (36,743 samples, one seed held out): each net was run through Rust's own forward pass on the held-out samples and read the trainer's figures to the decimal, and the gauntlet played both nets 20 runs.",
+  "table": {
+   "head": [
+    "Measure",
+    "Before the day",
+    "After"
+   ],
+   "rows": [
+    [
+     "weights",
+     "135",
+     "141"
+    ],
+    [
+     "styles on the roster",
+     "8",
+     "16"
+    ],
+    [
+     "gauntlets",
+     "9",
+     "12"
+    ],
+    [
+     "window actions",
+     "40",
+     "45"
+    ],
+    [
+     "game version",
+     "4",
+     "5"
+    ],
+    [
+     "console pages (training.rs)",
+     "10",
+     "13"
+    ],
+    [
+     "tests: sim, brain, console",
+     "59, 150, 391",
+     "61, 152, 391"
+    ],
+    [
+     "the scripted wingman on G10–G12",
+     "unmeasured",
+     "57–59% within 8 tiles; 29/30; 30/30"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "title": "Game 5: a pillbox's shells after a hit",
+    "caption": "Simulation: game 5's rule run forward from a hit, for a pillbox with a stocked depot in reach and for one alone.",
+    "x_label": "seconds since the hit",
+    "y_label": "shells",
+    "series": [
+     {
+      "label": "a depot within 12 tiles",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        8,
+        4
+       ],
+       [
+        10,
+        6
+       ],
+       [
+        12,
+        7
+       ],
+       [
+        14,
+        8
+       ],
+       [
+        16,
+        8
+       ],
+       [
+        18,
+        8
+       ],
+       [
+        20,
+        8
+       ]
+      ]
+     },
+     {
+      "label": "alone",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        10,
+        1
+       ],
+       [
+        12,
+        1
+       ],
+       [
+        14,
+        1
+       ],
+       [
+        16,
+        1
+       ],
+       [
+        18,
+        1
+       ],
+       [
+        20,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Each head on held-out samples, two shapes",
+    "caption": "Test data: each head's figure on the held-out samples, the three-layer net in blue against the two-layer net in green.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "64×3 drive",
+      "value": 71.1,
+      "color": "blue"
+     },
+     {
+      "label": "64×2 drive",
+      "value": 72.1,
+      "color": "green"
+     },
+     {
+      "label": "64×3 lead",
+      "value": 100.0,
+      "color": "blue"
+     },
+     {
+      "label": "64×2 lead",
+      "value": 100.0,
+      "color": "green"
+     },
+     {
+      "label": "64×3 mortar",
+      "value": 76.5,
+      "color": "blue"
+     },
+     {
+      "label": "64×2 mortar",
+      "value": 77.2,
+      "color": "green"
+     },
+     {
+      "label": "64×3 drone",
+      "value": 96.6,
+      "color": "blue"
+     },
+     {
+      "label": "64×2 drone",
+      "value": 96.5,
+      "color": "green"
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a simulation: game 5's rule run forward from a hit. A pillbox with a stocked depot of its side within 12 tiles holds s(t) = min(8, a + b) shells, where t is the seconds since the hit, a is t ÷ 2 rounded down (one from the depot every 2 s, PILLBOX_SUPPLY_EVERY), b is t ÷ 10 rounded down (one of its own every 10 s), and 8 is its full stock (Fig. 2 of Section XII); one alone holds b. Both clocks are taken to start at the hit, and the depot never runs out. At ten seconds it gives 6 and 1, as the test asks: at least five, and one of its own. Fig. T2 is not a simulation: it is a replay of the held-out figures in Section X."
+ },
+ "sections": [
+  {
+   "heading": "I. Method",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How each example was taken",
+     "caption": "UML activity of the method: the diff against the day before, the hunks copied, long ones cut and marked, and each named by its file.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "The last commit before",
+       "kind": "start",
+       "sub": "in each repository"
+      },
+      {
+       "id": "d",
+       "label": "git diff -U1",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "Copy the hunks",
+       "kind": "action"
+      },
+      {
+       "id": "l",
+       "label": "A long hunk?",
+       "kind": "decision"
+      },
+      {
+       "id": "x",
+       "label": "Leave lines out",
+       "kind": "action",
+       "sub": "the gap marked …"
+      },
+      {
+       "id": "n",
+       "label": "Name the file",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "A reader can reproduce it",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "x",
+       "label": "yes"
+      },
+      {
+       "from": "l",
+       "to": "n",
+       "label": "no"
+      },
+      {
+       "from": "x",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The figures, drawn by hand",
+     "caption": "The figures are drawn by hand from the code as read, name the files they stand for, and mark what is new in the accent color.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "Read the code"
+      },
+      {
+       "icon": "document",
+       "label": "Drawn by hand"
+      },
+      {
+       "icon": "pin",
+       "label": "Each names its files"
+      },
+      {
+       "icon": "star",
+       "label": "New things in the accent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The guard on what the score does not weigh",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why the score needed a guard",
+     "caption": "The night's search turned the base cycle off for a higher score and lost the building fix; the guard reads each side against a floor.",
+     "panels": [
+      {
+       "icon": "loop",
+       "label": "The night's search"
+      },
+      {
+       "icon": "cross",
+       "label": "Base cycle off at +0.83"
+      },
+      {
+       "icon": "house",
+       "label": "The building fix lost"
+      },
+      {
+       "icon": "scale",
+       "label": "Each side read"
+      },
+      {
+       "icon": "shield",
+       "label": "A floor on each"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The guard before the proof, message by message",
+     "caption": "UML sequence of the proof's guard: the planner reads the census by side, and a line that gives something up stays on the line for a person.",
+     "lifelines": [
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "census",
+       "label": "the census"
+      },
+      {
+       "id": "gives",
+       "label": "gives_up()"
+      },
+      {
+       "id": "person",
+       "label": "a person"
+      }
+     ],
+     "messages": [
+      {
+       "from": "plan",
+       "to": "census",
+       "label": "main against the line"
+      },
+      {
+       "from": "census",
+       "to": "plan",
+       "label": "pooled.txt, g-*.log",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "gives",
+       "label": "the reads, sign −1"
+      },
+      {
+       "from": "gives",
+       "to": "plan",
+       "label": "what is given up",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "person",
+       "label": "trade flag: it stays on the line"
+      },
+      {
+       "from": "person",
+       "to": "plan",
+       "label": "raise that floor on Values"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Physical ranges",
+   "after": "castle_inside 2 2",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "RANGES, section by section",
+     "caption": "The ranges file holds Paul's decrees, the shares held to zero to one, and the physical limits of distance, time and count, each with its reason.",
+     "panels": [
+      {
+       "icon": "crown",
+       "label": "Decrees: Paul's word"
+      },
+      {
+       "icon": "scale",
+       "label": "Shares: 0 to 1"
+      },
+      {
+       "icon": "map",
+       "label": "Distances, in tiles"
+      },
+      {
+       "icon": "clock",
+       "label": "Times, in seconds"
+      },
+      {
+       "icon": "box",
+       "label": "Counts and material"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A number meets its range",
+     "caption": "UML activity of a range: every number is clamped to the file, so a trial that asks for 400 is read at 256.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A number from a trial",
+       "kind": "start"
+      },
+      {
+       "id": "h",
+       "label": "Settings::hold()",
+       "kind": "action",
+       "sub": "since 30 October"
+      },
+      {
+       "id": "d",
+       "label": "Inside its range?",
+       "kind": "decision"
+      },
+      {
+       "id": "a",
+       "label": "Read as asked",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "Clamped to the edge",
+       "kind": "action",
+       "sub": "coming_r 400 → 256"
+      },
+      {
+       "id": "e",
+       "label": "In range",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "a",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "c",
+       "label": "no"
+      },
+      {
+       "from": "a",
+       "to": "e"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The wingman's numbers, and its stance",
+   "after": "EscortDistance \"escort_distance\"",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Five constants become weights",
+     "caption": "UML components of the wingman: the commander's constants become the defaults of weights, which reach the wingman's flight and the sliders.",
+     "parts": [
+      {
+       "id": "const",
+       "label": "commander.rs",
+       "sub": "five constants"
+      },
+      {
+       "id": "w",
+       "label": "weights.rs",
+       "sub": "six new weights"
+      },
+      {
+       "id": "set",
+       "label": "Settings",
+       "sub": "w, held to RANGES"
+      },
+      {
+       "id": "fly",
+       "label": "fly_wing()",
+       "sub": "the station"
+      },
+      {
+       "id": "page",
+       "label": "the U page",
+       "sub": "lists W::ALL"
+      }
+     ],
+     "links": [
+      {
+       "from": "const",
+       "to": "w",
+       "label": "defaults"
+      },
+      {
+       "from": "w",
+       "to": "set",
+       "label": "W::ALL"
+      },
+      {
+       "from": "set",
+       "to": "fly",
+       "label": "w[…]"
+      },
+      {
+       "from": "w",
+       "to": "page",
+       "label": "six sliders"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The wingman's five numbers",
+     "caption": "The five numbers a wingman lives by, now weights: its station, its leash, its greed, the threat it answers, and how far ahead it hits.",
+     "panels": [
+      {
+       "icon": "pin",
+       "label": "Station behind the leader"
+      },
+      {
+       "icon": "lock",
+       "label": "Leash"
+      },
+      {
+       "icon": "target",
+       "label": "Greed: worth taking"
+      },
+      {
+       "icon": "shield",
+       "label": "Threat near the leader"
+      },
+      {
+       "icon": "arrow",
+       "label": "Ahead of the leader"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Personas, and the roster",
+   "after": "pub const ROSTER: [Style; 16]",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From eight slots to sixteen",
+     "caption": "The roster doubled: the first eight slots unchanged, so the dial keeps its meaning, and eight personas, each a short file over today's defaults.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Slots 0 to 7 unchanged"
+      },
+      {
+       "icon": "document",
+       "label": "A short weights file"
+      },
+      {
+       "icon": "flag",
+       "label": "Rome: roads and legions"
+      },
+      {
+       "icon": "shield",
+       "label": "Assyria: siege"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "A persona, from its file to the page",
+     "caption": "UML components of a persona: its weights file goes into the roster, which makes bots, and a census of it reaches the Personas page.",
+     "parts": [
+      {
+       "id": "file",
+       "label": "persona files",
+       "sub": "profiles/*.weights"
+      },
+      {
+       "id": "roster",
+       "label": "ROSTER",
+       "sub": "[Style; 16]"
+      },
+      {
+       "id": "make",
+       "label": "styles::make",
+       "sub": "a bot"
+      },
+      {
+       "id": "census",
+       "label": "a census",
+       "sub": "bot_style = K"
+      },
+      {
+       "id": "view",
+       "label": "personas()",
+       "sub": "treadcore-view.py"
+      },
+      {
+       "id": "page",
+       "label": "Results, Personas",
+       "sub": "the console"
+      }
+     ],
+     "links": [
+      {
+       "from": "file",
+       "to": "roster"
+      },
+      {
+       "from": "roster",
+       "to": "make"
+      },
+      {
+       "from": "roster",
+       "to": "census",
+       "label": "slot K"
+      },
+      {
+       "from": "census",
+       "to": "view",
+       "label": "its read"
+      },
+      {
+       "from": "view",
+       "to": "page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The escort gauntlets, and a measure of station",
+   "after": "(\"escort\", k) => Goal::Escort",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The escort gauntlet's parts",
+     "caption": "UML components of the escort gauntlets: a goal, a count each tick, and a file that checks and rewards a wingman's station.",
+     "parts": [
+      {
+       "id": "goal",
+       "label": "Goal::Escort",
+       "sub": "escort:1"
+      },
+      {
+       "id": "run",
+       "label": "the scenario runner",
+       "sub": "after w.step"
+      },
+      {
+       "id": "st",
+       "label": "out.station",
+       "sub": "(near, ticks)"
+      },
+      {
+       "id": "check",
+       "label": "check",
+       "sub": "at_least"
+      },
+      {
+       "id": "reward",
+       "label": "reward",
+       "sub": "worth"
+      },
+      {
+       "id": "learn",
+       "label": "learn::REWARDS",
+       "sub": "the new term"
+      }
+     ],
+     "links": [
+      {
+       "from": "goal",
+       "to": "run",
+       "label": "the wingman's goal"
+      },
+      {
+       "from": "run",
+       "to": "st",
+       "label": "each tick"
+      },
+      {
+       "from": "st",
+       "to": "check",
+       "label": "share"
+      },
+      {
+       "from": "st",
+       "to": "reward",
+       "label": "share"
+      },
+      {
+       "from": "learn",
+       "to": "reward",
+       "label": "accepts it"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One tick of the station count",
+     "caption": "UML sequence of the measure: after each step of the world, both tanks are found alive, the tick is counted, and a tick within reach is counted near.",
+     "lifelines": [
+      {
+       "id": "run",
+       "label": "the runner"
+      },
+      {
+       "id": "world",
+       "label": "the world"
+      },
+      {
+       "id": "out",
+       "label": "out.station"
+      }
+     ],
+     "messages": [
+      {
+       "from": "run",
+       "to": "world",
+       "label": "w.step(&orders)"
+      },
+      {
+       "from": "run",
+       "to": "world",
+       "label": "find a and b, alive"
+      },
+      {
+       "from": "world",
+       "to": "run",
+       "label": "both alive",
+       "reply": true
+      },
+      {
+       "from": "run",
+       "to": "out",
+       "label": "ticks += 1"
+      },
+      {
+       "from": "run",
+       "to": "out",
+       "label": "within: near += 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Game 5: the pillbox's stock",
+   "after": "p.shells = 0;",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The depot's supply, every two seconds",
+     "caption": "UML activity of the supply: every two seconds, each owned pillbox short of shells takes one from the nearest stocked depot of its side within twelve tiles.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Every 2 s",
+       "kind": "start",
+       "sub": "PILLBOX_SUPPLY_EVERY"
+      },
+      {
+       "id": "p",
+       "label": "Each owned pillbox short",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Stocked depot within 12?",
+       "kind": "decision"
+      },
+      {
+       "id": "t",
+       "label": "Depot −1, pillbox +1",
+       "kind": "action"
+      },
+      {
+       "id": "n",
+       "label": "None sent",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The next tick",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "t",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "n",
+       "label": "no"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The loss on a hit",
+     "caption": "What a pillbox held goes up with the hit: it fights on with what it makes and what its depot sends.",
+     "panels": [
+      {
+       "icon": "target",
+       "label": "A hit"
+      },
+      {
+       "icon": "cross",
+       "label": "Shells to 0"
+      },
+      {
+       "icon": "gear",
+       "label": "It makes its own"
+      },
+      {
+       "icon": "box",
+       "label": "Its depot sends more"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The map's scale",
+   "after": "pub scale_m: f32,",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "A map's scale, as a label",
+     "caption": "UML components of the scale: two header words, two fields with defaults, and three readings that the heads-up display draws.",
+     "parts": [
+      {
+       "id": "file",
+       "label": "a map file",
+       "sub": "scale, tempo"
+      },
+      {
+       "id": "text",
+       "label": "from_text()",
+       "sub": "above nothing"
+      },
+      {
+       "id": "map",
+       "label": "Map",
+       "sub": "25 m, tempo 6"
+      },
+      {
+       "id": "read",
+       "label": "class(), metres()",
+       "sub": "real_seconds()"
+      },
+      {
+       "id": "hud",
+       "label": "the HUD's top strip",
+       "sub": "field 25 m/tile"
+      }
+     ],
+     "links": [
+      {
+       "from": "file",
+       "to": "text",
+       "label": "header"
+      },
+      {
+       "from": "text",
+       "to": "map",
+       "label": "fields"
+      },
+      {
+       "from": "map",
+       "to": "read"
+      },
+      {
+       "from": "read",
+       "to": "hud"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The round-trip test",
+     "caption": "The round-trip test: a world map reads and writes back, an old file is a field, and a scale of nothing is refused.",
+     "panels": [
+      {
+       "icon": "globe",
+       "label": "A world map reads"
+      },
+      {
+       "icon": "loop",
+       "label": "And writes back"
+      },
+      {
+       "icon": "map",
+       "label": "An old file: a field"
+      },
+      {
+       "icon": "cross",
+       "label": "Scale of nothing: refused"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Fleet messages, and a brain from a file",
+   "after": "pub const ALL: [Action; 45]",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A fleet message, from key to bot",
+     "caption": "UML sequence of a fleet message: a person's key becomes a typed ping at a place, which the bots of the side already read by kind.",
+     "lifelines": [
+      {
+       "id": "person",
+       "label": "a person"
+      },
+      {
+       "id": "input",
+       "label": "input.rs"
+      },
+      {
+       "id": "world",
+       "label": "the world"
+      },
+      {
+       "id": "bots",
+       "label": "the bots"
+      }
+     ],
+     "messages": [
+      {
+       "from": "person",
+       "to": "input",
+       "label": "presses F2, hold here"
+      },
+      {
+       "from": "input",
+       "to": "world",
+       "label": "Ping at a place, Defend"
+      },
+      {
+       "from": "world",
+       "to": "bots",
+       "label": "the ping, by kind"
+      },
+      {
+       "from": "bots",
+       "to": "world",
+       "label": "their commands",
+       "reply": true
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Which brain a bot's seat gets",
+     "caption": "UML activity of the host's choice: a learned net from a file for a seat not on the person's side, else a style, else the fleet's brain.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A bot's seat",
+       "kind": "start"
+      },
+      {
+       "id": "d1",
+       "label": "Brain file, not ally?",
+       "kind": "decision"
+      },
+      {
+       "id": "d2",
+       "label": "A style?",
+       "kind": "decision"
+      },
+      {
+       "id": "net",
+       "label": "NetBrain from the file",
+       "kind": "action"
+      },
+      {
+       "id": "make",
+       "label": "styles::make",
+       "kind": "action"
+      },
+      {
+       "id": "fleet",
+       "label": "fleet::with_settings",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The bot plays",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "net",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "no"
+      },
+      {
+       "from": "d2",
+       "to": "make",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "fleet",
+       "label": "no"
+      },
+      {
+       "from": "net",
+       "to": "e"
+      },
+      {
+       "from": "make",
+       "to": "e"
+      },
+      {
+       "from": "fleet",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. The lint, the shape watch, the nightly gauntlet",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The lint: a test of the tests",
+     "caption": "UML activity of the lint: every brain test is read, and one that asserts on the defaults without naming a weight fails by name, unless it is one of the sixteen.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Every src/*.rs",
+       "kind": "start"
+      },
+      {
+       "id": "f",
+       "label": "Find each #[test]",
+       "kind": "action"
+      },
+      {
+       "id": "d1",
+       "label": "Defaults, no weight named?",
+       "kind": "decision"
+      },
+      {
+       "id": "d2",
+       "label": "One of the sixteen?",
+       "kind": "decision"
+      },
+      {
+       "id": "x",
+       "label": "Fails by name",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Passes",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "e",
+       "label": "no"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "e",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "x",
+       "label": "no"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The shape watch, end to end",
+     "caption": "UML components of the shape watch: a shape as a string, read as width and depth, trained, written as a net, and played in the gauntlet.",
+     "parts": [
+      {
+       "id": "widths",
+       "label": "WIDTHS",
+       "sub": "\"64x3\" among them"
+      },
+      {
+       "id": "shape",
+       "label": "shape()",
+       "sub": "width 64, depth 3"
+      },
+      {
+       "id": "bc",
+       "label": "tools/bc",
+       "sub": "DEPTH layers"
+      },
+      {
+       "id": "file",
+       "label": "a TCNET1 net",
+       "sub": "any number of layers"
+      },
+      {
+       "id": "g",
+       "label": "the gauntlet",
+       "sub": "via Net::from_bytes"
+      }
+     ],
+     "links": [
+      {
+       "from": "widths",
+       "to": "shape"
+      },
+      {
+       "from": "shape",
+       "to": "bc"
+      },
+      {
+       "from": "bc",
+       "to": "file"
+      },
+      {
+       "from": "file",
+       "to": "g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. The console: three pages and a button",
+   "after": "const SETTINGS_PAGES: [usize; 4]",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Three pages over one JSON document",
+     "caption": "UML components of the console's new pages: the view script writes one document, and the Personas, Gauntlet and Ranges pages draw it.",
+     "system": "the console, training.rs",
+     "parts": [
+      {
+       "id": "view",
+       "label": "treadcore-view.py",
+       "sub": "three functions"
+      },
+      {
+       "id": "json",
+       "label": "one JSON value"
+      },
+      {
+       "id": "pers",
+       "label": "Personas",
+       "sub": "Results, page 10"
+      },
+      {
+       "id": "gaunt",
+       "label": "Gauntlet",
+       "sub": "Results, page 12"
+      },
+      {
+       "id": "ranges",
+       "label": "Ranges",
+       "sub": "Settings, page 11"
+      }
+     ],
+     "links": [
+      {
+       "from": "view",
+       "to": "json",
+       "label": "writes"
+      },
+      {
+       "from": "json",
+       "to": "pers"
+      },
+      {
+       "from": "json",
+       "to": "gaunt"
+      },
+      {
+       "from": "json",
+       "to": "ranges"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Looked at before it was committed",
+     "caption": "Every page was rendered to a frame and looked at before it was committed; two header overlaps and one wrong count were found and fixed.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Every page drawn"
+      },
+      {
+       "icon": "camera",
+       "label": "Rendered to a frame"
+      },
+      {
+       "icon": "eye",
+       "label": "Looked at"
+      },
+      {
+       "icon": "wrench",
+       "label": "Two overlaps, one count fixed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XIV. What the difference did, in numbers",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "What the day added",
+     "caption": "Test data from the table: what the day added to the weights, the roster, the gauntlets, the window's actions, the pages and the health checks.",
+     "unit": "added",
+     "bars": [
+      {
+       "label": "weights",
+       "value": 6,
+       "note": "135 to 141"
+      },
+      {
+       "label": "styles on the roster",
+       "value": 8,
+       "note": "8 to 16"
+      },
+      {
+       "label": "gauntlets",
+       "value": 3,
+       "note": "9 to 12"
+      },
+      {
+       "label": "window actions",
+       "value": 5,
+       "note": "40 to 45"
+      },
+      {
+       "label": "console pages",
+       "value": 3,
+       "note": "10 to 13"
+      },
+      {
+       "label": "health checks",
+       "value": 1,
+       "note": "12 to 13"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The tests after the day",
+     "caption": "Test data: the three suites after the day, the simulator's, the brain's and the console's, all passing.",
+     "unit": "tests",
+     "bars": [
+      {
+       "label": "simulator",
+       "value": 61,
+       "note": "59 before"
+      },
+      {
+       "label": "brain",
+       "value": 152,
+       "note": "150 before"
+      },
+      {
+       "label": "console",
+       "value": 391,
+       "note": "391 before"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XV. Limits",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five limits, said plainly",
+     "caption": "The limits: depth proved on a processor, window tests not run to the end, persona reads of game 4, a shared lock, and a Release with one reason.",
+     "panels": [
+      {
+       "icon": "cpu",
+       "label": "Depth proved on a CPU"
+      },
+      {
+       "icon": "clock",
+       "label": "Window tests not finished"
+      },
+      {
+       "icon": "dice",
+       "label": "Personas read on game 4"
+      },
+      {
+       "icon": "lock",
+       "label": "One cargo lock, two users"
+      },
+      {
+       "icon": "document",
+       "label": "Release knows one reason"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What closes three of the gaps",
+     "caption": "What the report says will close three of the gaps: the shape watch on the card, the personas asked again under game 5, and a reason from the file.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Shape watch: the card's run"
+      },
+      {
+       "icon": "loop",
+       "label": "Personas asked again"
+      },
+      {
+       "icon": "document",
+       "label": "The reason from the file"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XVI. Conclusion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Small in each place, the same in all",
+     "caption": "A constant became a weight with a range, a file became a row, a behavior the census could not see became a floor, and a decision became a key.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "A constant: a weight"
+      },
+      {
+       "icon": "list",
+       "label": "A file: a row"
+      },
+      {
+       "icon": "eye",
+       "label": "Unseen play: a floor"
+      },
+      {
+       "icon": "key",
+       "label": "A decision: a key"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Where, what and why",
+     "caption": "The figures show where each change sits, the hunks show what each is, and the book says why.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "The figures: where"
+      },
+      {
+       "icon": "code",
+       "label": "The hunks: what"
+      },
+      {
+       "icon": "book",
+       "label": "The book: why"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "is proved by the fleet's first shape-watch job.",
+   "note": "Section X says otherwise: the trainer was compiled on this Mac that evening, with rustc 1.95.0 installed beside 1.93, and its depth was proved on the CPU backend on a recording of four seeds (Section XV says the same). What is left to the shape watch is the card's run on the fleet's shards."
+  },
+  {
+   "find": "grew from 34 lines to 109",
+   "note": "34 counts lines and 109 counts numbers. In the file as treadcore committed it that day, RANGES held 23 numbers in 34 lines before and holds 109 numbers in 133 lines after: 2 decrees, 12 temper, 35 under Shares (34 shares held to 0 to 1, and site_poor, held to −1 to 1) and 60 physical limits. The day added 1 decree, 24 shares, site_poor and 60 physical limits: 23 + 1 + 24 + 1 + 60 = 109."
+  },
+  {
+   "find": "| RANGES lines |",
+   "note": "The parts in the RANGES row do not add up to its totals: 1 + 12 + 10 is 23, not 34, and 2 + 12 + 34 + 57 is 105, not 109. See the correction in Section III: the file holds 23 numbers before and 109 after, with 35 under Shares and 60 physical limits."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "def gives_up(self, dirs, sign=1):",
+   "done": "the guard on a candidate, side by side",
+   "next": "the same reading before the proof",
+   "icon": "shield"
+  },
+  {
+   "after": "let (station, leash, greed, threat_r, ahead_r)",
+   "done": "five constants became weights",
+   "next": "the station becomes a choice",
+   "icon": "pin"
+  },
+  {
+   "after": "if self.tick % PILLBOX_SUPPLY_EVERY == 0",
+   "done": "the depot's supply, every two seconds",
+   "next": "the loss on a hit",
+   "icon": "target"
+  },
+  {
+   "after": "(A::FormUp, me.pos, PingKind::Help)",
+   "done": "five keys, five typed pings",
+   "next": "a learned tank from a file",
+   "icon": "brain"
+  },
+  {
+   "after": "The lint is a test of the tests",
+   "done": "the lint on tests that pin the search",
+   "next": "the width watch becomes a shape watch",
+   "icon": "net"
+  },
+  {
+   "after": "The net file it writes already carried",
+   "done": "the deeper net, walked on a recording",
+   "next": "the nightly gauntlet",
+   "icon": "clock"
+  },
+  {
+   "after": "pub held: Vec<(String, f64)>,",
+   "done": "three pages, and the hold as a row",
+   "next": "the hold's verb and the certificate check",
+   "icon": "key"
+  }
+ ],
+ "update": "Later work changed parts of this story. The same evening, *The Zero-Sum Economy* (2 November) built the plan's chapter 13, stages 2 to 4, on top of game 5: games 6, 7 and 8 brought ore and the smelter, then oil, the workers and supply, then trade and the raider, so game 5 was not the day's last rule change. On 4 November, *Seeing the Brain Grow* reports the trade guard redesigned: a candidate is held when its team gives up more building, or more road, than a tenth of what the other teams build or lay, a share that means the same on every map. On 13 November, *Always Forward* reports that the trade rule, which by then let a trade of 2.5 times a floor through by itself, had refused `w_smooth = 0.525` thirteen times; and *Old Decisions, Reopened* added `trade_gain`, a limit that grows with the gain past it."
+}
