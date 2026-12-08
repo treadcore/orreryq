@@ -99,6 +99,18 @@ class Doc:
                 out.append(open(os.path.join(self.base, m.group(1))).read())
                 i += 1
                 continue
+            # A listing indented four spaces, after a blank line and not under a list, is code, as Markdown has it
+            # (8 December: F15 on calber ran three commands into one paragraph; the hearth reports' equations lost
+            # their alignment).
+            if re.match(r"(?: {4}|\t)(?![ \t]*(?:[-*+]|\d+[.)])\s)", ln) and (i == 0 or not ls[i - 1].strip()) \
+                    and not (out and re.match(r"<[uo]l\b", out[-1])):
+                j, body = i, []
+                while j < len(ls) and (re.match(r" {4}|\t", ls[j]) or (not ls[j].strip() and j + 1 < len(ls) and re.match(r" {4}|\t", ls[j + 1]))):
+                    body.append(ls[j][4:] if ls[j].startswith("    ") else ls[j][1:])
+                    j += 1
+                out.append('<div class="code" class="diagram"><pre><code>%s</code></pre></div>' % html.escape("\n".join(b.rstrip() for b in body)))
+                i = j
+                continue
             if s.startswith("```"):
                 lang = s[3:].strip()
                 j = i + 1

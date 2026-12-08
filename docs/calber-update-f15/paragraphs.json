@@ -1,0 +1,414 @@
+[
+ {
+  "after": "read the list correctly, and choose a version;",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four pieces of work",
+    "caption": "The work this report records: read the list and choose, get and prove the file, flash and check, and ask what is left.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Read, then choose"
+     },
+     {
+      "icon": "key",
+      "label": "Get, prove the file"
+     },
+     {
+      "icon": "lightning",
+      "label": "Flash, set up, check"
+     },
+     {
+      "icon": "search",
+      "label": "Anything left?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**On the page, each release's notes stand above",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Notes sit above versions",
+    "caption": "Each release's notes stand above its version line; F12's notes match the F12 entry in an independent copy.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Notes above version"
+     },
+     {
+      "icon": "cross",
+      "label": "Read down: wrong release"
+     },
+     {
+      "icon": "check",
+      "label": "F12 notes match F12"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The names do not sort by date.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A letter marks a beta",
+    "caption": "A letter after the number marks a beta or interim build; the plain number is the release.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "F15a: a beta"
+     },
+     {
+      "icon": "document",
+      "label": "F15b: interim"
+     },
+     {
+      "icon": "star",
+      "label": "F15: the release"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Three things agree that F15 is the newest:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three signs F15 is newest",
+    "caption": "Three things agree that F15 is the newest: its date, its place at the top, and its note that there is no way back.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Its date"
+     },
+     {
+      "icon": "list",
+      "label": "Top of the list"
+     },
+     {
+      "icon": "lock",
+      "label": "No way back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "That note only makes sense for the latest release.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Go by the dates",
+    "caption": "That note makes sense only for the latest release: go by the dates, not the letters.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Not the letters"
+     },
+     {
+      "icon": "clock",
+      "label": "The dates"
+     },
+     {
+      "icon": "check",
+      "label": "F15, November 2021"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The third-party index cited in the recovery report",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The index was wrong",
+    "caption": "The third-party index in the recovery report showed F15a as the last; it was wrong, and that report now says so.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Index: F15a last"
+     },
+     {
+      "icon": "cross",
+      "label": "It was wrong"
+     },
+     {
+      "icon": "document",
+      "label": "Recovery report says so"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Only the image and the readme were taken out",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Only what Q-Flash needs",
+    "caption": "Only the image and the readme were taken out of the zip; Paul's earlier F15b download matched the server's size to the byte.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Zip opened"
+     },
+     {
+      "icon": "disk",
+      "label": "Image and readme only"
+     },
+     {
+      "icon": "check",
+      "label": "F15b zip: same size"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The first time, Q-Flash did not list the stick.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The stick not listed",
+    "caption": "The first time, Q-Flash listed the two NVMe drives' EFI partitions instead, so the image was copied to both and hash checked.",
+    "panels": [
+     {
+      "icon": "usb",
+      "label": "Stick not listed"
+     },
+     {
+      "icon": "disk",
+      "label": "Two EFI partitions"
+     },
+     {
+      "icon": "key",
+      "label": "Image copied, hashed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The second time, the stick was listed,**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Second try: the stick",
+    "caption": "The second time the stick was listed and Paul flashed from it; why it was missing the first time is not known.",
+    "panels": [
+     {
+      "icon": "usb",
+      "label": "The stick is listed"
+     },
+     {
+      "icon": "lightning",
+      "label": "Paul flashes F15"
+     },
+     {
+      "icon": "search",
+      "label": "First miss: unknown"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A fallback to remember",
+    "caption": "Q-Flash reads a FAT32 EFI partition as readily as a stick; the copies stay, and do not affect booting.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "FAT32 EFI partition"
+     },
+     {
+      "icon": "check",
+      "label": "Q-Flash reads it"
+     },
+     {
+      "icon": "box",
+      "label": "Copies stay, harmless"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Each claim in Section IV was then read",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every claim read back",
+    "caption": "Each claim in Section IV was read from calber over SSH without root, or from Paul's dmidecode.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Over SSH, no root"
+     },
+     {
+      "icon": "person",
+      "label": "Paul's dmidecode"
+     },
+     {
+      "icon": "list",
+      "label": "Section IV's table"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The flash wiped the boot list of its old entries",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The board's version string",
+    "caption": "In dmidecode the board's version string changed from x.x to Default string, so the PCB revision must be read off the board.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Before: x.x"
+     },
+     {
+      "icon": "document",
+      "label": "After: Default string"
+     },
+     {
+      "icon": "wrench",
+      "label": "Read PCB off board"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Not measured yet:** how long a normal boot spends",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Firmware time, as read so far",
+    "caption": "The two boots after the flash include Paul's time in setup; the clean figures are from before the cut and after the clear.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "After flash,\nwith setup",
+      "value": 160
+     },
+     {
+      "label": "After CSM,\nwith setup",
+      "value": 484
+     },
+     {
+      "label": "Before cut,\nCSM off",
+      "value": 11.8
+     },
+     {
+      "label": "After clear,\nCSM on",
+      "value": 31.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`sudo fwupdtool get-updates` printed three warnings",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three harmless warnings",
+    "caption": "fwupdtool printed three warnings: the capsule plugin found no screen size, and the empty card reader had no medium, twice.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "Capsule: no screen size"
+     },
+     {
+      "icon": "usb",
+      "label": "Card reader: no medium"
+     },
+     {
+      "icon": "check",
+      "label": "All harmless"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**If Secure Boot is ever wanted:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "If Secure Boot is wanted",
+    "caption": "If Secure Boot is ever wanted, install the factory keys in the BIOS first; then fwupd brings the revocation list up to date.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Factory keys first"
+     },
+     {
+      "icon": "loop",
+      "label": "Refresh fwupd"
+     },
+     {
+      "icon": "shield",
+      "label": "Revocation list updated"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Leaving it on cost four things:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What CSM on cost",
+    "caption": "Leaving CSM on cost time, a padded boot list, more startup code to stall in, and Secure Boot and Resizable BAR.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Time: 31.6 s"
+     },
+     {
+      "icon": "list",
+      "label": "Padded boot list"
+     },
+     {
+      "icon": "bug",
+      "label": "More code to stall"
+     },
+     {
+      "icon": "lock",
+      "label": "Secure Boot blocked"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Paul: \"All right, you convinced me.\"",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Convinced",
+    "caption": "Paul: \"All right, you convinced me.\" CSM went off.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Paul convinced"
+     },
+     {
+      "icon": "power",
+      "label": "CSM off"
+     }
+    ]
+   }
+  ]
+ }
+]

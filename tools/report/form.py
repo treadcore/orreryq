@@ -266,9 +266,11 @@ def seal(date):
     return s
 
 
-def films(docs, name, rel):
+def films(docs, name, rel, where=None):
     """The video up front: the report's drawn film when it has one; otherwise the read-along itself, which the page
-    plays here in the browser's voices (the YouTube copy is made by teleprompt.py and taken there by hand)."""
+    plays here in the browser's voices (the YouTube copy is made by teleprompt.py and taken there by hand). A film kept
+    in a folder of another name is named by form.json's "film_dir" (calber-ssd's is docs/calber-disks/film.mp4)."""
+    name = where or name
     film = os.path.join(docs, name, "film.mp4")
     if os.path.exists(film):
         poster = next((p for p in ("poster.png", "poster.jpg", "thumbnail.png") if os.path.exists(os.path.join(docs, name, p))), "")
@@ -617,7 +619,7 @@ def main(a):
     date = report_date(open(md).read().split("\n"))
     if not spec.get("native"):
         open(os.path.join(out, "seal.html"), "w").write(seal(date))
-        open(os.path.join(out, "films.html"), "w").write(films(docs, name, rel))
+        open(os.path.join(out, "films.html"), "w").write(films(docs, name, rel, spec.get("film_dir")))
     ds = diagrams(spec)
     for k in range(3 if not spec.get("native") else 0):
         open(os.path.join(out, "pass%d.html" % (k + 1)), "w").write(figure_pair(rel, [d for d in ds if d["pass_no"] == k + 1]))

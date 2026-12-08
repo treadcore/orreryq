@@ -176,7 +176,7 @@ SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^
         (r"(?<=[\w)])\+(?=[\w(])", " plus "), (r"\bKB\b", "kilobytes"), (r"\bMB\b", "megabytes"), (r"\bGB\b", "gigabytes"), (r"\bTB\b", "terabytes"), (r"(\d)\s?GiB\b", r"\1 gibibytes"), (r"(\d)\s?MiB\b", r"\1 mebibytes"), (r"(\d)\s?KiB\b", r"\1 kibibytes"),
         (r"(\d)\s?GbE\b", r"\1 gigabit Ethernet"), (r"(\d)\s?Gb\b", r"\1 gigabits"), (r"(\d)\s?Mb\b", r"\1 megabits"),
         (r"(\d)\u00a2", r"\1 cents"), (r"\ba kWh\b", "a kilowatt hour"), (r"\bkWh\b", "kilowatt hours"), (r"(\d)\s?°C\b", r"\1 degrees Celsius"), (r"(\d)\s?°F\b", r"\1 degrees Fahrenheit"),
-        (r"(\d) s\b", r"\1 seconds"), (r"(\d) ms\b", r"\1 milliseconds"), (r"(\d) min\b", r"\1 minutes"), (r"(\d)\s?Wh\b", r"\1 watt hours"), (r"(\d)\u00be", r"\1 and three quarters"), (r"(\d)\u00bd", r"\1 and a half"), (r"(\d)\u00bc", r"\1 and a quarter"), (r",\s*,", ","),
+        (r"(\d) s\b", r"\1 seconds"), (r"(\d) ms\b", r"\1 milliseconds"), (r"(\d) ns\b", r"\1 nanoseconds"), (r"(\d) (?:\u00b5s|us)\b", r"\1 microseconds"), (r"\b0x([0-9A-Fa-f]+)\b", lambda m: "hex " + " ".join(m.group(1).upper())), (r"\[ \]\s*", ""), (r"\[[xX]\]\s*", "done: "), (r"(\d) min\b", r"\1 minutes"), (r"(\d)\s?Wh\b", r"\1 watt hours"), (r"(\d)\u00be", r"\1 and three quarters"), (r"(\d)\u00bd", r"\1 and a half"), (r"(\d)\u00bc", r"\1 and a quarter"), (r",\s*,", ","),
         (r"(\d)\s?\u2013\s?(?=\d)", r"\1 to "),                       # 1–2 GB, 4–6: a range (an en dash only; 2026-12-07 is a date)
         (r"(?<![\d.,])1 (kilobyte|megabyte|gigabyte|terabyte|gibibyte|mebibyte|kibibyte|gigabit|megabit|second|millisecond|degree|volt|watt|kilowatt|minute|watt hour)s\b", r"1 \1"),
         (r"\bTL;DR\b", "T L D R"),

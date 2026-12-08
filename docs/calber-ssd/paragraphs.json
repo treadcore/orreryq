@@ -1,0 +1,683 @@
+[
+ {
+  "after": "We want to find the fastest configuration",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What Paul asked for",
+    "caption": "Paul's first words: the fastest layout of six SSDs, for a Blu-ray working disk of listings and sorting.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Six SSDs"
+     },
+     {
+      "icon": "target",
+      "label": "Blu-ray working disk"
+     },
+     {
+      "icon": "list",
+      "label": "Listings and sorting"
+     },
+     {
+      "icon": "gear",
+      "label": "ZFS, btrfs or mdadm"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "I want to use this calber computer",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every kind of benchmark",
+    "caption": "Every kind of benchmark, each a few minutes long.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Sequential writes"
+     },
+     {
+      "icon": "loop",
+      "label": "Butterfly writes"
+     },
+     {
+      "icon": "check",
+      "label": "Write, then read"
+     },
+     {
+      "icon": "people",
+      "label": "Many reading threads"
+     },
+     {
+      "icon": "clock",
+      "label": "A few minutes each"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "We want this for N disks",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Tools for next time",
+    "caption": "Tools for next time: any number of disks, trend lines, top speed, worst latency, and the best in green.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "N disks, six today"
+     },
+     {
+      "icon": "graph",
+      "label": "Trend lines"
+     },
+     {
+      "icon": "lightning",
+      "label": "Top speed"
+     },
+     {
+      "icon": "clock",
+      "label": "Worst latency"
+     },
+     {
+      "icon": "check",
+      "label": "Best in green"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**\"Crappy, high-use\" is half right.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Old link errors per disk",
+    "caption": "The link errors on disks 3 and 5 are history: none moved during an hour of heavy work.",
+    "unit": "errors",
+    "bars": [
+     {
+      "label": "disk 1",
+      "value": 0
+     },
+     {
+      "label": "disk 2",
+      "value": 0
+     },
+     {
+      "label": "disk 3",
+      "value": 495
+     },
+     {
+      "label": "disk 4",
+      "value": 0
+     },
+     {
+      "label": "disk 5",
+      "value": 22347
+     },
+     {
+      "label": "disk 6",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Three readings of the counters",
+    "caption": "Light wear, old link errors, and the weakest disks placed last for the lightest roles.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "About ten drive-writes"
+     },
+     {
+      "icon": "cross",
+      "label": "Link errors: history"
+     },
+     {
+      "icon": "arrow",
+      "label": "Weakest disks last"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The wrapped command is a lesson worth keeping",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A command too long",
+    "caption": "A long command wrapped into three, the bench refused it, and long commands now go in a file.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "A long command"
+     },
+     {
+      "icon": "cross",
+      "label": "Wrapped into three"
+     },
+     {
+      "icon": "shield",
+      "label": "Refused: nothing erased"
+     },
+     {
+      "icon": "document",
+      "label": "Put it in a file"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "mdadm arrays are built with",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The settings",
+    "caption": "The settings: mdadm without a first resync, ZFS reading from its disks, btrfs mounted for SSDs.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "mdadm: assume clean"
+     },
+     {
+      "icon": "box",
+      "label": "ZFS: ashift 12"
+     },
+     {
+      "icon": "eye",
+      "label": "ZFS: metadata cache"
+     },
+     {
+      "icon": "gear",
+      "label": "btrfs: ssd, discard"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "All I/O is direct, with incompressible data.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Fair between layouts",
+    "caption": "Direct I/O, incompressible data and a fixed order make the layouts comparable with each other.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "Direct I/O"
+     },
+     {
+      "icon": "dice",
+      "label": "Incompressible data"
+     },
+     {
+      "icon": "list",
+      "label": "A fixed order"
+     },
+     {
+      "icon": "scale",
+      "label": "Layout against layout"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "These three hues are the most",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Reading the charts",
+    "caption": "Three hues that stay apart, dashes for pairs, dots for spares and logs, and a green star for the best.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Three hues apart"
+     },
+     {
+      "icon": "arrow",
+      "label": "Dashes: pairs"
+     },
+     {
+      "icon": "pin",
+      "label": "Dots: spares, logs"
+     },
+     {
+      "icon": "star",
+      "label": "Best: green star"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "All six are alike, 499–500 MB/s",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Reads: empty flash and real data",
+    "caption": "Reads of freshly discarded flash ran at 283 to 295, and of real data at 558 megabytes a second.",
+    "unit": "MB/s",
+    "bars": [
+     {
+      "label": "discarded,\nlowest",
+      "value": 283
+     },
+     {
+      "label": "discarded,\nhighest",
+      "value": 295
+     },
+     {
+      "label": "real data",
+      "value": 558
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Speeds are in MB/s, 4K in operations a second",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Stat and sort, 100,000 files",
+    "caption": "Every size read and sorted, cold, in seconds: RAID10 on ext4 is fastest.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "one disk",
+      "value": 1.04
+     },
+     {
+      "label": "RAID10\nxfs",
+      "value": 1.59
+     },
+     {
+      "label": "RAID10\next4",
+      "value": 0.88
+     },
+     {
+      "label": "RAID0\nxfs",
+      "value": 1.7
+     },
+     {
+      "label": "ZFS 3×2",
+      "value": 1.23
+     },
+     {
+      "label": "btrfs\nRAID10",
+      "value": 2.4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The pause, not the bitmap.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the second run found",
+    "caption": "The pause, not the bitmap, doubled the writes; reads held steady; ext4 still listed fastest.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "A 30 s pause"
+     },
+     {
+      "icon": "lightning",
+      "label": "Writes doubled"
+     },
+     {
+      "icon": "check",
+      "label": "Bitmap costs nothing"
+     },
+     {
+      "icon": "search",
+      "label": "ext4 lists fastest"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "4K writes, trial to trial",
+    "caption": "4K writes a second of RAID10 on ext4 moved by half between trials of the same layout.",
+    "unit": "/s",
+    "bars": [
+     {
+      "label": "trial 1",
+      "value": 123053
+     },
+     {
+      "label": "trial 2",
+      "value": 80801
+     },
+     {
+      "label": "no bitmap 1",
+      "value": 115733
+     },
+     {
+      "label": "no bitmap 2",
+      "value": 81908
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The bare drive takes 6.1 GB at full speed",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The cliff, read",
+    "caption": "A bare drive writes 6.1 gigabytes fast, then slowly; mirrors hold three caches; later layouts met tired drives.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "6.1 GB fast"
+     },
+     {
+      "icon": "battery",
+      "label": "Then 85 MB/s"
+     },
+     {
+      "icon": "shield",
+      "label": "RAID10: three caches"
+     },
+     {
+      "icon": "clock",
+      "label": "Later: tired drives"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Past the cliff",
+    "caption": "The write speed past the cliff, in megabytes a second, for each layout in the barrage.",
+    "unit": "MB/s",
+    "bars": [
+     {
+      "label": "one bare disk",
+      "value": 85
+     },
+     {
+      "label": "RAID10\next4",
+      "value": 154
+     },
+     {
+      "label": "RAID0\nxfs",
+      "value": 325
+     },
+     {
+      "label": "ZFS 16K",
+      "value": 56
+     },
+     {
+      "label": "ZFS 1M",
+      "value": 91
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**RAID10 on ext4 is fastest at every listing",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Listing 300,000 empty files",
+    "caption": "A cold find over 300,000 empty files, in seconds: ext4 is fastest by far.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "RAID10\next4",
+      "value": 0.12
+     },
+     {
+      "label": "RAID0\nxfs",
+      "value": 3.09
+     },
+     {
+      "label": "ZFS 16K",
+      "value": 0.97
+     },
+     {
+      "label": "ZFS 1M",
+      "value": 0.96
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Copying 4 GB of files",
+    "caption": "A copy of 4 gigabytes inside the filesystem, in seconds: xfs and ZFS share blocks, and ext4 copies for real.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "RAID10\next4",
+      "value": 50.27
+     },
+     {
+      "label": "RAID0\nxfs",
+      "value": 0.06
+     },
+     {
+      "label": "ZFS 16K",
+      "value": 2.68
+     },
+     {
+      "label": "ZFS 1M",
+      "value": 0.15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**One thread is not the limit.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "4K reads at queue 1",
+    "caption": "One request at a time: every mdadm layout reads about ten thousand 4K blocks a second, about 95 microseconds each.",
+    "unit": "/s",
+    "bars": [
+     {
+      "label": "one bare disk",
+      "value": 9899
+     },
+     {
+      "label": "RAID10\next4",
+      "value": 10325
+     },
+     {
+      "label": "RAID0\nxfs",
+      "value": 10961
+     },
+     {
+      "label": "ZFS 16K",
+      "value": 2525
+     },
+     {
+      "label": "ZFS 1M",
+      "value": 210
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Large writes past the cliff",
+    "caption": "RAID10's large writes fell past its cache, while RAID0 spread them over six caches and held its speed.",
+    "unit": "MB/s",
+    "bars": [
+     {
+      "label": "RAID10\n64K",
+      "value": 792
+     },
+     {
+      "label": "RAID10\n1M",
+      "value": 254
+     },
+     {
+      "label": "RAID0\n64K",
+      "value": 1774
+     },
+     {
+      "label": "RAID0\n1M",
+      "value": 1934
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A 12× Blu-ray burner takes 54 MB/s.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Every layout outruns a burner",
+    "caption": "A 12× burner takes 54 megabytes a second; RAID10 on ext4 writes three times that even when tired.",
+    "unit": "MB/s",
+    "bars": [
+     {
+      "label": "12× burner",
+      "value": 54
+     },
+     {
+      "label": "RAID10,\ntired",
+      "value": 154
+     },
+     {
+      "label": "RAID10,\nrested",
+      "value": 840
+     },
+     {
+      "label": "RAID10,\nreads",
+      "value": 1923
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it gives up:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What it gives up",
+    "caption": "What RAID10 on ext4 gives up: instant copies, RAID0's doubled writes, and ZFS's checksums.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Instant copies"
+     },
+     {
+      "icon": "lightning",
+      "label": "RAID0's writes"
+     },
+     {
+      "icon": "shield",
+      "label": "ZFS's checksums"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Confirmed by the second run:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Settings for the working disk",
+    "caption": "Confirmed by the second run, with three practical settings: rest after heavy writes, a weekly trim, and parallel searches.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Lead kept twice"
+     },
+     {
+      "icon": "clock",
+      "label": "Rest after writes"
+     },
+     {
+      "icon": "wrench",
+      "label": "A weekly fstrim"
+     },
+     {
+      "icon": "search",
+      "label": "Parallel grep"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The Bench screen shows:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The Bench screen",
+    "caption": "The Bench screen: the live strip, three verdicts, the overlay and matrix, the barrage curves, and the spare disks.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Live strip"
+     },
+     {
+      "icon": "check",
+      "label": "Three verdicts"
+     },
+     {
+      "icon": "chart",
+      "label": "Overlay and matrix"
+     },
+     {
+      "icon": "graph",
+      "label": "Barrage curves"
+     },
+     {
+      "icon": "disk",
+      "label": "Spare disks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Inspect** and **Run every layout**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Orrery holds no root",
+    "caption": "Orrery copies the script and types the command; it asks twice; the person types the password.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Script copied, typed"
+     },
+     {
+      "icon": "list",
+      "label": "Asks twice"
+     },
+     {
+      "icon": "lock",
+      "label": "Grayed while running"
+     },
+     {
+      "icon": "key",
+      "label": "Person types sudo"
+     }
+    ]
+   }
+  ]
+ }
+]

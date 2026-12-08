@@ -1,0 +1,1992 @@
+{
+ "name": "calber-ssd",
+ "category": "the-machines",
+ "series_title": "Six Cheap SSDs, Thirteen Ways",
+ "one_line": "How thirteen layouts of six cheap SATA SSDs were built and measured in turn, and why mdadm RAID10 on ext4 makes the best working disk for a Blu-ray writer.",
+ "prereqs": [
+  "storage",
+  "storage-options"
+ ],
+ "keywords": [
+  "SSD benchmark",
+  "mdadm RAID10",
+  "ext4",
+  "ZFS record size",
+  "SLC write cache",
+  "fio",
+  "queue depth",
+  "Blu-ray working disk"
+ ],
+ "tldr": "Of thirteen layouts of calber's six cheap SATA SSDs, mdadm RAID10 on ext4 is the best working disk for the Blu-ray writer (1.53× one disk): it lists 100,000 files in 0.04 s, reads 1.9 GB/s and survives a lost disk. RAID0 wins every write but has no redundancy, and ZFS at its defaults lost every random-I/O measure by ten to forty times.",
+ "question": "Which layout of calber's six SATA SSDs, 480 GB each, makes the fastest working disk for a Blu-ray writer, a workload of directory listings and sorting files?",
+ "summary": "A new bench built thirteen layouts of the six drives in turn on 7 November, on mdadm, ZFS and btrfs, and ran the same fixed suite on each: sequential, two-stream, read-back, random, mixed and synchronous I/O, and 100,000 files created, listed, sorted and deleted with the caches emptied before each. mdadm RAID10 of six on ext4 scored best for the Blu-ray working disk (1.53× one disk) and as an NFS share (1.46×): 1.9 GB/s and 258,000 4K reads a second, a cold find over 100,000 files in 0.04 s, a stat-sort in 0.88 s, and 1.44 TB that survives a lost disk. RAID0 won everything that writes (812 MB/s, 181,000 4K writes a second, 4.47× one disk for swap) with no redundancy. ZFS's 128K record made every 4K read a 128K one. A second run, with a pause of 30 s after each build, doubled the writes: the drives' rest, not mdadm's bitmap, had halved them, so the bitmap stays. A barrage found a 6.1 GB fast-write cache on one disk, then 85 MB/s, and the corrected sweeps showed one thread drawing 230,000 4K reads a second from the arrays, with one request taking about 95 µs on any layout.",
+ "passes": [
+  {
+   "text": "A computer called calber has six small storage drives, like six notebooks. Paul wants them as a work table for burning discs: a place to gather files, look through long lists of folders and sort them. Six notebooks can be tied together in many ways. Write every page in two notebooks, and losing one loses nothing. Spread every page across all six, and writing goes fastest, but losing one loses everything. A program tried thirteen ways, one after another, and timed each the same way. The winner keeps two copies of everything, finds its files in a blink, and keeps working if a drive breaks. And the drives got tired: after a short rest, they wrote twice as fast.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Six drives, thirteen ways",
+     "caption": "The big picture: Paul needs a working disk, six cheap drives are joined thirteen ways, each timed the same, and one wins.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "Paul needs a working disk"
+      },
+      {
+       "icon": "disk",
+       "label": "Six cheap drives"
+      },
+      {
+       "icon": "gear",
+       "label": "Thirteen ways to join them"
+      },
+      {
+       "icon": "clock",
+       "label": "Each timed the same"
+      },
+      {
+       "icon": "trophy",
+       "label": "Two copies, fastest lists"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Tired drives write slowly",
+     "caption": "A second picture: the drives write fast, tire, and after a short rest write twice as fast again.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Drives write fast"
+      },
+      {
+       "icon": "battery",
+       "label": "Then they tire"
+      },
+      {
+       "icon": "clock",
+       "label": "A short rest"
+      },
+      {
+       "icon": "lightning",
+       "label": "Twice as fast again"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Paul types one command at calber, as root, and the bench does the rest. It finds the six drives by serial number and refuses if any is mounted or holds the system. Then, for each of thirteen layouts, it erases the drives, builds the layout, runs the same fixed tests and takes it apart. The tests stand for the real work: large files written and read back, small random reads and writes, writes that wait for the disk, and 100,000 small files listed and sorted with the caches emptied. On the Mac, the report tool fetches the results, draws the charts and fills a conclusion matrix, the best in green, which Orrery's Bench screen shows too. RAID10 of six on ext4 won the Blu-ray work: it lists fastest and survives a lost disk. A second run, with a pause after each build, wrote twice as fast: these drives need rest.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the bench, and for what",
+     "caption": "UML use cases, the outside: Paul runs the bench at the machine, the report tool fetches and draws, and Orrery shows the verdicts.",
+     "system": "the bench, on calber",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "rep",
+       "label": "disk-report.py",
+       "side": "right"
+      },
+      {
+       "id": "orr",
+       "label": "Orrery",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "insp",
+       "label": "Inspect the disks"
+      },
+      {
+       "id": "run",
+       "label": "Run every layout"
+      },
+      {
+       "id": "pw",
+       "label": "Type the sudo password"
+      },
+      {
+       "id": "fetch",
+       "label": "Fetch the results"
+      },
+      {
+       "id": "draw",
+       "label": "Draw the matrix"
+      },
+      {
+       "id": "show",
+       "label": "Show the verdicts"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "insp"
+      ],
+      [
+       "paul",
+       "run"
+      ],
+      [
+       "paul",
+       "pw"
+      ],
+      [
+       "rep",
+       "fetch"
+      ],
+      [
+       "rep",
+       "draw"
+      ],
+      [
+       "orr",
+       "show"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "One run of the bench",
+     "caption": "UML activity, one level in: the bench refuses unsafe disks, then discards, builds, measures and takes apart each layout in turn.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Disks by serial",
+       "kind": "start"
+      },
+      {
+       "id": "d1",
+       "label": "Safe to erase?",
+       "kind": "decision"
+      },
+      {
+       "id": "a1",
+       "label": "Discard the flash",
+       "kind": "action",
+       "sub": "blkdiscard"
+      },
+      {
+       "id": "a2",
+       "label": "Build and mount",
+       "kind": "action",
+       "sub": "/mnt/bench"
+      },
+      {
+       "id": "a3",
+       "label": "Run the suite",
+       "kind": "action",
+       "sub": "fio, files"
+      },
+      {
+       "id": "a4",
+       "label": "Take it apart",
+       "kind": "action"
+      },
+      {
+       "id": "d2",
+       "label": "Another layout?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "Stop",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "a1",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "e",
+       "label": "refuse"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "a3"
+      },
+      {
+       "from": "a3",
+       "to": "a4"
+      },
+      {
+       "from": "a4",
+       "to": "d2"
+      },
+      {
+       "from": "d2",
+       "to": "a1",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "e",
+       "label": "no"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The bench finds its disks by serial, discards them with blkdiscard, builds each layout (mdadm with 512K chunks and the near-2 layout; ZFS with ashift 12 and primarycache=metadata; btrfs with ssd and discard=async) and drives fio with direct, incompressible I/O. Each measure is read as r = x ÷ x₁, where x is the layout's value and x₁ the value of one bare disk. Reads obey Little's law, R = Q ÷ t, where R is requests a second, Q the requests in flight and t the time of one: at Q = 1, t ≈ 95 µs gives R ≈ 10,500, and every layout read 9,900 to 11,000; RAID raises Q, not 1 ÷ t. ZFS reads a whole record, an amplification a = s ÷ b, where s is the record size and b the request: 128K ÷ 4K = 32. The fast-write stretch is C ≈ (N ÷ k) × c, where N is the disks, k the copies of each block and c one drive's 6.1 GB cache: 18.3 GB for RAID10 of six, against 19.7 measured.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The bench's parts, and what each hands on",
+     "caption": "UML components, two levels in: the bench drives fio against the six drives, writes its results, and the Mac draws them.",
+     "system": "calber and the Mac",
+     "parts": [
+      {
+       "id": "bench",
+       "label": "disk-bench.py",
+       "sub": "on calber, as root"
+      },
+      {
+       "id": "fio",
+       "label": "fio",
+       "sub": "direct I/O"
+      },
+      {
+       "id": "ssd",
+       "label": "six SSDs",
+       "sub": "sda to sdf"
+      },
+      {
+       "id": "res",
+       "label": "results",
+       "sub": "runs/STAMP/*.json"
+      },
+      {
+       "id": "rep",
+       "label": "disk-report.py",
+       "sub": "on the Mac"
+      },
+      {
+       "id": "scr",
+       "label": "Bench screen",
+       "sub": "src/bench.rs"
+      }
+     ],
+     "links": [
+      {
+       "from": "bench",
+       "to": "ssd",
+       "label": "build"
+      },
+      {
+       "from": "bench",
+       "to": "fio",
+       "label": "suite"
+      },
+      {
+       "from": "fio",
+       "to": "ssd"
+      },
+      {
+       "from": "bench",
+       "to": "res",
+       "label": "JSON"
+      },
+      {
+       "from": "res",
+       "to": "rep",
+       "label": "fetch"
+      },
+      {
+       "from": "rep",
+       "to": "scr",
+       "label": "status"
+      }
+     ],
+     "formulas": [
+      [
+       "r = x / x1",
+       "a layout's measure over one bare disk's"
+      ],
+      [
+       "R = Q / t",
+       "reads a second: in flight over time of one"
+      ],
+      [
+       "a = s / b = 128K / 4K = 32",
+       "ZFS reads its whole record for a 4K read"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A drive's fast-write cache, in time",
+     "caption": "UML state machine, the innermost level: a rested drive writes fast until its cache fills, then slowly, then folds while idle.",
+     "states": [
+      {
+       "id": "rest",
+       "label": "Rested",
+       "initial": true
+      },
+      {
+       "id": "fast",
+       "label": "Fast (SLC)"
+      },
+      {
+       "id": "slow",
+       "label": "Slow: 85 MB/s"
+      },
+      {
+       "id": "fold",
+       "label": "Folding"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "rest",
+       "to": "fast",
+       "label": "write"
+      },
+      {
+       "from": "fast",
+       "to": "slow",
+       "label": "6.1 GB in"
+      },
+      {
+       "from": "slow",
+       "to": "fold",
+       "label": "stop"
+      },
+      {
+       "from": "fold",
+       "to": "rest",
+       "label": "rest"
+      }
+     ],
+     "formulas": [
+      [
+       "C ≈ (N / k) × c = 3 × 6.1 GB",
+       "RAID10 of six: 18.3 GB fast, 19.7 measured"
+      ],
+      [
+       "T = c / w = 6.1 GB / 483 MB/s",
+       "about 12.6 s at full speed on one disk"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The bench ran on calber as root, typed by Paul, on 7 November (times PST). It measured each disk alone, raw, then built each of thirteen layouts once, 3.0 to 4.4 minutes each, from 12:40 to 13:25. A second run measured four finalists twice each, with a pause of 30 s after every build, from 13:56 to 14:19. A barrage measured the cache cliff, three file trees, and block sizes and queue depths from 14:26 to 15:03, and its sweeps were run again from 15:44 to 16:06 with each region written whole before it was read. All I/O was fio's, direct, with incompressible data, in a fixed order; file times are cold-cache seconds over 100,000 files, the caches emptied (ZFS: the pool exported and imported) before each step.",
+  "table": {
+   "head": [
+    "Layout",
+    "Seq W (MB/s)",
+    "Seq R (MB/s)",
+    "4K reads a second",
+    "find (s)",
+    "stat+sort (s)",
+    "Survives"
+   ],
+   "rows": [
+    [
+     "one disk, ext4",
+     "393",
+     "558",
+     "72,379",
+     "0.05",
+     "1.04",
+     "0"
+    ],
+    [
+     "RAID10 ×6, xfs",
+     "219",
+     "3,024",
+     "310,029",
+     "0.28",
+     "1.59",
+     "1"
+    ],
+    [
+     "RAID10 ×6, ext4",
+     "386",
+     "1,923",
+     "257,863",
+     "0.04",
+     "0.88",
+     "1"
+    ],
+    [
+     "RAID0 ×6, xfs",
+     "812",
+     "1,961",
+     "260,871",
+     "0.92",
+     "1.70",
+     "0"
+    ],
+    [
+     "ZFS 3×2",
+     "275",
+     "532",
+     "9,775",
+     "0.35",
+     "1.23",
+     "1"
+    ],
+    [
+     "btrfs RAID10 ×6",
+     "263",
+     "1,141",
+     "286,522",
+     "1.26",
+     "2.40",
+     "1"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Cold find over 100,000 files, first run",
+    "caption": "Test data: a cold find over 100,000 files, in seconds, from the first run's table; ext4 is fastest.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "one disk\next4",
+      "value": 0.05
+     },
+     {
+      "label": "pair\nmdadm, ext4",
+      "value": 0.04
+     },
+     {
+      "label": "RAID10\next4",
+      "value": 0.04
+     },
+     {
+      "label": "RAID10\nxfs",
+      "value": 0.28
+     },
+     {
+      "label": "ZFS 3×2",
+      "value": 0.35
+     },
+     {
+      "label": "RAID0\nxfs",
+      "value": 0.92
+     },
+     {
+      "label": "btrfs\nRAID10",
+      "value": 1.26
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "The cache cliff, run forward from its model",
+    "caption": "A simulation: gigabytes written against seconds, each layout at its fast rate until its cache is full, then at its slow rate.",
+    "x_label": "seconds of writing",
+    "y_label": "GB written",
+    "series": [
+     {
+      "label": "one disk",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        5,
+        2.42
+       ],
+       [
+        10,
+        4.83
+       ],
+       [
+        12.63,
+        6.1
+       ],
+       [
+        15,
+        6.3
+       ],
+       [
+        20,
+        6.73
+       ],
+       [
+        25,
+        7.15
+       ],
+       [
+        30,
+        7.58
+       ],
+       [
+        35,
+        8.0
+       ],
+       [
+        40,
+        8.43
+       ],
+       [
+        45,
+        8.85
+       ],
+       [
+        50,
+        9.28
+       ],
+       [
+        55,
+        9.7
+       ],
+       [
+        60,
+        10.13
+       ]
+      ]
+     },
+     {
+      "label": "RAID10 ×6, ext4",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        5,
+        4.3
+       ],
+       [
+        10,
+        8.61
+       ],
+       [
+        15,
+        12.91
+       ],
+       [
+        20,
+        17.22
+       ],
+       [
+        22.88,
+        19.7
+       ],
+       [
+        25,
+        20.03
+       ],
+       [
+        30,
+        20.8
+       ],
+       [
+        35,
+        21.57
+       ],
+       [
+        40,
+        22.34
+       ],
+       [
+        45,
+        23.11
+       ],
+       [
+        50,
+        23.88
+       ],
+       [
+        55,
+        24.65
+       ],
+       [
+        60,
+        25.42
+       ]
+      ]
+     },
+     {
+      "label": "RAID0 ×6, xfs",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        5,
+        9.71
+       ],
+       [
+        8.91,
+        17.29
+       ],
+       [
+        10,
+        17.65
+       ],
+       [
+        15,
+        19.28
+       ],
+       [
+        20,
+        20.9
+       ],
+       [
+        25,
+        22.53
+       ],
+       [
+        30,
+        24.15
+       ],
+       [
+        35,
+        25.78
+       ],
+       [
+        40,
+        27.4
+       ],
+       [
+        45,
+        29.03
+       ],
+       [
+        50,
+        30.65
+       ],
+       [
+        55,
+        32.28
+       ],
+       [
+        60,
+        33.9
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured find times in Section IV.F. Fig. T2 is a simulation: the two-rate model of a drive's fast-write cache, run forward over a minute from the barrage's measured numbers in Section IV.H. The amount written is w × t until the cache C is full at T = C ÷ w, and C + w₂ × (t − T) after, where t is the time, w the fast rate and w₂ the rate past the cliff: one bare disk at 483 then 85 MB/s for 6.1 GB, RAID10 of six on ext4 at 861 then 154 MB/s for 19.7 GB, and RAID0 of six at 1,941 then 325 MB/s for 17.3 GB. RAID0's 17.3 GB was measured on drives that had not fully rested (Section IV.H), so its curve is a lower bound."
+ },
+ "sections": [
+  {
+   "heading": "I. Introduction",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What Paul asked of six SSDs",
+     "caption": "UML use cases of the introduction: Paul wants the layouts compared, and the Blu-ray work and swap each want a disk.",
+     "system": "calber's six SSDs",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "bd",
+       "label": "Blu-ray writer",
+       "side": "right"
+      },
+      {
+       "id": "sw",
+       "label": "Linux swap",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "cmp",
+       "label": "Compare every layout"
+      },
+      {
+       "id": "mx",
+       "label": "A conclusion matrix"
+      },
+      {
+       "id": "tr",
+       "label": "Trend lines, next time"
+      },
+      {
+       "id": "wd",
+       "label": "A working disk"
+      },
+      {
+       "id": "ls",
+       "label": "Listings and sorting"
+      },
+      {
+       "id": "sd",
+       "label": "A swap disk"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "cmp"
+      ],
+      [
+       "paul",
+       "mx"
+      ],
+      [
+       "paul",
+       "tr"
+      ],
+      [
+       "bd",
+       "wd"
+      ],
+      [
+       "bd",
+       "ls"
+      ],
+      [
+       "sw",
+       "sd"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The layouts Paul named",
+     "caption": "The layouts Paul named: ZFS, btrfs or a plain mdadm mirror, striped mirrors two ways, and spares, a cache or a write log.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "ZFS"
+      },
+      {
+       "icon": "disk",
+       "label": "btrfs"
+      },
+      {
+       "icon": "shield",
+       "label": "mdadm mirror"
+      },
+      {
+       "icon": "box",
+       "label": "Mirror stripes"
+      },
+      {
+       "icon": "key",
+       "label": "Spares, cache, write log"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The machine and its disks",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Written to each disk",
+     "caption": "What each of the six has written: about 4,800 gigabytes each, and disk 6 nearly twice that.",
+     "unit": "GiB",
+     "bars": [
+      {
+       "label": "disk 1",
+       "value": 4783
+      },
+      {
+       "label": "disk 2",
+       "value": 4790
+      },
+      {
+       "label": "disk 3",
+       "value": 4740
+      },
+      {
+       "label": "disk 4",
+       "value": 4782
+      },
+      {
+       "label": "disk 5",
+       "value": 4876
+      },
+      {
+       "label": "disk 6",
+       "value": 9519
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "What they held",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the six held",
+     "caption": "The six were one unmounted btrfs set, holding one leftover test file, and nothing was lost when it was erased.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "One btrfs set"
+      },
+      {
+       "icon": "lock",
+       "label": "Mounted read-only"
+      },
+      {
+       "icon": "document",
+       "label": "One 1 GiB test file"
+      },
+      {
+       "icon": "cross",
+       "label": "Erased: nothing lost"
+      }
+     ]
+    }
+   ],
+   "after": "The six were one btrfs filesystem"
+  },
+  {
+   "heading": "II. History of the Day",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The day, in order",
+     "caption": "UML sequence of the day: the bench written, the first run, the wrapped command, the second run, the barrage and the corrected sweeps.",
+     "lifelines": [
+      {
+       "id": "c",
+       "label": "Claude"
+      },
+      {
+       "id": "p",
+       "label": "Paul"
+      },
+      {
+       "id": "b",
+       "label": "the bench"
+      }
+     ],
+     "messages": [
+      {
+       "from": "c",
+       "to": "p",
+       "label": "12:25 the bench"
+      },
+      {
+       "from": "p",
+       "to": "b",
+       "label": "12:35 first run"
+      },
+      {
+       "from": "b",
+       "to": "p",
+       "label": "13:25 done",
+       "reply": true
+      },
+      {
+       "from": "p",
+       "to": "b",
+       "label": "13:28 wrapped: refused"
+      },
+      {
+       "from": "c",
+       "to": "p",
+       "label": "13:36 a script"
+      },
+      {
+       "from": "p",
+       "to": "b",
+       "label": "13:56 second run"
+      },
+      {
+       "from": "b",
+       "to": "p",
+       "label": "15:03 barrage done",
+       "reply": true
+      },
+      {
+       "from": "c",
+       "to": "p",
+       "label": "two faults fixed"
+      },
+      {
+       "from": "p",
+       "to": "b",
+       "label": "15:44 the sweeps"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "How long each part ran",
+     "caption": "Minutes each part of the day ran: the first run fifty, the repeats, the barrage and the corrected sweeps.",
+     "unit": "min",
+     "bars": [
+      {
+       "label": "first run",
+       "value": 50
+      },
+      {
+       "label": "repeats",
+       "value": 23
+      },
+      {
+       "label": "barrage",
+       "value": 37
+      },
+      {
+       "label": "sweeps",
+       "value": 22
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Method",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The method in three parts",
+     "caption": "The method in three parts: the bench as root, the quick suite that stands for the work, and the report that draws it.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "The bench, as root"
+      },
+      {
+       "icon": "list",
+       "label": "The quick suite"
+      },
+      {
+       "icon": "chart",
+       "label": "The report"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "One layout's life on the bench",
+     "caption": "UML state machine of one layout: blank disks, discarded, built and mounted, measured, taken apart, and blank again.",
+     "states": [
+      {
+       "id": "blank",
+       "label": "Blank",
+       "initial": true
+      },
+      {
+       "id": "disc",
+       "label": "Discarded"
+      },
+      {
+       "id": "built",
+       "label": "Built"
+      },
+      {
+       "id": "meas",
+       "label": "Measured"
+      },
+      {
+       "id": "apart",
+       "label": "Apart"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "blank",
+       "to": "disc",
+       "label": "discard"
+      },
+      {
+       "from": "disc",
+       "to": "built",
+       "label": "build"
+      },
+      {
+       "from": "built",
+       "to": "meas",
+       "label": "suite"
+      },
+      {
+       "from": "meas",
+       "to": "apart",
+       "label": "unmount"
+      },
+      {
+       "from": "apart",
+       "to": "blank",
+       "label": "next"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The bench",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the bench refuses",
+     "caption": "The bench finds its disks by serial and refuses any that is mounted, holds the system, differs in size, or lacks the erase flag.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Disks by serial"
+      },
+      {
+       "icon": "lock",
+       "label": "Not if mounted"
+      },
+      {
+       "icon": "shield",
+       "label": "Not the system"
+      },
+      {
+       "icon": "scale",
+       "label": "Not unequal sizes"
+      },
+      {
+       "icon": "key",
+       "label": "Only with --erase"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The quick suite",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The quick suite",
+     "caption": "The quick suite: large sequential files, two streams, a checked read-back, many 4K threads, and a hundred thousand small files.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "1 MiB blocks"
+      },
+      {
+       "icon": "loop",
+       "label": "Two streams"
+      },
+      {
+       "icon": "check",
+       "label": "Read-back, checked"
+      },
+      {
+       "icon": "lightning",
+       "label": "4K: 8 × 16"
+      },
+      {
+       "icon": "list",
+       "label": "100,000 files"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The report",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From the machine to the figures",
+     "caption": "The report tool fetches the results from calber and draws the figures, colored by technology, the best in green.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "fetch calber"
+      },
+      {
+       "icon": "chart",
+       "label": "draw calber"
+      },
+      {
+       "icon": "graph",
+       "label": "Color by technology"
+      },
+      {
+       "icon": "star",
+       "label": "Best: green star"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Results of the First Run",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Sequential reads, first run",
+     "caption": "Sequential reads in the first run, in megabytes a second: striping lifts every array past one disk, and RAID10 on xfs leads.",
+     "unit": "MB/s",
+     "bars": [
+      {
+       "label": "one disk",
+       "value": 558
+      },
+      {
+       "label": "RAID10\nxfs",
+       "value": 3024
+      },
+      {
+       "label": "RAID10\next4",
+       "value": 1923
+      },
+      {
+       "label": "RAID0\nxfs",
+       "value": 1961
+      },
+      {
+       "label": "ZFS 3×2",
+       "value": 532
+      },
+      {
+       "label": "ZFS 2×3",
+       "value": 1743
+      },
+      {
+       "label": "btrfs\nRAID10",
+       "value": 1141
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "4K random reads, first run",
+     "caption": "4K random reads a second in the first run: the mdadm and btrfs arrays read hundreds of thousands, and ZFS thousands.",
+     "unit": "/s",
+     "bars": [
+      {
+       "label": "one disk",
+       "value": 72379
+      },
+      {
+       "label": "pair\nbtrfs",
+       "value": 187123
+      },
+      {
+       "label": "RAID10\nxfs",
+       "value": 310029
+      },
+      {
+       "label": "RAID10\next4",
+       "value": 257863
+      },
+      {
+       "label": "RAID0\nxfs",
+       "value": 260871
+      },
+      {
+       "label": "ZFS 3×2",
+       "value": 9775
+      },
+      {
+       "label": "btrfs\nRAID10",
+       "value": 286522
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Each disk alone",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Each disk alone",
+     "caption": "Each disk alone: all six write alike, and the low reads were the controller answering for empty blocks.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Six alike: 499–500 MB/s"
+      },
+      {
+       "icon": "search",
+       "label": "Discarded: 283–295"
+      },
+      {
+       "icon": "check",
+       "label": "Real data: 558 MB/s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Every layout on one chart",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Reading the overlay",
+     "caption": "How to read the overlay: each measure is a multiple of one disk, on a log scale, and above the line is better.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "One disk is 1×"
+      },
+      {
+       "icon": "chart",
+       "label": "Each measure a multiple"
+      },
+      {
+       "icon": "graph",
+       "label": "Log scale"
+      },
+      {
+       "icon": "arrow",
+       "label": "Above the line: better"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Each measure, ranked",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "4K random writes, first run",
+     "caption": "4K random writes a second in the first run: RAID0 leads by far, and ZFS trails every layout.",
+     "unit": "/s",
+     "bars": [
+      {
+       "label": "RAID0\nxfs",
+       "value": 180653
+      },
+      {
+       "label": "RAID10\nxfs",
+       "value": 44788
+      },
+      {
+       "label": "RAID10\next4",
+       "value": 36341
+      },
+      {
+       "label": "one disk",
+       "value": 23250
+      },
+      {
+       "label": "btrfs\nRAID10",
+       "value": 20063
+      },
+      {
+       "label": "ZFS 3×2",
+       "value": 1228
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Worst latency",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The slowest requests",
+     "caption": "The worst latency: RAID0's slowest one percent of 4K writes within 1.7 milliseconds, and ZFS's beyond a third of a second.",
+     "panels": [
+      {
+       "icon": "lightning",
+       "label": "RAID0: 1.7 ms"
+      },
+      {
+       "icon": "cross",
+       "label": "ZFS 4K writes: 0.3–1.3 s"
+      },
+      {
+       "icon": "scale",
+       "label": "Lower is better"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. The conclusion matrix",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the matrix holds",
+     "caption": "The conclusion matrix: every layout against every measure and three uses, the best in green.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Every layout"
+      },
+      {
+       "icon": "chart",
+       "label": "Every measure"
+      },
+      {
+       "icon": "target",
+       "label": "Three uses"
+      },
+      {
+       "icon": "check",
+       "label": "Best in green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "F. The numbers",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Synchronous writes a second",
+     "caption": "Synchronous writes a second: the ZFS layout with a write log leads, and btrfs RAID10 trails.",
+     "unit": "/s",
+     "bars": [
+      {
+       "label": "one disk",
+       "value": 347
+      },
+      {
+       "label": "pair ZFS",
+       "value": 442
+      },
+      {
+       "label": "RAID10\next4",
+       "value": 416
+      },
+      {
+       "label": "RAID0\nxfs",
+       "value": 555
+      },
+      {
+       "label": "ZFS 3×2",
+       "value": 501
+      },
+      {
+       "label": "ZFS 2×2\n+ SLOG",
+       "value": 688
+      },
+      {
+       "label": "btrfs\nRAID10",
+       "value": 146
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "G. The second run: four finalists, settled",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Writes, first run and rested",
+     "caption": "Sequential writes of RAID10 on ext4: the first run, then two rested trials with the bitmap and two without.",
+     "unit": "MB/s",
+     "bars": [
+      {
+       "label": "first run",
+       "value": 386
+      },
+      {
+       "label": "trial 1",
+       "value": 822
+      },
+      {
+       "label": "trial 2",
+       "value": 869
+      },
+      {
+       "label": "no bitmap 1",
+       "value": 881
+      },
+      {
+       "label": "no bitmap 2",
+       "value": 793
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "H. The barrage: the cache cliff",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Fast for how long",
+     "caption": "How much each layout wrote at full speed before the cliff: one disk 6.1 gigabytes, the arrays about three times that.",
+     "unit": "GB",
+     "bars": [
+      {
+       "label": "one bare disk",
+       "value": 6.1
+      },
+      {
+       "label": "RAID10\next4",
+       "value": 19.7
+      },
+      {
+       "label": "RAID0\nxfs",
+       "value": 17.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "I. The barrage: file trees",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "grep through 100,000 small files",
+     "caption": "Searching inside 100,000 small files, in seconds: mdadm takes about 14, and ZFS four times as long.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "RAID10\next4",
+       "value": 14.16
+      },
+      {
+       "label": "RAID0\nxfs",
+       "value": 14.78
+      },
+      {
+       "label": "ZFS 16K",
+       "value": 59.1
+      },
+      {
+       "label": "ZFS 1M",
+       "value": 54.73
+      }
+     ],
+     "kicker": "I. The barrage: file trees · test data"
+    }
+   ],
+   "after": "Each tree was written, then read cold"
+  },
+  {
+   "heading": "J. The corrected sweeps: block sizes and queue depths",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "4K reads at queue 64, one thread",
+     "caption": "One thread at queue 64: the two arrays draw about 230,000 4K reads a second, and ZFS a few thousand or fewer.",
+     "unit": "/s",
+     "bars": [
+      {
+       "label": "one bare disk",
+       "value": 77288
+      },
+      {
+       "label": "RAID10\next4",
+       "value": 229827
+      },
+      {
+       "label": "RAID0\nxfs",
+       "value": 233753
+      },
+      {
+       "label": "ZFS 16K",
+       "value": 2595
+      },
+      {
+       "label": "ZFS 1M",
+       "value": 196
+      }
+     ]
+    }
+   ],
+   "after": "The first barrage's read sweeps read a file"
+  },
+  {
+   "heading": "V. Why These Drives Behave as They Do",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why they behave as they do",
+     "caption": "The causes in brief: the SATA link, a fast cache that runs out, a costly flush, ZFS's whole records, and ext4's fast listings.",
+     "panels": [
+      {
+       "icon": "plug",
+       "label": "SATA caps a disk"
+      },
+      {
+       "icon": "battery",
+       "label": "6 GB fast cache"
+      },
+      {
+       "icon": "clock",
+       "label": "A flush: 2.9 ms"
+      },
+      {
+       "icon": "box",
+       "label": "ZFS reads 128K"
+      },
+      {
+       "icon": "list",
+       "label": "ext4 lists fastest"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The path of one read",
+     "caption": "UML components of the read path: a thread's requests pass Linux md and the chipset's link to six SATA links and the drives.",
+     "parts": [
+      {
+       "id": "fio",
+       "label": "fio thread",
+       "sub": "queue 64"
+      },
+      {
+       "id": "md",
+       "label": "Linux md",
+       "sub": "both halves"
+      },
+      {
+       "id": "dmi",
+       "label": "chipset link",
+       "sub": "3.9 GB/s"
+      },
+      {
+       "id": "sata",
+       "label": "SATA links",
+       "sub": "550 MB/s each"
+      },
+      {
+       "id": "ssd",
+       "label": "the SSDs",
+       "sub": "6.1 GB fast"
+      }
+     ],
+     "links": [
+      {
+       "from": "fio",
+       "to": "md"
+      },
+      {
+       "from": "md",
+       "to": "dmi"
+      },
+      {
+       "from": "dmi",
+       "to": "sata"
+      },
+      {
+       "from": "sata",
+       "to": "ssd"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Conclusions So Far",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Three uses, three answers",
+     "caption": "UML use cases of the conclusions: the Blu-ray work and the share take RAID10 on ext4, and swap takes RAID0 or no RAID.",
+     "system": "calber's six SSDs",
+     "actors": [
+      {
+       "id": "bd",
+       "label": "Blu-ray work",
+       "side": "left"
+      },
+      {
+       "id": "sw",
+       "label": "Linux swap",
+       "side": "left"
+      },
+      {
+       "id": "nfs",
+       "label": "NFS clients",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "w",
+       "label": "RAID10 ×6, ext4"
+      },
+      {
+       "id": "s",
+       "label": "RAID0, or no RAID"
+      },
+      {
+       "id": "n",
+       "label": "A share that survives"
+      }
+     ],
+     "links": [
+      [
+       "bd",
+       "w"
+      ],
+      [
+       "sw",
+       "s"
+      ],
+      [
+       "nfs",
+       "n"
+      ],
+      [
+       "nfs",
+       "w"
+      ]
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Each use's best score",
+     "caption": "The best score for each use, as a multiple of one disk: the working disk, swap and the share.",
+     "unit": "× one disk",
+     "bars": [
+      {
+       "label": "Blu-ray\nRAID10 ext4",
+       "value": 1.53
+      },
+      {
+       "label": "swap\nRAID0",
+       "value": 4.47
+      },
+      {
+       "label": "NFS share\nRAID10 ext4",
+       "value": 1.46
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Why RAID10 on ext4 wins",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five reasons it wins",
+     "caption": "Five reasons RAID10 on ext4 wins: it lists fastest, reads like RAID0, survives a disk, writes enough, and is the plain choice.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Lists fastest"
+      },
+      {
+       "icon": "lightning",
+       "label": "Reads like RAID0"
+      },
+      {
+       "icon": "shield",
+       "label": "Survives a disk"
+      },
+      {
+       "icon": "disk",
+       "label": "Writes are enough"
+      },
+      {
+       "icon": "check",
+       "label": "The plain choice"
+      }
+     ]
+    }
+   ],
+   "after": "The working disk's day is mostly reading"
+  },
+  {
+   "heading": "VII. Bringing It Back to Orrery",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The route back to Orrery",
+     "caption": "UML components of the route: the bench writes its results on the machine, the Mac collects them, and Orrery draws them.",
+     "parts": [
+      {
+       "id": "b",
+       "label": "the bench",
+       "sub": "the machine, root"
+      },
+      {
+       "id": "r",
+       "label": "results",
+       "sub": "progress.json"
+      },
+      {
+       "id": "c",
+       "label": "collect",
+       "sub": "on the Mac"
+      },
+      {
+       "id": "o",
+       "label": "Machines, Bench",
+       "sub": "Orrery"
+      }
+     ],
+     "links": [
+      {
+       "from": "b",
+       "to": "r",
+       "label": "writes"
+      },
+      {
+       "from": "r",
+       "to": "c",
+       "label": "every 30 s"
+      },
+      {
+       "from": "c",
+       "to": "o",
+       "label": "one JSON"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "Run every layout, from Orrery",
+     "caption": "UML sequence of a run: Orrery asks twice and names the serials, types the command, and the person types the password.",
+     "lifelines": [
+      {
+       "id": "p",
+       "label": "the person"
+      },
+      {
+       "id": "o",
+       "label": "Orrery"
+      },
+      {
+       "id": "s",
+       "label": "Sessions tile"
+      },
+      {
+       "id": "m",
+       "label": "the machine"
+      }
+     ],
+     "messages": [
+      {
+       "from": "p",
+       "to": "o",
+       "label": "Run every layout"
+      },
+      {
+       "from": "o",
+       "to": "p",
+       "label": "names the serials",
+       "reply": true
+      },
+      {
+       "from": "p",
+       "to": "o",
+       "label": "yes, twice"
+      },
+      {
+       "from": "o",
+       "to": "m",
+       "label": "copies the script"
+      },
+      {
+       "from": "o",
+       "to": "s",
+       "label": "types the command"
+      },
+      {
+       "from": "p",
+       "to": "s",
+       "label": "sudo password"
+      },
+      {
+       "from": "m",
+       "to": "o",
+       "label": "results",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What Is Next",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What comes next",
+     "caption": "What is next: the second run and the sweeps are done; the share, the twelve versions, and a port for the writer remain.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Second run: done"
+      },
+      {
+       "icon": "check",
+       "label": "Sweeps: done"
+      },
+      {
+       "icon": "network",
+       "label": "The share over NFS"
+      },
+      {
+       "icon": "wrench",
+       "label": "Twelve versions"
+      },
+      {
+       "icon": "plug",
+       "label": "A port for the writer"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Local reads and the wire",
+     "caption": "Large files over one gigabit link top out near 117 megabytes a second, a sixteenth of the array's own reads.",
+     "unit": "MB/s",
+     "bars": [
+      {
+       "label": "array, local",
+       "value": 1923
+      },
+      {
+       "label": "share, 1 GbE",
+       "value": 117
+      }
+     ]
+    }
+   ],
+   "after": "The columns: calber on its own mount"
+  },
+  {
+   "heading": "IX. Limitations",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Limits of the measures",
+     "caption": "The limits: one trial a layout at first, tired drives, no CPU record, short cold runs, and ZFS at its defaults.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "One trial a layout"
+      },
+      {
+       "icon": "battery",
+       "label": "Tired drives"
+      },
+      {
+       "icon": "cpu",
+       "label": "No CPU record"
+      },
+      {
+       "icon": "snow",
+       "label": "Cold, short runs"
+      },
+      {
+       "icon": "gear",
+       "label": "ZFS at defaults"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Inferred, not measured",
+     "caption": "The drives' controller is inferred from smartctl's family name and the firmware's name, from memory, not checked.",
+     "panels": [
+      {
+       "icon": "cpu",
+       "label": "Phison S11?"
+      },
+      {
+       "icon": "search",
+       "label": "smartctl's family"
+      },
+      {
+       "icon": "document",
+       "label": "SBFM firmware"
+      },
+      {
+       "icon": "book",
+       "label": "From memory"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "each about 4.8 TB written",
+   "note": "the disk table in Section I gives five of the six 4,740 to 4,876 GiB written; a GiB is 1.074 GB, so that is 5.1 to 5.2 TB (4.6 to 4.8 TiB), and disk 6 has 9,519 GiB, about 10.2 TB."
+  },
+  {
+   "find": "took 0.04 s on ext4 (RAID10, the pair, and one disk)",
+   "note": "the table of Section IV.F gives one disk on ext4 0.05 s for find, and RAID10 and the pair 0.04 s; Section VI gives the range as 0.04 to 0.05 s."
+  },
+  {
+   "find": "within a few percent of RAID0",
+   "note": "the table of Section IV.J gives RAID0 150,967 4K random reads a second against RAID10's 188,070, so RAID10 read about 25% more (188,070 / 150,967 = 1.25), not within a few percent; the 1M reads, 1,915 against 1,962 MB/s, are within 3%."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "I want to use this calber computer",
+   "done": "what Paul asked the drives to do",
+   "next": "the tools he asked for, an hour in",
+   "icon": "person"
+  },
+  {
+   "after": "All six pass SMART",
+   "done": "six drives, and their counters",
+   "next": "what the counters really say",
+   "icon": "disk"
+  },
+  {
+   "after": "The second run measured four finalists twice each",
+   "done": "four finalists, rested and measured twice",
+   "next": "their numbers, trial by trial",
+   "icon": "loop"
+  },
+  {
+   "after": "Each tree was written, then read cold",
+   "done": "three trees, each read cold",
+   "next": "the times for every step",
+   "icon": "search"
+  },
+  {
+   "after": "The first barrage's read sweeps read a file",
+   "done": "the sweeps redone, regions written first",
+   "next": "block sizes and queue depths, charted",
+   "icon": "wrench"
+  },
+  {
+   "after": "The working disk's day is mostly reading",
+   "done": "five reasons RAID10 on ext4 wins",
+   "next": "what it gives up, and its settings",
+   "icon": "scale"
+  },
+  {
+   "after": "**Inspect** and **Run every layout**",
+   "done": "how a person starts a run",
+   "next": "the screen as it was installed",
+   "icon": "terminal"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 7 November, *The Share and the Wire* shared this array, RAID10 of six on ext4, over NFS and measured it from the Mac, its VM, nasser and xinanjiang: every 1 GbE client reached the same 117 MB/s for large files, a sixteenth of the array's 1.9 GB/s, so the wire and not the array sets a large file's speed. On a sync share a Linux client made 140 small files a second and the Mac 44, against 40,700 on calber's own disks; an async share made small files 2.6 to 5.7 times faster, at the risk of losing the last seconds of writes if calber crashes. When that report closed, the twelve versions of RAID10 on ext4 (Section VIII) were still waiting for the share to end, and no later report gives their results. The open items of docs/calber-todo.md, a companion above, were folded into docs/plan.md on 4 December, where the SATA port for the Blu-ray writer is still open.",
+ "film_dir": "calber-disks"
+}

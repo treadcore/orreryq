@@ -210,6 +210,28 @@
   "page_built": "2026-12-08 00:36",
   "ready": true
  },
+ "calber-ssd": {
+  "lines": {
+   "blocks": 196,
+   "films": 43,
+   "spoken": 195,
+   "words": 8511
+  },
+  "page": "orrery/docs/calber-ssd-lab-report.html",
+  "page_built": "2026-12-08 00:50",
+  "ready": true
+ },
+ "calber-update-f15": {
+  "lines": {
+   "blocks": 111,
+   "films": 29,
+   "spoken": 109,
+   "words": 3686
+  },
+  "page": "orrery/docs/calber-update-f15-lab-report.html",
+  "page_built": "2026-12-08 00:46",
+  "ready": true
+ },
  "copal-machines": {
   "check": {
    "ok": true,
@@ -483,6 +505,10 @@
   "page": "orrery/docs/full-card-lab-report.html",
   "page_built": "2026-12-08 00:08",
   "ready": true
+ },
+ "hearth-regulation": {
+  "page": "orrery/docs/hearth-regulation-lab-report.html",
+  "page_built": "2026-12-08 00:46"
  },
  "howto": {
   "check": {

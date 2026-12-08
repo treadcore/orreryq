@@ -1,0 +1,1649 @@
+{
+ "name": "calber-update-f15",
+ "category": "the-machines",
+ "series_title": "F15 on calber: Reading a BIOS List",
+ "one_line": "Why Gigabyte's F15 is two years newer than the F15a calber ran, how it was fetched, proved and flashed, and what it changed.",
+ "prereqs": [
+  "calber-power-cut",
+  "calber-bios-recovery",
+  "ram-speed"
+ ],
+ "keywords": [
+  "BIOS update",
+  "Gigabyte Q-Flash",
+  "Intel ME firmware",
+  "CPU microcode",
+  "CSM",
+  "UEFI boot entries",
+  "fwupd",
+  "SHA-256"
+ ],
+ "tldr": "On Gigabyte's list a letter marks a beta, so F15 (November 2021) is two years newer than the F15a calber ran. Flashed with Q-Flash on 7 November, it moved the BIOS's microcode from 0xCA to 0xEA and the Intel ME from 11.8.70.3626 to 11.8.81.3807; with CSM then off, the boot list fell from ten entries to two, and nothing is left to update.",
+ "question": "Is F15 a downgrade from calber's F15a, and once it is flashed, is any firmware left to update?",
+ "summary": "calber ran F15a, a beta of 28 November 2019. Gigabyte's list misleads twice: each release's notes stand above its version line, and a letter after the number marks a beta or interim build. So F15, of 29 November 2021, with \"major vulnerabilities updates\" and no way back, is the newest: newer than F15b (23 March 2021), whose only change, Resizable BAR, the GTX 1080 Ti cannot use. The zip came from Gigabyte's own file server (6,740,356 bytes), and the hash of its 16,777,216-byte image was checked on every copy. Paul flashed it with Q-Flash from a FAT32 USB stick on 7 November; the first time, Q-Flash listed only the two NVMe drives' EFI partitions. The flash moved the BIOS's own microcode from 0xCA to 0xEA and the Intel ME firmware from 11.8.70.3626 to 11.8.81.3807, so no separate ME update is needed. XMP Profile 1, set again, held 3200 MT/s (27,714 MB/s triad, 58.7 ns). With CSM off, the boot list fell from ten entries to two, no errors were logged, and every drive, the network and the GPU came up. fwupd, as user and as root, offers nothing; the running microcode (0x104), the kernel and every package are current, and Secure Boot was left in Setup Mode with no keys. One measurement is owed: the firmware time of an unattended boot, 11.8 s with CSM off before the power cut and 31.6 s with it on after the clear.",
+ "passes": [
+  {
+   "text": "Inside every computer is a small program that starts it up each time it is switched on, before anything else can run. The company that made calber's board keeps a list of new versions of that program, and the names are a puzzle: the one called F15 looks older than the one called F15a, but it is really two years newer. The trick is to read the dates, not the letters. We fetched the newest from the company itself, checked that every copy was exactly the same file, and put it on a little memory stick. calber copied it in and woke up with newer programs inside. Then we switched off an old helper it did not need, and its list of ways to start shrank from ten to two. After that, nothing was left to update.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Finding the newest start-up program",
+     "caption": "The big picture: read the list by its dates, check the file, put it in, and nothing is left to update.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "A list of versions"
+      },
+      {
+       "icon": "clock",
+       "label": "Read dates, not letters"
+      },
+      {
+       "icon": "usb",
+       "label": "The same file, checked"
+      },
+      {
+       "icon": "computer",
+       "label": "calber starts up new"
+      },
+      {
+       "icon": "check",
+       "label": "Nothing left to update"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after the flash",
+     "caption": "A second picture: before, the old beta from 2019; after, the release from 2021, and a start list of two.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Before: F15a, 2019"
+      },
+      {
+       "icon": "lightning",
+       "label": "Flash F15"
+      },
+      {
+       "icon": "star",
+       "label": "After: F15, 2021"
+      },
+      {
+       "icon": "list",
+       "label": "Start list: ten to two"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties are in this story: Paul, at calber's console and in its BIOS setup; Gigabyte, whose support page lists the board's releases and whose file server holds them; Q-Flash, the flasher built into the BIOS; and Linux on calber, which checked every claim. In order: read Gigabyte's list by its dates and choose F15, not F15b, whose only change, Resizable BAR, the GTX 1080 Ti cannot use; download the zip from Gigabyte's own server and record the image's hash; copy the image to a FAT32 USB stick and check the hash there; flash with Q-Flash, which the first time listed only the NVMe drives' EFI partitions, so the image went there too, and the second time found the stick; set XMP and the boot order again and, once Linux showed CSM still on, turn it off. Then read everything back. The BIOS brought a newer ME with it, and nothing is left to update.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who takes part, and what each does",
+     "caption": "UML use cases, the outside: Paul, Gigabyte, Q-Flash and Linux on calber, and what each does in the update.",
+     "system": "calber's BIOS update",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "qf",
+       "label": "Q-Flash",
+       "side": "left"
+      },
+      {
+       "id": "gig",
+       "label": "Gigabyte",
+       "side": "right"
+      },
+      {
+       "id": "linux",
+       "label": "Linux on calber",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "read",
+       "label": "Read the list by dates"
+      },
+      {
+       "id": "set",
+       "label": "Set XMP, CSM off"
+      },
+      {
+       "id": "flash",
+       "label": "Flash the image"
+      },
+      {
+       "id": "serve",
+       "label": "Serve the F15 zip"
+      },
+      {
+       "id": "hash",
+       "label": "Check every copy's hash"
+      },
+      {
+       "id": "back",
+       "label": "Read back every claim"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "read"
+      ],
+      [
+       "paul",
+       "flash"
+      ],
+      [
+       "paul",
+       "set"
+      ],
+      [
+       "qf",
+       "flash"
+      ],
+      [
+       "gig",
+       "serve"
+      ],
+      [
+       "linux",
+       "hash"
+      ],
+      [
+       "linux",
+       "back"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From Gigabyte's list to a flashed BIOS",
+     "caption": "UML activity, one level in: from reading the list to reading the result back, with the stick's first miss as the one decision.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Gigabyte's list",
+       "kind": "start"
+      },
+      {
+       "id": "read",
+       "label": "Read it by dates",
+       "sub": "F15 is newest",
+       "kind": "action"
+      },
+      {
+       "id": "get",
+       "label": "Download, hash",
+       "sub": "sha256",
+       "kind": "action"
+      },
+      {
+       "id": "stick",
+       "label": "Copy to the stick",
+       "sub": "FAT32, hash again",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "Q-Flash lists it?",
+       "kind": "decision"
+      },
+      {
+       "id": "efi",
+       "label": "Copy to EFI partitions",
+       "sub": "both NVMe drives",
+       "kind": "action"
+      },
+      {
+       "id": "flash",
+       "label": "Flash F15",
+       "sub": "from the stick",
+       "kind": "action"
+      },
+      {
+       "id": "set",
+       "label": "XMP, then CSM off",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Read back from Linux",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "read"
+      },
+      {
+       "from": "read",
+       "to": "get"
+      },
+      {
+       "from": "get",
+       "to": "stick"
+      },
+      {
+       "from": "stick",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "flash",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "efi",
+       "label": "no: first try"
+      },
+      {
+       "from": "efi",
+       "to": "flash",
+       "label": "retry"
+      },
+      {
+       "from": "flash",
+       "to": "set"
+      },
+      {
+       "from": "set",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The file: the zip is 6,740,356 bytes, and 6,740,356 ÷ 1,048,576 ≈ 6.43, the page's 6.43 MB counted in binary megabytes of 1,048,576 bytes; the image inside is 16,777,216 bytes, exactly 16 of them. Each copy c, on the stick, both EFI partitions and the download, was accepted only if H(c) = H₀, where H is SHA-256 and H₀ the image's recorded hash. Q-Flash wrote it and reset NVRAM: the settings, the boot list and the Secure Boot keys. At boot the BIOS applies its own microcode, b = 0xEA, and the kernel's early loader applies Ubuntu's, u = 0x104, only if it is newer, so the running revision is r = max(b, u) = 0x104. The ME moved from 11.8.70.3626 to 11.8.81.3807 inside it. CSM's cost is Δt = t₁ − t₀ = 31.6 − 11.8 = 19.8 s, where t₁ is the firmware time with CSM on, after the clear, and t₀ with it off, before the cut.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The file's road, from server to firmware",
+     "caption": "UML components, two levels in: the image's road from Gigabyte's server through calber and the stick to Q-Flash and the firmware.",
+     "system": "calber and its firmware",
+     "parts": [
+      {
+       "id": "srv",
+       "label": "Gigabyte's server",
+       "sub": "F15 zip"
+      },
+      {
+       "id": "cal",
+       "label": "Linux on calber",
+       "sub": "sha256"
+      },
+      {
+       "id": "stick",
+       "label": "USB stick",
+       "sub": "FAT32"
+      },
+      {
+       "id": "efi",
+       "label": "EFI partitions",
+       "sub": "both NVMe"
+      },
+      {
+       "id": "qf",
+       "label": "Q-Flash",
+       "sub": "in the BIOS"
+      },
+      {
+       "id": "fw",
+       "label": "the firmware",
+       "sub": "F15, ME 11.8.81"
+      }
+     ],
+     "links": [
+      {
+       "from": "srv",
+       "to": "cal",
+       "label": "image"
+      },
+      {
+       "from": "cal",
+       "to": "stick",
+       "label": "copy"
+      },
+      {
+       "from": "cal",
+       "to": "efi",
+       "label": "copies"
+      },
+      {
+       "from": "stick",
+       "to": "qf"
+      },
+      {
+       "from": "qf",
+       "to": "fw",
+       "label": "flash"
+      }
+     ],
+     "formulas": [
+      [
+       "H(c) = H₀ for every copy c",
+       "each copy's SHA-256 equals the image's"
+      ],
+      [
+       "r = max(b, u) = 0x104",
+       "running microcode: BIOS b = 0xEA, Ubuntu's u"
+      ],
+      [
+       "Δt = t₁ − t₀ = 31.6 − 11.8 = 19.8 s",
+       "firmware time, CSM on minus CSM off"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "calber's firmware, state by state",
+     "caption": "UML states, the innermost level: from the old beta with CSM on, through the flash and the settings, to nothing left to update.",
+     "states": [
+      {
+       "id": "old",
+       "label": "F15a, CSM on",
+       "sub": "after the clear",
+       "initial": true
+      },
+      {
+       "id": "flashed",
+       "label": "F15, NVRAM reset",
+       "sub": "no keys"
+      },
+      {
+       "id": "set",
+       "label": "XMP on, CSM off",
+       "sub": "2 boot entries"
+      },
+      {
+       "id": "cur",
+       "label": "Nothing to update",
+       "sub": "fwupd, apt",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "old",
+       "to": "flashed",
+       "label": "flash"
+      },
+      {
+       "from": "flashed",
+       "to": "set",
+       "label": "setup"
+      },
+      {
+       "from": "set",
+       "to": "cur",
+       "label": "checked"
+      }
+     ],
+     "formulas": [
+      [
+       "N = 10 → 2",
+       "boot entries: before; after the flash and CSM off"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Every claim in Section IV was read from calber over SSH as the ordinary user, or from Paul's sudo dmidecode, on 7 November: the BIOS from the kernel's DMI line and /sys/class/dmi/id; the microcode from dmidecode type 221, the kernel's early-load line and /proc/cpuinfo; the ME from /sys/class/mei/mei0/fw_ver; the memory with ram-bench's programs; the boot list with efibootmgr; CSM from the kernel log's MP table; Secure Boot with mokutil and the EFI variables; errors with journalctl; and updates with fwupdmgr get-updates as the user and fwupdtool get-updates as root. Every copy of the image was checked by SHA-256. The firmware time of an unattended boot on F15 was not measured: the two boots after the flash each include Paul's time in setup.",
+  "table": {
+   "head": [
+    "",
+    "F15a, before",
+    "F15, after"
+   ],
+   "rows": [
+    [
+     "BIOS",
+     "F15a 11/28/2019",
+     "F15 11/13/2021"
+    ],
+    [
+     "Microcode inside the BIOS",
+     "0xCA",
+     "0xEA"
+    ],
+    [
+     "Microcode running",
+     "0x104",
+     "0x104"
+    ],
+    [
+     "Intel ME firmware",
+     "11.8.70.3626",
+     "11.8.81.3807"
+    ],
+    [
+     "Memory at 3200 MT/s",
+     "triad 27,686 MB/s, 61.5 ns",
+     "triad 27,714 MB/s, 58.7 ns"
+    ],
+    [
+     "Boot entries",
+     "10",
+     "2"
+    ],
+    [
+     "CSM",
+     "on",
+     "off"
+    ],
+    [
+     "Firmware time at boot",
+     "11.8 s with CSM off before the cut; 31.6 s with CSM on after the clear",
+     "not measured yet"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Boot entries, before and after",
+    "caption": "Test data: the boot list had ten entries before the flash, and two after it and the change to CSM.",
+    "unit": "entries",
+    "bars": [
+     {
+      "label": "F15a, CSM on",
+      "value": 10,
+      "note": "named and legacy"
+     },
+     {
+      "label": "F15, CSM off",
+      "value": 2,
+      "note": "ubuntu, UEFI OS"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Memory latency at 3200 MT/s",
+    "caption": "Test data: one load's latency on the old BIOS and on F15, both at 3200, so the memory speed held.",
+    "unit": "ns",
+    "bars": [
+     {
+      "label": "F15a",
+      "value": 61.5,
+      "note": "triad 27,686 MB/s"
+     },
+     {
+      "label": "F15",
+      "value": 58.7,
+      "note": "triad 27,714 MB/s"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the boot entries in Section IV's table, ten before and two after; Fig. T2 is a replay of the memory's one-load latency there, 61.5 ns on F15a and 58.7 ns on F15, both at 3200 MT/s, with each one's triad in its note. The report runs no model. The only arithmetic in this form is in Pass 3: the zip's size in binary megabytes, 6,740,356 ÷ 1,048,576 ≈ 6.43, and CSM's cost in firmware time, 31.6 − 11.8 = 19.8 s."
+ },
+ "sections": [
+  {
+   "heading": "I. Introduction",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Is F15 a downgrade?",
+     "caption": "The big picture of Section I: one index said F15a was last, Gigabyte's page refused a script, and Paul read it and asked.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Index: F15a is last"
+      },
+      {
+       "icon": "document",
+       "label": "Another copy: F15, 2021"
+      },
+      {
+       "icon": "lock",
+       "label": "Gigabyte's page refuses"
+      },
+      {
+       "icon": "person",
+       "label": "Paul reads and pastes"
+      },
+      {
+       "icon": "scale",
+       "label": "F15, a downgrade?"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "How the question came about",
+     "caption": "UML sequence of Section I: the copies disagree, Gigabyte's page refuses an automated read, and Paul pastes the list and asks.",
+     "lifelines": [
+      {
+       "id": "auto",
+       "label": "automated read"
+      },
+      {
+       "id": "copies",
+       "label": "third-party copies"
+      },
+      {
+       "id": "gig",
+       "label": "Gigabyte's page"
+      },
+      {
+       "id": "paul",
+       "label": "Paul"
+      }
+     ],
+     "messages": [
+      {
+       "from": "auto",
+       "to": "copies",
+       "label": "last release?"
+      },
+      {
+       "from": "copies",
+       "to": "auto",
+       "label": "one: F15a",
+       "reply": true
+      },
+      {
+       "from": "copies",
+       "to": "auto",
+       "label": "another: F15, 2021",
+       "reply": true
+      },
+      {
+       "from": "auto",
+       "to": "gig",
+       "label": "read the list"
+      },
+      {
+       "from": "gig",
+       "to": "auto",
+       "label": "HTTP 403",
+       "reply": true
+      },
+      {
+       "from": "paul",
+       "to": "gig",
+       "label": "reads it himself"
+      },
+      {
+       "from": "paul",
+       "to": "auto",
+       "label": "pastes it; has F15b zip"
+      },
+      {
+       "from": "paul",
+       "to": "auto",
+       "label": "F15: a downgrade?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Gigabyte's List, Read Correctly",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Two traps on Gigabyte's list",
+     "caption": "Section II as a picture: the notes stand above their version, and a letter after the number marks a beta.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Notes above versions"
+      },
+      {
+       "icon": "cross",
+       "label": "Read below: wrong release"
+      },
+      {
+       "icon": "document",
+       "label": "A letter: a beta"
+      },
+      {
+       "icon": "star",
+       "label": "Plain number: the release"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The three releases, in date order",
+     "caption": "UML states of Section II: the three releases in the order of their dates, F15a, then F15b, then F15, which cannot be undone.",
+     "states": [
+      {
+       "id": "a",
+       "label": "F15a, beta",
+       "sub": "28 Nov 2019",
+       "initial": true
+      },
+      {
+       "id": "b",
+       "label": "F15b, ReBAR",
+       "sub": "23 Mar 2021"
+      },
+      {
+       "id": "f",
+       "label": "F15, release",
+       "sub": "29 Nov 2021",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "a",
+       "to": "b",
+       "label": "next by date"
+      },
+      {
+       "from": "b",
+       "to": "f",
+       "label": "newest, no way back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Method",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "From Gigabyte's server to Q-Flash",
+     "caption": "UML components of Section III: the file's road from Gigabyte's server through the Mac and calber to the stick and the EFI partitions.",
+     "system": "the method",
+     "parts": [
+      {
+       "id": "srv",
+       "label": "Gigabyte's server",
+       "sub": "file server"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "sub": "USB-C only"
+      },
+      {
+       "id": "cal",
+       "label": "calber",
+       "sub": "USB-A ports"
+      },
+      {
+       "id": "stick",
+       "label": "USB stick",
+       "sub": "UDisk, FAT32"
+      },
+      {
+       "id": "efi",
+       "label": "EFI partitions",
+       "sub": "EX950 and EX900"
+      },
+      {
+       "id": "qf",
+       "label": "Q-Flash",
+       "sub": "in the BIOS"
+      }
+     ],
+     "links": [
+      {
+       "from": "srv",
+       "to": "mac",
+       "label": "zip"
+      },
+      {
+       "from": "mac",
+       "to": "cal",
+       "label": "image"
+      },
+      {
+       "from": "cal",
+       "to": "stick",
+       "label": "image, hashed"
+      },
+      {
+       "from": "cal",
+       "to": "efi",
+       "label": "image, hashed"
+      },
+      {
+       "from": "stick",
+       "to": "qf",
+       "label": "second try"
+      },
+      {
+       "from": "efi",
+       "to": "qf",
+       "label": "listed first"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "Two tries at Q-Flash",
+     "caption": "UML sequence of Section III, in time: the first try lists only the EFI partitions, the image goes onto them, and the second try finds the stick.",
+     "lifelines": [
+      {
+       "id": "cal",
+       "label": "calber, Linux"
+      },
+      {
+       "id": "stick",
+       "label": "USB stick"
+      },
+      {
+       "id": "efi",
+       "label": "EFI partitions"
+      },
+      {
+       "id": "qf",
+       "label": "Q-Flash"
+      },
+      {
+       "id": "paul",
+       "label": "Paul"
+      }
+     ],
+     "messages": [
+      {
+       "from": "cal",
+       "to": "stick",
+       "label": "image, hash checked"
+      },
+      {
+       "from": "paul",
+       "to": "qf",
+       "label": "first try"
+      },
+      {
+       "from": "qf",
+       "to": "paul",
+       "label": "two EFI disks, no stick",
+       "reply": true
+      },
+      {
+       "from": "cal",
+       "to": "efi",
+       "label": "image, hash checked"
+      },
+      {
+       "from": "paul",
+       "to": "qf",
+       "label": "second try"
+      },
+      {
+       "from": "qf",
+       "to": "paul",
+       "label": "the stick is listed",
+       "reply": true
+      },
+      {
+       "from": "stick",
+       "to": "qf",
+       "label": "F15 image"
+      },
+      {
+       "from": "qf",
+       "to": "paul",
+       "label": "flashed",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The file",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What the zip held, and what was taken",
+     "caption": "UML components of Section III A: only the image and the readme were taken out; Q-Flash needs only the image.",
+     "parts": [
+      {
+       "id": "zip",
+       "label": "the zip",
+       "sub": "6,740,356 bytes"
+      },
+      {
+       "id": "img",
+       "label": "the image",
+       "sub": "16,777,216 bytes"
+      },
+      {
+       "id": "rd",
+       "label": "readme.txt",
+       "sub": "switches"
+      },
+      {
+       "id": "dos",
+       "label": "DOS flasher",
+       "sub": "Efiflash, autoexec"
+      },
+      {
+       "id": "dir",
+       "label": "own folder",
+       "sub": "z370-bios-f15"
+      },
+      {
+       "id": "qf",
+       "label": "Q-Flash",
+       "sub": "image only"
+      }
+     ],
+     "links": [
+      {
+       "from": "zip",
+       "to": "img",
+       "label": "taken out"
+      },
+      {
+       "from": "zip",
+       "to": "rd",
+       "label": "taken out"
+      },
+      {
+       "from": "zip",
+       "to": "dos",
+       "label": "left in"
+      },
+      {
+       "from": "img",
+       "to": "dir"
+      },
+      {
+       "from": "rd",
+       "to": "dir"
+      },
+      {
+       "from": "img",
+       "to": "qf",
+       "label": "sha256 recorded"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Onto something Q-Flash can read",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Finding the stick, safely",
+     "caption": "Section III B: the six SSDs hold an array nothing may write to, so the stick was found first, and it was already FAT32.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Six SSDs: never write"
+      },
+      {
+       "icon": "search",
+       "label": "Find the stick first"
+      },
+      {
+       "icon": "usb",
+       "label": "7.5 GB, removable, USB"
+      },
+      {
+       "icon": "check",
+       "label": "Already FAT32: nothing erased"
+      },
+      {
+       "icon": "box",
+       "label": "Music moved to a folder"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. After the flash",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Setting calber up again",
+     "caption": "UML activity of Section III C: XMP and the boot order first; a check from Linux found CSM still on, so Paul went back and set the rest.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "F15 flashed",
+       "kind": "start"
+      },
+      {
+       "id": "xmp",
+       "label": "XMP Profile 1",
+       "sub": "and the boot order",
+       "kind": "action"
+      },
+      {
+       "id": "chk",
+       "label": "Check from Linux",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "CSM still on?",
+       "kind": "decision"
+      },
+      {
+       "id": "off",
+       "label": "CSM off, and the rest",
+       "sub": "logo, AC BACK, PXE",
+       "kind": "action"
+      },
+      {
+       "id": "prof",
+       "label": "Save profile F15",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Read back over SSH",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "xmp"
+      },
+      {
+       "from": "xmp",
+       "to": "chk"
+      },
+      {
+       "from": "chk",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "off",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "prof",
+       "label": "no"
+      },
+      {
+       "from": "off",
+       "to": "prof"
+      },
+      {
+       "from": "prof",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Results",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where each claim was read",
+     "caption": "UML components of Section IV: where each claim about calber on F15 was read, and what each source showed.",
+     "system": "calber on F15, read from Linux",
+     "parts": [
+      {
+       "id": "cal",
+       "label": "calber on F15"
+      },
+      {
+       "id": "dmi",
+       "label": "kernel DMI line",
+       "sub": "BIOS F15 11/13/2021"
+      },
+      {
+       "id": "d221",
+       "label": "dmidecode 221",
+       "sub": "microcode 0xEA"
+      },
+      {
+       "id": "mei",
+       "label": "the mei device",
+       "sub": "ME 11.8.81.3807"
+      },
+      {
+       "id": "cpu",
+       "label": "cpuinfo",
+       "sub": "running 0x104"
+      },
+      {
+       "id": "efib",
+       "label": "efibootmgr",
+       "sub": "2 boot entries"
+      },
+      {
+       "id": "klog",
+       "label": "kernel log",
+       "sub": "no MP table"
+      }
+     ],
+     "links": [
+      {
+       "from": "cal",
+       "to": "dmi"
+      },
+      {
+       "from": "cal",
+       "to": "d221"
+      },
+      {
+       "from": "cal",
+       "to": "mei"
+      },
+      {
+       "from": "cal",
+       "to": "cpu"
+      },
+      {
+       "from": "cal",
+       "to": "efib"
+      },
+      {
+       "from": "cal",
+       "to": "klog"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Results",
+   "after": "The flash wiped the boot list of its old entries",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The boot list, two changes apart",
+     "caption": "UML states of the boot list: the flash wiped the old named entries, and turning CSM off removed the legacy ones.",
+     "states": [
+      {
+       "id": "ten",
+       "label": "10 entries",
+       "sub": "named and legacy",
+       "initial": true
+      },
+      {
+       "id": "mid",
+       "label": "UEFI and legacy",
+       "sub": "CSM still on"
+      },
+      {
+       "id": "two",
+       "label": "2 entries",
+       "sub": "ubuntu, UEFI OS",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "ten",
+       "to": "mid",
+       "label": "the flash"
+      },
+      {
+       "from": "mid",
+       "to": "two",
+       "label": "CSM off"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Nothing Left to Update",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who could update what",
+     "caption": "UML use cases of Section V: what Gigabyte, apt and fwupd could each update on calber, and the one package Paul applied.",
+     "system": "calber's firmware and software",
+     "actors": [
+      {
+       "id": "gig",
+       "label": "Gigabyte, Q-Flash",
+       "side": "left"
+      },
+      {
+       "id": "apt",
+       "label": "apt, Ubuntu",
+       "side": "left"
+      },
+      {
+       "id": "fw",
+       "label": "fwupd",
+       "side": "right"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "bios",
+       "label": "BIOS: the newest"
+      },
+      {
+       "id": "me",
+       "label": "ME: came with F15"
+      },
+      {
+       "id": "mc",
+       "label": "Microcode, kernel: current"
+      },
+      {
+       "id": "drv",
+       "label": "Drives, TPM: none"
+      },
+      {
+       "id": "dbx",
+       "label": "dbx: moot, no keys"
+      },
+      {
+       "id": "pkg",
+       "label": "The one package: applied"
+      }
+     ],
+     "links": [
+      [
+       "gig",
+       "bios"
+      ],
+      [
+       "gig",
+       "me"
+      ],
+      [
+       "apt",
+       "mc"
+      ],
+      [
+       "fw",
+       "drv"
+      ],
+      [
+       "fw",
+       "dbx"
+      ],
+      [
+       "paul",
+       "pkg"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Nothing Left to Update",
+   "after": "`sudo fwupdmgr update` only when",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The routine check, as admin",
+     "caption": "UML activity of the routine check: refresh the firmware list, ask for updates, update only when one is listed, then the packages.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Routine check",
+       "kind": "start"
+      },
+      {
+       "id": "ref",
+       "label": "Refresh fwupd's list",
+       "kind": "action"
+      },
+      {
+       "id": "ask",
+       "label": "Ask for updates",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "Anything listed?",
+       "kind": "decision"
+      },
+      {
+       "id": "upd",
+       "label": "Update with fwupd",
+       "kind": "action"
+      },
+      {
+       "id": "apt",
+       "label": "apt update, upgrade",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Current",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "ref"
+      },
+      {
+       "from": "ref",
+       "to": "ask"
+      },
+      {
+       "from": "ask",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "upd",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "apt",
+       "label": "no"
+      },
+      {
+       "from": "upd",
+       "to": "apt"
+      },
+      {
+       "from": "apt",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. CSM, and Why It Is Off",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What CSM is for",
+     "caption": "Section VI: the Compatibility Support Module makes UEFI firmware act as an old BIOS, for things made before UEFI.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "UEFI acts as old BIOS"
+      },
+      {
+       "icon": "gpu",
+       "label": "Legacy-only video cards"
+      },
+      {
+       "icon": "disk",
+       "label": "Legacy boot code"
+      },
+      {
+       "icon": "terminal",
+       "label": "Old systems, DOS tools"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. CSM, and Why It Is Off",
+   "after": "calber needs none of it.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "calber boots the UEFI way",
+     "caption": "UML components of calber's boot: the firmware loads Ubuntu's shim the UEFI way, and the card brings its own UEFI driver.",
+     "system": "calber, CSM off",
+     "parts": [
+      {
+       "id": "fw",
+       "label": "UEFI firmware",
+       "sub": "F15, CSM off"
+      },
+      {
+       "id": "gpu",
+       "label": "GTX 1080 Ti",
+       "sub": "UEFI driver, GOP"
+      },
+      {
+       "id": "shim",
+       "label": "Ubuntu's shim",
+       "sub": "SHIMX64.EFI"
+      },
+      {
+       "id": "ubu",
+       "label": "Ubuntu",
+       "sub": "UEFI boot"
+      }
+     ],
+     "links": [
+      {
+       "from": "gpu",
+       "to": "fw",
+       "label": "GOP"
+      },
+      {
+       "from": "fw",
+       "to": "shim",
+       "label": "loads"
+      },
+      {
+       "from": "shim",
+       "to": "ubu",
+       "label": "boots"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Discussion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five lessons",
+     "caption": "Section VII's five lessons: read by dates, take the vendor's file and hash it, a flash resets NVRAM, the ME came inside, and the EFI fallback.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Read by the dates"
+      },
+      {
+       "icon": "key",
+       "label": "Vendor's file, hashed"
+      },
+      {
+       "icon": "ram",
+       "label": "A flash resets NVRAM"
+      },
+      {
+       "icon": "box",
+       "label": "ME came inside"
+      },
+      {
+       "icon": "disk",
+       "label": "EFI partition fallback"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "What a BIOS flash resets",
+     "caption": "UML components of lesson three: the flash reset NVRAM; the settings were set again by hand, the boot list rebuilt itself, and no keys were used.",
+     "parts": [
+      {
+       "id": "flash",
+       "label": "the flash",
+       "sub": "Q-Flash, F15"
+      },
+      {
+       "id": "nv",
+       "label": "NVRAM",
+       "sub": "reset"
+      },
+      {
+       "id": "set",
+       "label": "settings",
+       "sub": "XMP included"
+      },
+      {
+       "id": "boot",
+       "label": "boot list",
+       "sub": "rebuilt itself"
+      },
+      {
+       "id": "keys",
+       "label": "Secure Boot keys",
+       "sub": "none now"
+      },
+      {
+       "id": "prof",
+       "label": "profile F15",
+       "sub": "by hand"
+      }
+     ],
+     "links": [
+      {
+       "from": "flash",
+       "to": "nv",
+       "label": "resets"
+      },
+      {
+       "from": "nv",
+       "to": "set",
+       "label": "cleared"
+      },
+      {
+       "from": "nv",
+       "to": "boot",
+       "label": "cleared"
+      },
+      {
+       "from": "nv",
+       "to": "keys",
+       "label": "cleared"
+      },
+      {
+       "from": "set",
+       "to": "prof",
+       "label": "saved as"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What Is Left",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "What is left, in order",
+     "caption": "UML activity of Section VIII: an unattended reboot and its firmware time, calber back in the queue, then the job speed after a day.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "calber out of the queue",
+       "kind": "start"
+      },
+      {
+       "id": "rb",
+       "label": "Unattended reboot",
+       "kind": "action"
+      },
+      {
+       "id": "sa",
+       "label": "systemd-analyze",
+       "sub": "expected near 12 s",
+       "kind": "action"
+      },
+      {
+       "id": "q",
+       "label": "Back into the queue",
+       "sub": "island at 282,500",
+       "kind": "action"
+      },
+      {
+       "id": "js",
+       "label": "Job speed after a day",
+       "sub": "for the memory report",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Memory report answered",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "rb"
+      },
+      {
+       "from": "rb",
+       "to": "sa"
+      },
+      {
+       "from": "sa",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "js"
+      },
+      {
+       "from": "js",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Firmware time: the number still owed",
+     "caption": "The firmware time to compare against: 11.8 seconds with CSM off before the cut, 31.6 with it on after the clear; near 12 expected.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "CSM off,\nbefore the cut",
+       "value": 11.8
+      },
+      {
+       "label": "CSM on,\nafter the clear",
+       "value": 31.6
+      }
+     ],
+     "ref": {
+      "value": 12,
+      "label": "expected, F15, CSM off"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "IX. Limitations",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is not known",
+     "caption": "Section IX: why the stick hid, three settings Linux cannot see, what else F15 changed, and which advisories the ME closes.",
+     "panels": [
+      {
+       "icon": "usb",
+       "label": "Why the stick hid"
+      },
+      {
+       "icon": "eye",
+       "label": "AC BACK, logo, PXE"
+      },
+      {
+       "icon": "document",
+       "label": "F15's other changes"
+      },
+      {
+       "icon": "shield",
+       "label": "Which advisories closed"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Linux can read, and what rests on Paul",
+     "caption": "UML use cases of Section IX: what Linux on calber reads for itself, and what rests on Paul's report from the setup screen.",
+     "system": "the claims about calber",
+     "actors": [
+      {
+       "id": "linux",
+       "label": "Linux on calber",
+       "side": "left"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ver",
+       "label": "BIOS and ME versions"
+      },
+      {
+       "id": "csm",
+       "label": "CSM, from the log"
+      },
+      {
+       "id": "ac",
+       "label": "AC BACK set"
+      },
+      {
+       "id": "lp",
+       "label": "Logo and PXE off"
+      }
+     ],
+     "links": [
+      [
+       "linux",
+       "ver"
+      ],
+      [
+       "linux",
+       "csm"
+      ],
+      [
+       "paul",
+       "ac"
+      ],
+      [
+       "paul",
+       "lp"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**On the page, each release's notes stand above",
+   "done": "the notes stand above their version",
+   "next": "the names do not sort by date",
+   "icon": "list"
+  },
+  {
+   "after": "**The first time, Q-Flash did not list the stick.**",
+   "done": "the stick was not listed at first",
+   "next": "the second try, and a fallback",
+   "icon": "usb"
+  },
+  {
+   "after": "The flash wiped the boot list of its old entries",
+   "done": "what the flash changed, read from Linux",
+   "next": "what is still not measured",
+   "icon": "clock"
+  },
+  {
+   "after": "`sudo fwupdtool get-updates` printed three warnings",
+   "done": "three harmless warnings from fwupd",
+   "next": "Secure Boot, and the routine checks",
+   "icon": "shield"
+  },
+  {
+   "after": "calber needs none of it.",
+   "done": "what CSM is for; calber needs none",
+   "next": "what leaving it on cost",
+   "icon": "scale"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 8 November, *Every Part's Firmware* scanned the fleet and found every part of calber current, F15 among them. The power cut of 8 November cleared calber's settings a second time: the note on calber's power-off, of 26 November, reads CSM on again in the boot record, where this report left it off, finds calber's boot list at ten or eleven entries (the eleventh a USB card reader), and names the management engine's driver, on the ME flashed here, as one of four suspects in a power-off that hangs about one time in six. calber's checklist, named among this report's companions, was removed on 4 December; its open items are in the one plan, docs/plan.md: the firmware time of an unattended boot, still expected near 12 s (CB5); confirming AC BACK, reading the PCB revision and exporting the settings profile to USB (K7); and the memory change in the fleet's own jobs (CB3)."
+}
