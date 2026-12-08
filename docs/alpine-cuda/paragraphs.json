@@ -1,0 +1,1317 @@
+[
+ {
+  "after": "Ubuntu was the known road",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two roads, one kept open",
+    "caption": "The Alpine road keeps saskatchewan a Copal desktop and CPU node, adds CUDA beside it, and leaves Ubuntu there to install.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Copal desktop, CPU node"
+     },
+     {
+      "icon": "gpu",
+      "label": "Add CUDA beside it"
+     },
+     {
+      "icon": "loop",
+      "label": "revert --all undoes it"
+     },
+     {
+      "icon": "flag",
+      "label": "Ubuntu still there"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The kernel's half has no glibc in it.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The kernel's half",
+    "caption": "akms compiles NVIDIA's open module on the machine, the GSP firmware is cut from NVIDIA's .run, and a boot service makes the device files.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "akms compiles it"
+     },
+     {
+      "icon": "document",
+      "label": "GSP firmware from .run"
+     },
+     {
+      "icon": "key",
+      "label": "Device files by mknod"
+     },
+     {
+      "icon": "check",
+      "label": "No glibc in it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The user's half is all glibc.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The user's half",
+    "caption": "Ubuntu 24.04.5's base becomes /opt/cuda-root, apt installs CUDA 12.9 in it, the toolkit the three Pascal cards use.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Ubuntu 24.04.5 base"
+     },
+     {
+      "icon": "document",
+      "label": "apt: g++, make"
+     },
+     {
+      "icon": "gpu",
+      "label": "CUDA 12.9, not 13"
+     },
+     {
+      "icon": "scale",
+      "label": "Same as Pascal cards"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The halves must agree in one place, and exactly.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One version on both sides",
+    "caption": "libcuda must be the loaded module's version; cuda-run reads the module's version and picks the folder that matches.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Module: 595.45.04"
+     },
+     {
+      "icon": "search",
+      "label": "cuda-run reads it"
+     },
+     {
+      "icon": "box",
+      "label": "Matching folder"
+     },
+     {
+      "icon": "cross",
+      "label": "Mismatch: refused"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**`cuda-run COMMAND`** is a short shell script.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The door: cuda-run",
+    "caption": "cuda-run runs bwrap with the sandbox read-only as the root, binds the machine's folders in, and keeps the job in its process group.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "cuda-run COMMAND"
+     },
+     {
+      "icon": "lock",
+      "label": "Sandbox read-only"
+     },
+     {
+      "icon": "disk",
+      "label": "/home, /tmp, /dev bound"
+     },
+     {
+      "icon": "gear",
+      "label": "Same process group"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The same arrangement is common elsewhere:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The same trick, elsewhere",
+    "caption": "Flatpak and Steam's Linux runtime run programs through bubblewrap, and distrobox puts one distribution's userland on another's machine.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Flatpak"
+     },
+     {
+      "icon": "star",
+      "label": "Steam's Linux runtime"
+     },
+     {
+      "icon": "computer",
+      "label": "distrobox"
+     },
+     {
+      "icon": "gpu",
+      "label": "Here: CUDA"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "What is unusual here is only which half lives where.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Which half lives where",
+    "caption": "The kernel's half is native, compiled on the machine; the user's half is borrowed from the distribution NVIDIA builds for.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "Kernel's half: native"
+     },
+     {
+      "icon": "box",
+      "label": "User's half: borrowed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "From Alpine, the file cannot start.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One file, two sides",
+    "caption": "From Alpine, nvcc asks for glibc's loader and cannot start; through the sandbox it finds glibc 2.39 and runs.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "From Alpine: cannot run"
+     },
+     {
+      "icon": "search",
+      "label": "Asks for glibc's loader"
+     },
+     {
+      "icon": "lock",
+      "label": "Through the sandbox"
+     },
+     {
+      "icon": "check",
+      "label": "nvcc 12.9.86 runs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The two install failures were both of this kind:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Right inside, wrong across",
+    "caption": "Both install failures were right on one side of the edge and wrong across it: the sandbox's /tmp, and an absolute link.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "/tmp was root's"
+     },
+     {
+      "icon": "cross",
+      "label": "apt: not signed"
+     },
+     {
+      "icon": "arrow",
+      "label": "An absolute link"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing from Alpine"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it costs:**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "What it costs on disk",
+    "caption": "/opt/cuda-root takes 1.5 GB, CUDA 12.9 344 MB of it, and the cache keeps 2.0 GB so nothing is downloaded twice.",
+    "unit": "GB",
+    "bars": [
+     {
+      "label": "/opt/cuda-root",
+      "value": 1.5
+     },
+     {
+      "label": "CUDA 12.9, in it",
+      "value": 0.344,
+      "note": "344 MB"
+     },
+     {
+      "label": "the cache",
+      "value": 2.0,
+      "note": ".run, unpacked, base"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table I. Each stage of a CUDA job",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Start costs, measured",
+    "caption": "A start through bubblewrap takes 3.4 ms against 0.8 ms for a plain program; nvidia-smi -L takes 18 ms in all.",
+    "unit": "ms",
+    "bars": [
+     {
+      "label": "a plain program",
+      "value": 0.8
+     },
+     {
+      "label": "through bubblewrap",
+      "value": 3.4,
+      "note": "2.6 ms more, once a job"
+     },
+     {
+      "label": "nvidia-smi -L, in all",
+      "value": 18
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it does cost:**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What it does cost",
+    "caption": "The sandbox costs a few megabytes of glibc a job, 3.5 GB on disk, and a second set of updates.",
+    "panels": [
+     {
+      "icon": "ram",
+      "label": "A few MB a job"
+     },
+     {
+      "icon": "disk",
+      "label": "3.5 GB on disk"
+     },
+     {
+      "icon": "loop",
+      "label": "Two sets of updates"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What could make the card slower than a Pascal card's crucible is not the sandbox.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not the sandbox",
+    "caption": "If the card is slower, it is the card, the open module or the sm_89 target; SK2's census and a timed generation will say.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "The card: Ada, 34 SMs"
+     },
+     {
+      "icon": "gear",
+      "label": "The open module"
+     },
+     {
+      "icon": "code",
+      "label": "Target: sm_89"
+     },
+     {
+      "icon": "chart",
+      "label": "SK2 will say"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "To have the desktop back",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the warning says",
+    "caption": "From the next boot nouveau is blocked and NVIDIA's module drives the card; tty1 is a plain login, and ssh and the lanes keep working.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "nouveau blocked"
+     },
+     {
+      "icon": "gpu",
+      "label": "NVIDIA drives the card"
+     },
+     {
+      "icon": "terminal",
+      "label": "tty1: a plain login"
+     },
+     {
+      "icon": "network",
+      "label": "ssh, lanes keep working"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "saskatchewan's `/etc/apk/repositories` has edge's testing",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The masked package",
+    "caption": "nvidia-src is in edge's testing repository, tagged @testing, so apk takes it only when asked for with the tag.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "nvidia-src: masked"
+     },
+     {
+      "icon": "flag",
+      "label": "Repository tagged @testing"
+     },
+     {
+      "icon": "check",
+      "label": "nvidia-src@testing"
+     },
+     {
+      "icon": "shield",
+      "label": "The rest stays stable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The packages went in.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Built for the wrong kernel",
+    "caption": "The kernel moved to 6.18.66, but NVIDIA's makefile, given no SYSSRC, built for uname -r, 6.18.65, whose headers were gone.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Kernel now 6.18.66"
+     },
+     {
+      "icon": "gear",
+      "label": "akms passes headers"
+     },
+     {
+      "icon": "search",
+      "label": "make reads uname -r"
+     },
+     {
+      "icon": "bug",
+      "label": "6.18.65: no headers"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The fix, and two ways round",
+    "caption": "Passing SYSSRC would fix the packaging; today, building after the boot or a boot service's build both work, and the script does both.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Fix: pass SYSSRC"
+     },
+     {
+      "icon": "power",
+      "label": "Build after the boot"
+     },
+     {
+      "icon": "gear",
+      "label": "Boot service builds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The five modules were written at 15:31:55",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Built after the boot",
+    "caption": "saskatchewan booted at 15:28:29 into 6.18.66, akms built five modules by 15:31:55, and nouveau still drove the screen.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "Boot: 15:28:29"
+     },
+     {
+      "icon": "gear",
+      "label": "akms install all"
+     },
+     {
+      "icon": "box",
+      "label": "Five modules: 15:31:55"
+     },
+     {
+      "icon": "computer",
+      "label": "nouveau still drives"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Everything the kernel's half needs is there except the firmware",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The check, before the install",
+    "caption": "The check found the card, the kernel, its headers and the built module, and named the firmware, sandbox and cuda-run as missing.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Card, kernel, headers"
+     },
+     {
+      "icon": "check",
+      "label": "Module: 595.45.04"
+     },
+     {
+      "icon": "cross",
+      "label": "Firmware missing"
+     },
+     {
+      "icon": "cross",
+      "label": "Sandbox missing"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The same two lines came for all four repositories",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Downloads fine, check not run",
+    "caption": "Every repository's files were fetched; the signature check never ran, so apt called each one not signed.",
+    "panels": [
+     {
+      "icon": "globe",
+      "label": "Four repositories fetched"
+     },
+     {
+      "icon": "lock",
+      "label": "Check never ran"
+     },
+     {
+      "icon": "cross",
+      "label": "Reported: not signed"
+     },
+     {
+      "icon": "key",
+      "label": "Not certificates"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Nothing of CUDA mode was switched on",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The cause and the one flag",
+    "caption": "bubblewrap's fresh /tmp was 755 and root's, so apt's own user could not write there; --perms 1777 gives it every /tmp's mode.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "/tmp: 755, root's"
+     },
+     {
+      "icon": "person",
+      "label": "_apt cannot write"
+     },
+     {
+      "icon": "wrench",
+      "label": "--perms 1777"
+     },
+     {
+      "icon": "check",
+      "label": "Matches the image"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A second run resumes",
+    "caption": "A second run keeps and checks what was downloaded, does not unpack the base again, and starts at the same apt-get update.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Downloads kept"
+     },
+     {
+      "icon": "box",
+      "label": "Base not unpacked"
+     },
+     {
+      "icon": "loop",
+      "label": "Same apt-get update"
+     },
+     {
+      "icon": "computer",
+      "label": "Desktop as it was"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Need to get 96.1 MB of archives.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Run 3's downloads",
+    "caption": "The third run fetched 33.9 MB of indexes, 77.8 MB for the compiler and 96.1 MB for CUDA 12.9.",
+    "unit": "MB",
+    "bars": [
+     {
+      "label": "apt's indexes",
+      "value": 33.9,
+      "note": "in 6 s"
+     },
+     {
+      "label": "compiler, libraries",
+      "value": 77.8,
+      "note": "47 new, 4 upgraded"
+     },
+     {
+      "label": "CUDA 12.9",
+      "value": 96.1,
+      "note": "21 new, 1 upgraded"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **apt worked, and quickly.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Run 3's new packages",
+    "caption": "47 new packages came for the compiler, 10 from NVIDIA for CUDA 12.9, and 11 of Ubuntu's with them.",
+    "unit": "packages",
+    "bars": [
+     {
+      "label": "Ubuntu's, compiler",
+      "value": 47,
+      "note": "and 4 upgraded"
+     },
+     {
+      "label": "NVIDIA's, CUDA 12.9",
+      "value": 10
+     },
+     {
+      "label": "Ubuntu's, for CUDA",
+      "value": 11,
+      "note": "perl, build-essential"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A link read from outside",
+    "caption": "/usr/local/cuda is an absolute link, right inside the sandbox; tested from Alpine it pointed nowhere, and ln refused.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "/usr/local/cuda: a link"
+     },
+     {
+      "icon": "cross",
+      "label": "From Alpine: nowhere"
+     },
+     {
+      "icon": "bug",
+      "label": "Link: File exists"
+     },
+     {
+      "icon": "wrench",
+      "label": "Fix: -e or -L"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Read afterwards over ssh, as the user:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Installed, waiting for the boot",
+    "caption": "After the fourth run, the modprobe file, the boot service, cuda-run and the driver's folder were in place, and nothing ran yet.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "modprobe file: 3 lines"
+     },
+     {
+      "icon": "gear",
+      "label": "Service in runlevel"
+     },
+     {
+      "icon": "terminal",
+      "label": "cuda-run in place"
+     },
+     {
+      "icon": "box",
+      "label": "Folder 595.45.04"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The queue had already let saskatchewan go",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The queue let it go",
+    "caption": "Paul pressed Finish, the machine left at 18:54:40 after its last job, and no job ran or was lost while it changed.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Paul: Finish"
+     },
+     {
+      "icon": "queue",
+      "label": "Last job: w31591"
+     },
+     {
+      "icon": "clock",
+      "label": "Left 18:54:40"
+     },
+     {
+      "icon": "check",
+      "label": "No job lost"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "user.notice alpine-cuda",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The open module took the card",
+    "caption": "nouveau never loaded, NVIDIA's four modules are in, the boot service made the four device files, and tty1 is a text login.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "nouveau never loaded"
+     },
+     {
+      "icon": "gpu",
+      "label": "Open module took card"
+     },
+     {
+      "icon": "key",
+      "label": "Four device files"
+     },
+     {
+      "icon": "terminal",
+      "label": "tty1: a text login"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The log the boot erased",
+    "caption": "Copal holds /var/log in a 32 MB tmpfs, so the boot erased the install's log; the copy taken before is the only record.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "/var/log: 32 MB tmpfs"
+     },
+     {
+      "icon": "cross",
+      "label": "Install log gone"
+     },
+     {
+      "icon": "document",
+      "label": "Kept copy: the record"
+     },
+     {
+      "icon": "wrench",
+      "label": "Now /var/lib"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "0 of 1048576 sums wrong",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The card answers",
+    "caption": "A program compiled for sm_89 added a million pairs with none wrong; the driver speaks CUDA 13.2, the runtime is 12.9.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Compiled for sm_89"
+     },
+     {
+      "icon": "check",
+      "label": "1,048,576 sums: 0 wrong"
+     },
+     {
+      "icon": "gear",
+      "label": "Driver 13.2, runtime 12.9"
+     },
+     {
+      "icon": "ram",
+      "label": "15.6 GiB usable"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "built in 175 s",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Built as the islands build",
+    "caption": "A plain make fails on every card; built with the islands' flags, crucible compiled in 175 s with 128 registers, as on Pascal.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Plain make: PILLBOXES"
+     },
+     {
+      "icon": "flag",
+      "label": "The islands' flags"
+     },
+     {
+      "icon": "clock",
+      "label": "Built in\n175 s"
+     },
+     {
+      "icon": "check",
+      "label": "128 registers"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**tty1 now starts it.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "copal-tm on the screen",
+    "caption": "On tty1 in CUDA mode a login hook counts down three seconds and runs copal-tm; Ctrl-C keeps the shell.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Login on tty1"
+     },
+     {
+      "icon": "clock",
+      "label": "3-second countdown"
+     },
+     {
+      "icon": "chart",
+      "label": "copal-tm runs"
+     },
+     {
+      "icon": "person",
+      "label": "Ctrl-C keeps shell"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "1. **Each boot is on record now, and kept.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Switch, test, reboot",
+    "caption": "Paul's switch wrote the hook, his test logged to /var/lib, and his reboot mid-build brought copal-tm up on the screen.",
+    "panels": [
+     {
+      "icon": "gear",
+      "label": "switch: the hook"
+     },
+     {
+      "icon": "document",
+      "label": "test: logged"
+     },
+     {
+      "icon": "power",
+      "label": "Reboot mid-build"
+     },
+     {
+      "icon": "chart",
+      "label": "copal-tm on screen"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "On record, and idle",
+    "caption": "boot.log keeps each boot, tty1 logged in at 19:27:55, the idle card sat at P8 and 5 W, and the test passed again.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "boot.log: each boot"
+     },
+     {
+      "icon": "clock",
+      "label": "tty1 in: 19:27:55"
+     },
+     {
+      "icon": "battery",
+      "label": "Idle: P8, 5 W"
+     },
+     {
+      "icon": "check",
+      "label": "test-2: exit 0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Step 10, a job the size of the card.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How memfill works",
+    "caption": "memfill asks what is free, keeps 256 MiB back, takes the rest in 1 GiB pieces, then writes and checks every word.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Ask what is free"
+     },
+     {
+      "icon": "ram",
+      "label": "Keep 256 MiB back"
+     },
+     {
+      "icon": "box",
+      "label": "Take 1 GiB pieces"
+     },
+     {
+      "icon": "loop",
+      "label": "Write, read, check"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "done: 473 passes in 60.0 s",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A minute of memfill",
+    "caption": "15.18 GiB in 16 pieces, 473 passes in 60 s, 15.4 TB moved, and 1,927,062,241,280 words checked with none wrong.",
+    "panels": [
+     {
+      "icon": "ram",
+      "label": "15.18 GiB, 16 pieces"
+     },
+     {
+      "icon": "loop",
+      "label": "473 passes, 60 s"
+     },
+     {
+      "icon": "lightning",
+      "label": "15.4 TB moved"
+     },
+     {
+      "icon": "check",
+      "label": "0 words wrong"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table III. The card under memfill",
+  "diagrams": [
+   {
+    "kind": "line",
+    "title": "Power and heat over the minute",
+    "caption": "From the first sample to the last under memfill, the card drew 109 to 117 W and warmed from 55 to 66 °C, then fell to 12 W.",
+    "x_label": "seconds after 03:15:03 UTC",
+    "y_label": "W and °C",
+    "series": [
+     {
+      "label": "Power, W",
+      "points": [
+       [
+        0,
+        109
+       ],
+       [
+        30,
+        115
+       ],
+       [
+        55,
+        117
+       ],
+       [
+        65,
+        12
+       ]
+      ]
+     },
+     {
+      "label": "Temperature, °C",
+      "points": [
+       [
+        0,
+        55
+       ],
+       [
+        30,
+        63
+       ],
+       [
+        55,
+        66
+       ],
+       [
+        65,
+        54
+       ]
+      ]
+     }
+    ],
+    "note": "The last sample, at 65 s, is after memfill ended."
+   }
+  ]
+ },
+ {
+  "after": "1. **The card's memory is all usable, and all sound.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Memory in use, the whole minute",
+    "caption": "15,694 of the card's 16,380 MiB were in use for the whole minute, 96%; the rest is the driver's and the firmware's.",
+    "unit": "MiB",
+    "bars": [
+     {
+      "label": "in use",
+      "value": 15694,
+      "note": "96%"
+     },
+     {
+      "label": "the card's",
+      "value": 16380
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Warm, not hot",
+    "caption": "The card drew 117 W of its 165 W limit at 66 °C, with the fan at 36% after a minute.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "117 W of 165 W"
+     },
+     {
+      "icon": "thermometer",
+      "label": "66 °C at most"
+     },
+     {
+      "icon": "fan",
+      "label": "Fan: 36%"
+     },
+     {
+      "icon": "check",
+      "label": "Warm, not hot"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table IV. census-anchor-1 on the RTX 4060 Ti",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The census, compared",
+    "caption": "census-anchor-1's own commands and files, run through cuda-run on saskatchewan, compared row by row with boburner's tables.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Same commands, files"
+     },
+     {
+      "icon": "gpu",
+      "label": "Run through cuda-run"
+     },
+     {
+      "icon": "scale",
+      "label": "Row by row"
+     },
+     {
+      "icon": "check",
+      "label": "Plain: 24 of 24"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A different architecture rounds some steps differently",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Paired losses, both cards",
+    "caption": "The paired losses on the 4060 Ti against boburner's: the body, the memory and the rules each agree to a tenth of their standard error.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Body: 0.3374, 0.3372"
+     },
+     {
+      "icon": "scale",
+      "label": "Memory: 0.1831, 0.1833"
+     },
+     {
+      "icon": "scale",
+      "label": "Rules: 0.1003, 0.0999"
+     },
+     {
+      "icon": "check",
+      "label": "Within the noise"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The job's time",
+    "caption": "census-anchor-1 took 321 s on saskatchewan against 629 s on boburner, almost all of it the two builds.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "saskatchewan, 4060 Ti",
+      "value": 321
+     },
+     {
+      "label": "boburner, 1070 Ti",
+      "value": 629
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The `.run` is unpacked without running it.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The .run, unpacked, not run",
+    "caption": "makeself's header gives skip=1019, the archive is zstd-compressed tar, and a 40 KB read showed both before any download.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Read the 40 KB header"
+     },
+     {
+      "icon": "document",
+      "label": "skip=1019"
+     },
+     {
+      "icon": "box",
+      "label": "zstd tar unpacked"
+     },
+     {
+      "icon": "check",
+      "label": "Never run"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Two changes from the machine",
+    "caption": "On saskatchewan sha256sum has no -s, so every check uses -c; and the boot service builds after sshd.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "sha256sum -c"
+     },
+     {
+      "icon": "network",
+      "label": "Build after sshd"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A recipe now carries a `warning`.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The warning, before Apply",
+    "caption": "A recipe's warning is shown first, in red, before the machine's name is typed, and long lines now wrap.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "A recipe's warning"
+     },
+     {
+      "icon": "flag",
+      "label": "First, in red"
+     },
+     {
+      "icon": "key",
+      "label": "Type the name"
+     },
+     {
+      "icon": "terminal",
+      "label": "Lines now wrap"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The queue.** A lane in `config.json` can now carry",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A lane's wrap",
+    "caption": "A lane may carry a wrap, so its jobs run as WRAP bash -c JOB inside the usual renice, limiter, pid file and process group.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "A lane's wrap"
+     },
+     {
+      "icon": "terminal",
+      "label": "WRAP bash -c JOB"
+     },
+     {
+      "icon": "gear",
+      "label": "renice, limiter, pid"
+     },
+     {
+      "icon": "check",
+      "label": "Quoting, exit kept"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The lane, ready to add",
+    "caption": "cuda-lanes add gives saskatchewan-cuda the wrap cuda-run; no lane has one yet, and the sandbox has the tools a job uses.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "cuda-lanes add"
+     },
+     {
+      "icon": "terminal",
+      "label": "wrap: cuda-run"
+     },
+     {
+      "icon": "pin",
+      "label": "No lane has one yet"
+     },
+     {
+      "icon": "box",
+      "label": "Sandbox has the tools"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A new driver**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A new driver",
+    "caption": "When nvidia-src moves on, the module is rebuilt, the new firmware and folder are added, and the old folder serves until the boot.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "nvidia-src moves on"
+     },
+     {
+      "icon": "gear",
+      "label": "Module rebuilt"
+     },
+     {
+      "icon": "box",
+      "label": "New folder added"
+     },
+     {
+      "icon": "clock",
+      "label": "Old folder till boot"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Ubuntu's updates in the sandbox**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Updates, inside and out",
+    "caption": "The script's upgrade runs apt inside; the daily update brings apk's packages, the boot rebuilds, and cuda-run says what is missing.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "upgrade runs apt"
+     },
+     {
+      "icon": "loop",
+      "label": "Daily: apk only"
+     },
+     {
+      "icon": "power",
+      "label": "Boot rebuilds module"
+     },
+     {
+      "icon": "terminal",
+      "label": "cuda-run says so"
+     }
+    ]
+   }
+  ]
+ }
+]

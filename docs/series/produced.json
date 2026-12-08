@@ -29,6 +29,17 @@
   "page_built": "2026-12-07 22:08",
   "ready": true
  },
+ "alpine-cuda": {
+  "lines": {
+   "blocks": 242,
+   "films": 30,
+   "spoken": 225,
+   "words": 9296
+  },
+  "page": "orrery/docs/alpine-cuda-lab-report.html",
+  "page_built": "2026-12-08 06:15",
+  "ready": true
+ },
  "analysis": {
   "check": {
    "ok": true,
@@ -437,6 +448,25 @@
   "ready": "2026-12-07 19:20"
  },
  "demonstrations": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/demonstrations/demonstrations-sheet.png",
+   "text": "demonstrations-read-along.mp4: ok\n        99:46, 1280x720 at 15 frames a second, h264 yuv420p, 247.7 MB, 331 kbit/s\n        contact sheet, a frame every 199.6 s: /Users/user/code/orrery/output/youtube/demonstrations/demonstrations-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 06:09",
+   "mb": 247.7,
+   "path": "output/youtube/demonstrations/demonstrations-read-along.mp4",
+   "render_s": 1519,
+   "said": "/Users/user/code/orrery/output/youtube/demonstrations/demonstrations-read-along.mp4: 99:45, 38 films played, 241888 KB (the page 71210 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 163 blocks spoken, latest 0.00s late)",
+   "seconds": 5986.7
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 7,
+   "text": "voice: heard 163 lines, 10.8% of words wrong overall; 7 lines over 25%\n   57.1% at   51.9s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1684.2s  said: materials method\n                       heard: materials methods\n   50.0% at 1555.6s  said: b what orrery drew before today\n                       heard: be what ora withdrew before today\n   34.8% at 5884.1s  said: two p richeson the orrery q process orrery lab report docs orrery queue lab report dot md nineteen nov two thousand twenty six\n                       heard: two p richeson the oriq process orilab report docs oriq lab report md nineteen nov two twenty six\n   33.3% at 3439.7s  said: a the films\n                       heard: of the films\n   33.3% at 1622.5s  said: c the words\n                       heard: see the words\n   30.4% at 5924.8s  said: five p richeson the known tree orrery lab report docs known tree lab report dot md twenty six nov two thousand twenty six\n                       heard: five p richeson the known tree or relab report docs known tree lab report md twenty six nov",
+   "wrong_pct": 10.8
+  },
   "lines": {
    "blocks": 110,
    "films": 38,
@@ -646,7 +676,7 @@
    "words": 3118
   },
   "page": "orrery/docs/endless-lab-report.html",
-  "page_built": "2026-12-08 05:45",
+  "page_built": "2026-12-08 06:15",
   "ready": true
  },
  "everything-read": {

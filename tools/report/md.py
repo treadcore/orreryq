@@ -205,6 +205,10 @@ class Doc:
                         continue
                     break
                 tag = "ol" if ordered else "ul"
+                # A numbered list that goes on after a code block between its items starts at its own first number, as
+                # Markdown has it (8 December: Alpine CUDA Mode's steps began again at 1 after each command).
+                first_no = int(m.group(2)[:-1]) if ordered else 1
+                attr = ' start="%d"' % first_no if ordered and first_no != 1 else ""
                 parts = []
                 for it in items:
                     first, rest = it[0], it[1:]
@@ -220,7 +224,7 @@ class Doc:
                     cut = min([len(r) - len(r.lstrip()) for r in body if r.strip()] or [0])
                     inner = self.blocks([r[cut:] for r in body]) if body else ""
                     parts.append("<li>%s%s</li>" % (inline(first), inner))
-                out.append("<%s>%s</%s>" % (tag, "".join(parts), tag))
+                out.append("<%s%s>%s</%s>" % (tag, attr, "".join(parts), tag))
                 continue
             p = []
             while i < len(ls) and ls[i].strip() and not re.match(r"^(#{1,3}\s|```|\||>|!\[)", ls[i].strip()) and not ITEM.match(ls[i]):

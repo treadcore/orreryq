@@ -1,0 +1,1865 @@
+{
+ "name": "alpine-cuda",
+ "category": "the-machines",
+ "series_title": "An RTX 4060 Ti under Copal's Alpine",
+ "one_line": "How saskatchewan's RTX 4060 Ti came to run CUDA under Alpine Linux without a reinstall: NVIDIA's open module built on the machine, CUDA 12.9 in an Ubuntu sandbox, and the card checked end to end.",
+ "prereqs": [
+  "cuda-node",
+  "cuda-hybrid",
+  "copal-machines"
+ ],
+ "keywords": [
+  "CUDA",
+  "Alpine Linux",
+  "musl and glibc",
+  "NVIDIA open kernel module",
+  "akms",
+  "bubblewrap",
+  "RTX 4060 Ti",
+  "sandbox"
+ ],
+ "tldr": "Under Copal's Alpine, with NVIDIA's open module compiled on the machine and CUDA 12.9 in an Ubuntu sandbox, saskatchewan's RTX 4060 Ti answers: 15.18 GiB of its memory was written and checked 473 times in a minute with not one word wrong, at 245 GB/s written and 269 GB/s read. It plays the census anchor's 24 gauntlet files exactly as a Pascal card does; the price is a text-only screen.",
+ "question": "Can saskatchewan's RTX 4060 Ti run CUDA under Copal's Alpine Linux, which is musl while NVIDIA's driver is built for glibc, without reinstalling the machine as Ubuntu?",
+ "summary": "saskatchewan, a Copal desktop and a 24-thread CPU node, holds the fleet's fourth NVIDIA card, an RTX 4060 Ti 16 GB (Ada, sm_89). The work was split in two. The kernel's half, NVIDIA's open module 595.45.04, was compiled on the machine by akms for linux-lts 6.18.66, after a masked package and a build aimed at the wrong kernel; its GSP firmware was cut from NVIDIA's .run. The user's half, Ubuntu 24.04.5 with CUDA 12.9 and the driver's libraries, lives in /opt/cuda-root, and cuda-run enters it through bubblewrap. Four install runs and two fixes (the sandbox's /tmp, and a link tested from the wrong side) installed it by 19:01. At 19:06 the card answered: a million sums with none wrong, crucible's island build in 175 s, and 15.18 GiB filled with 1,927,062,241,280 words checked in a minute, none wrong, at 85% and 93% of the rated 288 GB/s. The sandbox costs 2.6 ms at a job's start and nothing after. census-anchor-1 gave the anchor's 24 gauntlet files exactly as boburner's GTX 1070 Ti did, and 324 of 336 census rows identical, the rest within the noise, in 321 s against boburner's 629 s. While the mode is on, the screen is text only, and copal-tm is its view.",
+ "passes": [
+  {
+   "text": "One of our computers, saskatchewan, has a strong new graphics card, the kind that can do a great many sums at once. But the computer runs Alpine, and the card's helper programs were written for a different system, Ubuntu, so they could not start. We did not wipe the computer. We built the small piece that talks straight to the card on the computer itself, and we gave the helper programs a room of their own, set up just like the home they came from, with a door each program steps through while it works. Then the card woke up. It did a million sums without a mistake, filled nearly all its memory and checked every bit, and played the game exactly as our older cards do. The one price: while it works this way, the screen shows only words, not pictures.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A strong card, a room of its own",
+     "caption": "The big picture: saskatchewan's new card, its helpers given a room of their own, a million sums right, and a screen of words.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "A strong new card"
+      },
+      {
+       "icon": "computer",
+       "label": "The computer runs Alpine"
+      },
+      {
+       "icon": "box",
+       "label": "Helpers get their own room"
+      },
+      {
+       "icon": "check",
+       "label": "A million sums, none wrong"
+      },
+      {
+       "icon": "terminal",
+       "label": "The screen: words only"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after",
+     "caption": "A second picture, before and after: the desktop on the card, Paul runs the script, the boot, and the card answers on a text screen.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Before: a desktop"
+      },
+      {
+       "icon": "person",
+       "label": "Paul runs the script"
+      },
+      {
+       "icon": "power",
+       "label": "The boot"
+      },
+      {
+       "icon": "gpu",
+       "label": "After: the card answers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Paul runs one script, alpine-cuda.sh, as root on saskatchewan, from a recipe on Orrery's Machines screen that shows its warning in red first. The script builds NVIDIA's open kernel module on the machine with akms and installs its GSP firmware; it makes a sandbox, Ubuntu 24.04.5's files in one folder, where apt installs CUDA 12.9; it writes cuda-run, the door into that sandbox; and it switches the machine to CUDA mode, with nouveau blocked and the desktop set aside. Paul reboots, and the test runs. Two failures came before the install, a masked package and a build aimed at the wrong kernel, and two during it, each a thing right inside the sandbox and wrong outside it. Then the card answered, and gave the same census answers as a Pascal card. It matters because the fleet gains a fourth card without reinstalling a working Copal machine.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses Alpine CUDA mode, and for what",
+     "caption": "UML use cases, the outside: Paul, the Machines screen, the pair and the queue, and what each uses CUDA mode for.",
+     "system": "saskatchewan in Alpine CUDA mode",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "screen",
+       "label": "Machines screen",
+       "side": "right"
+      },
+      {
+       "id": "pair",
+       "label": "the pair",
+       "side": "right"
+      },
+      {
+       "id": "queue",
+       "label": "the queue",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "install",
+       "label": "Install the mode"
+      },
+      {
+       "id": "reboot",
+       "label": "Boot into CUDA mode"
+      },
+      {
+       "id": "revert",
+       "label": "Revert to the desktop"
+      },
+      {
+       "id": "apply",
+       "label": "Apply a recipe"
+      },
+      {
+       "id": "test",
+       "label": "Test the card"
+      },
+      {
+       "id": "jobs",
+       "label": "Run jobs in the sandbox"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "install"
+      ],
+      [
+       "paul",
+       "reboot"
+      ],
+      [
+       "paul",
+       "revert"
+      ],
+      [
+       "screen",
+       "apply"
+      ],
+      [
+       "pair",
+       "test"
+      ],
+      [
+       "queue",
+       "jobs"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The script, start to end",
+     "caption": "UML activity, one level in: the kernel's half, the user's half and the switch, then the boot, with a build when the kernel is new.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "sudo sh alpine-cuda.sh",
+       "kind": "start"
+      },
+      {
+       "id": "k",
+       "label": "kernel's half",
+       "kind": "action",
+       "sub": "module, firmware"
+      },
+      {
+       "id": "u",
+       "label": "user's half, switch",
+       "kind": "action",
+       "sub": "sandbox, cuda-run"
+      },
+      {
+       "id": "dec",
+       "label": "boot: module for this kernel?",
+       "kind": "decision"
+      },
+      {
+       "id": "build",
+       "label": "akms builds it",
+       "kind": "action"
+      },
+      {
+       "id": "load",
+       "label": "load, device files",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the card answers",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "k"
+      },
+      {
+       "from": "k",
+       "to": "u"
+      },
+      {
+       "from": "u",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "load",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "build",
+       "label": "no"
+      },
+      {
+       "from": "build",
+       "to": "load"
+      },
+      {
+       "from": "load",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The kernel's half: akms compiles NVIDIA's open module, 595.45.04, against linux-lts 6.18.66, and a boot service makes /dev/nvidia0 and /dev/nvidiactl. The user's half is Ubuntu 24.04.5 in /opt/cuda-root, which bubblewrap makes the root for one process. The halves meet in one equality, L = M, where M is the loaded module's version and L the version of the driver libraries cuda-run puts on the path; any other L is refused. A job pays the sandbox once: Δt = b − p = 3.4 − 0.8 = 2.6 ms, where b is a start through bubblewrap and p a plain start. memfill checked N = n × P = 4,074,127,360 × 473 = 1,927,062,241,280 words, where n is the words it took and P its passes, none wrong, at B = S ÷ t, where S is a pass's 15.18 GiB and t its time: 245 GB/s written and 269 read, 0.85 and 0.93 of the rated 288.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts of both halves",
+     "caption": "UML components, two levels in: the module, its firmware and device files, and the sandbox, its toolkit and its door.",
+     "system": "saskatchewan, one kernel",
+     "parts": [
+      {
+       "id": "fw",
+       "label": "GSP firmware",
+       "sub": "gsp_ga10x.bin"
+      },
+      {
+       "id": "mod",
+       "label": "NVIDIA open module",
+       "sub": "595.45.04"
+      },
+      {
+       "id": "dev",
+       "label": "device files",
+       "sub": "/dev/nvidia*"
+      },
+      {
+       "id": "card",
+       "label": "RTX 4060 Ti",
+       "sub": "sm_89, 16 GB"
+      },
+      {
+       "id": "run",
+       "label": "cuda-run",
+       "sub": "bubblewrap 0.12.0"
+      },
+      {
+       "id": "root",
+       "label": "/opt/cuda-root",
+       "sub": "Ubuntu 24.04.5"
+      },
+      {
+       "id": "cuda",
+       "label": "libcuda, nvcc",
+       "sub": "CUDA 12.9"
+      }
+     ],
+     "links": [
+      {
+       "from": "fw",
+       "to": "mod",
+       "label": "loaded"
+      },
+      {
+       "from": "mod",
+       "to": "card",
+       "label": "drives"
+      },
+      {
+       "from": "mod",
+       "to": "dev",
+       "label": "at boot"
+      },
+      {
+       "from": "run",
+       "to": "root",
+       "label": "the root"
+      },
+      {
+       "from": "root",
+       "to": "cuda",
+       "label": "holds"
+      },
+      {
+       "from": "cuda",
+       "to": "dev",
+       "label": "ioctls"
+      }
+     ],
+     "formulas": [
+      [
+       "L = M",
+       "libraries' version L equals the module's M"
+      ],
+      [
+       "Δt = b − p = 2.6 ms",
+       "a start through bubblewrap, once a job"
+      ],
+      [
+       "B = S ÷ t",
+       "bandwidth: 15.18 GiB a pass over its time"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One memfill run, message by message",
+     "caption": "UML sequence, the innermost level: cuda-run checks the version, memfill takes the memory, and the card writes and checks every word.",
+     "lifelines": [
+      {
+       "id": "run",
+       "label": "cuda-run"
+      },
+      {
+       "id": "mf",
+       "label": "memfill"
+      },
+      {
+       "id": "lib",
+       "label": "libcuda"
+      },
+      {
+       "id": "mod",
+       "label": "nvidia module"
+      },
+      {
+       "id": "card",
+       "label": "RTX 4060 Ti"
+      }
+     ],
+     "messages": [
+      {
+       "from": "run",
+       "to": "mod",
+       "label": "version?"
+      },
+      {
+       "from": "mod",
+       "to": "run",
+       "label": "595.45.04",
+       "reply": true
+      },
+      {
+       "from": "run",
+       "to": "mf",
+       "label": "start in the sandbox"
+      },
+      {
+       "from": "mf",
+       "to": "lib",
+       "label": "take 15.18 GiB"
+      },
+      {
+       "from": "lib",
+       "to": "mod",
+       "label": "ioctl on nvidia0"
+      },
+      {
+       "from": "mod",
+       "to": "card",
+       "label": "16 pieces"
+      },
+      {
+       "from": "mf",
+       "to": "card",
+       "label": "write, read, check"
+      },
+      {
+       "from": "card",
+       "to": "mf",
+       "label": "0 words wrong",
+       "reply": true
+      },
+      {
+       "from": "mf",
+       "to": "run",
+       "label": "473 passes, 60 s",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "N = n × P = 1,927,062,241,280",
+       "words checked: words taken n × passes P"
+      ],
+      [
+       "245 ÷ 288 ≈ 0.85; 269 ÷ 288 ≈ 0.93",
+       "written and read, of the rated 288 GB/s"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything was measured on saskatchewan on 4 December, after the boot at 19:06, over ssh as the user, and every record is kept in the report's logs folder. The sandbox's cost was timed as a program's start through bubblewrap against a plain start. The test compiled a CUDA program for sm_89 and summed 1,048,576 pairs on the card, and crucible was built as the islands build it. memfill took all but 256 MiB of the card's free memory and, for a minute, wrote and checked every word, while a second ssh session sampled nvidia-smi every 5 s. census-anchor-1 was run by hand with its own commands and files, and its tables were compared row by row with boburner's of the same bench, the same seed and 256 runs a file.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value",
+    "Where"
+   ],
+   "rows": [
+    [
+     "A start through bubblewrap",
+     "3.4 ms, against 0.8 ms for a plain program",
+     "Table I"
+    ],
+    [
+     "crucible's island build for sm_89",
+     "175 s",
+     "Step 8"
+    ],
+    [
+     "memfill: memory taken",
+     "15.18 GiB in 16 pieces; 15,694 of 16,380 MiB in use",
+     "Step 10"
+    ],
+    [
+     "memfill: a minute of passes",
+     "473 passes; 1,927,062,241,280 words checked, 0 wrong",
+     "Step 10"
+    ],
+    [
+     "memfill: bandwidth",
+     "245 GB/s written, 269 GB/s read; 288 GB/s rated",
+     "Step 10"
+    ],
+    [
+     "memfill: the card at its warmest",
+     "117 W, 66 °C, fan 36%",
+     "Table III"
+    ],
+    [
+     "census-anchor-1: plain.tsv",
+     "24 of 24 rows identical",
+     "Table IV"
+    ],
+    [
+     "census-anchor-1: census.tsv; the job",
+     "324 of 336 rows identical; 321 s against boburner's 629 s",
+     "Table IV"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "memfill's bandwidth against the rated",
+    "caption": "Test data: memfill wrote at 245 and read at 269 gigabytes a second, against the 288 rated for the card's memory.",
+    "unit": "GB/s",
+    "bars": [
+     {
+      "label": "Written",
+      "value": 245,
+      "note": "0.85 of rated"
+     },
+     {
+      "label": "Read",
+      "value": 269,
+      "note": "0.93 of rated"
+     },
+     {
+      "label": "Rated",
+      "value": 288,
+      "note": "128-bit GDDR6"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "census-anchor-1: rows identical to boburner's",
+    "caption": "Test data: the plain table's 24 rows all identical to boburner's, and 324 of the census's 336, the other 12 a run or two apart.",
+    "unit": "rows",
+    "bars": [
+     {
+      "label": "plain.tsv, identical",
+      "value": 24,
+      "note": "of 24"
+     },
+     {
+      "label": "census.tsv, identical",
+      "value": 324,
+      "note": "of 336"
+     },
+     {
+      "label": "census.tsv, different",
+      "value": 12,
+      "note": "each by 1 or 2 runs of 256"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of memfill's measured bandwidth in Step 10 against NVIDIA's rated 288 GB/s, and Fig. T2 a replay of the row counts in Table IV. The report's computed figures are the fractions 0.85 (245 ÷ 288) and 0.93 (269 ÷ 288), the words checked, N = n × P = 4,074,127,360 × 473, and the sandbox's start cost, 3.4 − 0.8 = 2.6 ms (Pass 3)."
+ },
+ "sections": [
+  {
+   "heading": "I. Why a Fourth Card, and Why Alpine First",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three Pascal cards, and a fourth",
+     "caption": "The big picture of Section I: three Pascal cards on Ubuntu, a fourth and newer card on Copal's Alpine, and Ubuntu kept as the fallback.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Three Pascal cards, sm_61"
+      },
+      {
+       "icon": "gpu",
+       "label": "A fourth: 4060 Ti, 16 GB"
+      },
+      {
+       "icon": "computer",
+       "label": "On Copal's Alpine"
+      },
+      {
+       "icon": "flag",
+       "label": "Ubuntu if Alpine fails"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Alpine first, Ubuntu kept",
+     "caption": "UML activity of the choice: try the Alpine road; if it fails, revert everything and install Ubuntu with the 595 branch.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a fourth card",
+       "kind": "start"
+      },
+      {
+       "id": "alp",
+       "label": "try the Alpine road",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "it works?",
+       "kind": "decision"
+      },
+      {
+       "id": "keep",
+       "label": "keep Copal, add CUDA",
+       "kind": "action"
+      },
+      {
+       "id": "rev",
+       "label": "revert --all",
+       "kind": "action"
+      },
+      {
+       "id": "ubu",
+       "label": "Ubuntu 26.04",
+       "kind": "action",
+       "sub": "595 branch"
+      },
+      {
+       "id": "e",
+       "label": "CUDA on the card",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "alp"
+      },
+      {
+       "from": "alp",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "keep",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "rev",
+       "label": "no"
+      },
+      {
+       "from": "rev",
+       "to": "ubu"
+      },
+      {
+       "from": "keep",
+       "to": "e"
+      },
+      {
+       "from": "ubu",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The Machine",
+   "after": "| System | Alpine Linux 3.24.4",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "saskatchewan, as it was read",
+     "caption": "UML components of the machine as read on 4 December: the processor, the card, the kernel, the compiler, the display and bubblewrap.",
+     "system": "saskatchewan, Alpine Linux 3.24.4",
+     "parts": [
+      {
+       "id": "cpu",
+       "label": "i7-13700F",
+       "sub": "24 threads, 63 GB"
+      },
+      {
+       "id": "card",
+       "label": "RTX 4060 Ti 16GB",
+       "sub": "10de:2805, AD106"
+      },
+      {
+       "id": "kern",
+       "label": "linux-lts",
+       "sub": "6.18.66-0-lts"
+      },
+      {
+       "id": "gcc",
+       "label": "gcc",
+       "sub": "Alpine 15.2.0"
+      },
+      {
+       "id": "nv",
+       "label": "nouveau",
+       "sub": "Hyprland, Xwayland"
+      },
+      {
+       "id": "fb",
+       "label": "simpledrm",
+       "sub": "firmware framebuffer"
+      },
+      {
+       "id": "bw",
+       "label": "bubblewrap",
+       "sub": "0.12.0, not setuid"
+      }
+     ],
+     "links": [
+      {
+       "from": "kern",
+       "to": "nv",
+       "label": "loads"
+      },
+      {
+       "from": "nv",
+       "to": "card",
+       "label": "drove the screen"
+      },
+      {
+       "from": "kern",
+       "to": "fb",
+       "label": "console fallback"
+      },
+      {
+       "from": "gcc",
+       "to": "kern",
+       "label": "builds modules"
+      },
+      {
+       "from": "bw",
+       "to": "kern",
+       "label": "user namespaces"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Four facts that made it possible",
+     "caption": "Four facts from the machine's table: the open modules serve Ada, the headers are there, nouveau is not in the initramfs, and namespaces work.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Ada: open modules serve it"
+      },
+      {
+       "icon": "document",
+       "label": "Headers there"
+      },
+      {
+       "icon": "box",
+       "label": "No kms in initramfs"
+      },
+      {
+       "icon": "lock",
+       "label": "Namespaces work as user"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The Design: Two Halves",
+   "after": "The split follows what each half needs",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two halves, one card",
+     "caption": "UML components of the design: the kernel's half, native and without glibc, and the user's half, all glibc, meeting at the device files.",
+     "system": "saskatchewan",
+     "parts": [
+      {
+       "id": "mod",
+       "label": "nvidia.ko",
+       "sub": "akms, gcc 15.2"
+      },
+      {
+       "id": "fw",
+       "label": "GSP firmware",
+       "sub": "from NVIDIA's .run"
+      },
+      {
+       "id": "dev",
+       "label": "device files",
+       "sub": "195,0 and 195,255"
+      },
+      {
+       "id": "run",
+       "label": "cuda-run",
+       "sub": "bwrap"
+      },
+      {
+       "id": "root",
+       "label": "/opt/cuda-root",
+       "sub": "Ubuntu 24.04.5"
+      },
+      {
+       "id": "cuda",
+       "label": "CUDA 12.9",
+       "sub": "nvcc, cudart"
+      }
+     ],
+     "links": [
+      {
+       "from": "fw",
+       "to": "mod",
+       "label": "loaded at start"
+      },
+      {
+       "from": "mod",
+       "to": "dev",
+       "label": "mknod at boot"
+      },
+      {
+       "from": "run",
+       "to": "root",
+       "label": "as the root"
+      },
+      {
+       "from": "root",
+       "to": "cuda",
+       "label": "apt"
+      },
+      {
+       "from": "cuda",
+       "to": "dev",
+       "label": "ioctls"
+      }
+     ],
+     "formulas": [
+      [
+       "L = M",
+       "libcuda's version equals the module's"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The library folder that serves",
+     "caption": "UML states of the version folders: a new driver waits beside the old one, and the old folder serves until the boot.",
+     "states": [
+      {
+       "id": "old",
+       "label": "V loaded, folder V serves",
+       "initial": true
+      },
+      {
+       "id": "wait",
+       "label": "NEW waits, folder V serves"
+      },
+      {
+       "id": "new",
+       "label": "NEW loaded, folder NEW serves",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "old",
+       "to": "wait",
+       "label": "upgrade"
+      },
+      {
+       "from": "wait",
+       "to": "new",
+       "label": "boot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Debian's apt on Alpine: two distributions, one kernel",
+   "after": "**It is not as strange as it looks.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One kernel, two userlands",
+     "caption": "UML components, one kernel and two userlands: Alpine's root kept by apk, Ubuntu's kept by apt, and the few things that cross.",
+     "system": "saskatchewan",
+     "parts": [
+      {
+       "id": "kern",
+       "label": "linux-lts 6.18.66",
+       "sub": "Alpine's kernel"
+      },
+      {
+       "id": "alp",
+       "label": "Alpine's root",
+       "sub": "musl, BusyBox, apk"
+      },
+      {
+       "id": "ubu",
+       "label": "/opt/cuda-root",
+       "sub": "glibc, apt, CUDA 12.9"
+      },
+      {
+       "id": "bw",
+       "label": "bubblewrap",
+       "sub": "mount namespaces"
+      },
+      {
+       "id": "dev",
+       "label": "/dev/nvidia*",
+       "sub": "crosses the edge"
+      },
+      {
+       "id": "home",
+       "label": "/home, /tmp, /mnt",
+       "sub": "bound in"
+      }
+     ],
+     "links": [
+      {
+       "from": "alp",
+       "to": "kern",
+       "label": "runs on"
+      },
+      {
+       "from": "ubu",
+       "to": "kern",
+       "label": "runs on"
+      },
+      {
+       "from": "bw",
+       "to": "ubu",
+       "label": "makes it the root"
+      },
+      {
+       "from": "ubu",
+       "to": "dev",
+       "label": "libcuda"
+      },
+      {
+       "from": "home",
+       "to": "ubu",
+       "label": "bound in"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Does the sandbox slow anything? Encapsulation, not emulation",
+   "after": "**It is encapsulation.**",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A queue job through the sandbox",
+     "caption": "UML sequence of a job: bubblewrap pays its 2.6 milliseconds once, then the job runs natively and reaches the card as on Ubuntu.",
+     "lifelines": [
+      {
+       "id": "lane",
+       "label": "queue lane"
+      },
+      {
+       "id": "bw",
+       "label": "bubblewrap"
+      },
+      {
+       "id": "job",
+       "label": "the job"
+      },
+      {
+       "id": "mod",
+       "label": "NVIDIA module"
+      },
+      {
+       "id": "card",
+       "label": "the card"
+      }
+     ],
+     "messages": [
+      {
+       "from": "lane",
+       "to": "bw",
+       "label": "cuda-run bash -c JOB"
+      },
+      {
+       "from": "bw",
+       "to": "job",
+       "label": "namespaces, binds: 2.6 ms"
+      },
+      {
+       "from": "job",
+       "to": "mod",
+       "label": "ioctl on nvidia0"
+      },
+      {
+       "from": "mod",
+       "to": "card",
+       "label": "launch"
+      },
+      {
+       "from": "card",
+       "to": "mod",
+       "label": "done",
+       "reply": true
+      },
+      {
+       "from": "mod",
+       "to": "job",
+       "label": "results",
+       "reply": true
+      },
+      {
+       "from": "job",
+       "to": "lane",
+       "label": "exit status",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "Δt = 3.4 − 0.8 = 2.6 ms",
+       "a start through bubblewrap, minus a plain one"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The Warning: a Text-Only Screen",
+   "after": "The reason is the same split as Section III",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why the screen is text only",
+     "caption": "Why the screen is text only: a desktop needs the card's graphics libraries, NVIDIA's are glibc, so the console stays on the firmware's framebuffer.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Desktop needs GBM, EGL"
+      },
+      {
+       "icon": "lock",
+       "label": "NVIDIA's are glibc"
+      },
+      {
+       "icon": "cross",
+       "label": "No desktop on the card"
+      },
+      {
+       "icon": "terminal",
+       "label": "Text console, simpledrm"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The screen's states",
+     "caption": "UML states of the screen: the desktop on nouveau, a text console after the switch and a boot, and revert to go back.",
+     "states": [
+      {
+       "id": "desk",
+       "label": "desktop on nouveau",
+       "initial": true
+      },
+      {
+       "id": "text",
+       "label": "text console, simpledrm"
+      },
+      {
+       "id": "full",
+       "label": "text at full resolution"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "desk",
+       "to": "text",
+       "label": "switch, boot"
+      },
+      {
+       "from": "text",
+       "to": "full",
+       "label": "CONSOLE=nvidia"
+      },
+      {
+       "from": "text",
+       "to": "desk",
+       "label": "revert, boot"
+      },
+      {
+       "from": "full",
+       "to": "desk",
+       "label": "revert, boot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The Steps, the Commands and What They Said",
+   "after": "*Table II. The install's runs on saskatchewan",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The install's runs, in order",
+     "caption": "UML activity of the install: two stops, two fixes, the fourth run, the boot at 19:06, and the card answers.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Run 1, 18:55",
+       "kind": "start"
+      },
+      {
+       "id": "st1",
+       "label": "apt stops: not signed",
+       "kind": "action",
+       "sub": "fix: /tmp 1777"
+      },
+      {
+       "id": "r3",
+       "label": "Run 3",
+       "kind": "action",
+       "sub": "68 packages in"
+      },
+      {
+       "id": "st2",
+       "label": "stop: File exists",
+       "kind": "action",
+       "sub": "fix: a link is a link"
+      },
+      {
+       "id": "r4",
+       "label": "Run 4, 19:01",
+       "kind": "action",
+       "sub": "CUDA mode on"
+      },
+      {
+       "id": "boot",
+       "label": "the boot, 19:06",
+       "kind": "action",
+       "sub": "595.45.04 loaded"
+      },
+      {
+       "id": "e",
+       "label": "the card answers",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "st1"
+      },
+      {
+       "from": "st1",
+       "to": "r3"
+      },
+      {
+       "from": "r3",
+       "to": "st2"
+      },
+      {
+       "from": "st2",
+       "to": "r4"
+      },
+      {
+       "from": "r4",
+       "to": "boot"
+      },
+      {
+       "from": "boot",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "saskatchewan through the day",
+     "caption": "UML states of saskatchewan through 4 December: from the desktop on nouveau to the card answering, and copal-tm on its screen.",
+     "states": [
+      {
+       "id": "a",
+       "label": "desktop on nouveau",
+       "initial": true
+      },
+      {
+       "id": "b",
+       "label": "module built, 15:31"
+      },
+      {
+       "id": "c",
+       "label": "kernel's half, 18:55"
+      },
+      {
+       "id": "d",
+       "label": "user's half, 19:01"
+      },
+      {
+       "id": "e",
+       "label": "CUDA mode, 19:06"
+      },
+      {
+       "id": "f",
+       "label": "copal-tm on tty1, 19:27",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "a",
+       "to": "b",
+       "label": "akms"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "e",
+       "label": "boot"
+      },
+      {
+       "from": "e",
+       "to": "f"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The Script: tools/alpine-cuda.sh",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A run with no step named",
+     "caption": "UML activity of a run with no step named: check, module, sandbox, wrap and switch, then the test if the module is loaded.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "sudo sh alpine-cuda.sh",
+       "kind": "start"
+      },
+      {
+       "id": "chk",
+       "label": "check",
+       "kind": "action"
+      },
+      {
+       "id": "mod",
+       "label": "module",
+       "kind": "action"
+      },
+      {
+       "id": "sb",
+       "label": "sandbox",
+       "kind": "action"
+      },
+      {
+       "id": "wr",
+       "label": "wrap",
+       "kind": "action"
+      },
+      {
+       "id": "sw",
+       "label": "switch",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "test",
+       "kind": "action",
+       "sub": "if loaded"
+      },
+      {
+       "id": "e",
+       "label": "done",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "chk"
+      },
+      {
+       "from": "chk",
+       "to": "mod"
+      },
+      {
+       "from": "mod",
+       "to": "sb"
+      },
+      {
+       "from": "sb",
+       "to": "wr"
+      },
+      {
+       "from": "wr",
+       "to": "sw"
+      },
+      {
+       "from": "sw",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "The script's steps, root and user",
+     "caption": "UML use cases of the script: root installs, switches, upgrades and reverts; the user checks and tests without root.",
+     "system": "alpine-cuda.sh",
+     "actors": [
+      {
+       "id": "root",
+       "label": "root (doas)",
+       "side": "left"
+      },
+      {
+       "id": "user",
+       "label": "the user",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "inst",
+       "label": "module, sandbox, wrap"
+      },
+      {
+       "id": "sw",
+       "label": "switch"
+      },
+      {
+       "id": "up",
+       "label": "upgrade or revert"
+      },
+      {
+       "id": "chk",
+       "label": "check"
+      },
+      {
+       "id": "t",
+       "label": "test"
+      }
+     ],
+     "links": [
+      [
+       "root",
+       "inst"
+      ],
+      [
+       "root",
+       "sw"
+      ],
+      [
+       "root",
+       "up"
+      ],
+      [
+       "user",
+       "chk"
+      ],
+      [
+       "user",
+       "t"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Orrery: the Machines Screen and the Queue",
+   "after": "- **Alpine CUDA mode** (`alpine-cuda`)",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Orrery's parts for Alpine CUDA mode",
+     "caption": "UML components in Orrery: the probe's new keys, the Machines screen, the recipe and its confirmation, and the queue's wrap.",
+     "system": "Orrery on the Mac",
+     "parts": [
+      {
+       "id": "probe",
+       "label": "machines.py",
+       "sub": "probe keys"
+      },
+      {
+       "id": "scr",
+       "label": "Machines screen",
+       "sub": "src/machines.rs"
+      },
+      {
+       "id": "rec",
+       "label": "recipe",
+       "sub": "needs: nvidia-open"
+      },
+      {
+       "id": "conf",
+       "label": "confirmation",
+       "sub": "warning in red"
+      },
+      {
+       "id": "sess",
+       "label": "Sessions tile",
+       "sub": "Paul types password"
+      },
+      {
+       "id": "q",
+       "label": "fleet-queue.py",
+       "sub": "a lane's wrap"
+      }
+     ],
+     "links": [
+      {
+       "from": "probe",
+       "to": "scr",
+       "label": "nvidia_dev, cuda_run"
+      },
+      {
+       "from": "scr",
+       "to": "rec",
+       "label": "lists"
+      },
+      {
+       "from": "rec",
+       "to": "conf",
+       "label": "Apply"
+      },
+      {
+       "from": "conf",
+       "to": "sess",
+       "label": "typed"
+      },
+      {
+       "from": "probe",
+       "to": "q",
+       "label": "cuda-lanes add"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who uses the recipes and the wrap",
+     "caption": "UML use cases in Orrery: Paul applies, tests and turns off the mode, the probe reads the card, and the keeper runs a wrapped lane.",
+     "system": "Orrery's Machines screen and queue",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "probe",
+       "label": "the probe",
+       "side": "right"
+      },
+      {
+       "id": "keeper",
+       "label": "the keeper",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "apply",
+       "label": "Apply the mode"
+      },
+      {
+       "id": "test",
+       "label": "Test it"
+      },
+      {
+       "id": "off",
+       "label": "Turn it off"
+      },
+      {
+       "id": "read",
+       "label": "Read the card's keys"
+      },
+      {
+       "id": "wrap",
+       "label": "Run a lane wrapped"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "apply"
+      ],
+      [
+       "paul",
+       "test"
+      ],
+      [
+       "paul",
+       "off"
+      ],
+      [
+       "probe",
+       "read"
+      ],
+      [
+       "keeper",
+       "wrap"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Upgrades: a New Kernel, a New Driver, Ubuntu's Updates",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A new kernel, built at the boot",
+     "caption": "UML activity of a new kernel: the trigger's build fails as in Step 2, and the boot service builds and loads the module.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "apk upgrade: new linux-lts",
+       "kind": "start"
+      },
+      {
+       "id": "trig",
+       "label": "akms trigger fails",
+       "kind": "action",
+       "sub": "uname -r is old"
+      },
+      {
+       "id": "boot",
+       "label": "the boot",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "module for this kernel?",
+       "kind": "decision"
+      },
+      {
+       "id": "akms",
+       "label": "akms install all",
+       "kind": "action",
+       "sub": "minutes"
+      },
+      {
+       "id": "load",
+       "label": "load, make device files",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "card ready",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "trig"
+      },
+      {
+       "from": "trig",
+       "to": "boot"
+      },
+      {
+       "from": "boot",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "load",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "akms",
+       "label": "no"
+      },
+      {
+       "from": "akms",
+       "to": "load"
+      },
+      {
+       "from": "load",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who brings each update",
+     "caption": "UML use cases of the updates: the daily update brings apk's packages, the boot service rebuilds, and the script upgrades the sandbox.",
+     "system": "saskatchewan's updates",
+     "actors": [
+      {
+       "id": "daily",
+       "label": "the daily update",
+       "side": "left"
+      },
+      {
+       "id": "svc",
+       "label": "the boot service",
+       "side": "left"
+      },
+      {
+       "id": "script",
+       "label": "alpine-cuda.sh",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "kern",
+       "label": "New linux-lts"
+      },
+      {
+       "id": "drv",
+       "label": "New nvidia-src"
+      },
+      {
+       "id": "build",
+       "label": "Rebuild the module"
+      },
+      {
+       "id": "apt",
+       "label": "apt upgrade inside"
+      },
+      {
+       "id": "folder",
+       "label": "Add the new folder"
+      }
+     ],
+     "links": [
+      [
+       "daily",
+       "kern"
+      ],
+      [
+       "daily",
+       "drv"
+      ],
+      [
+       "svc",
+       "build"
+      ],
+      [
+       "script",
+       "apt"
+      ],
+      [
+       "script",
+       "folder"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. What Is Not Done Yet",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What was left open",
+     "caption": "What Section Nine leaves open: the kernel's own lines about the card, the training speed, the lane, and the packaging fix.",
+     "panels": [
+      {
+       "icon": "lock",
+       "label": "NVRM lines need root"
+      },
+      {
+       "icon": "clock",
+       "label": "Training speed: not measured"
+      },
+      {
+       "icon": "person",
+       "label": "The lane: Paul's decision"
+      },
+      {
+       "icon": "wrench",
+       "label": "AKMBUILD fix not sent"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "If Alpine fails",
+     "caption": "UML activity of the fallback: Ubuntu 26.04 from Copal's boot menu, the node script, the 595 server branch and CUDA 13.4.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "if Alpine fails",
+       "kind": "start"
+      },
+      {
+       "id": "menu",
+       "label": "Copal's boot menu",
+       "kind": "action"
+      },
+      {
+       "id": "u",
+       "label": "Ubuntu 26.04",
+       "kind": "action"
+      },
+      {
+       "id": "node",
+       "label": "cuda-node.sh",
+       "kind": "action",
+       "sub": "595 branch, CUDA 13.4"
+      },
+      {
+       "id": "e",
+       "label": "a Turing-or-later node",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "menu"
+      },
+      {
+       "from": "menu",
+       "to": "u"
+      },
+      {
+       "from": "u",
+       "to": "node"
+      },
+      {
+       "from": "node",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Changes in this edition",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "Four editions in one evening",
+     "caption": "UML states of the report: four editions on 4 December, from the module built to the card answering.",
+     "states": [
+      {
+       "id": "e1",
+       "label": "First: the module",
+       "initial": true
+      },
+      {
+       "id": "e2",
+       "label": "Second: first install"
+      },
+      {
+       "id": "e3",
+       "label": "Third: apt through"
+      },
+      {
+       "id": "e4",
+       "label": "Fourth: card answers",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "e1",
+       "to": "e2"
+      },
+      {
+       "from": "e2",
+       "to": "e3"
+      },
+      {
+       "from": "e3",
+       "to": "e4"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the fourth edition added",
+     "caption": "What the fourth edition added: the boot and the test, the job the size of the card, the census, and copal-tm on the screen.",
+     "panels": [
+      {
+       "icon": "power",
+       "label": "The boot and the test"
+      },
+      {
+       "icon": "ram",
+       "label": "memfill: 15.18 GiB"
+      },
+      {
+       "icon": "scale",
+       "label": "Census as on Pascal"
+      },
+      {
+       "icon": "terminal",
+       "label": "copal-tm on tty1"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "Every command run as root also writes to `/var/log/alpine-cuda.log` on the machine.",
+   "note": "Since the fourth edition the log is /var/lib/alpine-cuda/alpine-cuda.log, as Step 8 says: Copal holds /var/log in memory, and a boot empties it."
+  },
+  {
+   "find": "and the queue lane, which is Paul's to add.",
+   "note": "Later in this abstract, and in Steps 8 and 11, the boot into CUDA mode, the test and a census against a Pascal card all ran on 4 December; Section IX no longer lists the boot or the test."
+  },
+  {
+   "find": "filled 15.18 GiB of it, 96% of its 16 GB",
+   "note": "15.18 GiB is 15,544 MiB, 95% of the card's 16,380 MiB. The 96% is Step 10's 15,694 MiB in use, the driver's and the firmware's share included."
+  },
+  {
+   "find": "(826 lines, all four runs, with the full apt output)",
+   "note": "The kept copy has 679 lines, not 826: the file itself counts 679, and so does the README in its folder."
+  },
+  {
+   "find": "each ± about 0.004.",
+   "note": "The kept census log gives saskatchewan's three paired losses ± 0.0061 for the body, ± 0.0050 for the memory and ± 0.0039 for the rules; only the rules' is about 0.004. The differences, 0.0002, 0.0002 and 0.0004, are each a tenth of these or less."
+  },
+  {
+   "find": "and to syslog as `alpine-cuda`.",
+   "note": "Step 8 says the boot emptied /var/log, which Copal holds in memory, and that the script now logs to /var/lib/alpine-cuda/alpine-cuda.log and the boot service to /var/lib/alpine-cuda/boot.log."
+  },
+  {
+   "find": "and the census is how to find out.",
+   "note": "Step 11 and Table IV record this census as asked and answered on 4 December, against boburner's GTX 1070 Ti rather than calber: the plain table 24 of 24 rows identical, the census 324 of 336."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**The halves must agree in one place, and exactly.**",
+   "done": "the two halves and where they meet",
+   "next": "cuda-run, the door between them",
+   "icon": "key"
+  },
+  {
+   "after": "What is unusual here is only which half lives where.",
+   "done": "two userlands on one kernel",
+   "next": "the same file, seen from each side",
+   "icon": "eye"
+  },
+  {
+   "after": "*Table I. Each stage of a CUDA job",
+   "done": "each stage and what the sandbox adds",
+   "next": "what it does cost, and what does not",
+   "icon": "scale"
+  },
+  {
+   "after": "Everything the kernel's half needs is there except the firmware",
+   "done": "the kernel's half, built and checked",
+   "next": "the first install, and where apt stopped",
+   "icon": "gear"
+  },
+  {
+   "after": "Nothing of CUDA mode was switched on",
+   "done": "the signature check and its one-flag fix",
+   "next": "the third and fourth runs",
+   "icon": "wrench"
+  },
+  {
+   "after": "The queue had already let saskatchewan go",
+   "done": "CUDA mode installed, waiting for the boot",
+   "next": "the boot, and the card's first answers",
+   "icon": "power"
+  },
+  {
+   "after": "**tty1 now starts it.**",
+   "done": "the card answers; copal-tm on the screen",
+   "next": "the console, the record and the reboot",
+   "icon": "terminal"
+  },
+  {
+   "after": "1. **The card's memory is all usable, and all sound.**",
+   "done": "the card's whole memory, filled and checked",
+   "next": "the same answers as a Pascal card",
+   "icon": "scale"
+  },
+  {
+   "after": "![Fig. 2. The confirmation for Alpine CUDA mode",
+   "done": "the recipes and their warning",
+   "next": "the queue's wrap for a lane",
+   "icon": "queue"
+  },
+  {
+   "after": "**A new driver**",
+   "done": "a new kernel and a new driver",
+   "next": "Ubuntu's updates in the sandbox",
+   "icon": "loop"
+  }
+ ],
+ "update": "Later work answered what Section IX leaves open. *Two Worlds on One Kernel* (4 December 2026) timed a generation of training on the card, 2,048 nets of 256 duels each: 21.9 s, against 37.7 to 63.2 s on the fleet's three Pascal cards. That evening the card was the lab for M6, two training runs by hand, and on Paul's word (\"add the CUDA lane when M6 finishes\") the lane saskatchewan-cuda was added at 22:47 and given its first segment at 22:48, compiled for sm_89 inside cuda-run (docs/plan.md, SK4). By the next morning it had run ten segments of 100 generations, 44 minutes each, at 24 million steps a second against calber's 14, whitewolf's 9.7 and boburner's 7.1 (docs/plan.md, the morning of 5 December)."
+}
