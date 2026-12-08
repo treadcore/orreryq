@@ -1,0 +1,908 @@
+[
+ {
+  "after": "| read on after 55 seeds |",
+  "diagrams": [
+   {
+    "kind": "line",
+    "title": "Every bar, lowered by 1.5",
+    "caption": "Every bar is lowered together by one number: at the floor, an ease of 1.5, each bar's z sits 1.5 below its value at ease 0.",
+    "x_label": "seeds read",
+    "y_label": "z bar",
+    "series": [
+     {
+      "label": "ease 0",
+      "points": [
+       [
+        55,
+        0.5
+       ],
+       [
+        418,
+        2.0
+       ],
+       [
+        800,
+        3.0
+       ]
+      ]
+     },
+     {
+      "label": "the floor, 1.5",
+      "points": [
+       [
+        55,
+        -1.0
+       ],
+       [
+        418,
+        0.5
+       ],
+       [
+        800,
+        1.5
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "This is a block's difficulty turned around.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A block's difficulty, turned around",
+    "caption": "A block chain lowers the work when blocks come slowly; here the bar lowers when promotions come slowly, and rises when they come fast.",
+    "panels": [
+     {
+      "icon": "globe",
+      "label": "Chain: blocks slow"
+     },
+     {
+      "icon": "lock",
+      "label": "It lowers the work"
+     },
+     {
+      "icon": "clock",
+      "label": "Here: promotions slow"
+     },
+     {
+      "icon": "flag",
+      "label": "The bar lowers"
+     },
+     {
+      "icon": "lightning",
+      "label": "Fast: it rises"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| 82 | 0.8 |",
+  "diagrams": [
+   {
+    "kind": "line",
+    "title": "The bars, stage by stage",
+    "caption": "The read-on bar rises from z 0.5 at 55 seeds to 1.7 at 275; a trial passes at 2.6, or at 2.0 after 418 seeds, each less the ease.",
+    "x_label": "seeds read",
+    "y_label": "z",
+    "series": [
+     {
+      "label": "read on",
+      "points": [
+       [
+        55,
+        0.5
+       ],
+       [
+        82,
+        0.8
+       ],
+       [
+        124,
+        1.1
+       ],
+       [
+        187,
+        1.4
+       ],
+       [
+        275,
+        1.7
+       ]
+      ]
+     },
+     {
+      "label": "passes",
+      "points": [
+       [
+        187,
+        2.6
+       ],
+       [
+        275,
+        2.6
+       ],
+       [
+        418,
+        2.0
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Seeds read at each stage",
+    "caption": "The stages now grow 1.5× instead of 2×: 55, 82, 124, 187, 275 and 418 seeds.",
+    "unit": "seeds",
+    "bars": [
+     {
+      "label": "stage 1",
+      "value": 55
+     },
+     {
+      "label": "stage 2",
+      "value": 82
+     },
+     {
+      "label": "stage 3",
+      "value": 124
+     },
+     {
+      "label": "stage 4",
+      "value": 187
+     },
+     {
+      "label": "stage 5",
+      "value": 275
+     },
+     {
+      "label": "stage 6",
+      "value": 418
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "(Each bar less the ease.) Trials already partway through",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Trials already partway through",
+    "caption": "Trials already partway through moved onto the nearest stage, and a few of them got one small top-up read of 14 seeds.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "Partway through"
+     },
+     {
+      "icon": "arrow",
+      "label": "Onto the nearest stage"
+     },
+     {
+      "icon": "pin",
+      "label": "A few: 14 more seeds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The held-out reads, pooled.** Before this",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two reads, pooled as one",
+    "caption": "Each held-out read of 400 seeds used to pass alone; now the two are pooled as one read of 800 seeds.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Read one: 400 seeds"
+     },
+     {
+      "icon": "document",
+      "label": "Read two: 400 seeds"
+     },
+     {
+      "icon": "scale",
+      "label": "Pooled: 800 seeds"
+     },
+     {
+      "icon": "check",
+      "label": "One bar: z 3"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "A trial truly +0.6 better",
+    "caption": "A trial truly +0.6 better cleared both reads about one time in three; pooled, it passes six times in ten.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "old: each alone",
+      "value": 33,
+      "note": "about one in three"
+     },
+     {
+      "label": "pooled, z 3",
+      "value": 60,
+      "note": "six in ten"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The anchor.** A lower bar lets some truly worse",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The anchor: a revert as a promotion",
+    "caption": "Once a promotion is built, the defaults from three promotions back are queued as an ordinary trial; if today's are not better, it promotes itself back.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "A promotion built"
+     },
+     {
+      "icon": "clock",
+      "label": "Defaults three back"
+     },
+     {
+      "icon": "queue",
+      "label": "An ordinary trial"
+     },
+     {
+      "icon": "loop",
+      "label": "Not worse: promoted back"
+     },
+     {
+      "icon": "check",
+      "label": "Same tests, families"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**First, the dropped trials only",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The first measure, biased low",
+    "caption": "The first measure took only the trials read once, at 55 seeds: the dropped ones, the worst; a prior too low, and the floor of 2 came from it.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Trials read once"
+     },
+     {
+      "icon": "cross",
+      "label": "The dropped: the worst"
+     },
+     {
+      "icon": "chart",
+      "label": "Mean −0.54: too low"
+     },
+     {
+      "icon": "flag",
+      "label": "Floor of 2 from it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| z ≥ 1 | 10.2% |",
+  "diagrams": [
+   {
+    "kind": "line",
+    "title": "First reads past each z",
+    "caption": "Of 1,221 first reads, 10.2% reached z 1 and 1.8% z 2, against 7.0% and 0.7% for a normal with no spread at all.",
+    "x_label": "z at least",
+    "y_label": "share, %",
+    "series": [
+     {
+      "label": "first reads",
+      "points": [
+       [
+        1,
+        10.2
+       ],
+       [
+        2,
+        1.8
+       ],
+       [
+        3,
+        0.1
+       ]
+      ]
+     },
+     {
+      "label": "no spread",
+      "points": [
+       [
+        1,
+        7.0
+       ],
+       [
+        2,
+        0.7
+       ],
+       [
+        3,
+        0.0
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The reads spread by 0.81 against an error of 0.68",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The spread, less the error",
+    "caption": "The first reads spread by 0.81 against an error of 0.68, which leaves 0.44 for the true gains.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "reads' spread",
+      "value": 0.81
+     },
+     {
+      "label": "census error",
+      "value": 0.68
+     },
+     {
+      "label": "true gains",
+      "value": 0.44
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A prior too wide",
+    "caption": "Under that prior the strict rule should have promoted every 87 minutes; the fleet found two in a day, so the prior is too wide.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Prior: every 87 min"
+     },
+     {
+      "icon": "search",
+      "label": "Fleet: two a day"
+     },
+     {
+      "icon": "cross",
+      "label": "Too wide"
+     },
+     {
+      "icon": "wave",
+      "label": "Noise the census misses"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Twenty minutes is past what the trials hold.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Paul's pace against the fastest",
+    "caption": "Paul asked for a promotion every 20 minutes; even at an ease of 4 the fleet promotes only every 36 minutes.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "Paul's aim",
+      "value": 20,
+      "color": "yellow"
+     },
+     {
+      "label": "ease 4, the fastest",
+      "value": 36,
+      "color": "blue"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Past what the trials hold",
+    "caption": "At an ease of 4, seven promotions in ten are truly worse and the brain loses 3.7 seats a day; the bar, not the fleet, sets the share.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "Ease 4: every 36 min"
+     },
+     {
+      "icon": "dice",
+      "label": "Seven in ten worse"
+     },
+     {
+      "icon": "cross",
+      "label": "Loses 3.7 a day"
+     },
+     {
+      "icon": "scale",
+      "label": "The bar sets it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| N(−0.35, 0.30) | +2.3 |",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Gain a day at 1.5, by prior",
+    "caption": "The gain a day at the floor of 1.5 under each of the four priors: +3.7, +0.9, +1.8 and +2.8.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "N(−0.35, 0.30)",
+      "value": 3.7
+     },
+     {
+      "label": "N(−0.35, 0.24)",
+      "value": 0.9
+     },
+     {
+      "label": "0.3% finds, measured",
+      "value": 1.8
+     },
+     {
+      "label": "0.6% finds",
+      "value": 2.8
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Truly worse at ease 2",
+    "caption": "At an ease of 2, 11 to 21% of promotions are truly worse under the four priors, past the line at one in ten.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "N(−0.35, 0.30)",
+      "value": 11
+     },
+     {
+      "label": "N(−0.35, 0.24)",
+      "value": 21
+     },
+     {
+      "label": "0.3% finds, measured",
+      "value": 18
+     },
+     {
+      "label": "0.6% finds",
+      "value": 16
+     }
+    ],
+    "ref": {
+     "value": 10,
+     "label": "one in ten"
+    }
+   }
+  ]
+ },
+ {
+  "after": "No one floor is best under every prior.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "No floor is best everywhere",
+    "caption": "No one floor is best under every prior; 1.5 keeps the truly worse at or below one in ten under all four, where 2 lets up to 21% through.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "No floor always best"
+     },
+     {
+      "icon": "target",
+      "label": "1.5: near the best"
+     },
+     {
+      "icon": "shield",
+      "label": "1.5: one in ten"
+     },
+     {
+      "icon": "cross",
+      "label": "2: up to 21%"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| w1198 | +0.95",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Pooled z, 800 seeds",
+    "caption": "Pooled over 800 seeds, w1198 reads z 3.5 and w1266 z 3.7, past the bar of 3; w1197 reads 2.1, and the other 34 at most 1.6.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "w1266",
+      "value": 3.7
+     },
+     {
+      "label": "w1198",
+      "value": 3.5
+     },
+     {
+      "label": "w1197",
+      "value": 2.1
+     },
+     {
+      "label": "the other 34",
+      "value": 1.6,
+      "note": "at most"
+     }
+    ],
+    "ref": {
+     "value": 3.0,
+     "label": "z 3"
+    }
+   }
+  ]
+ },
+ {
+  "after": "The old rule lost w1198 and w1266.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two finds the old rule lost",
+    "caption": "The old rule lost w1198 and w1266, the first two trials to pass the sequential read; their families held.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Old rule lost both"
+     },
+     {
+      "icon": "trophy",
+      "label": "First two to pass"
+     },
+     {
+      "icon": "check",
+      "label": "The read on works"
+     },
+     {
+      "icon": "people",
+      "label": "Families held: f0029"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why neither promoted: main was red.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two promotions, two failures",
+    "caption": "The auto promotions of w1198 and w1266 both failed at the brain's tests, and two failures in a row paused auto mode.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "w1198 tried: r0046"
+     },
+     {
+      "icon": "trophy",
+      "label": "w1266 tried: r0048"
+     },
+     {
+      "icon": "bug",
+      "label": "Both fail the tests"
+     },
+     {
+      "icon": "lock",
+      "label": "Auto mode paused"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`set-defaults.py` writes each weight to",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One file of two committed",
+    "caption": "set-defaults.py writes each weight to weights.rs and, where a field shares its name, to tactics.rs; the promotion committed weights.rs alone.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "set-defaults.py writes both"
+     },
+     {
+      "icon": "document",
+      "label": "weights.rs: committed"
+     },
+     {
+      "icon": "cross",
+      "label": "tactics.rs: left out"
+     },
+     {
+      "icon": "bug",
+      "label": "dc3df01: main red"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "- **The repair.** Treadcore",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Repaired, and the rules mended",
+    "caption": "Treadcore d7e8c09 repaired main and all 109 tests pass; the promotion adds both files, and the pause waits only on a shared failing test.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Repair: d7e8c09"
+     },
+     {
+      "icon": "check",
+      "label": "All 109 tests pass"
+     },
+     {
+      "icon": "document",
+      "label": "Promotion adds both"
+     },
+     {
+      "icon": "lock",
+      "label": "Pause: shared test only"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "w1198 also failed `the_square_law`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Failing on their own numbers",
+    "caption": "w1198 also failed the_square_law, and both failed the capped castle test; those pass on main, so both were rejected on their own numbers.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "w1198: the square law"
+     },
+     {
+      "icon": "cross",
+      "label": "Both: capped castle"
+     },
+     {
+      "icon": "check",
+      "label": "Main passes both"
+     },
+     {
+      "icon": "list",
+      "label": "Rejected: auto_tried"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| 7.5 h |",
+  "diagrams": [
+   {
+    "kind": "line",
+    "title": "The controller, hour by hour",
+    "caption": "The ease rose from 0 to the floor of 2 by 7.5 hours, held at a late promotion, and fell to 1.0 at an early one, to 0.0 before the fix.",
+    "x_label": "hours",
+    "y_label": "ease",
+    "series": [
+     {
+      "label": "after the fix",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        3,
+        0.2
+       ],
+       [
+        5,
+        1.0
+       ],
+       [
+        7.5,
+        2.0
+       ],
+       [
+        10,
+        2.0
+       ],
+       [
+        10.6,
+        1.0
+       ]
+      ]
+     },
+     {
+      "label": "before the fix",
+      "points": [
+       [
+        10,
+        2.0
+       ],
+       [
+        10.6,
+        0.0
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Live.** After the swap",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Live on the queue",
+    "caption": "After the swap the planner ran on the live queue with no error; Health aimed at one promotion each 4 hours, and the anchor w1374 was queued.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Planner ran, no error"
+     },
+     {
+      "icon": "eye",
+      "label": "Health: one each 4 h"
+     },
+     {
+      "icon": "queue",
+      "label": "Anchor w1374 queued"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "A copy at the old floor",
+    "caption": "On a copy of the queue set to the old floor of 2, six trials became candidates and 16 more qualified for held-out reads.",
+    "unit": "trials",
+    "bars": [
+     {
+      "label": "candidates",
+      "value": 6
+     },
+     {
+      "label": "held-out reads",
+      "value": 16
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A measurement is only as good as what it is held to.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Held to fresh seeds",
+    "caption": "The first prior came from a convenient subset, the second from all the data; only the held-out reads could say what a first read was worth.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "A subset: wrong"
+     },
+     {
+      "icon": "people",
+      "label": "All the data: wrong"
+     },
+     {
+      "icon": "check",
+      "label": "Held out: fresh seeds"
+     },
+     {
+      "icon": "trophy",
+      "label": "The winner's curse"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**More machines.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "More machines, the same best ease",
+    "caption": "Promotions come in proportion to the seeds an hour, so a machine that adds 8% of the rate adds about 8% of the gain a day, and the best ease stays.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "One more machine"
+     },
+     {
+      "icon": "chart",
+      "label": "8% more seeds"
+     },
+     {
+      "icon": "trophy",
+      "label": "About 8% more gain"
+     },
+     {
+      "icon": "target",
+      "label": "Best ease unchanged"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "- *Settled the same day:*",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The castle test, settled",
+    "caption": "At a spacing of 28 or 40 the castle test had no road to line; it now pins post_spacing at 10, and a failed candidate is tried again when main moves.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Depot past 30 tiles"
+     },
+     {
+      "icon": "cross",
+      "label": "28 or 40: no road"
+     },
+     {
+      "icon": "wrench",
+      "label": "Now pins 10"
+     },
+     {
+      "icon": "check",
+      "label": "All 109 pass"
+     },
+     {
+      "icon": "loop",
+      "label": "Retried when main moves"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Settled too, and one open",
+    "caption": "The square law asserted that 1 against 2 masses, which w1198's 0.175 broke; it now pins 0.7 and 2.0. The anchors still catch a drift only three deep.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "1 against 2: 0.25"
+     },
+     {
+      "icon": "cross",
+      "label": "0.175 broke it"
+     },
+     {
+      "icon": "wrench",
+      "label": "Now pins 0.7, 2.0"
+     },
+     {
+      "icon": "clock",
+      "label": "Open: anchors three deep"
+     }
+    ]
+   }
+  ]
+ }
+]

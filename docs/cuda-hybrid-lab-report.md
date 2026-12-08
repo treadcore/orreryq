@@ -26,6 +26,12 @@ Ubuntu 24.04 with CUDA 12.9); crucible's `Makefile` and `src/crucible.cu`;
 
 <!-- /form:front -->
 
+<!-- form:update -->
+
+**Update, 7 December 2026.** Later work kept this report's one source and its Makefile, and reached the Ada card by another road. Section VII's install day was not done. On 4 December, *Alpine CUDA Mode* and *Two Worlds on One Kernel* gave saskatchewan's RTX 4060 Ti CUDA under Copal's Alpine, the machine as it was: NVIDIA's open kernel module 595.45.04, which starts at Turing, and CUDA 12.9 in a sandbox of Ubuntu 24.04's glibc. The driver reports CUDA 13.2, but the toolkit is 12.9, the Pascal cards' own, and this report's Makefile read the card there: make which printed "card sm_89, CUDA 12", a pairing its guard allows, as calber's make CAP=89 had shown. The census anchor on the 4060 Ti matched boburner's GTX 1070 Ti on all 24 files, and a generation's play took a median of 21.9 s, against 52.6 s on whitewolf's GTX 1080. docs/plan.md (4 December) records the saskatchewan-cuda lane added at 22:47:39, its first segment compiled for sm_89 inside cuda-run. So the run this report waited for came on CUDA 12.9, not 13: no machine in the fleet runs CUDA 13, its build is still proved only in the container, and Ubuntu 26.04 with tools/cuda-node.sh stays the fallback.
+
+<!-- /form:update -->
+
 **Abstract.** saskatchewan, the fleet's census machine, runs Copal (Alpine, musl), and its
 NVIDIA card has never been used. The card turned out to be an RTX 4060 Ti
 16 GB (`10de:2805`, Ada Lovelace, compute 8.9), two generations past the
@@ -78,13 +84,31 @@ On calber, the new source built and ran on CUDA 12.9 as before.
 
 ## I. Objective
 
+<!-- form:map1 -->
+
+!html(cuda-hybrid/form/map1.html)
+
+<!-- /form:map1 -->
+
 1. Find what in crucible depends on the CUDA version and the card.
 2. Make one source and one Makefile build correctly on every card in the
    fleet, with nothing set by hand.
 3. Prepare `cuda-node.sh` for Ubuntu 26.04 on saskatchewan.
 4. Prove the CUDA 13 build without a CUDA 13 machine.
 
+<!-- form:s1 -->
+
+!html(cuda-hybrid/form/s1.html)
+
+<!-- /form:s1 -->
+
 ## II. Materials
+
+<!-- form:map2 -->
+
+!html(cuda-hybrid/form/map2.html)
+
+<!-- /form:map2 -->
 
 | Item | Detail |
 | --- | --- |
@@ -96,7 +120,37 @@ On calber, the new source built and ran on CUDA 12.9 as before.
 | Ubuntu 26.04 | `resolute`, read from `archive.ubuntu.com/ubuntu/dists/resolute{,-updates}/restricted/binary-amd64/Packages.xz` (packages.ubuntu.com answered HTTP 500) |
 | NVIDIA's repository | `developer.download.nvidia.com/compute/cuda/repos/ubuntu2604/x86_64/`: `cuda-toolkit-13-3` and `13-4` (13.4.3 the newest), driver pinning packages for 610 and 615, no 12.x |
 
+<!-- form:s2 -->
+
+!html(cuda-hybrid/form/s2.html)
+
+<!-- /form:s2 -->
+
+<!-- form:g1 -->
+
+!html(cuda-hybrid/form/g1.html)
+
+<!-- /form:g1 -->
+
+<!-- form:g2 -->
+
+!html(cuda-hybrid/form/g2.html)
+
+<!-- /form:g2 -->
+
+<!-- form:g3 -->
+
+!html(cuda-hybrid/form/g3.html)
+
+<!-- /form:g3 -->
+
 ## III. What crucible asks of CUDA
+
+<!-- form:map3 -->
+
+!html(cuda-hybrid/form/map3.html)
+
+<!-- /form:map3 -->
 
 Every CUDA and Thrust name in the source, counted with `grep -o`:
 
@@ -111,16 +165,58 @@ Every CUDA and Thrust name in the source, counted with `grep -o`:
 | Thrust | `device_ptr`, `sequence`, `sort_by_key` with `greater<float>`, `reduce` | unchanged (CCCL 3; built under `-std=c++17`) |
 | Build | `-gencode arch=compute_61,code=sm_61` in the Makefile | **CUDA 13 does not build for compute under 7.5** |
 
+<!-- form:s3 -->
+
+!html(cuda-hybrid/form/s3.html)
+
+<!-- /form:s3 -->
+
+<!-- form:g4 -->
+
+!html(cuda-hybrid/form/g4.html)
+
+<!-- /form:g4 -->
+
+<!-- form:g5 -->
+
+!html(cuda-hybrid/form/g5.html)
+
+<!-- /form:g5 -->
+
+<!-- form:b1 -->
+
+!html(cuda-hybrid/form/b1.html)
+
+<!-- /form:b1 -->
+
 So two things tie crucible to a CUDA and a card: one field, and one line of
 the Makefile. Neither is in the simulation, the net or the training.
 
+<!-- form:g6 -->
+
+!html(cuda-hybrid/form/g6.html)
+
+<!-- /form:g6 -->
+
 ## IV. The hybrid: the machine says, the source does not branch
+
+<!-- form:map4 -->
+
+!html(cuda-hybrid/form/map4.html)
+
+<!-- /form:map4 -->
 
 **Why there is no DEFINE.** A `#if CUDART_VERSION >= 13000` around the print
 would have worked. But the replacement call exists in both toolkits, so a
 branch would only keep the removed field alive on 12.9, for nothing. The
 one thing that truly differs by machine is the architecture to compile for.
 That belongs to the build, and the card can be asked for it.
+
+<!-- form:s4 -->
+
+!html(cuda-hybrid/form/s4.html)
+
+<!-- /form:s4 -->
 
 **The source** (`src/crucible.cu`, at the device line):
 
@@ -132,6 +228,18 @@ int khz = 0;
 CK(cudaDeviceGetAttribute(&khz, cudaDevAttrClockRate, 0));
 ```
 
+<!-- form:g7 -->
+
+!html(cuda-hybrid/form/g7.html)
+
+<!-- /form:g7 -->
+
+<!-- form:b2 -->
+
+!html(cuda-hybrid/form/b2.html)
+
+<!-- /form:b2 -->
+
 **The Makefile**, in three parts:
 
 | Part | What | Why |
@@ -140,13 +248,37 @@ CK(cudaDeviceGetAttribute(&khz, cudaDevAttrClockRate, 0));
 | `ARCH` | `-gencode arch=compute_$(CAP),code=sm_$(CAP)` | the same form as before, so a Pascal node builds what it built |
 | the guard | `nvcc --version`'s major. 13 or more with `CAP` under 75 stops with "crucible: CUDA 13 cannot build for sm_61: keep CUDA 12 on this card" | a sentence in the segment's log, not nvcc's unsupported-architecture error |
 
+<!-- form:g8 -->
+
+!html(cuda-hybrid/form/g8.html)
+
+<!-- /form:g8 -->
+
 `make which` prints what this machine would build: `card sm_61, CUDA 12
 (/usr/local/cuda/bin/nvcc), H=32, MINB=2`.
+
+<!-- form:g9 -->
+
+!html(cuda-hybrid/form/g9.html)
+
+<!-- /form:g9 -->
 
 **Why not `nvcc -arch=native`?** It also builds for the card present, and
 `cuda-node.sh`'s check program uses it. But it says nothing about what it
 chose, and it cannot be checked against the toolkit before nvcc runs. The
 explicit `CAP` can be printed, overridden and guarded.
+
+<!-- form:g10 -->
+
+!html(cuda-hybrid/form/g10.html)
+
+<!-- /form:g10 -->
+
+<!-- form:b3 -->
+
+!html(cuda-hybrid/form/b3.html)
+
+<!-- /form:b3 -->
 
 **The node script** (`tools/cuda-node.sh`). What differs between the two
 releases is one table, and nothing else in the script branches on the
@@ -161,6 +293,18 @@ release:
 | default CUDA | `12-9` | `13-4` |
 | cards | any | Turing or newer only |
 
+<!-- form:g11 -->
+
+!html(cuda-hybrid/form/g11.html)
+
+<!-- /form:g11 -->
+
+<!-- form:g12 -->
+
+!html(cuda-hybrid/form/g12.html)
+
+<!-- /form:g12 -->
+
 **The card is read before there is a driver.** NVIDIA numbers its chips in
 order, and Turing begins at `10de:1e00` (TU102). A device id below that is
 Maxwell, Pascal or Volta, with compute under 7.5. On 26.04 such a card
@@ -168,7 +312,19 @@ stops the run before anything is installed: "Ubuntu 26.04 has only CUDA 13,
 which does not build for this card: install Ubuntu 24.04". On 24.04 it is
 held to driver 580 and CUDA 12.
 
+<!-- form:g13 -->
+
+!html(cuda-hybrid/form/g13.html)
+
+<!-- /form:g13 -->
+
 ## V. Results
+
+<!-- form:map5 -->
+
+!html(cuda-hybrid/form/map5.html)
+
+<!-- /form:map5 -->
 
 | Test | Where | Result |
 | --- | --- | --- |
@@ -183,7 +339,37 @@ held to driver 580 and CUDA 12.
 | 24.04 keyring | NVIDIA, today | still `d2a6b11c…6dba`, as pinned |
 | `cuda-node.sh` | Mac | `bash -n` clean |
 
+<!-- form:s5 -->
+
+!html(cuda-hybrid/form/s5.html)
+
+<!-- /form:s5 -->
+
+<!-- form:g14 -->
+
+!html(cuda-hybrid/form/g14.html)
+
+<!-- /form:g14 -->
+
+<!-- form:g15 -->
+
+!html(cuda-hybrid/form/g15.html)
+
+<!-- /form:g15 -->
+
+<!-- form:g16 -->
+
+!html(cuda-hybrid/form/g16.html)
+
+<!-- /form:g16 -->
+
 ## VI. Discussion
+
+<!-- form:map6 -->
+
+!html(cuda-hybrid/form/map6.html)
+
+<!-- /form:map6 -->
 
 **Compiling for a GPU does not need a GPU.** `nvcc` turns device code into
 code for the architecture it is given (`sm_89` here). The host CPU only
@@ -203,11 +389,29 @@ Its limits:
   session's scratch folder under `/private/tmp` and the container saw
   nothing ("No such file or directory"). The copy went under `~/.cache`.
 
+<!-- form:s6 -->
+
+!html(cuda-hybrid/form/s6.html)
+
+<!-- /form:s6 -->
+
+<!-- form:b4 -->
+
+!html(cuda-hybrid/form/b4.html)
+
+<!-- /form:b4 -->
+
 **Ask the card what it is, not the machine its name.** The Makefile asks the
 driver for the compute capability, and the node script reads the PCI id.
 Neither names a machine. A card added next year, or saskatchewan's if it
 moves, needs no edit. The fleet-wide effect comes free, because the planner
 already sends the Makefile with every segment.
+
+<!-- form:g17 -->
+
+!html(cuda-hybrid/form/g17.html)
+
+<!-- /form:g17 -->
 
 **The one pairing that cannot work stops with a sentence.** CUDA 13 on
 Pascal fails inside nvcc with an architecture error that names neither the
@@ -215,12 +419,30 @@ card nor the fix. The guard says both, once in the Makefile and once,
 earlier, in the node script. That is the same lesson as the first CUDA
 report: say what is happening.
 
+<!-- form:g18 -->
+
+!html(cuda-hybrid/form/g18.html)
+
+<!-- /form:g18 -->
+
 **What the Ada card brings.** 16 GB, and more shared memory and registers
 per SM than Pascal. A wider net (`make H=48`) fits as it does on Pascal.
 Whether anything larger is worth it is a question for crucible's own
 numbers.
 
+<!-- form:g19 -->
+
+!html(cuda-hybrid/form/g19.html)
+
+<!-- /form:g19 -->
+
 ## VII. Install day, saskatchewan
+
+<!-- form:map7 -->
+
+!html(cuda-hybrid/form/map7.html)
+
+<!-- /form:map7 -->
 
 1. Install Ubuntu 26.04 Server with "third-party" ticked, from Copal's boot
    menu or the ISO.
@@ -233,8 +455,26 @@ numbers.
 4. The first crucible segment builds itself (`card sm_89, CUDA 13`). Its log
    is the first run of crucible on Ada.
 
+<!-- form:s7 -->
+
+!html(cuda-hybrid/form/s7.html)
+
+<!-- /form:s7 -->
+
+<!-- form:b5 -->
+
+!html(cuda-hybrid/form/b5.html)
+
+<!-- /form:b5 -->
+
 While it is down, saskatchewan's CPU lane, the largest in the fleet, waits:
 the keeper marks it unreachable, and its running job goes back on the queue.
+
+<!-- form:g20 -->
+
+!html(cuda-hybrid/form/g20.html)
+
+<!-- /form:g20 -->
 
 <!-- form:data -->
 

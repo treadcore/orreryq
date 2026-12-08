@@ -548,5 +548,790 @@
    }
   ],
   "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the use counts in the table of Section III, for the names it counts; the other names there are listed without counts. Fig. T2 draws each card's compute capability as the Makefile reads it, CAP = 10 × k (6.1 as 61, 8.9 as 89), against the guard's line at 75: it is the guard's rule applied by hand to the cards the report names, not a run. The proof that stands in for a CUDA 13 machine is the container build in the table above: device code is compiled for the architecture named, so a Mac with no NVIDIA card compiled for sm_89; it proves the build, not the run."
- }
+ },
+ "sections": [
+  {
+   "heading": "I. Objective",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four objectives, one source",
+     "caption": "The big picture of Section I: find what depends on CUDA, build every card from one source, prepare for 26.04, prove CUDA 13.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Find what depends on CUDA"
+      },
+      {
+       "icon": "code",
+       "label": "One source, every card"
+      },
+      {
+       "icon": "wrench",
+       "label": "Nothing set by hand"
+      },
+      {
+       "icon": "terminal",
+       "label": "cuda-node.sh for 26.04"
+      },
+      {
+       "icon": "laptop",
+       "label": "CUDA 13 proved, no machine"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The report's road, objective by objective",
+     "caption": "UML activity of Section I: the report's road, from counting crucible's CUDA names to the CUDA 13 build proved on the Mac.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "src/crucible.cu",
+       "kind": "start"
+      },
+      {
+       "id": "count",
+       "label": "Count the CUDA names",
+       "kind": "action",
+       "sub": "26, with grep -o"
+      },
+      {
+       "id": "field",
+       "label": "Change one field",
+       "kind": "action",
+       "sub": "clockRate to attribute"
+      },
+      {
+       "id": "make",
+       "label": "Makefile asks the card",
+       "kind": "action",
+       "sub": "CAP from nvidia-smi"
+      },
+      {
+       "id": "node",
+       "label": "One table, two releases",
+       "kind": "action",
+       "sub": "cuda-node.sh"
+      },
+      {
+       "id": "box",
+       "label": "Build in CUDA 13",
+       "kind": "action",
+       "sub": "a container, the Mac"
+      },
+      {
+       "id": "e",
+       "label": "the build, proved",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "count"
+      },
+      {
+       "from": "count",
+       "to": "field"
+      },
+      {
+       "from": "field",
+       "to": "make"
+      },
+      {
+       "from": "make",
+       "to": "node"
+      },
+      {
+       "from": "node",
+       "to": "box"
+      },
+      {
+       "from": "box",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Materials",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The materials: two kinds of card, one Mac",
+     "caption": "UML components of Section II: crucible goes to the Pascal cards with every segment, and into NVIDIA's CUDA 13 container on the Mac.",
+     "system": "the materials",
+     "parts": [
+      {
+       "id": "src",
+       "label": "crucible.cu",
+       "sub": "696 lines"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "sub": "every segment"
+      },
+      {
+       "id": "pascal",
+       "label": "Pascal cards",
+       "sub": "sm_61, CUDA 12.9"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "sub": "arm64, no NVIDIA"
+      },
+      {
+       "id": "box",
+       "label": "CUDA 13.0.1 container",
+       "sub": "linux/arm64"
+      },
+      {
+       "id": "ada",
+       "label": "RTX 4060 Ti",
+       "sub": "saskatchewan"
+      }
+     ],
+     "links": [
+      {
+       "from": "src",
+       "to": "planner",
+       "label": "source"
+      },
+      {
+       "from": "planner",
+       "to": "pascal",
+       "label": "make"
+      },
+      {
+       "from": "mac",
+       "to": "box",
+       "label": "runs"
+      },
+      {
+       "from": "src",
+       "to": "box",
+       "label": "built in"
+      },
+      {
+       "from": "box",
+       "to": "ada",
+       "label": "for sm_89"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Where CUDA 13 comes from",
+     "caption": "Section II's toolkits: Ubuntu 26.04 offers only CUDA 13, NVIDIA's repository for it has 13.3 and 13.4, and the Mac ran 13.0.1.",
+     "panels": [
+      {
+       "icon": "globe",
+       "label": "Ubuntu 26.04, resolute"
+      },
+      {
+       "icon": "box",
+       "label": "NVIDIA:\nCUDA 13.3, 13.4"
+      },
+      {
+       "icon": "cross",
+       "label": "No 12.x for 26.04"
+      },
+      {
+       "icon": "pin",
+       "label": "Driver pins: 610, 615"
+      },
+      {
+       "icon": "laptop",
+       "label": "The Mac: 13.0.1 container"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. What crucible asks of CUDA",
+   "after": "| Memory | `cudaMalloc`",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Eight kinds of use, two changes",
+     "caption": "The big picture of Section III: memory, timing, errors, occupancy, kernels and Thrust are unchanged; the device query and the build line change.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Memory, timing, errors: same"
+      },
+      {
+       "icon": "check",
+       "label": "Occupancy, kernels, Thrust: same"
+      },
+      {
+       "icon": "cross",
+       "label": "Device query: clockRate gone"
+      },
+      {
+       "icon": "cross",
+       "label": "Build: no compute under 7.5"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "How each name was checked",
+     "caption": "UML activity of Section III: each name counted and checked against CUDA 13; two ties: one field, one Makefile line.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "src/crucible.cu",
+       "kind": "start"
+      },
+      {
+       "id": "count",
+       "label": "Count each name",
+       "kind": "action",
+       "sub": "grep -o"
+      },
+      {
+       "id": "check",
+       "label": "Check against CUDA 13",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "Changed?",
+       "kind": "decision"
+      },
+      {
+       "id": "same",
+       "label": "Unchanged",
+       "kind": "action",
+       "sub": "all the rest"
+      },
+      {
+       "id": "ties",
+       "label": "Two ties: a field, a line",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the table",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "count"
+      },
+      {
+       "from": "count",
+       "to": "check"
+      },
+      {
+       "from": "check",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "same",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "ties",
+       "label": "yes"
+      },
+      {
+       "from": "same",
+       "to": "e"
+      },
+      {
+       "from": "ties",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The hybrid: the machine says, the source does not branch",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "No DEFINE: the machine says",
+     "caption": "Section IV's idea: a branch would work, but one call serves both toolkits; only the architecture differs, and the card says it.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "#if: it would have worked"
+      },
+      {
+       "icon": "check",
+       "label": "One call in 12 and 13"
+      },
+      {
+       "icon": "cross",
+       "label": "A branch keeps a dead field"
+      },
+      {
+       "icon": "gpu",
+       "label": "What differs: the architecture"
+      },
+      {
+       "icon": "search",
+       "label": "So the card is asked"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Same source for both; the card decides",
+     "caption": "UML use cases of Section IV: the planner sends both machines one source and Makefile; each builds for its own card, on its own CUDA.",
+     "system": "one source, one Makefile",
+     "actors": [
+      {
+       "id": "calber",
+       "label": "calber, Pascal",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "sask",
+       "label": "saskatchewan, Ada",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "b61",
+       "label": "Build for sm_61"
+      },
+      {
+       "id": "u24",
+       "label": "24.04, CUDA 12.9"
+      },
+      {
+       "id": "send",
+       "label": "Same source and Makefile"
+      },
+      {
+       "id": "b89",
+       "label": "Build for sm_89"
+      },
+      {
+       "id": "u26",
+       "label": "26.04, CUDA 13.4"
+      }
+     ],
+     "links": [
+      [
+       "planner",
+       "send"
+      ],
+      [
+       "calber",
+       "b61"
+      ],
+      [
+       "calber",
+       "u24"
+      ],
+      [
+       "sask",
+       "b89"
+      ],
+      [
+       "sask",
+       "u26"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Results",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four pairings, four answers",
+     "caption": "The big picture of Section V: CUDA 12.9 built for sm_61 and sm_89; CUDA 13 built for sm_89 and stopped sm_61 at the guard.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "12.9 for sm_61: built, ran"
+      },
+      {
+       "icon": "check",
+       "label": "12.9 for sm_89: built"
+      },
+      {
+       "icon": "check",
+       "label": "13 for sm_89: built"
+      },
+      {
+       "icon": "cross",
+       "label": "13 for sm_61: stopped"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "On calber: build, run, Ada, guard",
+     "caption": "UML sequence of Section V on calber: built for sm_61, ran at 1683 MHz, built for Ada, stopped under a fake CUDA 13.",
+     "lifelines": [
+      {
+       "id": "calber",
+       "label": "calber"
+      },
+      {
+       "id": "make",
+       "label": "Makefile"
+      },
+      {
+       "id": "nvcc",
+       "label": "nvcc 12.9"
+      },
+      {
+       "id": "card",
+       "label": "GTX 1080 Ti"
+      }
+     ],
+     "messages": [
+      {
+       "from": "calber",
+       "to": "make",
+       "label": "make"
+      },
+      {
+       "from": "make",
+       "to": "nvcc",
+       "label": "sm_61"
+      },
+      {
+       "from": "nvcc",
+       "to": "calber",
+       "label": "built: 128 registers",
+       "reply": true
+      },
+      {
+       "from": "calber",
+       "to": "card",
+       "label": "one generation"
+      },
+      {
+       "from": "card",
+       "to": "calber",
+       "label": "1683 MHz, the attribute",
+       "reply": true
+      },
+      {
+       "from": "calber",
+       "to": "make",
+       "label": "make CAP=89"
+      },
+      {
+       "from": "make",
+       "to": "calber",
+       "label": "built",
+       "reply": true
+      },
+      {
+       "from": "calber",
+       "to": "make",
+       "label": "fake nvcc: 13.0"
+      },
+      {
+       "from": "make",
+       "to": "calber",
+       "label": "stopped: Makefile:27",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Discussion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four lessons from the build",
+     "caption": "The big picture of Section VI: compiling needs no GPU, ask the card not the machine, stop with a sentence, and what Ada brings.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "Compiling needs no GPU"
+      },
+      {
+       "icon": "search",
+       "label": "Ask the card, not a name"
+      },
+      {
+       "icon": "flag",
+       "label": "Stop with a sentence"
+      },
+      {
+       "icon": "gpu",
+       "label": "Ada: 16 GB,\nmore per SM"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Proved: the build; waiting: the run",
+     "caption": "UML states of Section VI: one error predicted, found at line 451, the new source built; the build proved, the run waiting.",
+     "states": [
+      {
+       "id": "pred",
+       "label": "One error predicted",
+       "initial": true
+      },
+      {
+       "id": "fail",
+       "label": "Line 451 fails"
+      },
+      {
+       "id": "built",
+       "label": "New source built"
+      },
+      {
+       "id": "proved",
+       "label": "The build: proved"
+      },
+      {
+       "id": "run",
+       "label": "The run: waits",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "pred",
+       "to": "fail"
+      },
+      {
+       "from": "fail",
+       "to": "built"
+      },
+      {
+       "from": "built",
+       "to": "proved"
+      },
+      {
+       "from": "proved",
+       "to": "run"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Install day, saskatchewan",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Install day: who does what",
+     "caption": "UML use cases of Section VII: Paul installs 26.04 and runs the script, which installs CUDA 13.4; the first segment builds.",
+     "system": "install day, saskatchewan",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "script",
+       "label": "cuda-node.sh",
+       "side": "right"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ub",
+       "label": "Install Ubuntu 26.04"
+      },
+      {
+       "id": "run",
+       "label": "Run the script"
+      },
+      {
+       "id": "lane",
+       "label": "Add saskatchewan-cuda"
+      },
+      {
+       "id": "read",
+       "label": "Read the card"
+      },
+      {
+       "id": "cuda",
+       "label": "595-server, CUDA 13.4"
+      },
+      {
+       "id": "seg",
+       "label": "First segment: sm_89"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ub"
+      ],
+      [
+       "paul",
+       "run"
+      ],
+      [
+       "paul",
+       "lane"
+      ],
+      [
+       "script",
+       "read"
+      ],
+      [
+       "script",
+       "cuda"
+      ],
+      [
+       "planner",
+       "seg"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Install day, step by step",
+     "caption": "UML activity of Section VII: Ubuntu 26.04, the script over ssh, a reboot if it asks, the CUDA lane, the first segment.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Copal's boot menu",
+       "kind": "start"
+      },
+      {
+       "id": "ub",
+       "label": "Ubuntu 26.04 Server",
+       "kind": "action",
+       "sub": "third-party ticked"
+      },
+      {
+       "id": "sc",
+       "label": "cuda-node.sh",
+       "kind": "action",
+       "sub": "595-server, CUDA 13.4"
+      },
+      {
+       "id": "d",
+       "label": "Reboot?",
+       "kind": "decision"
+      },
+      {
+       "id": "rb",
+       "label": "Reboot",
+       "kind": "action"
+      },
+      {
+       "id": "lane",
+       "label": "Add saskatchewan-cuda",
+       "kind": "action",
+       "sub": "caps cuda"
+      },
+      {
+       "id": "seg",
+       "label": "First segment",
+       "kind": "action",
+       "sub": "card sm_89, CUDA 13"
+      },
+      {
+       "id": "e",
+       "label": "crucible on Ada",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "ub"
+      },
+      {
+       "from": "ub",
+       "to": "sc"
+      },
+      {
+       "from": "sc",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "rb",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "lane",
+       "label": "no"
+      },
+      {
+       "from": "rb",
+       "to": "lane"
+      },
+      {
+       "from": "lane",
+       "to": "seg"
+      },
+      {
+       "from": "seg",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "| Memory | `cudaMalloc`",
+   "done": "every CUDA name crucible uses, checked",
+   "next": "what ties crucible to a CUDA",
+   "icon": "search"
+  },
+  {
+   "after": "int khz = 0;",
+   "done": "the source: one call in 12 and 13",
+   "next": "the Makefile, which asks the card",
+   "icon": "code"
+  },
+  {
+   "after": "**Why not `nvcc -arch=native`?**",
+   "done": "the Makefile: CAP, ARCH and the guard",
+   "next": "the node script: 24.04 and 26.04",
+   "icon": "terminal"
+  },
+  {
+   "after": "- **It proves the build, not the run.**",
+   "done": "a Mac compiles for Ada, within limits",
+   "next": "ask the card, not the machine's name",
+   "icon": "laptop"
+  },
+  {
+   "after": "1. Install Ubuntu 26.04 Server",
+   "done": "install day's four steps",
+   "next": "what waits while saskatchewan is down",
+   "icon": "list"
+  }
+ ],
+ "update": "Later work kept this report's one source and its Makefile, and reached the Ada card by another road. Section VII's install day was not done. On 4 December, *Alpine CUDA Mode* and *Two Worlds on One Kernel* gave saskatchewan's RTX 4060 Ti CUDA under Copal's Alpine, the machine as it was: NVIDIA's open kernel module 595.45.04, which starts at Turing, and CUDA 12.9 in a sandbox of Ubuntu 24.04's glibc. The driver reports CUDA 13.2, but the toolkit is 12.9, the Pascal cards' own, and this report's Makefile read the card there: make which printed \"card sm_89, CUDA 12\", a pairing its guard allows, as calber's make CAP=89 had shown. The census anchor on the 4060 Ti matched boburner's GTX 1070 Ti on all 24 files, and a generation's play took a median of 21.9 s, against 52.6 s on whitewolf's GTX 1080. docs/plan.md (4 December) records the saskatchewan-cuda lane added at 22:47:39, its first segment compiled for sm_89 inside cuda-run. So the run this report waited for came on CUDA 12.9, not 13: no machine in the fleet runs CUDA 13, its build is still proved only in the container, and Ubuntu 26.04 with tools/cuda-node.sh stays the fallback."
 }

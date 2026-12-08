@@ -1,0 +1,809 @@
+[
+ {
+  "after": "| The new card | saskatchewan, 192.168.8.235",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The new card, read from /sys",
+    "caption": "saskatchewan's card was read from /sys, since Copal has no lspci names and no NVIDIA driver: a GeForce RTX 4060 Ti 16 GB, Ada, compute 8.9.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "PCI id 10de:2805"
+     },
+     {
+      "icon": "cross",
+      "label": "No lspci, no driver"
+     },
+     {
+      "icon": "search",
+      "label": "Read from /sys"
+     },
+     {
+      "icon": "check",
+      "label": "RTX 4060 Ti, 16 GB"
+     },
+     {
+      "icon": "star",
+      "label": "Ada,\ncompute 8.9"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The fleet's three Pascal cards",
+    "caption": "The fleet's cards: calber's GTX 1080 Ti, boburner's GTX 1070 Ti and whitewolf's, Pascal, compute 6.1, on Ubuntu 24.04, driver 580, CUDA 12.9.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "calber: GTX 1080 Ti"
+     },
+     {
+      "icon": "gpu",
+      "label": "boburner:\nGTX 1070 Ti"
+     },
+     {
+      "icon": "gpu",
+      "label": "whitewolf:\nPascal, 6.1"
+     },
+     {
+      "icon": "check",
+      "label": "24.04, 580,\nCUDA 12.9"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| The program | crucible, `src/crucible.cu` (696 lines)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "crucible: a loop on the card",
+    "caption": "crucible, 696 lines, is a self-learning loop entirely on the card, run by the fleet as island segments and built by make on the node.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "crucible.cu, 696 lines"
+     },
+     {
+      "icon": "loop",
+      "label": "A self-learning loop"
+     },
+     {
+      "icon": "gpu",
+      "label": "Entirely on the card"
+     },
+     {
+      "icon": "queue",
+      "label": "Run as island segments"
+     },
+     {
+      "icon": "terminal",
+      "label": "make on the node"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The Mac's CUDA 13 box",
+    "caption": "The Mac, Apple silicon with no NVIDIA GPU, ran NVIDIA's CUDA 13.0.1 development container for linux/arm64 under colima's Docker: release 13.0, V13.0.88.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "The Mac: arm64"
+     },
+     {
+      "icon": "cross",
+      "label": "No NVIDIA GPU"
+     },
+     {
+      "icon": "box",
+      "label": "colima's Docker"
+     },
+     {
+      "icon": "code",
+      "label": "CUDA 13.0.1 container"
+     },
+     {
+      "icon": "terminal",
+      "label": "nvcc V13.0.88"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Ubuntu 26.04 | `resolute`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How 26.04's packages were read",
+    "caption": "Ubuntu 26.04 was read from archive.ubuntu.com, since packages.ubuntu.com answered HTTP 500; NVIDIA's ubuntu2604 repository has CUDA 13.3 and 13.4, 13.4.3 the newest.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "packages site:\nHTTP 500"
+     },
+     {
+      "icon": "document",
+      "label": "Read the archive instead"
+     },
+     {
+      "icon": "box",
+      "label": "NVIDIA's ubuntu2604"
+     },
+     {
+      "icon": "star",
+      "label": "13.4.3, the newest"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Memory | `cudaMalloc` (8)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four kinds, all unchanged",
+    "caption": "Memory, timing, errors and sync, and occupancy: every name crucible uses there is unchanged in CUDA 13.",
+    "panels": [
+     {
+      "icon": "ram",
+      "label": "Memory: unchanged"
+     },
+     {
+      "icon": "clock",
+      "label": "Timing: unchanged"
+     },
+     {
+      "icon": "bug",
+      "label": "Errors and sync: unchanged"
+     },
+     {
+      "icon": "gear",
+      "label": "Occupancy: unchanged"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Device query | `cudaGetDeviceProperties`",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "The device query's fields",
+    "caption": "The device query reads name, major, minor, the SM count, the threads per SM, and clockRate, the one field CUDA 13.0 removed.",
+    "parts": [
+     {
+      "id": "q",
+      "label": "Device properties"
+     },
+     {
+      "id": "a",
+      "label": "name, major, minor"
+     },
+     {
+      "id": "b",
+      "label": "SMs, threads per SM"
+     },
+     {
+      "id": "c",
+      "label": "clockRate: removed"
+     }
+    ],
+    "links": [
+     {
+      "from": "q",
+      "to": "a"
+     },
+     {
+      "from": "q",
+      "to": "b"
+     },
+     {
+      "from": "q",
+      "to": "c"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Kernels, Thrust, and the build line",
+    "caption": "Kernels and Thrust are unchanged, under CCCL 3 and C++17; the build line, compute_61, is under the 7.5 that CUDA 13 builds for.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "Kernels: unchanged"
+     },
+     {
+      "icon": "check",
+      "label": "Thrust: CCCL 3, C++17"
+     },
+     {
+      "icon": "code",
+      "label": "Build: compute_61"
+     },
+     {
+      "icon": "cross",
+      "label": "CUDA 13 needs 7.5"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "So two things tie crucible to a CUDA and a card",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two ties, and what is untouched",
+    "caption": "Two things tie crucible to a CUDA and a card, one field and one line of the Makefile; neither is in the simulation, the net or the training.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "One field: clockRate"
+     },
+     {
+      "icon": "cross",
+      "label": "One Makefile line"
+     },
+     {
+      "icon": "check",
+      "label": "Not the simulation"
+     },
+     {
+      "icon": "check",
+      "label": "Not the net"
+     },
+     {
+      "icon": "check",
+      "label": "Not the training"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "CK(cudaDeviceGetAttribute(&khz, cudaDevAttrClockRate, 0));",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The clock, asked the new way",
+    "caption": "The source reads the clock as an attribute, not cudaDeviceProp::clockRate, so one source builds on the Pascal cards (12.9) and the Ada one (13).",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Field removed in 13"
+     },
+     {
+      "icon": "clock",
+      "label": "Clock as an attribute"
+     },
+     {
+      "icon": "check",
+      "label": "In 12 and 13"
+     },
+     {
+      "icon": "gpu",
+      "label": "Pascal 12.9, Ada 13"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| `CAP` | `nvidia-smi --query-gpu=compute_cap`",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "The Makefile's three parts",
+    "caption": "The Makefile reads CAP from nvidia-smi, makes ARCH from it in the same form as before, and guards CUDA 13 against a CAP under 75.",
+    "parts": [
+     {
+      "id": "smi",
+      "label": "nvidia-smi"
+     },
+     {
+      "id": "cap",
+      "label": "CAP: 61 or 89"
+     },
+     {
+      "id": "arch",
+      "label": "ARCH: sm_CAP"
+     },
+     {
+      "id": "guard",
+      "label": "Guard: 13 needs 75"
+     },
+     {
+      "id": "ver",
+      "label": "nvcc --version"
+     }
+    ],
+    "links": [
+     {
+      "from": "smi",
+      "to": "cap"
+     },
+     {
+      "from": "cap",
+      "to": "arch"
+     },
+     {
+      "from": "cap",
+      "to": "guard"
+     },
+     {
+      "from": "ver",
+      "to": "guard"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Where CAP comes from",
+    "caption": "CAP is what make CAP=89 names, else nvidia-smi's compute_cap of the first card, asked once, 6.1 read as 61; and 61 if nvidia-smi cannot say.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Named:\nmake CAP=89"
+     },
+     {
+      "icon": "search",
+      "label": "Else nvidia-smi, once"
+     },
+     {
+      "icon": "gpu",
+      "label": "6.1 read as 61"
+     },
+     {
+      "icon": "cross",
+      "label": "Silent: then 61"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`make which` prints what this machine would build",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What make which prints",
+    "caption": "make which prints what this machine would build: card sm_61, CUDA 12 at /usr/local/cuda/bin/nvcc, H=32, MINB=2.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "make which"
+     },
+     {
+      "icon": "gpu",
+      "label": "card sm_61"
+     },
+     {
+      "icon": "box",
+      "label": "CUDA 12, its nvcc"
+     },
+     {
+      "icon": "gear",
+      "label": "H=32, MINB=2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why not `nvcc -arch=native`?**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "nvcc -arch=native: silent",
+    "caption": "nvcc -arch=native also builds for the card present, but it says nothing about what it chose, and it cannot be checked before nvcc runs.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Builds for the card"
+     },
+     {
+      "icon": "check",
+      "label": "Used by the check"
+     },
+     {
+      "icon": "cross",
+      "label": "Silent about its choice"
+     },
+     {
+      "icon": "cross",
+      "label": "Unchecked before nvcc runs"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Explicit CAP: printed, overridden, guarded",
+    "caption": "The explicit CAP can be printed, overridden and guarded.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Printed: make which"
+     },
+     {
+      "icon": "wrench",
+      "label": "Overridden: CAP=89"
+     },
+     {
+      "icon": "shield",
+      "label": "Guarded:\n13 needs 75"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| NVIDIA's repository | `ubuntu2404`",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "One table, two releases",
+    "caption": "What differs between the two releases is one table: NVIDIA's repository, the keyring's pinned sha256, Ubuntu's module package and the defaults.",
+    "parts": [
+     {
+      "id": "sh",
+      "label": "cuda-node.sh"
+     },
+     {
+      "id": "r24",
+      "label": "24.04: ubuntu2404"
+     },
+     {
+      "id": "r26",
+      "label": "26.04: ubuntu2604"
+     },
+     {
+      "id": "key",
+      "label": "Keyring: sha256 pinned"
+     },
+     {
+      "id": "mod",
+      "label": "Module package"
+     }
+    ],
+    "links": [
+     {
+      "from": "sh",
+      "to": "r24"
+     },
+     {
+      "from": "sh",
+      "to": "r26"
+     },
+     {
+      "from": "sh",
+      "to": "key"
+     },
+     {
+      "from": "sh",
+      "to": "mod"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| default driver | `580-server`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Defaults, release by release",
+    "caption": "On 24.04 the defaults are 580-server and CUDA 12.9, for any card; on 26.04, 595-server and CUDA 13.4, for Turing or newer only.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "24.04: any card"
+     },
+     {
+      "icon": "box",
+      "label": "24.04: 580,\nCUDA 12.9"
+     },
+     {
+      "icon": "gpu",
+      "label": "26.04: Turing or newer"
+     },
+     {
+      "icon": "box",
+      "label": "26.04: 595,\nCUDA 13.4"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The card is read before there is a driver.**",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "The card, read before a driver",
+    "caption": "A device id below 10de:1e00, Turing's TU102, is Maxwell, Pascal or Volta: on 26.04 it stops the run before any install; on 24.04 it is held to 580 and CUDA 12.",
+    "states": [
+     {
+      "id": "r",
+      "label": "Device id read",
+      "initial": true
+     },
+     {
+      "id": "go",
+      "label": "1e00 or above: go",
+      "final": true
+     },
+     {
+      "id": "lo",
+      "label": "Below 1e00"
+     },
+     {
+      "id": "stop",
+      "label": "26.04: stop, say why",
+      "final": true
+     },
+     {
+      "id": "hold",
+      "label": "24.04: 580, CUDA 12",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "r",
+      "to": "go"
+     },
+     {
+      "from": "r",
+      "to": "lo"
+     },
+     {
+      "from": "lo",
+      "to": "stop"
+     },
+     {
+      "from": "lo",
+      "to": "hold"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| New source, card's own arch | calber",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "calber's run, through the attribute",
+    "caption": "On calber the new source built as before, 128 registers in play, and ran: GTX 1080 Ti, sm_61, 28 SMs, 1683 MHz, 11.7 GB with 11.2 free.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "GTX 1080 Ti, sm_61"
+     },
+     {
+      "icon": "cpu",
+      "label": "28 SMs"
+     },
+     {
+      "icon": "clock",
+      "label": "1683 MHz, by attribute"
+     },
+     {
+      "icon": "ram",
+      "label": "11.7 GB, 11.2 free"
+     },
+     {
+      "icon": "check",
+      "label": "128 registers, as before"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| **Old source on CUDA 13** |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "CUDA 13, in the container",
+    "caption": "In the container the old source failed at line 451 with the one predicted error, the new source built 3,059,040 bytes, and make CAP=61 stopped.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Old source: line 451"
+     },
+     {
+      "icon": "check",
+      "label": "One error, as predicted"
+     },
+     {
+      "icon": "check",
+      "label": "New:\n3,059,040 bytes"
+     },
+     {
+      "icon": "flag",
+      "label": "CAP=61: stopped"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| Card generation from PCI id | Mac, the script's own lines",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "PCI ids, keyring, bash -n",
+    "caption": "The script's own lines put 1b06 before Turing and 2184 and 2805 at Turing or newer; the 24.04 keyring still matched its pin; bash -n was clean.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "1b06: before Turing"
+     },
+     {
+      "icon": "check",
+      "label": "2184: Turing or newer"
+     },
+     {
+      "icon": "check",
+      "label": "2805: Turing or newer"
+     },
+     {
+      "icon": "key",
+      "label": "Keyring: still as pinned"
+     },
+     {
+      "icon": "check",
+      "label": "bash -n: clean"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Ask the card what it is, not the machine its name.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Ask the card, not the machine",
+    "caption": "The Makefile asks the driver and the node script reads the PCI id; neither names a machine, so a card added next year needs no edit.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Makefile asks the driver"
+     },
+     {
+      "icon": "search",
+      "label": "Script reads PCI id"
+     },
+     {
+      "icon": "cross",
+      "label": "Neither names a machine"
+     },
+     {
+      "icon": "gpu",
+      "label": "New card: no edit"
+     },
+     {
+      "icon": "queue",
+      "label": "Planner sends it everywhere"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The one pairing that cannot work stops with a sentence.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One pairing, stopped with a sentence",
+    "caption": "CUDA 13 on Pascal fails inside nvcc with an error that names neither the card nor the fix; the guard says both, in the Makefile and, earlier, the node script.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "CUDA 13 on Pascal"
+     },
+     {
+      "icon": "bug",
+      "label": "nvcc: architecture error"
+     },
+     {
+      "icon": "cross",
+      "label": "No card, no fix"
+     },
+     {
+      "icon": "flag",
+      "label": "Guard: card and fix"
+     },
+     {
+      "icon": "check",
+      "label": "Script, then Makefile"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the Ada card brings.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the Ada card brings",
+    "caption": "The Ada card brings 16 GB and more shared memory and registers per SM; a wider net, make H=48, fits, and anything larger is for crucible's numbers.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Ada: 16 GB"
+     },
+     {
+      "icon": "ram",
+      "label": "More shared memory"
+     },
+     {
+      "icon": "cpu",
+      "label": "More registers per SM"
+     },
+     {
+      "icon": "brain",
+      "label": "make H=48 fits"
+     },
+     {
+      "icon": "scale",
+      "label": "Larger: crucible's numbers decide"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "While it is down, saskatchewan's CPU lane",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "While saskatchewan is down",
+    "caption": "While it is down, saskatchewan's CPU lane, the fleet's largest, waits: the keeper marks it unreachable, and its running job goes back on the queue.",
+    "states": [
+     {
+      "id": "s0",
+      "label": "CPU lane running",
+      "initial": true
+     },
+     {
+      "id": "s1",
+      "label": "Down for install"
+     },
+     {
+      "id": "s2",
+      "label": "Keeper: unreachable"
+     },
+     {
+      "id": "s3",
+      "label": "Job back on queue",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "s0",
+      "to": "s1"
+     },
+     {
+      "from": "s1",
+      "to": "s2"
+     },
+     {
+      "from": "s2",
+      "to": "s3"
+     }
+    ]
+   }
+  ]
+ }
+]

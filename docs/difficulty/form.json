@@ -538,5 +538,768 @@
    }
   ],
   "simulation": "Both charts are the report's simulation, difficulty-sim.py, drawn again from the table above (Section V): trials drawn from the measured prior (true gains centered on −0.35 with a spread of 0.24, and 0.3% real finds at +0.6), each read through the planner's own stages with every bar lowered by the ease, a seed's swing of 4.9 and 5,250 seeds an hour. Fig. T1 is the gain a day, G = 24 × g ÷ I (Pass 3); Fig. T2 is the share of promotions truly worse, against a line at one in ten. Neither was run again for this page."
- }
+ },
+ "sections": [
+  {
+   "heading": "I. Objective",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four aims for a bar that lowers itself",
+     "caption": "Section I's four aims as a picture: a bar that finds its pace, stages 1.5 times apart, the strongest pace, and a guard.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "A bar that finds its pace"
+      },
+      {
+       "icon": "chart",
+       "label": "Stages 1.5×, not 2×"
+      },
+      {
+       "icon": "target",
+       "label": "The strongest pace"
+      },
+      {
+       "icon": "shield",
+       "label": "A guard against the worse"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "How fast the read-on stages grow",
+     "caption": "The second aim in numbers: the stages doubled at each step, Paul asked for 1.2 or 1.6 times, and they now grow 1.5 times.",
+     "unit": "×",
+     "bars": [
+      {
+       "label": "before: double",
+       "value": 2.0
+      },
+      {
+       "label": "Paul: 1.6×",
+       "value": 1.6
+      },
+      {
+       "label": "Paul: 1.2×",
+       "value": 1.2
+      },
+      {
+       "label": "now",
+       "value": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Materials",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The materials, and what each hands the next",
+     "caption": "UML components of Section II: the queue sends census jobs to seven machines, and the trials they read feed the tests and the simulation.",
+     "system": "the queue and the fleet",
+     "parts": [
+      {
+       "id": "queue",
+       "label": "grove, on the Mac",
+       "sub": "keeper pid 96898"
+      },
+      {
+       "id": "mach",
+       "label": "seven CPU machines",
+       "sub": "5,250 seeds an hour"
+      },
+      {
+       "id": "trials",
+       "label": "1,221 trials",
+       "sub": "37 held out twice"
+      },
+      {
+       "id": "tests",
+       "label": "the brain's tests",
+       "sub": "109, nine families"
+      },
+      {
+       "id": "sim",
+       "label": "difficulty-sim.py",
+       "sub": "pure Python"
+      }
+     ],
+     "links": [
+      {
+       "from": "queue",
+       "to": "mach",
+       "label": "jobs"
+      },
+      {
+       "from": "mach",
+       "to": "trials",
+       "label": "reads"
+      },
+      {
+       "from": "trials",
+       "to": "tests",
+       "label": "a candidate"
+      },
+      {
+       "from": "trials",
+       "to": "sim",
+       "label": "the prior"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Who read the census seeds",
+     "caption": "The rate in Section II: 5,250 census seeds an hour over the last day, and each machine's share of them.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "saskatchewan",
+       "value": 30
+      },
+      {
+       "label": "boburner",
+       "value": 21
+      },
+      {
+       "label": "the Mac",
+       "value": 15
+      },
+      {
+       "label": "calber",
+       "value": 14
+      },
+      {
+       "label": "whitewolf",
+       "value": 9
+      },
+      {
+       "label": "columbia",
+       "value": 8
+      },
+      {
+       "label": "nasser",
+       "value": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Method: the difficulty, the stages, the anchor",
+   "after": "The held-out reads' z is the bar that matters most.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What the ease lowers, and what it does not",
+     "caption": "UML components of Section III: the ease lowers every measured bar together; the tests and the families gauntlet are pass or fail.",
+     "system": "the planner's bars",
+     "parts": [
+      {
+       "id": "ease",
+       "label": "the ease",
+       "sub": "ease(), one number"
+      },
+      {
+       "id": "stage",
+       "label": "read-on stages",
+       "sub": "z 0.5 at 55 seeds"
+      },
+      {
+       "id": "pass",
+       "label": "the pass bar",
+       "sub": "z 2.0 at 418 seeds"
+      },
+      {
+       "id": "held",
+       "label": "held-out reads",
+       "sub": "z 3.0, pooled"
+      },
+      {
+       "id": "tests",
+       "label": "the brain's tests",
+       "sub": "pass or fail"
+      },
+      {
+       "id": "fam",
+       "label": "families gauntlet",
+       "sub": "pass or fail"
+      }
+     ],
+     "links": [
+      {
+       "from": "ease",
+       "to": "stage",
+       "label": "less e"
+      },
+      {
+       "from": "ease",
+       "to": "pass",
+       "label": "less e"
+      },
+      {
+       "from": "ease",
+       "to": "held",
+       "label": "less e"
+      },
+      {
+       "from": "held",
+       "to": "tests",
+       "label": "a candidate"
+      },
+      {
+       "from": "tests",
+       "to": "fam"
+      }
+     ],
+     "note": "The tests and the families are not lowered: pass or fail, not a measure."
+    }
+   ]
+  },
+  {
+   "heading": "III. Method: the difficulty, the stages, the anchor",
+   "after": "- **Rising.** For one target interval",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The ease, as a state machine",
+     "caption": "UML state machine of the ease: it holds for one interval, rises to the floor, and a promotion that comes early lowers it.",
+     "states": [
+      {
+       "id": "hold",
+       "label": "Holding",
+       "initial": true
+      },
+      {
+       "id": "rise",
+       "label": "Rising to the floor"
+      },
+      {
+       "id": "low",
+       "label": "Lowered"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "hold",
+       "to": "rise",
+       "label": "an interval, none"
+      },
+      {
+       "from": "rise",
+       "to": "hold",
+       "label": "a late promotion"
+      },
+      {
+       "from": "hold",
+       "to": "low",
+       "label": "an early one"
+      },
+      {
+       "from": "low",
+       "to": "hold",
+       "label": "holds again"
+      }
+     ],
+     "formulas": [
+      [
+       "e ← e − 0.5 × log₂(T ÷ t)",
+       "a promotion t after the last, t < T"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Measuring the trials",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three measures of one prior",
+     "caption": "Section IV as a picture: the prior was measured three times; the dropped trials ran low, every first census too wide, the held-out reads held.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "1. Dropped only: too low"
+      },
+      {
+       "icon": "search",
+       "label": "2. First censuses: too wide"
+      },
+      {
+       "icon": "target",
+       "label": "3. Held out: the measure"
+      },
+      {
+       "icon": "chart",
+       "label": "Section V uses the third"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Measuring the trials",
+   "after": "**Third, held to the held-out reads",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "From first reads to the measured prior",
+     "caption": "UML activity of the third measure: first reads near z 2.3 averaged minus 0.10 held out, a true spread of 0.24, with a thin tail of finds.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "",
+       "kind": "start"
+      },
+      {
+       "id": "first",
+       "label": "First reads near z 2.3",
+       "kind": "action"
+      },
+      {
+       "id": "held",
+       "label": "Held out: −0.10",
+       "sub": "fresh seeds",
+       "kind": "action"
+      },
+      {
+       "id": "shrink",
+       "label": "Spread about 0.24",
+       "sub": "shrinkage",
+       "kind": "action"
+      },
+      {
+       "id": "tail",
+       "label": "Plus 0.3% finds",
+       "sub": "at +0.6",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "first"
+      },
+      {
+       "from": "first",
+       "to": "held"
+      },
+      {
+       "from": "held",
+       "to": "shrink"
+      },
+      {
+       "from": "shrink",
+       "to": "tail"
+      },
+      {
+       "from": "tail",
+       "to": "e"
+      }
+     ],
+     "note": "With this prior: one promotion every 16 hours at ease 0."
+    }
+   ]
+  },
+  {
+   "heading": "V. Results",
+   "after": "| 0 | 16 h | +0.57 | 0% | +0.9 |",
+   "diagrams": [
+    {
+     "kind": "line",
+     "title": "Each promotion's true gain, by ease",
+     "caption": "The results table's middle column: each promotion's true gain falls from 0.57 at an ease of 0 to minus 0.09 at an ease of 4.",
+     "x_label": "ease",
+     "y_label": "true gain of each",
+     "series": [
+      {
+       "label": "measured prior",
+       "points": [
+        [
+         0,
+         0.57
+        ],
+        [
+         1,
+         0.41
+        ],
+        [
+         1.5,
+         0.29
+        ],
+        [
+         2,
+         0.18
+        ],
+        [
+         3,
+         0.02
+        ],
+        [
+         4,
+         -0.09
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Results",
+   "after": "weights::tests::default_weights_are_todays_constants",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why neither promoted: main was red",
+     "caption": "Why neither promoted: the promotion had committed the weights file alone, main failed one test of 109, and two failures paused auto mode.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Commit: weights.rs alone"
+      },
+      {
+       "icon": "cross",
+       "label": "tactics.rs left behind"
+      },
+      {
+       "icon": "bug",
+       "label": "Main fails: 108 of 109"
+      },
+      {
+       "icon": "lock",
+       "label": "Two failures pause auto"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Discussion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A block is valid; a promotion is a claim",
+     "caption": "Why a target pace is the wrong thing to fix: a block is valid by construction, a promotion is a measurement, so aim at the gain a day.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "A block: valid by construction"
+      },
+      {
+       "icon": "scale",
+       "label": "A promotion: a measurement"
+      },
+      {
+       "icon": "dice",
+       "label": "Past the peak: noise"
+      },
+      {
+       "icon": "target",
+       "label": "Aim at the gain a day"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Discussion",
+   "after": "- Each promotion makes every trial in flight",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the simulation leaves out",
+     "caption": "What the simulation leaves out: reads dropped at each promotion, a prior that moves, and trials near one fit that are not independent.",
+     "panels": [
+      {
+       "icon": "queue",
+       "label": "Reads in flight dropped"
+      },
+      {
+       "icon": "loop",
+       "label": "The prior moves"
+      },
+      {
+       "icon": "dna",
+       "label": "Trials near one fit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. What to watch",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What to watch, and who writes it",
+     "caption": "UML use cases of Section VII: a person reads Health's difficulty line and the anchor trials, runs the simulation again, and changes two values together.",
+     "system": "what to watch",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "sim",
+       "label": "difficulty-sim.py QUEUE"
+      },
+      {
+       "id": "vals",
+       "label": "EASE_MAX, PROMOTE_EVERY"
+      },
+      {
+       "id": "health",
+       "label": "Health's difficulty line"
+      },
+      {
+       "id": "anchor",
+       "label": "The anchor trials"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "health"
+      ],
+      [
+       "person",
+       "anchor"
+      ],
+      [
+       "person",
+       "sim"
+      ],
+      [
+       "person",
+       "vals"
+      ],
+      [
+       "planner",
+       "health"
+      ],
+      [
+       "planner",
+       "anchor"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Health's difficulty line",
+     "caption": "UML state machine of Health's difficulty line: it turns amber at the floor when no promotion comes in twice the target time.",
+     "states": [
+      {
+       "id": "easing",
+       "label": "Easing",
+       "initial": true
+      },
+      {
+       "id": "floor",
+       "label": "At the floor"
+      },
+      {
+       "id": "amber",
+       "label": "Amber"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "easing",
+       "to": "floor",
+       "label": "no promotion"
+      },
+      {
+       "from": "floor",
+       "to": "amber",
+       "label": "none in twice T"
+      },
+      {
+       "from": "amber",
+       "to": "easing",
+       "label": "a promotion"
+      }
+     ],
+     "note": "A promotion in any state: the ease holds, then eases again."
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Addendum, the same evening",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The same evening: one every 2.5 hours",
+     "caption": "The evening's change: with w1266 promoted, Paul set one promotion every 2.5 hours, the pace of ease 2, and the anchor reads stand guard.",
+     "panels": [
+      {
+       "icon": "trophy",
+       "label": "w1266 promoted"
+      },
+      {
+       "icon": "clock",
+       "label": "Aim: one every 2.5 h"
+      },
+      {
+       "icon": "gear",
+       "label": "EASE_MAX 2.0"
+      },
+      {
+       "icon": "dice",
+       "label": "One in five may be worse"
+      },
+      {
+       "icon": "shield",
+       "label": "The anchor reads guard"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "What a new generation carries over",
+     "caption": "UML activity of a new generation: the search moves to the new commit at once, older finds are read again, and stale builds are skipped.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "",
+       "kind": "start"
+      },
+      {
+       "id": "move",
+       "label": "Search moves at once",
+       "sub": "to the new commit",
+       "kind": "action"
+      },
+      {
+       "id": "again",
+       "label": "Older finds read again",
+       "kind": "action"
+      },
+      {
+       "id": "skip",
+       "label": "Stale builds skipped",
+       "sub": "calber had three",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "move"
+      },
+      {
+       "from": "move",
+       "to": "again"
+      },
+      {
+       "from": "again",
+       "to": "skip"
+      },
+      {
+       "from": "skip",
+       "to": "e"
+      }
+     ],
+     "note": "Only what was found carries over to a new generation."
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "The difficulty is built and live.",
+   "done": "what Paul asked for, and what was built",
+   "next": "why 20 minutes was not adopted",
+   "icon": "clock"
+  },
+  {
+   "after": "This is a block's difficulty turned around.",
+   "done": "how the ease rises and falls",
+   "next": "the stages, now 1.5× apart",
+   "icon": "chart"
+  },
+  {
+   "after": "**The held-out reads, pooled.** Before this",
+   "done": "the stages, and two reads pooled as one",
+   "next": "the anchor, which undoes a worse promotion",
+   "icon": "loop"
+  },
+  {
+   "after": "The reads spread by 0.81 against an error of 0.68",
+   "done": "every first read: a prior too wide",
+   "next": "the held-out reads set the prior",
+   "icon": "target"
+  },
+  {
+   "after": "**Twenty minutes is past what the trials hold.**",
+   "done": "what each ease buys",
+   "next": "the floor, under four priors",
+   "icon": "scale"
+  },
+  {
+   "after": "The old rule lost w1198 and w1266.",
+   "done": "two real finds, kept by pooling",
+   "next": "why neither promoted: main was red",
+   "icon": "bug"
+  },
+  {
+   "after": "w1198 also failed `the_square_law`",
+   "done": "main repaired, and the promotion mended",
+   "next": "the controller, and the live queue",
+   "icon": "gear"
+  },
+  {
+   "after": "**A measurement is only as good as what it is held to.**",
+   "done": "a measurement held to fresh seeds",
+   "next": "what the simulation leaves out",
+   "icon": "list"
+  },
+  {
+   "after": "**More machines.**",
+   "done": "more machines, the same best ease",
+   "next": "what is still open",
+   "icon": "wrench"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "about two a day.",
+   "note": "One promotion every 16 hours is 24 ÷ 16 = 1.5 a day, not about two. The report gives the fleet's record as one set of weights promoted in a day (the Abstract) and two found in a day (above), and Section VI calls the pace at ease 0 one promotion a day."
+  },
+  {
+   "find": "reaches 72% of it.",
+   "note": "Under the narrow prior with no finds, the best gain is +1.2 a day, at ease 2, and 1.5 gives +0.9: 0.9 ÷ 1.2 is 75%, not 72%."
+  },
+  {
+   "find": "and lets 11–21% of promotions through truly worse.",
+   "note": "By the table above, ease 2 also comes within 0.2 a day of the best gain under the 0.30 prior (+3.6 against +3.7) and under the measured prior (+1.9 against +2.0, where 1.5 gives +1.8). What sets 2 apart is its truly worse share, 11–21% against 3–10% at 1.5."
+  },
+  {
+   "find": "| 10.6 h | promotion 36 minutes later |",
+   "note": "Section III names a target interval of 4 hours, but these numbers fit 2.5 hours. Holding for 2.5 hours and then rising 1 for each further 2.5 gives (3 − 2.5) ÷ 2.5 = 0.2 at 3 hours, 1.0 at 5 and 2.0 at 7.5; and a promotion 36 minutes after the last, about two halvings of 150 minutes (150 ÷ 36 is about 4.2), lowers it by about 1.0. With 4 hours the ease would still be 0 at 3 hours, 0.25 at 5 and about 0.9 at 7.5, and the same promotion, 240 ÷ 36 is about 6.7, would lower it by about 1.4."
+  }
+ ],
+ "update": "Later work changed the difficulty. On 1 November, *The Whole Line* moved every number that sets it into values a person can change on the Values page, refitted the prior to that week's game, and set the ease at 2.6, a held-out z of 0.40, under a ceiling of 2.75; *The Double Report*, the same day, records an anchor read that undid four generations on noise, after which an anchor must clear the proof's z of 3. On 13 November, *Always Forward* found that the line had not gained since 6 November: a seed now swings 8.1 a seat, not the 4.9 the stages were tuned for, and a lower bar kept the pace while it emptied the promotions. The same day, *Old Decisions, Reopened* set the ease's ceiling and its value to 0.5, a held-out bar of z 2.5, so the ease no longer moves; made the first read 150 seeds instead of 55; and replaced the anchor reads with the yardstick."
 }

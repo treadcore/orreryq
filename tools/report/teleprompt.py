@@ -282,7 +282,10 @@ ZOOM, XF, HOLD = 0.9, 0.3, 0.4  # the zoom in and out; the crossfade to the film
 
 def film_said(cap):
     """A film's caption as said before it plays: what the page says of it, less what is true only on the page."""
-    return re.sub(r"\s*\((?:no sound|silent)[^)]*\)", "", " ".join(cap.split()))
+    cap = re.sub(r"\s*\((?:no sound|silent)[^)]*\)", "", " ".join(cap.split()))
+    # said as every other caption is (7 December: a zoomed diagram's caption went to the voice with its ×, − and
+    # file names as written)
+    return said({"tag": "FIGCAPTION", "text": cap, "refs": False, "mast": False, "cls": "", "rows": None}) if cap else ""
 
 
 def spoken_timeline(tl, reads, vid, scratch, base, vtab=None, vfig=None):

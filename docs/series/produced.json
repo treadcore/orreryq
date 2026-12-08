@@ -1,11 +1,8 @@
 {
  "appkit-gui": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/appkit-gui/appkit-gui-sheet.png",
-   "text": "appkit-gui-read-along.mp4: ok\n        63:31, 1280x720 at 15 frames a second, h264 yuv420p, 161.3 MB, 338 kbit/s\n        contact sheet, a frame every 127.1 s: /Users/user/code/orrery/output/youtube/appkit-gui/appkit-gui-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-07 19:45",
    "mb": 161.3,
    "path": "output/youtube/appkit-gui/appkit-gui-read-along.mp4",
@@ -13,21 +10,9 @@
    "said": "/Users/user/code/orrery/output/youtube/appkit-gui/appkit-gui-read-along.mp4: 63:30, 35 films played, 157501 KB (the page 93013 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 251 blocks spoken, latest 0.00s late)",
    "seconds": 3811.7
   },
-  "film_before": {
-   "made": "2026-12-07 18:20",
-   "mb": 167.3,
-   "path": "output/youtube/appkit-gui/appkit-gui-read-along.mp4",
-   "render_s": 701,
-   "said": "/Users/user/code/orrery/output/youtube/appkit-gui/appkit-gui-read-along.mp4: 70:03, 35 films played, 163392 KB (the page 71802 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 251 blocks spoken, latest 0.00s late)",
-   "seconds": 4204.5
-  },
   "film_error": null,
   "film_tried": null,
-  "hear": {
-   "lines_over": 59,
-   "text": "voice: heard 251 lines, 15.4% of words wrong overall; 59 lines over 25%\n  1600.0% at  981.4s  said: materials\n                       heard: returns results materials are measured discovered medium value butterfly player yollette terrace head his lobster ekrail cannon\n  325.0% at 2438.1s  said: settitle setacceptsmousemovedevents setreleasedwhenclosed no\n                       heard: sit riddle set except smouser move at evinth set released one closed note\n  250.0% at 2390.2s  said: objc autoreleasepoolpush objc autoreleasepoolpop\n                       heard: abhijk auto release bull push abhijk auto release bull pop\n  200.0% at 2429.9s  said: finishlaunching\n                       heard: finish launching\n  200.0% at 2420.7s  said: sharedapplication\n                       heard: shared application\n  183.3% at 2432.2s  said: nswindow alloc initwithcontentrect stylemask backing defer\n                       heard: an s window alok in a knit with contantect style mask backing defer\n  166.7% at 3673.2s  said: apple core graphics cgimagecreate cgdataprovidercreatewithdata cgbitmapinfo\n                       heard: apple core graphics seagumitrate cg data proveder create with date cg bitmap info\n  125.0% at 1831.7s  said: mouse moved nseventtypemousemoved five it needs setacceptsmousemovedevents yes\n                       heard: mouse movedy seven tight mouse removed five it needs set accepts mouse removed evidence yes\n  100.0% at 3763.6s  said: src draw dot rs\n                     ",
-   "wrong_pct": 15.4
-  },
+  "hear": null,
   "lines": {
    "blocks": 216,
    "films": 35,
@@ -35,8 +20,8 @@
    "words": 4898
   },
   "page": "orrery/docs/appkit-gui-lab-report.html",
-  "page_built": "2026-12-07 19:35",
-  "ready": "2026-12-07 19:34"
+  "page_built": "2026-12-07 20:59",
+  "ready": true
  },
  "copal-machines": {
   "check": {
@@ -69,15 +54,34 @@
   "ready": "2026-12-07 19:15"
  },
  "cuda-hybrid": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/cuda-hybrid/cuda-hybrid-sheet.png",
+   "text": "cuda-hybrid-read-along.mp4: ok\n        43:03, 1280x720 at 15 frames a second, h264 yuv420p, 107.2 MB, 332 kbit/s\n        contact sheet, a frame every 86.1 s: /Users/user/code/orrery/output/youtube/cuda-hybrid/cuda-hybrid-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 20:50",
+   "mb": 107.2,
+   "path": "output/youtube/cuda-hybrid/cuda-hybrid-read-along.mp4",
+   "render_s": 401,
+   "said": "/Users/user/code/orrery/output/youtube/cuda-hybrid/cuda-hybrid-read-along.mp4: 43:02, 22 films played, 104677 KB (the page 33311 px, 180 words a minute, read by tinyvoca:sf1 (tables kokoro:am_michael, figures kitten:expr-voice-2-f): 103 blocks spoken, latest 0.00s late)",
+   "seconds": 2583.1
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 13,
+   "text": "voice: heard 103 lines, 13.6% of words wrong overall; 13 lines over 25%\n   93.8% at 2537.7s  said: nvidia kooda features archive kooda thirteen zero deprecated fields removed from cudadeviceprop clockrate to cudadevicegetattribute cudadevattrclockrate\n                       heard: nvidia kuda features archive kuda thirteen zero depricated fields removed from kuda devicepro clock rate to kuda device get attribute kuda devater clock rate\n   76.9% at 1196.6s  said: memory names uses cudamalloc eight cudamallocmanaged one cudamemcpy eleven with hosttodevice devicetohost devicetodevice cudamemset two cudamemgetinfo one in kooda thirteen unchanged timing names uses cudaeventcreate cudaeventrecord cudaeventsynchronize cudaeventelapsedtime in kooda thirteen unchanged errors sync names uses cudagetlasterror cudageterrorstring cudadevicesynchronize cudasuccess cudaerror in kooda thirteen unchanged occupancy names uses cudafuncgetattributes cudaoccupancymaxactiveblockspermultiprocessor in kooda thirteen unchanged device query names uses cudagetdeviceproperties reading name major minor multiprocessorcount maxthreadspermultiprocessor clockrate in kooda thirteen clockrate removed in thirteen zero the rest unchanged in kernels names uses atomicadd nine syncthreads two launch bounds two hundred fifty six minb shared memory for two nets in kooda thirteen unchanged thrust names uses device ptr sequence sort by key with greater float reduce in kooda thirteen unchanged cccl three built under std",
+   "wrong_pct": 13.6
+  },
   "lines": {
-   "blocks": 69,
-   "films": 8,
-   "spoken": 67,
-   "words": 3234
+   "blocks": 70,
+   "films": 22,
+   "spoken": 68,
+   "words": 3446
   },
   "page": "orrery/docs/cuda-hybrid-lab-report.html",
-  "page_built": "2026-12-07 16:20",
-  "ready": null
+  "page_built": "2026-12-07 20:43",
+  "ready": true
  },
  "cuda-node": {
   "check": {
@@ -119,13 +123,14 @@
  },
  "difficulty": {
   "lines": {
-   "blocks": 98,
-   "films": 8,
-   "spoken": 96,
-   "words": 4593
+   "blocks": 100,
+   "films": 24,
+   "spoken": 98,
+   "words": 5026
   },
   "page": "orrery/docs/difficulty-lab-report.html",
-  "page_built": "2026-12-07 16:32"
+  "page_built": "2026-12-07 20:57",
+  "ready": true
  },
  "endless": {
   "film": {
@@ -265,12 +270,9 @@
   "ready": "2026-12-07 19:19"
  },
  "storage": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/storage/storage-sheet.png",
-   "text": "storage-read-along.mp4: ok\n        46:11, 1280x720 at 15 frames a second, h264 yuv420p, 113.2 MB, 327 kbit/s\n        contact sheet, a frame every 92.4 s: /Users/user/code/orrery/output/youtube/storage/storage-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-07 20:21",
    "mb": 113.2,
    "path": "output/youtube/storage/storage-read-along.mp4",
@@ -278,20 +280,8 @@
    "said": "/Users/user/code/orrery/output/youtube/storage/storage-read-along.mp4: 46:10, 25 films played, 110505 KB (the page 49705 px, 180 words a minute, read by tinyvoca:sm3 (tables kokoro:af_heart, figures tinyvoca:nm2): 165 blocks spoken, latest 0.00s late)",
    "seconds": 2771.7
   },
-  "film_before": {
-   "made": "2026-12-07 17:23",
-   "mb": 112.9,
-   "path": "output/youtube/storage/storage-read-along.mp4",
-   "render_s": 686,
-   "said": "/Users/user/code/orrery/output/youtube/storage/storage-read-along.mp4: 48:22, 25 films played, 110270 KB (the page 38267 px, 180 words a minute, read by tinyvoca:sm3 (tables kokoro:af_heart, figures tinyvoca:nm2): 165 blocks spoken, latest 0.00s late)",
-   "seconds": 2904.0
-  },
   "film_error": null,
-  "hear": {
-   "lines_over": 32,
-   "text": "voice: heard 165 lines, 15.5% of words wrong overall; 32 lines over 25%\n   75.0% at 1910.4s  said: nfs nfs four vers equals four two nconnect equals eight hardnoatime netdev\n                       heard: fs nfs four vs four two connect equals eight hard noa time net def\n   75.0% at 1799.8s  said: tools storage dot py\n                       heard: toolsstorage py\n   57.1% at   43.7s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   52.5% at 1129.9s  said: jaguaribe has eight unclaimed disks six two terabytes sas drives two four hundred eighty gigabytes ssds hold partitions but nothing mounted they are the largest pool of free capacity twelve terabytes raw on hdd zero ninety six terabytes on ssd\n                       heard: jagrib has eight unclaimed disks six two terabytes of saas drives two four hundred eighty gigabytes ssds hold partitions but nothing mounted they are the largest pool of free capacity twelve terabytes raw on hdd zero ninety six terabytes on ssd saas drives two terabytes on ssd saas drives two terabytes on ssd saas drives two terabytes on ssd\n   51.7% at  331.4s  said: nine machines forty five disks twenty ceph candidates among them twelve disks in two btrfs pools that are not mounted calbers six sata ssds whitewolfs six one terabyte drives\n                       heard: nine machines forty five discs twenty sef candidates among them twelve discs tube tefs pools that are not mounted with culbers six s ada",
-   "wrong_pct": 15.5
-  },
+  "hear": null,
   "lines": {
    "blocks": 125,
    "films": 25,
@@ -300,7 +290,7 @@
   },
   "page": "orrery/docs/storage-lab-report.html",
   "page_built": "2026-12-07 20:16",
-  "ready": "2026-12-07 19:10"
+  "ready": true
  },
  "the-net": {
   "lines": {

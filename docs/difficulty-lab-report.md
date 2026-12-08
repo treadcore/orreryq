@@ -27,6 +27,12 @@ treadcore `d7e8c09`.
 
 <!-- /form:front -->
 
+<!-- form:update -->
+
+**Update, 7 December 2026.** Later work changed the difficulty. On 1 November, *The Whole Line* moved every number that sets it into values a person can change on the Values page, refitted the prior to that week's game, and set the ease at 2.6, a held-out z of 0.40, under a ceiling of 2.75; *The Double Report*, the same day, records an anchor read that undid four generations on noise, after which an anchor must clear the proof's z of 3. On 13 November, *Always Forward* found that the line had not gained since 6 November: a seed now swings 8.1 a seat, not the 4.9 the stages were tuned for, and a lower bar kept the pace while it emptied the promotions. The same day, *Old Decisions, Reopened* set the ease's ceiling and its value to 0.5, a held-out bar of z 2.5, so the ease no longer moves; made the first read 150 seeds instead of 55; and replaced the anchor reads with the yardstick.
+
+<!-- /form:update -->
+
 **Abstract.** The fleet promoted one set of weights in a day. Paul asked for "something
 like a block height difficulty": a bar that lowers itself until promotions
 come at a set pace, "a promotion every 20 minutes on average", with read-on
@@ -39,6 +45,12 @@ when one comes early, as a block's difficulty does. The stages now grow
 1.5×. After each promotion, an *anchor read* plays today's defaults against
 those from three promotions back, so a promotion that made things worse is
 undone by the same machinery that made it.
+
+<!-- form:b1 -->
+
+!html(difficulty/form/b1.html)
+
+<!-- /form:b1 -->
 
 The pace of 20 minutes was not adopted. A simulation, fitted to what the
 fleet's own trials measure, shows why:
@@ -79,6 +91,12 @@ Three things were found on the way, and fixed:
 
 ## I. Objective
 
+<!-- form:map1 -->
+
+!html(difficulty/form/map1.html)
+
+<!-- /form:map1 -->
+
 1. Make the bar for a promotion adjust itself toward a target pace.
 2. Make the read-on stages grow by about 1.5× instead of 2×.
 3. Find the pace that makes the brain strongest, and say what 20 minutes
@@ -86,7 +104,19 @@ Three things were found on the way, and fixed:
 4. Guard against the promotions a lower bar lets through that are truly
    worse.
 
+<!-- form:s1 -->
+
+!html(difficulty/form/s1.html)
+
+<!-- /form:s1 -->
+
 ## II. Materials
+
+<!-- form:map2 -->
+
+!html(difficulty/form/map2.html)
+
+<!-- /form:map2 -->
 
 | Item | Detail |
 | --- | --- |
@@ -97,7 +127,19 @@ Three things were found on the way, and fixed:
 | The brain's tests | `cargo test -p treadcore-brain --release`, 109 tests, and the families gauntlet (nine families, each with a floor) |
 | The simulation | `tools/plans/difficulty-sim.py`, pure Python, imports the planner's own `SEQ`, `HELD_Z` and `EASE_MAX` |
 
+<!-- form:s2 -->
+
+!html(difficulty/form/s2.html)
+
+<!-- /form:s2 -->
+
 ## III. Method: the difficulty, the stages, the anchor
+
+<!-- form:map3 -->
+
+!html(difficulty/form/map3.html)
+
+<!-- /form:map3 -->
 
 **The ease.** Every bar is lowered together by one number, in errors:
 
@@ -107,9 +149,21 @@ Three things were found on the way, and fixed:
 | pass after 418 seeds | z 2.0 | z 0.5 |
 | the held-out reads, pooled (800 seeds) | z 3.0 | z 1.5 |
 
+<!-- form:g1 -->
+
+!html(difficulty/form/g1.html)
+
+<!-- /form:g1 -->
+
 The held-out reads' z is the bar that matters most. The families gauntlet
 and the brain's tests are not lowered: they are pass or fail, not a
 measure.
+
+<!-- form:s3 -->
+
+!html(difficulty/form/s3.html)
+
+<!-- /form:s3 -->
 
 **How it adjusts.** The rule (`ease()`, state `difficulty`):
 
@@ -126,9 +180,27 @@ measure.
   last promotion a day earlier. So it eases in over hours rather than
   jumping to the floor.
 
+<!-- form:s4 -->
+
+!html(difficulty/form/s4.html)
+
+<!-- /form:s4 -->
+
 This is a block's difficulty turned around. A block chain lowers the work
 when blocks come slowly. Here the bar lowers when promotions come slowly,
 and rises again when they come fast.
+
+<!-- form:g2 -->
+
+!html(difficulty/form/g2.html)
+
+<!-- /form:g2 -->
+
+<!-- form:b2 -->
+
+!html(difficulty/form/b2.html)
+
+<!-- /form:b2 -->
 
 **The stages.** A trial is read on until it is decided (Fishtest's
 sequential test, as in `12347ca`). The stages now grow 1.5× instead of 2×:
@@ -142,8 +214,20 @@ sequential test, as in `12347ca`). The stages now grow 1.5× instead of 2×:
 | 275 | 1.7 | 2.6 |
 | 418 | — | 2.0 |
 
+<!-- form:g3 -->
+
+!html(difficulty/form/g3.html)
+
+<!-- /form:g3 -->
+
 (Each bar less the ease.) Trials already partway through moved onto the
 nearest stage. A few of them got one small top-up read of 14 seeds.
+
+<!-- form:g4 -->
+
+!html(difficulty/form/g4.html)
+
+<!-- /form:g4 -->
 
 **The held-out reads, pooled.** Before this, each held-out read of 400 seeds
 had to pass alone, at about +0.55. A trial truly +0.6 better cleared both
@@ -151,6 +235,18 @@ about one time in three. Pooled, the two reads are one read of 800 seeds
 (`held_pass`). Against a trial no better, the pooled rule at z 3 is about as
 strict as the old one (a false pass one time in 750, against one in 2,000).
 A trial +0.6 passes six times in ten instead of one in three.
+
+<!-- form:g5 -->
+
+!html(difficulty/form/g5.html)
+
+<!-- /form:g5 -->
+
+<!-- form:b3 -->
+
+!html(difficulty/form/b3.html)
+
+<!-- /form:b3 -->
 
 **The anchor.** A lower bar lets some truly worse promotions through. Once a
 promotion is built on its machines, `anchor_trial()` takes the defaults from
@@ -161,11 +257,29 @@ decides a revert: the revert is a promotion, with the same tests and
 families. The first anchor, w1374, plays the defaults from before w0034
 against today's.
 
+<!-- form:g6 -->
+
+!html(difficulty/form/g6.html)
+
+<!-- /form:g6 -->
+
 ## IV. Measuring the trials
+
+<!-- form:map4 -->
+
+!html(difficulty/form/map4.html)
+
+<!-- /form:map4 -->
 
 Everything in Section V depends on one input: how the trials' true gains
 are spread. That input was measured three times, and the first two were
 wrong.
+
+<!-- form:s5 -->
+
+!html(difficulty/form/s5.html)
+
+<!-- /form:s5 -->
 
 **First, the dropped trials only: N(−0.54, 0.22), biased.** I took the
 trials read only once, at 55 seeds. Those are the ones the read on dropped,
@@ -173,6 +287,12 @@ which are the worst. A narrow, low prior makes every bar look worse than it
 is. I had also rounded this to N(−0.45, 0.30) for the first table I showed,
 which happened to land near the truth by accident, and the floor of 2 came
 from that table.
+
+<!-- form:g7 -->
+
+!html(difficulty/form/g7.html)
+
+<!-- /form:g7 -->
 
 **Second, every trial's first census: N(−0.32, 0.44), too wide.** Each
 trial's own first census, whatever came after:
@@ -183,10 +303,28 @@ trial's own first census, whatever came after:
 | z ≥ 2 | 1.8% | 0.7% |
 | z ≥ 3 | 0.1% | 0.0% |
 
+<!-- form:g8 -->
+
+!html(difficulty/form/g8.html)
+
+<!-- /form:g8 -->
+
 The reads spread by 0.81 against an error of 0.68, which leaves 0.44 for the
 true gains. Under that prior, the strict rule should have found a promotion
 every 87 minutes. The fleet found two in a day, so this prior is too wide.
 Part of the excess spread is noise the census's own error does not count.
+
+<!-- form:g9 -->
+
+!html(difficulty/form/g9.html)
+
+<!-- /form:g9 -->
+
+<!-- form:b4 -->
+
+!html(difficulty/form/b4.html)
+
+<!-- /form:b4 -->
 
 **Third, held to the held-out reads: a bulk N(−0.35, 0.24) and 0.3% real
 finds at +0.6.** The held-out reads are fresh seeds, so they show what a
@@ -196,10 +334,22 @@ a true spread of about 0.24. A normal that narrow almost never produces a
 trial like w1198 (+0.67) or w1266 (+0.59), so the prior needs a thin tail of
 real finds as well. With 0.3% of trials at +0.6, the simulation finds one
 promotion every 16 hours at ease 0, which matches the fleet's record of
-about two a day. This is the prior Section V uses. The other two are kept as
+about two a day. *[Correction, 7 December 2026: One promotion every 16 hours is 24 ÷ 16 = 1.5 a day, not about two. The report gives the fleet's record as one set of weights promoted in a day (the Abstract) and two found in a day (above), and Section VI calls the pace at ease 0 one promotion a day.]* This is the prior Section V uses. The other two are kept as
 the edges of what the data allows.
 
+<!-- form:s6 -->
+
+!html(difficulty/form/s6.html)
+
+<!-- /form:s6 -->
+
 ## V. Results
+
+<!-- form:map5 -->
+
+!html(difficulty/form/map5.html)
+
+<!-- /form:map5 -->
 
 **What each ease buys.** From `difficulty-sim.py`, with the bulk
 N(−0.35, 0.24), 0.3% finds at +0.6, a seed's swing of 4.9 and 5,250 seeds an
@@ -214,11 +364,29 @@ hour:
 | 3 | 68 min | +0.02 | 51% | +0.3 |
 | 4 | 36 min | −0.09 | 72% | −3.7 |
 
+<!-- form:s7 -->
+
+!html(difficulty/form/s7.html)
+
+<!-- /form:s7 -->
+
 **Twenty minutes is past what the trials hold.** Even at an ease of 4, the
 fleet promotes only every 36 minutes. By then seven promotions in ten are
 truly worse, and the brain loses 3.7 seats a day. A faster fleet promotes
 sooner at the same ease, but the truly worse share is set by the bar, not
 by the fleet.
+
+<!-- form:g10 -->
+
+!html(difficulty/form/g10.html)
+
+<!-- /form:g10 -->
+
+<!-- form:b5 -->
+
+!html(difficulty/form/b5.html)
+
+<!-- /form:b5 -->
 
 **The floor, against each prior.** Gain a day:
 
@@ -229,13 +397,25 @@ by the fleet.
 | N(−0.35, 0.24), 0.3% finds (the measured) | **+2.0** | +1.8 | +1.9 | 7% | 18% |
 | N(−0.35, 0.24), 0.6% finds | **+2.9** | +2.8 | +2.6 | 6% | 16% |
 
+<!-- form:g11 -->
+
+!html(difficulty/form/g11.html)
+
+<!-- /form:g11 -->
+
 No one floor is best under every prior. Under three of the four, 1.5 comes
 within 0.2 a day of the best gain; under the narrow prior with no finds it
-reaches 72% of it. It keeps the truly worse at or below one in ten under
+reaches 72% of it. *[Correction, 7 December 2026: Under the narrow prior with no finds, the best gain is +1.2 a day, at ease 2, and 1.5 gives +0.9: 0.9 ÷ 1.2 is 75%, not 72%.]* It keeps the truly worse at or below one in ten under
 all four. A floor of 2 does as well on gain only under the narrow prior,
-and lets 11–21% of promotions through truly worse. The floor is 1.5, and
+and lets 11–21% of promotions through truly worse. *[Correction, 7 December 2026: By the table above, ease 2 also comes within 0.2 a day of the best gain under the 0.30 prior (+3.6 against +3.7) and under the measured prior (+1.9 against +2.0, where 1.5 gives +1.8). What sets 2 apart is its truly worse share, 11–21% against 3–10% at 1.5.]* The floor is 1.5, and
 the target of 4 hours is the floor's own pace, so the ease rests below the
 floor rather than sitting pinned to it.
+
+<!-- form:g12 -->
+
+!html(difficulty/form/g12.html)
+
+<!-- /form:g12 -->
 
 **The held-out reads, pooled.** Of the 37 trials on today's defaults with
 both held-out reads:
@@ -247,18 +427,48 @@ both held-out reads:
 | w1197 | +0.46 ± 0.28 | +0.36 ± 0.28 | +0.41 ± 0.20 | 2.1 |
 | the other 34 | | | −1.08 to +0.24 | ≤ 1.6 |
 
+<!-- form:g13 -->
+
+!html(difficulty/form/g13.html)
+
+<!-- /form:g13 -->
+
 The old rule lost w1198 and w1266. They were the first two trials to pass
 the sequential read, which shows that the read on works. Their families held
 (job `f0029`).
+
+<!-- form:g14 -->
+
+!html(difficulty/form/g14.html)
+
+<!-- /form:g14 -->
+
+<!-- form:b6 -->
+
+!html(difficulty/form/b6.html)
+
+<!-- /form:b6 -->
 
 **Why neither promoted: main was red.** The auto promotions of w1198
 (`r0046`) and w1266 (`r0048`) both failed at the brain's tests, and two
 failures in a row paused auto mode. The tests on `origin/main` alone:
 
+<!-- form:g15 -->
+
+!html(difficulty/form/g15.html)
+
+<!-- /form:g15 -->
+
 ```
 weights::tests::default_weights_are_todays_constants ... FAILED
 test result: FAILED. 108 passed; 1 failed
 ```
+
+<!-- form:s8 -->
+
+!html(difficulty/form/s8.html)
+
+<!-- /form:s8 -->
 
 `set-defaults.py` writes each weight to `weights.rs` and, where a field
 shares its name, to `Tactics::default()` in `tactics.rs`. The promotion
@@ -266,6 +476,12 @@ command ran `git add source/treadcore-brain/src/weights.rs` alone, so w0034's
 commit `dc3df01` changed one file of the two. Main has failed this test
 since, and every promotion after would have failed it too, whatever its
 numbers.
+
+<!-- form:g16 -->
+
+!html(difficulty/form/g16.html)
+
+<!-- /form:g16 -->
 
 - **The repair.** Treadcore `d7e8c09` sets `Tactics::default()` to w0034's
   values (`w_near` 2.0, `w_in_range` 1.4, `kite_in` 4.5, `longshot_every`
@@ -279,11 +495,29 @@ numbers.
   pauses. A candidate that fails on its own numbers is rejected, and the
   next is tried.
 
+<!-- form:g17 -->
+
+!html(difficulty/form/g17.html)
+
+<!-- /form:g17 -->
+
 w1198 also failed `the_square_law` (its `engage_odds` 0.175 changes a
 decision that test pins). Both w1198 and w1266 failed
 `a_capped_castle_fills_then_lines_the_road` (both move `post_spacing`).
 Those tests pass on main, so these two candidates are rejected on their own
 numbers. They remain in `auto_tried`.
+
+<!-- form:g18 -->
+
+!html(difficulty/form/g18.html)
+
+<!-- /form:g18 -->
+
+<!-- form:b7 -->
+
+!html(difficulty/form/b7.html)
+
+<!-- /form:b7 -->
 
 **The controller.** Ease against time with no promotion, then a late
 promotion, then an early one (floor 2 in this run, before the floor
@@ -298,6 +532,14 @@ changed; the arithmetic is the same):
 | 10 h | promotion, late | 2.0 |
 | 10.6 h | promotion 36 minutes later | 1.0 after the fix (0.0 before it) |
 
+*[Correction, 7 December 2026: Section III names a target interval of 4 hours, but these numbers fit 2.5 hours. Holding for 2.5 hours and then rising 1 for each further 2.5 gives (3 − 2.5) ÷ 2.5 = 0.2 at 3 hours, 1.0 at 5 and 2.0 at 7.5; and a promotion 36 minutes after the last, about two halvings of 150 minutes (150 ÷ 36 is about 4.2), lowers it by about 1.0. With 4 hours the ease would still be 0 at 3 hours, 0.25 at 5 and about 0.9 at 7.5, and the same promotion, 240 ÷ 36 is about 6.7, would lower it by about 1.4.]*
+
+<!-- form:g19 -->
+
+!html(difficulty/form/g19.html)
+
+<!-- /form:g19 -->
+
 **Live.** After the swap, the planner ran on the live queue with no error.
 Health reads: "difficulty: bars lowered 0.0 errors (held-out z 3.0), 9 min
 since it began, aiming at one each 4 h 00 m". The anchor trial w1374 is
@@ -306,7 +548,19 @@ today's defaults became candidates and 16 more qualified for held-out reads.
 That is the same rush the live queue will see in smaller steps as the ease
 rises.
 
+<!-- form:g20 -->
+
+!html(difficulty/form/g20.html)
+
+<!-- /form:g20 -->
+
 ## VI. Discussion
+
+<!-- form:map6 -->
+
+!html(difficulty/form/map6.html)
+
+<!-- /form:map6 -->
 
 **Why a target pace is the wrong thing to fix.** A block chain can set any
 pace it likes, because every block is valid by construction. A promotion is
@@ -318,6 +572,12 @@ made one promotion a day, at +0.9 a day; the floor makes about six, at about
 +1.8. What it should aim at is the gain a day, and the pace follows from
 that.
 
+<!-- form:s9 -->
+
+!html(difficulty/form/s9.html)
+
+<!-- /form:s9 -->
+
 **A measurement is only as good as what it is held to.** The first prior
 came from a convenient subset, and it was wrong. The second came from all
 the data, and it was wrong in the other direction, because the census
@@ -325,6 +585,18 @@ undercounts its own noise. Only the held-out reads, fresh seeds read after
 the decision, could say what a first read was worth. The same lesson
 explains the winner's curse the sequential read was built against: a
 trial's first read is not its true value.
+
+<!-- form:g21 -->
+
+!html(difficulty/form/g21.html)
+
+<!-- /form:g21 -->
+
+<!-- form:b8 -->
+
+!html(difficulty/form/b8.html)
+
+<!-- /form:b8 -->
 
 **What the simulation leaves out.**
 
@@ -338,9 +610,27 @@ trial's first read is not its true value.
 - Each trial's gain is treated as independent. Trials near one fit are not,
   and the "best" repeats are the same point read again.
 
+<!-- form:s10 -->
+
+!html(difficulty/form/s10.html)
+
+<!-- /form:s10 -->
+
 **More machines.** Promotions come at a rate proportional to the seeds an
 hour, so a machine that adds 8% of the rate adds about 8% of the gain a day
 at the same ease. It does not change which ease is best.
+
+<!-- form:g22 -->
+
+!html(difficulty/form/g22.html)
+
+<!-- /form:g22 -->
+
+<!-- form:b9 -->
+
+!html(difficulty/form/b9.html)
+
+<!-- /form:b9 -->
 
 **Still open.**
 
@@ -361,7 +651,19 @@ at the same ease. It does not change which ease is best.
   (treadcore `5ef8ad7`). All 109 tests pass with w1198's values.
 - The anchor reads catch a drift only once it is three promotions deep.
 
+<!-- form:g23 -->
+
+!html(difficulty/form/g23.html)
+
+<!-- /form:g23 -->
+
 ## VII. What to watch
+
+<!-- form:map7 -->
+
+!html(difficulty/form/map7.html)
+
+<!-- /form:map7 -->
 
 - **Health's difficulty line** shows the ease and the time since the last
   promotion. It turns amber at the floor with no promotion in twice the
@@ -373,7 +675,19 @@ at the same ease. It does not change which ease is best.
   prints the table again. Run it after a few promotions. If the gain a day
   peaks at another ease, change `EASE_MAX` and `PROMOTE_EVERY` together.
 
+<!-- form:s11 -->
+
+!html(difficulty/form/s11.html)
+
+<!-- /form:s11 -->
+
 ## VIII. Addendum, the same evening
+
+<!-- form:map8 -->
+
+!html(difficulty/form/map8.html)
+
+<!-- /form:map8 -->
 
 With the brain's tests set right and w1266 promoted (`e669921`), Paul set
 the aim at one promotion every 2.5 hours. That is the pace of ease 2 under
@@ -384,6 +698,12 @@ against that. In a new generation, only what was found carries over: the
 search moves to the new commit at once, and the older finds are read again
 on it. Builds of commits main has already moved past are no longer built
 (a busy calber had three queued).
+
+<!-- form:s12 -->
+
+!html(difficulty/form/s12.html)
+
+<!-- /form:s12 -->
 
 <!-- form:data -->
 
