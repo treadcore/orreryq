@@ -158,7 +158,10 @@ def pace(vid):
 
 
 LEAD, TAIL = 0.25, 0.5          # a block has arrived at the reading line before it is read; a breath after it
-SAID = [(r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a citation is for the eye
+SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^\s().,;:]|\([^\s()]*\))", ""), (r"\u00a7\s*", "Section "),                                   # a link first, before its = and / are said
+        (r"\[(\d+)\] and \[(\d+)\]", r"sources \1 and \2"),         # "[1] and [2] give different dates"
+        (r"\s*>=\s*", " is at least "), (r"\s*<=\s*", " is at most "), (r"\s*!=\s*", " is not "), (r"\s*==\s*", " equals "),
+        (r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a citation is for the eye
         (r"\s*\[\d+(?:\s*[,\u2013-]\s*\d+)+\]", ""),            # [2, 3]
         (r"\bFigs\.\s*", "Figures "), (r"\bFig\.\s*", "Figure "),
         (r"\s*[\u00b7\u2014]\s*", ", "),                           # a middle dot or an em dash is a pause
@@ -176,7 +179,7 @@ SAID = [(r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a
         (r"(?<![\d.,])1 (kilobyte|megabyte|gigabyte|terabyte|gibibyte|mebibyte|kibibyte|gigabit|megabit|second|millisecond|degree)s\b", r"1 \1"),
         (r"\bTL;DR\b", "T L D R"),
         # A formula, as an engineer reads one aloud (the reports now carry them: ~/.claude/CLAUDE.md)
-        (r"\bmax\(", "the larger of ("), (r"\bmin\(", "the smaller of ("), (r"(\w)\u00b2", r"\1 squared"),
+        (r"(?<![\w.])max\(", "the larger of ("), (r"(?<![\w.])min\(", "the smaller of ("), (r"(\w)\u00b2", r"\1 squared"),
         (r"\s*(?<![<>!=])=(?!=)\s*", " equals "), (r"\)\s*/\s*", ") over "),
         (r"\u2248\s*", "about "), (r"\s*\u2192\s*", " to "), (r"\u00b1\s*", "plus or minus "),
         (r"\u2265\s*", "at least "), (r"\u2264\s*", "at most "),
@@ -186,7 +189,8 @@ SAID = [(r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a
         (r"\u03bb", "lambda "), (r"\u03b8", "theta "), (r"\u03b5", "epsilon "), (r"\u03c0", "pi "), (r"\u03c1", "rho "), (r"\u03c9", "omega "),
         (r"\u03b4", "delta "), (r"\u03b7", "eta "), (r"[\u03a6\u03c6]", "phi "), (r"\u2032", " prime"), (r"\u2260\s*", "is not "), (r"\u221d\s*", "is proportional to "), (r"(\w)\u00b3", r"\1 cubed"),
         (r"\u2080", " zero"), (r"\u2081", " one"), (r"\u2082", " two"), (r"\u2083", " three"), (r"\u2099", " n"), (r"\u1d62", " i"), (r"\u209c", " t"),
-        (r"\s*Available:\s*\S+", ""), (r"https?://[^\s)]+", ""), (r"\s*\(\s*[,;.]?\s*\)", ""),
+        (r"\s*Available:\s*\S+", ""), (r"\bcommits?\s+(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", "a commit"), (r"\s*\((?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\)", ""), (r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b", "a commit"),   # a commit code is for the eye
+        (r"https?://[^\s)]+", ""), (r"\s*\(\s*[,;.]?\s*\)", ""),
         (r"(\w)\^\(?(-?[\d.]+)\)?", r"\1 to the \2"),                 # 2^18: "2 to the 18" (r"~/", ""), (r"(?<!\w)--(?=\w)", ""),
         (r"(?<=\w)/(?=[\w.])", " "),                                    # tools/voice/run: "tools voice run"
         (r"(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b", r" dot \1")]
@@ -223,7 +227,7 @@ def said(r):
     if tag == "TABLE":
         t = table_said(r["rows"] or [], r.get("head", True))
     if tag in ("H2", "H3"):
-        t = re.sub(r"^[IVXLC]+\.\s+", "", t)
+        t = re.sub(r"^[IVX]+\.\s+", "", t)
     if r["refs"]:
         t = re.sub(r"^\[(\d+)\]\s*", r"\1. ", t)
     for pat, rep_ in SAID:

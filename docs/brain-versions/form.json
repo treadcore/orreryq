@@ -1,0 +1,1640 @@
+{
+ "name": "brain-versions",
+ "category": "the-brain",
+ "series_title": "Many Versions of One Brain, Checked",
+ "one_line": "How a check of the brain's whole-number choices found that no switch could ever be promoted, the second fault behind it, and the rules for rewritten functions.",
+ "prereqs": [
+  "treadcore-fleet",
+  "difficulty"
+ ],
+ "keywords": [
+  "A/B testing",
+  "whole-number choices",
+  "enum dispatch",
+  "switches",
+  "promotion gate",
+  "scenario families",
+  "pings",
+  "rewritten functions"
+ ],
+ "tldr": "The whole-number choices are sound, but every switch's A/B crashed the families check and was recorded as a floor broken, so no switch could ever be promoted. Mended, and past a second fault the mended gate caught, pings off, at +1.99 a seat on two held-out reads, is now the default; no choice has beaten the defaults, and no rewritten function exists yet.",
+ "question": "Is the A/B with whole-number choices finished as Paul described it, and how should it grow into several rewritten versions of one function, chosen by a weight, with only the chosen one running?",
+ "summary": "Read from the code and the fleet's own records rather than the design pages, the enum is sound: Settings::choice makes every choice a whole number in range, so 1.5 is version 2, never a mix; each of the three choices, ladder, roles and model, dispatches to exactly one version; and no search can blend them. The A/B was not finished. A switch's trial was written as two words, the families test read the second as a number and panicked, and the planner read the panic as UNDER, a floor broken: three candidates had it, pings off twice. Mended, the gate then caught a second, worse fault: a switch was turned off only when it was seen to change, so a promoted pings off would have put a brain on main different from the one measured. With both mended, all nine families hold, and pings off, +2.03 ± 0.19 a seat pooled over 987 seeds and +2.06 and +1.92 held out, became the default. None of the choices has won: the ladder's version hunt first plays identical games over 165 seeds, roles has been read only on an older brain, and the six model slots read −18.9 to −22.3 a seat. Whether pings off is a real gain or a gap in what the score sees is still open. No rewritten function exists yet; Section V sets out five rules for adding one, target_pick first.",
+ "passes": [
+  {
+   "text": "Our tank game has a brain that drives the tanks. Paul wants the brain to have spare ways of doing each job, like several ways to choose which enemy to shoot, and a dial that picks exactly one of them, so only that one works. Before building more, he asked us to check that the dial, and the testing of each choice, really worked. The dial did. The testing did not: every time the fleet of computers tried flipping a switch, the checking program fell over, and the fall was written down as a fail. So a change that scored well, the tanks no longer calling to each other, could never win. We fixed it, found a second hidden mistake behind it, and fixed that too. Now that change is in the game. The spare ways themselves are still to be written.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One brain, many versions",
+     "caption": "The big picture: spare ways to do one job, a dial that picks one, the fleet testing each, and the best going in.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "A tank game's brain"
+      },
+      {
+       "icon": "gear",
+       "label": "Spare ways to do a job"
+      },
+      {
+       "icon": "key",
+       "label": "A dial picks just one"
+      },
+      {
+       "icon": "server",
+       "label": "The fleet tests each"
+      },
+      {
+       "icon": "trophy",
+       "label": "The best one goes in"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the check found",
+     "caption": "A second picture: the test fell over on every switch, the fall was read as a fail, two fixes, and pings off went in.",
+     "panels": [
+      {
+       "icon": "bug",
+       "label": "The test fell over"
+      },
+      {
+       "icon": "cross",
+       "label": "Written down as a fail"
+      },
+      {
+       "icon": "wrench",
+       "label": "Fixed, then fixed again"
+      },
+      {
+       "icon": "check",
+       "label": "Pings off goes in"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties use the method. Paul writes the versions and asks what is finished. treadcore's brain holds each choice as a weight read as a whole number: 0 is the brain as built, and only the chosen version runs. The fleet reads every version against today's defaults in a census of seeded games, then in two held-out reads, and the planner runs nine scenario families before a promotion puts the winner on main. The fault: a switch's trial was written as two words; the families test read the second as a number and crashed; the planner took the crash for a broken floor, so no switch was ever promoted. Mended, a read with no family is an error, read again. The first promotion failed a brain test: a switch set off in the baseline was never turned off, since no change was seen. Mended too, pings off, about two a seat better, became the default. No choice has won yet.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the A/B, and for what",
+     "caption": "UML use cases, the outside: Paul, the brain, the fleet and the planner, and what each uses the A/B of whole-number choices for.",
+     "system": "the A/B of whole-number choices",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "brain",
+       "label": "treadcore's brain",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask what is finished"
+      },
+      {
+       "id": "write",
+       "label": "Write new versions"
+      },
+      {
+       "id": "pick",
+       "label": "Pick one version"
+      },
+      {
+       "id": "read",
+       "label": "Read every version"
+      },
+      {
+       "id": "fam",
+       "label": "Run the nine families"
+      },
+      {
+       "id": "prom",
+       "label": "Promote the winner"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "paul",
+       "write"
+      ],
+      [
+       "brain",
+       "pick"
+      ],
+      [
+       "fleet",
+       "read"
+      ],
+      [
+       "plan",
+       "fam"
+      ],
+      [
+       "plan",
+       "prom"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a version's trial to main",
+     "caption": "UML activity, one level in: a version is read, read again on held-out seeds, run through the families, and promoted.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a version's trial",
+       "kind": "start"
+      },
+      {
+       "id": "c",
+       "label": "census read",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "two held-out reads",
+       "kind": "action"
+      },
+      {
+       "id": "f",
+       "label": "nine families",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "family read?",
+       "kind": "decision"
+      },
+      {
+       "id": "err",
+       "label": "ERROR: read again",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "brain tests",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "promoted to main",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "err",
+       "label": "none"
+      },
+      {
+       "from": "d",
+       "to": "t",
+       "label": "yes"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      }
+     ],
+     "note": "Before the repair, a read with no family was UNDER, a floor broken."
+    }
+   ]
+  },
+  {
+   "text": "A choice is a weight w read by Settings::choice as v = min(max(round(w), 0), n − 1), where v is the version that runs and n the number of versions. A result is a pooled read d ± s, where d is the change in seats a seat against the defaults and s one standard error: pings off read +2.03 ± 0.19. Fault one: the trial line, split on its space, gave \"baseline,\" to a number parser, and the planner read any non-zero exit as UNDER; now a read naming no family is ERROR. Fault two: set_settings turned a switch off only if s₀ = on and s₁ = off, where s₀ is its last setting and s₁ the new; now it goes by state. To grow: P, the chance that at least one of k = 8 versions passes falsely at 2% a read, is 1 − 0.98^8, about 0.15, or one in seven; N, the seeds a generation for c = 5 choices, is k × c × 70 = 2,800.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, in treadcore and orrery",
+     "caption": "UML components, two levels in: the files that pick a version, carry a trial, judge it and promote it.",
+     "system": "treadcore and orrery",
+     "parts": [
+      {
+       "id": "py",
+       "label": "treadcore.py",
+       "sub": "ab_trials"
+      },
+      {
+       "id": "sc",
+       "label": "scenario.rs",
+       "sub": "set_weights"
+      },
+      {
+       "id": "pl",
+       "label": "the planner",
+       "sub": "UNDER or ERROR"
+      },
+      {
+       "id": "w",
+       "label": "weights.rs",
+       "sub": "Settings::choice"
+      },
+      {
+       "id": "cm",
+       "label": "commander.rs",
+       "sub": "Rung::order"
+      },
+      {
+       "id": "fl",
+       "label": "fleet.rs",
+       "sub": "roles, model slots"
+      }
+     ],
+     "links": [
+      {
+       "from": "py",
+       "to": "sc",
+       "label": "caps line"
+      },
+      {
+       "from": "sc",
+       "to": "pl",
+       "label": "families"
+      },
+      {
+       "from": "w",
+       "to": "cm",
+       "label": "ladder"
+      },
+      {
+       "from": "w",
+       "to": "fl",
+       "label": "roles, model"
+      }
+     ],
+     "formulas": [
+      [
+       "v = min(max(round(w), 0), n − 1)",
+       "the version: w rounded, held from 0 to n − 1"
+      ],
+      [
+       "P = 1 − 0.98^8 ≈ 0.15",
+       "a false pass among 8 versions at 2% a read"
+      ],
+      [
+       "N = 8 × 5 × 70 = 2,800 seeds",
+       "eight versions of five choices, a generation"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The second fault: a switch never turned off",
+     "caption": "UML sequence, the innermost level: a dealt bot is made, given its role's pings, then its settings, and saw no change to act on.",
+     "lifelines": [
+      {
+       "id": "new",
+       "label": "new()"
+      },
+      {
+       "id": "role",
+       "label": "the role"
+      },
+      {
+       "id": "set",
+       "label": "set_settings"
+      },
+      {
+       "id": "bot",
+       "label": "a dealt bot"
+      }
+     ],
+     "messages": [
+      {
+       "from": "new",
+       "to": "bot",
+       "label": "made"
+      },
+      {
+       "from": "role",
+       "to": "bot",
+       "label": "pings = true"
+      },
+      {
+       "from": "set",
+       "to": "bot",
+       "label": "pings off: no change"
+      },
+      {
+       "from": "bot",
+       "to": "set",
+       "label": "still pinging",
+       "reply": true
+      },
+      {
+       "from": "set",
+       "to": "bot",
+       "label": "now: off by state"
+      }
+     ],
+     "formulas": [
+      [
+       "old: off only if s₀ = on and s₁ = off",
+       "s₀ the last setting, s₁ the new one"
+      ],
+      [
+       "now: off whenever s₁ = off",
+       "by state, not by change"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Every result is a census read: a team on the trial's settings against today's defaults on paired seeds, pooled, in seats a seat, with one standard error. A version is judged like any weight: the sequential read, two held-out reads, then the nine families. The choices were read on three commits at 55 seeds each (the ladder's third version pooled on that day's 124 seeds), roles on an older brain at 55 seeds, and the six model slots at 55 seeds each. The switches were pooled over 987 seeds for pings off, 418 for team_rotate and bridge_jobs, and 55 for dodge off. The families were run for real on this Mac with pings off, and with dodge off as a control. The two faults were read from the planner's record, the job's log and the brain tests.",
+  "table": {
+   "head": [
+    "Trial",
+    "Seeds",
+    "Result, seats a seat"
+   ],
+   "rows": [
+    [
+     "pings off",
+     "987 pooled",
+     "+2.03 ±0.19; held out +2.06 and +1.92"
+    ],
+    [
+     "team_rotate on",
+     "418",
+     "+1.19 ±0.22, dropped"
+    ],
+    [
+     "bridge_jobs off",
+     "418",
+     "+0.12 ±0.10, dropped"
+    ],
+    [
+     "dodge off",
+     "55",
+     "−6.81 ±0.62: as it should"
+    ],
+    [
+     "ladder 2, hunt first",
+     "3 commits, 55 seeds each",
+     "+0.00 ±0.00 each: identical games"
+    ],
+    [
+     "roles 3, three guards",
+     "37b6b65, 55 seeds",
+     "+0.38 ±0.70"
+    ],
+    [
+     "model, slots 1 to 6",
+     "55 seeds each",
+     "−22.3, −22.1, −21.0, −18.9, −20.6, −20.5 ±~0.5"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The switch reads above zero",
+    "caption": "Test data: the switch reads above zero, in seats a seat: pings off pooled and held out, and the two that were dropped.",
+    "unit": "a seat",
+    "bars": [
+     {
+      "label": "pings off, pooled",
+      "value": 2.03,
+      "note": "±0.19, 987 seeds"
+     },
+     {
+      "label": "pings off, held out",
+      "value": 2.06,
+      "note": "one held-out read"
+     },
+     {
+      "label": "pings off, held out",
+      "value": 1.92,
+      "note": "the other"
+     },
+     {
+      "label": "team_rotate on",
+      "value": 1.19,
+      "note": "±0.22, 418 seeds: dropped"
+     },
+     {
+      "label": "bridge_jobs off",
+      "value": 0.12,
+      "note": "±0.10, 418 seeds: dropped"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "False passes grow with versions",
+    "caption": "Simulation: the chance that at least one of k versions passes falsely at 2 percent a read, about one in seven at eight.",
+    "x_label": "versions read, k",
+    "y_label": "chance of a false pass, %",
+    "series": [
+     {
+      "label": "at 2% a read",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        1,
+        2.0
+       ],
+       [
+        2,
+        4.0
+       ],
+       [
+        3,
+        5.9
+       ],
+       [
+        4,
+        7.8
+       ],
+       [
+        5,
+        9.6
+       ],
+       [
+        6,
+        11.4
+       ],
+       [
+        7,
+        13.2
+       ],
+       [
+        8,
+        14.9
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is not a simulation: it is a replay of the switch reads in the table above, the ones above zero; dodge off, at −6.81, is left to the table. Fig. T2 is a simulation, computed, not measured: the chance that at least one of k versions passes the first gate falsely, one minus 0.98 to the power k, worked for k = 0 to 8 at the report's 2% a read (Section V-D). At eight it is 0.149, the report's one in seven. It treats the reads as independent, which the report does not say."
+ },
+ "sections": [
+  {
+   "heading": "I. Objective",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Two questions, from the records",
+     "caption": "Section I in a picture: the code and the fleet's own records, not the design pages, answer two questions.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "Read the code"
+      },
+      {
+       "icon": "list",
+       "label": "Read the fleet's records"
+      },
+      {
+       "icon": "search",
+       "label": "Is the A/B finished?"
+      },
+      {
+       "icon": "arrow",
+       "label": "How should it grow?"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "What was read, in treadcore and orrery",
+     "caption": "UML components of what the check read: the companions in treadcore and orrery, and what each hands the next.",
+     "system": "the companions",
+     "parts": [
+      {
+       "id": "map",
+       "label": "brains.md",
+       "sub": "the map"
+      },
+      {
+       "id": "w",
+       "label": "weights.rs",
+       "sub": "Settings::choice"
+      },
+      {
+       "id": "cm",
+       "label": "commander.rs",
+       "sub": "Rung::order"
+      },
+      {
+       "id": "fl",
+       "label": "fleet.rs",
+       "sub": "roles, model slots"
+      },
+      {
+       "id": "py",
+       "label": "treadcore.py",
+       "sub": "ab_trials"
+      },
+      {
+       "id": "sc",
+       "label": "scenario.rs",
+       "sub": "set_weights"
+      }
+     ],
+     "links": [
+      {
+       "from": "map",
+       "to": "w",
+       "label": "the design"
+      },
+      {
+       "from": "w",
+       "to": "cm",
+       "label": "ladder"
+      },
+      {
+       "from": "w",
+       "to": "fl",
+       "label": "roles, model"
+      },
+      {
+       "from": "py",
+       "to": "sc",
+       "label": "trials"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What Was Asked For, Checked",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Paul's nine requirements, by finding",
+     "caption": "The table's nine requirements by finding: four done, one running, one broken for switches, one census only, two not built.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "Done",
+       "value": 4,
+       "note": "for the three that exist"
+      },
+      {
+       "label": "Running",
+       "value": 1,
+       "note": "4 left to ask"
+      },
+      {
+       "label": "Broken for switches",
+       "value": 1,
+       "note": "Section III"
+      },
+      {
+       "label": "Census only",
+       "value": 1,
+       "note": "models, 0 to 7"
+      },
+      {
+       "label": "Not built",
+       "value": 2,
+       "note": "think_every; new functions"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a weight to one version",
+     "caption": "UML activity of the choice reader: the weight rounded, held from zero to the last version, and one version runs.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a weight",
+       "kind": "start"
+      },
+      {
+       "id": "r",
+       "label": "round()",
+       "kind": "action",
+       "sub": "1.5 is 2"
+      },
+      {
+       "id": "m",
+       "label": "max(0.0)",
+       "kind": "action"
+      },
+      {
+       "id": "l",
+       "label": "the last at most",
+       "kind": "action"
+      },
+      {
+       "id": "u",
+       "label": "as usize",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "one version runs",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "u"
+      },
+      {
+       "from": "u",
+       "to": "e"
+      }
+     ],
+     "note": "Never a mix: the version is a usize at every use."
+    }
+   ]
+  },
+  {
+   "heading": "III. The Fault",
+   "after": "`weights_set` wrote the trial as",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "How a switch's trial crashed",
+     "caption": "UML sequence of the crash: the trial written as two words, read as a number, a panic, and the planner's verdict of UNDER.",
+     "lifelines": [
+      {
+       "id": "ws",
+       "label": "weights_set"
+      },
+      {
+       "id": "t",
+       "label": "the families test"
+      },
+      {
+       "id": "sc",
+       "label": "scenario.rs"
+      },
+      {
+       "id": "pl",
+       "label": "the planner"
+      },
+      {
+       "id": "rec",
+       "label": "the record"
+      }
+     ],
+     "messages": [
+      {
+       "from": "ws",
+       "to": "t",
+       "label": "caps=baseline, -pings"
+      },
+      {
+       "from": "t",
+       "to": "sc",
+       "label": "\"baseline,\" a number?"
+      },
+      {
+       "from": "sc",
+       "to": "t",
+       "label": "panic, 0.00 s",
+       "reply": true
+      },
+      {
+       "from": "t",
+       "to": "pl",
+       "label": "exit non-zero"
+      },
+      {
+       "from": "pl",
+       "to": "rec",
+       "label": "UNDER, families []"
+      }
+     ],
+     "note": "A floor broken takes minutes and names its family; this named none."
+    },
+    {
+     "kind": "bars",
+     "title": "Who had the fault",
+     "caption": "Three candidates had the fault, escort off and pings off twice; the 112 number trials and choices held, since none contained a switch.",
+     "unit": "candidates",
+     "bars": [
+      {
+       "label": "with a switch",
+       "value": 3,
+       "note": "-escort, and pings off twice"
+      },
+      {
+       "label": "numbers and choices",
+       "value": 112,
+       "note": "held: none contained a switch"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The second fault: a switch promoted but not applied",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The second fault, in a picture",
+     "caption": "Section III B in a picture: the first promotion failed a brain test, and the test was right: the bot went on pinging.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "r0061 fails a brain test"
+      },
+      {
+       "icon": "gear",
+       "label": "Pings off in the baseline"
+      },
+      {
+       "icon": "eye",
+       "label": "No change to see"
+      },
+      {
+       "icon": "bug",
+       "label": "The bot goes on pinging"
+      },
+      {
+       "icon": "brain",
+       "label": "A different brain on main"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Results",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "How each result is read",
+     "caption": "Section IV in a picture: a trial team plays the defaults on paired seeds, pooled in seats a seat, with one standard error.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "Paired seeds"
+      },
+      {
+       "icon": "tank",
+       "label": "Trial team against defaults"
+      },
+      {
+       "icon": "chart",
+       "label": "Pooled, seats a seat"
+      },
+      {
+       "icon": "scale",
+       "label": "Plus or minus one error"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The results at a glance",
+     "caption": "The results of Section IV at a glance: no choice has won, pings off gains two a seat, and all nine families hold.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Choices: none has won"
+      },
+      {
+       "icon": "flag",
+       "label": "Pings off: +2.03"
+      },
+      {
+       "icon": "check",
+       "label": "All nine families hold"
+      },
+      {
+       "icon": "search",
+       "label": "Gain, or a blind spot?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Choices",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "How far each model slot trails the rules",
+     "caption": "The six model slots, 55 seeds each, all about 20 a seat behind the defaults; slot 4 comes closest, 18.9 behind.",
+     "unit": "behind",
+     "bars": [
+      {
+       "label": "slot 1",
+       "value": 22.3
+      },
+      {
+       "label": "slot 2",
+       "value": 22.1
+      },
+      {
+       "label": "slot 3",
+       "value": 21.0
+      },
+      {
+       "label": "slot 4",
+       "value": 18.9,
+       "note": "the strongest: g5-r0039-round40"
+      },
+      {
+       "label": "slot 5",
+       "value": 20.6
+      },
+      {
+       "label": "slot 6",
+       "value": 20.5,
+       "note": "each ±~0.5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Switches",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What pings are for",
+     "caption": "UML use cases of pings: bots and people call enemies, answer calls and rally; with pings off, bots answer no one's call.",
+     "system": "pings",
+     "actors": [
+      {
+       "id": "bot",
+       "label": "a bot",
+       "side": "left"
+      },
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "call",
+       "label": "Call an enemy"
+      },
+      {
+       "id": "ans",
+       "label": "Answer a call"
+      },
+      {
+       "id": "rally",
+       "label": "Rally to a seat"
+      }
+     ],
+     "links": [
+      [
+       "bot",
+       "call"
+      ],
+      [
+       "bot",
+       "ans"
+      ],
+      [
+       "bot",
+       "rally"
+      ],
+      [
+       "person",
+       "call"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The families check on pings off",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The control: two families with dodge off",
+     "caption": "The control: with dodge off, a duel in the open fell from 79.8 to 40.8 percent, a rolling tank from 99.8 to 89.9.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "duel in the open,\ndefaults",
+       "value": 79.8
+      },
+      {
+       "label": "duel in the open,\ndodge off",
+       "value": 40.8,
+       "note": "under its floor"
+      },
+      {
+       "label": "rolling tank,\ndefaults",
+       "value": 99.8
+      },
+      {
+       "label": "rolling tank,\ndodge off",
+       "value": 89.9,
+       "note": "under its floor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Expanding the Method",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From a parameter to a new idea",
+     "caption": "Section V in a picture: today's three choices change a parameter of a decision; next, the same decision by a different idea.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "ladder reorders"
+      },
+      {
+       "icon": "people",
+       "label": "roles deals"
+      },
+      {
+       "icon": "brain",
+       "label": "model swaps the brain"
+      },
+      {
+       "icon": "code",
+       "label": "Next: the decision rewritten"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Adding a rewritten function",
+     "caption": "UML activity of adding one rewritten function, from naming the choice to a promotion attempt, before a second is written.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "name the choice",
+       "kind": "start"
+      },
+      {
+       "id": "b",
+       "label": "write beside version 0",
+       "kind": "action"
+      },
+      {
+       "id": "a",
+       "label": "senses inside its arm",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "test: 0 as it was",
+       "kind": "action"
+      },
+      {
+       "id": "f",
+       "label": "A/B on the fleet",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "a promotion attempt",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The new kind of version",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One match, four versions of target_pick",
+     "caption": "UML components of the design: one whole-number choice, one match, and four ways to pick a target, two reading new senses.",
+     "parts": [
+      {
+       "id": "c",
+       "label": "the choice",
+       "sub": "W::TargetPick"
+      },
+      {
+       "id": "m",
+       "label": "the match",
+       "sub": "the one place"
+      },
+      {
+       "id": "p0",
+       "label": "pick",
+       "sub": "0: as built"
+      },
+      {
+       "id": "p1",
+       "label": "pick_focus",
+       "sub": "1"
+      },
+      {
+       "id": "p2",
+       "label": "pick_threat_ranked",
+       "sub": "2: senses_threat"
+      },
+      {
+       "id": "p3",
+       "label": "pick_lead_time",
+       "sub": "3: senses_motion"
+      }
+     ],
+     "links": [
+      {
+       "from": "c",
+       "to": "m",
+       "label": "whole number"
+      },
+      {
+       "from": "m",
+       "to": "p0"
+      },
+      {
+       "from": "m",
+       "to": "p1"
+      },
+      {
+       "from": "m",
+       "to": "p2"
+      },
+      {
+       "from": "m",
+       "to": "p3"
+      }
+     ],
+     "note": "One return type: a target."
+    }
+   ]
+  },
+  {
+   "heading": "B. The rules",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The five rules",
+     "caption": "The five rules: whole numbers, only the chosen one running, version 0 kept, one return type, and the same game for the same seed.",
+     "panels": [
+      {
+       "icon": "key",
+       "label": "A whole number, always"
+      },
+      {
+       "icon": "target",
+       "label": "Only the chosen one runs"
+      },
+      {
+       "icon": "lock",
+       "label": "Version 0 stays"
+      },
+      {
+       "icon": "plug",
+       "label": "Same inputs and outputs"
+      },
+      {
+       "icon": "dice",
+       "label": "Same seed, same game"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. More senses for a new function",
+   "after": "| Sense | For |",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Which choice reads which sense",
+     "caption": "UML use cases of the first senses: each drawn from what a seat already sees, and the choices that would read it.",
+     "system": "senses from what a seat sees",
+     "actors": [
+      {
+       "id": "dodge",
+       "label": "dodge",
+       "side": "left"
+      },
+      {
+       "id": "tp",
+       "label": "target_pick",
+       "side": "left"
+      },
+      {
+       "id": "ladder",
+       "label": "ladder",
+       "side": "right"
+      },
+      {
+       "id": "wp",
+       "label": "waypoint",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "shell",
+       "label": "Next shell landing"
+      },
+      {
+       "id": "speed",
+       "label": "Closing speed, heading"
+      },
+      {
+       "id": "two",
+       "label": "A second contact"
+      },
+      {
+       "id": "post",
+       "label": "The board's posture"
+      },
+      {
+       "id": "cover",
+       "label": "Cover on the way"
+      }
+     ],
+     "links": [
+      [
+       "dodge",
+       "shell"
+      ],
+      [
+       "tp",
+       "shell"
+      ],
+      [
+       "tp",
+       "speed"
+      ],
+      [
+       "tp",
+       "two"
+      ],
+      [
+       "ladder",
+       "post"
+      ],
+      [
+       "wp",
+       "post"
+      ],
+      [
+       "wp",
+       "cover"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. A/B, A/B/C/D, up to eight",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Many versions, one gate",
+     "caption": "UML activity of reading many versions: each against version 0, the first gate, the held-out reads and bars, and a tournament when two pass.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "versions 1 to 8",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "each against version 0",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "the first gate",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "held-out reads, bars",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "two pass: a tournament",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "promote the winner",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      }
+     ],
+     "note": "Exact zero: drop the version and stop asking."
+    }
+   ]
+  },
+  {
+   "heading": "E. Order of work",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The order of work",
+     "caption": "UML activity of the order of work: the mended gate proved first, then the dead version, then target pick, and the rest in turn.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "now",
+       "kind": "start"
+      },
+      {
+       "id": "p",
+       "label": "1. a switch promoted",
+       "kind": "action",
+       "sub": "done"
+      },
+      {
+       "id": "h",
+       "label": "2. why hunt first is dead",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "3. target_pick first",
+       "kind": "action"
+      },
+      {
+       "id": "w",
+       "label": "4. waypoint, think_every",
+       "kind": "action"
+      },
+      {
+       "id": "g",
+       "label": "5. a guard in tune, spsa",
+       "kind": "action"
+      },
+      {
+       "id": "m",
+       "label": "6. a model in the game",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "then",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Training Changed",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Where a training run now starts",
+     "caption": "UML activity of a train or school run's start: the strongest slot read on today's defaults, or the newest generation until one is read.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a train or school run",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "a slot read?",
+       "kind": "decision"
+      },
+      {
+       "id": "b",
+       "label": "the strongest slot",
+       "kind": "action",
+       "sub": "best_slot"
+      },
+      {
+       "id": "n",
+       "label": "the newest generation",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the first measurement",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "n",
+       "label": "not yet"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "A warm start, not a good one",
+     "caption": "Section VI in a picture: each generation started over before; now it starts from the best slot, still far behind the rules.",
+     "panels": [
+      {
+       "icon": "loop",
+       "label": "Before: starting over"
+      },
+      {
+       "icon": "trophy",
+       "label": "Now: the best slot"
+      },
+      {
+       "icon": "chart",
+       "label": "Slot 4: −18.9"
+      },
+      {
+       "icon": "search",
+       "label": "First run measures it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Discussion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Each part tested on its own",
+     "caption": "Section VII in a picture: each part passed its own tests, no switch reached the families, and the first fault hid the second.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Each part passed alone"
+      },
+      {
+       "icon": "cross",
+       "label": "No switch reached families"
+      },
+      {
+       "icon": "bug",
+       "label": "Fault one hid fault two"
+      },
+      {
+       "icon": "search",
+       "label": "The check found both"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A rewritten function, all the way through",
+     "caption": "UML state machine of the lesson: the first rewritten function goes from written to a promotion attempt before a second is begun.",
+     "states": [
+      {
+       "id": "w",
+       "label": "written",
+       "initial": true
+      },
+      {
+       "id": "r",
+       "label": "read on the fleet"
+      },
+      {
+       "id": "f",
+       "label": "through the families"
+      },
+      {
+       "id": "p",
+       "label": "promotion attempt"
+      },
+      {
+       "id": "n",
+       "label": "the second begun",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "w",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Still open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Still open",
+     "caption": "Still open: why hunt first is dead, roles on today's defaults, a person's ping, whether pings off is real, and Section V.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Why hunt first is dead"
+      },
+      {
+       "icon": "people",
+       "label": "roles on today's defaults"
+      },
+      {
+       "icon": "person",
+       "label": "Answer a person's ping?"
+      },
+      {
+       "icon": "scale",
+       "label": "Pings off: gain or gap?"
+      },
+      {
+       "icon": "document",
+       "label": "Section V: a design"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [],
+ "bridges": [
+  {
+   "after": "`weights_set` wrote the trial as",
+   "done": "the crash, read as a broken floor",
+   "next": "three repairs, and why the third matters",
+   "icon": "wrench"
+  },
+  {
+   "after": "Switches now go by state, not by change",
+   "done": "switches now go by state",
+   "next": "why nothing had walked this path",
+   "icon": "map"
+  },
+  {
+   "after": "**Read that first line carefully",
+   "done": "pings off gains two seats a seat",
+   "next": "what promoting it changed for people",
+   "icon": "person"
+  },
+  {
+   "after": "A sense for a rewritten function differs",
+   "done": "a version that is its own experiment",
+   "next": "five first senses, from what a seat sees",
+   "icon": "eye"
+  },
+  {
+   "after": "The check was worth asking for.",
+   "done": "each part was tested only alone",
+   "next": "the lesson for rewritten functions",
+   "icon": "check"
+  }
+ ],
+ "update": "The same day, *Algorhythm* (30 October), which cites this report, says that a person's ping is now always answered, whatever the bots do among themselves, with the kind the person gives it: the decision Section VII leaves open. It adds ping_style, a five-way switch over typed pings (help, caution, info, warning and defend), whose version 0 leaves it to the old pings switch, and it reports that the fleet now flags exact-zero reads, half of the second step in Section V-E. Its future work still lists why the ladder's hunt first plays identical games, and rewritten functions such as target_pick. On 20 November, *Winning Scalars* counts switching pings off, at +1.92, among the single changes that each moved the brain alone."
+}

@@ -1,8 +1,8 @@
 # Fleet Commanders: From Timbuktu's Buttons to a Listener, and Selecting Machines by What They Are
 
-*Lab Report — IEEE Format · 30 October 2026*
+*Paul Richeson · Lab Report — IEEE Format · 30 October 2026*
 
-Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
+Paul Richeson, treadcore.org: producer, animator, writer, coder, implementer, developer, founder; Claude Code as the team pair (form and corrections of 7 December 2026 by Claude Opus 5.5). Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
 Companions: `tools/fleet-listener.sh`, `tools/fleet-exec.sh`,
 `tools/fleet-listener-check.sh`, `tools/fleet-select.py`; `src/verbs.rs`,
@@ -10,17 +10,43 @@ Companions: `tools/fleet-listener.sh`, `tools/fleet-exec.sh`,
 
 ---
 
-## Abstract
+## Abstract: TL;DR, Question, Summary
 
-Paul selected three machines in Watch → Lab, pressed Message, and nothing
+<!-- form:front -->
+
+!html(fleet-commanders/form/seal.html)
+
+**TL;DR.** The Lab's buttons reached nothing because no machine had the account, the forced command, the CA or a host certificate. The listener is sshd itself, with a certificate and a forced command, installed by one root script; it passes 38 of 38 checks on stock Alpine 3.22 and Ubuntu 24.04, and machines are selected by asking each one live.
+
+**Question.** What should listen on the fleet's Ubuntu and Alpine machines for the Lab's buttons, and how should a fleet commander select machines by what they are?
+
+**Summary.** Paul selected three machines in the Lab, pressed Message, and nothing reached them: the button stopped at "no operator certificate", and past that no node had the copal-fleet account, the forced command, the fleet's CA or a host certificate. The design existed and had never been deployed here. Of three ways weighed (a new daemon on its own port, the user's own ssh key, or sshd with a certificate and a forced command), the third was taken. One root script, tools/fleet-listener.sh, installs it on both systems, proves the host certificate before sshd hears of it and its block in sshd's configuration after, and can be undone. It passes 38 of 38 checks on stock Alpine 3.22 and on stock Ubuntu 24.04, against a real sshd and real certificates, and nearly half of them are things that must be refused; the first run's failures, 8 on Alpine and 2 on Ubuntu, were all faults in the test. The console's suite passes 354 tests. Message, Run and Scene are built and tested in containers; Control has no server to connect to, and Snapshot has nothing to restore. From Timbuktu to Apple Remote Desktop, Ansible and Salt, selection moved from a name to a question, and fleet-select.py asks each machine for live facts (its system, idle, version, a package, its GPU driver, treadcore's date or commit) through the same forced command, because a saved list had called two healthy machines down that morning. Today no machine selects as idle, rightly: the queue keeps every lane full at low priority. The listener on the eight real machines was not yet measured.
+
+!html(fleet-commanders/form/films.html)
+
+<!-- /form:front -->
+
+<!-- form:update -->
+
+**Update, 7 December 2026.** Later work carried this report on. The same day, 30 October, *Commanding the Fleet* reports the listener, at its version 6, passing 77 of 77 checks against a real sshd on stock Alpine 3.22 and Ubuntu 24.04; selection by question on the new Fleet screen; Install worked from that screen on six of the real machines before a click fault stopped it (since fixed); and a Message, a reply and a chat line proved across the real machines at 11:57. Control and Snapshot still did not work. On 1 November, *A Dead Clock Battery and an Expired Certificate* reports that the operator certificate expired on 30 October, and that it now lasts 720 hours (thirty days), not 8, at Paul's asking. On 4 December, docs/plan.md records it renewed until 3 January 2027, with saskatchewan and columbia answering facts on it.
+
+<!-- /form:update -->
+
+**Abstract.** Paul selected three machines in Watch → Lab, pressed Message, and nothing
 reached them. He asked for three things:
-- the Lab's buttons working: Controls, Terminal, Exchange, Send, Message,
+- the Lab's buttons working: Control, Terminal, Exchange, Send, Message,
   Run, Scene, Snapshot, Power;
 - a listener on Ubuntu and Alpine to receive them, and a login message that
   reads the last message sent to the fleet;
 - a report on this kind of fleet commander, with a method for selecting
-  machines "by ubuntu or alpine or by idle, or by version, or by contains
-  package or capability (like date on treadcore code and last commit)".
+  machines "by Ubuntu or Alpine, or by idle, or by version, or by contains
+  package or capability (like the date on treadcore code and last commit)".
+
+<!-- form:b1 -->
+
+!html(fleet-commanders/form/b1.html)
+
+<!-- /form:b1 -->
 
 The findings:
 - **The buttons had nothing to talk to.** The button stopped at `no operator
@@ -35,17 +61,47 @@ The findings:
   live facts through the same forced command. Nothing is written down to go
   stale, which is the failure that started this morning: two machines were
   called down because a list still held yesterday's addresses.
-- **Two buttons do not fully work and this report says so:** Control has no
+- **Two buttons do not fully work, and this report says so:** Control has no
   server to connect to, and Snapshot has nothing to restore (§V).
 
 ---
 
+<!-- form:passes -->
+
+## Three Passes: for a Five-Year-Old, for Everyone, for the Engineer
+
+**Like you are five.** Paul has a room full of computers, and on his Mac a row of buttons: send a message, run a job, turn a computer off. He picked three computers and pressed the message button, and nothing happened, because nobody on them was listening. So each computer got a doorkeeper. The doorkeeper opens only for someone carrying a pass from the Mac, and even then it does only the few jobs on its short list; for anything else, it says no. We tried it on two kinds of computer, and it passed every test, the no's as well as the yes's. Then a second question: which computers do you mean? Instead of keeping an old list that can be wrong, the Mac now asks each computer what it is, right now. (Figs. P1 and P2.)
+
+!html(fleet-commanders/form/pass1.html)
+
+**For everyone.** Three parties use the Lab's buttons: Paul, who presses them on the Mac; copal fleet, which signs his operator certificate with the fleet's certificate authority, the CA; and the machines, Ubuntu and Alpine, which must answer. None did: no machine had the account, the forced command, the CA or a host certificate. Three ways were weighed: a new program on its own port, Paul's own SSH key, or the SSH server already there with a certificate and a forced command. The third was taken. One script, run once as root, adds an account limited to a short list of verbs, proves the certificates before the SSH server hears of them, checks the new setting or puts the old one back, and can be undone. Message, Run and Scene work in test containers; Control and Snapshot do not. To choose machines, a selector asks each one live: its system, idle, version, a package, treadcore's date or commit. (Figs. P3 and P4.)
+
+!html(fleet-commanders/form/pass2.html)
+
+**For the engineer.** The listener is sshd. tools/fleet-listener.sh, as root, makes the account copal-fleet, whose every login runs the forced command, copal-fleet-exec. sshd admits a certificate only if the fleet's CA signed it, its principal fits (fleet-operator for the verbs, fleet-human for the shell), and A ≤ N ≤ E, where N is the time now, A the certificate's start and E its end, with E − A = 8 hours. The host certificate is proved for this machine's key first, and the new block by sshd -t, or the old file goes back. A message of n characters passes only if n ≤ 200 and each character is on the allow-list. The selector ANDs a group's words and ORs the groups; a machine that does not answer matches nothing. The word idle holds when the load L is under P ÷ 4, where P is the number of processors, and U = 0, where U is the number of people logged in. (Figs. P5 and P6.)
+
+!html(fleet-commanders/form/pass3.html)
+
+<!-- /form:passes -->
+
 ## I. Why Timbuktu
+
+<!-- form:map1 -->
+
+!html(fleet-commanders/form/map1.html)
+
+<!-- /form:map1 -->
 
 Timbuktu began as a Macintosh remote-control program from WOS Data Systems,
 which Farallon bought in 1988 [1]. Timbuktu Pro followed in late 1993 and added
 Windows control and TCP/IP [3]. Farallon's software went on with Netopia, which
 Motorola bought in 2007 [1]; it is now listed as discontinued [2].
+
+<!-- form:s1 -->
+
+!html(fleet-commanders/form/s1.html)
+
+<!-- /form:s1 -->
 
 Three things about it are worth keeping:
 
@@ -60,11 +116,35 @@ Three things about it are worth keeping:
   meant. Twenty years of tools since have mostly been about the other question:
   *which machines?*
 
+<!-- form:g1 -->
+
+!html(fleet-commanders/form/g1.html)
+
+<!-- /form:g1 -->
+
+<!-- form:b2 -->
+
+!html(fleet-commanders/form/b2.html)
+
+<!-- /form:b2 -->
+
 The exact names of Timbuktu's services (Control, Observe, Send, Exchange, Notify,
 Intercom, Profile) are from memory. The sources above confirm the functions and
 do not spell out that list, so it should not be quoted as documented.
 
+<!-- form:g2 -->
+
+!html(fleet-commanders/form/g2.html)
+
+<!-- /form:g2 -->
+
 ## II. The Commanders Since
+
+<!-- form:map2 -->
+
+!html(fleet-commanders/form/map2.html)
+
+<!-- /form:map2 -->
 
 | Tool | How it picks machines | How a command arrives | What it taught |
 |---|---|---|---|
@@ -73,12 +153,42 @@ do not spell out that list, so it should not be quoted as documented.
 | Ansible | inventory, then `group_by` from gathered facts; groups exist only for that run [6]; a limit intersects groups [7] | ssh, nothing installed | facts decide; no daemon needed |
 | Salt | **grains**, `os:Ubuntu`, and compound expressions combining matchers with `-C` [8] | its own agent | a small language for "which" |
 
+<!-- form:s2 -->
+
+!html(fleet-commanders/form/s2.html)
+
+<!-- /form:s2 -->
+
+<!-- form:b3 -->
+
+!html(fleet-commanders/form/b3.html)
+
+<!-- /form:b3 -->
+
 **The line of development is that selection moved from a name to a question.**
 ARD's reviewer in 2006 found the criteria limited [5], and they are: ARD can ask
 about memory and CPU, and cannot ask what commit a checkout is on. The fleet
 needs exactly that question.
 
+<!-- form:g3 -->
+
+!html(fleet-commanders/form/g3.html)
+
+<!-- /form:g3 -->
+
 ## III. The Listener
+
+<!-- form:map3 -->
+
+!html(fleet-commanders/form/map3.html)
+
+<!-- /form:map3 -->
+
+<!-- form:s3 -->
+
+!html(fleet-commanders/form/s3.html)
+
+<!-- /form:s3 -->
 
 ### A. What was missing
 
@@ -89,10 +199,22 @@ $ copal fleet run --fleet grove --node columbia message test
 error: no operator certificate. Run: copal fleet login
 ```
 
+<!-- form:g4 -->
+
+!html(fleet-commanders/form/g4.html)
+
+<!-- /form:g4 -->
+
 Behind that, on every node: no `copal-fleet` account, no forced command, no CA,
 no host certificate. `copal-prep.sh` builds all of these when it makes a Copal
 card, and these machines did not come from that stage. It also assumes OpenRC
 and doas, so it could not simply be run on Ubuntu.
+
+<!-- form:s4 -->
+
+!html(fleet-commanders/form/s4.html)
+
+<!-- /form:s4 -->
 
 ### B. Weighed
 
@@ -102,11 +224,23 @@ and doas, so it could not simply be run on Ubuntu.
 | Reuse the user's ssh key and run commands | nothing to install | any command runs as the user; that is a shell, not a verb list | rejected |
 | **sshd, a certificate, a forced command** | the fleet's CA already decides; the verb list is one file; the console already speaks it | 8-hour certificates must be renewed | **taken** |
 
+<!-- form:s5 -->
+
+!html(fleet-commanders/form/s5.html)
+
+<!-- /form:s5 -->
+
 ### C. What the script does
 
 `tools/fleet-listener.sh`, once, as root. It stages from Machines → *Answer the
 Lab's buttons*, which also signs the machine's host certificate on the Mac; the
 CA's private key never travels.
+
+<!-- form:s6 -->
+
+!html(fleet-commanders/form/s6.html)
+
+<!-- /form:s6 -->
 
 - **The account `copal-fleet`:** password `*`, no tty, no forwarding, every login
   sent to `/usr/bin/copal-fleet-exec`.
@@ -123,18 +257,48 @@ CA's private key never travels.
   read-only facts helper as the user. Each rule passes `doas -C` or `visudo -c`
   before it counts.
 
+<!-- form:g5 -->
+
+!html(fleet-commanders/form/g5.html)
+
+<!-- /form:g5 -->
+
 ### D. The last message
 
 `message TEXT` writes `/var/lib/copal-fleet/last-message` **before anyone is told**,
 so a machine nobody is sitting at still has the message at the next login. It then
 tries `wall` and the desktop's notifications; neither can fail the verb.
 
+<!-- form:s7 -->
+
+!html(fleet-commanders/form/s7.html)
+
+<!-- /form:s7 -->
+
+<!-- form:b4 -->
+
+!html(fleet-commanders/form/b4.html)
+
+<!-- /form:b4 -->
+
 The login reads the file: `/etc/update-motd.d/02-copal-message` on Ubuntu, which
 builds its motd dynamically, and `/etc/profile.d/copal-message.sh` on Alpine,
 which prints a fixed file. The text is the console's own allow-list, letters,
 digits, spaces and `. , ! ? : -`, spelled again on the node.
 
+<!-- form:g6 -->
+
+!html(fleet-commanders/form/g6.html)
+
+<!-- /form:g6 -->
+
 ## IV. Results
+
+<!-- form:map4 -->
+
+!html(fleet-commanders/form/map4.html)
+
+<!-- /form:map4 -->
 
 `tools/fleet-listener-check.sh`, in a stock container of each kind, against a real
 sshd:
@@ -143,10 +307,22 @@ sshd:
 |---|---|---|
 | Checks passed | 38 of 38 | 38 of 38 |
 
+<!-- form:s8 -->
+
+!html(fleet-commanders/form/s8.html)
+
+<!-- /form:s8 -->
+
 **Must work:** the host presents its certificate; `id`, `uptime`, `facts`, `has`;
 a scene is recorded; a message is kept and read back by file, verb, motd and facts;
 a human's certificate reaches the user's shell; run twice leaves one block; undo
 removes the block and the account and leaves a file sshd accepts.
+
+<!-- form:g7 -->
+
+!html(fleet-commanders/form/g7.html)
+
+<!-- /form:g7 -->
 
 **Must be refused:** an unknown verb; a shell; a message with a quote, `$(id)` or a
 backtick; over 200 characters; a scene with a path; `has` with a path; a tty; a
@@ -154,21 +330,57 @@ forward carrying a real connection; a certificate for another principal; one fro
 another CA; a human's certificate at root; a host certificate for another machine's
 key; `doas`/`sudo` reaching `cat` through the rule.
 
+<!-- form:g8 -->
+
+!html(fleet-commanders/form/g8.html)
+
+<!-- /form:g8 -->
+
+<!-- form:b5 -->
+
+!html(fleet-commanders/form/b5.html)
+
+<!-- /form:b5 -->
+
 The first run failed 8 checks on Alpine and 2 on Ubuntu. All were faults in the test: a line it
 wrongly added to Alpine's `doas.conf`, a tty check expecting the wrong message, and
 a forwarding check that never sent anything through the forward. The last is the
 one worth remembering: it passed nothing and proved nothing until it carried
 traffic.
 
+<!-- form:g9 -->
+
+!html(fleet-commanders/form/g9.html)
+
+<!-- /form:g9 -->
+
 The console's suite passes, 354 tests. Scene's argv changed from `scene NAME` to
 `run scene apply NAME`, because `copal fleet scene` runs a playbook from a checkout
 these machines have no use for.
+
+<!-- form:g10 -->
+
+!html(fleet-commanders/form/g10.html)
+
+<!-- /form:g10 -->
 
 **Not yet measured:** the listener on the eight real machines, and the Lab's buttons
 against them. It is staged on all eight and needs the root password typed once on
 each. This section is to be extended with that run.
 
+<!-- form:g11 -->
+
+!html(fleet-commanders/form/g11.html)
+
+<!-- /form:g11 -->
+
 ## V. The Buttons
+
+<!-- form:map5 -->
+
+!html(fleet-commanders/form/map5.html)
+
+<!-- /form:map5 -->
 
 | Button | Reaches | State |
 |---|---|---|
@@ -181,27 +393,75 @@ each. This section is to be extended with that run.
 | **Control** | RDP to a node's screen | **does not work: no server** |
 | **Snapshot** | `snapshot restore` | **refuses: nothing takes snapshots** |
 
+<!-- form:s9 -->
+
+!html(fleet-commanders/form/s9.html)
+
+<!-- /form:s9 -->
+
 **Control needs a decision per machine.** The Lab's Control speaks RDP.
 - boburner has GNOME and `grdctl`, so its built-in RDP server can be enabled.
 - calber and whitewolf run no desktop, so there is no screen to serve.
 - The five Copal machines run Hyprland, whose screen `x11vnc` cannot see; they need
   an RDP server for Wayland, or Control needs to learn VNC with `wayvnc`.
 
+<!-- form:g12 -->
+
+!html(fleet-commanders/form/g12.html)
+
+<!-- /form:g12 -->
+
 **Snapshot refuses on purpose.** Its one verb is a restore. These machines hold
 weeks of training state and no snapshot exists to restore. A button that does
 something else under that name would be worse than a refusal. A real one needs a
 filesystem decision first: ZFS or btrfs where those are the root, not on the rest.
 
+<!-- form:g13 -->
+
+!html(fleet-commanders/form/g13.html)
+
+<!-- /form:g13 -->
+
+<!-- form:b6 -->
+
+!html(fleet-commanders/form/b6.html)
+
+<!-- /form:b6 -->
+
 **Certificates last 8 hours.** After that every button answers `no operator
 certificate` until `copal fleet login` runs again. Having the console mint its own
 would cross the line `docs/lockdown.md` draws, so it is left as a step.
+
+<!-- form:g14 -->
+
+!html(fleet-commanders/form/g14.html)
+
+<!-- /form:g14 -->
 
 **The line is kept.** `docs/lockdown.md` §5 says orrery never creates a credential.
 A first version of the recipe signed host certificates from `tools/machines.py`, which
 broke that. Signing now lives in `copal fleet certify`, and the recipe only carries the
 result.
 
+<!-- form:g15 -->
+
+!html(fleet-commanders/form/g15.html)
+
+<!-- /form:g15 -->
+
 ## VI. Selecting Machines
+
+<!-- form:map6 -->
+
+!html(fleet-commanders/form/map6.html)
+
+<!-- /form:map6 -->
+
+<!-- form:s10 -->
+
+!html(fleet-commanders/form/s10.html)
+
+<!-- /form:s10 -->
 
 ### A. The method
 
@@ -217,15 +477,27 @@ fleet-select.py os=ubuntu or os=alpine idle --table
 fleet-select.py idle --run uptime
 ```
 
+<!-- form:g16 -->
+
+!html(fleet-commanders/form/g16.html)
+
+<!-- /form:g16 -->
+
 | Paul asked for | Word | Answered by |
 |---|---|---|
-| ubuntu or alpine | `os=ubuntu` | `/etc/os-release` |
+| Ubuntu or Alpine | `os=ubuntu` | `/etc/os-release` |
 | idle | `idle` | load under a quarter of the processors, nobody logged in |
 | version | `version>=24.04`, `kernel>=6.18` | numbers compared, not text |
 | contains a package | `has:tmux` | `apk`, `dpkg-query`, or the program on the path |
 | capability | `gpu`, `driver>=580` | `nvidia-smi` |
 | date of the treadcore code | `treadcore>=2026-10-29` | `git log` on the checkout |
 | last commit | `treadcore=37b6b65` | the same; a prefix matches |
+
+<!-- form:s11 -->
+
+!html(fleet-commanders/form/s11.html)
+
+<!-- /form:s11 -->
 
 ### B. Three decisions
 
@@ -238,13 +510,25 @@ fleet-select.py idle --run uptime
 - **A commit word and a date word are the same key.** `treadcore` holds both, and
   the shape of what you typed says which you meant.
 
+<!-- form:s12 -->
+
+!html(fleet-commanders/form/s12.html)
+
+<!-- /form:s12 -->
+
 ### C. The trap in "idle"
 
 **Today no machine will select as idle**, and the selector is right. The queue keeps
 every lane full at low priority, so load is high everywhere while the machines would
 give the work up at once. "Idle" has two meanings: *nothing is running*, which is
 what is built, and *nothing would mind*, which needs the queue's own view of a lane.
-The second is probably the one that is wanted for most purposes and it is not built.
+The second is probably the one that is wanted for most purposes, and it is not built.
+
+<!-- form:s13 -->
+
+!html(fleet-commanders/form/s13.html)
+
+<!-- /form:s13 -->
 
 ### D. Still open
 
@@ -253,10 +537,49 @@ The second is probably the one that is wanted for most purposes and it is not bu
 - **Facts through the Lab's own state document,** so the tiles can show them.
 - **Control and Snapshot,** per §V.
 
+<!-- form:s14 -->
+
+!html(fleet-commanders/form/s14.html)
+
+<!-- /form:s14 -->
+
+<!-- form:data -->
+
+## Test Data and Simulations
+
+The listener was measured by tools/fleet-listener-check.sh, run in a stock container of each kind, Alpine 3.22 and Ubuntu 24.04, against a real sshd and real certificates: 38 checks on each. Some are what must work: the host's certificate; id, uptime, facts and has; a scene recorded; a message kept and read back by file, verb, motd and facts; a human's certificate reaching the user's shell; a second run leaving one block; and undo. Nearly half are what must be refused: an unknown verb, a shell, quotes and backticks, over 200 characters, paths, a tty, a forward carrying a real connection, the wrong principal, CA or key, and the rule reaching cat. The first run's failures were all faults in the test. The console's own suite was run as well. The listener on the eight real machines was not yet measured.
+
+| Measure | Result |
+|---|---|
+| Listener checks, stock Alpine 3.22 | 38 of 38 pass |
+| Listener checks, stock Ubuntu 24.04 | 38 of 38 pass |
+| First run, Alpine 3.22 | 8 failed, all faults in the test |
+| First run, Ubuntu 24.04 | 2 failed, all faults in the test |
+| The console's suite | 354 tests pass |
+| The listener on the eight real machines | not yet measured |
+
+!html(fleet-commanders/form/data.html)
+
+Fig. T1 is not a simulation: it is a replay of the failed checks in the table above. The report runs no model forward and fits no curve; its relations, the certificate's window A ≤ N ≤ E, the 200-character limit on a message and the test for idle, are rules the listener and the selector apply.
+
+<!-- /form:data -->
+
 ## VII. Acknowledgment and References
+
+<!-- form:map7 -->
+
+!html(fleet-commanders/form/map7.html)
+
+<!-- /form:map7 -->
 
 The history in §I rests on the sources below, which disagree in places: [1] and [2]
 give different dates for Farallon's renaming, so none is given here.
+
+<!-- form:g17 -->
+
+!html(fleet-commanders/form/g17.html)
+
+<!-- /form:g17 -->
 
 [1] "Netopia," Wikipedia. https://en.wikipedia.org/wiki/Netopia
 
@@ -273,3 +596,4 @@ give different dates for Farallon's renaming, so none is given here.
 [7] "Create dynamic groups with constructed inventories," Red Hat. https://docs.redhat.com/it/documentation/red_hat_ansible_automation_platform/2.6/administer-ref_controller_constructed_inventories
 
 [8] "salt.modules.match," Salt Project. https://docs.saltproject.io/en/3006/ref/modules/all/salt.modules.match.html
+

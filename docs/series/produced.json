@@ -1,5 +1,24 @@
 {
  "algorhythm": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/algorhythm/algorhythm-sheet.png",
+   "text": "algorhythm-read-along.mp4: ok\n        54:47, 1280x720 at 15 frames a second, h264 yuv420p, 142.1 MB, 346 kbit/s\n        contact sheet, a frame every 109.6 s: /Users/user/code/orrery/output/youtube/algorhythm/algorhythm-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-07 22:22",
+   "mb": 142.1,
+   "path": "output/youtube/algorhythm/algorhythm-read-along.mp4",
+   "render_s": 836,
+   "said": "/Users/user/code/orrery/output/youtube/algorhythm/algorhythm-read-along.mp4: 54:46, 31 films played, 138762 KB (the page 49223 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 150 blocks spoken, latest 0.00s late)",
+   "seconds": 3287.5
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 9,
+   "text": "voice: heard 150 lines, 7.7% of words wrong overall; 9 lines over 25%\n  100.0% at 2874.2s  said: acknowledgment\n                       heard: acknowledgement\n   57.1% at   53.0s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   45.5% at 3193.1s  said: seven fishtest faq official stockfish sequential probability ratio test chessprogramming wiki\n                       heard: seven fish dist fact official stockfish sequential probability ratio test chest programming wiki\n   40.0% at 2294.6s  said: where we are section vi results the sixth of eight\n                       heard: where we are section v i results the six th of eight\n   40.0% at 1862.7s  said: d intuition a biorhythm sense\n                       heard: de intuition of biorhythm sense\n   30.0% at 2819.0s  said: where we are section viii conclusion the eighth of eight\n                       heard: where we are section vii conclusion the eight th of eight\n   26.9% at 3175.0s  said: six a verma et al programmatically interpretable reinforcement learning in proc icml pmlr eighty five thousand forty five to five thousand fifty four two thousand eighteen\n                       heard: six verma et al programmatically interpretable reinforcement learning in prague eichmold pmlr eight thousand five hundred forty five to five hundred fifty four two thousand eighteen\n   26.7% at   58.5s  said: the von glurt seal of approval von glurt approved thirty october two thousand twen",
+   "wrong_pct": 7.7
+  },
   "lines": {
    "blocks": 103,
    "films": 31,
@@ -7,7 +26,7 @@
    "words": 4876
   },
   "page": "orrery/docs/algorhythm-lab-report.html",
-  "page_built": "2026-12-07 22:06",
+  "page_built": "2026-12-07 22:08",
   "ready": true
  },
  "analysis": {
@@ -15,10 +34,10 @@
    "blocks": 76,
    "films": 29,
    "spoken": 75,
-   "words": 3665
+   "words": 3670
   },
   "page": "orrery/docs/analysis-lab-report.html",
-  "page_built": "2026-12-07 22:05",
+  "page_built": "2026-12-07 22:26",
   "ready": true
  },
  "appkit-gui": {
@@ -69,6 +88,17 @@
   },
   "page": "orrery/docs/balance-lab-report.html",
   "page_built": "2026-12-07 22:03",
+  "ready": true
+ },
+ "brain-versions": {
+  "lines": {
+   "blocks": 94,
+   "films": 32,
+   "spoken": 90,
+   "words": 3866
+  },
+  "page": "orrery/docs/brain-versions-lab-report.html",
+  "page_built": "2026-12-07 22:23",
   "ready": true
  },
  "copal-machines": {
@@ -217,7 +247,34 @@
    "seconds": 2005.5
   }
  },
+ "fleet-commanders": {
+  "lines": {
+   "blocks": 97,
+   "films": 27,
+   "spoken": 94,
+   "words": 3462
+  },
+  "page": "orrery/docs/fleet-commanders-lab-report.html",
+  "page_built": "2026-12-07 22:25",
+  "ready": true
+ },
+ "fleet-orchestration": {
+  "lines": {
+   "blocks": 102,
+   "films": 29,
+   "spoken": 100,
+   "words": 4087
+  },
+  "page": "orrery/docs/fleet-orchestration-lab-report.html",
+  "page_built": "2026-12-07 22:26",
+  "ready": true
+ },
  "howto": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/howto/howto-sheet.png",
+   "text": "howto-read-along.mp4: ok\n        74:37, 1280x720 at 15 frames a second, h264 yuv420p, 190.7 MB, 341 kbit/s\n        contact sheet, a frame every 149.3 s: /Users/user/code/orrery/output/youtube/howto/howto-sheet.png"
+  },
   "film": {
    "made": "2026-12-07 22:06",
    "mb": 190.7,
@@ -227,6 +284,11 @@
    "seconds": 4477.6
   },
   "film_error": null,
+  "hear": {
+   "lines_over": 15,
+   "text": "voice: heard 198 lines, 10.4% of words wrong overall; 15 lines over 25%\n   50.0% at 2929.5s  said: uc seven hold the rooms temperature with the fleets heat\n                       heard: okay seven hold the room as temperature with the fleet as heat\n   50.0% at 1559.3s  said: queue runs the pipelines eight pages\n                       heard: q runs the pipeline s eight pages\n   42.1% at 4329.2s  said: three p richeson claude code the museum interface orrery docs console dot md eleven september two thousand twenty six\n                       heard: three p richardson claude code the museum interface or redox console md eleven september\n   33.3% at 1013.3s  said: the makefile is the front door\n                       heard: the make file is the front door\n   30.3% at 4371.7s  said: six p richeson claude code how orrery is used use cases from its own logs orrery docs howto use cases dot md docs howto usage dot json seven december two thousand twenty six\n                       heard: six p richeson claude code how orary is used use cases from its own logs orary docks how to use cases md docks how to usage json seven december two thousand twenty six\n   30.0% at 4302.6s  said: one p richeson claude code orrery queue the orrery queue orrery readme dot md six december two thousand twenty six\n                       heard: one p richeson claude code oreq the oreq ore readme md six december two thousand twenty six\n   28.9% at 2980.6s  said: example on seven december at fifteen seven twelve",
+   "wrong_pct": 10.4
+  },
   "lines": {
    "blocks": 134,
    "films": 34,

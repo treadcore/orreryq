@@ -1,0 +1,515 @@
+[
+ {
+  "after": "grove/w1656",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Passed, yet never promoted",
+    "caption": "pings off passed both held-out reads each time it reached them, yet the planner's record said UNDER, in 0 seconds, with no family.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Passed held-out reads"
+     },
+     {
+      "icon": "list",
+      "label": "Record: UNDER"
+     },
+     {
+      "icon": "clock",
+      "label": "0 seconds"
+     },
+     {
+      "icon": "cross",
+      "label": "Never promoted"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "panicked at scenario.rs:1165",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not a broken floor",
+    "caption": "A floor broken takes minutes and names the family; this took no time and named none: a panic in scenario.rs, finished in 0.00 s.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "A floor: minutes"
+     },
+     {
+      "icon": "flag",
+      "label": "Names its family"
+     },
+     {
+      "icon": "bug",
+      "label": "This: 0.00 s"
+     },
+     {
+      "icon": "cross",
+      "label": "Named none"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`set_weights` reads a `caps` line",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three repairs",
+    "caption": "Three repairs: set_weights reads a caps line, weights_set writes one word, and a read with no family in it is ERROR, not UNDER.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Reads a caps line"
+     },
+     {
+      "icon": "document",
+      "label": "Writes one word"
+     },
+     {
+      "icon": "flag",
+      "label": "No family: ERROR"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The third matters most.",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "What a read becomes now",
+    "caption": "A read that names a family is a verdict; a read with none is ERROR, read again on the next commit, and no verdict on the candidate.",
+    "states": [
+     {
+      "id": "r",
+      "label": "a read ends",
+      "initial": true
+     },
+     {
+      "id": "u",
+      "label": "a family: verdict"
+     },
+     {
+      "id": "e",
+      "label": "no family: ERROR"
+     },
+     {
+      "id": "a",
+      "label": "next commit: again",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "r",
+      "to": "u"
+     },
+     {
+      "from": "r",
+      "to": "e"
+     },
+     {
+      "from": "e",
+      "to": "a"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Switches now go by state, not by change",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "By change, then by state",
+    "caption": "Before, a switch was turned off only on a change; now switches go by state and keep what the role gave them.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Before: off on a change"
+     },
+     {
+      "icon": "eye",
+      "label": "No change, no off"
+     },
+     {
+      "icon": "check",
+      "label": "Now: by state"
+     },
+     {
+      "icon": "shield",
+      "label": "Role's fields kept"
+     }
+    ]
+   },
+   {
+    "kind": "state",
+    "title": "From r0061 to r0062",
+    "caption": "Two tests now ask for pings by name, the suite passes with pings on and off as the default, and r0062 passed and was pushed.",
+    "states": [
+     {
+      "id": "a",
+      "label": "r0061: a test fails",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "switches by state"
+     },
+     {
+      "id": "n",
+      "label": "tests ask by name"
+     },
+     {
+      "id": "e",
+      "label": "r0062 pushed",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "n"
+     },
+     {
+      "from": "n",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**No switch had ever been promoted",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The first fault hid the second",
+    "caption": "No switch had ever been promoted, so nothing had ever walked this path: the first fault hid the second.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "No switch promoted"
+     },
+     {
+      "icon": "map",
+      "label": "Path never walked"
+     },
+     {
+      "icon": "bug",
+      "label": "First hid the second"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**`ladder = hunt_first` is a dead version",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A dead version",
+    "caption": "Exactly 0.00 over 165 seeds on three commits cannot be chance; the unit test differs, so the dispatch works, and exact zeros should be flagged.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "165 seeds, 3 commits"
+     },
+     {
+      "icon": "scale",
+      "label": "Exactly 0.00"
+     },
+     {
+      "icon": "check",
+      "label": "Unit test differs"
+     },
+     {
+      "icon": "flag",
+      "label": "Flag exact zeros"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Posture's share of the score",
+    "caption": "w_posture at 0.95 leaves the fixed order only a twentieth of the score, a likely part of why all of ladder reads near nothing.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "w_posture",
+      "value": 0.95
+     },
+     {
+      "label": "the fixed order",
+      "value": 0.05,
+      "note": "a twentieth"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**`roles` has only been read on an older brain",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "roles, on an older brain",
+    "caption": "roles has been read only on an older brain, commit 37b6b65; there is no read on today's defaults yet.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "roles: three versions"
+     },
+     {
+      "icon": "clock",
+      "label": "Read on an older brain"
+     },
+     {
+      "icon": "cross",
+      "label": "None on today's"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Read that first line carefully",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two readings of +2",
+    "caption": "A team that stops calling enemies and answering pings gains two seats: either pings cost more than they give, or the score misses what they are for.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Pings off"
+     },
+     {
+      "icon": "trophy",
+      "label": "Two seats gained"
+     },
+     {
+      "icon": "scale",
+      "label": "Pings cost more?"
+     },
+     {
+      "icon": "eye",
+      "label": "Or the score is blind?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What promoting it changed.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What pings off changed",
+    "caption": "With pings off the team test read 0 pings, 0 seats rallied: bots answer no call, a person's included; the census rewards it by +2.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "0 pings, 0 rallied"
+     },
+     {
+      "icon": "person",
+      "label": "A person goes unanswered"
+     },
+     {
+      "icon": "chart",
+      "label": "Census: +2 a seat"
+     },
+     {
+      "icon": "wrench",
+      "label": "One line to reverse"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**So the families say nothing about pings",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the families cannot see",
+    "caption": "No family exercises pings, so the families show only that dropping them breaks nothing else; a person's loss goes unseen.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "No family uses pings"
+     },
+     {
+      "icon": "check",
+      "label": "Nothing else breaks"
+     },
+     {
+      "icon": "person",
+      "label": "A person's loss unseen"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "// commander.rs: the one place they differ",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four ways to pick a target",
+    "caption": "target_pick as designed: version 0 as built, focus, threat ranked and lead time, the last two reading new senses inside their arms.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "0: nearest scored"
+     },
+     {
+      "icon": "crown",
+      "label": "1: focus"
+     },
+     {
+      "icon": "shield",
+      "label": "2: threat ranked"
+     },
+     {
+      "icon": "clock",
+      "label": "3: lead time"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A sense for a rewritten function differs",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The version is the experiment",
+    "caption": "A sense for the learned tank needs an ablation; a sense for a rewritten function does not, because the version that reads it is itself the experiment.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "Learned tank: ablation"
+     },
+     {
+      "icon": "code",
+      "label": "New function: none"
+     },
+     {
+      "icon": "target",
+      "label": "The version is the test"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A sense from outside what a player could see",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "Only what a seat sees",
+    "caption": "Each sense must be drawn from what obs already gives that seat; a sense from outside it would make the brain cheat.",
+    "parts": [
+     {
+      "id": "obs",
+      "label": "obs",
+      "sub": "what a seat sees"
+     },
+     {
+      "id": "s",
+      "label": "a new sense"
+     },
+     {
+      "id": "v",
+      "label": "one version"
+     }
+    ],
+    "links": [
+     {
+      "from": "obs",
+      "to": "s"
+     },
+     {
+      "from": "s",
+      "to": "v"
+     }
+    ],
+    "note": "Nothing from outside obs: no cheating."
+   }
+  ]
+ },
+ {
+  "after": "**Cost.** About 70 seeds",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Seeds a generation",
+    "caption": "About 70 seeds a version a generation; eight versions of five choices is about 2,800 seeds a generation.",
+    "unit": "seeds",
+    "bars": [
+     {
+      "label": "one version",
+      "value": 70
+     },
+     {
+      "label": "8 versions\nof 5 choices",
+      "value": 2800
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A tournament when two pass",
+    "caption": "If versions 2 and 3 both beat 0, the last step reads them against each other on the same seeds and promotes the winner.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Versions 2 and 3 pass"
+     },
+     {
+      "icon": "dice",
+      "label": "Head to head, same seeds"
+     },
+     {
+      "icon": "trophy",
+      "label": "Promote the winner"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The lesson for §V:",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Versions a hidden fault costs",
+    "caption": "The first rewritten function goes all the way to a promotion attempt before a second is written, so a fault costs one version, not eight.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "one, all the way first",
+      "value": 1
+     },
+     {
+      "label": "eight written first",
+      "value": 8
+     }
+    ]
+   }
+  ]
+ }
+]

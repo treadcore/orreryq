@@ -1,0 +1,523 @@
+[
+ {
+  "after": "**Verbs were the interface.** A 2000 review lists",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three things worth keeping",
+    "caption": "Verbs were the interface, several connections at once set it apart, and at heart it was one-to-one.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Verbs a person reads"
+     },
+     {
+      "icon": "people",
+      "label": "Several at once"
+     },
+     {
+      "icon": "search",
+      "label": "But which machines?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The exact names of Timbuktu's services",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Functions confirmed, names not",
+    "caption": "The sources confirm the functions but do not spell out the service names, so the list is from memory and not quoted as documented.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Functions: confirmed"
+     },
+     {
+      "icon": "cross",
+      "label": "Names: not spelled out"
+     },
+     {
+      "icon": "eye",
+      "label": "Not quoted as fact"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The line of development is that selection moved",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "From a name to a question",
+    "caption": "The line of development: selection moved from a name to a question.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Pick by name"
+     },
+     {
+      "icon": "list",
+      "label": "Saved criteria"
+     },
+     {
+      "icon": "search",
+      "label": "Ask live facts"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What ARD can ask",
+    "caption": "ARD can ask about memory and CPU, and cannot ask what commit a checkout is on: exactly the question the fleet needs.",
+    "panels": [
+     {
+      "icon": "ram",
+      "label": "Memory: yes"
+     },
+     {
+      "icon": "cpu",
+      "label": "CPU: yes"
+     },
+     {
+      "icon": "cross",
+      "label": "Checkout's commit: no"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "error: no operator certificate. Run: copal fleet login",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the button stopped",
+    "caption": "Reproduced from the Mac on columbia: the message command stopped at no operator certificate.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "The Mac: message test"
+     },
+     {
+      "icon": "server",
+      "label": "columbia"
+     },
+     {
+      "icon": "cross",
+      "label": "No operator certificate"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The account `copal-fleet`:** password",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Five safeguards",
+    "caption": "The script's five safeguards: one narrow account, certificates by purpose, the certificate proved first, the block proved after, and narrow rules.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "One narrow account"
+     },
+     {
+      "icon": "key",
+      "label": "Certificates by purpose"
+     },
+     {
+      "icon": "seal",
+      "label": "Certificate proved first"
+     },
+     {
+      "icon": "check",
+      "label": "Block proved after"
+     },
+     {
+      "icon": "lock",
+      "label": "Narrow root rules"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Two certificates, two doors",
+    "caption": "A fleet-operator certificate reaches the forced command; a fleet-human certificate reaches the user's shell, for Terminal and Exchange.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "fleet-operator: forced command"
+     },
+     {
+      "icon": "person",
+      "label": "fleet-human: user's shell"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The login reads the file:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Read at login, two ways",
+    "caption": "The login reads the file: Ubuntu builds its motd dynamically through update-motd.d, and Alpine prints it from profile.d.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "The last-message file"
+     },
+     {
+      "icon": "computer",
+      "label": "Ubuntu: update-motd.d"
+     },
+     {
+      "icon": "computer",
+      "label": "Alpine: profile.d"
+     },
+     {
+      "icon": "person",
+      "label": "Read at login"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The allow-list, spelled twice",
+    "caption": "The text is the console's own allow-list, letters, digits, spaces and six marks, spelled again on the node.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Console's allow-list"
+     },
+     {
+      "icon": "check",
+      "label": "Letters, digits, spaces"
+     },
+     {
+      "icon": "check",
+      "label": ". , ! ? : -"
+     },
+     {
+      "icon": "terminal",
+      "label": "Spelled again on node"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Must work:** the host presents its certificate",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What must work",
+    "caption": "Must work: the host's certificate, the verbs, a scene, a message read back four ways, a human's shell, and an undo that leaves a file sshd accepts.",
+    "panels": [
+     {
+      "icon": "seal",
+      "label": "Host shows its certificate"
+     },
+     {
+      "icon": "terminal",
+      "label": "id, uptime, facts, has"
+     },
+     {
+      "icon": "mail",
+      "label": "Message read back"
+     },
+     {
+      "icon": "person",
+      "label": "Human reaches shell"
+     },
+     {
+      "icon": "check",
+      "label": "Undo leaves sshd valid"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Must be refused:** an unknown verb",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What must be refused",
+    "caption": "Must be refused: unknown verbs and shells, quotes and backticks, paths, ttys and forwards, and certificates from the wrong principal, CA or key.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Unknown verb, a shell"
+     },
+     {
+      "icon": "bug",
+      "label": "Quotes, $(id), backticks"
+     },
+     {
+      "icon": "lock",
+      "label": "Paths, tty, forwards"
+     },
+     {
+      "icon": "key",
+      "label": "Wrong principal, CA, key"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The first run failed 8 checks on Alpine",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three faults, all in the test",
+    "caption": "The first run failed 8 checks on Alpine and 2 on Ubuntu, all faults in the test; a refusal check must carry real traffic.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "doas.conf: a bad line"
+     },
+     {
+      "icon": "terminal",
+      "label": "tty: wrong message"
+     },
+     {
+      "icon": "network",
+      "label": "Forward: sent nothing"
+     },
+     {
+      "icon": "check",
+      "label": "Lesson: carry traffic"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The console's suite passes, 354 tests.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "354 tests, and Scene's new argv",
+    "caption": "The console's suite passes 354 tests, and Scene now sends run scene apply NAME, since copal fleet scene needs a checkout these machines lack.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "354 tests pass"
+     },
+     {
+      "icon": "code",
+      "label": "Was: scene NAME"
+     },
+     {
+      "icon": "arrow",
+      "label": "Now: run scene apply"
+     },
+     {
+      "icon": "cross",
+      "label": "No playbook checkout"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Not yet measured:** the listener on the eight",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Containers, then real machines",
+    "caption": "Not yet measured: the listener is staged on all eight machines and needs the root password typed once on each before the real run.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Proved in containers"
+     },
+     {
+      "icon": "server",
+      "label": "Staged on all eight"
+     },
+     {
+      "icon": "key",
+      "label": "Root password, each"
+     },
+     {
+      "icon": "document",
+      "label": "Real run, then report"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Control needs a decision per machine.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Control, machine by machine",
+    "caption": "Control speaks RDP: boburner has GNOME's server, calber and whitewolf have no desktop, and the five Copal machines run Hyprland.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "boburner: GNOME RDP"
+     },
+     {
+      "icon": "server",
+      "label": "calber, whitewolf: no desktop"
+     },
+     {
+      "icon": "computer",
+      "label": "Five Copal: Hyprland"
+     },
+     {
+      "icon": "wrench",
+      "label": "Wayland RDP or wayvnc"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Snapshot refuses on purpose.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why Snapshot refuses",
+    "caption": "Snapshot's one verb is a restore, and no snapshot exists; a real one needs a filesystem decision first.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Weeks of training state"
+     },
+     {
+      "icon": "cross",
+      "label": "No snapshot exists"
+     },
+     {
+      "icon": "lock",
+      "label": "Refuse, not pretend"
+     },
+     {
+      "icon": "disk",
+      "label": "ZFS or btrfs first"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Certificates last 8 hours.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "An operator certificate's day",
+    "caption": "Certificates last 8 hours; after that every button answers no operator certificate until copal fleet login runs again.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Certificate valid"
+     },
+     {
+      "icon": "clock",
+      "label": "8 hours pass"
+     },
+     {
+      "icon": "cross",
+      "label": "No operator certificate"
+     },
+     {
+      "icon": "loop",
+      "label": "copal fleet login"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The line is kept.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The line is kept",
+    "caption": "orrery never creates a credential: the first recipe signed host certificates, and signing now lives in copal fleet certify.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Never create a credential"
+     },
+     {
+      "icon": "cross",
+      "label": "First recipe signed"
+     },
+     {
+      "icon": "arrow",
+      "label": "Now copal fleet certify"
+     },
+     {
+      "icon": "check",
+      "label": "Recipe carries result"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "fleet-select.py os=ubuntu or os=alpine idle --table",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Words, ANDed; or starts a group",
+    "caption": "The selector's words are ANDed, or starts another group, and --table or --run shows or acts on what matched.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "os=alpine idle"
+     },
+     {
+      "icon": "check",
+      "label": "Both must hold"
+     },
+     {
+      "icon": "loop",
+      "label": "or: another group"
+     },
+     {
+      "icon": "list",
+      "label": "--table or --run"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The history in §I rests on the sources below",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Sources that disagree",
+    "caption": "The history rests on the sources below; two of them give different dates for Farallon's renaming, so none is given.",
+    "panels": [
+     {
+      "icon": "book",
+      "label": "The sources below"
+     },
+     {
+      "icon": "cross",
+      "label": "Two dates disagree"
+     },
+     {
+      "icon": "clock",
+      "label": "No renaming date"
+     }
+    ]
+   }
+  ]
+ }
+]

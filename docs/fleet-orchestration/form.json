@@ -1,0 +1,1551 @@
+{
+ "name": "fleet-orchestration",
+ "category": "the-fleet",
+ "series_title": "Commanding the Fleet, Layer by Layer",
+ "one_line": "How the Fleet screen's buttons were proved one link at a time in throwaway containers, what the real machines found that no container could, and what is still open.",
+ "prereqs": [
+  "copal-machines",
+  "fleet-commanders"
+ ],
+ "keywords": [
+  "SSH certificates",
+  "certificate authority",
+  "forced command",
+  "sshd",
+  "fleet listener",
+  "throwaway containers",
+  "Fleet Chat",
+  "Fleet screen"
+ ],
+ "tldr": "Every Fleet button rests on five links, from the operator's certificate to the verb's own work, and each was proved on its own in throwaway containers before a real machine was touched: 77 of 77 listener checks, 25 of 25 client tests and 25 of 25 tool checks, on stock Alpine 3.22 and stock Ubuntu 24.04. orrery's hand-written SSH client agrees with stock sshd; Control and Snapshot still do not work.",
+ "question": "How were the fleet's buttons made to work, and proved to work layer by layer, when the last layer needs a password typed on each real machine?",
+ "summary": "Every button is the same five links: an operator's certificate from the CA, the machine's host certificate from the same CA, sshd accepting the certificate for that account, the forced command taking the verb, and the verb doing its work. A failure anywhere reads as a button that does nothing, so each link was proved on its own against real software in throwaway containers before any machine was touched: 77 of 77 checks of the listener against a real sshd, 25 of 25 tests of orrery's own SSH client against that sshd, and 25 of 25 checks of the Fleet screen's tool, on stock Alpine 3.22 and stock Ubuntu 24.04. The riskiest question came out well: the hand-written client, which insists on one key exchange, one cipher and an Ed25519 host certificate, agrees with stock sshd on both systems, with no change to the daemons' ciphers. A rule was broken and restored: the first recipe signed certificates from orrery, against the rule that orrery never creates a credential, and signing moved to copal fleet certify. Every failure on the way was in the harness. The real screen found what no container could: Install sat inside a clickable row that took a slow press, after it had worked on six machines. On 30 October, messages through the Message button's path reached the real machines, and listener version 5 made Fleet Chat one room, hosted by orrery and proved across the real machines at 11:57. Control and Snapshot still do not work, and the screen says so.",
+ "passes": [
+  {
+   "text": "Paul has a room full of computers, and a Mac that tells them what to do. He wanted buttons on the Mac that really work: send a message, copy some words over, take a picture of a screen, switch a computer off. A button is like a chain of five links, and if any one link breaks, the button just does nothing. So each link was tested on its own, first on pretend computers that could be thrown away, so that a mistake could not hurt a real one. In the end, every test passed. Then the real computers found mistakes the pretend ones never could. Now all the computers can talk in one chat room, and before the Mac looks at a computer's screen, that computer says hello first. Two buttons still do not work, and the screen says so.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A button is a chain of five links",
+     "caption": "The big picture: Paul presses a button, the Mac shows its pass, the machine checks it and does the job, and every link was tested alone.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "Paul presses a button"
+      },
+      {
+       "icon": "key",
+       "label": "The Mac shows its pass"
+      },
+      {
+       "icon": "lock",
+       "label": "The machine checks it"
+      },
+      {
+       "icon": "server",
+       "label": "The machine does the job"
+      },
+      {
+       "icon": "check",
+       "label": "Each link tested alone"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Pretend computers first, then real ones",
+     "caption": "A second picture: throwaway computers first, broken on purpose until every test passes, and only then the real machines.",
+     "panels": [
+      {
+       "icon": "box",
+       "label": "Throwaway computers"
+      },
+      {
+       "icon": "bug",
+       "label": "Try to break them"
+      },
+      {
+       "icon": "check",
+       "label": "Every test passes"
+      },
+      {
+       "icon": "server",
+       "label": "Then the real ones"
+      },
+      {
+       "icon": "eye",
+       "label": "Real screens find more"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties meet at the Fleet screen: Paul at the Mac, who presses its buttons; the CA, the authority that signs every certificate; the machines, each running stock sshd and the listener, a forced command that takes only a fixed list of verbs; and the person at a machine, who can answer in Fleet Chat. Every button is the same five links: the operator's certificate, the machine's host certificate, sshd accepting the certificate for that account, the forced command taking the verb, and the verb doing its work. A failure anywhere reads as a button that does nothing, so each link was proved on its own, in order: reproduce the error; build the listener and try to break it; ask whether stock sshd offers what orrery's own client insists on; drive the screen's tool end to end; keep the rule that orrery never creates a credential; and draw the screen and look. Then the real machines.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the Fleet screen, and for what",
+     "caption": "UML use cases, the outside: Paul, the CA, the machines and the person at a machine, and what each uses the Fleet screen for.",
+     "system": "the Fleet screen",
+     "actors": [
+      {
+       "id": "ca",
+       "label": "the CA",
+       "side": "left"
+      },
+      {
+       "id": "paul",
+       "label": "Paul at the Mac",
+       "side": "left"
+      },
+      {
+       "id": "machines",
+       "label": "the machines",
+       "side": "right"
+      },
+      {
+       "id": "person",
+       "label": "a machine's person",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "renew",
+       "label": "Renew the certificate"
+      },
+      {
+       "id": "select",
+       "label": "Select by a question"
+      },
+      {
+       "id": "verb",
+       "label": "Send a verb"
+      },
+      {
+       "id": "install",
+       "label": "Install the listener"
+      },
+      {
+       "id": "shot",
+       "label": "Shot: hello first"
+      },
+      {
+       "id": "chat",
+       "label": "Chat in one room"
+      }
+     ],
+     "links": [
+      [
+       "ca",
+       "renew"
+      ],
+      [
+       "paul",
+       "renew"
+      ],
+      [
+       "paul",
+       "select"
+      ],
+      [
+       "paul",
+       "verb"
+      ],
+      [
+       "paul",
+       "install"
+      ],
+      [
+       "machines",
+       "install"
+      ],
+      [
+       "machines",
+       "shot"
+      ],
+      [
+       "person",
+       "chat"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The procedure, one link at a time",
+     "caption": "UML activity, one level in: reproduce, build and break the listener, ask the handshake, drive the tool, keep the rule, draw and look.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "error on the Mac",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "A. Reproduce",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "B. Build and break",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "C. Ask the handshake",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "D. Drive the tool",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "E. Keep the rule",
+       "kind": "action"
+      },
+      {
+       "id": "f",
+       "label": "F. Draw and look",
+       "kind": "action"
+      },
+      {
+       "id": "x",
+       "label": "the real machines",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "e"
+      },
+      {
+       "from": "e",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The chain is a conjunction: a button works, B = 1, only if Lᵢ = 1 for every i from 1 to 5, where Lᵢ is link i holding. Links 1 and 2 are bounded in time: sshd accepts a certificate only while A ≤ N ≤ E, where A is its start, E its expiry and N the time now. An operator certificate has E − A = 8 hours, and the authority's border turns amber when E − N falls under 30 minutes; a host certificate lasts 90 days, amber under 14. orrery's client insists on one key exchange, one cipher and an Ed25519 host certificate, which stock sshd on both systems offers. Fleet Chat delivers at least once: orrery keeps the room's record and a position p for each machine; every 4 seconds, chat-sync sends every line after p, up to n, the room's length, and p moves only on acknowledgment.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts behind a button",
+     "caption": "UML components, two levels in: the Fleet screen, its tool, orrery's own client, the Copal signer, stock sshd and the listener.",
+     "parts": [
+      {
+       "id": "ca",
+       "label": "copal fleet certify",
+       "sub": "signs host certs"
+      },
+      {
+       "id": "screen",
+       "label": "Fleet screen",
+       "sub": "src/orchestrate.rs"
+      },
+      {
+       "id": "tool",
+       "label": "orchestrate.py",
+       "sub": "survey, verbs"
+      },
+      {
+       "id": "client",
+       "label": "orrery's ssh client",
+       "sub": "src/ssh.rs"
+      },
+      {
+       "id": "sshd",
+       "label": "stock sshd",
+       "sub": "trusts the CA"
+      },
+      {
+       "id": "listener",
+       "label": "the listener",
+       "sub": "forced command"
+      }
+     ],
+     "links": [
+      {
+       "from": "ca",
+       "to": "sshd"
+      },
+      {
+       "from": "screen",
+       "to": "tool"
+      },
+      {
+       "from": "screen",
+       "to": "client"
+      },
+      {
+       "from": "tool",
+       "to": "sshd"
+      },
+      {
+       "from": "client",
+       "to": "sshd"
+      },
+      {
+       "from": "sshd",
+       "to": "listener"
+      }
+     ],
+     "system": "the Mac and a machine",
+     "formulas": [
+      [
+       "B = 1 only if Lᵢ = 1, i = 1 to 5",
+       "a button works only if all five links hold"
+      ],
+      [
+       "A ≤ N ≤ E",
+       "sshd takes a certificate only inside its life"
+      ],
+      [
+       "E − A = 8 hours; amber at 30 min",
+       "the operator certificate's life, and its warning"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One button press, link by link",
+     "caption": "UML sequence, the innermost level: the five links in time, from the operator certificate to the one line back.",
+     "lifelines": [
+      {
+       "id": "ca",
+       "label": "the CA: link 1"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac"
+      },
+      {
+       "id": "sshd",
+       "label": "sshd: links 2, 3"
+      },
+      {
+       "id": "listener",
+       "label": "listener: links 4, 5"
+      }
+     ],
+     "messages": [
+      {
+       "from": "ca",
+       "to": "mac",
+       "label": "1 operator cert"
+      },
+      {
+       "from": "sshd",
+       "to": "mac",
+       "label": "2 host cert",
+       "reply": true
+      },
+      {
+       "from": "mac",
+       "to": "sshd",
+       "label": "cert for the account"
+      },
+      {
+       "from": "sshd",
+       "to": "mac",
+       "label": "3 accepted",
+       "reply": true
+      },
+      {
+       "from": "mac",
+       "to": "listener",
+       "label": "4 the verb"
+      },
+      {
+       "from": "listener",
+       "to": "mac",
+       "label": "5 one line back",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "A ≤ N ≤ E",
+       "links 1 and 2 hold only inside the certificate's life"
+      ],
+      [
+       "E − A = 90 days; amber at 14",
+       "a host certificate's life, and its warning"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Every layer was run against real software in throwaway containers, stock Alpine 3.22 and stock Ubuntu 24.04, before any machine was touched. The listener check installs the listener on a stock container, starts a real sshd, and tries what must work and what must not; the live check runs the app's own SSH code on this Mac, through a published port, against an sshd configured only by the listener, and then drives the Fleet screen's tool end to end. The real fleet was read once, read-only, by the tool's survey. On 30 October, test messages went to the real machines at 11:24 through the Message button's path, and Fleet Chat was proved across them at 11:57. Every failure on the way was traced to its cause.",
+  "table": {
+   "head": [
+    "What was measured",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Listener against real sshd (version 6)",
+     "77 of 77 on Alpine 3.22 and on Ubuntu 24.04"
+    ],
+    [
+     "orrery's client, listener-configured sshd",
+     "25 of 25 on each"
+    ],
+    [
+     "The Fleet tool, end to end",
+     "25 of 25 on each"
+    ],
+    [
+     "Listener check failures on the way, all in the harness",
+     "8 on Alpine, 2 on Ubuntu"
+    ],
+    [
+     "The real fleet, read-only survey",
+     "all eight machines read; no listener and no host certificate on any"
+    ],
+    [
+     "Install, on the real screen",
+     "worked on six machines, then \"stopped\""
+    ],
+    [
+     "sftp:: tests while the Mac is busy",
+     "about one run in four fails; each passes alone"
+    ],
+    [
+     "Fleet Chat across the real machines, 11:57",
+     "arrived alike on boburner, jaguaribe, xinanjiang and columbia, in order"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Checks passed, the same on both systems",
+    "caption": "Test data: checks passed against real software in throwaway containers, the same on Alpine and Ubuntu; none failed.",
+    "unit": "passed",
+    "bars": [
+     {
+      "label": "Listener, real sshd",
+      "value": 77,
+      "note": "77 of 77"
+     },
+     {
+      "label": "orrery's client",
+      "value": 25,
+      "note": "25 of 25"
+     },
+     {
+      "label": "The Fleet tool",
+      "value": 25,
+      "note": "25 of 25"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Failures on the way, all in the harness",
+    "caption": "Test data: the failures on the way, every one in the harness and none in the listener.",
+    "unit": "failed",
+    "bars": [
+     {
+      "label": "Listener check, Alpine",
+      "value": 8,
+      "note": "doas, tty, forwarding"
+     },
+     {
+      "label": "Listener check, Ubuntu",
+      "value": 2,
+      "note": "harness"
+     },
+     {
+      "label": "Navigation tests",
+      "value": 2,
+      "note": "named six chapters"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the checks passed in the table above, the same on Alpine 3.22 and Ubuntu 24.04, and Fig. T2 a replay of the failures counted in Section IV, every one of them in the harness. The report runs no model forward; its one rate is the sftp flake, about one run in four while the Mac is busy, whose cause is not known."
+ },
+ "sections": [
+  {
+   "heading": "I. Objective",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Working buttons, a proof, a screen",
+     "caption": "The big picture of the objective: buttons that work, a proof any person can repeat, and a screen that shows it at a glance.",
+     "panels": [
+      {
+       "icon": "flag",
+       "label": "Buttons that work"
+      },
+      {
+       "icon": "check",
+       "label": "A way to prove it"
+      },
+      {
+       "icon": "people",
+       "label": "Anyone can repeat it"
+      },
+      {
+       "icon": "eye",
+       "label": "Read at a glance"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What the objective asks of the commander",
+     "caption": "UML use cases of the objective: Paul presses working buttons, and any person can repeat the proof and read the state at a glance.",
+     "system": "the fleet commander",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "anyone",
+       "label": "any person",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "press",
+       "label": "Press working buttons"
+      },
+      {
+       "id": "prove",
+       "label": "Establish that they work"
+      },
+      {
+       "id": "repeat",
+       "label": "Repeat the proof"
+      },
+      {
+       "id": "read",
+       "label": "Read the state at a glance"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "press"
+      ],
+      [
+       "paul",
+       "prove"
+      ],
+      [
+       "anyone",
+       "repeat"
+      ],
+      [
+       "anyone",
+       "read"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The Chain",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Five links behind every button",
+     "caption": "UML components of the chain: the five links behind every button, each handing the next, and each proved on its own.",
+     "parts": [
+      {
+       "id": "l1",
+       "label": "1 operator certificate",
+       "sub": "copal fleet login"
+      },
+      {
+       "id": "l2",
+       "label": "2 host certificate",
+       "sub": "same CA"
+      },
+      {
+       "id": "l3",
+       "label": "3 sshd accepts",
+       "sub": "listener check"
+      },
+      {
+       "id": "l4",
+       "label": "4 forced command",
+       "sub": "takes the verb"
+      },
+      {
+       "id": "l5",
+       "label": "5 the verb's work",
+       "sub": "the tool's checks"
+      }
+     ],
+     "links": [
+      {
+       "from": "l1",
+       "to": "l2"
+      },
+      {
+       "from": "l2",
+       "to": "l3"
+      },
+      {
+       "from": "l3",
+       "to": "l4"
+      },
+      {
+       "from": "l4",
+       "to": "l5"
+      }
+     ],
+     "system": "every button"
+    },
+    {
+     "kind": "story",
+     "title": "How each link fails",
+     "caption": "How each link fails, as it reads: no operator certificate, a refused machine, permission denied, a refused verb, and the line the verb returns.",
+     "panels": [
+      {
+       "icon": "key",
+       "label": "No operator certificate"
+      },
+      {
+       "icon": "cross",
+       "label": "Client refuses machine"
+      },
+      {
+       "icon": "lock",
+       "label": "Permission denied"
+      },
+      {
+       "icon": "terminal",
+       "label": "Verb refused"
+      },
+      {
+       "icon": "list",
+       "label": "The line it returns"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Procedure",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The bench: the Mac against a container",
+     "caption": "UML components of the bench: orrery's code on the Mac, through a published port, to a real sshd and the listener in a container.",
+     "parts": [
+      {
+       "id": "mac",
+       "label": "orrery on the Mac",
+       "sub": "its own ssh code"
+      },
+      {
+       "id": "tool",
+       "label": "the Fleet tool",
+       "sub": "orchestrate.py"
+      },
+      {
+       "id": "port",
+       "label": "published port"
+      },
+      {
+       "id": "sshd",
+       "label": "real sshd",
+       "sub": "Alpine or Ubuntu"
+      },
+      {
+       "id": "listener",
+       "label": "the listener",
+       "sub": "forced command"
+      }
+     ],
+     "links": [
+      {
+       "from": "mac",
+       "to": "port"
+      },
+      {
+       "from": "tool",
+       "to": "port"
+      },
+      {
+       "from": "port",
+       "to": "sshd"
+      },
+      {
+       "from": "sshd",
+       "to": "listener"
+      }
+     ],
+     "system": "a throwaway container"
+    },
+    {
+     "kind": "usecase",
+     "title": "What the two checks stand in for",
+     "caption": "UML use cases of the procedure: what the listener check and the live check each do in a throwaway container before any real machine.",
+     "system": "throwaway containers",
+     "actors": [
+      {
+       "id": "lc",
+       "label": "listener check",
+       "side": "left"
+      },
+      {
+       "id": "live",
+       "label": "live check",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "inst",
+       "label": "Install on a stock system"
+      },
+      {
+       "id": "sshd",
+       "label": "Run a real sshd"
+      },
+      {
+       "id": "try",
+       "label": "Try verbs and refusals"
+      },
+      {
+       "id": "hand",
+       "label": "Handshake with orrery's code"
+      },
+      {
+       "id": "drive",
+       "label": "Drive the Fleet tool"
+      }
+     ],
+     "links": [
+      [
+       "lc",
+       "inst"
+      ],
+      [
+       "lc",
+       "sshd"
+      ],
+      [
+       "lc",
+       "try"
+      ],
+      [
+       "live",
+       "sshd"
+      ],
+      [
+       "live",
+       "hand"
+      ],
+      [
+       "live",
+       "drive"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Reproduce",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Reproduce: link 1 missing, and 2 to 5",
+     "caption": "Reproduce: the Mac said no operator certificate; link 1 was missing, links 2 to 5 too, and the design had never been deployed here.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "No operator certificate"
+      },
+      {
+       "icon": "key",
+       "label": "Link 1 missing"
+      },
+      {
+       "icon": "cross",
+       "label": "Links 2 to 5 too"
+      },
+      {
+       "icon": "document",
+       "label": "Design never deployed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Build the node's half, and try to break it",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Build the listener, then try to break it",
+     "caption": "UML activity of the listener check: a stock container, the listener, a real sshd, then what must work and what must not.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a stock container",
+       "kind": "start"
+      },
+      {
+       "id": "i",
+       "label": "Install the listener",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "Start a real sshd",
+       "kind": "action"
+      },
+      {
+       "id": "w",
+       "label": "Try what must work",
+       "kind": "action"
+      },
+      {
+       "id": "n",
+       "label": "Try what must not: a shell",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "77 of 77",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "i"
+      },
+      {
+       "from": "i",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Ask the question only a handshake can answer",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The handshake: what the client insists on",
+     "caption": "UML sequence of the handshake: orrery's client insists on one key exchange, one cipher and an Ed25519 host certificate, and stock sshd offers all three.",
+     "lifelines": [
+      {
+       "id": "client",
+       "label": "orrery's client"
+      },
+      {
+       "id": "sshd",
+       "label": "stock sshd"
+      }
+     ],
+     "messages": [
+      {
+       "from": "client",
+       "to": "sshd",
+       "label": "one key exchange"
+      },
+      {
+       "from": "sshd",
+       "to": "client",
+       "label": "offered",
+       "reply": true
+      },
+      {
+       "from": "client",
+       "to": "sshd",
+       "label": "one cipher"
+      },
+      {
+       "from": "sshd",
+       "to": "client",
+       "label": "offered",
+       "reply": true
+      },
+      {
+       "from": "sshd",
+       "to": "client",
+       "label": "Ed25519 host cert",
+       "reply": true
+      },
+      {
+       "from": "client",
+       "to": "sshd",
+       "label": "a shell on a terminal"
+      }
+     ],
+     "note": "Stock sshd offers all three: no change to its ciphers."
+    }
+   ]
+  },
+  {
+   "heading": "D. Drive the tool behind the screen",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Driving the Fleet tool end to end",
+     "caption": "UML use cases of the tool's checks: select six ways, each with a case that must select nothing, send and read back, and two refusals.",
+     "system": "the Fleet tool, end to end",
+     "actors": [
+      {
+       "id": "live",
+       "label": "the live check",
+       "side": "left"
+      },
+      {
+       "id": "lis",
+       "label": "the listener",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "s1",
+       "label": "Select: system, version"
+      },
+      {
+       "id": "s2",
+       "label": "Select: package, fact"
+      },
+      {
+       "id": "s3",
+       "label": "Select: commit, date"
+      },
+      {
+       "id": "send",
+       "label": "Send, read it back"
+      },
+      {
+       "id": "verb",
+       "label": "Refuse an unlisted verb"
+      },
+      {
+       "id": "subst",
+       "label": "Refuse a substitution"
+      }
+     ],
+     "links": [
+      [
+       "live",
+       "s1"
+      ],
+      [
+       "live",
+       "s2"
+      ],
+      [
+       "live",
+       "s3"
+      ],
+      [
+       "live",
+       "send"
+      ],
+      [
+       "lis",
+       "send"
+      ],
+      [
+       "lis",
+       "verb"
+      ],
+      [
+       "lis",
+       "subst"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. Keep the rule",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The rule, broken and kept",
+     "caption": "Keeping the rule: orrery never creates a credential, the recipe's stage step did, signing moved to Copal, and reading caught it, not a test.",
+     "panels": [
+      {
+       "icon": "book",
+       "label": "Never create a credential"
+      },
+      {
+       "icon": "cross",
+       "label": "The stage step did"
+      },
+      {
+       "icon": "key",
+       "label": "Copal signs instead"
+      },
+      {
+       "icon": "eye",
+       "label": "Caught by reading"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "F. Draw it and look",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Draw it and look",
+     "caption": "Draw it and look: a frame rendered and read at each step; the first showed clipped names and versions while every test was green.",
+     "panels": [
+      {
+       "icon": "camera",
+       "label": "Render a frame"
+      },
+      {
+       "icon": "eye",
+       "label": "Read it"
+      },
+      {
+       "icon": "cross",
+       "label": "Names clipped"
+      },
+      {
+       "icon": "check",
+       "label": "Every test green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Results",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The proofs, all passing",
+     "caption": "The big picture of the results: every proof passed on both systems, and the real fleet, read only, had no listener yet.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Listener:\n77 of 77"
+      },
+      {
+       "icon": "check",
+       "label": "Client:\n25 of 25"
+      },
+      {
+       "icon": "check",
+       "label": "Tool:\n25 of 25"
+      },
+      {
+       "icon": "server",
+       "label": "Real fleet: read only"
+      },
+      {
+       "icon": "cross",
+       "label": "No listener yet"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "From containers to the real screen",
+     "caption": "UML states of the results: proved in containers, the fleet read, Install on six machines, the stop the real screen found, its fix.",
+     "states": [
+      {
+       "id": "c",
+       "label": "Proved in containers",
+       "initial": true
+      },
+      {
+       "id": "r",
+       "label": "Real fleet read"
+      },
+      {
+       "id": "i",
+       "label": "Install on six"
+      },
+      {
+       "id": "s",
+       "label": "Install stopped"
+      },
+      {
+       "id": "f",
+       "label": "Fixed and tested",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "c",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "i"
+      },
+      {
+       "from": "i",
+       "to": "s"
+      },
+      {
+       "from": "s",
+       "to": "f"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The Fleet Screen",
+   "after": "Chapter 6, between Watch and Settings",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Chapter 6: the story's last step",
+     "caption": "The big picture of the Fleet screen: the last step of the story, after a computer is added, given work, read and looked in on.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "A computer is added"
+      },
+      {
+       "icon": "queue",
+       "label": "Given work"
+      },
+      {
+       "icon": "chart",
+       "label": "The work is read"
+      },
+      {
+       "icon": "eye",
+       "label": "You look in"
+      },
+      {
+       "icon": "flag",
+       "label": "You command"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The Fleet screen, top to bottom",
+     "caption": "UML components of the screen: the authority on top, the question, the machines, what the buttons can do, and the verbs.",
+     "parts": [
+      {
+       "id": "auth",
+       "label": "The authority",
+       "sub": "CA, Renew"
+      },
+      {
+       "id": "q",
+       "label": "The question",
+       "sub": "select by words"
+      },
+      {
+       "id": "m",
+       "label": "The machines",
+       "sub": "lamp, load, commit"
+      },
+      {
+       "id": "can",
+       "label": "What buttons can do",
+       "sub": "and why not"
+      },
+      {
+       "id": "v",
+       "label": "The verbs",
+       "sub": "to what is lit"
+      }
+     ],
+     "links": [
+      {
+       "from": "auth",
+       "to": "m"
+      },
+      {
+       "from": "q",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "can"
+      },
+      {
+       "from": "can",
+       "to": "v"
+      }
+     ],
+     "system": "chapter 6"
+    }
+   ]
+  },
+  {
+   "heading": "Message, Clip, Save and Chat",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Listener version 3: four verbs",
+     "caption": "UML use cases of listener version 3: orrery sends Message, Clip and Save; a person at a desktop or headless machine answers in the chat.",
+     "system": "listener version 3",
+     "actors": [
+      {
+       "id": "orrery",
+       "label": "orrery on the Mac",
+       "side": "left"
+      },
+      {
+       "id": "desk",
+       "label": "a desktop's person",
+       "side": "right"
+      },
+      {
+       "id": "head",
+       "label": "a headless person",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "msg",
+       "label": "Message: window, notice"
+      },
+      {
+       "id": "clip",
+       "label": "Clip: the clipboard"
+      },
+      {
+       "id": "save",
+       "label": "Save: into the inbox"
+      },
+      {
+       "id": "win",
+       "label": "Chat in a window"
+      },
+      {
+       "id": "ans",
+       "label": "Answer a Message"
+      },
+      {
+       "id": "hand",
+       "label": "Run fleet-chat by hand"
+      }
+     ],
+     "links": [
+      [
+       "orrery",
+       "msg"
+      ],
+      [
+       "orrery",
+       "clip"
+      ],
+      [
+       "orrery",
+       "save"
+      ],
+      [
+       "desk",
+       "win"
+      ],
+      [
+       "desk",
+       "ans"
+      ],
+      [
+       "head",
+       "hand"
+      ],
+      [
+       "head",
+       "ans"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "On the Real Machines",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "First messages on the real machines",
+     "caption": "The first test messages on the real machines: jaguaribe's tiled window, boburner's terminal, xinanjiang after the fix, and whitewolf's reply.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "Mac sends, 11:24"
+      },
+      {
+       "icon": "computer",
+       "label": "jaguaribe: tiled, tiny"
+      },
+      {
+       "icon": "computer",
+       "label": "boburner: gnome-terminal"
+      },
+      {
+       "icon": "check",
+       "label": "xinanjiang: floating"
+      },
+      {
+       "icon": "terminal",
+       "label": "whitewolf: tmux reply"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Fleet Chat Is One Room",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "One chat line, until acknowledged",
+     "caption": "UML states of one chat line: typed, waiting in its outbox, taken by chat sync, written in the room's record, and forgotten only when acknowledged.",
+     "states": [
+      {
+       "id": "t",
+       "label": "Typed at a machine",
+       "initial": true
+      },
+      {
+       "id": "o",
+       "label": "In its outbox"
+      },
+      {
+       "id": "c",
+       "label": "Taken by chat-sync"
+      },
+      {
+       "id": "r",
+       "label": "In the room's record"
+      },
+      {
+       "id": "a",
+       "label": "Acknowledged",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "t",
+       "to": "o"
+      },
+      {
+       "from": "o",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "o",
+       "label": "dropped"
+      },
+      {
+       "from": "c",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Discussion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why containers came first",
+     "caption": "Why this order: a bad setting on eight machines was the costly mistake; containers cost minutes; a check and reload remain the last defense.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Eight machines"
+      },
+      {
+       "icon": "cross",
+       "label": "A bad sshd config"
+      },
+      {
+       "icon": "box",
+       "label": "Containers: minutes"
+      },
+      {
+       "icon": "check",
+       "label": "No fault found"
+      },
+      {
+       "icon": "shield",
+       "label": "Check, then reload"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Still open, in the order they matter",
+     "caption": "UML use cases of what is still open: the real install, the certificate's length, the Lab's own selection, Control, Snapshot and power on.",
+     "system": "still open",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "machines",
+       "label": "the machines",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "install",
+       "label": "Install, eight times"
+      },
+      {
+       "id": "len",
+       "label": "Decide certificate length"
+      },
+      {
+       "id": "lab",
+       "label": "The Lab: select too"
+      },
+      {
+       "id": "control",
+       "label": "Control: RDP or VNC"
+      },
+      {
+       "id": "snap",
+       "label": "Snapshot: filesystems first"
+      },
+      {
+       "id": "power",
+       "label": "Power on: Wake-on-LAN"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "install"
+      ],
+      [
+       "paul",
+       "len"
+      ],
+      [
+       "paul",
+       "lab"
+      ],
+      [
+       "machines",
+       "control"
+      ],
+      [
+       "machines",
+       "snap"
+      ],
+      [
+       "machines",
+       "power"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "the root password typed on each.",
+   "note": "Section IV says Install worked on six machines before it \"stopped\", and Section V shows the listener's Message and Chat verbs answered on 30 October by jaguaribe, boburner, xinanjiang, columbia and whitewolf; this line, Figure 1's caption (\"all eight read amber\") and Section VI, item 1, still put the listener on none of the eight."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "Terminal, Exchange and Send do not use OpenSSH",
+   "done": "the question only a handshake can answer",
+   "next": "the live check that answers it",
+   "icon": "key"
+  },
+  {
+   "after": "The real fleet, read-only:",
+   "done": "every proof passed, the real fleet read",
+   "next": "what failed on the way",
+   "icon": "bug"
+  },
+  {
+   "after": "Copal's gate did not run.",
+   "done": "the harness failures and the gate that did not run",
+   "next": "what only the real screen found",
+   "icon": "eye"
+  },
+  {
+   "after": "What the survey changed.",
+   "done": "what Message, Clip, Save and Chat do",
+   "next": "the new authority a certificate holds",
+   "icon": "shield"
+  },
+  {
+   "after": "A picture found a fault here too.",
+   "done": "one room, proved on the real machines",
+   "next": "Shot, the most private verb",
+   "icon": "camera"
+  },
+  {
+   "after": "Why this order.",
+   "done": "why containers came before machines",
+   "next": "what is still open, in order",
+   "icon": "list"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 1 November, *A Dead Clock Battery and an Expired Certificate* reports that the operator certificate expired at 19:30 on 30 October and that Fleet Chat's dial every 4 seconds, on the expired certificate, drew OpenSSH 10.3's penalty drops on the three Copal machines; the chat room no longer dials on an expired certificate, and the operator certificate now lasts 720 hours (thirty days), not 8, at Paul's asking, which settles Section VI's second item. On 2 November, *The Day's Difference* reports that the keeper's health check turns amber a day before the operator certificate runs out. On 18 November, *Keeping the Room* gave the Heat screen a power row whose On button wakes a machine by the wake packet: Section VI's fifth item, on another screen. On 4 December, docs/plan.md records that Paul renewed the operator certificate at 18:46 (Fleet, Renew, then Install), good until 3 January 2027, and the machines' host certificates with it, until 4 March 2027."
+}

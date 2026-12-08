@@ -1,0 +1,1534 @@
+{
+ "name": "fleet-commanders",
+ "category": "the-fleet",
+ "series_title": "Fleet Commanders: a Listener and Selection",
+ "one_line": "Why the Lab's buttons reached no machine, how sshd with a certificate and a forced command became their listener, and how to pick machines by asking them what they are.",
+ "prereqs": [
+  "copal-fleet",
+  "copal-machines"
+ ],
+ "keywords": [
+  "Timbuktu",
+  "fleet commander",
+  "sshd forced command",
+  "SSH certificates",
+  "certificate authority",
+  "machine selection",
+  "Apple Remote Desktop",
+  "Ansible and Salt"
+ ],
+ "tldr": "The Lab's buttons reached nothing because no machine had the account, the forced command, the CA or a host certificate. The listener is sshd itself, with a certificate and a forced command, installed by one root script; it passes 38 of 38 checks on stock Alpine 3.22 and Ubuntu 24.04, and machines are selected by asking each one live.",
+ "question": "What should listen on the fleet's Ubuntu and Alpine machines for the Lab's buttons, and how should a fleet commander select machines by what they are?",
+ "summary": "Paul selected three machines in the Lab, pressed Message, and nothing reached them: the button stopped at \"no operator certificate\", and past that no node had the copal-fleet account, the forced command, the fleet's CA or a host certificate. The design existed and had never been deployed here. Of three ways weighed (a new daemon on its own port, the user's own ssh key, or sshd with a certificate and a forced command), the third was taken. One root script, tools/fleet-listener.sh, installs it on both systems, proves the host certificate before sshd hears of it and its block in sshd's configuration after, and can be undone. It passes 38 of 38 checks on stock Alpine 3.22 and on stock Ubuntu 24.04, against a real sshd and real certificates, and nearly half of them are things that must be refused; the first run's failures, 8 on Alpine and 2 on Ubuntu, were all faults in the test. The console's suite passes 354 tests. Message, Run and Scene are built and tested in containers; Control has no server to connect to, and Snapshot has nothing to restore. From Timbuktu to Apple Remote Desktop, Ansible and Salt, selection moved from a name to a question, and fleet-select.py asks each machine for live facts (its system, idle, version, a package, its GPU driver, treadcore's date or commit) through the same forced command, because a saved list had called two healthy machines down that morning. Today no machine selects as idle, rightly: the queue keeps every lane full at low priority. The listener on the eight real machines was not yet measured.",
+ "passes": [
+  {
+   "text": "Paul has a room full of computers, and on his Mac a row of buttons: send a message, run a job, turn a computer off. He picked three computers and pressed the message button, and nothing happened, because nobody on them was listening. So each computer got a doorkeeper. The doorkeeper opens only for someone carrying a pass from the Mac, and even then it does only the few jobs on its short list; for anything else, it says no. We tried it on two kinds of computer, and it passed every test, the no's as well as the yes's. Then a second question: which computers do you mean? Instead of keeping an old list that can be wrong, the Mac now asks each computer what it is, right now.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The buttons, and who listens",
+     "caption": "The big picture: Paul presses a button, nobody was listening, so each machine gets a doorkeeper that opens only for the Mac's pass and does only its short list.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "Paul presses a button"
+      },
+      {
+       "icon": "cross",
+       "label": "Nobody was listening"
+      },
+      {
+       "icon": "lock",
+       "label": "A doorkeeper on each"
+      },
+      {
+       "icon": "key",
+       "label": "Opens only for a pass"
+      },
+      {
+       "icon": "list",
+       "label": "Only jobs on its list"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Which machines? Ask them",
+     "caption": "A second picture: an old list can be wrong, so the Mac asks each machine what it is right now, and picks the ones that fit.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "An old list can be wrong"
+      },
+      {
+       "icon": "search",
+       "label": "Ask each machine now"
+      },
+      {
+       "icon": "computer",
+       "label": "What are you? Busy?"
+      },
+      {
+       "icon": "check",
+       "label": "Pick the ones that fit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Three parties use the Lab's buttons: Paul, who presses them on the Mac; copal fleet, which signs his operator certificate with the fleet's certificate authority, the CA; and the machines, Ubuntu and Alpine, which must answer. None did: no machine had the account, the forced command, the CA or a host certificate. Three ways were weighed: a new program on its own port, Paul's own SSH key, or the SSH server already there with a certificate and a forced command. The third was taken. One script, run once as root, adds an account limited to a short list of verbs, proves the certificates before the SSH server hears of them, checks the new setting or puts the old one back, and can be undone. Message, Run and Scene work in test containers; Control and Snapshot do not. To choose machines, a selector asks each one live: its system, idle, version, a package, treadcore's date or commit.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the Lab's buttons, and for what",
+     "caption": "UML use cases, the outside: Paul presses the buttons and selects machines, copal fleet signs the certificates, and a person at a machine reads the last message.",
+     "system": "the Lab's buttons and the listener",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "copal",
+       "label": "copal fleet",
+       "side": "right"
+      },
+      {
+       "id": "person",
+       "label": "a person at a machine",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "msg",
+       "label": "Send a message"
+      },
+      {
+       "id": "run",
+       "label": "Run a verb"
+      },
+      {
+       "id": "power",
+       "label": "Power off or reboot"
+      },
+      {
+       "id": "select",
+       "label": "Select machines"
+      },
+      {
+       "id": "cert",
+       "label": "Sign certificates"
+      },
+      {
+       "id": "motd",
+       "label": "Read it at login"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "msg"
+      ],
+      [
+       "paul",
+       "run"
+      ],
+      [
+       "paul",
+       "power"
+      ],
+      [
+       "paul",
+       "select"
+      ],
+      [
+       "copal",
+       "cert"
+      ],
+      [
+       "person",
+       "motd"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "One button press, start to end",
+     "caption": "UML activity, one level in: a press of Message, from the certificate to the forced command, to the file a later login reads.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Message pressed",
+       "kind": "start"
+      },
+      {
+       "id": "l",
+       "label": "Operator certificate",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "sshd: copal-fleet",
+       "kind": "action"
+      },
+      {
+       "id": "f",
+       "label": "Forced command",
+       "kind": "action"
+      },
+      {
+       "id": "w",
+       "label": "Write last-message",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "wall, notifications",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Read at next login",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      }
+     ],
+     "note": "No certificate: copal fleet login first. An unknown verb or a shell is refused."
+    }
+   ]
+  },
+  {
+   "text": "The listener is sshd. tools/fleet-listener.sh, as root, makes the account copal-fleet, whose every login runs the forced command, copal-fleet-exec. sshd admits a certificate only if the fleet's CA signed it, its principal fits (fleet-operator for the verbs, fleet-human for the shell), and A ≤ N ≤ E, where N is the time now, A the certificate's start and E its end, with E − A = 8 hours. The host certificate is proved for this machine's key first, and the new block by sshd -t, or the old file goes back. A message of n characters passes only if n ≤ 200 and each character is on the allow-list. The selector ANDs a group's words and ORs the groups; a machine that does not answer matches nothing. The word idle holds when the load L is under P ÷ 4, where P is the number of processors, and U = 0, where U is the number of people logged in.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The listener's parts, and what each hands the next",
+     "caption": "UML components, two levels in: the certificate from the CA, the Lab, sshd, the account's forced command, its two helpers and the message file.",
+     "parts": [
+      {
+       "id": "ca",
+       "label": "the fleet's CA"
+      },
+      {
+       "id": "lab",
+       "label": "orrery's Lab"
+      },
+      {
+       "id": "sshd",
+       "label": "sshd"
+      },
+      {
+       "id": "exec",
+       "label": "forced command"
+      },
+      {
+       "id": "help",
+       "label": "power, facts helpers"
+      },
+      {
+       "id": "file",
+       "label": "last-message"
+      }
+     ],
+     "links": [
+      {
+       "from": "ca",
+       "to": "lab"
+      },
+      {
+       "from": "lab",
+       "to": "sshd"
+      },
+      {
+       "from": "sshd",
+       "to": "exec"
+      },
+      {
+       "from": "exec",
+       "to": "help"
+      },
+      {
+       "from": "exec",
+       "to": "file"
+      }
+     ],
+     "system": "a fleet machine, Ubuntu or Alpine",
+     "formulas": [
+      [
+       "A ≤ N ≤ E,  E − A = 8 h",
+       "a certificate is good from its start A to its end E"
+      ],
+      [
+       "n ≤ 200, allow-list only",
+       "a message: its length n and its characters"
+      ],
+      [
+       "idle: L < P ÷ 4 and U = 0",
+       "load L, processors P, people logged in U"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A message, in order",
+     "caption": "UML sequence, the innermost level: the message goes through sshd to the forced command, is written to its file first, and is read back at the next login.",
+     "lifelines": [
+      {
+       "id": "lab",
+       "label": "orrery (Mac)"
+      },
+      {
+       "id": "sshd",
+       "label": "sshd"
+      },
+      {
+       "id": "exec",
+       "label": "forced command"
+      },
+      {
+       "id": "file",
+       "label": "last-message"
+      },
+      {
+       "id": "login",
+       "label": "next login"
+      }
+     ],
+     "messages": [
+      {
+       "from": "lab",
+       "to": "sshd",
+       "label": "operator certificate"
+      },
+      {
+       "from": "sshd",
+       "to": "exec",
+       "label": "message TEXT"
+      },
+      {
+       "from": "exec",
+       "to": "file",
+       "label": "write it first"
+      },
+      {
+       "from": "exec",
+       "to": "lab",
+       "label": "done",
+       "reply": true
+      },
+      {
+       "from": "login",
+       "to": "file",
+       "label": "read at login"
+      },
+      {
+       "from": "file",
+       "to": "login",
+       "label": "the text",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "A ≤ N ≤ E",
+       "sshd admits the certificate only inside its window"
+      ],
+      [
+       "n ≤ 200",
+       "the message's length; allow-list characters only"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The listener was measured by tools/fleet-listener-check.sh, run in a stock container of each kind, Alpine 3.22 and Ubuntu 24.04, against a real sshd and real certificates: 38 checks on each. Some are what must work: the host's certificate; id, uptime, facts and has; a scene recorded; a message kept and read back by file, verb, motd and facts; a human's certificate reaching the user's shell; a second run leaving one block; and undo. Nearly half are what must be refused: an unknown verb, a shell, quotes and backticks, over 200 characters, paths, a tty, a forward carrying a real connection, the wrong principal, CA or key, and the rule reaching cat. The first run's failures were all faults in the test. The console's own suite was run as well. The listener on the eight real machines was not yet measured.",
+  "table": {
+   "head": [
+    "Measure",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Listener checks, stock Alpine 3.22",
+     "38 of 38 pass"
+    ],
+    [
+     "Listener checks, stock Ubuntu 24.04",
+     "38 of 38 pass"
+    ],
+    [
+     "First run, Alpine 3.22",
+     "8 failed, all faults in the test"
+    ],
+    [
+     "First run, Ubuntu 24.04",
+     "2 failed, all faults in the test"
+    ],
+    [
+     "The console's suite",
+     "354 tests pass"
+    ],
+    [
+     "The listener on the eight real machines",
+     "not yet measured"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Failed checks, the first run and the last",
+    "caption": "Test data: listener checks failed on each system, on the first run and on the last; the first run's failures were faults in the test.",
+    "unit": "checks failed",
+    "bars": [
+     {
+      "label": "Alpine 3.22\nfirst run",
+      "value": 8,
+      "note": "faults in the test"
+     },
+     {
+      "label": "Ubuntu 24.04\nfirst run",
+      "value": 2,
+      "note": "faults in the test"
+     },
+     {
+      "label": "Alpine 3.22\nlast run",
+      "value": 0,
+      "note": "38 of 38 pass"
+     },
+     {
+      "label": "Ubuntu 24.04\nlast run",
+      "value": 0,
+      "note": "38 of 38 pass"
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is not a simulation: it is a replay of the failed checks in the table above. The report runs no model forward and fits no curve; its relations, the certificate's window A ≤ N ≤ E, the 200-character limit on a message and the test for idle, are rules the listener and the selector apply."
+ },
+ "sections": [
+  {
+   "heading": "I. Why Timbuktu",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Timbuktu, from 1988 to discontinued",
+     "caption": "The big picture of Section I: Timbuktu began at WOS Data Systems, passed to Farallon in 1988, then to Netopia and Motorola, and is now discontinued.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "WOS Data Systems: Mac remote control"
+      },
+      {
+       "icon": "box",
+       "label": "Farallon buys it, 1988"
+      },
+      {
+       "icon": "network",
+       "label": "Pro, late 1993: Windows, TCP/IP"
+      },
+      {
+       "icon": "globe",
+       "label": "Netopia, then Motorola, 2007"
+      },
+      {
+       "icon": "cross",
+       "label": "Now discontinued"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Timbuktu let a person do",
+     "caption": "UML use cases: the verbs Timbuktu gave a person, from a review of 2000 and from Wikipedia: message, chat, observe, control, files and profiling.",
+     "system": "Timbuktu",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "pop",
+       "label": "Send a pop-up message"
+      },
+      {
+       "id": "chat",
+       "label": "Chat by text or voice"
+      },
+      {
+       "id": "obs",
+       "label": "Observe a screen"
+      },
+      {
+       "id": "ctl",
+       "label": "Take control"
+      },
+      {
+       "id": "file",
+       "label": "Transfer files"
+      },
+      {
+       "id": "prof",
+       "label": "Profile the system"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "pop"
+      ],
+      [
+       "person",
+       "chat"
+      ],
+      [
+       "person",
+       "obs"
+      ],
+      [
+       "person",
+       "ctl"
+      ],
+      [
+       "person",
+       "file"
+      ],
+      [
+       "person",
+       "prof"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The Commanders Since",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "How each commander picks machines",
+     "caption": "UML use cases of Section II: how Timbuktu, Apple Remote Desktop, Ansible and Salt each pick the machines a command goes to.",
+     "system": "picking machines",
+     "actors": [
+      {
+       "id": "tb",
+       "label": "Timbuktu",
+       "side": "left"
+      },
+      {
+       "id": "ard",
+       "label": "Apple Remote Desktop",
+       "side": "left"
+      },
+      {
+       "id": "ans",
+       "label": "Ansible",
+       "side": "right"
+      },
+      {
+       "id": "salt",
+       "label": "Salt",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "hand",
+       "label": "Choose one, or several"
+      },
+      {
+       "id": "smart",
+       "label": "A Smart List of criteria"
+      },
+      {
+       "id": "facts",
+       "label": "group_by from facts"
+      },
+      {
+       "id": "grains",
+       "label": "Grains, compound -C"
+      }
+     ],
+     "links": [
+      [
+       "tb",
+       "hand"
+      ],
+      [
+       "ard",
+       "smart"
+      ],
+      [
+       "ans",
+       "facts"
+      ],
+      [
+       "salt",
+       "grains"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What each commander taught",
+     "caption": "What each taught: verbs a person can read, selection as a saved question, facts that decide with no daemon, and a small language for which machines.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Timbuktu: verbs a person reads"
+      },
+      {
+       "icon": "list",
+       "label": "ARD: a saved question"
+      },
+      {
+       "icon": "gear",
+       "label": "Ansible: facts decide, no daemon"
+      },
+      {
+       "icon": "code",
+       "label": "Salt: a small language"
+      },
+      {
+       "icon": "search",
+       "label": "The fleet: ask the commit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The Listener",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The listener: sshd, a certificate, a forced command",
+     "caption": "UML components of Section III: the Lab reaches sshd on a certificate, and the account sends every login to the forced command, or a human's to the shell.",
+     "parts": [
+      {
+       "id": "ca",
+       "label": "the fleet's CA",
+       "sub": "signs certificates"
+      },
+      {
+       "id": "lab",
+       "label": "orrery's Lab",
+       "sub": "on the Mac"
+      },
+      {
+       "id": "sshd",
+       "label": "sshd",
+       "sub": "stock, reloaded"
+      },
+      {
+       "id": "acct",
+       "label": "copal-fleet",
+       "sub": "the account"
+      },
+      {
+       "id": "exec",
+       "label": "forced command",
+       "sub": "copal-fleet-exec"
+      },
+      {
+       "id": "shell",
+       "label": "the user's shell",
+       "sub": "for Terminal, Exchange"
+      }
+     ],
+     "links": [
+      {
+       "from": "ca",
+       "to": "lab"
+      },
+      {
+       "from": "lab",
+       "to": "sshd",
+       "label": "ssh"
+      },
+      {
+       "from": "sshd",
+       "to": "acct",
+       "label": "fleet-operator"
+      },
+      {
+       "from": "acct",
+       "to": "exec",
+       "label": "every login"
+      },
+      {
+       "from": "sshd",
+       "to": "shell",
+       "label": "fleet-human"
+      }
+     ],
+     "system": "a fleet machine"
+    },
+    {
+     "kind": "story",
+     "title": "Why sshd, and not a new daemon",
+     "caption": "The listener is sshd, not a new daemon: the fleet's CA already decides, the verbs are one file, and one root script installs it or undoes it.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "No new port to guard"
+      },
+      {
+       "icon": "key",
+       "label": "The CA already decides"
+      },
+      {
+       "icon": "list",
+       "label": "One file of verbs"
+      },
+      {
+       "icon": "terminal",
+       "label": "The console speaks it"
+      },
+      {
+       "icon": "wrench",
+       "label": "Undo removes it all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. What was missing",
+   "after": "Behind that, on every node:",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What a Copal card has, and these lacked",
+     "caption": "What was missing: the Copal card stage builds the account, the forced command, the CA and a host certificate, and these machines never passed through it.",
+     "parts": [
+      {
+       "id": "prep",
+       "label": "copal-prep.sh",
+       "sub": "OpenRC and doas"
+      },
+      {
+       "id": "acct",
+       "label": "copal-fleet account"
+      },
+      {
+       "id": "exec",
+       "label": "forced command"
+      },
+      {
+       "id": "ca",
+       "label": "the fleet's CA"
+      },
+      {
+       "id": "host",
+       "label": "host certificate"
+      }
+     ],
+     "links": [
+      {
+       "from": "prep",
+       "to": "acct",
+       "label": "builds"
+      },
+      {
+       "from": "prep",
+       "to": "exec",
+       "label": "builds"
+      },
+      {
+       "from": "prep",
+       "to": "ca",
+       "label": "builds"
+      },
+      {
+       "from": "prep",
+       "to": "host",
+       "label": "builds"
+      }
+     ],
+     "system": "what a Copal card is given",
+     "note": "None of the four was on any node, and the stage could not run on Ubuntu."
+    }
+   ]
+  },
+  {
+   "heading": "B. Weighed",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three ways weighed, one taken",
+     "caption": "Weighed: a new daemon and the user's own key were rejected; sshd with a certificate and a forced command was taken, at the price of eight-hour certificates.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "New daemon: a second thing to guard"
+      },
+      {
+       "icon": "cross",
+       "label": "User's key: a shell, not verbs"
+      },
+      {
+       "icon": "check",
+       "label": "sshd, certificate, forced command"
+      },
+      {
+       "icon": "clock",
+       "label": "Price: 8-hour certificates"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. What the script does",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "From the Mac to a listening machine",
+     "caption": "UML activity of the script: staged from the Machines screen, the host certificate signed on the Mac, run once as root, proved, and sshd reloaded.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Answer the Lab's buttons",
+       "kind": "start"
+      },
+      {
+       "id": "sign",
+       "label": "Mac signs host certificate",
+       "kind": "action"
+      },
+      {
+       "id": "stage",
+       "label": "Script staged",
+       "kind": "action"
+      },
+      {
+       "id": "root",
+       "label": "Root runs it once",
+       "kind": "action"
+      },
+      {
+       "id": "cert",
+       "label": "Certificate proved first",
+       "kind": "action"
+      },
+      {
+       "id": "block",
+       "label": "Block proved after",
+       "kind": "action"
+      },
+      {
+       "id": "rel",
+       "label": "sshd reloaded, not restarted",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Listening",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "sign"
+      },
+      {
+       "from": "sign",
+       "to": "stage"
+      },
+      {
+       "from": "stage",
+       "to": "root"
+      },
+      {
+       "from": "root",
+       "to": "cert"
+      },
+      {
+       "from": "cert",
+       "to": "block"
+      },
+      {
+       "from": "block",
+       "to": "rel"
+      },
+      {
+       "from": "rel",
+       "to": "e"
+      }
+     ],
+     "note": "The CA's private key never leaves the Mac; a failed proof changes nothing."
+    }
+   ]
+  },
+  {
+   "heading": "D. The last message",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The last message, kept before anyone is told",
+     "caption": "UML sequence: the message is written to its file before anyone is told, so a machine nobody is sitting at shows it at the next login.",
+     "lifelines": [
+      {
+       "id": "lab",
+       "label": "orrery"
+      },
+      {
+       "id": "exec",
+       "label": "forced command"
+      },
+      {
+       "id": "file",
+       "label": "last-message"
+      },
+      {
+       "id": "tell",
+       "label": "wall, desktop"
+      },
+      {
+       "id": "login",
+       "label": "next login"
+      }
+     ],
+     "messages": [
+      {
+       "from": "lab",
+       "to": "exec",
+       "label": "message TEXT"
+      },
+      {
+       "from": "exec",
+       "to": "file",
+       "label": "write it first"
+      },
+      {
+       "from": "exec",
+       "to": "tell",
+       "label": "then tell"
+      },
+      {
+       "from": "tell",
+       "to": "exec",
+       "label": "cannot fail the verb",
+       "reply": true
+      },
+      {
+       "from": "login",
+       "to": "file",
+       "label": "read at login"
+      },
+      {
+       "from": "file",
+       "to": "login",
+       "label": "the text",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Results",
+   "after": "| | Alpine 3.22 | Ubuntu 24.04 |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Listener checks passed, against a real sshd",
+     "caption": "Results: 38 of 38 checks pass on stock Alpine and on stock Ubuntu, against a real sshd and real certificates.",
+     "unit": "checks passed",
+     "bars": [
+      {
+       "label": "Alpine 3.22",
+       "value": 38,
+       "note": "38 of 38"
+      },
+      {
+       "label": "Ubuntu 24.04",
+       "value": 38,
+       "note": "38 of 38"
+      }
+     ],
+     "ref": {
+      "value": 38,
+      "label": "all 38"
+     }
+    },
+    {
+     "kind": "activity",
+     "title": "How the listener was checked",
+     "caption": "UML activity of the check: in a stock container of each kind, the listener installed, then what must work and what must be refused, against a real sshd.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Stock container",
+       "kind": "start"
+      },
+      {
+       "id": "inst",
+       "label": "Install the listener",
+       "kind": "action"
+      },
+      {
+       "id": "real",
+       "label": "Real sshd, real certificates",
+       "kind": "action"
+      },
+      {
+       "id": "work",
+       "label": "What must work",
+       "kind": "action"
+      },
+      {
+       "id": "ref",
+       "label": "What must be refused",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "38 of 38",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "inst"
+      },
+      {
+       "from": "inst",
+       "to": "real"
+      },
+      {
+       "from": "real",
+       "to": "work"
+      },
+      {
+       "from": "work",
+       "to": "ref"
+      },
+      {
+       "from": "ref",
+       "to": "e"
+      }
+     ],
+     "note": "Nearly half of the 38 checks are things that must be refused."
+    }
+   ]
+  },
+  {
+   "heading": "V. The Buttons",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The Lab's buttons, and what each reaches",
+     "caption": "UML use cases of Section V: what each of the Lab's buttons reaches, from the three tested in containers to Control and Snapshot, which do not work.",
+     "system": "the Lab's buttons",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "m",
+       "label": "Message, Run, Scene: tested"
+      },
+      {
+       "id": "p",
+       "label": "Power: off, reboot"
+      },
+      {
+       "id": "t",
+       "label": "Terminal: user's shell"
+      },
+      {
+       "id": "x",
+       "label": "Exchange, Send: SFTP"
+      },
+      {
+       "id": "c",
+       "label": "Control: no server"
+      },
+      {
+       "id": "sn",
+       "label": "Snapshot: refuses"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "m"
+      ],
+      [
+       "paul",
+       "p"
+      ],
+      [
+       "paul",
+       "t"
+      ],
+      [
+       "paul",
+       "x"
+      ],
+      [
+       "paul",
+       "c"
+      ],
+      [
+       "paul",
+       "sn"
+      ]
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Where each button's command goes",
+     "caption": "UML components: Message, Run, Scene and Power go to the forced command, Power on through its one root helper; Terminal, Exchange and Send go to the user's shell.",
+     "parts": [
+      {
+       "id": "mrs",
+       "label": "Message, Run, Scene"
+      },
+      {
+       "id": "pow",
+       "label": "Power",
+       "sub": "off and reboot"
+      },
+      {
+       "id": "tes",
+       "label": "Terminal, Exchange, Send"
+      },
+      {
+       "id": "exec",
+       "label": "forced command",
+       "sub": "operator certificate"
+      },
+      {
+       "id": "help",
+       "label": "power helper",
+       "sub": "root, one rule"
+      },
+      {
+       "id": "shell",
+       "label": "user's shell, SFTP",
+       "sub": "human certificate"
+      }
+     ],
+     "links": [
+      {
+       "from": "mrs",
+       "to": "exec"
+      },
+      {
+       "from": "pow",
+       "to": "exec"
+      },
+      {
+       "from": "exec",
+       "to": "help"
+      },
+      {
+       "from": "tes",
+       "to": "shell"
+      }
+     ],
+     "system": "a fleet machine"
+    }
+   ]
+  },
+  {
+   "heading": "VI. Selecting Machines",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The selector asks the machine",
+     "caption": "UML components of Section VI: the selector asks each machine through the same forced command, which reads the system, its packages, its GPU and the treadcore checkout.",
+     "parts": [
+      {
+       "id": "sel",
+       "label": "fleet-select.py",
+       "sub": "words, ANDed"
+      },
+      {
+       "id": "exec",
+       "label": "forced command",
+       "sub": "facts, has"
+      },
+      {
+       "id": "os",
+       "label": "/etc/os-release",
+       "sub": "os, version"
+      },
+      {
+       "id": "pkg",
+       "label": "apk, dpkg-query",
+       "sub": "has:tmux"
+      },
+      {
+       "id": "gpu",
+       "label": "nvidia-smi",
+       "sub": "gpu, driver"
+      },
+      {
+       "id": "git",
+       "label": "git log",
+       "sub": "treadcore"
+      }
+     ],
+     "links": [
+      {
+       "from": "sel",
+       "to": "exec",
+       "label": "ssh"
+      },
+      {
+       "from": "exec",
+       "to": "os"
+      },
+      {
+       "from": "exec",
+       "to": "pkg"
+      },
+      {
+       "from": "exec",
+       "to": "gpu"
+      },
+      {
+       "from": "exec",
+       "to": "git"
+      }
+     ],
+     "system": "asked live, nothing stored"
+    },
+    {
+     "kind": "activity",
+     "title": "One selection, from words to machines",
+     "caption": "UML activity of a selection: the words are split into groups at or, each machine is asked, and one that does not answer matches nothing and is named.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Words typed",
+       "kind": "start"
+      },
+      {
+       "id": "split",
+       "label": "Split into groups at or",
+       "kind": "action"
+      },
+      {
+       "id": "ask",
+       "label": "Ask each machine",
+       "kind": "action"
+      },
+      {
+       "id": "ans",
+       "label": "Answered?",
+       "kind": "decision"
+      },
+      {
+       "id": "none",
+       "label": "Named on stderr",
+       "kind": "action",
+       "sub": "matches nothing"
+      },
+      {
+       "id": "and",
+       "label": "Every word of a group holds",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Machines selected",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "split"
+      },
+      {
+       "from": "split",
+       "to": "ask"
+      },
+      {
+       "from": "ask",
+       "to": "ans"
+      },
+      {
+       "from": "ans",
+       "to": "none",
+       "label": "no"
+      },
+      {
+       "from": "ans",
+       "to": "and",
+       "label": "yes"
+      },
+      {
+       "from": "none",
+       "to": "e"
+      },
+      {
+       "from": "and",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The method",
+   "after": "| Paul asked for |",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What Paul asked for, and the word for it",
+     "caption": "UML use cases: each thing Paul asked to select by, and the word that answers it: system, idle, version, a package, the GPU and treadcore's date or commit.",
+     "system": "fleet-select.py",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "os",
+       "label": "os=ubuntu"
+      },
+      {
+       "id": "idle",
+       "label": "idle"
+      },
+      {
+       "id": "ver",
+       "label": "version>=24.04"
+      },
+      {
+       "id": "has",
+       "label": "has:tmux"
+      },
+      {
+       "id": "gpu",
+       "label": "gpu, driver>=580"
+      },
+      {
+       "id": "tc",
+       "label": "treadcore>=2026-10-29"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "os"
+      ],
+      [
+       "paul",
+       "idle"
+      ],
+      [
+       "paul",
+       "ver"
+      ],
+      [
+       "paul",
+       "has"
+      ],
+      [
+       "paul",
+       "gpu"
+      ],
+      [
+       "paul",
+       "tc"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Three decisions",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three decisions",
+     "caption": "Three decisions: the selector asks rather than remembers, a machine that does not answer matches nothing, and treadcore holds both a commit and a date.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "It asks; it does not remember"
+      },
+      {
+       "icon": "cross",
+       "label": "No answer: matches nothing"
+      },
+      {
+       "icon": "key",
+       "label": "Commit and date:\none key"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The trap in \"idle\"",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The trap in idle",
+     "caption": "The trap in idle: the queue keeps every lane busy at low priority, so no machine is idle by load, though none would mind; that second meaning is not built.",
+     "panels": [
+      {
+       "icon": "queue",
+       "label": "Every lane full, low priority"
+      },
+      {
+       "icon": "chart",
+       "label": "Load high everywhere"
+      },
+      {
+       "icon": "cross",
+       "label": "No machine selects idle"
+      },
+      {
+       "icon": "eye",
+       "label": "Nothing would mind: not built"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Still open",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Still open",
+     "caption": "Still open: selection in the Lab, a saved question like Apple's Smart List, facts in the Lab's own state for its tiles, and Control and Snapshot.",
+     "system": "still to build",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "lab",
+       "label": "Selection in the Lab"
+      },
+      {
+       "id": "saved",
+       "label": "A saved question"
+      },
+      {
+       "id": "facts",
+       "label": "Facts in the Lab's tiles"
+      },
+      {
+       "id": "cs",
+       "label": "Control and Snapshot"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "lab"
+      ],
+      [
+       "paul",
+       "saved"
+      ],
+      [
+       "paul",
+       "facts"
+      ],
+      [
+       "paul",
+       "cs"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "Paul selected three machines in Watch",
+   "done": "what Paul asked for",
+   "next": "what was found",
+   "icon": "list"
+  },
+  {
+   "after": "**Verbs were the interface.** A 2000 review",
+   "done": "what Timbuktu got right",
+   "next": "what its sources do not confirm",
+   "icon": "book"
+  },
+  {
+   "after": "| Tool | How it picks machines |",
+   "done": "four commanders and how each picks",
+   "next": "the line they draw",
+   "icon": "search"
+  },
+  {
+   "after": "`message TEXT` writes",
+   "done": "the message kept before anyone is told",
+   "next": "how each system's login reads it",
+   "icon": "mail"
+  },
+  {
+   "after": "**Must be refused:** an unknown verb",
+   "done": "what must work and what is refused",
+   "next": "the first run's faults, all in the test",
+   "icon": "bug"
+  },
+  {
+   "after": "**Snapshot refuses on purpose.**",
+   "done": "Control and Snapshot, the two that fail",
+   "next": "certificates, and the line that is kept",
+   "icon": "key"
+  }
+ ],
+ "update": "Later work carried this report on. The same day, 30 October, *Commanding the Fleet* reports the listener, at its version 6, passing 77 of 77 checks against a real sshd on stock Alpine 3.22 and Ubuntu 24.04; selection by question on the new Fleet screen; Install worked from that screen on six of the real machines before a click fault stopped it (since fixed); and a Message, a reply and a chat line proved across the real machines at 11:57. Control and Snapshot still did not work. On 1 November, *A Dead Clock Battery and an Expired Certificate* reports that the operator certificate expired on 30 October, and that it now lasts 720 hours (thirty days), not 8, at Paul's asking. On 4 December, docs/plan.md records it renewed until 3 January 2027, with saskatchewan and columbia answering facts on it."
+}

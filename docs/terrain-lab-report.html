@@ -264,14 +264,16 @@ python3 -I tools/plans/board-check.py      # regions, among the rest</code></pre
      third. THE PAGE WAITS FOR THE VOICE: a block scrolls through the reading line as its sentences are said, a film is
      played to its end, and only then does the next block come. What is said is what tools/report/teleprompt.py says
      (said(), table_said()): code and the companions are left to the eye. */
-  var SAID = [[/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
+  var SAID = [[/\s*Available:\s*\S+/g, ""], [/https?:\/\/(?:[^\s()]|\([^\s()]*\))*(?:[^\s().,;:]|\([^\s()]*\))/g, ""], [/§\s*/g, "Section "], [/\[(\d+)\] and \[(\d+)\]/g, "sources $1 and $2"],
+    [/\s*>=\s*/g, " is at least "], [/\s*<=\s*/g, " is at most "], [/\s*!=\s*/g, " is not "], [/\s*==\s*/g, " equals "],
+    [/\s*\[\d+\](?:\s*[,–-]\s*\[\d+\])*/g, ""], [/\s*\[\d+(?:\s*[,–-]\s*\d+)+\]/g, ""],
     [/\bFigs\.\s*/g, "Figures "], [/\bFig\.\s*/g, "Figure "], [/\s*[·—]\s*/g, ", "], [/~~/g, ""], [/(^|[^\w~])~\//g, "$1home/"], [/\s*#(?=[0-9]*[a-fA-F])[0-9a-fA-F]{6}\b/g, ""], [/#(?=\d)/g, "number "],
     [/−\s*/g, "minus "], [/(\d)\s*×\s*(\d)/g, "$1 by $2"], [/(\d)\s*×/g, "$1 times"], [/\s*×\s*/g, " times "],
     [/\b(\d+)x\b/g, "$1 times"], [/\bGb\/s\b/g, "gigabits a second"], [/\bMb\/s\b/g, "megabits a second"], [/\b(KB|MB|GB|TB|kB)\/s\b/g, "$1 a second"],
     [/(\d) ([a-z]+)\/s\b/g, "$1 $2 a second"], [/(\d) ([a-z]+)\/min\b/g, "$1 $2 a minute"], [/(\d) ([a-z]+)\/h\b/g, "$1 $2 an hour"],
     [/(?<![\w:.])(\d+(?:\.\d+)?)e-0*(\d{1,3})(?![\w:])/g, "$1 times ten to the minus $2"], [/(?<![\w:.])(\d+(?:\.\d+)?)e\+?0*([1-9]\d{0,2})(?![\w:])/g, "$1 times ten to the $2"], [/(\d)\s?KB\b/g, "$1 kilobytes"], [/(\d)\s?MB\b/g, "$1 megabytes"], [/(\d)\s?GB\b/g, "$1 gigabytes"], [/(\d)\s?TB\b/g, "$1 terabytes"],
     [/(\d)\s?GiB\b/g, "$1 gibibytes"], [/(\d)\s?MiB\b/g, "$1 mebibytes"], [/(\d)\s?KiB\b/g, "$1 kibibytes"], [/(\d)\s?GbE\b/g, "$1 gigabit Ethernet"], [/(\d)\s?Gb\b/g, "$1 gigabits"], [/(\d)\s?Mb\b/g, "$1 megabits"], [/(\d)\s?\u2013\s?(?=\d)/g, "$1 to "], [/\bkWh\b/g, "kilowatt hours"], [/(\d)\s?°C\b/g, "$1 degrees Celsius"], [/(\d)\s?°F\b/g, "$1 degrees Fahrenheit"], [/(\d) s\b/g, "$1 seconds"], [/(\d) ms\b/g, "$1 milliseconds"], [/(^|[^\d.,])1 (kilobyte|megabyte|gigabyte|terabyte|gibibyte|mebibyte|kibibyte|gigabit|megabit|second|millisecond|degree)s\b/g, "$11 $2"], [/\bTL;DR\b/g, "T L D R"],
-    [/\bmax\(/g, "the larger of ("], [/\bmin\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
+    [/(?<![\w.])max\(/g, "the larger of ("], [/(?<![\w.])min\(/g, "the smaller of ("], [/(\w)²/g, "$1 squared"],
     [/\s*(?<![<>!=])=(?!=)\s*/g, " equals "], [/\)\s*\/\s*/g, ") over "], [/≈\s*/g, "about "], [/\s*→\s*/g, " to "],
     [/±\s*/g, "plus or minus "], [/≥\s*/g, "at least "], [/≤\s*/g, "at most "], [/\s*Available:\s*\S+/g, ""],
     [/Δ/g, "delta "], [/\s*÷\s*/g, " divided by "], [/√\s*/g, "the square root of "], [/[∑Σ]/g, "the sum of "],
@@ -279,7 +281,7 @@ python3 -I tools/plans/board-check.py      # regions, among the rest</code></pre
     [/θ/g, "theta "], [/ε/g, "epsilon "], [/π/g, "pi "], [/ρ/g, "rho "], [/ω/g, "omega "], [/δ/g, "delta "], [/η/g, "eta "], [/[Φφ]/g, "phi "], [/′/g, " prime"],
     [/≠\s*/g, "is not "], [/∝\s*/g, "is proportional to "], [/(\w)³/g, "$1 cubed"], [/₀/g, " zero"], [/₁/g, " one"],
     [/₂/g, " two"], [/₃/g, " three"], [/ₙ/g, " n"], [/ᵢ/g, " i"], [/ₜ/g, " t"],
-    [/https?:\/\/[^\s)]+/g, ""], [/\s*\(\s*[,;.]?\s*\)/g, ""], [/(\w)\^\(?(-?[\d.]+)\)?/g, "$1 to the $2"], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
+    [/\bcommits?\s+(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/g, "a commit"], [/\s*\((?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\)/g, ""], [/\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/g, "a commit"], [/https?:\/\/[^\s)]+/g, ""], [/\s*\(\s*[,;.]?\s*\)/g, ""], [/(\w)\^\(?(-?[\d.]+)\)?/g, "$1 to the $2"], [/~\//g, ""], [/(?<!\w)--(?=\w)/g, ""], [/(?<=\w)\/(?=[\w.])/g, " "],
     [/(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b/g, " dot $1"]];
   function clean(t) { t = (t || "").replace(/\s+/g, " ").trim(); SAID.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t.replace(/\s+/g, " ").trim(); }
   function cells(row) { return Array.prototype.map.call(row.cells, function (c) { return (c.innerText || "").replace(/\s+/g, " ").trim(); }); }
@@ -300,7 +302,7 @@ python3 -I tools/plans/board-check.py      # regions, among the rest</code></pre
     if (el.closest(".mast") && /^Companions/.test((el.innerText || "").trim())) return "";
     var s = t === "TABLE" ? tableSaid(el) : (el.innerText || el.textContent || "");
     if (t === "LI" && el.querySelector("ul, ol")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol"), function (x) { x.remove(); }); s = cl.textContent; }
-    if (t === "H2" || t === "H3") s = s.replace(/^[IVXLC]+\.\s+/, "");
+    if (t === "H2" || t === "H3") s = s.replace(/^[IVX]+\.\s+/, "");
     var h2 = el.closest("section") && el.closest("section").querySelector("h2");
     if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
     return clean(s);

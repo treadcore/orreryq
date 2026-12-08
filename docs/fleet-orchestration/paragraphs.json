@@ -1,0 +1,711 @@
+[
+ {
+  "after": "answers with the app's own code on this Mac",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The live check's refusals",
+    "caption": "The live check asks for a shell on a terminal and confirms three refusals: the wrong machine, a CA not ours, a certificate it did not sign.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Shell on a terminal"
+     },
+     {
+      "icon": "cross",
+      "label": "Not the machine asked"
+     },
+     {
+      "icon": "cross",
+      "label": "A CA not ours"
+     },
+     {
+      "icon": "cross",
+      "label": "Certificate not signed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The real fleet, read-only:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The survey, read-only",
+    "caption": "The survey read all eight machines, the CA's fingerprint and the operator's certificate correctly, and found no listener and no host certificate.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Survey, read-only"
+     },
+     {
+      "icon": "server",
+      "label": "All eight machines"
+     },
+     {
+      "icon": "key",
+      "label": "CA, operator: correct"
+     },
+     {
+      "icon": "cross",
+      "label": "No listener yet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "a refusal test must push real traffic",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every failure was the harness",
+    "caption": "Every failure on the way was the harness: a bad doas line, two weak checks, a fixture colima could not see, and tests that named six chapters.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Bad doas.conf line"
+     },
+     {
+      "icon": "cross",
+      "label": "Two weak checks"
+     },
+     {
+      "icon": "disk",
+      "label": "Fixture in /tmp"
+     },
+     {
+      "icon": "list",
+      "label": "Six chapters named"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Copal's gate did not run.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The gate, and what stood in",
+    "caption": "make lint stopped at its first step on this Mac, so the signer was checked by dash and by signing all eight certificates instead.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "make lint"
+     },
+     {
+      "icon": "cross",
+      "label": "Stops at sh -n"
+     },
+     {
+      "icon": "check",
+      "label": "dash -n, eight signed"
+     },
+     {
+      "icon": "server",
+      "label": "Full gate: on Linux"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "What only the real screen found.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Install inside a clickable row",
+    "caption": "Install worked on six machines, then stopped: the row took a slow press, and a test now clicks across two frames.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Worked on six"
+     },
+     {
+      "icon": "cross",
+      "label": "Then stopped"
+     },
+     {
+      "icon": "box",
+      "label": "Row took the press"
+     },
+     {
+      "icon": "clock",
+      "label": "Click across two frames"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Host certificates read as absent",
+    "caption": "The survey read every host certificate as absent, because ssh-keyscan prints no host before the key; fixed and read back.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "ssh-keyscan -c"
+     },
+     {
+      "icon": "cross",
+      "label": "No host before key"
+     },
+     {
+      "icon": "wrench",
+      "label": "Fixed"
+     },
+     {
+      "icon": "check",
+      "label": "Read back from machines"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "An unexplained flake.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "An unexplained flake",
+    "caption": "The sftp tests fail now and then, about one run in four while the Mac is busy; each passes alone, and the cause is not known.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "A different test each time"
+     },
+     {
+      "icon": "clock",
+      "label": "Mac busy: one in four"
+     },
+     {
+      "icon": "check",
+      "label": "Each passes alone"
+     },
+     {
+      "icon": "search",
+      "label": "Cause not known"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "What these containers cannot claim.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What containers cannot claim",
+    "caption": "The containers are stock systems, not Paul's: AllowUsers was checked, but the notification, a real power-off, Exchange and Send wait for real machines.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Stock, not Paul's"
+     },
+     {
+      "icon": "check",
+      "label": "AllowUsers: checked"
+     },
+     {
+      "icon": "cross",
+      "label": "Notification untested"
+     },
+     {
+      "icon": "power",
+      "label": "No real power-off"
+     },
+     {
+      "icon": "server",
+      "label": "Exchange, Send: real run"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The authority, on top,",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The authority's amber border",
+    "caption": "The authority's border turns amber under thirty minutes, and Renew runs the Copal login for a fresh certificate.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Certificate fresh"
+     },
+     {
+      "icon": "clock",
+      "label": "Amber under 30 min"
+     },
+     {
+      "icon": "key",
+      "label": "Renew: Copal login"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The question's words",
+    "caption": "The question uses the same words as the selection tool, read by the same code: a system, idle, a date, a package, or.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "os=ubuntu idle"
+     },
+     {
+      "icon": "code",
+      "label": "treadcore>=2026-10-29"
+     },
+     {
+      "icon": "code",
+      "label": "has:tmux"
+     },
+     {
+      "icon": "list",
+      "label": "or"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The survey runs only while the screen is open",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Nobody reading, nothing asked",
+    "caption": "The survey runs only while the screen is open: a console nobody is reading asks nothing.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Screen open: survey runs"
+     },
+     {
+      "icon": "cross",
+      "label": "Closed: asks nothing"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "is kept for the next login, as before",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a Message does now",
+    "caption": "A Message is kept for the next login, opens a chat window on a desktop, sends a notification, and writes a line on each terminal.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Kept for next login"
+     },
+     {
+      "icon": "computer",
+      "label": "Chat window, desktop"
+     },
+     {
+      "icon": "mail",
+      "label": "A notification"
+     },
+     {
+      "icon": "terminal",
+      "label": "A line on terminals"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Clip and Save",
+    "caption": "Clip writes the one clipboard file and the desktop's clipboard; Save adds one named file to the inbox; one mebibyte at most.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Clip: clipboard file"
+     },
+     {
+      "icon": "box",
+      "label": "Save: a named file"
+     },
+     {
+      "icon": "cross",
+      "label": "No paths, no overwrite"
+     },
+     {
+      "icon": "scale",
+      "label": "1 MiB at most"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "What the survey changed.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why the notification never fired",
+    "caption": "Copal keeps its session under a random bus address, so the first notification could never fire; version 3 reads the session's own environment.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Session in xdg-runtime"
+     },
+     {
+      "icon": "dice",
+      "label": "Random bus address"
+     },
+     {
+      "icon": "cross",
+      "label": "Notice never fired"
+     },
+     {
+      "icon": "check",
+      "label": "Read from the session"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A new authority, stated plainly.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A held certificate is worth more",
+    "caption": "A fleet operator certificate could run a fixed list of verbs; now it can also fill a clipboard and add files to one directory.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Fixed list of verbs"
+     },
+     {
+      "icon": "document",
+      "label": "Plus any clipboard text"
+     },
+     {
+      "icon": "box",
+      "label": "Plus files, one folder"
+     },
+     {
+      "icon": "lock",
+      "label": "Worth more held"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Not proved by the containers.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Stand-ins, then the real machines",
+    "caption": "The containers use stand-ins for the desktop; the real machines settled most of it, and the room waits for version 5.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Stand-in desktops"
+     },
+     {
+      "icon": "server",
+      "label": "Real machines settled"
+     },
+     {
+      "icon": "clock",
+      "label": "Room waits: version 5"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "18:27 whitewolf: hello from the headless machine",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "whitewolf answers, headless",
+    "caption": "whitewolf's terminal, headless, in tmux: the test message, the reply typed into the real fleet chat, and orrery's answer.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "18:24 test message"
+     },
+     {
+      "icon": "terminal",
+      "label": "18:27 a real reply"
+     },
+     {
+      "icon": "check",
+      "label": "18:27 got it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Note 18:27 against the Mac's 11:27",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One clock for the room",
+    "caption": "whitewolf read 18:27 when the Mac read 11:27; the room now has one clock.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "whitewolf: 18:27"
+     },
+     {
+      "icon": "laptop",
+      "label": "Mac: 11:27"
+     },
+     {
+      "icon": "check",
+      "label": "Room: one clock"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Clip, read back",
+    "caption": "Clip was read back on the real machines: wl-paste on jaguaribe, xclip on boburner, and the two files on whitewolf.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "jaguaribe: wl-paste"
+     },
+     {
+      "icon": "computer",
+      "label": "boburner: xclip"
+     },
+     {
+      "icon": "terminal",
+      "label": "whitewolf: both files"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "hosts the record,",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One room, hosted by orrery",
+    "caption": "orrery hosts the room's record and each machine's position; chat sync gives a machine what it has not seen and takes what its person typed.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "orrery hosts the record"
+     },
+     {
+      "icon": "loop",
+      "label": "chat-sync, every 4 s"
+     },
+     {
+      "icon": "queue",
+      "label": "Outbox while closed"
+     },
+     {
+      "icon": "check",
+      "label": "Forgotten when acknowledged"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The room's rules",
+    "caption": "The room's rules: names and times written by orrery, so no machine speaks as another; chat lines open nothing; the poll stays out of the logs.",
+    "panels": [
+     {
+      "icon": "pin",
+      "label": "orrery writes name, time"
+     },
+     {
+      "icon": "cross",
+      "label": "Chat lines open nothing"
+     },
+     {
+      "icon": "list",
+      "label": "Poll kept out of logs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Proved across the real machines at 11:57.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One room, 11:57",
+    "caption": "At 11:57 a Message, whitewolf's reply and a Chat line arrived alike on boburner, jaguaribe, xinanjiang and columbia, in order, under one clock.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "A Message from orrery"
+     },
+     {
+      "icon": "terminal",
+      "label": "whitewolf replies"
+     },
+     {
+      "icon": "people",
+      "label": "Four machines, in order"
+     },
+     {
+      "icon": "clock",
+      "label": "Under one clock"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A picture found a fault here too.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A picture found a fault",
+    "caption": "boburner's room file was right, but an older window still counted as open, so no new one came; the listener now closes them itself.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Room file right"
+     },
+     {
+      "icon": "eye",
+      "label": "Old window still open"
+     },
+     {
+      "icon": "cross",
+      "label": "No new window"
+     },
+     {
+      "icon": "wrench",
+      "label": "Listener closes them"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "reads a screen:",
+  "diagrams": [
+   {
+    "kind": "sequence",
+    "title": "Shot: hello, then the picture",
+    "caption": "Every Shot from the console first says hello, you are being observed, then takes the picture, and logs it.",
+    "lifelines": [
+     {
+      "id": "console",
+      "label": "the console"
+     },
+     {
+      "id": "fc",
+      "label": "forced command: hello"
+     },
+     {
+      "id": "screen",
+      "label": "the screen: picture"
+     }
+    ],
+    "messages": [
+     {
+      "from": "console",
+      "to": "fc",
+      "label": "Shot"
+     },
+     {
+      "from": "fc",
+      "to": "screen",
+      "label": "Hello, observed"
+     },
+     {
+      "from": "fc",
+      "to": "screen",
+      "label": "take the picture"
+     },
+     {
+      "from": "fc",
+      "to": "console",
+      "label": "the picture",
+      "reply": true
+     }
+    ],
+    "note": "The hello is on the machine: no console can leave it out."
+   },
+   {
+    "kind": "story",
+    "title": "Where Shot reads a screen",
+    "caption": "Shot reads a screen with grim on Hyprland, import on boburner, and the terminals' text on a headless machine.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "Hyprland: grim"
+     },
+     {
+      "icon": "computer",
+      "label": "boburner: import"
+     },
+     {
+      "icon": "terminal",
+      "label": "Headless: terminal text"
+     },
+     {
+      "icon": "eye",
+      "label": "At its own prompt: silent"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The real install.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The real install, then each button",
+    "caption": "The real install: Fleet, Install, a password, eight times; then each button once on one machine of each kind.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Fleet, Install"
+     },
+     {
+      "icon": "key",
+      "label": "A password, eight times"
+     },
+     {
+      "icon": "check",
+      "label": "Each button once"
+     },
+     {
+      "icon": "document",
+      "label": "This report extended"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Host certificates, unrenewed",
+    "caption": "Host certificates last 90 days and nothing renews them yet; the screen turns the count amber under 14 days.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Host cert: 90 days"
+     },
+     {
+      "icon": "clock",
+      "label": "Amber under 14 days"
+     },
+     {
+      "icon": "cross",
+      "label": "Nothing renews it yet"
+     }
+    ]
+   }
+  ]
+ }
+]
