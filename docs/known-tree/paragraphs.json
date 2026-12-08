@@ -1,0 +1,952 @@
+[
+ {
+  "after": "Also, I want to see the B-tree state representation.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A tree of solved states",
+    "caption": "Paul's idea: a tree of positions whose answers are known, with the general player steering toward them.",
+    "panels": [
+     {
+      "icon": "graph",
+      "label": "A tree of positions"
+     },
+     {
+      "icon": "check",
+      "label": "Some already solved"
+     },
+     {
+      "icon": "robot",
+      "label": "The AI steers there"
+     },
+     {
+      "icon": "trophy",
+      "label": "Then plays the answer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The game tree** is every position reachable",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The game tree",
+    "caption": "Every position reachable from the start, about 20 moves at first and 30 later; two orders can meet.",
+    "panels": [
+     {
+      "icon": "chess",
+      "label": "The start"
+     },
+     {
+      "icon": "graph",
+      "label": "20 moves, then 30"
+     },
+     {
+      "icon": "loop",
+      "label": "Two orders meet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The B-tree** is how a database keeps rows",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The B-tree",
+    "caption": "A database's sorted pages: interior pages hold keys and children, leaves hold rows, and a few reads find any row.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Rows on pages"
+     },
+     {
+      "icon": "list",
+      "label": "Interior: keys"
+     },
+     {
+      "icon": "box",
+      "label": "Leaves: the rows"
+     },
+     {
+      "icon": "search",
+      "label": "A few reads"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The known space** is the game's name",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the book keeps",
+    "caption": "The known space: which positions were seen, which moves were played from them, and how those games ended.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Positions seen"
+     },
+     {
+      "icon": "arrow",
+      "label": "Moves played"
+     },
+     {
+      "icon": "trophy",
+      "label": "How games ended"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The key is the position, not the path to it",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the key holds",
+    "caption": "The key holds the pieces, the side to move and each side's Writs, but not who has worn the crown.",
+    "panels": [
+     {
+      "icon": "chess",
+      "label": "Pieces, side to move"
+     },
+     {
+      "icon": "document",
+      "label": "Writs in hand"
+     },
+     {
+      "icon": "cross",
+      "label": "Not the crown's past"
+     },
+     {
+      "icon": "clock",
+      "label": "Stops at ply 30"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The book is seeded by `KnownSpace::theory`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Seeded, then grown",
+    "caption": "Thirty lines of theory seed the book; learn adds the first 30 plies of each finished game.",
+    "panels": [
+     {
+      "icon": "book",
+      "label": "30 lines of theory"
+     },
+     {
+      "icon": "list",
+      "label": "273 moves"
+     },
+     {
+      "icon": "loop",
+      "label": "Learn: 30 plies"
+     },
+     {
+      "icon": "trophy",
+      "label": "Win, draw or loss"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "So \"known solved solutions for chess\" exist",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One end of the game only",
+    "caption": "Solved positions exist only at the end of chess, found by exhaustion, and the report asks if they hold here.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Endings only"
+     },
+     {
+      "icon": "loop",
+      "label": "By exhaustion"
+     },
+     {
+      "icon": "search",
+      "label": "True here?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Three books.** (1) The Mac's own",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three books",
+    "caption": "The Mac's own book, theory alone, and a book of all 5,824 gauntlet games built by the game's own learner.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "The Mac's own"
+     },
+     {
+      "icon": "book",
+      "label": "Theory alone"
+     },
+     {
+      "icon": "server",
+      "label": "All 5,824 games"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Where books are.** Read-only",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the books are",
+    "caption": "Seven fleet machines asked over read-only ssh for any known.sqlite.",
+    "panels": [
+     {
+      "icon": "network",
+      "label": "ssh to seven"
+     },
+     {
+      "icon": "search",
+      "label": "find the book"
+     },
+     {
+      "icon": "lock",
+      "label": "Read only"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The tree.** A trie of the games",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The tree, six plies deep",
+    "caption": "A trie of the games by move, with wins, draws and losses at every node, and positions to find where orders meet.",
+    "panels": [
+     {
+      "icon": "graph",
+      "label": "A trie, six plies"
+     },
+     {
+      "icon": "trophy",
+      "label": "Wins, draws, losses"
+     },
+     {
+      "icon": "loop",
+      "label": "Orders that meet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Styles.** Seven rules, each a sentence",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A branch named by a rule",
+    "caption": "Seven rules over 11,648 sides; a branch takes the name of the rule furthest over, if chance would rarely give it.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Seven rules"
+     },
+     {
+      "icon": "people",
+      "label": "11,648 sides"
+     },
+     {
+      "icon": "dice",
+      "label": "Under 1 in 200"
+     },
+     {
+      "icon": "flag",
+      "label": "Top rule names it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Book against no book.** A player given a book",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Games in each arm",
+    "caption": "Easy played 400 games with each book; Medium 160 with theory and 80 with the fleet's book.",
+    "unit": "games",
+    "bars": [
+     {
+      "label": "Easy, theory",
+      "value": 400
+     },
+     {
+      "label": "Easy, fleet book",
+      "value": 400
+     },
+     {
+      "label": "Medium, theory",
+      "value": 160
+     },
+     {
+      "label": "Medium, fleet book",
+      "value": 80
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Solved positions.** The count's rules",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How solved positions were read",
+    "caption": "The count's rules read from the code, one ending played, every Writ followed, and a table's states counted.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "The count's rules"
+     },
+     {
+      "icon": "chess",
+      "label": "One ending played"
+     },
+     {
+      "icon": "document",
+      "label": "Every Writ followed"
+     },
+     {
+      "icon": "list",
+      "label": "States counted"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "One thing about how the game reads it is.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Opening the fleet's book",
+    "caption": "Loading every row took 224 MB, against PHP's default limit of 128 MB.",
+    "unit": "MB",
+    "bars": [
+     {
+      "label": "Array at load",
+      "value": 224
+     },
+     {
+      "label": "PHP's limit",
+      "value": 128
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Read whole, it dies",
+    "caption": "The game reads every row into memory when it opens the book, and at the fleet's size it dies.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "153,774 rows"
+     },
+     {
+      "icon": "ram",
+      "label": "All read at once"
+     },
+     {
+      "icon": "cross",
+      "label": "Dies at 128 MB"
+     },
+     {
+      "icon": "key",
+      "label": "A B-tree: by key"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Eleven of the 400 random openings are the first two plies",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Openings that are theory",
+    "caption": "Eleven of the 400 random openings begin a theory line: 154 games to see whether the nets follow it.",
+    "panels": [
+     {
+      "icon": "book",
+      "label": "11 openings"
+     },
+     {
+      "icon": "people",
+      "label": "154 games"
+     },
+     {
+      "icon": "search",
+      "label": "Do nets follow?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A side's first move was drawn at random",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What each rule reads",
+    "caption": "The random first move counts for the pawn rules; the Queen, knight and King rules read only the net's moves.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "First move: random"
+     },
+     {
+      "icon": "pin",
+      "label": "Counts for pawns"
+     },
+     {
+      "icon": "robot",
+      "label": "Others: the net"
+     },
+     {
+      "icon": "list",
+      "label": "Several may fit"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Ninety-five of the 400 openings take a name",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Branches named",
+    "caption": "Ninety-five of 400 openings take a name, where chance alone would name about 14.",
+    "unit": "branches",
+    "bars": [
+     {
+      "label": "Named",
+      "value": 95
+     },
+     {
+      "label": "By chance alone",
+      "value": 14
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A branch's name says how the game under it",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "White's share, by branch name",
+    "caption": "Every style's White share is within two errors of the corpus's but Early trades, at 0.430.",
+    "unit": "share",
+    "bars": [
+     {
+      "label": "Mixed",
+      "value": 0.529
+     },
+     {
+      "label": "Queen raid",
+      "value": 0.524
+     },
+     {
+      "label": "Knights first",
+      "value": 0.48
+     },
+     {
+      "label": "Early trades",
+      "value": 0.43
+     },
+     {
+      "label": "Open center",
+      "value": 0.535
+     }
+    ],
+    "ref": {
+     "value": 0.5215,
+     "label": "corpus"
+    }
+   }
+  ]
+ },
+ {
+  "after": "Do later generations adopt a style or leave it?",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Castling, by player",
+    "caption": "Plain Medium castles in 6.2% of its sides; every net in 15 to 17%.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Plain Medium",
+      "value": 6.2
+     },
+     {
+      "label": "g005",
+      "value": 16.1
+     },
+     {
+      "label": "g015",
+      "value": 15.2
+     },
+     {
+      "label": "Challengers",
+      "value": 16.8
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Challengers castling, early and late",
+    "caption": "Among challengers, castling rose from 14.4% over g003 to g012 to 19.3% over g022 to g031.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "g003 to g012",
+      "value": 14.4
+     },
+     {
+      "label": "g022 to g031",
+      "value": 19.3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**When.** RULES.md says that after every count",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One more move",
+    "caption": "After every count the board is chess, but chess's tables are values with chess's moves, and this game has one more.",
+    "panels": [
+     {
+      "icon": "chess",
+      "label": "After a count: chess"
+     },
+     {
+      "icon": "book",
+      "label": "Tables: chess moves"
+     },
+     {
+      "icon": "document",
+      "label": "Here: one more"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "First, the count. `Position::poll`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two men cannot move the crown",
+    "caption": "A count needs a voter that is unattacked and nearer the Candidate; a side of two men has none.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "A voter is needed"
+     },
+     {
+      "icon": "shield",
+      "label": "Unattacked, nearer"
+     },
+     {
+      "icon": "cross",
+      "label": "Two men: none"
+     },
+     {
+      "icon": "crown",
+      "label": "Crown stays put"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Second, the Writ itself.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A Writ is a pass",
+    "caption": "Filing costs the turn and moves nothing, so a side that can file can pass, and endings turn on who must move.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Filing moves nothing"
+     },
+     {
+      "icon": "loop",
+      "label": "So, a pass"
+     },
+     {
+      "icon": "chess",
+      "label": "Who must move"
+     },
+     {
+      "icon": "check",
+      "label": "W@d4 is legal"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "At the moment chess has White in zugzwang",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The draw that is a win",
+    "caption": "In zugzwang White files a Writ for the pawn, the count fails, Black must move, and the pawn queens.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Zugzwang in chess"
+     },
+     {
+      "icon": "document",
+      "label": "White files a Writ"
+     },
+     {
+      "icon": "cross",
+      "label": "The count fails"
+     },
+     {
+      "icon": "crown",
+      "label": "The pawn queens"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How often.** Each game's Writs in hand",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Writs followed, game by game",
+    "caption": "The Writs followed move by move agree with the recording's last position in 5,778 games and differ in 46.",
+    "unit": "games",
+    "bars": [
+     {
+      "label": "Agree",
+      "value": 5778
+     },
+     {
+      "label": "Differ",
+      "value": 46
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The Syzygy tables begin to speak at seven men.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "At the end of 2,299 endings",
+    "caption": "Table X: at the end, neither side could file in 18.9%, one side in 55.9%, both in 25.2%.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Neither can file",
+      "value": 18.9
+     },
+     {
+      "label": "One side only",
+      "value": 55.9
+     },
+     {
+      "label": "Both sides",
+      "value": 25.2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What a table for this game would hold.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a state must hold",
+    "caption": "Beyond where the men stand: each side's Writs, its term, a pending election and who has worn the crown.",
+    "panels": [
+     {
+      "icon": "chess",
+      "label": "Where men stand"
+     },
+     {
+      "icon": "document",
+      "label": "Writs, 0 to 3"
+     },
+     {
+      "icon": "clock",
+      "label": "Term, 0 to 5"
+     },
+     {
+      "icon": "crown",
+      "label": "Who wore the crown"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Three men is an afternoon on one machine",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How far a table could go",
+    "caption": "Three men is an afternoon, four a project the size of calber's array, five out of reach.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "3 men: an afternoon"
+     },
+     {
+      "icon": "disk",
+      "label": "4 men: a project"
+     },
+     {
+      "icon": "cross",
+      "label": "5 men: too far"
+     },
+     {
+      "icon": "chart",
+      "label": "24% reach 5 men"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Two things this game addresses that chess programs do not",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Writs inside the search",
+    "caption": "A Writ is scored by running its count inside the search, and is never the random pick, only the best.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "The count, run exactly"
+     },
+     {
+      "icon": "search",
+      "label": "Writ, reply, count"
+     },
+     {
+      "icon": "target",
+      "label": "A Writ: best only"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The principle: nothing is solved",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Nothing solved where it is played",
+    "caption": "Chess is exact only at seven men or fewer, and a game spends its first hundred plies above that.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Exact: 7 men, fewer"
+     },
+     {
+      "icon": "chess",
+      "label": "Games live above"
+     },
+     {
+      "icon": "clock",
+      "label": "First 100 plies"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The first measurement: those tables are not true",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "At seven men",
+    "caption": "At the move seven men were first reached, a side could still file in 2,298 of 2,299 games.",
+    "panels": [
+     {
+      "icon": "chess",
+      "label": "2,299 at 7 men"
+     },
+     {
+      "icon": "check",
+      "label": "2,298: one can file"
+     },
+     {
+      "icon": "cross",
+      "label": "1: neither can"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The second: a tree of *known* positions",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Known does not gather",
+    "caption": "Near-identical players share two plies and scatter; 1.5% of what a book learns is seen three times.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "Near-identical players"
+     },
+     {
+      "icon": "graph",
+      "label": "Two shared plies"
+     },
+     {
+      "icon": "dice",
+      "label": "Then they scatter"
+     },
+     {
+      "icon": "cross",
+      "label": "1.5% seen 3 times"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the B-tree is good for, then.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the B-tree is good for",
+    "caption": "An opening memory for people, a record of play, and exact endings where they are exact.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "Opening memory"
+     },
+     {
+      "icon": "document",
+      "label": "A record"
+     },
+     {
+      "icon": "check",
+      "label": "Exact endings"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What to change in the book.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Read it by key",
+    "caption": "pick needs one position's rows, three page reads; blend needs only the 1.2% of positions four games passed.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "Read by key"
+     },
+     {
+      "icon": "search",
+      "label": "Three page reads"
+     },
+     {
+      "icon": "list",
+      "label": "Load only 1.2%"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the styles are for.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A verdict that says how",
+    "caption": "Elected on one number today, a generation could also carry its seven style rates and two politics rates.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "One number today"
+     },
+     {
+      "icon": "chart",
+      "label": "Nine rates as well"
+     },
+     {
+      "icon": "eye",
+      "label": "Castles less, raids more"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What makes players stronger.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What makes players stronger",
+    "caption": "Depth and the net, as now; and label games from theory positions would give the nets the book's knowledge.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Depth"
+     },
+     {
+      "icon": "brain",
+      "label": "The net"
+     },
+     {
+      "icon": "book",
+      "label": "Labels from theory"
+     },
+     {
+      "icon": "target",
+      "label": "Knowledge, no book"
+     }
+    ]
+   }
+  ]
+ }
+]

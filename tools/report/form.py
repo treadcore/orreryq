@@ -114,7 +114,7 @@ def diagrams(spec):
     n = 0
     for i, sec in enumerate(spec.get("sections", [])):
         num = re.match(r"^([IVXL]+\.(?:[A-Z]\.)?|[0-9]+(?:\.[0-9]+)*\.?)\s", sec.get("heading", "") + " ")
-        where = ("Section " + num.group(1).rstrip(".")) if num else clip_words(plain(sec.get("heading", "")))
+        where = sec.get("_where") or (("Section " + num.group(1).rstrip(".")) if num else clip_words(plain(sec.get("heading", ""))))
         for j, d in enumerate(sec.get("diagrams", [])[:2]):
             n += 1
             d = dict(d, id="s%d%s" % (i + 1, "ab"[j]), pass_no=100 + i, fig="S%d" % n)
@@ -609,6 +609,13 @@ def main(a):
     text0 = open(md).read()
     for par in spec.get("paragraphs", []):
         par["_where"] = where_of(text0, par.get("after") or "\x00")
+    # A section of the form whose heading is a ### with a bare letter numeral (### I., the ninth subsection) is not
+    # Section I: its kicker is its heading (8 December: The Known Tree's "### I." was labeled Section I).
+    levels = {plain(m.group(2)): len(m.group(1)) for m in re.finditer(r"^(#{2,3}) +(.+?)\s*$", text0, re.M)}
+    for sec in spec.get("sections", []):
+        h = plain(sec.get("heading", ""))
+        if levels.get(h) == 3 and re.match(r"^[IVXL]+\.\s", h + " "):
+            sec["_where"] = clip_words(h)
     bad = check(spec)
     if bad:
         raise SystemExit("form.py: %s: %s" % (spec_path, "; ".join(bad)))

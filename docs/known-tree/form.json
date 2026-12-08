@@ -1,0 +1,1870 @@
+{
+ "name": "known-tree",
+ "category": "parliament-chess",
+ "series_title": "The Known Tree of Parliament Chess",
+ "one_line": "What Parliament Chess's book holds as a B-tree, why steering toward solved positions would not make its players stronger, and how seven rules name the style of a branch.",
+ "prereqs": [
+  "parliament-chess"
+ ],
+ "keywords": [
+  "B-tree",
+  "SQLite",
+  "opening book",
+  "Zobrist key",
+  "game tree",
+  "endgame tablebase",
+  "Writ",
+  "opening styles"
+ ],
+ "tldr": "The B-tree is not the limit: all 5,824 gauntlet games fit in 1,003 pages, three page reads a probe; but by the sixth ply 4,789 of those games stand alone, and a player given a book scored no differently than without one. Chess's solved endings are not true here either: a Writ is a pass, and at seven men a side could still file one in 2,298 of 2,299 games.",
+ "question": "Is a tree of known solved positions, with the general player steering toward it, the way to make Parliament Chess's players stronger?",
+ "summary": "Parliament Chess's book is one SQLite table keyed by position and move, which SQLite stores as one clustered B-tree. The Mac's own book is 6 pages; one built from all 5,824 gauntlet games of generations g002 to g031 is 1,003 pages in three levels, 153,774 rows, and any probe costs three page reads. The storage is not the limit; the reader is: the game loads every row, which at that size takes 224 MB against PHP's default limit of 128 MB. What the book holds is thin: by the sixth ply 4,789 of the 5,824 games stand on a line no other game shares, and only 2,307 of 153,501 learned moves were seen the three times the book needs before it plays one. No gauntlet move came from a book, none of 69,888 opening moves read. A player given a book scored 0.512 ± 0.015 against itself without one over 1,040 games; the book spoke for one or two moves of a game. Nothing in an opening or middle game is solved, and chess's ending tables are exact here only where neither side can file a Writ again: a Writ is also a legal pass, with which the game's own engine wins a king-and-pawn ending that chess draws, and at seven men a side could still file in 2,298 of 2,299 games. A table for this game is 41 times chess's at three men and 914 times at four. Seven rules each name a style of branch: 95 of the 400 two-ply openings take a name where chance would give about 14; the side that castles by move 15 scores 0.572 against 0.487; and the nets castle in 15 to 17% of their games where plain Medium castles in 6%. The advice: keep the B-tree as a record and an opening memory, read it by key, do not build toward solved positions, and make the style rules a measurement of every generation.",
+ "passes": [
+  {
+   "text": "Parliament Chess is chess with one more rule: instead of moving a piece, a player may file a Writ, a paper that starts a vote for who wears the crown. The game keeps a notebook of the games it has played: where the pieces stood, which move came next, and who won. Paul asked: if the computer steered toward pages whose answers it already knew, would it play better? We looked inside the notebook. It is neat, and any page is found in three looks. But after the first few moves almost every game goes where no other game went, so the notebook almost never has the page a player needs. A player who used it won no more often. And the answer books chess has for the very end of a game are wrong here, because a Writ lets a player skip a turn. (Figs. P1 and P2.)",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Parliament Chess's notebook",
+     "caption": "The big picture: the game remembers its games in a book kept as a B-tree, but games scatter and the book does not make a player stronger.",
+     "panels": [
+      {
+       "icon": "chess",
+       "label": "Games are played"
+      },
+      {
+       "icon": "book",
+       "label": "The book remembers"
+      },
+      {
+       "icon": "disk",
+       "label": "Kept as a B-tree"
+      },
+      {
+       "icon": "graph",
+       "label": "Games scatter fast"
+      },
+      {
+       "icon": "scale",
+       "label": "No stronger with it"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The end of a game is different here",
+     "caption": "A second picture: chess has answer books for its endings, but here a Writ can skip a turn, so a chess draw can be a win.",
+     "panels": [
+      {
+       "icon": "book",
+       "label": "Chess: ending tables"
+      },
+      {
+       "icon": "document",
+       "label": "Here: a Writ"
+      },
+      {
+       "icon": "loop",
+       "label": "A Writ skips a turn"
+      },
+      {
+       "icon": "trophy",
+       "label": "A chess draw, won"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties meet in this report: Paul, who asked; the bots in the Mac's lobby, the only players that use a book; the fleet's gauntlet, which judges each generation of the net in 200 games with no book; and the report's reader. When a bot thinks, it looks its position up in the book and plays a known move if there is one; if not, it searches, and at the search's edge it asks the book how that position went before. The book is one SQLite table, kept sorted as a B-tree; built from all 5,824 gauntlet games it is 1,003 pages, three page reads a look. But the games scatter: by the sixth half-move 82% are alone on their line. With a book, Easy and Medium scored within two errors of even against themselves without one. And a chess ending table is wrong here wherever a side can still file a Writ. (Figs. P3 and P4.)",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the book, and for what",
+     "caption": "UML use cases, the outside: Paul asks, a lobby bot plays from the book, the gauntlet plays without it, and the report's reader reads it all.",
+     "system": "Parliament Chess and its book",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "bot",
+       "label": "a lobby bot",
+       "side": "left"
+      },
+      {
+       "id": "gaunt",
+       "label": "the gauntlet",
+       "side": "right"
+      },
+      {
+       "id": "kt",
+       "label": "known_tree.py",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask: steer to solved?"
+      },
+      {
+       "id": "pick",
+       "label": "Play a known move"
+      },
+      {
+       "id": "blend",
+       "label": "Blend a leaf's score"
+      },
+      {
+       "id": "judge",
+       "label": "Judge a net, no book"
+      },
+      {
+       "id": "read",
+       "label": "Read pages and tree"
+      },
+      {
+       "id": "name",
+       "label": "Name branch styles"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "bot",
+       "pick"
+      ],
+      [
+       "bot",
+       "blend"
+      ],
+      [
+       "gaunt",
+       "judge"
+      ],
+      [
+       "kt",
+       "read"
+      ],
+      [
+       "kt",
+       "name"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "How a bot chooses a move",
+     "caption": "UML activity, one level in: in the book a bot plays a known move; out of it, it searches and blends each leaf.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a position",
+       "kind": "start"
+      },
+      {
+       "id": "q",
+       "label": "In the book?",
+       "kind": "decision"
+      },
+      {
+       "id": "pick",
+       "label": "Pick a known move",
+       "kind": "action",
+       "sub": "theory weighted 4"
+      },
+      {
+       "id": "ab",
+       "label": "Alpha-beta to depth",
+       "kind": "action",
+       "sub": "Easy 1, Medium 2"
+      },
+      {
+       "id": "bl",
+       "label": "Blend each leaf",
+       "kind": "action",
+       "sub": "once 4 games passed"
+      },
+      {
+       "id": "e",
+       "label": "play the move",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "pick",
+       "label": "yes"
+      },
+      {
+       "from": "q",
+       "to": "ab",
+       "label": "no"
+      },
+      {
+       "from": "pick",
+       "to": "e"
+      },
+      {
+       "from": "ab",
+       "to": "bl"
+      },
+      {
+       "from": "bl",
+       "to": "e",
+       "label": "best move"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The table's primary key is (h, mv), WITHOUT ROWID, where h is the position's 64-bit Zobrist key and mv a move from it, so its B-tree is the table. Three levels reach N ≈ f² × r rows, where f ≈ 124 is an interior page's children and r ≈ 154 a leaf's rows: about 2.4 million. Search::choose plays KnownSpace::pick's move when it has one: theory weighted four to one, a learned move only when its games n ≥ 3 and its score is at least 0.45. Otherwise alpha-beta runs to the level's depth, and blend pulls each leaf's score toward the position's record by w = n / (n + 24), where n is the games through it, once n reaches 4. Only 1.5% of learned rows were seen three times. A book arm's z = (s − 0.5) / se, where s is its score and se its standard error; no arm reached 2. (Figs. P5 and P6.)",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, from games to a move",
+     "caption": "UML components, two levels in: recordings become rows, rows a B-tree, the B-tree a book move, and the report reads the pages.",
+     "parts": [
+      {
+       "id": "rec",
+       "label": "gauntlet recordings",
+       "sub": "5,824 games"
+      },
+      {
+       "id": "learn",
+       "label": "bin/book.php learn",
+       "sub": "first 30 plies"
+      },
+      {
+       "id": "db",
+       "label": "known.sqlite",
+       "sub": "B-tree, 3 levels"
+      },
+      {
+       "id": "ks",
+       "label": "KnownSpace",
+       "sub": "pick, blend"
+      },
+      {
+       "id": "sc",
+       "label": "Search::choose",
+       "sub": "Book-Return Search"
+      },
+      {
+       "id": "kt",
+       "label": "known_tree.py",
+       "sub": "dbstat, the tree"
+      }
+     ],
+     "links": [
+      {
+       "from": "rec",
+       "to": "learn",
+       "label": "games"
+      },
+      {
+       "from": "learn",
+       "to": "db",
+       "label": "rows"
+      },
+      {
+       "from": "db",
+       "to": "ks",
+       "label": "every row"
+      },
+      {
+       "from": "ks",
+       "to": "sc",
+       "label": "move, pull"
+      },
+      {
+       "from": "db",
+       "to": "kt",
+       "label": "pages"
+      },
+      {
+       "from": "rec",
+       "to": "kt",
+       "label": "moves"
+      }
+     ],
+     "formulas": [
+      [
+       "N ≈ f² × r ≈ 124² × 154",
+       "rows three levels reach: about 2.4 million"
+      ],
+      [
+       "w = n / (n + 24)",
+       "blend's pull toward a position's record"
+      ],
+      [
+       "z = (s − 0.5) / se",
+       "a book arm's distance from even, in errors"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One move, in time",
+     "caption": "UML sequence, the innermost level: the book is loaded, asked for a move, and asked again at every leaf of the search.",
+     "lifelines": [
+      {
+       "id": "sc",
+       "label": "Search::choose"
+      },
+      {
+       "id": "ks",
+       "label": "KnownSpace"
+      },
+      {
+       "id": "db",
+       "label": "known.sqlite"
+      },
+      {
+       "id": "ab",
+       "label": "alpha-beta"
+      }
+     ],
+     "messages": [
+      {
+       "from": "sc",
+       "to": "ks",
+       "label": "open the book"
+      },
+      {
+       "from": "ks",
+       "to": "db",
+       "label": "load every row"
+      },
+      {
+       "from": "db",
+       "to": "ks",
+       "label": "the whole table",
+       "reply": true
+      },
+      {
+       "from": "sc",
+       "to": "ks",
+       "label": "pick(position)"
+      },
+      {
+       "from": "ks",
+       "to": "sc",
+       "label": "a move, or none",
+       "reply": true
+      },
+      {
+       "from": "sc",
+       "to": "ab",
+       "label": "search to depth"
+      },
+      {
+       "from": "ab",
+       "to": "ks",
+       "label": "blend(leaf)"
+      },
+      {
+       "from": "ks",
+       "to": "ab",
+       "label": "pull n / (n + 24)",
+       "reply": true
+      },
+      {
+       "from": "ab",
+       "to": "sc",
+       "label": "best move",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "pick: n ≥ 3, score ≥ 0.45",
+       "when a learned move may be played"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The corpus is every gauntlet recording of generations g002 to g031 in the queue: 5,824 games, 691,422 plies, each move kept with who chose it. Three books were read page by page through SQLite's dbstat table, from copies: the Mac's own, theory alone, and one built from all 5,824 games by the game's own learner. Seven fleet machines were asked over read-only ssh whether they hold a book. On the Mac, Easy and Medium each played with a book against themselves without one, 1,040 games from the start position, colors alternating. Every game's Writs in hand were followed move by move and checked against the recording's last position, and the states a table must hold were counted.",
+  "table": {
+   "head": [
+    "Measured",
+    "Result"
+   ],
+   "rows": [
+    [
+     "The book of all 5,824 games",
+     "1,003 pages, 3 levels, 153,774 rows"
+    ],
+    [
+     "Games alone on their line at ply 6",
+     "4,789 of 5,824 (82%)"
+    ],
+    [
+     "Learned rows seen three times or more",
+     "2,307 of 153,501 (1.5%)"
+    ],
+    [
+     "Gauntlet opening moves from a book",
+     "none of 69,888"
+    ],
+    [
+     "Book against no book, 1,040 games",
+     "0.512 ± 0.015"
+    ],
+    [
+     "Seven-man games where a side could file",
+     "2,298 of 2,299"
+    ],
+    [
+     "Castled keep: score with, without",
+     "0.572, 0.487"
+    ],
+    [
+     "A table for this game, times chess's",
+     "41 at 3 men, 914 at 4"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The book side's share, four arms",
+    "caption": "Table IX replayed: the same player with a book against itself without one, in four arms, none two errors from even.",
+    "unit": "share",
+    "bars": [
+     {
+      "label": "Easy, theory",
+      "value": 0.524
+     },
+     {
+      "label": "Easy, fleet book",
+      "value": 0.507
+     },
+     {
+      "label": "Medium, theory",
+      "value": 0.484
+     },
+     {
+      "label": "Medium, fleet book",
+      "value": 0.525
+     }
+    ],
+    "ref": {
+     "value": 0.5,
+     "label": "even"
+    }
+   },
+   {
+    "kind": "line",
+    "title": "Blend's pull, by games through a position",
+    "caption": "Computed from the report's rule: the pull toward a position's record is a seventh at four games and a half at twenty-four.",
+    "x_label": "games through a position, n",
+    "y_label": "pull toward its record, w",
+    "series": [
+     {
+      "label": "w = n / (n + 24)",
+      "points": [
+       [
+        4,
+        0.143
+       ],
+       [
+        6,
+        0.2
+       ],
+       [
+        8,
+        0.25
+       ],
+       [
+        12,
+        0.333
+       ],
+       [
+        16,
+        0.4
+       ],
+       [
+        24,
+        0.5
+       ],
+       [
+        32,
+        0.571
+       ],
+       [
+        48,
+        0.667
+       ],
+       [
+        64,
+        0.727
+       ],
+       [
+        96,
+        0.8
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured numbers in Table IX. Fig. T2 is computed, not measured: KnownSpace::blend's rule from Section II-B, w = n / (n + 24), run forward over n, the games that have passed through a position, from 4, where blend begins, to 96. At n = 24 a leaf's score is pulled halfway to the position's record. In the book of 5,824 games only 1,830 of 147,113 positions reach n = 4 at all (Section IV-D), so almost every leaf of a search feels no pull."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "after": "So, four questions.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four questions",
+     "caption": "The section's picture: what the B-tree holds, whether to steer toward solved positions, how each player is made, and naming branches.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "What the B-tree holds"
+      },
+      {
+       "icon": "target",
+       "label": "Steer to solved?"
+      },
+      {
+       "icon": "robot",
+       "label": "How each player is made"
+      },
+      {
+       "icon": "flag",
+       "label": "Name the branches"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "The question, and what the report reads",
+     "caption": "UML use cases: Paul asks; the chess checkout's code and the fleet's gauntlet games are what the report reads to answer him.",
+     "system": "The Known Tree",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "code",
+       "label": "the chess checkout",
+       "side": "right"
+      },
+      {
+       "id": "games",
+       "label": "the gauntlet games",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "see",
+       "label": "See the B-tree"
+      },
+      {
+       "id": "steer",
+       "label": "Ask: steer to solved?"
+      },
+      {
+       "id": "how",
+       "label": "Ask how players play"
+      },
+      {
+       "id": "name",
+       "label": "Name branch styles"
+      },
+      {
+       "id": "read",
+       "label": "Read the book's code"
+      },
+      {
+       "id": "walk",
+       "label": "Read 5,824 games"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "see"
+      ],
+      [
+       "paul",
+       "steer"
+      ],
+      [
+       "paul",
+       "how"
+      ],
+      [
+       "paul",
+       "name"
+      ],
+      [
+       "code",
+       "read"
+      ],
+      [
+       "games",
+       "walk"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the reader needs",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four things to know first",
+     "caption": "The section's picture: three trees that share a word, the book when a player thinks, what solved means, and the gauntlet.",
+     "panels": [
+      {
+       "icon": "graph",
+       "label": "Three trees, one word"
+      },
+      {
+       "icon": "brain",
+       "label": "The book as it thinks"
+      },
+      {
+       "icon": "check",
+       "label": "What solved means"
+      },
+      {
+       "icon": "trophy",
+       "label": "The gauntlet"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The book's parts in the chess checkout",
+     "caption": "UML components: the position's key, the table on disk, the book that reads it, and the search that asks the book.",
+     "parts": [
+      {
+       "id": "pos",
+       "label": "Position::hash",
+       "sub": "the 64-bit key"
+      },
+      {
+       "id": "db",
+       "label": "known.sqlite",
+       "sub": "one B-tree"
+      },
+      {
+       "id": "ks",
+       "label": "KnownSpace",
+       "sub": "the book"
+      },
+      {
+       "id": "sc",
+       "label": "Search::choose",
+       "sub": "Book-Return Search"
+      },
+      {
+       "id": "rec",
+       "label": "a recording",
+       "sub": "who chose each move"
+      }
+     ],
+     "links": [
+      {
+       "from": "pos",
+       "to": "ks",
+       "label": "key h"
+      },
+      {
+       "from": "db",
+       "to": "ks",
+       "label": "rows (h, mv)"
+      },
+      {
+       "from": "ks",
+       "to": "sc",
+       "label": "book moves"
+      },
+      {
+       "from": "sc",
+       "to": "rec",
+       "label": "source"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Three trees share one word",
+   "after": "where `h` is the position's 64-bit",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The shelf and the book on it",
+     "caption": "Three trees: the game tree of positions, the B-tree of pages, and the known space that the B-tree holds.",
+     "panels": [
+      {
+       "icon": "graph",
+       "label": "Game tree: positions"
+      },
+      {
+       "icon": "disk",
+       "label": "B-tree: the shelf"
+      },
+      {
+       "icon": "book",
+       "label": "Known space: the book"
+      },
+      {
+       "icon": "key",
+       "label": "Keyed by position"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. What the book does when a player thinks",
+   "after": "1. **In the book, play from it.**",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "Book-Return Search, as states",
+     "caption": "UML states: a known move is played at once; with none, the search runs and asks the book again at each leaf.",
+     "states": [
+      {
+       "id": "book",
+       "label": "In the book",
+       "initial": true
+      },
+      {
+       "id": "search",
+       "label": "Searching"
+      },
+      {
+       "id": "edge",
+       "label": "At a leaf"
+      },
+      {
+       "id": "move",
+       "label": "Move chosen",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "book",
+       "to": "move",
+       "label": "a known move"
+      },
+      {
+       "from": "book",
+       "to": "search",
+       "label": "none known"
+      },
+      {
+       "from": "search",
+       "to": "edge",
+       "label": "a leaf"
+      },
+      {
+       "from": "edge",
+       "to": "search",
+       "label": "blended score"
+      },
+      {
+       "from": "search",
+       "to": "move",
+       "label": "best move"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. What \"solved\" means, and what is",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is solved, and what is not",
+     "caption": "Checkers is solved, a draw; chess is not; chess's endings have exact tables, up to seven men.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "Checkers: a draw"
+      },
+      {
+       "icon": "cross",
+       "label": "Chess: not solved"
+      },
+      {
+       "icon": "flag",
+       "label": "Endings: exact tables"
+      },
+      {
+       "icon": "disk",
+       "label": "Seven men: 16 to 18 TB"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The gauntlet",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How a generation is judged",
+     "caption": "UML activity: two hundred games in twenty-five jobs, two random plies, then search with no book, every move recorded.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a generation",
+       "kind": "start"
+      },
+      {
+       "id": "jobs",
+       "label": "25 jobs of 8 games",
+       "kind": "action",
+       "sub": "200 games"
+      },
+      {
+       "id": "rand",
+       "label": "Two random plies",
+       "kind": "action",
+       "sub": "--opening-random 2"
+      },
+      {
+       "id": "srch",
+       "label": "Search, no book",
+       "kind": "action",
+       "sub": "--no-book"
+      },
+      {
+       "id": "rec",
+       "label": "Record every move",
+       "kind": "action",
+       "sub": "and who chose it"
+      },
+      {
+       "id": "e",
+       "label": "the corpus",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "jobs"
+      },
+      {
+       "from": "jobs",
+       "to": "rand"
+      },
+      {
+       "from": "rand",
+       "to": "srch"
+      },
+      {
+       "from": "srch",
+       "to": "rec"
+      },
+      {
+       "from": "rec",
+       "to": "e",
+       "label": "5,824 games"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Materials and method",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The method, start to end",
+     "caption": "UML activity: the recordings read, three books built and opened page by page, the tree and its styles, the trials, and the Writs.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the question",
+       "kind": "start"
+      },
+      {
+       "id": "read",
+       "label": "Read the recordings",
+       "kind": "action",
+       "sub": "5,824 games"
+      },
+      {
+       "id": "books",
+       "label": "Build three books",
+       "kind": "action"
+      },
+      {
+       "id": "pages",
+       "label": "Read every page",
+       "kind": "action",
+       "sub": "dbstat, a copy"
+      },
+      {
+       "id": "tree",
+       "label": "Walk the tree",
+       "kind": "action",
+       "sub": "six plies"
+      },
+      {
+       "id": "sty",
+       "label": "Apply seven rules",
+       "kind": "action",
+       "sub": "11,648 sides"
+      },
+      {
+       "id": "play",
+       "label": "Book against no book",
+       "kind": "action",
+       "sub": "on the Mac"
+      },
+      {
+       "id": "writ",
+       "label": "Follow every Writ",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the advice",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "read"
+      },
+      {
+       "from": "read",
+       "to": "books"
+      },
+      {
+       "from": "books",
+       "to": "pages"
+      },
+      {
+       "from": "pages",
+       "to": "tree"
+      },
+      {
+       "from": "tree",
+       "to": "sty"
+      },
+      {
+       "from": "sty",
+       "to": "play"
+      },
+      {
+       "from": "play",
+       "to": "writ"
+      },
+      {
+       "from": "writ",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Where each number comes from",
+     "caption": "UML components: the queue's recordings feed the game's own learner and the report's reader, which writes the tree Orrery draws.",
+     "parts": [
+      {
+       "id": "q",
+       "label": "gauntlet recordings",
+       "sub": "QUEUE/results"
+      },
+      {
+       "id": "learn",
+       "label": "bin/book.php learn",
+       "sub": "the game's learner"
+      },
+      {
+       "id": "books",
+       "label": "three books",
+       "sub": "known.sqlite"
+      },
+      {
+       "id": "kt",
+       "label": "known_tree.py",
+       "sub": "every number"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "sub": "four processes"
+      },
+      {
+       "id": "tree",
+       "label": "tree.json",
+       "sub": "Orrery's screen"
+      }
+     ],
+     "links": [
+      {
+       "from": "q",
+       "to": "learn",
+       "label": "games"
+      },
+      {
+       "from": "learn",
+       "to": "books",
+       "label": "rows"
+      },
+      {
+       "from": "books",
+       "to": "kt",
+       "label": "pages"
+      },
+      {
+       "from": "q",
+       "to": "kt",
+       "label": "moves"
+      },
+      {
+       "from": "mac",
+       "to": "kt",
+       "label": "book trials"
+      },
+      {
+       "from": "kt",
+       "to": "tree"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Results",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The results in four pictures",
+     "caption": "The section's picture: storage is easy, the tree is a bush, a book gave no gain, and a Writ unsettles the endings.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Three reads a probe"
+      },
+      {
+       "icon": "graph",
+       "label": "The tree is a bush"
+      },
+      {
+       "icon": "scale",
+       "label": "A book: no gain"
+      },
+      {
+       "icon": "document",
+       "label": "Writs unsettle endings"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Four shares behind the answer",
+     "caption": "Most games alone by the sixth ply, four endings in five with a side that can still file, and little the book can use.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "Games alone, ply 6",
+       "value": 82.2
+      },
+      {
+       "label": "Endings, a side can file",
+       "value": 81.1
+      },
+      {
+       "label": "Learned rows seen 3+",
+       "value": 1.5
+      },
+      {
+       "label": "Positions blend uses",
+       "value": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The B-tree as stored",
+   "after": "A row is about 21 bytes",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One probe, three pages",
+     "caption": "The book of all the gauntlet games: one root page, eight interior pages, 993 leaves, and three page reads a probe.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "1 root page"
+      },
+      {
+       "icon": "list",
+       "label": "8 interior pages"
+      },
+      {
+       "icon": "box",
+       "label": "993 leaves"
+      },
+      {
+       "icon": "search",
+       "label": "3 reads a probe"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Where the books are, and who reads them",
+   "after": "The three fleet books are the size of the seed",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who plays from a book",
+     "caption": "UML use cases: only a lobby bot and one generation's label games played from a book; the gauntlet and later labels never did.",
+     "system": "the book",
+     "actors": [
+      {
+       "id": "bot",
+       "label": "a lobby bot",
+       "side": "left"
+      },
+      {
+       "id": "g003",
+       "label": "g003's label games",
+       "side": "left"
+      },
+      {
+       "id": "lab",
+       "label": "later label games",
+       "side": "right"
+      },
+      {
+       "id": "gaunt",
+       "label": "gauntlet games",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "theory",
+       "label": "Play from theory"
+      },
+      {
+       "id": "learn",
+       "label": "Learn lobby games"
+      },
+      {
+       "id": "none",
+       "label": "Play with no book"
+      }
+     ],
+     "links": [
+      [
+       "bot",
+       "theory"
+      ],
+      [
+       "bot",
+       "learn"
+      ],
+      [
+       "g003",
+       "theory"
+      ],
+      [
+       "lab",
+       "none"
+      ],
+      [
+       "gaunt",
+       "none"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The tree the nets played",
+   "after": "From one of the 400 openings the nets gave",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Games alone on their line, by ply",
+     "caption": "Table III: no game is alone after the two random plies; by the sixth ply, 4,789 of 5,824 are.",
+     "unit": "games",
+     "bars": [
+      {
+       "label": "Ply 2",
+       "value": 0
+      },
+      {
+       "label": "Ply 3",
+       "value": 624
+      },
+      {
+       "label": "Ply 4",
+       "value": 2313
+      },
+      {
+       "label": "Ply 5",
+       "value": 3683
+      },
+      {
+       "label": "Ply 6",
+       "value": 4789
+      },
+      {
+       "label": "Ply 8",
+       "value": 5533
+      },
+      {
+       "label": "Ply 10",
+       "value": 5739
+      },
+      {
+       "label": "Ply 12",
+       "value": 5796
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. How fast the known thins",
+   "after": "The book's own rules need three games",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Learned rows the book may play",
+     "caption": "Of 153,501 learned rows, 2,307 were seen three times, and 1,419 of those also scored 0.45.",
+     "unit": "rows",
+     "bars": [
+      {
+       "label": "Learned",
+       "value": 153501
+      },
+      {
+       "label": "Seen three times",
+       "value": 2307
+      },
+      {
+       "label": "And scored 0.45",
+       "value": 1419
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. Transpositions: why the key is the position",
+   "after": "At ply 4 one game in six stands",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four orders, one position",
+     "caption": "The widest meeting: e4, e6, Nc3 and Nc6 reached by four orders in six games, pooled under one key.",
+     "panels": [
+      {
+       "icon": "chess",
+       "label": "e4 e6 Nc3 Nc6"
+      },
+      {
+       "icon": "loop",
+       "label": "Four move orders"
+      },
+      {
+       "icon": "key",
+       "label": "One key"
+      },
+      {
+       "icon": "list",
+       "label": "Outcomes pool"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "F. Left to themselves, the nets do not walk the theory",
+   "after": "A net standing on theory plays theory's next move",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Games still on a theory line",
+     "caption": "Table V: 154 games began on a theory line; 36 were still on it at ply 4, and none after ply 8.",
+     "unit": "games",
+     "bars": [
+      {
+       "label": "Ply 3",
+       "value": 154
+      },
+      {
+       "label": "Ply 4",
+       "value": 36
+      },
+      {
+       "label": "Ply 5",
+       "value": 16
+      },
+      {
+       "label": "Ply 6",
+       "value": 12
+      },
+      {
+       "label": "Ply 7",
+       "value": 4
+      },
+      {
+       "label": "Ply 8",
+       "value": 3
+      },
+      {
+       "label": "Past ply 8",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "G. Seven styles, each a rule",
+   "after": "The classical virtues score",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "How a side scores, by its style",
+     "caption": "Table VI: a side that castles scores 0.572; a side that files a Writ, 0.360.",
+     "unit": "score",
+     "bars": [
+      {
+       "label": "Castled keep",
+       "value": 0.572
+      },
+      {
+       "label": "Early trades",
+       "value": 0.55
+      },
+      {
+       "label": "Open center",
+       "value": 0.539
+      },
+      {
+       "label": "Knights first",
+       "value": 0.511
+      },
+      {
+       "label": "Queen raid",
+       "value": 0.49
+      },
+      {
+       "label": "Flank storm",
+       "value": 0.478
+      },
+      {
+       "label": "King walk",
+       "value": 0.474
+      },
+      {
+       "label": "Files a Writ",
+       "value": 0.36
+      }
+     ],
+     "ref": {
+      "value": 0.5,
+      "label": "even"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "H. A book against no book",
+   "after": "No arm is two errors from even",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Book moves a game, by arm",
+     "caption": "Table IX: the book side made between 0.81 and 1.74 book moves a game.",
+     "unit": "moves",
+     "bars": [
+      {
+       "label": "Easy, theory",
+       "value": 0.81
+      },
+      {
+       "label": "Easy, fleet book",
+       "value": 1.49
+      },
+      {
+       "label": "Medium, theory",
+       "value": 1.18
+      },
+      {
+       "label": "Medium, fleet book",
+       "value": 1.74
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "I. Solved positions: when a chess table is true here, how often that is, and what one for this game would cost",
+   "after": "- **A chess table's value is exact here",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "When a side can file",
+     "caption": "UML states: a side with a Writ and a man to name can pass; a side with no man to name never can.",
+     "states": [
+      {
+       "id": "can",
+       "label": "Writ and a man to name",
+       "initial": true
+      },
+      {
+       "id": "now",
+       "label": "No Writ in hand"
+      },
+      {
+       "id": "never",
+       "label": "No man to name, ever",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "can",
+       "to": "now",
+       "label": "files its last Writ"
+      },
+      {
+       "from": "now",
+       "to": "can",
+       "label": "loses a piece"
+      },
+      {
+       "from": "can",
+       "to": "never",
+       "label": "only Queens, crowned"
+      }
+     ],
+     "kicker": "I. Solved positions · UML states: the innermost level"
+    }
+   ]
+  },
+  {
+   "heading": "V. How each player is addressed today",
+   "after": "Every level is one search with one number changed",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Nodes a move, by level",
+     "caption": "Table XII: about 500 nodes a move at Easy, 6,800 at Medium and 82,500 at Hard.",
+     "unit": "nodes",
+     "bars": [
+      {
+       "label": "Easy, 1 ply",
+       "value": 500
+      },
+      {
+       "label": "Medium, 2 plies",
+       "value": 6800
+      },
+      {
+       "label": "Hard, 3 plies",
+       "value": 82500
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "What makes each player",
+     "caption": "UML components: one search, its depth set by the level; the net corrects the score and orders the moves; the book comes before.",
+     "parts": [
+      {
+       "id": "sc",
+       "label": "Search::choose",
+       "sub": "depth by level"
+      },
+      {
+       "id": "ev",
+       "label": "Evaluator",
+       "sub": "hand-written"
+      },
+      {
+       "id": "net",
+       "label": "the net's correction",
+       "sub": "800 at most"
+      },
+      {
+       "id": "pol",
+       "label": "the net's policy",
+       "sub": "move order"
+      },
+      {
+       "id": "book",
+       "label": "the book",
+       "sub": "before any search"
+      }
+     ],
+     "links": [
+      {
+       "from": "ev",
+       "to": "sc",
+       "label": "leaf score"
+      },
+      {
+       "from": "net",
+       "to": "ev",
+       "label": "residual"
+      },
+      {
+       "from": "pol",
+       "to": "sc",
+       "label": "which first"
+      },
+      {
+       "from": "book",
+       "to": "sc",
+       "label": "opening move"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Discussion: the advice",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The advice, in four",
+     "caption": "The section's picture: do not build toward solved positions; keep the book as a record; read it by key; measure styles.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Not toward solved"
+      },
+      {
+       "icon": "book",
+       "label": "Keep it as a record"
+      },
+      {
+       "icon": "key",
+       "label": "Read it by key"
+      },
+      {
+       "icon": "chart",
+       "label": "Measure the styles"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Why the answer is no",
+     "caption": "UML activity: one reason of principle and three measured, each leading to the same answer.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Steer to solved?",
+       "kind": "start"
+      },
+      {
+       "id": "p",
+       "label": "Nothing solved above",
+       "kind": "action",
+       "sub": "seven men"
+      },
+      {
+       "id": "m1",
+       "label": "Tables untrue here",
+       "kind": "action",
+       "sub": "2,298 of 2,299"
+      },
+      {
+       "id": "m2",
+       "label": "Known does not gather",
+       "kind": "action",
+       "sub": "1.5% of rows"
+      },
+      {
+       "id": "m3",
+       "label": "A book did not help",
+       "kind": "action",
+       "sub": "0.512 ± 0.015"
+      },
+      {
+       "id": "e",
+       "label": "No: keep it as a record",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "m1"
+      },
+      {
+       "from": "m1",
+       "to": "m2"
+      },
+      {
+       "from": "m2",
+       "to": "m3"
+      },
+      {
+       "from": "m3",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. What was checked",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "How the claims were checked",
+     "caption": "The checks: pages counted on a copy, every opening move's source read, machines asked read only, and chance bounded.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Pages, on a copy"
+      },
+      {
+       "icon": "list",
+       "label": "Each move's source"
+      },
+      {
+       "icon": "network",
+       "label": "Seven machines asked"
+      },
+      {
+       "icon": "dice",
+       "label": "Chance bounded"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Each claim, and what checked it",
+     "caption": "UML use cases: SQLite's own page table, the recordings, a read-only search of the fleet and the engine's own play.",
+     "system": "The checks",
+     "actors": [
+      {
+       "id": "db",
+       "label": "SQLite's dbstat",
+       "side": "left"
+      },
+      {
+       "id": "rec",
+       "label": "the recordings",
+       "side": "left"
+      },
+      {
+       "id": "ssh",
+       "label": "ssh, read only",
+       "side": "right"
+      },
+      {
+       "id": "eng",
+       "label": "the engine's play",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "pages",
+       "label": "Count pages, levels"
+      },
+      {
+       "id": "nobook",
+       "label": "No move from a book"
+      },
+      {
+       "id": "writs",
+       "label": "Writs at seven men"
+      },
+      {
+       "id": "where",
+       "label": "Which machines hold one"
+      },
+      {
+       "id": "pass",
+       "label": "A Writ is a pass"
+      }
+     ],
+     "links": [
+      [
+       "db",
+       "pages"
+      ],
+      [
+       "rec",
+       "nobook"
+      ],
+      [
+       "rec",
+       "writs"
+      ],
+      [
+       "ssh",
+       "where"
+      ],
+      [
+       "eng",
+       "pass"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Not done, and open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What was not done",
+     "caption": "Not done: no table built, Hard not tried with a book, the styles only associations, and the film not rendered.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "No table built"
+      },
+      {
+       "icon": "robot",
+       "label": "Hard not tried"
+      },
+      {
+       "icon": "scale",
+       "label": "Styles: associations"
+      },
+      {
+       "icon": "film",
+       "label": "Film not rendered"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Recommendations, not changes",
+     "caption": "Nothing was changed in the chess checkout: reading by key, styles in a verdict and labels from theory are recommendations.",
+     "panels": [
+      {
+       "icon": "key",
+       "label": "Read by key"
+      },
+      {
+       "icon": "chart",
+       "label": "Styles in a verdict"
+      },
+      {
+       "icon": "book",
+       "label": "Labels from theory"
+      },
+      {
+       "icon": "lock",
+       "label": "Checkout unchanged"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [],
+ "bridges": [
+  {
+   "after": "**The B-tree** is how a database",
+   "done": "the game tree and the B-tree",
+   "next": "the book's own table and its key",
+   "icon": "key"
+  },
+  {
+   "after": "**Where books are.**",
+   "done": "the corpus, the three books, where books are",
+   "next": "the tree, the styles and the trials",
+   "icon": "graph"
+  },
+  {
+   "after": "A row is about 21 bytes",
+   "done": "the B-tree holds every game in three reads",
+   "next": "how the game reads it: whole",
+   "icon": "ram"
+  },
+  {
+   "after": "The classical virtues score",
+   "done": "a side's style and its score",
+   "next": "styles as the names of branches",
+   "icon": "flag"
+  },
+  {
+   "after": "A branch's name says how the game",
+   "done": "what a branch's name says",
+   "next": "whether the nets changed their style",
+   "icon": "chart"
+  },
+  {
+   "after": "At the moment chess has White in zugzwang",
+   "done": "a Writ turns a chess draw into a win",
+   "next": "exactly when a chess table holds here",
+   "icon": "chess"
+  },
+  {
+   "after": "The Syzygy tables begin to speak",
+   "done": "how often a side can still file",
+   "next": "what a table for this game would hold",
+   "icon": "disk"
+  },
+  {
+   "after": "Every level is one search with one number",
+   "done": "each level is depth, each net is Medium",
+   "next": "two things chess programs do not do",
+   "icon": "search"
+  },
+  {
+   "after": "The third: where it does steer",
+   "done": "three measured reasons and one of principle",
+   "next": "what the B-tree is good for",
+   "icon": "book"
+  },
+  {
+   "after": "**What to change in the book.**",
+   "done": "keep the book, and read it by key",
+   "next": "what the styles and the nets are for",
+   "icon": "target"
+  }
+ ],
+ "update": "Two of Section VI's recommendations were built the same afternoon on the chess checkout's main branch; they are told in its commit messages of 26 November 2026, not in a report. The book is read by key, one position at a time (commit 788b188): the fleet's book of 153,774 rows, which the old reader could not open under PHP's 128 MB, now plays in 43 MB, with every one of 618 test moves the same as the old reader's, at about 5 to 8% more CPU in long self-play. And every verdict now carries the seven style rates for the challenger's side, backfilled for the 30 generations decided before (commits 321830f and da4ecbd). Generations g032 to g041 were decided by 27 November with those rates; none was elected. Labels from theory positions have not been built."
+}

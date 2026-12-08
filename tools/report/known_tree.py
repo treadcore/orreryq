@@ -156,7 +156,7 @@ def theory_lines():
 STYLES = [  # key, name, code, the rule
     (0, "Mixed", "··", "No rule below holds under the branch more often than in the whole corpus by two standard errors."),
     (1, "Early trades", "ET", "Three or more of the side's first ten moves are captures."),
-    (2, "Open centre", "OC", "The side moves both its d-pawn and its e-pawn two squares within its first ten moves."),
+    (2, "Open center", "OC", "The side moves both its d-pawn and its e-pawn two squares within its first ten moves."),
     (3, "Castled keep", "CK", "The side castles by its fifteenth move."),
     (4, "Knights first", "KF", "Two of the side's moves 2 to 5 are knight moves."),
     (5, "Queen raid", "QR", "The side's Queen leaves its home square in its moves 2 to 6."),
