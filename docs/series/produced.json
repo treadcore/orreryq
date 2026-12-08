@@ -379,6 +379,17 @@
   "page_built": "2026-12-08 02:11",
   "ready": true
  },
+ "copal-integration": {
+  "lines": {
+   "blocks": 77,
+   "films": 32,
+   "spoken": 74,
+   "words": 4555
+  },
+  "page": "copal-forms/docs/integration-lab-report.html",
+  "page_built": "2026-12-08 10:55",
+  "ready": true
+ },
  "copal-machines": {
   "check": {
    "ok": true,
@@ -1655,6 +1666,16 @@
   "page": "orrery/docs/the-net-lab-report.html",
   "page_built": "2026-12-08 10:22",
   "ready": true
+ },
+ "treadcore-deployables": {
+  "lines": {
+   "blocks": 251,
+   "films": 48,
+   "spoken": 250,
+   "words": 12446
+  },
+  "page": "treadcore-forms/documentation/treadcore-deployables-lab-report.html",
+  "page_built": "2026-12-08 10:55"
  },
  "treadcore-fleet": {
   "lines": {

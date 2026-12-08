@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 80 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 45 read-alongs are made, 46.2 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 82 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 45 read-alongs are made, 46.2 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -99,11 +99,11 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### treadcore
 
-8 reports, 6 in the form, 0 read-alongs made; the game and its brain; its pages here are orreryq.com's copies, each reading itself aloud.
+8 reports, 7 in the form, 0 read-alongs made; the game and its brain; its pages here are orreryq.com's copies, each reading itself aloud.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
-| 2026-12-02 | [Lab report](treadcore/lab-report-deployables.html) | The game | not yet | not yet |  |
+| 2026-12-02 | [Deployables, Settlements and Loadouts, in Phases](treadcore/lab-report-deployables.html) | The game | given | being made |  |
 | 2026-10-28 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | given | being made |  |
 | 2026-10-28 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | given | being made |  |
 | 2026-10-18 | [The brain](treadcore/lab-report-brain.html) | The brain | not yet | not yet |  |
@@ -114,7 +114,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Copal Linux
 
-24 reports, 0 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
+24 reports, 1 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -140,8 +140,8 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-09-02 | [Debugging the Copal Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-09-02 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-09-02 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-09-02 | [Installing Extra Packages and Libraries During Integration Testing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-08-20 | [Bringing Up a Minimal TUI/GUI Windowing Environment on the Raspberry Pi Zero 1 and Zero 2 W Using Alpine Linux](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) | Copal Linux | not yet | not yet |  |
+| 2026-09-02 | [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | given | being made |  |
+| 2026-08-20 | [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) | Copal Linux | not yet | not yet |  |
 
 ### Parliament Chess
 
@@ -149,7 +149,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
-| 2026-11-20 | [Parliament Chess (Vote King) — IEEE Lab Report Series](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html) | Parliament Chess | not yet | not yet |  |
+| 2026-11-20 | [Parliament Chess: the Crown by Vote](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html) | Parliament Chess | not yet | not yet |  |
 
 ## II. The topics
 
@@ -181,8 +181,8 @@ If you watch nothing else: the start-here reports, then the first report of each
 - [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) (The app): How two command-line programs became Mac applications with their own icons and an ad-hoc signature, and how far that signature reaches.
 - [The Fleet as the Hearth](hearth-lab-report.html) (The house): Why a fleet of computers is the house's heater, why the mesh radios on the desk could not read the room, and what each CPU's time constant says.
 - [Everything Read](everything-read-lab-report.html) (The films and the reports): Everything Read: The Page Read Aloud as It Scrolls, Every Film Zoomed to Full Screen in Its Own Voice, the Read-Along as the Standard, and This Report Read by Its Own Method
-- [Bringing Up a Minimal TUI/GUI Windowing Environment on the Raspberry Pi Zero 1 and Zero 2 W Using Alpine Linux](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) (Copal Linux): Bringing Up a Minimal TUI/GUI Windowing Environment on the Raspberry Pi Zero 1 and Zero 2 W Using Alpine Linux
-- [Parliament Chess (Vote King) — IEEE Lab Report Series](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html) (Parliament Chess): Parliament Chess (Vote King) — IEEE Lab Report Series
+- [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) (Copal Linux): How Alpine Linux was brought up on two Raspberry Pi Zeros: why the card must be copied, not imaged, why each board needs its own port, and why a desktop needs its root on the card.
+- [Parliament Chess: the Crown by Vote](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html) (Parliament Chess): How chess takes a crown that passes by vote, why the game keeps its shape, and how a net learned to play it on the fleet.
 
 ## IV. Watch order, by topic
 
@@ -232,9 +232,9 @@ treadcore itself: its rules, its balance, its economy, its maps and the tasks th
 2. [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html). How an audit of a tutorial for an older tank game became the requirement for treadcore's Pillboys, and what treadcore already did, decided and left to build. Watch first: [A Walk Through treadcore's Code](treadcore/lab-report.html). Video: being made.
 3. [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html). How treadcore's window first opened in the Alpine VM it is built in, a solo match held 20 ticks a second on the CPU, and three peers met through an introducer and played with prediction that never mismatched. Watch first: [A Walk Through treadcore's Code](treadcore/lab-report.html). Video: being made.
 4. [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html). How treadcore builds a package for every system on that system, installs and plays each one where its users are, and releases nothing until every test passes and a day has gone by. Watch first: [A Walk Through treadcore's Code](treadcore/lab-report.html), [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html). Video: being made.
-5. [Lab report](treadcore/lab-report-deployables.html). Lab report: deployables, settlements and loadouts — a plan in phases. Video: not yet.
-6. [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html). Why cutting ammunition and adding walls barely reduced the shooting in treadcore, why almost every shot was a mortar, and what a slower mortar did instead. Watch first: [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html), [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: 38:42.
-7. [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). How treadcore's shells, fuel and supply came to be made from finite ore and oil and carried on the roads, and why the scripted brain plays it while the nets mine and do not deliver. Watch first: [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html), [The Day's Difference, in Exact Code](diff-lab-report.html). Video: 48:50.
+5. [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html). Why cutting ammunition and adding walls barely reduced the shooting in treadcore, why almost every shot was a mortar, and what a slower mortar did instead. Watch first: [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html), [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: 38:42.
+6. [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). How treadcore's shells, fuel and supply came to be made from finite ore and oil and carried on the roads, and why the scripted brain plays it while the nets mine and do not deliver. Watch first: [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html), [The Day's Difference, in Exact Code](diff-lab-report.html). Video: 48:50.
+7. [Deployables, Settlements and Loadouts, in Phases](treadcore/lab-report-deployables.html). How treadcore planned pillbox upgrades, kill bounties, base calls, carriers, classes and settlements in ten tested phases, and what the first phases built and measured: a placement planner within about 5% of the oracle for one pillbox, not for a pair. Watch first: [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html), [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html), [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). Video: being made.
 8. [The Endless Siege, and Crates in the Game](endless-lab-report.html). How pillboxes that rise again, and a learner that rises too, doubled the takes on P5, and what crates do in treadcore's game 13. Watch first: [Taking the House: Shells and a Watchdog](house-lab-report.html), [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). Video: 33:23.
 
 ### The fleet
@@ -305,17 +305,17 @@ How every report becomes a film and a read-along: the drawings, the voices, the 
 4. [Every Generation on Film](full-card-lab-report.html). How the maze home went to the fleet, with one wall rule in both games, a full card, a camp of rewards, every new generation filmed, and a page that scrolls itself into a video. Watch first: [Three Generations of the Line, Filmed](line-film-lab-report.html), [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html), [Round the Corner: Passing a Maze](round-corner-lab-report.html). Video: 1:15:23.
 5. [A Film Beside Every Report](film-lab-report.html). How one storyboard file became a film of 12 minutes 44 seconds twice, drawn and in Blender, timed by its own words, and why every lab report now gets a film beside it. Watch first: [Three Generations of the Line, Filmed](line-film-lab-report.html), [Always Forward: Why the Line Stalled](forward-lab-report.html), [Where the Fleet's Seeds Went](seeds-lab-report.html). Video: 54:13.
 6. [A Voice for Every Film](voice-lab-report.html). How three small speech engines on the Mac give every film and report page a voice, spoken at the film's own seconds. Watch first: [A Film Beside Every Report](film-lab-report.html), [Three Generations of the Line, Filmed](line-film-lab-report.html). Video: being made.
-7. [Three Lineages, One Page](demonstrations-lab-report.html). How one Orrery page draws the generations of treadcore, crucible and Parliament Chess from one shape of document, and what the pictures say: Parliament Chess has stood at parity since g015. Watch first: [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html), [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html), [Parliament Chess (Vote King) — IEEE Lab Report Series](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html). Video: 1:39:46.
+7. [Three Lineages, One Page](demonstrations-lab-report.html). How one Orrery page draws the generations of treadcore, crucible and Parliament Chess from one shape of document, and what the pictures say: Parliament Chess has stood at parity since g015. Watch first: [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html), [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html), [Parliament Chess: the Crown by Vote](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html). Video: 1:39:46.
 
 ### Copal Linux
 
 Copal, the Linux the fleet's machines run: its desktop, its installer, its console and its tools.
 
-1. [Bringing Up a Minimal TUI/GUI Windowing Environment on the Raspberry Pi Zero 1 and Zero 2 W Using Alpine Linux](https://github.com/copallinux/copal/blob/main/docs/lab-report.md). Bringing Up a Minimal TUI/GUI Windowing Environment on the Raspberry Pi Zero 1 and Zero 2 W Using Alpine Linux. Video: not yet.
-2. [Installing Extra Packages and Libraries During Integration Testing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). Installing Extra Packages and Libraries During Integration Testing: What a Full Copal Guest Was Missing, and How Each Gap Was Closed. Video: not yet.
-3. [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md). Making Alpine's KiCad Usable: Templates, Drawing Sheets, Demos, Plugins, and a Library Mismatch That Is Not One. Video: not yet.
-4. [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md). The Menu That Took Five Seconds: a Lab Report. Video: not yet.
-5. [Debugging the Copal Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md). Debugging the Copal Guest Desktop Visually: Black Surfaces, a Spinning Bar, and a Display That Only Half Refreshes Under UTM on Apple Silicon. Video: not yet.
+1. [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md). How Alpine Linux was brought up on two Raspberry Pi Zeros: why the card must be copied, not imaged, why each board needs its own port, and why a desktop needs its root on the card. Video: not yet.
+2. [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md). Making Alpine's KiCad Usable: Templates, Drawing Sheets, Demos, Plugins, and a Library Mismatch That Is Not One. Video: not yet.
+3. [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md). The Menu That Took Five Seconds: a Lab Report. Video: not yet.
+4. [Debugging the Copal Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md). Debugging the Copal Guest Desktop Visually: Black Surfaces, a Spinning Bar, and a Display That Only Half Refreshes Under UTM on Apple Silicon. Video: not yet.
+5. [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). How launching every program on a fully installed Copal guest, instead of reading package lists, found what the packages left out, and how each fix went into the installer. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [Debugging the Copal Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md), [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md). Video: being made.
 6. [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md). One Console for a Room of Machines: What Timbuktu, Veyon and Xen Orchestra Each Got Right, and the Interface a Copal Fleet Should Have. Video: not yet.
 7. [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md). Grabbing Every YouTube Link from the Clipboard: A Regex Front Door for the ytq Download Queue. Video: not yet.
 8. [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md). Stopping a Stream: A Static Stream File Format That Records Like Tape and Plays Like a Broadcast. Video: not yet.
@@ -340,8 +340,8 @@ Copal, the Linux the fleet's machines run: its desktop, its installer, its conso
 
 Parliament Chess (Vote King): the game, its nets and how they are elected.
 
-1. [Parliament Chess (Vote King) — IEEE Lab Report Series](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html). Parliament Chess (Vote King) — IEEE Lab Report Series. Video: not yet.
-2. [The Known Tree of Parliament Chess](known-tree-lab-report.html). What Parliament Chess's book holds as a B-tree, why steering toward solved positions would not make its players stronger, and how seven rules name the style of a branch. Watch first: [Parliament Chess (Vote King) — IEEE Lab Report Series](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html). Video: 1:41:04.
+1. [Parliament Chess: the Crown by Vote](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html). How chess takes a crown that passes by vote, why the game keeps its shape, and how a net learned to play it on the fleet. Watch first: [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: not yet.
+2. [The Known Tree of Parliament Chess](known-tree-lab-report.html). What Parliament Chess's book holds as a B-tree, why steering toward solved positions would not make its players stronger, and how seven rules name the style of a branch. Watch first: [Parliament Chess: the Crown by Vote](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html). Video: 1:41:04.
 
 ## V. The whole series in dependency order
 
@@ -354,97 +354,97 @@ Each report comes after every report it names as *watch first*; among those free
 | 3 | [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html) | The game | treadcore | 2026-10-12 | 2 | being made |
 | 4 | [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html) | The game | treadcore | 2026-10-13 | 2 | being made |
 | 5 | [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html) | The game | treadcore | 2026-10-13 | 2, 4 | being made |
-| 6 | [Lab report](treadcore/lab-report-deployables.html) | The game | treadcore | 2026-12-02 |  | not yet |
-| 7 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | 36:38 |
-| 8 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 7 | 1:03:32 |
-| 9 | [Everything Read](everything-read-lab-report.html) | The films and the reports | orrery | 2026-12-06 |  | 33:25 |
-| 10 | [Bringing Up a Minimal TUI/GUI Windowing Environment on the Raspberry Pi Zero 1 and Zero 2 W Using Alpine Linux](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) | Copal Linux | copal | 2026-08-20 |  | not yet |
-| 11 | [Installing Extra Packages and Libraries During Integration Testing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
-| 12 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
-| 13 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
-| 14 | [Debugging the Copal Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
-| 15 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md) | Copal Linux | copal | 2026-09-08 |  | not yet |
-| 16 | [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | copal | 2026-09-14 |  | not yet |
-| 17 | [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
-| 18 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
-| 19 | [The Desktop Is the Site](https://copallinux.org/desktop-site-lab-report.html) | Copal Linux | copal | 2026-09-24 |  | not yet |
-| 20 | [Writing a Command Reference Against the Machine](https://copallinux.org/terminal-guide-lab-report.html) | Copal Linux | copal | 2026-09-24 |  | not yet |
-| 21 | [Text Is Data](https://github.com/copallinux/copal/blob/main/docs/text-safety-lab-report.md) | Copal Linux | copal | 2026-09-29 |  | not yet |
-| 22 | [Copal on a Real PC](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md) | Copal Linux | copal | 2026-10-22 |  | not yet |
-| 23 | [Update and Lock Down](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md) | Copal Linux | copal | 2026-10-23 |  | not yet |
-| 24 | [Writing a Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
-| 25 | [The Console on a Screen That Is Not There](https://github.com/copallinux/copal/blob/main/docs/console-wrong-screen-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
-| 26 | [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
-| 27 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | orrery | 2026-10-28 | 26, 24 | 55:29 |
-| 28 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | treadcore | 2026-10-28 | 1, 27 | being made |
-| 29 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | treadcore | 2026-10-28 | 1, 28 | being made |
-| 30 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | orrery | 2026-10-29 | 1, 28 | 46:52 |
-| 31 | [Many Versions of One Brain, Checked](brain-versions-lab-report.html) | The brain | orrery | 2026-10-30 | 28, 30 | 38:21 |
-| 32 | [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html) | The brain | orrery | 2026-10-30 | 30, 31 | 54:47 |
-| 33 | [Five Views of a Growing Brain](analysis-lab-report.html) | The brain | orrery | 2026-10-30 | 32, 31 | 37:32 |
-| 34 | [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html) | The game | orrery | 2026-10-30 | 4, 28 | 38:42 |
-| 35 | [The Double Report: the Road to the Game](double-lab-report.html) | The fleet | orrery | 2026-11-01 | 30, 31, 32 | 3:08:18 |
-| 36 | [Eight Named Minds: Bot Styles](bot-styles-lab-report.html) | The brain | orrery | 2026-11-01 | 32, 35 | 1:01:59 |
-| 37 | [A Stale Dial, Measured and Refused](fortify-lab-report.html) | The brain | orrery | 2026-11-01 | 36, 35 | 1:01:49 |
-| 38 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | orrery | 2026-11-01 | 33, 37 | being made |
-| 39 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | orrery | 2026-11-01 | 30, 31, 32 | being made |
-| 40 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | orrery | 2026-11-01 | 32, 39, 37 | being made |
-| 41 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | orrery | 2026-11-02 | 39, 36, 37 | 43:39 |
-| 42 | [Always Forward: Why the Line Stalled](forward-lab-report.html) | The brain | orrery | 2026-11-13 | 30, 39, 37 | 1:12:04 |
-| 43 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | orrery | 2026-11-02 | 34, 41 | 48:50 |
-| 44 | [Fifty-Four Idle Minutes and Safe Restarts](idle-fleet-lab-report.html) | The fleet | orrery | 2026-11-04 | 39, 35 | 53:04 |
-| 45 | [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html) | The fleet | orrery | 2026-11-05 | 39, 44 | 1:55:21 |
-| 46 | [Every Block Checked Before the Next Joins](checked-lab-report.html) | The brain | orrery | 2026-11-13 | 39, 45, 42 | 53:23 |
-| 47 | [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html) | The brain | orrery | 2026-11-13 | 39, 42, 46 | being made |
-| 48 | [Watching a Design Go Live](deployed-lab-report.html) | The brain | orrery | 2026-11-13 | 42, 46, 47 | 39:14 |
-| 49 | [The Loop Closed: What Comes Back](loop-lab-report.html) | The brain | orrery | 2026-11-13 | 42, 46, 48 | being made |
-| 50 | [Where the Fleet's Seeds Went](seeds-lab-report.html) | The brain | orrery | 2026-11-13 | 42, 46, 47 | being made |
-| 51 | [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html) | The fleet | orrery | 2026-11-06 | 39, 36, 45 | being made |
-| 52 | [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html) | The brain | orrery | 2026-11-06 | 51, 39, 36 | being made |
+| 6 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | 36:38 |
+| 7 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 6 | 1:03:32 |
+| 8 | [Everything Read](everything-read-lab-report.html) | The films and the reports | orrery | 2026-12-06 |  | 33:25 |
+| 9 | [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) | Copal Linux | copal | 2026-08-20 |  | not yet |
+| 10 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
+| 11 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
+| 12 | [Debugging the Copal Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
+| 13 | [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | copal | 2026-09-02 | 9, 12, 10 | being made |
+| 14 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md) | Copal Linux | copal | 2026-09-08 |  | not yet |
+| 15 | [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | copal | 2026-09-14 |  | not yet |
+| 16 | [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
+| 17 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
+| 18 | [The Desktop Is the Site](https://copallinux.org/desktop-site-lab-report.html) | Copal Linux | copal | 2026-09-24 |  | not yet |
+| 19 | [Writing a Command Reference Against the Machine](https://copallinux.org/terminal-guide-lab-report.html) | Copal Linux | copal | 2026-09-24 |  | not yet |
+| 20 | [Text Is Data](https://github.com/copallinux/copal/blob/main/docs/text-safety-lab-report.md) | Copal Linux | copal | 2026-09-29 |  | not yet |
+| 21 | [Copal on a Real PC](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md) | Copal Linux | copal | 2026-10-22 |  | not yet |
+| 22 | [Update and Lock Down](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md) | Copal Linux | copal | 2026-10-23 |  | not yet |
+| 23 | [Writing a Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
+| 24 | [The Console on a Screen That Is Not There](https://github.com/copallinux/copal/blob/main/docs/console-wrong-screen-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
+| 25 | [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
+| 26 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | orrery | 2026-10-28 | 25, 23 | 55:29 |
+| 27 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | treadcore | 2026-10-28 | 1, 26 | being made |
+| 28 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | treadcore | 2026-10-28 | 1, 27 | being made |
+| 29 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | orrery | 2026-10-29 | 1, 27 | 46:52 |
+| 30 | [Many Versions of One Brain, Checked](brain-versions-lab-report.html) | The brain | orrery | 2026-10-30 | 27, 29 | 38:21 |
+| 31 | [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html) | The brain | orrery | 2026-10-30 | 29, 30 | 54:47 |
+| 32 | [Five Views of a Growing Brain](analysis-lab-report.html) | The brain | orrery | 2026-10-30 | 31, 30 | 37:32 |
+| 33 | [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html) | The game | orrery | 2026-10-30 | 4, 27 | 38:42 |
+| 34 | [The Double Report: the Road to the Game](double-lab-report.html) | The fleet | orrery | 2026-11-01 | 29, 30, 31 | 3:08:18 |
+| 35 | [Eight Named Minds: Bot Styles](bot-styles-lab-report.html) | The brain | orrery | 2026-11-01 | 31, 34 | 1:01:59 |
+| 36 | [A Stale Dial, Measured and Refused](fortify-lab-report.html) | The brain | orrery | 2026-11-01 | 35, 34 | 1:01:49 |
+| 37 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | orrery | 2026-11-01 | 32, 36 | being made |
+| 38 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | orrery | 2026-11-01 | 29, 30, 31 | being made |
+| 39 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | orrery | 2026-11-01 | 31, 38, 36 | being made |
+| 40 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | orrery | 2026-11-02 | 38, 35, 36 | 43:39 |
+| 41 | [Always Forward: Why the Line Stalled](forward-lab-report.html) | The brain | orrery | 2026-11-13 | 29, 38, 36 | 1:12:04 |
+| 42 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | orrery | 2026-11-02 | 33, 40 | 48:50 |
+| 43 | [Deployables, Settlements and Loadouts, in Phases](treadcore/lab-report-deployables.html) | The game | treadcore | 2026-12-02 | 3, 33, 42 | being made |
+| 44 | [Fifty-Four Idle Minutes and Safe Restarts](idle-fleet-lab-report.html) | The fleet | orrery | 2026-11-04 | 38, 34 | 53:04 |
+| 45 | [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html) | The fleet | orrery | 2026-11-05 | 38, 44 | 1:55:21 |
+| 46 | [Every Block Checked Before the Next Joins](checked-lab-report.html) | The brain | orrery | 2026-11-13 | 38, 45, 41 | 53:23 |
+| 47 | [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html) | The brain | orrery | 2026-11-13 | 38, 41, 46 | being made |
+| 48 | [Watching a Design Go Live](deployed-lab-report.html) | The brain | orrery | 2026-11-13 | 41, 46, 47 | 39:14 |
+| 49 | [The Loop Closed: What Comes Back](loop-lab-report.html) | The brain | orrery | 2026-11-13 | 41, 46, 48 | being made |
+| 50 | [Where the Fleet's Seeds Went](seeds-lab-report.html) | The brain | orrery | 2026-11-13 | 41, 46, 47 | being made |
+| 51 | [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html) | The fleet | orrery | 2026-11-06 | 38, 35, 45 | being made |
+| 52 | [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html) | The brain | orrery | 2026-11-06 | 51, 38, 35 | being made |
 | 53 | [Why the Queue Turned Orange](orange-queue-lab-report.html) | The fleet | orrery | 2026-11-15 | 44, 45 | being made |
-| 54 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | orrery | 2026-10-28 | 27 | 33:45 |
-| 55 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | orrery | 2026-10-29 | 27, 28 | 39:41 |
+| 54 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | orrery | 2026-10-28 | 26 | 33:45 |
+| 55 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | orrery | 2026-10-29 | 26, 27 | 39:41 |
 | 56 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | orrery | 2026-10-29 | 55 | 45:58 |
-| 57 | [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html) | The fleet | orrery | 2026-10-30 | 15, 55 | 35:06 |
+| 57 | [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html) | The fleet | orrery | 2026-10-30 | 14, 55 | 35:06 |
 | 58 | [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html) | The fleet | orrery | 2026-10-30 | 55, 57 | 37:56 |
 | 59 | [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html) | The fleet | orrery | 2026-11-04 | 56 | being made |
-| 60 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | orrery | 2026-10-29 | 27, 54 | 43:03 |
+| 60 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | orrery | 2026-10-29 | 26, 54 | 43:03 |
 | 61 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | orrery | 2026-11-01 | 55, 58 | 38:07 |
-| 62 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | orrery | 2026-11-04 | 26, 55 | being made |
-| 63 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | orrery | 2026-11-07 | 27, 45, 61 | 55:56 |
-| 64 | [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html) | The machines | orrery | 2026-11-07 | 27, 63 | 1:30:05 |
+| 62 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | orrery | 2026-11-04 | 25, 55 | being made |
+| 63 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | orrery | 2026-11-07 | 26, 45, 61 | 55:56 |
+| 64 | [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html) | The machines | orrery | 2026-11-07 | 26, 63 | 1:30:05 |
 | 65 | [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html) | The machines | orrery | 2026-11-07 | 56, 59 | 1:29:09 |
 | 66 | [The Share and the Wire](network-lab-report.html) | The fleet | orrery | 2026-11-07 | 65, 56 | being made |
 | 67 | [calber's Memory at Its Rated Speed](ram-speed-lab-report.html) | The machines | orrery | 2026-11-07 | 63, 64 | being made |
 | 68 | [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html) | The machines | orrery | 2026-11-07 | 63, 64, 67 | 42:50 |
 | 69 | [Every Part's Firmware Across the Fleet](firmware-lab-report.html) | The machines | orrery | 2026-11-08 | 68, 67, 56 | 1:18:32 |
-| 70 | [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html) | The machines | orrery | 2026-12-04 | 27, 60, 55 | 1:29:50 |
+| 70 | [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html) | The machines | orrery | 2026-12-04 | 26, 60, 55 | 1:29:50 |
 | 71 | [Two Worlds on One Kernel: CUDA on Alpine](cuda-shim-lab-report.html) | The machines | orrery | 2026-12-04 | 55, 60, 70 | being made |
-| 72 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | orrery | 2026-11-03 | 33, 36, 39 | being made |
-| 73 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | orrery | 2026-11-18 | 7, 53 | being made |
+| 72 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | orrery | 2026-11-03 | 32, 35, 38 | being made |
+| 73 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | orrery | 2026-11-18 | 6, 53 | being made |
 | 74 | [The Fleet as the Hearth](hearth-lab-report.html) | The house | orrery | 2026-11-15 | 55, 58 | 56:58 |
 | 75 | [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html) | The house | orrery | 2026-11-16 | 74, 58 | 1:20:52 |
 | 76 | [The Room Turns: A Step of 428 W](hearth-response-lab-report.html) | The house | orrery | 2026-11-17 | 74, 75 | 58:23 |
 | 77 | [How Orrery Keeps the Room Warm](hearth-regulation-lab-report.html) | The house | orrery | 2026-11-18 | 75, 76 | 1:17:47 |
-| 78 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | orrery | 2026-11-19 | 39, 51, 77 | being made |
+| 78 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | orrery | 2026-11-19 | 38, 51, 77 | being made |
 | 79 | [How to Use Orrery](howto-lab-report.html) | Start here | orrery | 2026-12-07 | 78 | 1:14:37 |
-| 80 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | orrery | 2026-11-20 | 42, 49, 78 | being made |
+| 80 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | orrery | 2026-11-20 | 41, 49, 78 | being made |
 | 81 | [The Net, Explained](the-net-lab-report.html) | The brain | orrery | 2026-12-07 | 78 | being made |
-| 82 | [Reading the Fleet for Another Session](placement-fleet-lab-report.html) | The fleet | orrery | 2026-12-03 | 39, 45, 80 | being made |
+| 82 | [Reading the Fleet for Another Session](placement-fleet-lab-report.html) | The fleet | orrery | 2026-12-03 | 38, 45, 80 | being made |
 | 83 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | orrery | 2026-11-24 | 53, 73, 78 | being made |
 | 84 | [The House, Measured: Ten Days of Heat](hearth-house-lab-report.html) | The house | orrery | 2026-11-27 | 75, 76, 77 | 1:14:55 |
 | 85 | [The Soak: Heat Capacity for the Hours](hearth-soak-lab-report.html) | The house | orrery | 2026-12-06 | 76, 77, 84 | being made |
-| 86 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | orrery | 2026-11-04 | 36, 39, 33 | being made |
-| 87 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | orrery | 2026-11-05 | 39, 86, 45 | 1:07:37 |
+| 86 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | orrery | 2026-11-04 | 35, 38, 32 | being made |
+| 87 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | orrery | 2026-11-05 | 38, 86, 45 | 1:07:37 |
 | 88 | [Round the Corner: Passing a Maze](round-corner-lab-report.html) | The brain | orrery | 2026-11-06 | 52, 87 | being made |
 | 89 | [Every Generation on Film](full-card-lab-report.html) | The films and the reports | orrery | 2026-11-06 | 87, 52, 88 | 1:15:23 |
-| 90 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | orrery | 2026-12-03 | 89, 88, 43 | being made |
+| 90 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | orrery | 2026-12-03 | 89, 88, 42 | being made |
 | 91 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | orrery | 2026-12-03 | 88, 90 | 55:56 |
-| 92 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | orrery | 2026-12-03 | 91, 43 | 33:23 |
+| 92 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | orrery | 2026-12-03 | 91, 42 | 33:23 |
 | 93 | [Ready before the Fight: the House Taken](ready-lab-report.html) | The brain | orrery | 2026-12-03 | 91, 92, 90 | being made |
 | 94 | [Where the Tank Looks](attention-lab-report.html) | The brain | orrery | 2026-12-04 | 90, 91, 93 | being made |
 | 95 | [Twelve Tests: the Card and the Nets](tests-lab-report.html) | The brain | orrery | 2026-12-04 | 94, 70 | being made |
-| 96 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 87, 42, 50 | 54:13 |
+| 96 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 87, 41, 50 | 54:13 |
 | 97 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | orrery | 2026-12-06 | 96, 87 | being made |
 | 98 | [Two Machines Called Saskatchewan](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
 | 99 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md) | Copal Linux | copal | 2026-11-30 |  | not yet |
@@ -453,7 +453,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 102 | [Putting virgl Into the Installer](https://github.com/copallinux/copal/blob/main/docs/virgl-installer-lab-report.md) | Copal Linux | copal | 2026-12-01 |  | not yet |
 | 103 | [Typing That Runs Backwards on a Server's Console](https://github.com/copallinux/copal/blob/main/docs/bosporus-display-lab-report.md) | Copal Linux | copal | 2026-12-05 |  | not yet |
 | 104 | [The Ping-Pong](https://github.com/copallinux/copal/blob/main/docs/ping-pong-postmortem-lab-report.md) | Copal Linux | copal | 2026-12-05 |  | not yet |
-| 105 | [Parliament Chess (Vote King) — IEEE Lab Report Series](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html) | Parliament Chess | chess | 2026-11-20 |  | not yet |
+| 105 | [Parliament Chess: the Crown by Vote](https://vonglurt.github.io/parliamentchess/parliament-chess-lab-report.html) | Parliament Chess | chess | 2026-11-20 | 78 | not yet |
 | 106 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | orrery | 2026-11-26 | 51, 78, 105 | 1:39:46 |
 | 107 | [The Known Tree of Parliament Chess](known-tree-lab-report.html) | Parliament Chess | orrery | 2026-11-26 | 105 | 1:41:04 |
 

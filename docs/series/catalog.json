@@ -978,7 +978,7 @@
   "title": "Typing That Runs Backwards on a Server's Console: Finding, From a Terminal, Why Hyprland Shows Old Frames on a Matrox G200eW, and Fixing It",
   "date": "",
   "words": 4709,
-  "dir": "bosporus-display",
+  "dir": "copal-bosporus-display",
   "page": "copal-forms/docs/bosporus-display-lab-report.html",
   "url": "https://copallinux.org/bosporus-display-lab-report.html",
   "iso": "2026-12-05"
@@ -990,7 +990,7 @@
   "title": "Writing a Card from Linux: Three Causes, a Wrong Test, and a Build That Keeps Its Own Log",
   "date": "27 October 2026",
   "words": 2111,
-  "dir": "card-from-linux",
+  "dir": "copal-card-from-linux",
   "page": "copal-forms/docs/card-from-linux-lab-report.html",
   "url": "https://copallinux.org/card-from-linux-lab-report.html",
   "iso": "2026-10-27"
@@ -1002,7 +1002,7 @@
   "title": "The Console on a Screen That Is Not There: a Two-GPU Laptop, and Reaching It over SSH",
   "date": "27 October 2026",
   "words": 2220,
-  "dir": "console-wrong-screen",
+  "dir": "copal-console-wrong-screen",
   "page": "copal-forms/docs/console-wrong-screen-lab-report.html",
   "url": "https://copallinux.org/console-wrong-screen-lab-report.html",
   "iso": "2026-10-27"
@@ -1014,7 +1014,7 @@
   "title": "The Desktop Is the Site: Rebuilding copallinux.org's Front Door as the Copal Desktop, Tested in a Browser It Never Shows",
   "date": "",
   "words": 2739,
-  "dir": "desktop-site",
+  "dir": "copal-desktop-site",
   "page": "copal-forms/docs/desktop-site-lab-report.html",
   "url": "https://copallinux.org/desktop-site-lab-report.html",
   "iso": "2026-09-24"
@@ -1026,7 +1026,7 @@
   "title": "The Display That Does Not Finish Drawing: Input Lag, Torn Typing and Mouse-Repaired Regions on a Software-Rendered Hyprland Desktop",
   "date": "",
   "words": 3883,
-  "dir": "display-refresh",
+  "dir": "copal-display-refresh",
   "page": "copal-forms/docs/display-refresh-lab-report.html",
   "url": "https://copallinux.org/display-refresh-lab-report.html",
   "iso": "2026-11-30"
@@ -1038,7 +1038,7 @@
   "title": "One Console for a Room of Machines: What Timbuktu, Veyon and Xen Orchestra Each Got Right, and the Interface a Copal Fleet Should Have",
   "date": "",
   "words": 6823,
-  "dir": "fleet",
+  "dir": "copal-fleet",
   "page": "copal-forms/docs/fleet-lab-report.html",
   "url": "https://copallinux.org/fleet-lab-report.html",
   "iso": "2026-09-08"
@@ -1050,7 +1050,7 @@
   "title": "Installing Extra Packages and Libraries During Integration Testing: What a Full Copal Guest Was Missing, and How Each Gap Was Closed",
   "date": "",
   "words": 3272,
-  "dir": "integration",
+  "dir": "copal-integration",
   "page": "copal-forms/docs/integration-lab-report.html",
   "url": "https://copallinux.org/integration-lab-report.html",
   "iso": "2026-09-02"
@@ -1062,7 +1062,7 @@
   "title": "Making Alpine's KiCad Usable: Templates, Drawing Sheets, Demos, Plugins, and a Library Mismatch That Is Not One",
   "date": "",
   "words": 2064,
-  "dir": "kicad",
+  "dir": "copal-kicad",
   "page": "copal-forms/docs/kicad-lab-report.html",
   "url": "https://copallinux.org/kicad-lab-report.html",
   "iso": "2026-09-02"
@@ -1086,7 +1086,7 @@
   "title": "Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do",
   "date": "27 October 2026",
   "words": 8651,
-  "dir": "legacy-bios",
+  "dir": "copal-legacy-bios",
   "page": "copal-forms/docs/legacy-bios-lab-report.html",
   "url": "https://copallinux.org/legacy-bios-lab-report.html",
   "iso": "2026-10-27"
@@ -1098,7 +1098,7 @@
   "title": "The Menu That Took Five Seconds: a Lab Report",
   "date": "2 September 2026",
   "words": 1797,
-  "dir": "menu",
+  "dir": "copal-menu",
   "page": "copal-forms/docs/menu-lab-report.html",
   "url": "https://copallinux.org/menu-lab-report.html",
   "iso": "2026-09-02"
@@ -1110,7 +1110,7 @@
   "title": "Copal on a Real PC: Secure Boot, a Stick That Cannot See Itself, and a Save to the Wrong Place",
   "date": "",
   "words": 7504,
-  "dir": "pc-install",
+  "dir": "copal-pc-install",
   "page": "copal-forms/docs/pc-install-lab-report.html",
   "url": "https://copallinux.org/pc-install-lab-report.html",
   "iso": "2026-10-22"
@@ -1122,7 +1122,7 @@
   "title": "The Ping-Pong: A Post-Mortem of Typing That Ran Backwards on Copal's Software-Rendered Desktop",
   "date": "",
   "words": 4480,
-  "dir": "ping-pong-postmortem",
+  "dir": "copal-ping-pong-postmortem",
   "page": "copal-forms/docs/ping-pong-postmortem-lab-report.html",
   "url": "https://copallinux.org/ping-pong-postmortem-lab-report.html",
   "iso": "2026-12-05"
@@ -1134,7 +1134,7 @@
   "title": "Two Machines Called Saskatchewan: Renaming a Copal Machine over SSH",
   "date": "27 October 2026",
   "words": 884,
-  "dir": "renaming-a-machine",
+  "dir": "copal-renaming-a-machine",
   "page": "copal-forms/docs/renaming-a-machine-lab-report.html",
   "url": "https://copallinux.org/renaming-a-machine-lab-report.html",
   "iso": "2026-10-27"
@@ -1146,7 +1146,7 @@
   "title": "Stopping a Stream: A Static Stream File Format That Records Like Tape and Plays Like a Broadcast",
   "date": "",
   "words": 8816,
-  "dir": "static-stream",
+  "dir": "copal-static-stream",
   "page": "copal-forms/docs/static-stream-lab-report.html",
   "url": "https://copallinux.org/static-stream-lab-report.html",
   "iso": "2026-09-15"
@@ -1158,7 +1158,7 @@
   "title": "One Workspace for Streams: Considering staticstream as a Rust Project That Joins Static Stream and ytq",
   "date": "",
   "words": 10230,
-  "dir": "staticstream-project",
+  "dir": "copal-staticstream-project",
   "page": "copal-forms/docs/staticstream-project-lab-report.html",
   "url": "https://copallinux.org/staticstream-project-lab-report.html",
   "iso": "2026-09-15"
@@ -1170,7 +1170,7 @@
   "title": "Update and Lock Down: PHP, Node and Python on the Bench, and What the Install Base Should Shed",
   "date": "",
   "words": 3787,
-  "dir": "system-hardening",
+  "dir": "copal-system-hardening",
   "page": "copal-forms/docs/system-hardening-lab-report.html",
   "url": "https://copallinux.org/system-hardening-lab-report.html",
   "iso": "2026-10-23"
@@ -1182,7 +1182,7 @@
   "title": "Writing a Command Reference Against the Machine: Screen Automation, Log Feedback and Human Review in the Copal Terminal Guide",
   "date": "",
   "words": 2973,
-  "dir": "terminal-guide",
+  "dir": "copal-terminal-guide",
   "page": "copal-forms/docs/terminal-guide-lab-report.html",
   "url": "https://copallinux.org/terminal-guide-lab-report.html",
   "iso": "2026-09-24"
@@ -1194,7 +1194,7 @@
   "title": "Text Is Data: A Hostile-Input Review of ytq and Static Stream, and a Standard for Copal's Shell Scripts",
   "date": "",
   "words": 8307,
-  "dir": "text-safety",
+  "dir": "copal-text-safety",
   "page": "copal-forms/docs/text-safety-lab-report.html",
   "url": "https://copallinux.org/text-safety-lab-report.html",
   "iso": "2026-09-29"
@@ -1206,7 +1206,7 @@
   "title": "A Late Desktop With No Keyboard: tty0, mdev and udev on the UTM Guest",
   "date": "",
   "words": 2483,
-  "dir": "udev-boot",
+  "dir": "copal-udev-boot",
   "page": "copal-forms/docs/udev-boot-lab-report.html",
   "url": "https://copallinux.org/udev-boot-lab-report.html",
   "iso": "2026-12-01"
@@ -1218,7 +1218,7 @@
   "title": "Giving Hyprland the Host's GPU on Alpine: Building Mesa's virgl Driver, Measuring It, and Bringing It Into Copal",
   "date": "",
   "words": 2659,
-  "dir": "virgl-hyprland",
+  "dir": "copal-virgl-hyprland",
   "page": "copal-forms/docs/virgl-hyprland-lab-report.html",
   "url": "https://copallinux.org/virgl-hyprland-lab-report.html",
   "iso": "2026-11-30"
@@ -1230,7 +1230,7 @@
   "title": "Putting virgl Into the Installer: Which Scripts Change, and How",
   "date": "",
   "words": 2664,
-  "dir": "virgl-installer",
+  "dir": "copal-virgl-installer",
   "page": "copal-forms/docs/virgl-installer-lab-report.html",
   "url": "https://copallinux.org/virgl-installer-lab-report.html",
   "iso": "2026-12-01"
@@ -1242,7 +1242,7 @@
   "title": "Debugging the Copal Guest Desktop Visually: Black Surfaces, a Spinning Bar, and a Display That Only Half Refreshes Under UTM on Apple Silicon",
   "date": "",
   "words": 4241,
-  "dir": "visual-debugging",
+  "dir": "copal-visual-debugging",
   "page": "copal-forms/docs/visual-debugging-lab-report.html",
   "url": "https://copallinux.org/visual-debugging-lab-report.html",
   "iso": "2026-09-02"
@@ -1254,7 +1254,7 @@
   "title": "Grabbing Every YouTube Link from the Clipboard: A Regex Front Door for the ytq Download Queue",
   "date": "",
   "words": 11000,
-  "dir": "ytq-clipboard",
+  "dir": "copal-ytq-clipboard",
   "page": "copal-forms/docs/ytq-clipboard-lab-report.html",
   "url": "https://copallinux.org/ytq-clipboard-lab-report.html",
   "iso": "2026-09-14"
