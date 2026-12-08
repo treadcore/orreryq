@@ -1674,6 +1674,17 @@
   "page_built": "2026-12-08 09:44",
   "ready": true
  },
+ "treadcore-pillboys": {
+  "lines": {
+   "blocks": 42,
+   "films": 20,
+   "spoken": 42,
+   "words": 2859
+  },
+  "page": "treadcore-forms/documentation/treadcore-pillboys-lab-report.html",
+  "page_built": "2026-12-08 09:58",
+  "ready": true
+ },
  "voice": {
   "lines": {
    "blocks": 90,
