@@ -133,10 +133,11 @@
    "blocks": 607,
    "films": 54,
    "spoken": 605,
-   "words": 25351
+   "words": 25368
   },
   "page": "orrery/docs/attention-lab-report.html",
-  "page_built": "2026-12-08 09:13"
+  "page_built": "2026-12-08 09:14",
+  "ready": true
  },
  "balance": {
   "check": {

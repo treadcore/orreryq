@@ -1,0 +1,3127 @@
+{
+ "name": "attention",
+ "category": "the-brain",
+ "series_title": "Where the Tank Looks",
+ "one_line": "Why the world ladder has held at M0083, what each of the 71 senses is worth when it is taken away, and how attention can be grown into M0083 without losing a bit of it.",
+ "prereqs": [
+  "one-net-mid",
+  "house",
+  "ready"
+ ],
+ "keywords": [
+  "neuroevolution",
+  "attention",
+  "multi-head latent attention",
+  "permutation invariance",
+  "sensor ablation",
+  "common random numbers",
+  "genetic algorithm",
+  "parallel simulation"
+ ],
+ "tldr": "Yes: M0083 has held the world ladder through 282 elections since 30 November, and its 71 senses fill 6,102 of the 6,144 weights that fit, so both can be locked and every change measured from them. ATTEND-plus, an attention net grown from M0083 with its new columns at zero, is M0083 bit for bit over 14,299 recorded steps and makes the same passes on all 24 gauntlet files, at 85.4 s a generation against 62.4 s.",
+ "question": "Can a generation and its senses be locked as a fixed point to improve from, and how would attention, a net that chooses each step where the tank looks, change them?",
+ "summary": "The world ladder has stood at M0083 since 30 November: by 11:31 on 4 December the elections had refused 282 candidates in a row. The NEAR home's candidates beat M0083 head to head by 27 to 33 standard errors, and every one falls under two of its gauntlet floors, C7 (a pillbox from outside its ring) and T3 (build a base). Five weeks of the queue's tables count 1,357,324 generations in six homes, and about 130 billion runs in the maze home alone, each run in a world of its own. Inside M0083, 97.5% of the first-layer units sit past ±0.99: the net is a bank of switches, and its weights grew as mutation's random walk predicts (σ × √k ≈ 7.7, against 8.1 to 8.8 measured), so only taking a sense away can say what it uses. The census did: the body group costs 0.34 of the gauntlet share, the memories 0.18 and the enemy's compass 0.093; the rays turned 30° cost 0.064 and shuffled 0.075; 84 of 100 small errors in the senses cost the anchor; and one population scored twice on two seeds ranks with a correlation of −0.050 today, against 0.454 with common random numbers. ATTEND, multi-head latent attention with its matrices absorbed, needs 5,370 weights. ATTEND-plus keeps M0083's first layer whole and adds the heads' 32 columns at zero, so it is M0083 bit for bit on 14,299 recorded steps; on boburner's card it played all 24 gauntlet files the same, within 1.92e-6 of attend.py, at 85.4 s a generation against 62.4 s. Paul locked M0083, calber 4348 and the 71 senses on 4 December and started the trial on boburner; the gate is 22 December.",
+ "passes": [
+  {
+   "text": "Inside a tank game, small computer brains learn to drive by having children. Thousands of brains play, the best ones become parents, and each child is a copy with tiny random changes. One brain, M0083, has been the best for days. Newer brains beat it in a straight fight, but each has forgotten two tricks it knows, shooting a tower from far away and building a base, so M0083 stays the one to beat. A brain sees the world through 71 numbers, like gauges on a dashboard. To learn which gauges matter, we covered them one at a time and watched what it lost. Next, we want the brain to choose where to look each moment, like pointing a flashlight. We built that new brain so it starts as exactly M0083, losing nothing. And every tank already plays in a world of its own.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Where the tank looks, in five pictures",
+     "caption": "The big picture: brains are bred to drive tanks, M0083 stays the best, its gauges are tested, and next it learns where to look.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Brains drive the tanks"
+      },
+      {
+       "icon": "dna",
+       "label": "The best have children"
+      },
+      {
+       "icon": "crown",
+       "label": "M0083 stays the best"
+      },
+      {
+       "icon": "eye",
+       "label": "Cover a gauge, see the loss"
+      },
+      {
+       "icon": "search",
+       "label": "Next: choose where to look"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Today's brain, and the new one",
+     "caption": "A second picture: today each gauge's weight is fixed; the new brain points a flashlight, starts as M0083 and is tried on one card.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Today: every gauge fixed"
+      },
+      {
+       "icon": "eye",
+       "label": "New: a flashlight each step"
+      },
+      {
+       "icon": "brain",
+       "label": "Starts as M0083 exactly"
+      },
+      {
+       "icon": "gpu",
+       "label": "Tried on one card"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The game is treadcore; its tanks are driven by scripted rules and a small net that may correct them. Crucible breeds that net on three graphics cards, the islands calber, whitewolf and boburner: each generation, 2,048 nets play 256 runs each, the best quarter have children, and after every 100 generations orrery's planner holds an election against the newest milestone, which a candidate must win without falling under any of the 24 gauntlet floors. M0083 has held through 282 elections. Locking means naming it the anchor, with calber 4348 as the challenger, fixing the 71 senses and pinning crucible's source, so every change is measured from one point. The census then takes senses away, makes them wrong, or turns them, on the same dice. ATTEND reads the senses as tokens with bearings, and four heads choose which matter each step. ATTEND-plus starts as M0083; Paul decides at the gate on 22 December.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the GPU line, and for what",
+     "caption": "UML use cases, the outside: Paul, orrery's planner, the islands and the bench, and what each uses the GPU line for.",
+     "system": "the GPU line: crucible and orrery",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "plan",
+       "label": "orrery's planner",
+       "side": "left"
+      },
+      {
+       "id": "isl",
+       "label": "the islands",
+       "side": "right"
+      },
+      {
+       "id": "bench",
+       "label": "the bench",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "lock",
+       "label": "Lock anchor and senses"
+      },
+      {
+       "id": "gate",
+       "label": "Decide the gate"
+      },
+      {
+       "id": "elect",
+       "label": "Hold the elections"
+      },
+      {
+       "id": "breed",
+       "label": "Breed 2,048 nets"
+      },
+      {
+       "id": "try",
+       "label": "Try ATTEND-plus"
+      },
+      {
+       "id": "census",
+       "label": "Run the census"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "lock"
+      ],
+      [
+       "paul",
+       "gate"
+      ],
+      [
+       "plan",
+       "elect"
+      ],
+      [
+       "isl",
+       "breed"
+      ],
+      [
+       "isl",
+       "try"
+      ],
+      [
+       "bench",
+       "census"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the lock to the gate",
+     "caption": "UML activity, one level in: the lock, the measurements, ATTEND-plus checked against M0083, the trial, and Paul's gate.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "4 Dec: Paul's word",
+       "kind": "start"
+      },
+      {
+       "id": "lock",
+       "label": "Lock M0083, 71 senses",
+       "kind": "action"
+      },
+      {
+       "id": "meas",
+       "label": "Census, E2, E3",
+       "kind": "action"
+      },
+      {
+       "id": "build",
+       "label": "Build ATTEND-plus",
+       "kind": "action"
+      },
+      {
+       "id": "same",
+       "label": "Plays as M0083?",
+       "kind": "decision"
+      },
+      {
+       "id": "trial",
+       "label": "Trial on boburner",
+       "kind": "action",
+       "sub": "T1, two weeks"
+      },
+      {
+       "id": "gate",
+       "label": "Gate, 22 Dec: go on?",
+       "kind": "decision"
+      },
+      {
+       "id": "near",
+       "label": "NEAR home goes on",
+       "kind": "action",
+       "sub": "N2"
+      },
+      {
+       "id": "e",
+       "label": "W1 to W6",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "lock"
+      },
+      {
+       "from": "lock",
+       "to": "meas"
+      },
+      {
+       "from": "meas",
+       "to": "build"
+      },
+      {
+       "from": "build",
+       "to": "same"
+      },
+      {
+       "from": "same",
+       "to": "build",
+       "label": "no"
+      },
+      {
+       "from": "same",
+       "to": "trial",
+       "label": "yes"
+      },
+      {
+       "from": "trial",
+       "to": "gate"
+      },
+      {
+       "from": "gate",
+       "to": "e",
+       "label": "go on"
+      },
+      {
+       "from": "gate",
+       "to": "near",
+       "label": "stop"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Today's net is h = tanh(W₁ x + b₁) and two more layers, 6,102 weights, where x is the 71 senses, W₁ the 48 × 71 first-layer matrix and b₁ its bias. Mutation adds noise of σ = 0.03 to every weight, so a weight wanders as σ × √k after k mutations: 0.03 × √66,000 ≈ 7.7, against 8.1 to 8.8 measured. ATTEND makes each sensed thing a token c = R(θ)(P x + e): x its features, P and e its kind's genes, R a turn by its bearing θ. A head weighs token i by aᵢ = softmax(t q·cᵢ), q and cᵢ at unit length, with query q = A s + b from the tank's 11 own values s, A and b genes, t its temperature; it reads z = Σ aᵢ cᵢ. A zero column leaves W₁ x unchanged, so ATTEND-plus starts as M0083. Two nets fit: 4 × (5,370 + 6,102) = 45,888 ≤ 49,152 bytes.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "ATTEND's parts, and what each hands the next",
+     "caption": "UML components, two levels in: the senses become tokens, four heads read them, and today's tail and gate answer.",
+     "parts": [
+      {
+       "id": "sense",
+       "label": "71 senses",
+       "sub": "crucible.cu"
+      },
+      {
+       "id": "tok",
+       "label": "23 tokens",
+       "sub": "turned by bearing"
+      },
+      {
+       "id": "ring",
+       "label": "memory ring",
+       "sub": "8 moments, 4 s"
+      },
+      {
+       "id": "heads",
+       "label": "4 heads",
+       "sub": "query from 11 values"
+      },
+      {
+       "id": "tail",
+       "label": "the tail",
+       "sub": "43, 48, 48, 6"
+      },
+      {
+       "id": "gate",
+       "label": "gate and rules",
+       "sub": "out[3] > 0"
+      }
+     ],
+     "links": [
+      {
+       "from": "sense",
+       "to": "tok",
+       "label": "gather"
+      },
+      {
+       "from": "tok",
+       "to": "heads",
+       "label": "keys"
+      },
+      {
+       "from": "ring",
+       "to": "heads",
+       "label": "by age"
+      },
+      {
+       "from": "heads",
+       "to": "tail",
+       "label": "32 numbers"
+      },
+      {
+       "from": "tail",
+       "to": "gate",
+       "label": "6 outputs"
+      },
+      {
+       "from": "heads",
+       "to": "ring",
+       "label": "each 0.5 s"
+      }
+     ],
+     "system": "ATTEND, one step",
+     "formulas": [
+      [
+       "c = R(θ)(P x + e)",
+       "a token: its features, turned by its bearing"
+      ],
+      [
+       "a(i) = softmax(t q · c(i))",
+       "a head's weight on token i; t its temperature"
+      ],
+      [
+       "z = Σ a(i) c(i)",
+       "a head's read: 8 numbers"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One step of ATTEND, in order",
+     "caption": "UML sequence, the innermost level: tokens and moments reach the heads, the reads reach the tail, and the moment is kept.",
+     "lifelines": [
+      {
+       "id": "sense",
+       "label": "senses"
+      },
+      {
+       "id": "ring",
+       "label": "memory ring"
+      },
+      {
+       "id": "heads",
+       "label": "4 heads"
+      },
+      {
+       "id": "tail",
+       "label": "tail"
+      },
+      {
+       "id": "rules",
+       "label": "rules"
+      }
+     ],
+     "messages": [
+      {
+       "from": "sense",
+       "to": "heads",
+       "label": "23 tokens, by bearing"
+      },
+      {
+       "from": "ring",
+       "to": "heads",
+       "label": "8 moments, by age"
+      },
+      {
+       "from": "rules",
+       "to": "tail",
+       "label": "turn, throttle, fire"
+      },
+      {
+       "from": "heads",
+       "to": "tail",
+       "label": "four reads, 32 numbers"
+      },
+      {
+       "from": "tail",
+       "to": "rules",
+       "label": "corrections and gate",
+       "reply": true
+      },
+      {
+       "from": "heads",
+       "to": "ring",
+       "label": "mean read, every 5 steps"
+      },
+      {
+       "from": "tail",
+       "to": "ring",
+       "label": "the decision"
+      }
+     ],
+     "formulas": [
+      [
+       "4 × (5,370 + 6,102) = 45,888",
+       "bytes: ATTEND beside an MLP, under 49,152"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The numbers come from orrery's own files, read without changing anything on the fleet: five weeks of the queue's tables (each home's growth and election tables, 9,471 segments, and the queue's event log); trial 0028's trace, recomputed through each generation's own weights at every fifth step; and benches run on one island between segments, never during one. Each census played the anchor's own 6,144 runs (24 gauntlet files × 256 runs) on the same dice as the unaltered anchor, run for run, so a loss is a paired difference with its standard error. E2 gave each of ten groups of senses ten errors, 100 variants in five benches; rescore-1 scored one NEAR population on two seeds; attend-1 built crucible with and without ATTEND from one source, on boburner's GTX 1070 Ti.",
+  "table": {
+   "head": [
+    "Measurement",
+    "Result",
+    "Source"
+   ],
+   "rows": [
+    [
+     "Elections refused since M0083",
+     "282 in a row, to 11:31 on 4 December",
+     "elect.tsv"
+    ],
+    [
+     "NEAR candidates, head to head against M0083",
+     "+27.3 to +33.4 se; every one under C7 and T3",
+     "elect.tsv"
+    ],
+    [
+     "M0083's first-layer units past ±0.99",
+     "97.5% over 1,292 steps (M0020: 93.4%)",
+     "trial 0028's trace"
+    ],
+    [
+     "Gauntlet share lost, a group taken away",
+     "body 0.34; memories 0.18; compass 0.093",
+     "census-anchor-1"
+    ],
+    [
+     "Rays turned 30°, 90°; shuffled; mirrored",
+     "0.064, 0.104; 0.075; 0.044",
+     "census-anchor-2"
+    ],
+    [
+     "E2: 100 errors in the senses",
+     "84 cost, 15 tolerated, 1 helped",
+     "e2-1 to e2-5"
+    ],
+    [
+     "Rank correlation of two scorings",
+     "−0.050 today; 0.454 with common random numbers",
+     "rescore-1"
+    ],
+    [
+     "ATTEND-plus on boburner's card",
+     "24 of 24 files; within 1.92e-6; 85.4 s against 62.4 s a generation",
+     "attend-1"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The worst error for each group of senses",
+    "caption": "Test data: the largest loss each group of M0083's senses takes among its ten errors in E2, a replay of Table VIIIb.",
+    "unit": "share lost",
+    "bars": [
+     {
+      "label": "slot, scale 1.5",
+      "value": 0.1725
+     },
+     {
+      "label": "own body, scale 1.5",
+      "value": 0.1623
+     },
+     {
+      "label": "rays, scale 0.5",
+      "value": 0.1465
+     },
+     {
+      "label": "memory, scale 0.5",
+      "value": 0.1211
+     },
+     {
+      "label": "pillbox rays, +0.2",
+      "value": 0.1079
+     },
+     {
+      "label": "rules, scale 1.5",
+      "value": 0.0959
+     },
+     {
+      "label": "compass, scale 1.5",
+      "value": 0.0858
+     },
+     {
+      "label": "route, scale 0.5",
+      "value": 0.0832
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "Mutation alone: a weight wanders as σ√k",
+    "caption": "Simulation: the random walk the report states, sigma 0.03 times the root of k, run forward to 80,000 generations.",
+    "x_label": "generations, k",
+    "y_label": "size per weight",
+    "series": [
+     {
+      "label": "0.03 × √k",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        1000,
+        0.95
+       ],
+       [
+        2500,
+        1.5
+       ],
+       [
+        5000,
+        2.12
+       ],
+       [
+        10000,
+        3.0
+       ],
+       [
+        20000,
+        4.24
+       ],
+       [
+        30000,
+        5.2
+       ],
+       [
+        40000,
+        6.0
+       ],
+       [
+        50000,
+        6.71
+       ],
+       [
+        60000,
+        7.35
+       ],
+       [
+        70000,
+        7.94
+       ],
+       [
+        80000,
+        8.49
+       ]
+      ]
+     }
+    ],
+    "note": "At 66,000 generations: 7.7. Measured on 30 November: 8.1 to 8.8."
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured numbers in Table VIIIb: for each group of senses, the largest loss of its ten errors. Fig. T2 is a simulation: the law Section VIII states for mutation alone, a weight's size σ × √k after k mutations with σ = 0.03, run forward from 0 to 80,000 generations. At 66,000 generations, about 23 days at 30 s a generation, it gives 7.7; the route, arc and memory columns, which started at zero on 7 November, measured 8.1 to 8.8 per weight on 30 November. The report calls this the order of the thing, not a fit, because a line crosses islands and an elite skips its mutation."
+ },
+ "sections": [
+  {
+   "heading": "At a glance",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The report's questions, answered",
+     "caption": "Section At a glance: lock the generation, yes; lock the senses, yes; attention, on trial; a world for every tank, already.",
+     "panels": [
+      {
+       "icon": "lock",
+       "label": "Lock M0083: yes"
+      },
+      {
+       "icon": "list",
+       "label": "Lock 71 senses: yes"
+      },
+      {
+       "icon": "eye",
+       "label": "Attention: on trial"
+      },
+      {
+       "icon": "globe",
+       "label": "A world each: already"
+      }
+     ]
+    }
+   ],
+   "after": "*Table I."
+  },
+  {
+   "heading": "At a glance",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What each answer takes, and from whom",
+     "caption": "UML use cases of Table I: Paul's word, the builder's pull requests, the bench's measures and the islands' trial.",
+     "system": "the work Table I asks for",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "pair",
+       "label": "the builder",
+       "side": "left"
+      },
+      {
+       "id": "bench",
+       "label": "the bench",
+       "side": "right"
+      },
+      {
+       "id": "isl",
+       "label": "the islands",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "d",
+       "label": "Decide D1 to D5"
+      },
+      {
+       "id": "reg",
+       "label": "Register both nets"
+      },
+      {
+       "id": "spec",
+       "label": "SENSES-71 in the spec"
+      },
+      {
+       "id": "meas",
+       "label": "Measure each sense"
+      },
+      {
+       "id": "try",
+       "label": "Try attention"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "d"
+      ],
+      [
+       "pair",
+       "reg"
+      ],
+      [
+       "pair",
+       "spec"
+      ],
+      [
+       "bench",
+       "meas"
+      ],
+      [
+       "isl",
+       "try"
+      ]
+     ]
+    }
+   ],
+   "after": "*Diagram 11."
+  },
+  {
+   "heading": "I. What was asked",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "4 December: what Paul asked, and what came back",
+     "caption": "UML sequence of Section I: each of Paul's asks on 4 December, and the edition of this report that answered it.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "pair",
+       "label": "Claude, the pair"
+      },
+      {
+       "id": "rep",
+       "label": "this report"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "lock a generation?"
+      },
+      {
+       "from": "pair",
+       "to": "rep",
+       "label": "first edition"
+      },
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "more details, a plan"
+      },
+      {
+       "from": "pair",
+       "to": "rep",
+       "label": "second edition"
+      },
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "a diagram a paragraph"
+      },
+      {
+       "from": "pair",
+       "to": "rep",
+       "label": "third edition"
+      },
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "well documented"
+      },
+      {
+       "from": "pair",
+       "to": "rep",
+       "label": "fourth edition"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 12."
+  },
+  {
+   "heading": "I. What was asked",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Paul's asks, as use cases",
+     "caption": "UML use cases of Section I: what Paul asked this report for, and what the pair was asked to write.",
+     "system": "Where the Tank Looks",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "pair",
+       "label": "the pair",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "lock",
+       "label": "Lock generation, senses"
+      },
+      {
+       "id": "cmp",
+       "label": "Compare with attention"
+      },
+      {
+       "id": "vary",
+       "label": "Vary senses, test"
+      },
+      {
+       "id": "world",
+       "label": "A world for every tank"
+      },
+      {
+       "id": "plan",
+       "label": "A plan, a Gantt chart"
+      },
+      {
+       "id": "impl",
+       "label": "Write the implementation"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "lock"
+      ],
+      [
+       "paul",
+       "cmp"
+      ],
+      [
+       "paul",
+       "vary"
+      ],
+      [
+       "paul",
+       "world"
+      ],
+      [
+       "pair",
+       "plan"
+      ],
+      [
+       "pair",
+       "impl"
+      ]
+     ]
+    }
+   ],
+   "after": "*Diagram 14."
+  },
+  {
+   "heading": "II. The goal, in plain words",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three questions in plain words",
+     "caption": "Section II: freeze one good brain to improve from, let the brain learn where to look, and give every tank its own world.",
+     "panels": [
+      {
+       "icon": "lock",
+       "label": "Freeze one good brain?"
+      },
+      {
+       "icon": "eye",
+       "label": "Learn where to look?"
+      },
+      {
+       "icon": "globe",
+       "label": "A world for each tank?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The goal, in plain words",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A brain's life in the crucible",
+     "caption": "UML states of Section II's words: a child plays its runs, the best quarter breed, and a segment's champion is elected or refused.",
+     "states": [
+      {
+       "id": "child",
+       "label": "a child",
+       "initial": true
+      },
+      {
+       "id": "play",
+       "label": "playing 256 runs"
+      },
+      {
+       "id": "parent",
+       "label": "a parent"
+      },
+      {
+       "id": "champ",
+       "label": "the champion"
+      },
+      {
+       "id": "mile",
+       "label": "a milestone",
+       "final": true
+      },
+      {
+       "id": "ref",
+       "label": "refused",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "child",
+       "to": "play",
+       "label": "plays"
+      },
+      {
+       "from": "play",
+       "to": "parent",
+       "label": "top quarter"
+      },
+      {
+       "from": "parent",
+       "to": "child",
+       "label": "breeds"
+      },
+      {
+       "from": "play",
+       "to": "champ",
+       "label": "best at 100"
+      },
+      {
+       "from": "champ",
+       "to": "mile",
+       "label": "holds every floor"
+      },
+      {
+       "from": "champ",
+       "to": "ref",
+       "label": "fails"
+      }
+     ]
+    }
+   ],
+   "after": "*Table II."
+  },
+  {
+   "heading": "III. The newest assessment",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where the assessment was read from",
+     "caption": "UML components of Table III's sources: the homes' elections, the milestone cards, the queue's state and events, and treadcore's log.",
+     "parts": [
+      {
+       "id": "el",
+       "label": "elect.tsv",
+       "sub": "both homes"
+      },
+      {
+       "id": "cards",
+       "label": "milestone cards"
+      },
+      {
+       "id": "state",
+       "label": "plan/state.json"
+      },
+      {
+       "id": "ev",
+       "label": "the queue's events"
+      },
+      {
+       "id": "log",
+       "label": "treadcore's log",
+       "sub": "rating.json"
+      },
+      {
+       "id": "t3",
+       "label": "Table III",
+       "sub": "read at 09:09"
+      }
+     ],
+     "links": [
+      {
+       "from": "el",
+       "to": "t3",
+       "label": "282 elections"
+      },
+      {
+       "from": "cards",
+       "to": "t3",
+       "label": "M0083"
+      },
+      {
+       "from": "state",
+       "to": "t3",
+       "label": "the islands"
+      },
+      {
+       "from": "ev",
+       "to": "t3",
+       "label": "generation times"
+      },
+      {
+       "from": "log",
+       "to": "t3",
+       "label": "the CPU line"
+      }
+     ]
+    }
+   ],
+   "after": "*Table III."
+  },
+  {
+   "heading": "III. The newest assessment",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Why a NEAR candidate is refused",
+     "caption": "UML activity of Section III: a NEAR candidate wins the duel by about thirty standard errors, then falls under C7 and T3.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a NEAR candidate",
+       "kind": "start"
+      },
+      {
+       "id": "duel",
+       "label": "Head to head",
+       "kind": "action",
+       "sub": "+27.3 to +33.4 se"
+      },
+      {
+       "id": "fl",
+       "label": "Holds every floor?",
+       "kind": "decision"
+      },
+      {
+       "id": "m",
+       "label": "the next milestone",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "Refused: C7, T3",
+       "kind": "action",
+       "sub": "282 in a row"
+      },
+      {
+       "id": "e",
+       "label": "decided",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "duel"
+      },
+      {
+       "from": "duel",
+       "to": "fl"
+      },
+      {
+       "from": "fl",
+       "to": "m",
+       "label": "yes"
+      },
+      {
+       "from": "fl",
+       "to": "r",
+       "label": "no"
+      },
+      {
+       "from": "m",
+       "to": "e"
+      },
+      {
+       "from": "r",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 18."
+  },
+  {
+   "heading": "IV. Can we lock a generation, and the senses?",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "M0083's file, from bare floats to the anchor",
+     "caption": "UML states of Section IV: M0083's bare floats written as a TCNET2 file, registered, and named the anchor.",
+     "states": [
+      {
+       "id": "bare",
+       "label": "bare floats",
+       "initial": true
+      },
+      {
+       "id": "tc2",
+       "label": "a TCNET2 file"
+      },
+      {
+       "id": "reg",
+       "label": "in the register"
+      },
+      {
+       "id": "anchor",
+       "label": "the anchor",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "bare",
+       "to": "tc2",
+       "label": "hashed"
+      },
+      {
+       "from": "tc2",
+       "to": "reg",
+       "label": "nets.py"
+      },
+      {
+       "from": "reg",
+       "to": "anchor",
+       "label": "D1"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 21."
+  },
+  {
+   "heading": "IV. Can we lock a generation, and the senses?",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What locking the senses pins",
+     "caption": "UML components of Section IV: the layout of the 71 senses, the flags that feed it, and crucible's source pinned as brain-3.",
+     "parts": [
+      {
+       "id": "lay",
+       "label": "SENSES-71",
+       "sub": "Table V's layout"
+      },
+      {
+       "id": "flags",
+       "label": "the flags",
+       "sub": "CLEARANCE, READY"
+      },
+      {
+       "id": "src",
+       "label": "crucible.cu",
+       "sub": "pinned: brain-3"
+      },
+      {
+       "id": "isl",
+       "label": "the islands",
+       "sub": "every segment"
+      }
+     ],
+     "links": [
+      {
+       "from": "lay",
+       "to": "src",
+       "label": "by index"
+      },
+      {
+       "from": "flags",
+       "to": "src",
+       "label": "meanings"
+      },
+      {
+       "from": "src",
+       "to": "isl",
+       "label": "by hash"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 23."
+  },
+  {
+   "heading": "V. How the crucible trains",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "One generation, and the election after 100",
+     "caption": "UML activity of Table IV: a generation plays, is ranked, breeds with noise, and after a hundred its champion meets the election.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "2,048 nets",
+       "kind": "start"
+      },
+      {
+       "id": "play",
+       "label": "Play 256 runs each",
+       "kind": "action"
+      },
+      {
+       "id": "fit",
+       "label": "Rank by mean pay",
+       "kind": "action"
+      },
+      {
+       "id": "keep",
+       "label": "Copy the best 16",
+       "kind": "action"
+      },
+      {
+       "id": "breed",
+       "label": "Children of the top 512",
+       "kind": "action",
+       "sub": "noise 0.03, no crossover"
+      },
+      {
+       "id": "d",
+       "label": "100 generations?",
+       "kind": "decision"
+      },
+      {
+       "id": "el",
+       "label": "Hold the election",
+       "kind": "action",
+       "sub": "floors, yardstick"
+      },
+      {
+       "id": "e",
+       "label": "a milestone, or not",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "play"
+      },
+      {
+       "from": "play",
+       "to": "fit"
+      },
+      {
+       "from": "fit",
+       "to": "keep"
+      },
+      {
+       "from": "keep",
+       "to": "breed"
+      },
+      {
+       "from": "breed",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "play",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "el",
+       "label": "yes"
+      },
+      {
+       "from": "el",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "after": "*Table IV."
+  },
+  {
+   "heading": "V. How the crucible trains",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A segment, from the queue to the islands",
+     "caption": "UML sequence of Table IV: the planner sends a segment, the island returns its champion, and the champion is tested and shared.",
+     "lifelines": [
+      {
+       "id": "plan",
+       "label": "orrery's planner"
+      },
+      {
+       "id": "isl",
+       "label": "an island"
+      },
+      {
+       "id": "gaunt",
+       "label": "the gauntlet"
+      },
+      {
+       "id": "lad",
+       "label": "the ladder"
+      },
+      {
+       "id": "oth",
+       "label": "the other islands"
+      }
+     ],
+     "messages": [
+      {
+       "from": "plan",
+       "to": "isl",
+       "label": "a segment: 100 generations"
+      },
+      {
+       "from": "isl",
+       "to": "plan",
+       "label": "its champion",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "gaunt",
+       "label": "24 files, 256 runs each"
+      },
+      {
+       "from": "gaunt",
+       "to": "plan",
+       "label": "shares and floors",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "lad",
+       "label": "head to head"
+      },
+      {
+       "from": "lad",
+       "to": "plan",
+       "label": "se against the newest",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "oth",
+       "label": "the champion, as opponent"
+      },
+      {
+       "from": "plan",
+       "to": "oth",
+       "label": "and as migrant, 8 copies"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 34."
+  },
+  {
+   "heading": "VI. The net as it runs today",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The net's parts, one step",
+     "caption": "UML components of Section VI: 71 senses through two layers of 48 to six outputs, the gate choosing between rules alone and corrected.",
+     "parts": [
+      {
+       "id": "in",
+       "label": "71 senses",
+       "sub": "inputs 0 to 70"
+      },
+      {
+       "id": "rules",
+       "label": "the rules",
+       "sub": "32 to 34"
+      },
+      {
+       "id": "l1",
+       "label": "layer 1",
+       "sub": "48 tanh"
+      },
+      {
+       "id": "l2",
+       "label": "layer 2",
+       "sub": "48 tanh"
+      },
+      {
+       "id": "out",
+       "label": "6 outputs",
+       "sub": "3 corrections"
+      },
+      {
+       "id": "gate",
+       "label": "the gate",
+       "sub": "out[3] > 0"
+      },
+      {
+       "id": "tank",
+       "label": "the tank",
+       "sub": "clamped"
+      }
+     ],
+     "links": [
+      {
+       "from": "in",
+       "to": "l1",
+       "label": "71"
+      },
+      {
+       "from": "rules",
+       "to": "in",
+       "label": "answer"
+      },
+      {
+       "from": "l1",
+       "to": "l2",
+       "label": "48"
+      },
+      {
+       "from": "l2",
+       "to": "out",
+       "label": "48"
+      },
+      {
+       "from": "out",
+       "to": "gate",
+       "label": "out[3]"
+      },
+      {
+       "from": "gate",
+       "to": "tank",
+       "label": "acts"
+      },
+      {
+       "from": "out",
+       "to": "in",
+       "label": "memory: 62, 63"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 40."
+  },
+  {
+   "heading": "VI. The net as it runs today",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "Who drives: the gate and the watchdog",
+     "caption": "UML states of Section VI: the gate opens and shuts the net's correction, and the watchdog holds it shut after a spin.",
+     "states": [
+      {
+       "id": "rules",
+       "label": "rules alone",
+       "initial": true
+      },
+      {
+       "id": "net",
+       "label": "rules corrected"
+      },
+      {
+       "id": "held",
+       "label": "gate held shut"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "rules",
+       "to": "net",
+       "label": "out[3] > 0"
+      },
+      {
+       "from": "net",
+       "to": "rules",
+       "label": "gate shuts"
+      },
+      {
+       "from": "net",
+       "to": "held",
+       "label": "spin 1.5 s"
+      },
+      {
+       "from": "held",
+       "to": "rules",
+       "label": "after 2 s"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 43."
+  },
+  {
+   "heading": "VII. The senses, at the sensor level",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The instruments, and the inputs each writes",
+     "caption": "UML components of Section VII: the rays, the tank's state, the pillbox slot, the route and arcs, and the whiskers, written as 71 numbers.",
+     "parts": [
+      {
+       "id": "rays",
+       "label": "the rays",
+       "sub": "0 to 23, 35 to 46"
+      },
+      {
+       "id": "body",
+       "label": "tank and enemy",
+       "sub": "24 to 31"
+      },
+      {
+       "id": "slot",
+       "label": "pillbox slot",
+       "sub": "47 to 54"
+      },
+      {
+       "id": "route",
+       "label": "route search",
+       "sub": "55 to 58, 69, 70"
+      },
+      {
+       "id": "arcs",
+       "label": "the arcs",
+       "sub": "59 to 61"
+      },
+      {
+       "id": "wh",
+       "label": "the whiskers",
+       "sub": "64 to 68"
+      },
+      {
+       "id": "in",
+       "label": "71 numbers",
+       "sub": "minus 1 to 1"
+      }
+     ],
+     "links": [
+      {
+       "from": "rays",
+       "to": "in"
+      },
+      {
+       "from": "body",
+       "to": "in"
+      },
+      {
+       "from": "slot",
+       "to": "in"
+      },
+      {
+       "from": "route",
+       "to": "in"
+      },
+      {
+       "from": "arcs",
+       "to": "in"
+      },
+      {
+       "from": "wh",
+       "to": "in"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 45."
+  },
+  {
+   "heading": "VII. The senses, at the sensor level",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "How far each sense reaches",
+     "caption": "Section VII's ranges: rays and the pillbox slot reach 40 tiles, the enemy on a ray 10, the pillbox's ring 8, whiskers 4.",
+     "unit": "tiles",
+     "bars": [
+      {
+       "label": "rays",
+       "value": 40
+      },
+      {
+       "label": "pillbox slot",
+       "value": 40
+      },
+      {
+       "label": "enemy on a ray",
+       "value": 10
+      },
+      {
+       "label": "enemy's shell",
+       "value": 10
+      },
+      {
+       "label": "pillbox's ring",
+       "value": 8
+      },
+      {
+       "label": "whiskers",
+       "value": 4
+      }
+     ],
+     "note": "The enemy's compass, inputs 27 to 29, comes at any range, through walls."
+    }
+   ],
+   "after": "*Diagram 51."
+  },
+  {
+   "heading": "VIII. What the net does with its senses",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Units past ±0.99, by layer",
+     "caption": "Section VIII's measure on trial 0028: the share of each layer's units sitting at plus or minus one, in M0020 and M0083.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "M0020, layer 1",
+       "value": 93.4
+      },
+      {
+       "label": "M0020, layer 2",
+       "value": 96.2
+      },
+      {
+       "label": "M0083, layer 1",
+       "value": 97.5
+      },
+      {
+       "label": "M0083, layer 2",
+       "value": 98.5
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 56."
+  },
+  {
+   "heading": "VIII. What the net does with its senses",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why the weights' sizes cannot say",
+     "caption": "Section VIII's argument: noise on every weight, nothing pulling back, every group grown alike, so a sense's worth must be measured.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "Noise on every weight"
+      },
+      {
+       "icon": "arrow",
+       "label": "Nothing pulls it back"
+      },
+      {
+       "icon": "chart",
+       "label": "Every group grows alike"
+      },
+      {
+       "icon": "search",
+       "label": "So: take a sense away"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 64."
+  },
+  {
+   "heading": "IX. Growing the matrix: how inputs and weights were added",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "A new sense, added at zero",
+     "caption": "UML components of Section IX: a new column at zero leaves every sum, every unit and every answer as it was.",
+     "parts": [
+      {
+       "id": "x",
+       "label": "the inputs",
+       "sub": "x, one new: j"
+      },
+      {
+       "id": "w",
+       "label": "first layer",
+       "sub": "48 rows"
+      },
+      {
+       "id": "col",
+       "label": "new column",
+       "sub": "all zero"
+      },
+      {
+       "id": "h",
+       "label": "hidden units",
+       "sub": "unchanged"
+      },
+      {
+       "id": "out",
+       "label": "the answers",
+       "sub": "unchanged"
+      }
+     ],
+     "links": [
+      {
+       "from": "x",
+       "to": "w"
+      },
+      {
+       "from": "col",
+       "to": "w",
+       "label": "adds nothing"
+      },
+      {
+       "from": "w",
+       "to": "h",
+       "label": "same sums"
+      },
+      {
+       "from": "h",
+       "to": "out"
+      }
+     ],
+     "formulas": [
+      [
+       "h = tanh(W₁x + b₁)",
+       "the first layer: 48 hidden units"
+      ],
+      [
+       "W₁[·, j] = 0",
+       "the new input's column, at zero"
+      ]
+     ]
+    }
+   ],
+   "after": "*Diagram 68."
+  },
+  {
+   "heading": "IX. Growing the matrix: how inputs and weights were added",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Weights in each shape of the line",
+     "caption": "Section IX's shapes: each holds the last, from the duel's 2,211 weights to NEAR's 6,102 and ATTEND-plus's 8,298.",
+     "unit": "weights",
+     "bars": [
+      {
+       "label": "duel",
+       "value": 2211
+      },
+      {
+       "label": "hybrid",
+       "value": 2340
+      },
+      {
+       "label": "world",
+       "value": 5236
+      },
+      {
+       "label": "maze",
+       "value": 5766
+      },
+      {
+       "label": "NEAR",
+       "value": 6102
+      },
+      {
+       "label": "ATTEND-plus",
+       "value": 8298
+      }
+     ],
+     "ref": {
+      "value": 6144,
+      "label": "fits beside a second net"
+     }
+    }
+   ],
+   "after": "*Diagram 70."
+  },
+  {
+   "heading": "X. Attention, in a tank's terms",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From words to a tank's senses",
+     "caption": "Section X's translation: a word becomes a thing sensed, position becomes bearing, heads ask questions, and memory is the cache.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Word becomes thing sensed"
+      },
+      {
+       "icon": "target",
+       "label": "Position becomes bearing"
+      },
+      {
+       "icon": "eye",
+       "label": "Four heads ask"
+      },
+      {
+       "icon": "clock",
+       "label": "The cache: 4 s of past"
+      }
+     ]
+    }
+   ],
+   "after": "*Table VI."
+  },
+  {
+   "heading": "X. Attention, in a tank's terms",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A head's attention, one step",
+     "caption": "UML activity of Section X: the tank's own state makes a query, each token is scored or masked, and the softmax weighs the read.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the tank's 11 values",
+       "kind": "start"
+      },
+      {
+       "id": "q",
+       "label": "Make the query",
+       "kind": "action"
+      },
+      {
+       "id": "sc",
+       "label": "Score a token",
+       "kind": "action"
+      },
+      {
+       "id": "m",
+       "label": "Sensed?",
+       "kind": "decision"
+      },
+      {
+       "id": "mask",
+       "label": "Masked: minus infinity",
+       "kind": "action"
+      },
+      {
+       "id": "sm",
+       "label": "Softmax with t",
+       "kind": "action"
+      },
+      {
+       "id": "rd",
+       "label": "Read: weighted sum",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "to the first layer",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "sc"
+      },
+      {
+       "from": "sc",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "sm",
+       "label": "yes"
+      },
+      {
+       "from": "m",
+       "to": "mask",
+       "label": "no"
+      },
+      {
+       "from": "mask",
+       "to": "sm"
+      },
+      {
+       "from": "sm",
+       "to": "rd"
+      },
+      {
+       "from": "rd",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 77."
+  },
+  {
+   "heading": "XI. The designs compared",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Weights for the same 71 senses, by design",
+     "caption": "Section XI's count: only the latent design, with its matrices absorbed, needs fewer weights than today's net.",
+     "unit": "weights",
+     "bars": [
+      {
+       "label": "today's MLP",
+       "value": 6102
+      },
+      {
+       "label": "multi-head",
+       "value": 7478
+      },
+      {
+       "label": "multi-query",
+       "value": 6470
+      },
+      {
+       "label": "latent, absorbed",
+       "value": 5370
+      }
+     ],
+     "ref": {
+      "value": 6144,
+      "label": "fits beside a second net"
+     }
+    }
+   ],
+   "after": "*Diagram 80."
+  },
+  {
+   "heading": "XI. The designs compared",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Memory kept a tank, by design",
+     "caption": "Table VII's memory column: today's two floats, and what each attention design keeps for its past.",
+     "unit": "floats",
+     "bars": [
+      {
+       "label": "today's MLP",
+       "value": 2
+      },
+      {
+       "label": "latent, absorbed",
+       "value": 64
+      },
+      {
+       "label": "multi-query",
+       "value": 128
+      },
+      {
+       "label": "multi-head",
+       "value": 512
+      }
+     ]
+    }
+   ],
+   "after": "*Table VII."
+  },
+  {
+   "heading": "XII. The future architecture, outside in",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The fleet, and who does what",
+     "caption": "UML use cases of Section XII: orrery plans and elects, islands breed, CPU lanes test the game's brain, the game ships the winner.",
+     "system": "the fleet",
+     "actors": [
+      {
+       "id": "orr",
+       "label": "orrery, the Mac",
+       "side": "left"
+      },
+      {
+       "id": "isl",
+       "label": "the islands",
+       "side": "right"
+      },
+      {
+       "id": "cpu",
+       "label": "the CPU lanes",
+       "side": "right"
+      },
+      {
+       "id": "game",
+       "label": "the game",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "plan",
+       "label": "Plan and queue"
+      },
+      {
+       "id": "elect",
+       "label": "Hold elections"
+      },
+      {
+       "id": "film",
+       "label": "Make the films"
+      },
+      {
+       "id": "breed",
+       "label": "Run a home"
+      },
+      {
+       "id": "census",
+       "label": "Census and trainer"
+      },
+      {
+       "id": "ship",
+       "label": "Ship the elected brain"
+      }
+     ],
+     "links": [
+      [
+       "orr",
+       "plan"
+      ],
+      [
+       "orr",
+       "elect"
+      ],
+      [
+       "orr",
+       "film"
+      ],
+      [
+       "isl",
+       "breed"
+      ],
+      [
+       "cpu",
+       "census"
+      ],
+      [
+       "game",
+       "ship"
+      ]
+     ]
+    }
+   ],
+   "after": "*Diagram 85."
+  },
+  {
+   "heading": "XII. The future architecture, outside in",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A recon drone's life",
+     "caption": "UML states of the proposed recon: the seventh output launches a drone from the bay, it orbits the goal, and its sightings become tokens.",
+     "states": [
+      {
+       "id": "bay",
+       "label": "in the bay",
+       "initial": true
+      },
+      {
+       "id": "fly",
+       "label": "flying out"
+      },
+      {
+       "id": "orbit",
+       "label": "over the goal"
+      },
+      {
+       "id": "tok",
+       "label": "sightings as tokens"
+      },
+      {
+       "id": "gone",
+       "label": "spent",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "bay",
+       "to": "fly",
+       "label": "7th output"
+      },
+      {
+       "from": "fly",
+       "to": "orbit",
+       "label": "5 tiles/s"
+      },
+      {
+       "from": "orbit",
+       "to": "tok",
+       "label": "sees 20 tiles"
+      },
+      {
+       "from": "tok",
+       "to": "orbit",
+       "label": "each step"
+      },
+      {
+       "from": "orbit",
+       "to": "gone",
+       "label": "after 150 s"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 94."
+  },
+  {
+   "heading": "XIII. Senses varied often, and tested",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The paired test, run for run",
+     "caption": "UML activity of Section XIII: the anchor and its variant play the same dice, and a loss within two standard errors is tolerated.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the anchor's dice",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "Anchor plays",
+       "kind": "action",
+       "sub": "24 files, 256 runs"
+      },
+      {
+       "id": "v",
+       "label": "Variant plays",
+       "kind": "action",
+       "sub": "the same runs"
+      },
+      {
+       "id": "d",
+       "label": "Difference, run for run",
+       "kind": "action",
+       "sub": "with its se"
+      },
+      {
+       "id": "q",
+       "label": "Within 2 se?",
+       "kind": "decision"
+      },
+      {
+       "id": "tol",
+       "label": "Tolerated",
+       "kind": "action"
+      },
+      {
+       "id": "cost",
+       "label": "It costs",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the census row",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "v"
+      },
+      {
+       "from": "v",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "tol",
+       "label": "yes"
+      },
+      {
+       "from": "q",
+       "to": "cost",
+       "label": "no"
+      },
+      {
+       "from": "tol",
+       "to": "e"
+      },
+      {
+       "from": "cost",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 98."
+  },
+  {
+   "heading": "XIII. Senses varied often, and tested",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The tests, and who runs them",
+     "caption": "UML use cases of Table VIII: the bench runs E1 to E4, training runs E5, and Paul sets the ranges.",
+     "system": "the tests of the senses",
+     "actors": [
+      {
+       "id": "bench",
+       "label": "the bench",
+       "side": "left"
+      },
+      {
+       "id": "isl",
+       "label": "training",
+       "side": "right"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "e1",
+       "label": "E1: take a sense away"
+      },
+      {
+       "id": "e2",
+       "label": "E2: make it wrong"
+      },
+      {
+       "id": "e3",
+       "label": "E3: turn the rays"
+      },
+      {
+       "id": "e4",
+       "label": "E4: add a sense"
+      },
+      {
+       "id": "e5",
+       "label": "E5: vary in training"
+      },
+      {
+       "id": "rng",
+       "label": "Set the ranges"
+      }
+     ],
+     "links": [
+      [
+       "bench",
+       "e1"
+      ],
+      [
+       "bench",
+       "e2"
+      ],
+      [
+       "bench",
+       "e3"
+      ],
+      [
+       "bench",
+       "e4"
+      ],
+      [
+       "isl",
+       "e5"
+      ],
+      [
+       "paul",
+       "rng"
+      ]
+     ]
+    }
+   ],
+   "after": "*Table VIII."
+  },
+  {
+   "heading": "The first census, read on 4 December",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the first census says",
+     "caption": "The first census: the body group holds the compass and a bias; the compass is used out of sight; T3 is brittle; memories matter.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Body group holds more"
+      },
+      {
+       "icon": "eye",
+       "label": "Compass used out of sight"
+      },
+      {
+       "icon": "cross",
+       "label": "T3 breaks easily"
+      },
+      {
+       "icon": "loop",
+       "label": "Memories matter"
+      }
+     ]
+    }
+   ],
+   "after": "*Fig. 14."
+  },
+  {
+   "heading": "The second census, and the challenger's (E3 and N1)",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "E3's prediction, and what it read",
+     "caption": "The second census: as predicted, turning and shuffling the rays costs; the mirror nearly passes; NEAR's senses are not the cause.",
+     "panels": [
+      {
+       "icon": "arrow",
+       "label": "Turned: costs"
+      },
+      {
+       "icon": "dice",
+       "label": "Shuffled: costs"
+      },
+      {
+       "icon": "scale",
+       "label": "Mirrored: nearly passed"
+      },
+      {
+       "icon": "cross",
+       "label": "NEAR senses: not the cause"
+      }
+     ]
+    }
+   ],
+   "after": "*Fig. 15."
+  },
+  {
+   "heading": "E2: how wrong each sense may be (five benches, 4 December evening)",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four ways a sense can be wrong",
+     "caption": "E2's four kinds of error: noise, scale, offset and delay, each given to every group of senses within Paul's ranges.",
+     "panels": [
+      {
+       "icon": "wave",
+       "label": "Noise: 0.05 to 0.3"
+      },
+      {
+       "icon": "scale",
+       "label": "Scale: 0.5 or 1.5"
+      },
+      {
+       "icon": "arrow",
+       "label": "Offset: plus or minus 0.2"
+      },
+      {
+       "icon": "clock",
+       "label": "Late: 1 to 10 steps"
+      }
+     ]
+    }
+   ],
+   "after": "The ranges are Paul's"
+  },
+  {
+   "heading": "How reliably selection picks (M5, 4 December)",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Parents picked on both seeds",
+     "caption": "M5's read: of 512 parents, how many both scorings pick, today, with common random numbers, and by chance.",
+     "unit": "parents",
+     "bars": [
+      {
+       "label": "today",
+       "value": 117
+      },
+      {
+       "label": "common random numbers",
+       "value": 198
+      },
+      {
+       "label": "by chance",
+       "value": 128
+      }
+     ]
+    }
+   ],
+   "after": "*Table VIIIc."
+  },
+  {
+   "heading": "XIV. A world for every tank",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Runs a second, after pull request 5",
+     "caption": "Section XIV's rate: every run a world of its own, about 4,850 a second on boburner and 5,800 on whitewolf.",
+     "unit": "runs/s",
+     "bars": [
+      {
+       "label": "boburner",
+       "value": 4850
+      },
+      {
+       "label": "whitewolf",
+       "value": 5800
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 100."
+  },
+  {
+   "heading": "XIV. A world for every tank",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The measure comes first",
+     "caption": "UML activity of Section XIV: one population scored on two seeds, the rankings compared, then the same measure with common dice.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "one population",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "label": "Score on one seed",
+       "kind": "action"
+      },
+      {
+       "id": "b",
+       "label": "Score on another",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "Rank correlation",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "Again, common dice",
+       "kind": "action"
+      },
+      {
+       "id": "m6",
+       "label": "M6: a week, one island",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Paul's word",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "m6"
+      },
+      {
+       "from": "m6",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 102."
+  },
+  {
+   "heading": "XV. How ATTEND would be built",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two shapes in one block",
+     "caption": "UML components of Section XV: an ATTEND-plus learner in shared memory, an MLP opponent read through the read-only cache.",
+     "parts": [
+      {
+       "id": "play",
+       "label": "play()",
+       "sub": "one block"
+      },
+      {
+       "id": "lrn",
+       "label": "the learner",
+       "sub": "33,192 B"
+      },
+      {
+       "id": "opp",
+       "label": "the opponent",
+       "sub": "an MLP"
+      },
+      {
+       "id": "smem",
+       "label": "shared memory",
+       "sub": "48 KB"
+      },
+      {
+       "id": "gmem",
+       "label": "global memory",
+       "sub": "read-only cache"
+      },
+      {
+       "id": "ta",
+       "label": "think_attend"
+      },
+      {
+       "id": "t",
+       "label": "think"
+      }
+     ],
+     "links": [
+      {
+       "from": "lrn",
+       "to": "smem",
+       "label": "genes"
+      },
+      {
+       "from": "opp",
+       "to": "gmem",
+       "label": "genes"
+      },
+      {
+       "from": "smem",
+       "to": "ta"
+      },
+      {
+       "from": "gmem",
+       "to": "t"
+      },
+      {
+       "from": "ta",
+       "to": "play",
+       "label": "learner"
+      },
+      {
+       "from": "t",
+       "to": "play",
+       "label": "opponent"
+      }
+     ],
+     "formulas": [
+      [
+       "4 × (5,370 + 6,102) = 45,888",
+       "bytes: lean ATTEND beside an MLP"
+      ],
+      [
+       "49,152 − 45,888 = 3,264",
+       "bytes to spare"
+      ]
+     ]
+    }
+   ],
+   "after": "*Fig. 19."
+  },
+  {
+   "heading": "XV. How ATTEND would be built",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Multiply-adds a step, by form",
+     "caption": "Section XV's counts: today's net, ATTEND without and with its decisions, and ATTEND-plus.",
+     "unit": "a step",
+     "bars": [
+      {
+       "label": "today's MLP",
+       "value": 6000
+      },
+      {
+       "label": "ATTEND",
+       "value": 8244
+      },
+      {
+       "label": "with decisions",
+       "value": 8253
+      },
+      {
+       "label": "ATTEND-plus",
+       "value": 11133
+      }
+     ],
+     "note": "Counted from the shapes by attend.py, not timed."
+    }
+   ],
+   "after": "*Table XII."
+  },
+  {
+   "heading": "On the card, 4 December",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Seconds a generation on boburner",
+     "caption": "On the card: ATTEND costs about a third more a generation; the branch with ATTEND off costs nothing.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "ATTEND, attend-1",
+       "value": 85.4
+      },
+      {
+       "label": "ATTEND, attend-2",
+       "value": 85.2
+      },
+      {
+       "label": "plain NEAR",
+       "value": 62.4
+      },
+      {
+       "label": "ATTEND off",
+       "value": 62.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XVI. The plan, and its chart",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The path to the gate",
+     "caption": "UML activity of Section XVI: the trial's two weeks, the read at equal generations, and Paul's word at the gate.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "4 Dec: all done",
+       "kind": "start"
+      },
+      {
+       "id": "t1",
+       "label": "T1: two weeks",
+       "kind": "action",
+       "sub": "7 to 21 Dec"
+      },
+      {
+       "id": "t2",
+       "label": "T2: the read",
+       "kind": "action",
+       "sub": "equal generations"
+      },
+      {
+       "id": "g1",
+       "label": "G1, 22 Dec: go on?",
+       "kind": "decision"
+      },
+      {
+       "id": "w",
+       "label": "W1 to W6",
+       "kind": "action",
+       "sub": "after the gate"
+      },
+      {
+       "id": "n2",
+       "label": "NEAR goes on",
+       "kind": "action",
+       "sub": "N2"
+      },
+      {
+       "id": "e",
+       "label": "the plan",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "t1"
+      },
+      {
+       "from": "t1",
+       "to": "t2"
+      },
+      {
+       "from": "t2",
+       "to": "g1"
+      },
+      {
+       "from": "g1",
+       "to": "w",
+       "label": "yes"
+      },
+      {
+       "from": "g1",
+       "to": "n2",
+       "label": "no"
+      },
+      {
+       "from": "w",
+       "to": "e"
+      },
+      {
+       "from": "n2",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "after": "*Fig. 20."
+  },
+  {
+   "heading": "XVI. The plan, and its chart",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The chart's workers",
+     "caption": "UML use cases of Section XVI: the builder, the bench and the islands' homes do the tasks; Paul makes the decisions.",
+     "system": "the plan",
+     "actors": [
+      {
+       "id": "pair",
+       "label": "the builder",
+       "side": "left"
+      },
+      {
+       "id": "bench",
+       "label": "the bench",
+       "side": "left"
+      },
+      {
+       "id": "isl",
+       "label": "the homes",
+       "side": "right"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "pr",
+       "label": "A pull request at a time"
+      },
+      {
+       "id": "meas",
+       "label": "Measure between segments"
+      },
+      {
+       "id": "train",
+       "label": "Train beside both"
+      },
+      {
+       "id": "dec",
+       "label": "Decide, take no time"
+      }
+     ],
+     "links": [
+      [
+       "pair",
+       "pr"
+      ],
+      [
+       "bench",
+       "meas"
+      ],
+      [
+       "isl",
+       "train"
+      ],
+      [
+       "paul",
+       "dec"
+      ]
+     ]
+    }
+   ],
+   "after": "*Table XIII."
+  },
+  {
+   "heading": "XVII. Paul's to decide",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Decided on 4 December",
+     "caption": "Section XVII: Paul's five decisions of 4 December, from the anchor and the senses to the trial's island.",
+     "panels": [
+      {
+       "icon": "crown",
+       "label": "D1: anchor, challenger"
+      },
+      {
+       "icon": "list",
+       "label": "D2: 71 senses"
+      },
+      {
+       "icon": "lock",
+       "label": "D3: the pin"
+      },
+      {
+       "icon": "thermometer",
+       "label": "D4: ranges"
+      },
+      {
+       "icon": "gpu",
+       "label": "D5: boburner"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XVII. Paul's to decide",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Still Paul's, on 4 December",
+     "caption": "UML use cases of Section XVII: what was still Paul's to decide when the report was written.",
+     "system": "Paul's decisions",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "m",
+       "label": "Merge 6, 7, 8 in order"
+      },
+      {
+       "id": "cr",
+       "label": "crate_reach: 2.5?"
+      },
+      {
+       "id": "m6",
+       "label": "M6: a week of it"
+      },
+      {
+       "id": "drop",
+       "label": "Drop six segments?"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "m"
+      ],
+      [
+       "paul",
+       "cr"
+      ],
+      [
+       "paul",
+       "m6"
+      ],
+      [
+       "paul",
+       "drop"
+      ]
+     ]
+    }
+   ],
+   "after": "Still Paul's:"
+  },
+  {
+   "heading": "XVIII. What is not known",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is not known",
+     "caption": "Section XVIII: whether ATTEND trains better, the net's share of the time, why NEAR loses two floors, and whether common dice help.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Does ATTEND train?"
+      },
+      {
+       "icon": "clock",
+       "label": "The net's share of time"
+      },
+      {
+       "icon": "cross",
+       "label": "Why NEAR loses C7, T3"
+      },
+      {
+       "icon": "dice",
+       "label": "Do common dice help?"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "A generation's time, as bounded",
+     "caption": "Section XVIII's bound from LR 167: the net and the world take at most 55% of a generation, the route at least 45%.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "net and world, at most",
+       "value": 55
+      },
+      {
+       "label": "the route, at least",
+       "value": 45
+      }
+     ],
+     "note": "The net's own share has never been timed alone."
+    }
+   ]
+  },
+  {
+   "heading": "Changes in this edition",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The editions of 4 December",
+     "caption": "UML states of the report's editions on 4 December: from the first answer to the fourth, each adding what Paul asked.",
+     "states": [
+      {
+       "id": "e1",
+       "label": "first",
+       "initial": true
+      },
+      {
+       "id": "e2",
+       "label": "second: a plan"
+      },
+      {
+       "id": "e3",
+       "label": "third: diagrams"
+      },
+      {
+       "id": "e3b",
+       "label": "third: results"
+      },
+      {
+       "id": "e4",
+       "label": "fourth: E2, M5",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "e1",
+       "to": "e2"
+      },
+      {
+       "from": "e2",
+       "to": "e3"
+      },
+      {
+       "from": "e3",
+       "to": "e3b"
+      },
+      {
+       "from": "e3b",
+       "to": "e4"
+      }
+     ]
+    }
+   ],
+   "after": "*Diagram 121."
+  },
+  {
+   "heading": "Changes in this edition",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the second edition corrected",
+     "caption": "The second edition's corrections: a milestone needs a step forward, the median sums are 66 and 26, and TCNET2 exists.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "A step forward, not 2 se"
+      },
+      {
+       "icon": "chart",
+       "label": "Sums 66 and 26"
+      },
+      {
+       "icon": "document",
+       "label": "TCNET2 exists"
+      }
+     ]
+    }
+   ],
+   "after": "The second edition:"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "C7 and T3 refused most, and every NEAR candidate fell under both.*",
+   "note": "The caption says eight NEAR elections are ringed, but Table III counts nine in the NEAR home by 11:31, and the figure's own data holds nine."
+  },
+  {
+   "find": "and Paul's decision on 7 January.",
+   "note": "Section XVI and Table XIII, updated the same afternoon, put the trial (T1) from 7 to 21 December and Paul's decision (G1) on 22 December, and the Changes say the gate moved from 7 January to 22 December. The dates in this sentence are an earlier edition's plan."
+  },
+  {
+   "find": "Then ATTEND-plus trains for two weeks on one card while the other two carry on as today.",
+   "note": "Two weeks of measuring and then two weeks of training, from 7 December, would end on 4 January, not 22 December. Table XIII runs them side by side: the trial (T1) from 7 to 21 December, M6 from 7 to 14 December, N2 from 7 to 21 December."
+  },
+  {
+   "find": "Only the smallest shake passes, and only on four groups.",
+   "note": "Table VIIIb and finding 1 below count five groups that tolerate noise of sd 0.05: the body's own three, the compass, the route, the arcs and the shell's nearness. Noise of 0.1 is tolerated too, on the arcs and the shell's nearness."
+  },
+  {
+   "find": "60% more than chance.",
+   "note": "Chance would pick 128 of the 512 parents on both seeds (25% of 512); 198 is 1.55 times 128, about 55% more than chance, not 60%."
+  },
+  {
+   "find": "already bought 44% more of them a day.",
+   "note": "Pull request #5 took 44% off a generation's time on the bench (160 to 194 s became 90 to 108 s). A generation in 0.56 of the time makes 1 ÷ 0.56 ≈ 1.79 times as many a day: about 79% more, not 44%."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "*Diagram 5.",
+   "done": "the lock, and five weeks of training",
+   "next": "the net, attention and the worlds",
+   "icon": "brain"
+  },
+  {
+   "after": "*Table I.",
+   "done": "the report in eight lines",
+   "next": "the goal, and how to read it",
+   "icon": "target"
+  },
+  {
+   "after": "*Fig. 3.",
+   "done": "the ladder and its elections",
+   "next": "why the floors hold it still",
+   "icon": "shield"
+  },
+  {
+   "after": "*Diagram 22.",
+   "done": "locking the generation",
+   "next": "locking the senses",
+   "icon": "lock"
+  },
+  {
+   "after": "*Diagram 24.",
+   "done": "what stands in the way",
+   "next": "two senses to decide, then the advice",
+   "icon": "flag"
+  },
+  {
+   "after": "*Diagram 30.",
+   "done": "one generation and the 24 tests",
+   "next": "five weeks of training in numbers",
+   "icon": "chart"
+  },
+  {
+   "after": "*Diagram 35.",
+   "done": "what the training curves say",
+   "next": "how and when the net adapts",
+   "icon": "clock"
+  },
+  {
+   "after": "*Diagram 42.",
+   "done": "the net, its gate and its senses",
+   "next": "the loops around the net",
+   "icon": "loop"
+  },
+  {
+   "after": "*Diagram 48.",
+   "done": "the rays, the body and the slot",
+   "next": "the computed senses: route, arcs, whiskers",
+   "icon": "map"
+  },
+  {
+   "after": "*Diagram 60.",
+   "done": "switches, and a memory of two bits",
+   "next": "what the weights' sizes can say",
+   "icon": "scale"
+  },
+  {
+   "after": "*Diagram 71.",
+   "done": "every sense was added at zero",
+   "next": "attention, added the same way",
+   "icon": "net"
+  },
+  {
+   "after": "*Diagram 77.",
+   "done": "attention's weights come from the data",
+   "next": "why DeepSeek's latent fits crucible",
+   "icon": "ram"
+  },
+  {
+   "after": "*Diagram 81.",
+   "done": "the designs and two evolved agents",
+   "next": "ATTEND's equations, step by step",
+   "icon": "code"
+  },
+  {
+   "after": "*Diagram 88.",
+   "done": "the fleet, one brain, the homes",
+   "next": "inside the brain: tokens and memory",
+   "icon": "brain"
+  },
+  {
+   "after": "*Diagram 93.",
+   "done": "the memory of recent moments",
+   "next": "recon drones as eyes",
+   "icon": "camera"
+  },
+  {
+   "after": "*Table VIIIb.",
+   "done": "ten groups, ten errors each",
+   "next": "what the losses say",
+   "icon": "list"
+  },
+  {
+   "after": "*Diagram 101.",
+   "done": "every run already has its own world",
+   "next": "three changes, in order of cost",
+   "icon": "globe"
+  },
+  {
+   "after": "*Diagram 104.",
+   "done": "attend.py, the answer key",
+   "next": "the build, step by step",
+   "icon": "wrench"
+  },
+  {
+   "after": "*Diagram 111.",
+   "done": "the start: M0083 expanded",
+   "next": "mutation, the tests, the risks",
+   "icon": "dice"
+  },
+  {
+   "after": "*Table XIIb.",
+   "done": "the card's three tests",
+   "next": "what the extra third costs",
+   "icon": "gpu"
+  },
+  {
+   "after": "*Table XIII.",
+   "done": "the plan, task by task",
+   "next": "how the chart is scheduled",
+   "icon": "clock"
+  }
+ ],
+ "update": "Later the same evening, between 19:53 and 20:00 on 4 December, Paul settled what Section XVII left open: treadcore's pull requests #6, #7 and #8 were merged, and boburner's queued NEAR segments 2332 to 2336 were dropped (\"Drop them, start ATTEND\"), so the trial's first segment, 2337, started at 19:54 on its pin, attend-1. M6 was run by hand on saskatchewan's card instead of on an island: over 200 generations, common dice did not make better parents. On the morning of 5 December, the trial's first four segments read 0.811, 0.805, 0.809 and 0.802 on the gauntlet, flat to falling, under M0083's 0.843. On 5 December (D14), copies of an island trained on C7 alone climbed from 0.457 to 0.63 and stopped, and on T3 alone from 0.828 to 0.867: today's shape can hold both, since M0083 plays them in it, but this population does not find M0083's way through them. The read at equal generations is still due about 21 December, and the gate on 22 December. The one-net plan Section XII cites, docs/one-net-plan.md, was folded whole into docs/plan.md (Section 3B) at 18:45 on 4 December. All of it is told in docs/plan.md (D7, D8, T1, N2 and D14) and in *The Net, Explained* (7 December 2026)."
+}

@@ -1,0 +1,737 @@
+[
+ {
+  "after": "This edition adds:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the second edition added",
+    "caption": "The second edition added an overview, the training, the build and a plan with its Gantt chart.",
+    "panels": [
+     {
+      "icon": "book",
+      "label": "Overview, plain words"
+     },
+     {
+      "icon": "chart",
+      "label": "V: the training"
+     },
+     {
+      "icon": "wrench",
+      "label": "XV: the build"
+     },
+     {
+      "icon": "clock",
+      "label": "XVI: a Gantt plan"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The third edition adds:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the third edition added",
+    "caption": "The third edition added a diagram beside nearly every paragraph, the sensors, the grown matrix and attend.py.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "A diagram a paragraph"
+     },
+     {
+      "icon": "target",
+      "label": "VII: the sensors"
+     },
+     {
+      "icon": "net",
+      "label": "IX: the matrix grown"
+     },
+     {
+      "icon": "code",
+      "label": "attend.py, tested"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The newest brain to earn a milestone is M0083",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why M0083 still stands",
+    "caption": "Since 30 November, 282 challengers were refused: they beat M0083 in a straight fight, but each has forgotten C7 and T3.",
+    "panels": [
+     {
+      "icon": "crown",
+      "label": "M0083 since 30 November"
+     },
+     {
+      "icon": "people",
+      "label": "282 challengers refused"
+     },
+     {
+      "icon": "trophy",
+      "label": "They win the duel"
+     },
+     {
+      "icon": "cross",
+      "label": "They lose C7, T3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "We covered one group of gauges at a time",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The first census, plainly",
+    "caption": "One group of gauges covered at a time, the gauntlet played again on the same dice; the whiskers cost nothing.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Cover one group"
+     },
+     {
+      "icon": "dice",
+      "label": "Same dice again"
+     },
+     {
+      "icon": "chart",
+      "label": "Body, memories, rays matter"
+     },
+     {
+      "icon": "check",
+      "label": "Whiskers cost nothing"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The body group (24–31) holds more than the body.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Share lost, a group away",
+    "caption": "The first census: what M0083 loses with its body group, its memories or its compass taken away.",
+    "unit": "share lost",
+    "bars": [
+     {
+      "label": "body group",
+      "value": 0.34
+     },
+     {
+      "label": "memories",
+      "value": 0.18
+     },
+     {
+      "label": "compass, zeroed",
+      "value": 0.093
+     },
+     {
+      "label": "compass, masked",
+      "value": 0.083
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The challenger leans on no single group as the anchor does.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Anchor and challenger, groups away",
+    "caption": "N1: the challenger leans on no single group as the anchor does; only its arcs matter more.",
+    "unit": "share lost",
+    "bars": [
+     {
+      "label": "anchor: own body",
+      "value": 0.216
+     },
+     {
+      "label": "challenger: own body",
+      "value": 0.061
+     },
+     {
+      "label": "anchor: memory",
+      "value": 0.183
+     },
+     {
+      "label": "challenger: memory",
+      "value": 0.042
+     },
+     {
+      "label": "challenger: arcs",
+      "value": 0.124
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "We fed the anchor readings that were a little wrong",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "E2, in plain words",
+    "caption": "Readings a little wrong: the anchor tolerates almost none, too big or too small hurts most, and T3 and C7 fail.",
+    "panels": [
+     {
+      "icon": "wave",
+      "label": "Readings a little wrong"
+     },
+     {
+      "icon": "cross",
+      "label": "Almost none tolerated"
+     },
+     {
+      "icon": "scale",
+      "label": "Wrong size hurts most"
+     },
+     {
+      "icon": "flag",
+      "label": "T3 and C7 fail"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Each of the ten groups was given each of the ten errors",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How E2 was run",
+    "caption": "E2: ten groups of senses, ten errors each, 100 variants in five benches, on the anchor's own dice.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "10 groups, 10 errors"
+     },
+     {
+      "icon": "gpu",
+      "label": "100 variants, 5 benches"
+     },
+     {
+      "icon": "target",
+      "label": "24 files, 256 runs"
+     },
+     {
+      "icon": "dice",
+      "label": "The anchor's own dice"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Almost no error is tolerated.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "E2's 100 variants",
+    "caption": "E2's tally: 84 errors cost the anchor, 15 are within two standard errors, and one helped.",
+    "unit": "of 100",
+    "bars": [
+     {
+      "label": "cost it",
+      "value": 84
+     },
+     {
+      "label": "within 2 se",
+      "value": 15
+     },
+     {
+      "label": "helped",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The net is saturated (Section VIII",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why calibration costs",
+    "caption": "A saturated net reads levels: a reading 50% off moves units across their switching points.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "Units are switches"
+     },
+     {
+      "icon": "scale",
+      "label": "50% off crosses them"
+     },
+     {
+      "icon": "check",
+      "label": "Parity to 1e-5"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Late costs less than wrong",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "What late readings cost",
+    "caption": "Late readings: ten steps cost the pillbox rays, the compass and the slot most; one step costs the slot 0.011.",
+    "unit": "share lost",
+    "bars": [
+     {
+      "label": "pillbox rays, 10",
+      "value": 0.053
+     },
+     {
+      "label": "compass, 10",
+      "value": 0.045
+     },
+     {
+      "label": "slot, 10",
+      "value": 0.041
+     },
+     {
+      "label": "slot, 1",
+      "value": 0.011
+     },
+     {
+      "label": "memory, 1",
+      "value": 0.003
+     }
+    ],
+    "note": "Steps late: 10 or 1; a step is 0.1 s. The body, one step late: 0.0015."
+   },
+   {
+    "kind": "story",
+    "title": "The arcs' zeros, checked",
+    "caption": "The arcs' zeros were checked first: the switch is sound, the net reacts, and the gauntlet hardly uses the arcs.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "The switch is sound"
+     },
+     {
+      "icon": "eye",
+      "label": "The net reacts"
+     },
+     {
+      "icon": "map",
+      "label": "Gauntlet: arcs read 1.0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The shell's nearness (input 30) reads the same way.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The shell's nearness",
+    "caption": "The shell's nearness is zero with no shell near, so scaled or late it costs nothing; shifted or noised, it costs.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "0 with no shell"
+     },
+     {
+      "icon": "clock",
+      "label": "Scaled or late: nothing"
+     },
+     {
+      "icon": "wave",
+      "label": "Shifted or noised: costs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "So the anchor reads its arcs mostly as a constant.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The arcs: wrong, not late",
+    "caption": "The arcs: scaled to half they cost 0.066 and shifted 0.0067; late by one, three or ten steps, nothing.",
+    "unit": "share lost",
+    "bars": [
+     {
+      "label": "scaled to half",
+      "value": 0.066
+     },
+     {
+      "label": "late 1 to 10 steps",
+      "value": 0
+     }
+    ],
+    "note": "Shifted by +0.2, the arcs cost 0.0067."
+   }
+  ]
+ },
+ {
+  "after": "**A little noise on the memory helps T2, and only T2.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Memory noise, asked again",
+    "caption": "The memory's small noise, asked again by hand on a second card, a new seed and four times the runs.",
+    "panels": [
+     {
+      "icon": "wave",
+      "label": "e2-5: noise helped"
+     },
+     {
+      "icon": "gpu",
+      "label": "RTX 4060 Ti"
+     },
+     {
+      "icon": "dice",
+      "label": "Seed 20261205"
+     },
+     {
+      "icon": "target",
+      "label": "1,024 runs a file"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The gain is real but small,**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Runs only one side won",
+    "caption": "Memory noise on saskatchewan's card: at 0.05 the noisy anchor wins more runs; at 0.1 it loses 694.",
+    "unit": "runs",
+    "bars": [
+     {
+      "label": "anchor only, 0.05",
+      "value": 15
+     },
+     {
+      "label": "noisy only, 0.05",
+      "value": 37
+     },
+     {
+      "label": "anchor only, 0.1",
+      "value": 694
+     },
+     {
+      "label": "noisy only, 0.1",
+      "value": 42
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What E2 means for the plan.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What E2 means",
+    "caption": "E2's lesson: a net trained on exact senses is brittle; E5 draws the errors in training, and until then a sense change is a net change.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Trained on exact senses"
+     },
+     {
+      "icon": "cross",
+      "label": "Brittle to calibration"
+     },
+     {
+      "icon": "dice",
+      "label": "E5: errors in training"
+     },
+     {
+      "icon": "wrench",
+      "label": "Until then, test changes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "We scored the same 2,048 tanks twice",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Scored twice, compared",
+    "caption": "The same 2,048 tanks scored on two sets of dice: today the rankings share nothing; with the same dice they agree in part.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Two sets of dice"
+     },
+     {
+      "icon": "list",
+      "label": "Two rankings compared"
+     },
+     {
+      "icon": "cross",
+      "label": "Today: nothing shared"
+     },
+     {
+      "icon": "check",
+      "label": "Same dice: some agreement"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Today, selection picks parents as a coin would.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Selection, as measured",
+    "caption": "M5: near copies are ranked by their dice; common dice make the rankings agree in part; M6 would try it for a week.",
+    "panels": [
+     {
+      "icon": "dna",
+      "label": "Near copies"
+     },
+     {
+      "icon": "dice",
+      "label": "The dice decide"
+     },
+     {
+      "icon": "scale",
+      "label": "Common dice: 0.454"
+     },
+     {
+      "icon": "gpu",
+      "label": "M6: a week"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "You asked for parallel universes",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every game, its own board",
+    "caption": "Every game of a generation has its own board; only the films share one; the same opponents for all would be fairer.",
+    "panels": [
+     {
+      "icon": "globe",
+      "label": "524,288 boards a generation"
+     },
+     {
+      "icon": "film",
+      "label": "Films share one board"
+     },
+     {
+      "icon": "dice",
+      "label": "Different foes, different boards"
+     },
+     {
+      "icon": "scale",
+      "label": "Same ones: fairer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The extra third is mostly the heads' work",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the extra third goes",
+    "caption": "ATTEND's extra third: the heads' work and a few more spills, at the same 128 registers; so the trial compares at equal generations.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "128 registers, as before"
+     },
+     {
+      "icon": "ram",
+      "label": "A few more spills"
+     },
+     {
+      "icon": "clock",
+      "label": "1.37 times a generation"
+     },
+     {
+      "icon": "scale",
+      "label": "Equal generations compared"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Two more benches the same evening proved",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two more benches",
+    "caption": "Two more benches: the clamped temperatures change nothing, and the branch with ATTEND off costs nothing.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "attend-2, clamped"
+     },
+     {
+      "icon": "check",
+      "label": "Same as attend-1"
+     },
+     {
+      "icon": "power",
+      "label": "attend-off-1"
+     },
+     {
+      "icon": "check",
+      "label": "Costs nothing"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The trial's own segments start after boburner's",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "When the trial starts",
+    "caption": "The trial waits behind six queued NEAR segments; its pin is made when its first segment is planned.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "Six NEAR segments first"
+     },
+     {
+      "icon": "pin",
+      "label": "Pin made when planned"
+     },
+     {
+      "icon": "clock",
+      "label": "Not yet at 18:30"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A decision takes no time.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A decision on the chart",
+    "caption": "A decision takes no time; it is drawn on the first day it can be made.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Paul decides"
+     },
+     {
+      "icon": "clock",
+      "label": "It takes no time"
+     },
+     {
+      "icon": "flag",
+      "label": "Drawn its first day"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The fourth edition, the evening of 4 December",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The fourth edition",
+    "caption": "The fourth edition added E2 in full, the memory's noise asked again, selection's reliability and two more benches.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "E2: ten by ten"
+     },
+     {
+      "icon": "wave",
+      "label": "Memory noise again"
+     },
+     {
+      "icon": "dice",
+      "label": "M5: picking parents"
+     },
+     {
+      "icon": "gpu",
+      "label": "Two more benches"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The first results, the same afternoon",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The first results",
+    "caption": "The first results: the two censuses, ATTEND on the card, and the gate moved to 22 December.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Second census"
+     },
+     {
+      "icon": "chart",
+      "label": "First census"
+     },
+     {
+      "icon": "gpu",
+      "label": "ATTEND on the card"
+     },
+     {
+      "icon": "flag",
+      "label": "Gate: 22 December"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The third edition:",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The third edition",
+    "caption": "The third edition: a diagram for each paragraph, the matrix grown so ATTEND starts as M0083, and moments that hold decisions.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "A diagram each"
+     },
+     {
+      "icon": "net",
+      "label": "The matrix grown"
+     },
+     {
+      "icon": "check",
+      "label": "Starts as M0083"
+     },
+     {
+      "icon": "loop",
+      "label": "Moments hold decisions"
+     }
+    ]
+   }
+  ]
+ }
+]
