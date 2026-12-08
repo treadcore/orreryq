@@ -158,7 +158,7 @@ def pace(vid):
 
 
 LEAD, TAIL = 0.25, 0.5          # a block has arrived at the reading line before it is read; a breath after it
-SAID = [(r"\bv(\d+(?:\.\d+)+)-[0-9a-f]{6,40}\b", r"version \1"), (r"\bv(?=\d+\.\d)", "version "), (r"\b([A-Z]\w*_\w+|[A-Z]|\))\s+x\s+(?=[A-Za-z(\d])", r"\1 times "), (r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^\s().,;:]|\([^\s()]*\))", ""), (r"\s*,\s*(?=\.(?!\.))", ""), (r"\u00a7\s*", "Section "), (r"\bA\*", "A star"), (r"\u00b2", " squared"), (r"\u00b3", " cubed"), (r"(?<=[\w\u2080-\u2089)])\s+>\s+(?=[\w(])", " is more than "), (r"(?<=[\w\u2080-\u2089)])\s+<\s+(?=[\w(])", " is less than "), (r"(?<=[\w.%)])[*\u2020\u2021]+(?!\w)", ""), (r"(^|\s)[*\u2020\u2021]+(?=\s)", r"\1"), (r"(?<=\s)@(?=[\s:,.])", "at"),                                   # a link first, before its = and / are said
+SAID = [(r"(=\s*[A-Za-z\u0370-\u03ff][\w.]*)/(?=[A-Za-z(\u0370-\u03ff])", r"\1 over "), (r"(?<=[A-Za-z])/\s*\u00b0C\b", " per degree Celsius"), (r"\u00b0C/h\b", "degrees Celsius an hour"), (r"\bper \u00b0C\b", "per degree Celsius"), (r"\bMJ\b", "megajoules"), (r"(?<![\d.,])1 h\b", "1 hour"), (r"(?<=\d) h\b", " hours"), (r"\bkJ\b", "kilojoules"), (r"\bv(\d+(?:\.\d+)+)-[0-9a-f]{6,40}\b", r"version \1"), (r"\bv(?=\d+\.\d)", "version "), (r"\b([A-Z]\w*_\w+|[A-Z]|\))\s+x\s+(?=[A-Za-z(\d])", r"\1 times "), (r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^\s().,;:]|\([^\s()]*\))", ""), (r"\s*,\s*(?=\.(?!\.))", ""), (r"\u00a7\s*", "Section "), (r"\bA\*", "A star"), (r"\u00b2", " squared"), (r"\u00b3", " cubed"), (r"(?<=[\w\u2080-\u2089)])\s+>\s+(?=[\w(])", " is more than "), (r"(?<=[\w\u2080-\u2089)])\s+<\s+(?=[\w(])", " is less than "), (r"(?<=[\w.%)])[*\u2020\u2021]+(?!\w)", ""), (r"(^|\s)[*\u2020\u2021]+(?=\s)", r"\1"), (r"(?<=\s)@(?=[\s:,.])", "at"),                                   # a link first, before its = and / are said
         (r"\[(\d+)\] and \[(\d+)\]", r"sources \1 and \2"), (r"\b(of|in|from|see|by|with|per) \[(\d+)\]", r"\1 source \2"),         # "[1] and [2] give different dates"
         (r"\s*>=\s*", " is at least "), (r"\s*<=\s*", " is at most "), (r"\s*!=\s*", " is not "), (r"\s*==\s*", " equals "), (r"((?<![A-Za-z])[A-Za-z]|\d|\))\s*>\s*(?=[\d.\u2212-])", r"\1 is more than "), (r"((?<![A-Za-z])[A-Za-z]|\d|\))\s*<\s*(?=[\d.\u2212-])", r"\1 is less than "), (r"(?<![\w<>-])>\s*(?=[\d.])", "more than "), (r"(?<![\w<>-])<\s*(?=[\d.])", "less than "),
         (r"(?<=[A-Za-z_)\]])\[(\d+)\]", r" \1"),                # c[3]: an index, written against its name, is said
@@ -197,7 +197,7 @@ SAID = [(r"\bv(\d+(?:\.\d+)+)-[0-9a-f]{6,40}\b", r"version \1"), (r"\bv(?=\d+\.\
         (r"https?://[^\s)]+", ""), (r"\s*\(\s*[,;.]?\s*\)", ""),
         (r"(?<=[\w)])\^\(([^()]+)\)", r" to the \1"), (r"(?<=[\w)])\^(-?[\w.]+)", r" to the \1"), (r"(?<=\d)/(?=\()", " over "),                 # 2^18: "2 to the 18" (r"~/", ""), (r"(?<!\w)--(?=\w)", ""),
         (r"(?<=\w)/(?=[\w.])", " "),                                    # tools/voice/run: "tools voice run"
-        (r"(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b", r" dot \1")]
+        (r"(?<=\w)\.(py|rs|cu|md|json|html|sh|tsv|toml|lock|mp4|wav|png|svg|txt|vtt|srt|yml|yaml)\b", r" dot \1"), (r"\s+([,;:])", r"\1")]
 
 
 DASH = re.compile(r"^[\s\-\u2010-\u2015\u2212]*$")   # a cell of only a dash says "nothing here": skipped

@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 53 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 33 read-alongs are made, 30.8 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 55 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 33 read-alongs are made, 30.8 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 53 in the form, 33 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 55 in the form, 33 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -44,8 +44,8 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-19 | [The Orrery Q Process](orreryq-lab-report.html) | Start here | not yet | not yet |  |
 | 2026-11-18 | [The Same Application Tomorrow](local-signing-lab-report.html) | The app | not yet | not yet |  |
 | 2026-11-18 | [Keeping the Room](hearth-regulation-lab-report.html) | The house | not yet | not yet |  |
-| 2026-11-17 | [The Room Turns: A Step of 428 W](hearth-response-lab-report.html) | The house | not yet | not yet |  |
-| 2026-11-16 | [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html) | The house | not yet | not yet |  |
+| 2026-11-17 | [The Room Turns: A Step of 428 W](hearth-response-lab-report.html) | The house | given | being made |  |
+| 2026-11-16 | [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html) | The house | given | being made |  |
 | 2026-11-15 | [Why the Queue Turned Orange](orange-queue-lab-report.html) | The fleet | given | being made |  |
 | 2026-11-15 | [The Fleet as the Hearth](hearth-lab-report.html) | The house | given | being made |  |
 | 2026-11-13 | [Where the Fleet's Seeds Went](seeds-lab-report.html) | The brain | given | being made |  |
@@ -293,8 +293,8 @@ The fleet as the house's heater: the hearth controller, the room's model and the
 3. [Taking the House](house-lab-report.html). Taking the House: Shells on the Road, the Guard Fought First, a Watchdog on the Gate, and a Fleet That Changes Version. Video: not yet.
 4. [The Soak](hearth-soak-lab-report.html). The Soak: Full Tilt's Hot Day, Last Night's Cooling and This Morning's Recovery, and the House's Heat Capacity Asked Again for the Hours. Video: not yet.
 5. [The Fleet as the Hearth](hearth-lab-report.html). Why a fleet of computers is the house's heater, why the mesh radios on the desk could not read the room, and what each CPU's time constant says. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html), [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html). Video: being made.
-6. [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html). How a controller turns the room's thermometers, a target and the airport's air into one paused lane or powered-off machine at a time, and what one cooling evening says about the house. Watch first: [The Fleet as the Hearth](hearth-lab-report.html), [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html). Video: not yet.
-7. [The Room Turns: A Step of 428 W](hearth-response-lab-report.html). How two machines switched on turned a cooling room around, what that step says of the house's heat capacity and loss, and which disks and CPUs felt it. Watch first: [The Fleet as the Hearth](hearth-lab-report.html), [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html). Video: not yet.
+6. [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html). How a controller turns the room's thermometers, a target and the airport's air into one paused lane or powered-off machine at a time, and what one cooling evening says about the house. Watch first: [The Fleet as the Hearth](hearth-lab-report.html), [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html). Video: being made.
+7. [The Room Turns: A Step of 428 W](hearth-response-lab-report.html). How two machines switched on turned a cooling room around, what that step says of the house's heat capacity and loss, and which disks and CPUs felt it. Watch first: [The Fleet as the Hearth](hearth-lab-report.html), [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html). Video: being made.
 
 ### The films and the reports
 
@@ -446,8 +446,8 @@ Each report comes after every report it names as *watch first*; among those free
 | 95 | [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html) | The machines | orrery | 2026-11-07 | 90, 91, 94 | 42:50 |
 | 96 | [Every Part's Firmware Across the Fleet](firmware-lab-report.html) | The machines | orrery | 2026-11-08 | 95, 94, 83 | 1:18:32 |
 | 97 | [The Fleet as the Hearth](hearth-lab-report.html) | The house | orrery | 2026-11-15 | 82, 85 | being made |
-| 98 | [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html) | The house | orrery | 2026-11-16 | 97, 85 | not yet |
-| 99 | [The Room Turns: A Step of 428 W](hearth-response-lab-report.html) | The house | orrery | 2026-11-17 | 97, 98 | not yet |
+| 98 | [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html) | The house | orrery | 2026-11-16 | 97, 85 | being made |
+| 99 | [The Room Turns: A Step of 428 W](hearth-response-lab-report.html) | The house | orrery | 2026-11-17 | 97, 98 | being made |
 | 100 | [Two Machines Called Saskatchewan](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
 | 101 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md) | Copal Linux | copal | 2026-11-30 |  | not yet |
 | 102 | [Giving Hyprland the Host's GPU on Alpine](https://github.com/copallinux/copal/blob/main/docs/virgl-hyprland-lab-report.md) | Copal Linux | copal | 2026-11-30 |  | not yet |

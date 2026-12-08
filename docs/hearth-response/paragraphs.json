@@ -1,0 +1,570 @@
+[
+ {
+  "after": "C = ΔP / Δ(dT/dt)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A step: only P moves",
+    "caption": "Just after a step, before the room has moved, only P has changed, so the change in the room's slope gives C directly.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "A sudden, lasting change"
+     },
+     {
+      "icon": "clock",
+      "label": "Before the room moves"
+     },
+     {
+      "icon": "chart",
+      "label": "The slope changes"
+     },
+     {
+      "icon": "scale",
+      "label": "That gives C"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The probes.** Two thermometers, each inside",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The room's two probes",
+    "caption": "Two thermometers, each inside a Geiger counter's case, both on saskatchewan, read in tenths; the room is their mean.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "In Geiger counters"
+     },
+     {
+      "icon": "server",
+      "label": "On saskatchewan"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Tenths of a degree"
+     },
+     {
+      "icon": "list",
+      "label": "Their mean: the room"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A drive's thermometer** reads in whole degrees.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A drive's thermometer",
+    "caption": "A drive reads in whole degrees; a machine's disks are averaged, always the same disks, so the mean moves in fractions.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Whole degrees"
+     },
+     {
+      "icon": "list",
+      "label": "Same disks, averaged"
+     },
+     {
+      "icon": "chart",
+      "label": "Mean moves in fractions"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The fleet's watts are a model of each box",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Watts from a model",
+    "caption": "The fleet's watts are a model of each box; bosporus and jaguaribe have no energy counter, so theirs are an idle figure plus a busy share.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "A model of each box"
+     },
+     {
+      "icon": "cross",
+      "label": "No energy counter"
+     },
+     {
+      "icon": "gear",
+      "label": "Idle plus busy share"
+     },
+     {
+      "icon": "scale",
+      "label": "Figures scale with it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The room turned. The delay is not all the room's",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why the turn came late",
+    "caption": "The delay is not all the room's: the probes are inside cases, on one machine, some distance away, and the two machines idled 52 minutes.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "Probes inside cases"
+     },
+     {
+      "icon": "map",
+      "label": "Some distance away"
+     },
+     {
+      "icon": "clock",
+      "label": "52 minutes idle"
+     },
+     {
+      "icon": "chart",
+      "label": "About an hour late"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Both probes show the turn",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two probes, four spikes",
+    "caption": "Both probes show the turn, 0.8 °C apart; probe C2EA also shows four spikes of about a degree, unexplained and left in.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Both show the turn"
+     },
+     {
+      "icon": "thermometer",
+      "label": "0.8 °C apart"
+     },
+     {
+      "icon": "lightning",
+      "label": "C2EA: four spikes"
+     },
+     {
+      "icon": "search",
+      "label": "Unexplained, left in"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "C = 428 W / (0.46 °C / 3600 s) = 3.4 MJ/°C",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The slopes, worked out",
+    "caption": "By equation (2): 428 watts over a change in slope of 0.46 °C an hour gives 3.4 megajoules a degree.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "+428 W"
+     },
+     {
+      "icon": "chart",
+      "label": "Slope up 0.46 °C/h"
+     },
+     {
+      "icon": "scale",
+      "label": "C = 3.4 MJ/°C"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "For scale, the air of a room of 50 m³",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "More than the air",
+    "caption": "The air of a 50 m³ room holds 0.06 MJ/°C; the room that answers is sixty to eighty times that, with its walls, floor and furniture.",
+    "panels": [
+     {
+      "icon": "wave",
+      "label": "The air: 0.06 MJ/°C"
+     },
+     {
+      "icon": "house",
+      "label": "Sixty to eighty times"
+     },
+     {
+      "icon": "box",
+      "label": "Walls, floor, furniture"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**C holds still.**",
+  "diagrams": [
+   {
+    "kind": "line",
+    "title": "C as UA is held",
+    "caption": "C holds still: from UA 60 to UA 150 it stays between 3.8 and 4.9 MJ/°C, and agrees with the slopes.",
+    "x_label": "UA held, W/°C",
+    "y_label": "C, MJ/°C",
+    "series": [
+     {
+      "label": "C",
+      "points": [
+       [
+        40,
+        4.8
+       ],
+       [
+        60,
+        4.0
+       ],
+       [
+        80,
+        3.8
+       ],
+       [
+        100,
+        3.9
+       ],
+       [
+        125,
+        4.3
+       ],
+       [
+        150,
+        4.9
+       ],
+       [
+        200,
+        6.4
+       ],
+       [
+        300,
+        10.7
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "Unseen heat as UA rises",
+    "caption": "UA does not hold: each higher UA is paid for by a higher P0, about 180 W for every 10 W/°C.",
+    "x_label": "UA held, W/°C",
+    "y_label": "P0, W",
+    "series": [
+     {
+      "label": "P0",
+      "points": [
+       [
+        40,
+        -192
+       ],
+       [
+        60,
+        190
+       ],
+       [
+        80,
+        558
+       ],
+       [
+        100,
+        920
+       ],
+       [
+        125,
+        1367
+       ],
+       [
+        150,
+        1811
+       ],
+       [
+        200,
+        2688
+       ],
+       [
+        300,
+        4412
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A P0 of 1.3 kW is too much",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Heat the house gives back",
+    "caption": "Some of the 1.3 kW is the house itself: heated until the 16th, its walls give that back, and as it fades the fitted UA will fall.",
+    "panels": [
+     {
+      "icon": "flame",
+      "label": "Heated until the 16th"
+     },
+     {
+      "icon": "house",
+      "label": "Walls give it back"
+     },
+     {
+      "icon": "clock",
+      "label": "Fades over days"
+     },
+     {
+      "icon": "chart",
+      "label": "Fitted UA will fall"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The fit was made again on the hours before the step alone",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The night's fit, then the step",
+    "caption": "Fitted before the step alone, the balance missed its own hours by 0.11 °C and the hours after by 1.93 °C.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "the night it fitted",
+      "value": 0.11
+     },
+     {
+      "label": "the hours after",
+      "value": 1.93
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "These hold the outside at 8 °C",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Hold the step that long",
+    "caption": "With the outside held at 8 °C, the two fits part by two degrees only after a day and a half, so the step must be held that long.",
+    "panels": [
+     {
+      "icon": "snow",
+      "label": "Outside held at 8 °C"
+     },
+     {
+      "icon": "check",
+      "label": "Agree for 12 hours"
+     },
+     {
+      "icon": "scale",
+      "label": "Part by 2 °C at 36 h"
+     },
+     {
+      "icon": "clock",
+      "label": "Hold the step"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "So three clocks are running",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three clocks, far apart",
+    "caption": "Three clocks are running: the die in a minute, the drive in half an hour, the room in ten to twenty hours.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "The die: a minute"
+     },
+     {
+      "icon": "disk",
+      "label": "The drive: half an hour"
+     },
+     {
+      "icon": "house",
+      "label": "The room: 10 to 20 hours"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**saskatchewan's drives follow the room, and closely.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "saskatchewan's drives and the room",
+    "caption": "saskatchewan's seven drives follow the room, with correlations of 0.90 to 0.94 in both stretches, its own watts unchanged.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "disks, night",
+      "value": 0.92
+     },
+     {
+      "label": "NVMe, night",
+      "value": 0.91
+     },
+     {
+      "label": "disks, step",
+      "value": 0.9
+     },
+     {
+      "label": "NVMe, step",
+      "value": 0.94
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**They moved further than the probes after the step:**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Drives moved further than the probes",
+    "caption": "After the step, saskatchewan's drives rose 1.0 to 1.3 °C against the probes' 0.68: a drive in a fan's stream reads the air sooner.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "the probes",
+      "value": 0.68
+     },
+     {
+      "label": "its disks",
+      "value": 1.27
+     },
+     {
+      "label": "its NVMe",
+      "value": 1.04
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**saskatchewan's own step shows the difference",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "saskatchewan's own step",
+    "caption": "When saskatchewan took work at 21:30, its drives rose a degree and more within half an hour; the probes about 0.15 °C.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "21:30: takes work"
+     },
+     {
+      "icon": "disk",
+      "label": "Drives: a degree, more"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Probes:\nabout 0.15 °C"
+     },
+     {
+      "icon": "check",
+      "label": "Not its exhaust"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**No other machine's drives follow the room.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The other machines' drives",
+    "caption": "boburner's disks moved 0.08 °C in the night, calber's not at all, columbia's is flat, and whitewolf's went the other way.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "boburner: 0.08 °C"
+     },
+     {
+      "icon": "cross",
+      "label": "calber: never moved"
+     },
+     {
+      "icon": "disk",
+      "label": "columbia: flat"
+     },
+     {
+      "icon": "search",
+      "label": "whitewolf: other way"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "There are two readings of that",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two readings, not yet chosen",
+    "caption": "Either those machines stand in air the probes do not share, or their fans hold their drives; fan speeds were not examined.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Air not shared?"
+     },
+     {
+      "icon": "fan",
+      "label": "Or fans hold drives?"
+     },
+     {
+      "icon": "search",
+      "label": "Fan speeds not read"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The CPUs of the steady machines are no use",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A CPU reads its own watts",
+    "caption": "A CPU's temperature is its watts first and the room's air a distant second; its correlations with the room run from minus 0.6 to plus 0.5.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "Its watts first"
+     },
+     {
+      "icon": "wave",
+      "label": "Room's air: second"
+     },
+     {
+      "icon": "loop",
+      "label": "Moves with every job"
+     }
+    ]
+   }
+  ]
+ }
+]

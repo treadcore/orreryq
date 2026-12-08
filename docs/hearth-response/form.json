@@ -1,0 +1,1702 @@
+{
+ "name": "hearth-response",
+ "category": "the-house",
+ "series_title": "The Room Turns: A Step of 428 W",
+ "one_line": "How two machines switched on turned a cooling room around, what that step says of the house's heat capacity and loss, and which disks and CPUs felt it.",
+ "prereqs": [
+  "hearth",
+  "hearth-auto"
+ ],
+ "keywords": [
+  "step response",
+  "heat capacity",
+  "heat balance",
+  "time constant",
+  "output-error fit",
+  "Nelder-Mead simplex",
+  "drive temperatures",
+  "CPU temperatures"
+ ],
+ "tldr": "Yes: after the fleet stepped up by 428 W at 06:00 on 17 November, the room reached its lowest, 24.52 °C, at 07:15 and then rose at 0.34 °C an hour. The step puts the house's heat capacity at 3.4 to 4.9 MJ/°C, but does not yet decide its loss per degree.",
+ "question": "Did the room turn around when the fleet's watts stepped up, and what does its answer say about the house?",
+ "summary": "The house's own heating was switched off on the evening of 16 November, and the room fell all night, 26.4 °C to 24.5 °C, with the fleet at about 816 W. At 06:00 on the 17th, jaguaribe and bosporus were switched on, and at 06:52 they were given work: the fleet went to 1,244 W, a step of +428 W. The room's slope went from −0.11 to +0.34 °C an hour; it reached its lowest, 24.52 °C, at 07:15 and stood clear of it 85 minutes after the step began. From the change in slope, the heat capacity is 3.4 MJ/°C, or 4.9 if the outside's rise of 1.6 °C is counted; a fit of the heat balance gives 4.2 MJ/°C, a loss of 121 W/°C, a time constant of 9.7 hours and 1,289 W of other heat. C holds between 3.8 and 4.9 MJ/°C for any loss from 60 to 150 W/°C, but the loss itself is not decided: 100 to 150 W/°C fit within 15% of the best, each higher loss paid for by about 180 W more unseen heat for every 10 W/°C. Beside the room, the CPUs of the two stepped machines answered within a minute, their disks in about half an hour, and the room over hours; of the drives in machines that did not make the step, only saskatchewan's seven follow the room, with correlations of 0.90 to 0.94.",
+ "passes": [
+  {
+   "text": "Our house had its own heater turned off. Its only heater was a group of computers: when they work hard they get warm, and their warmth keeps the room cozy, like a campfire. All night the room got a little colder every hour. In the morning, Paul switched on two more computers and gave them work, like putting two more logs on the fire. For a while nothing seemed to change. Then the room stopped getting colder and began to get warmer. How quickly it turned tells us how big a sponge for warmth the house is: a big sponge takes a lot of warmth to fill. Little thermometers inside the computers noticed too: the chips felt it almost at once, the disks after a while, and the room slowest of all.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Two more logs on the fire",
+     "caption": "The big picture: the heater is off, the room cools all night, two more computers go on, and the room turns warmer.",
+     "panels": [
+      {
+       "icon": "house",
+       "label": "The heater is off"
+      },
+      {
+       "icon": "snow",
+       "label": "The room cools all night"
+      },
+      {
+       "icon": "computer",
+       "label": "Two more computers on"
+      },
+      {
+       "icon": "flame",
+       "label": "More warmth"
+      },
+      {
+       "icon": "sun",
+       "label": "The room turns warmer"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "How big a sponge is the house?",
+     "caption": "A second picture: warmth goes in, the house soaks it up, and how fast it turns says how big the sponge is.",
+     "panels": [
+      {
+       "icon": "flame",
+       "label": "Warmth goes in"
+      },
+      {
+       "icon": "house",
+       "label": "The house soaks it up"
+      },
+      {
+       "icon": "clock",
+       "label": "How fast it turns"
+      },
+      {
+       "icon": "scale",
+       "label": "How big the sponge"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The house's own heating was switched off on the evening of 16 November, so the fleet of computers was its only heater. Orrery keeps every record this needs: each machine's telemetry every five seconds, with its disk and CPU temperatures; the room, from two probes inside Geiger counters on saskatchewan; and the outside air, from the airport. All night the fleet held near 816 watts and the room fell. At 06:00 Paul switched on jaguaribe and bosporus; at 06:52 he gave them work, and the fleet stood 428 watts higher. A read-only program averaged the record into ten-minute lines, found the step, measured the room's slope before and after, and fitted a model of the room to it. The room reached its lowest at 07:15 and climbed. The step pins down how much heat the room takes to warm a degree; it cannot yet say how fast heat leaks out.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who takes part in the step, and how",
+     "caption": "UML use cases, the outside: Paul makes the step, the fleet heats and records, the airport gives the outside air, and the program reads.",
+     "system": "the room's step response",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "left"
+      },
+      {
+       "id": "air",
+       "label": "SeaTac's weather",
+       "side": "right"
+      },
+      {
+       "id": "prog",
+       "label": "hearth-response.py",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "on",
+       "label": "Switch two machines on"
+      },
+      {
+       "id": "heat",
+       "label": "Heat the room"
+      },
+      {
+       "id": "rec",
+       "label": "Record watts and heat"
+      },
+      {
+       "id": "out",
+       "label": "Give the outside air"
+      },
+      {
+       "id": "find",
+       "label": "Find the step"
+      },
+      {
+       "id": "fit",
+       "label": "Fit the balance"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "on"
+      ],
+      [
+       "fleet",
+       "heat"
+      ],
+      [
+       "fleet",
+       "rec"
+      ],
+      [
+       "air",
+       "out"
+      ],
+      [
+       "prog",
+       "find"
+      ],
+      [
+       "prog",
+       "fit"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From heating off to the house's figures",
+     "caption": "UML activity, one level in: the night's fall, the step in two stages, the turn, and what the slopes and the fit give.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Heating off, 16 Nov",
+       "kind": "start"
+      },
+      {
+       "id": "fall",
+       "label": "Room falls all night",
+       "sub": "26.4 to 24.5 °C",
+       "kind": "action"
+      },
+      {
+       "id": "on",
+       "label": "06:00: machines on",
+       "sub": "idle",
+       "kind": "action"
+      },
+      {
+       "id": "work",
+       "label": "06:52: given work",
+       "sub": "fleet 1,244 W",
+       "kind": "action"
+      },
+      {
+       "id": "turn",
+       "label": "Room turned?",
+       "kind": "decision"
+      },
+      {
+       "id": "wait",
+       "label": "Wait, read again",
+       "kind": "action"
+      },
+      {
+       "id": "slope",
+       "label": "Slopes give C",
+       "sub": "3.4 to 4.9 MJ/°C",
+       "kind": "action"
+      },
+      {
+       "id": "fit",
+       "label": "Fit: C, not UA",
+       "sub": "C 4.2 MJ/°C",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Read again at a day",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "fall"
+      },
+      {
+       "from": "fall",
+       "to": "on"
+      },
+      {
+       "from": "on",
+       "to": "work"
+      },
+      {
+       "from": "work",
+       "to": "turn"
+      },
+      {
+       "from": "turn",
+       "to": "wait",
+       "label": "not yet"
+      },
+      {
+       "from": "wait",
+       "to": "turn"
+      },
+      {
+       "from": "turn",
+       "to": "slope",
+       "label": "yes, 07:25"
+      },
+      {
+       "from": "slope",
+       "to": "fit"
+      },
+      {
+       "from": "fit",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The room is one lump of heat: C dT / dt = P + P₀ − UA (T − T_out), where T is the mean of the two probes, T_out the outside air, P the fleet's watts, P₀ every other watt the house gets, UA the watts lost per degree of T over T_out, and C the joules that warm the room a degree. Just after a step only P has moved, so C = ΔP / Δ(dT / dt), the step over the change in slope: 428 W / (0.46 °C / 3600 s) = 3.4 MJ/°C, or 4.9 counting the outside's rise of 1.6 °C. The output-error fit runs the balance over 111 ten-minute lines and moves UA, P₀ and the time constant τ = C / UA by simplex search to the least squared miss: UA 121 W/°C, τ 9.7 h, so C = τ × UA = 4.2 MJ/°C, and P₀ 1,289 W. P₀ rises about 180 W per 10 W/°C of UA, so UA is not decided.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The record, the program and what it gives",
+     "caption": "UML components, two levels in: three records feed one read-only program, which fits the balance and writes the figures.",
+     "system": "orrery, on the Mac",
+     "parts": [
+      {
+       "id": "tele",
+       "label": "telemetry",
+       "sub": "5 s, every machine"
+      },
+      {
+       "id": "rad",
+       "label": "radbeeper",
+       "sub": "two probes"
+      },
+      {
+       "id": "air",
+       "label": "SeaTac",
+       "sub": "outside air"
+      },
+      {
+       "id": "pow",
+       "label": "power.json",
+       "sub": "box models"
+      },
+      {
+       "id": "prog",
+       "label": "hearth-response.py",
+       "sub": "10-minute lines, fit"
+      },
+      {
+       "id": "out",
+       "label": "response.json",
+       "sub": "C, UA, τ, P₀"
+      }
+     ],
+     "links": [
+      {
+       "from": "tele",
+       "to": "prog",
+       "label": "disks, CPUs"
+      },
+      {
+       "from": "rad",
+       "to": "prog",
+       "label": "T"
+      },
+      {
+       "from": "air",
+       "to": "prog",
+       "label": "T_out"
+      },
+      {
+       "from": "pow",
+       "to": "prog",
+       "label": "P"
+      },
+      {
+       "from": "prog",
+       "to": "out"
+      }
+     ],
+     "formulas": [
+      [
+       "C dT / dt = P + P₀ − UA (T − T_out)",
+       "the one-lump balance, equation (1)"
+      ],
+      [
+       "C = ΔP / Δ(dT / dt)",
+       "heat capacity from the step, equation (2)"
+      ],
+      [
+       "τ = C / UA",
+       "the time constant"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The step, message by message",
+     "caption": "UML sequence, the innermost level: two stages of the step, the room's lowest and its turn, and the figures read at 09:25.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "two",
+       "label": "jaguaribe, bosporus"
+      },
+      {
+       "id": "room",
+       "label": "the room's probes"
+      },
+      {
+       "id": "prog",
+       "label": "hearth-response.py"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "two",
+       "label": "06:00: switch on"
+      },
+      {
+       "from": "two",
+       "to": "room",
+       "label": "idle: +260 W"
+      },
+      {
+       "from": "paul",
+       "to": "two",
+       "label": "06:52: add to queue"
+      },
+      {
+       "from": "two",
+       "to": "room",
+       "label": "+428 W in all"
+      },
+      {
+       "from": "room",
+       "to": "prog",
+       "label": "07:15: lowest, 24.52 °C"
+      },
+      {
+       "from": "room",
+       "to": "prog",
+       "label": "07:25: clear by 0.1 °C"
+      },
+      {
+       "from": "prog",
+       "to": "paul",
+       "label": "09:25: C 3.4 to 4.9 MJ/°C",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "slope: −0.11 → +0.34 °C an hour",
+       "the room, before and after the step"
+      ],
+      [
+       "C = 428 W / (0.46 °C / 3600 s)",
+       "= 3.4 MJ/°C from the slopes"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything is from records already kept, from 15:05 on 16 November to 09:25 on 17 November: each machine's five-second telemetry on the Mac, with its disk and CPU temperatures; radbeeper's reading of the two probes; and the airport's observations of the outside air. The fleet's watts are a model of each box, not a meter's reading. A read-only program averaged the record into ten-minute lines, found the step as the boundary with the largest lasting change in watts, took the room's slopes by least squares, and fitted the heat balance by simulating the room and minimizing the squared miss with a simplex search from nine starting points; it then made the fit again with UA held at each of eight values. It was run once, at 09:25, 3 hours 25 minutes after the step began.",
+  "table": {
+   "head": [
+    "Measurement",
+    "Value"
+   ],
+   "rows": [
+    [
+     "The fleet, before and after",
+     "816 W, then 1,244 W"
+    ],
+    [
+     "The step",
+     "+428 W (jaguaribe +232 W, bosporus +205 W)"
+    ],
+    [
+     "The room's slope, before and after",
+     "−0.11, then +0.34 °C an hour"
+    ],
+    [
+     "The room's lowest",
+     "24.52 °C, at 07:15"
+    ],
+    [
+     "C from the slopes",
+     "3.4 to 4.9 MJ/°C"
+    ],
+    [
+     "The best fit",
+     "UA 121 W/°C, τ 9.7 hours, C 4.2 MJ/°C, P0 1,289 W"
+    ],
+    [
+     "The best fit's miss",
+     "0.13 °C (root mean square)"
+    ],
+    [
+     "Fitted before the step alone: its miss after",
+     "1.93 °C"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "title": "The room run forward by the two fits",
+    "caption": "Simulation: the balance run forward from the room's lowest, with the fleet at 1,244 W and the outside held at 8 °C, by two fits.",
+    "x_label": "hours after 07:15",
+    "y_label": "the room, °C",
+    "series": [
+     {
+      "label": "UA 121, τ 9.7 h",
+      "points": [
+       [
+        0,
+        24.52
+       ],
+       [
+        3,
+        25.71
+       ],
+       [
+        6,
+        26.59
+       ],
+       [
+        9,
+        27.23
+       ],
+       [
+        12,
+        27.7
+       ],
+       [
+        18,
+        28.3
+       ],
+       [
+        24,
+        28.62
+       ],
+       [
+        30,
+        28.8
+       ],
+       [
+        36,
+        28.89
+       ]
+      ]
+     },
+     {
+      "label": "UA 60, τ 18.5 h",
+      "points": [
+       [
+        0,
+        24.52
+       ],
+       [
+        3,
+        25.62
+       ],
+       [
+        6,
+        26.56
+       ],
+       [
+        9,
+        27.36
+       ],
+       [
+        12,
+        28.04
+       ],
+       [
+        18,
+        29.11
+       ],
+       [
+        24,
+        29.88
+       ],
+       [
+        30,
+        30.44
+       ],
+       [
+        36,
+        30.85
+       ]
+      ]
+     }
+    ],
+    "note": "Settling at 29.0 and 31.9 °C; the two agree for twelve hours."
+   },
+   {
+    "kind": "line",
+    "title": "How well each held UA fits",
+    "caption": "Test data: the fit's miss with UA held at each of eight values; 100 to 150 fit almost equally, so UA is not decided.",
+    "x_label": "UA held at, W/°C",
+    "y_label": "miss, °C",
+    "series": [
+     {
+      "label": "miss (rms)",
+      "points": [
+       [
+        40,
+        0.25
+       ],
+       [
+        60,
+        0.204
+       ],
+       [
+        80,
+        0.163
+       ],
+       [
+        100,
+        0.139
+       ],
+       [
+        125,
+        0.132
+       ],
+       [
+        150,
+        0.141
+       ],
+       [
+        200,
+        0.169
+       ],
+       [
+        300,
+        0.209
+       ]
+      ]
+     }
+    ],
+    "note": "Best fit: UA 121 W/°C, missing by 0.13 °C."
+   }
+  ],
+  "simulation": "Fig. T1 is a simulation: the solution of the balance (1) with the fleet held at 1,244 W and the outside at 8 °C, T(t) = T_settle − (T_settle − 24.52) e^(−t / τ), where t is the hours after 07:15, 24.52 °C the room's lowest at that time, and T_settle = T_out + (P + P₀) / UA the temperature the room settles at. It is run for the best fit (UA 121 W/°C, τ 9.7 hours, settling at 29.0 °C) and for the fit with UA held at 60 (τ 18.5 hours, settling at 31.9 °C), and it gives the four numbers of the table in Section V.D: 27.7 and 28.0 °C at twelve hours, 28.9 and 30.9 °C at thirty-six. Fig. T2 is not a simulation: it is a replay of the misses in Section V.B's table of the fit with UA held at each of eight values."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three questions about one step",
+     "caption": "The big picture of Section I: a step of 428 watts, and three questions about the room, the house, and the disks and CPUs.",
+     "panels": [
+      {
+       "icon": "lightning",
+       "label": "A step of 428 W"
+      },
+      {
+       "icon": "chart",
+       "label": "Did the room turn, and when?"
+      },
+      {
+       "icon": "house",
+       "label": "What of the house?"
+      },
+      {
+       "icon": "disk",
+       "label": "Do disks and CPUs agree?"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What answers each question",
+     "caption": "UML use cases of Section I: the probes, the fleet's watts, the outside air and the disks and CPUs, and the question each answers.",
+     "system": "the record of 16 and 17 November",
+     "actors": [
+      {
+       "id": "probes",
+       "label": "the room's two probes",
+       "side": "left"
+      },
+      {
+       "id": "watts",
+       "label": "the fleet's watts",
+       "side": "left"
+      },
+      {
+       "id": "air",
+       "label": "the outside air",
+       "side": "right"
+      },
+      {
+       "id": "drives",
+       "label": "disks and CPUs",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "turn",
+       "label": "When did it turn?"
+      },
+      {
+       "id": "house",
+       "label": "C, UA, τ of the house"
+      },
+      {
+       "id": "same",
+       "label": "The same answer?"
+      }
+     ],
+     "links": [
+      [
+       "probes",
+       "turn"
+      ],
+      [
+       "probes",
+       "house"
+      ],
+      [
+       "watts",
+       "house"
+      ],
+      [
+       "air",
+       "house"
+      ],
+      [
+       "drives",
+       "same"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the reader needs",
+   "after": "T is the room and To the outside",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One lump of heat, in and out",
+     "caption": "UML components of the balance: the fleet's watts and every other watt warm the room, and it loses heat through the walls to the outside.",
+     "system": "one room, one lump of heat",
+     "parts": [
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "P watts"
+      },
+      {
+       "id": "other",
+       "label": "everything else",
+       "sub": "P0 watts"
+      },
+      {
+       "id": "room",
+       "label": "the room",
+       "sub": "C joules a degree"
+      },
+      {
+       "id": "walls",
+       "label": "the walls",
+       "sub": "UA watts a degree"
+      },
+      {
+       "id": "out",
+       "label": "the outside",
+       "sub": "To"
+      }
+     ],
+     "links": [
+      {
+       "from": "fleet",
+       "to": "room",
+       "label": "P"
+      },
+      {
+       "from": "other",
+       "to": "room",
+       "label": "P0"
+      },
+      {
+       "from": "room",
+       "to": "walls",
+       "label": "heat out"
+      },
+      {
+       "from": "walls",
+       "to": "out",
+       "label": "lost"
+      }
+     ],
+     "formulas": [
+      [
+       "C dT / dt = P + P0 − UA (T − To)",
+       "the balance, equation (1)"
+      ],
+      [
+       "T settles at To + (P + P0) / UA",
+       "where the room is going"
+      ],
+      [
+       "τ = C / UA",
+       "how long it takes to get there"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the room is read with",
+     "caption": "The instruments of Section II: two probes in Geiger counters read in tenths, and each machine's drives read in whole degrees.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "Two probes, tenths"
+      },
+      {
+       "icon": "box",
+       "label": "Inside Geiger counters"
+      },
+      {
+       "icon": "server",
+       "label": "On saskatchewan"
+      },
+      {
+       "icon": "disk",
+       "label": "Drives: whole degrees"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The step",
+   "after": "It is a step in two stages",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The fleet's watts, and who made the step",
+     "caption": "Section III's numbers: the fleet at 816 watts before and 1,244 after, and the two machines' shares of the step.",
+     "unit": "W",
+     "bars": [
+      {
+       "label": "fleet before",
+       "value": 816,
+       "note": "two hours before 06:00"
+      },
+      {
+       "label": "fleet after",
+       "value": 1244
+      },
+      {
+       "label": "jaguaribe",
+       "value": 232,
+       "note": "its share"
+      },
+      {
+       "label": "bosporus",
+       "value": 205,
+       "note": "its share"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A step in two stages, 52 minutes apart",
+     "caption": "UML states of Section III: the fleet before, the two machines switched on and idle at 06:00, then given work at 06:52.",
+     "states": [
+      {
+       "id": "before",
+       "label": "fleet at 816 W",
+       "initial": true
+      },
+      {
+       "id": "idle",
+       "label": "06:00: on, idle",
+       "sub": "+260 W"
+      },
+      {
+       "id": "work",
+       "label": "06:52: working",
+       "sub": "the rest"
+      },
+      {
+       "id": "after",
+       "label": "fleet at 1,244 W",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "before",
+       "to": "idle"
+      },
+      {
+       "from": "idle",
+       "to": "work"
+      },
+      {
+       "from": "work",
+       "to": "after"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The turn",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "From the step to the turn",
+     "caption": "Section IV's numbers: the room stood clear of its lowest 85 minutes after the step began, and 33 after the machines were given work.",
+     "unit": "min",
+     "bars": [
+      {
+       "label": "from the step, 06:00",
+       "value": 85
+      },
+      {
+       "label": "from work, 06:52",
+       "value": 33
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The room through the morning",
+     "caption": "UML states of Section IV: the room falling, the step, its lowest at 07:15, clear of it at 07:25, and rising.",
+     "states": [
+      {
+       "id": "fall",
+       "label": "falling",
+       "sub": "0.11 °C/h",
+       "initial": true
+      },
+      {
+       "id": "step",
+       "label": "the step",
+       "sub": "06:00"
+      },
+      {
+       "id": "low",
+       "label": "its lowest",
+       "sub": "24.52 °C, 07:15"
+      },
+      {
+       "id": "clear",
+       "label": "clear by 0.1 °C",
+       "sub": "07:25"
+      },
+      {
+       "id": "rise",
+       "label": "rising",
+       "sub": "0.34 °C/h",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "fall",
+       "to": "step"
+      },
+      {
+       "from": "step",
+       "to": "low"
+      },
+      {
+       "from": "low",
+       "to": "clear"
+      },
+      {
+       "from": "clear",
+       "to": "rise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. What the step says of the house",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Two methods, one heat capacity",
+     "caption": "The big picture of Section V: the slopes and the fit agree on the heat capacity, but the fit cannot decide the loss.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "Slopes: 3.4 to 4.9 MJ/°C"
+      },
+      {
+       "icon": "gear",
+       "label": "Fit: 4.2 MJ/°C"
+      },
+      {
+       "icon": "check",
+       "label": "C agrees"
+      },
+      {
+       "icon": "scale",
+       "label": "UA not decided"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the step to the house's figures",
+     "caption": "UML activity of Section V: the slopes give C, the fit runs the balance forward, and the loss trades against the unseen heat.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the step, +428 W",
+       "kind": "start"
+      },
+      {
+       "id": "slopes",
+       "label": "slopes before and after",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "C from the slopes",
+       "sub": "3.4 to 4.9 MJ/°C",
+       "kind": "action"
+      },
+      {
+       "id": "fit",
+       "label": "fit (1) forward",
+       "sub": "111 lines",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "UA decided?",
+       "kind": "decision"
+      },
+      {
+       "id": "trade",
+       "label": "UA trades with P0",
+       "sub": "180 W per 10 W/°C",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "hold the step a day",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "slopes"
+      },
+      {
+       "from": "slopes",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "fit"
+      },
+      {
+       "from": "fit",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "trade",
+       "label": "no"
+      },
+      {
+       "from": "trade",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The heat capacity, from the slopes",
+   "after": "This assumes nothing else moved.",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The heat capacity by the slopes",
+     "caption": "Section V.A's two figures: 3.4 megajoules a degree from the step alone, 4.9 if the outside's rise is counted at UA 120.",
+     "unit": "MJ/°C",
+     "bars": [
+      {
+       "label": "the step alone",
+       "value": 3.4,
+       "note": "428 W"
+      },
+      {
+       "label": "with the outside's rise",
+       "value": 4.9,
+       "note": "another 190 W"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The fit",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The output-error fit",
+     "caption": "UML activity of Section V.B: run the balance from the recorded watts and outside air, lay it over the probes, and move the figures until they agree.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "watts and outside air",
+       "kind": "start"
+      },
+      {
+       "id": "run",
+       "label": "run (1) forward",
+       "kind": "action"
+      },
+      {
+       "id": "lay",
+       "label": "lay it over the probes",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "least miss?",
+       "kind": "decision"
+      },
+      {
+       "id": "move",
+       "label": "move UA, τ, P0",
+       "sub": "simplex, 9 starts",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "UA 121, τ 9.7 h",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "run"
+      },
+      {
+       "from": "run",
+       "to": "lay"
+      },
+      {
+       "from": "lay",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "move",
+       "label": "no"
+      },
+      {
+       "from": "move",
+       "to": "run"
+      },
+      {
+       "from": "dec",
+       "to": "e",
+       "label": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. A check that failed, usefully",
+   "after": "It fitted the night better",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A fit to the night alone",
+     "caption": "Section V.C as a picture: fitted to the night alone, the balance missed the step by two degrees; the step holds the numbers.",
+     "panels": [
+      {
+       "icon": "snow",
+       "label": "Fit the night alone"
+      },
+      {
+       "icon": "check",
+       "label": "Night: 0.11 °C miss"
+      },
+      {
+       "icon": "lightning",
+       "label": "Run through the step"
+      },
+      {
+       "icon": "cross",
+       "label": "Two degrees too warm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Where the room is going",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Where each fit says the room settles",
+     "caption": "Section V.D's numbers: with the fleet at 1,244 watts and the outside at 8 degrees, the room settles at 29.0 or 31.9 degrees.",
+     "unit": "°C",
+     "bars": [
+      {
+       "label": "UA 121 fit",
+       "value": 29.0,
+       "note": "settles at 29.0 °C"
+      },
+      {
+       "label": "UA 60 fit",
+       "value": 31.9,
+       "note": "settles at 31.9 °C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The disks and the CPUs",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Which machines were read beside the room",
+     "caption": "UML use cases of Section VI: the two stepped machines, saskatchewan, and the four other machines, and what each one's thermometers showed.",
+     "system": "83 thermometers beside the room",
+     "actors": [
+      {
+       "id": "two",
+       "label": "bosporus, jaguaribe",
+       "side": "left"
+      },
+      {
+       "id": "sas",
+       "label": "saskatchewan",
+       "side": "right"
+      },
+      {
+       "id": "oth",
+       "label": "the four others",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "cpu",
+       "label": "CPU answers in a minute"
+      },
+      {
+       "id": "disk",
+       "label": "Disks in half an hour"
+      },
+      {
+       "id": "follow",
+       "label": "Drives follow the room"
+      },
+      {
+       "id": "not",
+       "label": "Drives do not"
+      }
+     ],
+     "links": [
+      [
+       "two",
+       "cpu"
+      ],
+      [
+       "two",
+       "disk"
+      ],
+      [
+       "sas",
+       "follow"
+      ],
+      [
+       "oth",
+       "not"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "A finding about where the probes are",
+     "caption": "Section VI's conclusion: saskatchewan's drives agree with the probes, the other machines' drives do not, and that is about place.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "Probes on saskatchewan"
+      },
+      {
+       "icon": "check",
+       "label": "Its drives agree"
+      },
+      {
+       "icon": "cross",
+       "label": "Other drives do not"
+      },
+      {
+       "icon": "map",
+       "label": "A finding about place"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The machines that made the step",
+   "after": "The CPU figures are a mean of twelve cores",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The stepped CPUs, idle and then working",
+     "caption": "Section VI.A's numbers: bosporus's CPU went from 37 to 56 degrees and jaguaribe's from 26 to 44, each within a minute.",
+     "unit": "°C",
+     "bars": [
+      {
+       "label": "bosporus idle",
+       "value": 37
+      },
+      {
+       "label": "bosporus working",
+       "value": 56
+      },
+      {
+       "label": "jaguaribe idle",
+       "value": 26
+      },
+      {
+       "label": "jaguaribe working",
+       "value": 44
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The drives that did not make the step",
+   "after": "A drive in a machine whose watts held still",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A drive read as a thermometer",
+     "caption": "UML activity of Section VI.B: a drive whose machine's watts held still moves only with its air; saskatchewan's follow the room, the others' do not.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "watts held still",
+       "kind": "start"
+      },
+      {
+       "id": "air",
+       "label": "drive moves with its air",
+       "kind": "action"
+      },
+      {
+       "id": "dec",
+       "label": "follows the room?",
+       "kind": "decision"
+      },
+      {
+       "id": "yes",
+       "label": "saskatchewan's seven",
+       "sub": "r 0.90 to 0.94",
+       "kind": "action"
+      },
+      {
+       "id": "no",
+       "label": "the other machines",
+       "sub": "not the room",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "about place",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "air"
+      },
+      {
+       "from": "air",
+       "to": "dec"
+      },
+      {
+       "from": "dec",
+       "to": "yes",
+       "label": "yes"
+      },
+      {
+       "from": "dec",
+       "to": "no",
+       "label": "no"
+      },
+      {
+       "from": "yes",
+       "to": "e"
+      },
+      {
+       "from": "no",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Method",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How the figures were made",
+     "caption": "UML activity of the method: records already kept, ten-minute lines, the step found, slopes by least squares, and the balance fitted.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "records kept",
+       "kind": "start"
+      },
+      {
+       "id": "lines",
+       "label": "ten-minute lines",
+       "kind": "action"
+      },
+      {
+       "id": "step",
+       "label": "find the step",
+       "sub": "largest change",
+       "kind": "action"
+      },
+      {
+       "id": "slopes",
+       "label": "slopes",
+       "sub": "least squares",
+       "kind": "action"
+      },
+      {
+       "id": "fit",
+       "label": "fit (1)",
+       "sub": "simplex",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "run once, 09:25",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "lines"
+      },
+      {
+       "from": "lines",
+       "to": "step"
+      },
+      {
+       "from": "step",
+       "to": "slopes"
+      },
+      {
+       "from": "slopes",
+       "to": "fit"
+      },
+      {
+       "from": "fit",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who did what",
+     "caption": "UML use cases of the method: Paul made the step by hand; the program only read, and commanded no machine.",
+     "system": "the step and its reading",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "prog",
+       "label": "hearth-response.py",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "on",
+       "label": "Switch two machines on"
+      },
+      {
+       "id": "queue",
+       "label": "Add them to the queue"
+      },
+      {
+       "id": "read",
+       "label": "Read the records"
+      },
+      {
+       "id": "none",
+       "label": "Command nothing"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "on"
+      ],
+      [
+       "paul",
+       "queue"
+      ],
+      [
+       "prog",
+       "read"
+      ],
+      [
+       "prog",
+       "none"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What is not done",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the step could not settle",
+     "caption": "Section VIII as a picture: the loss is not decided, the step is young, the watts are a model, and the probes' place is open.",
+     "panels": [
+      {
+       "icon": "scale",
+       "label": "UA not decided"
+      },
+      {
+       "icon": "clock",
+       "label": "Step 3.5 hours old"
+      },
+      {
+       "icon": "document",
+       "label": "Watts are a model"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Probes' place open"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What was left as it was",
+     "caption": "The rest of Section VIII: the probes' lag, the spikes, the hour of dead time, the fan speeds, and no film yet.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Probes' lag unmeasured"
+      },
+      {
+       "icon": "lightning",
+       "label": "Spikes unexplained"
+      },
+      {
+       "icon": "loop",
+       "label": "No dead time added"
+      },
+      {
+       "icon": "fan",
+       "label": "Fan speeds not read"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. What to do next",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four steps that settle it",
+     "caption": "Section IX as a picture: hold the fleet, read the utility meter one night, stand a bare thermometer by the probes, and name each machine's room.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Hold until 19 Nov"
+      },
+      {
+       "icon": "plug",
+       "label": "Read the meter one night"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Bare thermometer, an hour"
+      },
+      {
+       "icon": "map",
+       "label": "Name each machine's room"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "What each next step decides",
+     "caption": "UML components of Section IX: each next step and the open figure it settles.",
+     "parts": [
+      {
+       "id": "hold",
+       "label": "hold the step",
+       "sub": "to 19 November"
+      },
+      {
+       "id": "meter",
+       "label": "utility meter",
+       "sub": "22:00 and 06:00"
+      },
+      {
+       "id": "bare",
+       "label": "bare thermometer",
+       "sub": "an hour"
+      },
+      {
+       "id": "rooms",
+       "label": "which room",
+       "sub": "each machine"
+      },
+      {
+       "id": "ua",
+       "label": "UA and P0",
+       "sub": "one row"
+      },
+      {
+       "id": "probes",
+       "label": "the probes",
+       "sub": "offset and lag"
+      },
+      {
+       "id": "vi",
+       "label": "Section VI",
+       "sub": "what it means"
+      }
+     ],
+     "links": [
+      {
+       "from": "hold",
+       "to": "ua",
+       "label": "fits part"
+      },
+      {
+       "from": "meter",
+       "to": "ua",
+       "label": "P0"
+      },
+      {
+       "from": "bare",
+       "to": "probes"
+      },
+      {
+       "from": "rooms",
+       "to": "vi"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "| How | switched on at about 06:00 and idle (+260 W); given work at 06:52 (the rest) |",
+   "note": "jaguaribe's +232 W and bosporus's +205 W add to 437 W, 9 W more than the step of +428 W. The step is the whole fleet's change (1,244 − 816 = 428 W), so the other machines fell by about 9 W in all, within the 17 W the next paragraph allows."
+  },
+  {
+   "find": "So: **3.4 to 4.9 MJ/°C.**",
+   "note": "Rounding, not an error: as written, a slope going from −0.11 to +0.34 °C an hour changes by 0.45 °C an hour, not 0.46. The unrounded slopes in the figures as data (response.json), −0.110 and +0.345, differ by 0.455. C is 3.4 MJ/°C either way: 428 W over a change of 0.45 °C an hour is 3.42 million joules a degree."
+  },
+  {
+   "find": "That raises the floor of 42 W/°C found the evening before.",
+   "note": "The table shows the other heat below zero only at UA 40 (−192 W); at UA 60 it is +190 W. Between those two rows P0 rises 382 W and passes zero about halfway, near UA 50 on a straight line between them. So the table rules out UA under about 50 W/°C; it does not show that UA from 50 to 60 needs less than nothing. Section VIII repeats \"under 60\"."
+  },
+  {
+   "find": "the room settles at 8 + (1,244 + 1,289)/121 = 29.0 °C.",
+   "note": "Rounding, not an error: as written, 8 + 2,533 / 121 = 8 + 20.93 = 28.93 °C, which rounds to 28.9. With the fit's unrounded figures in response.json, UA 120.6 W/°C and P0 1,288.9 W, it is 29.0 °C, the figure given."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "C = ΔP / Δ(dT/dt)",
+   "done": "the balance, and C from a step",
+   "next": "the thermometers that read the room",
+   "icon": "thermometer"
+  },
+  {
+   "after": "It is a step in two stages",
+   "done": "a step of 428 W in two stages",
+   "next": "the watts are a model, not a meter",
+   "icon": "document"
+  },
+  {
+   "after": "The room turned. The delay",
+   "done": "the room turned, about an hour late",
+   "next": "what the two probes each showed",
+   "icon": "eye"
+  },
+  {
+   "after": "**C holds still.**",
+   "done": "C holds still; UA trades against P0",
+   "next": "why the unseen heat is so large",
+   "icon": "flame"
+  },
+  {
+   "after": "The CPU figures are a mean of twelve cores",
+   "done": "CPUs in a minute, disks in half an hour",
+   "next": "three clocks, far apart",
+   "icon": "clock"
+  },
+  {
+   "after": "**saskatchewan's own step shows the difference",
+   "done": "saskatchewan's drives witness the turn",
+   "next": "the other machines' drives",
+   "icon": "server"
+  },
+  {
+   "after": "There are two readings of that",
+   "done": "two readings this record cannot choose",
+   "next": "why CPUs make poor room thermometers",
+   "icon": "cpu"
+  }
+ ],
+ "update": "Later work replaced this report's figures for the house. On 18 November, *Keeping the Room* set the hold to work with a loss of 120 W/°C, which it called a working value, not a measurement. On 27 November, *The House, Measured* fitted ten days and eighteen hours of record and replaced the figures: a heat capacity of 6.25 MJ/°C, a loss of 63 W/°C, 154 W of heat nothing reads plus the sun, and a time constant of 27.5 hours, with the outside air read at Boeing Field (KBFI) instead of SeaTac. It found that this step's UA of 121 and other heat of 1,289 W lie on the same ridge as 63 and 154, and that only the warm days of 23 to 26 November could part them. On 6 December, *The Soak* asked the heat capacity again for the hours the hold plans in and found about 12.3 MJ/°C; it reads this step's 4.2 MJ/°C as part of the same trend, a best C that grows with the horizon, the mark of a second, slower store. The night's utility meter reading and a thermometer beside the probes are still open in docs/plan.md (K8). The plan this report names among its companions and as reference [2], docs/hearth-measure-plan.md, was folded into docs/plan.md on 4 December and removed."
+}

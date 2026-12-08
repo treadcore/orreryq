@@ -819,9 +819,30 @@
   "page_built": "2026-12-08 04:36",
   "ready": true
  },
+ "hearth-auto": {
+  "lines": {
+   "blocks": 141,
+   "films": 41,
+   "spoken": 131,
+   "words": 6007
+  },
+  "page": "orrery/docs/hearth-auto-lab-report.html",
+  "page_built": "2026-12-08 04:41"
+ },
  "hearth-regulation": {
   "page": "orrery/docs/hearth-regulation-lab-report.html",
   "page_built": "2026-12-08 00:46"
+ },
+ "hearth-response": {
+  "lines": {
+   "blocks": 104,
+   "films": 32,
+   "spoken": 100,
+   "words": 5156
+  },
+  "page": "orrery/docs/hearth-response-lab-report.html",
+  "page_built": "2026-12-08 04:39",
+  "ready": true
  },
  "howto": {
   "check": {
