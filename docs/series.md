@@ -30,7 +30,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-12-04 | [Every Test, and What It Says About the Nets](tests-lab-report.html) | The brain | not yet | not yet |  |
 | 2026-12-04 | [Two Worlds on One Kernel](cuda-shim-lab-report.html) | The machines | not yet | not yet |  |
 | 2026-12-04 | [Where the Tank Looks](attention-lab-report.html) | The brain | not yet | not yet |  |
-| 2026-12-04 | [Alpine CUDA Mode](alpine-cuda-lab-report.html) | The machines | not yet | not yet |  |
+| 2026-12-04 | [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html) | The machines | not yet | not yet |  |
 | 2026-12-03 | [Ready before the Fight: the House Taken](ready-lab-report.html) | The brain | given | being made |  |
 | 2026-12-03 | [Reading the Fleet for Another Session](placement-fleet-lab-report.html) | The fleet | given | being made |  |
 | 2026-12-03 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | given | being made |  |
@@ -177,7 +177,7 @@ If you watch nothing else: the start-here reports, then the first report of each
 - [The brain](treadcore/lab-report-brain.html) (The brain): The brain: lab report and design
 - [treadcore](treadcore/lab-report.html) (The game): treadcore: lab report
 - [Lab report](treadcore/lab-report-packages.html) (The fleet): Lab report: packages for every platform, from a git hook to a release
-- [Alpine CUDA Mode](alpine-cuda-lab-report.html) (The machines): Alpine CUDA Mode: an RTX 4060 Ti under Copal's Alpine, NVIDIA's Open Module Compiled on the Machine, CUDA 12.9 in a glibc Sandbox
+- [Two Worlds on One Kernel](cuda-shim-lab-report.html) (The machines): Two Worlds on One Kernel: CUDA 12.9 on Alpine Linux through an Ubuntu Shim of glibc, and What It Is For
 - [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) (The app): How two command-line programs became Mac applications with their own icons and an ad-hoc signature, and how far that signature reaches.
 - [The Soak](hearth-soak-lab-report.html) (The house): The Soak: Full Tilt's Hot Day, Last Night's Cooling and This Morning's Recovery, and the House's Heat Capacity Asked Again for the Hours
 - [Seeing the Brain Grow: the First Montage](visual-lab-report.html) (The films and the reports): How a film of crucible's champions came to show each network thinking in its corners, and what every screen of orrery and the game looked like on 4 November.
@@ -259,20 +259,20 @@ The queue, the keeper and the planner: how a room of machines is kept busy, and 
 
 The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power.
 
-1. [Alpine CUDA Mode](alpine-cuda-lab-report.html). Alpine CUDA Mode: an RTX 4060 Ti under Copal's Alpine, NVIDIA's Open Module Compiled on the Machine, CUDA 12.9 in a glibc Sandbox. Video: not yet.
-2. [Two Worlds on One Kernel](cuda-shim-lab-report.html). Two Worlds on One Kernel: CUDA 12.9 on Alpine Linux through an Ubuntu Shim of glibc, and What It Is For. Video: not yet.
-3. [Making calber a CUDA Node over SSH](cuda-node-lab-report.html). How one script, run over SSH, made a GTX 1080 Ti machine on Ubuntu 24.04 a CUDA node, and why each version was held back for a Pascal card. Watch first: [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md), [Writing a Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md). Video: 55:29.
-4. [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html). Why calber's GTX 1080 Ti runs Ubuntu 24.04, driver 580 and CUDA 12.9 rather than the newest, how each is held, and what Nix could pin. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html). Video: 33:45.
-5. [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). How two locked-down Copal machines let the Mac in through the one machine they trusted, and the three faults in orrery their joining exposed and fixed. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Lab report](treadcore/lab-report-fleet.html). Video: 39:41.
-6. [One Source for Two CUDAs](cuda-hybrid-lab-report.html). How one crucible source and one Makefile serve the fleet's Pascal cards on CUDA 12.9 and a new Ada card on CUDA 13, and why a Mac with no NVIDIA card can prove the CUDA 13 build. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html). Video: 43:03.
-7. [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html). How a dead clock battery sent one machine back to 2012, and how an expired certificate made three machines turn the Mac away. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html), [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html). Video: 38:07.
-8. [An Old Server, Warm Again](x8dt3-lab-report.html). How one jumper, a page of BIOS settings and a stick with boot code in its first sector brought a Supermicro X8DT3-LN4F back to booting Copal. Watch first: [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md), [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: being made.
-9. [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html). How calber's own disk dated a power cut to half a minute, why the Timeline drew the interrupted GPU job orange, and how the island resumed from its last checkpoint. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html), [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html). Video: 55:56.
-10. [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html). How a CMOS clear brought calber back from a hang after a power cut, what the clear reset and kept, and what calber's own logs changed in the guide. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html). Video: 1:30:05.
-11. [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html). How thirteen layouts of six cheap SATA SSDs were built and measured in turn, and why mdadm RAID10 on ext4 makes the best working disk for a Blu-ray writer. Watch first: [Shared Storage for the Fleet](storage-lab-report.html), [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html). Video: 1:29:09.
-12. [calber's Memory at Its Rated Speed](ram-speed-lab-report.html). How XMP took calber's memory from 2400 to 3200 MT/s, why the memory got a quarter faster but the fleet's work only about one percent, and the procedure for any machine. Watch first: [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html), [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html). Video: being made.
-13. [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html). Why Gigabyte's F15 is two years newer than the F15a calber ran, how it was fetched, proved and flashed, and what it changed. Watch first: [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html), [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html), [calber's Memory at Its Rated Speed](ram-speed-lab-report.html). Video: 42:50.
-14. [Every Part's Firmware Across the Fleet](firmware-lab-report.html). How one read-only scanner listed the firmware of 91 parts on seven machines, which 13 are behind, and how each part is updated safely. Watch first: [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html), [calber's Memory at Its Rated Speed](ram-speed-lab-report.html), [Shared Storage for the Fleet](storage-lab-report.html). Video: 1:18:32.
+1. [Two Worlds on One Kernel](cuda-shim-lab-report.html). Two Worlds on One Kernel: CUDA 12.9 on Alpine Linux through an Ubuntu Shim of glibc, and What It Is For. Video: not yet.
+2. [Making calber a CUDA Node over SSH](cuda-node-lab-report.html). How one script, run over SSH, made a GTX 1080 Ti machine on Ubuntu 24.04 a CUDA node, and why each version was held back for a Pascal card. Watch first: [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md), [Writing a Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md). Video: 55:29.
+3. [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html). Why calber's GTX 1080 Ti runs Ubuntu 24.04, driver 580 and CUDA 12.9 rather than the newest, how each is held, and what Nix could pin. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html). Video: 33:45.
+4. [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). How two locked-down Copal machines let the Mac in through the one machine they trusted, and the three faults in orrery their joining exposed and fixed. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Lab report](treadcore/lab-report-fleet.html). Video: 39:41.
+5. [One Source for Two CUDAs](cuda-hybrid-lab-report.html). How one crucible source and one Makefile serve the fleet's Pascal cards on CUDA 12.9 and a new Ada card on CUDA 13, and why a Mac with no NVIDIA card can prove the CUDA 13 build. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html). Video: 43:03.
+6. [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html). How a dead clock battery sent one machine back to 2012, and how an expired certificate made three machines turn the Mac away. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html), [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html). Video: 38:07.
+7. [An Old Server, Warm Again](x8dt3-lab-report.html). How one jumper, a page of BIOS settings and a stick with boot code in its first sector brought a Supermicro X8DT3-LN4F back to booting Copal. Watch first: [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md), [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: being made.
+8. [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html). How calber's own disk dated a power cut to half a minute, why the Timeline drew the interrupted GPU job orange, and how the island resumed from its last checkpoint. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html), [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html). Video: 55:56.
+9. [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html). How a CMOS clear brought calber back from a hang after a power cut, what the clear reset and kept, and what calber's own logs changed in the guide. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html). Video: 1:30:05.
+10. [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html). How thirteen layouts of six cheap SATA SSDs were built and measured in turn, and why mdadm RAID10 on ext4 makes the best working disk for a Blu-ray writer. Watch first: [Shared Storage for the Fleet](storage-lab-report.html), [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html). Video: 1:29:09.
+11. [calber's Memory at Its Rated Speed](ram-speed-lab-report.html). How XMP took calber's memory from 2400 to 3200 MT/s, why the memory got a quarter faster but the fleet's work only about one percent, and the procedure for any machine. Watch first: [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html), [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html). Video: being made.
+12. [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html). Why Gigabyte's F15 is two years newer than the F15a calber ran, how it was fetched, proved and flashed, and what it changed. Watch first: [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html), [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html), [calber's Memory at Its Rated Speed](ram-speed-lab-report.html). Video: 42:50.
+13. [Every Part's Firmware Across the Fleet](firmware-lab-report.html). How one read-only scanner listed the firmware of 91 parts on seven machines, which 13 are behind, and how each part is updated safely. Watch first: [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html), [calber's Memory at Its Rated Speed](ram-speed-lab-report.html), [Shared Storage for the Fleet](storage-lab-report.html). Video: 1:18:32.
+14. [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html). How saskatchewan's RTX 4060 Ti came to run CUDA under Alpine Linux without a reinstall: NVIDIA's open module built on the machine, CUDA 12.9 in an Ubuntu sandbox, and the card checked end to end. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [One Source for Two CUDAs](cuda-hybrid-lab-report.html), [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: not yet.
 
 ### The app
 
@@ -383,60 +383,60 @@ Each report comes after every report it names as *watch first*; among those free
 | 32 | [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html) | The fleet | orrery | 2026-11-06 | 20, 17, 26 | being made |
 | 33 | [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html) | The brain | orrery | 2026-11-06 | 32, 20, 17 | being made |
 | 34 | [Why the Queue Turned Orange](orange-queue-lab-report.html) | The fleet | orrery | 2026-11-15 | 25, 26 | being made |
-| 35 | [Alpine CUDA Mode](alpine-cuda-lab-report.html) | The machines | orrery | 2026-12-04 |  | not yet |
-| 36 | [Two Worlds on One Kernel](cuda-shim-lab-report.html) | The machines | orrery | 2026-12-04 |  | not yet |
-| 37 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | 36:38 |
-| 38 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 37 | 1:03:32 |
-| 39 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | orrery | 2026-11-03 | 14, 17, 20 | being made |
-| 40 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | orrery | 2026-11-18 | 37, 34 | being made |
-| 41 | [The Soak](hearth-soak-lab-report.html) | The house | orrery | 2026-12-06 |  | not yet |
-| 42 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | orrery | 2026-11-04 | 17, 20, 14 | being made |
-| 43 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | orrery | 2026-11-05 | 20, 42, 26 | being made |
-| 44 | [Round the Corner: Passing a Maze](round-corner-lab-report.html) | The brain | orrery | 2026-11-06 | 33, 43 | being made |
-| 45 | [Every Generation on Film](full-card-lab-report.html) | The films and the reports | orrery | 2026-11-06 | 43, 33, 44 | 1:15:23 |
-| 46 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | orrery | 2026-12-03 | 45, 44, 24 | being made |
-| 47 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | orrery | 2026-12-03 | 44, 46 | being made |
-| 48 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | orrery | 2026-12-03 | 47, 24 | being made |
-| 49 | [Ready before the Fight: the House Taken](ready-lab-report.html) | The brain | orrery | 2026-12-03 | 47, 48, 46 | being made |
-| 50 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 43, 23, 31 | 54:13 |
-| 51 | [Everything Read](everything-read-lab-report.html) | The films and the reports | orrery | 2026-12-06 |  | 33:25 |
-| 52 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | orrery | 2026-12-06 |  | not yet |
-| 53 | [Bringing Up a Minimal TUI/GUI Windowing Environment on the Raspberry Pi Zero 1 and Zero 2 W Using Alpine Linux](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) | Copal Linux | copal | 2026-08-20 |  | not yet |
-| 54 | [Installing Extra Packages and Libraries During Integration Testing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
-| 55 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
-| 56 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
-| 57 | [Debugging the Copal Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
-| 58 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md) | Copal Linux | copal | 2026-09-08 |  | not yet |
-| 59 | [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | copal | 2026-09-14 |  | not yet |
-| 60 | [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
-| 61 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
-| 62 | [The Desktop Is the Site](https://copallinux.org/desktop-site-lab-report.html) | Copal Linux | copal | 2026-09-24 |  | not yet |
-| 63 | [Writing a Command Reference Against the Machine](https://copallinux.org/terminal-guide-lab-report.html) | Copal Linux | copal | 2026-09-24 |  | not yet |
-| 64 | [Text Is Data](https://github.com/copallinux/copal/blob/main/docs/text-safety-lab-report.md) | Copal Linux | copal | 2026-09-29 |  | not yet |
-| 65 | [Copal on a Real PC](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md) | Copal Linux | copal | 2026-10-22 |  | not yet |
-| 66 | [Update and Lock Down](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md) | Copal Linux | copal | 2026-10-23 |  | not yet |
-| 67 | [Writing a Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
-| 68 | [The Console on a Screen That Is Not There](https://github.com/copallinux/copal/blob/main/docs/console-wrong-screen-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
-| 69 | [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
-| 70 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | orrery | 2026-10-28 | 69, 67 | 55:29 |
-| 71 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | orrery | 2026-10-28 | 70 | 33:45 |
-| 72 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | orrery | 2026-10-29 | 70, 10 | 39:41 |
-| 73 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | orrery | 2026-10-29 | 72 | 45:58 |
-| 74 | [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html) | The fleet | orrery | 2026-10-30 | 58, 72 | 35:06 |
-| 75 | [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html) | The fleet | orrery | 2026-10-30 | 72, 74 | 37:56 |
-| 76 | [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html) | The fleet | orrery | 2026-11-04 | 73 | being made |
-| 77 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | orrery | 2026-10-29 | 70, 71 | 43:03 |
-| 78 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | orrery | 2026-11-01 | 72, 75 | 38:07 |
-| 79 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | orrery | 2026-11-04 | 69, 72 | being made |
-| 80 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | orrery | 2026-11-07 | 70, 26, 78 | 55:56 |
-| 81 | [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html) | The machines | orrery | 2026-11-07 | 70, 80 | 1:30:05 |
-| 82 | [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html) | The machines | orrery | 2026-11-07 | 73, 76 | 1:29:09 |
-| 83 | [The Share and the Wire](network-lab-report.html) | The fleet | orrery | 2026-11-07 | 82, 73 | being made |
-| 84 | [calber's Memory at Its Rated Speed](ram-speed-lab-report.html) | The machines | orrery | 2026-11-07 | 80, 81 | being made |
-| 85 | [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html) | The machines | orrery | 2026-11-07 | 80, 81, 84 | 42:50 |
-| 86 | [Every Part's Firmware Across the Fleet](firmware-lab-report.html) | The machines | orrery | 2026-11-08 | 85, 84, 73 | 1:18:32 |
-| 87 | [The Fleet as the Hearth](hearth-lab-report.html) | The house | orrery | 2026-11-15 | 72, 75 | being made |
-| 88 | [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html) | The house | orrery | 2026-11-16 | 87, 75 | 1:20:52 |
+| 35 | [Two Worlds on One Kernel](cuda-shim-lab-report.html) | The machines | orrery | 2026-12-04 |  | not yet |
+| 36 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | 36:38 |
+| 37 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 36 | 1:03:32 |
+| 38 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | orrery | 2026-11-03 | 14, 17, 20 | being made |
+| 39 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | orrery | 2026-11-18 | 36, 34 | being made |
+| 40 | [The Soak](hearth-soak-lab-report.html) | The house | orrery | 2026-12-06 |  | not yet |
+| 41 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | orrery | 2026-11-04 | 17, 20, 14 | being made |
+| 42 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | orrery | 2026-11-05 | 20, 41, 26 | being made |
+| 43 | [Round the Corner: Passing a Maze](round-corner-lab-report.html) | The brain | orrery | 2026-11-06 | 33, 42 | being made |
+| 44 | [Every Generation on Film](full-card-lab-report.html) | The films and the reports | orrery | 2026-11-06 | 42, 33, 43 | 1:15:23 |
+| 45 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | orrery | 2026-12-03 | 44, 43, 24 | being made |
+| 46 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | orrery | 2026-12-03 | 43, 45 | being made |
+| 47 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | orrery | 2026-12-03 | 46, 24 | being made |
+| 48 | [Ready before the Fight: the House Taken](ready-lab-report.html) | The brain | orrery | 2026-12-03 | 46, 47, 45 | being made |
+| 49 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 42, 23, 31 | 54:13 |
+| 50 | [Everything Read](everything-read-lab-report.html) | The films and the reports | orrery | 2026-12-06 |  | 33:25 |
+| 51 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | orrery | 2026-12-06 |  | not yet |
+| 52 | [Bringing Up a Minimal TUI/GUI Windowing Environment on the Raspberry Pi Zero 1 and Zero 2 W Using Alpine Linux](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) | Copal Linux | copal | 2026-08-20 |  | not yet |
+| 53 | [Installing Extra Packages and Libraries During Integration Testing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
+| 54 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
+| 55 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
+| 56 | [Debugging the Copal Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
+| 57 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md) | Copal Linux | copal | 2026-09-08 |  | not yet |
+| 58 | [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | copal | 2026-09-14 |  | not yet |
+| 59 | [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
+| 60 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/main/docs/staticstream-project-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |
+| 61 | [The Desktop Is the Site](https://copallinux.org/desktop-site-lab-report.html) | Copal Linux | copal | 2026-09-24 |  | not yet |
+| 62 | [Writing a Command Reference Against the Machine](https://copallinux.org/terminal-guide-lab-report.html) | Copal Linux | copal | 2026-09-24 |  | not yet |
+| 63 | [Text Is Data](https://github.com/copallinux/copal/blob/main/docs/text-safety-lab-report.md) | Copal Linux | copal | 2026-09-29 |  | not yet |
+| 64 | [Copal on a Real PC](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md) | Copal Linux | copal | 2026-10-22 |  | not yet |
+| 65 | [Update and Lock Down](https://github.com/copallinux/copal/blob/main/docs/system-hardening-lab-report.md) | Copal Linux | copal | 2026-10-23 |  | not yet |
+| 66 | [Writing a Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
+| 67 | [The Console on a Screen That Is Not There](https://github.com/copallinux/copal/blob/main/docs/console-wrong-screen-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
+| 68 | [Legacy BIOS from a Mac, a Hostname That Never Changed, and a First Login That Says What to Do](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
+| 69 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | orrery | 2026-10-28 | 68, 66 | 55:29 |
+| 70 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | orrery | 2026-10-28 | 69 | 33:45 |
+| 71 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | orrery | 2026-10-29 | 69, 10 | 39:41 |
+| 72 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | orrery | 2026-10-29 | 71 | 45:58 |
+| 73 | [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html) | The fleet | orrery | 2026-10-30 | 57, 71 | 35:06 |
+| 74 | [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html) | The fleet | orrery | 2026-10-30 | 71, 73 | 37:56 |
+| 75 | [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html) | The fleet | orrery | 2026-11-04 | 72 | being made |
+| 76 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | orrery | 2026-10-29 | 69, 70 | 43:03 |
+| 77 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | orrery | 2026-11-01 | 71, 74 | 38:07 |
+| 78 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | orrery | 2026-11-04 | 68, 71 | being made |
+| 79 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | orrery | 2026-11-07 | 69, 26, 77 | 55:56 |
+| 80 | [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html) | The machines | orrery | 2026-11-07 | 69, 79 | 1:30:05 |
+| 81 | [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html) | The machines | orrery | 2026-11-07 | 72, 75 | 1:29:09 |
+| 82 | [The Share and the Wire](network-lab-report.html) | The fleet | orrery | 2026-11-07 | 81, 72 | being made |
+| 83 | [calber's Memory at Its Rated Speed](ram-speed-lab-report.html) | The machines | orrery | 2026-11-07 | 79, 80 | being made |
+| 84 | [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html) | The machines | orrery | 2026-11-07 | 79, 80, 83 | 42:50 |
+| 85 | [Every Part's Firmware Across the Fleet](firmware-lab-report.html) | The machines | orrery | 2026-11-08 | 84, 83, 72 | 1:18:32 |
+| 86 | [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html) | The machines | orrery | 2026-12-04 | 69, 76, 71 | not yet |
+| 87 | [The Fleet as the Hearth](hearth-lab-report.html) | The house | orrery | 2026-11-15 | 71, 74 | being made |
+| 88 | [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html) | The house | orrery | 2026-11-16 | 87, 74 | 1:20:52 |
 | 89 | [The Room Turns: A Step of 428 W](hearth-response-lab-report.html) | The house | orrery | 2026-11-17 | 87, 88 | being made |
 | 90 | [How Orrery Keeps the Room Warm](hearth-regulation-lab-report.html) | The house | orrery | 2026-11-18 | 88, 89 | being made |
 | 91 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | orrery | 2026-11-19 | 20, 32, 90 | being made |
@@ -444,7 +444,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 93 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | orrery | 2026-11-20 | 23, 30, 91 | being made |
 | 94 | [The Net, Explained](the-net-lab-report.html) | The brain | orrery | 2026-12-07 | 91 | 51:31 |
 | 95 | [Reading the Fleet for Another Session](placement-fleet-lab-report.html) | The fleet | orrery | 2026-12-03 | 20, 26, 93 | being made |
-| 96 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | orrery | 2026-11-24 | 34, 40, 91 | being made |
+| 96 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | orrery | 2026-11-24 | 34, 39, 91 | being made |
 | 97 | [The House, Measured: Ten Days of Heat](hearth-house-lab-report.html) | The house | orrery | 2026-11-27 | 88, 89, 90 | being made |
 | 98 | [Two Machines Called Saskatchewan](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md) | Copal Linux | copal | 2026-10-27 |  | not yet |
 | 99 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md) | Copal Linux | copal | 2026-11-30 |  | not yet |

@@ -1,0 +1,1824 @@
+{
+ "name": "placement-fleet",
+ "category": "the-fleet",
+ "series_title": "Reading the Fleet for Another Session",
+ "one_line": "How a treadcore session with no fleet of its own had fifteen placement reads, three censuses and six families reads run on the grove queue, and what a margin of nothing can and cannot say.",
+ "prereqs": [
+  "whole-line",
+  "duty-cycle",
+  "scalars"
+ ],
+ "keywords": [
+  "experiment orchestration",
+  "placement oracle",
+  "leave-one-out cross-validation",
+  "intention to treat",
+  "census",
+  "null result",
+  "Remote Control",
+  "fleet scheduling"
+ ],
+ "tldr": "The fleet ran fifteen placement reads for a treadcore session with no fleet, in 31 seconds to 18 minutes a file where athabasca had taken over an hour, and a check caught two of five weight fits tuning a planner that did not exist. The castle's road pillboxes read +0.00 ± 0.00 on the castle maps, but only 1 seed in 55 played any differently: the new default was hardly played, which a margin alone cannot show.",
+ "question": "What did the fleet's reads, run for a treadcore session with no fleet of its own, say about the pillbox planner's fits and its new default?",
+ "summary": "On 2 December a treadcore session on athabasca tuned a planner that sites pillboxes (D4a) and switched it on for the castle's road (D4b), and sent every measurement through this Mac over Remote Control: fifteen placement reads on five commits, a fit of the planner's weights on each commit, and censuses of the new default, with the queue's modes, approvals and promotions untouched. P1 and P3 took 31 to 47 seconds on boburner and P2 12 to 18 minutes on saskatchewan and columbia, against more than an hour a file on athabasca; each read waited 3 to 11 minutes first, almost all of it for the fleet to build its commit. Two of the five fits failed a check that the fit's own pick is the oracle's planned row (0.150 against 0.327, then 0.408 against 0.247) and were not used; on P2 the best site has less cover than the pick, and exposure alone would need a weight past 7 on a grid that stops at 3. The census of place_scored = 0 read −0.01 ± 0.02 over all maps, with 2 of 55 seeds changed in the scores, and +0.00 ± 0.00 on the five castle maps at 1800 seconds, with 1 of 55. The next morning the queue read three new game versions by itself, six heads with identical families, while the census of the new alarm, answer_base = 0, read +0.98 ± 1.31 and changed 52 of 55 seeds: the nine family scenarios do not reach the new code.",
+ "passes": [
+  {
+   "text": "Two helpers worked on one game. One, on a faraway computer, was building little forts called pillboxes and needed to test where each one should stand, but it had no team of computers of its own. The other helper, on Paul's Mac, had a whole team. So the faraway helper sent notes: please play these games and tell me what happens. The team played them much faster than one computer could, and sent the answers back. Twice the faraway helper's sums were checking a plan nobody used, and the Mac helper caught it before anyone believed them. Then they asked: do forts by the castle road change the games? Almost never. In nearly every game the forts made no difference at all, so the games came out the same, and a test where nothing happened cannot say the forts help.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A read for another session",
+     "caption": "The big picture: a session with no fleet sends a note, the fleet plays the games, and the answers go back.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "A session with no fleet"
+      },
+      {
+       "icon": "mail",
+       "label": "Sends a note: please read"
+      },
+      {
+       "icon": "server",
+       "label": "Fleet runs the games"
+      },
+      {
+       "icon": "chart",
+       "label": "Tables sent back"
+      },
+      {
+       "icon": "check",
+       "label": "Two bad fits caught"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "When nothing happens, a test says little",
+     "caption": "A second picture: forts by the castle road, the same game three times, and nearly always nothing changed.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Forts by the castle road"
+      },
+      {
+       "icon": "dice",
+       "label": "Same game, three times"
+      },
+      {
+       "icon": "cross",
+       "label": "Almost never mattered"
+      },
+      {
+       "icon": "scale",
+       "label": "A margin of nothing"
+      },
+      {
+       "icon": "eye",
+       "label": "Count what changed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Three parties did the work. The treadcore session on athabasca wrote the pillbox planner, set each rule before its run, and sent its requests as messages over Claude Code's Remote Control. This session, on the Mac, turned each request into a run on the grove queue, chose the machine, waited for the fleet to build the commit, checked what each job actually ran, and sent the tables back. Paul's words set the limit: nothing changed in the queue's modes, approvals or promotions. A placement read measures every site for each pillbox and says how far the planner's pick falls short of the best one: its regret. A fit then tries other weights for the planner, and is read only after two checks pass. A census plays each seed three times, the trial on each team in turn, and its margin is read beside the count of seeds the trial changed.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who used the grove queue, and for what",
+     "caption": "UML use cases, the outside: the treadcore session, Paul, this session and the fleet, and what each used the queue for.",
+     "system": "the grove queue, on the Mac",
+     "actors": [
+      {
+       "id": "ts",
+       "label": "treadcore session",
+       "side": "left"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "mac",
+       "label": "this session",
+       "side": "right"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask for a read"
+      },
+      {
+       "id": "rule",
+       "label": "Set the rule first"
+      },
+      {
+       "id": "keep",
+       "label": "Keep modes as they are"
+      },
+      {
+       "id": "run",
+       "label": "Queue reads, censuses"
+      },
+      {
+       "id": "check",
+       "label": "Check what a job ran"
+      },
+      {
+       "id": "play",
+       "label": "Play the jobs"
+      }
+     ],
+     "links": [
+      [
+       "ts",
+       "ask"
+      ],
+      [
+       "ts",
+       "rule"
+      ],
+      [
+       "paul",
+       "keep"
+      ],
+      [
+       "mac",
+       "run"
+      ],
+      [
+       "mac",
+       "check"
+      ],
+      [
+       "fleet",
+       "play"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "One placement read, from request to reply",
+     "caption": "UML activity, one level in: a request becomes a run, waits for the build, runs, and its fit is checked before it goes back.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "request arrives",
+       "kind": "start"
+      },
+      {
+       "id": "q",
+       "label": "new placement",
+       "kind": "action",
+       "sub": "runs=20 grid=2"
+      },
+      {
+       "id": "b",
+       "label": "wait for the build",
+       "kind": "action",
+       "sub": "prep-HOST-COMMIT"
+      },
+      {
+       "id": "r",
+       "label": "the oracle runs",
+       "kind": "action",
+       "sub": "a job a file"
+      },
+      {
+       "id": "f",
+       "label": "fit the weights",
+       "kind": "action",
+       "sub": "fit-siting.py"
+      },
+      {
+       "id": "d",
+       "label": "checks (a), (b)?",
+       "kind": "decision"
+      },
+      {
+       "id": "ok",
+       "label": "send the fit",
+       "kind": "action"
+      },
+      {
+       "id": "no",
+       "label": "send it as failing",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "tables back",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "ok",
+       "label": "pass"
+      },
+      {
+       "from": "d",
+       "to": "no",
+       "label": "fail"
+      },
+      {
+       "from": "ok",
+       "to": "e"
+      },
+      {
+       "from": "no",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A placement read writes every site measured for each pillbox: its worth when played, in kill-equivalents, and the planner's terms for it. The regret is R = (B − P) ÷ B, where B is the best site's measured worth and P the worth of the planner's pick. The planner ranks sites by cover plus its other terms, each times a weight. On P2 the pick leads the best by L = Δc − w × Δx = 0.4375 − 0.0625 × w, where Δc is its extra cover, Δx its extra exposure and w exposure's weight: the best ranks first only once w passes 7, and the grid stops at 3. A fit is read only if each row's value equals its formula and its pick at today's weights is the oracle's. A census margin M is read as z = M ÷ se against 2; an unchanged seed adds 0, so M = (n ÷ N) × D, where n of N seeds changed and D is their mean margin.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts of a read, and what each hands the next",
+     "caption": "UML components, two levels in: the two sessions, the queue, the planner, a lane, the tables and the fit, and what each hands on.",
+     "system": "athabasca, the Mac and the fleet",
+     "parts": [
+      {
+       "id": "ts",
+       "label": "treadcore session",
+       "sub": "athabasca"
+      },
+      {
+       "id": "mac",
+       "label": "this session",
+       "sub": "the Mac"
+      },
+      {
+       "id": "runs",
+       "label": "grove queue",
+       "sub": "fleet-queue.py"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "harness_run"
+      },
+      {
+       "id": "lane",
+       "label": "a lane",
+       "sub": "host=NAME"
+      },
+      {
+       "id": "tsv",
+       "label": "site tables",
+       "sub": "a row a site"
+      },
+      {
+       "id": "fit",
+       "label": "the fit",
+       "sub": "fit-siting.py"
+      }
+     ],
+     "links": [
+      {
+       "from": "ts",
+       "to": "mac",
+       "label": "request"
+      },
+      {
+       "from": "mac",
+       "to": "runs",
+       "label": "new placement"
+      },
+      {
+       "from": "runs",
+       "to": "plan",
+       "label": "run file"
+      },
+      {
+       "from": "plan",
+       "to": "lane",
+       "label": "a job a file"
+      },
+      {
+       "from": "lane",
+       "to": "tsv",
+       "label": "results"
+      },
+      {
+       "from": "tsv",
+       "to": "fit",
+       "label": "533 to 538 rows"
+      },
+      {
+       "from": "fit",
+       "to": "ts",
+       "label": "checked, sent back"
+      }
+     ],
+     "formulas": [
+      [
+       "R = (B − P) ÷ B",
+       "regret: best measured B, the pick's worth P"
+      ],
+      [
+       "L = 0.4375 − 0.0625 × w",
+       "P2's lead: the best ranks first once w passes 7"
+      ],
+      [
+       "z = M ÷ se, against 2",
+       "a census margin M against its standard error"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The castle census, message by message",
+     "caption": "UML sequence, the innermost level: the castle census asked, the line found moved, the run, and the seed count sent back.",
+     "lifelines": [
+      {
+       "id": "ts",
+       "label": "treadcore session"
+      },
+      {
+       "id": "mac",
+       "label": "this session"
+      },
+      {
+       "id": "q",
+       "label": "grove queue"
+      },
+      {
+       "id": "bb",
+       "label": "boburner"
+      }
+     ],
+     "messages": [
+      {
+       "from": "ts",
+       "to": "mac",
+       "label": "census, rule set first"
+      },
+      {
+       "from": "mac",
+       "to": "q",
+       "label": "which head?"
+      },
+      {
+       "from": "q",
+       "to": "mac",
+       "label": "57829c9: r0362 on top",
+       "reply": true
+      },
+      {
+       "from": "mac",
+       "to": "q",
+       "label": "r0363, overlay, adopt=no"
+      },
+      {
+       "from": "q",
+       "to": "bb",
+       "label": "55 seeds, 1800 s"
+      },
+      {
+       "from": "bb",
+       "to": "q",
+       "label": "94.9 s, rc 0",
+       "reply": true
+      },
+      {
+       "from": "q",
+       "to": "mac",
+       "label": "+0.00 ± 0.00",
+       "reply": true
+      },
+      {
+       "from": "mac",
+       "to": "ts",
+       "label": "1 of 55 seeds changed",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "M = (n ÷ N) × D",
+       "unchanged seeds add 0: n of N changed, mean D"
+      ],
+      [
+       "z = 0.98 ÷ 1.31 ≈ 0.75",
+       "the alarm's census: inside two standard errors"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything was read from the grove queue's own files and treadcore's git, by placement_fleet.py at 21:47 on 2 December and again at 08:04 on 3 December. Fifteen placement reads (runs=20, grid=2, one job a file, every one rc 0) were timed from the ask to the job's start and through the job's own run, and each run's placement.tsv and placement-sites.tsv were kept. Every job the fleet finished from 16:24 to 21:47 was counted by machine. Each commit's site tables were fitted by treadcore's fit-siting.py, taken from that commit, and checked row by row. Three censuses each played 55 seeds three times, the trial on each team in turn; their margins were read beside the count of seeds whose three games differed. The families of six heads were read as the queue made them.",
+  "table": {
+   "head": [
+    "Census",
+    "Trial, against the defaults",
+    "Games",
+    "Margin",
+    "Seeds changed (scores)"
+   ],
+   "rows": [
+    [
+     "r0361",
+     "place_scored = 0",
+     "every map, 900 s",
+     "−0.01 ± 0.02",
+     "2 of 55"
+    ],
+    [
+     "r0363",
+     "place_scored = 0",
+     "five castle maps, 1800 s",
+     "+0.00 ± 0.00",
+     "1 of 55"
+    ],
+    [
+     "r0364",
+     "answer_base = 0",
+     "every map, 900 s",
+     "+0.98 ± 1.31",
+     "52 of 55"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Seeds the trial changed, of 55",
+    "caption": "Test data: the seeds each census's trial changed in the scores; the road pillboxes almost none, the alarm nearly all.",
+    "unit": "of 55",
+    "bars": [
+     {
+      "label": "r0361, road pillboxes",
+      "value": 2,
+      "note": "every map, 900 s"
+     },
+     {
+      "label": "r0363, castle maps",
+      "value": 1,
+      "note": "1800 s"
+     },
+     {
+      "label": "r0364, the alarm",
+      "value": 52,
+      "note": "every map, 900 s"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Mean regret of the reads, by commit",
+    "caption": "Test data: the mean regret of each commit's four cases, from each run's own table; the planner's pick against the best.",
+    "unit": "regret",
+    "bars": [
+     {
+      "label": "dd7bfc4",
+      "value": 0.196
+     },
+     {
+      "label": "7deb243",
+      "value": 0.184
+     },
+     {
+      "label": "f7e7fc6",
+      "value": 0.153
+     },
+     {
+      "label": "f16926d",
+      "value": 0.194
+     },
+     {
+      "label": "f2874f9",
+      "value": 0.151
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the seed counts in the table above (Sections VI to VIII), and Fig. T2 a replay of the mean regrets in Table II. The report's computed figures are the weight exposure would need to rank P2's best site first, w > 0.4375 ÷ 0.0625 = 7 for the first pillbox and 5.5 for the second (Section V), and the leave-one-out reads of Table IV, each file fitted on the other two. The dilution of a census margin, M = (n ÷ N) × D, is the relation Pass 3 writes for the report's intention-to-treat reading (Section VI)."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One evening's requests, in order",
+     "caption": "Section I as a picture: Paul's words through the evening and the next morning, from the first pull to the reports and the commit.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "Pull, Remote Control"
+      },
+      {
+       "icon": "target",
+       "label": "D4a: planner and oracle"
+      },
+      {
+       "icon": "chart",
+       "label": "Your measurements?"
+      },
+      {
+       "icon": "dice",
+       "label": "Census on the fleet"
+      },
+      {
+       "icon": "document",
+       "label": "Reports, then commit"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who asked for what",
+     "caption": "UML use cases of the question: Paul and the treadcore session asked, and this session ran each read under one condition.",
+     "system": "the fleet, read from the Mac",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "ts",
+       "label": "treadcore session",
+       "side": "left"
+      },
+      {
+       "id": "mac",
+       "label": "this session",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "meas",
+       "label": "Ask for the measurements"
+      },
+      {
+       "id": "rep",
+       "label": "Ask for reports, commit"
+      },
+      {
+       "id": "req",
+       "label": "Send a request a read"
+      },
+      {
+       "id": "cond",
+       "label": "No auto, approve, promote"
+      },
+      {
+       "id": "run",
+       "label": "Run each read"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "meas"
+      ],
+      [
+       "paul",
+       "rep"
+      ],
+      [
+       "ts",
+       "req"
+      ],
+      [
+       "ts",
+       "cond"
+      ],
+      [
+       "mac",
+       "run"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Two sessions, one queue",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The route of one request",
+     "caption": "UML components of the route: a message becomes a run file, the planner makes a job, the keeper deals it, and the tables go back.",
+     "system": "from athabasca to a lane and back",
+     "parts": [
+      {
+       "id": "ts",
+       "label": "treadcore session",
+       "sub": "athabasca"
+      },
+      {
+       "id": "mac",
+       "label": "this session",
+       "sub": "the Mac"
+      },
+      {
+       "id": "runs",
+       "label": "a run file",
+       "sub": "QUEUE/runs/"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "harness_run"
+      },
+      {
+       "id": "keep",
+       "label": "the keeper",
+       "sub": "deals the job"
+      },
+      {
+       "id": "lane",
+       "label": "a lane",
+       "sub": "commit built"
+      },
+      {
+       "id": "out",
+       "label": "two tables",
+       "sub": "placement.tsv"
+      }
+     ],
+     "links": [
+      {
+       "from": "ts",
+       "to": "mac",
+       "label": "message"
+      },
+      {
+       "from": "mac",
+       "to": "runs",
+       "label": "new placement"
+      },
+      {
+       "from": "runs",
+       "to": "plan",
+       "label": "next pass"
+      },
+      {
+       "from": "plan",
+       "to": "keep",
+       "label": "a job a file"
+      },
+      {
+       "from": "keep",
+       "to": "lane"
+      },
+      {
+       "from": "lane",
+       "to": "out",
+       "label": "results"
+      },
+      {
+       "from": "out",
+       "to": "ts",
+       "label": "sent back"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A request, from message to tables",
+     "caption": "UML activity of a request: made a run, waiting a pass if it came during one, then dealt to a lane that has the commit built.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "message in",
+       "kind": "start"
+      },
+      {
+       "id": "n",
+       "label": "new placement",
+       "kind": "action",
+       "sub": "host=NAME"
+      },
+      {
+       "id": "d",
+       "label": "asked mid-pass?",
+       "kind": "decision"
+      },
+      {
+       "id": "p",
+       "label": "plan-now",
+       "kind": "action",
+       "sub": "next beat"
+      },
+      {
+       "id": "j",
+       "label": "job on a built lane",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "tables sent back",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "reply",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "p",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "j",
+       "label": "no"
+      },
+      {
+       "from": "p",
+       "to": "j"
+      },
+      {
+       "from": "j",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      }
+     ]
+    }
+   ],
+   "after": "**The route.**"
+  },
+  {
+   "heading": "III. Fifteen reads",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five commits, three files each",
+     "caption": "The big picture of Section III: five commits, three files each, fifteen jobs, every one finished cleanly, and a regret for every case.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "Five commits"
+      },
+      {
+       "icon": "document",
+       "label": "P1, P2, P3"
+      },
+      {
+       "icon": "server",
+       "label": "15 jobs, all rc 0"
+      },
+      {
+       "icon": "chart",
+       "label": "A regret a case"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Seconds a file, by case and machine",
+     "caption": "Where the time went: each machine runs a file in its own time, from half a minute on boburner to eighteen minutes on columbia.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "P3, boburner",
+       "value": 36,
+       "note": "31 to 36 s"
+      },
+      {
+       "label": "P1, boburner",
+       "value": 47,
+       "note": "42 to 47 s"
+      },
+      {
+       "label": "P3, whitewolf",
+       "value": 64
+      },
+      {
+       "label": "P1, jaguaribe",
+       "value": 545,
+       "note": "a Xeon X5670"
+      },
+      {
+       "label": "P2, saskatchewan-2",
+       "value": 731
+      },
+      {
+       "label": "P2, saskatchewan",
+       "value": 902,
+       "note": "786 to 902 s"
+      },
+      {
+       "label": "P2, columbia",
+       "value": 1080
+      }
+     ],
+     "note": "P2 was never read on boburner."
+    }
+   ],
+   "after": "*Table I. The fifteen reads"
+  },
+  {
+   "heading": "IV. The machines",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three joined; one stayed dark",
+     "caption": "Section IV as a picture: three machines joined the lanes in the afternoon, and xinanjiang, switched off with no wake address, did not.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "jaguaribe joins"
+      },
+      {
+       "icon": "server",
+       "label": "nasser joins"
+      },
+      {
+       "icon": "server",
+       "label": "bosporus joins"
+      },
+      {
+       "icon": "power",
+       "label": "xinanjiang: off"
+      },
+      {
+       "icon": "cross",
+       "label": "No wake-on-LAN address"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Jobs done, 16:24 to 21:47",
+     "caption": "Every job the fleet finished from the moment the three machines joined until the data was read, for the eight busiest machines.",
+     "unit": "jobs",
+     "bars": [
+      {
+       "label": "macmini",
+       "value": 143
+      },
+      {
+       "label": "boburner",
+       "value": 100
+      },
+      {
+       "label": "saskatchewan",
+       "value": 67
+      },
+      {
+       "label": "saskatchewan-2",
+       "value": 67
+      },
+      {
+       "label": "jaguaribe",
+       "value": 40
+      },
+      {
+       "label": "bosporus",
+       "value": 35
+      },
+      {
+       "label": "whitewolf",
+       "value": 33
+      },
+      {
+       "label": "columbia",
+       "value": 29
+      }
+     ],
+     "note": "Also nasser 11, whitewolf-cuda 8, boburner-cuda 7."
+    }
+   ]
+  },
+  {
+   "heading": "V. A fit is read only after two checks",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How the fit searches the weights",
+     "caption": "UML activity of the fit: a grid of five weights, the top-ranked site's regret, the least mean kept, and each file left out in turn.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "three site tables",
+       "kind": "start"
+      },
+      {
+       "id": "g",
+       "label": "a grid of five weights",
+       "kind": "action",
+       "sub": "cover is the unit"
+      },
+      {
+       "id": "r",
+       "label": "rank the sites",
+       "kind": "action"
+      },
+      {
+       "id": "t",
+       "label": "regret of the top site",
+       "kind": "action"
+      },
+      {
+       "id": "k",
+       "label": "keep the least mean",
+       "kind": "action"
+      },
+      {
+       "id": "o",
+       "label": "each file left out",
+       "kind": "action",
+       "sub": "fitted on the other two"
+      },
+      {
+       "id": "e",
+       "label": "the fit",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "k"
+      },
+      {
+       "from": "k",
+       "to": "o"
+      },
+      {
+       "from": "o",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A fit, from written to read",
+     "caption": "UML state machine of a fit: it is read only after both checks pass; two of the five were sent back failing the second.",
+     "states": [
+      {
+       "id": "w",
+       "label": "fit written",
+       "initial": true
+      },
+      {
+       "id": "a",
+       "label": "check (a): the rows"
+      },
+      {
+       "id": "b",
+       "label": "check (b): today"
+      },
+      {
+       "id": "r",
+       "label": "read",
+       "final": true
+      },
+      {
+       "id": "f",
+       "label": "sent back failing",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "w",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "r",
+       "label": "pick = planned"
+      },
+      {
+       "from": "b",
+       "to": "f",
+       "label": "pick differs"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The census of a default already on main",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One read of a default already on main",
+     "caption": "Section VI as a picture: the planner's road pillboxes on main, a rule set in advance, one census read, and nothing promoted.",
+     "panels": [
+      {
+       "icon": "flag",
+       "label": "D4b on main"
+      },
+      {
+       "icon": "scale",
+       "label": "Rule set in advance"
+      },
+      {
+       "icon": "dice",
+       "label": "One census read"
+      },
+      {
+       "icon": "lock",
+       "label": "Nothing promoted"
+      },
+      {
+       "icon": "eye",
+       "label": "Told if auto moves"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The rule, written before the run",
+     "caption": "UML activity of the rule: the new default stands unless turning it off reads better past two standard errors.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "census of the off switch",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "off better past 2 se?",
+       "kind": "decision"
+      },
+      {
+       "id": "st",
+       "label": "the default stands",
+       "kind": "action"
+      },
+      {
+       "id": "off",
+       "label": "turn it off",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "verdict",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "st",
+       "label": "no"
+      },
+      {
+       "from": "d",
+       "to": "off",
+       "label": "yes"
+      },
+      {
+       "from": "st",
+       "to": "e"
+      },
+      {
+       "from": "off",
+       "to": "e"
+      }
+     ],
+     "note": "r0361: −0.01 ± 0.02, so the default stands."
+    }
+   ]
+  },
+  {
+   "heading": "VII. The castle maps, and a line that moved under the request",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The castle maps, asked again",
+     "caption": "Section VII as a picture: the five castle maps, games of half an hour, the same fifty-five seeds and the same rule.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "Five castle maps"
+      },
+      {
+       "icon": "clock",
+       "label": "1800 s games"
+      },
+      {
+       "icon": "dice",
+       "label": "The same 55 seeds"
+      },
+      {
+       "icon": "scale",
+       "label": "The same rule"
+      },
+      {
+       "icon": "flag",
+       "label": "Named main's commit"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The line that moved under the request",
+     "caption": "UML state machine of the line: main, then auto's approved promotion on top, then a census that carried main's own four values.",
+     "states": [
+      {
+       "id": "m",
+       "label": "main, 20:13",
+       "initial": true
+      },
+      {
+       "id": "ask",
+       "label": "auto asks, 20:54"
+      },
+      {
+       "id": "line",
+       "label": "approved, 21:00"
+      },
+      {
+       "id": "c",
+       "label": "census: main's values",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "m",
+       "to": "ask",
+       "label": "r0362"
+      },
+      {
+       "from": "ask",
+       "to": "line"
+      },
+      {
+       "from": "line",
+       "to": "c"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The morning: three game versions, read by the queue's own families",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How the queue reads a new commit by itself",
+     "caption": "UML activity of the morning: main moves, the planner puts its promotion back on top, every machine builds, and the families are made.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "main moves",
+       "kind": "start"
+      },
+      {
+       "id": "c",
+       "label": "promotion back on top",
+       "kind": "action",
+       "sub": "local_line"
+      },
+      {
+       "id": "b",
+       "label": "every machine builds",
+       "kind": "action",
+       "sub": "prep-HOST-HEAD"
+      },
+      {
+       "id": "f",
+       "label": "families at a top-up",
+       "kind": "action",
+       "sub": "defaults@HEAD"
+      },
+      {
+       "id": "x",
+       "label": "compare with the head before",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "what main changed",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "x"
+      },
+      {
+       "from": "x",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Three families, the same six times",
+     "caption": "The three families with room above their floors, held the same to the last game in all six reads across three game versions.",
+     "unit": "%",
+     "bars": [
+      {
+       "label": "a duel in the open",
+       "value": 62.7,
+       "note": "floor 55%"
+      },
+      {
+       "label": "a raid on a guarded base",
+       "value": 70.2,
+       "note": "floor 65%"
+      },
+      {
+       "label": "a tank under a ready gun",
+       "value": 79.5,
+       "note": "floor 78%"
+      }
+     ],
+     "note": "The other six held 993 to 1,000 of 1,000, or 400 of 400."
+    }
+   ]
+  },
+  {
+   "heading": "IX. Two sessions over Remote Control",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two sessions through claude.ai",
+     "caption": "UML components of the relay: the two sessions talk through claude.ai, and only the Mac's session touches the queue and the fleet.",
+     "system": "no ssh and no shared files between the sessions",
+     "parts": [
+      {
+       "id": "ts",
+       "label": "treadcore session",
+       "sub": "athabasca"
+      },
+      {
+       "id": "ai",
+       "label": "claude.ai",
+       "sub": "Remote Control"
+      },
+      {
+       "id": "mac",
+       "label": "this session",
+       "sub": "the Mac"
+      },
+      {
+       "id": "fq",
+       "label": "fleet-queue.py",
+       "sub": "its verbs"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "grove queue"
+      },
+      {
+       "id": "keep",
+       "label": "the keeper",
+       "sub": "the fleet's keys"
+      },
+      {
+       "id": "fl",
+       "label": "the fleet",
+       "sub": "its lanes"
+      }
+     ],
+     "links": [
+      {
+       "from": "ts",
+       "to": "ai",
+       "label": "request"
+      },
+      {
+       "from": "ai",
+       "to": "mac",
+       "label": "message"
+      },
+      {
+       "from": "mac",
+       "to": "fq",
+       "label": "commands"
+      },
+      {
+       "from": "fq",
+       "to": "plan",
+       "label": "a run"
+      },
+      {
+       "from": "plan",
+       "to": "keep",
+       "label": "jobs"
+      },
+      {
+       "from": "keep",
+       "to": "fl",
+       "label": "a job a lane"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "How the relay went",
+     "caption": "UML sequence of the relay: Paul's paste, then thirteen requests in and thirty-four replies out, every one through claude.ai.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "ts",
+       "label": "treadcore session"
+      },
+      {
+       "id": "ai",
+       "label": "claude.ai"
+      },
+      {
+       "id": "mac",
+       "label": "this session"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "mac",
+       "label": "pastes its first words, 16:10"
+      },
+      {
+       "from": "ts",
+       "to": "ai",
+       "label": "a request"
+      },
+      {
+       "from": "ai",
+       "to": "mac",
+       "label": "from a bridge: address"
+      },
+      {
+       "from": "mac",
+       "to": "ai",
+       "label": "job ids first",
+       "reply": true
+      },
+      {
+       "from": "mac",
+       "to": "ai",
+       "label": "then the results",
+       "reply": true
+      },
+      {
+       "from": "ai",
+       "to": "ts",
+       "label": "34 replies in all",
+       "reply": true
+      }
+     ]
+    }
+   ],
+   "after": "**What Remote Control is.**"
+  },
+  {
+   "heading": "X. A read on the fleet, consolidated",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What a session without a fleet can ask",
+     "caption": "UML use cases of the recipe: what a session without a fleet can ask this one for, from the oracle to a run asked mid-pass.",
+     "system": "a read on the fleet",
+     "actors": [
+      {
+       "id": "ts",
+       "label": "a session without a fleet",
+       "side": "left"
+      },
+      {
+       "id": "mac",
+       "label": "this session",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "p",
+       "label": "The placement oracle"
+      },
+      {
+       "id": "c",
+       "label": "A weight against defaults"
+      },
+      {
+       "id": "f",
+       "label": "A new commit's families"
+      },
+      {
+       "id": "g",
+       "label": "The nightly gauntlet"
+      },
+      {
+       "id": "m",
+       "label": "A run asked mid-pass"
+      }
+     ],
+     "links": [
+      [
+       "ts",
+       "p"
+      ],
+      [
+       "ts",
+       "c"
+      ],
+      [
+       "ts",
+       "f"
+      ],
+      [
+       "mac",
+       "g"
+      ],
+      [
+       "mac",
+       "m"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Check before the number goes back",
+     "caption": "UML activity of the check: the job's commit must be the one meant, and the changed seeds are counted beside the margin.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "job done",
+       "kind": "start"
+      },
+      {
+       "id": "c",
+       "label": "read the job's commit",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "the commit meant?",
+       "kind": "decision"
+      },
+      {
+       "id": "n",
+       "label": "count changed seeds",
+       "kind": "action",
+       "sub": "same_seeds"
+      },
+      {
+       "id": "send",
+       "label": "send, with the count",
+       "kind": "action"
+      },
+      {
+       "id": "hold",
+       "label": "do not send it",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "reply",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "n",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "hold",
+       "label": "no"
+      },
+      {
+       "from": "n",
+       "to": "send"
+      },
+      {
+       "from": "send",
+       "to": "e"
+      },
+      {
+       "from": "hold",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. What went well, what went wrong",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What went well",
+     "caption": "Section XI as a picture: an hour a file became under a minute, the tables agreed, nothing was changed, and two fits were caught.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "An hour to a minute"
+      },
+      {
+       "icon": "check",
+       "label": "Tables agree"
+      },
+      {
+       "icon": "lock",
+       "label": "Modes untouched"
+      },
+      {
+       "icon": "eye",
+       "label": "Auto's promotion found"
+      },
+      {
+       "icon": "shield",
+       "label": "Two bad fits caught"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The families watch, mended",
+     "caption": "UML activity of the mended watch: wait for the new head, check that its parent is main, and match its name exactly.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "main moves",
+       "kind": "start"
+      },
+      {
+       "id": "w",
+       "label": "wait for the new head",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "parent is main?",
+       "kind": "decision"
+      },
+      {
+       "id": "m",
+       "label": "match its name exactly",
+       "kind": "action"
+      },
+      {
+       "id": "x",
+       "label": "keep waiting",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "read its families",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "m",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "x",
+       "label": "no"
+      },
+      {
+       "from": "x",
+       "to": "w"
+      },
+      {
+       "from": "m",
+       "to": "e"
+      }
+     ],
+     "note": "The first watch took an old job for the new one."
+    }
+   ],
+   "after": "**Well.** The fleet turned"
+  },
+  {
+   "heading": "XII. Still open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Still open: the first five",
+     "caption": "Section XII, the first five: the seed count, now built; a census that names its commit; asking for a fast machine; two machines.",
+     "panels": [
+      {
+       "icon": "check",
+       "label": "1. Seed count: built"
+      },
+      {
+       "icon": "flag",
+       "label": "2. Census names commit"
+      },
+      {
+       "icon": "cpu",
+       "label": "3. Ask for fast"
+      },
+      {
+       "icon": "power",
+       "label": "4. xinanjiang's switch"
+      },
+      {
+       "icon": "thermometer",
+       "label": "5. nasser runs hot"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Still open: the last four",
+     "caption": "Section XII, the last four: families that miss the new code, a sooner gauntlet, a chosen weight set, and an unpushed branch.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "6. Families miss D2, D3a"
+      },
+      {
+       "icon": "clock",
+       "label": "7. Gauntlet sooner"
+      },
+      {
+       "icon": "list",
+       "label": "8. Families: a chosen set"
+      },
+      {
+       "icon": "code",
+       "label": "9. g17-reach unpushed"
+      }
+     ]
+    }
+   ],
+   "after": "1. ~~**A census should print its untouched seeds.**~~"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "and 2 of 55 seeds played any differently.",
+   "note": "2 of 55 is the count by the scores. Section VI counts 53 of 55 seeds the same by the scores and 52 by every per-team line, so 3 seeds played differently in some line (in the third, an island seed, a team's pillbox life read 0.10 against 0.09), as Section XI says this session told the treadcore session."
+  },
+  {
+   "find": "half an hour before d441a6f, which brought g37.",
+   "note": "The gauntlet's name puts it at 06:54 on 3 December, and Table VII puts D3a's commit on main at 07:16: 22 minutes apart, not half an hour."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**The route.** The treadcore session",
+   "done": "a request becomes a run, a job, two tables",
+   "next": "three things the route taught",
+   "icon": "map"
+  },
+  {
+   "after": "**Where the time went.**",
+   "done": "where each read's minutes went",
+   "next": "what the fifteen reads measured",
+   "icon": "chart"
+  },
+  {
+   "after": "*Table III. Every job the fleet finished",
+   "done": "every machine's jobs and lane-hours",
+   "next": "why nasser was held for heat",
+   "icon": "thermometer"
+  },
+  {
+   "after": "**Every fit that passed moved one weight",
+   "done": "the two checks, and the fits that passed",
+   "next": "why no weight on the grid fixes P2",
+   "icon": "target"
+  },
+  {
+   "after": "*Table VI. The families of the new default",
+   "done": "a margin inside the noise",
+   "next": "what that margin could not say",
+   "icon": "eye"
+  },
+  {
+   "after": "**The line had moved.**",
+   "done": "the census carried main's own values",
+   "next": "what the castle maps read",
+   "icon": "map"
+  },
+  {
+   "after": "For D2, treadcore expected",
+   "done": "six heads, the same families",
+   "next": "the census of the new alarm",
+   "icon": "dice"
+  },
+  {
+   "after": "**Trial less defaults: +0.98",
+   "done": "a real null over 52 changed seeds",
+   "next": "the gauntlet that waits for its night",
+   "icon": "clock"
+  },
+  {
+   "after": "**How it went here.**",
+   "done": "thirteen requests in, 34 replies out",
+   "next": "who did what",
+   "icon": "people"
+  },
+  {
+   "after": "**Well.** The fleet turned",
+   "done": "what went well that evening",
+   "next": "what went wrong, and how it was mended",
+   "icon": "wrench"
+  }
+ ],
+ "update": "Later work added to Sections VIII and XII. The nightly gauntlet read g37 on the morning of 4 December, 100 runs a file: the scripted side read 0.87 ± 0.03, recorded against a floor of 0.85, where this report gives the file's floor as 0.88. The treadcore session was no longer running, so the read is kept until that session or Paul asks (the backlog of 4 December; docs/plan.md, Q8). Under full tilt on 4 December xinanjiang was put back in the queue, but it still has no address on record and wakes only by its power button; nasser ran hot again that evening, 80 to 85 °C against its limit of 80, and went unreachable at 22:05 (docs/plan.md, the morning of 5 December). On 8 December treadcore's branch g17-reach is still only local, not pushed."
+}

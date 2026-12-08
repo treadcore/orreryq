@@ -1240,10 +1240,11 @@
    "blocks": 121,
    "films": 33,
    "spoken": 120,
-   "words": 8470
+   "words": 8481
   },
   "page": "orrery/docs/placement-fleet-lab-report.html",
-  "page_built": "2026-12-08 06:04"
+  "page_built": "2026-12-08 06:05",
+  "ready": true
  },
  "ram-speed": {
   "lines": {

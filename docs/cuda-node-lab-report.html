@@ -728,8 +728,11 @@ vector add of 1048576 floats: correct
     var rows = Array.prototype.map.call(el.rows, cells).map(function (r) { return r.map(function (c) { return /^[\s\-\u2010-\u2015\u2212]*$/.test(c || "") ? "" : c; }); }), head = el.tHead && (el.tHead.innerText || "").trim();
     if (!rows.length) return "";
     if (!head) return rows.filter(function (r) { return r.some(Boolean); }).map(function (r) { return r.filter(Boolean).join(": ").replace(/\.$/, "") + "."; }).join(" ");
-    var h = rows[0];
-    return rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
+    var h = rows[0].slice(), pre = "", hx = [];
+    /* Columns headed by commits are numbered, said once in order (8 December: The Placement Fleet's Table II). */
+    for (var j = 1; j < h.length; j++) if (/^(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}$/.test((h[j] || "").trim())) hx.push(j);
+    if (hx.length >= 2) { hx.forEach(function (j, k) { h[j] = "commit " + (k + 1); }); pre = "The columns are " + hx.length + " commits, numbered 1 to " + hx.length + " in order. "; }
+    return pre + rows.slice(1).filter(function (r) { return r.some(Boolean); }).map(function (r) {
       var parts = [r[0]];
       for (var i = 1; i < r.length; i++) if (r[i]) parts.push((h[i] ? h[i] + ": " + r[i] : r[i]).replace(/\.$/, ""));
       return parts.filter(Boolean).join(", ").replace(/\.$/, "") + ".";

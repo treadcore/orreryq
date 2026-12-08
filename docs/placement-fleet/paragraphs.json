@@ -1,0 +1,1031 @@
+[
+ {
+  "after": "This report is the fleet's side of that work.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two kinds of report",
+    "caption": "treadcore's reports carry the planner, the rules and their verdicts; this one carries how each read was run, checked and sent.",
+    "panels": [
+     {
+      "icon": "book",
+      "label": "treadcore: the verdicts"
+     },
+     {
+      "icon": "server",
+      "label": "This one: the reads"
+     },
+     {
+      "icon": "check",
+      "label": "Checks on a fit"
+     },
+     {
+      "icon": "dice",
+      "label": "The censuses"
+     },
+     {
+      "icon": "mail",
+      "label": "How they talked"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The queue is not where the request said.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The queue lives in treadcore",
+    "caption": "The grove queue lives inside treadcore's checkout, which never moves, so every treadcore file was read with git show.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Queue: in treadcore"
+     },
+     {
+      "icon": "lock",
+      "label": "Checkout never moves"
+     },
+     {
+      "icon": "document",
+      "label": "Read by git show"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A pass, and a named machine",
+    "caption": "A run asked during a pass waits a pass, plan-now asks for one sooner, and a read can name a machine but not ask for a fast one.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Mid-pass: waits a pass"
+     },
+     {
+      "icon": "gear",
+      "label": "plan-now: sooner"
+     },
+     {
+      "icon": "server",
+      "label": "Name a machine"
+     },
+     {
+      "icon": "cross",
+      "label": "Cannot ask for fast"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Where the time went.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Longest wait, ask to start",
+    "caption": "Each commit's longest wait from the ask to the job's start, in minutes; almost all of it was the fleet building the commit.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "dd7bfc4",
+      "value": 4.0,
+      "note": "2.8 to 4.0"
+     },
+     {
+      "label": "7deb243",
+      "value": 9.4,
+      "note": "8.1 to 9.4"
+     },
+     {
+      "label": "f7e7fc6",
+      "value": 10.8,
+      "note": "6.5 to 10.8"
+     },
+     {
+      "label": "f16926d",
+      "value": 8.6,
+      "note": "7.5 to 8.6"
+     },
+     {
+      "label": "f2874f9",
+      "value": 9.9,
+      "note": "8.4 to 9.9"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "The wait is the build",
+    "caption": "For f2874f9 the last prepare job finished at 18:59:44 and both reads started at 18:59:55.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "A commit minutes old"
+     },
+     {
+      "icon": "gear",
+      "label": "Prepare jobs build it"
+     },
+     {
+      "icon": "clock",
+      "label": "Last done 18:59:44"
+     },
+     {
+      "icon": "server",
+      "label": "Reads start 18:59:55"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table II. Fig. 1 as numbers",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "f7e7fc6: where the regret is",
+    "caption": "On f7e7fc6, P2's two pillboxes carry most of the regret; P1 and P3 are near their best.",
+    "unit": "regret",
+    "bars": [
+     {
+      "label": "P1",
+      "value": 0.044
+     },
+     {
+      "label": "P2 first",
+      "value": 0.247
+     },
+     {
+      "label": "P2 second",
+      "value": 0.269
+     },
+     {
+      "label": "P3",
+      "value": 0.05
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**nasser ran hot.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Held for heat",
+    "caption": "Nineteen times nasser passed its 80 degree limit, finished the job in hand, and took nothing new until 8 degrees under.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "Passes 80 °C"
+     },
+     {
+      "icon": "check",
+      "label": "Finishes its job"
+     },
+     {
+      "icon": "snow",
+      "label": "Cools 8 degrees"
+     },
+     {
+      "icon": "loop",
+      "label": "Nineteen times"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "nasser's minutes",
+    "caption": "Those holds add up to 155 minutes of the 5.4 hours since it joined.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "held for heat",
+      "value": 155
+     },
+     {
+      "label": "since it joined",
+      "value": 324,
+      "note": "5.4 hours"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**(a) The rows are what the fit thinks they are.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Check (a): the rows",
+    "caption": "Every row's planner value equals the fit's formula at today's weights: all 2,675 rows, to within 0.00001.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "2,675 rows"
+     },
+     {
+      "icon": "scale",
+      "label": "Value against formula"
+     },
+     {
+      "icon": "check",
+      "label": "Within 0.00001"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "f16926d: two todays for P2",
+    "caption": "On f16926d the fit's today for P2 was not the pick the oracle measured, so its fit was sent back failing (b).",
+    "unit": "regret",
+    "bars": [
+     {
+      "label": "first, the fit",
+      "value": 0.15
+     },
+     {
+      "label": "first, the oracle",
+      "value": 0.327
+     },
+     {
+      "label": "second, the fit",
+      "value": 0.253
+     },
+     {
+      "label": "second, the oracle",
+      "value": 0.351
+     }
+    ],
+    "note": "f2874f9, P2 first: 0.408 against 0.247."
+   }
+  ]
+ },
+ {
+  "after": "**Every fit that passed moved one weight",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "One P2 pillbox helped",
+    "caption": "Raising exposure from 1 to 2 helped one P2 pillbox, 0.216 to 0 and then 0.269 to 0.208, and nothing else.",
+    "unit": "regret",
+    "bars": [
+     {
+      "label": "7deb243, today",
+      "value": 0.216
+     },
+     {
+      "label": "7deb243, fitted",
+      "value": 0.0
+     },
+     {
+      "label": "f7e7fc6, today",
+      "value": 0.269
+     },
+     {
+      "label": "f7e7fc6, fitted",
+      "value": 0.208
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "P2 left out",
+    "caption": "Fitted on P1 and P3 alone, the weights stay at today's, and P2's regret stays where it was.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Fit on P1, P3"
+     },
+     {
+      "icon": "gear",
+      "label": "Weights: today's"
+     },
+     {
+      "icon": "target",
+      "label": "P2 unchanged"
+     },
+     {
+      "icon": "chart",
+      "label": "0.266, 0.258"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why no weight on the grid fixes P2.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The same deep tile, best twice",
+    "caption": "Both pillboxes' best site is the same tile, deeper by home, with less cover and a little less exposure than the pick.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Best: (60.5, 72.5)"
+     },
+     {
+      "icon": "house",
+      "label": "Deeper by home"
+     },
+     {
+      "icon": "shield",
+      "label": "Less cover"
+     },
+     {
+      "icon": "eye",
+      "label": "A little less exposure"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "For the first pillbox the pick leads by 0.375",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Exposure weight needed",
+    "caption": "For exposure alone to rank the best site first, its weight must pass 7, or 5.5 for the second pillbox; the grid stops at 3.",
+    "unit": "weight",
+    "bars": [
+     {
+      "label": "first pillbox",
+      "value": 7
+     },
+     {
+      "label": "second pillbox",
+      "value": 5.5
+     }
+    ],
+    "ref": {
+     "value": 3,
+     "label": "grid stops at 3"
+    }
+   },
+   {
+    "kind": "story",
+    "title": "Saturating cover, tried",
+    "caption": "f2874f9's saturating cover was the first try, and on P2 it changed nothing: 0.247 and 0.269, the same to the digit.",
+    "panels": [
+     {
+      "icon": "wrench",
+      "label": "Saturating cover"
+     },
+     {
+      "icon": "cross",
+      "label": "P2 unchanged"
+     },
+     {
+      "icon": "chart",
+      "label": "0.247 and 0.269"
+     },
+     {
+      "icon": "book",
+      "label": "Credited in CI-107"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How a read is kept from becoming a candidate.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A read, not a candidate",
+    "caption": "adopt=no closes the run with no adoption, so its result never enters the search, the held-out reads or the promotions.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "new census, adopt=no"
+     },
+     {
+      "icon": "gear",
+      "label": "Closed, not adopted"
+     },
+     {
+      "icon": "lock",
+      "label": "Out of the search"
+     },
+     {
+      "icon": "check",
+      "label": "Families by themselves"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**r0361.** On jaguaribe",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "r0361: inside the noise",
+    "caption": "On jaguaribe, 269.8 seconds, 55 seeds of 900 seconds over every map: −0.01 ± 0.02, so the default stands.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "jaguaribe, 269.8 s"
+     },
+     {
+      "icon": "dice",
+      "label": "55 seeds, 900 s"
+     },
+     {
+      "icon": "scale",
+      "label": "−0.01 ± 0.02"
+     },
+     {
+      "icon": "check",
+      "label": "The default stands"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What the margin could not say.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three games, one game",
+    "caption": "A census plays each seed three times, the trial on each team in turn; if it never changes a tank, the three games are one.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "One seed"
+     },
+     {
+      "icon": "tank",
+      "label": "Trial on each team"
+     },
+     {
+      "icon": "eye",
+      "label": "The same game?"
+     },
+     {
+      "icon": "scale",
+      "label": "Effect spread thin"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "r0361's seeds",
+    "caption": "The three games were one game in 53 of 55 seeds by the scores; the trial team held a castle in 56 of 165 games.",
+    "unit": "seeds",
+    "bars": [
+     {
+      "label": "one game",
+      "value": 53
+     },
+     {
+      "label": "scores differed",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The line had moved.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The line moved under it",
+    "caption": "Auto's promotion r0362 was on the line above main, so both sides of the census carried main's four values.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Line above main"
+     },
+     {
+      "icon": "gear",
+      "label": "Four weights moved"
+     },
+     {
+      "icon": "lock",
+      "label": "commit: untouched"
+     },
+     {
+      "icon": "wrench",
+      "label": "Main's values, both sides"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "r0362's evidence",
+    "caption": "The promotion's evidence: a census of +2.34 ± 1.06 and a held-out read of +1.65 ± 0.63, with families holding.",
+    "unit": "margin",
+    "bars": [
+     {
+      "label": "census",
+      "value": 2.34,
+      "note": "± 1.06"
+     },
+     {
+      "label": "held out",
+      "value": 1.65,
+      "note": "± 0.63"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**r0363.** On boburner",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "r0363: no measurable effect",
+    "caption": "On boburner, 94.9 seconds with 16 games at once, 55 seeds of 1800 seconds on five castle maps: +0.00 ± 0.00.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "boburner, 94.9 s"
+     },
+     {
+      "icon": "map",
+      "label": "Five castle maps"
+     },
+     {
+      "icon": "scale",
+      "label": "+0.00 ± 0.00"
+     },
+     {
+      "icon": "check",
+      "label": "No measurable effect"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**One seed of 55 differed**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "The one game that changed",
+    "caption": "With the trial on team 0, team 0 won at 1,017 seconds against 928 in the other two games: 89 seconds longer.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "trial on team 0",
+      "value": 1017
+     },
+     {
+      "label": "the other two",
+      "value": 928
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Built, held, seldom used",
+    "caption": "The castle is built and held, but where its road pillboxes stand almost never changes a game within 1800 seconds.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "constanine, one seed"
+     },
+     {
+      "icon": "clock",
+      "label": "89 s longer"
+     },
+     {
+      "icon": "shield",
+      "label": "Castle held: 134 of 165"
+     },
+     {
+      "icon": "check",
+      "label": "Seldom exercised"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**From a push to a verdict**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "From a push to a verdict",
+    "caption": "From a push to a verdict took 11 minutes for D1 and 13 for D2; for D3a, 46, waiting for the planner's top-up.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "D1",
+      "value": 11
+     },
+     {
+      "label": "D2",
+      "value": 13
+     },
+     {
+      "label": "D3a",
+      "value": 46,
+      "note": "made at a top-up"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "For D2, treadcore expected",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Identical counts, two readings",
+    "caption": "Identical counts cannot separate a change that does nothing from a change these scenarios never reach.",
+    "panels": [
+     {
+      "icon": "shield",
+      "label": "Expected: guarded base"
+     },
+     {
+      "icon": "target",
+      "label": "And the ready gun"
+     },
+     {
+      "icon": "check",
+      "label": "Counts did not move"
+     },
+     {
+      "icon": "search",
+      "label": "Nothing, or unreached?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**r0364, the alarm switched off.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The alarm and its answer",
+    "caption": "D3a raises an alarm when a hostile hits a pillbox, and a bot that answers pings comes if it is within reach.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "A pillbox is hit"
+     },
+     {
+      "icon": "mail",
+      "label": "The base alarm"
+     },
+     {
+      "icon": "tank",
+      "label": "Bots in reach come"
+     },
+     {
+      "icon": "scale",
+      "label": "Trial: answer_base 0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The line still carried r0362, so the census",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Asked once the head had the code",
+    "caption": "The census was asked once the head sat on d441a6f, waited one plan-now, and ran on boburner in 166 seconds.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Head on d441a6f"
+     },
+     {
+      "icon": "clock",
+      "label": "Asked at 07:21"
+     },
+     {
+      "icon": "loop",
+      "label": "One plan-now"
+     },
+     {
+      "icon": "server",
+      "label": "boburner, 166 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Trial less defaults: +0.98",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A real null",
+    "caption": "The alarm changed 52 of 55 seeds and its changes summed to nothing measurable: a real null, not an unplayed one.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "+0.98 ± 1.31"
+     },
+     {
+      "icon": "dice",
+      "label": "52 of 55 changed"
+     },
+     {
+      "icon": "check",
+      "label": "A real null"
+     },
+     {
+      "icon": "eye",
+      "label": "Families reach none"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Seeds the alarm left alone",
+    "caption": "The untouched seeds were two of four on fidos-airstrip and one of six on naval.",
+    "unit": "untouched",
+    "bars": [
+     {
+      "label": "fidos-airstrip",
+      "value": 2,
+      "note": "of 4"
+     },
+     {
+      "label": "naval",
+      "value": 1,
+      "note": "of 6"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The gauntlet.** treadcore asked",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The gauntlet waits for night",
+    "caption": "The queue's gauntlet is nightly and builds the head of the moment, so g37 waited for the morning of 4 December.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "g37, a new file"
+     },
+     {
+      "icon": "clock",
+      "label": "Nightly, every 24 h"
+     },
+     {
+      "icon": "cross",
+      "label": "06:54: before g37"
+     },
+     {
+      "icon": "star",
+      "label": "Next: 4 December"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How it went here.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Over Remote Control",
+    "caption": "Thirteen requests came in from 16:23 on 2 December to 07:16 on 3 December, and this session sent 34 replies.",
+    "unit": "messages",
+    "bars": [
+     {
+      "label": "requests in",
+      "value": 13
+     },
+     {
+      "label": "replies out",
+      "value": 34
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Neither touched the other",
+    "caption": "No ssh between them and no shared files: every command that touched the fleet ran on the Mac.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "No ssh between them"
+     },
+     {
+      "icon": "cross",
+      "label": "No shared files"
+     },
+     {
+      "icon": "laptop",
+      "label": "Fleet commands: Mac"
+     },
+     {
+      "icon": "check",
+      "label": "Every condition kept"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Who did what.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Who did what",
+    "caption": "The treadcore session wrote, pushed and judged; this session chose machines, waited for builds, checked jobs and sent tables.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "treadcore: the code"
+     },
+     {
+      "icon": "flag",
+      "label": "Each rule set first"
+     },
+     {
+      "icon": "server",
+      "label": "Mac: the reads"
+     },
+     {
+      "icon": "check",
+      "label": "Each job checked"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A third session took no part.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A third session",
+    "caption": "A session on another project said nothing on a Mac was involved in its work; the relay ran between two sessions alone.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "A third session"
+     },
+     {
+      "icon": "globe",
+      "label": "Another project"
+     },
+     {
+      "icon": "cross",
+      "label": "No Mac involved"
+     },
+     {
+      "icon": "check",
+      "label": "Two sessions only"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "*Table IX. The reads of 2 and 3 December",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The watches",
+    "caption": "The watches are read_watch.py census and families: read-only, polling the queue's files, printing a line only on a change.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Watch a census"
+     },
+     {
+      "icon": "eye",
+      "label": "Watch the families"
+     },
+     {
+      "icon": "list",
+      "label": "Read-only, polling"
+     },
+     {
+      "icon": "check",
+      "label": "A line on a change"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What a read never does.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a read never does",
+    "caption": "A read never checks out treadcore, never changes the queue's commit, adds no job by hand, uses no ssh for others, and never adopts.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "No checkout"
+     },
+     {
+      "icon": "cross",
+      "label": "No commit change"
+     },
+     {
+      "icon": "cross",
+      "label": "No job by hand"
+     },
+     {
+      "icon": "cross",
+      "label": "No ssh for others"
+     },
+     {
+      "icon": "lock",
+      "label": "adopt=no"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The first watcher looked for running jobs",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Mended the same evening",
+    "caption": "A watcher one folder too shallow, a seed count that compared the wrong lines, a refused one-liner, and an old job taken for new.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Watcher: too shallow"
+     },
+     {
+      "icon": "dice",
+      "label": "Seeds: kept lines only"
+     },
+     {
+      "icon": "terminal",
+      "label": "A script, not a line"
+     },
+     {
+      "icon": "clock",
+      "label": "Old job for new"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "r0361's changed seeds, counted",
+    "caption": "The first count found all 55 different; by the scores it is 2, and by every per-team line it is 3.",
+    "unit": "seeds",
+    "bars": [
+     {
+      "label": "first count",
+      "value": 55
+     },
+     {
+      "label": "by the scores",
+      "value": 2
+     },
+     {
+      "label": "every team line",
+      "value": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Well, the morning.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Well, the morning",
+    "caption": "No request for the families, one census and one plan-now, the census held until the head had its code, and its seed count sent.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "Families: no request"
+     },
+     {
+      "icon": "dice",
+      "label": "One census, one plan-now"
+     },
+     {
+      "icon": "clock",
+      "label": "Held for the code"
+     },
+     {
+      "icon": "eye",
+      "label": "Seed count with it"
+     }
+    ]
+   }
+  ]
+ }
+]

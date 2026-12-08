@@ -204,6 +204,9 @@ SAID = [(r"\b[A-Za-z1-9]{1,10}(?:/[A-Za-z1-9]{1,10}){5,}(?:\s+[wb](?:\s+[KQkq-]+
 DASH = re.compile(r"^[\s\-\u2010-\u2015\u2212]*$")   # a cell of only a dash says "nothing here": skipped
 
 
+HASH = re.compile(r"(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}")
+
+
 def table_said(rows, has_head=True):
     rows = [["" if DASH.match(c or "") else c for c in r] for r in rows]
     """A table as a person reads one aloud: row by row, the row's name, then each cell after its column's heading. A
@@ -212,6 +215,14 @@ def table_said(rows, has_head=True):
         rows = [r for r in rows if any(c.strip() for c in r)]
         return " ".join((": ".join(" ".join(c.split()) for c in r if c.strip())).rstrip(".") + "." for r in rows)
     head, out = rows[0], []
+    # Columns headed by commits (Table II of The Placement Fleet: five of them) are numbered, said once in order, so
+    # each cell is not "a commit: 0.156" (8 December).
+    hx = [i for i, h in enumerate(head) if i and HASH.fullmatch((h or "").strip())]
+    if len(hx) >= 2:
+        head = list(head)
+        for k, i in enumerate(hx):
+            head[i] = "commit %d" % (k + 1)
+        out.append("The columns are %d commits, numbered 1 to %d in order." % (len(hx), len(hx)))
     for row in rows[1:]:
         cells = [" ".join(c.split()) for c in row]
         if not any(cells):
