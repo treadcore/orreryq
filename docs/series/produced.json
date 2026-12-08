@@ -453,6 +453,17 @@
   "page_built": "2026-12-08 11:24",
   "ready": true
  },
+ "copal-visual-debugging": {
+  "lines": {
+   "blocks": 122,
+   "films": 41,
+   "spoken": 113,
+   "words": 5593
+  },
+  "page": "copal-forms/docs/visual-debugging-lab-report.html",
+  "page_built": "2026-12-08 11:36",
+  "ready": true
+ },
  "cuda-hybrid": {
   "check": {
    "ok": true,
@@ -1498,6 +1509,16 @@
   "page": "orrery/docs/outgrowing-lab-report.html",
   "page_built": "2026-12-08 00:23",
   "ready": true
+ },
+ "parliament-chess": {
+  "lines": {
+   "blocks": 437,
+   "films": 114,
+   "spoken": 435,
+   "words": 18301
+  },
+  "page": "chess-forms/docs/parliament-chess-lab-report.html",
+  "page_built": "2026-12-08 11:34"
  },
  "pascal-versions": {
   "check": {
