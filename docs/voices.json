@@ -187,6 +187,86 @@
     "kokoro:am_michael"
    ],
    "given": "2026-12-08"
+  },
+  "calber-power-cut": {
+   "voices": [
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george",
+    "kokoro:af_bella"
+   ],
+   "given": "2026-12-08"
+  },
+  "calber-ssd": {
+   "voices": [
+    "tinyvoca:sm3",
+    "kokoro:af_heart",
+    "tinyvoca:nm2"
+   ],
+   "given": "2026-12-08"
+  },
+  "calber-update-f15": {
+   "voices": [
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1"
+   ],
+   "given": "2026-12-08"
+  },
+  "checked": {
+   "voices": [
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george"
+   ],
+   "given": "2026-12-08"
+  },
+  "deployed": {
+   "voices": [
+    "kokoro:af_bella",
+    "tinyvoca:sm3",
+    "kokoro:af_heart"
+   ],
+   "given": "2026-12-08"
+  },
+  "film": {
+   "voices": [
+    "tinyvoca:nm2",
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m"
+   ],
+   "given": "2026-12-08"
+  },
+  "firmware": {
+   "voices": [
+    "tinyvoca:sf1",
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f"
+   ],
+   "given": "2026-12-08"
+  },
+  "fleet-commanders": {
+   "voices": [
+    "kokoro:bm_george",
+    "kokoro:af_bella",
+    "tinyvoca:sm3"
+   ],
+   "given": "2026-12-08"
+  },
+  "fleet-orchestration": {
+   "voices": [
+    "kokoro:af_heart",
+    "tinyvoca:nm2",
+    "kokoro:bf_emma"
+   ],
+   "given": "2026-12-08"
+  },
+  "fortify": {
+   "voices": [
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1",
+    "kokoro:am_michael"
+   ],
+   "given": "2026-12-08"
   }
  }
 }

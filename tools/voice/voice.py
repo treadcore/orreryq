@@ -234,7 +234,11 @@ class TinyVoca:
         gap = np.zeros(int(0.12 * SR), np.float32)
         out = []
         for s in re.split(r"(?<=[.!?;:])\s+", text.strip()):
-            p = self.dizione.phonemize(s) if s.strip() else None
+            # A piece with no word in it ("|", "›", a dash left alone) is a pause, not a failed film (8 December: firmware).
+            try:
+                p = self.dizione.phonemize(s) if s.strip() else None
+            except ValueError:
+                p = None
             if not p or not p.ids:
                 continue
             a, _ = self.sess.run(None, {

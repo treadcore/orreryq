@@ -189,6 +189,25 @@
   "ready": true
  },
  "calber-bios-recovery": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/calber-bios-recovery/calber-bios-recovery-sheet.png",
+   "text": "calber-bios-recovery-read-along.mp4: ok\n        90:05, 1280x720 at 15 frames a second, h264 yuv420p, 220.1 MB, 326 kbit/s\n        contact sheet, a frame every 180.2 s: /Users/user/code/orrery/output/youtube/calber-bios-recovery/calber-bios-recovery-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 01:29",
+   "mb": 220.1,
+   "path": "output/youtube/calber-bios-recovery/calber-bios-recovery-read-along.mp4",
+   "render_s": 844,
+   "said": "/Users/user/code/orrery/output/youtube/calber-bios-recovery/calber-bios-recovery-read-along.mp4: 90:03, 37 films played, 214939 KB (the page 66460 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 202 blocks spoken, latest 0.00s late)",
+   "seconds": 5405.0
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 10,
+   "text": "voice: heard 202 lines, 9.1% of words wrong overall; 10 lines over 25%\n   71.4% at   45.8s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   66.7% at 2076.6s  said: a the memory\n                       heard: are the memories\n   42.9% at 5008.8s  said: gpu memory remapping checks read n a on a geforce one thousand eighty ti\n                       heard: gpu memory remapping checks read n o on a jeffforce with eighty types of\n   40.0% at  926.8s  said: bios ami aptio two twenty one thousand two hundred seventy one dated eleven twenty eight two thousand nineteen id one atqp one hundred fifty one\n                       heard: bios omni aptio two two zun seventy one dated one thousand one hundred twenty eight two thousand nineteen id one at one hundred fifty one\n   29.6% at 4890.0s  said: the card is a jmicron sata card with a dvd writer not an lsi sas hba section vi kernel log every boot before the cut pci zero four zero zero one hundred ninety seven b five hundred eighty five class hex zero one zero six zero one two of five ports implemented ata seven zero atapi hl dt st dvdram gh twenty four ns ninety five the sas three mpt page mpt three sas boot support do not apply to it\n                       heard: the card is a j micron sata card with a dvd writer not an lsi sass hba section six colonel log every boot before the cut pci four h one hundred ninety seven five hundred eighty five class hex one hundred six zn twelve of fi",
+   "wrong_pct": 9.1
+  },
   "lines": {
    "blocks": 146,
    "films": 37,
@@ -200,39 +219,115 @@
   "ready": true
  },
  "calber-power-cut": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/calber-power-cut/calber-power-cut-sheet.png",
+   "text": "calber-power-cut-read-along.mp4: ok\n        55:56, 1280x720 at 15 frames a second, h264 yuv420p, 141.0 MB, 336 kbit/s\n        contact sheet, a frame every 111.9 s: /Users/user/code/orrery/output/youtube/calber-power-cut/calber-power-cut-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 01:42",
+   "mb": 141.0,
+   "path": "output/youtube/calber-power-cut/calber-power-cut-read-along.mp4",
+   "render_s": 581,
+   "said": "/Users/user/code/orrery/output/youtube/calber-power-cut/calber-power-cut-read-along.mp4: 55:55, 29 films played, 137702 KB (the page 43922 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 138 blocks spoken, latest 0.00s late)",
+   "seconds": 3356.9
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 8,
+   "text": "voice: heard 138 lines, 12.1% of words wrong overall; 8 lines over 25%\n   57.1% at   46.8s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   44.3% at 1124.2s  said: the timelines code the color rule the tooltips clock src pipeline dot rs one thousand two hundred forty seven one thousand six hundred eleven the keepers ssh options its requeue rule tools fleet queue dot py one hundred twenty eight nine hundred fifty two crucibles save load src crucible dot cu three thousand ninety nine two thousand seven hundred eighty eight\n                       heard: the timeline s code the color rule the tooltip s clock src pipeline rs two hundred forty seven six hundred eleven the keeper sssh options its req rule tools fleet q py ninety eight nine hundred fifty crucible s save load src crucible q three ninety nine seventy eight\n   43.5% at 1107.7s  said: the kernels boot log before after the clear compared line by line nvidia smi efibootmgr mokutil lspci lsblk proc meminfo sysstats memory history\n                       heard: the colonel s bootlog before after the clear compared line by line nvidia smi f efubutinger moqtil lspci lsplk proc miminfo sistat s memory history\n   33.3% at 2894.5s  said: the tooltips clock keep the seconds of the planners time round instead of truncating so seven thirteen eight reads seven thirteen\n                       heard: the tooltip s clock keep the seconds of the planner s time round instead of trunca",
+   "wrong_pct": 12.1
+  },
   "lines": {
    "blocks": 96,
    "films": 29,
-   "spoken": 95,
-   "words": 5020
+   "spoken": 94,
+   "words": 5007
   },
   "page": "orrery/docs/calber-power-cut-lab-report.html",
-  "page_built": "2026-12-08 00:36",
+  "page_built": "2026-12-08 01:32",
   "ready": true
  },
  "calber-ssd": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/calber-ssd/calber-ssd-sheet.png",
+   "text": "calber-ssd-read-along.mp4: ok\n        89:09, 1280x720 at 15 frames a second, h264 yuv420p, 213.2 MB, 319 kbit/s\n        contact sheet, a frame every 178.3 s: /Users/user/code/orrery/output/youtube/calber-ssd/calber-ssd-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 01:58",
+   "mb": 213.2,
+   "path": "output/youtube/calber-ssd/calber-ssd-read-along.mp4",
+   "render_s": 861,
+   "said": "/Users/user/code/orrery/output/youtube/calber-ssd/calber-ssd-read-along.mp4: 89:07, 44 films played, 208169 KB (the page 74074 px, 180 words a minute, read by tinyvoca:sm3 (tables kokoro:af_heart, figures tinyvoca:nm2): 255 blocks spoken, latest 0.00s late)",
+   "seconds": 5349.0
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 34,
+   "text": "voice: heard 255 lines, 10.7% of words wrong overall; 34 lines over 25%\n   75.0% at 5328.6s  said: two openzfs workload tuning recordsize openzfs documentation online\n                       heard: two open zfs workload tuning record size vopen zfs documentation online\n   66.7% at 4841.7s  said: then nfs dot sh async again\n                       heard: then f starts to sync again\n   66.7% at 1456.8s  said: what they held\n                       heard: what the hell\n   57.1% at   55.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   53.8% at 4765.3s  said: done the corrected sweeps fifteen forty four to sixteen six section iv j\n                       heard: done the corrected sweeps one thousand five hundred forty four sixteen zero six section four j\n   50.0% at 2056.9s  said: a each disk alone\n                       heard: uh each disc alone\n   50.0% at  393.2s  said: single disk\n                       heard: single disc\n   40.0% at 4496.2s  said: raid zero s doubled writes\n                       heard: raid zero has doubled rights\n   40.0% at  426.4s  said: sequential two stream read back random mixed synchronous i o\n                       heard: sequential two stream redback random mixed synchronous io\n   37.5% at 1856.6s  said: btrfs is mounted with ssd discard equals async\n                       heard: tefs is mounted with ssd discard equals a sync\n   36.4% at 1803.4s  said: discards the disks blkdiscard so every layo",
+   "wrong_pct": 10.7
+  },
   "lines": {
    "blocks": 196,
    "films": 43,
    "spoken": 195,
-   "words": 8511
+   "words": 8514
   },
   "page": "orrery/docs/calber-ssd-lab-report.html",
-  "page_built": "2026-12-08 00:50",
+  "page_built": "2026-12-08 01:44",
   "ready": true
  },
  "calber-update-f15": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/calber-update-f15/calber-update-f15-sheet.png",
+   "text": "calber-update-f15-read-along.mp4: ok\n        42:50, 1280x720 at 15 frames a second, h264 yuv420p, 104.0 MB, 324 kbit/s\n        contact sheet, a frame every 85.7 s: /Users/user/code/orrery/output/youtube/calber-update-f15/calber-update-f15-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 02:09",
+   "mb": 104.0,
+   "path": "output/youtube/calber-update-f15/calber-update-f15-read-along.mp4",
+   "render_s": 470,
+   "said": "/Users/user/code/orrery/output/youtube/calber-update-f15/calber-update-f15-read-along.mp4: 42:49, 29 films played, 101609 KB (the page 40268 px, 180 words a minute, read by kokoro:bf_emma (tables kitten:expr-voice-5-m, figures tinyvoca:sf1): 153 blocks spoken, latest 0.00s late)",
+   "seconds": 2570.7
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 14,
+   "text": "voice: heard 153 lines, 11.4% of words wrong overall; 14 lines over 25%\n  100.0% at 1016.5s  said: method\n                       heard: a method\n   57.1% at   40.0s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   55.2% at 1042.0s  said: figure s six uml sequence of section iii in time the first try lists only the efi partitions the image goes onto them the second try finds the stick\n                       heard: figure s six uml sequence of section three in time the first try lists only the efi partitions the image goes onto them the second try finds the stick the second try lists only the efi the efi the efi the efi the efi\n   50.0% at 1018.5s  said: where we are section iii method the third of nine\n                       heard: where we are section three method three\n   44.6% at  312.1s  said: bios before f fifteen a eleven twenty eight two thousand nineteen after f fifteen eleven thirteen two thousand twenty one microcode built into the bios before hex c a after hex e a intel me firmware before eleven eight seventy three thousand six hundred twenty six after eleven eight eighty one three thousand eight hundred seven\n                       heard: bios before f fifteen year one thousand one hundred twenty eight two thousand nineteen f fifteen one thousand one hundred thirteen two thousand twenty microcode built into the bios before hex ca f hex ea intel me firmware before eleven eight seventy three six two six f eleven",
+   "wrong_pct": 11.4
+  },
   "lines": {
    "blocks": 111,
    "films": 29,
    "spoken": 109,
-   "words": 3686
+   "words": 3691
   },
   "page": "orrery/docs/calber-update-f15-lab-report.html",
-  "page_built": "2026-12-08 00:46",
+  "page_built": "2026-12-08 02:02",
   "ready": true
  },
  "checked": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/checked/checked-sheet.png",
+   "text": "checked-read-along.mp4: ok\n        53:23, 1280x720 at 15 frames a second, h264 yuv420p, 140.6 MB, 351 kbit/s\n        contact sheet, a frame every 106.8 s: /Users/user/code/orrery/output/youtube/checked/checked-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 02:21",
+   "mb": 140.6,
+   "path": "output/youtube/checked/checked-read-along.mp4",
+   "render_s": 597,
+   "said": "/Users/user/code/orrery/output/youtube/checked/checked-read-along.mp4: 53:22, 34 films played, 137282 KB (the page 46345 px, 180 words a minute, read by kokoro:am_michael (tables kitten:expr-voice-2-f, figures kokoro:bm_george): 153 blocks spoken, latest 0.00s late)",
+   "seconds": 3203.9
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 6,
+   "text": "voice: heard 153 lines, 5.2% of words wrong overall; 6 lines over 25%\n   57.1% at   48.4s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1156.0s  said: the held out bar\n                       heard: the hilda bar\n   46.7% at 1925.8s  said: scenario equals scenarios families a raid on the held ground dot toml runs equals four hundred scenario set equals w pos defend equals v census bin ignored scenario many nocapture\n                       heard: scenario equals scenarios families arrayed on the heldground toml r u n s equals four hundred scenario set equals w pose defend equals v since its been ignored scenario many not capture\n   44.4% at 1956.8s  said: zero seventy five the default held of four hundred four hundred zero seventy four to zero sixty five held of four hundred fifty six zero sixty to zero forty held of four hundred twenty nine zero three hundred seventy five held of four hundred zero\n                       heard: zero seventy five the default held of four hundred four hundred zero seventy four to zero sixty five held of four hundred fifty six zero sixty to zero forty held of four hundred twenty nine zero three hundred seventy five held of four hundred zero seventy five held of four hundred zero seventy five held of four hundred zero seventy five held of four hundred\n   32.0% at 3164.1s  said: four d balduzzi k tuyls j p rolat t graepel re evaluating evaluation in advances in neural information pr",
+   "wrong_pct": 5.2
+  },
   "lines": {
    "blocks": 99,
    "films": 34,
@@ -240,7 +335,7 @@
    "words": 5230
   },
   "page": "orrery/docs/checked-lab-report.html",
-  "page_built": "2026-12-08 01:16",
+  "page_built": "2026-12-08 02:11",
   "ready": true
  },
  "copal-machines": {
@@ -342,6 +437,25 @@
   "ready": "2026-12-07 19:20"
  },
  "deployed": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/deployed/deployed-sheet.png",
+   "text": "deployed-read-along.mp4: ok\n        39:14, 1280x720 at 15 frames a second, h264 yuv420p, 102.6 MB, 349 kbit/s\n        contact sheet, a frame every 78.5 s: /Users/user/code/orrery/output/youtube/deployed/deployed-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 02:29",
+   "mb": 102.6,
+   "path": "output/youtube/deployed/deployed-read-along.mp4",
+   "render_s": 385,
+   "said": "/Users/user/code/orrery/output/youtube/deployed/deployed-read-along.mp4: 39:13, 28 films played, 100185 KB (the page 34097 px, 180 words a minute, read by kokoro:af_bella (tables tinyvoca:sm3, figures kokoro:af_heart): 120 blocks spoken, latest 0.00s late)",
+   "seconds": 2354.9
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 4,
+   "text": "voice: heard 120 lines, 6.1% of words wrong overall; 4 lines over 25%\n   66.7% at 1716.9s  said: seen not faults\n                       heard: seeing not false\n   57.1% at   46.3s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   27.3% at  998.7s  said: where we are section iii the watch the third of eleven\n                       heard: where we are section ii the watch the three rd of eleven\n   26.7% at   51.2s  said: the von glurt seal of approval von glurt approved thirteen november two thousand twenty six\n                       heard: the vongl yorty seal of approval vongl yorty approved thirteen november two thousand twenty six",
+   "wrong_pct": 6.1
+  },
   "lines": {
    "blocks": 77,
    "films": 28,
@@ -349,7 +463,7 @@
    "words": 4115
   },
   "page": "orrery/docs/deployed-lab-report.html",
-  "page_built": "2026-12-08 01:12",
+  "page_built": "2026-12-08 02:23",
   "ready": true
  },
  "diff": {
@@ -413,16 +527,34 @@
   "ready": true
  },
  "double": {
+  "check": {
+   "ok": false,
+   "sheet": "output/youtube/double/double-sheet.png",
+   "text": "double-read-along.mp4: 1 wrong\n        188:18, 1280x720 at 15 frames a second, h264 yuv420p, 487.4 MB, 345 kbit/s\n  WRONG the picture is frozen for 13 s from 173:39 (a card held on purpose is twelve at most)\n        contact sheet, a frame every 376.6 s: /Users/user/code/orrery/output/youtube/double/double-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 03:09",
+   "mb": 487.4,
+   "path": "output/youtube/double/double-read-along.mp4",
+   "render_s": 2309,
+   "said": "/Users/user/code/orrery/output/youtube/double/double-read-along.mp4: 188:17, 103 films played, 475980 KB (the page 213357 px, 180 words a minute, read by tinyvoca:sf1 (tables kokoro:am_michael, figures kitten:expr-voice-2-f): 666 blocks spoken, latest 0.00s late)",
+   "seconds": 11298.5
+  },
   "film_error": null,
   "film_tried": null,
+  "hear": {
+   "lines_over": 31,
+   "text": "voice: heard 666 lines, 5.5% of words wrong overall; 31 lines over 25%\n  200.0% at 10107.4s  said: enlarge\n                       heard: in large\n  100.0% at 9407.7s  said: queue queued\n                       heard: q cute\n   75.0% at 3835.1s  said: a are families failing\n                       heard: uh our familys failing\n   66.7% at 10428.9s  said: one champions direction\n                       heard: one champion s direction\n   57.1% at   66.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 9458.0s  said: queue values\n                       heard: q values\n   50.0% at 9344.9s  said: queue timeline\n                       heard: q timeline\n   50.0% at 9269.6s  said: queue flow\n                       heard: q flow\n   50.0% at 9204.2s  said: queue board\n                       heard: q board\n   50.0% at 9146.0s  said: queue runs\n                       heard: q runs\n   50.0% at 9059.5s  said: queue fleet\n                       heard: q fleet\n   50.0% at 7012.7s  said: e reads judge it\n                       heard: e reads judges",
+   "wrong_pct": 5.5
+  },
   "lines": {
    "blocks": 483,
    "films": 103,
    "spoken": 470,
-   "words": 16451
+   "words": 16565
   },
   "page": "orrery/docs/double-lab-report.html",
-  "page_built": "2026-12-08 00:15",
+  "page_built": "2026-12-08 02:31",
   "ready": true
  },
  "duty-cycle": {
@@ -504,6 +636,25 @@
   }
  },
  "film": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/film/film-sheet.png",
+   "text": "film-read-along.mp4: ok\n        54:13, 1280x720 at 15 frames a second, h264 yuv420p, 126.4 MB, 311 kbit/s\n        contact sheet, a frame every 108.4 s: /Users/user/code/orrery/output/youtube/film/film-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 03:24",
+   "mb": 126.4,
+   "path": "output/youtube/film/film-read-along.mp4",
+   "render_s": 454,
+   "said": "/Users/user/code/orrery/output/youtube/film/film-read-along.mp4: 54:11, 34 films played, 123407 KB (the page 45002 px, 180 words a minute, read by tinyvoca:nm2 (tables kokoro:bf_emma, figures kitten:expr-voice-5-m): 133 blocks spoken, latest 0.00s late)",
+   "seconds": 3253.0
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 7,
+   "text": "voice: heard 133 lines, 5.9% of words wrong overall; 7 lines over 25%\n   57.1% at   46.0s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   42.9% at 3245.1s  said: seven orrery where the seeds went lab report thirteen november two thousand twenty six\n                       heard: seven ory where the seeds went lab report thirteen november two thousand twenty six six seven seven eight eight\n   36.8% at 2352.2s  said: forty eight duels each traced on whitewolf in seven minutes docs process battles dot json is zero eight megabytes\n                       heard: forty eight dools each traced on white wolf in seven minutes docsprocessbattles json is zero eight megabytes\n   36.4% at 2718.5s  said: where we are section viii the directive the eighth of ten\n                       heard: where we are section eight the directive the eight th of ten th\n   33.3% at 2549.6s  said: where we are section vii what it cost the seventh of ten\n                       heard: where we are section seven what it costs the seven th of ten\n   33.3% at 1911.9s  said: e outside in\n                       heard: he outside in\n   28.6% at 2448.7s  said: where we are section vi words over a moving picture the sixth of ten\n                       heard: where we are section six words over a moving picture the six th of ten th",
+   "wrong_pct": 5.9
+  },
   "lines": {
    "blocks": 91,
    "films": 34,
@@ -511,40 +662,80 @@
    "words": 4421
   },
   "page": "orrery/docs/film-lab-report.html",
-  "page_built": "2026-12-08 01:16",
+  "page_built": "2026-12-08 03:16",
   "ready": true
  },
  "firmware": {
+  "film_error": null,
+  "film_tried": null,
   "lines": {
    "blocks": 197,
    "films": 35,
    "spoken": 196,
-   "words": 5914
+   "words": 5924
   },
   "page": "orrery/docs/firmware-lab-report.html",
-  "page_built": "2026-12-08 01:07",
+  "page_built": "2026-12-08 03:26",
   "ready": true
  },
  "fleet-commanders": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/fleet-commanders/fleet-commanders-sheet.png",
+   "text": "fleet-commanders-read-along.mp4: ok\n        35:06, 1280x720 at 15 frames a second, h264 yuv420p, 93.5 MB, 355 kbit/s\n        contact sheet, a frame every 70.2 s: /Users/user/code/orrery/output/youtube/fleet-commanders/fleet-commanders-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 03:34",
+   "mb": 93.5,
+   "path": "output/youtube/fleet-commanders/fleet-commanders-read-along.mp4",
+   "render_s": 365,
+   "said": "/Users/user/code/orrery/output/youtube/fleet-commanders/fleet-commanders-read-along.mp4: 35:05, 27 films played, 91274 KB (the page 39063 px, 180 words a minute, read by kokoro:bm_george (tables kokoro:af_bella, figures tinyvoca:sm3): 135 blocks spoken, latest 0.00s late)",
+   "seconds": 2106.9
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 16,
+   "text": "voice: heard 135 lines, 5.7% of words wrong overall; 16 lines over 25%\n  150.0% at  654.6s  said: why timbuktu\n                       heard: white timbuk two\n   80.0% at 2075.1s  said: go timbuktu remote control computerworld\n                       heard: go timback two remote control computer world\n   66.7% at 2064.3s  said: timbuktu software wikipedia\n                       heard: timbuk two software wikipedia\n   57.1% at   41.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   54.5% at  657.8s  said: where we are section i why timbuktu the first of seven\n                       heard: where we are section one white timbuk two the one st of seven\n   50.0% at 2060.6s  said: netopia wikipedia\n                       heard: natopia wikipedia\n   50.0% at 2034.8s  said: acknowledgment references\n                       heard: acknowledgement references\n   50.0% at 1422.7s  said: the buttons\n                       heard: the buttons are\n   50.0% at 1014.5s  said: b weighed\n                       heard: be weighed\n   50.0% at  925.2s  said: the listener\n                       heard: the listening\n   41.7% at 1677.2s  said: tools fleet select dot py takes words anded or starts another group\n                       heard: tools fleetselect py takes words a nd or starts another group\n   40.0% at 2102.3s  said: salt modules match salt project\n                       heard: sold modules match sold project",
+   "wrong_pct": 5.7
+  },
   "lines": {
    "blocks": 97,
    "films": 27,
    "spoken": 94,
-   "words": 3462
+   "words": 3469
   },
   "page": "orrery/docs/fleet-commanders-lab-report.html",
-  "page_built": "2026-12-07 22:25",
+  "page_built": "2026-12-08 03:28",
   "ready": true
  },
  "fleet-orchestration": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/fleet-orchestration/fleet-orchestration-sheet.png",
+   "text": "fleet-orchestration-read-along.mp4: ok\n        37:56, 1280x720 at 15 frames a second, h264 yuv420p, 104.8 MB, 368 kbit/s\n        contact sheet, a frame every 75.9 s: /Users/user/code/orrery/output/youtube/fleet-orchestration/fleet-orchestration-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 03:42",
+   "mb": 104.8,
+   "path": "output/youtube/fleet-orchestration/fleet-orchestration-read-along.mp4",
+   "render_s": 427,
+   "said": "/Users/user/code/orrery/output/youtube/fleet-orchestration/fleet-orchestration-read-along.mp4: 37:55, 29 films played, 102299 KB (the page 45844 px, 180 words a minute, read by kokoro:af_heart (tables tinyvoca:nm2, figures kokoro:bf_emma): 142 blocks spoken, latest 0.00s late)",
+   "seconds": 2276.5
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 10,
+   "text": "voice: heard 142 lines, 6.1% of words wrong overall; 10 lines over 25%\n   57.1% at   38.9s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1062.8s  said: f draw it look\n                       heard: f dried look\n   44.4% at 1877.2s  said: figure six xinanjiang copal the same lines including whitewolfs\n                       heard: figure six zinnanjiang kopal the same lines including white wolves\n   40.0% at  793.5s  said: where we are section iii procedure the third of six\n                       heard: where we are section ii procedure three six\n   38.8% at 1730.5s  said: note eighteen twenty seven against the macs eleven twenty seven the room now has one clock clip was read back on the real machines wl paste on jaguaribe xclip on boburner returned the text home clipboard dot txt home fleet inbox fleet test dot txt held it on whitewolf\n                       heard: note one thousand eight hundred twenty seven against the max one thousand one hundred twenty seven the room now has one clock clip was read back on the real machines wl paste on jaggeribe xclip on bobberner returned the text home clipboard txt home fleetinbox fleettest txt held it on white wolf\n   31.8% at 1653.6s  said: figure s eighteen the first test messages on the real machines jaguaribes tiled window boburners terminal xinanjiang after the fix whitewolfs reply\n                       heard: figure s eighteen the first test messages on the real ",
+   "wrong_pct": 6.1
+  },
   "lines": {
    "blocks": 102,
    "films": 29,
    "spoken": 100,
-   "words": 4087
+   "words": 4090
   },
   "page": "orrery/docs/fleet-orchestration-lab-report.html",
-  "page_built": "2026-12-07 22:26",
+  "page_built": "2026-12-08 03:35",
   "ready": true
  },
  "fortify": {
@@ -552,10 +743,10 @@
    "blocks": 92,
    "films": 35,
    "spoken": 89,
-   "words": 4808
+   "words": 4947
   },
   "page": "orrery/docs/fortify-lab-report.html",
-  "page_built": "2026-12-07 22:47",
+  "page_built": "2026-12-08 03:44",
   "ready": true
  },
  "full-card": {
