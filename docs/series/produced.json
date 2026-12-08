@@ -494,6 +494,17 @@
   "page_built": "2026-12-08 11:24",
   "ready": true
  },
+ "copal-static-stream": {
+  "lines": {
+   "blocks": 341,
+   "films": 51,
+   "spoken": 331,
+   "words": 10259
+  },
+  "page": "copal-forms/docs/static-stream-lab-report.html",
+  "page_built": "2026-12-08 14:32",
+  "ready": true
+ },
  "copal-terminal-guide": {
   "lines": {
    "blocks": 115,
