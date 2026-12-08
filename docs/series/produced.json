@@ -532,10 +532,11 @@
    "blocks": 234,
    "films": 40,
    "spoken": 206,
-   "words": 12188
+   "words": 12280
   },
   "page": "copal-forms/docs/ytq-clipboard-lab-report.html",
-  "page_built": "2026-12-08 14:40"
+  "page_built": "2026-12-08 14:42",
+  "ready": true
  },
  "cuda-hybrid": {
   "check": {
