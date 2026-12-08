@@ -1,8 +1,8 @@
 # A Difficulty for Promotions: How Often the Brain Should Change, Measured
 
-*Lab Report — IEEE Format · 29 October 2026*
+*Paul Richeson · Lab Report — IEEE Format · 29 October 2026*
 
-Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
+Paul Richeson, treadcore.org: producer, animator, writer, coder, implementer, developer, founder; Claude Code as the team pair (form and corrections of 7 December 2026 by Claude Opus 5.5). Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
 Companions: `docs/fleet-train.md` (the search, the read on, the held-out
 reads, the difficulty); `tools/plans/treadcore.py` (`ease`, `held_pass`,
@@ -11,11 +11,25 @@ treadcore `d7e8c09`.
 
 ---
 
-## Abstract
+## Abstract: TL;DR, Question, Summary
 
-The fleet promoted one set of weights in a day. Paul asked for "something
+<!-- form:front -->
+
+!html(difficulty/form/seal.html)
+
+**TL;DR.** A bar that lowers itself until promotions come is built and live, but Paul's pace of one every 20 minutes was not adopted: even at an ease of 4 the fleet promotes only every 36 minutes, and there seven promotions in ten are truly worse and the brain loses about 3.7 seats a day. The floor, an ease of 1.5, gives about +1.8 a day at one promotion every 3.9 hours and keeps the truly worse to one in ten or fewer.
+
+**Question.** How often should the fleet promote a new brain, and what would Paul's pace of one promotion every 20 minutes cost?
+
+**Summary.** The fleet promoted one set of weights in a day, and Paul asked for a bar that lowers itself, like a block chain's difficulty, until promotions come every 20 minutes. It is built and live: every bar the planner uses is lowered together by one number, the ease, which rises while no promotion comes and falls by half a step for each halving when one comes early; the read-on stages now grow 1.5×, from 55 seeds to 418; and an anchor read plays today's defaults against those from three promotions back, so a promotion that made things worse is undone by another promotion. A simulation fitted to the fleet's 1,221 trials (true gains centered on −0.35 with a spread of 0.24, 0.3% real finds at +0.6, a seed's swing of 4.9, 5,250 seeds an hour) shows why 20 minutes was not adopted: even at an ease of 4 the fleet promotes only every 36 minutes, 72% of promotions are truly worse, and the brain loses about 3.7 seats a day. The most gain a day, +2.0, comes at an ease of 1, one promotion every 5.1 hours; the floor of 1.5 gives +1.8 a day at one every 3.9 hours with 7% truly worse, and keeps the truly worse at or below one in ten under all four priors tried. Three faults were found and fixed on the way: the held-out reads now pass pooled, as one read of 800 seeds, which keeps w1198 (z 3.5) and w1266 (z 3.7), two real finds the old rule threw away; main had failed its own tests since dc3df01, because the promotion committed weights.rs and not tactics.rs; and the first measure of the trials, from the dropped trials alone, was biased. That evening Paul set the aim at one promotion every 2.5 hours, the pace of ease 2, where about one promotion in five may be truly worse.
+
+!html(difficulty/form/films.html)
+
+<!-- /form:front -->
+
+**Abstract.** The fleet promoted one set of weights in a day. Paul asked for "something
 like a block height difficulty": a bar that lowers itself until promotions
-come at a set pace, "a promotion every 20 minutes at average", with read-on
+come at a set pace, "a promotion every 20 minutes on average", with read-on
 stages that grow by "more like 1.2x or 1.6x, instead of double".
 
 The difficulty is built and live. Every bar the planner uses (each read-on
@@ -44,6 +58,24 @@ Three things were found on the way, and fixed:
    repaired, and the promotion commits both.
 3. My first measure of the trials was biased, and the floor I first shipped
    (2) came from it. Section IV has the measurement and the correction.
+
+<!-- form:passes -->
+
+## Three Passes: for a Five-Year-Old, for Everyone, for the Engineer
+
+**Like you are five.** Our computers play a tank game over and over, looking for a better way for the tank to think. When they find one that seems better, it becomes the new way: a promotion. Paul asked for a dial that makes a promotion easier the longer we wait, so that one comes about every 20 minutes. The dial was built. But a test can be lucky, like a coin that lands heads a few times in a row. When the bar is very low, most of the new ways that pass are only lucky, and the tank gets worse, not better. So the dial stops at a floor, where a few promotions come each day and nine in ten of them really help. And every promotion is tested again later against an older way, and put back if it made things worse. (Figs. P1 and P2.)
+
+!html(difficulty/form/pass1.html)
+
+**For everyone.** The planner on the Mac runs trials: each is a set of weights for the brain, read in a census against today's defaults on seven CPU machines and three CUDA lanes. A trial is read on in stages that now grow 1.5×, from 55 seeds to 418, and dropped when it falls short. One that passes gets two held-out reads of 400 fresh seeds, now pooled as one read of 800; then the brain's tests and the families gauntlet; then it is promoted. Every bar is lowered together by one number, the ease, which rises while no promotion comes and falls when one comes early. A lower bar buys promotions, not improvements: against the fleet's 1,221 trials, the most gain a day comes at one promotion every 4 to 5 hours, so the ease stops at a floor of 1.5. An anchor trial plays today's defaults against those from three promotions back and undoes a promotion that made things worse. (Figs. P3 and P4.)
+
+!html(difficulty/form/pass2.html)
+
+**For the engineer.** A census reads a trial's score difference a seat, x, over n seeds; one seed swings by 4.9, so its error is s = 4.9 ÷ √n and z = x ÷ s. A stage passes when its z is at least b − e, where b is its bar and e is the ease. The ease holds for one target interval T after a promotion, then rises by 1 for each further T, up to the floor E; a promotion t after the last, with t shorter than T, lowers it by 0.5 × log₂(T ÷ t). The first reads spread by 0.81 against an error of 0.68, leaving τ = √(0.81² − 0.68²) ≈ 0.44 for the true gains, too wide; the held-out reads give a mean μ = −0.35 and a spread τ = 0.24. The gain a day is G = 24 × g ÷ I, where g is each promotion's true gain and I the hours between promotions; at the floor of 1.5, one every 3.9 hours gaining 0.29 makes G ≈ 1.8. (Figs. P5 and P6.)
+
+!html(difficulty/form/pass3.html)
+
+<!-- /form:passes -->
 
 ## I. Objective
 
@@ -185,7 +217,7 @@ hour:
 **Twenty minutes is past what the trials hold.** Even at an ease of 4, the
 fleet promotes only every 36 minutes. By then seven promotions in ten are
 truly worse, and the brain loses 3.7 seats a day. A faster fleet promotes
-sooner at the same ease, but the truly-worse share is set by the bar, not
+sooner at the same ease, but the truly worse share is set by the bar, not
 by the fleet.
 
 **The floor, against each prior.** Gain a day:
@@ -352,6 +384,27 @@ against that. In a new generation, only what was found carries over: the
 search moves to the new commit at once, and the older finds are read again
 on it. Builds of commits main has already moved past are no longer built
 (a busy calber had three queued).
+
+<!-- form:data -->
+
+## Test Data and Simulations
+
+The trials are the queue's own records: 1,221 trials read on today's defaults (w0034, promoted 28 October 14:28), each a census of 55 seeds or more in which the trial plays every seat on every seed, in 900-second games; 37 of them have both held-out reads of 400 seeds. The rate, 5,250 census seeds an hour, is from the queue's done records over the last day. Their first reads and held-out reads measured the prior three times (Section IV). Then difficulty-sim.py, pure Python on the planner's own SEQ, HELD_Z and EASE_MAX, drew trials' true gains from the measured prior, read each as the planner reads it, with every bar lowered by the ease and a seed swinging by 4.9, and counted at each ease how often a promotion comes, what each truly gains, how many are truly worse, and the gain a day.
+
+| Ease | One promotion every | True gain of each | Truly worse | Gain a day |
+|---|---|---|---|---|
+| 0 | 16 h | +0.57 | 0% | +0.9 |
+| 1 | 5.1 h | +0.41 | 3% | +2.0 |
+| 1.5 (the floor) | 3.9 h | +0.29 | 7% | +1.8 |
+| 2 | 2.3 h | +0.18 | 18% | +1.9 |
+| 3 | 68 min | +0.02 | 51% | +0.3 |
+| 4 | 36 min | −0.09 | 72% | −3.7 |
+
+!html(difficulty/form/data.html)
+
+Both charts are the report's simulation, difficulty-sim.py, drawn again from the table above (Section V): trials drawn from the measured prior (true gains centered on −0.35 with a spread of 0.24, and 0.3% real finds at +0.6), each read through the planner's own stages with every bar lowered by the ease, a seed's swing of 4.9 and 5,250 seeds an hour. Fig. T1 is the gain a day, G = 24 × g ÷ I (Pass 3); Fig. T2 is the share of promotions truly worse, against a line at one in ten. Neither was run again for this page.
+
+<!-- /form:data -->
 
 ## References
 

@@ -158,6 +158,12 @@ def body_sections(text):
     return [m for m in SECTION.finditer(text) if not any(a <= m.start() < b for a, b in spans if b > 0)]
 
 
+def plain(s):
+    """A heading's words without its Markdown: `code`, **bold**, *italic*, [text](link)."""
+    s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
+    return re.sub(r"[`*_]", "", s).strip()
+
+
 def section_map(secs, k):
     """Where we are: every section a pill, this one lit; for a long report the nearest seven."""
     n = len(secs)
@@ -178,7 +184,8 @@ def section_map(secs, k):
               % (x + w / 2, "var(--base)" if on else "var(--dim)", html.escape(short)))
     num, title = secs[k]
     nth = ORD[k] if k < len(ORD) else "%d%s" % (k + 1, "th")
-    cap = "Where we are: Section %s, %s, the %s of %d." % (num.rstrip("."), title.rstrip("."), nth, n)
+    words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+    cap = "Where we are: Section %s, %s, the %s of %s." % (num.rstrip("."), title.rstrip("."), nth, words[n] if n < len(words) else n)
     return ('<figure class="tele-map" style="margin:.6em 0 1.4em"><svg viewBox="0 0 1200 96" width="100%%" role="img" aria-label="%s">%s</svg>'
             '<figcaption style="font:600 var(--step--1) var(--mono);letter-spacing:.06em;color:var(--accent);margin-top:6px">%s</figcaption></figure>\n'
             % (html.escape(cap), g, html.escape(cap)))
@@ -493,7 +500,7 @@ def main(a):
         sd = [d for d in ds if d["pass_no"] == 100 + i]
         if sd:
             open(os.path.join(out, "s%d.html" % (i + 1)), "w").write(figure_pair(rel, sd))
-    secs = [(m.group(1), m.group(2)) for m in body_sections(open(md).read())]
+    secs = [(m.group(1), plain(m.group(2))) for m in body_sections(open(md).read())]
     for k in range(len(secs) if len(secs) >= 2 else 0):
         open(os.path.join(out, "map%d.html" % (k + 1)), "w").write(section_map(secs, k))
     for k, b in enumerate(spec.get("bridges", [])):

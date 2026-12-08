@@ -1,0 +1,1609 @@
+{
+ "name": "storage",
+ "category": "the-fleet",
+ "series_title": "Shared Storage for the Fleet",
+ "one_line": "What the fleet's disks and links are, why the links decide, the one way through for each sharing job, and the three NVMe a small Ceph needs.",
+ "prereqs": [
+  "copal-machines"
+ ],
+ "keywords": [
+  "NFS 4.2 nconnect",
+  "Ceph",
+  "CephFS",
+  "cephadm",
+  "ZFS",
+  "btrfs",
+  "10 Gb Ethernet",
+  "patch bay"
+ ],
+ "tldr": "On this fleet the links, not the disks, set the speed: on 1 Gb/s (about 117 MB/s) any one disk outruns the network, and only boburner and whitewolf have 10 Gb/s. So each job gets one way through (NFS 4.2 with nconnect between the Linux machines, SMB for the Mac and the Asustor, sshfs where nothing is installed), and a small Ceph gets one 1 TB NVMe on each of three 10 Gb/s nodes: 3 TB raw, about 0.85 TB usable.",
+ "question": "What disks and links does the fleet have, which one way should each sharing job take, and what NVMe does a small Ceph cluster need?",
+ "summary": "A survey of the fleet as the user, with no root and nothing changed, read 9 machines, 45 disks and 20 Ceph candidates, in about 5 seconds for the eight Linux machines. It found two btrfs pools that are not mounted (calber's six SATA SSDs, whitewolf's six 1 TB drives), one healthy ZFS pool (boburner's Hexamir, 7.25 TB, 3.32 TB used), eight unclaimed disks on jaguaribe (12 TB raw on HDD, 0.96 TB on SSD), and a 10 Gb/s backbone of two machines, boburner and whitewolf; jaguaribe has the same ConnectX card with its link down, and whitewolf's 10 Gb/s port has its own address, .195. On 1 Gb/s, about 117 MB/s, any one disk outruns the network, and a Ceph write with three copies tops out near 40 to 55 MB/s. So each job gets one way through: NFS 4.2 with nconnect=8 between the Linux machines, SMB 3 for the Mac and the Asustor, sshfs where nothing is installed, and CephFS for the small replicated space, its servers on the Ubuntu machines under cephadm, with one 1 TB NVMe OSD on each of three 10 Gb/s nodes: 3 TB raw, about 0.85 TB usable, still writable with one node lost. orrery gained a Storage view: the survey, the Ceph candidates fastest first, and a patch bay whose buttons stage root scripts in a machine's Sessions tile for the person's password. Nothing in it formats a disk. cargo test: 354 pass; the first real share, boburner's /Hexamir mounted on whitewolf, is staged and waiting.",
+ "passes": [
+  {
+   "text": "Our computers keep their things on disks, like boxes on shelves. Paul wanted every computer to reach the others' boxes, and to keep one small shared box that stays safe even if a computer breaks. First we looked, touching nothing, at what boxes each computer has and how fast the roads between them are. Most roads are small and slow, and only two computers have a big fast road. Every box is faster than a small road, so the roads decide how fast things move. So we picked one simple way to share for each kind of job, and planned the shared box only on computers with big roads, where it keeps three copies of everything. orrery got a board like a patch bay, with a plug for each share. A person still says yes with a password, and no box is ever wiped.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Sharing the fleet's disks",
+     "caption": "The big picture: the fleet's disks looked at, the roads found slower than the disks, one way for each job, and a shared box.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "Nine machines, many disks"
+      },
+      {
+       "icon": "eye",
+       "label": "Look first, touch nothing"
+      },
+      {
+       "icon": "network",
+       "label": "The roads are slower"
+      },
+      {
+       "icon": "check",
+       "label": "One way for each job"
+      },
+      {
+       "icon": "disk",
+       "label": "A shared box, three copies"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "From a box alone to a share for all",
+     "caption": "A second picture: the survey lists the disks, a share is plugged in on the board, and a person's password makes it real.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "The survey finds the disks"
+      },
+      {
+       "icon": "list",
+       "label": "Listed, never wiped"
+      },
+      {
+       "icon": "plug",
+       "label": "Plug a share in"
+      },
+      {
+       "icon": "key",
+       "label": "A person types the password"
+      },
+      {
+       "icon": "check",
+       "label": "Mounted, now and at boot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Paul asked for shared storage across the fleet, driven from orrery like a patch bay. First a survey read every Linux machine over SSH as the ordinary user, with no root and nothing changed: 45 disks, 20 Ceph candidates, two btrfs pools not mounted, one ZFS pool called Hexamir, and only two machines, boburner and whitewolf, on 10 Gb/s. Most machines are on 1 Gb/s, about 117 MB/s, and any one disk is faster than that, so the links decide. Each job then gets one way through: NFS between the Linux machines, SMB for the Mac and the Asustor NAS, sshfs where nothing can be installed, and Ceph for the small space every machine shares, its disks only on 10 Gb/s nodes. A disk that may hold data is listed, never formatted. A share is confirmed, staged as a root script, and typed into the machine's Sessions tile, where a person types the password.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the fleet's shared storage, and for what",
+     "caption": "UML use cases, the outside: Paul, the Linux machines, the Mac and the Asustor, and what each uses the shared storage for.",
+     "system": "the fleet's shared storage",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "linux",
+       "label": "the Linux machines",
+       "side": "left"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "side": "right"
+      },
+      {
+       "id": "asustor",
+       "label": "the Asustor",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "survey",
+       "label": "Survey disks and links"
+      },
+      {
+       "id": "share",
+       "label": "Share and mount: the bay"
+      },
+      {
+       "id": "nfs",
+       "label": "Mount NFS and CephFS"
+      },
+      {
+       "id": "smb",
+       "label": "Finder over SMB 3"
+      },
+      {
+       "id": "rsync",
+       "label": "Nightly rsync mirror"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "survey"
+      ],
+      [
+       "paul",
+       "share"
+      ],
+      [
+       "linux",
+       "nfs"
+      ],
+      [
+       "mac",
+       "smb"
+      ],
+      [
+       "asustor",
+       "rsync"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the survey to a mounted share",
+     "caption": "UML activity, one level in: survey, list each disk by whether it may hold data, then confirm, stage and wait for the password.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Survey as the user",
+       "sub": "about 5 s",
+       "kind": "start"
+      },
+      {
+       "id": "q",
+       "label": "May the disk hold data?",
+       "kind": "decision"
+      },
+      {
+       "id": "idle",
+       "label": "Listed, not formatted",
+       "sub": "idle pool, amber",
+       "kind": "action"
+      },
+      {
+       "id": "cand",
+       "label": "Ceph candidate",
+       "sub": "green, fastest first",
+       "kind": "action"
+      },
+      {
+       "id": "pick",
+       "label": "Share…, or + in the bay",
+       "kind": "action"
+      },
+      {
+       "id": "conf",
+       "label": "Confirm: what, where",
+       "kind": "action"
+      },
+      {
+       "id": "stage",
+       "label": "Stage the root script",
+       "sub": "Sessions tile",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Password typed",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "idle",
+       "label": "yes"
+      },
+      {
+       "from": "q",
+       "to": "cand",
+       "label": "no"
+      },
+      {
+       "from": "idle",
+       "to": "pick"
+      },
+      {
+       "from": "cand",
+       "to": "pick"
+      },
+      {
+       "from": "pick",
+       "to": "conf"
+      },
+      {
+       "from": "conf",
+       "to": "stage"
+      },
+      {
+       "from": "stage",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The parts: boburner's ZFS pool Hexamir is exported by share-nfs.sh and mounted by mount-share.sh as NFS 4.2 with nconnect=8, one mount over 8 TCP connections; the Mac gets SMB 3, the Asustor a nightly rsync, and CephFS one BlueStore OSD for each NVMe. The link decides: a device's share of a 10 Gb/s link is s = r ÷ R, where r is its rate and R ≈ 1,170 MB/s, so a SATA SSD is 47% and 1 Gb/s is 10%. A write of n = 3 copies is sent n − 1 more times between servers, so w ≤ L ÷ (n − 1), where w is the write rate and L the link's: near 40 to 55 MB/s on 1 Gb/s. Usable space is U = f × N × C ÷ n, where N = 3 NVMe of C = 1 TB and f = 0.85, the full ratio: U ≈ 0.85 TB. storage.py stages each share in a Sessions tile, for the password.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Each job's one way through, and the small Ceph",
+     "caption": "UML components, two levels in: Hexamir shared over NFS, SMB and rsync, and three NVMe OSDs behind CephFS for the Copal clients.",
+     "system": "the fleet's storage, as planned",
+     "parts": [
+      {
+       "id": "hex",
+       "label": "Hexamir",
+       "sub": "ZFS on boburner"
+      },
+      {
+       "id": "ww",
+       "label": "whitewolf",
+       "sub": "nfs4, nconnect=8"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "sub": "Finder"
+      },
+      {
+       "id": "asus",
+       "label": "the Asustor",
+       "sub": "rsync module"
+      },
+      {
+       "id": "osd",
+       "label": "3 NVMe OSDs",
+       "sub": "1 TB each, BlueStore"
+      },
+      {
+       "id": "cephfs",
+       "label": "CephFS",
+       "sub": "replicated ×3"
+      },
+      {
+       "id": "copal",
+       "label": "Copal clients",
+       "sub": "mount -t ceph"
+      }
+     ],
+     "links": [
+      {
+       "from": "hex",
+       "to": "ww",
+       "label": "NFS 4.2"
+      },
+      {
+       "from": "hex",
+       "to": "mac",
+       "label": "SMB 3"
+      },
+      {
+       "from": "hex",
+       "to": "asus",
+       "label": "rsync, SSH"
+      },
+      {
+       "from": "osd",
+       "to": "cephfs",
+       "label": "3 copies"
+      },
+      {
+       "from": "cephfs",
+       "to": "copal",
+       "label": "kernel client"
+      }
+     ],
+     "formulas": [
+      [
+       "s = r ÷ R,  R ≈ 1,170 MB/s",
+       "a device's share of a 10 Gb link"
+      ],
+      [
+       "w ≤ L ÷ (n − 1),  n = 3",
+       "a replicated write on a link of rate L"
+      ],
+      [
+       "U = f × N × C ÷ n ≈ 0.85 TB",
+       "usable: f = 0.85, N = 3 NVMe, C = 1 TB"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "Staging a share, message by message",
+     "caption": "UML sequence, the innermost level: Hexamir's share and whitewolf's mount confirmed, copied and typed in, waiting for the password.",
+     "lifelines": [
+      {
+       "id": "p",
+       "label": "the person"
+      },
+      {
+       "id": "view",
+       "label": "Storage view"
+      },
+      {
+       "id": "tool",
+       "label": "storage.py"
+      },
+      {
+       "id": "bob",
+       "label": "boburner"
+      },
+      {
+       "id": "ww",
+       "label": "whitewolf"
+      }
+     ],
+     "messages": [
+      {
+       "from": "p",
+       "to": "view",
+       "label": "Share…, + on whitewolf"
+      },
+      {
+       "from": "view",
+       "to": "p",
+       "label": "confirm what and where",
+       "reply": true
+      },
+      {
+       "from": "p",
+       "to": "view",
+       "label": "Stage it"
+      },
+      {
+       "from": "view",
+       "to": "tool",
+       "label": "stage-share, stage-mount"
+      },
+      {
+       "from": "tool",
+       "to": "bob",
+       "label": "copy share-nfs.sh"
+      },
+      {
+       "from": "tool",
+       "to": "ww",
+       "label": "copy mount-share.sh"
+      },
+      {
+       "from": "tool",
+       "to": "view",
+       "label": "commands for Sessions tiles",
+       "reply": true
+      },
+      {
+       "from": "view",
+       "to": "p",
+       "label": "waiting for the password",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The survey was read by tools/storage.py over SSH as the user, with no root and nothing changed (lsblk -J, the links' speed files, zpool list, /proc/mounts, /etc/exports), in about 5 seconds for all eight Linux machines: 45 disks and 20 Ceph candidates, once boburner's snap loop devices were excluded (at first they made it 141 \"disks\"). Alpine's lsblk does not report filesystems without root, so a Copal disk with no visible filesystem is marked for root's blkid. The speeds of one link or one disk are the report's round figures. The two scripts were tested in an Alpine 3.22 container with the services stubbed: a second run adds nothing, / and a mount point under /etc are refused, and --undo removes exactly its line. Staging was run for real, boburner's /Hexamir for whitewolf, and waits for the password; the NFS server and the mounts were not run against a real kernel. orrery's cargo test: 354 pass.",
+  "table": {
+   "head": [
+    "Machine",
+    "Disks found",
+    "Size",
+    "State",
+    "Links up"
+   ],
+   "rows": [
+    [
+     "boburner",
+     "ZFS pool Hexamir: 6 × 4 TB HDD",
+     "7.25 TB, 3.32 TB used",
+     "ONLINE",
+     "10 Gb/s, 1 Gb/s"
+    ],
+    [
+     "whitewolf",
+     "6 × 1 TB HDD, btrfs",
+     "about 6 TB",
+     "not mounted",
+     "10 Gb/s (.195), 1 Gb/s (.124)"
+    ],
+    [
+     "calber",
+     "6 × 480 GB SATA SSD, btrfs",
+     "about 2.8 TB",
+     "not mounted",
+     "1 Gb/s"
+    ],
+    [
+     "jaguaribe",
+     "6 × 2 TB SAS HDD, 2 × 480 GB SSD",
+     "12 TB HDD, 0.96 TB SSD, raw",
+     "not mounted",
+     "1 Gb/s; 10 Gb/s ConnectX, down"
+    ],
+    [
+     "saskatchewan",
+     "4 TB NVMe, 1 TB NVMe, 2 TB SATA SSD",
+     "3.7 TB, 932 GB, 1.9 TB free",
+     "mounted, nearly empty",
+     "2.5 Gb/s"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "One link or one disk, in MB/s",
+    "caption": "Test data: one link or one disk, in MB/s, as the report gives them; on 1 Gb/s, any one disk outruns the network.",
+    "unit": "MB/s",
+    "ref": {
+     "value": 117,
+     "label": "the 1 Gb link"
+    },
+    "bars": [
+     {
+      "label": "1 Gb Ethernet",
+      "value": 117,
+      "note": "10% of a 10 Gb link",
+      "color": "blue"
+     },
+     {
+      "label": "a 7,200 rpm HDD",
+      "value": 180,
+      "note": "15%",
+      "color": "green"
+     },
+     {
+      "label": "2.5 Gb Ethernet",
+      "value": 290,
+      "note": "25%",
+      "color": "blue"
+     },
+     {
+      "label": "a SATA SSD",
+      "value": 550,
+      "note": "47%",
+      "color": "green"
+     },
+     {
+      "label": "10 Gb Ethernet",
+      "value": 1170,
+      "note": "100%",
+      "color": "blue"
+     },
+     {
+      "label": "an NVMe (PCIe 3)",
+      "value": 3000,
+      "note": "256%",
+      "color": "green"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The largest sets of disks the survey found",
+    "caption": "Test data: the largest disk sets found, in terabytes; blue ones are not mounted, green ones are, and saskatchewan's is free space.",
+    "unit": "TB",
+    "bars": [
+     {
+      "label": "jaguaribe: 6 SAS HDDs",
+      "value": 12,
+      "note": "raw; not mounted",
+      "color": "blue"
+     },
+     {
+      "label": "boburner: Hexamir (ZFS)",
+      "value": 7.25,
+      "note": "3.32 TB used; ONLINE",
+      "color": "green"
+     },
+     {
+      "label": "whitewolf: 6 HDDs",
+      "value": 6,
+      "note": "about; btrfs, not mounted",
+      "color": "blue"
+     },
+     {
+      "label": "saskatchewan: 4 TB NVMe",
+      "value": 3.7,
+      "note": "free; mounted, nearly empty",
+      "color": "green"
+     },
+     {
+      "label": "calber: 6 SATA SSDs",
+      "value": 2.8,
+      "note": "about; btrfs, not mounted",
+      "color": "blue"
+     },
+     {
+      "label": "jaguaribe: 2 SSDs",
+      "value": 0.96,
+      "note": "raw; not mounted",
+      "color": "blue"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the report's speeds of one link or one disk (Section III), with the 1 Gb/s link's 117 MB/s drawn as the reference line; Fig. T2 is a replay of the disk sets in the table above. The report's computed figures are each speed's share of a 10 Gb/s link, s = r ÷ R, and the small Ceph's usable space, U = f × N × C ÷ n ≈ 0.85 TB (Pass 3); nothing was run forward from a model."
+ },
+ "sections": [
+  {
+   "heading": "I. Objective",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The five objectives",
+     "caption": "The big picture of Section I: find the disks and links, choose the way, plan the Ceph, build the views, and fit the rest.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Find disks and links, no root"
+      },
+      {
+       "icon": "target",
+       "label": "The fastest way to share"
+      },
+      {
+       "icon": "disk",
+       "label": "Plan the small Ceph"
+      },
+      {
+       "icon": "terminal",
+       "label": "Views and buttons in orrery"
+      },
+      {
+       "icon": "globe",
+       "label": "Asustor, Mac, VM, XCP-ng"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Paul asked the shared storage to do",
+     "caption": "UML use cases of the request: a small Ceph every machine gives to, the pools shared, a way in for the Mac and the NAS, a patch bay.",
+     "system": "shared storage across the fleet",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "every",
+       "label": "every machine",
+       "side": "left"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "side": "right"
+      },
+      {
+       "id": "nas",
+       "label": "the Asustor NAS",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "bay",
+       "label": "A patch bay in orrery"
+      },
+      {
+       "id": "pools",
+       "label": "Share the ZFS, btrfs pools"
+      },
+      {
+       "id": "ceph",
+       "label": "A small Ceph, a little each"
+      },
+      {
+       "id": "macin",
+       "label": "A way in for the Mac"
+      },
+      {
+       "id": "nasin",
+       "label": "A way in for the NAS"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "bay"
+      ],
+      [
+       "paul",
+       "pools"
+      ],
+      [
+       "every",
+       "ceph"
+      ],
+      [
+       "mac",
+       "macin"
+      ],
+      [
+       "nas",
+       "nasin"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Materials",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Each machine's memory, from the survey",
+     "caption": "Section II's memory column: the three Ubuntu servers have 31, 63 and 63 GB; one OSD wants about 4 GB.",
+     "unit": "GB",
+     "ref": {
+      "value": 4,
+      "label": "~4 GB an OSD"
+     },
+     "bars": [
+      {
+       "label": "boburner",
+       "value": 31,
+       "note": "Ubuntu; 10 Gb",
+       "color": "blue"
+      },
+      {
+       "label": "whitewolf",
+       "value": 63,
+       "note": "Ubuntu; 10 Gb",
+       "color": "blue"
+      },
+      {
+       "label": "calber",
+       "value": 63,
+       "note": "Ubuntu; 1 Gb",
+       "color": "blue"
+      },
+      {
+       "label": "saskatchewan",
+       "value": 63,
+       "note": "Alpine (Copal); 2.5 Gb",
+       "color": "green"
+      },
+      {
+       "label": "jaguaribe",
+       "value": 47,
+       "note": "Alpine (Copal); 1 Gb",
+       "color": "green"
+      },
+      {
+       "label": "columbia",
+       "value": 31,
+       "note": "Alpine (Copal); 1 Gb",
+       "color": "green"
+      },
+      {
+       "label": "nasser",
+       "value": 8,
+       "note": "Alpine (Copal); 1 Gb",
+       "color": "green"
+      },
+      {
+       "label": "xinanjiang",
+       "value": 8,
+       "note": "Alpine (Copal); 1 Gb",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Materials",
+   "after": "Read by `tools/storage.py survey`",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "How the survey reads a machine",
+     "caption": "UML components of Section II: storage.py reads eight Linux machines over SSH, as the user, from five sources, in about 5 seconds.",
+     "parts": [
+      {
+       "id": "tool",
+       "label": "storage.py survey",
+       "sub": "on the Mac"
+      },
+      {
+       "id": "m",
+       "label": "8 Linux machines",
+       "sub": "SSH, as the user"
+      },
+      {
+       "id": "lsblk",
+       "label": "lsblk -J",
+       "sub": "disks"
+      },
+      {
+       "id": "net",
+       "label": "/sys/class/net",
+       "sub": "each port's speed"
+      },
+      {
+       "id": "zpool",
+       "label": "zpool list",
+       "sub": "ZFS pools"
+      },
+      {
+       "id": "mounts",
+       "label": "/proc/mounts",
+       "sub": "what is mounted"
+      },
+      {
+       "id": "exports",
+       "label": "/etc/exports",
+       "sub": "NFS shares"
+      }
+     ],
+     "links": [
+      {
+       "from": "tool",
+       "to": "m",
+       "label": "about 5 s"
+      },
+      {
+       "from": "m",
+       "to": "lsblk"
+      },
+      {
+       "from": "m",
+       "to": "net"
+      },
+      {
+       "from": "m",
+       "to": "zpool"
+      },
+      {
+       "from": "m",
+       "to": "mounts"
+      },
+      {
+       "from": "m",
+       "to": "exports"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. What the survey found",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A disk's role, as the survey marks it",
+     "caption": "UML states of Section III: a disk is in use, an idle pool or a candidate; an idle pool is mounted and looked at first, never wiped.",
+     "states": [
+      {
+       "id": "s",
+       "label": "surveyed",
+       "initial": true
+      },
+      {
+       "id": "use",
+       "label": "in use"
+      },
+      {
+       "id": "idle",
+       "label": "idle pool (amber)"
+      },
+      {
+       "id": "look",
+       "label": "looked at"
+      },
+      {
+       "id": "cand",
+       "label": "candidate (green)"
+      },
+      {
+       "id": "osd",
+       "label": "a Ceph OSD",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "s",
+       "to": "use",
+       "label": "mounted"
+      },
+      {
+       "from": "s",
+       "to": "idle"
+      },
+      {
+       "from": "s",
+       "to": "cand",
+       "label": "free"
+      },
+      {
+       "from": "idle",
+       "to": "look"
+      },
+      {
+       "from": "look",
+       "to": "use",
+       "label": "shared"
+      },
+      {
+       "from": "look",
+       "to": "cand",
+       "label": "retired"
+      },
+      {
+       "from": "cand",
+       "to": "osd",
+       "label": "a person deploys"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. What the survey found",
+   "after": "On 1 Gb, any one disk outruns the network.",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "On 1 Gb, one disk outruns the link",
+     "caption": "Section III's numbers: one HDD at about 180 MB/s, a 1 Gb/s link at 117, and a three-copy Ceph write on 1 Gb/s near 40 to 55.",
+     "unit": "MB/s",
+     "bars": [
+      {
+       "label": "a 7,200 rpm HDD",
+       "value": 180,
+       "note": "one disk",
+       "color": "green"
+      },
+      {
+       "label": "1 Gb Ethernet",
+       "value": 117,
+       "note": "one link",
+       "color": "blue"
+      },
+      {
+       "label": "a Ceph write, ×3, on 1 Gb",
+       "value": 55,
+       "note": "tops out near 40–55",
+       "color": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The one way through, for each job",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Choosing the one way through for a job",
+     "caption": "UML activity of Section IV: CephFS for the space every machine keeps, NFS between Linux machines, SMB for the Mac, rsync for the Asustor.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a job to share",
+       "kind": "start"
+      },
+      {
+       "id": "d1",
+       "label": "Kept by every machine?",
+       "kind": "decision"
+      },
+      {
+       "id": "ceph",
+       "label": "CephFS",
+       "sub": "replicated ×3",
+       "kind": "action"
+      },
+      {
+       "id": "d2",
+       "label": "Linux to Linux?",
+       "kind": "decision"
+      },
+      {
+       "id": "nfs",
+       "label": "NFS 4.2",
+       "sub": "nconnect=8",
+       "kind": "action"
+      },
+      {
+       "id": "d3",
+       "label": "The Mac?",
+       "kind": "decision"
+      },
+      {
+       "id": "smb",
+       "label": "SMB 3",
+       "sub": "Samba",
+       "kind": "action"
+      },
+      {
+       "id": "rsync",
+       "label": "rsync to the Asustor",
+       "sub": "from a snapshot",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "chosen",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "ceph",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "no"
+      },
+      {
+       "from": "d2",
+       "to": "nfs",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "d3",
+       "label": "no"
+      },
+      {
+       "from": "d3",
+       "to": "smb",
+       "label": "yes"
+      },
+      {
+       "from": "d3",
+       "to": "rsync",
+       "label": "no"
+      },
+      {
+       "from": "ceph",
+       "to": "e"
+      },
+      {
+       "from": "nfs",
+       "to": "e"
+      },
+      {
+       "from": "smb",
+       "to": "e"
+      },
+      {
+       "from": "rsync",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The one way through, for each job",
+   "after": "**Why not iSCSI on the 10 Gb backbone for XCP-ng?**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Why not iSCSI for XCP-ng",
+     "caption": "UML components of Section IV: a zvol through LIO makes a thick iSCSI repository for one host; a thin NFS repository does as well here.",
+     "parts": [
+      {
+       "id": "zvol",
+       "label": "ZFS zvol",
+       "sub": "on boburner"
+      },
+      {
+       "id": "lio",
+       "label": "LIO",
+       "sub": "targetcli"
+      },
+      {
+       "id": "isr",
+       "label": "iSCSI SR",
+       "sub": "thick LVM"
+      },
+      {
+       "id": "hex",
+       "label": "Hexamir",
+       "sub": "ZFS on boburner"
+      },
+      {
+       "id": "nsr",
+       "label": "NFS SR",
+       "sub": "thin, file-based"
+      },
+      {
+       "id": "x",
+       "label": "XCP-ng",
+       "sub": "the host"
+      }
+     ],
+     "links": [
+      {
+       "from": "zvol",
+       "to": "lio",
+       "label": "block"
+      },
+      {
+       "from": "lio",
+       "to": "isr",
+       "label": "iSCSI"
+      },
+      {
+       "from": "isr",
+       "to": "x"
+      },
+      {
+       "from": "hex",
+       "to": "nsr",
+       "label": "NFS"
+      },
+      {
+       "from": "nsr",
+       "to": "x",
+       "label": "first-class"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The small Ceph: where it runs, and what NVMe it wants",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where Ceph's daemons run",
+     "caption": "UML components of Section V: cephadm deploys the daemons on boburner, whitewolf and calber; the Copal machines mount CephFS as clients.",
+     "parts": [
+      {
+       "id": "adm",
+       "label": "cephadm",
+       "sub": "wants systemd"
+      },
+      {
+       "id": "srv",
+       "label": "Ubuntu servers",
+       "sub": "MON, MGR, MDS, OSD"
+      },
+      {
+       "id": "fs",
+       "label": "CephFS",
+       "sub": "one tree for all"
+      },
+      {
+       "id": "cli",
+       "label": "Copal clients",
+       "sub": "mount -t ceph"
+      },
+      {
+       "id": "alp",
+       "label": "Alpine by hand",
+       "sub": "OSD hosts, later"
+      }
+     ],
+     "links": [
+      {
+       "from": "adm",
+       "to": "srv",
+       "label": "deploys"
+      },
+      {
+       "from": "srv",
+       "to": "fs",
+       "label": "serve"
+      },
+      {
+       "from": "fs",
+       "to": "cli"
+      },
+      {
+       "from": "alp",
+       "to": "fs",
+       "label": "by hand"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The small Ceph: where it runs, and what NVMe it wants",
+   "after": "| Measure | 3 × 1 TB NVMe, replicated ×3 |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The small Ceph's space, in TB",
+     "caption": "Section V's measure: three 1 TB NVMe give 3 TB raw, one copy of three, and about 0.85 TB usable under the 85% full ratio.",
+     "unit": "TB",
+     "bars": [
+      {
+       "label": "Raw: 3 × 1 TB NVMe",
+       "value": 3,
+       "color": "blue"
+      },
+      {
+       "label": "One copy of three",
+       "value": 1,
+       "note": "replicated ×3",
+       "color": "lavender"
+      },
+      {
+       "label": "Usable",
+       "value": 0.85,
+       "note": "the 85% full ratio",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What was built: the Storage view and its tools",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The Storage view and its tools",
+     "caption": "UML components of Section VI: the view asks storage.py, which stages a root script and types its command into a Sessions tile.",
+     "parts": [
+      {
+       "id": "view",
+       "label": "Storage view",
+       "sub": "src/storage.rs"
+      },
+      {
+       "id": "tool",
+       "label": "storage.py",
+       "sub": "survey, stage"
+      },
+      {
+       "id": "tile",
+       "label": "Sessions tile",
+       "sub": "the password"
+      },
+      {
+       "id": "share",
+       "label": "share-nfs.sh",
+       "sub": "one export line"
+      },
+      {
+       "id": "mount",
+       "label": "mount-share.sh",
+       "sub": "one fstab line"
+      },
+      {
+       "id": "mach",
+       "label": "the machine",
+       "sub": "nfs, sshfs, smb"
+      }
+     ],
+     "links": [
+      {
+       "from": "tool",
+       "to": "view",
+       "label": "status"
+      },
+      {
+       "from": "view",
+       "to": "tool",
+       "label": "buttons"
+      },
+      {
+       "from": "tool",
+       "to": "tile",
+       "label": "command"
+      },
+      {
+       "from": "tile",
+       "to": "share",
+       "label": "sudo sh"
+      },
+      {
+       "from": "tile",
+       "to": "mount",
+       "label": "sudo sh"
+      },
+      {
+       "from": "share",
+       "to": "mach",
+       "label": "export"
+      },
+      {
+       "from": "mount",
+       "to": "mach",
+       "label": "mount"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. What was built: the Storage view and its tools",
+   "after": "**`tools/share-nfs.sh PATH NET`** (root):",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "share-nfs.sh PATH NET, as root",
+     "caption": "UML activity of share-nfs.sh: it refuses the root directory, installs the NFS server if missing, writes one export line and starts it at boot.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "share-nfs.sh PATH NET",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "PATH is / ?",
+       "kind": "decision"
+      },
+      {
+       "id": "no",
+       "label": "Refused",
+       "kind": "action"
+      },
+      {
+       "id": "inst",
+       "label": "Install the NFS server",
+       "sub": "if it is missing",
+       "kind": "action"
+      },
+      {
+       "id": "line",
+       "label": "Write one export line",
+       "sub": "the /24 alone",
+       "kind": "action"
+      },
+      {
+       "id": "boot",
+       "label": "Start it at boot",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "done",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "no",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "inst",
+       "label": "no"
+      },
+      {
+       "from": "inst",
+       "to": "line"
+      },
+      {
+       "from": "line",
+       "to": "boot"
+      },
+      {
+       "from": "boot",
+       "to": "e"
+      },
+      {
+       "from": "no",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Tests",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The survey's counts, loop devices out",
+     "caption": "The tests: boburner's snap loop devices first made the count 141 disks; excluded, it was 45 disks and 20 Ceph candidates.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "disks, at first",
+       "value": 141,
+       "note": "snap loop devices counted",
+       "color": "red"
+      },
+      {
+       "label": "disks, loops excluded",
+       "value": 45,
+       "note": "8 machines, 5 s",
+       "color": "blue"
+      },
+      {
+       "label": "Ceph candidates",
+       "value": 20,
+       "note": "ranked fastest first",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. The order of work",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The order of work",
+     "caption": "UML activity of Section VII: the six steps in order, from sharing Hexamir to Samba for the Mac.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "staged today",
+       "kind": "start"
+      },
+      {
+       "id": "a1",
+       "label": "1. Share Hexamir",
+       "sub": "fio, nfsstat -m",
+       "kind": "action"
+      },
+      {
+       "id": "a2",
+       "label": "2. Cable jaguaribe",
+       "sub": "ConnectX, eth2",
+       "kind": "action"
+      },
+      {
+       "id": "a3",
+       "label": "3. Open the btrfs pools",
+       "sub": "calber, whitewolf",
+       "kind": "action"
+      },
+      {
+       "id": "a4",
+       "label": "4. Three NVMe, cephadm",
+       "sub": "three MONs, CephFS",
+       "kind": "action"
+      },
+      {
+       "id": "a5",
+       "label": "5. The Asustor mirror",
+       "sub": "nightly",
+       "kind": "action"
+      },
+      {
+       "id": "a6",
+       "label": "6. Samba; an NFS SR",
+       "sub": "the Mac; XCP-ng",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "done",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a1"
+      },
+      {
+       "from": "a1",
+       "to": "a2"
+      },
+      {
+       "from": "a2",
+       "to": "a3"
+      },
+      {
+       "from": "a3",
+       "to": "a4"
+      },
+      {
+       "from": "a4",
+       "to": "a5"
+      },
+      {
+       "from": "a5",
+       "to": "a6"
+      },
+      {
+       "from": "a6",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The Asustor mirror, each night",
+     "caption": "UML sequence of step 5: a nightly ZFS snapshot of Hexamir, then rsync over SSH from the snapshot, so only the changes move.",
+     "lifelines": [
+      {
+       "id": "b",
+       "label": "boburner"
+      },
+      {
+       "id": "h",
+       "label": "Hexamir (ZFS)"
+      },
+      {
+       "id": "a",
+       "label": "the Asustor"
+      }
+     ],
+     "messages": [
+      {
+       "from": "b",
+       "to": "h",
+       "label": "zfs snapshot, nightly"
+      },
+      {
+       "from": "h",
+       "to": "b",
+       "label": "a consistent snapshot",
+       "reply": true
+      },
+      {
+       "from": "b",
+       "to": "a",
+       "label": "rsync -aH --delete, SSH"
+      },
+      {
+       "from": "a",
+       "to": "b",
+       "label": "only the changes moved",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Discussion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The network is the storage system",
+     "caption": "The idea of Section VIII: the links are slower than the disks, so the choices follow the links.",
+     "panels": [
+      {
+       "icon": "network",
+       "label": "Links slower than disks"
+      },
+      {
+       "icon": "check",
+       "label": "NFS: least on each byte"
+      },
+      {
+       "icon": "server",
+       "label": "Ceph only on 10 Gb"
+      },
+      {
+       "icon": "laptop",
+       "label": "1 Gb machines as clients"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Discussion",
+   "after": "**The most valuable finds were not disks.**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three finds that were not disks",
+     "caption": "Section VIII's three finds about links: an unplugged card, an unused address, a slower link than planned; each costs a cable or an address.",
+     "panels": [
+      {
+       "icon": "plug",
+       "label": "jaguaribe's 10 Gb, unplugged"
+      },
+      {
+       "icon": "pin",
+       "label": "whitewolf's fast port unused"
+      },
+      {
+       "icon": "network",
+       "label": "2.5 Gb, not 10: saskatchewan"
+      },
+      {
+       "icon": "wrench",
+       "label": "A cable or an address, not money"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "| the Mac | macOS | — | — | the coordinator; a client |",
+   "note": "This table lists 40 disks (boburner 7, whitewolf 7, calber 8, saskatchewan 5, jaguaribe 9, columbia 1, nasser 1, xinanjiang 2: 7 + 7 + 8 + 5 + 9 + 1 + 1 + 2 = 40), five fewer than the 45 the survey counted (the Abstract and Section VI). It does not say which five it leaves out."
+  },
+  {
+   "find": "outruns its machine's link but boburner's and whitewolf's",
+   "note": "By Section III's table, saskatchewan's 2.5 Gb link carries about 290 MB/s and a 7,200 rpm HDD about 180 MB/s; 180 is less than 290, so saskatchewan's 2 TB HDD does not outrun its link. The sentence holds for the 1 Gb machines, at about 117 MB/s."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**The ZFS pool is healthy and half full.**",
+   "done": "the pools already there: btrfs idle, ZFS healthy",
+   "next": "the disks nobody has claimed",
+   "icon": "disk"
+  },
+  {
+   "after": "**saskatchewan's flash is mounted but empty.**",
+   "done": "what the disks are, machine by machine",
+   "next": "why the links matter more",
+   "icon": "network"
+  },
+  {
+   "after": "**The sizing rules**",
+   "done": "where Ceph runs, and its sizing rules",
+   "next": "the NVMe plan, node by node",
+   "icon": "disk"
+  },
+  {
+   "after": "**\"Each keeps a small amount\" maps to Ceph this way.**",
+   "done": "how the cluster keeps three copies",
+   "next": "what the small Ceph should hold",
+   "icon": "box"
+  },
+  {
+   "after": "Each mount uses the address on the server's fastest link.",
+   "done": "storage.py: survey, status and staging",
+   "next": "the two root scripts that share and mount",
+   "icon": "terminal"
+  },
+  {
+   "after": "One `fstab` line each, mounted now and at every boot",
+   "done": "the scripts that share and mount",
+   "next": "the Storage view, part by part",
+   "icon": "eye"
+  },
+  {
+   "after": "Each costs a cable or an address, not money.",
+   "done": "the links decide, and three finds about links",
+   "next": "why the disks get a list, not a button",
+   "icon": "list"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 4 November, *Shared Storage, Reconsidered* found no free NVMe in the fleet and decided nothing: recordings are now dropped once a recipe remakes them, builds are pruned, and a place over 20 GB raises a flag, so the small Ceph is not needed today. On 7 November, *Six Cheap SSDs, Thirteen Ways* opened calber's idle btrfs set: it held one 1 GiB test file, was erased, and was built as mdadm RAID10 on ext4, which *The Share and the Wire* (7 November) shared over NFS and measured. That report also found saskatchewan's link at 100 Mb/s until Paul rewired it, then 941 Mb/s, and gives its card as 1 GbE, not the 2.5 Gb/s read here; and it lists whitewolf at 192.168.8.193 on its 10 GbE port, its Intel 1 GbE unused. The rest of Section VII (the Hexamir share and its measurement, jaguaribe's cable, whitewolf's btrfs set, Ceph, the Asustor mirror, Samba) is still open in docs/plan.md, Q6."
+}

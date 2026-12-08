@@ -25,13 +25,25 @@ Companions: `tools/orchestrate.py` (the guard); `tools/fleet-queue.py` (the retr
 
 <!-- /form:front -->
 
+<!-- form:update -->
+
+**Update, 7 December 2026.** Later work changed parts of this story. On 2 November, *The Day's Difference* reports that the keeper's health check now reads the operator certificate and turns amber a day before it runs out: the warning Section VII asks for. On 4 December, docs/plan.md ("Where things stand", and K1) records that the operator certificate expired again at 10:28 and that Paul renewed it at 18:46 (Fleet, Renew, then Install), good until 3 January 2027. Neither the later reports nor the plan record jaguaribe's battery as replaced.
+
+<!-- /form:update -->
+
 **Abstract.** jaguaribe, a Supermicro X8DTL with two Xeon X5670s, did no work for 17 hours and 54 minutes
-after the fleet's shutdown on 31 October. Paul found a CMOS error at the console and a dead
+after the fleet's shutdown on 31 October. *[Correction, 7 December 2026: 17 hours and 54 minutes is the difference on the clock's face from 14:04 on 31 October to 07:58 on 1 November (Section III.B), but daylight time ended at 02:00 on 1 November, between the two: 14:04 PDT is 21:04 UTC and 07:58 PST is 15:58 UTC, so 18 hours and 54 minutes passed.]* Paul found a CMOS error at the console and a dead
 clock battery. The machine's own log shows it booted believing the date was 16 November 2012,
 and that chronyd stepped the clock forward 440,470,337.786 seconds, about 13.96 years, 26
 seconds after boot. The date is now correct, and the system clock and the clock chip agree
 to the second. It is not fixed for good: the next loss of mains power will reset the chip
 again until the battery is replaced.
+
+<!-- form:b1 -->
+
+!html(jaguaribe-clock/form/b1.html)
+
+<!-- /form:b1 -->
 
 The logs also settled a second question. The SSH resets seen on all three Copal machines are
 not a network fault. orrery's chat room dialed every machine every 4 seconds with an operator
@@ -59,22 +71,64 @@ The three Ubuntu machines run OpenSSH 9.6, which has no such penalties, and logg
 
 ## I. Introduction
 
+<!-- form:map1 -->
+
+!html(jaguaribe-clock/form/map1.html)
+
+<!-- /form:map1 -->
+
 The fleet's keeper had reported jaguaribe unreachable since 31 October. An earlier reading in
 this work described it as dropping off the network repeatedly. That was wrong: there were two
 separate faults, and one logging bug that made them look like one.
 
+<!-- form:s1 -->
+
+!html(jaguaribe-clock/form/s1.html)
+
+<!-- /form:s1 -->
+
 ## II. Method
+
+<!-- form:map2 -->
+
+!html(jaguaribe-clock/form/map2.html)
+
+<!-- /form:map2 -->
 
 Everything was read as the ordinary user, with no change to the machine:
 `/var/log/messages`, `/sys/class/rtc/rtc0`, `/sys/class/dmi/id`, chrony's configuration, file
 times under `/etc` and `~/.fleet-queue`, `/proc/stat`, and the queue's `events.jsonl`. The
 other machines' logs and `ssh -V` were read for comparison.
 
+<!-- form:b2 -->
+
+!html(jaguaribe-clock/form/b2.html)
+
+<!-- /form:b2 -->
+
 **What could not be read.** `/var/log` on Copal is a tmpfs, so **every log from before this
 boot is gone**. `dmesg` and `/var/lib/chrony` need root. A subnet sweep and a look at the
 router's leases were refused by this session's permission system and not attempted again.
 
+<!-- form:s2 -->
+
+!html(jaguaribe-clock/form/s2.html)
+
+<!-- /form:s2 -->
+
 ## III. Results
+
+<!-- form:map3 -->
+
+!html(jaguaribe-clock/form/map3.html)
+
+<!-- /form:map3 -->
+
+<!-- form:s3 -->
+
+!html(jaguaribe-clock/form/s3.html)
+
+<!-- /form:s3 -->
 
 ### A. The clock
 
@@ -87,8 +141,20 @@ router's leases were refused by this session's permission system and not attempt
 | Chip against system, after | 0 s; `rtcsync` keeps the chip set while the machine runs |
 | Time source | `pool.ntp.org`, `makestep 1.0 3` |
 
+<!-- form:s4 -->
+
+!html(jaguaribe-clock/form/s4.html)
+
+<!-- /form:s4 -->
+
 The date the clock fell back to is the BIOS's own build date. That is the usual sign of a chip
 that lost its contents.
+
+<!-- form:b3 -->
+
+!html(jaguaribe-clock/form/b3.html)
+
+<!-- /form:b3 -->
 
 Files under `/etc` carry two wrong dates: 15 November 2012 at 16:46 PST, and 16 November at
 07:03 PST. So there were **two boots on the wrong clock**, about 14 h 18 min apart.
@@ -105,6 +171,14 @@ Files under `/etc` carry two wrong dates: 15 November 2012 at 16:46 PST, and 16 
 | 1 Nov 07:56:22 | chronyd corrects the clock | measured |
 | 1 Nov 07:58:01 | Rebuilt on `7a0ca91`, takes a census | measured |
 
+*[Correction, 7 December 2026: The two inferred times in this table, 16:52 and 17:38, are on standard time (PST), counted back from the boot at 07:55:56 PST on 1 November, which is 15:55:56 UTC. The chip ran about 15 hours and 4 minutes from its reset (16:00 on its 2012 clock) to that boot (about 07:04), which puts the reset at about 00:52 UTC on 1 November. The clocks of 31 October, which read 14:02 and 14:04 above, were on daylight time, seven hours behind UTC: the reset was about 17:52 PDT, and the first boot, 17:38 PST, was about 18:38 PDT. The report does not say on which clock saskatchewan's "about 16:52", below, was read.]*
+
+<!-- form:s5 -->
+
+!html(jaguaribe-clock/form/s5.html)
+
+<!-- /form:s5 -->
+
 The inferred times count back from the measured boot, and assume the chip ran steadily. saskatchewan
 also booted about 16:52, which fits but does not prove it. Why the 17:38 boot never answered the
 keeper is unknown: its logs died with it. A BIOS waiting for a key at a CMOS error, which is
@@ -118,6 +192,12 @@ to it, HTTPS fails for `git fetch` and for packages, and a census stamped then s
 the internet were down at boot, all of that would last until it returned. Here it did no harm. Nine
 files in `/etc` keep 2012 dates, harmlessly, and the build ran after the step.
 
+<!-- form:s6 -->
+
+!html(jaguaribe-clock/form/s6.html)
+
+<!-- /form:s6 -->
+
 ### D. The SSH resets
 
 | Machine | OpenSSH | Refused certificates in its log | Penalty drops |
@@ -127,10 +207,22 @@ files in `/etc` keep 2012 dates, harmlessly, and the build ran after the step.
 | jaguaribe | 10.3p1 | 24 in 3 minutes | 6 |
 | calber, boburner, whitewolf | 9.6p1 | 0 in an hour | 0 |
 
+<!-- form:s7 -->
+
+!html(jaguaribe-clock/form/s7.html)
+
+<!-- /form:s7 -->
+
 The log lines are exact:
 
     error: Refusing certificate ID "user@users-iMac.lan" ... Certificate invalid: expired
     drop connection #0 from [192.168.8.143]:60164 ... penalty: failed authentication
+
+<!-- form:b4 -->
+
+!html(jaguaribe-clock/form/b4.html)
+
+<!-- /form:b4 -->
 
 The certificate lasted to 30 October 19:30. Keeper events of "host unreachable", from 29 October
 to that time and from then until today:
@@ -151,7 +243,19 @@ A lane waiting on a machine logs "host back" whenever the wait ends, including w
 restart ends it. The entries for jaguaribe at 07:12 and 07:16 on 1 November were this: it was
 off. The health line "every machine answers" at about 07:13 was probably the same. Not yet mended.
 
+<!-- form:s8 -->
+
+!html(jaguaribe-clock/form/s8.html)
+
+<!-- /form:s8 -->
+
 ## IV. Changes Made
+
+<!-- form:map4 -->
+
+!html(jaguaribe-clock/form/map4.html)
+
+<!-- /form:map4 -->
 
 1. **The date.** Nothing was needed by hand: chronyd had corrected it, and the chip with it.
 2. **`tools/orchestrate.py`.** The chat room and the minute's survey no longer dial on an expired certificate.
@@ -164,9 +268,21 @@ off. The health line "every machine answers" at about 07:13 was probably the sam
    login --hours N` once, or a number in the fleet's `cert-hours` file for every login and Orrery's Renew. The price is
    stated in `docs/lockdown.md`: a stolen operator key holds the fleet for up to that long.
 
+<!-- form:s9 -->
+
+!html(jaguaribe-clock/form/s9.html)
+
+<!-- /form:s9 -->
+
 The queue took jaguaribe back by itself, with no change to any record.
 
 ## V. What Needs a Person
+
+<!-- form:map5 -->
+
+!html(jaguaribe-clock/form/map5.html)
+
+<!-- /form:map5 -->
 
 1. **Replace the battery.** On this board that is most likely a CR2032; check the holder before
    buying. Then confirm the date in the BIOS.
@@ -174,11 +290,29 @@ The queue took jaguaribe back by itself, with no change to any record.
 3. **Decide how long the operator certificate should last.** Thirty days by Paul's decision (Section IV).
    Shorter is safer if the Mac is ever lost: write hours in `~/.copal/fleets/grove/cert-hours`, then press Renew.
 
+<!-- form:s10 -->
+
+!html(jaguaribe-clock/form/s10.html)
+
+<!-- /form:s10 -->
+
 No `ssh-copy-id` is needed anywhere: the fleet's user key is accepted on every machine read here.
+
+<!-- form:b5 -->
+
+!html(jaguaribe-clock/form/b5.html)
+
+<!-- /form:b5 -->
 
 Until the battery is in, leave the machine's mains power on, since the chip is kept by standby power.
 
 ## VI. Limitations
+
+<!-- form:map6 -->
+
+!html(jaguaribe-clock/form/map6.html)
+
+<!-- /form:map6 -->
 
 - The battery's death is Paul's reading at the console, and the logs agree. It was not measured.
 - Other machines' batteries were not tested. Their chips agree with their clocks, but `rtcsync` makes
@@ -188,12 +322,30 @@ Until the battery is in, leave the machine's mains power on, since the chip is k
   explain was not separated from the machines' real absences.
 - The penalty settings themselves (`sshd -T`) need root and were not read; the behavior is in the log.
 
+<!-- form:s11 -->
+
+!html(jaguaribe-clock/form/s11.html)
+
+<!-- /form:s11 -->
+
 ## VII. Future Work
+
+<!-- form:map7 -->
+
+!html(jaguaribe-clock/form/map7.html)
+
+<!-- /form:map7 -->
 
 - Persistent logs on Copal: this report's central question could not be answered because they vanish at each boot.
 - Mend the false "host back".
-- The guard covers the chat room. The minute's survey and button presses still dial as they did.
+- The guard covers the chat room. The minute's survey and button presses still dial as they did. *[Correction, 7 December 2026: Section IV, item 2, says the minute's survey no longer dials on an expired certificate: its guard went in at 08:01. The two places disagree about the survey.]*
 - A warning before the thirty days run out: the guard stops the penalties, but the chat room then goes quiet.
+
+<!-- form:s12 -->
+
+!html(jaguaribe-clock/form/s12.html)
+
+<!-- /form:s12 -->
 
 <!-- form:data -->
 

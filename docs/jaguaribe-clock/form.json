@@ -536,5 +536,933 @@
    }
   ],
   "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the penalty drops in the table above, and Fig. T2 a replay of its \"host unreachable\" counts after the expiry. The report's own computed figures are the step in years, 440,470,337.786 s ≈ 13.96 years of 365.25 days, and the inferred times in its timeline, counted back on the chip from the measured boot, R ≈ B − (X − Y) (Pass 3), on the assumption that the chip ran steadily (Section III.B)."
- }
+ },
+ "sections": [
+  {
+   "heading": "I. Introduction",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One fault, or two?",
+     "caption": "The big picture of Section I: the keeper lost jaguaribe, a first reading blamed the network, and it was two faults and a bug.",
+     "panels": [
+      {
+       "icon": "queue",
+       "label": "Keeper: jaguaribe unreachable"
+      },
+      {
+       "icon": "network",
+       "label": "First read as network drops"
+      },
+      {
+       "icon": "clock",
+       "label": "Fault one: the clock"
+      },
+      {
+       "icon": "key",
+       "label": "Fault two: the certificate"
+      },
+      {
+       "icon": "bug",
+       "label": "A log bug joined them"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Two faults and a bug, read as one",
+     "caption": "UML components of the misreading: two separate faults and one logging bug all reached the keeper's log, and looked like one.",
+     "system": "what the keeper saw",
+     "parts": [
+      {
+       "id": "bat",
+       "label": "dead clock battery",
+       "sub": "jaguaribe"
+      },
+      {
+       "id": "cert",
+       "label": "expired certificate",
+       "sub": "30 Oct 19:30"
+      },
+      {
+       "id": "bug",
+       "label": "false \"host back\"",
+       "sub": "a logging bug"
+      },
+      {
+       "id": "log",
+       "label": "the keeper's log",
+       "sub": "events.jsonl"
+      },
+      {
+       "id": "read",
+       "label": "the first reading",
+       "sub": "\"drops off the network\""
+      }
+     ],
+     "links": [
+      {
+       "from": "bat",
+       "to": "log",
+       "label": "unreachable"
+      },
+      {
+       "from": "cert",
+       "to": "log",
+       "label": "unreachable"
+      },
+      {
+       "from": "bug",
+       "to": "log",
+       "label": "\"host back\""
+      },
+      {
+       "from": "log",
+       "to": "read",
+       "label": "looked like one"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Method",
+   "after": "**What could not be read.**",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What was read, as the ordinary user",
+     "caption": "UML use cases of the method: what was read from jaguaribe, the keeper's queue and the other machines, as the ordinary user, changing nothing.",
+     "system": "read as the user, no change",
+     "actors": [
+      {
+       "id": "jag",
+       "label": "jaguaribe",
+       "side": "left"
+      },
+      {
+       "id": "queue",
+       "label": "the keeper's queue",
+       "side": "right"
+      },
+      {
+       "id": "others",
+       "label": "the other machines",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "log",
+       "label": "Read the log, chrony"
+      },
+      {
+       "id": "chip",
+       "label": "Read the chip, board"
+      },
+      {
+       "id": "times",
+       "label": "Read file times, btime"
+      },
+      {
+       "id": "ev",
+       "label": "Read the queue's events"
+      },
+      {
+       "id": "logs",
+       "label": "Read their logs"
+      },
+      {
+       "id": "ver",
+       "label": "Read their ssh -V"
+      }
+     ],
+     "links": [
+      [
+       "jag",
+       "log"
+      ],
+      [
+       "jag",
+       "chip"
+      ],
+      [
+       "jag",
+       "times"
+      ],
+      [
+       "queue",
+       "ev"
+      ],
+      [
+       "others",
+       "logs"
+      ],
+      [
+       "others",
+       "ver"
+      ]
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What could not be read",
+     "caption": "What could not be read: the logs from before this boot, lost with a tmpfs; files only root may read; a sweep the session refused.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "/var/log is a tmpfs"
+      },
+      {
+       "icon": "cross",
+       "label": "Logs before this boot: gone"
+      },
+      {
+       "icon": "lock",
+       "label": "dmesg, chrony's files: root"
+      },
+      {
+       "icon": "network",
+       "label": "Subnet sweep: refused"
+      },
+      {
+       "icon": "search",
+       "label": "Router's leases: refused"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Results",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Fault one: the clock",
+     "caption": "Section III's first fault as a picture: the chip fell back to 2012, the machine booted twice on it, and chronyd stepped it right.",
+     "panels": [
+      {
+       "icon": "power",
+       "label": "Mains off, battery dead"
+      },
+      {
+       "icon": "clock",
+       "label": "Chip falls back to 2012"
+      },
+      {
+       "icon": "computer",
+       "label": "Two boots on the wrong clock"
+      },
+      {
+       "icon": "globe",
+       "label": "chronyd steps 13.96 years"
+      },
+      {
+       "icon": "check",
+       "label": "Chip and clock: 0 s apart"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Fault two: the certificate",
+     "caption": "Section III's second fault: an expired certificate, refusals, penalty drops, and a false log line that joined the two faults.",
+     "panels": [
+      {
+       "icon": "key",
+       "label": "Certificate expired 30 Oct"
+      },
+      {
+       "icon": "laptop",
+       "label": "Chat room dials every 4 s"
+      },
+      {
+       "icon": "lock",
+       "label": "OpenSSH 10.3 penalizes"
+      },
+      {
+       "icon": "cross",
+       "label": "104, 26 and 6 drops"
+      },
+      {
+       "icon": "bug",
+       "label": "False \"host back\" joins them"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The clock",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The boot that came back, on its clock",
+     "caption": "UML sequence of Section III.A: the chip gave 2012, chronyd asked pool.ntp.org and stepped the clock, and rtcsync set the chip.",
+     "lifelines": [
+      {
+       "id": "chip",
+       "label": "clock chip (rtc0)"
+      },
+      {
+       "id": "sys",
+       "label": "system clock"
+      },
+      {
+       "id": "chrony",
+       "label": "chronyd"
+      },
+      {
+       "id": "ntp",
+       "label": "pool.ntp.org"
+      }
+     ],
+     "messages": [
+      {
+       "from": "chip",
+       "to": "sys",
+       "label": "07:55:56 boot: 2012"
+      },
+      {
+       "from": "chrony",
+       "to": "ntp",
+       "label": "the time?"
+      },
+      {
+       "from": "ntp",
+       "to": "chrony",
+       "label": "1 Nov 2026",
+       "reply": true
+      },
+      {
+       "from": "chrony",
+       "to": "sys",
+       "label": "07:56:22: step 440,470,337.786 s"
+      },
+      {
+       "from": "sys",
+       "to": "chip",
+       "label": "rtcsync: 0 s apart"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. A probable timeline",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "jaguaribe from its last job to the right date",
+     "caption": "UML states of Section III.B: from the last job to the clock set right; the times under the states are measured, the middle two inferred.",
+     "states": [
+      {
+       "id": "run",
+       "label": "w2224 running",
+       "sub": "from 14:02",
+       "initial": true
+      },
+      {
+       "id": "off",
+       "label": "shut down",
+       "sub": "14:04"
+      },
+      {
+       "id": "reset",
+       "label": "chip reset to 2012",
+       "sub": "inferred"
+      },
+      {
+       "id": "first",
+       "label": "first boot",
+       "sub": "never answered"
+      },
+      {
+       "id": "back",
+       "label": "boot came back",
+       "sub": "07:55:56"
+      },
+      {
+       "id": "right",
+       "label": "clock stepped",
+       "sub": "07:56:22",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "run",
+       "to": "off"
+      },
+      {
+       "from": "off",
+       "to": "reset"
+      },
+      {
+       "from": "reset",
+       "to": "first"
+      },
+      {
+       "from": "first",
+       "to": "back"
+      },
+      {
+       "from": "back",
+       "to": "right"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. What the wrong clock can break",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A boot on a 2012 clock",
+     "caption": "UML activity of Section III.C, reasoned and not tested: what a 2012 clock would break, and for how long, with the internet up or down.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "boot on a 2012 clock",
+       "kind": "start"
+      },
+      {
+       "id": "sshd",
+       "label": "sshd already listening",
+       "sub": "14 years behind",
+       "kind": "action"
+      },
+      {
+       "id": "net",
+       "label": "internet up?",
+       "kind": "decision"
+      },
+      {
+       "id": "step",
+       "label": "chronyd steps the clock",
+       "sub": "26 s here",
+       "kind": "action"
+      },
+      {
+       "id": "fail",
+       "label": "certificates, HTTPS fail",
+       "sub": "until it returns",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the right date",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "sshd"
+      },
+      {
+       "from": "sshd",
+       "to": "net"
+      },
+      {
+       "from": "net",
+       "to": "step",
+       "label": "yes"
+      },
+      {
+       "from": "net",
+       "to": "fail",
+       "label": "no"
+      },
+      {
+       "from": "step",
+       "to": "e"
+      },
+      {
+       "from": "fail",
+       "to": "e"
+      }
+     ],
+     "note": "Here: 26 s, no harm; nine files in /etc keep 2012 dates."
+    }
+   ]
+  },
+  {
+   "heading": "D. The SSH resets",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Refused certificates in each sshd log",
+     "caption": "Section III.D's refusals in each machine's sshd log, over the minutes it kept; OpenSSH 9.6p1 logged none in an hour.",
+     "unit": "refusals",
+     "bars": [
+      {
+       "label": "saskatchewan",
+       "value": 338,
+       "note": "in 29 minutes"
+      },
+      {
+       "label": "columbia",
+       "value": 82,
+       "note": "in 7 minutes"
+      },
+      {
+       "label": "jaguaribe",
+       "value": 24,
+       "note": "in 3 minutes"
+      },
+      {
+       "label": "calber, boburner, whitewolf",
+       "value": 0,
+       "note": "9.6p1: 0 in an hour"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. The false \"host back\"",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "How a waiting lane logs \"host back\"",
+     "caption": "UML states of Section III.E: a waiting lane logs host back whenever its wait ends, a keeper restart included.",
+     "states": [
+      {
+       "id": "wait",
+       "label": "lane waits",
+       "initial": true
+      },
+      {
+       "id": "back",
+       "label": "logs \"host back\""
+      },
+      {
+       "id": "work",
+       "label": "true: working again",
+       "final": true
+      },
+      {
+       "id": "off",
+       "label": "false: still off"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "wait",
+       "to": "back",
+       "label": "wait ends"
+      },
+      {
+       "from": "back",
+       "to": "work",
+       "label": "it answered"
+      },
+      {
+       "from": "back",
+       "to": "off",
+       "label": "keeper restart"
+      }
+     ],
+     "note": "jaguaribe's at 07:12 and 07:16 on 1 November were false: it was off."
+    }
+   ]
+  },
+  {
+   "heading": "IV. Changes Made",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The changes made",
+     "caption": "Section IV's changes: chronyd had set the date, a guard on the dials, retries, a 720-hour certificate, and the queue took jaguaribe back.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "The date: chronyd did it"
+      },
+      {
+       "icon": "shield",
+       "label": "No dial on an expired one"
+      },
+      {
+       "icon": "loop",
+       "label": "Retries on ssh's failure"
+      },
+      {
+       "icon": "key",
+       "label": "Certificate lasts 720 hours"
+      },
+      {
+       "icon": "queue",
+       "label": "Queue took jaguaribe back"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The chat room's guard, every 4 seconds",
+     "caption": "UML activity of the guard in tools/orchestrate.py: the chat room dials only on a certificate that has not expired.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the chat room's turn",
+       "sub": "every 4 s",
+       "kind": "start"
+      },
+      {
+       "id": "exp",
+       "label": "certificate expired?",
+       "kind": "decision"
+      },
+      {
+       "id": "skip",
+       "label": "do not dial",
+       "sub": "guard, 07:59",
+       "kind": "action"
+      },
+      {
+       "id": "dial",
+       "label": "dial the machine",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "no penalty",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "exp"
+      },
+      {
+       "from": "exp",
+       "to": "skip",
+       "label": "yes"
+      },
+      {
+       "from": "exp",
+       "to": "dial",
+       "label": "no"
+      },
+      {
+       "from": "skip",
+       "to": "e"
+      },
+      {
+       "from": "dial",
+       "to": "e"
+      }
+     ],
+     "note": "Measured: last drops 07:59:07; renewed 08:00; none since 08:00:24."
+    }
+   ]
+  },
+  {
+   "heading": "V. What Needs a Person",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What needs a person",
+     "caption": "UML use cases of Section V: what only a person can do, from the battery and the BIOS to the certificate's hours.",
+     "system": "jaguaribe and the fleet",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "renew",
+       "label": "Orrery's Renew",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "bat",
+       "label": "Replace the battery"
+      },
+      {
+       "id": "halt",
+       "label": "Stop halting on errors"
+      },
+      {
+       "id": "hours",
+       "label": "Choose certificate hours"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "bat"
+      ],
+      [
+       "paul",
+       "halt"
+      ],
+      [
+       "paul",
+       "hours"
+      ],
+      [
+       "renew",
+       "hours"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Until the battery is replaced, and after",
+     "caption": "UML activity of Section V: keep mains on, fit the battery, confirm the date, and if the BIOS offers it, stop it halting.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "keep mains power on",
+       "kind": "start"
+      },
+      {
+       "id": "hold",
+       "label": "check the holder",
+       "kind": "action"
+      },
+      {
+       "id": "fit",
+       "label": "fit the battery",
+       "kind": "action"
+      },
+      {
+       "id": "date",
+       "label": "confirm the date in BIOS",
+       "kind": "action"
+      },
+      {
+       "id": "nohalt",
+       "label": "stop halting on errors",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "boots with no one there",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "hold"
+      },
+      {
+       "from": "hold",
+       "to": "fit"
+      },
+      {
+       "from": "fit",
+       "to": "date"
+      },
+      {
+       "from": "date",
+       "to": "nohalt"
+      },
+      {
+       "from": "nohalt",
+       "to": "e"
+      }
+     ],
+     "note": "Most likely a CR2032: check the holder before buying."
+    }
+   ]
+  },
+  {
+   "heading": "VI. Limitations",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four limits",
+     "caption": "Section VI's limits: the battery read by eye, other batteries untested, penalties not separated from absences, and sshd's settings unread.",
+     "panels": [
+      {
+       "icon": "battery",
+       "label": "Battery: Paul's reading, not measured"
+      },
+      {
+       "icon": "search",
+       "label": "Other batteries: not tested"
+      },
+      {
+       "icon": "scale",
+       "label": "Penalties, absences: not separated"
+      },
+      {
+       "icon": "lock",
+       "label": "sshd -T needs root"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Why a running machine hides a weak battery",
+     "caption": "UML states of Section VI: rtcsync keeps a running machine's chip right, so only a boot after a power loss shows a weak battery.",
+     "states": [
+      {
+       "id": "run",
+       "label": "machine running",
+       "sub": "rtcsync sets chip",
+       "initial": true
+      },
+      {
+       "id": "off",
+       "label": "mains lost",
+       "sub": "battery holds it"
+      },
+      {
+       "id": "reset",
+       "label": "chip resets"
+      },
+      {
+       "id": "boot",
+       "label": "wrong date at boot",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "run",
+       "to": "off",
+       "label": "power lost"
+      },
+      {
+       "from": "off",
+       "to": "run",
+       "label": "good: boot"
+      },
+      {
+       "from": "off",
+       "to": "reset",
+       "label": "weak"
+      },
+      {
+       "from": "reset",
+       "to": "boot",
+       "label": "boot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Future Work",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Future work",
+     "caption": "Section VII's four next steps: logs that outlive a boot, an honest host back, guards on every dial, and a warning before expiry.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "Persistent logs on Copal"
+      },
+      {
+       "icon": "bug",
+       "label": "Mend the false \"host back\""
+      },
+      {
+       "icon": "shield",
+       "label": "Guard the survey, buttons"
+      },
+      {
+       "icon": "clock",
+       "label": "Warn before 30 days end"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The certificate's life, with a warning",
+     "caption": "UML states of Section VII's last item: a warning before the thirty days end, so the chat room does not go quiet unseen.",
+     "states": [
+      {
+       "id": "valid",
+       "label": "valid: 720 hours",
+       "initial": true
+      },
+      {
+       "id": "warn",
+       "label": "warning (proposed)"
+      },
+      {
+       "id": "exp",
+       "label": "expired: chat room quiet"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "valid",
+       "to": "warn",
+       "label": "near the end"
+      },
+      {
+       "from": "warn",
+       "to": "exp",
+       "label": "runs out"
+      },
+      {
+       "from": "exp",
+       "to": "valid",
+       "label": "Renew"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "after the fleet's shutdown on 31 October.",
+   "note": "17 hours and 54 minutes is the difference on the clock's face from 14:04 on 31 October to 07:58 on 1 November (Section III.B), but daylight time ended at 02:00 on 1 November, between the two: 14:04 PDT is 21:04 UTC and 07:58 PST is 15:58 UTC, so 18 hours and 54 minutes passed."
+  },
+  {
+   "find": "| 31 Oct about 16:52 |",
+   "note": "The two inferred times in this table, 16:52 and 17:38, are on standard time (PST), counted back from the boot at 07:55:56 PST on 1 November, which is 15:55:56 UTC. The chip ran about 15 hours and 4 minutes from its reset (16:00 on its 2012 clock) to that boot (about 07:04), which puts the reset at about 00:52 UTC on 1 November. The clocks of 31 October, which read 14:02 and 14:04 above, were on daylight time, seven hours behind UTC: the reset was about 17:52 PDT, and the first boot, 17:38 PST, was about 18:38 PDT. The report does not say on which clock saskatchewan's \"about 16:52\", below, was read."
+  },
+  {
+   "find": "The minute's survey and button presses still dial as they did.",
+   "note": "Section IV, item 2, says the minute's survey no longer dials on an expired certificate: its guard went in at 08:01. The two places disagree about the survey."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**Abstract.** jaguaribe, a Supermicro",
+   "done": "the dead battery and the clock in 2012",
+   "next": "a second fault, the SSH resets",
+   "icon": "key"
+  },
+  {
+   "after": "Everything was read as the ordinary user",
+   "done": "what was read, with nothing changed",
+   "next": "what could not be read",
+   "icon": "lock"
+  },
+  {
+   "after": "The date the clock fell back to",
+   "done": "the clock fell back to its BIOS date",
+   "next": "two boots on the wrong clock",
+   "icon": "clock"
+  },
+  {
+   "after": "error: Refusing certificate ID",
+   "done": "the refusals and drops on three machines",
+   "next": "the keeper's unreachable counts, before and after",
+   "icon": "queue"
+  },
+  {
+   "after": "No `ssh-copy-id` is needed anywhere",
+   "done": "what needs a person's hands",
+   "next": "until then, keep mains power on",
+   "icon": "power"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 2 November, *The Day's Difference* reports that the keeper's health check now reads the operator certificate and turns amber a day before it runs out: the warning Section VII asks for. On 4 December, docs/plan.md (\"Where things stand\", and K1) records that the operator certificate expired again at 10:28 and that Paul renewed it at 18:46 (Fleet, Renew, then Install), good until 3 January 2027. Neither the later reports nor the plan record jaguaribe's battery as replaced."
 }

@@ -1,8 +1,8 @@
 # One Source for Two CUDAs: crucible on Pascal (CUDA 12.9) and Ada (CUDA 13), Compiled in Docker on an ARM Mac
 
-*Lab Report — IEEE Format · 29 October 2026*
+*Paul Richeson · Lab Report — IEEE Format · 29 October 2026*
 
-Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
+Paul Richeson, treadcore.org: producer, animator, writer, coder, implementer, developer, founder; Claude Code as the team pair (form and corrections of 7 December 2026 by Claude Opus 5.5). Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
 Companions: `docs/cuda-node-lab-report.md` (the first CUDA node, calber, on
 Ubuntu 24.04 with CUDA 12.9); crucible's `Makefile` and `src/crucible.cu`;
@@ -10,15 +10,29 @@ Ubuntu 24.04 with CUDA 12.9); crucible's `Makefile` and `src/crucible.cu`;
 
 ---
 
-## Abstract
+## Abstract: TL;DR, Question, Summary
 
-saskatchewan, the fleet's census machine, runs Copal (Alpine, musl), and its
+<!-- form:front -->
+
+!html(cuda-hybrid/form/seal.html)
+
+**TL;DR.** CUDA 13 removed one of the 26 CUDA and Thrust names crucible uses, a clock field read once for a line of print, and its replacement is in CUDA 12 and 13 alike, so one source serves the fleet's Pascal cards and saskatchewan's Ada card with no DEFINE. The Makefile asks each card what to build for and refuses CUDA 13 on a card older than Turing; the CUDA 13 build was proved in NVIDIA's container on a Mac with no NVIDIA card.
+
+**Question.** Can one crucible source and one Makefile build for the fleet's Pascal cards on CUDA 12.9 and for saskatchewan's Ada card on CUDA 13, and what, if anything, must differ by machine?
+
+**Summary.** saskatchewan's NVIDIA card, never used, is an RTX 4060 Ti 16 GB (10de:2805, Ada Lovelace, compute 8.9), two generations past the fleet's Pascal cards (compute 6.1, driver 580, CUDA 12.9 on Ubuntu 24.04), and Ubuntu 26.04 offers only CUDA 13. crucible's 696-line source uses 26 CUDA runtime and Thrust names, and CUDA 13 removed exactly one: the field cudaDeviceProp::clockRate, read once for a line of print. It is replaced by cudaDeviceGetAttribute(cudaDevAttrClockRate), which CUDA 12 and 13 both have, so no DEFINE is needed. What truly differs by machine is the architecture to compile for: the Makefile now reads the card's compute capability from nvidia-smi and builds for it, and stops with a sentence on the one pairing that cannot work, CUDA 13 on a card older than Turing. cuda-node.sh holds Ubuntu 24.04 and 26.04 in one table and reads the card's generation from its PCI id before any driver is installed. With no CUDA 13 machine in the fleet, the build was proved in NVIDIA's linux/arm64 CUDA 13.0.1 container on an Apple silicon Mac: the old source failed with the one predicted error, at line 451; the new source built for sm_89, 3,059,040 bytes; the guard refused sm_61. On calber, the new source built and ran on CUDA 12.9 as before, its clock read through the attribute as 1683 MHz. This proves the build, not the run, which waits for saskatchewan's first segment.
+
+!html(cuda-hybrid/form/films.html)
+
+<!-- /form:front -->
+
+**Abstract.** saskatchewan, the fleet's census machine, runs Copal (Alpine, musl), and its
 NVIDIA card has never been used. The card turned out to be an RTX 4060 Ti
 16 GB (`10de:2805`, Ada Lovelace, compute 8.9), two generations past the
 fleet's Pascal cards. Paul asked whether, on Ubuntu 26.04, the fleet's CUDA
 program could run "without much translation", and whether one source could
-serve both kinds of card, "only differing by a small DEFINE statement or
-like that. Some machine specific aware."
+serve both kinds of card, "only differing by a small DEFINE statement, or
+something like that. Some machine-specific awareness."
 
 It can, and it needs no DEFINE at all:
 
@@ -43,6 +57,24 @@ name, not the one you run on, so a Mac can compile for an Ada card:
 - the Makefile's guard refused `sm_61` under CUDA 13.
 
 On calber, the new source built and ran on CUDA 12.9 as before.
+
+<!-- form:passes -->
+
+## Three Passes: for a Five-Year-Old, for Everyone, for the Engineer
+
+**Like you are five.** Our fleet's computers have graphics cards that do lots of little sums at once, and one program, crucible, teaches itself on them. Most of the cards are old. One computer, saskatchewan, has a new card nobody had used yet, and it will get a new system that comes only with the newest building tools. Those tools threw away one small thing the program used just once, to tell how fast the card ticks. We swapped it for a way of asking that the old tools and the new tools both know. Now the program asks each card what kind it is, and builds itself to fit. If someone puts the newest tools with an old card, the build stops and says why in a plain sentence. We even tried the newest tools on a Mac with no such card at all, because building a program does not need the card; only running it does. (Figs. P1 and P2.)
+
+!html(cuda-hybrid/form/pass1.html)
+
+**For everyone.** Four parties use crucible's build. The planner sends crucible's source and its Makefile with every island segment and runs make on the node. Each CUDA node builds it and runs it: calber, boburner and whitewolf, Pascal cards on CUDA 12.9, and soon saskatchewan's Ada card on CUDA 13. Paul sets up a node with cuda-node.sh, and can run make which to see what a node would build. The Mac, with no NVIDIA card, proved the CUDA 13 build in NVIDIA's own container. Of the 26 CUDA and Thrust names crucible uses, CUDA 13 removed one, a clock field read once for a line of print; its replacement is in both toolkits, so there is no DEFINE. What truly differs by machine is the architecture to compile for, so the Makefile asks the card. CUDA 13 on a card older than Turing cannot work, and the build stops with a sentence that says so. (Figs. P3 and P4.)
+
+!html(cuda-hybrid/form/pass2.html)
+
+**For the engineer.** The source reads the clock through cudaDeviceGetAttribute with cudaDevAttrClockRate, in CUDA 12 and 13 alike, instead of cudaDeviceProp::clockRate, which CUDA 13.0 removed; on calber it printed 1683 MHz. The Makefile asks nvidia-smi once for k, the card's compute capability, and sets CAP = 10 × k: 6.1 gives 61, and 8.9 gives 89. It compiles for sm_CAP. Its guard reads V, the major release nvcc reports; with V ≥ 13, it builds only for CAP ≥ 75, and otherwise stops at Makefile:27 with a sentence. Before any driver is installed, cuda-node.sh reads d, the card's PCI device id: d ≥ 1E00 hex, Turing's TU102, means Turing or newer. Device code is compiled for the architecture named, not the host, so NVIDIA's arm64 container on the Mac was a CUDA 13.0 compiler for sm_89: the old source failed at line 451, the one predicted error; the new source built 3,059,040 bytes; and the guard stopped make CAP=61. (Figs. P5 and P6.)
+
+!html(cuda-hybrid/form/pass3.html)
+
+<!-- /form:passes -->
 
 ## I. Objective
 
@@ -162,7 +194,7 @@ was not detected", is true and does not matter for a build. This turned the
 question "will it compile on 13?" from install day's problem into a minute's
 work today, and it showed that the predicted single error was the only one.
 Its limits:
-- **It proves the build, not the run.** The kernels' behaviour on Ada,
+- **It proves the build, not the run.** The kernels' behavior on Ada,
   driver 595 and CUDA 13.4 is for the first segment on saskatchewan.
 - **The versions differ.** The container was CUDA 13.0.1 and saskatchewan
   will get 13.4. The removal of `clockRate` was in 13.0, so a later 13
@@ -203,6 +235,29 @@ numbers.
 
 While it is down, saskatchewan's CPU lane, the largest in the fleet, waits:
 the keeper marks it unreachable, and its running job goes back on the queue.
+
+<!-- form:data -->
+
+## Test Data and Simulations
+
+Every CUDA and Thrust name in src/crucible.cu was counted with grep -o, and each was checked against CUDA 13. The builds were then tried where each toolkit is. On calber, with CUDA 12.9 and its GTX 1080 Ti, the new source was built for the card's own architecture, run for one generation, built for Ada with make CAP=89, and stopped by the guard under a fake nvcc that said release 13.0. On the Mac, under colima's Docker, in NVIDIA's CUDA 13.0.1 development container for linux/arm64 (release 13.0, V13.0.88), the old and the new source were built for sm_89, and the guard was tried with make CAP=61. The node script's own lines were run on three PCI device ids, the 24.04 keyring was read again from NVIDIA, and cuda-node.sh was checked with bash -n.
+
+| Test | Where | Result |
+|---|---|---|
+| Old source on CUDA 13 | Mac, container, sm_89 | error at line 451: class "cudaDeviceProp" has no member "clockRate"; 1 error detected, the one predicted |
+| New source on CUDA 13 | Mac, container, make CAP=89 | card sm_89, CUDA 13; built, 3,059,040 bytes |
+| Guard on CUDA 13 | Mac, container, make CAP=61 | stopped (Makefile:27) |
+| New source, card's own arch | calber, CUDA 12.9 | card sm_61, CUDA 12; built (128 registers in play, as before) |
+| New source, run | calber, one generation | GTX 1080 Ti, sm_61, 28 SMs, 1683 MHz, 11.7 GB (11.2 free): the clock through the attribute |
+| New source for Ada on 12.9 | calber, make CAP=89 | built |
+| Guard, a fake nvcc saying release 13.0 | calber, sm_61 | stopped at the guard (Makefile:27) |
+| Card generation from PCI id | Mac, the script's own lines | 1b06 (GTX 1080 Ti): before Turing; 2805 (RTX 4060 Ti) and 2184 (GTX 1660): Turing or newer |
+
+!html(cuda-hybrid/form/data.html)
+
+Neither chart is a simulation. Fig. T1 is a replay of the use counts in the table of Section III, for the names it counts; the other names there are listed without counts. Fig. T2 draws each card's compute capability as the Makefile reads it, CAP = 10 × k (6.1 as 61, 8.9 as 89), against the guard's line at 75: it is the guard's rule applied by hand to the cards the report names, not a run. The proof that stands in for a CUDA 13 machine is the container build in the table above: device code is compiled for the architecture named, so a Mac with no NVIDIA card compiled for sm_89; it proves the build, not the run.
+
+<!-- /form:data -->
 
 ## References
 

@@ -1,0 +1,542 @@
+{
+ "name": "difficulty",
+ "category": "the-brain",
+ "series_title": "How Often the Brain Should Change",
+ "one_line": "Why a bar that lowers itself buys promotions but not improvements, and how a simulation of the fleet's own trials set its floor at an ease of 1.5 instead of a promotion every 20 minutes.",
+ "prereqs": [
+  "treadcore-brain",
+  "treadcore-fleet"
+ ],
+ "keywords": [
+  "difficulty",
+  "promotion pace",
+  "sequential test",
+  "held-out reads",
+  "prior",
+  "shrinkage",
+  "winner's curse",
+  "simulation"
+ ],
+ "tldr": "A bar that lowers itself until promotions come is built and live, but Paul's pace of one every 20 minutes was not adopted: even at an ease of 4 the fleet promotes only every 36 minutes, and there seven promotions in ten are truly worse and the brain loses about 3.7 seats a day. The floor, an ease of 1.5, gives about +1.8 a day at one promotion every 3.9 hours and keeps the truly worse to one in ten or fewer.",
+ "question": "How often should the fleet promote a new brain, and what would Paul's pace of one promotion every 20 minutes cost?",
+ "summary": "The fleet promoted one set of weights in a day, and Paul asked for a bar that lowers itself, like a block chain's difficulty, until promotions come every 20 minutes. It is built and live: every bar the planner uses is lowered together by one number, the ease, which rises while no promotion comes and falls by half a step for each halving when one comes early; the read-on stages now grow 1.5×, from 55 seeds to 418; and an anchor read plays today's defaults against those from three promotions back, so a promotion that made things worse is undone by another promotion. A simulation fitted to the fleet's 1,221 trials (true gains centered on −0.35 with a spread of 0.24, 0.3% real finds at +0.6, a seed's swing of 4.9, 5,250 seeds an hour) shows why 20 minutes was not adopted: even at an ease of 4 the fleet promotes only every 36 minutes, 72% of promotions are truly worse, and the brain loses about 3.7 seats a day. The most gain a day, +2.0, comes at an ease of 1, one promotion every 5.1 hours; the floor of 1.5 gives +1.8 a day at one every 3.9 hours with 7% truly worse, and keeps the truly worse at or below one in ten under all four priors tried. Three faults were found and fixed on the way: the held-out reads now pass pooled, as one read of 800 seeds, which keeps w1198 (z 3.5) and w1266 (z 3.7), two real finds the old rule threw away; main had failed its own tests since dc3df01, because the promotion committed weights.rs and not tactics.rs; and the first measure of the trials, from the dropped trials alone, was biased. That evening Paul set the aim at one promotion every 2.5 hours, the pace of ease 2, where about one promotion in five may be truly worse.",
+ "passes": [
+  {
+   "text": "Our computers play a tank game over and over, looking for a better way for the tank to think. When they find one that seems better, it becomes the new way: a promotion. Paul asked for a dial that makes a promotion easier the longer we wait, so that one comes about every 20 minutes. The dial was built. But a test can be lucky, like a coin that lands heads a few times in a row. When the bar is very low, most of the new ways that pass are only lucky, and the tank gets worse, not better. So the dial stops at a floor, where a few promotions come each day and nine in ten of them really help. And every promotion is tested again later against an older way, and put back if it made things worse.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A dial that lowers the bar while we wait",
+     "caption": "The big picture: machines play the game, try a new way to think, lower the bar while they wait, and promote what passes.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Machines play the game"
+      },
+      {
+       "icon": "brain",
+       "label": "Try a new way to think"
+      },
+      {
+       "icon": "clock",
+       "label": "Waiting? Lower the bar"
+      },
+      {
+       "icon": "trophy",
+       "label": "Pass it: a promotion"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Too low a bar lets luck through",
+     "caption": "A second picture: too low a bar promotes lucky winners, so the dial stops at a floor, and a promotion is undone if worse.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "Too low: lucky winners"
+      },
+      {
+       "icon": "cross",
+       "label": "The tank gets worse"
+      },
+      {
+       "icon": "shield",
+       "label": "A floor stops the dial"
+      },
+      {
+       "icon": "loop",
+       "label": "Tested again, undone if worse"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The planner on the Mac runs trials: each is a set of weights for the brain, read in a census against today's defaults on seven CPU machines and three CUDA lanes. A trial is read on in stages that now grow 1.5×, from 55 seeds to 418, and dropped when it falls short. One that passes gets two held-out reads of 400 fresh seeds, now pooled as one read of 800; then the brain's tests and the families gauntlet; then it is promoted. Every bar is lowered together by one number, the ease, which rises while no promotion comes and falls when one comes early. A lower bar buys promotions, not improvements: against the fleet's 1,221 trials, the most gain a day comes at one promotion every 4 to 5 hours, so the ease stops at a floor of 1.5. An anchor trial plays today's defaults against those from three promotions back and undoes a promotion that made things worse.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the difficulty, and for what",
+     "caption": "UML use cases, the outside: Paul, the fleet, the planner and the simulation, and what each uses the difficulty for.",
+     "system": "the difficulty, in the planner",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "right"
+      },
+      {
+       "id": "sim",
+       "label": "difficulty-sim.py",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "aim",
+       "label": "Set the target pace"
+      },
+      {
+       "id": "health",
+       "label": "Read Health's line"
+      },
+      {
+       "id": "census",
+       "label": "Read trials seed by seed"
+      },
+      {
+       "id": "ease",
+       "label": "Lower every bar by the ease"
+      },
+      {
+       "id": "promote",
+       "label": "Promote, or undo"
+      },
+      {
+       "id": "prior",
+       "label": "Measure the prior"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "aim"
+      ],
+      [
+       "paul",
+       "health"
+      ],
+      [
+       "fleet",
+       "census"
+      ],
+      [
+       "planner",
+       "ease"
+      ],
+      [
+       "planner",
+       "promote"
+      ],
+      [
+       "sim",
+       "prior"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A trial, from the queue to a promotion",
+     "caption": "UML activity, one level in: a trial read on in stages, then the pooled held-out reads, the tests, the promotion and its anchor.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A trial is queued",
+       "kind": "start"
+      },
+      {
+       "id": "read",
+       "label": "Read on in stages",
+       "sub": "55 to 418 seeds",
+       "kind": "action"
+      },
+      {
+       "id": "d1",
+       "label": "z ≥ bar − ease?",
+       "kind": "decision"
+      },
+      {
+       "id": "d2",
+       "label": "Held out: z ≥ 3 − ease?",
+       "kind": "decision"
+      },
+      {
+       "id": "prom",
+       "label": "Tests pass: promote",
+       "sub": "tests and families",
+       "kind": "action"
+      },
+      {
+       "id": "anchor",
+       "label": "Anchor trial queued",
+       "sub": "3 promotions back",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Defaults, kept or new",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "read"
+      },
+      {
+       "from": "read",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "e",
+       "label": "no: dropped"
+      },
+      {
+       "from": "d2",
+       "to": "prom",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "e",
+       "label": "no"
+      },
+      {
+       "from": "prom",
+       "to": "anchor"
+      },
+      {
+       "from": "anchor",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A census reads a trial's score difference a seat, x, over n seeds; one seed swings by 4.9, so its error is s = 4.9 ÷ √n and z = x ÷ s. A stage passes when its z is at least b − e, where b is its bar and e is the ease. The ease holds for one target interval T after a promotion, then rises by 1 for each further T, up to the floor E; a promotion t after the last, with t shorter than T, lowers it by 0.5 × log₂(T ÷ t). The first reads spread by 0.81 against an error of 0.68, leaving τ = √(0.81² − 0.68²) ≈ 0.44 for the true gains, too wide; the held-out reads give a mean μ = −0.35 and a spread τ = 0.24. The gain a day is G = 24 × g ÷ I, where g is each promotion's true gain and I the hours between promotions; at the floor of 1.5, one every 3.9 hours gaining 0.29 makes G ≈ 1.8.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The planner, the queue, the fleet and the sim",
+     "caption": "UML components, two levels in: the planner, the queue, the fleet, the simulation and the brain, and what each hands the next.",
+     "system": "the Mac and the fleet",
+     "parts": [
+      {
+       "id": "planner",
+       "label": "the planner",
+       "sub": "plans/treadcore.py"
+      },
+      {
+       "id": "queue",
+       "label": "the queue",
+       "sub": "grove"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "sub": "5,250 seeds/h"
+      },
+      {
+       "id": "sim",
+       "label": "difficulty-sim.py",
+       "sub": "imports SEQ, HELD_Z"
+      },
+      {
+       "id": "brain",
+       "label": "treadcore-brain",
+       "sub": "weights.rs, tactics.rs"
+      },
+      {
+       "id": "health",
+       "label": "Health",
+       "sub": "difficulty line"
+      }
+     ],
+     "links": [
+      {
+       "from": "planner",
+       "to": "queue",
+       "label": "trials, bars less e"
+      },
+      {
+       "from": "queue",
+       "to": "fleet",
+       "label": "census jobs"
+      },
+      {
+       "from": "fleet",
+       "to": "queue",
+       "label": "seeds read"
+      },
+      {
+       "from": "queue",
+       "to": "sim",
+       "label": "the prior"
+      },
+      {
+       "from": "planner",
+       "to": "brain",
+       "label": "promote both files"
+      },
+      {
+       "from": "planner",
+       "to": "health",
+       "label": "ease, time since"
+      }
+     ],
+     "formulas": [
+      [
+       "s = 4.9 ÷ √n,  z = x ÷ s",
+       "a census's error over n seeds, and its z"
+      ],
+      [
+       "z ≥ b − e",
+       "a stage passes: its bar b, lowered by the ease e"
+      ],
+      [
+       "τ = √(0.81² − 0.68²) ≈ 0.44",
+       "true spread, first reads less their noise"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The controller run, hour by hour",
+     "caption": "UML sequence, the innermost level: with a floor of 2, the ease rises, holds at a late promotion, falls at an early one.",
+     "lifelines": [
+      {
+       "id": "queue",
+       "label": "the queue"
+      },
+      {
+       "id": "ease",
+       "label": "ease()"
+      },
+      {
+       "id": "bars",
+       "label": "every bar"
+      }
+     ],
+     "messages": [
+      {
+       "from": "queue",
+       "to": "ease",
+       "label": "0 h: it begins"
+      },
+      {
+       "from": "ease",
+       "to": "bars",
+       "label": "lowered by 0.0"
+      },
+      {
+       "from": "ease",
+       "to": "bars",
+       "label": "3 h: by 0.2"
+      },
+      {
+       "from": "ease",
+       "to": "bars",
+       "label": "5 h: by 1.0"
+      },
+      {
+       "from": "ease",
+       "to": "bars",
+       "label": "7.5 h: by 2.0, the floor"
+      },
+      {
+       "from": "queue",
+       "to": "ease",
+       "label": "10 h: a late promotion"
+      },
+      {
+       "from": "ease",
+       "to": "bars",
+       "label": "holds at 2.0"
+      },
+      {
+       "from": "queue",
+       "to": "ease",
+       "label": "10.6 h: one 36 min later"
+      },
+      {
+       "from": "ease",
+       "to": "bars",
+       "label": "1.0 (0.0 before the fix)"
+      }
+     ],
+     "formulas": [
+      [
+       "e = min(E, e₀ + (t − T) ÷ T)",
+       "rising: +1 for each interval T past the first"
+      ],
+      [
+       "e ← max(0, e − 0.5 × log₂(T ÷ t))",
+       "falling: a promotion t after the last, t < T"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The trials are the queue's own records: 1,221 trials read on today's defaults (w0034, promoted 28 October 14:28), each a census of 55 seeds or more in which the trial plays every seat on every seed, in 900-second games; 37 of them have both held-out reads of 400 seeds. The rate, 5,250 census seeds an hour, is from the queue's done records over the last day. Their first reads and held-out reads measured the prior three times (Section IV). Then difficulty-sim.py, pure Python on the planner's own SEQ, HELD_Z and EASE_MAX, drew trials' true gains from the measured prior, read each as the planner reads it, with every bar lowered by the ease and a seed swinging by 4.9, and counted at each ease how often a promotion comes, what each truly gains, how many are truly worse, and the gain a day.",
+  "table": {
+   "head": [
+    "Ease",
+    "One promotion every",
+    "True gain of each",
+    "Truly worse",
+    "Gain a day"
+   ],
+   "rows": [
+    [
+     "0",
+     "16 h",
+     "+0.57",
+     "0%",
+     "+0.9"
+    ],
+    [
+     "1",
+     "5.1 h",
+     "+0.41",
+     "3%",
+     "+2.0"
+    ],
+    [
+     "1.5 (the floor)",
+     "3.9 h",
+     "+0.29",
+     "7%",
+     "+1.8"
+    ],
+    [
+     "2",
+     "2.3 h",
+     "+0.18",
+     "18%",
+     "+1.9"
+    ],
+    [
+     "3",
+     "68 min",
+     "+0.02",
+     "51%",
+     "+0.3"
+    ],
+    [
+     "4",
+     "36 min",
+     "−0.09",
+     "72%",
+     "−3.7"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "title": "Gain a day against the ease",
+    "caption": "The simulation: the brain's gain a day at each ease, under the measured prior; it peaks near 1 to 2 and falls past 3.",
+    "x_label": "ease",
+    "y_label": "gain a day",
+    "series": [
+     {
+      "label": "measured prior",
+      "points": [
+       [
+        0,
+        0.9
+       ],
+       [
+        1,
+        2.0
+       ],
+       [
+        1.5,
+        1.8
+       ],
+       [
+        2,
+        1.9
+       ],
+       [
+        3,
+        0.3
+       ],
+       [
+        4,
+        -3.7
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Promotions truly worse, at each ease",
+    "caption": "The simulation: the share of promotions truly worse at each ease; the floor, 1.5, keeps it under one in ten.",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "ease 0: every 16 h",
+      "value": 0
+     },
+     {
+      "label": "ease 1: every 5.1 h",
+      "value": 3
+     },
+     {
+      "label": "ease 1.5, floor: every 3.9 h",
+      "value": 7
+     },
+     {
+      "label": "ease 2: every 2.3 h",
+      "value": 18
+     },
+     {
+      "label": "ease 3: every 68 min",
+      "value": 51
+     },
+     {
+      "label": "ease 4: every 36 min",
+      "value": 72
+     }
+    ],
+    "ref": {
+     "value": 10,
+     "label": "one in ten"
+    }
+   }
+  ],
+  "simulation": "Both charts are the report's simulation, difficulty-sim.py, drawn again from the table above (Section V): trials drawn from the measured prior (true gains centered on −0.35 with a spread of 0.24, and 0.3% real finds at +0.6), each read through the planner's own stages with every bar lowered by the ease, a seed's swing of 4.9 and 5,250 seeds an hour. Fig. T1 is the gain a day, G = 24 × g ÷ I (Pass 3); Fig. T2 is the share of promotions truly worse, against a line at one in ten. Neither was run again for this page."
+ }
+}

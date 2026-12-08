@@ -1,0 +1,519 @@
+{
+ "name": "pascal-versions",
+ "category": "the-machines",
+ "series_title": "Pascal's CUDA Versions, Held Back on Purpose",
+ "one_line": "Why calber's GTX 1080 Ti runs Ubuntu 24.04, driver 580 and CUDA 12.9 rather than the newest, how each is held, and what Nix could pin.",
+ "prereqs": [
+  "cuda-node"
+ ],
+ "keywords": [
+  "Pascal",
+  "GTX 1080 Ti",
+  "NVIDIA driver 580",
+  "CUDA 12.9",
+  "Ubuntu 24.04",
+  "Burn and CubeCL",
+  "NVRTC",
+  "Nix flake"
+ ],
+ "tldr": "NVIDIA's 580 driver series and CUDA 12 are the last for Pascal, so calber's GTX 1080 Ti runs Ubuntu 24.04, driver 580 and CUDA 12.9, each held so an update cannot undo it. A probe showed the newest Burn, 0.22.1, still trains on the card: a net of the learned tank's shape cut its loss 23-fold in 200 Adam steps.",
+ "question": "Which versions, from the operating system to the training library, can calber's GTX 1080 Ti still run CUDA on, and can Nix pin them?",
+ "summary": "A GTX 1080 Ti is a Pascal card, compute capability 6.1, and NVIDIA is retiring Pascal: its 580 driver series is the last for the card and 590 drops it; CUDA 12 is the last toolkit to target it; and NVIDIA's repository for Ubuntu 26.04 has only CUDA 13.3 and 13.4, and no drivers. So calber runs Ubuntu 24.04.5 LTS rather than 26.04.1, driver 580.178.04 from Ubuntu's 580-server branch rather than 590, and CUDA 12.9.2 rather than 13. Each is held: the branch package only ever upgrades within 580, NVIDIA's repository is pinned to priority 100 so its drivers never replace Ubuntu's, the toolkit is the versioned cuda-toolkit-12-9, never the unversioned metapackages, and the release upgrade offered at login should be turned off. The training library was measured, not assumed: on 28 October, Burn 0.22.1 and CubeCL 0.11.3 ran on the card; a 256 × 256 matrix product agreed with the CPU to 5.96 millionths, and 200 Adam steps on a net of the learned tank's shape, 143 → 64 → 64 → 8, cut its loss from 1.0365 to 0.0446, 23-fold, in 4.02 s. Ubuntu 24.04 has standard support to April 2029, and a Turing or newer card would lift every hold. Nix can pin the build side (the Rust toolchain, the CUDA toolkit, the libraries) in a flake.lock, the same on every machine, but not the kernel driver, which stays the host's; the report proposes a flake for treadcore's GPU crate that must reproduce the probe's result.",
+ "passes": [
+  {
+   "text": "Our computer calber has a graphics card that does lots of little sums at once, and we use it to teach the game's tank to think. The card is old now. The company that makes it is saying goodbye to cards its age, and its newest helper programs will not work with it. So, on purpose, we chose the last helpers that still do: an older system, an older driver, an older toolkit. Then we tied each one down, so an update cannot swap it for a newer one that would not work. We gave the card a small test, and it still learns well. Last, we looked at Nix, a box that keeps the exact tools a program was built with, so it can be built the same way years from now. One piece must stay outside the box: the driver, which belongs to the computer itself.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Why calber keeps old versions",
+     "caption": "The big picture: the newest versions drop the old card, so the last ones that work are chosen and tied down.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "An old card: GTX 1080 Ti"
+      },
+      {
+       "icon": "cross",
+       "label": "The newest drop it"
+      },
+      {
+       "icon": "flag",
+       "label": "Choose the last that work"
+      },
+      {
+       "icon": "lock",
+       "label": "Tie each one down"
+      },
+      {
+       "icon": "box",
+       "label": "Nix keeps the build tools"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The test: does the card still learn?",
+     "caption": "A second picture: the same sum on the card and the computer, the answers matching, and a small tank brain learning on the card.",
+     "panels": [
+      {
+       "icon": "cpu",
+       "label": "The same sum on both"
+      },
+      {
+       "icon": "check",
+       "label": "The answers match"
+      },
+      {
+       "icon": "brain",
+       "label": "A small tank brain trains"
+      },
+      {
+       "icon": "chart",
+       "label": "Its mistakes shrink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Four parties use calber's CUDA stack. Paul holds each version, and should turn off the new Ubuntu release offered at login; apt and update-manager offer newer packages and releases; the trainer, a Burn program, runs its kernels on the card; and Nix, proposed, would build that program with a pinned toolchain. NVIDIA is retiring Pascal: its 580 driver series is the last for the card, CUDA 12 is the last toolkit to target it, and its repository for Ubuntu 26.04 has CUDA 13 only and no drivers. So each layer goes one of two ways. If the newest still runs on the card, it is taken: Rust 1.99.1, Burn 0.22.1. If not, the last that does is taken and held by its package: Ubuntu 24.04, driver 580, CUDA 12.9. Whether Burn still ran on the card was not settled by its documentation, so it was measured there, and it does.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses calber's CUDA stack, and for what",
+     "caption": "UML use cases, the outside: Paul, apt, the trainer and Nix, and what each uses calber's CUDA stack for.",
+     "system": "calber's CUDA stack",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "apt",
+       "label": "apt, update-manager",
+       "side": "left"
+      },
+      {
+       "id": "trainer",
+       "label": "the trainer (Burn)",
+       "side": "right"
+      },
+      {
+       "id": "nix",
+       "label": "Nix (proposed)",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "hold",
+       "label": "Hold each version"
+      },
+      {
+       "id": "prompt",
+       "label": "Turn off the upgrade prompt"
+      },
+      {
+       "id": "offer",
+       "label": "Offer newer releases"
+      },
+      {
+       "id": "run",
+       "label": "Run kernels on sm_61"
+      },
+      {
+       "id": "build",
+       "label": "Build with a pinned toolchain"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "hold"
+      ],
+      [
+       "paul",
+       "prompt"
+      ],
+      [
+       "apt",
+       "offer"
+      ],
+      [
+       "trainer",
+       "run"
+      ],
+      [
+       "nix",
+       "build"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Choosing a layer's version",
+     "caption": "UML activity, one level in: each layer takes the newest if it runs on the card, or the last that does, held.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A layer to choose",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "Newest runs on sm_61?",
+       "kind": "decision"
+      },
+      {
+       "id": "take",
+       "label": "Take the newest",
+       "sub": "Rust, Burn 0.22.1",
+       "kind": "action"
+      },
+      {
+       "id": "back",
+       "label": "Take the last that does",
+       "sub": "24.04, 580, 12.9",
+       "kind": "action"
+      },
+      {
+       "id": "probe",
+       "label": "Measure it on the card",
+       "sub": "tools/burn-probe",
+       "kind": "action"
+      },
+      {
+       "id": "hold",
+       "label": "Hold it by its package",
+       "sub": "cuda-toolkit-12-9",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Versions recorded",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "take",
+       "label": "yes or unsure"
+      },
+      {
+       "from": "d",
+       "to": "back",
+       "label": "no"
+      },
+      {
+       "from": "take",
+       "to": "probe"
+      },
+      {
+       "from": "back",
+       "to": "hold"
+      },
+      {
+       "from": "probe",
+       "to": "e",
+       "label": "it runs"
+      },
+      {
+       "from": "hold",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The parts, as the probe ran them: Burn 0.22.1 chooses its device at run time; CubeCL 0.11.3 generates each kernel, and NVRTC, from CUDA 12.9.2, compiles it for the card; libcuda, the user-space driver from 580.178.04, must match the loaded kernel module exactly: it comes from the host, and a flake.lock can pin only what lies above it. The card's compute capability is c = 6.1; every hold lifts for c ≥ 7.5, a Turing card or newer. The probe's tests: the largest difference, max |G − C|, must be under 0.001, where G is the 256 × 256 product on the GPU and C the same on the CPU; it was 5.96 millionths. And L₁ must be under 0.8 × L₀, where L₀ is the loss before training and L₁ after 200 Adam steps on a 143 → 64 → 64 → 8 net: L₀ ÷ L₁ = 1.0365 ÷ 0.0446, about 23, in 4.02 s, first compiles included.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The stack the probe ran, and what Nix can pin",
+     "caption": "UML components, two levels in: from Burn down to the card, each part handing the next its work; Nix would pin only the build.",
+     "system": "calber, Ubuntu 24.04.5 LTS",
+     "parts": [
+      {
+       "id": "flake",
+       "label": "Nix flake",
+       "sub": "flake.lock"
+      },
+      {
+       "id": "burn",
+       "label": "Burn 0.22.1",
+       "sub": "the trainer"
+      },
+      {
+       "id": "cubecl",
+       "label": "CubeCL 0.11.3",
+       "sub": "generates kernels"
+      },
+      {
+       "id": "nvrtc",
+       "label": "NVRTC",
+       "sub": "CUDA 12.9.2"
+      },
+      {
+       "id": "libcuda",
+       "label": "libcuda",
+       "sub": "driver 580.178.04"
+      },
+      {
+       "id": "module",
+       "label": "kernel module",
+       "sub": "580-server, host"
+      },
+      {
+       "id": "gpu",
+       "label": "GTX 1080 Ti",
+       "sub": "compute 6.1, sm_61"
+      }
+     ],
+     "links": [
+      {
+       "from": "flake",
+       "to": "burn",
+       "label": "toolchain"
+      },
+      {
+       "from": "burn",
+       "to": "cubecl",
+       "label": "tensors"
+      },
+      {
+       "from": "cubecl",
+       "to": "nvrtc",
+       "label": "source"
+      },
+      {
+       "from": "nvrtc",
+       "to": "libcuda",
+       "label": "code for sm_61"
+      },
+      {
+       "from": "libcuda",
+       "to": "module",
+       "label": "must match"
+      },
+      {
+       "from": "module",
+       "to": "gpu",
+       "label": "runs it"
+      }
+     ],
+     "formulas": [
+      [
+       "c = 6.1 < 7.5",
+       "the card's compute capability; 7.5 lifts every hold"
+      ],
+      [
+       "v(libcuda) = v(kernel module)",
+       "the user-space driver matches the module exactly"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The probe on the card, message by message",
+     "caption": "UML sequence, the innermost level: the probe's two tests in order, then the noise at exit that changes nothing.",
+     "lifelines": [
+      {
+       "id": "probe",
+       "label": "burnprobe main"
+      },
+      {
+       "id": "burn",
+       "label": "Burn + CubeCL"
+      },
+      {
+       "id": "nvrtc",
+       "label": "NVRTC 12.9"
+      },
+      {
+       "id": "card",
+       "label": "driver 580 + card"
+      }
+     ],
+     "messages": [
+      {
+       "from": "probe",
+       "to": "burn",
+       "label": "matmul 256 × 256"
+      },
+      {
+       "from": "burn",
+       "to": "nvrtc",
+       "label": "kernel source"
+      },
+      {
+       "from": "nvrtc",
+       "to": "burn",
+       "label": "code for sm_61",
+       "reply": true
+      },
+      {
+       "from": "burn",
+       "to": "card",
+       "label": "launch"
+      },
+      {
+       "from": "card",
+       "to": "probe",
+       "label": "diff 5.96e-6: ok",
+       "reply": true
+      },
+      {
+       "from": "probe",
+       "to": "burn",
+       "label": "200 Adam steps"
+      },
+      {
+       "from": "card",
+       "to": "probe",
+       "label": "loss 1.0365 → 0.0446",
+       "reply": true
+      },
+      {
+       "from": "probe",
+       "to": "card",
+       "label": "main returns, exit 0"
+      },
+      {
+       "from": "card",
+       "to": "burn",
+       "label": "DEINITIALIZED × 8",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "max |G − C| = 5.96e-6 < 1e-3",
+       "the GPU's product G against the CPU's C: ok"
+      ],
+      [
+       "L₁ = 0.0446 < 0.8 × L₀ = 0.829",
+       "learning: the loss fell by more than a fifth"
+      ],
+      [
+       "L₀ ÷ L₁ = 1.0365 ÷ 0.0446 ≈ 23",
+       "the 23-fold fall in 200 Adam steps, 4.02 s"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Two kinds of evidence. The versions were read on calber itself, in NVIDIA's apt repositories for Ubuntu 26.04 and 24.04 on 27 October 2026, and in NVIDIA's deprecation notice. The training library was measured once, on calber on 28 October 2026, by a Rust program, tools/burn-probe, with Burn 0.22.1 and CubeCL 0.11.3 on the CUDA backend; its Cargo.lock records every crate's version as it ran. The probe ran two tests: a 256 × 256 matrix product on the GPU, compared with the same product on the CPU, which passes if the largest difference is under 0.001; and 200 Adam steps on a net of the learned tank's shape, 143 → 64 → 64 → 8, fitting a fixed random target, which passes if the loss falls by more than a fifth. The loss was printed every 50 steps.",
+  "table": {
+   "head": [
+    "Probe output",
+    "Value",
+    "Reads as"
+   ],
+   "rows": [
+    [
+     "matmul 256 × 256, largest difference from the CPU",
+     "5.96 millionths",
+     "ok: under 0.001"
+    ],
+    [
+     "loss at step 0",
+     "1.0365",
+     "the start"
+    ],
+    [
+     "loss at step 50",
+     "0.7537",
+     ""
+    ],
+    [
+     "loss at step 100",
+     "0.3458",
+     ""
+    ],
+    [
+     "loss at step 150",
+     "0.1229",
+     ""
+    ],
+    [
+     "loss after 200 Adam steps",
+     "0.0446",
+     "learning: 23-fold lower"
+    ],
+    [
+     "time for the 200 steps",
+     "4.02 s",
+     "includes compiling the kernels the first time"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "title": "The probe's loss on the card, every 50 steps",
+    "caption": "Test data: the loss of a net of the learned tank's shape over 200 Adam steps on the GTX 1080 Ti, printed every 50 steps.",
+    "x_label": "Adam step",
+    "y_label": "loss",
+    "series": [
+     {
+      "label": "loss",
+      "points": [
+       [
+        0,
+        1.0365
+       ],
+       [
+        50,
+        0.7537
+       ],
+       [
+        100,
+        0.3458
+       ],
+       [
+        150,
+        0.1229
+       ],
+       [
+        200,
+        0.0446
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The learning test: L₁ against 0.8 × L₀",
+    "caption": "Test data: the loss before training and after 200 Adam steps, against the test's line at four fifths of the starting loss.",
+    "unit": "",
+    "ref": {
+     "value": 0.8292,
+     "label": "0.8 × L₀ = 0.829"
+    },
+    "bars": [
+     {
+      "label": "L₀, before training",
+      "value": 1.0365,
+      "note": "step 0"
+     },
+     {
+      "label": "L₁, after 200 steps",
+      "value": 0.0446,
+      "note": "23-fold lower: learning"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the loss the probe printed every 50 steps, in the table above, and Fig. T2 a replay of its first and last values, against the test's line at four fifths of the starting loss of 1.0365, about 0.829; the loss is under that line by step 50 and ends 23-fold lower. The report runs no model forward. Its computed figures are the 23-fold fall, 1.0365 ÷ 0.0446, and the matrix product checked against the CPU's."
+ }
+}

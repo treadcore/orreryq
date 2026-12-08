@@ -62,7 +62,8 @@ HIDE = "<style>.bar,.tele-line{display:none!important} html{scroll-behavior:auto
 # and tables the frame's whole width less a margin. The timeline and the photograph both see it, so they agree.
 FILM = ("<style>html{font-size:28px!important} body{padding-left:44px!important;padding-right:44px!important}"
         " .wrap,.bar-in{max-width:none!important} p,ul,ol,blockquote,figcaption,h1,.front p,.front li{max-width:none!important}"
-        " table{min-width:0!important;width:100%} .table{overflow:visible!important} .code pre{font-size:.72rem!important}</style>")
+        " table{min-width:0!important;width:100%} .table{overflow:visible!important} .code pre{font-size:.72rem!important}"
+        " footer{padding-bottom:60vh!important}</style>")   # room below the end, so the last lines still scroll up as they are read
 
 
 def chrome(args, timeout=180):
@@ -156,8 +157,11 @@ SAID = [(r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a
         (r"(?<![\w:.])(\d+(?:\.\d+)?)e-0*(\d{1,3})(?![\w:])", r"\1 times ten to the minus \2"), (r"(?<![\w:.])(\d+(?:\.\d+)?)e\+?0*([1-9]\d{0,2})(?![\w:])", r"\1 times ten to the \2"),
         (r"(\d)\s?KB\b", r"\1 kilobytes"), (r"(\d)\s?MB\b", r"\1 megabytes"), (r"(\d)\s?GB\b", r"\1 gigabytes"), (r"(\d)\s?TB\b", r"\1 terabytes"),
         (r"(\d)\s?GiB\b", r"\1 gibibytes"), (r"(\d)\s?MiB\b", r"\1 mebibytes"), (r"(\d)\s?KiB\b", r"\1 kibibytes"),
+        (r"(\d)\s?GbE\b", r"\1 gigabit Ethernet"), (r"(\d)\s?Gb\b", r"\1 gigabits"), (r"(\d)\s?Mb\b", r"\1 megabits"),
         (r"\bkWh\b", "kilowatt hours"), (r"(\d)\s?°C\b", r"\1 degrees Celsius"), (r"(\d)\s?°F\b", r"\1 degrees Fahrenheit"),
         (r"(\d) s\b", r"\1 seconds"), (r"(\d) ms\b", r"\1 milliseconds"),
+        (r"(\d)\s?\u2013\s?(?=\d)", r"\1 to "),                       # 1–2 GB, 4–6: a range (an en dash only; 2026-12-07 is a date)
+        (r"(?<![\d.,])1 (kilobyte|megabyte|gigabyte|terabyte|gibibyte|mebibyte|kibibyte|gigabit|megabit|second|millisecond|degree)s\b", r"1 \1"),
         (r"\bTL;DR\b", "T L D R"),
         # A formula, as an engineer reads one aloud (the reports now carry them: ~/.claude/CLAUDE.md)
         (r"\bmax\(", "the larger of ("), (r"\bmin\(", "the smaller of ("), (r"(\w)\u00b2", r"\1 squared"),
@@ -308,14 +312,27 @@ def spoken_timeline(tl, reads, vid, scratch, base, vtab=None, vfig=None):
             fl = tl["films"][s["film"]]
             eye = max(0.0, d - 0.6 - fl["dur"])        # what the page gave the caption, read by the eye after the film
             a, cap = t + LEAD, caps.get(fl["src"], "")
-            if cap:
-                rows.append({"at": round(a, 3), "text": cap, "voice": vfig})
-                a += secs["cap:" + fl["src"]] + 0.3
-                eye = 0.0
-            start = a + ZOOM                           # the view has landed: the crossfade happens with nothing moving
-            out = start + fl["dur"] + HOLD
-            s["zoom"] = {"in": round(a, 3), "start": round(start, 3), "out": round(out, 3)}
             own = film_voice(fl["src"], os.path.join(base, fl["src"]), fl["dur"], scratch)
+            if own or fl["dur"] > 12:
+                # A film with a voice or a story of its own: its caption first, on the page, then the film.
+                if cap:
+                    rows.append({"at": round(a, 3), "text": cap, "voice": vfig})
+                    a += secs["cap:" + fl["src"]] + 0.3
+                    eye = 0.0
+                start = a + ZOOM                       # the view has landed: the crossfade happens with nothing moving
+                out, loops = start + fl["dur"] + HOLD, 0
+            else:
+                # An animated diagram (a silent loop of a few seconds): zoomed to at once, its caption said while it
+                # draws, and played again for as long as the caption lasts (7 December: read first on the still page,
+                # a long caption held the picture frozen for 13 to 17 seconds).
+                start, play = a + ZOOM, fl["dur"]
+                if cap:
+                    rows.append({"at": round(start + 0.2, 3), "text": cap, "voice": vfig})
+                    play = max(play, secs["cap:" + fl["src"]] + 0.8)
+                    eye = 0.0
+                loops = max(0, int(math.ceil(play / fl["dur"] - 0.05)) - 1)
+                out = start + play + HOLD
+            s["zoom"] = {"in": round(a, 3), "start": round(start, 3), "out": round(out, 3), "loops": loops}
             if own:
                 rows.append({"at": round(start, 3), "wav": own[0], "voice": own[1], "text": ""})
             d = out + ZOOM + 0.5 + eye - t
@@ -393,13 +410,14 @@ def film(page, tl, shot, out, fps, av1):
         fl, z = tl["films"][s["film"]], s.get("zoom")
         t0 = z["start"] if z else s["t0"] + 0.3
         until = z["out"] + ZOOM if z else t0 + fl["dur"]
-        ins += ["-itsoffset", "%.3f" % t0, "-i", os.path.join(base, fl["src"])]
+        loops = (z or {}).get("loops", 0)
+        ins += (["-stream_loop", str(loops)] if loops else []) + ["-itsoffset", "%.3f" % t0, "-i", os.path.join(base, fl["src"])]
         k += 1
         fw, fh, x, top = int(fl["w"]) // 2 * 2, int(fl["h"]) // 2 * 2, int(fl["x"]), int(fl["y"] - s["y0"])
         if z:
             # The film twice: at its place on the page, which the view closes on, and at the frame's size, faded in
             # as the view lands so the film plays sharp; its last frame held through the opening out.
-            fc.append("[%d:v]fps=%d,tpad=stop_mode=clone:stop_duration=%.3f,split[a%d][b%d]" % (k, fps, until - t0 - fl["dur"] + 1, k, k))
+            fc.append("[%d:v]fps=%d,tpad=stop_mode=clone:stop_duration=%.3f,split[a%d][b%d]" % (k, fps, max(0.5, until - t0 - fl["dur"] * (loops + 1) + 1), k, k))
             fc.append("[a%d]scale=%d:%d[f%d]" % (k, fw, fh, k))
             fc.append("[b%d]scale=%d:%d:force_original_aspect_ratio=decrease,pad=%d:%d:(ow-iw)/2:(oh-ih)/2,format=yuva420p,"
                       "fade=t=in:st=%.3f:d=%.3f:alpha=1,fade=t=out:st=%.3f:d=%.3f:alpha=1[g%d]" % (k, w, h, w, h, t0, XF, z["out"] - XF, XF, k))
@@ -500,6 +518,9 @@ def main(a):
             print("%-10s %s" % (r["tag"] + ("*" if r["tag"] == "TABLE" else ""), t if t else "(to the eye) " + " ".join(r["text"].split())[:90]))
         for src, c in tl.get("caps", {}).items():
             print("%-10s %s" % ("FILM", "%s, then zoomed to: %s" % (film_said(c) or "(no caption)", src)))
+        for v in tl.get("looks", []):          # a picture held on screen while its caption is said: cards, bridges, images
+            if v.get("cap"):
+                print("%-10s %s" % ("LOOK", said({"tag": "FIGCAPTION", "text": v["cap"], "refs": False, "mast": False, "cls": "", "rows": None})))
         n = sum(len(said(r).split()) for r in reads)
         print("%d blocks, %d spoken, %d words to say" % (len(reads), sum(1 for r in reads if said(r)), n))
         return

@@ -1,17 +1,31 @@
 # Held Back on Purpose: the Versions a GTX 1080 Ti Can Run CUDA On, and Nix as a Way to Pin Them
 
-*Lab Report — IEEE Format · 28 October 2026*
+*Paul Richeson · Lab Report — IEEE Format · 28 October 2026*
 
-Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
+Paul Richeson, treadcore.org: producer, animator, writer, coder, implementer, developer, founder; Claude Code as the team pair (form and corrections of 7 December 2026 by Claude Opus 5.5). Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
 Companions: `docs/cuda-node-lab-report.md` (setting up calber);
 `tools/cuda-node.sh`.
 
 ---
 
-## Abstract
+## Abstract: TL;DR, Question, Summary
 
-A GTX 1080 Ti is a Pascal card (compute capability 6.1), and NVIDIA is
+<!-- form:front -->
+
+!html(pascal-versions/form/seal.html)
+
+**TL;DR.** NVIDIA's 580 driver series and CUDA 12 are the last for Pascal, so calber's GTX 1080 Ti runs Ubuntu 24.04, driver 580 and CUDA 12.9, each held so an update cannot undo it. A probe showed the newest Burn, 0.22.1, still trains on the card: a net of the learned tank's shape cut its loss 23-fold in 200 Adam steps.
+
+**Question.** Which versions, from the operating system to the training library, can calber's GTX 1080 Ti still run CUDA on, and can Nix pin them?
+
+**Summary.** A GTX 1080 Ti is a Pascal card, compute capability 6.1, and NVIDIA is retiring Pascal: its 580 driver series is the last for the card and 590 drops it; CUDA 12 is the last toolkit to target it; and NVIDIA's repository for Ubuntu 26.04 has only CUDA 13.3 and 13.4, and no drivers. So calber runs Ubuntu 24.04.5 LTS rather than 26.04.1, driver 580.178.04 from Ubuntu's 580-server branch rather than 590, and CUDA 12.9.2 rather than 13. Each is held: the branch package only ever upgrades within 580, NVIDIA's repository is pinned to priority 100 so its drivers never replace Ubuntu's, the toolkit is the versioned cuda-toolkit-12-9, never the unversioned metapackages, and the release upgrade offered at login should be turned off. The training library was measured, not assumed: on 28 October, Burn 0.22.1 and CubeCL 0.11.3 ran on the card; a 256 × 256 matrix product agreed with the CPU to 5.96 millionths, and 200 Adam steps on a net of the learned tank's shape, 143 → 64 → 64 → 8, cut its loss from 1.0365 to 0.0446, 23-fold, in 4.02 s. Ubuntu 24.04 has standard support to April 2029, and a Turing or newer card would lift every hold. Nix can pin the build side (the Rust toolchain, the CUDA toolkit, the libraries) in a flake.lock, the same on every machine, but not the kernel driver, which stays the host's; the report proposes a flake for treadcore's GPU crate that must reproduce the probe's result.
+
+!html(pascal-versions/form/films.html)
+
+<!-- /form:front -->
+
+**Abstract.** A GTX 1080 Ti is a Pascal card (compute capability 6.1), and NVIDIA is
 retiring Pascal. Almost every version on the CUDA node calber was chosen
 *older* than the newest, because the newest would not run CUDA on this card:
 Ubuntu 24.04 rather than 26.04, driver series 580 rather than 590, CUDA 12.9
@@ -22,7 +36,31 @@ end it. It then considers Nix (a flake, or `nix shell`) as a way to pin the
 GPU program links) per project and per commit, leaving the kernel driver to
 the host, which is where it has to stay.
 
+<!-- form:passes -->
+
+## Three Passes: for a Five-Year-Old, for Everyone, for the Engineer
+
+**Like you are five.** Our computer calber has a graphics card that does lots of little sums at once, and we use it to teach the game's tank to think. The card is old now. The company that makes it is saying goodbye to cards its age, and its newest helper programs will not work with it. So, on purpose, we chose the last helpers that still do: an older system, an older driver, an older toolkit. Then we tied each one down, so an update cannot swap it for a newer one that would not work. We gave the card a small test, and it still learns well. Last, we looked at Nix, a box that keeps the exact tools a program was built with, so it can be built the same way years from now. One piece must stay outside the box: the driver, which belongs to the computer itself. (Figs. P1 and P2.)
+
+!html(pascal-versions/form/pass1.html)
+
+**For everyone.** Four parties use calber's CUDA stack. Paul holds each version, and should turn off the new Ubuntu release offered at login; apt and update-manager offer newer packages and releases; the trainer, a Burn program, runs its kernels on the card; and Nix, proposed, would build that program with a pinned toolchain. NVIDIA is retiring Pascal: its 580 driver series is the last for the card, CUDA 12 is the last toolkit to target it, and its repository for Ubuntu 26.04 has CUDA 13 only and no drivers. So each layer goes one of two ways. If the newest still runs on the card, it is taken: Rust 1.99.1, Burn 0.22.1. If not, the last that does is taken and held by its package: Ubuntu 24.04, driver 580, CUDA 12.9. Whether Burn still ran on the card was not settled by its documentation, so it was measured there, and it does. (Figs. P3 and P4.)
+
+!html(pascal-versions/form/pass2.html)
+
+**For the engineer.** The parts, as the probe ran them: Burn 0.22.1 chooses its device at run time; CubeCL 0.11.3 generates each kernel, and NVRTC, from CUDA 12.9.2, compiles it for the card; libcuda, the user-space driver from 580.178.04, must match the loaded kernel module exactly: it comes from the host, and a flake.lock can pin only what lies above it. The card's compute capability is c = 6.1; every hold lifts for c ≥ 7.5, a Turing card or newer. The probe's tests: the largest difference, max |G − C|, must be under 0.001, where G is the 256 × 256 product on the GPU and C the same on the CPU; it was 5.96 millionths. And L₁ must be under 0.8 × L₀, where L₀ is the loss before training and L₁ after 200 Adam steps on a 143 → 64 → 64 → 8 net: L₀ ÷ L₁ = 1.0365 ÷ 0.0446, about 23, in 4.02 s, first compiles included. (Figs. P5 and P6.)
+
+!html(pascal-versions/form/pass3.html)
+
+<!-- /form:passes -->
+
 ## I. Objective
+
+<!-- form:map1 -->
+
+!html(pascal-versions/form/map1.html)
+
+<!-- /form:map1 -->
 
 1. Say, for each layer from the kernel to the training library, which
    version calber runs and why not the newer one.
@@ -30,6 +68,12 @@ the host, which is where it has to stay.
 3. Weigh Nix flakes and `nix shell` for the build dependencies.
 
 ## II. Why Pascal forces old versions
+
+<!-- form:map2 -->
+
+!html(pascal-versions/form/map2.html)
+
+<!-- /form:map2 -->
 
 | Evidence | Where it came from |
 | --- | --- |
@@ -40,6 +84,12 @@ the host, which is where it has to stay.
 | Arch moved Pascal off its default NVIDIA packages with 590 | reported when calber still ran Omarchy, which is part of why it was replaced |
 
 ## III. The versions, layer by layer
+
+<!-- form:map3 -->
+
+!html(pascal-versions/form/map3.html)
+
+<!-- /form:map3 -->
 
 | Layer | On calber | Newer one not taken | Why | Held by |
 | --- | --- | --- | --- | --- |
@@ -57,6 +107,12 @@ what CUDA 12.9 needs.
 
 ## IV. What ends each hold
 
+<!-- form:map4 -->
+
+!html(pascal-versions/form/map4.html)
+
+<!-- /form:map4 -->
+
 - **Driver 580:** security updates for a retired series stop at some point
   NVIDIA announces; after that the card is a security question, not a CUDA
   one. Watch NVIDIA's driver support notes.
@@ -68,6 +124,12 @@ what CUDA 12.9 needs.
   every hold in this report.
 
 ## V. Burn on Pascal: the probe
+
+<!-- form:map5 -->
+
+!html(pascal-versions/form/map5.html)
+
+<!-- /form:map5 -->
 
 Burn's CUDA backend does not ship precompiled kernels; CubeCL generates
 them at run time and compiles them with NVIDIA's runtime compiler (NVRTC),
@@ -108,7 +170,7 @@ Two things learned on the way:
 - **After the program ends,** a CubeCL worker thread panics eight times with
   `CUDA_ERROR_DEINITIALIZED`: it is still running while the CUDA driver shuts
   down. The results and the exit status (0) are not affected; it is noise
-  at exit, to be quieted in the trainer (by synchronising and dropping the
+  at exit, to be quieted in the trainer (by synchronizing and dropping the
   device's work before `main` returns).
 
 Had it failed, the alternatives were weaker than expected: Burn 0.22.0
@@ -117,6 +179,12 @@ leaving an older Burn and CubeCL pinned to the last versions that worked, or
 a newer card.
 
 ## VI. Recommendations
+
+<!-- form:map6 -->
+
+!html(pascal-versions/form/map6.html)
+
+<!-- /form:map6 -->
 
 1. **Turn off the release upgrade prompt** on calber (`Prompt=never` in
    `/etc/update-manager/release-upgrades`), so 26.04 is not taken by
@@ -127,6 +195,12 @@ a newer card.
    the CUDA libraries) beside its results, as the census records its binary.
 
 ## VII. Nix: pinning the build dependencies
+
+<!-- form:map7 -->
+
+!html(pascal-versions/form/map7.html)
+
+<!-- /form:map7 -->
 
 ### What it would pin, and what it cannot
 
@@ -181,7 +255,36 @@ from then on.
 
 ## VIII. Open items
 
+<!-- form:map8 -->
+
+!html(pascal-versions/form/map8.html)
+
+<!-- /form:map8 -->
+
 1. Done: the Burn probe (V).
 2. The release upgrade prompt off on calber, and in `cuda-node.sh`.
 3. The Nix experiment (VII).
 4. The CubeCL exit noise, in the trainer.
+
+<!-- form:data -->
+
+## Test Data and Simulations
+
+Two kinds of evidence. The versions were read on calber itself, in NVIDIA's apt repositories for Ubuntu 26.04 and 24.04 on 27 October 2026, and in NVIDIA's deprecation notice. The training library was measured once, on calber on 28 October 2026, by a Rust program, tools/burn-probe, with Burn 0.22.1 and CubeCL 0.11.3 on the CUDA backend; its Cargo.lock records every crate's version as it ran. The probe ran two tests: a 256 × 256 matrix product on the GPU, compared with the same product on the CPU, which passes if the largest difference is under 0.001; and 200 Adam steps on a net of the learned tank's shape, 143 → 64 → 64 → 8, fitting a fixed random target, which passes if the loss falls by more than a fifth. The loss was printed every 50 steps.
+
+| Probe output | Value | Reads as |
+|---|---|---|
+| matmul 256 × 256, largest difference from the CPU | 5.96 millionths | ok: under 0.001 |
+| loss at step 0 | 1.0365 | the start |
+| loss at step 50 | 0.7537 |  |
+| loss at step 100 | 0.3458 |  |
+| loss at step 150 | 0.1229 |  |
+| loss after 200 Adam steps | 0.0446 | learning: 23-fold lower |
+| time for the 200 steps | 4.02 s | includes compiling the kernels the first time |
+
+!html(pascal-versions/form/data.html)
+
+Neither chart is a simulation. Fig. T1 is a replay of the loss the probe printed every 50 steps, in the table above, and Fig. T2 a replay of its first and last values, against the test's line at four fifths of the starting loss of 1.0365, about 0.829; the loss is under that line by step 50 and ends 23-fold lower. The report runs no model forward. Its computed figures are the 23-fold fall, 1.0365 ÷ 0.0446, and the matrix product checked against the CPU's.
+
+<!-- /form:data -->
+

@@ -1,0 +1,504 @@
+{
+ "name": "copal-machines",
+ "category": "the-machines",
+ "series_title": "Two Copal Machines Join the Fleet",
+ "one_line": "How two locked-down Copal machines let the Mac in through the one machine they trusted, and the three faults in orrery their joining exposed and fixed.",
+ "prereqs": [
+  "cuda-node",
+  "treadcore-fleet"
+ ],
+ "keywords": [
+  "Copal",
+  "Alpine Linux",
+  "SSH public key",
+  "fleet node recipe",
+  "power-off command",
+  "automatic updates",
+  "systemd timer",
+  "NVIDIA driver hold"
+ ],
+ "tldr": "The Mac reached two new Copal machines, xinanjiang and jaguaribe, by sending its public key through saskatchewan, the one machine they trusted; both joined the queue as CPU lanes, and jaguaribe's 961 seeds an hour is about 18% of the fleet's rate before it. Joining exposed three faults in orrery, all fixed: all eight Linux machines now update daily and at boot and have a working power-off command.",
+ "question": "How did two Copal machines, locked down to SSH keys, join the fleet, and what had to change in orrery so that every machine can be set up, kept up to date and powered off?",
+ "summary": "Two machines with Copal's full install joined the fleet: xinanjiang, an i5-7200U laptop with 4 threads and 7 GB, and jaguaribe, two Xeon X5670s with 24 threads and 47 GB. Copal is locked down to SSH keys, and they trusted only saskatchewan's, so the Mac piped its public key through saskatchewan, which appended it on each new machine; no private key needed to move. Three earlier attempts failed on how the command was typed, and one copied the Mac's private key to saskatchewan, a copy that should be removed. Both joined the queue as CPU lanes: jaguaribe reads 961 seeds an hour (saskatchewan 2,158), about 18% of the fleet's rate before it, and xinanjiang built treadcore in 98 seconds. Joining exposed three faults in orrery, each now fixed: every setup recipe was Ubuntu's, and a Copal machine now has its own; the queue held a power-off command for whitewolf alone, so a fleet shutdown would have left five machines running, and every probe now keeps the command current; and the Media pane stopped at \"the card ledger cannot be read\", where it now walks through five steps. Two errands (update the packages, pull every project) and a recipe that updates each machine daily and at boot were added; its automatic runs hold back the NVIDIA driver and CUDA on Ubuntu (65 packages on boburner, 49 on calber and whitewolf). A test in containers caught that Busybox's install does not create a missing directory, which would have failed the recipe on every Copal machine. All eight Linux machines now update daily and at boot and have a working power-off command; 12 lanes run (9 CPU, 3 CUDA), and orrery's 352 tests pass.",
+ "passes": [
+  {
+   "text": "The fleet is a team of computers that share out work from one list. Two new computers came to join it, but their doors were locked, and they opened only for one friend's key: saskatchewan's. So the Mac gave saskatchewan a copy of the half of its key that is safe to share, and saskatchewan carried it in and hung it by each door. Now the Mac walks in by itself. Then the newcomers got the same tools as the others and took their share of the work. On the way, three things turned out to be broken: the setup buttons knew only one kind of computer, the off switch worked for only one machine, and one screen stopped at a dead end. All three are fixed, and now every computer updates itself each night and each time it starts.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "How the Mac got in",
+     "caption": "The big picture: the new machines trust only saskatchewan, so it carries the Mac's shareable key in, and both join the work.",
+     "panels": [
+      {
+       "icon": "laptop",
+       "label": "The Mac wants in"
+      },
+      {
+       "icon": "lock",
+       "label": "New machines open for one friend"
+      },
+      {
+       "icon": "key",
+       "label": "saskatchewan carries the Mac's key"
+      },
+      {
+       "icon": "check",
+       "label": "The Mac walks in"
+      },
+      {
+       "icon": "people",
+       "label": "Both join the work"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Three fixes, and updates by themselves",
+     "caption": "A second picture: what joining fixed, setup for Copal, an off switch for every machine, steps not a dead end, and updates by themselves.",
+     "panels": [
+      {
+       "icon": "wrench",
+       "label": "Setup buttons for Copal too"
+      },
+      {
+       "icon": "power",
+       "label": "Every machine can be switched off"
+      },
+      {
+       "icon": "list",
+       "label": "Steps, not a dead end"
+      },
+      {
+       "icon": "clock",
+       "label": "Updates each night and at boot"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Paul works at the Mac, where orrery's Machines view shows every machine with a button for each setup recipe and errand. The two new machines, xinanjiang, a laptop, and jaguaribe, with two Xeon processors, run Copal, which lets in only the keys it already knows, and they knew only saskatchewan's. In order: the Mac sent its public key, the half that is safe to share, through saskatchewan, which logged into each new machine and added it; then each was made a fleet node, Join added it to the queue as a CPU lane, and a recipe set it to update itself daily and after each boot. On the way, three faults showed up: every setup recipe was Ubuntu's, the queue knew only whitewolf's power-off command, and the Media pane stopped at an error. Each is fixed, so a fleet shutdown now reaches every Linux machine, and no update restarts anything by itself.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the fleet's machines, and for what",
+     "caption": "UML use cases, the outside: Paul, the schedulers, saskatchewan and the queue, and what each uses the fleet's machines for.",
+     "system": "the fleet, through orrery",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "sched",
+       "label": "crond and timers",
+       "side": "left"
+      },
+      {
+       "id": "sask",
+       "label": "saskatchewan",
+       "side": "right"
+      },
+      {
+       "id": "queue",
+       "label": "the queue",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "node",
+       "label": "Make it a fleet node"
+      },
+      {
+       "id": "errand",
+       "label": "Update packages, pull projects"
+      },
+      {
+       "id": "auto",
+       "label": "Update daily and at boot"
+      },
+      {
+       "id": "key",
+       "label": "Carry the Mac's key in"
+      },
+      {
+       "id": "lanes",
+       "label": "Run jobs as CPU lanes"
+      },
+      {
+       "id": "off",
+       "label": "Power the fleet off"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "node"
+      ],
+      [
+       "paul",
+       "errand"
+      ],
+      [
+       "sched",
+       "auto"
+      ],
+      [
+       "sask",
+       "key"
+      ],
+      [
+       "queue",
+       "lanes"
+      ],
+      [
+       "queue",
+       "off"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A Copal machine joins, start to end",
+     "caption": "UML activity, one level in: a machine joins, from the key through saskatchewan to a lane, its system choosing the recipe.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Trusts saskatchewan only",
+       "kind": "start"
+      },
+      {
+       "id": "key",
+       "label": "Mac's key via saskatchewan",
+       "sub": "then it logs in",
+       "kind": "action"
+      },
+      {
+       "id": "sys",
+       "label": "Which system?",
+       "kind": "decision"
+      },
+      {
+       "id": "copal",
+       "label": "Make it a fleet node",
+       "sub": "copal-node.sh",
+       "kind": "action"
+      },
+      {
+       "id": "ubuntu",
+       "label": "Make it a fleet node",
+       "sub": "fleet-node",
+       "kind": "action"
+      },
+      {
+       "id": "join",
+       "label": "Join the queue",
+       "sub": "a CPU lane",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Updated daily and at boot",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "key"
+      },
+      {
+       "from": "key",
+       "to": "sys"
+      },
+      {
+       "from": "sys",
+       "to": "copal",
+       "label": "Alpine"
+      },
+      {
+       "from": "sys",
+       "to": "ubuntu",
+       "label": "Ubuntu"
+      },
+      {
+       "from": "copal",
+       "to": "join"
+      },
+      {
+       "from": "ubuntu",
+       "to": "join"
+      },
+      {
+       "from": "join",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The parts: orrery on the Mac, whose Machines view offers the recipe that fits each system and whose probe reads every machine; saskatchewan, the hop the public key took, appending it to each new machine's authorized_keys, so no private key had to move; and on each machine, copal-node.sh and fleet-auto-update.sh. The node recipe checks each step first, so R² = R, where R is the recipe applied to a machine: running it twice is running it once. The probe now keeps c = r, where c is the power-off command in the machine's config.json entry and r the command its rule allows; Join had copied c once. An automatic run upgrades U = A − N, where A is the set of packages with upgrades and N the NVIDIA driver and CUDA packages held for the run (65 on boburner, 49 on calber and whitewolf); a run by hand upgrades U = A. jaguaribe's share is 961 ÷ F ≈ 0.18, where F is the fleet's census rate before it, both in seeds an hour.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, and what each hands the next",
+     "caption": "UML components, two levels in: the Mac, saskatchewan, a Copal machine and its two recipes, and the probe that writes the queue's config.json.",
+     "system": "the fleet, from the Mac",
+     "parts": [
+      {
+       "id": "mac",
+       "label": "orrery (Mac)",
+       "sub": "Machines view"
+      },
+      {
+       "id": "recipe",
+       "label": "copal-node.sh",
+       "sub": "the node recipe"
+      },
+      {
+       "id": "sask",
+       "label": "saskatchewan",
+       "sub": "the trusted hop"
+      },
+      {
+       "id": "auto",
+       "label": "fleet-auto-update.sh",
+       "sub": "daily and at boot"
+      },
+      {
+       "id": "node",
+       "label": "Copal machine",
+       "sub": "the new pair"
+      },
+      {
+       "id": "probe",
+       "label": "the probe",
+       "sub": "writes config.json"
+      }
+     ],
+     "links": [
+      {
+       "from": "mac",
+       "to": "recipe",
+       "label": "runs"
+      },
+      {
+       "from": "mac",
+       "to": "sask",
+       "label": "public key"
+      },
+      {
+       "from": "mac",
+       "to": "auto",
+       "label": "runs as root"
+      },
+      {
+       "from": "recipe",
+       "to": "node",
+       "label": "~/fleet, rule"
+      },
+      {
+       "from": "sask",
+       "to": "node",
+       "label": "the key"
+      },
+      {
+       "from": "auto",
+       "to": "node",
+       "label": "crond, local.d"
+      },
+      {
+       "from": "node",
+       "to": "probe",
+       "label": "rule, log"
+      }
+     ],
+     "formulas": [
+      [
+       "R² = R",
+       "the node recipe: running it twice is running it once"
+      ],
+      [
+       "c = r, at every probe",
+       "the queue's power-off command follows the rule"
+      ],
+      [
+       "961 ÷ F ≈ 0.18",
+       "jaguaribe's census rate against the fleet's before"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "An automatic update on Ubuntu, message by message",
+     "caption": "UML sequence, the innermost level: one automatic update on Ubuntu, the NVIDIA hold placed and released, and the line the probe reads.",
+     "lifelines": [
+      {
+       "id": "timer",
+       "label": "systemd timer"
+      },
+      {
+       "id": "script",
+       "label": "fleet-update.sh --auto"
+      },
+      {
+       "id": "apt",
+       "label": "apt"
+      },
+      {
+       "id": "log",
+       "label": "fleet-update.log"
+      },
+      {
+       "id": "probe",
+       "label": "the probe (Mac)"
+      }
+     ],
+     "messages": [
+      {
+       "from": "timer",
+       "to": "script",
+       "label": "3:00, or 5 min after boot"
+      },
+      {
+       "from": "script",
+       "to": "apt",
+       "label": "hold NVIDIA and CUDA"
+      },
+      {
+       "from": "script",
+       "to": "apt",
+       "label": "update, upgrade"
+      },
+      {
+       "from": "apt",
+       "to": "script",
+       "label": "apt up to date",
+       "reply": true
+      },
+      {
+       "from": "script",
+       "to": "apt",
+       "label": "release the hold"
+      },
+      {
+       "from": "script",
+       "to": "log",
+       "label": "one line"
+      },
+      {
+       "from": "probe",
+       "to": "log",
+       "label": "read the last run"
+      },
+      {
+       "from": "log",
+       "to": "probe",
+       "label": "updated",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "U = A − N",
+       "an automatic run: every upgrade but the NVIDIA set"
+      ],
+      [
+       "U = A",
+       "a run by hand upgrades everything"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "The recipe that keeps a machine up to date was tested in containers on the Mac before any machine ran it: colima with Alpine 3.22 under OpenRC and Ubuntu 24.04 under systemd, for the install, an automatic and a by-hand run, a second install, a root crontab with no daily line, --undo, and the NVIDIA hold, with a stand-in package, nvidia-dummy-580, and a libc6 held before the run. Then on the machines: every machine was probed on 29 October, which read each one's power-off rule and found the queue holding a command for whitewolf alone; all five Copal machines reported the daily job and the boot run; the three Ubuntu timers fired at once, and each reported \"apt up to date\", with its NVIDIA packages held back and released. The census rates are the seeds each machine reads an hour, and orrery's own tests were run: 352 pass.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Lanes in the queue",
+     "12, all running (9 CPU, 3 CUDA)"
+    ],
+    [
+     "jaguaribe's census rate",
+     "961 seeds an hour, about 18% of the fleet's before it"
+    ],
+    [
+     "saskatchewan's census rate",
+     "2,158 seeds an hour"
+    ],
+    [
+     "xinanjiang",
+     "built treadcore in 98 s; no census finished yet"
+    ],
+    [
+     "Power-off command in the queue",
+     "whitewolf alone before; all eight Linux machines after one probe"
+    ],
+    [
+     "Daily and at boot",
+     "all eight Linux machines"
+    ],
+    [
+     "NVIDIA packages held in the first automatic run",
+     "65 on boburner; 49 on calber and whitewolf"
+    ],
+    [
+     "orrery's tests",
+     "352 pass"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Census rate, seeds an hour",
+    "caption": "Test data: jaguaribe's census rate beside saskatchewan's; jaguaribe's is about 18% of the fleet's rate before it joined.",
+    "unit": "seeds/h",
+    "bars": [
+     {
+      "label": "saskatchewan",
+      "value": 2158
+     },
+     {
+      "label": "jaguaribe",
+      "value": 961,
+      "note": "about 18% of the fleet's before"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Machines and their power-off command",
+    "caption": "Test data: before the fix the queue held one machine's power-off command and five working rules went unseen; after one probe, eight.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "Command held, before",
+      "value": 1,
+      "note": "whitewolf alone"
+     },
+     {
+      "label": "Rule working, no command",
+      "value": 5,
+      "note": "a shutdown would leave them on"
+     },
+     {
+      "label": "Command held, after a probe",
+      "value": 8,
+      "note": "every machine but the Mac"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the census rates in the table above, and Fig. T2 a replay of the power-off counts the report gives for the command and in its results. The report runs no model forward; its one computed figure is jaguaribe's share, 961 ÷ F ≈ 0.18 (Pass 3). The nearest thing it has to a simulation is its test bed: the update recipe ran first on stand-in machines, Alpine 3.22 and Ubuntu 24.04 containers on the Mac, with a stand-in NVIDIA package, and that run caught the one fault that would have failed the recipe on every Copal machine: Busybox's install does not create a missing directory."
+ }
+}

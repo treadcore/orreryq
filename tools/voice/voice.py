@@ -155,6 +155,31 @@ class Engines:
         return self.loaded[engine]
 
     def synth(self, vid, text, speed=1.0):
+        """The line said, and held to a sane length: an engine can ramble on a short line it does not understand (7
+        December: "tools share nfs dot sh path net root", eight words, came back as half a minute of babble, which
+        `hear` caught). Longer than three seconds and 0.8 of a second a word, the line is said again a phrase at a
+        time; a phrase that still runs long is said by the steadiest voice, Kokoro's am_michael, and named here."""
+        import numpy as np
+        long = lambda a, t: len(a) / SR > 3.0 + 0.8 * len(t.split()) / max(speed, 0.5)  # noqa: E731
+        a = self._synth(vid, text, speed)
+        if not long(a, text):
+            return a
+        say_err("voice: %s ran %.1f s on %d words; said again a phrase at a time" % (vid, len(a) / SR, len(text.split())))
+        pieces = [p for p in re.split(r"(?<=[.!?;:,])\s+", text.strip()) if p.strip()]
+        if len(pieces) == 1:
+            w = text.split()
+            pieces = [" ".join(w[i:i + 5]) for i in range(0, len(w), 5)]
+        out, gap = [], np.zeros(int(0.12 * SR), np.float32)
+        for piece in pieces:
+            b = self._synth(vid, piece, speed)
+            if long(b, piece):
+                steady = "kokoro:am_michael" if vid != "kokoro:am_michael" else "kokoro:af_heart"
+                say_err("voice: %s still ran long on %r; said by %s" % (vid, piece[:60], steady))
+                b = self._synth(steady, piece, speed)
+            out += [b, gap]
+        return np.concatenate(out[:-1]) if out else np.zeros(0, np.float32)
+
+    def _synth(self, vid, text, speed=1.0):
         import numpy as np
         engine, voice = vid.split(":", 1)
         m = self.get(engine)
@@ -232,7 +257,9 @@ def clip(vid, text, speed=1.0):
     path = CACHE / "clips" / key[:2] / (key + ".wav")
     if path.exists():
         a, _ = sf.read(path, dtype="float32")
-        return a
+        if not (words and a.size / SR > 3.0 + 0.8 * len(words.split()) / max(speed, 0.5)):
+            return a
+        say_err("voice: the cached clip for %r rambles (%.1f s); said again" % (words[:50], a.size / SR))
     a = ENGINES.synth(vid, words, speed) if words else np.zeros(0, np.float32)
     if a.size:
         rms = float(np.sqrt(np.mean(a ** 2))) or 1.0

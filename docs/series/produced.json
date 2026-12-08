@@ -1,14 +1,38 @@
 {
  "appkit-gui": {
+  "film_error": null,
+  "film_tried": null,
   "lines": {
-   "blocks": 215,
-   "films": 8,
-   "spoken": 194,
-   "words": 4633
+   "blocks": 216,
+   "films": 35,
+   "spoken": 195,
+   "words": 4897
   },
   "page": "orrery/docs/appkit-gui-lab-report.html",
-  "page_built": "2026-12-07 15:39",
-  "ready": "2026-12-07 15:34"
+  "page_built": "2026-12-07 17:22",
+  "ready": "2026-12-07 17:22"
+ },
+ "copal-machines": {
+  "lines": {
+   "blocks": 99,
+   "films": 8,
+   "spoken": 97,
+   "words": 3555
+  },
+  "page": "orrery/docs/copal-machines-lab-report.html",
+  "page_built": "2026-12-07 16:10",
+  "ready": null
+ },
+ "cuda-hybrid": {
+  "lines": {
+   "blocks": 69,
+   "films": 8,
+   "spoken": 67,
+   "words": 3234
+  },
+  "page": "orrery/docs/cuda-hybrid-lab-report.html",
+  "page_built": "2026-12-07 16:20",
+  "ready": null
  },
  "cuda-node": {
   "lines": {
@@ -19,7 +43,17 @@
   },
   "page": "orrery/docs/cuda-node-lab-report.html",
   "page_built": "2026-12-07 15:43",
-  "ready": "2026-12-07 15:43"
+  "ready": null
+ },
+ "difficulty": {
+  "lines": {
+   "blocks": 98,
+   "films": 8,
+   "spoken": 96,
+   "words": 4593
+  },
+  "page": "orrery/docs/difficulty-lab-report.html",
+  "page_built": "2026-12-07 16:32"
  },
  "endless": {
   "film": {
@@ -47,16 +81,24 @@
    "words": 5881
   },
   "page": "orrery/docs/howto-lab-report.html",
-  "page_built": "2026-12-07 15:46",
-  "ready": "2026-12-07 15:48"
+  "page_built": "2026-12-07 16:38",
+  "ready": null
  },
  "jaguaribe-clock": {
   "check": {
-   "ok": true,
+   "ok": false,
    "sheet": "output/youtube/jaguaribe-clock/jaguaribe-clock-sheet.png",
-   "text": "jaguaribe-clock-read-along.mp4: ok\n        34:05, 1280x720 at 15 frames a second, h264 yuv420p, 64.9 MB, 254 kbit/s\n        contact sheet, a frame every 68.2 s: /Users/user/code/orrery/output/youtube/jaguaribe-clock/jaguaribe-clock-sheet.png"
+   "text": "jaguaribe-clock-read-along.mp4: 1 wrong\n        43:22, 1280x720 at 15 frames a second, h264 yuv420p, 103.7 MB, 319 kbit/s\n  WRONG the picture is frozen for 18 s from 42:26 (a card held on purpose is twelve at most)\n        contact sheet, a frame every 86.7 s: /Users/user/code/orrery/output/youtube/jaguaribe-clock/jaguaribe-clock-sheet.png"
   },
   "film": {
+   "made": "2026-12-07 17:10",
+   "mb": 103.7,
+   "path": "output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4",
+   "render_s": 410,
+   "said": "/Users/user/code/orrery/output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4: 43:21, 27 films played, 101243 KB (the page 26082 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 105 blocks spoken, latest 0.00s late)",
+   "seconds": 2602.1
+  },
+  "film_before": {
    "made": "2026-12-07 15:37",
    "mb": 64.9,
    "path": "output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4",
@@ -67,19 +109,19 @@
   "film_error": null,
   "film_tried": "2026-12-07 15:22",
   "hear": {
-   "lines_over": 7,
-   "text": "voice: heard 72 lines, 14.3% of words wrong overall; 7 lines over 25%\n  100.0% at  924.8s  said: results\n                       heard: our results\n   59.3% at 1344.0s  said: saskatchewan before two after ninety one columbia before two after thirty four jaguaribe before two after fourteen calber before two after one boburner before three after zero\n                       heard: saskachawan before two after ninety one colombia before two after thirty four jagrib before two after fourteen culber before two after one bobberner before three after zero one two three four five five five five five five five\n   57.1% at   51.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   46.6% at 1048.2s  said: thirty one oct fourteen two event last job w two thousand two hundred twenty four starts its pid file is never removed basis measured thirty one oct fourteen four event shutdown now for the fleet basis measured thirty one oct about sixteen fifty two event mains back the chip resets to sixteen zero pst on fifteen nov two thousand twelve midnight utc basis inferred thirty one oct about seventeen thirty eight event a first boot on the wrong clock writes etc hostname basis inferred one nov seven fifty five fifty six event the boot that came back basis measured one nov seven fifty six twenty two event chronyd corrects the clock basis measured one nov seven fifty eight one event rebuilt on seven a zero ca ninety one takes a census basis mea",
-   "wrong_pct": 14.3
+   "lines_over": 10,
+   "text": "voice: heard 105 lines, 13.4% of words wrong overall; 10 lines over 25%\n   57.1% at   51.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   40.0% at 2070.0s  said: where we are section vi limitations the sixth of seven\n                       heard: where we are section vi limitations vi\n   36.4% at 2175.0s  said: where we are section vii future work the seventh of seven\n                       heard: where we are section vii future work vii\n   33.3% at 1351.4s  said: correction seven december two thousand twenty six the two inferred times in this table sixteen fifty two seventeen thirty eight are on standard time pst counted back from the boot at seven fifty five fifty six pst on one november which is fifteen fifty five fifty six utc the chip ran about fifteen hours four minutes from its reset sixteen zero on its two thousand twelve clock to that boot about seven four which puts the reset at about zero fifty two utc on one november the clocks of thirty one october which read fourteen two fourteen four above were on daylight time seven hours behind utc the reset was about seventeen fifty two pdt the first boot seventeen thirty eight pst was about eighteen thirty eight pdt the report does not say on which clock saskatchewans about sixteen fifty two below was read\n                       heard: correct seven december two thousand twenty six the two inferred times in this table one thousand six hundred fifty two one thousand ",
+   "wrong_pct": 13.4
   },
   "lines": {
-   "blocks": 64,
-   "films": 8,
-   "spoken": 63,
-   "words": 2727
+   "blocks": 66,
+   "films": 27,
+   "spoken": 65,
+   "words": 3025
   },
   "page": "orrery/docs/jaguaribe-clock-lab-report.html",
-  "page_built": "2026-12-07 15:21",
-  "ready": "2026-12-07 15:39"
+  "page_built": "2026-12-07 17:03",
+  "ready": "2026-12-07 17:01"
  },
  "mac-app": {
   "lines": {
@@ -90,17 +132,51 @@
   },
   "page": "orrery/docs/mac-app-lab-report.html",
   "page_built": "2026-12-07 15:53",
-  "ready": "2026-12-07 15:53"
+  "ready": null
+ },
+ "pascal-versions": {
+  "lines": {
+   "blocks": 67,
+   "films": 8,
+   "spoken": 65,
+   "words": 2865
+  },
+  "page": "orrery/docs/pascal-versions-lab-report.html",
+  "page_built": "2026-12-07 16:39",
+  "ready": null
+ },
+ "storage": {
+  "check": null,
+  "film": null,
+  "film_before": {
+   "made": "2026-12-07 16:55",
+   "mb": 112.9,
+   "path": "output/youtube/storage/storage-read-along.mp4",
+   "render_s": 502,
+   "said": "/Users/user/code/orrery/output/youtube/storage/storage-read-along.mp4: 51:30, 25 films played, 110229 KB (the page 38267 px, 180 words a minute, read by tinyvoca:sm3 (tables kokoro:af_heart, figures tinyvoca:nm2): 165 blocks spoken, latest 0.00s late)",
+   "seconds": 3091.5
+  },
+  "film_error": null,
+  "hear": null,
+  "lines": {
+   "blocks": 125,
+   "films": 25,
+   "spoken": 124,
+   "words": 4779
+  },
+  "page": "orrery/docs/storage-lab-report.html",
+  "page_built": "2026-12-07 17:12",
+  "ready": "2026-12-07 16:46"
  },
  "the-net": {
   "lines": {
    "blocks": 101,
    "films": 8,
    "spoken": 100,
-   "words": 5698
+   "words": 5703
   },
   "page": "orrery/docs/the-net-lab-report.html",
-  "page_built": "2026-12-07 15:29",
-  "ready": "2026-12-07 15:30"
+  "page_built": "2026-12-07 16:35",
+  "ready": null
  }
 }

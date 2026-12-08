@@ -582,5 +582,1751 @@
    }
   ],
   "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the resident memory in the table above, the samples taken with ps 5 seconds apart, drawn against the seconds from each run's first sample. Fig. T2 is a replay of the builds' measured peaks beside the app's last sample before the watch closed it: the compiler, the first suspect, peaked at 559 MB, while the app itself climbed to 2,292 MB. The report's own computed figures are the rates, r = ΔM ÷ Δt, about 150 MB a second for orbit and 90 MB a second for orrery, and the size of one frame, 1,600 × 1,000 × 4 bytes = 6.4 MB (Pass 3)."
- }
+ },
+ "sections": [
+  {
+   "heading": "I. Objective",
+   "after": "1. Explain how a Rust program",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Paul's prompt, as four objectives",
+     "caption": "The big picture of Section I: Paul asks for a Mac GUI report, and four objectives answer: how, an example, an app, the measures.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Paul asks: Cargo to a GUI"
+      },
+      {
+       "icon": "code",
+       "label": "How Rust gets a window"
+      },
+      {
+       "icon": "book",
+       "label": "An example to start from"
+      },
+      {
+       "icon": "box",
+       "label": "Bundle, icon, signature, launcher"
+      },
+      {
+       "icon": "chart",
+       "label": "What was measured, faults met"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What the report is for, and for whom",
+     "caption": "UML use cases of Section I: Paul asked for the report; a new project starts from it; Finder and the Dock open the result.",
+     "system": "this lab report, with orbit",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "dev",
+       "label": "a new project",
+       "side": "left"
+      },
+      {
+       "id": "finder",
+       "label": "Finder and the Dock",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "why",
+       "label": "Explain how, and why"
+      },
+      {
+       "id": "sample",
+       "label": "Sample code to start"
+      },
+      {
+       "id": "arch",
+       "label": "A working structure"
+      },
+      {
+       "id": "app",
+       "label": "An app with a launcher"
+      },
+      {
+       "id": "measure",
+       "label": "Measures and faults"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "why"
+      ],
+      [
+       "paul",
+       "measure"
+      ],
+      [
+       "dev",
+       "sample"
+      ],
+      [
+       "dev",
+       "arch"
+      ],
+      [
+       "finder",
+       "app"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Materials",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The materials: one Mac, its tools, two programs",
+     "caption": "UML components of Section II: an M1 iMac, rustc and cargo, Apple's Command Line Tools, the frameworks in macOS, orbit and orrery.",
+     "parts": [
+      {
+       "id": "mac",
+       "label": "iMac, Apple M1",
+       "sub": "16 GB, macOS 26.6.2"
+      },
+      {
+       "id": "clt",
+       "label": "Command Line Tools",
+       "sub": "linker, SDK, codesign"
+      },
+      {
+       "id": "fw",
+       "label": "the frameworks",
+       "sub": "AppKit, CG, libobjc"
+      },
+      {
+       "id": "rust",
+       "label": "rustc and cargo",
+       "sub": "1.93.1"
+      },
+      {
+       "id": "orbit",
+       "label": "orbit",
+       "sub": "the example"
+      },
+      {
+       "id": "orrery",
+       "label": "orrery",
+       "sub": "the full-size case"
+      },
+      {
+       "id": "tools",
+       "label": "macOS tools",
+       "sub": "icon, signature"
+      }
+     ],
+     "links": [
+      {
+       "from": "mac",
+       "to": "rust"
+      },
+      {
+       "from": "clt",
+       "to": "rust"
+      },
+      {
+       "from": "fw",
+       "to": "rust",
+       "label": "linked"
+      },
+      {
+       "from": "rust",
+       "to": "orbit",
+       "label": "builds"
+      },
+      {
+       "from": "rust",
+       "to": "orrery",
+       "label": "builds"
+      },
+      {
+       "from": "orbit",
+       "to": "tools",
+       "label": "the bundle"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "orrery's window code, in lines",
+     "caption": "Section II's full-size case: orrery's AppKit back end is 795 lines and its Surface 328, beside a Wayland back end of 1,648.",
+     "unit": "lines",
+     "bars": [
+      {
+       "label": "src/mac.rs",
+       "value": 795,
+       "note": "AppKit"
+      },
+      {
+       "label": "src/surface.rs",
+       "value": 328,
+       "note": "the seam"
+      },
+      {
+       "label": "src/wl.rs",
+       "value": 1648,
+       "note": "Wayland"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Background: what each part is",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The pieces, in the order a program meets them",
+     "caption": "The big picture of Section III: an app, messages by hand, pixels in a buffer, a loop with a pool, a signed bundle.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "What an app is"
+      },
+      {
+       "icon": "code",
+       "label": "Messages sent by hand"
+      },
+      {
+       "icon": "eye",
+       "label": "Pixels in a buffer"
+      },
+      {
+       "icon": "loop",
+       "label": "Its own loop, a pool"
+      },
+      {
+       "icon": "seal",
+       "label": "A bundle, signed"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a process to an application, A to H",
+     "caption": "UML activity of Section III: register, open a window, send messages, draw pixels, loop with a pool, read events, bundle, sign.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a process",
+       "kind": "start"
+      },
+      {
+       "id": "app",
+       "label": "NSApplication",
+       "sub": "III-A",
+       "kind": "action"
+      },
+      {
+       "id": "win",
+       "label": "NSWindow",
+       "sub": "III-A",
+       "kind": "action"
+      },
+      {
+       "id": "msg",
+       "label": "objc_msgSend, cast",
+       "sub": "III-B, III-C",
+       "kind": "action"
+      },
+      {
+       "id": "px",
+       "label": "draw the pixels",
+       "sub": "III-D",
+       "kind": "action"
+      },
+      {
+       "id": "loop",
+       "label": "own loop, a pool",
+       "sub": "III-E",
+       "kind": "action"
+      },
+      {
+       "id": "ev",
+       "label": "read the events",
+       "sub": "III-F",
+       "kind": "action"
+      },
+      {
+       "id": "bundle",
+       "label": "a bundle",
+       "sub": "III-G",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "signed",
+       "sub": "III-H",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "app"
+      },
+      {
+       "from": "app",
+       "to": "win"
+      },
+      {
+       "from": "win",
+       "to": "msg"
+      },
+      {
+       "from": "msg",
+       "to": "px"
+      },
+      {
+       "from": "px",
+       "to": "loop"
+      },
+      {
+       "from": "loop",
+       "to": "ev"
+      },
+      {
+       "from": "ev",
+       "to": "bundle"
+      },
+      {
+       "from": "bundle",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. What a Mac application is",
+   "after": "1. **`NSApplication`**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "kicker": "Section III-A · UML components: two levels in",
+     "title": "A Mac program's three connections to the system",
+     "caption": "UML components of Section III-A: the process, NSApplication, its windows and an event loop; orbit and orrery replace the loop with their own.",
+     "parts": [
+      {
+       "id": "proc",
+       "label": "the process",
+       "sub": "orbit or orrery"
+      },
+      {
+       "id": "app",
+       "label": "NSApplication",
+       "sub": "one per process"
+      },
+      {
+       "id": "win",
+       "label": "NSWindow",
+       "sub": "a rectangle"
+      },
+      {
+       "id": "loop",
+       "label": "the event loop",
+       "sub": "their own"
+      },
+      {
+       "id": "ws",
+       "label": "window server",
+       "sub": "composites"
+      },
+      {
+       "id": "view",
+       "label": "content view",
+       "sub": "fills it"
+      }
+     ],
+     "links": [
+      {
+       "from": "proc",
+       "to": "app",
+       "label": "1"
+      },
+      {
+       "from": "proc",
+       "to": "win",
+       "label": "2"
+      },
+      {
+       "from": "proc",
+       "to": "loop",
+       "label": "3"
+      },
+      {
+       "from": "app",
+       "to": "ws",
+       "label": "registers"
+      },
+      {
+       "from": "win",
+       "to": "ws"
+      },
+      {
+       "from": "win",
+       "to": "view"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Calling AppKit from Rust: the Objective-C runtime",
+   "after": "So Rust needs three functions",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "kicker": "Section III-B · UML sequence: the innermost level",
+     "title": "One message from Rust, through libobjc",
+     "caption": "UML sequence of Section III-B: Rust gets a class and a selector, then sends the message through objc_msgSend, cast to its exact signature.",
+     "lifelines": [
+      {
+       "id": "rust",
+       "label": "Rust (send1)"
+      },
+      {
+       "id": "objc",
+       "label": "libobjc"
+      },
+      {
+       "id": "win",
+       "label": "the window"
+      }
+     ],
+     "messages": [
+      {
+       "from": "rust",
+       "to": "objc",
+       "label": "objc_getClass"
+      },
+      {
+       "from": "objc",
+       "to": "rust",
+       "label": "a class",
+       "reply": true
+      },
+      {
+       "from": "rust",
+       "to": "objc",
+       "label": "sel_registerName"
+      },
+      {
+       "from": "objc",
+       "to": "rust",
+       "label": "a selector",
+       "reply": true
+      },
+      {
+       "from": "rust",
+       "to": "objc",
+       "label": "objc_msgSend, cast"
+      },
+      {
+       "from": "objc",
+       "to": "win",
+       "label": "jumps to setTitle:"
+      },
+      {
+       "from": "win",
+       "to": "rust",
+       "label": "returns",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Why no crates, and what the crates would give",
+   "after": "| Need | How |",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "kicker": "Section III-C · UML activity: one level in",
+     "title": "Choosing a way to the window",
+     "caption": "UML activity of Section III-C: with no crates allowed and no callbacks needed, message sends by hand are the way; orrery chose them.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a window wanted",
+       "kind": "start"
+      },
+      {
+       "id": "d1",
+       "label": "crates allowed?",
+       "kind": "decision"
+      },
+      {
+       "id": "crates",
+       "label": "objc2 or winit",
+       "sub": "a crate tree",
+       "kind": "action"
+      },
+      {
+       "id": "d2",
+       "label": "AppKit calls Rust?",
+       "kind": "decision"
+      },
+      {
+       "id": "cls",
+       "label": "objc_allocateClassPair",
+       "sub": "a class of its own",
+       "kind": "action"
+      },
+      {
+       "id": "hand",
+       "label": "sends by hand",
+       "sub": "orrery's choice",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "a window",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "crates",
+       "label": "yes"
+      },
+      {
+       "from": "d1",
+       "to": "d2",
+       "label": "no"
+      },
+      {
+       "from": "d2",
+       "to": "cls",
+       "label": "yes"
+      },
+      {
+       "from": "d2",
+       "to": "hand",
+       "label": "no"
+      },
+      {
+       "from": "crates",
+       "to": "e"
+      },
+      {
+       "from": "cls",
+       "to": "e"
+      },
+      {
+       "from": "hand",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Pixels: a software canvas",
+   "after": "**Coordinates.**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "kicker": "Section III-D · UML components: two levels in",
+     "title": "A word a pixel, to the screen with no copy",
+     "caption": "UML components of Section III-D: the program's words become a CGImage with no copy, then an NSImage sized in points, shown by the view.",
+     "parts": [
+      {
+       "id": "buf",
+       "label": "the buffer, Vec<u32>",
+       "sub": "0x00RRGGBB"
+      },
+      {
+       "id": "scale",
+       "label": "backingScaleFactor",
+       "sub": "2 on current Macs"
+      },
+      {
+       "id": "cg",
+       "label": "CGImage",
+       "sub": "B G R 0 bytes"
+      },
+      {
+       "id": "ns",
+       "label": "NSImage",
+       "sub": "sized in points"
+      },
+      {
+       "id": "view",
+       "label": "NSImageView",
+       "sub": "the content view"
+      }
+     ],
+     "links": [
+      {
+       "from": "buf",
+       "to": "cg",
+       "label": "no copy"
+      },
+      {
+       "from": "scale",
+       "to": "ns",
+       "label": "points"
+      },
+      {
+       "from": "cg",
+       "to": "ns"
+      },
+      {
+       "from": "ns",
+       "to": "view",
+       "label": "setImage:"
+      }
+     ],
+     "formulas": [
+      [
+       "pixels = points × scale factor",
+       "the canvas: twice the points on every current Mac"
+      ],
+      [
+       "y = s × (h − v)",
+       "the pointer's y flipped once; v from the bottom"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. The loop, and the autorelease pool",
+   "after": "**Ownership.**",
+   "diagrams": [
+    {
+     "kind": "state",
+     "kicker": "Section III-E · UML states: the innermost level",
+     "title": "An autoreleased object, with and without a pool",
+     "caption": "UML states of Section III-E: with a pool, a turn's objects are freed when it pops; without one, they stay until memory runs out.",
+     "states": [
+      {
+       "id": "turn",
+       "label": "a turn begins",
+       "initial": true
+      },
+      {
+       "id": "push",
+       "label": "pool pushed"
+      },
+      {
+       "id": "auto",
+       "label": "objects autoreleased"
+      },
+      {
+       "id": "pop",
+       "label": "pool popped: freed"
+      },
+      {
+       "id": "kept",
+       "label": "kept since launch"
+      },
+      {
+       "id": "out",
+       "label": "memory runs out",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "turn",
+       "to": "push"
+      },
+      {
+       "from": "push",
+       "to": "auto"
+      },
+      {
+       "from": "auto",
+       "to": "pop",
+       "label": "pop"
+      },
+      {
+       "from": "pop",
+       "to": "turn",
+       "label": "sleep"
+      },
+      {
+       "from": "turn",
+       "to": "auto",
+       "label": "no pool"
+      },
+      {
+       "from": "auto",
+       "to": "kept",
+       "label": "no pop"
+      },
+      {
+       "from": "kept",
+       "to": "out",
+       "label": "frame after frame"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "F. Events",
+   "after": "Every event it does not consume",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "kicker": "Section III-F · UML sequence: the innermost level",
+     "title": "One poll: each event translated or passed on",
+     "caption": "UML sequence of Section III-F: poll takes events until NSApp answers nil; keys stay orbit's, everything else goes on to AppKit.",
+     "lifelines": [
+      {
+       "id": "loop",
+       "label": "the loop"
+      },
+      {
+       "id": "mac",
+       "label": "poll(), in a pool"
+      },
+      {
+       "id": "app",
+       "label": "NSApp"
+      }
+     ],
+     "messages": [
+      {
+       "from": "loop",
+       "to": "mac",
+       "label": "poll()"
+      },
+      {
+       "from": "mac",
+       "to": "app",
+       "label": "next event?"
+      },
+      {
+       "from": "app",
+       "to": "mac",
+       "label": "an event",
+       "reply": true
+      },
+      {
+       "from": "mac",
+       "to": "app",
+       "label": "sendEvent:, unless a key"
+      },
+      {
+       "from": "mac",
+       "to": "app",
+       "label": "next event?"
+      },
+      {
+       "from": "app",
+       "to": "mac",
+       "label": "nil: none left",
+       "reply": true
+      },
+      {
+       "from": "mac",
+       "to": "loop",
+       "label": "Moved, Clicked, Key",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "G. The application bundle",
+   "after": "The `Info.plist` keys that matter:",
+   "diagrams": [
+    {
+     "kind": "component",
+     "kicker": "Section III-G · UML components: two levels in",
+     "title": "Orbit.app: the bundle Launch Services reads",
+     "caption": "UML components of Section III-G: Launch Services reads Info.plist, which names the executable and the icon; codesign writes the seal.",
+     "parts": [
+      {
+       "id": "ls",
+       "label": "Launch Services",
+       "sub": "Finder, the Dock"
+      },
+      {
+       "id": "plist",
+       "label": "Info.plist",
+       "sub": "Contents/"
+      },
+      {
+       "id": "exe",
+       "label": "MacOS/orbit",
+       "sub": "the executable"
+      },
+      {
+       "id": "icns",
+       "label": "Resources/orbit.icns",
+       "sub": "the icon"
+      },
+      {
+       "id": "sig",
+       "label": "_CodeSignature",
+       "sub": "by codesign"
+      }
+     ],
+     "links": [
+      {
+       "from": "ls",
+       "to": "plist",
+       "label": "reads"
+      },
+      {
+       "from": "plist",
+       "to": "exe",
+       "label": "CFBundleExecutable"
+      },
+      {
+       "from": "plist",
+       "to": "icns",
+       "label": "CFBundleIconFile"
+      },
+      {
+       "from": "exe",
+       "to": "sig",
+       "label": "sealed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "H. Signing",
+   "diagrams": [
+    {
+     "kind": "state",
+     "kicker": "Section III-H · UML states: the innermost level",
+     "title": "A signature, from the linker to another Mac",
+     "caption": "UML states of Section III-H: the linker signs ad hoc, codesign seals the bundle, and only a Developer ID with notarization travels.",
+     "states": [
+      {
+       "id": "built",
+       "label": "binary, signed ad hoc",
+       "initial": true
+      },
+      {
+       "id": "sealed",
+       "label": "bundle sealed"
+      },
+      {
+       "id": "here",
+       "label": "opens on this Mac"
+      },
+      {
+       "id": "rej",
+       "label": "rejected by spctl"
+      },
+      {
+       "id": "away",
+       "label": "runs on another Mac",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "built",
+       "to": "sealed"
+      },
+      {
+       "from": "sealed",
+       "to": "here",
+       "label": "the Mac that built it"
+      },
+      {
+       "from": "sealed",
+       "to": "rej",
+       "label": "spctl -a"
+      },
+      {
+       "from": "rej",
+       "to": "away",
+       "label": "Developer ID, notarized"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Architecture",
+   "after": "*Fig. 1. The layers.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The seam: one Surface, three implementations",
+     "caption": "UML components of Section IV: the loop and the drawing are written once; mac.rs, Offscreen and, in orrery, wl.rs each implement Surface.",
+     "system": "orbit, in orrery's shape",
+     "parts": [
+      {
+       "id": "main",
+       "label": "main.rs",
+       "sub": "the loop"
+      },
+      {
+       "id": "draw",
+       "label": "draw.rs",
+       "sub": "no platform at all"
+      },
+      {
+       "id": "surf",
+       "label": "Surface",
+       "sub": "surface.rs"
+      },
+      {
+       "id": "mac",
+       "label": "mac.rs",
+       "sub": "AppKit, the pools"
+      },
+      {
+       "id": "off",
+       "label": "Offscreen",
+       "sub": "--frame F.ppm"
+      },
+      {
+       "id": "wl",
+       "label": "wl.rs",
+       "sub": "orrery: Wayland"
+      },
+      {
+       "id": "kit",
+       "label": "AppKit, libobjc, CG",
+       "sub": "declared, not fetched"
+      }
+     ],
+     "links": [
+      {
+       "from": "main",
+       "to": "draw",
+       "label": "state"
+      },
+      {
+       "from": "main",
+       "to": "surf",
+       "label": "poll, present"
+      },
+      {
+       "from": "surf",
+       "to": "mac"
+      },
+      {
+       "from": "surf",
+       "to": "off"
+      },
+      {
+       "from": "surf",
+       "to": "wl"
+      },
+      {
+       "from": "mac",
+       "to": "kit",
+       "label": "objc_msgSend"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Architecture",
+   "after": "**One frame, in order:**",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "present(): one frame shown, inside a pool",
+     "caption": "UML sequence of Section IV: inside a pool, a CGImage over the buffer, an NSImage for the view, and two releases.",
+     "lifelines": [
+      {
+       "id": "mac",
+       "label": "present()"
+      },
+      {
+       "id": "objc",
+       "label": "libobjc"
+      },
+      {
+       "id": "cg",
+       "label": "Core Graphics"
+      },
+      {
+       "id": "ns",
+       "label": "NSImage"
+      },
+      {
+       "id": "view",
+       "label": "NSImageView"
+      }
+     ],
+     "messages": [
+      {
+       "from": "mac",
+       "to": "objc",
+       "label": "pool push"
+      },
+      {
+       "from": "mac",
+       "to": "cg",
+       "label": "provider over buffer"
+      },
+      {
+       "from": "mac",
+       "to": "cg",
+       "label": "CGImage, no copy"
+      },
+      {
+       "from": "mac",
+       "to": "ns",
+       "label": "sized in points"
+      },
+      {
+       "from": "mac",
+       "to": "view",
+       "label": "setImage:"
+      },
+      {
+       "from": "mac",
+       "to": "ns",
+       "label": "release"
+      },
+      {
+       "from": "mac",
+       "to": "cg",
+       "label": "release last CGImage"
+      },
+      {
+       "from": "mac",
+       "to": "objc",
+       "label": "pool pop"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Procedure: from `cargo new` to Orbit.app",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "From cargo new to Orbit.app, in eleven steps",
+     "caption": "UML activity of Section V: the project, the seam, the drawing, the window, the loop; then memory is watched before the app is made.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "cargo new orbit",
+       "sub": "step 1",
+       "kind": "start"
+      },
+      {
+       "id": "seam",
+       "label": "the seam",
+       "sub": "step 2",
+       "kind": "action"
+      },
+      {
+       "id": "draw",
+       "label": "the drawing",
+       "sub": "step 3",
+       "kind": "action"
+      },
+      {
+       "id": "decl",
+       "label": "the declarations",
+       "sub": "step 4",
+       "kind": "action"
+      },
+      {
+       "id": "win",
+       "label": "the window",
+       "sub": "step 5",
+       "kind": "action"
+      },
+      {
+       "id": "ev",
+       "label": "events and frames",
+       "sub": "steps 6, 7",
+       "kind": "action"
+      },
+      {
+       "id": "loop",
+       "label": "the loop",
+       "sub": "step 8",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "memory flat?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "Orbit.app",
+       "sub": "step 10",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "seam"
+      },
+      {
+       "from": "seam",
+       "to": "draw"
+      },
+      {
+       "from": "draw",
+       "to": "decl"
+      },
+      {
+       "from": "decl",
+       "to": "win"
+      },
+      {
+       "from": "win",
+       "to": "ev"
+      },
+      {
+       "from": "ev",
+       "to": "loop"
+      },
+      {
+       "from": "loop",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "e",
+       "label": "flat"
+      },
+      {
+       "from": "d",
+       "to": "ev",
+       "label": "climbs: a pool missing"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. Procedure: from `cargo new` to Orbit.app",
+   "after": "**Step 11. Growing it into orrery's shape:**",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Step 11: growing orbit into orrery's shape",
+     "caption": "The big picture of Step 11: a zoom for bitmap fonts, more inputs, a second Surface, a launcher script, and builds under mem-guard.sh.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "A zoom for bitmap fonts"
+      },
+      {
+       "icon": "target",
+       "label": "Buttons, drags, scroll, modifiers"
+      },
+      {
+       "icon": "computer",
+       "label": "A second Surface"
+      },
+      {
+       "icon": "terminal",
+       "label": "A launcher for arguments"
+      },
+      {
+       "icon": "shield",
+       "label": "Builds under mem-guard.sh"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Results",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Growth in each 5-second interval, no pools",
+     "caption": "Section VI's samples as rates, each 5-second rise divided by 5: orbit near 150 MB a second, orrery between 81 and 99.",
+     "unit": "MB/s",
+     "bars": [
+      {
+       "label": "orbit, 0 to 5 s",
+       "value": 150.2,
+       "color": "blue",
+       "note": "510 to 1,261 MB"
+      },
+      {
+       "label": "orbit, 5 to 10 s",
+       "value": 150.4,
+       "color": "blue",
+       "note": "1,261 to 2,013 MB"
+      },
+      {
+       "label": "orrery, 0 to 5 s",
+       "value": 98.6,
+       "color": "green",
+       "note": "504 to 997 MB"
+      },
+      {
+       "label": "orrery, 5 to 10 s",
+       "value": 80.8,
+       "color": "green",
+       "note": "997 to 1,401 MB"
+      },
+      {
+       "label": "orrery, 10 to 15 s",
+       "value": 87.8,
+       "color": "green",
+       "note": "1,401 to 1,840 MB"
+      },
+      {
+       "label": "orrery, 15 to 20 s",
+       "value": 90.4,
+       "color": "green",
+       "note": "1,840 to 2,292 MB"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "How the missing pool was found, 28 October",
+     "caption": "UML activity of Section VI-C: the app filled the Mac; the compiler was suspected, guarded and cleared; the app, watched, was the cause.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Orrery.app left open",
+       "sub": "beside the census",
+       "kind": "start"
+      },
+      {
+       "id": "full",
+       "label": "the Mac's memory taken",
+       "sub": "force-quit",
+       "kind": "action"
+      },
+      {
+       "id": "comp",
+       "label": "suspect the compiler",
+       "kind": "action"
+      },
+      {
+       "id": "guard",
+       "label": "build under a guard",
+       "sub": "peak 559 MB",
+       "kind": "action"
+      },
+      {
+       "id": "watch",
+       "label": "watch the app",
+       "sub": "to 2,292 MB",
+       "kind": "action"
+      },
+      {
+       "id": "fix",
+       "label": "pools in poll, present",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "flat",
+       "sub": "362 to 380 MB",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "full"
+      },
+      {
+       "from": "full",
+       "to": "comp"
+      },
+      {
+       "from": "comp",
+       "to": "guard"
+      },
+      {
+       "from": "guard",
+       "to": "watch",
+       "label": "not the build"
+      },
+      {
+       "from": "watch",
+       "to": "fix"
+      },
+      {
+       "from": "fix",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The example",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "kicker": "Section VI-A · test data",
+     "title": "orbit's 602 lines, file by file",
+     "caption": "Section VI-A's source row: mac.rs 319 lines, main.rs 67, surface.rs 68, draw.rs 73, Cargo.toml 17, mac-app.sh 58; 602 in all.",
+     "unit": "lines",
+     "bars": [
+      {
+       "label": "mac.rs",
+       "value": 319
+      },
+      {
+       "label": "main.rs",
+       "value": 67
+      },
+      {
+       "label": "surface.rs",
+       "value": 68
+      },
+      {
+       "label": "draw.rs",
+       "value": 73
+      },
+      {
+       "label": "Cargo.toml",
+       "value": 17
+      },
+      {
+       "label": "mac-app.sh",
+       "value": 58
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. orrery, the full-size case",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "kicker": "Section VI-B · test data",
+     "title": "Orrery.app's memory, before and after the pools",
+     "caption": "Section VI-B: before the pools, 504 MB rising to 2,292 in 20 seconds; after, 301 MB at start, then 362 to 380, flat.",
+     "unit": "MB",
+     "bars": [
+      {
+       "label": "before, first",
+       "value": 504,
+       "color": "red"
+      },
+      {
+       "label": "before, 20 s on",
+       "value": 2292,
+       "color": "red"
+      },
+      {
+       "label": "after, at start",
+       "value": 301,
+       "color": "green"
+      },
+      {
+       "label": "after, lowest",
+       "value": 362,
+       "color": "green",
+       "note": "over two minutes"
+      },
+      {
+       "label": "after, highest",
+       "value": 380,
+       "color": "green",
+       "note": "over two minutes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Faults found",
+   "diagrams": [
+    {
+     "kind": "story",
+     "kicker": "Section VI-C · the big picture",
+     "title": "Three faults found",
+     "caption": "The big picture of Section VI-C: the missing pool, a launcher and a binary that were one file, and a codesign error misread.",
+     "panels": [
+      {
+       "icon": "ram",
+       "label": "No pool: memory taken"
+      },
+      {
+       "icon": "disk",
+       "label": "Orrery, orrery: one file"
+      },
+      {
+       "icon": "check",
+       "label": "Launchers now named launch"
+      },
+      {
+       "icon": "search",
+       "label": "Unsigned was the launcher"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Discussion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What a framework would keep, kept by hand",
+     "caption": "Section VII: an exact signature, a pool every turn, a release for every alloc, one flipped axis, points apart from pixels.",
+     "panels": [
+      {
+       "icon": "code",
+       "label": "An exact signature each message"
+      },
+      {
+       "icon": "loop",
+       "label": "A pool every turn"
+      },
+      {
+       "icon": "key",
+       "label": "A release for every alloc"
+      },
+      {
+       "icon": "arrow",
+       "label": "The y axis flipped once"
+      },
+      {
+       "icon": "target",
+       "label": "Points and pixels apart"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. Discussion",
+   "after": "**What this leaves out**",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "What this leaves out, and what each needs",
+     "caption": "UML components of Section VII: a menu bar, text input, accessibility, the GPU and delivered resizes all need AppKit to call the program.",
+     "parts": [
+      {
+       "id": "prog",
+       "label": "the program",
+       "sub": "its own loop"
+      },
+      {
+       "id": "cb",
+       "label": "AppKit calls back",
+       "sub": "a class, or a crate"
+      },
+      {
+       "id": "menu",
+       "label": "a menu bar",
+       "sub": "NSMenu"
+      },
+      {
+       "id": "text",
+       "label": "text input",
+       "sub": "NSTextInputClient"
+      },
+      {
+       "id": "a11y",
+       "label": "accessibility"
+      },
+      {
+       "id": "gpu",
+       "label": "the GPU",
+       "sub": "CAMetalLayer"
+      },
+      {
+       "id": "resize",
+       "label": "resize delivered",
+       "sub": "not polled"
+      }
+     ],
+     "links": [
+      {
+       "from": "prog",
+       "to": "cb",
+       "label": "needs"
+      },
+      {
+       "from": "cb",
+       "to": "menu"
+      },
+      {
+       "from": "cb",
+       "to": "text"
+      },
+      {
+       "from": "cb",
+       "to": "a11y"
+      },
+      {
+       "from": "cb",
+       "to": "gpu"
+      },
+      {
+       "from": "cb",
+       "to": "resize"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Checklist",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Before shipping: the checklist as a road",
+     "caption": "UML activity of Section VIII: exact signatures, pools, releases, the bundle's keys and the signature, then thirty seconds of memory, flat.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a build",
+       "kind": "start"
+      },
+      {
+       "id": "sig",
+       "label": "objc_msgSend cast",
+       "sub": "each exact signature",
+       "kind": "action"
+      },
+      {
+       "id": "pools",
+       "label": "pools in poll, present",
+       "kind": "action"
+      },
+      {
+       "id": "own",
+       "label": "the releases",
+       "sub": "alloc, Create",
+       "kind": "action"
+      },
+      {
+       "id": "plist",
+       "label": "Info.plist keys",
+       "kind": "action"
+      },
+      {
+       "id": "sign",
+       "label": "codesign",
+       "sub": "binary, bundle",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "memory flat?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "ship it",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "sig"
+      },
+      {
+       "from": "sig",
+       "to": "pools"
+      },
+      {
+       "from": "pools",
+       "to": "own"
+      },
+      {
+       "from": "own",
+       "to": "plist"
+      },
+      {
+       "from": "plist",
+       "to": "sign"
+      },
+      {
+       "from": "sign",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "e",
+       "label": "flat"
+      },
+      {
+       "from": "d",
+       "to": "pools",
+       "label": "climbs"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The window's life, by the checklist",
+     "caption": "UML sequence of Section VIII: activation, mouse moves and the close set up, unused events passed on, and the close read by polling isVisible.",
+     "lifelines": [
+      {
+       "id": "prog",
+       "label": "the program"
+      },
+      {
+       "id": "app",
+       "label": "NSApp"
+      },
+      {
+       "id": "win",
+       "label": "the window"
+      }
+     ],
+     "messages": [
+      {
+       "from": "prog",
+       "to": "app",
+       "label": "setActivationPolicy: regular"
+      },
+      {
+       "from": "prog",
+       "to": "app",
+       "label": "finishLaunching"
+      },
+      {
+       "from": "prog",
+       "to": "win",
+       "label": "setAcceptsMouseMovedEvents:YES"
+      },
+      {
+       "from": "prog",
+       "to": "win",
+       "label": "setReleasedWhenClosed:NO"
+      },
+      {
+       "from": "prog",
+       "to": "app",
+       "label": "activateIgnoringOtherApps:"
+      },
+      {
+       "from": "prog",
+       "to": "app",
+       "label": "sendEvent: (unused events)"
+      },
+      {
+       "from": "prog",
+       "to": "win",
+       "label": "isVisible?"
+      },
+      {
+       "from": "win",
+       "to": "prog",
+       "label": "false: closed",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "> Write a lab report about making orrery",
+   "done": "Paul's prompt, from Cargo to a Mac GUI",
+   "next": "the four objectives it asks for",
+   "icon": "target"
+  },
+  {
+   "after": "One such helper per argument count",
+   "done": "messages cast to their exact signatures",
+   "next": "struct returns, on arm64 and on Intel",
+   "icon": "cpu"
+  },
+  {
+   "after": "orrery chose the first.",
+   "done": "four ways to a window, and orrery's choice",
+   "next": "everything the window needs, without a callback",
+   "icon": "check"
+  },
+  {
+   "after": "This is the one constant that must be exact.",
+   "done": "a word a pixel, and the one exact constant",
+   "next": "Retina, in points and device pixels",
+   "icon": "eye"
+  },
+  {
+   "after": "This was missed in orrery for months.",
+   "done": "a pool around every turn, and why",
+   "next": "ownership, or who releases what",
+   "icon": "key"
+  },
+  {
+   "after": "`exec` makes the binary the bundle's process",
+   "done": "the bundle, and orrery's launcher script",
+   "next": "the icon, made from one PNG",
+   "icon": "star"
+  },
+  {
+   "after": "**The seam.**",
+   "done": "the seam, where a platform is one new file",
+   "next": "the project layout, and one frame in order",
+   "icon": "list"
+  },
+  {
+   "after": "**Step 5. The window**",
+   "done": "the declarations, then the window opened",
+   "next": "events, frames and the loop",
+   "icon": "computer"
+  },
+  {
+   "after": "Flat is right. If it climbs every sample",
+   "done": "memory watched once, and flat is right",
+   "next": "the application, then orrery's shape",
+   "icon": "box"
+  },
+  {
+   "after": "The 284 MB is mostly AppKit's",
+   "done": "orbit's measures, and a flat 284 MB",
+   "next": "what 150 MB a second is made of",
+   "icon": "chart"
+  },
+  {
+   "after": "Every one of those needs AppKit to call",
+   "done": "five things that need AppKit to call back",
+   "next": "when to choose a crate instead",
+   "icon": "scale"
+  }
+ ],
+ "corrections": [
+  {
+   "find": "closed by the watch at 1.5 GB",
+   "note": "orbit's last sample read 2,013 MB, 513 MB more than 1.5 GB (2,013 − 1,500 = 513), so it was still running past 1.5 GB and was closed at 2,013 MB or later; 1.5 GB was crossed between the samples of 1,261 and 2,013 MB."
+  },
+  {
+   "find": "about one leaked frame-copy\na frame.",
+   "note": "The arithmetic does not give 150. Thirty frames of 6.4 MB is 30 × 6.4 = 192 MB a second before any copy, and twice that, 384, with the image NSImageView builds. The measured rate, (2,013 − 510) ÷ 10 s, is about 150 MB a second, and 150 ÷ 30 = 5 MB a frame, less than one frame of 6.4 MB."
+  }
+ ],
+ "update": "Later work changed two things this report says of orrery; orbit is as given here. The same afternoon, 28 October, two hours after this report, orrery got a menu bar (its git history, 15:23 and 15:29): every view, page, button and document is a menu item, and the menus' Command keys go to AppKit. A menu item can report a choice only by calling a method, so orrery now defines one class, OrreryMenuTarget, made with objc_allocateClassPair, whose one method, pick:, keeps the item's number for the loop to read (src/mac.rs). Section VII's \"orrery has needed none of them\" and the \"no menu bar\" of Section III-F no longer hold for orrery. On 18 November, *The Same Application Tomorrow* replaced the ad-hoc signature and the launcher script of Sections III-G and III-H. Signed ad hoc, every build was a new application to macOS's local network privacy, and a script gave it no program to file the grant under, so the Mac refused 333 of 349 of the console's ssh connections in three minutes. Now make install signs with one self-signed identity of orrery's own (tools/mac-sign.sh), and the binary is the bundle's executable, doing the launcher's three jobs itself (src/bundle.rs)."
 }

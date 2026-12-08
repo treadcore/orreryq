@@ -1,8 +1,8 @@
 # Two Copal Machines Join the Fleet: Keys, Setup, Errands and Updates by Themselves
 
-*Lab Report — IEEE Format · 29 October 2026*
+*Paul Richeson · Lab Report — IEEE Format · 29 October 2026*
 
-Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery.
+Paul Richeson, treadcore.org: producer, animator, writer, coder, implementer, developer, founder; Claude Code as the team pair (form and corrections of 7 December 2026 by Claude Opus 5.5). Copyright (c) 2026 Paul Richeson. MIT licensed, as orrery and treadcore.
 
 Companions: `docs/fleet-train.md` (the machines' bullets); `tools/machines.py`;
 `tools/copal-node.sh`, `fleet-update.sh`, `fleet-auto-update.sh`,
@@ -11,9 +11,23 @@ Companions: `docs/fleet-train.md` (the machines' bullets); `tools/machines.py`;
 
 ---
 
-## Abstract
+## Abstract: TL;DR, Question, Summary
 
-Two machines with Copal's full install were added to the fleet:
+<!-- form:front -->
+
+!html(copal-machines/form/seal.html)
+
+**TL;DR.** The Mac reached two new Copal machines, xinanjiang and jaguaribe, by sending its public key through saskatchewan, the one machine they trusted; both joined the queue as CPU lanes, and jaguaribe's 961 seeds an hour is about 18% of the fleet's rate before it. Joining exposed three faults in orrery, all fixed: all eight Linux machines now update daily and at boot and have a working power-off command.
+
+**Question.** How did two Copal machines, locked down to SSH keys, join the fleet, and what had to change in orrery so that every machine can be set up, kept up to date and powered off?
+
+**Summary.** Two machines with Copal's full install joined the fleet: xinanjiang, an i5-7200U laptop with 4 threads and 7 GB, and jaguaribe, two Xeon X5670s with 24 threads and 47 GB. Copal is locked down to SSH keys, and they trusted only saskatchewan's, so the Mac piped its public key through saskatchewan, which appended it on each new machine; no private key needed to move. Three earlier attempts failed on how the command was typed, and one copied the Mac's private key to saskatchewan, a copy that should be removed. Both joined the queue as CPU lanes: jaguaribe reads 961 seeds an hour (saskatchewan 2,158), about 18% of the fleet's rate before it, and xinanjiang built treadcore in 98 seconds. Joining exposed three faults in orrery, each now fixed: every setup recipe was Ubuntu's, and a Copal machine now has its own; the queue held a power-off command for whitewolf alone, so a fleet shutdown would have left five machines running, and every probe now keeps the command current; and the Media pane stopped at "the card ledger cannot be read", where it now walks through five steps. Two errands (update the packages, pull every project) and a recipe that updates each machine daily and at boot were added; its automatic runs hold back the NVIDIA driver and CUDA on Ubuntu (65 packages on boburner, 49 on calber and whitewolf). A test in containers caught that Busybox's install does not create a missing directory, which would have failed the recipe on every Copal machine. All eight Linux machines now update daily and at boot and have a working power-off command; 12 lanes run (9 CPU, 3 CUDA), and orrery's 352 tests pass.
+
+!html(copal-machines/form/films.html)
+
+<!-- /form:front -->
+
+**Abstract.** Two machines with Copal's full install were added to the fleet:
 - **xinanjiang** (192.168.8.217): an i5-7200U laptop, 4 threads, 7 GB;
 - **jaguaribe** (192.168.8.245): two Xeon X5670s, 24 threads, 47 GB.
 
@@ -37,6 +51,24 @@ keeps a machine up to date by itself, daily and at boot. The probe now
 keeps the power-off command current, and the Media pane walks through
 the steps. All eight Linux machines are now set to update daily and
 have a working power-off command.
+
+<!-- form:passes -->
+
+## Three Passes: for a Five-Year-Old, for Everyone, for the Engineer
+
+**Like you are five.** The fleet is a team of computers that share out work from one list. Two new computers came to join it, but their doors were locked, and they opened only for one friend's key: saskatchewan's. So the Mac gave saskatchewan a copy of the half of its key that is safe to share, and saskatchewan carried it in and hung it by each door. Now the Mac walks in by itself. Then the newcomers got the same tools as the others and took their share of the work. On the way, three things turned out to be broken: the setup buttons knew only one kind of computer, the off switch worked for only one machine, and one screen stopped at a dead end. All three are fixed, and now every computer updates itself each night and each time it starts. (Figs. P1 and P2.)
+
+!html(copal-machines/form/pass1.html)
+
+**For everyone.** Paul works at the Mac, where orrery's Machines view shows every machine with a button for each setup recipe and errand. The two new machines, xinanjiang, a laptop, and jaguaribe, with two Xeon processors, run Copal, which lets in only the keys it already knows, and they knew only saskatchewan's. In order: the Mac sent its public key, the half that is safe to share, through saskatchewan, which logged into each new machine and added it; then each was made a fleet node, Join added it to the queue as a CPU lane, and a recipe set it to update itself daily and after each boot. On the way, three faults showed up: every setup recipe was Ubuntu's, the queue knew only whitewolf's power-off command, and the Media pane stopped at an error. Each is fixed, so a fleet shutdown now reaches every Linux machine, and no update restarts anything by itself. (Figs. P3 and P4.)
+
+!html(copal-machines/form/pass2.html)
+
+**For the engineer.** The parts: orrery on the Mac, whose Machines view offers the recipe that fits each system and whose probe reads every machine; saskatchewan, the hop the public key took, appending it to each new machine's authorized_keys, so no private key had to move; and on each machine, copal-node.sh and fleet-auto-update.sh. The node recipe checks each step first, so R² = R, where R is the recipe applied to a machine: running it twice is running it once. The probe now keeps c = r, where c is the power-off command in the machine's config.json entry and r the command its rule allows; Join had copied c once. An automatic run upgrades U = A − N, where A is the set of packages with upgrades and N the NVIDIA driver and CUDA packages held for the run (65 on boburner, 49 on calber and whitewolf); a run by hand upgrades U = A. jaguaribe's share is 961 ÷ F ≈ 0.18, where F is the fleet's census rate before it, both in seeds an hour. (Figs. P5 and P6.)
+
+!html(copal-machines/form/pass3.html)
+
+<!-- /form:passes -->
 
 ## I. Objective
 
@@ -244,7 +276,7 @@ its answers are the operator's to type.
 
 **A button that is absent is only honest if its absence has a way
 forward.** The Machines view draws no button for a recipe that does not
-fit, and that is right: a greyed button is a promise it cannot keep.
+fit, and that is right: a grayed button is a promise it cannot keep.
 But a Copal machine then had nothing to press, and Join's own error sent
 the operator to a recipe the view had just said was "not for it". The
 fault was not the absent button. It was that no recipe fitted. Every
@@ -271,6 +303,29 @@ it is there to restart.
   as of its last probe, and nothing probes on a schedule yet.
 - **The copied private key** `~/.ssh/id_mac` on saskatchewan should be
   removed.
+
+<!-- form:data -->
+
+## Test Data and Simulations
+
+The recipe that keeps a machine up to date was tested in containers on the Mac before any machine ran it: colima with Alpine 3.22 under OpenRC and Ubuntu 24.04 under systemd, for the install, an automatic and a by-hand run, a second install, a root crontab with no daily line, --undo, and the NVIDIA hold, with a stand-in package, nvidia-dummy-580, and a libc6 held before the run. Then on the machines: every machine was probed on 29 October, which read each one's power-off rule and found the queue holding a command for whitewolf alone; all five Copal machines reported the daily job and the boot run; the three Ubuntu timers fired at once, and each reported "apt up to date", with its NVIDIA packages held back and released. The census rates are the seeds each machine reads an hour, and orrery's own tests were run: 352 pass.
+
+| Measure | Value |
+|---|---|
+| Lanes in the queue | 12, all running (9 CPU, 3 CUDA) |
+| jaguaribe's census rate | 961 seeds an hour, about 18% of the fleet's before it |
+| saskatchewan's census rate | 2,158 seeds an hour |
+| xinanjiang | built treadcore in 98 s; no census finished yet |
+| Power-off command in the queue | whitewolf alone before; all eight Linux machines after one probe |
+| Daily and at boot | all eight Linux machines |
+| NVIDIA packages held in the first automatic run | 65 on boburner; 49 on calber and whitewolf |
+| orrery's tests | 352 pass |
+
+!html(copal-machines/form/data.html)
+
+Neither chart is a simulation. Fig. T1 is a replay of the census rates in the table above, and Fig. T2 a replay of the power-off counts the report gives for the command and in its results. The report runs no model forward; its one computed figure is jaguaribe's share, 961 ÷ F ≈ 0.18 (Pass 3). The nearest thing it has to a simulation is its test bed: the update recipe ran first on stand-in machines, Alpine 3.22 and Ubuntu 24.04 containers on the Mac, with a stand-in NVIDIA package, and that run caught the one fault that would have failed the recipe on every Copal machine: Busybox's install does not create a missing directory.
+
+<!-- /form:data -->
 
 ## References
 

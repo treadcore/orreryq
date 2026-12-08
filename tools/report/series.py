@@ -178,7 +178,7 @@ def write(cat):
     by = {c["name"]: c for c in cat}
     n_form = sum(1 for c in cat if c["formed"])
     n_film = sum(1 for c in cat if c["made"].get("film"))
-    hours = sum(c["made"].get("film", {}).get("seconds", 0) for c in cat) / 3600.0
+    hours = sum((c["made"].get("film") or {}).get("seconds", 0) for c in cat) / 3600.0
     words = sum(c["words"] for c in cat)
     L = []
     L.append("# Every Lab Report, Read Aloud: The Summary Index, by Project and Date, by Topic, and in Watch Order")
@@ -204,7 +204,7 @@ def write(cat):
     L.append("|---|---|---|---|")
     for slug, title, about in TOPICS:
         cs = [c for c in cat if c["topic"] == slug]
-        secs = sum(c["made"].get("film", {}).get("seconds", 0) for c in cs)
+        secs = sum((c["made"].get("film") or {}).get("seconds", 0) for c in cs)
         L.append("| %s | %s | %d | %s |" % (title, about, len(cs), clock(secs) if secs else "none yet"))
     L.append("")
     L.append("## III. Where to start")
@@ -264,7 +264,7 @@ def write_local(cat):
         rows.append("<h2>%s</h2>" % H.escape(name))
         for c in cs:
             f = c["made"].get("film") or {}
-            hear = (c["made"].get("hear") or {}).get("wrong_pct")
+            hear = ((c["made"].get("hear") or {}) or {}).get("wrong_pct")
             page = os.path.relpath(os.path.join(CODE, c["page"]), out) if c["repo"] == "orrery" else href(c)
             parts = ['<h3>%s &middot; %s</h3><p><a href="%s">the report</a>' % (H.escape(c["iso"]), H.escape(title_of(c)), H.escape(page))]
             if os.path.exists(os.path.join(out, c["name"], c["name"] + "-lines.txt")):

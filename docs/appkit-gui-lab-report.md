@@ -30,6 +30,12 @@ Companions:
 
 <!-- /form:front -->
 
+<!-- form:update -->
+
+**Update, 7 December 2026.** Later work changed two things this report says of orrery; orbit is as given here. The same afternoon, 28 October, two hours after this report, orrery got a menu bar (its git history, 15:23 and 15:29): every view, page, button and document is a menu item, and the menus' Command keys go to AppKit. A menu item can report a choice only by calling a method, so orrery now defines one class, OrreryMenuTarget, made with objc_allocateClassPair, whose one method, pick:, keeps the item's number for the loop to read (src/mac.rs). Section VII's "orrery has needed none of them" and the "no menu bar" of Section III-F no longer hold for orrery. On 18 November, *The Same Application Tomorrow* replaced the ad-hoc signature and the launcher script of Sections III-G and III-H. Signed ad hoc, every build was a new application to macOS's local network privacy, and a script gave it no program to file the grant under, so the Mac refused 333 of 349 of the console's ssh connections in three minutes. Now make install signs with one self-signed identity of orrery's own (tools/mac-sign.sh), and the binary is the bundle's executable, doing the launcher's three jobs itself (src/bundle.rs).
+
+<!-- /form:update -->
+
 **Abstract.** orrery is a fleet console written in Rust with an empty `[dependencies]`
 table. On a Mac it opens a native AppKit window. It runs from Finder,
 Launchpad and the Dock as `Orrery.app`, with an icon and an ad-hoc signature.
@@ -85,6 +91,12 @@ because AppKit's own run loop, which would do it, is not running.
 
 ## I. Objective
 
+<!-- form:map1 -->
+
+!html(appkit-gui/form/map1.html)
+
+<!-- /form:map1 -->
+
 Paul's prompt:
 
 > Write a lab report about making orrery a Mac kit GUI. Describe the
@@ -93,6 +105,12 @@ Paul's prompt:
 > from this lab report. Teach sections, and give a working structure and
 > architecture. Lab report, IEEE.
 
+<!-- form:b1 -->
+
+!html(appkit-gui/form/b1.html)
+
+<!-- /form:b1 -->
+
 1. Explain how a Rust program gets an AppKit window, and why orrery does it
    the way it does.
 2. Give a structure and a working example that a new project can start from.
@@ -100,7 +118,19 @@ Paul's prompt:
    launcher.
 4. Record what was measured, and the faults met on the way.
 
+<!-- form:s1 -->
+
+!html(appkit-gui/form/s1.html)
+
+<!-- /form:s1 -->
+
 ## II. Materials
+
+<!-- form:map2 -->
+
+!html(appkit-gui/form/map2.html)
+
+<!-- /form:map2 -->
 
 | Item | Detail |
 | --- | --- |
@@ -111,11 +141,29 @@ Paul's prompt:
 | The example | `docs/appkit-example/` (orbit) |
 | The full-size case | orrery: `src/mac.rs` 795 lines, `src/surface.rs` 328, beside the Wayland back end `src/wl.rs` 1,648 |
 
+<!-- form:s2 -->
+
+!html(appkit-gui/form/s2.html)
+
+<!-- /form:s2 -->
+
 ---
 
 ## III. Background: what each part is
 
+<!-- form:map3 -->
+
+!html(appkit-gui/form/map3.html)
+
+<!-- /form:map3 -->
+
 This section teaches the pieces in the order a program meets them.
+
+<!-- form:s3 -->
+
+!html(appkit-gui/form/s3.html)
+
+<!-- /form:s3 -->
 
 ### A. What a Mac application is
 
@@ -130,6 +178,12 @@ connections to the system:
 3. **An event loop.** Normally `[NSApp run]`, which never returns: it takes
    events off the queue, hands each to `sendEvent:`, calls your code back,
    and drains an autorelease pool every turn.
+
+<!-- form:s4 -->
+
+!html(appkit-gui/form/s4.html)
+
+<!-- /form:s4 -->
 
 orrery and orbit keep the first two and replace the third with their own
 loop (§III-E).
@@ -152,6 +206,12 @@ So Rust needs three functions from `libobjc`:
 - `sel_registerName("setTitle:")` gives a selector, a method's name;
 - `objc_msgSend(receiver, selector, args...)` sends the message.
 
+<!-- form:s5 -->
+
+!html(appkit-gui/form/s5.html)
+
+<!-- /form:s5 -->
+
 **`objc_msgSend` must be called through the exact signature of each
 message.** Its header declares it variadic, but it is a trampoline that
 jumps to the method with the registers as they are. Calling it as a C
@@ -171,6 +231,12 @@ unsafe fn send1<A, R>(o: Id, s: Sel, a: A) -> R {
 
 One such helper per argument count (`send`, `send1`, `send2`, `send4`)
 covers every message the program sends.
+
+<!-- form:b2 -->
+
+!html(appkit-gui/form/b2.html)
+
+<!-- /form:b2 -->
 
 On **arm64** this one entry point is correct even for messages that return
 structs: an `NSRect` (four `f64`) comes back in registers `v0` to `v3`. On
@@ -196,6 +262,12 @@ dependency. The usual alternatives, for a project without that rule:
 orrery chose the first. It needs no callbacks: everything it wants from
 AppKit is a message it sends or a fact it polls (Table 1).
 
+<!-- form:b3 -->
+
+!html(appkit-gui/form/b3.html)
+
+<!-- /form:b3 -->
+
 *Table 1. Everything the window needs, and how it is had without a
 callback.*
 
@@ -207,6 +279,12 @@ callback.*
 | events | `[NSApp nextEventMatchingMask:untilDate:inMode:dequeue:]` with `[NSDate distantPast]`, so it returns at once when there are none |
 | closed | `[window isVisible]` went false |
 | resized | `[view frame]` no longer matches the canvas |
+
+<!-- form:s6 -->
+
+!html(appkit-gui/form/s6.html)
+
+<!-- /form:s6 -->
 
 ### D. Pixels: a software canvas
 
@@ -223,6 +301,12 @@ const BITMAP_INFO: u32 = 6 | (2 << 12);
 This is the one constant that must be exact. Get it wrong and the picture
 is blue, or black.
 
+<!-- form:b4 -->
+
+!html(appkit-gui/form/b4.html)
+
+<!-- /form:b4 -->
+
 **Retina.** A window's size is in **points**. Its backing store is in
 **device pixels**, `points × backingScaleFactor`: twice as many on every
 current Mac. The canvas is allocated in device pixels, and the `NSImage` is
@@ -233,6 +317,12 @@ so its bitmap fonts keep their designed size.
 **Coordinates.** AppKit's origin is the bottom left of the view, the
 canvas's the top left. The pointer's y is flipped once, in the event
 translation, and nowhere else.
+
+<!-- form:s7 -->
+
+!html(appkit-gui/form/s7.html)
+
+<!-- /form:s7 -->
 
 ### E. The loop, and the autorelease pool
 
@@ -270,12 +360,24 @@ This was missed in orrery for months. At first it showed only as a
 console that grew. It was found on 28 October, when Orrery.app was left
 running beside the fleet and filled the Mac (§VI-C).
 
+<!-- form:b5 -->
+
+!html(appkit-gui/form/b5.html)
+
+<!-- /form:b5 -->
+
 **Ownership.** Objects the program creates with `alloc`/`init` it must
 `release`. A Core Graphics object from a function with `Create` in its name
 it must `CFRelease` (or the type's own `…Release`). orbit releases the
 `NSImage` once the view holds it, and the previous `CGImage` when the next
 one replaces it. The buffer outlives every image made from it, so the data
 provider has no release callback.
+
+<!-- form:s8 -->
+
+!html(appkit-gui/form/s8.html)
+
+<!-- /form:s8 -->
 
 ### F. Events
 
@@ -292,6 +394,12 @@ Every event it does not consume goes on to `[NSApp sendEvent:]`, so the
 title bar drags, the buttons work and the window resizes. Keys it takes
 are not passed on: with no menu bar, AppKit would only beep at them.
 Command-Q is therefore the program's to handle.
+
+<!-- form:s9 -->
+
+!html(appkit-gui/form/s9.html)
+
+<!-- /form:s9 -->
 
 ### G. The application bundle
 
@@ -314,6 +422,12 @@ The `Info.plist` keys that matter:
 - `NSHighResolutionCapable` must be true, or a Retina Mac gets a blurry,
   doubled window.
 
+<!-- form:s10 -->
+
+!html(appkit-gui/form/s10.html)
+
+<!-- /form:s10 -->
+
 **A launcher.** When the program needs arguments, a PATH, or its output
 kept, the executable is a small shell script that `exec`s the binary, as
 orrery's is:
@@ -327,6 +441,12 @@ exec "$(dirname "$0")/orrery" --gui --operator paul ... >>"$HOME/Library/Logs/or
 `exec` makes the binary the bundle's process, so the Dock icon is the
 window's. The script must not share the binary's name in any case:
 `Orrery` and `orrery` are one file on a Mac's case-insensitive disk.
+
+<!-- form:b6 -->
+
+!html(appkit-gui/form/b6.html)
+
+<!-- /form:b6 -->
 
 **The icon** is a 1,024-pixel PNG. `sips -z N N` makes the iconset's ten
 sizes, and `iconutil -c icns` makes the `.icns`. orrery draws its icon in
@@ -343,9 +463,21 @@ as it rejects anything without a Developer ID. To hand the app to someone
 else's Mac you need a Developer ID and notarization (`xcrun notarytool`).
 `docs/mac-app-lab-report.md` §VII has the three levels.
 
+<!-- form:s11 -->
+
+!html(appkit-gui/form/s11.html)
+
+<!-- /form:s11 -->
+
 ---
 
 ## IV. Architecture
+
+<!-- form:map4 -->
+
+!html(appkit-gui/form/map4.html)
+
+<!-- /form:map4 -->
 
 ```
                  +------------------------------------------+
@@ -378,6 +510,12 @@ else's Mac you need a Developer ID and notarization (`xcrun notarytool`).
 *Fig. 1. The layers. Only `mac.rs` knows AppKit exists; only `draw.rs`
 knows what a frame looks like.*
 
+<!-- form:s12 -->
+
+!html(appkit-gui/form/s12.html)
+
+<!-- /form:s12 -->
+
 **The seam.** `Surface` has six methods: `pixels`, `size`, `poll`,
 `apply_resize`, `present`, and (in orrery) `closed`. The drawing is
 written once against a buffer. The loop is written once against the
@@ -385,6 +523,12 @@ trait. A platform is one new file:
 - orrery has two, AppKit and Wayland;
 - both have `Offscreen`, which makes every picture in orrery's documents
   without a screen.
+
+<!-- form:b7 -->
+
+!html(appkit-gui/form/b7.html)
+
+<!-- /form:b7 -->
 
 **The project layout**, to start from:
 
@@ -409,11 +553,29 @@ orbit/
    - the `NSImage` released, and the previous `CGImage` released.
 5. Sleep.
 
+<!-- form:s13 -->
+
+!html(appkit-gui/form/s13.html)
+
+<!-- /form:s13 -->
+
 ---
 
 ## V. Procedure: from `cargo new` to Orbit.app
 
+<!-- form:map5 -->
+
+!html(appkit-gui/form/map5.html)
+
+<!-- /form:map5 -->
+
 Each step is complete; Appendix A has every file whole.
+
+<!-- form:s14 -->
+
+!html(appkit-gui/form/s14.html)
+
+<!-- /form:s14 -->
 
 **Step 1. The project.**
 
@@ -461,6 +623,12 @@ code draws the window.*
    without which a binary started from a terminal opens behind it.
 8. `backingScaleFactor`, for the canvas in device pixels.
 
+<!-- form:b8 -->
+
+!html(appkit-gui/form/b8.html)
+
+<!-- /form:b8 -->
+
 **Step 6. Events** (`poll`, `translate`), inside a pool: as §III-F.
 
 **Step 7. Showing a frame** (`present`), inside a pool: as §III-D and
@@ -483,6 +651,12 @@ for i in 1 2 3 4 5 6; do ps -o rss= -p $P; sleep 5; done; kill $P
 
 Flat is right. If it climbs every sample, a pool is missing.
 
+<!-- form:b9 -->
+
+!html(appkit-gui/form/b9.html)
+
+<!-- /form:b9 -->
+
 **Step 10. The application** (`mac-app.sh`): `cargo build --release`, the
 bundle's folders, the binary, `Info.plist`, the icon if `icon.png` is
 there, `codesign` the binary and then the bundle, and the swap into
@@ -500,9 +674,27 @@ codesign -v --deep ~/Applications/Orbit.app && open ~/Applications/Orbit.app
 - a launcher script when the app needs arguments;
 - build under `tools/mem-guard.sh` on a busy machine.
 
+<!-- form:s15 -->
+
+!html(appkit-gui/form/s15.html)
+
+<!-- /form:s15 -->
+
 ---
 
 ## VI. Results
+
+<!-- form:map6 -->
+
+!html(appkit-gui/form/map6.html)
+
+<!-- /form:map6 -->
+
+<!-- form:s16 -->
+
+!html(appkit-gui/form/s16.html)
+
+<!-- /form:s16 -->
 
 ### A. The example
 
@@ -518,12 +710,26 @@ codesign -v --deep ~/Applications/Orbit.app && open ~/Applications/Orbit.app
 | The same with the pools in `poll` and `present` removed | 510, 1,261, 2,013 MB at 5 s intervals: about 150 MB a second, closed by the watch at 1.5 GB |
 | `Orbit.app` | `codesign -v --deep` passes; opened by `open`, ran as `Orbit.app/Contents/MacOS/orbit` |
 
+*[Correction, 7 December 2026: orbit's last sample read 2,013 MB, 513 MB more than 1.5 GB (2,013 − 1,500 = 513), so it was still running past 1.5 GB and was closed at 2,013 MB or later; 1.5 GB was crossed between the samples of 1,261 and 2,013 MB.]*
+
+<!-- form:s17 -->
+
+!html(appkit-gui/form/s17.html)
+
+<!-- /form:s17 -->
+
 The 284 MB is mostly AppKit's and the window server's shared pages, which
 `ps` counts as resident. The test is that it does not change.
 
+<!-- form:b10 -->
+
+!html(appkit-gui/form/b10.html)
+
+<!-- /form:b10 -->
+
 150 MB a second is 30 frames of a 6.4 MB frame (1,600 × 1,000 × 4 bytes),
 plus the image `NSImageView` builds to draw it: about one leaked frame-copy
-a frame.
+a frame. *[Correction, 7 December 2026: The arithmetic does not give 150. Thirty frames of 6.4 MB is 30 × 6.4 = 192 MB a second before any copy, and twice that, 384, with the image NSImageView builds. The measured rate, (2,013 − 510) ÷ 10 s, is about 150 MB a second, and 150 ÷ 30 = 5 MB a frame, less than one frame of 6.4 MB.]*
 
 ### B. orrery, the full-size case
 
@@ -532,6 +738,12 @@ a frame.
 | Release build | 21.3 s; peak 559 MB. Tests: peak 792 MB, 338 pass |
 | `Orrery.app` before the pools | 504, 997, 1,401, 1,840, 2,292 MB at 5 s intervals: about 90 MB a second (12 frames a second of a 2,560 × 1,520 canvas), closed by the watch |
 | After | 301 MB at start, then 362 to 380 MB, flat over two minutes |
+
+<!-- form:s18 -->
+
+!html(appkit-gui/form/s18.html)
+
+<!-- /form:s18 -->
 
 ### C. Faults found
 
@@ -548,6 +760,12 @@ a frame.
    in fact signed by the linker; the "unsigned" file was the launcher
    written over it.
 
+<!-- form:s19 -->
+
+!html(appkit-gui/form/s19.html)
+
+<!-- /form:s19 -->
+
 **Errors and limits.**
 - All measurements are from one M1 and are single runs; resident memory
   moves by a few MB from sample to sample.
@@ -557,6 +775,12 @@ a frame.
 ---
 
 ## VII. Discussion
+
+<!-- form:map7 -->
+
+!html(appkit-gui/form/map7.html)
+
+<!-- /form:map7 -->
 
 The approach trades one kind of difficulty for another. There is no
 framework and no callback, and the program reads top to bottom: a loop
@@ -569,6 +793,12 @@ would keep are kept by hand:
 - the y axis flipped once;
 - points and pixels kept apart.
 
+<!-- form:s20 -->
+
+!html(appkit-gui/form/s20.html)
+
+<!-- /form:s20 -->
+
 The pool is the one that fails silently and expensively. Section V's step 9
 is there because of it.
 
@@ -580,9 +810,21 @@ is there because of it.
   60 frames a second);
 - resize delivered rather than polled.
 
+<!-- form:s21 -->
+
+!html(appkit-gui/form/s21.html)
+
+<!-- /form:s21 -->
+
 Every one of those needs AppKit to call the program back, and so needs
 either `objc_allocateClassPair` or a crate. orrery has needed none of them.
 A software canvas at 12 frames a second is light work for an M1.
+
+<!-- form:b11 -->
+
+!html(appkit-gui/form/b11.html)
+
+<!-- /form:b11 -->
 
 **When to choose otherwise.** Use `winit` or `objc2` if:
 - the project may take dependencies;
@@ -595,6 +837,12 @@ nothing may be fetched.
 ---
 
 ## VIII. Checklist
+
+<!-- form:map8 -->
+
+!html(appkit-gui/form/map8.html)
+
+<!-- /form:map8 -->
 
 | | |
 | --- | --- |
@@ -613,6 +861,12 @@ nothing may be fetched.
 | Launcher | a script that `exec`s; never named like the binary |
 | Signature | `codesign --sign -` on the binary, then the bundle; `codesign -v --deep` |
 | Before shipping | watch resident memory for 30 s: flat |
+
+<!-- form:s22 -->
+
+!html(appkit-gui/form/s22.html)
+
+<!-- /form:s22 -->
 
 <!-- form:data -->
 
