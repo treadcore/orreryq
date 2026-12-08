@@ -30,6 +30,25 @@
   "ready": true
  },
  "alpine-cuda": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/alpine-cuda/alpine-cuda-sheet.png",
+   "text": "alpine-cuda-read-along.mp4: ok\n        89:50, 1280x720 at 15 frames a second, h264 yuv420p, 225.5 MB, 335 kbit/s\n        contact sheet, a frame every 179.7 s: /Users/user/code/orrery/output/youtube/alpine-cuda/alpine-cuda-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 06:42",
+   "mb": 225.5,
+   "path": "output/youtube/alpine-cuda/alpine-cuda-read-along.mp4",
+   "render_s": 1038,
+   "said": "/Users/user/code/orrery/output/youtube/alpine-cuda/alpine-cuda-read-along.mp4: 89:49, 30 films played, 220192 KB (the page 78618 px, 180 words a minute, read by kokoro:bf_emma (tables kitten:expr-voice-5-m, figures tinyvoca:sf1): 277 blocks spoken, latest 0.00s late)",
+   "seconds": 5390.7
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 43,
+   "text": "voice: heard 277 lines, 11.8% of words wrong overall; 43 lines over 25%\n  116.7% at 4962.9s  said: third edition four december nineteen twenty\n                       heard: three rd edition for december one thousand nine hundred twenty\n  116.7% at 4867.5s  said: fourth edition four december nineteen thirty\n                       heard: four th edition for december one thousand nine hundred thirty\n   71.4% at  903.0s  said: why a fourth card why alpine first\n                       heard: wear four th card wear alpane first\n   66.7% at 2891.6s  said: apt worked quickly\n                       heard: app worked in quickly\n   64.7% at 4393.1s  said: test alpine kooda alpine kooda test alpine kooda mode off alpine kooda off errands run when wanted\n                       heard: test alpancuda alpancuda test alpancuda modoff alpancuda off erins run when wanted\n   58.3% at 5338.3s  said: three j jirutka akms alpine kernel module support version zero three zero\n                       heard: three j jerutka akhams alpin colonel module support version thirty\n   57.1% at 3102.3s  said: alpine kooda is in the default runlevel\n                       heard: alpancuda is in the default run level\n   57.1% at   44.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   54.5% at 3255.6s  said: the script logs to var lib alpine kooda alpine kooda log\n                       heard: the script logs to slash for lib alpancuda alpancuda log\n   53.3% ",
+   "wrong_pct": 11.8
+  },
   "lines": {
    "blocks": 242,
    "films": 30,
@@ -37,7 +56,7 @@
    "words": 9296
   },
   "page": "orrery/docs/alpine-cuda-lab-report.html",
-  "page_built": "2026-12-08 06:15",
+  "page_built": "2026-12-08 06:25",
   "ready": true
  },
  "analysis": {
@@ -659,8 +678,19 @@
   "ready": true
  },
  "endless": {
-  "check": null,
-  "film": null,
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/endless/endless-sheet.png",
+   "text": "endless-read-along.mp4: ok\n        33:23, 1280x720 at 15 frames a second, h264 yuv420p, 82.0 MB, 328 kbit/s\n        contact sheet, a frame every 66.8 s: /Users/user/code/orrery/output/youtube/endless/endless-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 06:23",
+   "mb": 82.0,
+   "path": "output/youtube/endless/endless-read-along.mp4",
+   "render_s": 518,
+   "said": "/Users/user/code/orrery/output/youtube/endless/endless-read-along.mp4: 33:22, 24 films played, 80121 KB (the page 25452 px, 180 words a minute, read by kokoro:af_heart (tables tinyvoca:sm3, figures tinyvoca:nm2): 81 blocks spoken, latest 0.00s late)",
+   "seconds": 2003.5
+  },
   "film_before": {
    "made": "2026-12-06 20:25",
    "mb": 31.1,
@@ -668,7 +698,12 @@
    "said": "made before 7 December, one voice",
    "seconds": 1059.5
   },
-  "hear": null,
+  "film_error": null,
+  "hear": {
+   "lines_over": 3,
+   "text": "voice: heard 81 lines, 4.3% of words wrong overall; 3 lines over 25%\n   57.1% at   42.5s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   33.3% at 1591.7s  said: pauls to decide\n                       heard: pals to decide\n   26.7% at   47.0s  said: the von glurt seal of approval von glurt approved three december two thousand twenty six\n                       heard: the vongiluati seal of approval vongiluati approved three december two thousand twenty six",
+   "wrong_pct": 4.3
+  },
   "lines": {
    "blocks": 47,
    "films": 24,
@@ -900,14 +935,33 @@
   "ready": true
  },
  "hearth": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/hearth/hearth-sheet.png",
+   "text": "hearth-read-along.mp4: ok\n        56:58, 1280x720 at 15 frames a second, h264 yuv420p, 142.4 MB, 333 kbit/s\n        contact sheet, a frame every 114.0 s: /Users/user/code/orrery/output/youtube/hearth/hearth-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 07:14",
+   "mb": 142.4,
+   "path": "output/youtube/hearth/hearth-read-along.mp4",
+   "render_s": 669,
+   "said": "/Users/user/code/orrery/output/youtube/hearth/hearth-read-along.mp4: 56:57, 31 films played, 139105 KB (the page 49991 px, 180 words a minute, read by kokoro:af_bella (tables tinyvoca:sm3, figures kokoro:af_heart): 159 blocks spoken, latest 0.00s late)",
+   "seconds": 3418.5
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 12,
+   "text": "voice: heard 159 lines, 7.4% of words wrong overall; 12 lines over 25%\n  133.3% at 3342.2s  said: one meshtastic lilygo ttgo t echo devices position string\n                       heard: one mesh tastych l i l i g o t t g o t echo devices position string\n   90.9% at 3349.6s  said: two openelab lilygo t echo plus with bme two hundred eighty\n                       heard: two open elab l i o a g o t e o plus with bme two hundred eighty\n   75.0% at 3385.2s  said: six lilygo ui sensors\n                       heard: six allow a gui sensors\n   66.7% at 3403.6s  said: nine temper py\n                       heard: nine tempur pie\n   57.1% at   42.3s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 3396.8s  said: eight the pi hut testing pcsensors temperhum part four linux\n                       heard: eight the pi hut testing pc sensors ten per hum part four linux\n   36.4% at 2899.0s  said: the second t echos firmware the t decks were not identified\n                       heard: the second tecos firmware the tedex were not identified\n   33.3% at 3380.5s  said: five meshcore dev meshcore cli wiki\n                       heard: five mescor dev mescor cli wiki\n   33.3% at 3356.2s  said: three iotthinks easyskymesh release powersaving fourteen i two c addresses tried for bme two hundred eighty bme six hundred eighty bmp two hundred eighty the sensor command\n                       heard: three iot thinks easy skymesh release pow",
+   "wrong_pct": 7.4
+  },
   "lines": {
    "blocks": 114,
    "films": 31,
    "spoken": 110,
-   "words": 4931
+   "words": 4935
   },
   "page": "orrery/docs/hearth-lab-report.html",
-  "page_built": "2026-12-08 04:36",
+  "page_built": "2026-12-08 07:02",
   "ready": true
  },
  "hearth-auto": {
@@ -941,17 +995,55 @@
   "ready": true
  },
  "hearth-house": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/hearth-house/hearth-house-sheet.png",
+   "text": "hearth-house-read-along.mp4: ok\n        74:55, 1280x720 at 15 frames a second, h264 yuv420p, 172.9 MB, 308 kbit/s\n        contact sheet, a frame every 149.9 s: /Users/user/code/orrery/output/youtube/hearth-house/hearth-house-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 07:00",
+   "mb": 172.9,
+   "path": "output/youtube/hearth-house/hearth-house-read-along.mp4",
+   "render_s": 839,
+   "said": "/Users/user/code/orrery/output/youtube/hearth-house/hearth-house-read-along.mp4: 74:54, 37 films played, 168819 KB (the page 54480 px, 180 words a minute, read by kokoro:am_michael (tables kitten:expr-voice-2-f, figures kokoro:bm_george): 185 blocks spoken, latest 0.00s late)",
+   "seconds": 4495.7
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 9,
+   "text": "voice: heard 185 lines, 5.8% of words wrong overall; 9 lines over 25%\n   57.1% at   58.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   36.8% at 1882.7s  said: c megajoules per degree celsius kbfi six twenty five ksea six fifty two ua w per degree celsius kbfi sixty three zero ksea sixty two eight p zero w kbfi one hundred fifty four ksea one hundred forty six tau hours kbfi twenty seven five ksea twenty eight eight minus log likelihood kbfi minus five thousand six hundred twenty six ksea minus five thousand five hundred seventy six\n                       heard: megajoules per degree celsius kbf five six twenty five kc six fifty two qf w per degree celsius kbf five sixty three zero kc sixty two eight p zero w kbf five one hundred fifty four kc one hundred forty six bowers kbf five twenty seven five kc twenty eight eight minus log likelihood kbf five five six kc five five five five seven seventy six\n   36.4% at 3909.4s  said: where we are section xiv method the fourteen th of fourteen\n                       heard: where we are section xiv method fourteen\n   33.3% at 4458.2s  said: ten iowa environmental mesonet asos awos metar data download iowa state university\n                       heard: ten iowa environmental messonette yes usa wosmetar data download iowa state university\n   32.0% at 4395.4s  said: six m f fels prism an introduction energy buildings vol nine no one to two pp five to eighteen one thousand nine hund",
+   "wrong_pct": 5.8
+  },
   "lines": {
    "blocks": 125,
    "films": 37,
    "spoken": 117,
-   "words": 6291
+   "words": 6306
   },
   "page": "orrery/docs/hearth-house-lab-report.html",
-  "page_built": "2026-12-08 05:42",
+  "page_built": "2026-12-08 06:45",
   "ready": true
  },
  "hearth-regulation": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/hearth-regulation/hearth-regulation-sheet.png",
+   "text": "hearth-regulation-read-along.mp4: ok\n        77:47, 1280x720 at 15 frames a second, h264 yuv420p, 175.0 MB, 300 kbit/s\n        contact sheet, a frame every 155.6 s: /Users/user/code/orrery/output/youtube/hearth-regulation/hearth-regulation-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 07:32",
+   "mb": 175.0,
+   "path": "output/youtube/hearth-regulation/hearth-regulation-read-along.mp4",
+   "render_s": 971,
+   "said": "/Users/user/code/orrery/output/youtube/hearth-regulation/hearth-regulation-read-along.mp4: 77:46, 47 films played, 170863 KB (the page 61582 px, 180 words a minute, read by tinyvoca:nm2 (tables kokoro:bf_emma, figures kitten:expr-voice-5-m): 204 blocks spoken, latest 0.00s late)",
+   "seconds": 4667.7
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 18,
+   "text": "voice: heard 204 lines, 7.9% of words wrong overall; 18 lines over 25%\n   57.1% at   44.1s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   51.7% at 2176.9s  said: with it on arm its network card root your password scp tools fleet wol dot sh user name ssh t user name doas sh fleet wol dot sh on\n                       heard: with it on arm its network card root your password scp tools fleetwall user at name a necessity user at name does fleetwall shon\n   50.0% at 3890.6s  said: all under queue hearth\n                       heard: all under q half\n   50.0% at 2551.2s  said: one a budget on a quiet morning six thirty seven eighteen november room twenty six zero degrees celsius target twenty six seven slope minus zero seven degrees celsius an hour\n                       heard: one a budget on a quiet morning six hundred thirty seven the eighteen th of november room twenty six zero degrees celsius target twenty six seven slope minus zero seven degrees celsius an hour one a budget on a quiet morning six hundred thirty seven\n   50.0% at 2507.8s  said: where we are section ix seven calculations on the fleets own numbers the ninth of nineteen\n                       heard: where we are section seven calculations on the fleets own numbers the nine th of nine th of nine th\n   37.5% at 3110.5s  said: where we are section xi eight faults what was done about each the eleventh of nineteen\n                       heard: where we are secti",
+   "wrong_pct": 7.9
+  },
   "lines": {
    "blocks": 142,
    "films": 47,
@@ -959,21 +1051,59 @@
    "words": 7322
   },
   "page": "orrery/docs/hearth-regulation-lab-report.html",
-  "page_built": "2026-12-08 05:06",
+  "page_built": "2026-12-08 07:16",
   "ready": true
  },
  "hearth-response": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/hearth-response/hearth-response-sheet.png",
+   "text": "hearth-response-read-along.mp4: ok\n        58:23, 1280x720 at 15 frames a second, h264 yuv420p, 143.5 MB, 328 kbit/s\n        contact sheet, a frame every 116.8 s: /Users/user/code/orrery/output/youtube/hearth-response/hearth-response-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 07:48",
+   "mb": 143.5,
+   "path": "output/youtube/hearth-response/hearth-response-read-along.mp4",
+   "render_s": 737,
+   "said": "/Users/user/code/orrery/output/youtube/hearth-response/hearth-response-read-along.mp4: 58:22, 32 films played, 140157 KB (the page 44759 px, 180 words a minute, read by tinyvoca:sf1 (tables kokoro:am_michael, figures kitten:expr-voice-2-f): 149 blocks spoken, latest 0.00s late)",
+   "seconds": 3503.5
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 9,
+   "text": "voice: heard 149 lines, 6.7% of words wrong overall; 9 lines over 25%\n   57.1% at   53.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 2162.9s  said: the disks the cpus\n                       heard: the discs the cps\n   46.2% at 2166.5s  said: where we are section vi the disks the cpus the sixth of nine\n                       heard: where we are section six the discs the c puss the six th of nine\n   34.8% at 1005.8s  said: figure s four the instruments of section ii two probes in geiger counters read in tenths each machines drives read in whole degrees\n                       heard: figure s for the instruments of section houtou probes in jiger counters read intense each machine s drives read in whole degrees\n   33.3% at 3425.5s  said: one p richeson holding the room orrery lab report sixteen november two thousand twenty six section xi docs hearth auto lab report dot md\n                       heard: one p rickison holding the room oury lab report sixteen november two thousand twenty six section xi docsharthautolabreport md\n   30.0% at 2841.7s  said: where we are section vii method the seventh of nine\n                       heard: where we are section seven method the seven th of nine\n   27.8% at 1890.9s  said: so far c holds still ua trades against p zero next why the unseen heat is so large\n                       heard: so far sea holds still u a trades against pizzano next why the unseen heat is so large\n  ",
+   "wrong_pct": 6.7
+  },
   "lines": {
    "blocks": 104,
    "films": 32,
    "spoken": 100,
-   "words": 5156
+   "words": 5192
   },
   "page": "orrery/docs/hearth-response-lab-report.html",
-  "page_built": "2026-12-08 04:39",
+  "page_built": "2026-12-08 07:36",
   "ready": true
  },
  "house": {
+  "check": {
+   "ok": false,
+   "sheet": "output/youtube/house/house-sheet.png",
+   "text": "house-read-along.mp4: 1 wrong\n        55:56, 1280x720 at 15 frames a second, h264 yuv420p, 130.8 MB, 312 kbit/s\n  WRONG the picture is frozen for 14 s from 12:58 (a card held on purpose is twelve at most)\n        contact sheet, a frame every 111.9 s: /Users/user/code/orrery/output/youtube/house/house-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 08:04",
+   "mb": 130.8,
+   "path": "output/youtube/house/house-read-along.mp4",
+   "render_s": 794,
+   "said": "/Users/user/code/orrery/output/youtube/house/house-read-along.mp4: 55:55, 32 films played, 127719 KB (the page 45634 px, 180 words a minute, read by kokoro:bm_george (tables kokoro:af_bella, figures tinyvoca:sm3): 142 blocks spoken, latest 0.00s late)",
+   "seconds": 3356.3
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 11,
+   "text": "voice: heard 142 lines, 5.6% of words wrong overall; 11 lines over 25%\n  100.0% at 1798.7s  said: table iii the guard\n                       heard: table i i l i the guard\n   66.7% at 2217.9s  said: the guard alone\n                       heard: the god alones\n   57.1% at   44.7s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1753.4s  said: c the guard first\n                       heard: see the god first\n   46.7% at 2429.7s  said: table vi the gauntlet a b scratch reads docs house gauntlet dash star dot txt\n                       heard: table vi the gauntlet ab scratch reads docshousegauntlet star txt\n   33.3% at 3025.3s  said: pauls to decide\n                       heard: pulls to decide\n   33.3% at 1676.0s  said: b the maps\n                       heard: be the maps\n   33.3% at   49.4s  said: the von glurt seal of approval von glurt approved three december two thousand twenty six\n                       heard: the vonglurtc of approval vonglurtc approved three december two thousand twenty six\n   30.8% at 2946.7s  said: where we are section viii what went to main the eighth of nine\n                       heard: where we are section eight what went to maine the eight th of nine\n   26.3% at 3296.4s  said: two orrery one net two targets plan docs one net plan dot md three december two thousand twenty six\n                       heard: two ore one net two targets planned docs one netplan md three december two thousa",
+   "wrong_pct": 5.6
+  },
   "lines": {
    "blocks": 95,
    "films": 32,
@@ -981,7 +1111,7 @@
    "words": 5299
   },
   "page": "orrery/docs/house-lab-report.html",
-  "page_built": "2026-12-08 05:51",
+  "page_built": "2026-12-08 07:51",
   "ready": true
  },
  "howto": {
@@ -1015,14 +1145,33 @@
   "ready": true
  },
  "idle-fleet": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/idle-fleet/idle-fleet-sheet.png",
+   "text": "idle-fleet-read-along.mp4: ok\n        53:04, 1280x720 at 15 frames a second, h264 yuv420p, 139.6 MB, 351 kbit/s\n        contact sheet, a frame every 106.1 s: /Users/user/code/orrery/output/youtube/idle-fleet/idle-fleet-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 08:23",
+   "mb": 139.6,
+   "path": "output/youtube/idle-fleet/idle-fleet-read-along.mp4",
+   "render_s": 907,
+   "said": "/Users/user/code/orrery/output/youtube/idle-fleet/idle-fleet-read-along.mp4: 53:03, 30 films played, 136279 KB (the page 61446 px, 180 words a minute, read by kokoro:af_heart (tables tinyvoca:nm2, figures kokoro:bf_emma): 176 blocks spoken, latest 0.00s late)",
+   "seconds": 3184.1
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 7,
+   "text": "voice: heard 176 lines, 6.0% of words wrong overall; 7 lines over 25%\n   57.1% at   41.5s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   53.8% at 2847.1s  said: fleet queue check dot sh breaker check dot sh restart check dot sh idle check dot sh pass as do orrerys three hundred ninety seven tests\n                       heard: fleetqcheck sh breakercheck sh restartcheck sh idlecheck sh pass as do aurorys three hundred ninety seven tests\n   42.9% at 2816.2s  said: board check dot py gains checks for\n                       heard: boardcheck py gains checks for\n   34.6% at 3172.5s  said: nine the keepers events logs r zero one eight two promote log logs r zero one eight five promote log five november two thousand twenty six\n                       heard: nine the keepers events logs are eighteen to promote log logs are eighteen five promote log five november two thousand twenty six\n   33.3% at   46.0s  said: the von glurt seal of approval von glurt approved four november two thousand twenty six\n                       heard: the vongluati seal of approval vongluati approved for november two thousand twenty six\n   32.0% at 2399.5s  said: it passed three runs in a row fleet queue check dot sh breaker check dot sh pass as do orrerys three hundred ninety seven tests\n                       heard: it passed three runs in a row fleetqcheck sh breakercheck sh pass as do aurorys three hundred ninety seven tests\n   30.0% at 2025.6s  s",
+   "wrong_pct": 6.0
+  },
   "lines": {
    "blocks": 125,
    "films": 30,
    "spoken": 124,
-   "words": 6281
+   "words": 6308
   },
   "page": "orrery/docs/idle-fleet-lab-report.html",
-  "page_built": "2026-12-07 23:36",
+  "page_built": "2026-12-08 08:07",
   "ready": true
  },
  "jaguaribe-clock": {
@@ -1065,14 +1214,28 @@
   "ready": "2026-12-07 19:19"
  },
  "known-tree": {
+  "film": {
+   "made": "2026-12-08 08:49",
+   "mb": 240.9,
+   "path": "output/youtube/known-tree/known-tree-read-along.mp4",
+   "render_s": 1388,
+   "said": "/Users/user/code/orrery/output/youtube/known-tree/known-tree-read-along.mp4: 101:03, 37 films played, 235290 KB (the page 71062 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 205 blocks spoken, latest 0.00s late)",
+   "seconds": 6064.8
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 16,
+   "text": "voice: heard 205 lines, 9.1% of words wrong overall; 16 lines over 25%\n   71.4% at   50.9s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   66.7% at 1724.1s  said: a the b tree as stored\n                       heard: other b treaths stored\n   63.6% at 6037.6s  said: eight sqlite the dbstat virtual table sqlite org dbstat dot html\n                       heard: eight escuelite the db stat virtual table escuelite or db stat html\n   50.0% at  886.6s  said: the question\n                       heard: the question is\n   46.2% at 5953.7s  said: three sqlite clustered indexes the without rowid optimization sqlite org withoutrowid dot html\n                       heard: three sq lite clustered indexes the without rowid optimization sq lite org without rowid html\n   37.5% at 1194.8s  said: search choose is book return search three steps\n                       heard: search chooses book returns search three steps\n   36.1% at  771.1s  said: for the engineer the tables primary key is h mv without rowid where h is the positions sixty four bit zobrist key mv a move from it so its b tree is the table three levels reach n about f squared times r rows where f about one hundred twenty four is an interior pages children r about one hundred fifty four a leafs rows about two four million search choose plays knownspace picks move when it has one theory weighted four to one a learned move only when its games n is at least three its score is at l",
+   "wrong_pct": 9.1
+  },
   "lines": {
    "blocks": 152,
    "films": 37,
    "spoken": 149,
-   "words": 9088
+   "words": 9106
   },
   "page": "orrery/docs/known-tree-lab-report.html",
-  "page_built": "2026-12-08 05:34",
+  "page_built": "2026-12-08 08:25",
   "ready": true
  },
  "line-film": {

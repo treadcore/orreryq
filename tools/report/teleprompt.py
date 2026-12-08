@@ -362,8 +362,10 @@ def spoken_timeline(tl, reads, vid, scratch, base, vtab=None, vfig=None):
             eye = max(0.0, d - 0.6 - fl["dur"])        # what the page gave the caption, read by the eye after the film
             a, cap = t + LEAD, caps.get(fl["src"], "")
             own = film_voice(fl["src"], os.path.join(base, fl["src"]), fl["dur"], scratch)
-            if own or fl["dur"] > 12:
-                # A film with a voice or a story of its own: its caption first, on the page, then the film.
+            if own:
+                # A film with a voice of its own: its caption first, on the page, then the film. (A silent film of its
+                # own story, longer than 12 s, was read the same way until 8 December: the caption on the still page
+                # froze Taking the House for 14 s before its trial; it is now zoomed to at once, as a loop is.)
                 if cap:
                     rows.append({"at": round(a, 3), "text": cap, "voice": vfig})
                     a += secs["cap:" + fl["src"]] + 0.3
@@ -371,9 +373,9 @@ def spoken_timeline(tl, reads, vid, scratch, base, vtab=None, vfig=None):
                 start = a + ZOOM                       # the view has landed: the crossfade happens with nothing moving
                 out, loops = start + fl["dur"] + HOLD, 0
             else:
-                # An animated diagram (a silent loop of a few seconds): zoomed to at once, its caption said while it
-                # draws, and played again for as long as the caption lasts (7 December: read first on the still page,
-                # a long caption held the picture frozen for 13 to 17 seconds).
+                # A silent film: an animated diagram (a loop of a few seconds) or a film of its own story. Zoomed to at
+                # once, its caption said while it plays, and a loop played again for as long as the caption lasts
+                # (7 December: read first on the still page, a long caption held the picture frozen for 13 to 17 seconds).
                 start, play = a + ZOOM, fl["dur"]
                 if cap:
                     rows.append({"at": round(start + 0.2, 3), "text": cap, "voice": vfig})
