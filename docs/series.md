@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 83 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 45 read-alongs are made, 46.2 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 85 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 45 read-alongs are made, 46.2 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -114,7 +114,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Copal Linux
 
-24 reports, 2 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
+24 reports, 4 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -137,9 +137,9 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-09-15 | [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-09-14 | [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-09-08 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-09-02 | [Debugging the Copal Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-09-02 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-09-02 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md) | Copal Linux | not yet | not yet |  |
+| 2026-09-02 | [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md) | Copal Linux | not yet | not yet |  |
+| 2026-09-02 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | given | being made |  |
+| 2026-09-02 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md) | Copal Linux | given | being made |  |
 | 2026-09-02 | [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | given | being made |  |
 | 2026-08-20 | [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) | Copal Linux | given | being made |  |
 
@@ -312,10 +312,10 @@ How every report becomes a film and a read-along: the drawings, the voices, the 
 Copal, the Linux the fleet's machines run: its desktop, its installer, its console and its tools.
 
 1. [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md). How Alpine Linux was brought up on two Raspberry Pi Zeros: why the card must be copied, not imaged, why each board needs its own port, and why a desktop needs its root on the card. Video: being made.
-2. [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md). Making Alpine's KiCad Usable: Templates, Drawing Sheets, Demos, Plugins, and a Library Mismatch That Is Not One. Video: not yet.
-3. [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md). The Menu That Took Five Seconds: a Lab Report. Video: not yet.
-4. [Debugging the Copal Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md). Debugging the Copal Guest Desktop Visually: Black Surfaces, a Spinning Bar, and a Display That Only Half Refreshes Under UTM on Apple Silicon. Video: not yet.
-5. [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). How launching every program on a fully installed Copal guest, instead of reading package lists, found what the packages left out, and how each fix went into the installer. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [Debugging the Copal Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md), [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md). Video: being made.
+2. [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md). How a Copal guest under UTM was debugged from inside by measuring its own screenshots: a color-management pass that drew bars black, a bar module that spun a CPU, and a patchy window left to the host. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md). Video: not yet.
+3. [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md). What a stock Alpine KiCad 10 lacks, why its library's old path names are not a fault, and how a script installs plugins exactly as KiCad's own dialog does. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md). Video: being made.
+4. [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md). How launching every program on a fully installed Copal guest, instead of reading package lists, found what the packages left out, and how each fix went into the installer. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md), [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md). Video: being made.
+5. [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md). How one slow menu on Copal's Antiquity desktop hid three more faults behind it, and how a cache, a fixed height, a Hyprland submap and a new asker fixed all four. Watch first: [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md), [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md). Video: being made.
 6. [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md). One Console for a Room of Machines: What Timbuktu, Veyon and Xen Orchestra Each Got Right, and the Interface a Copal Fleet Should Have. Video: not yet.
 7. [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md). Grabbing Every YouTube Link from the Clipboard: A Regex Front Door for the ytq Download Queue. Video: not yet.
 8. [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md). Stopping a Stream: A Static Stream File Format That Records Like Tape and Plays Like a Broadcast. Video: not yet.
@@ -358,10 +358,10 @@ Each report comes after every report it names as *watch first*; among those free
 | 7 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 6 | 1:03:32 |
 | 8 | [Everything Read](everything-read-lab-report.html) | The films and the reports | orrery | 2026-12-06 |  | 33:25 |
 | 9 | [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/main/docs/lab-report.md) | Copal Linux | copal | 2026-08-20 |  | being made |
-| 10 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
-| 11 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
-| 12 | [Debugging the Copal Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md) | Copal Linux | copal | 2026-09-02 |  | not yet |
-| 13 | [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | copal | 2026-09-02 | 9, 12, 10 | being made |
+| 10 | [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md) | Copal Linux | copal | 2026-09-02 | 9 | not yet |
+| 11 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/main/docs/kicad-lab-report.md) | Copal Linux | copal | 2026-09-02 | 9, 10 | being made |
+| 12 | [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/main/docs/integration-lab-report.md) | Copal Linux | copal | 2026-09-02 | 9, 10, 11 | being made |
+| 13 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/main/docs/menu-lab-report.md) | Copal Linux | copal | 2026-09-02 | 9, 10 | being made |
 | 14 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/main/docs/fleet-lab-report.md) | Copal Linux | copal | 2026-09-08 |  | not yet |
 | 15 | [Grabbing Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/main/docs/ytq-clipboard-lab-report.md) | Copal Linux | copal | 2026-09-14 |  | not yet |
 | 16 | [Stopping a Stream](https://github.com/copallinux/copal/blob/main/docs/static-stream-lab-report.md) | Copal Linux | copal | 2026-09-15 |  | not yet |

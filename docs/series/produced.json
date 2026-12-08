@@ -390,6 +390,17 @@
   "page_built": "2026-12-08 10:55",
   "ready": true
  },
+ "copal-kicad": {
+  "lines": {
+   "blocks": 69,
+   "films": 27,
+   "spoken": 65,
+   "words": 3285
+  },
+  "page": "copal-forms/docs/kicad-lab-report.html",
+  "page_built": "2026-12-08 11:21",
+  "ready": true
+ },
  "copal-lab": {
   "lines": {
    "blocks": 170,
@@ -430,6 +441,16 @@
   "page": "orrery/docs/copal-machines-lab-report.html",
   "page_built": "2026-12-07 19:22",
   "ready": "2026-12-07 19:15"
+ },
+ "copal-menu": {
+  "lines": {
+   "blocks": 62,
+   "films": 26,
+   "spoken": 60,
+   "words": 3085
+  },
+  "page": "copal-forms/docs/menu-lab-report.html",
+  "page_built": "2026-12-08 11:23"
  },
  "cuda-hybrid": {
   "check": {
