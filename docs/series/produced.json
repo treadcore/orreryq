@@ -129,6 +129,25 @@
   "ready": true
  },
  "attention": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/attention/attention-sheet.png",
+   "text": "attention-read-along.mp4: ok\n        236:00, 1280x720 at 15 frames a second, h264 yuv420p, 557.3 MB, 315 kbit/s\n        contact sheet, a frame every 472.0 s: /Users/user/code/orrery/output/youtube/attention/attention-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 12:04",
+   "mb": 557.3,
+   "path": "output/youtube/attention/attention-read-along.mp4",
+   "render_s": 8561,
+   "said": "/Users/user/code/orrery/output/youtube/attention/attention-read-along.mp4: 235:59, 54 films played, 544258 KB (the page 197717 px, 180 words a minute, read by tinyvoca:sm3 (tables kokoro:af_heart, figures tinyvoca:nm2): 699 blocks spoken, latest 0.00s late)",
+   "seconds": 14160.5
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 48,
+   "text": "voice: heard 699 lines, 8.4% of words wrong overall; 48 lines over 25%\n  150.0% at 11434.8s  said: netcard dot py groups attends genes by table xis blocks reports each heads temperature\n                       heard: netcard py groups attend s genes by table the eleven th blocks reports each heads temperature netcard py groups attend s genes by table the eleven th blocks reports each heads temperature\n  126.7% at 2249.7s  said: section ix growing the matrix attend plus which keeps m zero zero eight three whole\n                       heard: section nine growing the matrix a ten plus which keeps m zero zero eight three whole section nine growing the matrix a ten plus which keeps m zero zero eight three whole\n  100.0% at 5408.1s  said: diagram fifty two how often each sense is measured over three seconds\n                       heard: diagram fifty two how often each sense is measured over three seconds diagram fifty two how often each sense is measured over three seconds\n   82.4% at 13188.9s  said: new section xv attend on the card table xiib a two to a six passed on boburner\n                       heard: new section fifteen attend on the cardi table sheib a two two a six past on bobberner section eighteen attend on the cardi table sheib\n   72.2% at 3851.9s  said: table iv one generation how a champion becomes a milestone orrery tools plans tread core dot py gpu bar gpu floor gpu force the election at four thousand nine hundred eighty five to five thousand twenty\n                ",
+   "wrong_pct": 8.4
+  },
   "lines": {
    "blocks": 607,
    "films": 54,
@@ -390,6 +409,16 @@
   "page_built": "2026-12-08 11:46",
   "ready": true
  },
+ "copal-fleet": {
+  "lines": {
+   "blocks": 170,
+   "films": 45,
+   "spoken": 166,
+   "words": 7725
+  },
+  "page": "copal-forms/docs/fleet-lab-report.html",
+  "page_built": "2026-12-08 13:52"
+ },
  "copal-integration": {
   "lines": {
    "blocks": 77,
@@ -544,14 +573,33 @@
   "ready": "2026-12-07 19:20"
  },
  "cuda-shim": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/cuda-shim/cuda-shim-sheet.png",
+   "text": "cuda-shim-read-along.mp4: ok\n        80:33, 1280x720 at 15 frames a second, h264 yuv420p, 191.6 MB, 317 kbit/s\n        contact sheet, a frame every 161.1 s: /Users/user/code/orrery/output/youtube/cuda-shim/cuda-shim-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 12:40",
+   "mb": 191.6,
+   "path": "output/youtube/cuda-shim/cuda-shim-read-along.mp4",
+   "render_s": 1393,
+   "said": "/Users/user/code/orrery/output/youtube/cuda-shim/cuda-shim-read-along.mp4: 80:32, 35 films played, 187066 KB (the page 66222 px, 180 words a minute, read by kokoro:bf_emma (tables kitten:expr-voice-5-m, figures tinyvoca:sf1): 285 blocks spoken, latest 0.00s late)",
+   "seconds": 4833.6
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 32,
+   "text": "voice: heard 285 lines, 10.7% of words wrong overall; 32 lines over 25%\n   83.3% at 4476.1s  said: first edition four december twenty forty\n                       heard: one st edition for december two thousand forty\n   57.1% at   56.8s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   53.8% at 4371.8s  said: attends result t one began at nineteen fifty four t two reads it\n                       heard: a ten s result t one began at one thousand nine hundred fifty four t two reads it\n   53.3% at 4753.8s  said: six j jirutka akms alpine kernel module support version zero three zero github dot com\n                       heard: six j jerukka akams alpin colonel module support version thirty github com\n   52.6% at 2353.8s  said: path begins with slash opt nvidia five hundred ninety five forty five four bin slash usr local kooda bin\n                       heard: path begins with slash opt in video five million nine hundred fifty four thousand five hundred four bin slash us a local kooda bin\n   50.0% at 4747.0s  said: five alpine linux aports testing nvidia src gitlab dot alpinelinux dot org\n                       heard: five alpin linux supports testing nvidia src gitlab alpinlinux\n   50.0% at 2735.1s  said: the shim how a call crosses\n                       heard: the shim how a cool cross is\n   50.0% at 2418.0s  said: the costs\n                       heard: the costy\n   48.3% at 2721.7s  said: at the first boot nvidia five hu",
+   "wrong_pct": 10.7
+  },
   "lines": {
    "blocks": 227,
    "films": 35,
    "spoken": 226,
-   "words": 7028
+   "words": 7141
   },
   "page": "orrery/docs/cuda-shim-lab-report.html",
-  "page_built": "2026-12-08 09:11",
+  "page_built": "2026-12-08 12:17",
   "ready": true
  },
  "demonstrations": {
@@ -1173,14 +1221,33 @@
   "ready": true
  },
  "hearth-soak": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/hearth-soak/hearth-soak-sheet.png",
+   "text": "hearth-soak-read-along.mp4: ok\n        115:38, 1280x720 at 15 frames a second, h264 yuv420p, 255.4 MB, 294 kbit/s\n        contact sheet, a frame every 231.3 s: /Users/user/code/orrery/output/youtube/hearth-soak/hearth-soak-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 13:25",
+   "mb": 255.4,
+   "path": "output/youtube/hearth-soak/hearth-soak-read-along.mp4",
+   "render_s": 2387,
+   "said": "/Users/user/code/orrery/output/youtube/hearth-soak/hearth-soak-read-along.mp4: 115:37, 53 films played, 249381 KB (the page 106642 px, 180 words a minute, read by kokoro:am_michael (tables kitten:expr-voice-2-f, figures kokoro:bm_george): 393 blocks spoken, latest 0.00s late)",
+   "seconds": 6938.7
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 19,
+   "text": "voice: heard 393 lines, 7.3% of words wrong overall; 19 lines over 25%\n   66.7% at 2083.9s  said: b the sponge\n                       heard: be the sponnage\n   60.0% at 4533.0s  said: e full tilts steady night\n                       heard: e foltilt steady nine\n   57.1% at   80.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   42.9% at 4496.2s  said: this morning six forty to eleven forty\n                       heard: this morning six forty one forty one\n   37.5% at 4636.4s  said: in matrix form with x equals ti tm\n                       heard: in matrix form with x equals t t m\n   37.5% at 3290.7s  said: the two store model is bacher madsens titm\n                       heard: the two store model is bocker madsens thai tm\n   33.3% at 1988.9s  said: a the tub\n                       heard: a the top\n   32.0% at 6833.2s  said: six m f fels prism an introduction energy buildings vol nine no one to two pp five to eighteen one thousand nine hundred eighty six\n                       heard: six m f f l prism an introduction energy buildings voll nine number one two p p five eighteen one thousand nine hundred eighty six\n   30.4% at 4806.6s  said: here x ss equals t ss t ss for a two by two matrix with distinct roots sylvesters formula gives the exponential exactly\n                       heard: here xss equals tss tss for a two x two matrix with distinct roots sylvesters formula gives the exponential exactly\n   30.0% at 6895.1s ",
+   "wrong_pct": 7.3
+  },
   "lines": {
    "blocks": 346,
    "films": 53,
    "spoken": 312,
-   "words": 9053
+   "words": 9060
   },
   "page": "orrery/docs/hearth-soak-lab-report.html",
-  "page_built": "2026-12-08 09:35",
+  "page_built": "2026-12-08 12:45",
   "ready": true
  },
  "house": {
@@ -1373,14 +1440,33 @@
   "ready": true
  },
  "local-signing": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/local-signing/local-signing-sheet.png",
+   "text": "local-signing-read-along.mp4: ok\n        53:58, 1280x720 at 15 frames a second, h264 yuv420p, 140.4 MB, 347 kbit/s\n        contact sheet, a frame every 108.0 s: /Users/user/code/orrery/output/youtube/local-signing/local-signing-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 13:45",
+   "mb": 140.4,
+   "path": "output/youtube/local-signing/local-signing-read-along.mp4",
+   "render_s": 838,
+   "said": "/Users/user/code/orrery/output/youtube/local-signing/local-signing-read-along.mp4: 53:57, 42 films played, 137067 KB (the page 59599 px, 180 words a minute, read by kokoro:af_bella (tables tinyvoca:sm3, figures kokoro:af_heart): 180 blocks spoken, latest 0.00s late)",
+   "seconds": 3238.6
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 9,
+   "text": "voice: heard 180 lines, 8.9% of words wrong overall; 9 lines over 25%\n   75.0% at 2349.1s  said: e the install tools mac app dot sh\n                       heard: ethe install toolsmacup sh\n   57.1% at   45.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   37.5% at 1921.0s  said: a the identity tools mac sign dot sh\n                       heard: a the identity tools maxine sh\n   37.5% at  817.8s  said: b ad hoc a signature with no signer\n                       heard: be adhoc a signature with no signer\n   30.0% at 2523.9s  said: where we are section viii results the eighth of ten\n                       heard: where we are section vii results the eight th of ten\n   28.6% at 1160.2s  said: in zsh log is a shell builtin the systems is slash usr bin log\n                       heard: in zsh log is a shell built in the systems is slash a serbin log\n   28.0% at 1024.5s  said: the fleets machines are all on one hundred ninety two one hundred sixty eight eight x so every connection orrery makes is subject to it\n                       heard: the fleets machines are all on one nine two one six eight eight x so every connection or a remake is subject to it\n   26.7% at   50.5s  said: the von glurt seal of approval von glurt approved eighteen november two thousand twenty six\n                       heard: the vongl yorty seal of approval vongl yorty approved eighteen november two thousand twenty six\n   26.3% at 1420.5s  said: it held ",
+   "wrong_pct": 8.9
+  },
   "lines": {
    "blocks": 125,
    "films": 42,
    "spoken": 119,
-   "words": 5197
+   "words": 5283
   },
   "page": "orrery/docs/local-signing-lab-report.html",
-  "page_built": "2026-12-08 04:56",
+  "page_built": "2026-12-08 13:31",
   "ready": true
  },
  "loop": {
@@ -1388,10 +1474,10 @@
    "blocks": 81,
    "films": 23,
    "spoken": 80,
-   "words": 4237
+   "words": 4245
   },
   "page": "orrery/docs/loop-lab-report.html",
-  "page_built": "2026-12-08 04:10",
+  "page_built": "2026-12-08 13:48",
   "ready": true
  },
  "mac-app": {
