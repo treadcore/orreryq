@@ -516,6 +516,17 @@
   "page_built": "2026-12-08 15:05",
   "ready": true
  },
+ "copal-system-hardening": {
+  "lines": {
+   "blocks": 145,
+   "films": 38,
+   "spoken": 144,
+   "words": 5354
+  },
+  "page": "copal-forms/docs/system-hardening-lab-report.html",
+  "page_built": "2026-12-08 15:25",
+  "ready": true
+ },
  "copal-terminal-guide": {
   "lines": {
    "blocks": 115,
