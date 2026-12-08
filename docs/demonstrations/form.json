@@ -1,0 +1,2051 @@
+{
+ "name": "demonstrations",
+ "category": "the-films",
+ "series_title": "Three Lineages, One Page",
+ "one_line": "How one Orrery page draws the generations of treadcore, crucible and Parliament Chess from one shape of document, and what the pictures say: Parliament Chess has stood at parity since g015.",
+ "prereqs": [
+  "outgrowing",
+  "orreryq",
+  "parliament-chess"
+ ],
+ "keywords": [
+  "lineage",
+  "Parliament Chess",
+  "generations",
+  "color chart of changes",
+  "net activations",
+  "gauntlet",
+  "montage",
+  "register of demonstrations"
+ ],
+ "tldr": "One Orrery page, Results, Lineage, now draws every project's generations from one shape of document. Read this way, twenty-four of Parliament Chess's twenty-six generations since its first champion score 0.498 ± 0.007 against the champion of their day, which is parity; only g015, at z 3.78, stands clear and survives a count of the tries.",
+ "question": "What would it take for Orrery to draw every project's generations on one page, and what do the pictures then say?",
+ "summary": "Orrery drew generations only for treadcore and crucible; Parliament Chess had a card on the Projects page, though all thirty of its nets and 5,824 gauntlet games were kept. One page, Results, Lineage, now draws any project from one shape of document, written by three tools: a timeline of verdicts, a color chart of what each generation changed, the net lit by its activations, the chosen games, the known space as a tree, and the films; nothing in the page names a project. Parliament Chess elected two generations, g005 at 0.570 (z 2.17) and g015 at 0.6175 (z 3.78); the twenty-four others since g005 score 0.498 ± 0.007, which is parity. g016 is the champion's own weights and scored 0.525, a control nobody planned. How far a net moved predicts nothing of its score (r = 0.19), and g015 survives a count of 26 tries at 0.002. In treadcore, 35 of 137 moved cells belong to generations that never reached main; in crucible, 34 of 70 rows are jumps between islands. A tool writes the register of 38 films, 100:29 in all, and 30 chosen games; a checker found 25 of 56 earlier reports off the house form. No new film was watched in motion.",
+ "passes": [
+  {
+   "text": "Three kinds of computer player learn by making new versions of themselves: the brain of a tank game, tanks that teach themselves on graphics cards, and a chess game whose pieces can vote for a new King. Each new version must beat the best one so far, or it is not kept. Before, our screen could tell the story of only two of them. Now one page tells all three the same way: a row of who won, a colored chart of what each new version changed inside, and its insides lit up like a picture. We also made little movies of the best chess games, and a list of every movie that a program keeps true. The chess pictures said something surprising: almost every new chess player was just as good as the old champion, no better and no worse.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three learners, one page",
+     "caption": "The big picture: three projects that learn by generations, one shape of document for each, and one page that draws all three.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "treadcore: the game's brain"
+      },
+      {
+       "icon": "gpu",
+       "label": "crucible: tanks on cards"
+      },
+      {
+       "icon": "chess",
+       "label": "Parliament Chess"
+      },
+      {
+       "icon": "document",
+       "label": "One document each"
+      },
+      {
+       "icon": "eye",
+       "label": "One page draws all three"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the chess pictures said",
+     "caption": "A second picture: thirty chess nets each played the champion, two were crowned, and the rest were just as good, no better.",
+     "panels": [
+      {
+       "icon": "chess",
+       "label": "Thirty new chess nets"
+      },
+      {
+       "icon": "trophy",
+       "label": "Each plays the champion"
+      },
+      {
+       "icon": "crown",
+       "label": "Two were crowned"
+      },
+      {
+       "icon": "scale",
+       "label": "The rest: just as good"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Three projects share the fleet's queue, grove, and each learns by generations, though the word means something different in each: in treadcore, the brain's dials committed to the line; in crucible, a milestone a home elects; in Parliament Chess, one net, labeled, trained, then played 200 games against the champion. Three tools read each project's own files and write one document for it, and one page in Orrery, Results, Lineage, draws any document in six tabs: Timeline, Changes, Net, Games, Tree and Films. A tab with no file is not drawn, and a number nobody recorded is not drawn as zero. Read this way, Parliament Chess elected two of its thirty generations, and the twenty-four others since its first champion sit at parity. Treadcore's chart shows a quarter of its dial moves never reached main; crucible's, that half its rows are jumps between islands.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses Results, Lineage, and for what",
+     "caption": "UML use cases, the outside: a person reads the page, three tools write its documents, and the queue's verb opens a film.",
+     "system": "Orrery: Results, Lineage",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      },
+      {
+       "id": "view",
+       "label": "the view",
+       "side": "right"
+      },
+      {
+       "id": "tools",
+       "label": "the three tools",
+       "side": "right"
+      },
+      {
+       "id": "verb",
+       "label": "fleet-queue.py",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "timeline",
+       "label": "Read the Timeline"
+      },
+      {
+       "id": "changes",
+       "label": "Read the color chart"
+      },
+      {
+       "id": "net",
+       "label": "See the net lit"
+      },
+      {
+       "id": "fresh",
+       "label": "Ask for fresh documents"
+      },
+      {
+       "id": "write",
+       "label": "Write a project's document"
+      },
+      {
+       "id": "film",
+       "label": "Open a film"
+      }
+     ],
+     "links": [
+      [
+       "tools",
+       "write"
+      ],
+      [
+       "view",
+       "fresh"
+      ],
+      [
+       "person",
+       "timeline"
+      ],
+      [
+       "person",
+       "changes"
+      ],
+      [
+       "person",
+       "net"
+      ],
+      [
+       "person",
+       "film"
+      ],
+      [
+       "verb",
+       "film"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a project's files to a tab",
+     "caption": "UML activity, one level in: a tool writes the document, the page reads it, and a tab or a number with nothing behind it is not drawn.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a project's own files",
+       "kind": "start"
+      },
+      {
+       "id": "w",
+       "label": "a tool writes",
+       "kind": "action",
+       "sub": "PROJECT.json"
+      },
+      {
+       "id": "r",
+       "label": "the page reads it",
+       "kind": "action",
+       "sub": "again on change"
+      },
+      {
+       "id": "d",
+       "label": "a file for this tab?",
+       "kind": "decision"
+      },
+      {
+       "id": "draw",
+       "label": "draw what was recorded",
+       "kind": "action",
+       "sub": "no mark for a gap"
+      },
+      {
+       "id": "no",
+       "label": "tab not drawn",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the page",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "draw",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "no",
+       "label": "no"
+      },
+      {
+       "from": "draw",
+       "to": "e"
+      },
+      {
+       "from": "no",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Each tool writes one JSON document a project, in which any key but the ids may be missing. A cell of Parliament Chess's color chart is the norm of a block's change over the norm of the block, c = ‖w − w₀‖ ÷ ‖w₀‖, where w is one of a net's 34 blocks and w₀ the same block in its warm start; treadcore's cell is log₂(new ÷ old), so +1 is a doubling. A verdict is z = (s − 0.5) / se, where s is the score against the champion over 200 games and se its standard error, 0.034; a generation is elected when z > 2 and its gauntlet held an election. An even net passes by luck with p = 0.023, and k such tries send at least one over with P = 1 − (1 − p)^k: 0.45 for k = 26. For g015, p = 0.00008 and P = 0.002: g015 is real.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Parliament Chess: from its files to the page",
+     "caption": "UML components, two levels in: the verdicts, the train results and the probe feed one tool, whose document the page reads.",
+     "system": "the Parliament Chess lineage",
+     "parts": [
+      {
+       "id": "gens",
+       "label": "generations.json",
+       "sub": "the verdicts"
+      },
+      {
+       "id": "train",
+       "label": "pc-gNNN-train",
+       "sub": "4.5 MB of JSON a net"
+      },
+      {
+       "id": "probe",
+       "label": "lineage_pc_probe.php",
+       "sub": "113 positions"
+      },
+      {
+       "id": "tool",
+       "label": "lineage_pc.py",
+       "sub": "34 blocks a net"
+      },
+      {
+       "id": "doc",
+       "label": "the document",
+       "sub": "one a project"
+      },
+      {
+       "id": "page",
+       "label": "src/lineage.rs",
+       "sub": "1,400 lines"
+      }
+     ],
+     "links": [
+      {
+       "from": "gens",
+       "to": "tool",
+       "label": "verdicts"
+      },
+      {
+       "from": "train",
+       "to": "tool",
+       "label": "weights"
+      },
+      {
+       "from": "probe",
+       "to": "tool",
+       "label": "switches lit"
+      },
+      {
+       "from": "tool",
+       "to": "doc",
+       "label": "writes"
+      },
+      {
+       "from": "doc",
+       "to": "page",
+       "label": "reads"
+      }
+     ],
+     "formulas": [
+      [
+       "c = ‖w − w₀‖ / ‖w₀‖",
+       "the share of a block that moved"
+      ],
+      [
+       "z = (s − 0.5) / se",
+       "a score against the champion, in errors"
+      ],
+      [
+       "elected: z > 2, an election held",
+       "the bar a generation must clear"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A Parliament Chess generation's states",
+     "caption": "UML states, the innermost level: a net is labeled, trained and played against the champion, then elected or not; g016 played as epoch 0.",
+     "states": [
+      {
+       "id": "lab",
+       "label": "labeled",
+       "initial": true
+      },
+      {
+       "id": "tr",
+       "label": "trained"
+      },
+      {
+       "id": "g",
+       "label": "200 games vs champion"
+      },
+      {
+       "id": "el",
+       "label": "elected: champion",
+       "final": true
+      },
+      {
+       "id": "not",
+       "label": "not elected",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "lab",
+       "to": "tr",
+       "label": "train"
+      },
+      {
+       "from": "tr",
+       "to": "g",
+       "label": "play"
+      },
+      {
+       "from": "g",
+       "to": "el",
+       "label": "z > 2"
+      },
+      {
+       "from": "g",
+       "to": "not",
+       "label": "z ≤ 2"
+      }
+     ],
+     "formulas": [
+      [
+       "P = 1 − (1 − p)^k",
+       "chance one of k even tries passes"
+      ],
+      [
+       "p = 0.023, k = 26: P = 0.45",
+       "the bar z > 2, counted over the tries"
+      ],
+      [
+       "g015: p = 0.00008, P = 0.002",
+       "g015 survives the count"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Parliament Chess's thirty generations, decided between 20 November 15:21 and 22 November 00:41, were read from the queue's own verdicts and from each generation's train result, 4.5 MB of JSON a net, asking no machine for anything. Each net was cut into 34 blocks, compared with the net it began from, and run in plain Python over the 113 positions of six classic miniatures. A score is a 200-game gauntlet against the champion of the day, with its standard error. Treadcore's 51 generations were read from the line's commits and the planner's records; crucible's 72 milestones from three homes' milestone files, election logs and net cards. The films were held to check.py film, and the register in Section V lists 38 films, 100:29 in all, and 30 games chosen from 5,824.",
+  "table": {
+   "head": [
+    "Measure",
+    "Value",
+    "What it says"
+   ],
+   "rows": [
+    [
+     "g005 against plain Medium",
+     "0.570, z 2.17",
+     "elected"
+    ],
+    [
+     "g015 against g005",
+     "0.6175, z 3.78",
+     "elected; 0.002 after a count of 26 tries"
+    ],
+    [
+     "g006 to g014 against g005",
+     "0.512 ± 0.011 over 1,800 games",
+     "parity"
+    ],
+    [
+     "g017 to g031 against g015",
+     "0.490 ± 0.009 over 3,000 games",
+     "parity"
+    ],
+    [
+     "g016, the champion's own weights",
+     "0.525, z 0.75",
+     "the control nobody planned"
+    ],
+    [
+     "Share of the net moved, against score",
+     "r = 0.19 over 28 generations",
+     "predicts nothing"
+    ],
+    [
+     "Treadcore: moved cells in generations never on main",
+     "35 of 137",
+     "a quarter never reached main"
+    ],
+    [
+     "Crucible: rows read against another island",
+     "34 of 70",
+     "half the chart is travel"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Parliament Chess: score against the champion",
+    "caption": "Test data: the two elected generations, the two runs at parity and the control, each against the champion of its day.",
+    "unit": "score",
+    "bars": [
+     {
+      "label": "g005",
+      "value": 0.57,
+      "note": "z 2.17, elected"
+     },
+     {
+      "label": "g006 to g014",
+      "value": 0.512,
+      "note": "± 0.011"
+     },
+     {
+      "label": "g015",
+      "value": 0.6175,
+      "note": "0.6175, z 3.78, elected"
+     },
+     {
+      "label": "g016, control",
+      "value": 0.525,
+      "note": "the champion itself"
+     },
+     {
+      "label": "g017 to g031",
+      "value": 0.49,
+      "note": "± 0.009"
+     }
+    ],
+    "ref": {
+     "value": 0.5,
+     "label": "no better"
+    }
+   },
+   {
+    "kind": "line",
+    "title": "A lucky crown, counted over the tries",
+    "caption": "A simulation: the chance that at least one of k challengers of the champion's own strength clears the bar by luck.",
+    "x_label": "tries, k",
+    "y_label": "chance of a lucky crown",
+    "series": [
+     {
+      "label": "P = 1 − (1 − 0.023)^k",
+      "points": [
+       [
+        0,
+        0.0
+       ],
+       [
+        2,
+        0.045
+       ],
+       [
+        4,
+        0.088
+       ],
+       [
+        6,
+        0.129
+       ],
+       [
+        8,
+        0.168
+       ],
+       [
+        10,
+        0.206
+       ],
+       [
+        12,
+        0.241
+       ],
+       [
+        14,
+        0.275
+       ],
+       [
+        16,
+        0.308
+       ],
+       [
+        18,
+        0.339
+       ],
+       [
+        20,
+        0.369
+       ],
+       [
+        22,
+        0.397
+       ],
+       [
+        24,
+        0.424
+       ],
+       [
+        26,
+        0.45
+       ],
+       [
+        28,
+        0.475
+       ],
+       [
+        30,
+        0.499
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured scores in the table above, against the line of 0.5 that means no better. Fig. T2 is a simulation: the report's count of the tries, P = 1 − (1 − p)^k, run forward from k = 0 to 30, where p = 0.023 is the chance that a challenger of the champion's own strength clears the bar, z above 2, by luck and k is the number of challengers. It passes 0.29 at k = 15, the tries since g015 in Section VII, and 0.45 at k = 26, the challengers since g005 in Section IV."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "after": "> Look into the Rust program.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked for, 26 November",
+     "caption": "The big picture of Section I: the analysis for all three projects, films of every kind, a color chart, a report, and the tree.",
+     "panels": [
+      {
+       "icon": "graph",
+       "label": "Grove's analysis for all"
+      },
+      {
+       "icon": "film",
+       "label": "Videos, slides, montage"
+      },
+      {
+       "icon": "chart",
+       "label": "A color chart of changes"
+      },
+      {
+       "icon": "document",
+       "label": "A report on the demos"
+      },
+      {
+       "icon": "book",
+       "label": "The B-tree, shown"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Where each part of the ask went",
+     "caption": "Where the ask went: the page and films are here, the tree has its own report, the flags and power-off are elsewhere.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Screens: Results, Lineage"
+      },
+      {
+       "icon": "film",
+       "label": "Films: montage, reels"
+      },
+      {
+       "icon": "list",
+       "label": "This report's register"
+      },
+      {
+       "icon": "book",
+       "label": "B-tree: The Known Tree"
+      },
+      {
+       "icon": "flag",
+       "label": "Flags, power-off: elsewhere"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the reader needs",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three projects, one word: generation",
+     "caption": "The big picture of Section II: three projects on one queue, and the word generation means a different thing in each.",
+     "panels": [
+      {
+       "icon": "queue",
+       "label": "One queue: grove"
+      },
+      {
+       "icon": "tank",
+       "label": "treadcore: dials on the line"
+      },
+      {
+       "icon": "gpu",
+       "label": "crucible: a home's milestone"
+      },
+      {
+       "icon": "chess",
+       "label": "Parliament Chess: one net"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Orrery drew before today",
+     "caption": "UML use cases of the screens before today: treadcore and crucible had three pages, Parliament Chess only a card.",
+     "system": "Orrery before 26 November",
+     "actors": [
+      {
+       "id": "tc",
+       "label": "treadcore",
+       "side": "left"
+      },
+      {
+       "id": "cr",
+       "label": "crucible",
+       "side": "left"
+      },
+      {
+       "id": "pc",
+       "label": "Parliament Chess",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "gen",
+       "label": "Generations: line, ladder"
+      },
+      {
+       "id": "mont",
+       "label": "Montage: the duels"
+      },
+      {
+       "id": "nets",
+       "label": "Nets: the .bin files"
+      },
+      {
+       "id": "card",
+       "label": "Projects: one card"
+      }
+     ],
+     "links": [
+      [
+       "tc",
+       "gen"
+      ],
+      [
+       "cr",
+       "gen"
+      ],
+      [
+       "cr",
+       "mont"
+      ],
+      [
+       "cr",
+       "nets"
+      ],
+      [
+       "pc",
+       "card"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Three projects, three meanings of a generation",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Where each project runs on grove",
+     "caption": "Where each project runs: treadcore on the CPU lanes, crucible on three CUDA cards, Parliament Chess on PHP lanes and a card.",
+     "system": "the queue named grove",
+     "actors": [
+      {
+       "id": "tc",
+       "label": "treadcore",
+       "side": "left"
+      },
+      {
+       "id": "cr",
+       "label": "crucible",
+       "side": "left"
+      },
+      {
+       "id": "pc",
+       "label": "Parliament Chess",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "cpu",
+       "label": "the CPU lanes"
+      },
+      {
+       "id": "cuda",
+       "label": "three CUDA cards"
+      },
+      {
+       "id": "php",
+       "label": "PHP lanes: label, play"
+      },
+      {
+       "id": "card",
+       "label": "a card to train"
+      }
+     ],
+     "links": [
+      [
+       "tc",
+       "cpu"
+      ],
+      [
+       "cr",
+       "cuda"
+      ],
+      [
+       "pc",
+       "php"
+      ],
+      [
+       "pc",
+       "card"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. What Orrery drew before today",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Parliament Chess: kept, not shown",
+     "caption": "Before today, everything of Parliament Chess was kept, and none of it was drawn or listed by Orrery.",
+     "panels": [
+      {
+       "icon": "chess",
+       "label": "Thirty nets kept"
+      },
+      {
+       "icon": "dice",
+       "label": "5,824 games kept"
+      },
+      {
+       "icon": "film",
+       "label": "Four films of its own"
+      },
+      {
+       "icon": "book",
+       "label": "Thirteen reports"
+      },
+      {
+       "icon": "cross",
+       "label": "None listed by Orrery"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The words",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The words of the page",
+     "caption": "The words: a value with its error, the line that means no better, the bar to clear, a part, and the probe.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "Value and its error"
+      },
+      {
+       "icon": "scale",
+       "label": "0.5: no better"
+      },
+      {
+       "icon": "target",
+       "label": "Bar: what to clear"
+      },
+      {
+       "icon": "box",
+       "label": "Part: a named piece"
+      },
+      {
+       "icon": "eye",
+       "label": "Probe: a fixed input"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Materials and method",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "From the projects' files to one page",
+     "caption": "UML components of the method: three tools read each project's files and write one document each, which one page draws.",
+     "system": "Results, Lineage",
+     "parts": [
+      {
+       "id": "pcf",
+       "label": "Parliament Chess files",
+       "sub": "verdicts, train results"
+      },
+      {
+       "id": "gf",
+       "label": "treadcore, crucible",
+       "sub": "commits, milestones"
+      },
+      {
+       "id": "pct",
+       "label": "lineage_pc.py",
+       "sub": "34 blocks a net"
+      },
+      {
+       "id": "gt",
+       "label": "lineage_grove.py",
+       "sub": "dials, 17 blocks"
+      },
+      {
+       "id": "doc",
+       "label": "PROJECT.json",
+       "sub": "one shape"
+      },
+      {
+       "id": "page",
+       "label": "src/lineage.rs",
+       "sub": "names no project"
+      }
+     ],
+     "links": [
+      {
+       "from": "pcf",
+       "to": "pct"
+      },
+      {
+       "from": "gf",
+       "to": "gt"
+      },
+      {
+       "from": "pct",
+       "to": "doc",
+       "label": "writes"
+      },
+      {
+       "from": "gt",
+       "to": "doc",
+       "label": "writes"
+      },
+      {
+       "from": "doc",
+       "to": "page",
+       "label": "read"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "The method, in order",
+     "caption": "UML activity of the method: the documents are written, the page draws them, the films are cut, and the checker holds both to form.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the projects' files",
+       "kind": "start"
+      },
+      {
+       "id": "doc",
+       "label": "a tool writes a document",
+       "kind": "action",
+       "sub": "Sections A to C"
+      },
+      {
+       "id": "page",
+       "label": "the page draws its tabs",
+       "kind": "action",
+       "sub": "Section D"
+      },
+      {
+       "id": "film",
+       "label": "games chosen, films cut",
+       "kind": "action",
+       "sub": "Section E"
+      },
+      {
+       "id": "chk",
+       "label": "passes the checker?",
+       "kind": "decision",
+       "sub": "Section F"
+      },
+      {
+       "id": "fix",
+       "label": "mend and draw again",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the register written",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "doc"
+      },
+      {
+       "from": "doc",
+       "to": "page"
+      },
+      {
+       "from": "page",
+       "to": "film"
+      },
+      {
+       "from": "film",
+       "to": "chk"
+      },
+      {
+       "from": "chk",
+       "to": "e",
+       "label": "yes"
+      },
+      {
+       "from": "chk",
+       "to": "fix",
+       "label": "no"
+      },
+      {
+       "from": "fix",
+       "to": "film"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. One shape of document",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One document, its keys",
+     "caption": "One document a project: its generations, secondary measures, parts and changes, its net, and its films and open questions.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "gens: a verdict each"
+      },
+      {
+       "icon": "chart",
+       "label": "series: up to six"
+      },
+      {
+       "icon": "graph",
+       "label": "parts and changes"
+      },
+      {
+       "icon": "net",
+       "label": "net: layers, a probe"
+      },
+      {
+       "icon": "film",
+       "label": "films, and open"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Parliament Chess: thirty nets read from their own files",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Thirty nets read from their own files",
+     "caption": "UML sequence of the reading: verdicts and weights from the queue, the probe from the game's engine, thirty nets run, and the reading cached.",
+     "lifelines": [
+      {
+       "id": "tool",
+       "label": "lineage_pc.py"
+      },
+      {
+       "id": "q",
+       "label": "the queue's files"
+      },
+      {
+       "id": "probe",
+       "label": "the probe"
+      },
+      {
+       "id": "cache",
+       "label": "the cache"
+      }
+     ],
+     "messages": [
+      {
+       "from": "tool",
+       "to": "q",
+       "label": "read the verdicts"
+      },
+      {
+       "from": "q",
+       "to": "tool",
+       "label": "generations.json",
+       "reply": true
+      },
+      {
+       "from": "tool",
+       "to": "q",
+       "label": "read each net"
+      },
+      {
+       "from": "q",
+       "to": "tool",
+       "label": "4.5 MB of JSON each",
+       "reply": true
+      },
+      {
+       "from": "tool",
+       "to": "probe",
+       "label": "113 positions?"
+      },
+      {
+       "from": "probe",
+       "to": "tool",
+       "label": "switches lit, moves",
+       "reply": true
+      },
+      {
+       "from": "tool",
+       "to": "cache",
+       "label": "thirty readings, by size and time"
+      },
+      {
+       "from": "cache",
+       "to": "tool",
+       "label": "under a second next time",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Treadcore and crucible",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Treadcore and crucible's documents",
+     "caption": "UML components: one tool reads treadcore's line and planner and crucible's homes, and a checker proves the shapes in 67 claims.",
+     "system": "lineage_grove.py",
+     "parts": [
+      {
+       "id": "line",
+       "label": "the line's commits",
+       "sub": "and the planner's records"
+      },
+      {
+       "id": "homes",
+       "label": "crucible's homes",
+       "sub": "milestones, elections"
+      },
+      {
+       "id": "tool",
+       "label": "lineage_grove.py",
+       "sub": null
+      },
+      {
+       "id": "tc",
+       "label": "treadcore's document",
+       "sub": "78 dials, 29 families"
+      },
+      {
+       "id": "cr",
+       "label": "crucible's document",
+       "sub": "17 blocks"
+      },
+      {
+       "id": "chk",
+       "label": "the grove check",
+       "sub": "67 claims"
+      }
+     ],
+     "links": [
+      {
+       "from": "line",
+       "to": "tool"
+      },
+      {
+       "from": "homes",
+       "to": "tool"
+      },
+      {
+       "from": "tool",
+       "to": "tc"
+      },
+      {
+       "from": "tool",
+       "to": "cr"
+      },
+      {
+       "from": "chk",
+       "to": "tool",
+       "label": "proves"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The page",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The page's six tabs",
+     "caption": "UML use cases of the page: a person reads six tabs, and the queue's verb opens a film by its name.",
+     "system": "src/lineage.rs",
+     "actors": [
+      {
+       "id": "person",
+       "label": "a person",
+       "side": "left"
+      },
+      {
+       "id": "verb",
+       "label": "fleet-queue.py",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "tl",
+       "label": "Timeline"
+      },
+      {
+       "id": "ch",
+       "label": "Changes"
+      },
+      {
+       "id": "net",
+       "label": "Net"
+      },
+      {
+       "id": "games",
+       "label": "Games"
+      },
+      {
+       "id": "tree",
+       "label": "Tree"
+      },
+      {
+       "id": "films",
+       "label": "Films"
+      }
+     ],
+     "links": [
+      [
+       "person",
+       "tl"
+      ],
+      [
+       "person",
+       "ch"
+      ],
+      [
+       "person",
+       "net"
+      ],
+      [
+       "person",
+       "games"
+      ],
+      [
+       "person",
+       "tree"
+      ],
+      [
+       "person",
+       "films"
+      ],
+      [
+       "verb",
+       "films"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. The films",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How a game is chosen",
+     "caption": "UML activity of the choosing: every game is scored from its recording, the best kept and archived, then cut into films.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a game's recording",
+       "kind": "start"
+      },
+      {
+       "id": "score",
+       "label": "score it",
+       "kind": "action",
+       "sub": "20 to 65 moves"
+      },
+      {
+       "id": "gain",
+       "label": "gains",
+       "kind": "action",
+       "sub": "upset, election"
+      },
+      {
+       "id": "loss",
+       "label": "losses",
+       "kind": "action",
+       "sub": "draw, repeats"
+      },
+      {
+       "id": "keep",
+       "label": "keep the best",
+       "kind": "action",
+       "sub": "30 games"
+      },
+      {
+       "id": "arc",
+       "label": "copy to the archive",
+       "kind": "action"
+      },
+      {
+       "id": "cut",
+       "label": "montage, trailer, reels",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "films",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "score"
+      },
+      {
+       "from": "score",
+       "to": "gain"
+      },
+      {
+       "from": "gain",
+       "to": "loss"
+      },
+      {
+       "from": "loss",
+       "to": "keep"
+      },
+      {
+       "from": "keep",
+       "to": "arc"
+      },
+      {
+       "from": "arc",
+       "to": "cut"
+      },
+      {
+       "from": "cut",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "F. A checker",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the checker holds",
+     "caption": "The checker holds a report to the house form and a film to what a page and a person need.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Report: the house form"
+      },
+      {
+       "icon": "list",
+       "label": "Sections, references, figures"
+      },
+      {
+       "icon": "film",
+       "label": "Film: H.264, yuv420p"
+      },
+      {
+       "icon": "clock",
+       "label": "No long black or freeze"
+      },
+      {
+       "icon": "camera",
+       "label": "A sheet of thirty"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. What the screens show",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the screens show",
+     "caption": "The big picture of Section IV: chess at parity, a quarter of treadcore's moves off main, half of crucible's rows travel.",
+     "panels": [
+      {
+       "icon": "chess",
+       "label": "Chess: parity since g005"
+      },
+      {
+       "icon": "tank",
+       "label": "treadcore: a quarter off main"
+      },
+      {
+       "icon": "gpu",
+       "label": "crucible: half is travel"
+      },
+      {
+       "icon": "crown",
+       "label": "A count takes the crown"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What each screen showed, by project",
+     "caption": "UML use cases of the findings: the screens each project's document lit, and what each one showed.",
+     "system": "Results, Lineage",
+     "actors": [
+      {
+       "id": "pc",
+       "label": "Parliament Chess",
+       "side": "left"
+      },
+      {
+       "id": "tc",
+       "label": "treadcore",
+       "side": "right"
+      },
+      {
+       "id": "cr",
+       "label": "crucible",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "tl",
+       "label": "Timeline: parity"
+      },
+      {
+       "id": "blank",
+       "label": "Changes: a blank row"
+      },
+      {
+       "id": "net",
+       "label": "Net: g015 lit"
+      },
+      {
+       "id": "games",
+       "label": "Games: the crown"
+      },
+      {
+       "id": "off",
+       "label": "Changes: a quarter off"
+      },
+      {
+       "id": "travel",
+       "label": "Changes: half travel"
+      }
+     ],
+     "links": [
+      [
+       "pc",
+       "tl"
+      ],
+      [
+       "pc",
+       "blank"
+      ],
+      [
+       "pc",
+       "net"
+      ],
+      [
+       "pc",
+       "games"
+      ],
+      [
+       "tc",
+       "off"
+      ],
+      [
+       "cr",
+       "travel"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Parliament Chess: two kept, twenty-four at parity, and a control nobody planned",
+   "after": "Thirty generations were decided",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Two cleared the bar of z 2",
+     "caption": "Of thirty generations, two cleared the bar: g005 at z 2.17 and g015 at z 3.78; the control, g016, scored z 0.75.",
+     "unit": "z",
+     "bars": [
+      {
+       "label": "g005",
+       "value": 2.17,
+       "note": "0.570 vs Medium"
+      },
+      {
+       "label": "g015",
+       "value": 3.78,
+       "note": "0.6175 vs g005"
+      },
+      {
+       "label": "g016, control",
+       "value": 0.75,
+       "note": "0.525"
+      }
+     ],
+     "ref": {
+      "value": 2,
+      "label": "the bar"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "B. Treadcore: a sparse chart, a quarter of it never on main",
+   "after": "Treadcore's chart (Fig. 6) is almost empty",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Treadcore's 137 moved cells",
+     "caption": "Of treadcore's 137 moved cells, 35 belong to generations that never reached main, and 10 more on main were set back later.",
+     "unit": "cells",
+     "bars": [
+      {
+       "label": "all moved cells",
+       "value": 137,
+       "note": "51 generations"
+      },
+      {
+       "label": "never on main",
+       "value": 35,
+       "note": "14 generations"
+      },
+      {
+       "label": "on main, set back",
+       "value": 10,
+       "note": "by a later one"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Crucible: half the chart is travel",
+   "after": "Crucible's document holds 72 milestones",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Crucible's rows: travel or learning",
+     "caption": "Of crucible's 70 comparable rows, 34 were read against another island's milestone and moved far more than the 36 on their own.",
+     "unit": "rows",
+     "bars": [
+      {
+       "label": "another island",
+       "value": 34,
+       "note": "median 1.0 to 1.55"
+      },
+      {
+       "label": "own island",
+       "value": 36,
+       "note": "0.07 to 0.09"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The games and the tree",
+   "after": "Fig. 10 is the game the rule ranks first",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The game the rule ranks first",
+     "caption": "UML sequence of the first-ranked game: g009 files a Writ, its count moves the crown out of check, and it mates on move 50.",
+     "lifelines": [
+      {
+       "id": "b",
+       "label": "g009, Black"
+      },
+      {
+       "id": "pcs",
+       "label": "Black's pieces"
+      },
+      {
+       "id": "w",
+       "label": "g005, White"
+      }
+     ],
+     "messages": [
+      {
+       "from": "b",
+       "to": "pcs",
+       "label": "move 20: Writ, b7 pawn"
+      },
+      {
+       "from": "w",
+       "to": "b",
+       "label": "a check"
+      },
+      {
+       "from": "pcs",
+       "to": "b",
+       "label": "count: b7 is King",
+       "reply": true
+      },
+      {
+       "from": "b",
+       "to": "w",
+       "label": "the crown leaves the check"
+      },
+      {
+       "from": "w",
+       "to": "b",
+       "label": "5.4 pawns ahead, move 26"
+      },
+      {
+       "from": "b",
+       "to": "w",
+       "label": "mate, move 50"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The register of demonstrations",
+   "after": "*The register ends.*",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "How the register is written",
+     "caption": "UML components of the register: a tool reads the files the Lineage page reads and writes Section V; a hand edit is lost.",
+     "system": "the register",
+     "parts": [
+      {
+       "id": "files",
+       "label": "the Lineage page's files",
+       "sub": "films, games"
+      },
+      {
+       "id": "tool",
+       "label": "demonstrations.py",
+       "sub": null
+      },
+      {
+       "id": "sec",
+       "label": "Section V",
+       "sub": "two marker lines"
+      },
+      {
+       "id": "hand",
+       "label": "a change by hand",
+       "sub": "lost at the next run"
+      }
+     ],
+     "links": [
+      {
+       "from": "files",
+       "to": "tool",
+       "label": "read"
+      },
+      {
+       "from": "tool",
+       "to": "sec",
+       "label": "written"
+      },
+      {
+       "from": "hand",
+       "to": "sec",
+       "label": "overwritten"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The 38 films, by kind",
+     "caption": "The register's 38 films by kind: thirty reels, four demonstrations, and one each of montage, trailer, joined film and slideshow.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "reel",
+       "value": 30,
+       "note": "one a generation"
+      },
+      {
+       "label": "demonstration",
+       "value": 4,
+       "note": "the chess repository's"
+      },
+      {
+       "label": "montage",
+       "value": 1,
+       "note": "7:30"
+      },
+      {
+       "label": "trailer",
+       "value": 1,
+       "note": "0:44"
+      },
+      {
+       "label": "every generation",
+       "value": 1,
+       "note": "38:58"
+      },
+      {
+       "label": "slideshow",
+       "value": 1,
+       "note": "1:48"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Films and reports held to their own rules",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "What the checker found off form",
+     "caption": "Of the 56 earlier reports, the checker found 25 off the house form; most lack References, or a word on what is not done.",
+     "unit": "reports",
+     "bars": [
+      {
+       "label": "no References",
+       "value": 18
+      },
+      {
+       "label": "no word on what's open",
+       "value": 10
+      },
+      {
+       "label": "no license line",
+       "value": 4
+      },
+      {
+       "label": "no dated format line",
+       "value": 4
+      },
+      {
+       "label": "a citation not listed",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "When a film is called done",
+     "caption": "UML activity of what is now asked of a film: the checker's pass, a contact sheet looked at, and then a person.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a film rendered",
+       "kind": "start"
+      },
+      {
+       "id": "chk",
+       "label": "checker passes?",
+       "kind": "decision"
+      },
+      {
+       "id": "fix",
+       "label": "mend it",
+       "kind": "action"
+      },
+      {
+       "id": "sheet",
+       "label": "contact sheet looked at",
+       "kind": "action",
+       "sub": "thirty moments"
+      },
+      {
+       "id": "person",
+       "label": "a person watches",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "done",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "chk"
+      },
+      {
+       "from": "chk",
+       "to": "sheet",
+       "label": "yes"
+      },
+      {
+       "from": "chk",
+       "to": "fix",
+       "label": "no"
+      },
+      {
+       "from": "fix",
+       "to": "chk"
+      },
+      {
+       "from": "sheet",
+       "to": "person"
+      },
+      {
+       "from": "person",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. What it means",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What it means",
+     "caption": "The big picture of Section VII: chess has stood still, unchanged nets still play, 200 games is too few, one shape served three.",
+     "panels": [
+      {
+       "icon": "scale",
+       "label": "Chess still since g015"
+      },
+      {
+       "icon": "loop",
+       "label": "Unchanged nets still play"
+      },
+      {
+       "icon": "dice",
+       "label": "200 games: too few"
+      },
+      {
+       "icon": "document",
+       "label": "One shape for three"
+      },
+      {
+       "icon": "list",
+       "label": "A tool keeps the list"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The two elections proposed",
+     "caption": "UML states of items 1 and 2: an unchanged net refused or kept as a control; a winner confirmed by a second gauntlet, pooled.",
+     "states": [
+      {
+       "id": "t",
+       "label": "a trained net",
+       "initial": true
+      },
+      {
+       "id": "ref",
+       "label": "refused, or a control",
+       "final": true
+      },
+      {
+       "id": "g1",
+       "label": "first gauntlet"
+      },
+      {
+       "id": "g2",
+       "label": "second gauntlet"
+      },
+      {
+       "id": "no",
+       "label": "not elected",
+       "final": true
+      },
+      {
+       "id": "ch",
+       "label": "champion",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "t",
+       "to": "ref",
+       "label": "unchanged"
+      },
+      {
+       "from": "t",
+       "to": "g1",
+       "label": "changed"
+      },
+      {
+       "from": "g1",
+       "to": "g2",
+       "label": "z > 2"
+      },
+      {
+       "from": "g1",
+       "to": "no",
+       "label": "z ≤ 2"
+      },
+      {
+       "from": "g2",
+       "to": "ch",
+       "label": "pooled"
+      },
+      {
+       "from": "g2",
+       "to": "no",
+       "label": "short"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What is not done, and what Paul decides",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is not done",
+     "caption": "What is not done: no film watched in motion, the page seen only as pictures, no Writs in the probe, silent chess films.",
+     "panels": [
+      {
+       "icon": "film",
+       "label": "No film watched in motion"
+      },
+      {
+       "icon": "eye",
+       "label": "Page seen as pictures"
+      },
+      {
+       "icon": "chess",
+       "label": "No Writs in the probe"
+      },
+      {
+       "icon": "gpu",
+       "label": "8 milestones untraced"
+      },
+      {
+       "icon": "speaker",
+       "label": "Chess films silent"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What Paul decides",
+     "caption": "UML use cases of what Paul decides: a second gauntlet, an unchanged net refused or labeled, and whether the plan goes on.",
+     "system": "Parliament Chess's elections",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "trainer",
+       "label": "the trainer",
+       "side": "right"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "second",
+       "label": "A second gauntlet?"
+      },
+      {
+       "id": "unch",
+       "label": "Refuse or label unchanged?"
+      },
+      {
+       "id": "plan",
+       "label": "Extend past g031?"
+      },
+      {
+       "id": "epoch",
+       "label": "Export epoch 0"
+      },
+      {
+       "id": "spend",
+       "label": "Spend a gauntlet"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "second"
+      ],
+      [
+       "paul",
+       "unch"
+      ],
+      [
+       "paul",
+       "plan"
+      ],
+      [
+       "trainer",
+       "epoch"
+      ],
+      [
+       "planner",
+       "spend"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "Together, 0.498 ± 0.007 over 4,800 games.",
+   "note": "The queue's record of the generations gives 196 games each to g011 and g012, so g006 to g014 played 7 times 200 plus 2 times 196, 1,792 games, not 1,800, and the two runs together 1,792 + 3,000 = 4,792, not 4,800; the scores 0.512 and 0.498 are the ones those counts give."
+  },
+  {
+   "find": "The 26 older reports the checker flags are not mended.**",
+   "note": "Section VI and the Abstract count 25: the checker found 25 of the 56 earlier reports off the house form, not 26."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "> Look into the Rust program.",
+   "done": "what Paul asked for",
+   "next": "the questions it comes to",
+   "icon": "list"
+  },
+  {
+   "after": "**A cell** is",
+   "done": "how a net is cut and measured",
+   "next": "the probe that lights each net",
+   "icon": "net"
+  },
+  {
+   "after": "- **Timeline.**",
+   "done": "the six tabs, each a kind of picture",
+   "next": "the rules that keep the page honest",
+   "icon": "check"
+  },
+  {
+   "after": "**The control.** g016's trainer",
+   "done": "parity, and a control nobody planned",
+   "next": "what moved inside each net",
+   "icon": "chart"
+  },
+  {
+   "after": "**How far a net moved predicts nothing.**",
+   "done": "how far a net moved predicts nothing",
+   "next": "whether g015 is real, counted",
+   "icon": "dice"
+  },
+  {
+   "after": "Fig. 10 is the game the rule ranks first",
+   "done": "the game the rule ranks first",
+   "next": "the tree of every game played",
+   "icon": "chess"
+  },
+  {
+   "after": "`check.py all` over the 58 reports",
+   "done": "the reports held to the house form",
+   "next": "the films held to theirs",
+   "icon": "film"
+  }
+ ],
+ "update": "Later on 26 November, the game's own election rules were changed along the lines of items 1 and 2 of Section VII: a net whose weights equal its champion's, or that its trainer exported at epoch 0, is now decided at once with no gauntlet; a challenger over the bar plays a second gauntlet and is elected only if the games pooled clear the bar and the second round alone clears z 1; and every tenth generation carries a control, the champion against itself. The plan went on past g031: g032 to g041 were decided between 18:41 on 26 November and 04:02 on 27 November, and none was elected. g038 cleared the bar in its first gauntlet, z 2.12, scored z 0.30 in its second, and was refused at z 1.71 over the 400 games pooled; g040's control, champion g015 against itself, scored 0.4625. No report tells this yet: it is in the Parliament Chess repository's history of 26 and 27 November and in the queue's record of the generations."
+}

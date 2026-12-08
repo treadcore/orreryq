@@ -1,0 +1,596 @@
+[
+ {
+  "after": "So: what does Orrery draw for a generation today",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Five questions",
+    "caption": "What Orrery draws today, what drawing all three would take, what the pictures say, where the demonstrations are, and what holds a film to form.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "What is drawn today?"
+     },
+     {
+      "icon": "wrench",
+      "label": "What would draw three?"
+     },
+     {
+      "icon": "chart",
+      "label": "What do they say?"
+     },
+     {
+      "icon": "check",
+      "label": "What holds the form?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Parliament Chess is chess with one new office",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The crown, by vote",
+    "caption": "From move 10 a side files a Writ for one of its pieces; the opponent has one move to campaign; then its pieces vote.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "A Writ, from move 10"
+     },
+     {
+      "icon": "clock",
+      "label": "One move to campaign"
+     },
+     {
+      "icon": "people",
+      "label": "The pieces vote"
+     },
+     {
+      "icon": "crown",
+      "label": "The crown may move"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "How the net is made",
+    "caption": "The net sees the board as sparse switches, its trainer stops early on held-out loss, and a match gates each generation.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "Sparse switches in"
+     },
+     {
+      "icon": "clock",
+      "label": "Stops early"
+     },
+     {
+      "icon": "trophy",
+      "label": "A match gates it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The parts.** A net is cut into 34 blocks",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "34 blocks a person names",
+    "caption": "The first layer is cut by what its rows listen to, then come the biases, the second layer and the two heads.",
+    "panels": [
+     {
+      "icon": "chess",
+      "label": "Pieces: ours, theirs"
+     },
+     {
+      "icon": "target",
+      "label": "Attacks, what hangs"
+     },
+     {
+      "icon": "list",
+      "label": "Summaries: check, Writs"
+     },
+     {
+      "icon": "net",
+      "label": "Layers and heads"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A cell** is",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A cell: the share moved",
+    "caption": "A cell is the share of a block that moved from the net it was warm-started from; g003 to g005 are read against the one before.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "The warm start"
+     },
+     {
+      "icon": "net",
+      "label": "The new net"
+     },
+     {
+      "icon": "scale",
+      "label": "Share that moved"
+     },
+     {
+      "icon": "search",
+      "label": "g003 to g005: before"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The probe** is the 113 positions",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The probe: six classics",
+    "caption": "Six classic miniatures give 113 positions; the game's own engine says what each lights, and every net is run over them.",
+    "panels": [
+     {
+      "icon": "book",
+      "label": "Six classic games"
+     },
+     {
+      "icon": "chess",
+      "label": "113 positions"
+     },
+     {
+      "icon": "gear",
+      "label": "The game's own engine"
+     },
+     {
+      "icon": "net",
+      "label": "Every net run"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A net's reading is cached beside the document",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Thirty nets, read once",
+    "caption": "Thirty nets take 7 seconds the first time, and under a second after, from the cache.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "First time: 7 s"
+     },
+     {
+      "icon": "disk",
+      "label": "Kept by size, time"
+     },
+     {
+      "icon": "lightning",
+      "label": "After: under a second"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "- **Timeline.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Timeline, Changes, Net",
+    "caption": "The Timeline draws values against no better; Changes is the color chart; Net lights the layers or shows what changed.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Timeline: value, z"
+     },
+     {
+      "icon": "graph",
+      "label": "Changes: color chart"
+     },
+     {
+      "icon": "net",
+      "label": "Net: lit by the probe"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Games, Tree, Films",
+    "caption": "Games replays the chosen games; Tree draws the known space as an icicle; Films lists every film and opens one.",
+    "panels": [
+     {
+      "icon": "chess",
+      "label": "Games: replayed"
+     },
+     {
+      "icon": "map",
+      "label": "Tree: an icicle"
+     },
+     {
+      "icon": "film",
+      "label": "Films: open one"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A TAB A PROJECT HAS NO FILE FOR IS NOT DRAWN.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Rules that keep it honest",
+    "caption": "A tab with no file is not drawn; a file is read again only when it changes; the view asks for fresh documents; 460 tests pass.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "No file, no tab"
+     },
+     {
+      "icon": "loop",
+      "label": "Read on change"
+     },
+     {
+      "icon": "clock",
+      "label": "Fresh at ten minutes"
+     },
+     {
+      "icon": "check",
+      "label": "460 tests pass"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Parity.** The nine generations",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Parity, pooled",
+    "caption": "The nine between the champions scored 0.512, the fifteen after g015 scored 0.490, and together 0.498, against 0.5.",
+    "unit": "score",
+    "bars": [
+     {
+      "label": "g006 to g014",
+      "value": 0.512,
+      "note": "± 0.011"
+     },
+     {
+      "label": "g017 to g031",
+      "value": 0.49,
+      "note": "± 0.009"
+     },
+     {
+      "label": "together",
+      "value": 0.498,
+      "note": "± 0.007"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Draws from one distribution",
+    "caption": "The spread of the twenty-six single scores is 0.038, where one 200-game score's error is 0.034.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "26 single scores"
+     },
+     {
+      "icon": "chart",
+      "label": "Spread: 0.038"
+     },
+     {
+      "icon": "scale",
+      "label": "One error: 0.034"
+     },
+     {
+      "icon": "check",
+      "label": "The champion's own"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The control.** g016's trainer",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The control nobody planned",
+    "caption": "g016's trainer exported epoch 0, the champion's own weights, which then scored 0.525 against itself.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "Warm start: epoch 0"
+     },
+     {
+      "icon": "cross",
+      "label": "Three epochs, no better"
+     },
+     {
+      "icon": "box",
+      "label": "Exports epoch 0"
+     },
+     {
+      "icon": "scale",
+      "label": "Itself: 0.525"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What moved.** Fig. 2 has three bands.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three bands of change",
+    "caption": "g004 and g005 moved most; g006 to g014 moved 0.072 to 0.078 of the net; g017 to g031, stopped early, 0.032 to 0.063.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "g004, g005: most"
+     },
+     {
+      "icon": "loop",
+      "label": "g006 to g014: steady"
+     },
+     {
+      "icon": "clock",
+      "label": "g017 to g031: less"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Within a row",
+    "caption": "Within a row, the first layer's piece blocks move most and the policy's tables least.",
+    "panels": [
+     {
+      "icon": "chess",
+      "label": "Piece blocks: most"
+     },
+     {
+      "icon": "net",
+      "label": "Policy tables: least"
+     },
+     {
+      "icon": "eye",
+      "label": "Seen row by row"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**How far a net moved predicts nothing.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Nothing foretold a verdict",
+    "caption": "Share moved, policy accuracy and elections held correlate with score at 0.19, minus 0.37 and minus 0.16; 0.39 is needed.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Moved: r 0.19"
+     },
+     {
+      "icon": "target",
+      "label": "Accuracy: r −0.37"
+     },
+     {
+      "icon": "people",
+      "label": "Elections: r −0.16"
+     },
+     {
+      "icon": "cross",
+      "label": "Needs 0.39"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Does g015 survive a count of the tries?**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Luck, counted",
+    "caption": "One even try clears z 2 with chance 0.023 and one of 26 with 0.45; g015's 3.78 has 0.00008, and 0.002 over 26 tries.",
+    "unit": "chance",
+    "bars": [
+     {
+      "label": "one try, z 2",
+      "value": 0.023
+     },
+     {
+      "label": "26 tries, z 2",
+      "value": 0.45
+     },
+     {
+      "label": "g015, 26 tries",
+      "value": 0.002
+     },
+     {
+      "label": "g005, 4 tries",
+      "value": 0.06
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The net.** Fig. 4 is g015",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "g015 over the classics",
+    "caption": "The attack maps light most; 27 of 160 first-layer units never fire; the raw policy picks history's move 6 times in 59.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "Attack maps brightest"
+     },
+     {
+      "icon": "eye",
+      "label": "27 of 160 silent"
+     },
+     {
+      "icon": "target",
+      "label": "History's move: 6"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "g015's change from g005",
+    "caption": "From g005 to g015, 2 hidden units woke, 6 fell silent, and 50 moved by more than 0.05.",
+    "unit": "units",
+    "bars": [
+     {
+      "label": "woke",
+      "value": 2
+     },
+     {
+      "label": "fell silent",
+      "value": 6
+     },
+     {
+      "label": "moved over 0.05",
+      "value": 50
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Fig. 11 is the tree of what was played.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The tree of what was played",
+    "caption": "Two random plies and no book: twenty first moves of nearly equal height, and a tree thin from the third ply.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Two random plies"
+     },
+     {
+      "icon": "graph",
+      "label": "Twenty first moves"
+     },
+     {
+      "icon": "map",
+      "label": "Thin from ply three"
+     },
+     {
+      "icon": "book",
+      "label": "The Known Tree"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`check.py film` passes every film rendered today",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Films the checker passed",
+    "caption": "The films the checker passed, in seconds: the montage, the trailer, the joined film, three slideshows and this report's film.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "montage",
+      "value": 450,
+      "note": "7:30"
+     },
+     {
+      "label": "trailer",
+      "value": 44,
+      "note": "0:44"
+     },
+     {
+      "label": "every generation",
+      "value": 2338,
+      "note": "38:58"
+     },
+     {
+      "label": "longest slideshow",
+      "value": 234,
+      "note": "3:54"
+     },
+     {
+      "label": "this report",
+      "value": 362,
+      "note": "6:02"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "What it does not do",
+    "caption": "The checker does not watch a film: it finds the faults a still cannot show, and 29 reels were not run through it.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "H.264, index first"
+     },
+     {
+      "icon": "cross",
+      "label": "No long black, freeze"
+     },
+     {
+      "icon": "eye",
+      "label": "It does not watch"
+     },
+     {
+      "icon": "list",
+      "label": "29 reels not run"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The films' encoding was already right",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Before it is called done",
+    "caption": "What changed is what is asked of a film: the checker's pass, a contact sheet looked at, then a person.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "The checker's pass"
+     },
+     {
+      "icon": "camera",
+      "label": "A contact sheet"
+     },
+     {
+      "icon": "person",
+      "label": "Then a person"
+     },
+     {
+      "icon": "film",
+      "label": "Then it is done"
+     }
+    ]
+   }
+  ]
+ }
+]
