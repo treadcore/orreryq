@@ -245,7 +245,7 @@ def said(r):
     if tag == "TABLE":
         t = table_said(r["rows"] or [], r.get("head", True))
     if tag == "H2":                                    # "## IV. Results"; a "### I." is a subsection's letter
-        t = re.sub(r"^[IVX]+\.\s+", "", t)
+        t = re.sub(r"^[IVX]+(?:-[A-Z])?\.\s+", "", t)
     if r["refs"]:
         t = re.sub(r"^\[(\d+)\]\s*", r"\1. ", t)
     for pat, rep_ in SAID:

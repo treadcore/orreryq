@@ -781,7 +781,7 @@ python3 ~/code/orrery/tools/report/styles.py $Q         # this report&#x27;s fig
     if (t === "LI" && el.querySelector("ul, ol, p, pre, table, blockquote, figure, div")) { var cl = el.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll("ul, ol, p, pre, table, blockquote, figure, div"), function (x) { x.remove(); }); s = cl.textContent; }
     /* A code span of a lone slash (the root, "makes that folder `/`") is said "slash", not dropped (8 December). */
     else if (t !== "TABLE" && el.querySelector("code")) { var cc = el.cloneNode(true), hit = 0; Array.prototype.forEach.call(cc.querySelectorAll("code"), function (c) { if (c.textContent.trim() === "/") { c.textContent = "slash"; hit = 1; } }); if (hit) s = cc.textContent; }
-    if (t === "H2") s = s.replace(/^[IVX]+\.\s+/, "");
+    if (t === "H2") s = s.replace(/^[IVX]+(?:-[A-Z])?\.\s+/, "");
     var h2 = el.closest("section") && el.closest("section").querySelector("h2");
     if (h2 && /^references$/i.test(h2.textContent.trim()) && t === "LI") s = s.replace(/^\[(\d+)\]\s*/, "$1. ");
     return clean(s);

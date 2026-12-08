@@ -409,6 +409,17 @@
   "page_built": "2026-12-08 15:34",
   "ready": true
  },
+ "copal-console-wrong-screen": {
+  "lines": {
+   "blocks": 71,
+   "films": 29,
+   "spoken": 70,
+   "words": 3464
+  },
+  "page": "copal-forms/docs/console-wrong-screen-lab-report.html",
+  "page_built": "2026-12-08 15:51",
+  "ready": true
+ },
  "copal-desktop-site": {
   "lines": {
    "blocks": 87,
@@ -464,6 +475,16 @@
   "page_built": "2026-12-08 11:02",
   "ready": true
  },
+ "copal-legacy-bios": {
+  "lines": {
+   "blocks": 180,
+   "films": 45,
+   "spoken": 175,
+   "words": 10549
+  },
+  "page": "copal-forms/docs/legacy-bios-lab-report.html",
+  "page_built": "2026-12-08 15:51"
+ },
  "copal-machines": {
   "check": {
    "ok": true,
@@ -515,6 +536,10 @@
   "page": "copal-forms/docs/pc-install-lab-report.html",
   "page_built": "2026-12-08 15:31",
   "ready": true
+ },
+ "copal-renaming-a-machine": {
+  "page": "copal-forms/docs/renaming-a-machine-lab-report.html",
+  "page_built": "2026-12-08 15:52"
  },
  "copal-static-stream": {
   "lines": {
