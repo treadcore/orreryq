@@ -1,0 +1,407 @@
+[
+ {
+  "after": "\"id\": \"c8\", \"act\": \"cpu\"",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One step, c8, whole",
+    "caption": "One step of the storyboard: the arrow from the proof to the brain, what moves, its rule, its border and its words.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Proof to brain"
+     },
+     {
+      "icon": "box",
+      "label": "Moves: pushed to main"
+     },
+     {
+      "icon": "scale",
+      "label": "Rule: three errors"
+     },
+     {
+      "icon": "flag",
+      "label": "Border: line to main"
+     },
+     {
+      "icon": "speaker",
+      "label": "Its words"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "At 150 words a minute with 0.8 seconds",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "\"The gain was zero.\"",
+    "caption": "A cue before \"The gain\": the dashed column collapses on that word, and moves if the sentence changes.",
+    "panels": [
+     {
+      "icon": "speaker",
+      "label": "\"The gain was zero.\""
+     },
+     {
+      "icon": "pin",
+      "label": "A cue before it"
+     },
+     {
+      "icon": "chart",
+      "label": "The column collapses"
+     },
+     {
+      "icon": "check",
+      "label": "Word and picture together"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Three things follow, and each was used",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a pure frame buys",
+    "caption": "Three things follow from a frame that is a function of its time alone.",
+    "panels": [
+     {
+      "icon": "camera",
+      "label": "A still is a frame"
+     },
+     {
+      "icon": "cpu",
+      "label": "Any order: a core each"
+     },
+     {
+      "icon": "computer",
+      "label": "Three Blenders, one film"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The cold open is from the reports' own numbers",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three numbers, no gain",
+    "caption": "The cold open: ten gains that measured nothing, trials on the curve of no effect, and luck beside a real gain.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Ten gains: +6.49"
+     },
+     {
+      "icon": "cross",
+      "label": "Measured: none"
+     },
+     {
+      "icon": "graph",
+      "label": "2,667 trials: no effect"
+     },
+     {
+      "icon": "dice",
+      "label": "Luck beside a gain"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "One game's luck, and a gain",
+    "caption": "To scale: 8.1 points of one game's luck beside 0.25 of a real improvement.",
+    "unit": "points",
+    "bars": [
+     {
+      "label": "One game's\nluck",
+      "value": 8.1
+     },
+     {
+      "label": "A real\nimprovement",
+      "value": 0.25
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The teleprompt in front of the camera.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Words that ride the camera",
+    "caption": "Everything read is parented to the camera one unit before the lens: the camera flies, the words stay put.",
+    "panels": [
+     {
+      "icon": "camera",
+      "label": "The camera flies"
+     },
+     {
+      "icon": "document",
+      "label": "Words one unit ahead"
+     },
+     {
+      "icon": "pin",
+      "label": "Parented to it"
+     },
+     {
+      "icon": "eye",
+      "label": "Still on the screen"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The word being spoken is lit without a second object",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three materials, one text",
+    "caption": "One text object holds the visible lines, with a material for words to come, the word being spoken, and words spoken.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "One text object"
+     },
+     {
+      "icon": "clock",
+      "label": "To come"
+     },
+     {
+      "icon": "speaker",
+      "label": "Being spoken: lit"
+     },
+     {
+      "icon": "check",
+      "label": "Spoken"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The camera is the drawn film's camera",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The camera, given a height",
+    "caption": "The drawn film's center and zoom become a point and a distance, 44 degrees up, 84 when far off.",
+    "panels": [
+     {
+      "icon": "camera",
+      "label": "Drawn: center, zoom"
+     },
+     {
+      "icon": "eye",
+      "label": "Blender: point, distance"
+     },
+     {
+      "icon": "arrow",
+      "label": "44 degrees up"
+     },
+     {
+      "icon": "map",
+      "label": "84 when far off"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The opening's charts are boards.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The cold open as boards",
+    "caption": "The opening's charts stand upright beside the map; the camera travels along them, rises and flies to the map.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Tower of ten gains"
+     },
+     {
+      "icon": "graph",
+      "label": "Histogram and curve"
+     },
+     {
+      "icon": "scale",
+      "label": "Two bars to scale"
+     },
+     {
+      "icon": "camera",
+      "label": "Then fly to the map"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "48 duels each, traced on whitewolf",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Duels lost of 48",
+    "caption": "The duels each champion lost of its 48: the first lost most; the later nets lost almost none.",
+    "unit": "lost",
+    "bars": [
+     {
+      "label": "M0001",
+      "value": 34
+     },
+     {
+      "label": "M0015",
+      "value": 0
+     },
+     {
+      "label": "M0030",
+      "value": 3
+     },
+     {
+      "label": "M0032",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "f = min(len(rec) - 1.001",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A field: arena, fan, two tanks",
+    "caption": "A field: the arena, every duel's path drawn faint from one start, and the four best duels played at three times speed.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "The arena"
+     },
+     {
+      "icon": "loop",
+      "label": "48 paths, faint"
+     },
+     {
+      "icon": "tank",
+      "label": "Four best duels"
+     },
+     {
+      "icon": "clock",
+      "label": "Three times the speed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The fields follow the script.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The field the step is about",
+    "caption": "A step that names a generation lights its field in yellow while it is told; the others stand back.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "A step names a field"
+     },
+     {
+      "icon": "star",
+      "label": "That field lit yellow"
+     },
+     {
+      "icon": "eye",
+      "label": "The others stand back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What has not been checked.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What was checked, and what not",
+    "caption": "The drawn film was watched in part; the Blender film was seen on 24 stills and never in motion.",
+    "panels": [
+     {
+      "icon": "eye",
+      "label": "Drawn: watched in part"
+     },
+     {
+      "icon": "camera",
+      "label": "Blender: 24 stills"
+     },
+     {
+      "icon": "cross",
+      "label": "Not yet in motion"
+     },
+     {
+      "icon": "film",
+      "label": "Credits: next render"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Team pair: Claude Code (Claude Fable 5.2)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Kept, and taken by hand",
+    "caption": "Scripts and the small film stay in the repository; the kit goes to a folder outside it; a person takes it.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Scripts: repository"
+     },
+     {
+      "icon": "film",
+      "label": "Small film: repository"
+     },
+     {
+      "icon": "box",
+      "label": "Kit: outside folder"
+     },
+     {
+      "icon": "person",
+      "label": "A person uploads"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "0:00 Ten gains, worth nothing",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The description's chapters",
+    "caption": "The kit's description opens on its chapters, as YouTube reads them.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "0:00 Ten gains"
+     },
+     {
+      "icon": "graph",
+      "label": "0:55 Signal, noise"
+     },
+     {
+      "icon": "map",
+      "label": "1:32 The whole"
+     },
+     {
+      "icon": "loop",
+      "label": "2:50 The brain's loop"
+     }
+    ]
+   }
+  ]
+ }
+]

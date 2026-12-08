@@ -161,8 +161,10 @@ LEAD, TAIL = 0.25, 0.5          # a block has arrived at the reading line before
 SAID = [(r"\s*Available:\s*\S+", ""), (r"https?://(?:[^\s()]|\([^\s()]*\))*(?:[^\s().,;:]|\([^\s()]*\))", ""), (r"\s*,\s*(?=\.(?!\.))", ""), (r"\u00a7\s*", "Section "), (r"\bA\*", "A star"), (r"\u00b2", " squared"), (r"\u00b3", " cubed"), (r"(?<=[\w\u2080-\u2089)])\s+>\s+(?=[\w(])", " is more than "), (r"(?<=[\w\u2080-\u2089)])\s+<\s+(?=[\w(])", " is less than "), (r"(?<=[\w.%)])[*\u2020\u2021]+(?!\w)", ""), (r"(^|\s)[*\u2020\u2021]+(?=\s)", r"\1"), (r"(?<=\s)@(?=[\s:,.])", "at"),                                   # a link first, before its = and / are said
         (r"\[(\d+)\] and \[(\d+)\]", r"sources \1 and \2"), (r"\b(of|in|from|see|by|with|per) \[(\d+)\]", r"\1 source \2"),         # "[1] and [2] give different dates"
         (r"\s*>=\s*", " is at least "), (r"\s*<=\s*", " is at most "), (r"\s*!=\s*", " is not "), (r"\s*==\s*", " equals "), (r"((?<![A-Za-z])[A-Za-z]|\d|\))\s*>\s*(?=[\d.\u2212-])", r"\1 is more than "), (r"((?<![A-Za-z])[A-Za-z]|\d|\))\s*<\s*(?=[\d.\u2212-])", r"\1 is less than "), (r"(?<![\w<>-])>\s*(?=[\d.])", "more than "), (r"(?<![\w<>-])<\s*(?=[\d.])", "less than "),
+        (r"(?<=[A-Za-z_)\]])\[(\d+)\]", r" \1"),                # c[3]: an index, written against its name, is said
         (r"\s*\[\d+\](?:\s*[,\u2013-]\s*\[\d+\])*", ""),       # [3], [1]-[4]: a citation is for the eye
         (r"\s*\[\d+(?:\s*[,\u2013-]\s*\d+)+\]", ""),            # [2, 3]
+        (r"\s*,\s*(?=[;:!?]|\.(?!\.))", ""),                      # "[4], [6];": the comma a citation left
         (r"\bFigs\.\s*", "Figures "), (r"\bFig\.\s*", "Figure "),
         (r"(?<=[\w)])\u00b7(?=[\w(])", " times "),                   # X·S, a product, unspaced
         (r"\b([A-Za-z])/(\d+)\b", r"\1 over \2"),                   # P/2

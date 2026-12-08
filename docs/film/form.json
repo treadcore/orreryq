@@ -1,0 +1,1764 @@
+{
+ "name": "film",
+ "category": "the-films",
+ "series_title": "A Film Beside Every Report",
+ "one_line": "How one storyboard file became a film of 12 minutes 44 seconds twice, drawn and in Blender, timed by its own words, and why every lab report now gets a film beside it.",
+ "prereqs": [
+  "line-film",
+  "forward",
+  "seeds"
+ ],
+ "keywords": [
+  "storyboard",
+  "narration timing",
+  "tween",
+  "SVG frames",
+  "Blender",
+  "teleprompt",
+  "recorded duels",
+  "film directive"
+ ],
+ "film_dir": "process",
+ "tldr": "In about four hours on 13 November, one storyboard became *How the Game Learns*, a film of 12 minutes 44 seconds made twice: drawn as 18,350 SVG frames, and built in Blender with the cards' own recorded duels fought again behind the diagram. Its seven rules and its costs became a standing directive: a film beside every lab report.",
+ "question": "How was one storyboard made into a film timed by its own words, drawn twice, with recorded duels behind the diagram, and what must every lab report do from now on?",
+ "summary": "On the afternoon of 13 November Paul asked, a sentence at a time, for diagrams that show a process step by step and outside in, with a teleprompt, and then for the same film in Blender. Over about four hours that became *How the Game Learns*, 12 minutes 44 seconds long, from one file: three territories, 19 blocks and 23 arrows, each with its narration. Every scene is as long as its words at 150 words a minute, 1,671 words in all, and every frame is a function of its time through one eased tween, so frames render in any order, a core each. The drawn film is 18,350 SVG frames, about 20 minutes on eight processes at 15 frames a second: 53 MB at 1080p, and 13.7 MB at 720p for the page. The Blender film takes all its timing from the drawn one, hangs every word one unit in front of the lens, and plays four generations of recorded duels, 48 each, on fields behind the map; it was rendering at 2.4 frames a second on three Blenders, about 2 hours, as the report was written. The cost: three drawn renders and two Blender renders stopped, and a loop in threads that ran at 5 frames a second until it forked. The Blender film was checked on 24 stills, not yet in motion, and neither film has sound. From that day a film script is written beside every lab report, and the finished film is kept outside the repository.",
+ "passes": [
+  {
+   "text": "Paul wanted a movie that explains how our game learns, like a picture book that moves. First we wrote down every word the movie says, and made each picture stay exactly as long as it takes to say its words. Then we drew one big map of the whole thing. A little dot walks along each arrow from one box to the next, and the words in the corner tell what it carries and why. We made the same movie twice: once as flat drawings, and once as a little world that a camera flies over, with tank battles the computers really fought played again behind the map. The words always sit on dark cards, so they are easy to read. And now every report we write gets its own movie, too.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A report becomes a film",
+     "caption": "The big picture: the words come first, one map is drawn, a dot crosses each arrow, and the film is made twice.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Words first"
+      },
+      {
+       "icon": "map",
+       "label": "One map of the whole"
+      },
+      {
+       "icon": "arrow",
+       "label": "A dot walks each arrow"
+      },
+      {
+       "icon": "camera",
+       "label": "Drawn, and in Blender"
+      },
+      {
+       "icon": "tank",
+       "label": "Real duels behind it"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "One file in, two films and a rule out",
+     "caption": "A second picture: one storyboard goes in; a drawn film, a Blender film and a rule for every report come out.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "One storyboard"
+      },
+      {
+       "icon": "film",
+       "label": "A drawn film"
+      },
+      {
+       "icon": "camera",
+       "label": "A Blender film"
+      },
+      {
+       "icon": "list",
+       "label": "A rule for every report"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Paul asked for the film a sentence at a time, and each sentence changed the design. It has four parts. The storyboard, one file, is the film as data: three territories, 19 blocks and 23 arrows, each arrow with what moves, why, its rule, the border it crosses and the words said over it. The engine, film.py, makes every scene exactly as long as its words. The drawn renderer turns the storyboard into frames, a page and a kit for YouTube. The Blender renderer builds the same diagram as a place and asks the drawn one for every time and position, so the two films cannot disagree; the cards' recorded duels are fought again on fields behind the map. The work goes in the order the directive now asks of every report: report, storyboard, narration read aloud, stills, film, page, kit, and a plain statement of what was rendered and what was only attempted.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the film, and for what",
+     "caption": "UML use cases, the outside: Paul, a GPU island, the viewer and Blender, and what each uses the film for.",
+     "system": "How the Game Learns, the film",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "island",
+       "label": "a GPU island",
+       "side": "left"
+      },
+      {
+       "id": "viewer",
+       "label": "the viewer",
+       "side": "right"
+      },
+      {
+       "id": "blender",
+       "label": "Blender",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "ask",
+       "label": "Ask, a sentence at a time"
+      },
+      {
+       "id": "take",
+       "label": "Take the kit to YouTube"
+      },
+      {
+       "id": "trace",
+       "label": "Trace four generations"
+      },
+      {
+       "id": "watch",
+       "label": "Watch and read along"
+      },
+      {
+       "id": "build",
+       "label": "Render it as a place"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "ask"
+      ],
+      [
+       "paul",
+       "take"
+      ],
+      [
+       "island",
+       "trace"
+      ],
+      [
+       "viewer",
+       "watch"
+      ],
+      [
+       "blender",
+       "build"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From the report to the kit",
+     "caption": "UML activity, one level in: the order the directive asks, with the stills as the one decision before the film.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Report written",
+       "kind": "start"
+      },
+      {
+       "id": "sb",
+       "label": "Storyboard",
+       "kind": "action"
+      },
+      {
+       "id": "nar",
+       "label": "Narration read aloud",
+       "kind": "action"
+      },
+      {
+       "id": "st",
+       "label": "Stills of every scene",
+       "kind": "action"
+      },
+      {
+       "id": "ok",
+       "label": "The look settled?",
+       "kind": "decision"
+      },
+      {
+       "id": "film",
+       "label": "Render the film",
+       "kind": "action"
+      },
+      {
+       "id": "kit",
+       "label": "Page and kit",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Say what was made",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "sb"
+      },
+      {
+       "from": "sb",
+       "to": "nar"
+      },
+      {
+       "from": "nar",
+       "to": "st"
+      },
+      {
+       "from": "st",
+       "to": "ok"
+      },
+      {
+       "from": "ok",
+       "to": "film",
+       "label": "yes"
+      },
+      {
+       "from": "ok",
+       "to": "sb",
+       "label": "no: change it"
+      },
+      {
+       "from": "film",
+       "to": "kit"
+      },
+      {
+       "from": "kit",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A scene lasts d = max(L, a + n × 60 ÷ w + b) seconds, where n is its count of words, w = 150 words a minute, a = 0.8 s the lead, b = 1.8 s the tail and L its least length. Each moving property is a range times one tween, s((t − t₀) ÷ (t₁ − t₀)), where t is the time, t₀ and t₁ the move's start and end, and s(p) = p³(6p² − 15p + 10) leaves and arrives at rest. No state passes between frames, so they render in any order, a process a core: N frames at r a second take R = N ÷ r, for 18,350 frames about 1,223 s at 15 and 3,670 s at 5 in threads. In Blender, a tank turns by Δh = ((h₁ − h₀ + π) mod 2π) − π, where h₀ and h₁ are its headings at two recorded steps, the short way round.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, and what each hands the next",
+     "caption": "UML components, two levels in: the storyboard, the engine, two renderers and the recordings, and what each hands the next.",
+     "system": "orrery's film tools",
+     "parts": [
+      {
+       "id": "sb",
+       "label": "storyboard.json",
+       "sub": "19 blocks, 23 arrows"
+      },
+      {
+       "id": "eng",
+       "label": "film.py",
+       "sub": "say, seg, swell"
+      },
+      {
+       "id": "bt",
+       "label": "battles.py",
+       "sub": "the recordings"
+      },
+      {
+       "id": "drawn",
+       "label": "process_film.py",
+       "sub": "SVG frames"
+      },
+      {
+       "id": "page",
+       "label": "film.mp4, page, kit",
+       "sub": "720p and 1080p"
+      },
+      {
+       "id": "blend",
+       "label": "process_blend_film.py",
+       "sub": "apply(t)"
+      },
+      {
+       "id": "jpg",
+       "label": "Blender frames",
+       "sub": "JPEG"
+      }
+     ],
+     "links": [
+      {
+       "from": "sb",
+       "to": "drawn",
+       "label": "steps"
+      },
+      {
+       "from": "eng",
+       "to": "drawn",
+       "label": "timing"
+      },
+      {
+       "from": "drawn",
+       "to": "page",
+       "label": "frames"
+      },
+      {
+       "from": "drawn",
+       "to": "blend",
+       "label": "scene"
+      },
+      {
+       "from": "bt",
+       "to": "blend",
+       "label": "duels"
+      },
+      {
+       "from": "blend",
+       "to": "jpg"
+      }
+     ],
+     "formulas": [
+      [
+       "d = max(L, a + n × 60 ÷ w + b)",
+       "a scene's length: lead, n words at w a minute, tail"
+      ],
+      [
+       "s(p) = p³(6p² − 15p + 10)",
+       "the one ease: leaves and arrives at rest"
+      ],
+      [
+       "R = N ÷ r",
+       "render time: N frames at r frames a second"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One Blender frame, message by message",
+     "caption": "UML sequence, the innermost level: one Blender frame asks the drawn film for its scene, reads the duels, and sets the camera.",
+     "lifelines": [
+      {
+       "id": "bl",
+       "label": "apply(t), Blender"
+      },
+      {
+       "id": "pf",
+       "label": "process_film"
+      },
+      {
+       "id": "bt",
+       "label": "battles.json"
+      },
+      {
+       "id": "cam",
+       "label": "the camera"
+      }
+     ],
+     "messages": [
+      {
+       "from": "bl",
+       "to": "pf",
+       "label": "scene and cues at t?"
+      },
+      {
+       "from": "pf",
+       "to": "bl",
+       "label": "scene, cues",
+       "reply": true
+      },
+      {
+       "from": "bl",
+       "to": "pf",
+       "label": "target? lit arrow? token?"
+      },
+      {
+       "from": "pf",
+       "to": "bl",
+       "label": "target, arrow, token",
+       "reply": true
+      },
+      {
+       "from": "bl",
+       "to": "bt",
+       "label": "two steps around t"
+      },
+      {
+       "from": "bt",
+       "to": "bl",
+       "label": "place, heading",
+       "reply": true
+      },
+      {
+       "from": "bl",
+       "to": "cam",
+       "label": "a point and a distance"
+      },
+      {
+       "from": "bl",
+       "to": "cam",
+       "label": "words one unit ahead"
+      }
+     ],
+     "formulas": [
+      [
+       "Δh = ((h₁ − h₀ + π) mod 2π) − π",
+       "a tank's turn between two recorded steps"
+      ],
+      [
+       "pixel = 1.2 ÷ 1920 units",
+       "a drawn pixel, one unit before a 30 mm lens"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "What the report measured is the afternoon's own work, counted from its files and its renders: the storyboard's blocks and arrows, the narration's words, each film's frames and render rate, the sizes of what was encoded, and the duels traced for the fields. The recordings were made once: battles.py asked a GPU island for crucible's --trace of four champions, each playing 48 duels in one arena from one start, traced on whitewolf in seven minutes and kept as battles.json, 0.8 MB. The drawn film was watched in part and checked on stills of every kind of scene; the Blender film was checked on 24 stills and not yet in motion.",
+  "table": {
+   "head": [
+    "What",
+    "The afternoon's figure"
+   ],
+   "rows": [
+    [
+     "Narration",
+     "1,671 words at 150 a minute: 12 minutes 44 seconds"
+    ],
+    [
+     "Drawn film, 1080p, 24 a second",
+     "18,350 frames; about 20 minutes on eight processes"
+    ],
+    [
+     "Render loop in threads",
+     "5 frames a second on eight cores"
+    ],
+    [
+     "Render loop, a process a core",
+     "15 frames a second"
+    ],
+    [
+     "Blender film, 1080p, 12 samples",
+     "18,350 frames; about 2 hours, three Blenders, 2.4 frames a second"
+    ],
+    [
+     "Encoded",
+     "53 MB master; 13.7 MB at 720p for the page"
+    ],
+    [
+     "Recordings",
+     "four generations, 48 duels each, seven minutes on whitewolf; 0.8 MB"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Render rate, frames a second",
+    "caption": "Test data: the frames a second of the loop in threads, the loop with a process a core, and three Blenders together.",
+    "unit": "a second",
+    "bars": [
+     {
+      "label": "Threads,\neight cores",
+      "value": 5,
+      "note": "about an hour"
+     },
+     {
+      "label": "A process\na core",
+      "value": 15,
+      "note": "about 20 minutes"
+     },
+     {
+      "label": "Three\nBlenders",
+      "value": 2.4,
+      "note": "about 2 hours"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Duels won of 48, by field",
+    "caption": "Test data: the recorded duels each field replays, won out of 48, oldest champion on the left.",
+    "unit": "won",
+    "bars": [
+     {
+      "label": "M0001",
+      "value": 12,
+      "note": "34 lost, 2 drawn"
+     },
+     {
+      "label": "M0015",
+      "value": 19,
+      "note": "0 lost, 29 drawn"
+     },
+     {
+      "label": "M0030",
+      "value": 18,
+      "note": "3 lost, 27 drawn"
+     },
+     {
+      "label": "M0032",
+      "value": 19,
+      "note": "1 lost, 28 drawn"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the render rates in the table above, and Fig. T2 a replay of the recorded duels in the table of Section V. The report's computed figures follow from its own relations (Pass 3): the film's length, 1,671 words at 150 words a minute with 0.8 s before and 1.8 s after each scene, summed scene by scene to 12 minutes 44 seconds; and each render's time, R = N ÷ r, 18,350 frames at the measured rate."
+ },
+ "sections": [
+  {
+   "heading": "I. What was asked, in order",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Asked a sentence at a time, 15:10 to 17:00",
+     "caption": "UML sequence of Section I: each of Paul's requests in the afternoon, in order, and the part of the work it changed.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "drawn",
+       "label": "the drawn film"
+      },
+      {
+       "id": "bl",
+       "label": "the Blender film"
+      },
+      {
+       "id": "dir",
+       "label": "the directive"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "drawn",
+       "label": "15:10 step by step, borders"
+      },
+      {
+       "from": "paul",
+       "to": "drawn",
+       "label": "15:20 a teleprompt"
+      },
+      {
+       "from": "paul",
+       "to": "drawn",
+       "label": "15:28 generalize the script"
+      },
+      {
+       "from": "paul",
+       "to": "drawn",
+       "label": "15:32 a cold open"
+      },
+      {
+       "from": "paul",
+       "to": "bl",
+       "label": "15:50 something in Blender?"
+      },
+      {
+       "from": "paul",
+       "to": "bl",
+       "label": "16:05 words before the camera"
+      },
+      {
+       "from": "paul",
+       "to": "bl",
+       "label": "16:45 the recorded duels"
+      },
+      {
+       "from": "paul",
+       "to": "bl",
+       "label": "17:00 words that stand out"
+      },
+      {
+       "from": "paul",
+       "to": "dir",
+       "label": "17:00 a film per report"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What each request became",
+     "caption": "What the requests became: one map, scenes as long as their words, a shared engine, a place in Blender, and a directive.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "One map, 23 arrows"
+      },
+      {
+       "icon": "clock",
+       "label": "Scenes as long as words"
+      },
+      {
+       "icon": "code",
+       "label": "The engine split off"
+      },
+      {
+       "icon": "camera",
+       "label": "Blender: a place"
+      },
+      {
+       "icon": "flag",
+       "label": "A directive"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The pieces, in one picture",
+   "after": "*Diagram 1. Above",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Written, drawn, and kept",
+     "caption": "Diagram 1 told simply: what a person writes, what draws it, and what comes out, with the kit kept outside the repository.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Written: report, storyboard"
+      },
+      {
+       "icon": "gear",
+       "label": "Drawn: one engine, two renderers"
+      },
+      {
+       "icon": "film",
+       "label": "Out: the page and film"
+      },
+      {
+       "icon": "box",
+       "label": "Kit: outside the repository"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "What the storyboard holds",
+     "caption": "The storyboard's contents counted: three territories, 19 blocks, 23 arrows and two journeys, in one file.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "Territories",
+       "value": 3
+      },
+      {
+       "label": "Blocks",
+       "value": 19
+      },
+      {
+       "label": "Arrows",
+       "value": 23
+      },
+      {
+       "label": "Journeys",
+       "value": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The method, with its code",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Seven rules, and the code that keeps each",
+     "caption": "UML components of the method: the seven rules, each named by the code that keeps it, and what passes between them.",
+     "system": "the method",
+     "parts": [
+      {
+       "id": "words",
+       "label": "The words first",
+       "sub": "Timeline.say"
+      },
+      {
+       "id": "stage",
+       "label": "One stage, drawn once",
+       "sub": "one map"
+      },
+      {
+       "id": "frame",
+       "label": "A frame is its time",
+       "sub": "seg, smooth"
+      },
+      {
+       "id": "move",
+       "label": "Gather, go, land",
+       "sub": "swell"
+      },
+      {
+       "id": "out",
+       "label": "Outside in",
+       "sub": "timeline()"
+      },
+      {
+       "id": "border",
+       "label": "A border, an event",
+       "sub": "leave, enter"
+      },
+      {
+       "id": "plate",
+       "label": "Words on a plate",
+       "sub": "Section VI"
+      }
+     ],
+     "links": [
+      {
+       "from": "out",
+       "to": "words",
+       "label": "scene order"
+      },
+      {
+       "from": "words",
+       "to": "frame",
+       "label": "cues"
+      },
+      {
+       "from": "stage",
+       "to": "frame",
+       "label": "places"
+      },
+      {
+       "from": "frame",
+       "to": "move",
+       "label": "eased p"
+      },
+      {
+       "from": "frame",
+       "to": "border",
+       "label": "color"
+      },
+      {
+       "from": "frame",
+       "to": "plate",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a written word to a frame",
+     "caption": "UML activity of the method: words are counted, scenes timed, moves pinned to cues, and each frame drawn from its time alone.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Narration",
+       "kind": "start"
+      },
+      {
+       "id": "count",
+       "label": "Count words, find cues",
+       "kind": "action",
+       "sub": "150 a minute"
+      },
+      {
+       "id": "scene",
+       "label": "Scene as long as its words",
+       "kind": "action"
+      },
+      {
+       "id": "cue",
+       "label": "Moves written on cues",
+       "kind": "action"
+      },
+      {
+       "id": "frame",
+       "label": "A frame from its time",
+       "kind": "action"
+      },
+      {
+       "id": "core",
+       "label": "Render, a core each",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "The film",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "count"
+      },
+      {
+       "from": "count",
+       "to": "scene"
+      },
+      {
+       "from": "scene",
+       "to": "cue"
+      },
+      {
+       "from": "cue",
+       "to": "frame"
+      },
+      {
+       "from": "frame",
+       "to": "core"
+      },
+      {
+       "from": "core",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The words first",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A scene as long as its words",
+     "caption": "The words first: the narration is counted at 150 words a minute, a bar marks a cue, and the scene lasts as long as its words.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Narration, with cues"
+      },
+      {
+       "icon": "clock",
+       "label": "150 words a minute"
+      },
+      {
+       "icon": "pin",
+       "label": "A bar marks a cue"
+      },
+      {
+       "icon": "film",
+       "label": "Scene as long as words"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Every frame is a function of its time",
+   "diagrams": [
+    {
+     "kind": "line",
+     "title": "The one ease, smooth(p)",
+     "caption": "The one ease, drawn from the section's own code: slow away from rest, fastest in the middle, slow into rest.",
+     "x_label": "share of the move, p",
+     "y_label": "eased value",
+     "series": [
+      {
+       "label": "smooth(p)",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0.1,
+         0.0086
+        ],
+        [
+         0.2,
+         0.0579
+        ],
+        [
+         0.3,
+         0.1631
+        ],
+        [
+         0.4,
+         0.3174
+        ],
+        [
+         0.5,
+         0.5
+        ],
+        [
+         0.6,
+         0.6826
+        ],
+        [
+         0.7,
+         0.8369
+        ],
+        [
+         0.8,
+         0.9421
+        ],
+        [
+         0.9,
+         0.9914
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "label": "straight, p",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. A move gathers, goes and lands",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A move: gather, go, land, again",
+     "caption": "UML state machine of one step: the source gathers, the token travels, the destination lands, and it starts again every 5.6 seconds.",
+     "states": [
+      {
+       "id": "told",
+       "label": "Step being told",
+       "initial": true
+      },
+      {
+       "id": "gather",
+       "label": "Source gathers"
+      },
+      {
+       "id": "go",
+       "label": "Token travels"
+      },
+      {
+       "id": "land",
+       "label": "Destination lands"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "told",
+       "to": "gather",
+       "label": "at 2.6 s"
+      },
+      {
+       "from": "gather",
+       "to": "go",
+       "label": "eases away"
+      },
+      {
+       "from": "go",
+       "to": "land",
+       "label": "after 3.4 s"
+      },
+      {
+       "from": "land",
+       "to": "gather",
+       "label": "every 5.6 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. A border is an event",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Where an arrow crosses a border",
+     "caption": "UML activity of a border: the path is walked once, the leaving and entering points found, rings opened, and the token's color turned.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "An arrow's path",
+       "kind": "start"
+      },
+      {
+       "id": "walk",
+       "label": "Walk it once",
+       "kind": "action"
+      },
+      {
+       "id": "leave",
+       "label": "Leaves the source's land",
+       "kind": "action",
+       "sub": "leave"
+      },
+      {
+       "id": "enter",
+       "label": "Enters the destination's",
+       "kind": "action",
+       "sub": "enter"
+      },
+      {
+       "id": "ring",
+       "label": "A ring opens at each",
+       "kind": "action"
+      },
+      {
+       "id": "col",
+       "label": "Color turns to the new",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Crossed",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "walk"
+      },
+      {
+       "from": "walk",
+       "to": "leave"
+      },
+      {
+       "from": "leave",
+       "to": "enter"
+      },
+      {
+       "from": "enter",
+       "to": "ring"
+      },
+      {
+       "from": "ring",
+       "to": "col"
+      },
+      {
+       "from": "col",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. Outside in",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The order of scenes, outside in",
+     "caption": "UML activity of the film's order: the cold open, the title, the whole, the borders, each loop, the journeys, the shape, the close.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Cold open, three scenes",
+       "kind": "start"
+      },
+      {
+       "id": "title",
+       "label": "The title",
+       "kind": "action"
+      },
+      {
+       "id": "whole",
+       "label": "The whole, from far off",
+       "kind": "action"
+      },
+      {
+       "id": "borders",
+       "label": "The borders, their price",
+       "kind": "action"
+      },
+      {
+       "id": "loops",
+       "label": "Each loop, arrow by arrow",
+       "kind": "action"
+      },
+      {
+       "id": "journeys",
+       "label": "Two real journeys",
+       "kind": "action"
+      },
+      {
+       "id": "shape",
+       "label": "The one shape",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Close and credits",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "title"
+      },
+      {
+       "from": "title",
+       "to": "whole"
+      },
+      {
+       "from": "whole",
+       "to": "borders"
+      },
+      {
+       "from": "borders",
+       "to": "loops"
+      },
+      {
+       "from": "loops",
+       "to": "journeys"
+      },
+      {
+       "from": "journeys",
+       "to": "shape"
+      },
+      {
+       "from": "shape",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The same film, in a place",
+   "after": "**`process_blend_film.py` decides nothing",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The Blender film's parts",
+     "caption": "UML components of the Blender film: it asks the drawn film for everything timed, and builds the map, boards, fields, camera and plates.",
+     "system": "the Blender film",
+     "parts": [
+      {
+       "id": "pf",
+       "label": "the drawn film",
+       "sub": "scene, cues, target"
+      },
+      {
+       "id": "ap",
+       "label": "apply(t)",
+       "sub": "sets every object"
+      },
+      {
+       "id": "map",
+       "label": "the map",
+       "sub": "slabs and tubes"
+      },
+      {
+       "id": "boards",
+       "label": "the boards",
+       "sub": "the charts"
+      },
+      {
+       "id": "fields",
+       "label": "the fields",
+       "sub": "the duels"
+      },
+      {
+       "id": "cam",
+       "label": "the camera",
+       "sub": "30 mm lens"
+      },
+      {
+       "id": "plates",
+       "label": "the plates",
+       "sub": "one unit ahead"
+      }
+     ],
+     "links": [
+      {
+       "from": "pf",
+       "to": "ap",
+       "label": "scene at t"
+      },
+      {
+       "from": "ap",
+       "to": "map",
+       "label": "lit arrow"
+      },
+      {
+       "from": "ap",
+       "to": "boards"
+      },
+      {
+       "from": "ap",
+       "to": "fields",
+       "label": "lit field"
+      },
+      {
+       "from": "ap",
+       "to": "cam",
+       "label": "point, distance"
+      },
+      {
+       "from": "cam",
+       "to": "plates",
+       "label": "parented"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Two films that cannot disagree",
+     "caption": "The Blender film decides nothing about what is said or when: it asks the drawn film, so the two keep one script.",
+     "panels": [
+      {
+       "icon": "film",
+       "label": "The drawn film's script"
+      },
+      {
+       "icon": "arrow",
+       "label": "Asked: the scene at t"
+      },
+      {
+       "icon": "box",
+       "label": "Built in three dimensions"
+      },
+      {
+       "icon": "check",
+       "label": "Two films, one script"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The recordings, reenacted",
+   "after": "**The recording is the cards' own.**",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "A recording, from the card to the file",
+     "caption": "UML sequence of a recording: the script asks a GPU island for four generations' duels, and keeps what a reenactment needs.",
+     "lifelines": [
+      {
+       "id": "py",
+       "label": "battles.py"
+      },
+      {
+       "id": "isl",
+       "label": "whitewolf, GPU island"
+      },
+      {
+       "id": "cr",
+       "label": "crucible --trace"
+      },
+      {
+       "id": "js",
+       "label": "battles.json"
+      }
+     ],
+     "messages": [
+      {
+       "from": "py",
+       "to": "isl",
+       "label": "trace four generations"
+      },
+      {
+       "from": "isl",
+       "to": "cr",
+       "label": "48 duels, one start"
+      },
+      {
+       "from": "cr",
+       "to": "isl",
+       "label": "every step: tanks, shells",
+       "reply": true
+      },
+      {
+       "from": "isl",
+       "to": "py",
+       "label": "the trace, seven minutes",
+       "reply": true
+      },
+      {
+       "from": "py",
+       "to": "js",
+       "label": "what a reenactment needs"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Four fields, oldest on the left",
+     "caption": "The four fields behind the map, oldest on the left: the first champion, the net shipped for a week, the one shipped now, the newest.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "M0001: the first"
+      },
+      {
+       "icon": "tank",
+       "label": "M0015: a week shipped"
+      },
+      {
+       "icon": "tank",
+       "label": "M0030: shipped now"
+      },
+      {
+       "icon": "tank",
+       "label": "M0032: the newest"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Words over a moving picture",
+   "after": "**Nothing a viewer reads",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four rules for words on a picture",
+     "caption": "The four rules in both films: fixed places, a dark plate under each, yellow for the eye, and quiet fields.",
+     "panels": [
+      {
+       "icon": "pin",
+       "label": "Text has fixed places"
+      },
+      {
+       "icon": "box",
+       "label": "A dark plate under each"
+      },
+      {
+       "icon": "star",
+       "label": "Yellow for the eye"
+      },
+      {
+       "icon": "wave",
+       "label": "The fields kept quiet"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "How bright the fields may be",
+     "caption": "The fields kept quiet: the fan of paths glows at a tenth of the strength of an arrow on the map.",
+     "unit": "glow",
+     "bars": [
+      {
+       "label": "An arrow\non the map",
+       "value": 1
+      },
+      {
+       "label": "The fan\nof paths",
+       "value": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. What it cost",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The film's size against the page's limit",
+     "caption": "The encoded film at 1080p was 53 megabytes; a page carries 15, so the page's film is 720p at 13.7.",
+     "unit": "MB",
+     "bars": [
+      {
+       "label": "1080p master",
+       "value": 53
+      },
+      {
+       "label": "A page carries",
+       "value": 15
+      },
+      {
+       "label": "720p, the page",
+       "value": 13.7
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Each cost, now a rule",
+     "caption": "Each cost became a rule: stills before film, a process a core, 720p for the page, and frames as JPEG.",
+     "panels": [
+      {
+       "icon": "camera",
+       "label": "Stills before film"
+      },
+      {
+       "icon": "cpu",
+       "label": "A process a core"
+      },
+      {
+       "icon": "film",
+       "label": "720p for the page"
+      },
+      {
+       "icon": "disk",
+       "label": "JPEG, not PNG"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The directive",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Parallel files, one name",
+     "caption": "UML components of the directive: the report, its storyboard, script and page in the repository, and the kit outside it.",
+     "system": "one name for every file",
+     "parts": [
+      {
+       "id": "rep",
+       "label": "the lab report",
+       "sub": "Markdown and page"
+      },
+      {
+       "id": "sb",
+       "label": "the storyboard",
+       "sub": "the film as data"
+      },
+      {
+       "id": "sc",
+       "label": "the film's script",
+       "sub": "where needed"
+      },
+      {
+       "id": "pg",
+       "label": "the film's page",
+       "sub": "stills, captions"
+      },
+      {
+       "id": "film",
+       "label": "the film, 720p",
+       "sub": "in the repository"
+      },
+      {
+       "id": "kit",
+       "label": "the YouTube kit",
+       "sub": "outside the repository"
+      },
+      {
+       "id": "person",
+       "label": "a person",
+       "sub": "takes the kit"
+      }
+     ],
+     "links": [
+      {
+       "from": "rep",
+       "to": "sb"
+      },
+      {
+       "from": "sb",
+       "to": "sc"
+      },
+      {
+       "from": "sc",
+       "to": "pg"
+      },
+      {
+       "from": "sc",
+       "to": "film"
+      },
+      {
+       "from": "sc",
+       "to": "kit",
+       "label": "1080p"
+      },
+      {
+       "from": "kit",
+       "to": "person"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "How every film ends",
+     "caption": "Reports keep the IEEE house form, and a film ends on four lines, the last four of its YouTube description.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Reports: IEEE form"
+      },
+      {
+       "icon": "film",
+       "label": "Four closing lines"
+      },
+      {
+       "icon": "person",
+       "label": "Paul Richeson"
+      },
+      {
+       "icon": "robot",
+       "label": "Team pair: Claude Code"
+      },
+      {
+       "icon": "key",
+       "label": "MIT License"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. What is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five things left open",
+     "caption": "What is open: one kind of film, boards written for this film, no sound, the game's recordings, and no scaffold.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "One kind of film"
+      },
+      {
+       "icon": "camera",
+       "label": "This film's boards"
+      },
+      {
+       "icon": "speaker",
+       "label": "No sound"
+      },
+      {
+       "icon": "tank",
+       "label": "Game recordings: recipes"
+      },
+      {
+       "icon": "wrench",
+       "label": "No scaffold yet"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Another report's film: which road",
+     "caption": "UML activity: a report whose argument is a block diagram needs only a storyboard; any other needs its own scenes on the engine.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A new report",
+       "kind": "start"
+      },
+      {
+       "id": "q",
+       "label": "A block diagram?",
+       "kind": "decision"
+      },
+      {
+       "id": "sb",
+       "label": "Write its storyboard",
+       "kind": "action"
+      },
+      {
+       "id": "own",
+       "label": "Its own scenes",
+       "kind": "action",
+       "sub": "on film.py"
+      },
+      {
+       "id": "run",
+       "label": "Render it",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Its film",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "sb",
+       "label": "yes"
+      },
+      {
+       "from": "q",
+       "to": "own",
+       "label": "no"
+      },
+      {
+       "from": "sb",
+       "to": "run"
+      },
+      {
+       "from": "own",
+       "to": "run"
+      },
+      {
+       "from": "run",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. How to make it again",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The commands, in order",
+     "caption": "UML activity of the commands, in the listing's order: the scenes, a still, the page, the film, the kit, the duels, then Blender.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A storyboard",
+       "kind": "start"
+      },
+      {
+       "id": "list",
+       "label": "List the scenes",
+       "kind": "action"
+      },
+      {
+       "id": "still",
+       "label": "One still",
+       "kind": "action"
+      },
+      {
+       "id": "page",
+       "label": "The page",
+       "kind": "action"
+      },
+      {
+       "id": "film",
+       "label": "Every frame: the film",
+       "kind": "action"
+      },
+      {
+       "id": "kit",
+       "label": "The YouTube kit",
+       "kind": "action"
+      },
+      {
+       "id": "bt",
+       "label": "Duels from a GPU island",
+       "kind": "action"
+      },
+      {
+       "id": "bl",
+       "label": "Blender stills, frames",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Two films and a kit",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "list"
+      },
+      {
+       "from": "list",
+       "to": "still"
+      },
+      {
+       "from": "still",
+       "to": "page"
+      },
+      {
+       "from": "page",
+       "to": "film"
+      },
+      {
+       "from": "film",
+       "to": "kit"
+      },
+      {
+       "from": "kit",
+       "to": "bt"
+      },
+      {
+       "from": "bt",
+       "to": "bl"
+      },
+      {
+       "from": "bl",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Same commands, another report",
+     "caption": "The same commands make another report's film when they are given that report's storyboard.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Another storyboard"
+      },
+      {
+       "icon": "terminal",
+       "label": "The same commands"
+      },
+      {
+       "icon": "film",
+       "label": "Another film"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "three renders thrown away",
+   "note": "Section VII's table lists the first three full renders stopped and, in a row of its own, the first two Blender renders (3,825 and 878 frames): five renders in all, three plus two."
+  },
+  {
+   "find": "is 26 kilobytes",
+   "note": "the storyboard committed with this report is 29,497 bytes, about 29 kilobytes; 26 kilobytes (26,768 bytes) is its size as committed at 15:45 that afternoon."
+  },
+  {
+   "find": "over 10,400 games [6]",
+   "note": "−0.02 ± 0.10 over 10,400 seeds is the proof as the line came off at 09:26 on 13 November, as given in “Every Block Checked” and “The First Morning”; “Always Forward” [6] gives the proof's best-read head as −0.01 ± 0.06 over 29,600 seeds."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "*Diagram 1. Above",
+   "done": "the pieces: written, drawn, and kept",
+   "next": "the storyboard, one step of it whole",
+   "icon": "document"
+  },
+  {
+   "after": "**The film opens on a thing",
+   "done": "the order of scenes, outside in",
+   "next": "the cold open's three numbers",
+   "icon": "chart"
+  },
+  {
+   "after": "**`process_blend_film.py` decides nothing",
+   "done": "Blender takes all its timing from the drawn film",
+   "next": "the words, held before the camera",
+   "icon": "camera"
+  },
+  {
+   "after": "**The camera is the drawn film's camera",
+   "done": "the camera, given a height",
+   "next": "the cold open's charts, standing as boards",
+   "icon": "chart"
+  },
+  {
+   "after": "48 duels each, traced on whitewolf",
+   "done": "four generations traced, 48 duels each",
+   "next": "how a field is drawn and played",
+   "icon": "tank"
+  },
+  {
+   "after": "**From 13 November 2026, every lab report",
+   "done": "the directive, in Paul's words",
+   "next": "what it asks of every report",
+   "icon": "flag"
+  }
+ ],
+ "update": "Two things this report describes changed on 6 December. *A Voice for Every Film* gave the films the sound Section IX says they lack: every film that leaves for YouTube is now spoken on this Mac by orrery's narrator, in a voice from a rotation, and the films on the pages stay silent. *Everything Read* made the read-along, the page filmed as it is read aloud, the one film every report gets; the directive, docs/film-directive.md, was rewritten that day, and it still asks for an attempt at a drawn film beside each report."
+}

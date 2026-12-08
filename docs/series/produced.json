@@ -508,10 +508,11 @@
    "blocks": 91,
    "films": 34,
    "spoken": 79,
-   "words": 4419
+   "words": 4421
   },
   "page": "orrery/docs/film-lab-report.html",
-  "page_built": "2026-12-08 01:16"
+  "page_built": "2026-12-08 01:16",
+  "ready": true
  },
  "firmware": {
   "lines": {
