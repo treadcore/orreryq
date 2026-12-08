@@ -1,0 +1,900 @@
+[
+ {
+  "after": "**A probe** is one thermometer with a name",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One probe: name, place, role",
+    "caption": "A probe is one thermometer with a name, a place and a role, read every five seconds.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "A name"
+     },
+     {
+      "icon": "pin",
+      "label": "A place"
+     },
+     {
+      "icon": "list",
+      "label": "Role: room or outside"
+     },
+     {
+      "icon": "clock",
+      "label": "Read every 5 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A lane** is one stream of jobs",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A lane, and a paused lane",
+    "caption": "A lane is one stream of jobs; a paused lane finishes the job in hand and takes no new one.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "CPU lane"
+     },
+     {
+      "icon": "gpu",
+      "label": "Card lane"
+     },
+     {
+      "icon": "check",
+      "label": "Paused: finishes its job"
+     },
+     {
+      "icon": "cross",
+      "label": "Takes no new one"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The ladder** is every such step",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The ladder: least disturbing first",
+    "caption": "The ladder is every such step the fleet has, in order of how little each disturbs.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "CPU lanes first"
+     },
+     {
+      "icon": "gpu",
+      "label": "Then card lanes"
+     },
+     {
+      "icon": "power",
+      "label": "Then power off"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**UA** is the house's loss",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "UA: the loss a degree",
+    "caption": "A house at 21 °C with 9 °C outside and a UA of 100 W/°C loses 1,200 W.",
+    "panels": [
+     {
+      "icon": "house",
+      "label": "Inside 21 °C"
+     },
+     {
+      "icon": "snow",
+      "label": "Outside 9 °C"
+     },
+     {
+      "icon": "scale",
+      "label": "UA 100 W/°C"
+     },
+     {
+      "icon": "flame",
+      "label": "Loses 1,200 W"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Both are inside a counter's case",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Two room probes at 17:37",
+    "caption": "Both probes are inside a counter's case on saskatchewan, 0.8 °C apart; the controlled temperature is their mean.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "rad7F7E, GMC-320",
+      "value": 26.8
+     },
+     {
+      "label": "radC2EA, GMC-320+V4",
+      "value": 26.0
+     },
+     {
+      "label": "their mean",
+      "value": 26.4,
+      "note": "the controlled temperature"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The airport is not the house's own wall.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The airport, not the wall",
+    "caption": "The airport is not the house's own wall; it is the nearest reading that needs no hardware.",
+    "panels": [
+     {
+      "icon": "globe",
+      "label": "SeaTac airport"
+     },
+     {
+      "icon": "house",
+      "label": "Not the house's wall"
+     },
+     {
+      "icon": "check",
+      "label": "No hardware needed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`tools/fleet-probes.py` looks at every fleet machine",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Looking without opening ports",
+    "caption": "fleet-probes.py names each USB serial device from its identity, without opening the port, and asks only a possible GQ counter.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Every fleet machine"
+     },
+     {
+      "icon": "usb",
+      "label": "A USB serial device?"
+     },
+     {
+      "icon": "search",
+      "label": "Its USB identity"
+     },
+     {
+      "icon": "lock",
+      "label": "Port not opened"
+     },
+     {
+      "icon": "check",
+      "label": "Only GQ counters asked"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Three details keep it honest.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Three details keep it honest",
+    "caption": "The integral does not wind up, the bias absorbs the feedforward, and no step is taken against the room.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "No windup"
+     },
+     {
+      "icon": "scale",
+      "label": "Bias absorbs feedforward"
+     },
+     {
+      "icon": "target",
+      "label": "Never against the room"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Without the last rule",
+    "caption": "Without the last rule, the simulated room shed one rung and gave it back half an hour later, for days.",
+    "panels": [
+     {
+      "icon": "arrow",
+      "label": "Shed one rung"
+     },
+     {
+      "icon": "clock",
+      "label": "Half an hour later"
+     },
+     {
+      "icon": "loop",
+      "label": "Gave it back"
+     },
+     {
+      "icon": "sun",
+      "label": "Again, for days"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**UA from the record.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "UA from steady stretches",
+    "caption": "fit-ua takes three-hour stretches where the room moved under 0.3 °C, divides watts by room less outside, and adopts nothing.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "Three steady hours"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Moved under 0.3 °C"
+     },
+     {
+      "icon": "scale",
+      "label": "Watts ÷ (room − outside)"
+     },
+     {
+      "icon": "document",
+      "label": "Reported, not adopted"
+     },
+     {
+      "icon": "cross",
+      "label": "May never hold"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Pace.** One step a pass",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One step a pass",
+    "caption": "One step a pass, fifteen minutes between any two changes, thirty before the same machine is touched again.",
+    "panels": [
+     {
+      "icon": "queue",
+      "label": "One step a pass"
+     },
+     {
+      "icon": "clock",
+      "label": "15 min between changes"
+     },
+     {
+      "icon": "server",
+      "label": "Same machine:\n30 min"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "How long the ladder takes",
+    "caption": "The seven lane rungs take at least an hour and a half to shed; the whole ladder with the power rungs, about three hours.",
+    "unit": "h",
+    "bars": [
+     {
+      "label": "seven lane rungs",
+      "value": 1.5,
+      "note": "at least"
+     },
+     {
+      "label": "whole ladder",
+      "value": 3,
+      "note": "about"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What is never touched.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Never touched",
+    "caption": "A keep machine, this Mac, a machine a person paused, one on the bench, and the machine with a room probe are never touched.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Marked keep"
+     },
+     {
+      "icon": "laptop",
+      "label": "This Mac"
+     },
+     {
+      "icon": "person",
+      "label": "Paused by a person"
+     },
+     {
+      "icon": "wrench",
+      "label": "On the bench"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Carries a room probe"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Power.** Powering a machine off",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Power sits behind a switch",
+    "caption": "With the power switch off, act only pauses and resumes lanes; a power-off goes over ssh, and only with no job in hand.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Power switch off"
+     },
+     {
+      "icon": "queue",
+      "label": "Act: lanes only"
+     },
+     {
+      "icon": "terminal",
+      "label": "Power-off over ssh"
+     },
+     {
+      "icon": "check",
+      "label": "Only with no job"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Waking.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A 102-byte wake packet",
+    "caption": "hearth.py wake sends the usual 102-byte packet to the address learn-macs read; whether the 10 GbE cards wake their machines is unknown.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "hearth.py wake NAME"
+     },
+     {
+      "icon": "mail",
+      "label": "102-byte packet"
+     },
+     {
+      "icon": "network",
+      "label": "Address from learn-macs"
+     },
+     {
+      "icon": "search",
+      "label": "10 GbE cards: unknown"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**CPU throttling.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Throttling without root",
+    "caption": "Without root, throttling means lanes taking no new work; a real cap needs root, and its recipe is written and not run.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "No new work"
+     },
+     {
+      "icon": "key",
+      "label": "Real cap: root"
+     },
+     {
+      "icon": "document",
+      "label": "Recipe: written, not run"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Another computer.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Naming another computer",
+    "caption": "When every rung is used and the room is still cold, the plan names the shortfall and the machine that would cover it.",
+    "panels": [
+     {
+      "icon": "snow",
+      "label": "Every rung used, cold"
+     },
+     {
+      "icon": "search",
+      "label": "Name the shortfall"
+     },
+     {
+      "icon": "server",
+      "label": "Name a machine"
+     },
+     {
+      "icon": "list",
+      "label": "A line, nothing more"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The scratch fleet's shortfall",
+    "caption": "In the proof's scratch fleet, 1,410 W short, the plan names bosporus at about 249 W.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "shortfall",
+      "value": 1410,
+      "note": "the proof's scratch fleet"
+     },
+     {
+      "label": "bosporus",
+      "value": 249,
+      "note": "about; named in the plan"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The second picture is a made-up plan",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A made-up plan in act",
+    "caption": "The made-up plan shows act in force, the power switch on, one probe suspect and one stale, four rungs taken, and a call for another computer.",
+    "panels": [
+     {
+      "icon": "flame",
+      "label": "Act in force"
+     },
+     {
+      "icon": "power",
+      "label": "Power switch on"
+     },
+     {
+      "icon": "thermometer",
+      "label": "One suspect, one stale"
+     },
+     {
+      "icon": "list",
+      "label": "Four rungs taken"
+     },
+     {
+      "icon": "server",
+      "label": "Ask for another computer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Both screens were checked as rendered pictures.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Checked as pictures",
+    "caption": "Both screens were checked as rendered pictures; no button was pressed.",
+    "panels": [
+     {
+      "icon": "camera",
+      "label": "Rendered pictures"
+     },
+     {
+      "icon": "eye",
+      "label": "Both screens checked"
+     },
+     {
+      "icon": "cross",
+      "label": "No button pressed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The simulated room.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Changes on the third day",
+    "caption": "In the simulated room, the number of changes the controller made on the third day, in each of the four cases.",
+    "unit": "changes",
+    "bars": [
+     {
+      "label": "time constant 6 h",
+      "value": 5
+     },
+     {
+      "label": "time constant 24 h",
+      "value": 0
+     },
+     {
+      "label": "6 h, outside swinging",
+      "value": 14
+     },
+     {
+      "label": "the same, no feedforward",
+      "value": 12
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The outside temperature, once UA is known",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the model leaves out",
+    "caption": "The simulated room has no delay, an ideal thermometer, and watts that fall at once; the house has none of those.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "No delay"
+     },
+     {
+      "icon": "thermometer",
+      "label": "An ideal thermometer"
+     },
+     {
+      "icon": "lightning",
+      "label": "Watts fall at once"
+     },
+     {
+      "icon": "house",
+      "label": "The house: none"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "the room is 26.4 C (79.5 F)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The first pass, 17:37",
+    "caption": "The first live pass read the room at 26.4 °C against a target of 21.0 °C, with 9.0 °C outside and no feedforward.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "Room 26.4 °C"
+     },
+     {
+      "icon": "target",
+      "label": "Target 21.0 °C"
+     },
+     {
+      "icon": "globe",
+      "label": "Outside 9.0 °C"
+     },
+     {
+      "icon": "scale",
+      "label": "No feedforward: UA unknown"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The target of 21.0 °C was set",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four things to decide",
+    "caption": "Four things to decide: the target was not chosen, the probes sit in cases, the fleet drew 700 W, and cheapest first sheds 5 W.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "Target not chosen"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Probes inside cases"
+     },
+     {
+      "icon": "plug",
+      "label": "About 700 W"
+     },
+     {
+      "icon": "scale",
+      "label": "Cheapest first: 5 W"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The fleet's draw",
+    "caption": "The fleet drew about 700 W, not the whole 1.2 kW, with bosporus and jaguaribe off and saskatchewan idle.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "drew at 17:37",
+      "value": 704
+     },
+     {
+      "label": "the whole fleet",
+      "value": 1200,
+      "note": "1.2 kW, the law's range"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "T(t) = T_ss + (T(0)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The symbols of the balance",
+    "caption": "T is the room, To the outside, P the fleet's watts, P0 every other watt, and C the joules that warm the room one degree.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "T: the room"
+     },
+     {
+      "icon": "globe",
+      "label": "To: the outside"
+     },
+     {
+      "icon": "computer",
+      "label": "P: the fleet's watts"
+     },
+     {
+      "icon": "people",
+      "label": "P0: other watts"
+     },
+     {
+      "icon": "box",
+      "label": "C: joules a degree"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "UA (T − To) > P + P0 ≥ P",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A cooling room gives a floor",
+    "caption": "A cooling room loses more than the fleet gives, so UA is more than 749 W over 18.0 degrees: 42 W/°C.",
+    "panels": [
+     {
+      "icon": "snow",
+      "label": "Room falling"
+     },
+     {
+      "icon": "flame",
+      "label": "Loss beats the fleet"
+     },
+     {
+      "icon": "scale",
+      "label": "749 ÷ 18.0"
+     },
+     {
+      "icon": "check",
+      "label": "UA > 42 W/°C"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Fleet watts here are 749 W",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Two figures, one model",
+    "caption": "The pass used one reading of each machine, 704 W; Section XI uses an hour's mean, 749 W; both are the same model.",
+    "unit": "W",
+    "bars": [
+     {
+      "label": "the pass: one reading",
+      "value": 704
+     },
+     {
+      "label": "an hour's mean",
+      "value": 749
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "dT/dt = k + b (T − To)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Level watts: two numbers only",
+    "caption": "While the fleet's watts are level, a P cannot be told from c, and the fit gives only the time constant and the rise.",
+    "panels": [
+     {
+      "icon": "sun",
+      "label": "Weather moves b"
+     },
+     {
+      "icon": "plug",
+      "label": "Watts held level"
+     },
+     {
+      "icon": "cross",
+      "label": "aP hides in c"
+     },
+     {
+      "icon": "check",
+      "label": "τ and the rise"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "UA = ΔP / Δrise",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A step gives UA",
+    "caption": "Change the fleet by a known step, hold it about a day, and the new rise gives UA, then P0 and C.",
+    "panels": [
+     {
+      "icon": "lightning",
+      "label": "Step the fleet ΔP"
+     },
+     {
+      "icon": "clock",
+      "label": "Hold about a day"
+     },
+     {
+      "icon": "chart",
+      "label": "Fit the new rise"
+     },
+     {
+      "icon": "scale",
+      "label": "UA = ΔP / Δrise"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "and `set ua N` brings the outside term",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Gains from the house",
+    "caption": "With UA and τ known, Kp = UA and Ki = UA / τ, and set ua brings the outside term into the law.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Kp = UA"
+     },
+     {
+      "icon": "clock",
+      "label": "Ki = UA / τ"
+     },
+     {
+      "icon": "terminal",
+      "label": "set ua N"
+     },
+     {
+      "icon": "globe",
+      "label": "Outside term in"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**An example with invented numbers**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Invented numbers, the arithmetic",
+    "caption": "Invented numbers: 750 W gives a rise of 16.0 °C, 450 W gives 12.5, so UA = 300 / 3.5 = 86 W/°C.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "750 W: τ 30 h"
+     },
+     {
+      "icon": "chart",
+      "label": "Rise 16.0 °C"
+     },
+     {
+      "icon": "lightning",
+      "label": "450 W: rise 12.5"
+     },
+     {
+      "icon": "scale",
+      "label": "UA = 300 ÷ 3.5 = 86"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Invented example: the rise",
+    "caption": "The invented example's two rises: 16.0 °C at 750 W and 12.5 °C at 450 W.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "at 750 W",
+      "value": 16.0,
+      "note": "invented"
+     },
+     {
+      "label": "at 450 W",
+      "value": 12.5,
+      "note": "invented"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "`tools/hearth-house.py QUEUE` does all of this",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Adopts nothing",
+    "caption": "hearth-house.py fits and adopts nothing; it wants 48 fitted hours and watts at least 80 W apart, and the step is Paul's to order.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Fits the record"
+     },
+     {
+      "icon": "cross",
+      "label": "Adopts nothing"
+     },
+     {
+      "icon": "clock",
+      "label": "48 fitted hours"
+     },
+     {
+      "icon": "plug",
+      "label": "Watts 80 W apart"
+     },
+     {
+      "icon": "person",
+      "label": "The step: Paul's"
+     }
+    ]
+   }
+  ]
+ }
+]

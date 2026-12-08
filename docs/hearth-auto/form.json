@@ -1,0 +1,2089 @@
+{
+ "name": "hearth-auto",
+ "category": "the-house",
+ "series_title": "Holding the Room with the Fleet's Watts",
+ "one_line": "How a controller turns the room's thermometers, a target and the airport's air into one paused lane or powered-off machine at a time, and what one cooling evening says about the house.",
+ "prereqs": [
+  "hearth",
+  "fleet-orchestration"
+ ],
+ "keywords": [
+  "room temperature control",
+  "PI controller",
+  "feedforward",
+  "wake-on-LAN",
+  "Geiger counter thermometer",
+  "heat balance",
+  "UA value",
+  "fleet queue"
+ ],
+ "tldr": "A controller, tools/hearth.py, now sets how many watts the fleet should burn from the room's two thermometers, a target and SeaTac's air, and reaches it one paused lane or powered-off machine at a time; on the live fleet, in advise only, its first pass said to shed 446 W, and nothing was done. With the house's heating off, one evening shows the house loses more than 42 W for each degree.",
+ "question": "How can the fleet's watts be set to hold the room at a target, from the room's thermometers and SeaTac's air, without throwing work away or flapping machines on and off?",
+ "summary": "The controller, tools/hearth.py, reads the room from the thermometers in the two Geiger counters on saskatchewan (26.8 and 26.0 °C at 17:37, 0.8 °C apart, both inside a counter's case) and the outside air at SeaTac (KSEA, 9.0 °C). From a target it works out the watts the room wants, from a bias, a feedforward on the outside, a proportional term of 300 watts a degree and an integral of 25 watts a degree an hour, and closes the difference one step a pass on a ladder: lanes paused, then, behind a second switch, machines powered off, and back again by wake-on-LAN. It runs off, advise or act. Its proof passes sixty claims; in its simulated room the outside reading, once UA is known, held the third day within 0.53 °C, against 1.35 °C without it. On the live fleet it ran in advise only: the room at 26.4 °C against a target of 21.0 °C, the fleet at 704 W, 257 W wanted, 446 W to shed, beginning with columbia's CPU lanes, about 5 W. Nothing was done; act, wake-on-LAN and the CPU cap are untried. That evening, with the house's heating off, the room fell 0.24 °C an hour with the fleet at 749 W and 18.0 °C over the outside, so the house loses more than 42 watts a degree.",
+ "passes": [
+  {
+   "text": "Our computers are little heaters: all the power they use turns into warmth in the room. Until now nobody could tell how warm the room was. Now two Geiger counters on one computer each carry a tiny thermometer, and a helper program reads them, and the weather at the airport too. From the warmth we want, it works out how much heat the computers should make. If the room is too warm, it asks one computer at a time to stop taking new work. If the room is too cold, it lets them work again, and it could even wake a computer that is asleep. For now it only says what it would do and touches nothing. When the house's own heater was turned off, the room slowly cooled: the house lets heat out, and that can be measured.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The fleet as the room's heater",
+     "caption": "The big picture: the computers heat the room, two thermometers and the airport say how warm, and small steps keep it there.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Computers make heat"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Two thermometers read the room"
+      },
+      {
+       "icon": "globe",
+       "label": "The airport's air outside"
+      },
+      {
+       "icon": "scale",
+       "label": "Work out the watts"
+      },
+      {
+       "icon": "queue",
+       "label": "One small step"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Too warm, too cold",
+     "caption": "A second picture: too warm, a computer stops taking work; too cold, work resumes and a sleeping one is woken; for now, advice only.",
+     "panels": [
+      {
+       "icon": "flame",
+       "label": "Too warm: stop new work"
+      },
+      {
+       "icon": "snow",
+       "label": "Too cold: work again"
+      },
+      {
+       "icon": "power",
+       "label": "Still cold: wake one"
+      },
+      {
+       "icon": "eye",
+       "label": "For now: advise only"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Every watt a computer draws leaves it as heat, so the fleet's watts are a heater's output. The controller, tools/hearth.py, reads the room's two probes, the thermometers in two Geiger counters on saskatchewan, and the outside air at SeaTac airport from the National Weather Service. From a target it works out the watts the room wants, compares them with what the fleet draws, and takes one step on a ladder: a machine's CPU lanes take no new jobs, then its card's lane, then, only with a second switch on, the machine is powered off. A cold room goes the other way, with a wake-on-LAN packet for a machine that is off. It has three modes: off, advise and act. A proof passes sixty claims. On the live fleet, in advise, its first pass read 26.4 °C against 21.0 °C and said to shed 446 W, starting with columbia's CPU lanes. Nothing was done.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the controller, and for what",
+     "caption": "UML use cases, the outside: Paul, the room's probes, the weather service and the fleet, and what each uses the controller for.",
+     "system": "tools/hearth.py, the controller",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "probes",
+       "label": "the room's probes",
+       "side": "left"
+      },
+      {
+       "id": "ksea",
+       "label": "the weather service",
+       "side": "right"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "target",
+       "label": "Set target and mode"
+      },
+      {
+       "id": "power",
+       "label": "Turn the power switch on"
+      },
+      {
+       "id": "room",
+       "label": "Read the room"
+      },
+      {
+       "id": "outside",
+       "label": "Read SeaTac's air"
+      },
+      {
+       "id": "lanes",
+       "label": "Pause, resume lanes"
+      },
+      {
+       "id": "wake",
+       "label": "Power off, wake"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "target"
+      ],
+      [
+       "paul",
+       "power"
+      ],
+      [
+       "probes",
+       "room"
+      ],
+      [
+       "ksea",
+       "outside"
+      ],
+      [
+       "fleet",
+       "lanes"
+      ],
+      [
+       "fleet",
+       "wake"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "One pass of the controller",
+     "caption": "UML activity, one level in: a pass reads the room, works out the watts wanted, picks one rung, and acts only in act mode.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a pass",
+       "kind": "start"
+      },
+      {
+       "id": "read",
+       "label": "Read probes, outside, watts",
+       "kind": "action"
+      },
+      {
+       "id": "fresh",
+       "label": "A fresh room probe?",
+       "kind": "decision"
+      },
+      {
+       "id": "law",
+       "label": "Watts wanted, by the law",
+       "kind": "action"
+      },
+      {
+       "id": "rung",
+       "label": "Pick the next rung",
+       "kind": "action",
+       "sub": "one a pass"
+      },
+      {
+       "id": "mode",
+       "label": "Mode act?",
+       "kind": "decision"
+      },
+      {
+       "id": "do",
+       "label": "Pause or resume",
+       "kind": "action"
+      },
+      {
+       "id": "plan",
+       "label": "Write the plan",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "pass done",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "read"
+      },
+      {
+       "from": "read",
+       "to": "fresh"
+      },
+      {
+       "from": "fresh",
+       "to": "law",
+       "label": "yes"
+      },
+      {
+       "from": "fresh",
+       "to": "plan",
+       "label": "no: nothing"
+      },
+      {
+       "from": "law",
+       "to": "rung"
+      },
+      {
+       "from": "rung",
+       "to": "mode"
+      },
+      {
+       "from": "mode",
+       "to": "do",
+       "label": "act"
+      },
+      {
+       "from": "mode",
+       "to": "plan",
+       "label": "advise"
+      },
+      {
+       "from": "do",
+       "to": "plan"
+      },
+      {
+       "from": "plan",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The watts wanted are W = bias + UA × (target − outside) + Kp × e + Ki × (the integral of e over time), where e = target − room, bias starts at the fleet's watts, UA is the house's loss a degree, Kp = 300 watts a degree and Ki = 25 watts a degree an hour, an integral time Kp / Ki of twelve hours. The room is one lump of heat, C × (the rate T changes) = P + P0 − UA × (T − To), where C is the joules that warm it one degree, T the room, To the outside, P the fleet's watts and P0 every other watt; it settles with τ = C / UA. The cooling evening gives a floor, UA > P / (T − To) = 749 / 18.0 = 42 watts a degree. A step ΔP in the fleet's watts will give UA = ΔP / Δrise, where Δrise is the change in how far over the outside the room settles.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The controller's parts, and what each hands the next",
+     "caption": "UML components, two levels in: the probes, the weather, the controller, the queue and the screens, with the law written out.",
+     "parts": [
+      {
+       "id": "probes",
+       "label": "room probes",
+       "sub": "two counters"
+      },
+      {
+       "id": "tele",
+       "label": "telemetry",
+       "sub": "every 5 s"
+      },
+      {
+       "id": "ksea",
+       "label": "KSEA",
+       "sub": "api.weather.gov"
+      },
+      {
+       "id": "hearth",
+       "label": "hearth.py",
+       "sub": "the law, the ladder"
+      },
+      {
+       "id": "screens",
+       "label": "Orrery",
+       "sub": "two screens"
+      },
+      {
+       "id": "queue",
+       "label": "fleet-queue.py",
+       "sub": "pause, resume"
+      },
+      {
+       "id": "mach",
+       "label": "the machines",
+       "sub": "wake, power off"
+      }
+     ],
+     "links": [
+      {
+       "from": "probes",
+       "to": "tele",
+       "label": "°C"
+      },
+      {
+       "from": "tele",
+       "to": "hearth",
+       "label": "readings"
+      },
+      {
+       "from": "ksea",
+       "to": "hearth",
+       "label": "outside °C"
+      },
+      {
+       "from": "screens",
+       "to": "hearth",
+       "label": "target, mode"
+      },
+      {
+       "from": "hearth",
+       "to": "queue",
+       "label": "one step"
+      },
+      {
+       "from": "hearth",
+       "to": "mach",
+       "label": "packet, ssh"
+      }
+     ],
+     "formulas": [
+      [
+       "W = bias + UA(target − outside) + Kp·e + Ki∫e dt",
+       "the watts wanted; e = target − room"
+      ],
+      [
+       "Kp = 300 W/°C, Ki = 25 W/°C per hour",
+       "an integral time Kp/Ki of 12 hours"
+      ],
+      [
+       "|e| < 0.3 °C: no change",
+       "the deadband; the integral stands"
+      ]
+     ],
+     "system": "the fleet's heat, held"
+    },
+    {
+     "kind": "state",
+     "title": "A machine on the ladder, and the house's floor",
+     "caption": "UML states, the innermost level: a machine shed rung by rung when warm and given back when cold, with the heat balance beneath.",
+     "states": [
+      {
+       "id": "run",
+       "label": "all lanes run",
+       "initial": true
+      },
+      {
+       "id": "cpu",
+       "label": "CPU lanes paused"
+      },
+      {
+       "id": "card",
+       "label": "card paused too"
+      },
+      {
+       "id": "off",
+       "label": "powered off"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "run",
+       "to": "cpu",
+       "label": "warm"
+      },
+      {
+       "from": "cpu",
+       "to": "card",
+       "label": "warm"
+      },
+      {
+       "from": "card",
+       "to": "off",
+       "label": "switch on"
+      },
+      {
+       "from": "off",
+       "to": "run",
+       "label": "wake"
+      },
+      {
+       "from": "card",
+       "to": "cpu",
+       "label": "cold"
+      },
+      {
+       "from": "cpu",
+       "to": "run",
+       "label": "cold"
+      }
+     ],
+     "formulas": [
+      [
+       "C dT/dt = P + P0 − UA (T − To)",
+       "the room as one lump of heat"
+      ],
+      [
+       "τ = C / UA",
+       "the room's time constant"
+      ],
+      [
+       "UA > P/(T − To) = 749/18.0 = 42",
+       "the floor from one cooling evening, W/°C"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Three things were measured. The room: the two probes in saskatchewan's telemetry, a reading every five seconds, taken by the controller as the median of each probe's last five minutes. The outside: the latest observation at KSEA from the weather service, fetched at most every twenty minutes. The fleet's watts: a model of each box from its CPU energy counter and its card's draw. The proof, tools/hearth-check.sh, made its sixty claims on a scratch queue, twice; the live pass, the weather fetch and the look across the fleet were each run once on 16 November. For Section XI, tools/hearth-house.py rebuilt the record from the telemetry, a line each ten minutes, and the six hours from 15:30 to 20:30 were read hour by hour.",
+  "table": {
+   "head": [
+    "Measurement",
+    "Value",
+    "Section"
+   ],
+   "rows": [
+    [
+     "Room probes at 17:37",
+     "26.8 and 26.0 °C; mean 26.4 °C",
+     "III.A"
+    ],
+    [
+     "Outside, KSEA",
+     "9.0 °C, observed at 01:00 UTC on 17 November",
+     "III.B"
+    ],
+    [
+     "First live pass, advise",
+     "fleet 704 W, wanted 257 W, to shed 446 W",
+     "VIII"
+    ],
+    [
+     "The proof",
+     "sixty claims, PASSED",
+     "VII"
+    ],
+    [
+     "Simulated room, third day",
+     "within 0.53 °C with the feedforward, 1.35 °C without",
+     "VII"
+    ],
+    [
+     "Room, 15:30 to 20:30",
+     "26.50 to 25.98 °C; falling 0.24 °C an hour over the last two hours",
+     "XI.C"
+    ],
+    [
+     "Fleet over those hours",
+     "743 to 756 W; 749 W at 20:30",
+     "XI.C"
+    ],
+    [
+     "UA, from one evening",
+     "more than 42 watts a degree",
+     "XI.C"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "title": "The room, 15:30 to 20:30 on 16 November",
+    "caption": "Test data: the room held near twenty-six and a half degrees until about half past six, then fell, with the fleet near 749 watts.",
+    "x_label": "minutes after 15:30",
+    "y_label": "room, °C",
+    "series": [
+     {
+      "label": "room °C",
+      "points": [
+       [
+        0,
+        26.5
+       ],
+       [
+        60,
+        26.48
+       ],
+       [
+        120,
+        26.43
+       ],
+       [
+        180,
+        26.45
+       ],
+       [
+        240,
+        26.2
+       ],
+       [
+        300,
+        25.98
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Simulated room: the third day's error",
+    "caption": "Simulation: how close the simulated room stayed to its target on the third day, in four cases; the outside reading halves the error.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "time constant 6 h",
+      "value": 0.45,
+      "note": "5 changes that day"
+     },
+     {
+      "label": "time constant 24 h",
+      "value": 0.17,
+      "note": "0 changes"
+     },
+     {
+      "label": "6 h, outside swinging, UA 125",
+      "value": 0.53,
+      "note": "14 changes"
+     },
+     {
+      "label": "the same, no feedforward",
+      "value": 1.35,
+      "note": "12 changes"
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T1 is a replay of the measured numbers in Section XI.C's table, the room's column, drawn against minutes after 15:30. Fig. T2 draws the report's own simulation again: the proof ran a first-order room, of the form of equation (1), at 0.008 degrees a watt (a loss of 125 watts a degree), the outside at 14 °C, begun at 24 °C with the fleet at 1,220 W, under the law for three days, and each bar is how close the third day stayed to 21 °C in one case of Section VII's table: 0.45 °C with a 6-hour time constant, 0.17 °C with 24 hours, 0.53 °C with the outside swinging 10 to 18 °C and UA set to 125, and 1.35 °C for the same without the feedforward. The simulated room has no delay, an ideal thermometer, and watts that fall the moment a lane is paused; the house has none of those."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four questions",
+     "caption": "The big picture of Section I: how many watts, how to reach them gently, what the outside adds, and what stays with a person.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "Room and target: how many watts?"
+      },
+      {
+       "icon": "loop",
+       "label": "Reach it without flapping"
+      },
+      {
+       "icon": "globe",
+       "label": "What the outside adds"
+      },
+      {
+       "icon": "person",
+       "label": "What stays with a person"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Where each question is answered",
+     "caption": "UML activity: the questions answered in the report's order, from the probes and the outside to the law, the ladder and the two screens.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the questions",
+       "kind": "start"
+      },
+      {
+       "id": "probes",
+       "label": "The probes and the outside",
+       "kind": "action",
+       "sub": "Section III"
+      },
+      {
+       "id": "law",
+       "label": "The law",
+       "kind": "action",
+       "sub": "Section IV"
+      },
+      {
+       "id": "ladder",
+       "label": "The ladder",
+       "kind": "action",
+       "sub": "Section V"
+      },
+      {
+       "id": "screens",
+       "label": "The two screens",
+       "kind": "action",
+       "sub": "Section VI"
+      },
+      {
+       "id": "e",
+       "label": "the proof",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "probes"
+      },
+      {
+       "from": "probes",
+       "to": "law"
+      },
+      {
+       "from": "law",
+       "to": "ladder"
+      },
+      {
+       "from": "ladder",
+       "to": "screens"
+      },
+      {
+       "from": "screens",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. What the reader needs",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A machine is a heater",
+     "caption": "The big picture of Section II: every watt a machine draws leaves it as heat, so the fleet's wall watts are the heater's output.",
+     "panels": [
+      {
+       "icon": "plug",
+       "label": "Watts in at the wall"
+      },
+      {
+       "icon": "computer",
+       "label": "A machine at work"
+      },
+      {
+       "icon": "flame",
+       "label": "All of it leaves as heat"
+      },
+      {
+       "icon": "house",
+       "label": "The room is warmed"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The words the report uses",
+     "caption": "UML components of the vocabulary: a machine runs lanes, each lane is a rung, and the house loses heat by its UA.",
+     "parts": [
+      {
+       "id": "mach",
+       "label": "machine",
+       "sub": "a heater"
+      },
+      {
+       "id": "lane",
+       "label": "lane",
+       "sub": "CPU or card"
+      },
+      {
+       "id": "ladder",
+       "label": "ladder",
+       "sub": "steps, least first"
+      },
+      {
+       "id": "house",
+       "label": "house",
+       "sub": "loses UA a degree"
+      },
+      {
+       "id": "probe",
+       "label": "probe",
+       "sub": "name, place, role"
+      }
+     ],
+     "links": [
+      {
+       "from": "mach",
+       "to": "lane",
+       "label": "runs"
+      },
+      {
+       "from": "lane",
+       "to": "ladder",
+       "label": "each a rung"
+      },
+      {
+       "from": "mach",
+       "to": "house",
+       "label": "watts as heat"
+      },
+      {
+       "from": "house",
+       "to": "probe",
+       "label": "read as room"
+      }
+     ],
+     "system": "what the reader needs"
+    }
+   ]
+  },
+  {
+   "heading": "III. The probes",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where the probes come from",
+     "caption": "UML components of Section III: two counters' thermometers through radbeeper and the telemetry, and SeaTac's air from the weather service.",
+     "parts": [
+      {
+       "id": "c1",
+       "label": "GMC-320 Re 4.26",
+       "sub": "room.rad7F7E.c"
+      },
+      {
+       "id": "c2",
+       "label": "GMC-320+V4 Re 4.83",
+       "sub": "room.radC2EA.c"
+      },
+      {
+       "id": "rb",
+       "label": "radbeeper",
+       "sub": "on saskatchewan"
+      },
+      {
+       "id": "tele",
+       "label": "telemetry",
+       "sub": "every 5 s"
+      },
+      {
+       "id": "ksea",
+       "label": "KSEA",
+       "sub": "outside.ksea.c"
+      },
+      {
+       "id": "hearth",
+       "label": "hearth.py",
+       "sub": "the controller"
+      }
+     ],
+     "links": [
+      {
+       "from": "c1",
+       "to": "rb",
+       "label": "°C"
+      },
+      {
+       "from": "c2",
+       "to": "rb",
+       "label": "°C"
+      },
+      {
+       "from": "rb",
+       "to": "tele",
+       "label": "room probes"
+      },
+      {
+       "from": "tele",
+       "to": "hearth",
+       "label": "readings"
+      },
+      {
+       "from": "ksea",
+       "to": "hearth",
+       "label": "at most every 20 min"
+      }
+     ],
+     "system": "the probes"
+    },
+    {
+     "kind": "story",
+     "title": "Three kinds of probe",
+     "caption": "The big picture of the probes: the room from two counters, the outside from the airport, and a search of the fleet for more.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "Room: two counters"
+      },
+      {
+       "icon": "globe",
+       "label": "Outside: SeaTac's air"
+      },
+      {
+       "icon": "search",
+       "label": "More: search the fleet"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Room",
+   "after": "A probe is not believed one sample at a time.",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A probe's states",
+     "caption": "UML states: a probe is fresh, suspect when its median jumps more than three degrees, or stale after ten minutes unheard.",
+     "states": [
+      {
+       "id": "fresh",
+       "label": "fresh",
+       "initial": true
+      },
+      {
+       "id": "suspect",
+       "label": "suspect: left out"
+      },
+      {
+       "id": "stale",
+       "label": "stale"
+      },
+      {
+       "id": "none",
+       "label": "no fresh room probe: nothing done",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "fresh",
+       "to": "suspect",
+       "label": "jump over 3 °C in 5 min"
+      },
+      {
+       "from": "suspect",
+       "to": "fresh",
+       "label": "steady again"
+      },
+      {
+       "from": "fresh",
+       "to": "stale",
+       "label": "10 min unheard"
+      },
+      {
+       "from": "stale",
+       "to": "fresh",
+       "label": "heard again"
+      },
+      {
+       "from": "stale",
+       "to": "none",
+       "label": "all stale"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Outside",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Fetching SeaTac's air",
+     "caption": "UML sequence: the controller asks the weather service for SeaTac's latest observation, at most every twenty minutes, and keeps it in a small log.",
+     "lifelines": [
+      {
+       "id": "hearth",
+       "label": "hearth.py"
+      },
+      {
+       "id": "nws",
+       "label": "weather service"
+      },
+      {
+       "id": "log",
+       "label": "small log"
+      }
+     ],
+     "messages": [
+      {
+       "from": "hearth",
+       "to": "nws",
+       "label": "latest observation, KSEA"
+      },
+      {
+       "from": "nws",
+       "to": "hearth",
+       "label": "9.0 °C, 01:00 UTC 17 Nov",
+       "reply": true
+      },
+      {
+       "from": "hearth",
+       "to": "log",
+       "label": "keep it"
+      },
+      {
+       "from": "hearth",
+       "to": "nws",
+       "label": "again, at most every 20 min"
+      },
+      {
+       "from": "log",
+       "to": "hearth",
+       "label": "stale after 2 h or a failed fetch",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Finding more",
+   "after": "A GMC-300, 500 or 600",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Counters found on 16 November",
+     "caption": "Test data: saskatchewan holds the fleet's two counters; four machines have none, and bosporus and jaguaribe were off.",
+     "unit": "counters",
+     "bars": [
+      {
+       "label": "saskatchewan",
+       "value": 2,
+       "note": "both with thermometers"
+      },
+      {
+       "label": "columbia",
+       "value": 0
+      },
+      {
+       "label": "calber",
+       "value": 0
+      },
+      {
+       "label": "boburner",
+       "value": 0
+      },
+      {
+       "label": "whitewolf",
+       "value": 0
+      },
+      {
+       "label": "bosporus, jaguaribe",
+       "value": 0,
+       "note": "not reached: off"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. The law",
+   "after": "The gains are slow on purpose.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The law's four terms",
+     "caption": "UML components of the law: a bias, a feedforward on the outside, a proportional and an integral term, summed into the watts wanted.",
+     "parts": [
+      {
+       "id": "bias",
+       "label": "bias",
+       "sub": "fleet's watts"
+      },
+      {
+       "id": "ff",
+       "label": "feedforward",
+       "sub": "on the outside"
+      },
+      {
+       "id": "p",
+       "label": "proportional",
+       "sub": "Kp × e"
+      },
+      {
+       "id": "i",
+       "label": "integral",
+       "sub": "Ki × ∫e dt"
+      },
+      {
+       "id": "w",
+       "label": "W",
+       "sub": "the watts wanted"
+      }
+     ],
+     "links": [
+      {
+       "from": "bias",
+       "to": "w"
+      },
+      {
+       "from": "ff",
+       "to": "w"
+      },
+      {
+       "from": "p",
+       "to": "w"
+      },
+      {
+       "from": "i",
+       "to": "w"
+      }
+     ],
+     "formulas": [
+      [
+       "W = bias + UA(target − outside) + Kp·e + Ki∫e dt",
+       "the watts wanted"
+      ],
+      [
+       "e = target − room",
+       "the error, in degrees"
+      ],
+      [
+       "Kp / Ki = 300 / 25 = 12 h",
+       "the integral time"
+      ]
+     ],
+     "system": "the law"
+    },
+    {
+     "kind": "story",
+     "title": "Slow on purpose",
+     "caption": "Why the gains are slow: the room's time constant is not measured, and a controller faster than what it controls oscillates.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Room's time constant unknown"
+      },
+      {
+       "icon": "loop",
+       "label": "Too fast: it oscillates"
+      },
+      {
+       "icon": "eye",
+       "label": "No derivative: mostly noise"
+      },
+      {
+       "icon": "target",
+       "label": "Deadband 0.3 °C"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The ladder",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The ladder's lane rungs at 17:44",
+     "caption": "Test data: what each lane rung would shed at 17:44, from columbia's five watts to calber's card at one hundred fifty-one.",
+     "unit": "W",
+     "bars": [
+      {
+       "label": "columbia CPU lanes",
+       "value": 5
+      },
+      {
+       "label": "boburner CPU lanes",
+       "value": 64
+      },
+      {
+       "label": "calber CPU lanes",
+       "value": 67
+      },
+      {
+       "label": "whitewolf CPU lanes",
+       "value": 72
+      },
+      {
+       "label": "boburner card's lane",
+       "value": 0,
+       "note": "waits for its CPU lanes"
+      },
+      {
+       "label": "whitewolf card's lane",
+       "value": 37,
+       "note": "waits"
+      },
+      {
+       "label": "calber card's lane",
+       "value": 151,
+       "note": "waits"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A rung's states",
+     "caption": "UML states of one rung: waiting for the rungs before it, open, taken one step a pass, and given back when cold.",
+     "states": [
+      {
+       "id": "waits",
+       "label": "waits",
+       "initial": true
+      },
+      {
+       "id": "open",
+       "label": "open"
+      },
+      {
+       "id": "taken",
+       "label": "taken"
+      },
+      {
+       "id": "na",
+       "label": "not allowed: power switch off"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "waits",
+       "to": "open",
+       "label": "CPU lanes taken"
+      },
+      {
+       "from": "open",
+       "to": "taken",
+       "label": "one step a pass"
+      },
+      {
+       "from": "taken",
+       "to": "open",
+       "label": "cold: given back"
+      },
+      {
+       "from": "open",
+       "to": "na",
+       "label": "a power rung"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The two screens",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What Paul does on the two screens",
+     "caption": "UML use cases: Paul sets the target and mode on the Heat screen and switches regulation on the Fleet screen.",
+     "system": "Orrery's two screens",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "target",
+       "label": "Set the target (Heat)"
+      },
+      {
+       "id": "mode",
+       "label": "Off, advise, act (Heat)"
+      },
+      {
+       "id": "fleet",
+       "label": "Off or advise (Fleet)"
+      },
+      {
+       "id": "read",
+       "label": "Read the plan, ladder"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "target"
+      ],
+      [
+       "paul",
+       "mode"
+      ],
+      [
+       "paul",
+       "fleet"
+      ],
+      [
+       "paul",
+       "read"
+      ]
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Four things pass, and no others",
+     "caption": "UML components: the two screens reach the controller through the queue's hearth verb, which passes four things and no others.",
+     "parts": [
+      {
+       "id": "heat",
+       "label": "Heat screen",
+       "sub": "the Hearth panel"
+      },
+      {
+       "id": "fleet",
+       "label": "Fleet page",
+       "sub": "one button"
+      },
+      {
+       "id": "verb",
+       "label": "the hearth verb",
+       "sub": "the queue's"
+      },
+      {
+       "id": "hearth",
+       "label": "hearth.py",
+       "sub": "the controller"
+      },
+      {
+       "id": "hidden",
+       "label": "power, gains, probes",
+       "sub": "no button"
+      }
+     ],
+     "links": [
+      {
+       "from": "heat",
+       "to": "verb",
+       "label": "target, mode"
+      },
+      {
+       "from": "fleet",
+       "to": "verb",
+       "label": "mode"
+      },
+      {
+       "from": "verb",
+       "to": "hearth",
+       "label": "four things"
+      },
+      {
+       "from": "hidden",
+       "to": "hearth",
+       "label": "its own commands"
+      }
+     ],
+     "system": "from a button to the controller"
+    }
+   ]
+  },
+  {
+   "heading": "A. The Heat screen: the Hearth panel",
+   "after": "A plan older than three passes",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The Hearth panel, from the top",
+     "caption": "The Hearth panel from the top: the target, the mode, the power switch, the room and its balance, then the ladder and the plan.",
+     "panels": [
+      {
+       "icon": "thermometer",
+       "label": "Target in °C and °F"
+      },
+      {
+       "icon": "gear",
+       "label": "Mode: off, advise, act"
+      },
+      {
+       "icon": "lock",
+       "label": "Power switch: no button"
+      },
+      {
+       "icon": "scale",
+       "label": "Room and balance"
+      },
+      {
+       "icon": "list",
+       "label": "Ladder and plan"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The Fleet page: the switch",
+   "after": "On the Queue's Fleet page",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One line on the Fleet page",
+     "caption": "The Fleet page's one line: the mode, room, target and watts, a button for off or advise, and act only on the Heat screen.",
+     "panels": [
+      {
+       "icon": "queue",
+       "label": "Mode, room, target, watts"
+      },
+      {
+       "icon": "power",
+       "label": "Off, or on to advise"
+      },
+      {
+       "icon": "flame",
+       "label": "Act: Heat screen only"
+      },
+      {
+       "icon": "list",
+       "label": "Same in the Fleet menu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. What the proof shows",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The proof's parts",
+     "caption": "UML components of the proof: a scratch queue, made-up telemetry and a stand-in command drive the controller through sixty claims.",
+     "parts": [
+      {
+       "id": "scratch",
+       "label": "scratch queue",
+       "sub": "its own files"
+      },
+      {
+       "id": "tele",
+       "label": "made-up telemetry",
+       "sub": "the room, the watts"
+      },
+      {
+       "id": "hearth",
+       "label": "hearth.py",
+       "sub": "the controller"
+      },
+      {
+       "id": "stand",
+       "label": "stand-in command",
+       "sub": "for the queue's"
+      },
+      {
+       "id": "claims",
+       "label": "sixty claims",
+       "sub": "PASSED"
+      },
+      {
+       "id": "live",
+       "label": "live queue",
+       "sub": "not written"
+      }
+     ],
+     "links": [
+      {
+       "from": "tele",
+       "to": "hearth",
+       "label": "readings"
+      },
+      {
+       "from": "scratch",
+       "to": "hearth",
+       "label": "state"
+      },
+      {
+       "from": "hearth",
+       "to": "stand",
+       "label": "steps"
+      },
+      {
+       "from": "stand",
+       "to": "claims",
+       "label": "checked"
+      },
+      {
+       "from": "live",
+       "to": "claims",
+       "label": "untouched"
+      }
+     ],
+     "system": "tools/hearth-check.sh"
+    },
+    {
+     "kind": "bars",
+     "title": "A warm room, shed in order",
+     "caption": "Test data from the proof: in a warm room the scratch fleet was shed in order, from 1,220 watts to 232.",
+     "unit": "W",
+     "bars": [
+      {
+       "label": "scratch fleet, before",
+       "value": 1220
+      },
+      {
+       "label": "after shedding",
+       "value": 232,
+       "note": "one a pass, dwell kept"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. The first pass on the live fleet",
+   "after": "The figures in this account are cut",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The first pass, 17:37",
+     "caption": "Test data: the fleet drew 704 watts, the plan wanted 257, and 446 were to be shed, by the panel's rounding.",
+     "unit": "W",
+     "bars": [
+      {
+       "label": "the fleet draws",
+       "value": 704
+      },
+      {
+       "label": "wanted",
+       "value": 257,
+       "note": "258 on the panel"
+      },
+      {
+       "label": "to shed",
+       "value": 446,
+       "note": "704 less 258"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The first step it named",
+     "caption": "The first step the live pass named: columbia's CPU lanes, about five watts, and in advise, nothing was done.",
+     "panels": [
+      {
+       "icon": "server",
+       "label": "columbia's CPU lanes"
+      },
+      {
+       "icon": "lightning",
+       "label": "About 5 W"
+      },
+      {
+       "icon": "terminal",
+       "label": "machine columbia pause"
+      },
+      {
+       "icon": "eye",
+       "label": "Advise: nothing done"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Method",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How the controller was made and checked",
+     "caption": "UML activity of the method: written and proved on a scratch queue, the check run twice, the live fleet read once and never commanded.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "written",
+       "kind": "start"
+      },
+      {
+       "id": "proof",
+       "label": "Proved on a scratch queue",
+       "kind": "action"
+      },
+      {
+       "id": "twice",
+       "label": "Check run twice",
+       "kind": "action"
+      },
+      {
+       "id": "live",
+       "label": "Live pass, weather, fleet look",
+       "kind": "action",
+       "sub": "once each"
+      },
+      {
+       "id": "screens",
+       "label": "Screens as pictures",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "never commanded",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "proof"
+      },
+      {
+       "from": "proof",
+       "to": "twice"
+      },
+      {
+       "from": "twice",
+       "to": "live"
+      },
+      {
+       "from": "live",
+       "to": "screens"
+      },
+      {
+       "from": "screens",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Read, never commanded",
+     "caption": "The live queue was read and never commanded, and the screens were checked as pictures, not used.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Live queue read"
+      },
+      {
+       "icon": "cross",
+       "label": "Never commanded"
+      },
+      {
+       "icon": "camera",
+       "label": "Screens as pictures"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. What is not done",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Untried",
+     "caption": "What is not done: act never run on the real queue, wake-on-LAN untried, the root recipes not run, and no schedule.",
+     "panels": [
+      {
+       "icon": "power",
+       "label": "Act never run"
+      },
+      {
+       "icon": "network",
+       "label": "Wake-on-LAN untried"
+      },
+      {
+       "icon": "key",
+       "label": "Root recipes not run"
+      },
+      {
+       "icon": "clock",
+       "label": "Not scheduled"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Where the controller stands",
+     "caption": "UML states: the controller written, proved on a scratch queue, run in advise on the live fleet, not yet in act or scheduled.",
+     "states": [
+      {
+       "id": "written",
+       "label": "written",
+       "initial": true
+      },
+      {
+       "id": "proved",
+       "label": "proved: sixty claims"
+      },
+      {
+       "id": "advise",
+       "label": "advise on the live fleet"
+      },
+      {
+       "id": "act",
+       "label": "act: never run"
+      },
+      {
+       "id": "sched",
+       "label": "scheduled: not added",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "written",
+       "to": "proved"
+      },
+      {
+       "from": "proved",
+       "to": "advise"
+      },
+      {
+       "from": "advise",
+       "to": "act"
+      },
+      {
+       "from": "act",
+       "to": "sched"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. What the house loses, and how it will be measured",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The heating off",
+     "caption": "The big picture of Section XI: with the house's heating off, the fleet is the known heat, and a cooling room bounds the loss.",
+     "panels": [
+      {
+       "icon": "house",
+       "label": "House heating off"
+      },
+      {
+       "icon": "computer",
+       "label": "The fleet: known heat"
+      },
+      {
+       "icon": "snow",
+       "label": "Room cools at 749 W"
+      },
+      {
+       "icon": "scale",
+       "label": "UA > 42 W/°C"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "How the house will be measured",
+     "caption": "UML activity: two level days give the time constant and the rise, a step in the watts gives UA, and UA sets the gains.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "heating off",
+       "kind": "start"
+      },
+      {
+       "id": "level",
+       "label": "Two days, fleet left alone",
+       "kind": "action"
+      },
+      {
+       "id": "fit1",
+       "label": "Fit: τ and the rise",
+       "kind": "action"
+      },
+      {
+       "id": "step",
+       "label": "Step the fleet by ΔP",
+       "kind": "action",
+       "sub": "about a day"
+      },
+      {
+       "id": "fit2",
+       "label": "UA = ΔP / Δrise",
+       "kind": "action"
+      },
+      {
+       "id": "gains",
+       "label": "Kp = UA, Ki = UA / τ",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "set ua N",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "level"
+      },
+      {
+       "from": "level",
+       "to": "fit1"
+      },
+      {
+       "from": "fit1",
+       "to": "step"
+      },
+      {
+       "from": "step",
+       "to": "fit2"
+      },
+      {
+       "from": "fit2",
+       "to": "gains"
+      },
+      {
+       "from": "gains",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. The balance",
+   "after": "T_ss = To + (P + P0) / UA",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The room as one lump of heat",
+     "caption": "UML components of the balance: the fleet's watts and every other watt warm one store, which loses heat to the outside.",
+     "parts": [
+      {
+       "id": "p",
+       "label": "fleet P",
+       "sub": "watts"
+      },
+      {
+       "id": "p0",
+       "label": "other P0",
+       "sub": "every other watt"
+      },
+      {
+       "id": "c",
+       "label": "the room's store C",
+       "sub": "joules a degree"
+      },
+      {
+       "id": "loss",
+       "label": "loss",
+       "sub": "UA (T − To)"
+      },
+      {
+       "id": "t",
+       "label": "room T",
+       "sub": "°C"
+      }
+     ],
+     "links": [
+      {
+       "from": "p",
+       "to": "c",
+       "label": "heat in"
+      },
+      {
+       "from": "p0",
+       "to": "c",
+       "label": "heat in"
+      },
+      {
+       "from": "c",
+       "to": "loss",
+       "label": "heat out"
+      },
+      {
+       "from": "c",
+       "to": "t",
+       "label": "warms"
+      }
+     ],
+     "formulas": [
+      [
+       "C dT/dt = P + P0 − UA (T − To)",
+       "(1) the balance"
+      ],
+      [
+       "T_ss = To + (P + P0) / UA",
+       "(2) where the room settles"
+      ],
+      [
+       "τ = C / UA",
+       "(3) how fast it gets there"
+      ]
+     ],
+     "system": "equation (1)"
+    }
+   ]
+  },
+  {
+   "heading": "B. Is the data there",
+   "after": "All three are recorded",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The three records",
+     "caption": "UML components: the room, the fleet's watts and the outside are all recorded, and the fit rebuilds one line each ten minutes.",
+     "parts": [
+      {
+       "id": "t",
+       "label": "room T",
+       "sub": "5 s; 30 s"
+      },
+      {
+       "id": "p",
+       "label": "fleet P",
+       "sub": "5 s, power.json"
+      },
+      {
+       "id": "to",
+       "label": "outside To",
+       "sub": "KSEA, hourly"
+      },
+      {
+       "id": "hh",
+       "label": "hearth-house.py",
+       "sub": "a line each 10 min"
+      },
+      {
+       "id": "fit",
+       "label": "the fit",
+       "sub": "equation (5)"
+      }
+     ],
+     "links": [
+      {
+       "from": "t",
+       "to": "hh"
+      },
+      {
+       "from": "p",
+       "to": "hh"
+      },
+      {
+       "from": "to",
+       "to": "hh",
+       "label": "kept a week"
+      },
+      {
+       "from": "hh",
+       "to": "fit",
+       "label": "the record"
+      }
+     ],
+     "system": "the record"
+    }
+   ]
+  },
+  {
+   "heading": "C. What six hours give",
+   "after": "That is a floor.",
+   "diagrams": [
+    {
+     "kind": "line",
+     "title": "Room over outside, 15:30 to 20:30",
+     "caption": "Test data: the room's height over the outside grew from about sixteen degrees to eighteen as the evening cooled.",
+     "x_label": "minutes after 15:30",
+     "y_label": "room over outside, °C",
+     "series": [
+      {
+       "label": "room − outside",
+       "points": [
+        [
+         0,
+         15.7
+        ],
+        [
+         60,
+         16.7
+        ],
+        [
+         120,
+         17.5
+        ],
+        [
+         180,
+         17.9
+        ],
+        [
+         240,
+         18.4
+        ],
+        [
+         300,
+         18.0
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. What the days will give",
+   "after": "By (2) that rise is how far",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Two days, then a step",
+     "caption": "UML sequence: two days with the fleet left alone, then a step in its watts ordered by Paul, and the fit's figures in turn.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "fleet",
+       "label": "the fleet"
+      },
+      {
+       "id": "fit",
+       "label": "hearth-house.py"
+      },
+      {
+       "id": "hearth",
+       "label": "hearth.py"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "fleet",
+       "label": "two days, left alone"
+      },
+      {
+       "from": "fleet",
+       "to": "fit",
+       "label": "P, T, To each 10 min"
+      },
+      {
+       "from": "fit",
+       "to": "paul",
+       "label": "τ and the rise; not UA",
+       "reply": true
+      },
+      {
+       "from": "paul",
+       "to": "fleet",
+       "label": "step by ΔP, about a day"
+      },
+      {
+       "from": "fleet",
+       "to": "fit",
+       "label": "the new rise"
+      },
+      {
+       "from": "fit",
+       "to": "paul",
+       "label": "UA, P0, C",
+       "reply": true
+      },
+      {
+       "from": "paul",
+       "to": "hearth",
+       "label": "set ua N"
+      }
+     ],
+     "formulas": [
+      [
+       "dT/dt = a P + b (T − To) + c",
+       "(5) a line in three recorded things"
+      ],
+      [
+       "UA = ΔP / Δrise",
+       "(8) from the step"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. What will be wrong with it",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Five ways the fit will be wrong",
+     "caption": "Five ways the fit will be wrong: modeled watts, other heat that moves, warm walls, probes in cases, and an airport for a wall.",
+     "panels": [
+      {
+       "icon": "plug",
+       "label": "Watts are a model"
+      },
+      {
+       "icon": "sun",
+       "label": "P0 moves by day"
+      },
+      {
+       "icon": "house",
+       "label": "Walls give heat back"
+      },
+      {
+       "icon": "thermometer",
+       "label": "Probes inside cases"
+      },
+      {
+       "icon": "globe",
+       "label": "Airport, not the wall"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "Without the power switch the whole range the controller can shed is about 500 W.",
+   "note": "Section V's lane rungs add to 447 W at 17:37 (6 + 66 + 67 + 80 W for the CPU lanes and 61 + 69 + 98 W for the cards), which is the 704 W less 257 W the plan was held at in the account above; at 17:44 they add to 396 W (5 + 64 + 67 + 72 + 0 + 37 + 151). The range was under 450 W, not about 500 W."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "It has never acted on a real machine.",
+   "done": "what is built, and what is untried",
+   "next": "the evening the house's heating went off",
+   "icon": "house"
+  },
+  {
+   "after": "**A lane** is one stream of jobs",
+   "done": "a heater, a probe and a lane",
+   "next": "the ladder, and the house's loss",
+   "icon": "list"
+  },
+  {
+   "after": "Both are inside a counter's case",
+   "done": "the two room probes",
+   "next": "how a probe is believed",
+   "icon": "search"
+  },
+  {
+   "after": "`tools/fleet-probes.py` looks at every fleet machine",
+   "done": "how the machines are searched",
+   "next": "what the search found",
+   "icon": "usb"
+  },
+  {
+   "after": "Three details keep it honest.",
+   "done": "the law and its three safeguards",
+   "next": "UA from the record",
+   "icon": "scale"
+  },
+  {
+   "after": "**What is never touched.**",
+   "done": "the rungs, their pace, and what is spared",
+   "next": "powering off and waking",
+   "icon": "power"
+  },
+  {
+   "after": "**CPU throttling.**",
+   "done": "power, waking and throttling",
+   "next": "when every rung is used",
+   "icon": "server"
+  },
+  {
+   "after": "A plan older than three passes",
+   "done": "the live panel, top to bottom",
+   "next": "a made-up plan, in act",
+   "icon": "camera"
+  },
+  {
+   "after": "The figures in this account are cut",
+   "done": "the first live pass, in advise",
+   "next": "four things worth a decision",
+   "icon": "flag"
+  },
+  {
+   "after": "That is a floor.",
+   "done": "a floor of 42 watts a degree",
+   "next": "why the fleet's two figures differ",
+   "icon": "plug"
+  },
+  {
+   "after": "By (2) that rise is how far",
+   "done": "two level days give tau and the rise",
+   "next": "a step in the fleet's watts gives UA",
+   "icon": "lightning"
+  },
+  {
+   "after": "and `set ua N` brings the outside term",
+   "done": "the gains from UA and tau",
+   "next": "the arithmetic, with invented numbers",
+   "icon": "dice"
+  },
+  {
+   "after": "- **The watts are a model.**",
+   "done": "five ways the fit will be wrong",
+   "next": "what the tool does, and adopts",
+   "icon": "wrench"
+  }
+ ],
+ "update": "Later work changed much of this. On 17 November a step of 428 W gave the house's first heat capacity, 3.4 to 4.9 megajoules a degree (*The Room Turns*, 17 November 2026). *Keeping the Room* (18 November 2026) reports that since 16:44 on 17 November Orrery has held the room by itself at 80 °F, in act, under a new law, the hold, which replaces this report's ladder while it is in force, and that it powers machines off and wakes them: calber, bosporus and jaguaribe were proved to wake by the packet. The house fit of 27 November gave UA 63 watts a degree, C 6.25 megajoules a degree, P0 154 W plus the sun and τ 27.5 hours, which the hold adopts daily, and moved the outside air from SeaTac to Boeing Field, KBFI (*The House, Measured*, 27 November 2026). On 6 December, after *The Soak*, Paul had the hold's heat capacity for its slope term set to 10 megajoules a degree (docs/plan.md, HT9). Section VII's proof now fails on the committed code, because it still expects SeaTac's probe (docs/plan.md, HT11), and docs/hearth-measure-plan.md, named above, was folded into docs/plan.md and removed on 4 December."
+}
