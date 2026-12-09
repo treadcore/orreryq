@@ -77,7 +77,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-02 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | given | 43:39 | nm2; tables bf_emma; figures expr-voice-5-m |
 | 2026-11-01 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | given | being made |  |
 | 2026-11-01 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | given | being made |  |
-| 2026-11-01 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | given | being made |  |
+| 2026-11-01 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | given | being made | sf1; tables am_michael; figures expr-voice-2-f |
 | 2026-11-01 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | given | 38:07 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-11-01 | [A Stale Dial, Measured and Refused](fortify-lab-report.html) | The brain | given | 1:01:49 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-11-01 | [The Double Report: the Road to the Game](double-lab-report.html) | The fleet | given | 3:08:18 | sf1; tables am_michael; figures expr-voice-2-f |

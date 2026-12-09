@@ -2303,6 +2303,18 @@
   "ready": true
  },
  "storage-options": {
+  "check": null,
+  "film": null,
+  "film_before": {
+   "made": "2026-12-09 01:25",
+   "mb": 88.7,
+   "path": "output/youtube/storage-options/storage-options-read-along.mp4",
+   "render_s": 474,
+   "said": "/Users/user/code/orrery/output/youtube/storage-options/storage-options-read-along.mp4: 34:18, 24 films played, 86616 KB (the page 36188 px, 180 words a minute, read by tinyvoca:nm2 (tables kokoro:bf_emma, figures kitten:expr-voice-5-m): 118 blocks spoken, latest 0.00s late)",
+   "seconds": 2059.7
+  },
+  "film_error": null,
+  "hear": null,
   "lines": {
    "blocks": 80,
    "films": 24,
@@ -2318,10 +2330,10 @@
    "blocks": 45,
    "films": 20,
    "spoken": 44,
-   "words": 2576
+   "words": 2612
   },
   "page": "orrery/docs/terrain-lab-report.html",
-  "page_built": "2026-12-07 22:59",
+  "page_built": "2026-12-09 01:27",
   "ready": true
  },
  "tests": {
