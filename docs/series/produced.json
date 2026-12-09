@@ -2379,8 +2379,19 @@
   "ready": true
  },
  "tests": {
-  "check": null,
-  "film": null,
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/tests/tests-sheet.png",
+   "text": "tests-read-along.mp4: ok\n        79:12, 1280x720 at 15 frames a second, h264 yuv420p, 184.4 MB, 310 kbit/s\n        contact sheet, a frame every 158.4 s: /Users/user/code/orrery/output/youtube/tests/tests-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-09 02:40",
+   "mb": 184.4,
+   "path": "output/youtube/tests/tests-read-along.mp4",
+   "render_s": 840,
+   "said": "/Users/user/code/orrery/output/youtube/tests/tests-read-along.mp4: 79:11, 26 films played, 180103 KB (the page 71272 px, 180 words a minute, read by kokoro:bm_george (tables kokoro:af_bella, figures tinyvoca:sm3): 309 blocks spoken, latest 0.00s late)",
+   "seconds": 4752.8
+  },
   "film_before": {
    "made": "2026-12-09 02:09",
    "mb": 184.9,
@@ -2390,7 +2401,11 @@
    "seconds": 4755.5
   },
   "film_error": null,
-  "hear": null,
+  "hear": {
+   "lines_over": 23,
+   "text": "voice: heard 309 lines, 6.4% of words wrong overall; 23 lines over 25%\n  300.0% at 2855.9s  said: how\n                       heard: ill go down\n  100.0% at 2497.7s  said: how tools kooda memfill dot cu\n                       heard: howtoolskudamemful co\n   66.7% at 3469.8s  said: result rescore one\n                       heard: result risc o one\n   66.7% at  718.7s  said: the compilers cicc ptxas are nvidias\n                       heard: the compilers sick petexus are in videos\n   57.1% at   43.5s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 4143.4s  said: taking nears senses away n one\n                       heard: taking any ar sensors away n one\n   50.0% at 2318.6s  said: the tests\n                       heard: the tesla\n   46.5% at 4711.8s  said: eight f p such v madhavan e conti j lehman k o stanley j clune deep neuroevolution genetic algorithms are a competitive alternative for training deep neural networks for reinforcement learning arxiv seventeen twelve dot zero six five six seven two thousand seventeen\n                       heard: eight fp such v madhavan econte jay layman ko stanley jay klune deep neurovolution genetic algorithms are a competitive alternative for training deep neural networks for reinforcement learning archive one thousand seven hundred twelve six thousand five hundred sixty seven two thousand seventeen\n   40.5% at 4681.5s  said: six a vaswani n shazeer n parmar j uszkoreit l jon",
+   "wrong_pct": 6.4
+  },
   "lines": {
    "blocks": 268,
    "films": 26,
@@ -2653,10 +2668,10 @@
    "blocks": 90,
    "films": 28,
    "spoken": 87,
-   "words": 4916
+   "words": 4915
   },
   "page": "orrery/docs/voice-lab-report.html",
-  "page_built": "2026-12-08 09:38",
+  "page_built": "2026-12-09 02:44",
   "ready": true
  },
  "waves": {

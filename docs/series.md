@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 68 read-alongs are made, 75.3 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 69 read-alongs are made, 76.6 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,16 +18,16 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 74 in the form, 68 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 74 in the form, 69 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
 | 2026-12-07 | [The Net, Explained](the-net-lab-report.html) | The brain | given | 51:46 | af_heart; tables nm2; figures bf_emma |
 | 2026-12-07 | [How to Use Orrery](howto-lab-report.html) | Start here | given | 1:14:37 | expr-voice-5-m; tables sf1; figures am_michael |
-| 2026-12-06 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | given | being made |  |
+| 2026-12-06 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | given | being made | af_heart; tables nm2; figures bf_emma |
 | 2026-12-06 | [The Soak: Heat Capacity for the Hours](hearth-soak-lab-report.html) | The house | given | 1:55:38 | am_michael; tables expr-voice-2-f; figures bm_george |
 | 2026-12-06 | [Everything Read: The Page as Its Video](everything-read-lab-report.html) | The films and the reports | given | 46:31 | nm2; tables expr-voice-2-f; figures bm_george |
-| 2026-12-04 | [Twelve Tests: the Card and the Nets](tests-lab-report.html) | The brain | given | being made | bm_george; tables af_bella; figures sm3 |
+| 2026-12-04 | [Twelve Tests: the Card and the Nets](tests-lab-report.html) | The brain | given | 1:19:12 | bm_george; tables af_bella; figures sm3 |
 | 2026-12-04 | [Two Worlds on One Kernel: CUDA on Alpine](cuda-shim-lab-report.html) | The machines | given | 1:20:33 | bf_emma; tables expr-voice-5-m; figures sf1 |
 | 2026-12-04 | [Where the Tank Looks](attention-lab-report.html) | The brain | given | 3:56:00 | sm3; tables af_heart; figures nm2 |
 | 2026-12-04 | [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html) | The machines | given | 1:29:50 | bf_emma; tables expr-voice-5-m; figures sf1 |
@@ -169,7 +169,7 @@ Every report is in exactly one topic, the one it is mostly about.
 | Topic | What it covers | Reports | Video made |
 |---|---|---|---|
 | Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | 4:18:46 |
-| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 37 | 22:45:48 |
+| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 37 | 24:05:01 |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 2:00:56 |
 | The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 13:11:57 |
 | The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 13:13:18 |
@@ -243,7 +243,7 @@ The neural nets that play treadcore: how they are built, trained, measured, comp
 33. [Taking the House: Shells and a Watchdog](house-lab-report.html). How crates of shells, the guard fought first and a watchdog on the net's gate let the maze home's tanks take the house, and how the fleet changes version. Watch first: [Round the Corner: Passing a Maze](round-corner-lab-report.html), [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html). Video: 55:56.
 34. [Ready before the Fight: the House Taken](ready-lab-report.html). Why no learner took the empty gun's house, and how a rule that sends it home to mend and rearm before the fight, never from one, let eleven of twelve generations take it. Watch first: [Taking the House: Shells and a Watchdog](house-lab-report.html), [The Endless Siege, and Crates in the Game](endless-lab-report.html), [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html). Video: 47:04.
 35. [Where the Tank Looks](attention-lab-report.html). Why the world ladder has held at M0083, what each of the 71 senses is worth when it is taken away, and how attention can be grown into M0083 without losing a bit of it. Watch first: [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html), [Taking the House: Shells and a Watchdog](house-lab-report.html), [Ready before the Fight: the House Taken](ready-lab-report.html). Video: 3:56:00.
-36. [Twelve Tests: the Card and the Nets](tests-lab-report.html). What cicc and ptxas do in crucible's build, and what twelve tests of the card, the census tools and the training say about the nets. Watch first: [Where the Tank Looks](attention-lab-report.html), [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html). Video: being made.
+36. [Twelve Tests: the Card and the Nets](tests-lab-report.html). What cicc and ptxas do in crucible's build, and what twelve tests of the card, the census tools and the training say about the nets. Watch first: [Where the Tank Looks](attention-lab-report.html), [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html). Video: 1:19:12.
 37. [The Brain, Part 12: One Set of Rules](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-12.md). How the game and its GPU learner came to share walls, senses and pillbox rules, how the learner learned to rearm and to route faster, and what the locked anchor net relies on. Watch first: [The Brain, Part 11: Tests at the Boundary](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-11.md), [Deployables, Settlements and Loadouts, in Phases](treadcore/lab-report-deployables.html), [Where the Tank Looks](attention-lab-report.html). Video: being made.
 
 ### The game
@@ -473,7 +473,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 100 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | orrery | 2026-12-03 | 99, 48 | 33:23 |
 | 101 | [Ready before the Fight: the House Taken](ready-lab-report.html) | The brain | orrery | 2026-12-03 | 99, 100, 98 | 47:04 |
 | 102 | [Where the Tank Looks](attention-lab-report.html) | The brain | orrery | 2026-12-04 | 98, 99, 101 | 3:56:00 |
-| 103 | [Twelve Tests: the Card and the Nets](tests-lab-report.html) | The brain | orrery | 2026-12-04 | 102, 78 | being made |
+| 103 | [Twelve Tests: the Card and the Nets](tests-lab-report.html) | The brain | orrery | 2026-12-04 | 102, 78 | 1:19:12 |
 | 104 | [The Brain, Part 12: One Set of Rules](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-12.md) | The brain | treadcore | 2026-12-04 | 50, 51, 102 | being made |
 | 105 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 95, 47, 58 | 54:13 |
 | 106 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | orrery | 2026-12-06 | 105, 95 | being made |
