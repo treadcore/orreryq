@@ -605,8 +605,7 @@ def film(page, tl, shot, out, fps, av1):
         t0 = z["start"] if z else s["t0"] + 0.3
         until = z["out"] + ZOOM if z else t0 + fl["dur"]
         loops = (z or {}).get("loops", 0)
-        f, start = fragment(fl["src"])
-        ins += (["-stream_loop", str(loops)] if loops else []) + (["-ss", "%.3f" % start] if start else []) + ["-itsoffset", "%.3f" % t0, "-i", os.path.join(base, f)]
+        ins += (["-stream_loop", str(loops)] if loops else []) + ["-itsoffset", "%.3f" % t0, "-i", os.path.join(base, fragment(fl["src"])[0])]
         k += 1
         fw, fh, x, top = int(fl["w"]) // 2 * 2, int(fl["h"]) // 2 * 2, int(fl["x"]), int(fl["y"] - s["y0"])
         if z:
@@ -703,6 +702,19 @@ def bundle(page, tl, shot, out, tile=4000):
     open(os.path.join(out, "index.html"), "w").write(PLAYER % {"title": (title.group(1) if title else "Read along"), "tiles": "".join(tiles)})
 
 
+def excerpts(tl, base, work):
+    """A film the page starts part way in ("#t=31.9") cut to its excerpt before it is filmed, so the encode plays and
+    loops the excerpt as any film: seeking the whole file in the encode (8 December) let Network's Film 1 end its
+    8 s while the view stayed zoomed on the page's black video for 30 s."""
+    for k, fl in enumerate(tl.get("films", [])):
+        f, start = fragment(fl["src"])
+        if start:
+            cut = os.path.join(work, "excerpt-%d.mp4" % k)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % start, "-i", os.path.join(base, f), "-c:v", "libx264",
+                            "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-an", cut], check=True)
+            fl["src"] = cut
+
+
 def main(a):
     if len(a) < 2:
         print(__doc__)
@@ -739,6 +751,7 @@ def main(a):
         vid, vtab, vfig = (voicing.voices(name, 3) + [None, None])[:3]
         reads = aligned(tl)
         tl, rows = spoken_timeline(tl, reads, vid, work, os.path.dirname(os.path.abspath(page)), vtab, vfig)
+    excerpts(tl, os.path.dirname(os.path.abspath(page)), work)
     shot = os.path.splitext(out)[0] + "-page.png"
     photograph(page, w, tl["page"], dark, shot)
     master = os.path.join(work, "silent.mp4") if spoken else out

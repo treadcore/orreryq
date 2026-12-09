@@ -1039,8 +1039,19 @@
   "ready": true
  },
  "everything-read": {
-  "check": null,
-  "film": null,
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/everything-read/everything-read-sheet.png",
+   "text": "everything-read-read-along.mp4: ok\n        46:31, 1280x720 at 15 frames a second, h264 yuv420p, 125.5 MB, 360 kbit/s\n        contact sheet, a frame every 93.1 s: /Users/user/code/orrery/output/youtube/everything-read/everything-read-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 17:09",
+   "mb": 125.5,
+   "path": "output/youtube/everything-read/everything-read-read-along.mp4",
+   "render_s": 627,
+   "said": "/Users/user/code/orrery/output/youtube/everything-read/everything-read-read-along.mp4: 46:30, 35 films played, 122595 KB (the page 39520 px, 180 words a minute, read by tinyvoca:nm2 (tables kitten:expr-voice-2-f, figures kokoro:bm_george): 127 blocks spoken, latest 0.00s late)",
+   "seconds": 2791.5
+  },
   "film_before": {
    "made": "2026-12-06 21:15",
    "mb": 66.0,
@@ -1048,7 +1059,12 @@
    "said": "made before 7 December, one voice",
    "seconds": 2005.5
   },
-  "hear": null,
+  "film_error": null,
+  "hear": {
+   "lines_over": 5,
+   "text": "voice: heard 127 lines, 6.1% of words wrong overall; 5 lines over 25%\n   57.1% at   41.3s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   48.0% at 1530.8s  said: figure s nine test data of section vi the three passes of the endless read along seventeen five sixteen forty six seventeen thirty eight long\n                       heard: figure s nine test data of section vi the three passes of the endless read along one thousand seven hundred five one thousand six hundred forty six one thousand seven hundred thirty eight long\n   33.3% at 2718.7s  said: two p richeson claude code the endless siege orrery docs endless lab report dot md three december two thousand twenty six\n                       heard: two p rickerson claude code the endless siege orydocsendlesslabreport md three december two thousand twenty six\n   30.4% at 2729.4s  said: three p richeson claude code a film beside every report orrery docs film lab report dot md thirteen november two thousand twenty six\n                       heard: three p rickerson claude code a film beside every report or e docs filmlabreport md thirteen november two thousand twenty six\n   30.4% at 2707.7s  said: one p richeson claude code a voice for every film orrery docs voice lab report dot md six december two thousand twenty six\n                       heard: one p rickerson claude code a voice for every film ory docsvoicelabreport md six december two thousand twenty six",
+   "wrong_pct": 6.1
+  },
   "lines": {
    "blocks": 73,
    "films": 35,
@@ -1799,8 +1815,19 @@
   "ready": true
  },
  "network": {
+  "check": null,
+  "film": null,
+  "film_before": {
+   "made": "2026-12-08 17:23",
+   "mb": 168.3,
+   "path": "output/youtube/network/network-read-along.mp4",
+   "render_s": 680,
+   "said": "/Users/user/code/orrery/output/youtube/network/network-read-along.mp4: 70:41, 39 films played, 164344 KB (the page 54249 px, 180 words a minute, read by kokoro:af_heart (tables tinyvoca:nm2, figures kokoro:bf_emma): 205 blocks spoken, latest 0.00s late)",
+   "seconds": 4242.8
+  },
   "film_error": null,
   "film_tried": null,
+  "hear": null,
   "lines": {
    "blocks": 152,
    "films": 39,
@@ -1808,7 +1835,7 @@
    "words": 6858
   },
   "page": "orrery/docs/network-lab-report.html",
-  "page_built": "2026-12-08 16:22",
+  "page_built": "2026-12-08 17:12",
   "ready": true
  },
  "one-net-mid": {
@@ -1842,25 +1869,63 @@
   "ready": true
  },
  "one-rule": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/one-rule/one-rule-sheet.png",
+   "text": "one-rule-read-along.mp4: ok\n        80:09, 1280x720 at 15 frames a second, h264 yuv420p, 204.8 MB, 341 kbit/s\n        contact sheet, a frame every 160.3 s: /Users/user/code/orrery/output/youtube/one-rule/one-rule-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 17:48",
+   "mb": 204.8,
+   "path": "output/youtube/one-rule/one-rule-read-along.mp4",
+   "render_s": 1269,
+   "said": "/Users/user/code/orrery/output/youtube/one-rule/one-rule-read-along.mp4: 80:08, 36 films played, 199966 KB (the page 64210 px, 180 words a minute, read by kokoro:af_bella (tables tinyvoca:sm3, figures kokoro:af_heart): 184 blocks spoken, latest 0.00s late)",
+   "seconds": 4809.3
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 3,
+   "text": "voice: heard 184 lines, 5.4% of words wrong overall; 3 lines over 25%\n   57.1% at   47.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   27.7% at 2130.5s  said: c one fire at an enemy in reach g one m zero zero one five zero nine hundred fifty nine calbers newest world one zero m zero zero one six first forest generation one zero c two an enemy behind g two m zero zero one five zero zero calbers newest world one zero m zero zero one six first forest generation one zero c seven a pillbox from outside its ring g seven m zero zero one five zero zero calbers newest world zero zero m zero zero one six first forest generation zero zero c eight out of a pillboxs ring g eight m zero zero one five zero eight hundred forty two calbers newest world zero eight hundred seventy nine m zero zero one six first forest generation zero eight hundred sixty seven c nineteen two pillboxes one at a time g nineteen m zero zero one five zero zero calbers newest world zero zero m zero zero one six first forest generation zero zero c twenty one alone kite the one that comes g twenty one m zero zero one five zero zero calbers newest world zero zero m zero zero one six first forest generation zero zero f one into the trees m zero zero one five zero zero calbers newest world zero zero m zero zero one six first forest generation zero zero f two round the trees m zero zero one five zero zero calbers newest world zero zero m zero zero one six first fo",
+   "wrong_pct": 5.4
+  },
   "lines": {
    "blocks": 121,
    "films": 36,
    "spoken": 120,
-   "words": 8359
+   "words": 8474
   },
   "page": "orrery/docs/one-rule-lab-report.html",
-  "page_built": "2026-12-08 00:15",
+  "page_built": "2026-12-08 17:27",
   "ready": true
  },
  "orange-queue": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/orange-queue/orange-queue-sheet.png",
+   "text": "orange-queue-read-along.mp4: ok\n        66:53, 1280x720 at 15 frames a second, h264 yuv420p, 163.7 MB, 326 kbit/s\n        contact sheet, a frame every 133.8 s: /Users/user/code/orrery/output/youtube/orange-queue/orange-queue-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 18:09",
+   "mb": 163.7,
+   "path": "output/youtube/orange-queue/orange-queue-read-along.mp4",
+   "render_s": 930,
+   "said": "/Users/user/code/orrery/output/youtube/orange-queue/orange-queue-read-along.mp4: 66:52, 35 films played, 159860 KB (the page 53599 px, 180 words a minute, read by tinyvoca:nm2 (tables kokoro:bf_emma, figures kitten:expr-voice-5-m): 168 blocks spoken, latest 0.00s late)",
+   "seconds": 4013.5
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 17,
+   "text": "voice: heard 168 lines, 9.9% of words wrong overall; 17 lines over 25%\n  140.0% at 3195.1s  said: paul two five fix please one two two is important\n                       heard: paul two five fix please one two two is important two three four five five five five five five five five five five five\n  122.2% at 4003.8s  said: three openssh ssh config five controlmaster controlpath controlpersist serveraliveinterval\n                       heard: three open ssh ssh config five control master control path control persist server alive interval\n   57.1% at   40.8s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   46.2% at 2783.9s  said: where we are section viii did it repair itself the eighth of thirteen\n                       heard: where we are section one hundred eight did it repair itself the eight th of thirteen th\n   45.5% at 1618.2s  said: where we are section iv what happened the fourth of thirteen\n                       heard: where we are sectioned for what happened the four th of thirteen th\n   42.9% at 1750.2s  said: table iii each hour from events jsonl\n                       heard: table the third each hour from events sonal\n   40.7% at 2326.1s  said: figure s twelve at one forty three each card read one hundred percent five processes on boburners three each on whitewolfs calbers only one was the keepers\n                       heard: figure s twelve at one hundred forty three each card read one hundred five process",
+   "wrong_pct": 9.9
+  },
   "lines": {
    "blocks": 109,
    "films": 35,
    "spoken": 108,
-   "words": 6270
+   "words": 6310
   },
   "page": "orrery/docs/orange-queue-lab-report.html",
-  "page_built": "2026-12-08 04:34",
+  "page_built": "2026-12-08 17:53",
   "ready": true
  },
  "orreryq": {
@@ -1868,10 +1933,10 @@
    "blocks": 231,
    "films": 67,
    "spoken": 230,
-   "words": 14907
+   "words": 14957
   },
   "page": "orrery/docs/orreryq-lab-report.html",
-  "page_built": "2026-12-08 05:18",
+  "page_built": "2026-12-08 18:12",
   "ready": true
  },
  "outgrowing": {
