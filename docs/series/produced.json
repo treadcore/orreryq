@@ -1,11 +1,8 @@
 {
  "algorhythm": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/algorhythm/algorhythm-sheet.png",
-   "text": "algorhythm-read-along.mp4: ok\n        54:47, 1280x720 at 15 frames a second, h264 yuv420p, 142.1 MB, 346 kbit/s\n        contact sheet, a frame every 109.6 s: /Users/user/code/orrery/output/youtube/algorhythm/algorhythm-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-07 22:22",
    "mb": 142.1,
    "path": "output/youtube/algorhythm/algorhythm-read-along.mp4",
@@ -14,11 +11,7 @@
    "seconds": 3287.5
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 9,
-   "text": "voice: heard 150 lines, 7.7% of words wrong overall; 9 lines over 25%\n  100.0% at 2874.2s  said: acknowledgment\n                       heard: acknowledgement\n   57.1% at   53.0s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   45.5% at 3193.1s  said: seven fishtest faq official stockfish sequential probability ratio test chessprogramming wiki\n                       heard: seven fish dist fact official stockfish sequential probability ratio test chest programming wiki\n   40.0% at 2294.6s  said: where we are section vi results the sixth of eight\n                       heard: where we are section v i results the six th of eight\n   40.0% at 1862.7s  said: d intuition a biorhythm sense\n                       heard: de intuition of biorhythm sense\n   30.0% at 2819.0s  said: where we are section viii conclusion the eighth of eight\n                       heard: where we are section vii conclusion the eight th of eight\n   26.9% at 3175.0s  said: six a verma et al programmatically interpretable reinforcement learning in proc icml pmlr eighty five thousand forty five to five thousand fifty four two thousand eighteen\n                       heard: six verma et al programmatically interpretable reinforcement learning in prague eichmold pmlr eight thousand five hundred forty five to five hundred fifty four two thousand eighteen\n   26.7% at   58.5s  said: the von glurt seal of approval von glurt approved thirty october two thousand twen",
-   "wrong_pct": 7.7
-  },
+  "hear": null,
   "lines": {
    "blocks": 103,
    "films": 31,
@@ -30,12 +23,9 @@
   "ready": true
  },
  "alpine-cuda": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/alpine-cuda/alpine-cuda-sheet.png",
-   "text": "alpine-cuda-read-along.mp4: ok\n        89:50, 1280x720 at 15 frames a second, h264 yuv420p, 225.5 MB, 335 kbit/s\n        contact sheet, a frame every 179.7 s: /Users/user/code/orrery/output/youtube/alpine-cuda/alpine-cuda-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 06:42",
    "mb": 225.5,
    "path": "output/youtube/alpine-cuda/alpine-cuda-read-along.mp4",
@@ -44,11 +34,7 @@
    "seconds": 5390.7
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 43,
-   "text": "voice: heard 277 lines, 11.8% of words wrong overall; 43 lines over 25%\n  116.7% at 4962.9s  said: third edition four december nineteen twenty\n                       heard: three rd edition for december one thousand nine hundred twenty\n  116.7% at 4867.5s  said: fourth edition four december nineteen thirty\n                       heard: four th edition for december one thousand nine hundred thirty\n   71.4% at  903.0s  said: why a fourth card why alpine first\n                       heard: wear four th card wear alpane first\n   66.7% at 2891.6s  said: apt worked quickly\n                       heard: app worked in quickly\n   64.7% at 4393.1s  said: test alpine kooda alpine kooda test alpine kooda mode off alpine kooda off errands run when wanted\n                       heard: test alpancuda alpancuda test alpancuda modoff alpancuda off erins run when wanted\n   58.3% at 5338.3s  said: three j jirutka akms alpine kernel module support version zero three zero\n                       heard: three j jerutka akhams alpin colonel module support version thirty\n   57.1% at 3102.3s  said: alpine kooda is in the default runlevel\n                       heard: alpancuda is in the default run level\n   57.1% at   44.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   54.5% at 3255.6s  said: the script logs to var lib alpine kooda alpine kooda log\n                       heard: the script logs to slash for lib alpancuda alpancuda log\n   53.3% ",
-   "wrong_pct": 11.8
-  },
+  "hear": null,
   "lines": {
    "blocks": 242,
    "films": 30,
@@ -90,12 +76,9 @@
   "ready": true
  },
  "appkit-gui": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/appkit-gui/appkit-gui-sheet.png",
-   "text": "appkit-gui-read-along.mp4: ok\n        63:32, 1280x720 at 15 frames a second, h264 yuv420p, 161.2 MB, 338 kbit/s\n        contact sheet, a frame every 127.1 s: /Users/user/code/orrery/output/youtube/appkit-gui/appkit-gui-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-07 21:09",
    "mb": 161.2,
    "path": "output/youtube/appkit-gui/appkit-gui-read-along.mp4",
@@ -103,21 +86,9 @@
    "said": "/Users/user/code/orrery/output/youtube/appkit-gui/appkit-gui-read-along.mp4: 63:31, 35 films played, 157386 KB (the page 93013 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 251 blocks spoken, latest 0.00s late)",
    "seconds": 3812.5
   },
-  "film_before": {
-   "made": "2026-12-07 19:45",
-   "mb": 161.3,
-   "path": "output/youtube/appkit-gui/appkit-gui-read-along.mp4",
-   "render_s": 612,
-   "said": "/Users/user/code/orrery/output/youtube/appkit-gui/appkit-gui-read-along.mp4: 63:30, 35 films played, 157501 KB (the page 93013 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 251 blocks spoken, latest 0.00s late)",
-   "seconds": 3811.7
-  },
   "film_error": null,
   "film_tried": null,
-  "hear": {
-   "lines_over": 59,
-   "text": "voice: heard 251 lines, 15.8% of words wrong overall; 59 lines over 25%\n  410.0% at 3250.8s  said: when to choose otherwise use winit or objc two if\n                       heard: when to choose otherwise used wingit or obshkit two if you need this behavior by intermediary to order you can copy our conditions apply them by lugians design memory configuring the potentiose memory as well is best tooling your mobile keyboard part choose if you should true whereask\n  325.0% at 2437.6s  said: settitle setacceptsmousemovedevents setreleasedwhenclosed no\n                       heard: sit riddle set except smouser move at event set released one closed note\n  250.0% at 2389.7s  said: objc autoreleasepoolpush objc autoreleasepoolpop\n                       heard: abhijk auto release bull push abhijk auto release bull pop\n  200.0% at 2429.4s  said: finishlaunching\n                       heard: finish launching\n  200.0% at 2420.2s  said: sharedapplication\n                       heard: shared application\n  200.0% at  981.3s  said: materials\n                       heard: vm machines\n  183.3% at 2431.7s  said: nswindow alloc initwithcontentrect stylemask backing defer\n                       heard: an s window alok in a knit with contantect style mask backing defer\n  137.5% at 1830.9s  said: mouse moved nseventtypemousemoved five it needs setacceptsmousemovedevents yes\n                       heard: mouse moved e seven tight mouse moved five it needs set except mouse move at events yes\n  100.0%",
-   "wrong_pct": 15.8
-  },
+  "hear": null,
   "lines": {
    "blocks": 216,
    "films": 35,
@@ -159,12 +130,9 @@
   "ready": true
  },
  "balance": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/balance/balance-sheet.png",
-   "text": "balance-read-along.mp4: ok\n        38:42, 1280x720 at 15 frames a second, h264 yuv420p, 100.8 MB, 347 kbit/s\n        contact sheet, a frame every 77.4 s: /Users/user/code/orrery/output/youtube/balance/balance-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-07 22:43",
    "mb": 100.8,
    "path": "output/youtube/balance/balance-read-along.mp4",
@@ -173,11 +141,7 @@
    "seconds": 2322.1
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 8,
-   "text": "voice: heard 125 lines, 3.7% of words wrong overall; 8 lines over 25%\n  100.0% at 2079.9s  said: acknowledgment\n                       heard: acknowledgement\n   80.0% at 2278.0s  said: five liquipedia terrain features starcraft\n                       heard: five le dynamic\n   57.1% at   37.4s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   30.0% at 2020.1s  said: where we are section viii conclusion the eighth of eight\n                       heard: where we are section eight conclusion the eight th of eight\n   30.0% at 1858.6s  said: where we are section vii limits the seventh of eight\n                       heard: where we are section seven limits the seven th of eight\n   30.0% at 1201.6s  said: where we are section iv results the fourth of eight\n                       heard: where we are section four results the four th of eight\n   28.6% at 2253.8s  said: one bolo faq macbolo instructions archived documentation\n                       heard: one bolo faq mac bolo instructions archived documentation\n   26.7% at   41.7s  said: the von glurt seal of approval von glurt approved thirty october two thousand twenty six\n                       heard: the vongieluarti seal of approval vongieluarti approved thirty october two thousand twenty six",
-   "wrong_pct": 3.7
-  },
+  "hear": null,
   "lines": {
    "blocks": 87,
    "films": 24,
@@ -189,12 +153,9 @@
   "ready": true
  },
  "bot-styles": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/bot-styles/bot-styles-sheet.png",
-   "text": "bot-styles-read-along.mp4: ok\n        61:59, 1280x720 at 15 frames a second, h264 yuv420p, 156.3 MB, 336 kbit/s\n        contact sheet, a frame every 124.0 s: /Users/user/code/orrery/output/youtube/bot-styles/bot-styles-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-07 23:10",
    "mb": 156.3,
    "path": "output/youtube/bot-styles/bot-styles-read-along.mp4",
@@ -203,11 +164,7 @@
    "seconds": 3719.7
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 5,
-   "text": "voice: heard 178 lines, 5.7% of words wrong overall; 5 lines over 25%\n   57.1% at   42.5s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1556.3s  said: b naming\n                       heard: be naming\n   33.3% at 2196.1s  said: a the hand written styles beat the searchs brain\n                       heard: eight a the handwritten styles beat the searchs brain\n   33.3% at 1633.0s  said: seen in play\n                       heard: scene in play\n   28.6% at  959.8s  said: a why styles dials are both needed\n                       heard: ay styles dials are both needed",
-   "wrong_pct": 5.7
-  },
+  "hear": null,
   "lines": {
    "blocks": 120,
    "films": 38,
@@ -249,12 +206,9 @@
   "ready": true
  },
  "calber-bios-recovery": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/calber-bios-recovery/calber-bios-recovery-sheet.png",
-   "text": "calber-bios-recovery-read-along.mp4: ok\n        90:05, 1280x720 at 15 frames a second, h264 yuv420p, 220.1 MB, 326 kbit/s\n        contact sheet, a frame every 180.2 s: /Users/user/code/orrery/output/youtube/calber-bios-recovery/calber-bios-recovery-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 01:29",
    "mb": 220.1,
    "path": "output/youtube/calber-bios-recovery/calber-bios-recovery-read-along.mp4",
@@ -263,11 +217,7 @@
    "seconds": 5405.0
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 10,
-   "text": "voice: heard 202 lines, 9.1% of words wrong overall; 10 lines over 25%\n   71.4% at   45.8s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   66.7% at 2076.6s  said: a the memory\n                       heard: are the memories\n   42.9% at 5008.8s  said: gpu memory remapping checks read n a on a geforce one thousand eighty ti\n                       heard: gpu memory remapping checks read n o on a jeffforce with eighty types of\n   40.0% at  926.8s  said: bios ami aptio two twenty one thousand two hundred seventy one dated eleven twenty eight two thousand nineteen id one atqp one hundred fifty one\n                       heard: bios omni aptio two two zun seventy one dated one thousand one hundred twenty eight two thousand nineteen id one at one hundred fifty one\n   29.6% at 4890.0s  said: the card is a jmicron sata card with a dvd writer not an lsi sas hba section vi kernel log every boot before the cut pci zero four zero zero one hundred ninety seven b five hundred eighty five class hex zero one zero six zero one two of five ports implemented ata seven zero atapi hl dt st dvdram gh twenty four ns ninety five the sas three mpt page mpt three sas boot support do not apply to it\n                       heard: the card is a j micron sata card with a dvd writer not an lsi sass hba section six colonel log every boot before the cut pci four h one hundred ninety seven five hundred eighty five class hex one hundred six zn twelve of fi",
-   "wrong_pct": 9.1
-  },
+  "hear": null,
   "lines": {
    "blocks": 146,
    "films": 37,
@@ -279,12 +229,9 @@
   "ready": true
  },
  "calber-power-cut": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/calber-power-cut/calber-power-cut-sheet.png",
-   "text": "calber-power-cut-read-along.mp4: ok\n        55:56, 1280x720 at 15 frames a second, h264 yuv420p, 141.0 MB, 336 kbit/s\n        contact sheet, a frame every 111.9 s: /Users/user/code/orrery/output/youtube/calber-power-cut/calber-power-cut-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 01:42",
    "mb": 141.0,
    "path": "output/youtube/calber-power-cut/calber-power-cut-read-along.mp4",
@@ -293,11 +240,7 @@
    "seconds": 3356.9
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 8,
-   "text": "voice: heard 138 lines, 12.1% of words wrong overall; 8 lines over 25%\n   57.1% at   46.8s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   44.3% at 1124.2s  said: the timelines code the color rule the tooltips clock src pipeline dot rs one thousand two hundred forty seven one thousand six hundred eleven the keepers ssh options its requeue rule tools fleet queue dot py one hundred twenty eight nine hundred fifty two crucibles save load src crucible dot cu three thousand ninety nine two thousand seven hundred eighty eight\n                       heard: the timeline s code the color rule the tooltip s clock src pipeline rs two hundred forty seven six hundred eleven the keeper sssh options its req rule tools fleet q py ninety eight nine hundred fifty crucible s save load src crucible q three ninety nine seventy eight\n   43.5% at 1107.7s  said: the kernels boot log before after the clear compared line by line nvidia smi efibootmgr mokutil lspci lsblk proc meminfo sysstats memory history\n                       heard: the colonel s bootlog before after the clear compared line by line nvidia smi f efubutinger moqtil lspci lsplk proc miminfo sistat s memory history\n   33.3% at 2894.5s  said: the tooltips clock keep the seconds of the planners time round instead of truncating so seven thirteen eight reads seven thirteen\n                       heard: the tooltip s clock keep the seconds of the planner s time round instead of trunca",
-   "wrong_pct": 12.1
-  },
+  "hear": null,
   "lines": {
    "blocks": 96,
    "films": 29,
@@ -339,12 +282,9 @@
   "ready": true
  },
  "calber-update-f15": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/calber-update-f15/calber-update-f15-sheet.png",
-   "text": "calber-update-f15-read-along.mp4: ok\n        42:50, 1280x720 at 15 frames a second, h264 yuv420p, 104.0 MB, 324 kbit/s\n        contact sheet, a frame every 85.7 s: /Users/user/code/orrery/output/youtube/calber-update-f15/calber-update-f15-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 02:09",
    "mb": 104.0,
    "path": "output/youtube/calber-update-f15/calber-update-f15-read-along.mp4",
@@ -353,11 +293,7 @@
    "seconds": 2570.7
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 14,
-   "text": "voice: heard 153 lines, 11.4% of words wrong overall; 14 lines over 25%\n  100.0% at 1016.5s  said: method\n                       heard: a method\n   57.1% at   40.0s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   55.2% at 1042.0s  said: figure s six uml sequence of section iii in time the first try lists only the efi partitions the image goes onto them the second try finds the stick\n                       heard: figure s six uml sequence of section three in time the first try lists only the efi partitions the image goes onto them the second try finds the stick the second try lists only the efi the efi the efi the efi the efi\n   50.0% at 1018.5s  said: where we are section iii method the third of nine\n                       heard: where we are section three method three\n   44.6% at  312.1s  said: bios before f fifteen a eleven twenty eight two thousand nineteen after f fifteen eleven thirteen two thousand twenty one microcode built into the bios before hex c a after hex e a intel me firmware before eleven eight seventy three thousand six hundred twenty six after eleven eight eighty one three thousand eight hundred seven\n                       heard: bios before f fifteen year one thousand one hundred twenty eight two thousand nineteen f fifteen one thousand one hundred thirteen two thousand twenty microcode built into the bios before hex ca f hex ea intel me firmware before eleven eight seventy three six two six f eleven",
-   "wrong_pct": 11.4
-  },
+  "hear": null,
   "lines": {
    "blocks": 111,
    "films": 29,
@@ -369,12 +305,9 @@
   "ready": true
  },
  "checked": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/checked/checked-sheet.png",
-   "text": "checked-read-along.mp4: ok\n        53:23, 1280x720 at 15 frames a second, h264 yuv420p, 140.6 MB, 351 kbit/s\n        contact sheet, a frame every 106.8 s: /Users/user/code/orrery/output/youtube/checked/checked-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 02:21",
    "mb": 140.6,
    "path": "output/youtube/checked/checked-read-along.mp4",
@@ -383,11 +316,7 @@
    "seconds": 3203.9
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 6,
-   "text": "voice: heard 153 lines, 5.2% of words wrong overall; 6 lines over 25%\n   57.1% at   48.4s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1156.0s  said: the held out bar\n                       heard: the hilda bar\n   46.7% at 1925.8s  said: scenario equals scenarios families a raid on the held ground dot toml runs equals four hundred scenario set equals w pos defend equals v census bin ignored scenario many nocapture\n                       heard: scenario equals scenarios families arrayed on the heldground toml r u n s equals four hundred scenario set equals w pose defend equals v since its been ignored scenario many not capture\n   44.4% at 1956.8s  said: zero seventy five the default held of four hundred four hundred zero seventy four to zero sixty five held of four hundred fifty six zero sixty to zero forty held of four hundred twenty nine zero three hundred seventy five held of four hundred zero\n                       heard: zero seventy five the default held of four hundred four hundred zero seventy four to zero sixty five held of four hundred fifty six zero sixty to zero forty held of four hundred twenty nine zero three hundred seventy five held of four hundred zero seventy five held of four hundred zero seventy five held of four hundred zero seventy five held of four hundred\n   32.0% at 3164.1s  said: four d balduzzi k tuyls j p rolat t graepel re evaluating evaluation in advances in neural information pr",
-   "wrong_pct": 5.2
-  },
+  "hear": null,
   "lines": {
    "blocks": 99,
    "films": 34,
@@ -723,12 +652,9 @@
   "ready": true
  },
  "cuda-node": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/cuda-node/cuda-node-sheet.png",
-   "text": "cuda-node-read-along.mp4: ok\n        55:29, 1280x720 at 15 frames a second, h264 yuv420p, 135.4 MB, 325 kbit/s\n        contact sheet, a frame every 111.0 s: /Users/user/code/orrery/output/youtube/cuda-node/cuda-node-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-07 19:56",
    "mb": 135.4,
    "path": "output/youtube/cuda-node/cuda-node-read-along.mp4",
@@ -736,20 +662,8 @@
    "said": "/Users/user/code/orrery/output/youtube/cuda-node/cuda-node-read-along.mp4: 55:28, 31 films played, 132264 KB (the page 53053 px, 180 words a minute, read by kokoro:bf_emma (tables kitten:expr-voice-5-m, figures tinyvoca:sf1): 164 blocks spoken, latest 0.00s late)",
    "seconds": 3329.1
   },
-  "film_before": {
-   "made": "2026-12-07 18:05",
-   "mb": 135.7,
-   "path": "output/youtube/cuda-node/cuda-node-read-along.mp4",
-   "render_s": 993,
-   "said": "/Users/user/code/orrery/output/youtube/cuda-node/cuda-node-read-along.mp4: 59:46, 31 films played, 132479 KB (the page 39783 px, 180 words a minute, read by kokoro:bf_emma (tables kitten:expr-voice-5-m, figures tinyvoca:sf1): 164 blocks spoken, latest 0.00s late)",
-   "seconds": 3587.1
-  },
   "film_error": null,
-  "hear": {
-   "lines_over": 24,
-   "text": "voice: heard 164 lines, 12.6% of words wrong overall; 24 lines over 25%\n  200.0% at 2236.1s  said: topnotch\n                       heard: top notch\n   83.3% at 2980.7s  said: kooda node dot sh v boburner\n                       heard: kudanode sh v bob earner\n   66.7% at 2608.5s  said: no dist upgrade\n                       heard: no distupgrade\n   57.1% at 1875.7s  said: the login copal fleet not ubuntus advertising\n                       heard: the log in copal fleet nottubunters advertising\n   57.1% at   41.4s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 2513.9s  said: the second node boburner\n                       heard: the second node bob earner\n   50.0% at 1201.4s  said: paths etc profile d kooda dot sh puts usr local kooda twelve nine bin on every logins path etc ld so conf d kooda orrery conf ldconfig for the libraries\n                       heard: paths etc profoldicuda sh put slash us a local kooda twelve nine bin on every logins path etc ldso comfdy kooda rorary comf ld config for the libraries\n   47.8% at 2746.5s  said: four kooda node dot sh right result wrong report it ran twice fifteen thirty eight z fifteen fifty six z both runs printed\n                       heard: four kudano sh right result wrong report it ran twice one thousand five hundred thirty eight z one thousand five hundred fifty six z both runs printed\n   47.1% at 2796.9s  said: its own nvidia smi line two steps later says five h",
-   "wrong_pct": 12.6
-  },
+  "hear": null,
   "lines": {
    "blocks": 122,
    "films": 31,
@@ -758,15 +672,12 @@
   },
   "page": "orrery/docs/cuda-node-lab-report.html",
   "page_built": "2026-12-07 19:47",
-  "ready": "2026-12-07 19:20"
+  "ready": true
  },
  "cuda-shim": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/cuda-shim/cuda-shim-sheet.png",
-   "text": "cuda-shim-read-along.mp4: ok\n        80:33, 1280x720 at 15 frames a second, h264 yuv420p, 191.6 MB, 317 kbit/s\n        contact sheet, a frame every 161.1 s: /Users/user/code/orrery/output/youtube/cuda-shim/cuda-shim-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 12:40",
    "mb": 191.6,
    "path": "output/youtube/cuda-shim/cuda-shim-read-along.mp4",
@@ -775,11 +686,7 @@
    "seconds": 4833.6
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 32,
-   "text": "voice: heard 285 lines, 10.7% of words wrong overall; 32 lines over 25%\n   83.3% at 4476.1s  said: first edition four december twenty forty\n                       heard: one st edition for december two thousand forty\n   57.1% at   56.8s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   53.8% at 4371.8s  said: attends result t one began at nineteen fifty four t two reads it\n                       heard: a ten s result t one began at one thousand nine hundred fifty four t two reads it\n   53.3% at 4753.8s  said: six j jirutka akms alpine kernel module support version zero three zero github dot com\n                       heard: six j jerukka akams alpin colonel module support version thirty github com\n   52.6% at 2353.8s  said: path begins with slash opt nvidia five hundred ninety five forty five four bin slash usr local kooda bin\n                       heard: path begins with slash opt in video five million nine hundred fifty four thousand five hundred four bin slash us a local kooda bin\n   50.0% at 4747.0s  said: five alpine linux aports testing nvidia src gitlab dot alpinelinux dot org\n                       heard: five alpin linux supports testing nvidia src gitlab alpinlinux\n   50.0% at 2735.1s  said: the shim how a call crosses\n                       heard: the shim how a cool cross is\n   50.0% at 2418.0s  said: the costs\n                       heard: the costy\n   48.3% at 2721.7s  said: at the first boot nvidia five hu",
-   "wrong_pct": 10.7
-  },
+  "hear": null,
   "lines": {
    "blocks": 227,
    "films": 35,
@@ -791,12 +698,9 @@
   "ready": true
  },
  "demonstrations": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/demonstrations/demonstrations-sheet.png",
-   "text": "demonstrations-read-along.mp4: ok\n        99:46, 1280x720 at 15 frames a second, h264 yuv420p, 247.7 MB, 331 kbit/s\n        contact sheet, a frame every 199.6 s: /Users/user/code/orrery/output/youtube/demonstrations/demonstrations-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 06:09",
    "mb": 247.7,
    "path": "output/youtube/demonstrations/demonstrations-read-along.mp4",
@@ -805,11 +709,7 @@
    "seconds": 5986.7
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 7,
-   "text": "voice: heard 163 lines, 10.8% of words wrong overall; 7 lines over 25%\n   57.1% at   51.9s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1684.2s  said: materials method\n                       heard: materials methods\n   50.0% at 1555.6s  said: b what orrery drew before today\n                       heard: be what ora withdrew before today\n   34.8% at 5884.1s  said: two p richeson the orrery q process orrery lab report docs orrery queue lab report dot md nineteen nov two thousand twenty six\n                       heard: two p richeson the oriq process orilab report docs oriq lab report md nineteen nov two twenty six\n   33.3% at 3439.7s  said: a the films\n                       heard: of the films\n   33.3% at 1622.5s  said: c the words\n                       heard: see the words\n   30.4% at 5924.8s  said: five p richeson the known tree orrery lab report docs known tree lab report dot md twenty six nov two thousand twenty six\n                       heard: five p richeson the known tree or relab report docs known tree lab report md twenty six nov",
-   "wrong_pct": 10.8
-  },
+  "hear": null,
   "lines": {
    "blocks": 110,
    "films": 38,
@@ -1039,12 +939,9 @@
   "ready": true
  },
  "everything-read": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/everything-read/everything-read-sheet.png",
-   "text": "everything-read-read-along.mp4: ok\n        46:31, 1280x720 at 15 frames a second, h264 yuv420p, 125.5 MB, 360 kbit/s\n        contact sheet, a frame every 93.1 s: /Users/user/code/orrery/output/youtube/everything-read/everything-read-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 17:09",
    "mb": 125.5,
    "path": "output/youtube/everything-read/everything-read-read-along.mp4",
@@ -1052,19 +949,8 @@
    "said": "/Users/user/code/orrery/output/youtube/everything-read/everything-read-read-along.mp4: 46:30, 35 films played, 122595 KB (the page 39520 px, 180 words a minute, read by tinyvoca:nm2 (tables kitten:expr-voice-2-f, figures kokoro:bm_george): 127 blocks spoken, latest 0.00s late)",
    "seconds": 2791.5
   },
-  "film_before": {
-   "made": "2026-12-06 21:15",
-   "mb": 66.0,
-   "path": "output/youtube/everything-read/everything-read-read-along.mp4",
-   "said": "made before 7 December, one voice",
-   "seconds": 2005.5
-  },
   "film_error": null,
-  "hear": {
-   "lines_over": 5,
-   "text": "voice: heard 127 lines, 6.1% of words wrong overall; 5 lines over 25%\n   57.1% at   41.3s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   48.0% at 1530.8s  said: figure s nine test data of section vi the three passes of the endless read along seventeen five sixteen forty six seventeen thirty eight long\n                       heard: figure s nine test data of section vi the three passes of the endless read along one thousand seven hundred five one thousand six hundred forty six one thousand seven hundred thirty eight long\n   33.3% at 2718.7s  said: two p richeson claude code the endless siege orrery docs endless lab report dot md three december two thousand twenty six\n                       heard: two p rickerson claude code the endless siege orydocsendlesslabreport md three december two thousand twenty six\n   30.4% at 2729.4s  said: three p richeson claude code a film beside every report orrery docs film lab report dot md thirteen november two thousand twenty six\n                       heard: three p rickerson claude code a film beside every report or e docs filmlabreport md thirteen november two thousand twenty six\n   30.4% at 2707.7s  said: one p richeson claude code a voice for every film orrery docs voice lab report dot md six december two thousand twenty six\n                       heard: one p rickerson claude code a voice for every film ory docsvoicelabreport md six december two thousand twenty six",
-   "wrong_pct": 6.1
-  },
+  "hear": null,
   "lines": {
    "blocks": 73,
    "films": 35,
@@ -1197,12 +1083,9 @@
   "ready": true
  },
  "fortify": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/fortify/fortify-sheet.png",
-   "text": "fortify-read-along.mp4: ok\n        61:49, 1280x720 at 15 frames a second, h264 yuv420p, 149.8 MB, 323 kbit/s\n        contact sheet, a frame every 123.7 s: /Users/user/code/orrery/output/youtube/fortify/fortify-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 03:53",
    "mb": 149.8,
    "path": "output/youtube/fortify/fortify-read-along.mp4",
@@ -1211,11 +1094,7 @@
    "seconds": 3709.7
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 8,
-   "text": "voice: heard 146 lines, 4.9% of words wrong overall; 8 lines over 25%\n   75.0% at 1490.3s  said: a the dials effect\n                       heard: are the dial s effect\n   71.4% at   42.5s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   66.7% at 2589.6s  said: in orrerys planner\n                       heard: in\n   50.0% at 2520.4s  said: what changed\n                       heard: what\n   33.3% at 1849.4s  said: c by map\n                       heard: see by map\n   33.3% at 1064.9s  said: b the rules\n                       heard: be the rules\n   33.3% at  897.2s  said: a the instrument\n                       heard: the instrument\n   26.7% at   47.5s  said: the von glurt seal of approval von glurt approved one november two thousand twenty six\n                       heard: the von gl urt seal of approval von gl urt approved one november two thousand twenty six",
-   "wrong_pct": 4.9
-  },
+  "hear": null,
   "lines": {
    "blocks": 92,
    "films": 35,
@@ -1227,12 +1106,9 @@
   "ready": true
  },
  "forward": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/forward/forward-sheet.png",
-   "text": "forward-read-along.mp4: ok\n        72:04, 1280x720 at 15 frames a second, h264 yuv420p, 182.6 MB, 338 kbit/s\n        contact sheet, a frame every 144.1 s: /Users/user/code/orrery/output/youtube/forward/forward-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 04:44",
    "mb": 182.6,
    "path": "output/youtube/forward/forward-read-along.mp4",
@@ -1241,11 +1117,7 @@
    "seconds": 4324.4
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 14,
-   "text": "voice: heard 173 lines, 7.7% of words wrong overall; 14 lines over 25%\n   57.1% at   53.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   53.8% at 2774.3s  said: mine plan two to one plus two five r zero zero six eight\n                       heard: mind plan two to one plus two points in five rs in six\n   42.3% at  607.1s  said: index terms winners curse optimizers curse empirical bayes sequential testing false discovery difficulty retargeting design of experiments coevolutionary cycling hall of fame variance reduction goodharts law\n                       heard: index terms winner s curse optimizer s curse empirical bays sequential testing false discovery difficulty retargeting design of experiments co evolutionary cycling hall of fame variance reduction good heart s lock\n   36.0% at 4080.9s  said: eight d manheim s garrabrant categorizing variants of goodharts law arxiv one thousand eight hundred three four thousand five hundred eighty five two thousand eighteen\n                       heard: eight d mannheim s garibundt categorizing variants of goodheart s law arcs of eighty three four thousand five hundred eighty five two thousand eighteen\n   34.5% at 4093.1s  said: nine c d rosin r k belew new methods for competitive coevolution evolutionary computation vol five no one pp one to twenty nine one thousand nine hundred ninety seven\n                       heard: nine cd rasin rkblue new methods for competitive co evolut",
-   "wrong_pct": 7.7
-  },
+  "hear": null,
   "lines": {
    "blocks": 121,
    "films": 32,
@@ -1317,12 +1189,9 @@
   "ready": true
  },
  "hearth-auto": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/hearth-auto/hearth-auto-sheet.png",
-   "text": "hearth-auto-read-along.mp4: ok\n        80:52, 1280x720 at 15 frames a second, h264 yuv420p, 184.4 MB, 304 kbit/s\n        contact sheet, a frame every 161.7 s: /Users/user/code/orrery/output/youtube/hearth-auto/hearth-auto-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 05:40",
    "mb": 184.4,
    "path": "output/youtube/hearth-auto/hearth-auto-read-along.mp4",
@@ -1331,11 +1200,7 @@
    "seconds": 4852.2
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 13,
-   "text": "voice: heard 197 lines, 8.1% of words wrong overall; 13 lines over 25%\n   71.4% at   45.6s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   57.1% at 3364.7s  said: advise mode sixteen november seventeen thirty seven\n                       heard: advise mode sixteen november one thousand seven hundred thirty seven\n   50.0% at 2486.3s  said: the ladder\n                       heard: the latter\n   50.0% at 2105.4s  said: b outside\n                       heard: be outside\n   50.0% at 1739.9s  said: the question\n                       heard: the question is\n   44.4% at 3721.8s  said: the outside reading is the airports not the houses\n                       heard: the outside reading is the airport s not the house s\n   40.0% at    0.2s  said: holding the room the fleets watts set by a target the rooms thermometers seatacs air\n                       heard: holding the room the fleet s watts set by a target the room s thermometers ctac s air\n   33.3% at 3819.9s  said: a the balance\n                       heard: of the balance\n   33.3% at 2169.2s  said: c finding more\n                       heard: see finding more\n   30.0% at 4816.3s  said: two gq electronics gq rfc one thousand two hundred one gq geiger counter communication protocol command twenty four get temperature\n                       heard: gq electronics gq rfc one two one gq jiger counter communication protocol command twenty four\n   28.6% at 1897.2s  said: so far a he",
-   "wrong_pct": 8.1
-  },
+  "hear": null,
   "lines": {
    "blocks": 141,
    "films": 41,
@@ -1347,12 +1212,9 @@
   "ready": true
  },
  "hearth-house": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/hearth-house/hearth-house-sheet.png",
-   "text": "hearth-house-read-along.mp4: ok\n        74:55, 1280x720 at 15 frames a second, h264 yuv420p, 172.9 MB, 308 kbit/s\n        contact sheet, a frame every 149.9 s: /Users/user/code/orrery/output/youtube/hearth-house/hearth-house-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 07:00",
    "mb": 172.9,
    "path": "output/youtube/hearth-house/hearth-house-read-along.mp4",
@@ -1361,11 +1223,7 @@
    "seconds": 4495.7
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 9,
-   "text": "voice: heard 185 lines, 5.8% of words wrong overall; 9 lines over 25%\n   57.1% at   58.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   36.8% at 1882.7s  said: c megajoules per degree celsius kbfi six twenty five ksea six fifty two ua w per degree celsius kbfi sixty three zero ksea sixty two eight p zero w kbfi one hundred fifty four ksea one hundred forty six tau hours kbfi twenty seven five ksea twenty eight eight minus log likelihood kbfi minus five thousand six hundred twenty six ksea minus five thousand five hundred seventy six\n                       heard: megajoules per degree celsius kbf five six twenty five kc six fifty two qf w per degree celsius kbf five sixty three zero kc sixty two eight p zero w kbf five one hundred fifty four kc one hundred forty six bowers kbf five twenty seven five kc twenty eight eight minus log likelihood kbf five five six kc five five five five seven seventy six\n   36.4% at 3909.4s  said: where we are section xiv method the fourteen th of fourteen\n                       heard: where we are section xiv method fourteen\n   33.3% at 4458.2s  said: ten iowa environmental mesonet asos awos metar data download iowa state university\n                       heard: ten iowa environmental messonette yes usa wosmetar data download iowa state university\n   32.0% at 4395.4s  said: six m f fels prism an introduction energy buildings vol nine no one to two pp five to eighteen one thousand nine hund",
-   "wrong_pct": 5.8
-  },
+  "hear": null,
   "lines": {
    "blocks": 125,
    "films": 37,
@@ -1437,12 +1295,9 @@
   "ready": true
  },
  "hearth-soak": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/hearth-soak/hearth-soak-sheet.png",
-   "text": "hearth-soak-read-along.mp4: ok\n        115:38, 1280x720 at 15 frames a second, h264 yuv420p, 255.4 MB, 294 kbit/s\n        contact sheet, a frame every 231.3 s: /Users/user/code/orrery/output/youtube/hearth-soak/hearth-soak-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 13:25",
    "mb": 255.4,
    "path": "output/youtube/hearth-soak/hearth-soak-read-along.mp4",
@@ -1451,11 +1306,7 @@
    "seconds": 6938.7
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 19,
-   "text": "voice: heard 393 lines, 7.3% of words wrong overall; 19 lines over 25%\n   66.7% at 2083.9s  said: b the sponge\n                       heard: be the sponnage\n   60.0% at 4533.0s  said: e full tilts steady night\n                       heard: e foltilt steady nine\n   57.1% at   80.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   42.9% at 4496.2s  said: this morning six forty to eleven forty\n                       heard: this morning six forty one forty one\n   37.5% at 4636.4s  said: in matrix form with x equals ti tm\n                       heard: in matrix form with x equals t t m\n   37.5% at 3290.7s  said: the two store model is bacher madsens titm\n                       heard: the two store model is bocker madsens thai tm\n   33.3% at 1988.9s  said: a the tub\n                       heard: a the top\n   32.0% at 6833.2s  said: six m f fels prism an introduction energy buildings vol nine no one to two pp five to eighteen one thousand nine hundred eighty six\n                       heard: six m f f l prism an introduction energy buildings voll nine number one two p p five eighteen one thousand nine hundred eighty six\n   30.4% at 4806.6s  said: here x ss equals t ss t ss for a two by two matrix with distinct roots sylvesters formula gives the exponential exactly\n                       heard: here xss equals tss tss for a two x two matrix with distinct roots sylvesters formula gives the exponential exactly\n   30.0% at 6895.1s ",
-   "wrong_pct": 7.3
-  },
+  "hear": null,
   "lines": {
    "blocks": 346,
    "films": 53,
@@ -1497,12 +1348,9 @@
   "ready": true
  },
  "howto": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/howto/howto-sheet.png",
-   "text": "howto-read-along.mp4: ok\n        74:37, 1280x720 at 15 frames a second, h264 yuv420p, 190.7 MB, 341 kbit/s\n        contact sheet, a frame every 149.3 s: /Users/user/code/orrery/output/youtube/howto/howto-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-07 22:06",
    "mb": 190.7,
    "path": "output/youtube/howto/howto-read-along.mp4",
@@ -1511,11 +1359,7 @@
    "seconds": 4477.6
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 15,
-   "text": "voice: heard 198 lines, 10.4% of words wrong overall; 15 lines over 25%\n   50.0% at 2929.5s  said: uc seven hold the rooms temperature with the fleets heat\n                       heard: okay seven hold the room as temperature with the fleet as heat\n   50.0% at 1559.3s  said: queue runs the pipelines eight pages\n                       heard: q runs the pipeline s eight pages\n   42.1% at 4329.2s  said: three p richeson claude code the museum interface orrery docs console dot md eleven september two thousand twenty six\n                       heard: three p richardson claude code the museum interface or redox console md eleven september\n   33.3% at 1013.3s  said: the makefile is the front door\n                       heard: the make file is the front door\n   30.3% at 4371.7s  said: six p richeson claude code how orrery is used use cases from its own logs orrery docs howto use cases dot md docs howto usage dot json seven december two thousand twenty six\n                       heard: six p richeson claude code how orary is used use cases from its own logs orary docks how to use cases md docks how to usage json seven december two thousand twenty six\n   30.0% at 4302.6s  said: one p richeson claude code orrery queue the orrery queue orrery readme dot md six december two thousand twenty six\n                       heard: one p richeson claude code oreq the oreq ore readme md six december two thousand twenty six\n   28.9% at 2980.6s  said: example on seven december at fifteen seven twelve",
-   "wrong_pct": 10.4
-  },
+  "hear": null,
   "lines": {
    "blocks": 134,
    "films": 34,
@@ -1557,12 +1401,9 @@
   "ready": true
  },
  "jaguaribe-clock": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/jaguaribe-clock/jaguaribe-clock-sheet.png",
-   "text": "jaguaribe-clock-read-along.mp4: ok\n        38:07, 1280x720 at 15 frames a second, h264 yuv420p, 94.1 MB, 329 kbit/s\n        contact sheet, a frame every 76.3 s: /Users/user/code/orrery/output/youtube/jaguaribe-clock/jaguaribe-clock-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-07 20:02",
    "mb": 94.1,
    "path": "output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4",
@@ -1570,21 +1411,9 @@
    "said": "/Users/user/code/orrery/output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4: 38:06, 27 films played, 91927 KB (the page 32767 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 105 blocks spoken, latest 0.00s late)",
    "seconds": 2287.5
   },
-  "film_before": {
-   "made": "2026-12-07 19:10",
-   "mb": 92.9,
-   "path": "output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4",
-   "render_s": 721,
-   "said": "/Users/user/code/orrery/output/youtube/jaguaribe-clock/jaguaribe-clock-read-along.mp4: 37:48, 27 films played, 90689 KB (the page 30122 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 105 blocks spoken, latest 0.00s late)",
-   "seconds": 2269.7
-  },
   "film_error": null,
   "film_tried": "2026-12-07 15:22",
-  "hear": {
-   "lines_over": 12,
-   "text": "voice: heard 105 lines, 13.0% of words wrong overall; 12 lines over 25%\n   71.4% at   42.3s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   50.0% at 1080.2s  said: b a probable timeline\n                       heard: be a probable\n   40.0% at 1822.2s  said: where we are section vi limitations the sixth of seven\n                       heard: where we are section vi limitations vi\n   36.4% at 1913.9s  said: where we are section vii future work the seventh of seven\n                       heard: where we are section vii future work vii\n   33.3% at 1170.3s  said: correction seven december two thousand twenty six the two inferred times in this table sixteen fifty two seventeen thirty eight are on standard time pst counted back from the boot at seven fifty five fifty six pst on one november which is fifteen fifty five fifty six utc the chip ran about fifteen hours four minutes from its reset sixteen zero on its two thousand twelve clock to that boot about seven four which puts the reset at about zero fifty two utc on one november the clocks of thirty one october which read fourteen two fourteen four above were on daylight time seven hours behind utc the reset was about seventeen fifty two pdt the first boot seventeen thirty eight pst was about eighteen thirty eight pdt the report does not say on which clock saskatchewans about sixteen fifty two below was read\n                       heard: correction seven december two thousand",
-   "wrong_pct": 13.0
-  },
+  "hear": null,
   "lines": {
    "blocks": 66,
    "films": 27,
@@ -1593,15 +1422,12 @@
   },
   "page": "orrery/docs/jaguaribe-clock-lab-report.html",
   "page_built": "2026-12-07 19:58",
-  "ready": "2026-12-07 19:19"
+  "ready": true
  },
  "known-tree": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/known-tree/known-tree-sheet.png",
-   "text": "known-tree-read-along.mp4: ok\n        101:04, 1280x720 at 15 frames a second, h264 yuv420p, 240.9 MB, 318 kbit/s\n        contact sheet, a frame every 202.2 s: /Users/user/code/orrery/output/youtube/known-tree/known-tree-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 08:49",
    "mb": 240.9,
    "path": "output/youtube/known-tree/known-tree-read-along.mp4",
@@ -1610,11 +1436,7 @@
    "seconds": 6064.8
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 16,
-   "text": "voice: heard 205 lines, 9.1% of words wrong overall; 16 lines over 25%\n   71.4% at   50.9s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   66.7% at 1724.1s  said: a the b tree as stored\n                       heard: other b treaths stored\n   63.6% at 6037.6s  said: eight sqlite the dbstat virtual table sqlite org dbstat dot html\n                       heard: eight escuelite the db stat virtual table escuelite or db stat html\n   50.0% at  886.6s  said: the question\n                       heard: the question is\n   46.2% at 5953.7s  said: three sqlite clustered indexes the without rowid optimization sqlite org withoutrowid dot html\n                       heard: three sq lite clustered indexes the without rowid optimization sq lite org without rowid html\n   37.5% at 1194.8s  said: search choose is book return search three steps\n                       heard: search chooses book returns search three steps\n   36.1% at  771.1s  said: for the engineer the tables primary key is h mv without rowid where h is the positions sixty four bit zobrist key mv a move from it so its b tree is the table three levels reach n about f squared times r rows where f about one hundred twenty four is an interior pages children r about one hundred fifty four a leafs rows about two four million search choose plays knownspace picks move when it has one theory weighted four to one a learned move only when its games n is at least three its score is at l",
-   "wrong_pct": 9.1
-  },
+  "hear": null,
   "lines": {
    "blocks": 152,
    "films": 37,
@@ -1626,12 +1448,9 @@
   "ready": true
  },
  "line-film": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/line-film/line-film-sheet.png",
-   "text": "line-film-read-along.mp4: ok\n        67:37, 1280x720 at 15 frames a second, h264 yuv420p, 177.4 MB, 350 kbit/s\n        contact sheet, a frame every 135.2 s: /Users/user/code/orrery/output/youtube/line-film/line-film-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 09:36",
    "mb": 177.4,
    "path": "output/youtube/line-film/line-film-read-along.mp4",
@@ -1640,11 +1459,7 @@
    "seconds": 4057.4
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 15,
-   "text": "voice: heard 143 lines, 10.9% of words wrong overall; 15 lines over 25%\n   80.0% at 4023.4s  said: seven imagemagick studio llc imagemagick\n                       heard: seven image magic studio llc image magic\n   66.7% at 4001.5s  said: five h vogel a better way to construct the sunflower head mathematical biosciences vol forty four no three to four pp one hundred seventy nine to one hundred eighty nine one thousand nine hundred seventy nine\n                       heard: five h vodule a better way to construct the sunflower head mathematical biosciences\n   60.0% at 4017.5s  said: six f f m peg developers f f m peg\n                       heard: six ffm peg developers ffm peg\n   57.1% at   51.7s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   52.9% at 2403.1s  said: r zero one nine six twelve twenty six landed on macmini in forty four seconds of work\n                       heard: arza one hundred ninety six one thousand two hundred twenty six landed on mcminney in forty four seconds of work\n   50.0% at 2246.7s  said: the investigation w one zero eight three nines three tries\n                       heard: the investigation w one s eight hundred thirty nine s three tries\n   34.0% at 3572.4s  said: the flow traces the last eight trials that reached a held out read r zero one nine sixs r zero one nine nines trials had left it by evening so the films flow shows r zero two zero ones road its timeline shows only the generations",
-   "wrong_pct": 10.9
-  },
+  "hear": null,
   "lines": {
    "blocks": 80,
    "films": 31,
@@ -1716,12 +1531,9 @@
   "ready": true
  },
  "mac-app": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/mac-app/mac-app-sheet.png",
-   "text": "mac-app-read-along.mp4: ok\n        36:38, 1280x720 at 15 frames a second, h264 yuv420p, 90.3 MB, 328 kbit/s\n        contact sheet, a frame every 73.3 s: /Users/user/code/orrery/output/youtube/mac-app/mac-app-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-07 20:08",
    "mb": 90.3,
    "path": "output/youtube/mac-app/mac-app-read-along.mp4",
@@ -1729,21 +1541,9 @@
    "said": "/Users/user/code/orrery/output/youtube/mac-app/mac-app-read-along.mp4: 36:37, 26 films played, 88159 KB (the page 34963 px, 180 words a minute, read by kokoro:am_michael (tables kitten:expr-voice-2-f, figures kokoro:bm_george): 103 blocks spoken, latest 0.00s late)",
    "seconds": 2198.7
   },
-  "film_before": {
-   "made": "2026-12-07 19:21",
-   "mb": 90.5,
-   "path": "output/youtube/mac-app/mac-app-read-along.mp4",
-   "render_s": 397,
-   "said": "/Users/user/code/orrery/output/youtube/mac-app/mac-app-read-along.mp4: 36:52, 26 films played, 88383 KB (the page 34963 px, 180 words a minute, read by kokoro:am_michael (tables kitten:expr-voice-2-f, figures kokoro:bm_george): 103 blocks spoken, latest 0.00s late)",
-   "seconds": 2213.3
-  },
   "film_error": null,
   "film_tried": "2026-12-07 18:32",
-  "hear": {
-   "lines_over": 16,
-   "text": "voice: heard 103 lines, 12.9% of words wrong overall; 16 lines over 25%\n  100.0% at 1476.0s  said: results\n                       heard: result\n   57.1% at   49.5s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at  817.2s  said: pauls prompts\n                       heard: pauls prompt\n   40.0% at 1697.9s  said: proc pidinfo proc pidtbsdinfo refused two hundred twenty one of five hundred fifty eight processes\n                       heard: proc padinfo proc pidtb as dinf o refuse two hundred twenty one of five hundred fifty eight processes\n   40.0% at  902.0s  said: where we are section ii materials the second of seven\n                       heard: where we are section ii materials ii\n   37.5% at 1372.4s  said: orrery no makefile the script builds installs bundles\n                       heard: orin no make fail the script builds installs bundles\n   37.5% at  861.7s  said: the same for orrery which has no makefile\n                       heard: the same for orary which has no make phone\n   32.9% at  338.5s  said: what it is orrery app orrerys native appkit window started with the grove consoles options copal tm app a launcher terminal opens a window running copal tm how it is made orrery app tools mac app dot sh options copal tm app make install app equals zero skips it size orrery app one four megabytes copal tm app nine hundred sixty eight kilobytes signature orrery app ad hoc sealed codesign v deep passes copal tm",
-   "wrong_pct": 12.9
-  },
+  "hear": null,
   "lines": {
    "blocks": 70,
    "films": 26,
@@ -1854,12 +1654,9 @@
   "ready": true
  },
  "one-net-mid": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/one-net-mid/one-net-mid-sheet.png",
-   "text": "one-net-mid-read-along.mp4: ok\n        53:52, 1280x720 at 15 frames a second, h264 yuv420p, 137.4 MB, 340 kbit/s\n        contact sheet, a frame every 107.7 s: /Users/user/code/orrery/output/youtube/one-net-mid/one-net-mid-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 16:55",
    "mb": 137.4,
    "path": "output/youtube/one-net-mid/one-net-mid-read-along.mp4",
@@ -1868,11 +1665,7 @@
    "seconds": 3232.3
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 10,
-   "text": "voice: heard 137 lines, 9.2% of words wrong overall; 10 lines over 25%\n   80.0% at 2287.8s  said: table iv the plans phases\n                       heard: table four of the plan s phases\n   71.4% at   63.6s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   66.7% at 2739.1s  said: pauls to decide\n                       heard: paul asked to decide\n   42.9% at 1439.8s  said: table ii the economy in crucibles files\n                       heard: table through the economy in crucible s files\n   37.5% at 2395.3s  said: u two in rust crucibles senses route rules a brain on tread cores map sixteen tests\n                       heard: u two in rust crucible s census route rules a brain on tread core s map sixteen test\n   33.3% at   68.6s  said: the von glurt seal of approval von glurt approved three december two thousand twenty six\n                       heard: the vonglurtcl of approval vonglurtc approved three december two thousand twenty six\n   30.0% at 2367.8s  said: the sensor projection in the film in orrerys mind player\n                       heard: the sensor projection in the film an ori s mind player\n   30.0% at 2360.6s  said: crucibles economy shells depots ore pellets deliver arm stages vest\n                       heard: crucible s economy shells depots or pellets deliver arm stages vest\n   28.6% at 1926.5s  said: where we are section v the senses round the hull the fifth of nine\n                       heard: where we ar",
-   "wrong_pct": 9.2
-  },
+  "hear": null,
   "lines": {
    "blocks": 94,
    "films": 26,
@@ -2083,12 +1876,9 @@
   "ready": true
  },
  "ram-speed": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/ram-speed/ram-speed-sheet.png",
-   "text": "ram-speed-read-along.mp4: ok\n        56:14, 1280x720 at 15 frames a second, h264 yuv420p, 135.7 MB, 322 kbit/s\n        contact sheet, a frame every 112.5 s: /Users/user/code/orrery/output/youtube/ram-speed/ram-speed-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 22:13",
    "mb": 135.7,
    "path": "output/youtube/ram-speed/ram-speed-read-along.mp4",
@@ -2097,11 +1887,7 @@
    "seconds": 3374.4
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 17,
-   "text": "voice: heard 165 lines, 11.1% of words wrong overall; 17 lines over 25%\n  200.0% at 1077.7s  said: rank\n                       heard: public opinion\n  100.0% at 1880.1s  said: discussion\n                       heard: \n   71.4% at   46.8s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   50.0% at 2359.5s  said: three thousand mt a second with the profiles timings voltage\n                       heard: three thousand mts two nd with the profile s timings voltage\n   45.5% at 2721.5s  said: libsqlite three zero sudo apt update sudo apt upgrade any time\n                       heard: libsclight thirty sudo apt update sudo apt upgrade anytime\n   40.0% at 2374.9s  said: confirm sudo dmidecode dash t seventeen piped to grep configured\n                       heard: confirm pseudo demadeco t seventeen piped to grab configured\n   34.8% at 2901.3s  said: the hour of stress ng dash dash verify at three thousand two hundred then add then job speed dot py after a day\n                       heard: the hour of stress ng varephia three two hundred then add then jobspeed py after a day\n   31.2% at 2381.4s  said: verify an hour stress ng dash dash vm four dash dash vm bytes seventy five dash dash vm method all dash dash verify dash t one h or memtest eighty six overnight\n                       heard: verify an hour stress ng vm four vm bytes seventy five vm method all verify t one or memtest eighty six overnight\n   30.0% at 1031.0s  said: rea",
-   "wrong_pct": 11.1
-  },
+  "hear": null,
   "lines": {
    "blocks": 119,
    "films": 33,
@@ -2113,12 +1899,9 @@
   "ready": true
  },
  "ready": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/ready/ready-sheet.png",
-   "text": "ready-read-along.mp4: ok\n        47:04, 1280x720 at 15 frames a second, h264 yuv420p, 111.4 MB, 316 kbit/s\n        contact sheet, a frame every 94.1 s: /Users/user/code/orrery/output/youtube/ready/ready-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 23:12",
    "mb": 111.4,
    "path": "output/youtube/ready/ready-read-along.mp4",
@@ -2127,11 +1910,7 @@
    "seconds": 2824.4
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 7,
-   "text": "voice: heard 119 lines, 9.2% of words wrong overall; 7 lines over 25%\n   66.7% at 2394.4s  said: pauls to decide\n                       heard: paul s to decide\n   57.1% at   44.0s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 2096.2s  said: nothing saved\n                       heard: nothing saved you\n   44.4% at 2082.2s  said: the maze homes population from its island dot state\n                       heard: the mays home s population from its island state\n   33.3% at 2804.7s  said: four a y ng d harada s russell policy invariance under reward transformations theory application to reward shaping proc icml pp two hundred seventy eight to two hundred eighty seven one thousand nine hundred ninety nine\n                       heard: four ayngd herata s russell policy invariance under reward transformations theory application to reward shaping prock eichmol pp two hundred seventy eight two hundred eighty seven ninety nine\n   27.3% at 2157.9s  said: table ii one generations play time calber shared with the islands own segment so slower than alone the ratios are the measure\n                       heard: table two one generation s play time calber shared with the island s owned segment so slower than alone the ratios are the measure\n   26.7% at   49.5s  said: the von glurt seal of approval von glurt approved three december two thousand twenty six\n                       heard: the vongl yorty seal of approval vongl yor",
-   "wrong_pct": 9.2
-  },
+  "hear": null,
   "lines": {
    "blocks": 75,
    "films": 30,
@@ -2173,12 +1952,9 @@
   "ready": true
  },
  "round-corner": {
-  "check": {
-   "ok": false,
-   "sheet": "output/youtube/round-corner/round-corner-sheet.png",
-   "text": "round-corner-read-along.mp4: 4 wrong\n        76:37, 1280x720 at 15 frames a second, h264 yuv420p, 187.2 MB, 326 kbit/s\n  WRONG the picture is frozen for 14 s from 53:04 (a card held on purpose is twelve at most)\n  WRONG the picture is frozen for 20 s from 53:39 (a card held on purpose is twelve at most)\n  WRONG the picture is frozen for 20 s from 56:39 (a card held on purpose is twelve at most)\n  WRONG the picture is frozen for 13 s from 56:59 (a card held on purpose is twelve at most)\n        contact sheet, a frame every 153.2 s: /Users/user/code/orrery/output/youtube/round-corner/round-corner-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 23:50",
    "mb": 187.2,
    "path": "output/youtube/round-corner/round-corner-read-along.mp4",
@@ -2187,11 +1963,7 @@
    "seconds": 4597.3
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 5,
-   "text": "voice: heard 202 lines, 6.9% of words wrong overall; 5 lines over 25%\n   57.1% at   42.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   37.5% at 2726.4s  said: m one the s maze take the pillbox m zero zero one six the errand zero thirty generations on the errand two hundred fifty six m two the five maze take the pillbox m zero zero one six the errand zero thirty generations on the errand two hundred forty nine m three the at maze take the pillbox m zero zero one six the errand zero thirty generations on the errand zero m zero one bar m zero zero one six the errand two hundred thirty eight thirty generations on the errand two hundred fifty six b one the breach m zero zero one six the errand fifty thirty generations on the errand two hundred fifty five t one take a pillbox m zero zero one six the errand two hundred twenty nine thirty generations on the errand two hundred fifty six t two take the base m zero zero one six the errand twenty thirty generations on the errand two hundred fifty three f two round the trees m zero zero one six the errand one hundred eighty four thirty generations on the errand two hundred fifty six c seven f three m zero zero one six the errand fifty one eighty one thirty generations on the errand sixty eight ninety n zero n one m zero zero one six the errand two hundred fifty six two hundred fifty six thirty generations on the errand two hundred fifty three two hundred fifty six n two n three m",
-   "wrong_pct": 6.9
-  },
+  "hear": null,
   "lines": {
    "blocks": 153,
    "films": 37,
@@ -2204,12 +1976,9 @@
   "ready": true
  },
  "scalars": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/scalars/scalars-sheet.png",
-   "text": "scalars-read-along.mp4: ok\n        97:48, 1280x720 at 15 frames a second, h264 yuv420p, 226.9 MB, 309 kbit/s\n        contact sheet, a frame every 195.6 s: /Users/user/code/orrery/output/youtube/scalars/scalars-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-09 00:42",
    "mb": 226.9,
    "path": "output/youtube/scalars/scalars-read-along.mp4",
@@ -2218,11 +1987,7 @@
    "seconds": 5868.6
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 5,
-   "text": "voice: heard 144 lines, 8.6% of words wrong overall; 5 lines over 25%\n   57.1% at   44.9s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1331.1s  said: where a scalar acts\n                       heard: were a scaler acts\n   33.3% at 1432.6s  said: how a scalars gain is read\n                       heard: how scalars gain is red\n   32.8% at 4766.0s  said: one island whitewolf thirteen nov twenty one two segment two thousand five hundred fifty seven step one thousand one hundred seventy nine landed nearest calber three thousand six hundred two at twenty three zero c seven before to after zero twelve to zero four two island boburner sixteen nov four two segment one thousand seven hundred sixty six step one thousand one hundred fifty landed nearest calber three thousand seven hundred thirty one at twenty two four c seven before to after zero two hundred nineteen to zero eight three island calber twenty nov eight two segment three thousand eight hundred ninety six step three hundred twenty one landed nearest whitewolf two thousand seven hundred sixty four at twenty two five c seven before to after zero zero to zero one hundred twenty one\n                       heard: island white wolf thirteen naav twenty one zero two segment two thousand five hundred fifty seven step it won seventy nine landed nearest calber thirty six two at twenty three zero see seven before two after zero one two zero two thousand four island bo",
-   "wrong_pct": 8.6
-  },
+  "hear": null,
   "lines": {
    "blocks": 95,
    "films": 31,
@@ -2455,12 +2220,9 @@
   "ready": true
  },
  "treadcore-brain-1": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/treadcore-brain-1/treadcore-brain-1-sheet.png",
-   "text": "treadcore-brain-1-read-along.mp4: ok\n        110:43, 1280x720 at 15 frames a second, h264 yuv420p, 282.0 MB, 340 kbit/s\n        contact sheet, a frame every 221.4 s: /Users/user/code/orrery/output/youtube/treadcore-brain-1/treadcore-brain-1-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-09 04:26",
    "mb": 282.0,
    "path": "output/youtube/treadcore-brain-1/treadcore-brain-1-read-along.mp4",
@@ -2469,11 +2231,7 @@
    "seconds": 6643.3
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 15,
-   "text": "voice: heard 354 lines, 5.8% of words wrong overall; 15 lines over 25%\n  200.0% at 6357.3s  said: proof\n                       heard: pray fact\n  200.0% at 6144.7s  said: proof\n                       heard: pray fact\n  200.0% at 4755.3s  said: proof\n                       heard: pray fact\n  200.0% at 4495.3s  said: proof\n                       heard: pray fact\n   57.1% at   65.9s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 4789.0s  said: brain tests sixty passed\n                       heard: brain tests are sixty past\n   41.2% at 1638.2s  said: not opened the onta n et al two thousand thirteen survey blocked so its time scale split is unverified the spring wiki ai pages kaik ba ai the killzone two gdc paper clop minerl\n                       heard: not opened the antagnon et al two thousand thirteen survey blocked so its time scale split is unverified the spring wiki ai pages k a i k b a a i the kills two gdc paper clock mine rl\n   33.3% at 6066.8s  said: hopact the island hops twenty three steps set at its twenty eight writes hop say\n                       heard: hop act the island hops twenty three steps set at its twenty eight rights hops a\n   33.3% at 2837.1s  said: ten the plan\n                       heard: ten the plans\n   32.1% at 3487.5s  said: the default against itself the null run trial team twelve sixty six baseline teams six forty four trial a seat by seed six thirty nine thirteen thirty five t",
-   "wrong_pct": 5.8
-  },
+  "hear": null,
   "lines": {
    "blocks": 261,
    "films": 60,
@@ -2518,6 +2276,18 @@
   "ready": true
  },
  "treadcore-brain-2": {
+  "check": null,
+  "film": null,
+  "film_before": {
+   "made": "2026-12-09 05:25",
+   "mb": 322.0,
+   "path": "output/youtube/treadcore-brain-2/treadcore-brain-2-read-along.mp4",
+   "render_s": 2783,
+   "said": "/Users/user/code/orrery/output/youtube/treadcore-brain-2/treadcore-brain-2-read-along.mp4: 137:05, 46 films played, 314459 KB (the page 122289 px, 180 words a minute, read by kokoro:am_michael (tables kitten:expr-voice-2-f, figures kokoro:bm_george): 317 blocks spoken, latest 0.00s late)",
+   "seconds": 8226.9
+  },
+  "film_error": null,
+  "hear": null,
   "lines": {
    "blocks": 231,
    "films": 46,
@@ -2536,7 +2306,7 @@
    "words": 13443
   },
   "page": "treadcore-forms/documentation/treadcore-brain-3-lab-report.html",
-  "page_built": "2026-12-08 21:44",
+  "page_built": "2026-12-09 05:32",
   "ready": true
  },
  "treadcore-brain-4": {
@@ -2713,12 +2483,9 @@
   "ready": true
  },
  "waves": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/waves/waves-sheet.png",
-   "text": "waves-read-along.mp4: ok\n        48:50, 1280x720 at 15 frames a second, h264 yuv420p, 121.7 MB, 332 kbit/s\n        contact sheet, a frame every 97.7 s: /Users/user/code/orrery/output/youtube/waves/waves-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-09 03:09",
    "mb": 121.7,
    "path": "output/youtube/waves/waves-read-along.mp4",
@@ -2727,11 +2494,7 @@
    "seconds": 2930.3
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 6,
-   "text": "voice: heard 115 lines, 6.9% of words wrong overall; 6 lines over 25%\n   75.0% at 1033.1s  said: c what it found\n                       heard: see what it feels like\n   71.4% at   64.3s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   40.0% at  910.0s  said: b why two rows moved\n                       heard: by two rows moved\n   35.6% at 2124.7s  said: paul can we get a little less noise in promotions the days thirteen generations held a switch off at plus zero ten back on at plus zero eight base r going sixteen thirty two eight six fifteen three changes each a value on queue values\n                       heard: paul can we get a little less noise in promotions the day s thirteen generations held a switch off at plus zero one s back on at plus zero eight s base are going one thousand six hundred thirty two eighty six one hundred fifty three changes each of value on q values\n   27.3% at 1778.8s  said: where we are section four main moved the fourth of nine\n                       heard: where we are section four main move the four th of nine\n   26.7% at   69.3s  said: the von glurt seal of approval von glurt approved one november two thousand twenty six\n                       heard: the von gl urt seal of approval von gl urt approved one november two thousand twenty six",
-   "wrong_pct": 6.9
-  },
+  "hear": null,
   "lines": {
    "blocks": 68,
    "films": 28,
@@ -2743,12 +2506,9 @@
   "ready": true
  },
  "whole-line": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/whole-line/whole-line-sheet.png",
-   "text": "whole-line-read-along.mp4: ok\n        102:02, 1280x720 at 15 frames a second, h264 yuv420p, 255.4 MB, 334 kbit/s\n        contact sheet, a frame every 204.1 s: /Users/user/code/orrery/output/youtube/whole-line/whole-line-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-09 03:38",
    "mb": 255.4,
    "path": "output/youtube/whole-line/whole-line-read-along.mp4",
@@ -2757,11 +2517,7 @@
    "seconds": 6122.4
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 9,
-   "text": "voice: heard 256 lines, 5.6% of words wrong overall; 9 lines over 25%\n   58.3% at 3506.5s  said: applied at about ten forty read back from the planners own state\n                       heard: apply it at about one thousand forty read back from the planner s owned state\n   57.1% at   44.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 4909.6s  said: b too many screens\n                       heard: b two mini screens\n   50.0% at 2210.1s  said: f crucibles gpu islands\n                       heard: f crucible s gpu islands\n   50.0% at 1991.1s  said: c families\n                       heard: see families\n   33.3% at 5008.6s  said: c heuristic analysis\n                       heard: see heuristic analysis\n   33.3% at 4145.8s  said: a every method is a proposer\n                       heard: every method is a proposal\n   27.3% at 5771.8s  said: where we are section eleven still open the eleventh of twelve\n                       heard: where we are section eleven still opened the eleven th of twelve\n   26.7% at   49.7s  said: the von glurt seal of approval von glurt approved one november two thousand twenty six\n                       heard: the vongl yorty seal of approval vongl yorty approved one november two thousand twenty six",
-   "wrong_pct": 5.6
-  },
+  "hear": null,
   "lines": {
    "blocks": 165,
    "films": 60,

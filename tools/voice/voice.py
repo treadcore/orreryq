@@ -88,6 +88,51 @@ ROSTER = [  # the rotation: engine:voice, and who it sounds like. A woman and a 
 TINYVOCA_VOICES = ["a000", "am6", "nf2", "nm2", "sf1", "sm3", "pf4", "pm2"]
 
 
+def budget(text, speed=1.0):
+    """The most seconds a line may take before it counts as rambling: three, and 0.8 a word, a number counted as the three
+    words it is said as (9 December: a table of numbers, "Trial: 7.98, Baseline: 9.96", ran past 0.8 a written word, was
+    taken for babble and said a comma at a time, at 49 words a minute: The Brain, Part 2, and Scalars)."""
+    n = len(text.split()) + 2 * len(re.findall(r"\d+(?:[.,]\d+)*", text))
+    return 3.0 + 0.8 * n / max(speed, 0.5)
+
+
+def trimmed(a, keep=0.05):
+    """A phrase without the silence an engine puts at each end, `keep` seconds left: phrases joined with their edges on
+    left near a second of silence at every comma (9 December)."""
+    import numpy as np
+    if not a.size:
+        return a
+    k = np.where(np.abs(a) > 0.02 * float(np.abs(a).max()))[0]
+    if not k.size:
+        return a[:0]
+    m = int(keep * SR)
+    return a[max(0, k[0] - m): k[-1] + m]
+
+
+KITTEN_CHUNK = 380   # under KittenTTS's own 400, past which it cuts at every period
+
+
+def kitten_pieces(text, n=KITTEN_CHUNK):
+    """A long line in pieces under `n` characters: whole sentences where they fit (cut only at a period with a space
+    after it, never at a decimal point), a longer sentence at its commas and semicolons, a still longer clause at words."""
+    out, cur = [], ""
+    for sent in re.split(r"(?<=[.!?;:,])\s+", text.strip()):
+        while len(sent) > n:
+            cut = sent.rfind(" ", 0, n)
+            cut = cut if cut > 0 else n
+            if cur:
+                out.append(cur)
+                cur = ""
+            out.append(sent[:cut].strip())
+            sent = sent[cut:].strip()
+        if cur and len(cur) + 1 + len(sent) > n:
+            out.append(cur)
+            cur = sent
+        else:
+            cur = (cur + " " + sent).strip()
+    return [p for p in out + [cur] if p.strip()]
+
+
 def say_err(*a):
     print(*a, file=sys.stderr, flush=True)
 
@@ -160,7 +205,7 @@ class Engines:
         `hear` caught). Longer than three seconds and 0.8 of a second a word, the line is said again a phrase at a
         time; a phrase that still runs long is said by the steadiest voice, Kokoro's am_michael, and named here."""
         import numpy as np
-        long = lambda a, t: len(a) / SR > 3.0 + 0.8 * len(t.split()) / max(speed, 0.5)  # noqa: E731
+        long = lambda a, t: len(a) / SR > budget(t, speed)  # noqa: E731
         a = self._synth(vid, text, speed)
         if not long(a, text):
             return a
@@ -176,7 +221,7 @@ class Engines:
                 steady = "kokoro:am_michael" if vid != "kokoro:am_michael" else "kokoro:af_heart"
                 say_err("voice: %s still ran long on %r; said by %s" % (vid, piece[:60], steady))
                 b = self._synth(steady, piece, speed)
-            out += [b, gap]
+            out += [trimmed(b), gap]
         return np.concatenate(out[:-1]) if out else np.zeros(0, np.float32)
 
     def _synth(self, vid, text, speed=1.0):
@@ -190,6 +235,16 @@ class Engines:
         def gen(t):
             parts = [np.array(r.audio, dtype=np.float32) for r in m.generate(text=t, voice=voice, speed=speed, **kw)]
             return np.concatenate(parts) if parts else np.zeros(0, np.float32)
+
+        if engine == "kitten" and len(text) > KITTEN_CHUNK:
+            # KittenTTS cuts a line over 400 characters at every period, a decimal point too: "Trial: 7.98" was said
+            # "seven", a pause, "ninety-eight", and its 55 pieces carried 49 s of silent edges (9 December, The Brain,
+            # Part 2). A long line is given to it a sentence at a time, never cut inside a number, and joined trimmed.
+            breath = np.zeros(int(0.18 * SR), np.float32)
+            out = []
+            for piece in kitten_pieces(text):
+                out += [trimmed(gen(piece)), breath]
+            return np.concatenate(out[:-1]) if out else np.zeros(0, np.float32)
         try:
             return gen(text)
         except Exception as e:  # noqa: BLE001
@@ -211,7 +266,7 @@ class Engines:
                 if a is None:
                     say_err("voice: %s could not say %r; left out" % (vid, piece[:80]))
                     continue
-                out += [a, gap]
+                out += [trimmed(a), gap]
             return np.concatenate(out[:-1]) if out else np.zeros(0, np.float32)
 
 
@@ -257,11 +312,12 @@ def clip(vid, text, speed=1.0):
     import soundfile as sf
     words = spoken(text)
     engine = vid.split(":", 1)[0]
-    key = hashlib.sha1(json.dumps([vid, MODELS[engine][1], round(speed, 2), words]).encode()).hexdigest()
+    # kitten's clips keyed afresh on 9 December, when a table it said a comma at a time was found too slow (budget, trimmed)
+    key = hashlib.sha1(json.dumps([vid, MODELS[engine][1], round(speed, 2), words] + (["pieces"] if engine == "kitten" else [])).encode()).hexdigest()
     path = CACHE / "clips" / key[:2] / (key + ".wav")
     if path.exists():
         a, _ = sf.read(path, dtype="float32")
-        if not (words and a.size / SR > 3.0 + 0.8 * len(words.split()) / max(speed, 0.5)):
+        if not (words and a.size / SR > budget(words, speed)):
             return a
         say_err("voice: the cached clip for %r rambles (%.1f s); said again" % (words[:50], a.size / SR))
     a = ENGINES.synth(vid, words, speed) if words else np.zeros(0, np.float32)
