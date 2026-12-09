@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 65 read-alongs are made, 73.3 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 66 read-alongs are made, 73.9 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 74 in the form, 65 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 74 in the form, 66 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -70,7 +70,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-05 | [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html) | The fleet | given | 1:55:21 | af_heart; tables nm2; figures bf_emma |
 | 2026-11-04 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | given | being made |  |
 | 2026-11-04 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | given | being made |  |
-| 2026-11-04 | [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html) | The fleet | given | being made | nm2; tables bf_emma; figures expr-voice-5-m |
+| 2026-11-04 | [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html) | The fleet | given | 34:18 | nm2; tables bf_emma; figures expr-voice-5-m |
 | 2026-11-04 | [Fifty-Four Idle Minutes and Safe Restarts](idle-fleet-lab-report.html) | The fleet | given | 53:04 | af_heart; tables nm2; figures bf_emma |
 | 2026-11-03 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | given | 37:03 | bm_george; tables af_bella; figures sm3 |
 | 2026-11-02 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | given | 48:50 | bm_george; tables af_bella; figures sm3 |
@@ -171,7 +171,7 @@ Every report is in exactly one topic, the one it is mostly about.
 | Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | 4:18:46 |
 | The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 37 | 21:23:47 |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 2:00:56 |
-| The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 12:37:38 |
+| The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 13:11:57 |
 | The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 13:13:18 |
 | The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | 4:36:28 |
 | The house | The fleet as the house's heater: the hearth controller, the room's model and the long soaks. | 6 | 7:44:36 |
@@ -273,7 +273,7 @@ The queue, the keeper and the planner: how a room of machines is kept busy, and 
 8. [Shared Storage for the Fleet](storage-lab-report.html). What the fleet's disks and links are, why the links decide, the one way through for each sharing job, and the three NVMe a small Ceph needs. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: 45:58.
 9. [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html). Why the Lab's buttons reached no machine, how sshd with a certificate and a forced command became their listener, and how to pick machines by asking them what they are. Watch first: [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/report-forms/docs/fleet-lab-report.md), [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: 35:06.
 10. [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html). How the Fleet screen's buttons were proved one link at a time in throwaway containers, what the real machines found that no container could, and what is still open. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html), [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html). Video: 37:56.
-11. [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html). Why the fleet's full disks were already answered by recipes, prunes and a 20 GB flag, and what Ceph at three copies on NVMe would cost. Watch first: [Shared Storage for the Fleet](storage-lab-report.html). Video: being made.
+11. [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html). Why the fleet's full disks were already answered by recipes, prunes and a 20 GB flag, and what Ceph at three copies on NVMe would cost. Watch first: [Shared Storage for the Fleet](storage-lab-report.html). Video: 34:18.
 12. [The Share and the Wire](network-lab-report.html). What calber's six-SSD array gives each machine over NFS, why small files crawl on a sync share, and what the home network between the machines is made of. Watch first: [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html), [Shared Storage for the Fleet](storage-lab-report.html). Video: 1:10:10.
 13. [Reading the Fleet for Another Session](placement-fleet-lab-report.html). How a treadcore session with no fleet of its own had fifteen placement reads, three censuses and six families reads run on the grove queue, and what a margin of nothing can and cannot say. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html), [Winning Scalars and the Swept Island](scalars-lab-report.html). Video: 1:20:36.
 
@@ -437,7 +437,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 64 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | orrery | 2026-10-29 | 63 | 45:58 |
 | 65 | [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html) | The fleet | orrery | 2026-10-30 | 19, 63 | 35:06 |
 | 66 | [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html) | The fleet | orrery | 2026-10-30 | 63, 65 | 37:56 |
-| 67 | [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html) | The fleet | orrery | 2026-11-04 | 64 | being made |
+| 67 | [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html) | The fleet | orrery | 2026-11-04 | 64 | 34:18 |
 | 68 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | orrery | 2026-10-29 | 30, 62 | 43:03 |
 | 69 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | orrery | 2026-11-01 | 63, 66 | 38:07 |
 | 70 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | orrery | 2026-11-04 | 28, 63 | being made |

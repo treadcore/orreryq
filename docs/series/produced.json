@@ -2303,8 +2303,19 @@
   "ready": true
  },
  "storage-options": {
-  "check": null,
-  "film": null,
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/storage-options/storage-options-sheet.png",
+   "text": "storage-options-read-along.mp4: ok\n        34:18, 1280x720 at 15 frames a second, h264 yuv420p, 89.2 MB, 346 kbit/s\n        contact sheet, a frame every 68.6 s: /Users/user/code/orrery/output/youtube/storage-options/storage-options-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-09 01:40",
+   "mb": 89.2,
+   "path": "output/youtube/storage-options/storage-options-read-along.mp4",
+   "render_s": 335,
+   "said": "/Users/user/code/orrery/output/youtube/storage-options/storage-options-read-along.mp4: 34:17, 24 films played, 87069 KB (the page 36188 px, 180 words a minute, read by tinyvoca:nm2 (tables kokoro:bf_emma, figures kitten:expr-voice-5-m): 118 blocks spoken, latest 0.00s late)",
+   "seconds": 2058.5
+  },
   "film_before": {
    "made": "2026-12-09 01:25",
    "mb": 88.7,
@@ -2314,7 +2325,11 @@
    "seconds": 2059.7
   },
   "film_error": null,
-  "hear": null,
+  "hear": {
+   "lines_over": 19,
+   "text": "voice: heard 118 lines, 12.1% of words wrong overall; 19 lines over 25%\n  100.0% at 1362.0s  said: the mac ceph\n                       heard: in looking at\n   66.7% at  644.0s  said: how about rsync\n                       heard: how about a sink\n   57.1% at   42.0s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   55.6% at 2028.4s  said: three ceph documentation cephadm docs dot ceph dot com\n                       heard: three sef documentation sepadm docs sef com\n   46.2% at 1029.7s  said: saskatchewan columbia jaguaribe bosporus alpine rsync three five zero protocol three calber boburner whitewolf ubuntu rsync three two seven protocol three the mac rsync openrsync protocol twenty nine apples a subset of the options macmini rsync did not answer\n                       heard: saskatchewan colombia jagorai bosporus alpane arsink three hundred fifty protocol three calber bobberner whitewolf ubuntu arsink three hundred twenty seven protocol three the mac arsink open a sync protocol twenty nine apples are subset of the options mac mini arsink did not answer\n   41.2% at 2049.1s  said: six ceph documentation create a ceph file system erasure coded data pools docs dot ceph dot com\n                       heard: six sef documentation create a sef file system aerosocoded data pools docs sef com\n   40.0% at 2013.1s  said: one ceph documentation hardware recommendations docs dot ceph dot com\n                       heard: one sef docum",
+   "wrong_pct": 12.1
+  },
   "lines": {
    "blocks": 80,
    "films": 24,
@@ -2342,10 +2357,10 @@
    "blocks": 45,
    "films": 20,
    "spoken": 44,
-   "words": 2612
+   "words": 2611
   },
   "page": "orrery/docs/terrain-lab-report.html",
-  "page_built": "2026-12-09 01:27",
+  "page_built": "2026-12-09 01:42",
   "ready": true
  },
  "tests": {
