@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 70 read-alongs are made, 77.3 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 71 read-alongs are made, 78.1 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 74 in the form, 70 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 74 in the form, 71 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -75,8 +75,8 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-03 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | given | 37:03 | bm_george; tables af_bella; figures sm3 |
 | 2026-11-02 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | given | 48:50 | bm_george; tables af_bella; figures sm3 |
 | 2026-11-02 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | given | 43:39 | nm2; tables bf_emma; figures expr-voice-5-m |
-| 2026-11-01 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | given | being made |  |
-| 2026-11-01 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | given | being made | expr-voice-5-m; tables sf1; figures am_michael |
+| 2026-11-01 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | given | being made | expr-voice-2-f; tables bm_george; figures af_bella |
+| 2026-11-01 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | given | 48:50 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-11-01 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | given | 30:14 | sf1; tables am_michael; figures expr-voice-2-f |
 | 2026-11-01 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | given | 38:07 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-11-01 | [A Stale Dial, Measured and Refused](fortify-lab-report.html) | The brain | given | 1:01:49 | expr-voice-5-m; tables sf1; figures am_michael |
@@ -169,7 +169,7 @@ Every report is in exactly one topic, the one it is mostly about.
 | Topic | What it covers | Reports | Video made |
 |---|---|---|---|
 | Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | 4:18:46 |
-| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 37 | 24:05:01 |
+| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 37 | 24:53:51 |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 2:00:56 |
 | The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 13:11:57 |
 | The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 13:13:18 |
@@ -225,7 +225,7 @@ The neural nets that play treadcore: how they are built, trained, measured, comp
 15. [Eight Named Minds: Bot Styles](bot-styles-lab-report.html). How treadcore's bots got eight named styles of four kinds, how a GPU champion reached the game, and how the census found one stale dial behind the best of them. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [The Double Report: the Road to the Game](double-lab-report.html). Video: 1:01:59.
 16. [A Stale Dial, Measured and Refused](fortify-lab-report.html). How a +3.65 gain from one stale dial turned out to be mostly the score paying for walking, and why rules written before the breakdown held it back. Watch first: [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [The Double Report: the Road to the Game](double-lab-report.html). Video: 1:01:49.
 17. [A Terrain for Each Dataset](terrain-lab-report.html). How the terrain was rebuilt on every census read, drawn for sixteen datasets, and made to say whether work stands on each of its maxima. Watch first: [Five Views of a Growing Brain](analysis-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: 30:14.
-18. [Waves, Width and Waiting, Measured](waves-lab-report.html). How three slow waves of mood move a tank's stances but not yet its score, why the net need not be wider yet, and how putting read-ons first cut a winner's wait from 57 minutes to 25. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: being made.
+18. [Waves, Width and Waiting, Measured](waves-lab-report.html). How three slow waves of mood move a tank's stances but not yet its score, why the net need not be wider yet, and how putting read-ons first cut a winner's wait from 57 minutes to 25. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: 48:50.
 19. [The Day's Difference, in Exact Code](diff-lab-report.html). What twelve changes of 2 November 2026 did to treadcore and orrery, shown as before-and-after code, with the program's flow and its UML. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: 43:39.
 20. [Always Forward: Why the Line Stalled](forward-lab-report.html). Why ten generations since 6 November made the brain no better, how an easier bar mints empty blocks, and the gain a rule held back. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: 1:12:04.
 21. [The Brain, Part 10: The Squad Learns to Mine](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-10.md). How game 7 and game 8 gave the tanks oil, workers and trade, how the learned net was wired and trained to mine, why no clone would, and what the Quartermaster did among sixteen seats. Watch first: [The Brain, Part 9: The Fleet Runs and Promotes](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-09.md), [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). Video: being made.
@@ -415,7 +415,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 42 | [A Stale Dial, Measured and Refused](fortify-lab-report.html) | The brain | orrery | 2026-11-01 | 41, 40 | 1:01:49 |
 | 43 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | orrery | 2026-11-01 | 37, 42 | 30:14 |
 | 44 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | orrery | 2026-11-01 | 34, 35, 36 | being made |
-| 45 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | orrery | 2026-11-01 | 36, 44, 42 | being made |
+| 45 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | orrery | 2026-11-01 | 36, 44, 42 | 48:50 |
 | 46 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | orrery | 2026-11-02 | 44, 41, 42 | 43:39 |
 | 47 | [Always Forward: Why the Line Stalled](forward-lab-report.html) | The brain | orrery | 2026-11-13 | 34, 44, 42 | 1:12:04 |
 | 48 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | orrery | 2026-11-02 | 39, 46 | 48:50 |
