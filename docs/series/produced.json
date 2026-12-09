@@ -2341,8 +2341,19 @@
   "ready": true
  },
  "terrain": {
-  "check": null,
-  "film": null,
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/terrain/terrain-sheet.png",
+   "text": "terrain-read-along.mp4: ok\n        30:14, 1280x720 at 15 frames a second, h264 yuv420p, 77.9 MB, 343 kbit/s\n        contact sheet, a frame every 60.5 s: /Users/user/code/orrery/output/youtube/terrain/terrain-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-09 01:46",
+   "mb": 77.9,
+   "path": "output/youtube/terrain/terrain-read-along.mp4",
+   "render_s": 262,
+   "said": "/Users/user/code/orrery/output/youtube/terrain/terrain-read-along.mp4: 30:13, 20 films played, 76067 KB (the page 27635 px, 180 words a minute, read by tinyvoca:sf1 (tables kokoro:am_michael, figures kitten:expr-voice-2-f): 78 blocks spoken, latest 0.00s late)",
+   "seconds": 1814.5
+  },
   "film_before": {
    "made": "2026-12-09 01:32",
    "mb": 77.8,
@@ -2352,7 +2363,11 @@
    "seconds": 1813.8
   },
   "film_error": null,
-  "hear": null,
+  "hear": {
+   "lines_over": 3,
+   "text": "voice: heard 78 lines, 6.1% of words wrong overall; 3 lines over 25%\n   57.1% at   63.4s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   40.0% at    0.2s  said: a terrain for each dataset\n                       heard: a terrain for each data set\n   32.3% at 1541.1s  said: results algorhythm terrain pictures orrery frame tab equals one orrery frame dataset equals n orrery frame pair equals n orrery frame region equals x zero x one y zero y one\n                       heard: results algorithm terrain pictures oriframe tab equals one oriframe data set equals n oriframe pair equals n oriframe region equals x zero x one y zero y one",
+   "wrong_pct": 6.1
+  },
   "lines": {
    "blocks": 45,
    "films": 20,
@@ -2368,10 +2383,10 @@
    "blocks": 268,
    "films": 26,
    "spoken": 267,
-   "words": 6972
+   "words": 7002
   },
   "page": "orrery/docs/tests-lab-report.html",
-  "page_built": "2026-12-08 09:24",
+  "page_built": "2026-12-09 01:48",
   "ready": true
  },
  "the-net": {
