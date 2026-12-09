@@ -2105,6 +2105,15 @@
   "ready": true
  },
  "ready": {
+  "film": {
+   "made": "2026-12-08 23:12",
+   "mb": 111.4,
+   "path": "output/youtube/ready/ready-read-along.mp4",
+   "render_s": 2670,
+   "said": "/Users/user/code/orrery/output/youtube/ready/ready-read-along.mp4: 47:03, 30 films played, 108785 KB (the page 33902 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 119 blocks spoken, latest 0.00s late)",
+   "seconds": 2824.4
+  },
+  "film_error": null,
   "lines": {
    "blocks": 75,
    "films": 30,
@@ -2269,10 +2278,10 @@
    "blocks": 103,
    "films": 33,
    "spoken": 103,
-   "words": 12387
+   "words": 12396
   },
   "page": "treadcore-forms/documentation/treadcore-brain-10-lab-report.html",
-  "page_built": "2026-12-08 22:40"
+  "page_built": "2026-12-08 23:13"
  },
  "treadcore-brain-2": {
   "lines": {
@@ -2356,10 +2365,11 @@
    "blocks": 433,
    "films": 91,
    "spoken": 429,
-   "words": 12433
+   "words": 12464
   },
   "page": "treadcore-forms/documentation/treadcore-brain-9-lab-report.html",
-  "page_built": "2026-12-08 22:14"
+  "page_built": "2026-12-08 23:12",
+  "ready": true
  },
  "treadcore-deployables": {
   "lines": {
