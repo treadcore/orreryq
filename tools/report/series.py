@@ -41,7 +41,9 @@ TOPIC = {t[0]: t for t in TOPICS}
 
 
 def load():
-    cat = json.load(open(os.path.join(DOCS, "series", "catalog.json")))
+    # A book read in parts (treadcore's brain report, 121,198 words, in 12 parts since 8 December) is listed by its
+    # parts, each its own report and film; the book stays the record, linked from every part's table.
+    cat = [c for c in json.load(open(os.path.join(DOCS, "series", "catalog.json"))) if not c.get("parts")]
     led_p = os.path.join(DOCS, "series", "produced.json")
     led = json.load(open(led_p)) if os.path.exists(led_p) else {}
     for c in cat:
@@ -125,8 +127,11 @@ def href(c):
     page_rel = c["page"].split("/", 1)[1]
     if published(c, page_rel):        # its own site serves the formed page (treadcore.org, copallinux.org, the chess site)
         return c["url"]
-    if c["repo"] == "treadcore":      # orreryq.com builds a copy of each (collect.py), with the Read aloud button
-        return "treadcore/%s.html" % os.path.basename(rel)[:-3].lower()
+    copy = "treadcore/%s.html" % os.path.basename(rel)[:-3].lower()
+    if c["repo"] == "treadcore" and os.path.exists(os.path.join(DOCS, copy)):
+        return copy                   # orreryq.com builds a copy of each on treadcore's main (collect.py), with Read aloud
+    if published(c, rel, "origin/report-forms"):   # only in the pull request's branch yet (the brain's parts, 8 December)
+        return GITHUB[c["repo"]].replace("/blob/main/", "/blob/report-forms/") + rel
     return GITHUB[c["repo"]] + rel
 
 
