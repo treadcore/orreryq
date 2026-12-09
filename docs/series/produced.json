@@ -1835,7 +1835,7 @@
    "words": 6858
   },
   "page": "orrery/docs/network-lab-report.html",
-  "page_built": "2026-12-08 19:43",
+  "page_built": "2026-12-08 20:05",
   "ready": true
  },
  "one-net-mid": {
@@ -1959,6 +1959,25 @@
   "ready": true
  },
  "outgrowing": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/outgrowing/outgrowing-sheet.png",
+   "text": "outgrowing-read-along.mp4: ok\n        64:11, 1280x720 at 15 frames a second, h264 yuv420p, 168.4 MB, 350 kbit/s\n        contact sheet, a frame every 128.4 s: /Users/user/code/orrery/output/youtube/outgrowing/outgrowing-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 20:01",
+   "mb": 168.4,
+   "path": "output/youtube/outgrowing/outgrowing-read-along.mp4",
+   "render_s": 1222,
+   "said": "/Users/user/code/orrery/output/youtube/outgrowing/outgrowing-read-along.mp4: 64:10, 32 films played, 164458 KB (the page 50687 px, 180 words a minute, read by kokoro:bm_george (tables kokoro:af_bella, figures tinyvoca:sm3): 151 blocks spoken, latest 0.00s late)",
+   "seconds": 3851.1
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 9,
+   "text": "voice: heard 151 lines, 5.2% of words wrong overall; 9 lines over 25%\n  300.0% at 1745.5s  said: turnaround\n                       heard: turn around d\n   57.1% at   44.1s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   40.0% at 1748.1s  said: where we are section v turnaround the fifth of twelve\n                       heard: where we are section v turn around the five th of twelve\n   33.3% at   48.7s  said: the von glurt seal of approval von glurt approved six november two thousand twenty six\n                       heard: the vonglurtcl of approval vonglurtc approved six november two thousand twenty six\n   31.0% at 3699.6s  said: four c d rosin r k belew new methods for competitive coevolution evolutionary computation vol five no one pp one to twenty nine one thousand nine hundred ninety seven\n                       heard: four cd rosin rk balu new methods for competitive co evolution evolutionary computation vol five number one pp one twenty nine one thousand nine hundred ninety seven\n   28.6% at 3403.5s  said: where we are section xii how to make it again the twelfth of twelve\n                       heard: where we are section twelve how to make it again the twelve th of twelve th\n   28.6% at 3364.9s  said: clone round five is due about eleven ten today is not in table ii\n                       heard: clone round five is due about one thousand one hundred ten today is not in table ii\n   28.6% at 1035.8s  said: how a ",
+   "wrong_pct": 5.2
+  },
   "lines": {
    "blocks": 101,
    "films": 32,
