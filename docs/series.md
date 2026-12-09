@@ -63,7 +63,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-07 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | given | 55:56 | expr-voice-2-f; tables bm_george; figures af_bella |
 | 2026-11-07 | [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html) | The machines | given | 1:30:05 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-11-06 | [Round the Corner: Passing a Maze](round-corner-lab-report.html) | The brain | given | being made |  |
-| 2026-11-06 | [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html) | The fleet | given | being made |  |
+| 2026-11-06 | [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html) | The fleet | given | being made | bm_george; tables af_bella; figures sm3 |
 | 2026-11-06 | [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html) | The brain | given | 1:20:09 | af_bella; tables sm3; figures af_heart |
 | 2026-11-06 | [Every Generation on Film](full-card-lab-report.html) | The films and the reports | given | 1:15:23 | sm3; tables af_heart; figures nm2 |
 | 2026-11-05 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | given | 1:07:37 | expr-voice-2-f; tables bm_george; figures af_bella |

@@ -146,6 +146,15 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 </div>
 
 <script>
+/* A film's start and length as the page plays it: a page may start an excerpt part way in ("film.mp4#t=31.9"), and the
+   video's own duration is then the whole file's. The recorder's copy carries the excerpt's length as data-duration
+   (8 December: Network's Film 1, 8 s of a 40 s film, held the zoom 32 s on the page's black video). */
+function filmStart(video) { var m = /#t=([\d.]+)/.exec(video.getAttribute("src") || ""); return m ? parseFloat(m[1]) : 0; }
+function filmDur(video, dflt) {
+  var d = parseFloat(video.getAttribute("data-duration") || "");
+  if (d > 0) return d;
+  return isFinite(video.duration) && video.duration > 0 ? Math.max(0.5, video.duration - filmStart(video)) : dflt;
+}
 /* READ ALONG (Paul, 6 November: "scrolls the webpage with enough reading time, which then it starts the animation
    when its in view, stops scrolling to view it, then continues scrolling ... like a teleprompt"). One timeline,
    made from the page itself: each block read at WPM past a reading line a third of the way down, each figure
@@ -190,12 +199,12 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
       if (pf && video) {
         var ir = video.getBoundingClientRect();
         inplace.push({src: video.getAttribute("src"), x: ir.left, y: ir.top + window.scrollY - top0, w: ir.width, h: ir.height,
-                      dur: isFinite(video.duration) && video.duration > 0 ? video.duration : 8});
+                      dur: filmDur(video, 8)});
         if (pf.querySelector("figure") === el) { var pr = pf.getBoundingClientRect(); go(pr.top + window.scrollY - top0 + pr.height / 2 - vh / 2, PF_HOLD, "pass"); }
         return;
       }
       if (video) {
-        var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : parseFloat(video.getAttribute("data-duration") || "10");
+        var dur = filmDur(video, 10);
         var vr = video.getBoundingClientRect();
         /* A film the page has already played (the front's video, shown again in the report's own films block) is
            passed in three seconds, not played twice (8 December: The Endless Siege's 3:03 film). */
@@ -377,9 +386,9 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
         var cap = fc ? clean(fc.innerText).replace(/\s*\((?:no sound|silent)[^)]*\)/g, "") : "";
         var after = function () {
           if (!video) { setTimeout(next, cap ? 300 : 1800); return; }
-          video.muted = true; video.loop = false; video.currentTime = 0;
+          video.muted = true; video.loop = false; video.currentTime = filmStart(video);
           var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
-          var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8, gone = false;
+          var dur = filmDur(video, 8), gone = false;
           var go = function () { if (gone) return; gone = true; if (video.hasAttribute("loop")) video.loop = true; setTimeout(next, 400); };
           video.onended = go; setTimeout(go, (dur + 1.5) * 1000);
         };
