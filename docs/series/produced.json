@@ -2522,10 +2522,10 @@
    "blocks": 231,
    "films": 46,
    "spoken": 229,
-   "words": 12767
+   "words": 12768
   },
   "page": "treadcore-forms/documentation/treadcore-brain-2-lab-report.html",
-  "page_built": "2026-12-08 21:44",
+  "page_built": "2026-12-09 04:39",
   "ready": true
  },
  "treadcore-brain-3": {
@@ -2773,8 +2773,19 @@
   "ready": true
  },
  "x8dt3": {
-  "check": null,
-  "film": null,
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/x8dt3/x8dt3-sheet.png",
+   "text": "x8dt3-read-along.mp4: ok\n        33:50, 1280x720 at 15 frames a second, h264 yuv420p, 88.3 MB, 348 kbit/s\n        contact sheet, a frame every 67.7 s: /Users/user/code/orrery/output/youtube/x8dt3/x8dt3-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-09 04:37",
+   "mb": 88.3,
+   "path": "output/youtube/x8dt3/x8dt3-read-along.mp4",
+   "render_s": 326,
+   "said": "/Users/user/code/orrery/output/youtube/x8dt3/x8dt3-read-along.mp4: 33:49, 22 films played, 86222 KB (the page 35803 px, 180 words a minute, read by tinyvoca:sm3 (tables kokoro:af_heart, figures tinyvoca:nm2): 94 blocks spoken, latest 0.00s late)",
+   "seconds": 2030.7
+  },
   "film_before": {
    "made": "2026-12-09 03:50",
    "mb": 88.4,
@@ -2784,7 +2795,11 @@
    "seconds": 2030.5
   },
   "film_error": null,
-  "hear": null,
+  "hear": {
+   "lines_over": 5,
+   "text": "voice: heard 94 lines, 8.9% of words wrong overall; 5 lines over 25%\n  100.0% at 1301.6s  said: main\n                       heard: maine\n   57.1% at   47.7s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   40.0% at 1487.1s  said: advanced advanced pci pnp settings\n                       heard: advanced advanced bcipnp settings\n   31.5% at  198.7s  said: update seven december two thousand twenty six later work changed parts of this story by five november the board was working in the fleet as bosporus ninety eight percent busy five november counts it among the eight cpu machines that run tread cores census with two xeon e fifty six forty five twenty four threads which closes section six s first open item on eight november every parts firmware names bosporus a supermicro x eight dt three finds its bios two one behind version two two this report gives two one c as the familys last its microcode hex one five behind hex one f docs plan dot md k six k seven still lists both updates on seventeen november it was switched off woken again by a wake on lan packet with no bios setting for it docs hearth power dot md\n                       heard: update the seven th of december two thousand twenty six later work changed parts of this story by the five th of november the board was working in the fleet as besporus ninety eight busy the five th of november accounts it among the eight cpu machines that run tread core senses with two z e f",
+   "wrong_pct": 8.9
+  },
   "lines": {
    "blocks": 55,
    "films": 22,

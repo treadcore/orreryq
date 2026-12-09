@@ -1,6 +1,6 @@
 {
  "about": "Which voice reads which film's YouTube kit. tools/voice/voice.py keeps it; see docs/film-directive.md, 'The voice'. A film keeps its voices once given; the next film takes the next in the rotation.",
- "next": 5,
+ "next": 8,
  "films": {
   "endless": {
    "voices": [
@@ -603,6 +603,14 @@
     "kokoro:bf_emma",
     "kitten:expr-voice-5-m",
     "tinyvoca:sf1"
+   ],
+   "given": "2026-12-09"
+  },
+  "treadcore-brain-2": {
+   "voices": [
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george"
    ],
    "given": "2026-12-09"
   }

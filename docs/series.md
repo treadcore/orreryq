@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 73 read-alongs are made, 81.7 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 74 read-alongs are made, 82.3 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 74 in the form, 72 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 74 in the form, 73 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -68,7 +68,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-06 | [Every Generation on Film](full-card-lab-report.html) | The films and the reports | given | 1:15:23 | sm3; tables af_heart; figures nm2 |
 | 2026-11-05 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | given | 1:07:37 | expr-voice-2-f; tables bm_george; figures af_bella |
 | 2026-11-05 | [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html) | The fleet | given | 1:55:21 | af_heart; tables nm2; figures bf_emma |
-| 2026-11-04 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | given | being made | sm3; tables af_heart; figures nm2 |
+| 2026-11-04 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | given | 33:50 | sm3; tables af_heart; figures nm2 |
 | 2026-11-04 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | given | being made |  |
 | 2026-11-04 | [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html) | The fleet | given | 34:18 | nm2; tables bf_emma; figures expr-voice-5-m |
 | 2026-11-04 | [Fifty-Four Idle Minutes and Safe Restarts](idle-fleet-lab-report.html) | The fleet | given | 53:04 | af_heart; tables nm2; figures bf_emma |
@@ -172,7 +172,7 @@ Every report is in exactly one topic, the one it is mostly about.
 | The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 37 | 26:44:34 |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 2:00:56 |
 | The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 14:53:59 |
-| The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 13:13:18 |
+| The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 13:47:09 |
 | The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | 4:36:28 |
 | The house | The fleet as the house's heater: the hearth controller, the room's model and the long soaks. | 6 | 7:44:36 |
 | The films and the reports | How every report becomes a film and a read-along: the drawings, the voices, the form. | 7 | 6:27:56 |
@@ -286,7 +286,7 @@ The hardware and the systems under it: CUDA, firmware, disks, memory, networks, 
 3. [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). How two locked-down Copal machines let the Mac in through the one machine they trusted, and the three faults in orrery their joining exposed and fixed. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: 39:41.
 4. [One Source for Two CUDAs](cuda-hybrid-lab-report.html). How one crucible source and one Makefile serve the fleet's Pascal cards on CUDA 12.9 and a new Ada card on CUDA 13, and why a Mac with no NVIDIA card can prove the CUDA 13 build. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html). Video: 43:03.
 5. [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html). How a dead clock battery sent one machine back to 2012, and how an expired certificate made three machines turn the Mac away. Watch first: [Two Copal Machines Join the Fleet](copal-machines-lab-report.html), [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html). Video: 38:07.
-6. [An Old Server, Warm Again](x8dt3-lab-report.html). How one jumper, a page of BIOS settings and a stick with boot code in its first sector brought a Supermicro X8DT3-LN4F back to booting Copal. Watch first: [Legacy BIOS from a Mac](https://github.com/copallinux/copal/blob/report-forms/docs/legacy-bios-lab-report.md), [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: being made.
+6. [An Old Server, Warm Again](x8dt3-lab-report.html). How one jumper, a page of BIOS settings and a stick with boot code in its first sector brought a Supermicro X8DT3-LN4F back to booting Copal. Watch first: [Legacy BIOS from a Mac](https://github.com/copallinux/copal/blob/report-forms/docs/legacy-bios-lab-report.md), [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: 33:50.
 7. [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html). How calber's own disk dated a power cut to half a minute, why the Timeline drew the interrupted GPU job orange, and how the island resumed from its last checkpoint. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html), [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html). Video: 55:56.
 8. [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html). How a CMOS clear brought calber back from a hang after a power cut, what the clear reset and kept, and what calber's own logs changed in the guide. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html). Video: 1:30:05.
 9. [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html). How thirteen layouts of six cheap SATA SSDs were built and measured in turn, and why mdadm RAID10 on ext4 makes the best working disk for a Blu-ray writer. Watch first: [Shared Storage for the Fleet](storage-lab-report.html), [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html). Video: 1:29:09.
@@ -440,7 +440,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 67 | [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html) | The fleet | orrery | 2026-11-04 | 64 | 34:18 |
 | 68 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | orrery | 2026-10-29 | 30, 62 | 43:03 |
 | 69 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | orrery | 2026-11-01 | 63, 66 | 38:07 |
-| 70 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | orrery | 2026-11-04 | 28, 63 | being made |
+| 70 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | orrery | 2026-11-04 | 28, 63 | 33:50 |
 | 71 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | orrery | 2026-11-07 | 30, 53, 69 | 55:56 |
 | 72 | [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html) | The machines | orrery | 2026-11-07 | 30, 71 | 1:30:05 |
 | 73 | [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html) | The machines | orrery | 2026-11-07 | 64, 67 | 1:29:09 |
