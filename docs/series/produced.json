@@ -2724,6 +2724,25 @@
   "ready": true
  },
  "whole-line": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/whole-line/whole-line-sheet.png",
+   "text": "whole-line-read-along.mp4: ok\n        102:02, 1280x720 at 15 frames a second, h264 yuv420p, 255.4 MB, 334 kbit/s\n        contact sheet, a frame every 204.1 s: /Users/user/code/orrery/output/youtube/whole-line/whole-line-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-09 03:38",
+   "mb": 255.4,
+   "path": "output/youtube/whole-line/whole-line-read-along.mp4",
+   "render_s": 1564,
+   "said": "/Users/user/code/orrery/output/youtube/whole-line/whole-line-read-along.mp4: 102:01, 60 films played, 249396 KB (the page 91039 px, 180 words a minute, read by kitten:expr-voice-2-f (tables kokoro:bm_george, figures kokoro:af_bella): 256 blocks spoken, latest 0.00s late)",
+   "seconds": 6122.4
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 9,
+   "text": "voice: heard 256 lines, 5.6% of words wrong overall; 9 lines over 25%\n   58.3% at 3506.5s  said: applied at about ten forty read back from the planners own state\n                       heard: apply it at about one thousand forty read back from the planner s owned state\n   57.1% at   44.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 4909.6s  said: b too many screens\n                       heard: b two mini screens\n   50.0% at 2210.1s  said: f crucibles gpu islands\n                       heard: f crucible s gpu islands\n   50.0% at 1991.1s  said: c families\n                       heard: see families\n   33.3% at 5008.6s  said: c heuristic analysis\n                       heard: see heuristic analysis\n   33.3% at 4145.8s  said: a every method is a proposer\n                       heard: every method is a proposal\n   27.3% at 5771.8s  said: where we are section eleven still open the eleventh of twelve\n                       heard: where we are section eleven still opened the eleven th of twelve\n   26.7% at   49.7s  said: the von glurt seal of approval von glurt approved one november two thousand twenty six\n                       heard: the vongl yorty seal of approval vongl yorty approved one november two thousand twenty six",
+   "wrong_pct": 5.6
+  },
   "lines": {
    "blocks": 165,
    "films": 60,
@@ -2739,10 +2758,10 @@
    "blocks": 55,
    "films": 22,
    "spoken": 54,
-   "words": 3191
+   "words": 3199
   },
   "page": "orrery/docs/x8dt3-lab-report.html",
-  "page_built": "2026-12-07 23:44",
+  "page_built": "2026-12-09 03:43",
   "ready": true
  }
 }
