@@ -1900,10 +1900,10 @@
    "blocks": 121,
    "films": 36,
    "spoken": 120,
-   "words": 8519
+   "words": 8518
   },
   "page": "orrery/docs/one-rule-lab-report.html",
-  "page_built": "2026-12-09 00:35",
+  "page_built": "2026-12-09 00:47",
   "ready": true
  },
  "orange-queue": {
@@ -2189,12 +2189,32 @@
   "ready": true
  },
  "scalars": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/scalars/scalars-sheet.png",
+   "text": "scalars-read-along.mp4: ok\n        97:48, 1280x720 at 15 frames a second, h264 yuv420p, 226.9 MB, 309 kbit/s\n        contact sheet, a frame every 195.6 s: /Users/user/code/orrery/output/youtube/scalars/scalars-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-09 00:42",
+   "mb": 226.9,
+   "path": "output/youtube/scalars/scalars-read-along.mp4",
+   "render_s": 2854,
+   "said": "/Users/user/code/orrery/output/youtube/scalars/scalars-read-along.mp4: 97:47, 31 films played, 221547 KB (the page 55217 px, 180 words a minute, read by kokoro:am_michael (tables kitten:expr-voice-2-f, figures kokoro:bm_george): 144 blocks spoken, latest 0.00s late)",
+   "seconds": 5868.6
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 5,
+   "text": "voice: heard 144 lines, 8.6% of words wrong overall; 5 lines over 25%\n   57.1% at   44.9s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1331.1s  said: where a scalar acts\n                       heard: were a scaler acts\n   33.3% at 1432.6s  said: how a scalars gain is read\n                       heard: how scalars gain is red\n   32.8% at 4766.0s  said: one island whitewolf thirteen nov twenty one two segment two thousand five hundred fifty seven step one thousand one hundred seventy nine landed nearest calber three thousand six hundred two at twenty three zero c seven before to after zero twelve to zero four two island boburner sixteen nov four two segment one thousand seven hundred sixty six step one thousand one hundred fifty landed nearest calber three thousand seven hundred thirty one at twenty two four c seven before to after zero two hundred nineteen to zero eight three island calber twenty nov eight two segment three thousand eight hundred ninety six step three hundred twenty one landed nearest whitewolf two thousand seven hundred sixty four at twenty two five c seven before to after zero zero to zero one hundred twenty one\n                       heard: island white wolf thirteen naav twenty one zero two segment two thousand five hundred fifty seven step it won seventy nine landed nearest calber thirty six two at twenty three zero see seven before two after zero one two zero two thousand four island bo",
+   "wrong_pct": 8.6
+  },
   "lines": {
    "blocks": 95,
    "films": 31,
    "spoken": 94,
    "words": 8073
   },
+  "looked": "9 December: 97:47 for 4,572 words because two of its tables are read in full: the candidates (Table IV, 758 written words, 15.5 min) and the scalars' paths (582 words, 9.5 min); dense with numbers, each said as several words. A sample of each transcribed: read correctly, no ramble. Sheet looked over and passed",
   "page": "orrery/docs/scalars-lab-report.html",
   "page_built": "2026-12-08 23:55",
   "ready": true
