@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 72 read-alongs are made, 79.8 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 73 read-alongs are made, 81.7 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -99,7 +99,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### treadcore
 
-19 reports, 19 in the form, 0 read-alongs made; the game and its brain; its pages here are orreryq.com's copies, each reading itself aloud.
+19 reports, 19 in the form, 1 read-along made; the game and its brain; its pages here are orreryq.com's copies, each reading itself aloud.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -117,7 +117,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-10-24 | [The Brain, Part 4: Parts, Maps, Styles](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-04.md) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-10-21 | [The Brain, Part 3: Scenarios, the Dodge, Every Part On](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-03.md) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-10-19 | [The Brain, Part 2: Noise, Deaths, Memory, a Tuner](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-02.md) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
-| 2026-10-18 | [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made | bf_emma; tables expr-voice-5-m; figures sf1 |
+| 2026-10-18 | [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | 1:50:43 | bf_emma; tables expr-voice-5-m; figures sf1 |
 | 2026-10-13 | [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html) | The game | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-10-13 | [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html) | The game | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-10-12 | [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html) | The game | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
@@ -169,7 +169,7 @@ Every report is in exactly one topic, the one it is mostly about.
 | Topic | What it covers | Reports | Video made |
 |---|---|---|---|
 | Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | 4:18:46 |
-| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 37 | 24:53:51 |
+| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 37 | 26:44:34 |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 2:00:56 |
 | The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 14:53:59 |
 | The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 13:13:18 |
@@ -208,7 +208,7 @@ What Orreryq is, how to use it, and how the whole system fits together: the repo
 
 The neural nets that play treadcore: how they are built, trained, measured, compared and promoted.
 
-1. [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md). How treadcore's bot brain of 17 October was read and found wanting, redesigned as one weighted pattern on shared team memory, built in a day behind switches, and measured by a census that first had to be made fair. Watch first: [A Walk Through treadcore's Code](treadcore/lab-report.html), [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html). Video: being made.
+1. [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md). How treadcore's bot brain of 17 October was read and found wanting, redesigned as one weighted pattern on shared team memory, built in a day behind switches, and measured by a census that first had to be made fair. Watch first: [A Walk Through treadcore's Code](treadcore/lab-report.html), [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html). Video: 1:50:43.
 2. [The Brain, Part 2: Noise, Deaths, Memory, a Tuner](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-02.md). How the census learned to print its noise and found every switch inside it, traced half the team's deaths to the dodge and the run for the beach, proved the dodge pays, gained 2.31 a seat by remembering guns at the landfall, and tested SPSA on that weight. Watch first: [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md). Video: being made.
 3. [The Brain, Part 3: Scenarios, the Dodge, Every Part On](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-03.md). How every lead from the census and the tuner failed on fresh seeds, how scenario files that answer in seconds found and mended the dodge, and why every built part of the brain went on by default. Watch first: [The Brain, Part 2: Noise, Deaths, Memory, a Tuner](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-02.md). Video: being made.
 4. [The Brain, Part 4: Parts, Maps, Styles](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-04.md). How treadcore's brain was taken apart one part at a time, how the census learned to play every map on a machine of its own, and how a round robin of play styles made the turtle the defaults. Watch first: [The Brain, Part 3: Scenarios, the Dodge, Every Part On](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-03.md), [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md). Video: being made.
@@ -373,7 +373,7 @@ Each report comes after every report it names as *watch first*; among those free
 |---|---|---|---|---|---|---|
 | 1 | [A Walk Through treadcore's Code](treadcore/lab-report.html) | The game | treadcore | 2026-10-12 |  | being made |
 | 2 | [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html) | The game | treadcore | 2026-10-12 | 1 | being made |
-| 3 | [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md) | The brain | treadcore | 2026-10-18 | 1, 2 | being made |
+| 3 | [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md) | The brain | treadcore | 2026-10-18 | 1, 2 | 1:50:43 |
 | 4 | [The Brain, Part 2: Noise, Deaths, Memory, a Tuner](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-02.md) | The brain | treadcore | 2026-10-19 | 3 | being made |
 | 5 | [The Brain, Part 3: Scenarios, the Dodge, Every Part On](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-03.md) | The brain | treadcore | 2026-10-21 | 4 | being made |
 | 6 | [The Brain, Part 4: Parts, Maps, Styles](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-04.md) | The brain | treadcore | 2026-10-24 | 5, 3 | being made |

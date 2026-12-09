@@ -2455,6 +2455,25 @@
   "ready": true
  },
  "treadcore-brain-1": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/treadcore-brain-1/treadcore-brain-1-sheet.png",
+   "text": "treadcore-brain-1-read-along.mp4: ok\n        110:43, 1280x720 at 15 frames a second, h264 yuv420p, 282.0 MB, 340 kbit/s\n        contact sheet, a frame every 221.4 s: /Users/user/code/orrery/output/youtube/treadcore-brain-1/treadcore-brain-1-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-09 04:26",
+   "mb": 282.0,
+   "path": "output/youtube/treadcore-brain-1/treadcore-brain-1-read-along.mp4",
+   "render_s": 2006,
+   "said": "/Users/user/code/orrery/output/youtube/treadcore-brain-1/treadcore-brain-1-read-along.mp4: 110:42, 60 films played, 275419 KB (the page 106256 px, 180 words a minute, read by kokoro:bf_emma (tables kitten:expr-voice-5-m, figures tinyvoca:sf1): 354 blocks spoken, latest 0.00s late)",
+   "seconds": 6643.3
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 15,
+   "text": "voice: heard 354 lines, 5.8% of words wrong overall; 15 lines over 25%\n  200.0% at 6357.3s  said: proof\n                       heard: pray fact\n  200.0% at 6144.7s  said: proof\n                       heard: pray fact\n  200.0% at 4755.3s  said: proof\n                       heard: pray fact\n  200.0% at 4495.3s  said: proof\n                       heard: pray fact\n   57.1% at   65.9s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 4789.0s  said: brain tests sixty passed\n                       heard: brain tests are sixty past\n   41.2% at 1638.2s  said: not opened the onta n et al two thousand thirteen survey blocked so its time scale split is unverified the spring wiki ai pages kaik ba ai the killzone two gdc paper clop minerl\n                       heard: not opened the antagnon et al two thousand thirteen survey blocked so its time scale split is unverified the spring wiki ai pages k a i k b a a i the kills two gdc paper clock mine rl\n   33.3% at 6066.8s  said: hopact the island hops twenty three steps set at its twenty eight writes hop say\n                       heard: hop act the island hops twenty three steps set at its twenty eight rights hops a\n   33.3% at 2837.1s  said: ten the plan\n                       heard: ten the plans\n   32.1% at 3487.5s  said: the default against itself the null run trial team twelve sixty six baseline teams six forty four trial a seat by seed six thirty nine thirteen thirty five t",
+   "wrong_pct": 5.8
+  },
   "lines": {
    "blocks": 261,
    "films": 60,
@@ -2770,10 +2789,10 @@
    "blocks": 55,
    "films": 22,
    "spoken": 54,
-   "words": 3199
+   "words": 3213
   },
   "page": "orrery/docs/x8dt3-lab-report.html",
-  "page_built": "2026-12-09 03:43",
+  "page_built": "2026-12-09 04:31",
   "ready": true
  }
 }
