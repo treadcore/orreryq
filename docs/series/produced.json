@@ -494,7 +494,8 @@
    "words": 10550
   },
   "page": "copal-forms/docs/legacy-bios-lab-report.html",
-  "page_built": "2026-12-08 16:20"
+  "page_built": "2026-12-08 16:23",
+  "ready": true
  },
  "copal-machines": {
   "check": {
@@ -613,6 +614,26 @@
   "page": "copal-forms/docs/text-safety-lab-report.html",
   "page_built": "2026-12-08 15:20",
   "ready": true
+ },
+ "copal-udev-boot": {
+  "lines": {
+   "blocks": 87,
+   "films": 30,
+   "spoken": 81,
+   "words": 3832
+  },
+  "page": "copal-forms/docs/udev-boot-lab-report.html",
+  "page_built": "2026-12-08 16:24"
+ },
+ "copal-virgl-hyprland": {
+  "lines": {
+   "blocks": 109,
+   "films": 36,
+   "spoken": 102,
+   "words": 4061
+  },
+  "page": "copal-forms/docs/virgl-hyprland-lab-report.html",
+  "page_built": "2026-12-08 16:24"
  },
  "copal-visual-debugging": {
   "lines": {
@@ -1735,7 +1756,7 @@
    "blocks": 152,
    "films": 39,
    "spoken": 151,
-   "words": 6683
+   "words": 6858
   },
   "page": "orrery/docs/network-lab-report.html",
   "page_built": "2026-12-08 16:22",

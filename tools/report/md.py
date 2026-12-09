@@ -49,6 +49,9 @@ def inline(t):
         codes.append("<code>%s</code>" % html.escape(m.group(1).replace("\\|", "|")))
         return "\x00%d\x00" % (len(codes) - 1)
 
+    # A code span fenced by two backticks may hold one (Legacy BIOS's GRUB line "Booting `Copal...'", 8 December),
+    # as Markdown allows; with one backtick it ran on to the next code span.
+    t = re.sub(r"``\s?(.+?)\s?``", keep, t)
     t = re.sub(r"`([^`]+)`", keep, t)
     # A character escaped so it is not markup (Table IV's "\*" footnote mark in Fully Loaded, 8 December) is the
     # character, as Markdown has it; it showed its backslash and ended the italics it stood in.
