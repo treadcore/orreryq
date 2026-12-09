@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 100 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 51 read-alongs are made, 56.4 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 101 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 52 read-alongs are made, 57.0 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 74 in the form, 51 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 74 in the form, 52 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -72,7 +72,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-04 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | given | being made |  |
 | 2026-11-04 | [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html) | The fleet | given | being made |  |
 | 2026-11-04 | [Fifty-Four Idle Minutes and Safe Restarts](idle-fleet-lab-report.html) | The fleet | given | 53:04 | af_heart; tables nm2; figures bf_emma |
-| 2026-11-03 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | given | being made | bm_george; tables af_bella; figures sm3 |
+| 2026-11-03 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | given | 37:03 | bm_george; tables af_bella; figures sm3 |
 | 2026-11-02 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | given | 48:50 | bm_george; tables af_bella; figures sm3 |
 | 2026-11-02 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | given | 43:39 | nm2; tables bf_emma; figures expr-voice-5-m |
 | 2026-11-01 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | given | being made |  |
@@ -114,7 +114,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Copal Linux
 
-24 reports, 18 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
+24 reports, 19 in the form, 0 read-alongs made; copallinux.org: the Linux the fleet's machines run.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -122,8 +122,8 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-12-05 | [Typing That Runs Backwards on a Server's Console](https://github.com/copallinux/copal/blob/main/docs/bosporus-display-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-12-01 | [Putting virgl Into the Installer](https://github.com/copallinux/copal/blob/main/docs/virgl-installer-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-12-01 | [A Late Desktop With No Keyboard](https://github.com/copallinux/copal/blob/main/docs/udev-boot-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-11-30 | [Giving Hyprland the Host's GPU on Alpine](https://github.com/copallinux/copal/blob/main/docs/virgl-hyprland-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-11-30 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md) | Copal Linux | not yet | not yet |  |
+| 2026-11-30 | [Giving Hyprland the Host's GPU](https://github.com/copallinux/copal/blob/main/docs/virgl-hyprland-lab-report.md) | Copal Linux | not yet | not yet |  |
+| 2026-11-30 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
 | 2026-10-27 | [Renaming a Copal Machine over SSH](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
 | 2026-10-27 | [Legacy BIOS from a Mac](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md) | Copal Linux | given | being made |  |
 | 2026-10-27 | [The Console on a Screen Not There](https://github.com/copallinux/copal/blob/main/docs/console-wrong-screen-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
@@ -162,7 +162,7 @@ Every report is in exactly one topic, the one it is mostly about.
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 2:00:56 |
 | The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 7:55:46 |
 | The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 12:17:04 |
-| The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | 3:59:25 |
+| The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | 4:36:28 |
 | The house | The fleet as the house's heater: the hearth controller, the room's model and the long soaks. | 6 | 7:44:36 |
 | The films and the reports | How every report becomes a film and a read-along: the drawings, the voices, the form. | 7 | 5:30:26 |
 | Copal Linux | Copal, the Linux the fleet's machines run: its desktop, its installer, its console and its tools. | 24 | none yet |
@@ -280,7 +280,7 @@ Orrery.app on the Mac: the AppKit program without crates, its pages, its signing
 
 1. [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html). How two command-line programs became Mac applications with their own icons and an ad-hoc signature, and how far that signature reaches. Video: 36:38.
 2. [From Cargo to a Mac Application](appkit-gui-lab-report.html). How a Rust program with no crates opens a native AppKit window, runs its own loop, becomes a signed Mac application, and why every turn of its loop needs an autorelease pool. Watch first: [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html). Video: 1:03:32.
-3. [The Nets Explorer and Its Vault](nets-lab-report.html). How Orrery registers every learned net the fleet makes, draws each one as a card with its journey, reads and weights, and keeps a copy only when asked. Watch first: [Five Views of a Growing Brain](analysis-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html). Video: being made.
+3. [The Nets Explorer and Its Vault](nets-lab-report.html). How Orrery registers every learned net the fleet makes, draws each one as a card with its journey, reads and weights, and keeps a copy only when asked. Watch first: [Five Views of a Growing Brain](analysis-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html). Video: 37:03.
 4. [Why macOS Refused Every Machine](local-signing-lab-report.html). How an ad hoc signature and a launcher script made every build of Orrery a stranger to macOS's local network privacy, and how a signing identity of its own and the binary as the executable made the grant stick. Watch first: [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html), [Why the Queue Turned Orange](orange-queue-lab-report.html). Video: 53:58.
 5. [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html). How a status that outran its timeout made every page draw the same screen, and how one table of pages, a navigator only a hand moves, and a held queue ended the flip. Watch first: [Why the Queue Turned Orange](orange-queue-lab-report.html), [Why macOS Refused Every Machine](local-signing-lab-report.html), [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: 1:25:15.
 
@@ -329,10 +329,10 @@ Copal, the Linux the fleet's machines run: its desktop, its installer, its conso
 16. [Writing a Copal Card from Linux](https://github.com/copallinux/copal/blob/main/docs/card-from-linux-lab-report.md). Why Copal's stick build, run on Linux for the first time, stopped and asked for the password about ten times, and how a build that keeps its own log found the cause a wrong test had dismissed. Watch first: [Copal on a Real PC, Nine Attempts](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md), [Legacy BIOS from a Mac](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md). Video: being made.
 17. [The Console on a Screen Not There](https://github.com/copallinux/copal/blob/main/docs/console-wrong-screen-lab-report.md). Why a two-GPU laptop's panel stayed dark while Copal ran, and how its install finished over SSH from the Mac. Watch first: [Copal on a Real PC, Nine Attempts](https://github.com/copallinux/copal/blob/main/docs/pc-install-lab-report.md), [Legacy BIOS from a Mac](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md). Video: being made.
 18. [Renaming a Copal Machine over SSH](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md). How a Copal machine is renamed over SSH without a screen, the three files a hostname lives in, and why one long pasted command reached only two of them. Watch first: [Legacy BIOS from a Mac](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md). Video: being made.
-19. [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md). Why typing on Copal's software-drawn Hyprland desktop lags and leaves stale patches, why no setting or upgrade fixes it, and how a screen recording caught two buffers taking turns on the glass. Watch first: [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md). Video: not yet.
-20. [Giving Hyprland the Host's GPU on Alpine](https://github.com/copallinux/copal/blob/main/docs/virgl-hyprland-lab-report.md). Giving Hyprland the Host's GPU on Alpine: Building Mesa's virgl Driver, Measuring It, and Bringing It Into Copal. Video: not yet.
-21. [A Late Desktop With No Keyboard](https://github.com/copallinux/copal/blob/main/docs/udev-boot-lab-report.md). A Late Desktop With No Keyboard: tty0, mdev and udev on the UTM Guest. Video: not yet.
-22. [Putting virgl Into the Installer](https://github.com/copallinux/copal/blob/main/docs/virgl-installer-lab-report.md). Putting virgl Into the Installer: Which Scripts Change, and How. Video: not yet.
+19. [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md). Why typing on Copal's software-drawn Hyprland desktop lags and leaves stale patches, why no setting or upgrade fixes it, and how a screen recording caught two buffers taking turns on the glass. Watch first: [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md). Video: being made.
+20. [Giving Hyprland the Host's GPU](https://github.com/copallinux/copal/blob/main/docs/virgl-hyprland-lab-report.md). How a virgl build of Mesa moved a Copal guest's desktop from the CPU to the Mac's GPU, what it measured, and how Copal can ship it. Watch first: [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/main/docs/visual-debugging-lab-report.md), [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md). Video: not yet.
+21. [Putting virgl Into the Installer](https://github.com/copallinux/copal/blob/main/docs/virgl-installer-lab-report.md). Putting virgl Into the Installer: Which Scripts Change, and How. Video: not yet.
+22. [A Late Desktop With No Keyboard](https://github.com/copallinux/copal/blob/main/docs/udev-boot-lab-report.md). Why a Copal guest's desktop came up 95 seconds late and ignored the keyboard: a stray getty on tty0, and a re-run that left the machine on mdev. Watch first: [Giving Hyprland the Host's GPU](https://github.com/copallinux/copal/blob/main/docs/virgl-hyprland-lab-report.md), [Putting virgl Into the Installer](https://github.com/copallinux/copal/blob/main/docs/virgl-installer-lab-report.md). Video: not yet.
 23. [Typing That Runs Backwards on a Server's Console](https://github.com/copallinux/copal/blob/main/docs/bosporus-display-lab-report.md). Typing That Runs Backwards on a Server's Console: Finding, From a Terminal, Why Hyprland Shows Old Frames on a Matrox G200eW, and Fixing It. Video: not yet.
 24. [The Ping-Pong](https://github.com/copallinux/copal/blob/main/docs/ping-pong-postmortem-lab-report.md). The Ping-Pong: A Post-Mortem of Typing That Ran Backwards on Copal's Software-Rendered Desktop. Video: not yet.
 
@@ -419,7 +419,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 68 | [Every Part's Firmware Across the Fleet](firmware-lab-report.html) | The machines | orrery | 2026-11-08 | 67, 66, 55 | 1:18:32 |
 | 69 | [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html) | The machines | orrery | 2026-12-04 | 25, 59, 54 | 1:29:50 |
 | 70 | [Two Worlds on One Kernel: CUDA on Alpine](cuda-shim-lab-report.html) | The machines | orrery | 2026-12-04 | 54, 59, 69 | 1:20:33 |
-| 71 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | orrery | 2026-11-03 | 31, 34, 37 | being made |
+| 71 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | orrery | 2026-11-03 | 31, 34, 37 | 37:03 |
 | 72 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | orrery | 2026-11-18 | 6, 52 | 53:58 |
 | 73 | [The Fleet as the Hearth](hearth-lab-report.html) | The house | orrery | 2026-11-15 | 54, 57 | 56:58 |
 | 74 | [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html) | The house | orrery | 2026-11-16 | 73, 57 | 1:20:52 |
@@ -447,10 +447,10 @@ Each report comes after every report it names as *watch first*; among those free
 | 96 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | orrery | 2026-12-06 | 95, 86 | being made |
 | 97 | [The Console on a Screen Not There](https://github.com/copallinux/copal/blob/main/docs/console-wrong-screen-lab-report.md) | Copal Linux | copal | 2026-10-27 | 21, 23 | being made |
 | 98 | [Renaming a Copal Machine over SSH](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md) | Copal Linux | copal | 2026-10-27 | 23 | being made |
-| 99 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md) | Copal Linux | copal | 2026-11-30 | 10 | not yet |
-| 100 | [Giving Hyprland the Host's GPU on Alpine](https://github.com/copallinux/copal/blob/main/docs/virgl-hyprland-lab-report.md) | Copal Linux | copal | 2026-11-30 |  | not yet |
-| 101 | [A Late Desktop With No Keyboard](https://github.com/copallinux/copal/blob/main/docs/udev-boot-lab-report.md) | Copal Linux | copal | 2026-12-01 |  | not yet |
-| 102 | [Putting virgl Into the Installer](https://github.com/copallinux/copal/blob/main/docs/virgl-installer-lab-report.md) | Copal Linux | copal | 2026-12-01 |  | not yet |
+| 99 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md) | Copal Linux | copal | 2026-11-30 | 10 | being made |
+| 100 | [Giving Hyprland the Host's GPU](https://github.com/copallinux/copal/blob/main/docs/virgl-hyprland-lab-report.md) | Copal Linux | copal | 2026-11-30 | 10, 99 | not yet |
+| 101 | [Putting virgl Into the Installer](https://github.com/copallinux/copal/blob/main/docs/virgl-installer-lab-report.md) | Copal Linux | copal | 2026-12-01 |  | not yet |
+| 102 | [A Late Desktop With No Keyboard](https://github.com/copallinux/copal/blob/main/docs/udev-boot-lab-report.md) | Copal Linux | copal | 2026-12-01 | 100, 101 | not yet |
 | 103 | [Typing That Runs Backwards on a Server's Console](https://github.com/copallinux/copal/blob/main/docs/bosporus-display-lab-report.md) | Copal Linux | copal | 2026-12-05 |  | not yet |
 | 104 | [The Ping-Pong](https://github.com/copallinux/copal/blob/main/docs/ping-pong-postmortem-lab-report.md) | Copal Linux | copal | 2026-12-05 |  | not yet |
 | 105 | [Parliament Chess: the Crown by Vote](https://github.com/vonglurt/parliamentchess/blob/main/docs/parliament-chess-lab-report.md) | Parliament Chess | chess | 2026-11-20 | 77 | being made |

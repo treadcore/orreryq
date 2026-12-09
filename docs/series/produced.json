@@ -431,6 +431,17 @@
   "page_built": "2026-12-08 11:46",
   "ready": true
  },
+ "copal-display-refresh": {
+  "lines": {
+   "blocks": 113,
+   "films": 40,
+   "spoken": 109,
+   "words": 5685
+  },
+  "page": "copal-forms/docs/display-refresh-lab-report.html",
+  "page_built": "2026-12-08 16:10",
+  "ready": true
+ },
  "copal-fleet": {
   "lines": {
    "blocks": 170,
@@ -1690,6 +1701,15 @@
   "ready": true
  },
  "nets": {
+  "film": {
+   "made": "2026-12-08 16:13",
+   "mb": 99.9,
+   "path": "output/youtube/nets/nets-read-along.mp4",
+   "render_s": 1895,
+   "said": "/Users/user/code/orrery/output/youtube/nets/nets-read-along.mp4: 37:02, 22 films played, 97559 KB (the page 34430 px, 180 words a minute, read by kokoro:bm_george (tables kokoro:af_bella, figures tinyvoca:sm3): 97 blocks spoken, latest 0.00s late)",
+   "seconds": 2223.5
+  },
+  "film_error": null,
   "lines": {
    "blocks": 62,
    "films": 22,
