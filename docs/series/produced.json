@@ -398,6 +398,16 @@
   "page_built": "2026-12-08 02:11",
   "ready": true
  },
+ "copal-bosporus-display": {
+  "lines": {
+   "blocks": 154,
+   "films": 45,
+   "spoken": 136,
+   "words": 5870
+  },
+  "page": "copal-forms/docs/bosporus-display-lab-report.html",
+  "page_built": "2026-12-08 16:57"
+ },
  "copal-card-from-linux": {
   "lines": {
    "blocks": 61,
@@ -547,6 +557,17 @@
   },
   "page": "copal-forms/docs/pc-install-lab-report.html",
   "page_built": "2026-12-08 15:31",
+  "ready": true
+ },
+ "copal-ping-pong-postmortem": {
+  "lines": {
+   "blocks": 127,
+   "films": 42,
+   "spoken": 119,
+   "words": 5483
+  },
+  "page": "copal-forms/docs/ping-pong-postmortem-lab-report.html",
+  "page_built": "2026-12-08 16:57",
   "ready": true
  },
  "copal-renaming-a-machine": {
@@ -1017,13 +1038,25 @@
   "ready": true
  },
  "everything-read": {
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-06 21:15",
    "mb": 66.0,
    "path": "output/youtube/everything-read/everything-read-read-along.mp4",
    "said": "made before 7 December, one voice",
    "seconds": 2005.5
-  }
+  },
+  "hear": null,
+  "lines": {
+   "blocks": 73,
+   "films": 35,
+   "spoken": 72,
+   "words": 4852
+  },
+  "page": "orrery/docs/everything-read-lab-report.html",
+  "page_built": "2026-12-08 16:57",
+  "ready": true
  },
  "film": {
   "check": {
@@ -1778,6 +1811,20 @@
   "ready": true
  },
  "one-net-mid": {
+  "film": {
+   "made": "2026-12-08 16:55",
+   "mb": 137.4,
+   "path": "output/youtube/one-net-mid/one-net-mid-read-along.mp4",
+   "render_s": 1447,
+   "said": "/Users/user/code/orrery/output/youtube/one-net-mid/one-net-mid-read-along.mp4: 53:51, 26 films played, 134139 KB (the page 36429 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 137 blocks spoken, latest 0.00s late)",
+   "seconds": 3232.3
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 10,
+   "text": "voice: heard 137 lines, 9.2% of words wrong overall; 10 lines over 25%\n   80.0% at 2287.8s  said: table iv the plans phases\n                       heard: table four of the plan s phases\n   71.4% at   63.6s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   66.7% at 2739.1s  said: pauls to decide\n                       heard: paul asked to decide\n   42.9% at 1439.8s  said: table ii the economy in crucibles files\n                       heard: table through the economy in crucible s files\n   37.5% at 2395.3s  said: u two in rust crucibles senses route rules a brain on tread cores map sixteen tests\n                       heard: u two in rust crucible s census route rules a brain on tread core s map sixteen test\n   33.3% at   68.6s  said: the von glurt seal of approval von glurt approved three december two thousand twenty six\n                       heard: the vonglurtcl of approval vonglurtc approved three december two thousand twenty six\n   30.0% at 2367.8s  said: the sensor projection in the film in orrerys mind player\n                       heard: the sensor projection in the film an ori s mind player\n   30.0% at 2360.6s  said: crucibles economy shells depots ore pellets deliver arm stages vest\n                       heard: crucible s economy shells depots or pellets deliver arm stages vest\n   28.6% at 1926.5s  said: where we are section v the senses round the hull the fifth of nine\n                       heard: where we ar",
+   "wrong_pct": 9.2
+  },
   "lines": {
    "blocks": 94,
    "films": 26,

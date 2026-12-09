@@ -1,0 +1,405 @@
+[
+ {
+  "after": "**Abstract.** If you are hearing this sentence",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Inside the thing described",
+    "caption": "If you are hearing this sentence, you are inside what the report describes: the page read aloud as it scrolls, each film zoomed to.",
+    "panels": [
+     {
+      "icon": "speaker",
+      "label": "You hear this"
+     },
+     {
+      "icon": "document",
+      "label": "The page scrolls"
+     },
+     {
+      "icon": "film",
+      "label": "Films zoom, then play"
+     },
+     {
+      "icon": "seal",
+      "label": "Paul: the new standard"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**One timeline, the page's own, lengthened by the voice.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One timeline, the page's own",
+    "caption": "The page's own timeline, asked of headless Chrome and held to its words, lengthened so each stretch lasts as long as its words.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "The page's timeline"
+     },
+     {
+      "icon": "computer",
+      "label": "Asked of Chrome"
+     },
+     {
+      "icon": "check",
+      "label": "Held to its words"
+     },
+     {
+      "icon": "speaker",
+      "label": "Spoken and measured"
+     },
+     {
+      "icon": "clock",
+      "label": "Scroll waits for words"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A table is read the way a person reads one aloud.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A table, read aloud",
+    "caption": "A table is read row by row: the row's name, then each cell after its column's heading, so a listener keeps their place.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Value, Now, Why"
+     },
+     {
+      "icon": "speaker",
+      "label": "The row's name"
+     },
+     {
+      "icon": "speaker",
+      "label": "Each cell's heading"
+     },
+     {
+      "icon": "check",
+      "label": "The place kept"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The marks a page has and a voice does not are said as words**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Marks said as words",
+    "caption": "The marks a page has and a voice does not are said as words: a figure in full, a path as its words, a formula as an engineer reads it.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Fig.: figure"
+     },
+     {
+      "icon": "code",
+      "label": "A path: its words"
+     },
+     {
+      "icon": "arrow",
+      "label": "A dash: a pause"
+     },
+     {
+      "icon": "graph",
+      "label": "Formulas, read aloud"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Printed before rendering",
+    "caption": "The narrator's own words: M0083 spelled out, treadcore said as tread core; and --lines prints all of it before anything is rendered.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "--lines prints it all"
+     },
+     {
+      "icon": "eye",
+      "label": "Read before the render"
+     },
+     {
+      "icon": "film",
+      "label": "Then the render"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A film is sharp at full screen because it is played twice.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "First test: a double image",
+    "caption": "The film on the page, enlarged, is soft, so it is also laid over at its own size; the first test faded it while the view moved.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "Page film, enlarged: soft"
+     },
+     {
+      "icon": "film",
+      "label": "Laid over, full size"
+     },
+     {
+      "icon": "cross",
+      "label": "Faded while moving"
+     },
+     {
+      "icon": "eye",
+      "label": "A double image"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Now: faded only when still",
+    "caption": "Now the film at its own size fades in once the view has landed and out before it opens: never two moving pictures.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "The view lands"
+     },
+     {
+      "icon": "film",
+      "label": "Full-size film fades in"
+     },
+     {
+      "icon": "film",
+      "label": "Fades out first"
+     },
+     {
+      "icon": "check",
+      "label": "Then the view opens"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A film plays with its own voice.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Each film, its own voice",
+    "caption": "A report's film plays with its kit's narration, a film with its own sound with that sound, and an animated diagram in silence.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "Report's film: silent page"
+     },
+     {
+      "icon": "speaker",
+      "label": "Its kit's narration"
+     },
+     {
+      "icon": "wave",
+      "label": "Own sound: kept"
+     },
+     {
+      "icon": "chart",
+      "label": "Diagrams: silent"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**This report's video is a read-along.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A read-along in a read-along",
+    "caption": "This report's read-along plays 46 seconds of the endless read-along, inside which the endless film plays: three voices at three depths.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "This report, read"
+     },
+     {
+      "icon": "film",
+      "label": "46 s of endless"
+     },
+     {
+      "icon": "film",
+      "label": "The endless film"
+     },
+     {
+      "icon": "people",
+      "label": "Three voices, three depths"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The simulation is the film's own plan.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The plan before the pictures",
+    "caption": "Before a frame is drawn the read-along is laid out in full, from the functions it is rendered from: the plan Fig. 8 draws.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Each block's words"
+     },
+     {
+      "icon": "clock",
+      "label": "Each figure's hold"
+     },
+     {
+      "icon": "film",
+      "label": "Each film's zoom"
+     },
+     {
+      "icon": "map",
+      "label": "Where the page stands"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The result, seen.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Thirty moments, one sheet",
+    "caption": "check.py draws thirty moments of the finished film, one every 35 seconds: the page, both films at full screen, the references.",
+    "panels": [
+     {
+      "icon": "camera",
+      "label": "Thirty moments"
+     },
+     {
+      "icon": "clock",
+      "label": "One every 35 s"
+     },
+     {
+      "icon": "document",
+      "label": "The page from its title"
+     },
+     {
+      "icon": "film",
+      "label": "Both films, full screen"
+     },
+     {
+      "icon": "book",
+      "label": "The references"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Its effects.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Words a minute",
+    "caption": "A viewer hears the voice's own pace, about 154 words a minute while words are read; the page's 180 is the least it waits.",
+    "unit": "a minute",
+    "bars": [
+     {
+      "label": "the voice, reading",
+      "value": 154,
+      "note": "about"
+     },
+     {
+      "label": "the page's own pace",
+      "value": 180,
+      "note": "the least it waits"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The machine's time, not a person's",
+    "caption": "About ten minutes of this Mac's time for a film of 17:38, most of it the encoder.",
+    "unit": "min",
+    "bars": [
+     {
+      "label": "making it",
+      "value": 10,
+      "note": "about; mostly the encoder"
+     },
+     {
+      "label": "the film",
+      "value": 17.6,
+      "note": "17:38"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The directive itself was the first document corrected**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The first corrected: the directive",
+    "caption": "The directive was corrected first, its British spellings made American and its quotes corrected; then A Voice for Every Film and its comments.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "The directive"
+     },
+     {
+      "icon": "wrench",
+      "label": "British spellings: US"
+     },
+     {
+      "icon": "check",
+      "label": "Its quotes corrected"
+     },
+     {
+      "icon": "speaker",
+      "label": "A Voice for Every Film"
+     },
+     {
+      "icon": "code",
+      "label": "Its comments too"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Inside this report's read-along, the reading stops seven times**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Where the reading stops",
+    "caption": "Inside this report's read-along the reading stops seven times, for six diagrams and the video at the top; and here, not at all.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Six diagrams, silent"
+     },
+     {
+      "icon": "film",
+      "label": "The video at the top"
+     },
+     {
+      "icon": "speaker",
+      "label": "Another report's voice"
+     },
+     {
+      "icon": "eye",
+      "label": "Here: no stop"
+     }
+    ]
+   }
+  ]
+ }
+]

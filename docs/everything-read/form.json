@@ -1,0 +1,1458 @@
+{
+ "name": "everything-read",
+ "category": "the-films",
+ "series_title": "Everything Read: The Page as Its Video",
+ "one_line": "How a lab report's page became its own spoken video, every word read and every film zoomed to full screen, and why it became the standard.",
+ "prereqs": [
+  "film",
+  "voice",
+  "endless"
+ ],
+ "keywords": [
+  "text to speech",
+  "read-along",
+  "teleprompter",
+  "video zoom",
+  "UML",
+  "documentation as film",
+  "self-reference",
+  "speech recognition"
+ ],
+ "tldr": "A lab report's page is now its own YouTube video: read aloud in one voice as it scrolls, every word a person would read, every film on it zoomed to full screen and played in its own voice, nothing timed by hand. It is the standard for every report from today.",
+ "question": "Can a lab report become a spoken film of itself, made by one command with every word read and every film inside it played up close, and is it good enough to be the standard?",
+ "summary": "Yes. The read-along of *The Endless Siege* is 17:38: 34 of its page's 35 blocks read (1,669 words) and both its films' captions, each film zoomed to full screen and played in its own voice, made in about ten minutes on this Mac with no storyboard. Whisper heard 6.1 % of its words wrong. The format had four faults on its way here, and each was fixed in code so it stays fixed: a silent end, a peak over the loudness limit, a doubled picture during the zoom, a quarter of the page left unread. This report follows the new form Paul set for every video for YouTube, on every project: this summary first, then the video, then the argument three times, from a five-year-old to an engineer, two animated diagrams to each paragraph, then the test data and the simulation. Its own read-along is about thirty-three minutes long and plays, inside it, a read-along of another report, inside which that report's film plays.",
+ "passes": [
+  {
+   "text": "A grown-up writes down what they found out, and then the computer reads it to you, out loud, while the page moves up so the words you hear are the words you see; when it comes to a little movie in the page, the movie grows until it fills the whole screen, plays with its own voice, and then shrinks back into its place, and the reading goes on (Figs. P1 and P2).",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The page that reads itself to you",
+     "caption": "The big picture: the computer reads the page aloud as it moves up, and each little movie grows, plays and shrinks back.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "A grown-up writes it down"
+      },
+      {
+       "icon": "speaker",
+       "label": "The computer reads it aloud"
+      },
+      {
+       "icon": "eye",
+       "label": "The page moves up as it reads"
+      },
+      {
+       "icon": "film",
+       "label": "A movie grows to fill the screen"
+      },
+      {
+       "icon": "loop",
+       "label": "It shrinks back; reading goes on"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "In goes a page, out comes a video",
+     "caption": "A second picture: in goes a page of words; out comes a video in which the words you hear are the words you see.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "In: a page of words"
+      },
+      {
+       "icon": "speaker",
+       "label": "One voice reads every word"
+      },
+      {
+       "icon": "eye",
+       "label": "You hear what you see"
+      },
+      {
+       "icon": "film",
+       "label": "Out: a video of the page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Three people use a read-along, and the outermost diagram, UML's use cases [6], is theirs: Paul writes the report; the narrator, a synthetic voice on this Mac, reads it aloud and is then heard back by a speech recognizer to catch what it said badly; the viewer watches, and sees every film on the page up close (Fig. P3). One level in is what happens to each block of the page in turn, a flow with four roads: words are said while the page waits for them; a figure is held while its caption is read; a film has its caption said, is zoomed to, plays in its own voice, and is zoomed away from; and at the end the picture holds three seconds and stops (Fig. P4).",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses a read-along, and for what",
+     "caption": "UML use cases, the outside: Paul writes the report, the narrator reads it aloud and is heard back, and the viewer watches every film up close.",
+     "system": "the read-along",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "narr",
+       "label": "the narrator",
+       "side": "left"
+      },
+      {
+       "id": "viewer",
+       "label": "the viewer",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "write",
+       "label": "Write the report"
+      },
+      {
+       "id": "read",
+       "label": "Read it aloud"
+      },
+      {
+       "id": "hear",
+       "label": "Be heard back"
+      },
+      {
+       "id": "watch",
+       "label": "Watch the page read"
+      },
+      {
+       "id": "film",
+       "label": "See each film up close"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "write"
+      ],
+      [
+       "narr",
+       "read"
+      ],
+      [
+       "narr",
+       "hear"
+      ],
+      [
+       "viewer",
+       "watch"
+      ],
+      [
+       "viewer",
+       "film"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "What happens to each block of the page",
+     "caption": "UML activity, one level in: each block in turn by its kind, words said, a figure held, a film zoomed to, and at the end three seconds held.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the page's blocks",
+       "kind": "start"
+      },
+      {
+       "id": "d",
+       "label": "what is it?",
+       "kind": "decision"
+      },
+      {
+       "id": "w",
+       "label": "say its words",
+       "sub": "the page waits",
+       "kind": "action"
+      },
+      {
+       "id": "f",
+       "label": "hold the figure",
+       "sub": "its caption read",
+       "kind": "action"
+      },
+      {
+       "id": "m",
+       "label": "zoom to the film",
+       "sub": "its own voice",
+       "kind": "action"
+      },
+      {
+       "id": "n",
+       "label": "more blocks?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "hold 3 s, stop",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "w",
+       "label": "words"
+      },
+      {
+       "from": "d",
+       "to": "f",
+       "label": "figure"
+      },
+      {
+       "from": "d",
+       "to": "m",
+       "label": "film"
+      },
+      {
+       "from": "w",
+       "to": "n"
+      },
+      {
+       "from": "f",
+       "to": "n"
+      },
+      {
+       "from": "m",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "d",
+       "label": "yes"
+      },
+      {
+       "from": "n",
+       "to": "e",
+       "label": "no"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Two levels in are the parts (Fig. P5): the page's own `timeline()` in headless Chrome gives the blocks in order with their words; `teleprompt.py` says each block (`said()`), has `voice.py` speak and measure it on Kokoro-82M on the GPU through MLX or tiny-voca on the CPU through ONNX Runtime, lengthens the timeline (`spoken_timeline()`), and has FFmpeg slide a crop down one photograph of the page and close the view on each film with `perspective`; `voice.py` lays the lines into one track, levels it and joins it to the picture. The innermost level is time (Fig. P6). A block lasts d = max(d_page, 0.25 + s + 0.5) seconds, where d_page is the page's own reading time at 180 words a minute and s is the measured length of its spoken words. The zoom's progress is u(t) = min(clip((t − t_in)/Z), clip((t_out + Z − t)/Z)), with Z = 0.9 s, t_in when the view begins to close and t_out when it begins to open; it is eased as e(t) = u²(3 − 2u), which has no jolt at either end; and the four corners of the source that land on the frame's corners are C(t) = (1 − e)F + eR, where F is the frame and R the film's rectangle widened to the frame's shape. The film at full size fades in over 0.3 s after the view lands and out before it opens, so the two pictures of the film are never both moving.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts, and what each hands the next",
+     "caption": "UML components, two levels in: the page's timeline in headless Chrome, the read-along's maker, the narrator and its two engines, and FFmpeg.",
+     "system": "the read-along, on this Mac",
+     "parts": [
+      {
+       "id": "chrome",
+       "label": "headless Chrome",
+       "sub": "timeline()"
+      },
+      {
+       "id": "tele",
+       "label": "teleprompt.py",
+       "sub": "said()"
+      },
+      {
+       "id": "voice",
+       "label": "voice.py",
+       "sub": "speak, measure"
+      },
+      {
+       "id": "kokoro",
+       "label": "Kokoro-82M",
+       "sub": "GPU, through MLX"
+      },
+      {
+       "id": "tiny",
+       "label": "tiny-voca",
+       "sub": "CPU, ONNX Runtime"
+      },
+      {
+       "id": "ffmpeg",
+       "label": "FFmpeg",
+       "sub": "crop, perspective"
+      },
+      {
+       "id": "out",
+       "label": "the read-along",
+       "sub": "picture and one track"
+      }
+     ],
+     "links": [
+      {
+       "from": "chrome",
+       "to": "tele",
+       "label": "blocks"
+      },
+      {
+       "from": "tele",
+       "to": "voice",
+       "label": "each block"
+      },
+      {
+       "from": "voice",
+       "to": "kokoro"
+      },
+      {
+       "from": "voice",
+       "to": "tiny"
+      },
+      {
+       "from": "tele",
+       "to": "ffmpeg",
+       "label": "timeline"
+      },
+      {
+       "from": "ffmpeg",
+       "to": "out",
+       "label": "picture"
+      },
+      {
+       "from": "voice",
+       "to": "out",
+       "label": "track"
+      }
+     ],
+     "formulas": [
+      [
+       "d = max(d_page, 0.25 + s + 0.5)",
+       "a block lasts as long as its spoken words"
+      ],
+      [
+       "d_page = 60 n / 180",
+       "the page's own time for n words, in seconds"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "One film, in time: the zoom and the fades",
+     "caption": "UML states, the innermost level: one film's caption said, the view closing, the film at full size, and the view opening onto the page.",
+     "states": [
+      {
+       "id": "read",
+       "label": "page read",
+       "initial": true
+      },
+      {
+       "id": "cap",
+       "label": "caption"
+      },
+      {
+       "id": "close",
+       "label": "closing"
+      },
+      {
+       "id": "full",
+       "label": "full size"
+      },
+      {
+       "id": "open",
+       "label": "opening"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "read",
+       "to": "cap",
+       "label": "film"
+      },
+      {
+       "from": "cap",
+       "to": "close",
+       "label": "t_in"
+      },
+      {
+       "from": "close",
+       "to": "full",
+       "label": "lands"
+      },
+      {
+       "from": "full",
+       "to": "open",
+       "label": "t_out"
+      },
+      {
+       "from": "open",
+       "to": "read",
+       "label": "back on the page"
+      }
+     ],
+     "formulas": [
+      [
+       "u = min(clip((t−t_in)/Z), clip((t_out+Z−t)/Z))",
+       "how far the view has closed, 0 to 1"
+      ],
+      [
+       "e = u²(3 − 2u)",
+       "eased: no jolt at either end"
+      ],
+      [
+       "C = (1 − e)F + eR",
+       "the corners: F the frame, R the film"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Three passes of the read-along of *The Endless Siege* were made on 6 December from the same page, at 1280 × 720 and 15 frames a second, each heard back by Whisper base and looked over by check.py; this report's own read-along was measured the same way, in the pass before its last. The table gives each one's length, what it spoke, its size and the share of its words heard wrong, as Sections VI and VIII give them.",
+  "table": {
+   "head": [
+    "Read-along",
+    "Length",
+    "Spoken",
+    "Size",
+    "Heard wrong"
+   ],
+   "rows": [
+    [
+     "endless, first",
+     "17:05",
+     "26 of 35 blocks, 1,166 words",
+     "23.7 MB",
+     "5.6 %"
+    ],
+    [
+     "endless, the end trimmed, peaks limited",
+     "16:46",
+     "the same",
+     "23.6 MB",
+     "5.6 %"
+    ],
+    [
+     "endless, everything read, films zoomed to",
+     "17:38",
+     "34 of 35 blocks, 1,669 words, 2 film captions",
+     "31.1 MB",
+     "6.1 %"
+    ],
+    [
+     "this report, the pass before its last",
+     "32:53",
+     "76 lines, 4,251 words",
+     "64.5 MB",
+     "4.5 %"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "Words spoken in each read-along",
+    "caption": "Test data: the words each read-along spoke, from 1,166 on the first pass of endless to 4,251 in this report's own.",
+    "unit": "words",
+    "bars": [
+     {
+      "label": "endless, first",
+      "value": 1166,
+      "note": "26 of 35 blocks"
+     },
+     {
+      "label": "endless, end trimmed",
+      "value": 1166,
+      "note": "the same"
+     },
+     {
+      "label": "endless, everything read",
+      "value": 1669,
+      "note": "34 of 35 blocks"
+     },
+     {
+      "label": "this report",
+      "value": 4251,
+      "note": "76 lines, the pass before its last"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "Simulated: the view closing on a film",
+    "caption": "A simulation from the report's formulas: the width of the page the frame shows as the view closes in 0.9 seconds, eased and not.",
+    "x_label": "seconds since the view began to close",
+    "y_label": "width shown, pixels",
+    "series": [
+     {
+      "label": "eased, e = u²(3 − 2u)",
+      "points": [
+       [
+        0.0,
+        1280.0
+       ],
+       [
+        0.09,
+        1257.9
+       ],
+       [
+        0.18,
+        1197.8
+       ],
+       [
+        0.27,
+        1109.4
+       ],
+       [
+        0.36,
+        1001.9
+       ],
+       [
+        0.45,
+        885.0
+       ],
+       [
+        0.54,
+        768.1
+       ],
+       [
+        0.63,
+        660.6
+       ],
+       [
+        0.72,
+        572.2
+       ],
+       [
+        0.81,
+        512.1
+       ],
+       [
+        0.9,
+        490.0
+       ]
+      ]
+     },
+     {
+      "label": "not eased, e = u",
+      "points": [
+       [
+        0.0,
+        1280.0
+       ],
+       [
+        0.09,
+        1201.0
+       ],
+       [
+        0.18,
+        1122.0
+       ],
+       [
+        0.27,
+        1043.0
+       ],
+       [
+        0.36,
+        964.0
+       ],
+       [
+        0.45,
+        885.0
+       ],
+       [
+        0.54,
+        806.0
+       ],
+       [
+        0.63,
+        727.0
+       ],
+       [
+        0.72,
+        648.0
+       ],
+       [
+        0.81,
+        569.0
+       ],
+       [
+        0.9,
+        490.0
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "Fig. T2 is a simulation, computed from the report's own formulas: the view closing on a film in Z = 0.9 s, with u = (t − t_in)/Z, the eased e = u²(3 − 2u), and the width of the page the frame shows, w = (1 − e) × 1280 + e × 490 pixels, from the frame's width to the film's (about 490 on the page); beside it, the same close without the easing, e = u. The eased close leaves the page and lands on the film with no jolt, and both end about 2.6 times closer, 1280 ÷ 490. Fig. T1 is a replay of the measured numbers in the table above. The report's own simulation, the read-along's whole plan laid out before a frame is drawn, is Fig. 8 in Section VI."
+ },
+ "sections": [
+  {
+   "heading": "I. What was asked",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What Paul asked, one message at a time",
+     "caption": "The big picture of Section I: what Paul asked on 6 December, each message after seeing the last result, in order.",
+     "panels": [
+      {
+       "icon": "speaker",
+       "label": "Read it along, with voices"
+      },
+      {
+       "icon": "film",
+       "label": "Zoom the film to full"
+      },
+      {
+       "icon": "document",
+       "label": "Describe it: everything read"
+      },
+      {
+       "icon": "wrench",
+       "label": "Correct my words, always"
+      },
+      {
+       "icon": "globe",
+       "label": "Every video: a lab report"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "Each message after the last result",
+     "caption": "UML sequence of Section I: Paul asks, the pair answers with a result, and the last three asks became the rules.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "pair",
+       "label": "Claude Code"
+      },
+      {
+       "id": "rules",
+       "label": "the directive and rules"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "make the read-along"
+      },
+      {
+       "from": "pair",
+       "to": "paul",
+       "label": "the first read-along",
+       "reply": true
+      },
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "zoom to the film"
+      },
+      {
+       "from": "pair",
+       "to": "paul",
+       "label": "the zoom",
+       "reply": true
+      },
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "everything read; the standard"
+      },
+      {
+       "from": "pair",
+       "to": "rules",
+       "label": "The read-along"
+      },
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "correct my words"
+      },
+      {
+       "from": "pair",
+       "to": "rules",
+       "label": "The words"
+      },
+      {
+       "from": "paul",
+       "to": "pair",
+       "label": "apply this computer-wide"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The format, described",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What a viewer sees and hears",
+     "caption": "The big picture of Section III: the page itself, scrolled past a reading line, one voice, and nothing laid over it but its films.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "The page itself, 1280 by 720"
+      },
+      {
+       "icon": "eye",
+       "label": "Words pass a reading line"
+      },
+      {
+       "icon": "speaker",
+       "label": "One voice, the report's"
+      },
+      {
+       "icon": "film",
+       "label": "Only its films laid over"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "In the order a viewer meets them",
+     "caption": "UML activity of Section III: title and credits, each block read, each figure held, each film zoomed to, the references, then the end.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "title, byline, credits",
+       "kind": "start"
+      },
+      {
+       "id": "b",
+       "label": "each block, read",
+       "kind": "action"
+      },
+      {
+       "id": "f",
+       "label": "each figure, held",
+       "kind": "action"
+      },
+      {
+       "id": "m",
+       "label": "each film, zoomed to",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "the references",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "3 s after the last word",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Everything read",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Blocks of endless's page spoken",
+     "caption": "Test data of Section IV: the first read-along of endless spoke 26 of its page's 35 blocks; this one speaks 34.",
+     "unit": "blocks",
+     "bars": [
+      {
+       "label": "the first read-along",
+       "value": 26,
+       "note": "of 35; 1,166 words"
+      },
+      {
+       "label": "everything read",
+       "value": 34,
+       "note": "of 35; 1,669 words"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "How each kind of block is said",
+     "caption": "The big picture of Section IV: each kind of block has its way of being said; only the companions' list of files and code are left to the eye.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Paragraphs: as written"
+      },
+      {
+       "icon": "list",
+       "label": "Tables: row by row"
+      },
+      {
+       "icon": "eye",
+       "label": "Figures: held, caption read"
+      },
+      {
+       "icon": "film",
+       "label": "Films: caption, then zoom"
+      },
+      {
+       "icon": "book",
+       "label": "References: no addresses"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The video in the video",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The view closes on the film",
+     "caption": "The big picture of Section V: one move of the view from the whole frame to the film, its corners moving by fractions of a pixel.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "The whole frame"
+      },
+      {
+       "icon": "target",
+       "label": "Four corners move"
+      },
+      {
+       "icon": "film",
+       "label": "The film's rectangle"
+      },
+      {
+       "icon": "check",
+       "label": "No jitter: one picture"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The film on the page, and at full screen",
+     "caption": "Test data of Section V: a film on the page is about 490 pixels wide; the frame it fills is 1280.",
+     "unit": "px",
+     "bars": [
+      {
+       "label": "a film on the page",
+       "value": 490,
+       "note": "about"
+      },
+      {
+       "label": "the frame at full screen",
+       "value": 1280,
+       "note": "1280 by 720"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Test data and simulations",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Length of each endless read-along",
+     "caption": "Test data of Section VI: the three passes of the endless read-along, 17:05, 16:46 and 17:38 long.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "first",
+       "value": 1025,
+       "note": "17:05; a silent end"
+      },
+      {
+       "label": "end trimmed, peaks limited",
+       "value": 1006,
+       "note": "16:46"
+      },
+      {
+       "label": "everything read, zoomed",
+       "value": 1058,
+       "note": "17:38"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Each pass: made, heard, looked over",
+     "caption": "UML activity of Section VI: each pass rendered, heard back by Whisper, looked over by the checker, and a fault fixed in code.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the same page",
+       "kind": "start"
+      },
+      {
+       "id": "r",
+       "label": "render the read-along",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "hear it back",
+       "sub": "Whisper base",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "look it over",
+       "sub": "check.py",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "a fault found?",
+       "kind": "decision"
+      },
+      {
+       "id": "x",
+       "label": "fix it in code",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the read-along",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "x",
+       "label": "yes"
+      },
+      {
+       "from": "x",
+       "to": "r"
+      },
+      {
+       "from": "d",
+       "to": "e",
+       "label": "no"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. The words, corrected",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Paul's words, quoted corrected",
+     "caption": "The big picture of Section VII: Paul's words quoted with their spelling and grammar fixed, his meaning kept, and code left as it is spelled.",
+     "panels": [
+      {
+       "icon": "person",
+       "label": "Paul types"
+      },
+      {
+       "icon": "wrench",
+       "label": "Spelling, grammar fixed"
+      },
+      {
+       "icon": "check",
+       "label": "Meaning, order, voice kept"
+      },
+      {
+       "icon": "lock",
+       "label": "No number or name changed"
+      },
+      {
+       "icon": "code",
+       "label": "Code keeps its spelling"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A quote of Paul, corrected",
+     "caption": "UML activity of Section VII: a quote is corrected, but a number, a name or a decision in it stays as it is.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Paul's words, as typed",
+       "kind": "start"
+      },
+      {
+       "id": "fix",
+       "label": "fix spelling, grammar",
+       "kind": "action"
+      },
+      {
+       "id": "d",
+       "label": "a number, name, decision?",
+       "kind": "decision"
+      },
+      {
+       "id": "keep",
+       "label": "keep it as it is",
+       "kind": "action"
+      },
+      {
+       "id": "us",
+       "label": "US spelling",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "corrected",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "fix"
+      },
+      {
+       "from": "fix",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "keep",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "us",
+       "label": "no"
+      },
+      {
+       "from": "keep",
+       "to": "e"
+      },
+      {
+       "from": "us",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Reading this report",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The two voices' pace, while reading",
+     "caption": "Test data of Section VIII: this report's voice reads 148 words a minute; Kokoro read endless at 154.",
+     "unit": "words a minute",
+     "bars": [
+      {
+       "label": "tiny-voca's newsreader",
+       "value": 148,
+       "note": "this report"
+      },
+      {
+       "label": "Kokoro",
+       "value": 154,
+       "note": "The Endless Siege"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A report that states its own length",
+     "caption": "UML activity of Section VIII: the report written, read along, measured, its numbers written in, and then read along again.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the report written",
+       "kind": "start"
+      },
+      {
+       "id": "r",
+       "label": "read along",
+       "kind": "action"
+      },
+      {
+       "id": "m",
+       "label": "measured",
+       "kind": "action"
+      },
+      {
+       "id": "w",
+       "label": "the numbers written in",
+       "kind": "action"
+      },
+      {
+       "id": "a",
+       "label": "read along again",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "the film you may watch",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Progress and review",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Progress on 6 December, in order",
+     "caption": "The big picture of Section IX: the day's progress, from the narrator in every export to this report's own read-along.",
+     "panels": [
+      {
+       "icon": "speaker",
+       "label": "A narrator for every export"
+      },
+      {
+       "icon": "film",
+       "label": "The first read-along"
+      },
+      {
+       "icon": "wrench",
+       "label": "End trimmed, peaks limited"
+      },
+      {
+       "icon": "eye",
+       "label": "The zoom, fixed"
+      },
+      {
+       "icon": "document",
+       "label": "Everything read; the rules"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Review, as the format does it every time",
+     "caption": "UML activity of Section IX: the lines and stills before the render, then the zoom's frames, the hearing, the sheet and the loudness.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the page",
+       "kind": "start"
+      },
+      {
+       "id": "l",
+       "label": "print the lines",
+       "sub": "--lines",
+       "kind": "action"
+      },
+      {
+       "id": "st",
+       "label": "stills of every diagram",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "render",
+       "kind": "action"
+      },
+      {
+       "id": "z",
+       "label": "frames at the zoom",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "hear it back",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "contact sheet, loudness",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "say what was found",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "st"
+      },
+      {
+       "from": "st",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "z"
+      },
+      {
+       "from": "z",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "X. The standard",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Every lab report, published as its read-along",
+     "caption": "UML activity of Section X: build the page, read what will be said, render, hear it, check the sheet and each zoom, say what was found.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "the report written",
+       "kind": "start"
+      },
+      {
+       "id": "p",
+       "label": "build the page",
+       "kind": "action"
+      },
+      {
+       "id": "l",
+       "label": "print what will be said",
+       "sub": "and read it",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "render the read-along",
+       "sub": "output/youtube/NAME",
+       "kind": "action"
+      },
+      {
+       "id": "h",
+       "label": "hear it",
+       "kind": "action"
+      },
+      {
+       "id": "c",
+       "label": "check it",
+       "sub": "sheet, zooms",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "say what was found",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Every video for YouTube, on every project",
+     "caption": "The big picture of Section X: on every project, a video for YouTube comes with its lab report, in this report's form.",
+     "panels": [
+      {
+       "icon": "seal",
+       "label": "The Von Glurt seal"
+      },
+      {
+       "icon": "document",
+       "label": "TL;DR, Question, Summary"
+      },
+      {
+       "icon": "film",
+       "label": "Then the video"
+      },
+      {
+       "icon": "people",
+       "label": "Three passes, five to engineer"
+      },
+      {
+       "icon": "chart",
+       "label": "Test data, simulations"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. What is open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Open on 6 December",
+     "caption": "The big picture of Section XI, as it stood on 6 December: diagrams beyond the passes, older reports, and a silent button and bundle.",
+     "panels": [
+      {
+       "icon": "chart",
+       "label": "Diagrams past the passes"
+      },
+      {
+       "icon": "film",
+       "label": "Older reports' read-alongs"
+      },
+      {
+       "icon": "document",
+       "label": "Older reports' words"
+      },
+      {
+       "icon": "speaker",
+       "label": "The page's button: silent"
+      },
+      {
+       "icon": "box",
+       "label": "The bundle: silent"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Found only after a render",
+     "caption": "Also open in Section XI: two things found only after a render, a still end that is not silent, and a sentence the voice cannot say.",
+     "panels": [
+      {
+       "icon": "eye",
+       "label": "Checker: the end called still"
+      },
+      {
+       "icon": "speaker",
+       "label": "But the voice goes on"
+      },
+      {
+       "icon": "search",
+       "label": "Unknown codes: found by hear"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "find": "each after seeing the last result.**",
+   "note": "The table under this sentence quotes five of Paul's messages, not six, and the report names no sixth."
+  },
+  {
+   "find": "a few seconds longer for these sentences.",
+   "note": "The read-along kept from that evening, made at 21:15 on 6 December, is 33:25 long (2,005.5 seconds), 66.0 MB, with 77 lines: 32 seconds longer than the 32:53 in the table below, which is more than a few."
+  }
+ ],
+ "bridges": [
+  {
+   "after": "**A read-along is a report's page, filmed as it is read aloud.**",
+   "done": "what a viewer sees and hears",
+   "next": "the one timeline the voice lengthens",
+   "icon": "clock"
+  },
+  {
+   "after": "**A table is read the way a person reads one aloud.**",
+   "done": "every block read, tables row by row",
+   "next": "the marks a voice says as words",
+   "icon": "speaker"
+  },
+  {
+   "after": "**A film plays with its own voice.**",
+   "done": "the zoom, and each film's own voice",
+   "next": "a read-along inside a read-along",
+   "icon": "loop"
+  },
+  {
+   "after": "*Fig. 9. The read-along of The Endless Siege at thirty moments",
+   "done": "the passes measured, planned and seen",
+   "next": "what it costs, and what a viewer hears",
+   "icon": "scale"
+  },
+  {
+   "after": "**Progress, in order**",
+   "done": "the day's progress, in order",
+   "next": "the checks that review every read-along",
+   "icon": "check"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 7 December Paul asked for every lab report, of every project, to be given this report's form, read aloud on its page and filmed as a read-along, \"all voice narrated (also different voices for tables and figure descriptions from main content)\" (the directive's \"Every report, the old ones too\"). The form is no longer drawn by hand: tools/report/form.py puts it into a report from a form.json written beside it, by the brief tools/report/form-brief.md, and from that afternoon and evening it also gives two diagrams to every section of the body and one or two to every paragraph, cards where the story turns, corrections beside a number that does not add up, and an update like this one (*How to Use Orrery*, 7 December), where Section XI kept two diagrams to a paragraph for the passes alone. A read-along now speaks in three voices from the rotation, the report in its own, every table in a second and every caption in a third, where Section III has one; and the page's Read aloud button, silent in Section XI, reads the page in the browser's voices the same way. By 16:13 on 8 December, docs/series/produced.json recorded 52 read-alongs: this report's, made at 21:15 on 6 December and 33:25 long, and 51 made from 19:33 on 7 December, about 56 hours in all, from 33 minutes to nearly four hours each, with 3.7 to 15.8 % of their words heard wrong. *The Endless Siege*'s was made again in the form at 06:23 on 8 December: 33:23, 24 films played, 4.3 % heard wrong, against the 17:38, two films and 6.1 % of Section VI. On 8 December this report was given the form by form.py as well: the form's front and passes replace the ones made by hand; the six diagrams first drawn for its passes are kept in Section II, and the excerpt of the endless read-along at its top, where it was."
+}
