@@ -1815,7 +1815,11 @@
   "ready": true
  },
  "network": {
-  "check": null,
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/network/network-sheet.png",
+   "text": "network-read-along.mp4: ok\n        70:10, 1280x720 at 15 frames a second, h264 yuv420p, 168.3 MB, 320 kbit/s\n        contact sheet, a frame every 140.4 s: /Users/user/code/orrery/output/youtube/network/network-sheet.png"
+  },
   "film": {
    "made": "2026-12-08 20:26",
    "mb": 168.3,
@@ -2045,10 +2049,10 @@
    "blocks": 121,
    "films": 33,
    "spoken": 120,
-   "words": 8481
+   "words": 8505
   },
   "page": "orrery/docs/placement-fleet-lab-report.html",
-  "page_built": "2026-12-08 06:05",
+  "page_built": "2026-12-08 20:31",
   "ready": true
  },
  "ram-speed": {

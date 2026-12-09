@@ -32,7 +32,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-12-04 | [Where the Tank Looks](attention-lab-report.html) | The brain | given | 3:56:00 | sm3; tables af_heart; figures nm2 |
 | 2026-12-04 | [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html) | The machines | given | 1:29:50 | bf_emma; tables expr-voice-5-m; figures sf1 |
 | 2026-12-03 | [Ready before the Fight: the House Taken](ready-lab-report.html) | The brain | given | being made |  |
-| 2026-12-03 | [Reading the Fleet for Another Session](placement-fleet-lab-report.html) | The fleet | given | being made |  |
+| 2026-12-03 | [Reading the Fleet for Another Session](placement-fleet-lab-report.html) | The fleet | given | being made | af_heart; tables nm2; figures bf_emma |
 | 2026-12-03 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | given | 53:52 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-12-03 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | given | 55:56 | bm_george; tables af_bella; figures sm3 |
 | 2026-12-03 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | given | 33:23 | af_heart; tables sm3; figures nm2 |
