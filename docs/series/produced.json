@@ -637,6 +637,17 @@
   "page_built": "2026-12-08 16:25",
   "ready": true
  },
+ "copal-virgl-installer": {
+  "lines": {
+   "blocks": 116,
+   "films": 34,
+   "spoken": 105,
+   "words": 4152
+  },
+  "page": "copal-forms/docs/virgl-installer-lab-report.html",
+  "page_built": "2026-12-08 16:39",
+  "ready": true
+ },
  "copal-visual-debugging": {
   "lines": {
    "blocks": 122,
