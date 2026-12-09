@@ -1884,8 +1884,19 @@
   "ready": true
  },
  "one-rule": {
-  "check": null,
-  "film": null,
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/one-rule/one-rule-sheet.png",
+   "text": "one-rule-read-along.mp4: ok\n        80:23, 1280x720 at 15 frames a second, h264 yuv420p, 205.4 MB, 341 kbit/s\n        contact sheet, a frame every 160.8 s: /Users/user/code/orrery/output/youtube/one-rule/one-rule-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-09 01:01",
+   "mb": 205.4,
+   "path": "output/youtube/one-rule/one-rule-read-along.mp4",
+   "render_s": 846,
+   "said": "/Users/user/code/orrery/output/youtube/one-rule/one-rule-read-along.mp4: 80:22, 36 films played, 200545 KB (the page 64320 px, 180 words a minute, read by kokoro:af_bella (tables tinyvoca:sm3, figures kokoro:af_heart): 184 blocks spoken, latest 0.00s late)",
+   "seconds": 4823.5
+  },
   "film_before": {
    "made": "2026-12-08 17:48",
    "mb": 204.8,
@@ -1895,7 +1906,11 @@
    "seconds": 4809.3
   },
   "film_error": null,
-  "hear": null,
+  "hear": {
+   "lines_over": 3,
+   "text": "voice: heard 184 lines, 5.4% of words wrong overall; 3 lines over 25%\n   57.1% at   47.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   27.7% at 2130.2s  said: c one fire at an enemy in reach g one m zero zero one five zero nine hundred fifty nine calbers newest world one zero m zero zero one six first forest generation one zero c two an enemy behind g two m zero zero one five zero zero calbers newest world one zero m zero zero one six first forest generation one zero c seven a pillbox from outside its ring g seven m zero zero one five zero zero calbers newest world zero zero m zero zero one six first forest generation zero zero c eight out of a pillboxs ring g eight m zero zero one five zero eight hundred forty two calbers newest world zero eight hundred seventy nine m zero zero one six first forest generation zero eight hundred sixty seven c nineteen two pillboxes one at a time g nineteen m zero zero one five zero zero calbers newest world zero zero m zero zero one six first forest generation zero zero c twenty one alone kite the one that comes g twenty one m zero zero one five zero zero calbers newest world zero zero m zero zero one six first forest generation zero zero f one into the trees m zero zero one five zero zero calbers newest world zero zero m zero zero one six first forest generation zero zero f two round the trees m zero zero one five zero zero calbers newest world zero zero m zero zero one six first fo",
+   "wrong_pct": 5.4
+  },
   "lines": {
    "blocks": 121,
    "films": 36,
@@ -2224,10 +2239,10 @@
    "blocks": 60,
    "films": 22,
    "spoken": 59,
-   "words": 4151
+   "words": 4161
   },
   "page": "orrery/docs/seeds-lab-report.html",
-  "page_built": "2026-12-08 04:09",
+  "page_built": "2026-12-09 01:05",
   "ready": true
  },
  "storage": {
