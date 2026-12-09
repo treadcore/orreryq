@@ -2235,6 +2235,25 @@
   "ready": true
  },
  "seeds": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/seeds/seeds-sheet.png",
+   "text": "seeds-read-along.mp4: ok\n        40:13, 1280x720 at 15 frames a second, h264 yuv420p, 102.1 MB, 338 kbit/s\n        contact sheet, a frame every 80.5 s: /Users/user/code/orrery/output/youtube/seeds/seeds-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-09 01:15",
+   "mb": 102.1,
+   "path": "output/youtube/seeds/seeds-read-along.mp4",
+   "render_s": 554,
+   "said": "/Users/user/code/orrery/output/youtube/seeds/seeds-read-along.mp4: 40:12, 22 films played, 99691 KB (the page 29604 px, 180 words a minute, read by kokoro:af_bella (tables tinyvoca:sm3, figures kokoro:af_heart): 93 blocks spoken, latest 0.00s late)",
+   "seconds": 2413.5
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 3,
+   "text": "voice: heard 93 lines, 4.6% of words wrong overall; 3 lines over 25%\n   57.1% at   45.6s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   30.8% at 2358.6s  said: three orrery old decisions reopened lab report thirteen november two thousand twenty six\n                       heard: three ora ori old decisions re opened lab report thirteen november two thousand twenty six\n   26.7% at   50.5s  said: the von glurt seal of approval von glurt approved thirteen november two thousand twenty six\n                       heard: the vongl yorty seal of approval vongl yorty approved thirteen november two thousand twenty six",
+   "wrong_pct": 4.6
+  },
   "lines": {
    "blocks": 60,
    "films": 22,
@@ -2288,10 +2307,10 @@
    "blocks": 80,
    "films": 24,
    "spoken": 79,
-   "words": 3676
+   "words": 3715
   },
   "page": "orrery/docs/storage-options-lab-report.html",
-  "page_built": "2026-12-07 23:39",
+  "page_built": "2026-12-09 01:17",
   "ready": true
  },
  "terrain": {
