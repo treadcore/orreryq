@@ -2075,6 +2075,15 @@
   "ready": true
  },
  "ram-speed": {
+  "film": {
+   "made": "2026-12-08 22:13",
+   "mb": 135.7,
+   "path": "output/youtube/ram-speed/ram-speed-read-along.mp4",
+   "render_s": 1691,
+   "said": "/Users/user/code/orrery/output/youtube/ram-speed/ram-speed-read-along.mp4: 56:13, 33 films played, 132540 KB (the page 40734 px, 180 words a minute, read by kitten:expr-voice-5-m (tables tinyvoca:sf1, figures kokoro:am_michael): 165 blocks spoken, latest 0.00s late)",
+   "seconds": 3374.4
+  },
+  "film_error": null,
   "lines": {
    "blocks": 119,
    "films": 33,
@@ -2288,6 +2297,47 @@
   "page": "treadcore-forms/documentation/treadcore-brain-5-lab-report.html",
   "page_built": "2026-12-08 21:34",
   "ready": true
+ },
+ "treadcore-brain-6": {
+  "lines": {
+   "blocks": 173,
+   "films": 43,
+   "spoken": 173,
+   "words": 11856
+  },
+  "page": "treadcore-forms/documentation/treadcore-brain-6-lab-report.html",
+  "page_built": "2026-12-08 22:18",
+  "ready": true
+ },
+ "treadcore-brain-7": {
+  "lines": {
+   "blocks": 284,
+   "films": 61,
+   "spoken": 283,
+   "words": 12085
+  },
+  "page": "treadcore-forms/documentation/treadcore-brain-7-lab-report.html",
+  "page_built": "2026-12-08 22:07"
+ },
+ "treadcore-brain-8": {
+  "lines": {
+   "blocks": 354,
+   "films": 61,
+   "spoken": 351,
+   "words": 12279
+  },
+  "page": "treadcore-forms/documentation/treadcore-brain-8-lab-report.html",
+  "page_built": "2026-12-08 22:09"
+ },
+ "treadcore-brain-9": {
+  "lines": {
+   "blocks": 433,
+   "films": 91,
+   "spoken": 429,
+   "words": 12433
+  },
+  "page": "treadcore-forms/documentation/treadcore-brain-9-lab-report.html",
+  "page_built": "2026-12-08 22:14"
  },
  "treadcore-deployables": {
   "lines": {

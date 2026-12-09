@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 111 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 59 read-alongs are made, 67.2 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 115 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 60 read-alongs are made, 68.2 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 74 in the form, 59 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 74 in the form, 60 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-13 | [Watching a Design Go Live](deployed-lab-report.html) | The brain | given | 39:14 | af_bella; tables sm3; figures af_heart |
 | 2026-11-13 | [Every Block Checked Before the Next Joins](checked-lab-report.html) | The brain | given | 53:23 | am_michael; tables expr-voice-2-f; figures bm_george |
 | 2026-11-08 | [Every Part's Firmware Across the Fleet](firmware-lab-report.html) | The machines | given | 1:18:32 | sf1; tables am_michael; figures expr-voice-2-f |
-| 2026-11-07 | [calber's Memory at Its Rated Speed](ram-speed-lab-report.html) | The machines | given | being made | expr-voice-5-m; tables sf1; figures am_michael |
+| 2026-11-07 | [calber's Memory at Its Rated Speed](ram-speed-lab-report.html) | The machines | given | 56:14 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-11-07 | [The Share and the Wire](network-lab-report.html) | The fleet | given | 1:10:10 | af_heart; tables nm2; figures bf_emma |
 | 2026-11-07 | [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html) | The machines | given | 42:50 | bf_emma; tables expr-voice-5-m; figures sf1 |
 | 2026-11-07 | [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html) | The machines | given | 1:29:09 | sm3; tables af_heart; figures nm2 |
@@ -99,7 +99,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### treadcore
 
-19 reports, 12 in the form, 0 read-alongs made; the game and its brain; its pages here are orreryq.com's copies, each reading itself aloud.
+19 reports, 16 in the form, 0 read-alongs made; the game and its brain; its pages here are orreryq.com's copies, each reading itself aloud.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -107,12 +107,12 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-12-02 | [Deployables, Settlements and Loadouts, in Phases](treadcore/lab-report-deployables.html) | The game | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-11-06 | [The brain, part 11 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-11.md) | The brain | not yet | not yet |  |
 | 2026-11-03 | [The brain, part 10 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-10.md) | The brain | not yet | not yet |  |
-| 2026-11-02 | [The brain, part 9 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-09.md) | The brain | not yet | not yet |  |
+| 2026-11-02 | [The Brain, Part 9: The Fleet Runs and Promotes](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-09.md) | The brain | given | being made |  |
 | 2026-10-28 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-10-28 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
-| 2026-10-28 | [The brain, part 8 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-08.md) | The brain | not yet | not yet |  |
-| 2026-10-27 | [The brain, part 7 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-07.md) | The brain | not yet | not yet |  |
-| 2026-10-26 | [The brain, part 6 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-06.md) | The brain | not yet | not yet |  |
+| 2026-10-28 | [The Brain, Part 8: A Clone, a Card, a Queue](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-08.md) | The brain | given | being made |  |
+| 2026-10-27 | [The Brain, Part 7: The Learned Tank's First Matches](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-07.md) | The brain | given | being made |  |
+| 2026-10-26 | [The Brain, Part 6: A Faster Census, a Learned Tank Begun](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-06.md) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-10-26 | [The Brain, Part 5: Measuring Better, Spending More](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-05.md) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-10-24 | [The Brain, Part 4: Parts, Maps, Styles](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-04.md) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-10-21 | [The Brain, Part 3: Scenarios, the Dodge, Every Part On](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-03.md) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
@@ -172,7 +172,7 @@ Every report is in exactly one topic, the one it is mostly about.
 | The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 37 | 16:12:38 |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 2:00:56 |
 | The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 12:37:38 |
-| The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 12:17:04 |
+| The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 13:13:18 |
 | The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | 4:36:28 |
 | The house | The fleet as the house's heater: the hearth controller, the room's model and the long soaks. | 6 | 7:44:36 |
 | The films and the reports | How every report becomes a film and a read-along: the drawings, the voices, the form. | 7 | 5:43:32 |
@@ -185,7 +185,7 @@ If you watch nothing else: the start-here reports, then the first report of each
 
 - [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) (Start here): What Orrery is in any model trainer's terms, every page of its window, and one CPU and one GPU generation followed from the first question to the game's verdict.
 - [How to Use Orrery](howto-lab-report.html) (Start here): How to use Orrery, the window onto Orreryq's fleet queue, taught from its live screens and from 41 days of its own logs.
-- [The brain, part 6 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-06.md) (The brain): The brain, part 6 of 12: sections 90 to 96, 26 October
+- [The brain, part 10 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-10.md) (The brain): The brain, part 10 of 12: sections 129 to 137, 2 to 3 November
 - [A Walk Through treadcore's Code](treadcore/lab-report.html) (The game): How treadcore's Rust crates split a tank game into a deterministic world, a wire format, a network, bots, a server and a window, and the Rust technique behind each.
 - [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) (The fleet): How spare machines record a scripted brain's matches through an ssh star, how one graphics card trains a new net on them, and what it takes for that net to become official.
 - [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) (The machines): How one script, run over SSH, made a GTX 1080 Ti machine on Ubuntu 24.04 a CUDA node, and why each version was held back for a Pascal card.
@@ -208,23 +208,23 @@ What Orreryq is, how to use it, and how the whole system fits together: the repo
 
 The neural nets that play treadcore: how they are built, trained, measured, compared and promoted.
 
-1. [The brain, part 6 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-06.md). The brain, part 6 of 12: sections 90 to 96, 26 October. Video: not yet.
-2. [The brain, part 7 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-07.md). The brain, part 7 of 12: sections 97 to 105, 26 to 27 October. Video: not yet.
-3. [The brain, part 8 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-08.md). The brain, part 8 of 12: sections 106 to 113, 28 October. Video: not yet.
-4. [The brain, part 9 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-09.md). The brain, part 9 of 12: sections 114 to 128, 28 October to 2 November. Video: not yet.
-5. [The brain, part 10 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-10.md). The brain, part 10 of 12: sections 129 to 137, 2 to 3 November. Video: not yet.
-6. [The brain, part 11 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-11.md). The brain, part 11 of 12: sections 138 to 151, 4 to 6 November. Video: not yet.
-7. [The brain, part 12 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-12.md). The brain, part 12 of 12: sections 152 to 170, 6 November to 4 December. Video: not yet.
-8. [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md). How treadcore's bot brain of 17 October was read and found wanting, redesigned as one weighted pattern on shared team memory, built in a day behind switches, and measured by a census that first had to be made fair. Watch first: [A Walk Through treadcore's Code](treadcore/lab-report.html), [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html). Video: being made.
-9. [The Brain, Part 2: Noise, Deaths, Memory, a Tuner](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-02.md). How the census learned to print its noise and found every switch inside it, traced half the team's deaths to the dodge and the run for the beach, proved the dodge pays, gained 2.31 a seat by remembering guns at the landfall, and tested SPSA on that weight. Watch first: [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md). Video: being made.
-10. [The Brain, Part 3: Scenarios, the Dodge, Every Part On](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-03.md). How every lead from the census and the tuner failed on fresh seeds, how scenario files that answer in seconds found and mended the dodge, and why every built part of the brain went on by default. Watch first: [The Brain, Part 2: Noise, Deaths, Memory, a Tuner](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-02.md). Video: being made.
-11. [The Brain, Part 4: Parts, Maps, Styles](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-04.md). How treadcore's brain was taken apart one part at a time, how the census learned to play every map on a machine of its own, and how a round robin of play styles made the turtle the defaults. Watch first: [The Brain, Part 3: Scenarios, the Dodge, Every Part On](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-03.md), [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md). Video: being made.
-12. [The Brain, Part 5: Measuring Better, Spending More](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-05.md). How the census that judges treadcore's brain was tried with early stops and given rewards, how the cowboy's spending became the default, and how a night of tuning found the defaults already on a peak. Watch first: [The Brain, Part 4: Parts, Maps, Styles](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-04.md). Video: being made.
-13. [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html). Why the learned tank's three weight matrices look pale, striped and noisy in orrery's Training view, and what the view needs to show how training goes. Watch first: [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: being made.
-14. [How Often the Brain Should Change](difficulty-lab-report.html). Why a bar that lowers itself buys promotions but not improvements, and how a simulation of the fleet's own trials set its floor at an ease of 1.5 instead of a promotion every 20 minutes. Watch first: [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: 46:52.
-15. [Many Versions of One Brain, Checked](brain-versions-lab-report.html). How a check of the brain's whole-number choices found that no switch could ever be promoted, the second fault behind it, and the rules for rewritten functions. Watch first: [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html), [How Often the Brain Should Change](difficulty-lab-report.html). Video: 38:21.
-16. [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html). How a tank's brain is built like a synthesizer patch: hand-written functions chosen by whole-number switches, tuned by dials, and overridden by a learned stage only when it is sure. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html). Video: 54:47.
-17. [Five Views of a Growing Brain](analysis-lab-report.html). How a fleet's own records become a terrain, a spectrogram, matrix tables and a sensor compass, and why each only says where to look. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html). Video: 37:32.
+1. [The brain, part 10 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-10.md). The brain, part 10 of 12: sections 129 to 137, 2 to 3 November. Video: not yet.
+2. [The brain, part 11 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-11.md). The brain, part 11 of 12: sections 138 to 151, 4 to 6 November. Video: not yet.
+3. [The brain, part 12 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-12.md). The brain, part 12 of 12: sections 152 to 170, 6 November to 4 December. Video: not yet.
+4. [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md). How treadcore's bot brain of 17 October was read and found wanting, redesigned as one weighted pattern on shared team memory, built in a day behind switches, and measured by a census that first had to be made fair. Watch first: [A Walk Through treadcore's Code](treadcore/lab-report.html), [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html). Video: being made.
+5. [The Brain, Part 2: Noise, Deaths, Memory, a Tuner](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-02.md). How the census learned to print its noise and found every switch inside it, traced half the team's deaths to the dodge and the run for the beach, proved the dodge pays, gained 2.31 a seat by remembering guns at the landfall, and tested SPSA on that weight. Watch first: [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md). Video: being made.
+6. [The Brain, Part 3: Scenarios, the Dodge, Every Part On](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-03.md). How every lead from the census and the tuner failed on fresh seeds, how scenario files that answer in seconds found and mended the dodge, and why every built part of the brain went on by default. Watch first: [The Brain, Part 2: Noise, Deaths, Memory, a Tuner](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-02.md). Video: being made.
+7. [The Brain, Part 4: Parts, Maps, Styles](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-04.md). How treadcore's brain was taken apart one part at a time, how the census learned to play every map on a machine of its own, and how a round robin of play styles made the turtle the defaults. Watch first: [The Brain, Part 3: Scenarios, the Dodge, Every Part On](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-03.md), [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md). Video: being made.
+8. [The Brain, Part 5: Measuring Better, Spending More](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-05.md). How the census that judges treadcore's brain was tried with early stops and given rewards, how the cowboy's spending became the default, and how a night of tuning found the defaults already on a peak. Watch first: [The Brain, Part 4: Parts, Maps, Styles](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-04.md). Video: being made.
+9. [The Brain, Part 6: A Faster Census, a Learned Tank Begun](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-06.md). How the census that judges treadcore's brain was made 2.6 times faster without changing a match, how a run was built to tune the weights until stopped, how a faster forecast was fixed for one island map, and how a learned tank was designed and begun. Watch first: [The Brain, Part 5: Measuring Better, Spending More](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-05.md). Video: being made.
+10. [The Brain, Part 7: The Learned Tank's First Matches](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-07.md). How treadcore's learned tank learned to drive and shoot, why it still lost its matches, how tracing its deaths found a drone, and how a school, a gauntlet and a second census machine followed. Watch first: [The Brain, Part 6: A Faster Census, a Learned Tank Begun](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-06.md). Video: being made.
+11. [The Brain, Part 8: A Clone, a Card, a Queue](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-08.md). How treadcore's scripted brain was cloned into a net on calber's GPU, why the clone survives but goes nowhere, how the trainer was made 7.8 times faster than the CPU, and how the fleet's training moved from make into orrery's queue. Watch first: [The Brain, Part 7: The Learned Tank's First Matches](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-07.md), [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: being made.
+12. [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html). Why the learned tank's three weight matrices look pale, striped and noisy in orrery's Training view, and what the view needs to show how training goes. Watch first: [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: being made.
+13. [How Often the Brain Should Change](difficulty-lab-report.html). Why a bar that lowers itself buys promotions but not improvements, and how a simulation of the fleet's own trials set its floor at an ease of 1.5 instead of a promotion every 20 minutes. Watch first: [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: 46:52.
+14. [Many Versions of One Brain, Checked](brain-versions-lab-report.html). How a check of the brain's whole-number choices found that no switch could ever be promoted, the second fault behind it, and the rules for rewritten functions. Watch first: [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html), [How Often the Brain Should Change](difficulty-lab-report.html). Video: 38:21.
+15. [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html). How a tank's brain is built like a synthesizer patch: hand-written functions chosen by whole-number switches, tuned by dials, and overridden by a learned stage only when it is sure. Watch first: [How Often the Brain Should Change](difficulty-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html). Video: 54:47.
+16. [Five Views of a Growing Brain](analysis-lab-report.html). How a fleet's own records become a terrain, a spectrogram, matrix tables and a sensor compass, and why each only says where to look. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [Many Versions of One Brain, Checked](brain-versions-lab-report.html). Video: 37:32.
+17. [The Brain, Part 9: The Fleet Runs and Promotes](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-09.md). How every training run moved onto orrery's fleet, how a found weight became the defaults on every machine by itself, and how crucible put a second learner on the GPUs while game 6 made shells from ore. Watch first: [The Brain, Part 8: A Clone, a Card, a Queue](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-08.md), [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html). Video: being made.
 18. [Eight Named Minds: Bot Styles](bot-styles-lab-report.html). How treadcore's bots got eight named styles of four kinds, how a GPU champion reached the game, and how the census found one stale dial behind the best of them. Watch first: [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html), [The Double Report: the Road to the Game](double-lab-report.html). Video: 1:01:59.
 19. [A Stale Dial, Measured and Refused](fortify-lab-report.html). How a +3.65 gain from one stale dial turned out to be mostly the score paying for walking, and why rules written before the breakdown held it back. Watch first: [Eight Named Minds: Bot Styles](bot-styles-lab-report.html), [The Double Report: the Road to the Game](double-lab-report.html). Video: 1:01:49.
 20. [A Terrain for Each Dataset](terrain-lab-report.html). How the terrain was rebuilt on every census read, drawn for sixteen datasets, and made to say whether work stands on each of its maxima. Watch first: [Five Views of a Growing Brain](analysis-lab-report.html), [A Stale Dial, Measured and Refused](fortify-lab-report.html). Video: being made.
@@ -290,7 +290,7 @@ The hardware and the systems under it: CUDA, firmware, disks, memory, networks, 
 7. [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html). How calber's own disk dated a power cut to half a minute, why the Timeline drew the interrupted GPU job orange, and how the island resumed from its last checkpoint. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html), [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html). Video: 55:56.
 8. [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html). How a CMOS clear brought calber back from a hang after a power cut, what the clear reset and kept, and what calber's own logs changed in the guide. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html). Video: 1:30:05.
 9. [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html). How thirteen layouts of six cheap SATA SSDs were built and measured in turn, and why mdadm RAID10 on ext4 makes the best working disk for a Blu-ray writer. Watch first: [Shared Storage for the Fleet](storage-lab-report.html), [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html). Video: 1:29:09.
-10. [calber's Memory at Its Rated Speed](ram-speed-lab-report.html). How XMP took calber's memory from 2400 to 3200 MT/s, why the memory got a quarter faster but the fleet's work only about one percent, and the procedure for any machine. Watch first: [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html), [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html). Video: being made.
+10. [calber's Memory at Its Rated Speed](ram-speed-lab-report.html). How XMP took calber's memory from 2400 to 3200 MT/s, why the memory got a quarter faster but the fleet's work only about one percent, and the procedure for any machine. Watch first: [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html), [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html). Video: 56:14.
 11. [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html). Why Gigabyte's F15 is two years newer than the F15a calber ran, how it was fetched, proved and flashed, and what it changed. Watch first: [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html), [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html), [calber's Memory at Its Rated Speed](ram-speed-lab-report.html). Video: 42:50.
 12. [Every Part's Firmware Across the Fleet](firmware-lab-report.html). How one read-only scanner listed the firmware of 91 parts on seven machines, which 13 are behind, and how each part is updated safely. Watch first: [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html), [calber's Memory at Its Rated Speed](ram-speed-lab-report.html), [Shared Storage for the Fleet](storage-lab-report.html). Video: 1:18:32.
 13. [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html). How saskatchewan's RTX 4060 Ti came to run CUDA under Alpine Linux without a reinstall: NVIDIA's open module built on the machine, CUDA 12.9 in an Ubuntu sandbox, and the card checked end to end. Watch first: [Making calber a CUDA Node over SSH](cuda-node-lab-report.html), [One Source for Two CUDAs](cuda-hybrid-lab-report.html), [Two Copal Machines Join the Fleet](copal-machines-lab-report.html). Video: 1:29:50.
@@ -371,58 +371,58 @@ Each report comes after every report it names as *watch first*; among those free
 
 | # | Report | Topic | Project | Date | Watch first | Video |
 |---|---|---|---|---|---|---|
-| 1 | [The brain, part 6 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-06.md) | The brain | treadcore | 2026-10-26 |  | not yet |
-| 2 | [The brain, part 7 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-07.md) | The brain | treadcore | 2026-10-27 |  | not yet |
-| 3 | [The brain, part 8 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-08.md) | The brain | treadcore | 2026-10-28 |  | not yet |
-| 4 | [The brain, part 9 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-09.md) | The brain | treadcore | 2026-11-02 |  | not yet |
-| 5 | [The brain, part 10 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-10.md) | The brain | treadcore | 2026-11-03 |  | not yet |
-| 6 | [The brain, part 11 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-11.md) | The brain | treadcore | 2026-11-06 |  | not yet |
-| 7 | [The brain, part 12 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-12.md) | The brain | treadcore | 2026-12-04 |  | not yet |
-| 8 | [A Walk Through treadcore's Code](treadcore/lab-report.html) | The game | treadcore | 2026-10-12 |  | being made |
-| 9 | [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html) | The game | treadcore | 2026-10-12 | 8 | being made |
-| 10 | [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md) | The brain | treadcore | 2026-10-18 | 8, 9 | being made |
-| 11 | [The Brain, Part 2: Noise, Deaths, Memory, a Tuner](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-02.md) | The brain | treadcore | 2026-10-19 | 10 | being made |
-| 12 | [The Brain, Part 3: Scenarios, the Dodge, Every Part On](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-03.md) | The brain | treadcore | 2026-10-21 | 11 | being made |
-| 13 | [The Brain, Part 4: Parts, Maps, Styles](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-04.md) | The brain | treadcore | 2026-10-24 | 12, 10 | being made |
-| 14 | [The Brain, Part 5: Measuring Better, Spending More](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-05.md) | The brain | treadcore | 2026-10-26 | 13 | being made |
-| 15 | [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html) | The game | treadcore | 2026-10-13 | 8 | being made |
-| 16 | [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html) | The game | treadcore | 2026-10-13 | 8, 15 | being made |
-| 17 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | 36:38 |
-| 18 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 17 | 1:03:32 |
-| 19 | [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/report-forms/docs/lab-report.md) | Copal Linux | copal | 2026-08-20 |  | being made |
-| 20 | [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/report-forms/docs/visual-debugging-lab-report.md) | Copal Linux | copal | 2026-09-02 | 19 | being made |
-| 21 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/report-forms/docs/kicad-lab-report.md) | Copal Linux | copal | 2026-09-02 | 19, 20 | being made |
-| 22 | [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/report-forms/docs/integration-lab-report.md) | Copal Linux | copal | 2026-09-02 | 19, 20, 21 | being made |
-| 23 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/report-forms/docs/menu-lab-report.md) | Copal Linux | copal | 2026-09-02 | 19, 20 | being made |
-| 24 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/report-forms/docs/fleet-lab-report.md) | Copal Linux | copal | 2026-09-08 | 19, 22 | being made |
-| 25 | [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/report-forms/docs/ytq-clipboard-lab-report.md) | Copal Linux | copal | 2026-09-14 | 22 | being made |
-| 26 | [Stopping a Stream in a File](https://github.com/copallinux/copal/blob/report-forms/docs/static-stream-lab-report.md) | Copal Linux | copal | 2026-09-15 | 25 | being made |
-| 27 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/report-forms/docs/staticstream-project-lab-report.md) | Copal Linux | copal | 2026-09-15 | 25, 26 | being made |
-| 28 | [The Desktop Is the Site](https://github.com/copallinux/copal/blob/report-forms/docs/desktop-site-lab-report.md) | Copal Linux | copal | 2026-09-24 | 23, 22 | being made |
-| 29 | [The Terminal Guide, Written Against the Machine](https://github.com/copallinux/copal/blob/report-forms/docs/terminal-guide-lab-report.md) | Copal Linux | copal | 2026-09-24 | 22, 23 | being made |
-| 30 | [Text Is Data: Hostile Input, Safe Scripts](https://github.com/copallinux/copal/blob/report-forms/docs/text-safety-lab-report.md) | Copal Linux | copal | 2026-09-29 | 25, 26, 27 | being made |
-| 31 | [Copal on a Real PC, Nine Attempts](https://github.com/copallinux/copal/blob/report-forms/docs/pc-install-lab-report.md) | Copal Linux | copal | 2026-10-22 | 19, 22 | being made |
-| 32 | [Update and Lock Down the Bench](https://github.com/copallinux/copal/blob/report-forms/docs/system-hardening-lab-report.md) | Copal Linux | copal | 2026-10-23 | 22 | being made |
-| 33 | [Legacy BIOS from a Mac](https://github.com/copallinux/copal/blob/report-forms/docs/legacy-bios-lab-report.md) | Copal Linux | copal | 2026-10-27 | 31 | being made |
-| 34 | [Writing a Copal Card from Linux](https://github.com/copallinux/copal/blob/report-forms/docs/card-from-linux-lab-report.md) | Copal Linux | copal | 2026-10-27 | 31, 33 | being made |
-| 35 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | orrery | 2026-10-28 | 33, 34 | 55:29 |
-| 36 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | treadcore | 2026-10-28 | 35 | being made |
-| 37 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | treadcore | 2026-10-28 | 36 | being made |
-| 38 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | orrery | 2026-10-29 | 36 | 46:52 |
-| 39 | [Many Versions of One Brain, Checked](brain-versions-lab-report.html) | The brain | orrery | 2026-10-30 | 36, 38 | 38:21 |
-| 40 | [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html) | The brain | orrery | 2026-10-30 | 38, 39 | 54:47 |
-| 41 | [Five Views of a Growing Brain](analysis-lab-report.html) | The brain | orrery | 2026-10-30 | 40, 39 | 37:32 |
-| 42 | [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html) | The game | orrery | 2026-10-30 | 15, 36 | 38:42 |
-| 43 | [The Double Report: the Road to the Game](double-lab-report.html) | The fleet | orrery | 2026-11-01 | 38, 39, 40 | 3:08:18 |
-| 44 | [Eight Named Minds: Bot Styles](bot-styles-lab-report.html) | The brain | orrery | 2026-11-01 | 40, 43 | 1:01:59 |
+| 1 | [The brain, part 10 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-10.md) | The brain | treadcore | 2026-11-03 |  | not yet |
+| 2 | [The brain, part 11 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-11.md) | The brain | treadcore | 2026-11-06 |  | not yet |
+| 3 | [The brain, part 12 of 12](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-12.md) | The brain | treadcore | 2026-12-04 |  | not yet |
+| 4 | [A Walk Through treadcore's Code](treadcore/lab-report.html) | The game | treadcore | 2026-10-12 |  | being made |
+| 5 | [The Pillboys, Checked Against the Prior Art](treadcore/lab-report-pillboys.html) | The game | treadcore | 2026-10-12 | 4 | being made |
+| 6 | [The Brain, Part 1: Reviewed, Redesigned, Measured](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-01.md) | The brain | treadcore | 2026-10-18 | 4, 5 | being made |
+| 7 | [The Brain, Part 2: Noise, Deaths, Memory, a Tuner](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-02.md) | The brain | treadcore | 2026-10-19 | 6 | being made |
+| 8 | [The Brain, Part 3: Scenarios, the Dodge, Every Part On](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-03.md) | The brain | treadcore | 2026-10-21 | 7 | being made |
+| 9 | [The Brain, Part 4: Parts, Maps, Styles](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-04.md) | The brain | treadcore | 2026-10-24 | 8, 6 | being made |
+| 10 | [The Brain, Part 5: Measuring Better, Spending More](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-05.md) | The brain | treadcore | 2026-10-26 | 9 | being made |
+| 11 | [The Brain, Part 6: A Faster Census, a Learned Tank Begun](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-06.md) | The brain | treadcore | 2026-10-26 | 10 | being made |
+| 12 | [The Brain, Part 7: The Learned Tank's First Matches](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-07.md) | The brain | treadcore | 2026-10-27 | 11 | being made |
+| 13 | [treadcore's First Playtest, Solo and Networked](treadcore/lab-report-playtest.html) | The game | treadcore | 2026-10-13 | 4 | being made |
+| 14 | [Packages for Every Platform, Tested Before Release](treadcore/lab-report-packages.html) | The game | treadcore | 2026-10-13 | 4, 13 | being made |
+| 15 | [Orrery and copal-tm as Mac Applications](mac-app-lab-report.html) | The app | orrery | 2026-10-28 |  | 36:38 |
+| 16 | [From Cargo to a Mac Application](appkit-gui-lab-report.html) | The app | orrery | 2026-10-28 | 15 | 1:03:32 |
+| 17 | [Alpine on the Raspberry Pi Zero](https://github.com/copallinux/copal/blob/report-forms/docs/lab-report.md) | Copal Linux | copal | 2026-08-20 |  | being made |
+| 18 | [Debugging the Guest Desktop Visually](https://github.com/copallinux/copal/blob/report-forms/docs/visual-debugging-lab-report.md) | Copal Linux | copal | 2026-09-02 | 17 | being made |
+| 19 | [Making Alpine's KiCad Usable](https://github.com/copallinux/copal/blob/report-forms/docs/kicad-lab-report.md) | Copal Linux | copal | 2026-09-02 | 17, 18 | being made |
+| 20 | [What a Full Copal Guest Was Missing](https://github.com/copallinux/copal/blob/report-forms/docs/integration-lab-report.md) | Copal Linux | copal | 2026-09-02 | 17, 18, 19 | being made |
+| 21 | [The Menu That Took Five Seconds](https://github.com/copallinux/copal/blob/report-forms/docs/menu-lab-report.md) | Copal Linux | copal | 2026-09-02 | 17, 18 | being made |
+| 22 | [One Console for a Room of Machines](https://github.com/copallinux/copal/blob/report-forms/docs/fleet-lab-report.md) | Copal Linux | copal | 2026-09-08 | 17, 20 | being made |
+| 23 | [Every YouTube Link from the Clipboard](https://github.com/copallinux/copal/blob/report-forms/docs/ytq-clipboard-lab-report.md) | Copal Linux | copal | 2026-09-14 | 20 | being made |
+| 24 | [Stopping a Stream in a File](https://github.com/copallinux/copal/blob/report-forms/docs/static-stream-lab-report.md) | Copal Linux | copal | 2026-09-15 | 23 | being made |
+| 25 | [One Workspace for Streams](https://github.com/copallinux/copal/blob/report-forms/docs/staticstream-project-lab-report.md) | Copal Linux | copal | 2026-09-15 | 23, 24 | being made |
+| 26 | [The Desktop Is the Site](https://github.com/copallinux/copal/blob/report-forms/docs/desktop-site-lab-report.md) | Copal Linux | copal | 2026-09-24 | 21, 20 | being made |
+| 27 | [The Terminal Guide, Written Against the Machine](https://github.com/copallinux/copal/blob/report-forms/docs/terminal-guide-lab-report.md) | Copal Linux | copal | 2026-09-24 | 20, 21 | being made |
+| 28 | [Text Is Data: Hostile Input, Safe Scripts](https://github.com/copallinux/copal/blob/report-forms/docs/text-safety-lab-report.md) | Copal Linux | copal | 2026-09-29 | 23, 24, 25 | being made |
+| 29 | [Copal on a Real PC, Nine Attempts](https://github.com/copallinux/copal/blob/report-forms/docs/pc-install-lab-report.md) | Copal Linux | copal | 2026-10-22 | 17, 20 | being made |
+| 30 | [Update and Lock Down the Bench](https://github.com/copallinux/copal/blob/report-forms/docs/system-hardening-lab-report.md) | Copal Linux | copal | 2026-10-23 | 20 | being made |
+| 31 | [Legacy BIOS from a Mac](https://github.com/copallinux/copal/blob/report-forms/docs/legacy-bios-lab-report.md) | Copal Linux | copal | 2026-10-27 | 29 | being made |
+| 32 | [Writing a Copal Card from Linux](https://github.com/copallinux/copal/blob/report-forms/docs/card-from-linux-lab-report.md) | Copal Linux | copal | 2026-10-27 | 29, 31 | being made |
+| 33 | [Making calber a CUDA Node over SSH](cuda-node-lab-report.html) | The machines | orrery | 2026-10-28 | 31, 32 | 55:29 |
+| 34 | [From Spare Cores to the Official Net](treadcore/lab-report-fleet.html) | The fleet | treadcore | 2026-10-28 | 33 | being made |
+| 35 | [The Brain, Part 8: A Clone, a Card, a Queue](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-08.md) | The brain | treadcore | 2026-10-28 | 12, 33, 34 | being made |
+| 36 | [The Learned Net, Pictured and Explained](treadcore/lab-report-net-pictures.html) | The brain | treadcore | 2026-10-28 | 34 | being made |
+| 37 | [How Often the Brain Should Change](difficulty-lab-report.html) | The brain | orrery | 2026-10-29 | 34 | 46:52 |
+| 38 | [Many Versions of One Brain, Checked](brain-versions-lab-report.html) | The brain | orrery | 2026-10-30 | 34, 37 | 38:21 |
+| 39 | [Algorhythm: the Brain as a Synthesizer Patch](algorhythm-lab-report.html) | The brain | orrery | 2026-10-30 | 37, 38 | 54:47 |
+| 40 | [Five Views of a Growing Brain](analysis-lab-report.html) | The brain | orrery | 2026-10-30 | 39, 38 | 37:32 |
+| 41 | [The Brain, Part 9: The Fleet Runs and Promotes](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-09.md) | The brain | treadcore | 2026-11-02 | 35, 34 | being made |
+| 42 | [Too Many Shots: Ammunition, Walls, Castles](balance-lab-report.html) | The game | orrery | 2026-10-30 | 13, 34 | 38:42 |
+| 43 | [The Double Report: the Road to the Game](double-lab-report.html) | The fleet | orrery | 2026-11-01 | 37, 38, 39 | 3:08:18 |
+| 44 | [Eight Named Minds: Bot Styles](bot-styles-lab-report.html) | The brain | orrery | 2026-11-01 | 39, 43 | 1:01:59 |
 | 45 | [A Stale Dial, Measured and Refused](fortify-lab-report.html) | The brain | orrery | 2026-11-01 | 44, 43 | 1:01:49 |
-| 46 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | orrery | 2026-11-01 | 41, 45 | being made |
-| 47 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | orrery | 2026-11-01 | 38, 39, 40 | being made |
-| 48 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | orrery | 2026-11-01 | 40, 47, 45 | being made |
+| 46 | [A Terrain for Each Dataset](terrain-lab-report.html) | The brain | orrery | 2026-11-01 | 40, 45 | being made |
+| 47 | [The Whole Line: What Reaches the Game](whole-line-lab-report.html) | The fleet | orrery | 2026-11-01 | 37, 38, 39 | being made |
+| 48 | [Waves, Width and Waiting, Measured](waves-lab-report.html) | The brain | orrery | 2026-11-01 | 39, 47, 45 | being made |
 | 49 | [The Day's Difference, in Exact Code](diff-lab-report.html) | The brain | orrery | 2026-11-02 | 47, 44, 45 | 43:39 |
-| 50 | [Always Forward: Why the Line Stalled](forward-lab-report.html) | The brain | orrery | 2026-11-13 | 38, 47, 45 | 1:12:04 |
+| 50 | [Always Forward: Why the Line Stalled](forward-lab-report.html) | The brain | orrery | 2026-11-13 | 37, 47, 45 | 1:12:04 |
 | 51 | [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html) | The game | orrery | 2026-11-02 | 42, 49 | 48:50 |
-| 52 | [Deployables, Settlements and Loadouts, in Phases](treadcore/lab-report-deployables.html) | The game | treadcore | 2026-12-02 | 9, 42, 51 | being made |
+| 52 | [Deployables, Settlements and Loadouts, in Phases](treadcore/lab-report-deployables.html) | The game | treadcore | 2026-12-02 | 5, 42, 51 | being made |
 | 53 | [Fifty-Four Idle Minutes and Safe Restarts](idle-fleet-lab-report.html) | The fleet | orrery | 2026-11-04 | 47, 43 | 53:04 |
 | 54 | [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html) | The fleet | orrery | 2026-11-05 | 47, 53 | 1:55:21 |
 | 55 | [Every Block Checked Before the Next Joins](checked-lab-report.html) | The brain | orrery | 2026-11-13 | 47, 54, 50 | 53:23 |
@@ -433,26 +433,26 @@ Each report comes after every report it names as *watch first*; among those free
 | 60 | [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html) | The fleet | orrery | 2026-11-06 | 47, 44, 54 | 1:04:11 |
 | 61 | [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html) | The brain | orrery | 2026-11-06 | 60, 47, 44 | 1:20:09 |
 | 62 | [Why the Queue Turned Orange](orange-queue-lab-report.html) | The fleet | orrery | 2026-11-15 | 53, 54 | 1:06:53 |
-| 63 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | orrery | 2026-10-28 | 35 | 33:45 |
-| 64 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | orrery | 2026-10-29 | 35, 36 | 39:41 |
+| 63 | [Pascal's CUDA Versions, Held Back on Purpose](pascal-versions-lab-report.html) | The machines | orrery | 2026-10-28 | 33 | 33:45 |
+| 64 | [Two Copal Machines Join the Fleet](copal-machines-lab-report.html) | The machines | orrery | 2026-10-29 | 33, 34 | 39:41 |
 | 65 | [Shared Storage for the Fleet](storage-lab-report.html) | The fleet | orrery | 2026-10-29 | 64 | 45:58 |
-| 66 | [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html) | The fleet | orrery | 2026-10-30 | 24, 64 | 35:06 |
+| 66 | [Fleet Commanders: a Listener and Selection](fleet-commanders-lab-report.html) | The fleet | orrery | 2026-10-30 | 22, 64 | 35:06 |
 | 67 | [Commanding the Fleet, Layer by Layer](fleet-orchestration-lab-report.html) | The fleet | orrery | 2026-10-30 | 64, 66 | 37:56 |
 | 68 | [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html) | The fleet | orrery | 2026-11-04 | 65 | being made |
-| 69 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | orrery | 2026-10-29 | 35, 63 | 43:03 |
+| 69 | [One Source for Two CUDAs](cuda-hybrid-lab-report.html) | The machines | orrery | 2026-10-29 | 33, 63 | 43:03 |
 | 70 | [Why jaguaribe Left the Fleet](jaguaribe-clock-lab-report.html) | The machines | orrery | 2026-11-01 | 64, 67 | 38:07 |
-| 71 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | orrery | 2026-11-04 | 33, 64 | being made |
-| 72 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | orrery | 2026-11-07 | 35, 54, 70 | 55:56 |
-| 73 | [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html) | The machines | orrery | 2026-11-07 | 35, 72 | 1:30:05 |
+| 71 | [An Old Server, Warm Again](x8dt3-lab-report.html) | The machines | orrery | 2026-11-04 | 31, 64 | being made |
+| 72 | [The Orange Bar Was the Power Cut](calber-power-cut-lab-report.html) | The machines | orrery | 2026-11-07 | 33, 54, 70 | 55:56 |
+| 73 | [calber's Recovery After a Power Cut](calber-bios-recovery-lab-report.html) | The machines | orrery | 2026-11-07 | 33, 72 | 1:30:05 |
 | 74 | [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html) | The machines | orrery | 2026-11-07 | 65, 68 | 1:29:09 |
 | 75 | [The Share and the Wire](network-lab-report.html) | The fleet | orrery | 2026-11-07 | 74, 65 | 1:10:10 |
-| 76 | [calber's Memory at Its Rated Speed](ram-speed-lab-report.html) | The machines | orrery | 2026-11-07 | 72, 73 | being made |
+| 76 | [calber's Memory at Its Rated Speed](ram-speed-lab-report.html) | The machines | orrery | 2026-11-07 | 72, 73 | 56:14 |
 | 77 | [F15 on calber: Reading a BIOS List](calber-update-f15-lab-report.html) | The machines | orrery | 2026-11-07 | 72, 73, 76 | 42:50 |
 | 78 | [Every Part's Firmware Across the Fleet](firmware-lab-report.html) | The machines | orrery | 2026-11-08 | 77, 76, 65 | 1:18:32 |
-| 79 | [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html) | The machines | orrery | 2026-12-04 | 35, 69, 64 | 1:29:50 |
+| 79 | [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html) | The machines | orrery | 2026-12-04 | 33, 69, 64 | 1:29:50 |
 | 80 | [Two Worlds on One Kernel: CUDA on Alpine](cuda-shim-lab-report.html) | The machines | orrery | 2026-12-04 | 64, 69, 79 | 1:20:33 |
-| 81 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | orrery | 2026-11-03 | 41, 44, 47 | 37:03 |
-| 82 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | orrery | 2026-11-18 | 17, 62 | 53:58 |
+| 81 | [The Nets Explorer and Its Vault](nets-lab-report.html) | The app | orrery | 2026-11-03 | 40, 44, 47 | 37:03 |
+| 82 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | orrery | 2026-11-18 | 15, 62 | 53:58 |
 | 83 | [The Fleet as the Hearth](hearth-lab-report.html) | The house | orrery | 2026-11-15 | 64, 67 | 56:58 |
 | 84 | [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html) | The house | orrery | 2026-11-16 | 83, 67 | 1:20:52 |
 | 85 | [The Room Turns: A Step of 428 W](hearth-response-lab-report.html) | The house | orrery | 2026-11-17 | 83, 84 | 58:23 |
@@ -465,7 +465,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 92 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | orrery | 2026-11-24 | 62, 82, 87 | 1:25:15 |
 | 93 | [The House, Measured: Ten Days of Heat](hearth-house-lab-report.html) | The house | orrery | 2026-11-27 | 84, 85, 86 | 1:14:55 |
 | 94 | [The Soak: Heat Capacity for the Hours](hearth-soak-lab-report.html) | The house | orrery | 2026-12-06 | 85, 86, 93 | 1:55:38 |
-| 95 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | orrery | 2026-11-04 | 44, 47, 41 | being made |
+| 95 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | orrery | 2026-11-04 | 44, 47, 40 | being made |
 | 96 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | orrery | 2026-11-05 | 47, 95, 54 | 1:07:37 |
 | 97 | [Round the Corner: Passing a Maze](round-corner-lab-report.html) | The brain | orrery | 2026-11-06 | 61, 96 | being made |
 | 98 | [Every Generation on Film](full-card-lab-report.html) | The films and the reports | orrery | 2026-11-06 | 96, 61, 97 | 1:15:23 |
@@ -478,10 +478,10 @@ Each report comes after every report it names as *watch first*; among those free
 | 105 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 96, 50, 59 | 54:13 |
 | 106 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | orrery | 2026-12-06 | 105, 96 | being made |
 | 107 | [Everything Read: The Page as Its Video](everything-read-lab-report.html) | The films and the reports | orrery | 2026-12-06 | 105, 106, 101 | 46:31 |
-| 108 | [The Console on a Screen Not There](https://github.com/copallinux/copal/blob/report-forms/docs/console-wrong-screen-lab-report.md) | Copal Linux | copal | 2026-10-27 | 31, 33 | being made |
-| 109 | [Renaming a Copal Machine over SSH](https://github.com/copallinux/copal/blob/report-forms/docs/renaming-a-machine-lab-report.md) | Copal Linux | copal | 2026-10-27 | 33 | being made |
-| 110 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/report-forms/docs/display-refresh-lab-report.md) | Copal Linux | copal | 2026-11-30 | 20 | being made |
-| 111 | [Giving Hyprland the Host's GPU](https://github.com/copallinux/copal/blob/report-forms/docs/virgl-hyprland-lab-report.md) | Copal Linux | copal | 2026-11-30 | 20, 110 | being made |
+| 108 | [The Console on a Screen Not There](https://github.com/copallinux/copal/blob/report-forms/docs/console-wrong-screen-lab-report.md) | Copal Linux | copal | 2026-10-27 | 29, 31 | being made |
+| 109 | [Renaming a Copal Machine over SSH](https://github.com/copallinux/copal/blob/report-forms/docs/renaming-a-machine-lab-report.md) | Copal Linux | copal | 2026-10-27 | 31 | being made |
+| 110 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/report-forms/docs/display-refresh-lab-report.md) | Copal Linux | copal | 2026-11-30 | 18 | being made |
+| 111 | [Giving Hyprland the Host's GPU](https://github.com/copallinux/copal/blob/report-forms/docs/virgl-hyprland-lab-report.md) | Copal Linux | copal | 2026-11-30 | 18, 110 | being made |
 | 112 | [Putting virgl Into the Installer](https://github.com/copallinux/copal/blob/report-forms/docs/virgl-installer-lab-report.md) | Copal Linux | copal | 2026-12-01 | 110, 111 | being made |
 | 113 | [A Late Desktop With No Keyboard](https://github.com/copallinux/copal/blob/report-forms/docs/udev-boot-lab-report.md) | Copal Linux | copal | 2026-12-01 | 111, 112 | being made |
 | 114 | [Typing That Runs Backwards on a Server](https://github.com/copallinux/copal/blob/report-forms/docs/bosporus-display-lab-report.md) | Copal Linux | copal | 2026-12-05 | 71, 110, 111 | being made |
