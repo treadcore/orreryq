@@ -2345,10 +2345,11 @@
    "blocks": 354,
    "films": 61,
    "spoken": 351,
-   "words": 12279
+   "words": 12289
   },
   "page": "treadcore-forms/documentation/treadcore-brain-8-lab-report.html",
-  "page_built": "2026-12-08 22:09"
+  "page_built": "2026-12-08 23:00",
+  "ready": true
  },
  "treadcore-brain-9": {
   "lines": {
