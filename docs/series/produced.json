@@ -2664,6 +2664,25 @@
   "ready": true
  },
  "voice": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/voice/voice-sheet.png",
+   "text": "voice-read-along.mp4: ok\n        44:24, 1280x720 at 15 frames a second, h264 yuv420p, 117.9 MB, 354 kbit/s\n        contact sheet, a frame every 88.8 s: /Users/user/code/orrery/output/youtube/voice/voice-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-09 02:55",
+   "mb": 117.9,
+   "path": "output/youtube/voice/voice-read-along.mp4",
+   "render_s": 626,
+   "said": "/Users/user/code/orrery/output/youtube/voice/voice-read-along.mp4: 44:23, 28 films played, 115102 KB (the page 42268 px, 180 words a minute, read by kokoro:af_heart (tables tinyvoca:nm2, figures kokoro:bf_emma): 132 blocks spoken, latest 0.00s late)",
+   "seconds": 2664.6
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 6,
+   "text": "voice: heard 132 lines, 5.5% of words wrong overall; 6 lines over 25%\n   57.1% at 2636.3s  said: nine espeak ng contributors espeak ng github\n                       heard: nine e speak ng contributors e speak ng github\n   57.1% at   40.9s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   38.5% at 2578.9s  said: four kittenml kittentts github two thousand twenty five to two thousand twenty six\n                       heard: four kitten ml kitten tts github two thousand twenty five two thousand twenty six\n   34.8% at 2641.9s  said: ten p richeson claude code a film beside every report orrery docs film lab report dot md thirteen november two thousand twenty six\n                       heard: ten p rich eson claude code a film beside every report oridocks filmlabreport md thirteen november two thousand twenty six\n   33.3% at 2653.3s  said: eleven p richeson claude code everything read orrery docs everything read lab report dot md six december two thousand twenty six\n                       heard: eleven p richeson claude code everything read orary docs everythingredlabreport md sixty december two thousand twenty six\n   26.7% at   45.4s  said: the von glurt seal of approval von glurt approved six december two thousand twenty six\n                       heard: the vongluati seal of approval vongluati approved six december two thousand twenty six",
+   "wrong_pct": 5.5
+  },
   "lines": {
    "blocks": 90,
    "films": 28,
@@ -2679,10 +2698,10 @@
    "blocks": 68,
    "films": 28,
    "spoken": 67,
-   "words": 3793
+   "words": 3916
   },
   "page": "orrery/docs/waves-lab-report.html",
-  "page_built": "2026-12-07 23:08",
+  "page_built": "2026-12-09 02:58",
   "ready": true
  },
  "whole-line": {
