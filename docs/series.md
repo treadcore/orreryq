@@ -103,7 +103,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
-| 2026-12-04 | [The Brain, Part 12: One Set of Rules](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-12.md) | The brain | given | being made |  |
+| 2026-12-04 | [The Brain, Part 12: One Set of Rules](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-12.md) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-12-02 | [Deployables, Settlements and Loadouts, in Phases](treadcore/lab-report-deployables.html) | The game | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-11-06 | [The Brain, Part 11: Tests at the Boundary](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-11.md) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |
 | 2026-11-03 | [The Brain, Part 10: The Squad Learns to Mine](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-10.md) | The brain | given; [in pull request #10](https://github.com/treadcore/treadcore/pull/10) | being made |  |

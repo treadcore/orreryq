@@ -2334,7 +2334,7 @@
    "words": 13177
   },
   "page": "treadcore-forms/documentation/treadcore-brain-11-lab-report.html",
-  "page_built": "2026-12-09 00:35",
+  "page_built": "2026-12-09 00:38",
   "ready": true
  },
  "treadcore-brain-12": {
@@ -2342,10 +2342,11 @@
    "blocks": 155,
    "films": 46,
    "spoken": 155,
-   "words": 10337
+   "words": 10349
   },
   "page": "treadcore-forms/documentation/treadcore-brain-12-lab-report.html",
-  "page_built": "2026-12-09 00:36"
+  "page_built": "2026-12-09 00:38",
+  "ready": true
  },
  "treadcore-brain-2": {
   "lines": {
