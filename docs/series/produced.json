@@ -2045,6 +2045,15 @@
   "ready": "2026-12-07 19:19"
  },
  "placement-fleet": {
+  "film": {
+   "made": "2026-12-08 21:34",
+   "mb": 200.8,
+   "path": "output/youtube/placement-fleet/placement-fleet-read-along.mp4",
+   "render_s": 3771,
+   "said": "/Users/user/code/orrery/output/youtube/placement-fleet/placement-fleet-read-along.mp4: 80:35, 33 films played, 196047 KB (the page 59084 px, 180 words a minute, read by kokoro:af_heart (tables tinyvoca:nm2, figures kokoro:bf_emma): 176 blocks spoken, latest 0.00s late)",
+   "seconds": 4836.6
+  },
+  "film_error": null,
   "lines": {
    "blocks": 121,
    "films": 33,
@@ -2224,6 +2233,27 @@
   },
   "page": "treadcore-forms/documentation/treadcore-brain-1-lab-report.html",
   "page_built": "2026-12-08 20:29",
+  "ready": true
+ },
+ "treadcore-brain-3": {
+  "lines": {
+   "blocks": 218,
+   "films": 46,
+   "spoken": 218,
+   "words": 13434
+  },
+  "page": "treadcore-forms/documentation/treadcore-brain-3-lab-report.html",
+  "page_built": "2026-12-08 20:53"
+ },
+ "treadcore-brain-5": {
+  "lines": {
+   "blocks": 171,
+   "films": 39,
+   "spoken": 169,
+   "words": 12533
+  },
+  "page": "treadcore-forms/documentation/treadcore-brain-5-lab-report.html",
+  "page_built": "2026-12-08 21:34",
   "ready": true
  },
  "treadcore-deployables": {
