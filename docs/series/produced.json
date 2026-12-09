@@ -403,10 +403,11 @@
    "blocks": 154,
    "films": 45,
    "spoken": 136,
-   "words": 5870
+   "words": 5869
   },
   "page": "copal-forms/docs/bosporus-display-lab-report.html",
-  "page_built": "2026-12-08 16:57"
+  "page_built": "2026-12-08 16:59",
+  "ready": true
  },
  "copal-card-from-linux": {
   "lines": {
@@ -1055,7 +1056,7 @@
    "words": 4852
   },
   "page": "orrery/docs/everything-read-lab-report.html",
-  "page_built": "2026-12-08 16:57",
+  "page_built": "2026-12-08 16:58",
   "ready": true
  },
  "film": {
@@ -1811,6 +1812,11 @@
   "ready": true
  },
  "one-net-mid": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/one-net-mid/one-net-mid-sheet.png",
+   "text": "one-net-mid-read-along.mp4: ok\n        53:52, 1280x720 at 15 frames a second, h264 yuv420p, 137.4 MB, 340 kbit/s\n        contact sheet, a frame every 107.7 s: /Users/user/code/orrery/output/youtube/one-net-mid/one-net-mid-sheet.png"
+  },
   "film": {
    "made": "2026-12-08 16:55",
    "mb": 137.4,

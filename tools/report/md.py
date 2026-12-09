@@ -237,7 +237,10 @@ class Doc:
                 out.append("<%s%s>%s</%s>" % (tag, attr, "".join(parts), tag))
                 continue
             p = []
-            while i < len(ls) and ls[i].strip() and not re.match(r"^(#{1,6}\s|```|\||>|!\[)", ls[i].strip()) and not ITEM.match(ls[i]):
+            # A wrapped line that begins with a number and a period ("2026. ", Bosporus's masthead, 8 December) goes on the
+            # paragraph, as Markdown has it: only a bullet or a "1." starts a list inside a paragraph.
+            while i < len(ls) and ls[i].strip() and not re.match(r"^(#{1,6}\s|```|\||>|!\[)", ls[i].strip()) and not (
+                    ITEM.match(ls[i]) and (not p or ITEM.match(ls[i]).group(2) in ("-", "*", "1."))):
                 p.append(ls[i].strip())
                 i += 1
             if not p:
