@@ -2322,10 +2322,22 @@
    "words": 3715
   },
   "page": "orrery/docs/storage-options-lab-report.html",
-  "page_built": "2026-12-09 01:17",
+  "page_built": "2026-12-09 01:34",
   "ready": true
  },
  "terrain": {
+  "check": null,
+  "film": null,
+  "film_before": {
+   "made": "2026-12-09 01:32",
+   "mb": 77.8,
+   "path": "output/youtube/terrain/terrain-read-along.mp4",
+   "render_s": 330,
+   "said": "/Users/user/code/orrery/output/youtube/terrain/terrain-read-along.mp4: 30:12, 20 films played, 76009 KB (the page 27635 px, 180 words a minute, read by tinyvoca:sf1 (tables kokoro:am_michael, figures kitten:expr-voice-2-f): 78 blocks spoken, latest 0.00s late)",
+   "seconds": 1813.8
+  },
+  "film_error": null,
+  "hear": null,
   "lines": {
    "blocks": 45,
    "films": 20,
