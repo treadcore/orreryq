@@ -1884,12 +1884,9 @@
   "ready": true
  },
  "one-rule": {
-  "check": {
-   "ok": true,
-   "sheet": "output/youtube/one-rule/one-rule-sheet.png",
-   "text": "one-rule-read-along.mp4: ok\n        80:09, 1280x720 at 15 frames a second, h264 yuv420p, 204.8 MB, 341 kbit/s\n        contact sheet, a frame every 160.3 s: /Users/user/code/orrery/output/youtube/one-rule/one-rule-sheet.png"
-  },
-  "film": {
+  "check": null,
+  "film": null,
+  "film_before": {
    "made": "2026-12-08 17:48",
    "mb": 204.8,
    "path": "output/youtube/one-rule/one-rule-read-along.mp4",
@@ -1898,19 +1895,15 @@
    "seconds": 4809.3
   },
   "film_error": null,
-  "hear": {
-   "lines_over": 3,
-   "text": "voice: heard 184 lines, 5.4% of words wrong overall; 3 lines over 25%\n   57.1% at   47.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   27.7% at 2130.5s  said: c one fire at an enemy in reach g one m zero zero one five zero nine hundred fifty nine calbers newest world one zero m zero zero one six first forest generation one zero c two an enemy behind g two m zero zero one five zero zero calbers newest world one zero m zero zero one six first forest generation one zero c seven a pillbox from outside its ring g seven m zero zero one five zero zero calbers newest world zero zero m zero zero one six first forest generation zero zero c eight out of a pillboxs ring g eight m zero zero one five zero eight hundred forty two calbers newest world zero eight hundred seventy nine m zero zero one six first forest generation zero eight hundred sixty seven c nineteen two pillboxes one at a time g nineteen m zero zero one five zero zero calbers newest world zero zero m zero zero one six first forest generation zero zero c twenty one alone kite the one that comes g twenty one m zero zero one five zero zero calbers newest world zero zero m zero zero one six first forest generation zero zero f one into the trees m zero zero one five zero zero calbers newest world zero zero m zero zero one six first forest generation zero zero f two round the trees m zero zero one five zero zero calbers newest world zero zero m zero zero one six first fo",
-   "wrong_pct": 5.4
-  },
+  "hear": null,
   "lines": {
    "blocks": 121,
    "films": 36,
    "spoken": 120,
-   "words": 8474
+   "words": 8519
   },
   "page": "orrery/docs/one-rule-lab-report.html",
-  "page_built": "2026-12-08 17:27",
+  "page_built": "2026-12-09 00:35",
   "ready": true
  },
  "orange-queue": {
@@ -2332,6 +2325,27 @@
   "page": "treadcore-forms/documentation/treadcore-brain-10-lab-report.html",
   "page_built": "2026-12-08 23:14",
   "ready": true
+ },
+ "treadcore-brain-11": {
+  "lines": {
+   "blocks": 140,
+   "films": 36,
+   "spoken": 140,
+   "words": 13177
+  },
+  "page": "treadcore-forms/documentation/treadcore-brain-11-lab-report.html",
+  "page_built": "2026-12-09 00:35",
+  "ready": true
+ },
+ "treadcore-brain-12": {
+  "lines": {
+   "blocks": 155,
+   "films": 46,
+   "spoken": 155,
+   "words": 10337
+  },
+  "page": "treadcore-forms/documentation/treadcore-brain-12-lab-report.html",
+  "page_built": "2026-12-09 00:36"
  },
  "treadcore-brain-2": {
   "lines": {

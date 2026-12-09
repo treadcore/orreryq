@@ -330,7 +330,7 @@ The two machines grow different things and use some of the same words for them. 
 | G27 take the base | 0.035 | 0.00 |
 | G28 build a base | 0.880 | 0.80 |
 
-*[Correction, 8 December 2026: These floors do not follow from either rule the report states. For G24, today's success less two errors (Table I, Section XI) is 0.665 − 0.067 = 0.598, where one error is √(p(1 − p) ÷ n) = 0.033 at p = 0.665 and n = 200; less 1 ÷ √n (Section VIII) it is 0.665 − 0.071 = 0.594; both are above 0.55. For G23 the two rules give 0.985 and 0.924, against 0.95; for G28, 0.834 and 0.809, against 0.80. The report does not say how this table's floors were set.]*
+*[Correction, 9 December 2026, replacing one of 8 December that was wrong: these floors follow the rule the book set in its Section 141, the rules' share less two errors of the fleet's hundred seeds, rounded down to the twentieth (0.05). For G24, one error is √(0.665 × 0.335 ÷ 100) = 0.047, so 0.665 − 0.094 = 0.571, which rounds down to 0.55; G23 and G26 give 0.981, to 0.95; G28 gives 0.815, to 0.80; G27 gives below zero, so 0.00. G25's share of 1.000 has no error, and its floor is set by hand at 0.95 so that one run in twenty may fail (the book's Section 150). The rule this report states, two errors at 200 runs (Section XI), leaves out the hundred seeds and the rounding; the 8 December note worked it that way and wrongly found the floors unexplained.]*
 
 *Table IV. treadcore's gauntlet with the six new files, the rules alone (GAUNTLET_BRAINS=scripted), 1.8 s for every file at 20 runs on this Mac.*
 
