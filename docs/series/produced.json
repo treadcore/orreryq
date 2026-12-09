@@ -2395,15 +2395,26 @@
    "blocks": 268,
    "films": 26,
    "spoken": 267,
-   "words": 7002
+   "words": 7027
   },
   "page": "orrery/docs/tests-lab-report.html",
-  "page_built": "2026-12-09 01:48",
+  "page_built": "2026-12-09 02:26",
   "ready": true
  },
  "the-net": {
-  "check": null,
-  "film": null,
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/the-net/the-net-sheet.png",
+   "text": "the-net-read-along.mp4: ok\n        51:46, 1280x720 at 15 frames a second, h264 yuv420p, 138.5 MB, 357 kbit/s\n        contact sheet, a frame every 103.6 s: /Users/user/code/orrery/output/youtube/the-net/the-net-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-09 02:24",
+   "mb": 138.5,
+   "path": "output/youtube/the-net/the-net-read-along.mp4",
+   "render_s": 610,
+   "said": "/Users/user/code/orrery/output/youtube/the-net/the-net-read-along.mp4: 51:45, 22 films played, 135246 KB (the page 53923 px, 180 words a minute, read by kokoro:af_heart (tables tinyvoca:nm2, figures kokoro:bf_emma): 140 blocks spoken, latest 0.00s late)",
+   "seconds": 3106.6
+  },
   "film_before": {
    "made": "2026-12-07 21:43",
    "mb": 134.4,
@@ -2413,7 +2424,11 @@
    "seconds": 3091.3
   },
   "film_error": null,
-  "hear": null,
+  "hear": {
+   "lines_over": 5,
+   "text": "voice: heard 140 lines, 5.0% of words wrong overall; 5 lines over 25%\n   57.1% at   38.4s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   33.3% at 2866.4s  said: two p richeson claude code where the tank looks attention a locked generation a world for every tank orrery docs attention lab report dot md four december two thousand twenty six fourth edition\n                       heard: two p rich essen claude code where the tank looks attention a locked generation a world for every tank oridocks attentionlabreport md for december two thousand twenty six four th edition\n   29.7% at 2912.6s  said: five p richeson claude code halfway to one net the generations timed the walls mended a gpu champion at tread cores wheel orrery docs one net mid lab report dot md three december two thousand twenty six\n                       heard: five p richardson claude code halfway to one net the generations timed the walls mended a gpu champion at treadcores wheel orarydocs onenetmidlabreport md three december two thousand twenty six\n   26.7% at   42.9s  said: the von glurt seal of approval von glurt approved seven december two thousand twenty six\n                       heard: the vongluati seal of approval vongluati approved seven december two thousand twenty six\n   25.7% at 2851.2s  said: one p richeson claude code the orrery q process a fleet two learners a warm room traced from the outside in orrery docs orrery queue lab report dot md nin",
+   "wrong_pct": 5.0
+  },
   "lines": {
    "blocks": 102,
    "films": 22,

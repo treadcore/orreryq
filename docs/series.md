@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 67 read-alongs are made, 74.4 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 68 read-alongs are made, 75.3 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,11 +18,11 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 74 in the form, 67 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 74 in the form, 68 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
-| 2026-12-07 | [The Net, Explained](the-net-lab-report.html) | The brain | given | being made | af_heart; tables nm2; figures bf_emma |
+| 2026-12-07 | [The Net, Explained](the-net-lab-report.html) | The brain | given | 51:46 | af_heart; tables nm2; figures bf_emma |
 | 2026-12-07 | [How to Use Orrery](howto-lab-report.html) | Start here | given | 1:14:37 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-12-06 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | given | being made |  |
 | 2026-12-06 | [The Soak: Heat Capacity for the Hours](hearth-soak-lab-report.html) | The house | given | 1:55:38 | am_michael; tables expr-voice-2-f; figures bm_george |
@@ -169,7 +169,7 @@ Every report is in exactly one topic, the one it is mostly about.
 | Topic | What it covers | Reports | Video made |
 |---|---|---|---|
 | Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | 4:18:46 |
-| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 37 | 21:54:01 |
+| The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 37 | 22:45:48 |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 2:00:56 |
 | The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 13:11:57 |
 | The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 13:13:18 |
@@ -237,7 +237,7 @@ The neural nets that play treadcore: how they are built, trained, measured, comp
 27. [Where the Fleet's Seeds Went](seeds-lab-report.html). How one map held a proved gain off main, why most trials read as noise, and why one read cannot credit a net. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [Every Block Checked Before the Next Joins](checked-lab-report.html), [Eight Old Rules, Reopened as Trial Runs](reopened-lab-report.html). Video: 40:13.
 28. [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html). How the GPU's arena got the game's trees, walls and takeovers, a gauntlet both machines read, and an election that made its first generation in 50 hours. Watch first: [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html), [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Eight Named Minds: Bot Styles](bot-styles-lab-report.html). Video: 1:20:23.
 29. [Winning Scalars and the Swept Island](scalars-lab-report.html). Which of the tank brain's 167 dials wins, why a gauntlet test held the winner back, and how one migrant swept a GPU island's best skill away. Watch first: [Always Forward: Why the Line Stalled](forward-lab-report.html), [The Loop Closed: What Comes Back](loop-lab-report.html), [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: 1:37:48.
-30. [The Net, Explained](the-net-lab-report.html). What the neural net that plays treadcore sees, how it decides, how it is bred on the fleet's graphics cards, and how a champion is judged. Watch first: [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: being made.
+30. [The Net, Explained](the-net-lab-report.html). What the neural net that plays treadcore sees, how it decides, how it is bred on the fleet's graphics cards, and how a champion is judged. Watch first: [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: 51:46.
 31. [Round the Corner: Passing a Maze](round-corner-lab-report.html). Why new senses and memory did not get a net through a maze, and how rules that follow the route under the net did. Watch first: [One Rule, Two Machines: Generations Earned](one-rule-lab-report.html), [Three Generations of the Line, Filmed](line-film-lab-report.html). Video: 1:16:37.
 32. [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html). How a timed trial told the generations apart, how a route that asks for the whole hull's room took the tanks off the walls, and how one net's weights came to drive both crucible and treadcore. Watch first: [Every Generation on Film](full-card-lab-report.html), [Round the Corner: Passing a Maze](round-corner-lab-report.html), [The Zero-Sum Economy, Built in an Evening](economy-lab-report.html). Video: 53:52.
 33. [Taking the House: Shells and a Watchdog](house-lab-report.html). How crates of shells, the guard fought first and a watchdog on the net's gate let the maze home's tanks take the house, and how the fleet changes version. Watch first: [Round the Corner: Passing a Maze](round-corner-lab-report.html), [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html). Video: 55:56.
@@ -459,7 +459,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 86 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | orrery | 2026-11-19 | 44, 59, 85 | 3:04:09 |
 | 87 | [How to Use Orrery](howto-lab-report.html) | Start here | orrery | 2026-12-07 | 86 | 1:14:37 |
 | 88 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | orrery | 2026-11-20 | 47, 57, 86 | 1:37:48 |
-| 89 | [The Net, Explained](the-net-lab-report.html) | The brain | orrery | 2026-12-07 | 86 | being made |
+| 89 | [The Net, Explained](the-net-lab-report.html) | The brain | orrery | 2026-12-07 | 86 | 51:46 |
 | 90 | [Reading the Fleet for Another Session](placement-fleet-lab-report.html) | The fleet | orrery | 2026-12-03 | 44, 53, 88 | 1:20:36 |
 | 91 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | orrery | 2026-11-24 | 61, 81, 86 | 1:25:15 |
 | 92 | [The House, Measured: Ten Days of Heat](hearth-house-lab-report.html) | The house | orrery | 2026-11-27 | 83, 84, 85 | 1:14:55 |
