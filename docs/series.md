@@ -27,7 +27,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-12-06 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | given | being made |  |
 | 2026-12-06 | [The Soak: Heat Capacity for the Hours](hearth-soak-lab-report.html) | The house | given | 1:55:38 | am_michael; tables expr-voice-2-f; figures bm_george |
 | 2026-12-06 | [Everything Read: The Page as Its Video](everything-read-lab-report.html) | The films and the reports | given | 46:31 | nm2; tables expr-voice-2-f; figures bm_george |
-| 2026-12-04 | [Twelve Tests: the Card and the Nets](tests-lab-report.html) | The brain | given | being made |  |
+| 2026-12-04 | [Twelve Tests: the Card and the Nets](tests-lab-report.html) | The brain | given | being made | bm_george; tables af_bella; figures sm3 |
 | 2026-12-04 | [Two Worlds on One Kernel: CUDA on Alpine](cuda-shim-lab-report.html) | The machines | given | 1:20:33 | bf_emma; tables expr-voice-5-m; figures sf1 |
 | 2026-12-04 | [Where the Tank Looks](attention-lab-report.html) | The brain | given | 3:56:00 | sm3; tables af_heart; figures nm2 |
 | 2026-12-04 | [An RTX 4060 Ti under Copal's Alpine](alpine-cuda-lab-report.html) | The machines | given | 1:29:50 | bf_emma; tables expr-voice-5-m; figures sf1 |

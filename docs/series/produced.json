@@ -2379,6 +2379,18 @@
   "ready": true
  },
  "tests": {
+  "check": null,
+  "film": null,
+  "film_before": {
+   "made": "2026-12-09 02:09",
+   "mb": 184.9,
+   "path": "output/youtube/tests/tests-read-along.mp4",
+   "render_s": 1285,
+   "said": "/Users/user/code/orrery/output/youtube/tests/tests-read-along.mp4: 79:14, 26 films played, 180525 KB (the page 71272 px, 180 words a minute, read by kokoro:bm_george (tables kokoro:af_bella, figures tinyvoca:sm3): 309 blocks spoken, latest 0.00s late)",
+   "seconds": 4755.5
+  },
+  "film_error": null,
+  "hear": null,
   "lines": {
    "blocks": 268,
    "films": 26,
@@ -2406,10 +2418,10 @@
    "blocks": 102,
    "films": 22,
    "spoken": 101,
-   "words": 5814
+   "words": 5848
   },
   "page": "orrery/docs/the-net-lab-report.html",
-  "page_built": "2026-12-08 10:22",
+  "page_built": "2026-12-09 02:13",
   "ready": true
  },
  "treadcore-brain-1": {
