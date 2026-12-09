@@ -620,10 +620,11 @@
    "blocks": 87,
    "films": 30,
    "spoken": 81,
-   "words": 3832
+   "words": 3835
   },
   "page": "copal-forms/docs/udev-boot-lab-report.html",
-  "page_built": "2026-12-08 16:24"
+  "page_built": "2026-12-08 16:24",
+  "ready": true
  },
  "copal-virgl-hyprland": {
   "lines": {
@@ -633,7 +634,8 @@
    "words": 4061
   },
   "page": "copal-forms/docs/virgl-hyprland-lab-report.html",
-  "page_built": "2026-12-08 16:24"
+  "page_built": "2026-12-08 16:25",
+  "ready": true
  },
  "copal-visual-debugging": {
   "lines": {

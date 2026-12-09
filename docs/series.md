@@ -121,8 +121,8 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-12-05 | [The Ping-Pong](https://github.com/copallinux/copal/blob/main/docs/ping-pong-postmortem-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-12-05 | [Typing That Runs Backwards on a Server's Console](https://github.com/copallinux/copal/blob/main/docs/bosporus-display-lab-report.md) | Copal Linux | not yet | not yet |  |
 | 2026-12-01 | [Putting virgl Into the Installer](https://github.com/copallinux/copal/blob/main/docs/virgl-installer-lab-report.md) | Copal Linux | not yet | not yet |  |
-| 2026-12-01 | [A Late Desktop With No Keyboard](https://github.com/copallinux/copal/blob/main/docs/udev-boot-lab-report.md) | Copal Linux | given | being made |  |
-| 2026-11-30 | [Giving Hyprland the Host's GPU](https://github.com/copallinux/copal/blob/main/docs/virgl-hyprland-lab-report.md) | Copal Linux | given | being made |  |
+| 2026-12-01 | [A Late Desktop With No Keyboard](https://github.com/copallinux/copal/blob/main/docs/udev-boot-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
+| 2026-11-30 | [Giving Hyprland the Host's GPU](https://github.com/copallinux/copal/blob/main/docs/virgl-hyprland-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
 | 2026-11-30 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/main/docs/display-refresh-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
 | 2026-10-27 | [Renaming a Copal Machine over SSH](https://github.com/copallinux/copal/blob/main/docs/renaming-a-machine-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
 | 2026-10-27 | [Legacy BIOS from a Mac](https://github.com/copallinux/copal/blob/main/docs/legacy-bios-lab-report.md) | Copal Linux | given; [in pull request #6](https://github.com/copallinux/copal/pull/6) | being made |  |
