@@ -210,6 +210,21 @@ def where_of(text, find):
 SECTION = re.compile(r"^## +(?:(?:Lab Report|Part|Chapter) +(?=(?:[IVXL]+|[0-9]+)\b(?!\.))|(?=(?:[IVXL]+|[0-9]+)\.))"
                      r"((?:[IVXL]+|[0-9]+)\.?)(?:\s*[\u2014\u2013:-])? +(.+?)\s*$", re.M)
 ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"]
+TEENS = ["thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth"]
+TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+
+def ordinal(n):
+    """An ordinal in words, as the card is read aloud: "the twenty-first of 23" (8 December: the brain's part 1 has 23
+    sections, and past twelve the card said "21th")."""
+    if n <= 12:
+        return ORD[n - 1]
+    if n < 20:
+        return TEENS[n - 13]
+    if n < 100:
+        t, o = divmod(n, 10)
+        return TENS[t][:-1] + "ieth" if o == 0 else TENS[t] + "-" + ORD[o - 1]
+    return "%d%s" % (n, "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th"))
 
 
 def body_sections(text):
@@ -244,7 +259,7 @@ def section_map(secs, k):
         g += ('<text x="%.1f" y="70" text-anchor="middle" style="font:500 16px var(--cond);fill:%s">%s</text>'
               % (x + w / 2, "var(--base)" if on else "var(--dim)", html.escape(short)))
     num, title = secs[k]
-    nth = ORD[k] if k < len(ORD) else "%d%s" % (k + 1, "th")
+    nth = ordinal(k + 1)
     words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
     cap = "Where we are: Section %s, %s, the %s of %s." % (num.rstrip("."), title.rstrip("."), nth, words[n] if n < len(words) else n)
     return ('<figure class="tele-map" style="margin:.6em 0 1.4em"><svg viewBox="0 0 1200 96" width="100%%" role="img" aria-label="%s">%s</svg>'

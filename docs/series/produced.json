@@ -1816,7 +1816,14 @@
  },
  "network": {
   "check": null,
-  "film": null,
+  "film": {
+   "made": "2026-12-08 20:26",
+   "mb": 168.3,
+   "path": "output/youtube/network/network-read-along.mp4",
+   "render_s": 1285,
+   "said": "/Users/user/code/orrery/output/youtube/network/network-read-along.mp4: 70:09, 39 films played, 164331 KB (the page 54249 px, 180 words a minute, read by kokoro:af_heart (tables tinyvoca:nm2, figures kokoro:bf_emma): 205 blocks spoken, latest 0.00s late)",
+   "seconds": 4210.9
+  },
   "film_before": {
    "made": "2026-12-08 19:36",
    "mb": 168.3,
@@ -1827,7 +1834,11 @@
   },
   "film_error": null,
   "film_tried": null,
-  "hear": null,
+  "hear": {
+   "lines_over": 19,
+   "text": "voice: heard 205 lines, 8.7% of words wrong overall; 19 lines over 25%\n  100.0% at 2897.2s  said: e sync async\n                       heard: esync a sync\n   57.1% at   50.5s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 2254.3s  said: b every client sync\n                       heard: be every client sink\n   47.4% at 3723.7s  said: done the linux clients sync the vm nasser xinanjiang seventeen twenty five to seventeen thirty nine section v d\n                       heard: done the linux clients sync the vm nasa xenonjang one thousand seven hundred twenty five seventeen thirty nine section vd\n   40.0% at 4201.4s  said: four iperf three esnet online\n                       heard: four iper three eastnet online\n   40.0% at 3788.2s  said: give it a line in net map dot pys hosts run inventory then star whitewolf\n                       heard: give it a line in netmap pys hosds run inventory then star white wolf\n   40.0% at 2682.3s  said: c the macs two taxes\n                       heard: see the max two taxes\n   35.8% at  901.0s  said: sixteen ten what the test staged nfs dot sh nfs client bench dot py the bench screen holding its run button while the disks are shared who claude sixteen forty one what ssh dash t calber sudo sh fleet disk bench nfs dot sh setup the nfs server iperf three installed the six disks built as raid ten with ext four shared sync who paul sixteen forty two what calber runs the client bench on i",
+   "wrong_pct": 8.7
+  },
   "lines": {
    "blocks": 152,
    "films": 39,
@@ -2198,6 +2209,17 @@
   },
   "page": "orrery/docs/the-net-lab-report.html",
   "page_built": "2026-12-08 10:22",
+  "ready": true
+ },
+ "treadcore-brain-1": {
+  "lines": {
+   "blocks": 261,
+   "films": 60,
+   "spoken": 253,
+   "words": 12088
+  },
+  "page": "treadcore-forms/documentation/treadcore-brain-1-lab-report.html",
+  "page_built": "2026-12-08 20:29",
   "ready": true
  },
  "treadcore-deployables": {
