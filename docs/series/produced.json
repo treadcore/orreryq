@@ -1835,7 +1835,7 @@
    "words": 6858
   },
   "page": "orrery/docs/network-lab-report.html",
-  "page_built": "2026-12-08 17:12",
+  "page_built": "2026-12-08 19:22",
   "ready": true
  },
  "one-net-mid": {
@@ -1929,6 +1929,25 @@
   "ready": true
  },
  "orreryq": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/orreryq/orreryq-sheet.png",
+   "text": "orreryq-read-along.mp4: ok\n        184:09, 1280x720 at 15 frames a second, h264 yuv420p, 453.5 MB, 328 kbit/s\n        contact sheet, a frame every 368.3 s: /Users/user/code/orrery/output/youtube/orreryq/orreryq-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 19:10",
+   "mb": 453.5,
+   "path": "output/youtube/orreryq/orreryq-read-along.mp4",
+   "render_s": 3444,
+   "said": "/Users/user/code/orrery/output/youtube/orreryq/orreryq-read-along.mp4: 184:08, 67 films played, 442896 KB (the page 145597 px, 180 words a minute, read by tinyvoca:sf1 (tables kokoro:am_michael, figures kitten:expr-voice-2-f): 350 blocks spoken, latest 0.00s late)",
+   "seconds": 11049.1
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 32,
+   "text": "voice: heard 350 lines, 9.2% of words wrong overall; 32 lines over 25%\n  200.0% at 3625.1s  said: lineup\n                       heard: line up\n  100.0% at 3204.6s  said: fleet\n                       heard: please\n   57.1% at   57.3s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 10988.7s  said: twelve a wald sequential tests of statistical hypotheses ann math statist vol sixteen no two pp one hundred seventeen to one hundred eighty six one thousand nine hundred forty five\n                       heard: twelve a wald sequential tests of statistical hypotheses an math status vol sixteen no two pp one hundred seventeen one hundred eighty six one thousand nine hundred forty five e f s t s t s t s t s t\n   50.0% at 2093.6s  said: an orrery\n                       heard: an orary\n   46.2% at 8253.2s  said: so far the energy a parts tau next the rooms tau its budget\n                       heard: so far the energy apart s tow next the room s tow its budget\n   44.4% at 7548.6s  said: sections xi xiii followed waiting through one chain each over the whole fleet in the six hours to seventeen four on nineteen november plan pipeline dot json\n                       heard: sections the eleven th xii followed waiting through one chain each over the whole fleet in the six hours to one thousand seven hundred four on the nineteen th of november plan pipeline json\n   41.2% at 7846.8s  said: figure eleven the room two geiger counter",
+   "wrong_pct": 9.2
+  },
   "lines": {
    "blocks": 231,
    "films": 67,

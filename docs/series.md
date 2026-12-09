@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 106 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 55 read-alongs are made, 60.6 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 107 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 647,843 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 106 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 56 read-alongs are made, 63.6 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,7 +18,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 74 in the form, 55 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+74 reports, 74 in the form, 56 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
@@ -41,7 +41,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-26 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | given | 1:39:46 | expr-voice-2-f; tables bm_george; figures af_bella |
 | 2026-11-24 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | given | 1:25:15 | sf1; tables am_michael; figures expr-voice-2-f |
 | 2026-11-20 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | given | being made |  |
-| 2026-11-19 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | given | being made | sf1; tables am_michael; figures expr-voice-2-f |
+| 2026-11-19 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | given | 3:04:09 | sf1; tables am_michael; figures expr-voice-2-f |
 | 2026-11-18 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | given | 53:58 | af_bella; tables sm3; figures af_heart |
 | 2026-11-18 | [How Orrery Keeps the Room Warm](hearth-regulation-lab-report.html) | The house | given | 1:17:47 | nm2; tables bf_emma; figures expr-voice-5-m |
 | 2026-11-17 | [The Room Turns: A Step of 428 W](hearth-response-lab-report.html) | The house | given | 58:23 | sf1; tables am_michael; figures expr-voice-2-f |
@@ -157,7 +157,7 @@ Every report is in exactly one topic, the one it is mostly about.
 
 | Topic | What it covers | Reports | Video made |
 |---|---|---|---|
-| Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | 1:14:37 |
+| Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | 4:18:46 |
 | The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 26 | 16:12:38 |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 2:00:56 |
 | The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 9:02:40 |
@@ -190,7 +190,7 @@ If you watch nothing else: the start-here reports, then the first report of each
 
 What Orreryq is, how to use it, and how the whole system fits together: the reports to see first.
 
-1. [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). What Orrery is in any model trainer's terms, every page of its window, and one CPU and one GPU generation followed from the first question to the game's verdict. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html), [How Orrery Keeps the Room Warm](hearth-regulation-lab-report.html). Video: being made.
+1. [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). What Orrery is in any model trainer's terms, every page of its window, and one CPU and one GPU generation followed from the first question to the game's verdict. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Outgrowing Yourself: What a Generation Keeps](outgrowing-lab-report.html), [How Orrery Keeps the Room Warm](hearth-regulation-lab-report.html). Video: 3:04:09.
 2. [How to Use Orrery](howto-lab-report.html). How to use Orrery, the window onto Orreryq's fleet queue, taught from its live screens and from 41 days of its own logs. Watch first: [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html). Video: 1:14:37.
 
 ### The brain
@@ -424,7 +424,7 @@ Each report comes after every report it names as *watch first*; among those free
 | 73 | [Holding the Room with the Fleet's Watts](hearth-auto-lab-report.html) | The house | orrery | 2026-11-16 | 72, 56 | 1:20:52 |
 | 74 | [The Room Turns: A Step of 428 W](hearth-response-lab-report.html) | The house | orrery | 2026-11-17 | 72, 73 | 58:23 |
 | 75 | [How Orrery Keeps the Room Warm](hearth-regulation-lab-report.html) | The house | orrery | 2026-11-18 | 73, 74 | 1:17:47 |
-| 76 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | orrery | 2026-11-19 | 36, 49, 75 | being made |
+| 76 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | orrery | 2026-11-19 | 36, 49, 75 | 3:04:09 |
 | 77 | [How to Use Orrery](howto-lab-report.html) | Start here | orrery | 2026-12-07 | 76 | 1:14:37 |
 | 78 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | orrery | 2026-11-20 | 39, 47, 76 | being made |
 | 79 | [The Net, Explained](the-net-lab-report.html) | The brain | orrery | 2026-12-07 | 76 | being made |
