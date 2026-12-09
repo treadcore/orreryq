@@ -2045,6 +2045,11 @@
   "ready": "2026-12-07 19:19"
  },
  "placement-fleet": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/placement-fleet/placement-fleet-sheet.png",
+   "text": "placement-fleet-read-along.mp4: ok\n        80:36, 1280x720 at 15 frames a second, h264 yuv420p, 200.8 MB, 332 kbit/s\n        contact sheet, a frame every 161.2 s: /Users/user/code/orrery/output/youtube/placement-fleet/placement-fleet-sheet.png"
+  },
   "film": {
    "made": "2026-12-08 21:34",
    "mb": 200.8,
@@ -2054,6 +2059,11 @@
    "seconds": 4836.6
   },
   "film_error": null,
+  "hear": {
+   "lines_over": 7,
+   "text": "voice: heard 176 lines, 6.6% of words wrong overall; 7 lines over 25%\n   57.1% at   45.8s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   33.3% at 1682.7s  said: table ii figure one as numbers from each runs placement dot tsv\n                       heard: table i i figure one is numbers from each runs placement tsv\n   31.6% at 1743.0s  said: macmini jobs done sixteen twenty four to twenty one forty seven one hundred forty three lane hours three eighty five boburner jobs done sixteen twenty four to twenty one forty seven one hundred lane hours four sixty nine saskatchewan saskatchewan two jobs done sixteen twenty four to twenty one forty seven sixty seven sixty seven lane hours four eighty four ninety five jaguaribe jobs done sixteen twenty four to twenty one forty seven forty lane hours four eighty nine bosporus jobs done sixteen twenty four to twenty one forty seven thirty five lane hours four ninety one whitewolf jobs done sixteen twenty four to twenty one forty seven thirty three lane hours four eighty two columbia jobs done sixteen twenty four to twenty one forty seven twenty nine lane hours four ninety three nasser jobs done sixteen twenty four to twenty one forty seven eleven lane hours four twenty two whitewolf kooda boburner kooda jobs done sixteen twenty four to twenty one forty seven eight seven lane hours five forty two five fifty two\n                       heard: macmeany jobs done one thousand six hundred t",
+   "wrong_pct": 6.6
+  },
   "lines": {
    "blocks": 121,
    "films": 33,
@@ -2069,10 +2079,10 @@
    "blocks": 119,
    "films": 33,
    "spoken": 118,
-   "words": 4358
+   "words": 4404
   },
   "page": "orrery/docs/ram-speed-lab-report.html",
-  "page_built": "2026-12-08 00:55",
+  "page_built": "2026-12-08 21:45",
   "ready": true
  },
  "ready": {
@@ -2235,15 +2245,38 @@
   "page_built": "2026-12-08 20:29",
   "ready": true
  },
+ "treadcore-brain-2": {
+  "lines": {
+   "blocks": 231,
+   "films": 46,
+   "spoken": 229,
+   "words": 12767
+  },
+  "page": "treadcore-forms/documentation/treadcore-brain-2-lab-report.html",
+  "page_built": "2026-12-08 21:44",
+  "ready": true
+ },
  "treadcore-brain-3": {
   "lines": {
    "blocks": 218,
    "films": 46,
    "spoken": 218,
-   "words": 13434
+   "words": 13443
   },
   "page": "treadcore-forms/documentation/treadcore-brain-3-lab-report.html",
-  "page_built": "2026-12-08 20:53"
+  "page_built": "2026-12-08 21:44",
+  "ready": true
+ },
+ "treadcore-brain-4": {
+  "lines": {
+   "blocks": 228,
+   "films": 43,
+   "spoken": 226,
+   "words": 13345
+  },
+  "page": "treadcore-forms/documentation/treadcore-brain-4-lab-report.html",
+  "page_built": "2026-12-08 21:45",
+  "ready": true
  },
  "treadcore-brain-5": {
   "lines": {
