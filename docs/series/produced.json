@@ -2105,6 +2105,11 @@
   "ready": true
  },
  "ready": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/ready/ready-sheet.png",
+   "text": "ready-read-along.mp4: ok\n        47:04, 1280x720 at 15 frames a second, h264 yuv420p, 111.4 MB, 316 kbit/s\n        contact sheet, a frame every 94.1 s: /Users/user/code/orrery/output/youtube/ready/ready-sheet.png"
+  },
   "film": {
    "made": "2026-12-08 23:12",
    "mb": 111.4,
@@ -2130,25 +2135,58 @@
   "ready": true
  },
  "reopened": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/reopened/reopened-sheet.png",
+   "text": "reopened-read-along.mp4: ok\n        49:10, 1280x720 at 15 frames a second, h264 yuv420p, 130.2 MB, 353 kbit/s\n        contact sheet, a frame every 98.4 s: /Users/user/code/orrery/output/youtube/reopened/reopened-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-08 23:26",
+   "mb": 130.2,
+   "path": "output/youtube/reopened/reopened-read-along.mp4",
+   "render_s": 694,
+   "said": "/Users/user/code/orrery/output/youtube/reopened/reopened-read-along.mp4: 49:09, 38 films played, 127191 KB (the page 45775 px, 180 words a minute, read by tinyvoca:sm3 (tables kokoro:af_heart, figures tinyvoca:nm2): 153 blocks spoken, latest 0.00s late)",
+   "seconds": 2950.5
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 11,
+   "text": "voice: heard 153 lines, 7.3% of words wrong overall; 11 lines over 25%\n  200.0% at 2935.4s  said: four d manheim s garrabrant categorizing variants of goodharts law arxiv one thousand eight hundred three four thousand five hundred eighty five two thousand eighteen\n                       heard: four d manhai maness garabran categorizing variants of good hearts law r ziv one thousand eight hundred three four thousand five hundred eighty five two thousand eighteen four d manhai maness garabran categorizing variants of good hearts law r ziv one thousand eight hundred three four four d manhai maness garabran categorizing variants of good hearts law r ziv one thousand eight hundred three four four d manhai maness garabran\n   66.7% at 1439.8s  said: figure s eleven the big picture of section vi dials wandered on luck under a low held out bar a higher bar the settling line stop that\n                       heard: figure s eleven the big picture of section six dials wandered on luck under a low held out bar a higher bar the settling line stopped that the big picture of section six dials wandered on luck under a low held out bar\n   57.1% at   46.9s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 1578.8s  said: the hold\n                       heard: the whole\n   50.0% at 1301.3s  said: boburners island\n                       heard: bobberners island\n   43.8% at 1354.8s  said: table iii the bridges twenty two reads whitewol",
+   "wrong_pct": 7.3
+  },
   "lines": {
    "blocks": 94,
    "films": 38,
    "spoken": 93,
-   "words": 5022
+   "words": 5028
   },
   "page": "orrery/docs/reopened-lab-report.html",
-  "page_built": "2026-12-08 04:15",
+  "page_built": "2026-12-08 23:15",
   "ready": true
  },
  "round-corner": {
+  "film": {
+   "made": "2026-12-08 23:50",
+   "mb": 187.2,
+   "path": "output/youtube/round-corner/round-corner-read-along.mp4",
+   "render_s": 1211,
+   "said": "/Users/user/code/orrery/output/youtube/round-corner/round-corner-read-along.mp4: 76:36, 37 films played, 182788 KB (the page 63402 px, 180 words a minute, read by kokoro:bf_emma (tables kitten:expr-voice-5-m, figures tinyvoca:sf1): 202 blocks spoken, latest 0.00s late)",
+   "seconds": 4597.3
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 5,
+   "text": "voice: heard 202 lines, 6.9% of words wrong overall; 5 lines over 25%\n   57.1% at   42.2s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   37.5% at 2726.4s  said: m one the s maze take the pillbox m zero zero one six the errand zero thirty generations on the errand two hundred fifty six m two the five maze take the pillbox m zero zero one six the errand zero thirty generations on the errand two hundred forty nine m three the at maze take the pillbox m zero zero one six the errand zero thirty generations on the errand zero m zero one bar m zero zero one six the errand two hundred thirty eight thirty generations on the errand two hundred fifty six b one the breach m zero zero one six the errand fifty thirty generations on the errand two hundred fifty five t one take a pillbox m zero zero one six the errand two hundred twenty nine thirty generations on the errand two hundred fifty six t two take the base m zero zero one six the errand twenty thirty generations on the errand two hundred fifty three f two round the trees m zero zero one six the errand one hundred eighty four thirty generations on the errand two hundred fifty six c seven f three m zero zero one six the errand fifty one eighty one thirty generations on the errand sixty eight ninety n zero n one m zero zero one six the errand two hundred fifty six two hundred fifty six thirty generations on the errand two hundred fifty three two hundred fifty six n two n three m",
+   "wrong_pct": 6.9
+  },
   "lines": {
    "blocks": 153,
    "films": 37,
    "spoken": 152,
-   "words": 8480
+   "words": 8584
   },
   "page": "orrery/docs/round-corner-lab-report.html",
-  "page_built": "2026-12-08 00:25",
+  "page_built": "2026-12-08 23:29",
   "ready": true
  },
  "scalars": {
