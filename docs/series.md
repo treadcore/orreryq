@@ -40,7 +40,7 @@ Newest first in each project. *Form* says whether the report has been given the 
 | 2026-11-26 | [The Known Tree of Parliament Chess](known-tree-lab-report.html) | Parliament Chess | given | 1:41:04 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-11-26 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | given | 1:39:46 | expr-voice-2-f; tables bm_george; figures af_bella |
 | 2026-11-24 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | given | 1:25:15 | sf1; tables am_michael; figures expr-voice-2-f |
-| 2026-11-20 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | given | being made |  |
+| 2026-11-20 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | given | being made | am_michael; tables expr-voice-2-f; figures bm_george |
 | 2026-11-19 | [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html) | Start here | given | 3:04:09 | sf1; tables am_michael; figures expr-voice-2-f |
 | 2026-11-18 | [Why macOS Refused Every Machine](local-signing-lab-report.html) | The app | given | 53:58 | af_bella; tables sm3; figures af_heart |
 | 2026-11-18 | [How Orrery Keeps the Room Warm](hearth-regulation-lab-report.html) | The house | given | 1:17:47 | nm2; tables bf_emma; figures expr-voice-5-m |

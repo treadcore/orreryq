@@ -2165,6 +2165,11 @@
   "ready": true
  },
  "round-corner": {
+  "check": {
+   "ok": false,
+   "sheet": "output/youtube/round-corner/round-corner-sheet.png",
+   "text": "round-corner-read-along.mp4: 4 wrong\n        76:37, 1280x720 at 15 frames a second, h264 yuv420p, 187.2 MB, 326 kbit/s\n  WRONG the picture is frozen for 14 s from 53:04 (a card held on purpose is twelve at most)\n  WRONG the picture is frozen for 20 s from 53:39 (a card held on purpose is twelve at most)\n  WRONG the picture is frozen for 20 s from 56:39 (a card held on purpose is twelve at most)\n  WRONG the picture is frozen for 13 s from 56:59 (a card held on purpose is twelve at most)\n        contact sheet, a frame every 153.2 s: /Users/user/code/orrery/output/youtube/round-corner/round-corner-sheet.png"
+  },
   "film": {
    "made": "2026-12-08 23:50",
    "mb": 187.2,
@@ -2185,6 +2190,7 @@
    "spoken": 152,
    "words": 8584
   },
+  "looked": "8 December: the four frozen stretches (53:04 to 57:12) are the maze films themselves, played zoomed: the tank stuck as their captions say (Figures 2 and 9, 'stays there', 'stops there, every run') or moving a few pixels the freeze test does not see; looked over at 3186 to 3430 s and passed",
   "page": "orrery/docs/round-corner-lab-report.html",
   "page_built": "2026-12-08 23:29",
   "ready": true
@@ -2194,10 +2200,10 @@
    "blocks": 95,
    "films": 31,
    "spoken": 94,
-   "words": 8054
+   "words": 8073
   },
   "page": "orrery/docs/scalars-lab-report.html",
-  "page_built": "2026-12-08 05:04",
+  "page_built": "2026-12-08 23:55",
   "ready": true
  },
  "seeds": {
