@@ -2075,6 +2075,11 @@
   "ready": true
  },
  "ram-speed": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/ram-speed/ram-speed-sheet.png",
+   "text": "ram-speed-read-along.mp4: ok\n        56:14, 1280x720 at 15 frames a second, h264 yuv420p, 135.7 MB, 322 kbit/s\n        contact sheet, a frame every 112.5 s: /Users/user/code/orrery/output/youtube/ram-speed/ram-speed-sheet.png"
+  },
   "film": {
    "made": "2026-12-08 22:13",
    "mb": 135.7,
@@ -2084,6 +2089,11 @@
    "seconds": 3374.4
   },
   "film_error": null,
+  "hear": {
+   "lines_over": 17,
+   "text": "voice: heard 165 lines, 11.1% of words wrong overall; 17 lines over 25%\n  200.0% at 1077.7s  said: rank\n                       heard: public opinion\n  100.0% at 1880.1s  said: discussion\n                       heard: \n   71.4% at   46.8s  said: abstract t l d r question summary\n                       heard: abstract tldr questions summary\n   50.0% at 2359.5s  said: three thousand mt a second with the profiles timings voltage\n                       heard: three thousand mts two nd with the profile s timings voltage\n   45.5% at 2721.5s  said: libsqlite three zero sudo apt update sudo apt upgrade any time\n                       heard: libsclight thirty sudo apt update sudo apt upgrade anytime\n   40.0% at 2374.9s  said: confirm sudo dmidecode dash t seventeen piped to grep configured\n                       heard: confirm pseudo demadeco t seventeen piped to grab configured\n   34.8% at 2901.3s  said: the hour of stress ng dash dash verify at three thousand two hundred then add then job speed dot py after a day\n                       heard: the hour of stress ng varephia three two hundred then add then jobspeed py after a day\n   31.2% at 2381.4s  said: verify an hour stress ng dash dash vm four dash dash vm bytes seventy five dash dash vm method all dash dash verify dash t one h or memtest eighty six overnight\n                       heard: verify an hour stress ng vm four vm bytes seventy five vm method all verify t one or memtest eighty six overnight\n   30.0% at 1031.0s  said: rea",
+   "wrong_pct": 11.1
+  },
   "lines": {
    "blocks": 119,
    "films": 33,
@@ -2099,10 +2109,10 @@
    "blocks": 75,
    "films": 30,
    "spoken": 74,
-   "words": 3707
+   "words": 3723
   },
   "page": "orrery/docs/ready-lab-report.html",
-  "page_built": "2026-12-08 06:03",
+  "page_built": "2026-12-08 22:27",
   "ready": true
  },
  "reopened": {
