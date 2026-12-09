@@ -1754,6 +1754,8 @@
   "ready": true
  },
  "network": {
+  "film_error": null,
+  "film_tried": null,
   "lines": {
    "blocks": 152,
    "films": 39,
@@ -1769,10 +1771,10 @@
    "blocks": 94,
    "films": 26,
    "spoken": 93,
-   "words": 5244
+   "words": 5251
   },
   "page": "orrery/docs/one-net-mid-lab-report.html",
-  "page_built": "2026-12-08 05:55",
+  "page_built": "2026-12-08 16:31",
   "ready": true
  },
  "one-rule": {

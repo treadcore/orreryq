@@ -81,6 +81,13 @@ def probe(path):
         return 10.0
 
 
+def fragment(src):
+    """A film's file and the second it starts at: a page may start an excerpt with a media fragment ("film.mp4#t=31.9",
+    Network's Film 1 from 0:31, 8 December), which is no file's name."""
+    m = re.match(r"^(.*?)#t=([\d.]+)", src or "")
+    return (m.group(1), float(m.group(2))) if m else ((src or "").split("#")[0], 0.0)
+
+
 def prepared(page, dark, extra=""):
     """The page as the recorder sees it: the bar hidden, each film's length on it, the theme chosen."""
     html = open(page).read()
@@ -89,7 +96,8 @@ def prepared(page, dark, extra=""):
     def dur(m):
         tag = m.group(0)
         src = re.search(r'src="([^"]+)"', tag)
-        d = probe(os.path.join(base, src.group(1))) if src else 10.0
+        f, start = fragment(src.group(1)) if src else ("", 0.0)
+        d = max(0.5, probe(os.path.join(base, f)) - start) if src else 10.0
         return tag.replace("<video", '<video data-duration="%.3f"' % d, 1)
     html = re.sub(r"<video\b[^>]*>", dur, html)
     html = re.sub(r"(<video\b[^>]*?)\s+autoplay\b", r"\1", html)   # an animated diagram plays when zoomed to, not before
@@ -286,7 +294,17 @@ def page_name(page):
 
 def film_voice(src, path, dur, scratch):
     """A page film's own voice: its kit's narration if the kit was spoken and is the film's length (a report's film is
-    silent on the page and spoken on YouTube), or else the sound the file itself carries (an excerpt of a spoken film)."""
+    silent on the page and spoken on YouTube), or else the sound the file itself carries (an excerpt of a spoken film).
+    A film started part way in ("#t=") has its voice from that second."""
+    src, start = fragment(src)
+    path = fragment(path)[0]
+    if start:
+        got = film_voice(src, path, dur + start, scratch)
+        if not got:
+            return None
+        cut = os.path.join(scratch, "from-%s.wav" % re.sub(r"\W", "-", src))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % start, "-i", got[0], cut], check=True)
+        return cut, got[1]
     keep = os.path.join(os.environ.get("ORRERY_OUTPUT", os.path.join(ROOT, "output")), "youtube",
                         os.path.basename(os.path.dirname(src)), "narration")
     if (os.path.basename(src) == "film.mp4" and os.path.exists(keep + ".wav") and os.path.exists(keep + ".json")
@@ -566,7 +584,7 @@ def film(page, tl, shot, out, fps, av1):
                 parts.append("[l%dg%d]" % (j, len(parts)))
             n = it["b"] - it["a"] + 1
             loops = int(math.ceil(n / (it["dur"] * fps))) + 1
-            ins += ["-threads", "1", "-stream_loop", str(loops), "-i", os.path.join(base, it["src"])]
+            ins += ["-threads", "1", "-stream_loop", str(loops), "-i", os.path.join(base, fragment(it["src"])[0])]
             k += 1
             fc.append("[%d:v]fps=%d,scale=%d:%d,format=yuv420p,setsar=1,trim=end_frame=%d,setpts=PTS-STARTPTS[l%dd%d]"
                       % (k, fps, ln["w"], ln["h"], n, j, len(parts)))
@@ -587,7 +605,8 @@ def film(page, tl, shot, out, fps, av1):
         t0 = z["start"] if z else s["t0"] + 0.3
         until = z["out"] + ZOOM if z else t0 + fl["dur"]
         loops = (z or {}).get("loops", 0)
-        ins += (["-stream_loop", str(loops)] if loops else []) + ["-itsoffset", "%.3f" % t0, "-i", os.path.join(base, fl["src"])]
+        f, start = fragment(fl["src"])
+        ins += (["-stream_loop", str(loops)] if loops else []) + (["-ss", "%.3f" % start] if start else []) + ["-itsoffset", "%.3f" % t0, "-i", os.path.join(base, f)]
         k += 1
         fw, fh, x, top = int(fl["w"]) // 2 * 2, int(fl["h"]) // 2 * 2, int(fl["x"]), int(fl["y"] - s["y0"])
         if z:
@@ -675,9 +694,10 @@ def bundle(page, tl, shot, out, tile=4000):
     os.makedirs(os.path.join(out, "films"), exist_ok=True)
     tl = json.loads(json.dumps(tl))
     for f in tl["films"]:
-        dst = os.path.join("films", os.path.basename(f["src"]))
-        shutil.copy(os.path.join(base, f["src"]), os.path.join(out, dst))
-        f["src"] = dst
+        file, start = fragment(f["src"])
+        dst = os.path.join("films", os.path.basename(file))
+        shutil.copy(os.path.join(base, file), os.path.join(out, dst))
+        f["src"] = dst + ("#t=%g" % start if start else "")
     json.dump(tl, open(os.path.join(out, "timeline.json"), "w"))
     title = re.search(r"<title>(.*?)</title>", open(page).read(), re.S)
     open(os.path.join(out, "index.html"), "w").write(PLAYER % {"title": (title.group(1) if title else "Read along"), "tiles": "".join(tiles)})
