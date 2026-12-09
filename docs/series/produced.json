@@ -2114,6 +2114,11 @@
    "seconds": 2824.4
   },
   "film_error": null,
+  "hear": {
+   "lines_over": 7,
+   "text": "voice: heard 119 lines, 9.2% of words wrong overall; 7 lines over 25%\n   66.7% at 2394.4s  said: pauls to decide\n                       heard: paul s to decide\n   57.1% at   44.0s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 2096.2s  said: nothing saved\n                       heard: nothing saved you\n   44.4% at 2082.2s  said: the maze homes population from its island dot state\n                       heard: the mays home s population from its island state\n   33.3% at 2804.7s  said: four a y ng d harada s russell policy invariance under reward transformations theory application to reward shaping proc icml pp two hundred seventy eight to two hundred eighty seven one thousand nine hundred ninety nine\n                       heard: four ayngd herata s russell policy invariance under reward transformations theory application to reward shaping prock eichmol pp two hundred seventy eight two hundred eighty seven ninety nine\n   27.3% at 2157.9s  said: table ii one generations play time calber shared with the islands own segment so slower than alone the ratios are the measure\n                       heard: table two one generation s play time calber shared with the island s owned segment so slower than alone the ratios are the measure\n   26.7% at   49.5s  said: the von glurt seal of approval von glurt approved three december two thousand twenty six\n                       heard: the vongl yorty seal of approval vongl yor",
+   "wrong_pct": 9.2
+  },
   "lines": {
    "blocks": 75,
    "films": 30,
@@ -2278,10 +2283,11 @@
    "blocks": 103,
    "films": 33,
    "spoken": 103,
-   "words": 12396
+   "words": 12393
   },
   "page": "treadcore-forms/documentation/treadcore-brain-10-lab-report.html",
-  "page_built": "2026-12-08 23:13"
+  "page_built": "2026-12-08 23:14",
+  "ready": true
  },
  "treadcore-brain-2": {
   "lines": {
