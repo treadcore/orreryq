@@ -491,10 +491,10 @@
    "blocks": 180,
    "films": 45,
    "spoken": 175,
-   "words": 10549
+   "words": 10550
   },
   "page": "copal-forms/docs/legacy-bios-lab-report.html",
-  "page_built": "2026-12-08 15:51"
+  "page_built": "2026-12-08 16:20"
  },
  "copal-machines": {
   "check": {
@@ -1701,6 +1701,11 @@
   "ready": true
  },
  "nets": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/nets/nets-sheet.png",
+   "text": "nets-read-along.mp4: ok\n        37:03, 1280x720 at 15 frames a second, h264 yuv420p, 99.9 MB, 359 kbit/s\n        contact sheet, a frame every 74.1 s: /Users/user/code/orrery/output/youtube/nets/nets-sheet.png"
+  },
   "film": {
    "made": "2026-12-08 16:13",
    "mb": 99.9,
@@ -1710,6 +1715,11 @@
    "seconds": 2223.5
   },
   "film_error": null,
+  "hear": {
+   "lines_over": 7,
+   "text": "voice: heard 97 lines, 6.4% of words wrong overall; 7 lines over 25%\n  100.0% at 2171.2s  said: links\n                       heard: links are\n   73.1% at  812.3s  said: figure s three uml sequence the view script starts a refresh in the background when the register is over five minutes old reads it without waiting\n                       heard: figure s three uml sequence the view script starts a refresh in the background when the register is over five minutes old reads it without waiting the view script starts a refresh in the background when the register is over five minutes old reads it\n   57.1% at   41.3s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   49.5% at 2178.7s  said: orrery tools nets dot py src nets dot rs src draw dot rs the clip tools fleet queue dot py nets tools plans tread core view dot py nets the frames orrery frame page equals thirteen orrery frame operator equals one orrery frame scroll equals px orrery frame open equals name orrery frame filter equals n tread core net dot rs tcnet one learn dot rs milestones gauntlet nets styles dot rs nets styles dot tsv build train gauntlet dot tsv lr one hundred thirty six one hundred thirty seven the plan chapter fifteen the testing plan chapter six what the numbers said\n                       heard: orarytoolsnets py sscnets rs sscdraw rs the clip tools fleetq py nets tools plans treadcoreview py nets the frames are a reframe page equals thirteen or a reframe",
+   "wrong_pct": 6.4
+  },
   "lines": {
    "blocks": 62,
    "films": 22,
@@ -1728,7 +1738,7 @@
    "words": 6683
   },
   "page": "orrery/docs/network-lab-report.html",
-  "page_built": "2026-12-08 00:52",
+  "page_built": "2026-12-08 16:22",
   "ready": true
  },
  "one-net-mid": {
