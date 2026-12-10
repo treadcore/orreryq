@@ -1,6 +1,6 @@
 {
  "about": "Which voice reads which film's YouTube kit. tools/voice/voice.py keeps it; see docs/film-directive.md, 'The voice'. A film keeps its voices once given; the next film takes the next in the rotation.",
- "next": 1,
+ "next": 7,
  "films": {
   "endless": {
    "voices": [
@@ -621,6 +621,342 @@
     "kokoro:af_heart"
    ],
    "given": "2026-12-09"
+  },
+  "treadcore-brain-4": {
+   "voices": [
+    "tinyvoca:nm2",
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m"
+   ],
+   "given": "2026-12-09"
+  },
+  "treadcore-brain-5": {
+   "voices": [
+    "tinyvoca:sf1",
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f"
+   ],
+   "given": "2026-12-09"
+  },
+  "treadcore-brain-6": {
+   "voices": [
+    "kokoro:bm_george",
+    "kokoro:af_bella",
+    "tinyvoca:sm3"
+   ],
+   "given": "2026-12-09"
+  },
+  "treadcore-brain-7": {
+   "voices": [
+    "kokoro:af_heart",
+    "tinyvoca:nm2",
+    "kokoro:bf_emma"
+   ],
+   "given": "2026-12-09"
+  },
+  "treadcore-brain-8": {
+   "voices": [
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1",
+    "kokoro:am_michael"
+   ],
+   "given": "2026-12-09"
+  },
+  "treadcore-brain-9": {
+   "voices": [
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george",
+    "kokoro:af_bella"
+   ],
+   "given": "2026-12-09"
+  },
+  "treadcore-brain-10": {
+   "voices": [
+    "tinyvoca:sm3",
+    "kokoro:af_heart",
+    "tinyvoca:nm2"
+   ],
+   "given": "2026-12-09"
+  },
+  "treadcore-brain-11": {
+   "voices": [
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1"
+   ],
+   "given": "2026-12-09"
+  },
+  "treadcore-brain-12": {
+   "voices": [
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george"
+   ],
+   "given": "2026-12-09"
+  },
+  "treadcore-deployables": {
+   "voices": [
+    "kokoro:af_bella",
+    "tinyvoca:sm3",
+    "kokoro:af_heart"
+   ],
+   "given": "2026-12-10"
+  },
+  "treadcore-fleet": {
+   "voices": [
+    "tinyvoca:nm2",
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m"
+   ],
+   "given": "2026-12-10"
+  },
+  "treadcore-net-pictures": {
+   "voices": [
+    "tinyvoca:sf1",
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f"
+   ],
+   "given": "2026-12-10"
+  },
+  "treadcore-packages": {
+   "voices": [
+    "kokoro:bm_george",
+    "kokoro:af_bella",
+    "tinyvoca:sm3"
+   ],
+   "given": "2026-12-10"
+  },
+  "treadcore-pillboys": {
+   "voices": [
+    "kokoro:af_heart",
+    "tinyvoca:nm2",
+    "kokoro:bf_emma"
+   ],
+   "given": "2026-12-10"
+  },
+  "treadcore-playtest": {
+   "voices": [
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1",
+    "kokoro:am_michael"
+   ],
+   "given": "2026-12-10"
+  },
+  "treadcore-lab": {
+   "voices": [
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george",
+    "kokoro:af_bella"
+   ],
+   "given": "2026-12-10"
+  },
+  "bosporus-display": {
+   "voices": [
+    "tinyvoca:sm3",
+    "kokoro:af_heart",
+    "tinyvoca:nm2"
+   ],
+   "given": "2026-12-10"
+  },
+  "card-from-linux": {
+   "voices": [
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1"
+   ],
+   "given": "2026-12-10"
+  },
+  "console-wrong-screen": {
+   "voices": [
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george"
+   ],
+   "given": "2026-12-10"
+  },
+  "desktop-site-form": {
+   "voices": [
+    "kokoro:af_bella",
+    "tinyvoca:sm3",
+    "kokoro:af_heart"
+   ],
+   "given": "2026-12-10"
+  },
+  "display-refresh": {
+   "voices": [
+    "tinyvoca:nm2",
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m"
+   ],
+   "given": "2026-12-10"
+  },
+  "fleet": {
+   "voices": [
+    "tinyvoca:sf1",
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f"
+   ],
+   "given": "2026-12-10"
+  },
+  "integration": {
+   "voices": [
+    "kokoro:bm_george",
+    "kokoro:af_bella",
+    "tinyvoca:sm3"
+   ],
+   "given": "2026-12-10"
+  },
+  "kicad": {
+   "voices": [
+    "kokoro:af_heart",
+    "tinyvoca:nm2",
+    "kokoro:bf_emma"
+   ],
+   "given": "2026-12-10"
+  },
+  "copal-lab": {
+   "voices": [
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1",
+    "kokoro:am_michael"
+   ],
+   "given": "2026-12-10"
+  },
+  "legacy-bios": {
+   "voices": [
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george",
+    "kokoro:af_bella"
+   ],
+   "given": "2026-12-10"
+  },
+  "menu": {
+   "voices": [
+    "tinyvoca:sm3",
+    "kokoro:af_heart",
+    "tinyvoca:nm2"
+   ],
+   "given": "2026-12-10"
+  },
+  "pc-install": {
+   "voices": [
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1"
+   ],
+   "given": "2026-12-10"
+  },
+  "ping-pong-postmortem": {
+   "voices": [
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george"
+   ],
+   "given": "2026-12-10"
+  },
+  "renaming-a-machine": {
+   "voices": [
+    "kokoro:af_bella",
+    "tinyvoca:sm3",
+    "kokoro:af_heart"
+   ],
+   "given": "2026-12-10"
+  },
+  "static-stream": {
+   "voices": [
+    "tinyvoca:nm2",
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m"
+   ],
+   "given": "2026-12-10"
+  },
+  "staticstream-project": {
+   "voices": [
+    "tinyvoca:sf1",
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f"
+   ],
+   "given": "2026-12-10"
+  },
+  "system-hardening": {
+   "voices": [
+    "kokoro:bm_george",
+    "kokoro:af_bella",
+    "tinyvoca:sm3"
+   ],
+   "given": "2026-12-10"
+  },
+  "terminal-guide-form": {
+   "voices": [
+    "kokoro:af_heart",
+    "tinyvoca:nm2",
+    "kokoro:bf_emma"
+   ],
+   "given": "2026-12-10"
+  },
+  "text-safety": {
+   "voices": [
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1",
+    "kokoro:am_michael"
+   ],
+   "given": "2026-12-10"
+  },
+  "udev-boot": {
+   "voices": [
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george",
+    "kokoro:af_bella"
+   ],
+   "given": "2026-12-10"
+  },
+  "virgl-hyprland": {
+   "voices": [
+    "tinyvoca:sm3",
+    "kokoro:af_heart",
+    "tinyvoca:nm2"
+   ],
+   "given": "2026-12-10"
+  },
+  "virgl-installer": {
+   "voices": [
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1"
+   ],
+   "given": "2026-12-10"
+  },
+  "visual-debugging": {
+   "voices": [
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george"
+   ],
+   "given": "2026-12-10"
+  },
+  "ytq-clipboard": {
+   "voices": [
+    "kokoro:af_bella",
+    "tinyvoca:sm3",
+    "kokoro:af_heart"
+   ],
+   "given": "2026-12-10"
+  },
+  "parliament-chess-form": {
+   "voices": [
+    "tinyvoca:nm2",
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m"
+   ],
+   "given": "2026-12-10"
+  },
+  "visual": {
+   "voices": [
+    "tinyvoca:sf1",
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f"
+   ],
+   "given": "2026-12-10"
   }
  }
 }

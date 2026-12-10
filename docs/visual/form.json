@@ -1,0 +1,2698 @@
+{
+ "name": "visual",
+ "category": "the-films",
+ "series_title": "Seeing the Brain Grow: the First Montage",
+ "one_line": "How a film of crucible's champions came to show each network thinking in its corners, and what every screen of orrery and the game looked like on 4 November.",
+ "prereqs": [
+  "bot-styles",
+  "whole-line",
+  "analysis"
+ ],
+ "keywords": [
+  "neuroevolution",
+  "neural network visualization",
+  "montage",
+  "attribution",
+  "spectrogram",
+  "immediate-mode interface",
+  "deterministic simulation",
+  "behavior cloning"
+ ],
+ "tldr": "Since 4 November a person can watch the brains learn: the montage follows each milestone's champion and draws its network thinking in the film's corners, a 99 s film of twelve generations, 4.2 MB, made in 233 s by one press.",
+ "question": "Can a person watch the brains learn?",
+ "summary": "Yes, since 4 November, in three places: a film, a page in orrery, and this report. The montage films each milestone's champion in 64 duels from one arena and one start; every other duel is drawn as a faded crowd that moves with the camera, and the champion's network, 55 inputs, two hidden layers of 48 and 4 outputs, is drawn in the corners: its inputs, its hidden layers computed again exactly from its 5,236 weights with the 28 and 14 strongest currents lit, an eight-second spectrogram of its decisions, and the generation. Montage 3, twelve chapters from M0001 to the newest champion, is 99 s long and 4.2 MB, and took 233 s from one press; a frame with the corners costs about 37 ms. Orrery plays the same animation from a 0.55 MB file, and a Videos page lists the films ready to post. Thirty screens of orrery and eight of the game were photographed. Behind the pictures, the flow from a change to a commit gained a gauntlet guard of 22 single-decision tests; of the day's nine brain changes, two did not do what was hoped, and a rule written before the run caught both. Recordings on calber went from 114.5 GB to 6.5 GB, kept now as recipes that make them again.",
+ "passes": [
+  {
+   "text": "Some computers are teaching little tank players to play a game better. When a new player beats every one before it, it becomes a champion. Until this day, the only way to see the learning was long lists of numbers. Now there is a movie. It shows each champion in its best fights, always from the same starting place, so the champions can be compared fairly, and see-through tanks show all its other fights at the same moment. In the corners you can watch its tiny brain light up: what it sees, how the signals flow inside it, and what it chooses, with a strip of colors for the last few seconds. The same moving brain plays inside the app, and every screen of the app and the game had its picture taken. The pictures help you look; the measuring still decides.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Watching the brain learn",
+     "caption": "The big picture: computers train tank players, and a film now shows each champion fighting while its brain lights up.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Computers train tanks"
+      },
+      {
+       "icon": "trophy",
+       "label": "A champion wins"
+      },
+      {
+       "icon": "film",
+       "label": "A film of its fights"
+      },
+      {
+       "icon": "brain",
+       "label": "Its brain lights up"
+      },
+      {
+       "icon": "eye",
+       "label": "Now we can watch"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after 4 November",
+     "caption": "A second picture: before, lists of numbers; after, a film, the mind in orrery, and every screen photographed, while measuring still decides.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Before: lists of numbers"
+      },
+      {
+       "icon": "film",
+       "label": "After: a film"
+      },
+      {
+       "icon": "laptop",
+       "label": "The mind in orrery"
+      },
+      {
+       "icon": "camera",
+       "label": "Every screen photographed"
+      },
+      {
+       "icon": "scale",
+       "label": "Measuring still decides"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Three programs share the work: treadcore, the tank game; orrery, the console that runs a fleet of ten computers; and crucible, which evolves small neural networks on three graphics cards. A network judged better than every one before it becomes a milestone. The montage has a graphics card play each milestone's 64 duels from one start, recording what its network read and did at every step; it follows the duel the champion won best and cuts each kill shot and pillbox fight. Every other duel is drawn faded, moving with the camera, and the network's hidden layers are computed again from its weights and drawn in the corners. The film goes to an output folder with a chapter list ready to post, and orrery plays the same animation from a small file. None of it decides anything: a change still reaches the game only through a paired census and two guards.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the montage, and for what",
+     "caption": "UML use cases, the outside: Paul, the planner, a graphics card's island and a viewer, and what each uses the montage for.",
+     "system": "the montage",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "planner",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "island",
+       "label": "a GPU island",
+       "side": "right"
+      },
+      {
+       "id": "viewer",
+       "label": "a viewer",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "make",
+       "label": "Make a montage"
+      },
+      {
+       "id": "mind",
+       "label": "Play the mind"
+      },
+      {
+       "id": "post",
+       "label": "Post it with chapters"
+      },
+      {
+       "id": "trace",
+       "label": "Trace the chapters"
+      },
+      {
+       "id": "watch",
+       "label": "Watch the film"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "make"
+      ],
+      [
+       "planner",
+       "make"
+      ],
+      [
+       "island",
+       "trace"
+      ],
+      [
+       "paul",
+       "mind"
+      ],
+      [
+       "paul",
+       "post"
+      ],
+      [
+       "viewer",
+       "watch"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From milestones to a film",
+     "caption": "UML activity, one level in: a press or five new milestones, a trace on a graphics card, clips cut, corners drawn, the film joined.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a press, or 5 milestones",
+       "kind": "start"
+      },
+      {
+       "id": "tr",
+       "label": "trace the chapters",
+       "kind": "action",
+       "sub": "a GPU island"
+      },
+      {
+       "id": "fo",
+       "label": "follow the best win",
+       "kind": "action",
+       "sub": "64 duels a chapter"
+      },
+      {
+       "id": "cut",
+       "label": "cut the deciding moments",
+       "kind": "action",
+       "sub": "1 s before, 0.5 s after"
+      },
+      {
+       "id": "dr",
+       "label": "draw crowd and corners",
+       "kind": "action",
+       "sub": "plain Python"
+      },
+      {
+       "id": "jo",
+       "label": "join with FFmpeg",
+       "kind": "action",
+       "sub": "99 s, 4.2 MB"
+      },
+      {
+       "id": "e",
+       "label": "three places",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "tr"
+      },
+      {
+       "from": "tr",
+       "to": "fo"
+      },
+      {
+       "from": "fo",
+       "to": "cut"
+      },
+      {
+       "from": "cut",
+       "to": "dr"
+      },
+      {
+       "from": "dr",
+       "to": "jo"
+      },
+      {
+       "from": "jo",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "crucible's trace, version 2, keeps at every step of every duel the 55 inputs x and the 4 outputs, 81 floats a step against 22. montage.py repeats crucible's forward pass with the champion's weights: h₁ = tanh(W₁ x + b₁), h₂ = tanh(W₂ h₁ + b₂) and y = tanh(W₃ h₂ + b₃), where h₁ and h₂ are the hidden layers of 48, y the 4 outputs, W₁, W₂ and W₃ the weight matrices and b₁, b₂ and b₃ the biases: 55 × 48 + 48 + 48 × 48 + 48 + 48 × 4 + 4 = 5,236 weights. A current is c = w × a, where w is a connection's weight and a the activity of the unit it leaves; the 28 strongest into layer two and the 14 strongest into the outputs are drawn. A step, 0.1 s of game time, is 3 frames at 30 a second, so the film runs at real speed.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The montage's parts, and what each hands the next",
+     "caption": "UML components, two levels in: the island's trace, the champion's weights, the montage program, FFmpeg, the output folder and orrery.",
+     "system": "montage.py and its neighbors",
+     "parts": [
+      {
+       "id": "island",
+       "label": "GPU island",
+       "sub": "crucible, trace"
+      },
+      {
+       "id": "trace",
+       "label": "trace, version 2",
+       "sub": "81 floats a step"
+      },
+      {
+       "id": "w",
+       "label": "the champion",
+       "sub": "5,236 weights"
+      },
+      {
+       "id": "m",
+       "label": "montage.py",
+       "sub": "frames in Python"
+      },
+      {
+       "id": "ff",
+       "label": "FFmpeg",
+       "sub": "H.264, 1280 by 720"
+      },
+      {
+       "id": "out",
+       "label": "output folder",
+       "sub": "mp4 and chapters"
+      },
+      {
+       "id": "orr",
+       "label": "orrery",
+       "sub": "mind.json, 0.55 MB"
+      }
+     ],
+     "links": [
+      {
+       "from": "island",
+       "to": "trace",
+       "label": "every step"
+      },
+      {
+       "from": "trace",
+       "to": "m"
+      },
+      {
+       "from": "w",
+       "to": "m",
+       "label": "W and b"
+      },
+      {
+       "from": "m",
+       "to": "ff",
+       "label": "frames"
+      },
+      {
+       "from": "ff",
+       "to": "out",
+       "label": "the film"
+      },
+      {
+       "from": "m",
+       "to": "orr",
+       "label": "the mind"
+      }
+     ],
+     "formulas": [
+      [
+       "h₁ = tanh(W₁x + b₁)",
+       "a hidden layer, computed again exactly"
+      ],
+      [
+       "c = w × a",
+       "a current: weight times the activity it leaves"
+      ],
+      [
+       "3 frames ÷ 30 a second = 0.1 s",
+       "one game step: the film runs at real speed"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One film, message by message",
+     "caption": "UML sequence, the innermost level: orrery asks, the island traces, the montage program draws, FFmpeg joins, and the film and its mind come back.",
+     "lifelines": [
+      {
+       "id": "orr",
+       "label": "orrery"
+      },
+      {
+       "id": "m",
+       "label": "montage.py"
+      },
+      {
+       "id": "isl",
+       "label": "GPU island"
+      },
+      {
+       "id": "ff",
+       "label": "FFmpeg"
+      },
+      {
+       "id": "out",
+       "label": "output folder"
+      }
+     ],
+     "messages": [
+      {
+       "from": "orr",
+       "to": "m",
+       "label": "Make montage"
+      },
+      {
+       "from": "m",
+       "to": "isl",
+       "label": "trace the chapters"
+      },
+      {
+       "from": "isl",
+       "to": "m",
+       "label": "trace v2: x and y a step",
+       "reply": true
+      },
+      {
+       "from": "m",
+       "to": "ff",
+       "label": "frames: clips, crowd, corners"
+      },
+      {
+       "from": "ff",
+       "to": "m",
+       "label": "the film",
+       "reply": true
+      },
+      {
+       "from": "m",
+       "to": "out",
+       "label": "mp4 and its chapter list"
+      },
+      {
+       "from": "m",
+       "to": "orr",
+       "label": "summary and mind.json"
+      },
+      {
+       "from": "orr",
+       "to": "out",
+       "label": "Videos: list the films"
+      },
+      {
+       "from": "out",
+       "to": "orr",
+       "label": "date, length, chapters",
+       "reply": true
+      }
+     ],
+     "formulas": [
+      [
+       "about 37 ms a frame",
+       "three frames with the corners in 0.11 s"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Table II of the report gathers the visual work of 4 November as it was measured: the film's length, chapters, clip frames and size (H.264 at 1280 by 720, 30 frames a second); the time from one press to the finished film; the cost of a frame with the corners, from three frames timed together; the trace and the mind file on disk; the title sequence; the screens photographed; and calber's recordings before and after the recipes. Table III gives each chapter's 64 duels, all from one start against the same opponents, as won, lost and drawn.",
+  "table": {
+   "head": [
+    "What",
+    "Measured",
+    "Note"
+   ],
+   "rows": [
+    [
+     "The film",
+     "99 s, 12 chapters, 1,152 clip frames, 4.2 MB",
+     "H.264, 1280 by 720, 30 frames a second"
+    ],
+    [
+     "Making it",
+     "233 s from one press",
+     "a trace on a GPU island, then frames in Python on the Mac"
+    ],
+    [
+     "A frame with the corners",
+     "about 37 ms",
+     "three frames in 0.11 s"
+    ],
+    [
+     "The trace, version 2",
+     "about 299 MB for 12 chapters",
+     "81 floats a step against 22"
+    ],
+    [
+     "The mind file",
+     "0.55 MB",
+     "kept beside the film for orrery's Mind player"
+    ],
+    [
+     "The title sequence",
+     "36 frames, 3.6 s",
+     "ImageMagick, in treadcore.org's colors"
+    ],
+    [
+     "Screens photographed",
+     "30 of orrery, 8 of the game",
+     "orrery by its own --frame; the game on a virtual machine"
+    ],
+    [
+     "Recordings on calber",
+     "114.5 GB to 6.5 GB",
+     "87.5 GB dropped with proved recipes; 45.3 GB of old builds pruned"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "title": "Each chapter's 64 duels: won, lost and drawn",
+    "caption": "Test data: each chapter's 64 duels from one start, won, lost and drawn, placed where the chapter starts in the film.",
+    "x_label": "where the chapter starts in the film, s",
+    "y_label": "duels of 64",
+    "series": [
+     {
+      "label": "won",
+      "points": [
+       [
+        19,
+        38
+       ],
+       [
+        25,
+        2
+       ],
+       [
+        30,
+        12
+       ],
+       [
+        36,
+        38
+       ],
+       [
+        42,
+        38
+       ],
+       [
+        49,
+        39
+       ],
+       [
+        55,
+        42
+       ],
+       [
+        63,
+        40
+       ],
+       [
+        69,
+        32
+       ],
+       [
+        75,
+        32
+       ],
+       [
+        81,
+        40
+       ],
+       [
+        87,
+        39
+       ]
+      ]
+     },
+     {
+      "label": "lost",
+      "points": [
+       [
+        19,
+        0
+       ],
+       [
+        25,
+        42
+       ],
+       [
+        30,
+        26
+       ],
+       [
+        36,
+        0
+       ],
+       [
+        42,
+        0
+       ],
+       [
+        49,
+        0
+       ],
+       [
+        55,
+        7
+       ],
+       [
+        63,
+        0
+       ],
+       [
+        69,
+        0
+       ],
+       [
+        75,
+        0
+       ],
+       [
+        81,
+        0
+       ],
+       [
+        87,
+        0
+       ]
+      ]
+     },
+     {
+      "label": "drawn",
+      "points": [
+       [
+        19,
+        26
+       ],
+       [
+        25,
+        20
+       ],
+       [
+        30,
+        26
+       ],
+       [
+        36,
+        26
+       ],
+       [
+        42,
+        26
+       ],
+       [
+        49,
+        25
+       ],
+       [
+        55,
+        15
+       ],
+       [
+        63,
+        24
+       ],
+       [
+        69,
+        32
+       ],
+       [
+        75,
+        32
+       ],
+       [
+        81,
+        24
+       ],
+       [
+        87,
+        25
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "calber: what was freed, and what is left",
+    "caption": "Test data: on calber, the recordings dropped with proved recipes, the old builds pruned, and the fleet folder left after.",
+    "unit": "GB",
+    "bars": [
+     {
+      "label": "recordings dropped",
+      "value": 87.5,
+      "note": "with proved recipes"
+     },
+     {
+      "label": "old builds pruned",
+      "value": 45.3
+     },
+     {
+      "label": "folder after",
+      "value": 6.5,
+      "note": "from 114.5 GB"
+     }
+    ]
+   }
+  ],
+  "simulation": "Neither chart is a simulation. Fig. T1 is a replay of the measured numbers in Table III, each chapter's wins, losses and draws, each placed at its chapter's mark in the film's chapter list; Fig. T2 is a replay of calber's recordings in Table II. The one computed thing in the report is exact rather than modeled: the corners' hidden layers are computed again from each champion's weights by crucible's own forward pass, h₁ = tanh(W₁ x + b₁) (Pass 3), so they show the network as it was, not an estimate."
+ },
+ "sections": [
+  {
+   "heading": "To the reader: what to expect",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What this report brings",
+     "caption": "The big picture of the preface: a map of three programs, a picture of every screen, and evidence with its error bars.",
+     "panels": [
+      {
+       "icon": "map",
+       "label": "A map: three programs"
+      },
+      {
+       "icon": "camera",
+       "label": "Pictures: every screen"
+      },
+      {
+       "icon": "chart",
+       "label": "Evidence: error bars"
+      },
+      {
+       "icon": "cross",
+       "label": "Failures reported too"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "Who the report is for",
+     "caption": "UML use cases: the architect judges a working prototype, and a reader new to an idea reads its side note.",
+     "system": "this report",
+     "actors": [
+      {
+       "id": "arch",
+       "label": "an architect",
+       "side": "left"
+      },
+      {
+       "id": "new",
+       "label": "a new reader",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "for",
+       "label": "What it is for"
+      },
+      {
+       "id": "fit",
+       "label": "How its parts fit"
+      },
+      {
+       "id": "show",
+       "label": "What it can show"
+      },
+      {
+       "id": "stop",
+       "label": "Where its claims stop"
+      },
+      {
+       "id": "notes",
+       "label": "Read the side notes"
+      }
+     ],
+     "links": [
+      [
+       "arch",
+       "for"
+      ],
+      [
+       "arch",
+       "fit"
+      ],
+      [
+       "arch",
+       "show"
+      ],
+      [
+       "arch",
+       "stop"
+      ],
+      [
+       "new",
+       "notes"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "I. Introduction: a game that teaches itself",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A game that teaches itself",
+     "caption": "Section I in one picture: tanks, bots in the empty seats, two kinds of brain, and a fleet that tests them.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "Gun, drones, builders"
+      },
+      {
+       "icon": "robot",
+       "label": "Bots fill empty seats"
+      },
+      {
+       "icon": "brain",
+       "label": "Rules or nets"
+      },
+      {
+       "icon": "server",
+       "label": "Ten computers test"
+      },
+      {
+       "icon": "eye",
+       "label": "Can we watch?"
+      }
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "A change, without guessing",
+     "caption": "UML activity: a changed brain plays today's seeds, and is accepted only if it wins by more than two standard errors.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a changed brain",
+       "kind": "start"
+      },
+      {
+       "id": "p",
+       "label": "same random seeds",
+       "kind": "action",
+       "sub": "against today's"
+      },
+      {
+       "id": "d",
+       "label": "beyond two errors?",
+       "kind": "decision"
+      },
+      {
+       "id": "y",
+       "label": "accepted",
+       "kind": "action"
+      },
+      {
+       "id": "n",
+       "label": "inside the noise",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "y",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "n",
+       "label": "no"
+      },
+      {
+       "from": "y",
+       "to": "e"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. The system at a glance",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Fig. 1, top: a change on the CPU fleet",
+     "caption": "UML activity of Fig. 1's top row: a change is measured by a paired census, read twice more, held by two guards, then committed.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a change",
+       "kind": "start",
+       "sub": "a dial, a switch, code"
+      },
+      {
+       "id": "c",
+       "label": "census, paired",
+       "kind": "action",
+       "sub": "the CPU fleet"
+      },
+      {
+       "id": "h",
+       "label": "two held-out reads",
+       "kind": "action",
+       "sub": "the candidate"
+      },
+      {
+       "id": "g",
+       "label": "both guards hold?",
+       "kind": "decision"
+      },
+      {
+       "id": "p",
+       "label": "promotion",
+       "kind": "action",
+       "sub": "a commit"
+      },
+      {
+       "id": "x",
+       "label": "held",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "h"
+      },
+      {
+       "from": "h",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "p",
+       "label": "yes"
+      },
+      {
+       "from": "g",
+       "to": "x",
+       "label": "no"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      },
+      {
+       "from": "x",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "Fig. 1, bottom: the GPU growth step",
+     "caption": "UML components of Fig. 1's bottom row: islands make milestones, and each milestone is bridged, filmed and used by the clone stage.",
+     "system": "crucible and what follows a milestone",
+     "parts": [
+      {
+       "id": "isl",
+       "label": "islands evolve",
+       "sub": "crucible"
+      },
+      {
+       "id": "ms",
+       "label": "milestone",
+       "sub": "fifteen so far"
+      },
+      {
+       "id": "br",
+       "label": "bridge",
+       "sub": "read as Gladiator"
+      },
+      {
+       "id": "mo",
+       "label": "montage",
+       "sub": "a film every five"
+      },
+      {
+       "id": "cl",
+       "label": "clone",
+       "sub": "imitate the rules"
+      },
+      {
+       "id": "sh",
+       "label": "ship a style",
+       "sub": "census, gauntlet"
+      }
+     ],
+     "links": [
+      {
+       "from": "isl",
+       "to": "ms",
+       "label": "best so far"
+      },
+      {
+       "from": "ms",
+       "to": "br"
+      },
+      {
+       "from": "ms",
+       "to": "mo"
+      },
+      {
+       "from": "ms",
+       "to": "cl"
+      },
+      {
+       "from": "br",
+       "to": "sh",
+       "label": "if better"
+      },
+      {
+       "from": "cl",
+       "to": "sh",
+       "label": "judged"
+      }
+     ]
+    }
+   ],
+   "after": "***Fig. 1.** The program flow"
+  },
+  {
+   "heading": "III. The brains, and their program flow redesigned",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who changes a brain, and how",
+     "caption": "UML use cases of Section III: the fleet, crucible, Paul and the auto mode, and what each does to a brain.",
+     "system": "the brains",
+     "actors": [
+      {
+       "id": "fleet",
+       "label": "the CPU fleet",
+       "side": "left"
+      },
+      {
+       "id": "cru",
+       "label": "crucible",
+       "side": "left"
+      },
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "right"
+      },
+      {
+       "id": "auto",
+       "label": "the auto mode",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "tune",
+       "label": "Search the dials"
+      },
+      {
+       "id": "judge",
+       "label": "Judge by census"
+      },
+      {
+       "id": "evo",
+       "label": "Evolve the nets"
+      },
+      {
+       "id": "fix",
+       "label": "Fix a constant"
+      },
+      {
+       "id": "prom",
+       "label": "Commit a winner"
+      }
+     ],
+     "links": [
+      [
+       "fleet",
+       "tune"
+      ],
+      [
+       "fleet",
+       "judge"
+      ],
+      [
+       "cru",
+       "evo"
+      ],
+      [
+       "paul",
+       "fix"
+      ],
+      [
+       "auto",
+       "prom"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A trial's road to a commit",
+     "caption": "UML states of the redesigned flow: a trial becomes a candidate, then is held by a guard or committed.",
+     "states": [
+      {
+       "id": "t",
+       "label": "trial",
+       "initial": true
+      },
+      {
+       "id": "c",
+       "label": "candidate"
+      },
+      {
+       "id": "h",
+       "label": "held"
+      },
+      {
+       "id": "p",
+       "label": "committed",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "t",
+       "to": "c",
+       "label": "past held-out reads"
+      },
+      {
+       "from": "c",
+       "to": "h",
+       "label": "a guard"
+      },
+      {
+       "from": "c",
+       "to": "p",
+       "label": "both guards hold"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Two kinds of brain, and the styles between them",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The rules' three layers",
+     "caption": "UML components of the rules: the commander picks a goal, the tactician a target, the doctrine fires, and every number is a dial.",
+     "system": "the rules",
+     "parts": [
+      {
+       "id": "cmd",
+       "label": "commander",
+       "sub": "goal and errand"
+      },
+      {
+       "id": "tac",
+       "label": "tactician",
+       "sub": "close, wait, kite"
+      },
+      {
+       "id": "doc",
+       "label": "doctrine",
+       "sub": "gun and drones"
+      },
+      {
+       "id": "dial",
+       "label": "dials",
+       "sub": "each with a range"
+      }
+     ],
+     "links": [
+      {
+       "from": "cmd",
+       "to": "tac",
+       "label": "goal"
+      },
+      {
+       "from": "tac",
+       "to": "doc",
+       "label": "target"
+      },
+      {
+       "from": "dial",
+       "to": "tac",
+       "label": "numbers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. How a change is judged",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "A paired census",
+     "caption": "UML activity of a census: the same seeds twice, each seat scored, the trial minus the base, and the rule of two errors.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "a trial brain",
+       "kind": "start"
+      },
+      {
+       "id": "t",
+       "label": "play the seeds twice",
+       "kind": "action",
+       "sub": "trial, then today's"
+      },
+      {
+       "id": "l",
+       "label": "score each seat",
+       "kind": "action",
+       "sub": "the ledger"
+      },
+      {
+       "id": "m",
+       "label": "trial minus base",
+       "kind": "action",
+       "sub": "with its error"
+      },
+      {
+       "id": "d",
+       "label": "beyond two errors?",
+       "kind": "decision"
+      },
+      {
+       "id": "y",
+       "label": "a real change",
+       "kind": "action"
+      },
+      {
+       "id": "n",
+       "label": "inside the noise",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "l"
+      },
+      {
+       "from": "l",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "y",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "n",
+       "label": "no"
+      },
+      {
+       "from": "y",
+       "to": "e"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The guards on a promotion, redesigned today",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The two guards before a commit",
+     "caption": "UML sequence of a promotion: the trade guard, the gauntlet guard, the batch read again, and only then the commit.",
+     "lifelines": [
+      {
+       "id": "auto",
+       "label": "auto mode"
+      },
+      {
+       "id": "tg",
+       "label": "trade guard"
+      },
+      {
+       "id": "gg",
+       "label": "gauntlet guard"
+      },
+      {
+       "id": "pj",
+       "label": "promotion job"
+      },
+      {
+       "id": "tc",
+       "label": "treadcore"
+      }
+     ],
+     "messages": [
+      {
+       "from": "auto",
+       "to": "tg",
+       "label": "a winning candidate"
+      },
+      {
+       "from": "tg",
+       "to": "auto",
+       "label": "held if it trades away",
+       "reply": true
+      },
+      {
+       "from": "auto",
+       "to": "gg",
+       "label": "read all 22 gauntlets"
+      },
+      {
+       "from": "gg",
+       "to": "auto",
+       "label": "held if under a floor",
+       "reply": true
+      },
+      {
+       "from": "auto",
+       "to": "pj",
+       "label": "promote"
+      },
+      {
+       "from": "pj",
+       "to": "gg",
+       "label": "read the batch again"
+      },
+      {
+       "from": "pj",
+       "to": "tc",
+       "label": "commit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. The GPU growth step",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "A network's life on an island",
+     "caption": "UML states of the growth step: networks duel, the best quarter breed with a little noise, and the best of all becomes a milestone.",
+     "states": [
+      {
+       "id": "pop",
+       "label": "population",
+       "initial": true
+      },
+      {
+       "id": "du",
+       "label": "duels"
+      },
+      {
+       "id": "bq",
+       "label": "best quarter"
+      },
+      {
+       "id": "ch",
+       "label": "next generation"
+      },
+      {
+       "id": "ms",
+       "label": "milestone",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "pop",
+       "to": "du",
+       "label": "each generation"
+      },
+      {
+       "from": "du",
+       "to": "bq",
+       "label": "selection"
+      },
+      {
+       "from": "bq",
+       "to": "ch",
+       "label": "parent plus noise"
+      },
+      {
+       "from": "du",
+       "to": "ms",
+       "label": "better than all"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. Today's changes to the brains",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Nine changes, told straight",
+     "caption": "Section III E in one picture: nine changes, two that did not do what was hoped, and the designs tried before the one kept.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Nine changes, 138 to 146"
+      },
+      {
+       "icon": "check",
+       "label": "Most did as hoped"
+      },
+      {
+       "icon": "cross",
+       "label": "Two did not"
+      },
+      {
+       "icon": "search",
+       "label": "145: designs tried first"
+      },
+      {
+       "icon": "eye",
+       "label": "146: experience, not eyes"
+      }
+     ]
+    }
+   ],
+   "after": "Two of the nine did not do what was hoped"
+  },
+  {
+   "heading": "IV. Recordings: from storage hog to debug and cleanup",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "From storage hog to recipe",
+     "caption": "Section IV in one picture: a shard is its program and seeds, so a proved recipe lets it be dropped and made again.",
+     "panels": [
+      {
+       "icon": "disk",
+       "label": "114.5 GB on calber"
+      },
+      {
+       "icon": "dna",
+       "label": "Shard: program and seeds"
+      },
+      {
+       "icon": "key",
+       "label": "A recipe with hashes"
+      },
+      {
+       "icon": "check",
+       "label": "Proved byte for byte"
+      },
+      {
+       "icon": "cross",
+       "label": "Then dropped"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "A recording's life",
+     "caption": "UML states of a recording: recorded, its recipe written and proved, then dropped or kept, and remade when a reader asks.",
+     "states": [
+      {
+       "id": "r",
+       "label": "recorded",
+       "initial": true
+      },
+      {
+       "id": "rc",
+       "label": "recipe written"
+      },
+      {
+       "id": "pr",
+       "label": "proved"
+      },
+      {
+       "id": "dr",
+       "label": "dropped"
+      },
+      {
+       "id": "k",
+       "label": "kept"
+      },
+      {
+       "id": "re",
+       "label": "remade on read",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "r",
+       "to": "rc",
+       "label": "hashed"
+      },
+      {
+       "from": "rc",
+       "to": "pr",
+       "label": "checked"
+      },
+      {
+       "from": "pr",
+       "to": "dr",
+       "label": "by default"
+      },
+      {
+       "from": "pr",
+       "to": "k",
+       "label": "marked keep"
+      },
+      {
+       "from": "dr",
+       "to": "re",
+       "label": "a reader asks"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The montage: a film of the generations",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What a better generation looks like",
+     "caption": "The big picture of Section V: each milestone's champion, its 64 duels from one start, the deciding moments, and its network drawn.",
+     "panels": [
+      {
+       "icon": "trophy",
+       "label": "A milestone's champion"
+      },
+      {
+       "icon": "tank",
+       "label": "64 duels, one start"
+      },
+      {
+       "icon": "film",
+       "label": "The deciding moments"
+      },
+      {
+       "icon": "brain",
+       "label": "Its network, drawn"
+      },
+      {
+       "icon": "eye",
+       "label": "Chapters compared"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "The film's order, 99 seconds",
+     "caption": "Montage 3 from start to end: the title, how to read the film, the flowchart, twelve chapters, and every chapter's duels.",
+     "panels": [
+      {
+       "icon": "seal",
+       "label": "Title"
+      },
+      {
+       "icon": "eye",
+       "label": "How to read it"
+      },
+      {
+       "icon": "map",
+       "label": "The flowchart"
+      },
+      {
+       "icon": "film",
+       "label": "Twelve chapters"
+      },
+      {
+       "icon": "chart",
+       "label": "Every chapter's duels"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. What a chapter is",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Who a chapter's 64 duels face",
+     "caption": "Half of a chapter's 64 duels are against sparring partners of five styles, and half against milestones along the ladder.",
+     "unit": "duels",
+     "bars": [
+      {
+       "label": "sparring partners",
+       "value": 32,
+       "note": "five styles"
+      },
+      {
+       "label": "milestones",
+       "value": 32,
+       "note": "along the ladder"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. The crowd: every other duel, faded",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The crowd, faded",
+     "caption": "Section V B in one picture: the followed duel solid, the others faded with the same camera, and ended duels fading over three seconds.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "One duel, solid"
+      },
+      {
+       "icon": "people",
+       "label": "Every other, faded"
+      },
+      {
+       "icon": "camera",
+       "label": "The same camera"
+      },
+      {
+       "icon": "clock",
+       "label": "Ended duels fade"
+      },
+      {
+       "icon": "check",
+       "label": "No longer empties"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. The mind in the corners",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "A frame's four corners",
+     "caption": "UML components of a clip frame: the inputs, the transform and the decisions in three corners, the generation in the fourth.",
+     "system": "a clip frame",
+     "parts": [
+      {
+       "id": "in",
+       "label": "inputs",
+       "sub": "top left: 55"
+      },
+      {
+       "id": "tr",
+       "label": "transform",
+       "sub": "two layers of 48"
+      },
+      {
+       "id": "de",
+       "label": "decisions",
+       "sub": "bottom right: 8 s"
+      },
+      {
+       "id": "ge",
+       "label": "generation",
+       "sub": "top right"
+      },
+      {
+       "id": "du",
+       "label": "the duel",
+       "sub": "the middle"
+      }
+     ],
+     "links": [
+      {
+       "from": "in",
+       "to": "tr",
+       "label": "currents"
+      },
+      {
+       "from": "tr",
+       "to": "de",
+       "label": "4 outputs"
+      },
+      {
+       "from": "du",
+       "to": "in",
+       "label": "the trace"
+      }
+     ]
+    }
+   ],
+   "after": "How the corners are made."
+  },
+  {
+   "heading": "D. The decision spectrogram",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The spectrogram's five rows",
+     "caption": "The decision spectrogram's rows: turn, speed, fire, the network's own say through its gate, and the shots, over eight seconds.",
+     "panels": [
+      {
+       "icon": "arrow",
+       "label": "Turn"
+      },
+      {
+       "icon": "wave",
+       "label": "Speed"
+      },
+      {
+       "icon": "flame",
+       "label": "Fire"
+      },
+      {
+       "icon": "lock",
+       "label": "Gate: its own say"
+      },
+      {
+       "icon": "target",
+       "label": "Shots"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "E. Play it here",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The Mind explorer",
+     "caption": "UML use cases of the Mind explorer on the report's page: play it, pick a chapter, drag the step, point at a square.",
+     "system": "the Mind explorer",
+     "actors": [
+      {
+       "id": "r",
+       "label": "a reader",
+       "side": "left"
+      }
+     ],
+     "cases": [
+      {
+       "id": "play",
+       "label": "Press Play"
+      },
+      {
+       "id": "ch",
+       "label": "Pick a chapter"
+      },
+      {
+       "id": "st",
+       "label": "Drag the step"
+      },
+      {
+       "id": "pt",
+       "label": "Point at a square"
+      }
+     ],
+     "links": [
+      [
+       "r",
+       "play"
+      ],
+      [
+       "r",
+       "ch"
+      ],
+      [
+       "r",
+       "st"
+      ],
+      [
+       "r",
+       "pt"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "F. The title sequence",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The title, 3.6 seconds",
+     "caption": "The title sequence in treadcore.org's look: a brushed-metal plate, a phosphor screen that types, the newswire, 36 frames.",
+     "panels": [
+      {
+       "icon": "globe",
+       "label": "treadcore.org's look"
+      },
+      {
+       "icon": "shield",
+       "label": "Brushed-metal plate"
+      },
+      {
+       "icon": "terminal",
+       "label": "Phosphor screen types"
+      },
+      {
+       "icon": "list",
+       "label": "Newswire at the foot"
+      },
+      {
+       "icon": "film",
+       "label": "36 frames,\n3.6 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "G. Scripted, and placed in the output folder",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Where a finished film goes",
+     "caption": "UML components of the three places a film is written: the archive, orrery's Montage page, and the output folder with its text.",
+     "system": "one command, or one press",
+     "parts": [
+      {
+       "id": "m",
+       "label": "montage.py",
+       "sub": "the whole film"
+      },
+      {
+       "id": "ar",
+       "label": "archive",
+       "sub": "montages/NNNN"
+      },
+      {
+       "id": "pg",
+       "label": "Montage page",
+       "sub": "orrery"
+      },
+      {
+       "id": "out",
+       "label": "output folder",
+       "sub": "or ORRERY_OUTPUT"
+      },
+      {
+       "id": "tx",
+       "label": "the .txt",
+       "sub": "title and chapters"
+      }
+     ],
+     "links": [
+      {
+       "from": "m",
+       "to": "ar",
+       "label": "film, summary, mind"
+      },
+      {
+       "from": "m",
+       "to": "pg",
+       "label": "the film"
+      },
+      {
+       "from": "m",
+       "to": "out",
+       "label": "the mp4"
+      },
+      {
+       "from": "out",
+       "to": "tx",
+       "label": "beside it"
+      }
+     ]
+    }
+   ],
+   "after": "It traces the chapters on whichever GPU island"
+  },
+  {
+   "heading": "H. Inside orrery: the Mind player",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The Mind player, step by step",
+     "caption": "UML sequence of the Mind player: it reads the mind file, paces each step by the wall clock, and rests on the first hit.",
+     "lifelines": [
+      {
+       "id": "p",
+       "label": "a person"
+      },
+      {
+       "id": "pg",
+       "label": "Montage page"
+      },
+      {
+       "id": "mj",
+       "label": "mind.json"
+      },
+      {
+       "id": "clk",
+       "label": "wall clock"
+      }
+     ],
+     "messages": [
+      {
+       "from": "p",
+       "to": "pg",
+       "label": "Play mind"
+      },
+      {
+       "from": "pg",
+       "to": "mj",
+       "label": "read every clip"
+      },
+      {
+       "from": "mj",
+       "to": "pg",
+       "label": "inputs, layers, currents",
+       "reply": true
+      },
+      {
+       "from": "pg",
+       "to": "clk",
+       "label": "six frames a second"
+      },
+      {
+       "from": "clk",
+       "to": "pg",
+       "label": "a step lasts 0.1 s",
+       "reply": true
+      },
+      {
+       "from": "p",
+       "to": "pg",
+       "label": "Pause"
+      },
+      {
+       "from": "pg",
+       "to": "p",
+       "label": "rests on the first hit",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. A tour of orrery, every screen",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The 30 screens of orrery, by part",
+     "caption": "The thirty screens of orrery in this report, by part: the fleet at work, Results, Algorhythm, and the rest.",
+     "unit": "screens",
+     "bars": [
+      {
+       "label": "Machines, Projects, Queue",
+       "value": 5
+      },
+      {
+       "label": "Results",
+       "value": 11,
+       "note": "Videos, Montage too"
+      },
+      {
+       "label": "Algorhythm",
+       "value": 7
+      },
+      {
+       "label": "Watch to Settings",
+       "value": 7
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Immediate mode, every frame",
+     "caption": "UML states of orrery's drawing: every frame drawn whole from the data, six times a second, in well under a millisecond.",
+     "states": [
+      {
+       "id": "d",
+       "label": "the data",
+       "initial": true
+      },
+      {
+       "id": "dr",
+       "label": "draw every pixel"
+      },
+      {
+       "id": "sc",
+       "label": "on the screen"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "d",
+       "to": "dr",
+       "label": "each frame"
+      },
+      {
+       "from": "dr",
+       "to": "sc",
+       "label": "under 1 ms"
+      },
+      {
+       "from": "sc",
+       "to": "d",
+       "label": "6 a second"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. Machines, Projects and Queue: the fleet at work",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The fleet at work",
+     "caption": "UML use cases of the first three tabs: a new machine joins, the Mac coordinates, and a person asks for runs.",
+     "system": "Machines, Projects, Queue",
+     "actors": [
+      {
+       "id": "new",
+       "label": "a new machine",
+       "side": "left"
+      },
+      {
+       "id": "mac",
+       "label": "the Mac",
+       "side": "left"
+      },
+      {
+       "id": "p",
+       "label": "a person",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "join",
+       "label": "Probe, recipe, join"
+      },
+      {
+       "id": "share",
+       "label": "Share CPUs and GPUs"
+      },
+      {
+       "id": "q",
+       "label": "Keep the queue"
+      },
+      {
+       "id": "run",
+       "label": "Ask for a run"
+      },
+      {
+       "id": "flow",
+       "label": "Trace a trial"
+      }
+     ],
+     "links": [
+      [
+       "new",
+       "join"
+      ],
+      [
+       "mac",
+       "share"
+      ],
+      [
+       "mac",
+       "q"
+      ],
+      [
+       "p",
+       "run"
+      ],
+      [
+       "p",
+       "flow"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "B. Results: what the search found",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Results: what the search found",
+     "caption": "Section VI B in one picture: candidates, the improvements found, the net, the styles, and crucible's growth.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Candidates"
+      },
+      {
+       "icon": "chart",
+       "label": "Found: 1,110"
+      },
+      {
+       "icon": "net",
+       "label": "Net and Nets"
+      },
+      {
+       "icon": "people",
+       "label": "Personas: 17 styles"
+      },
+      {
+       "icon": "graph",
+       "label": "Growth: 3 islands"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. Algorhythm: the brain as a patch, and six ways to look inside it",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The brain as a patch, and six views",
+     "caption": "Section VI C in one picture: the patch, the terrain of census reads, the spectrum, the matrices, the senses, the fleet and the temper.",
+     "panels": [
+      {
+       "icon": "gear",
+       "label": "Patch: the brain"
+      },
+      {
+       "icon": "map",
+       "label": "Terrain: census reads"
+      },
+      {
+       "icon": "wave",
+       "label": "Spectrum, Matrices"
+      },
+      {
+       "icon": "target",
+       "label": "Senses: a compass"
+      },
+      {
+       "icon": "network",
+       "label": "Fleet and Temper"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "D. Watch, Fleet, Storage and Settings",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Watch, Fleet, Storage, Settings",
+     "caption": "The last four tabs: terminals kept in tmux, the fleet's own authority, disks and shares, and the keeper's settings.",
+     "panels": [
+      {
+       "icon": "terminal",
+       "label": "Watch: terminals"
+      },
+      {
+       "icon": "key",
+       "label": "Fleet: own authority"
+      },
+      {
+       "icon": "disk",
+       "label": "Storage: disks, shares"
+      },
+      {
+       "icon": "gear",
+       "label": "Settings: the keeper"
+      },
+      {
+       "icon": "crown",
+       "label": "Ranges: decrees"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. A tour of treadcore, the game",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The game's eight pictures",
+     "caption": "The big picture of Section VII: the game in play, island hopping, the coordination screen, the setup pages, and a late strike.",
+     "panels": [
+      {
+       "icon": "tank",
+       "label": "In play"
+      },
+      {
+       "icon": "map",
+       "label": "Island hopping"
+      },
+      {
+       "icon": "people",
+       "label": "Coordination: in words"
+      },
+      {
+       "icon": "key",
+       "label": "Weights, keys, goals"
+      },
+      {
+       "icon": "target",
+       "label": "Late: a strike"
+      }
+     ]
+    },
+    {
+     "kind": "usecase",
+     "title": "What a player uses",
+     "caption": "UML use cases of the game's window: the player's keys, and the autopilot, which is the rules explaining themselves.",
+     "system": "treadcore's window",
+     "actors": [
+      {
+       "id": "pl",
+       "label": "the player",
+       "side": "left"
+      },
+      {
+       "id": "ap",
+       "label": "the autopilot",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "o",
+       "label": "Autopilot (O)"
+      },
+      {
+       "id": "u",
+       "label": "Weights (U)"
+      },
+      {
+       "id": "k",
+       "label": "Key Setup (K)"
+      },
+      {
+       "id": "sp",
+       "label": "Coordination (Space)"
+      },
+      {
+       "id": "g",
+       "label": "Goals (G)"
+      }
+     ],
+     "links": [
+      [
+       "pl",
+       "o"
+      ],
+      [
+       "pl",
+       "u"
+      ],
+      [
+       "pl",
+       "k"
+      ],
+      [
+       "pl",
+       "sp"
+      ],
+      [
+       "pl",
+       "g"
+      ],
+      [
+       "ap",
+       "sp"
+      ],
+      [
+       "ap",
+       "g"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. Measurements",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The film in seconds",
+     "caption": "Measured: the title sequence, the whole film, and the time from one press to the finished film.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "title sequence",
+       "value": 3.6
+      },
+      {
+       "label": "the film",
+       "value": 99
+      },
+      {
+       "label": "making it",
+       "value": 233,
+       "note": "one press"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Two cautious readings",
+     "caption": "Two readings of Table III: generations are counted per island, and an early hybrid with its gate shut plays the rules' script.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "Counted per island"
+      },
+      {
+       "icon": "list",
+       "label": "Not ladder order"
+      },
+      {
+       "icon": "trophy",
+       "label": "M0001:\n38 of 64"
+      },
+      {
+       "icon": "lock",
+       "label": "Gate shut: the rules"
+      },
+      {
+       "icon": "scale",
+       "label": "The ladder decides"
+      }
+     ]
+    }
+   ],
+   "after": "Two readings of Table III"
+  },
+  {
+   "heading": "IX. Limitations, and what is not built",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is not built",
+     "caption": "Section IX in one picture: no mind in the game, no overlays in recordings, a pre-blended fade, first-order currents, short chapters.",
+     "panels": [
+      {
+       "icon": "cross",
+       "label": "Game draws no mind"
+      },
+      {
+       "icon": "disk",
+       "label": "No overlay recorded"
+      },
+      {
+       "icon": "eye",
+       "label": "Fade pre-blended"
+      },
+      {
+       "icon": "net",
+       "label": "Currents first-order"
+      },
+      {
+       "icon": "clock",
+       "label": "Chapters under 10 s"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What lags, and what is kept",
+     "caption": "The rest of Section IX: the Gauntlet page lags the files, the ring sense is parked, and Section V's work is committed.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "Gauntlet page:\n17 files"
+      },
+      {
+       "icon": "pin",
+       "label": "Ring sense: parked"
+      },
+      {
+       "icon": "dice",
+       "label": "G19: 0 to\n172 of 200"
+      },
+      {
+       "icon": "check",
+       "label": "Section V committed"
+      }
+     ]
+    }
+   ],
+   "after": "**Committed.** Everything in Section V"
+  },
+  {
+   "heading": "X. Conclusion",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Three ways to look",
+     "caption": "The conclusion in one picture: the film, orrery's Mind player and this page, every mark a number from the trace.",
+     "panels": [
+      {
+       "icon": "film",
+       "label": "The film"
+      },
+      {
+       "icon": "laptop",
+       "label": "The Mind player"
+      },
+      {
+       "icon": "document",
+       "label": "This page"
+      },
+      {
+       "icon": "chart",
+       "label": "Every mark is data"
+      },
+      {
+       "icon": "eye",
+       "label": "Where to look next"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "The day's nine brain changes",
+     "caption": "Of the day's nine brain changes, two did not do what was hoped, and a rule written before the run caught both.",
+     "unit": "changes",
+     "bars": [
+      {
+       "label": "as hoped",
+       "value": 7
+      },
+      {
+       "label": "not as hoped",
+       "value": 2,
+       "note": "caught by a rule"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Appendix A. The 55 inputs of a world champion",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "The 55 inputs, counted by group",
+     "caption": "Appendix A's 55 inputs by group: rays for walls and the enemy, rays for pillboxes, the nearest pillbox, the tank, and the rules.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "rays: walls, enemy",
+       "value": 24
+      },
+      {
+       "label": "rays: pillboxes",
+       "value": 12
+      },
+      {
+       "label": "nearest pillbox",
+       "value": 6
+      },
+      {
+       "label": "own tank",
+       "value": 5
+      },
+      {
+       "label": "enemy and shell",
+       "value": 4
+      },
+      {
+       "label": "the rules' answer",
+       "value": 3
+      },
+      {
+       "label": "bias",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Twelve rays that turn with the tank",
+     "caption": "The rays turn with the tank: ray 0 points ahead, each next ray 30 degrees clockwise, each reading walls, the enemy and pillboxes.",
+     "panels": [
+      {
+       "icon": "arrow",
+       "label": "Ray 0: ahead"
+      },
+      {
+       "icon": "loop",
+       "label": "Every 30 degrees"
+      },
+      {
+       "icon": "tank",
+       "label": "Walls, pillars, tanks"
+      },
+      {
+       "icon": "target",
+       "label": "Live pillboxes too"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Appendix B. Making a film",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "montage.py's verbs",
+     "caption": "UML use cases of the montage command: a person makes a film of any size, and the planner makes one every five milestones.",
+     "system": "montage.py",
+     "actors": [
+      {
+       "id": "p",
+       "label": "a person",
+       "side": "left"
+      },
+      {
+       "id": "pl",
+       "label": "the planner",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "all",
+       "label": "The whole ladder"
+      },
+      {
+       "id": "sm",
+       "label": "Fewer chapters, duels"
+      },
+      {
+       "id": "st",
+       "label": "Status"
+      },
+      {
+       "id": "mk",
+       "label": "Make: since the last"
+      },
+      {
+       "id": "el",
+       "label": "Output elsewhere"
+      }
+     ],
+     "links": [
+      [
+       "p",
+       "mk"
+      ],
+      [
+       "p",
+       "all"
+      ],
+      [
+       "p",
+       "sm"
+      ],
+      [
+       "p",
+       "st"
+      ],
+      [
+       "p",
+       "el"
+      ],
+      [
+       "pl",
+       "mk"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The Montage page's buttons",
+     "caption": "UML states of orrery's Montage page: Make montage makes a film, Play opens it, and Play mind animates its corners in place.",
+     "states": [
+      {
+       "id": "w",
+       "label": "waiting",
+       "initial": true
+      },
+      {
+       "id": "mk",
+       "label": "making"
+      },
+      {
+       "id": "rd",
+       "label": "film ready"
+      },
+      {
+       "id": "pl",
+       "label": "playing"
+      },
+      {
+       "id": "mi",
+       "label": "mind playing"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "w",
+       "to": "mk",
+       "label": "Make montage"
+      },
+      {
+       "from": "mk",
+       "to": "rd",
+       "label": "film made"
+      },
+      {
+       "from": "rd",
+       "to": "pl",
+       "label": "Play"
+      },
+      {
+       "from": "rd",
+       "to": "mi",
+       "label": "Play mind"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "Expect three things. First, a",
+   "done": "what to expect: a map, pictures, evidence",
+   "next": "the side notes, for new ideas",
+   "icon": "pin"
+  },
+  {
+   "after": "**Note 2.** **Neural network.**",
+   "done": "two kinds of brain",
+   "next": "how to make them better without guessing",
+   "icon": "scale"
+  },
+  {
+   "after": "**Note 5.** **CUDA.**",
+   "done": "the three programs",
+   "next": "how a decision moves among them",
+   "icon": "arrow"
+  },
+  {
+   "after": "The nets read 160 numbers a decision",
+   "done": "the rules' three layers and the nets",
+   "next": "the styles between them",
+   "icon": "star"
+  },
+  {
+   "after": "**Note 8.** **Why paired.**",
+   "done": "how a paired census works",
+   "next": "the rule written before the run",
+   "icon": "document"
+  },
+  {
+   "after": "**Note 9.** **Gauntlet.**",
+   "done": "the two guards on a promotion",
+   "next": "the floors reset to today's success",
+   "icon": "flag"
+  },
+  {
+   "after": "**Note 10.** **55-48-48-4, tanh.**",
+   "done": "the network crucible evolves",
+   "next": "what follows a milestone",
+   "icon": "trophy"
+  },
+  {
+   "after": "**Note 12.** **A shard.**",
+   "done": "why the recordings filled the disks",
+   "next": "recipes that make them again",
+   "icon": "key"
+  },
+  {
+   "after": "**Note 13.** **Controlled comparison.**",
+   "done": "one arena, one start, 64 duels",
+   "next": "how the camera cuts a clip",
+   "icon": "camera"
+  },
+  {
+   "after": "**Note 14.** **A pre-blended fade.**",
+   "done": "the crowd of faded duels",
+   "next": "two changes from watching the film",
+   "icon": "film"
+  },
+  {
+   "after": "**Note 15.** **The forward pass.**",
+   "done": "the hidden layers, computed again exactly",
+   "next": "the currents drawn as lines",
+   "icon": "net"
+  },
+  {
+   "after": "**Note 19.** **Why look inside at all.**",
+   "done": "why look inside a brain at all",
+   "next": "seven tabs, from patch to temper",
+   "icon": "eye"
+  },
+  {
+   "after": "**Note 23.** **Autopilot.**",
+   "done": "how the game's pictures were taken",
+   "next": "eight screens of the game",
+   "icon": "camera"
+  },
+  {
+   "after": "A system that learns by measurement",
+   "done": "three new ways to look",
+   "next": "why the pictures do not decide",
+   "icon": "scale"
+  }
+ ],
+ "update": "Later work changed parts of this story. On 5 November, *Three Generations, Filmed* counted the crowd: traced from one start, 128 duels held only 8 to 12 distinct games, because two duels with the same opponent from the same place play the same game step for step. Crucible's trace now spreads each duel's two tanks up to 3 tiles from the start, which gave 120 to 128 distinct duels of 128; montage 4 was made that way, so films 1 to 3 are not comparable with it duel for duel. On 3 December, *Halfway to One Net* laid the champion's inputs round the hull, as the tank has them, instead of eleven to a row, and orrery's Mind player now reads the net's shape from the data. On 4 December, *Where the Tank Looks* drew a cell for every world under each pillbox, in the montage and in the trial film, where the crowd had been drawn over the followed duel's pillboxes alone."
+}

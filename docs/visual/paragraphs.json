@@ -1,0 +1,1636 @@
+[
+ {
+  "after": "Expect three things. First, a",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A map, pictures, evidence",
+    "caption": "Expect a map of three programs, a picture of every screen, and evidence: every claim tied to a measurement with an error bar.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "A map"
+     },
+     {
+      "icon": "camera",
+      "label": "Pictures"
+     },
+     {
+      "icon": "chart",
+      "label": "Evidence"
+     },
+     {
+      "icon": "cross",
+      "label": "Failures said plainly"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The side notes, numbered in red, explain",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Side notes for new ideas",
+    "caption": "The side notes, numbered in red, explain an idea when it first appears, so nothing requires knowing Rust, CUDA or machine learning.",
+    "panels": [
+     {
+      "icon": "pin",
+      "label": "Notes in red"
+     },
+     {
+      "icon": "net",
+      "label": "What a network is"
+     },
+     {
+      "icon": "scale",
+      "label": "Why a census pairs"
+     },
+     {
+      "icon": "wave",
+      "label": "What a spectrogram shows"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The impression we hope to leave is",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Small, honest, drawn from data",
+    "caption": "A system small enough to understand, honest about what it has not shown, every picture drawn from recorded data.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "Small enough"
+     },
+     {
+      "icon": "check",
+      "label": "Honest about limits"
+     },
+     {
+      "icon": "chart",
+      "label": "Drawn from data"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 1.** **MIT license.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The MIT license",
+    "caption": "Anyone may use, copy, change and sell the software, provided the copyright notice travels with it.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Use, copy, change, sell"
+     },
+     {
+      "icon": "seal",
+      "label": "Keep the notice"
+     },
+     {
+      "icon": "check",
+      "label": "All three programs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A brain decides, several times a second",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two kinds of brain",
+    "caption": "A brain decides where its tank drives and shoots; the rules are hand-written with about three hundred dials, the nets are learned.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Drive, shoot, launch"
+     },
+     {
+      "icon": "gear",
+      "label": "The rules: written"
+     },
+     {
+      "icon": "list",
+      "label": "About 300 dials"
+     },
+     {
+      "icon": "net",
+      "label": "The nets: learned"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 2.** **Neural network.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A neural network",
+    "caption": "Each unit adds its inputs times learned weights and squashes the sum; training finds the weights.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Inputs times weights"
+     },
+     {
+      "icon": "wave",
+      "label": "A squashing curve"
+     },
+     {
+      "icon": "net",
+      "label": "Layers stacked"
+     },
+     {
+      "icon": "target",
+      "label": "Training finds weights"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The project's question is how to make these",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Better without guessing",
+    "caption": "Ten computers compare a changed brain with today's on the same seeds, and accept it only beyond two standard errors.",
+    "panels": [
+     {
+      "icon": "server",
+      "label": "Ten computers"
+     },
+     {
+      "icon": "dice",
+      "label": "The same seeds"
+     },
+     {
+      "icon": "scale",
+      "label": "Changed against today's"
+     },
+     {
+      "icon": "check",
+      "label": "Beyond two errors"
+     },
+     {
+      "icon": "gpu",
+      "label": "Three graphics cards"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 3.** **Standard error.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The standard error",
+    "caption": "Two standard errors either side of an average cover the true value about 95 times in 100.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "An average wobbles"
+     },
+     {
+      "icon": "scale",
+      "label": "Two errors each side"
+     },
+     {
+      "icon": "check",
+      "label": "95 times in 100"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A system like this produces numbers faster",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Can a person watch?",
+    "caption": "Can a person watch the brains learn? Since 4 November, yes: in a film, a page in orrery, and this report.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Too many numbers"
+     },
+     {
+      "icon": "film",
+      "label": "A film"
+     },
+     {
+      "icon": "laptop",
+      "label": "A page in orrery"
+     },
+     {
+      "icon": "document",
+      "label": "This report"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**treadcore**, the game, in Rust.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "treadcore, the game",
+    "caption": "The game is deterministic: the same seed and brains play the same match, which makes fair comparisons possible.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "The game, in Rust"
+     },
+     {
+      "icon": "dice",
+      "label": "Same seed, same match"
+     },
+     {
+      "icon": "scale",
+      "label": "Fair comparisons"
+     },
+     {
+      "icon": "list",
+      "label": "Brains, gauntlets, census"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**orrery**, the console, in Rust",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "orrery, the console",
+    "caption": "Orrery draws its own window, keeps the fleet's queue, plans each minute, and shows the results.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "Its own window"
+     },
+     {
+      "icon": "queue",
+      "label": "A queue of jobs"
+     },
+     {
+      "icon": "clock",
+      "label": "Plans each minute"
+     },
+     {
+      "icon": "chart",
+      "label": "Shows the results"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**crucible**, the GPU trainer, in CUDA",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "crucible, the GPU trainer",
+    "caption": "Each graphics card runs an island of networks that duel, the winners breeding, and the best of all becomes a milestone.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "An island a card"
+     },
+     {
+      "icon": "tank",
+      "label": "Networks duel"
+     },
+     {
+      "icon": "dna",
+      "label": "Winners breed"
+     },
+     {
+      "icon": "trophy",
+      "label": "Best: a milestone"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 4.** **Determinism.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Determinism",
+    "caption": "Every random choice comes from a seeded generator, so two runs with the same inputs give the same bytes, proved by SHA-256.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Seeded random choices"
+     },
+     {
+      "icon": "clock",
+      "label": "No clock, no timing"
+     },
+     {
+      "icon": "check",
+      "label": "The same bytes"
+     },
+     {
+      "icon": "lock",
+      "label": "Proved by SHA-256"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 5.** **CUDA.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "CUDA",
+    "caption": "Crucible plays one duel per core, so a card plays tens of thousands of duels at once.",
+    "panels": [
+     {
+      "icon": "gpu",
+      "label": "Thousands of cores"
+     },
+     {
+      "icon": "tank",
+      "label": "One duel a core"
+     },
+     {
+      "icon": "star",
+      "label": "Tens of thousands"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The design keeps one rule throughout",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One rule throughout",
+    "caption": "Nothing changes how a brain plays until a measurement says it is not worse; the pictures decide nothing.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Measure first"
+     },
+     {
+      "icon": "shield",
+      "label": "Not worse? Then change"
+     },
+     {
+      "icon": "camera",
+      "label": "Pictures decide nothing"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 6.** **The odds, by Lanchester's square law.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Lanchester: strength as square",
+    "caption": "By the square law, a side's strength grows with the square of its numbers: three tanks beat two by much more than three to two.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "three tanks",
+      "value": 9,
+      "note": "3 squared"
+     },
+     {
+      "label": "two tanks",
+      "value": 4,
+      "note": "2 squared"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The nets read 160 numbers a decision",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The nets: 160 in, 7 out",
+    "caption": "The nets read 160 numbers a decision and answer in seven heads, trained by evolution strategies or by imitation.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "160 numbers in"
+     },
+     {
+      "icon": "map",
+      "label": "Compass: 8 sectors"
+     },
+     {
+      "icon": "net",
+      "label": "Seven heads out"
+     },
+     {
+      "icon": "dna",
+      "label": "Evolved or imitated"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Between the two sit the **styles**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Seventeen styles",
+    "caption": "Seventeen styles sit between the two: the Scholar imitates the rules; the Duelist and the Gladiator drive with a champion behind a gate.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "17 ways to play"
+     },
+     {
+      "icon": "book",
+      "label": "6: the Scholar"
+     },
+     {
+      "icon": "crown",
+      "label": "7: the Duelist"
+     },
+     {
+      "icon": "trophy",
+      "label": "17: the Gladiator"
+     },
+     {
+      "icon": "lock",
+      "label": "Behind a gate"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 7.** **A hybrid's gate.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A hybrid's gate",
+    "caption": "Below zero confidence the tank does what the rules say; above, the rules' answer plus the network's correction.",
+    "panels": [
+     {
+      "icon": "lock",
+      "label": "Shut: the rules"
+     },
+     {
+      "icon": "key",
+      "label": "Open: rules plus net"
+     },
+     {
+      "icon": "check",
+      "label": "Starts as good"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 8.** **Why paired.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why paired",
+    "caption": "On the same seed, two brains differ mostly by skill, so a paired census needs far fewer games.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Other seeds: luck"
+     },
+     {
+      "icon": "scale",
+      "label": "Same seed: skill"
+     },
+     {
+      "icon": "chart",
+      "label": "Smaller variance"
+     },
+     {
+      "icon": "check",
+      "label": "Fewer games"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The project writes down the rule that",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The rule comes first",
+    "caption": "The rule is written before the census; inside two standard errors is noise; a new default must also hold the nine families.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Rule written first"
+     },
+     {
+      "icon": "scale",
+      "label": "Inside two: noise"
+     },
+     {
+      "icon": "list",
+      "label": "Nine families"
+     },
+     {
+      "icon": "shield",
+      "label": "Each has a floor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The trade guard** holds a candidate",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The trade guard",
+    "caption": "A candidate that wins by building less, or laying less road, than a tenth of the other teams' own is held.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "Scores more"
+     },
+     {
+      "icon": "cross",
+      "label": "But builds less"
+     },
+     {
+      "icon": "scale",
+      "label": "A tenth of theirs"
+     },
+     {
+      "icon": "shield",
+      "label": "Held"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**The gauntlet guard** (section 143, today)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The gauntlet guard",
+    "caption": "Each candidate is read on all 22 gauntlets with its own dials, held under any floor, and read again before the commit.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "22 gauntlets"
+     },
+     {
+      "icon": "gear",
+      "label": "Its own dials"
+     },
+     {
+      "icon": "cross",
+      "label": "Under a floor: held"
+     },
+     {
+      "icon": "check",
+      "label": "Read again"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 9.** **Gauntlet.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A gauntlet",
+    "caption": "A gauntlet is one plain decision, played on the same 200 seeds by every brain, its share passed compared with a floor.",
+    "panels": [
+     {
+      "icon": "target",
+      "label": "In reach: fire"
+     },
+     {
+      "icon": "lightning",
+      "label": "Shell coming: move"
+     },
+     {
+      "icon": "shield",
+      "label": "Hostile, not neutral"
+     },
+     {
+      "icon": "dice",
+      "label": "200 seeds"
+     },
+     {
+      "icon": "flag",
+      "label": "Share against floor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The floors themselves were reset today",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Floors at today's success",
+    "caption": "Each floor is the rules' share on 200 seeds less two standard errors, rounded down to the twentieth, and never lowered.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Rules' share"
+     },
+     {
+      "icon": "arrow",
+      "label": "Less two errors"
+     },
+     {
+      "icon": "list",
+      "label": "Down to twentieths"
+     },
+     {
+      "icon": "lock",
+      "label": "Never lowered"
+     },
+     {
+      "icon": "star",
+      "label": "Above all: forward"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 10.** **55-48-48-4, tanh.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Where the 5,236 weights sit",
+    "caption": "55 numbers in, two layers of 48, 4 out: 5,236 weights in all, counting each unit's bias.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "into layer one",
+      "value": 2688
+     },
+     {
+      "label": "into layer two",
+      "value": 2352
+     },
+     {
+      "label": "into the outputs",
+      "value": 196
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "tanh squashes every sum",
+    "caption": "Every unit uses tanh, which maps any sum into minus one to one; large sums sit near the ends, saturated.",
+    "x_label": "the sum",
+    "y_label": "tanh",
+    "series": [
+     {
+      "label": "tanh",
+      "points": [
+       [
+        -4.0,
+        -0.999
+       ],
+       [
+        -3.5,
+        -0.998
+       ],
+       [
+        -3.0,
+        -0.995
+       ],
+       [
+        -2.5,
+        -0.987
+       ],
+       [
+        -2.0,
+        -0.964
+       ],
+       [
+        -1.5,
+        -0.905
+       ],
+       [
+        -1.0,
+        -0.762
+       ],
+       [
+        -0.5,
+        -0.462
+       ],
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.5,
+        0.462
+       ],
+       [
+        1.0,
+        0.762
+       ],
+       [
+        1.5,
+        0.905
+       ],
+       [
+        2.0,
+        0.964
+       ],
+       [
+        2.5,
+        0.987
+       ],
+       [
+        3.0,
+        0.995
+       ],
+       [
+        3.5,
+        0.998
+       ],
+       [
+        4.0,
+        0.999
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A champion the ladder judges better than",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What follows a milestone",
+    "caption": "A milestone is bridged into the game, filmed every five, and used by the clone stage, whose first round did not ship.",
+    "panels": [
+     {
+      "icon": "trophy",
+      "label": "Fifteen milestones"
+     },
+     {
+      "icon": "crown",
+      "label": "Bridge: Gladiator"
+     },
+     {
+      "icon": "film",
+      "label": "Montage: every five"
+     },
+     {
+      "icon": "robot",
+      "label": "Clone: imitate"
+     },
+     {
+      "icon": "cross",
+      "label": "Round one: not shipped"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 11.** **Behavior cloning.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Behavior cloning",
+    "caption": "A network learns to copy an expert from recordings; it drifts where the expert never went.",
+    "panels": [
+     {
+      "icon": "film",
+      "label": "Record the expert"
+     },
+     {
+      "icon": "list",
+      "label": "Label each choice"
+     },
+     {
+      "icon": "brain",
+      "label": "Learn to copy"
+     },
+     {
+      "icon": "map",
+      "label": "Drift: unseen places"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 12.** **A shard.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A shard",
+    "caption": "A shard is one file of recorded samples, named by its first seed: a 16-byte header, then fixed-size records.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "One file of samples"
+     },
+     {
+      "icon": "key",
+      "label": "Named by first seed"
+     },
+     {
+      "icon": "list",
+      "label": "A 16-byte header"
+     },
+     {
+      "icon": "box",
+      "label": "Fixed-size records"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The redesign rests on determinism.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A recipe, proved",
+    "caption": "A recipe keeps the build, the seeds and every shard's hash, and is proved by making one shard again before any is deleted.",
+    "panels": [
+     {
+      "icon": "dna",
+      "label": "Build and seeds"
+     },
+     {
+      "icon": "key",
+      "label": "Every shard's hash"
+     },
+     {
+      "icon": "loop",
+      "label": "Remake one, compare"
+     },
+     {
+      "icon": "check",
+      "label": "Then delete"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Builds of the game are **pruned**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four rules for recordings",
+    "caption": "Recordings are dropped by default, swept every six hours, remade by a reader, and builds are pruned when main moves.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Dropped by default"
+     },
+     {
+      "icon": "clock",
+      "label": "Sweep every 6 h"
+     },
+     {
+      "icon": "search",
+      "label": "A reader remakes"
+     },
+     {
+      "icon": "wrench",
+      "label": "Builds pruned"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The result: calber's fleet folder went from",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "calber, before and after",
+    "caption": "Calber's fleet folder went from 114.5 GB to 6.5 GB; 87.5 GB of recordings dropped, and 45.3 GB of builds pruned.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Before:\n114.5 GB"
+     },
+     {
+      "icon": "check",
+      "label": "After:\n6.5 GB"
+     },
+     {
+      "icon": "cross",
+      "label": "Dropped:\n87.5 GB"
+     },
+     {
+      "icon": "wrench",
+      "label": "Builds:\n45.3 GB"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 13.** **Controlled comparison.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A controlled comparison",
+    "caption": "The film holds the arena, the start, the opponents and their dice fixed, so a difference is the champion's doing.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "Same arena"
+     },
+     {
+      "icon": "flag",
+      "label": "Same start"
+     },
+     {
+      "icon": "dice",
+      "label": "Same opponents"
+     },
+     {
+      "icon": "trophy",
+      "label": "Only the champion"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The camera follows the duel the champion",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "How a clip is cut",
+    "caption": "The camera follows the best win and cuts each kill shot and pillbox fight from one second before to half a second after.",
+    "panels": [
+     {
+      "icon": "camera",
+      "label": "Follow the best win"
+     },
+     {
+      "icon": "target",
+      "label": "Kill shots, fights"
+     },
+     {
+      "icon": "clock",
+      "label": "1.5 s a clip"
+     },
+     {
+      "icon": "film",
+      "label": "Real speed"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Between the chapters",
+    "caption": "Between chapters, orrery's own pages tell the story: the flowchart, the Growth page with the generation marked, and its facts.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "The flowchart"
+     },
+     {
+      "icon": "graph",
+      "label": "The Growth page"
+     },
+     {
+      "icon": "list",
+      "label": "Facts in large type"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 14.** **A pre-blended fade.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A pre-blended fade",
+    "caption": "Over a field of one color, each ghost is painted already mixed with the grass at 36%, which costs nothing extra.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Blending costs"
+     },
+     {
+      "icon": "map",
+      "label": "One-color field"
+     },
+     {
+      "icon": "star",
+      "label": "Mixed in advance"
+     },
+     {
+      "icon": "check",
+      "label": "Costs nothing"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Two smaller changes came from looking at",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The camera frames the fight",
+    "caption": "The camera aims a third of the way toward a living foe within 16 tiles, and may look six tiles past a wall.",
+    "panels": [
+     {
+      "icon": "camera",
+      "label": "A third toward foe"
+     },
+     {
+      "icon": "target",
+      "label": "Foe within 16 tiles"
+     },
+     {
+      "icon": "eye",
+      "label": "Six past a wall"
+     },
+     {
+      "icon": "cross",
+      "label": "Before: under captions"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The champion's network is drawn in three",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The four corners",
+    "caption": "The network is drawn in three corners of every clip frame, and the generation in the fourth.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Inputs, top left"
+     },
+     {
+      "icon": "net",
+      "label": "Transform, bottom left"
+     },
+     {
+      "icon": "wave",
+      "label": "Decisions, bottom right"
+     },
+     {
+      "icon": "flag",
+      "label": "Generation, top right"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 15.** **The forward pass.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The forward pass",
+    "caption": "Each unit multiplies its inputs by weights, adds a bias and takes tanh; three layers turn 55 inputs into 4 outputs.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Inputs times weights"
+     },
+     {
+      "icon": "plug",
+      "label": "Add a bias"
+     },
+     {
+      "icon": "wave",
+      "label": "Take tanh"
+     },
+     {
+      "icon": "loop",
+      "label": "Three layers"
+     },
+     {
+      "icon": "check",
+      "label": "Anyone can repeat"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The lines in the transform are the strongest",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Currents drawn each step",
+    "caption": "The 28 strongest currents from the first layer to the second and the 14 strongest into the outputs are drawn.",
+    "unit": "lines",
+    "bars": [
+     {
+      "label": "layer one to two",
+      "value": 28
+     },
+     {
+      "label": "layer two to outputs",
+      "value": 14
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A current",
+    "caption": "A current is a weight times the activity of the unit it starts from, brighter for stronger: which paths carried the decision.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Weight times activity"
+     },
+     {
+      "icon": "star",
+      "label": "Brighter: stronger"
+     },
+     {
+      "icon": "arrow",
+      "label": "The paths it took"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 16.** **Attribution, and its limits.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Attribution's limits",
+    "caption": "Weight times activation is a first-order share; it ignores the squashing curve and how paths combine.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Weight times activation"
+     },
+     {
+      "icon": "cross",
+      "label": "Ignores the curve"
+     },
+     {
+      "icon": "net",
+      "label": "Ignores combining"
+     },
+     {
+      "icon": "eye",
+      "label": "A guide, not proof"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Older champions are drawn too.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Older, smaller networks",
+    "caption": "Older champions are widened into the new shape as crucible does, every new weight zero, so their answers are unchanged.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "A smaller old net"
+     },
+     {
+      "icon": "arrow",
+      "label": "Widened, as crucible"
+     },
+     {
+      "icon": "lock",
+      "label": "New weights zero"
+     },
+     {
+      "icon": "check",
+      "label": "Same answers"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 17.** **Spectrogram.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Spectrogram",
+    "caption": "In sound, frequency against time, brightness for loudness; the name is borrowed for any channels against time.",
+    "panels": [
+     {
+      "icon": "speaker",
+      "label": "Sound: frequency, time"
+     },
+     {
+      "icon": "list",
+      "label": "Channels against time"
+     },
+     {
+      "icon": "chart",
+      "label": "Orrery's Spectrum too"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "0:19 Generation 200 (M0001)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The chapter list",
+    "caption": "The output's text gives a time for every chapter: the title, how to read it, the flowchart, twelve generations, and the duels.",
+    "panels": [
+     {
+      "icon": "seal",
+      "label": "0:00 Title"
+     },
+     {
+      "icon": "eye",
+      "label": "0:03 How to read"
+     },
+     {
+      "icon": "map",
+      "label": "0:09 Flowchart"
+     },
+     {
+      "icon": "film",
+      "label": "0:19: 12 chapters"
+     },
+     {
+      "icon": "chart",
+      "label": "1:33 The duels"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Since the evening of 4 November the finished films",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Results, Videos",
+    "caption": "Each film in the output folder is a row with its date, length, size, chapters and generations, and the lines to paste.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "A row a film"
+     },
+     {
+      "icon": "clock",
+      "label": "Date, length, size"
+     },
+     {
+      "icon": "document",
+      "label": "Lines to paste"
+     },
+     {
+      "icon": "film",
+      "label": "Open: its player"
+     },
+     {
+      "icon": "search",
+      "label": "Show: the file"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Never plays, never moves",
+    "caption": "The page never plays or moves a file itself, and passes only a plain file name to the command behind its buttons.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Never plays itself"
+     },
+     {
+      "icon": "lock",
+      "label": "Plain file name"
+     },
+     {
+      "icon": "terminal",
+      "label": "A shell behind it"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A recording of the game itself (Section IV)",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Not yet in the game",
+    "caption": "A recording of the game does not carry these overlays: the game's nets are a different network, and its window draws none.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "No overlays recorded"
+     },
+     {
+      "icon": "net",
+      "label": "A different network"
+     },
+     {
+      "icon": "cross",
+      "label": "None in the window"
+     },
+     {
+      "icon": "list",
+      "label": "Listed in Section IX"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 18.** **Immediate-mode interface.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Immediate mode",
+    "caption": "The program draws the whole screen from its data every frame: simple, never stale, and well under a millisecond here.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "No widget tree"
+     },
+     {
+      "icon": "loop",
+      "label": "Redrawn from data"
+     },
+     {
+      "icon": "check",
+      "label": "Never stale"
+     },
+     {
+      "icon": "clock",
+      "label": "Under a millisecond"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 19.** **Why look inside at all.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why look inside",
+    "caption": "A census says whether a brain is better, not why; these views suggest where to look, and only a census proves.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Census: better?"
+     },
+     {
+      "icon": "eye",
+      "label": "Views: where to look"
+     },
+     {
+      "icon": "check",
+      "label": "Only a census proves"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 20.** **A terrain from scattered reads.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A terrain from reads",
+    "caption": "Each census read is a point; kernel regression draws a surface through them, nearer reads weighing more.",
+    "panels": [
+     {
+      "icon": "pin",
+      "label": "A read: two dials"
+     },
+     {
+      "icon": "chart",
+      "label": "Kernel regression"
+     },
+     {
+      "icon": "scale",
+      "label": "Nearer weighs more"
+     },
+     {
+      "icon": "search",
+      "label": "Few reads: shrunk"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 21.** **Singular values and stable rank.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Stable rank of a champion",
+    "caption": "The stable rank counts the directions a matrix really uses: about 10 of 48 for today's champions.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "directions used",
+      "value": 10,
+      "note": "about"
+     },
+     {
+      "label": "units in the layer",
+      "value": 48
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 22.** **A fleet certificate authority.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A fleet authority",
+    "caption": "The console signs each machine's key with its own authority, so machines and console prove who they are without passwords.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "The console signs"
+     },
+     {
+      "icon": "server",
+      "label": "Machines prove who"
+     },
+     {
+      "icon": "lock",
+      "label": "No passwords"
+     },
+     {
+      "icon": "terminal",
+      "label": "As SSH certificates"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Note 23.** **Autopilot.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Autopilot",
+    "caption": "The O key hands the player's tank to the same rules that drive the bots, with the player's goal.",
+    "panels": [
+     {
+      "icon": "key",
+      "label": "The O key"
+     },
+     {
+      "icon": "gear",
+      "label": "The same rules"
+     },
+     {
+      "icon": "target",
+      "label": "The player's goal"
+     },
+     {
+      "icon": "people",
+      "label": "Explains itself"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The game's window does not yet draw the mind",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Words instead of corners",
+    "caption": "The game does not yet draw a net's mind; the rules explain themselves in words on the coordination screen instead.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "No net overlay yet"
+     },
+     {
+      "icon": "people",
+      "label": "Coordination screen"
+     },
+     {
+      "icon": "list",
+      "label": "The rules, in words"
+     },
+     {
+      "icon": "film",
+      "label": "The corners' counterpart"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The pictures do not replace the measurements.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Pictures, then measurements",
+    "caption": "Of nine changes, two fell short, caught by a rule written before the run; the pictures show where to look next.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Nine changes"
+     },
+     {
+      "icon": "cross",
+      "label": "Two fell short"
+     },
+     {
+      "icon": "document",
+      "label": "Caught by a rule"
+     },
+     {
+      "icon": "eye",
+      "label": "Where to look next"
+     },
+     {
+      "icon": "clock",
+      "label": "Shown in\n1.5 minutes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A film writes `archive/montages/NNNN/`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What a film writes",
+    "caption": "A film writes its archive folder and an output copy with its text, and the planner makes one every five new milestones.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "The archive folder"
+     },
+     {
+      "icon": "film",
+      "label": "An output copy"
+     },
+     {
+      "icon": "document",
+      "label": "Its text beside it"
+     },
+     {
+      "icon": "clock",
+      "label": "Every five milestones"
+     }
+    ]
+   }
+  ]
+ }
+]
