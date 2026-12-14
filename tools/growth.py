@@ -23,6 +23,16 @@ each part named with what it holds and whether it is rebuilt on demand. A place 
 (tuning.json `size_warn_gb`, 20 by default) is a warning on the page and a flag on the Flags
 page, raised again at each ten gigabytes more, so a disk that keeps filling keeps saying so.
 
+THE MAC'S QUEUE IS TWO PLACES (Paul, 14 December, asked how the limit should be set after 23.8 GB of
+logs past their day were found unpacked: "Yes, both limits"; and "the destination media is compressed
+onto a Blu-ray 25 GB"). One number over the whole queue was wrong whatever it was: the archive only
+grows (0.4 GB a day), so it crossed any limit by itself, and the warning that mattered -- the pack has
+stopped -- could not be told from it. THE WORKING STORE is the queue less archive/: it stays level
+while the nightly pack works, and over `work_warn_gb` (20) it is red and flagged. THE ARCHIVE is
+measured by the disc: when the packs not yet burned no longer fit one (fleet-archive.py `disc`; 23 GB,
+tuning.json `disc_gb`), the page and one flag a disc name the packs to burn, and `fleet-archive.py
+QUEUE burned FIRST LAST` begins the count again. Every other place keeps `size_warn_gb`.
+
 THE PURGE. `purge` LISTS; `purge --do` REMOVES. Three things go, and only these:
     old commit builds on every machine (QUEUE/c/SHORT: a checkout and its binaries, about 250 MB
         each), except the fleet's current commit, any commit a queued or running job names, and
@@ -41,6 +51,20 @@ queue: "the queue is too big ... is it all needed right now?"; then "Pack all bu
 by the keeper"). Nothing reads a game log past a day: the ledger, the terrain, the temperament and the
 seed reads take pooled.txt and the weights; the logs serve the live work of hours -- held-out pieces
 merged, a candidate's side reads, a training round's judge.
+A HELD-OUT READ IN PIECES (14 December). Since 5 November a held-out read is four jobs, hNNNN-pI,
+made one census under the read's own id by the planner. Neither was ever packed: a piece's name is
+not a census's (h0802-p3 is not "h and digits"), and the read made of them has no finished job of its
+own to be found in done/. By 14 December they held 23.8 GB of the Mac's 63.2, every byte of it past
+the day. Both are packed now, and by one test: the read is MADE (its folder holds pooled.txt beside a
+run.env that says HOST=pieces) and was made longer ago than the keep, and the planner no longer waits
+on it (plan/state.json held_split), and its side read is kept beside it (sides.json: what the trade
+rule reads of building, road and kills, which only these logs say). A piece whose read was never made -- read ahead of time for a
+trial that was dropped -- keeps its logs: they are all the evidence that read has.
+THE PROOF, THE YARDSTICK, THE BRIDGE (Paul, 14 December, asked of 8.2 GB of them, nearly all past ten
+days: "Pack all three"). Their logs go as a census's do, a day after the job is done. One exception:
+the proof pools every read of one line against one main, for as long as the question stands, and its
+trade rule reads building, road and kills from the logs of the reads in that pool. A proof read in the
+LIVE POOL (plan/state.json proof: jobs, pooled.jobs) keeps its logs, however old.
 NOT PURGED, said rather than done: training recordings (*/shards: recordings.py drops a run's
 shards once nothing reads them, its recipe proved and kept -- not this purge's business), a
 run's results (r*, train-*, gauntlet-*: the reports read their logs), crucible's populations and
@@ -64,6 +88,7 @@ import time
 
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", "ControlPath=~/.ssh/hk-%C", "-o", "ControlPersist=10m", "-o", "ConnectTimeout=8"]
 LIMIT_GB = 20.0
+WORK_GB = 20.0
 KEEP_DAYS = 3
 PACK_KEEP_DAYS = 1
 KEEP_NEWEST_BUILDS = 2
@@ -75,6 +100,9 @@ FIELDS = ["gen", "best", "mean", "yard", "ladder", "exam", "exam_yard", "msteps"
           "fro1", "fro2", "fro3", "near0", "rules", "world", "pill_taken", "pill_killed", "shots", "hit_rate",
           "time", "job", "island", "dims", "gens"]
 CENSUS = re.compile(r"^[wehf]\d+$")
+PIECE = re.compile(r"^(h\d+)-p\d+(r\d+)?$")
+# The line's proof reads, the yardstick's and the bridge censuses (Paul, 14 December: "Pack all three").
+ALSO = re.compile(r"^(pv\d+|rt\d+|bridge-\d+-[sc])$")
 
 
 def load(p, default=None):
@@ -403,6 +431,33 @@ def place_from(name, where, lines, disk, limit):
     return {"place": name, "where": where, "path": home, "bytes": total, "over": total > limit * 1e9, "parts": parts[:12], "disk": disk}
 
 
+def archive_place(q, total, disk):
+    """The archive as a place: over when the packs not yet burned fill a disc (fleet-archive.py disc)."""
+    d = archive_tool().disc(q)
+    home = os.path.join(q, "archive")
+    parts = [{"path": "packs not yet burned (%d)" % len(d["waiting"]), "bytes": d["waiting_bytes"], "what": "game logs past a day, compressed; a disc holds %.1f GB of them" % (d["room"] / 1e9), "rebuilt": False},
+             {"path": "packs burned, still here (%d)" % len(d["burned"]), "bytes": d["burned_bytes"], "what": "on a disc already (BURNED.tsv): a person may take them off the Mac", "rebuilt": False}]
+    for b, p in du_lines(subprocess.run("du -sk %s/* 2>/dev/null" % shlex.quote(home), shell=True, capture_output=True, text=True).stdout):
+        if os.path.basename(p) != "packs" and b >= 50 * 1024 * 1024:
+            parts.append({"path": os.path.basename(p), "bytes": b, "what": "", "rebuilt": False})
+    parts = [x for x in parts if x["bytes"]]
+    out = {"place": "mac", "where": "the archive", "path": home, "bytes": total, "over": bool(d["full"] and d["take"]), "limit_gb": d["disc_bytes"] / 1e9,
+           "parts": parts[:12], "disk": disk}
+    if out["over"]:
+        out["burn"] = [d["take"][0][:8], d["take"][-1][:8], len(d["take"]), d["take_bytes"]]
+    return out
+
+
+def warning_of(p, limit):
+    """A place over its limit, in words: the page's red line and the flag's text begin with these."""
+    if p.get("burn"):
+        first, last, n, b = p["burn"]
+        return "%s: %s holds a full disc of packs not yet burned: burn %s to %s (%d packs, %.1f GB) with every other file in archive/packs, then say so: fleet-archive.py QUEUE burned %s %s" % (
+            p["place"], p["where"], first, last, n, b / 1e9, first, last)
+    big = ", ".join("%s %.1f GB" % (x["path"], x["bytes"] / 1e9) for x in p["parts"][:3])
+    return "%s: %s holds %.1f GB, over the %.0f GB limit%s" % (p["place"], p["where"], p["bytes"] / 1e9, p.get("limit_gb", limit), (": " + big) if big else "")
+
+
 def sizes(q):
     limit = float(tuning(q, "size_warn_gb", LIMIT_GB))
     places = []
@@ -418,6 +473,11 @@ def sizes(q):
         j = os.path.basename(p)
         k = ("crucible segments (x-)" if j.startswith("x-") else "first reads (w)" if re.match(r"w\d", j) else "read-ons (e)" if re.match(r"e\d", j)
              else "held-out reads (h)" if re.match(r"h\d", j) else "families (f)" if re.match(r"f\d", j) else "runs (r)" if re.match(r"r\d", j)
+             # 14 December: every name beginning with p was "builds and promotions". 5.6 GB stood under that
+             # label, and 4.2 GB of it was the proof's reads (pv) and 1.4 GB Parliament Chess (pc): a build's
+             # results are a log. Each is named for what it is.
+             else "the line's proof reads (pv)" if re.match(r"pv\d", j) else "the yardstick's reads (rt)" if re.match(r"rt\d", j)
+             else "bridge censuses (bridge-)" if j.startswith("bridge-") else "Parliament Chess (pc-)" if j.startswith("pc-")
              else "builds and promotions (prep, p)" if j.startswith(("prep-", "p")) else "other")
         kinds[k] = kinds.get(k, 0) + b
     parts = [{"path": "results: " + k, "bytes": b, "what": "the game logs are the bulk; packed before a purge" if k.endswith(("(w)", "(e)", "(h)", "(f)")) else "", "rebuilt": False}
@@ -426,7 +486,14 @@ def sizes(q):
     parts.sort(key=lambda x: -x["bytes"])
     st = os.statvfs(q)
     disk = {"size": st.f_blocks * st.f_frsize, "free": st.f_bavail * st.f_frsize}
-    places.append({"place": "mac", "where": "the queue", "path": q, "bytes": qtotal, "over": qtotal > limit * 1e9, "parts": parts[:12], "disk": disk})
+    # Two places, each with its own limit (see THE MAC'S QUEUE IS TWO PLACES).
+    work = float(tuning(q, "work_warn_gb", WORK_GB))
+    arch = sum(b for b, p in sub if os.path.basename(p) == "archive")
+    wparts = [x for x in parts if x["path"] != "archive"]
+    wtotal = max(0, qtotal - arch)
+    places.append({"place": "mac", "where": "the queue's working store", "path": q, "bytes": wtotal, "over": wtotal > work * 1e9, "limit_gb": work,
+                   "parts": wparts[:12], "disk": disk})
+    places.append(archive_place(q, arch, disk))
     build = os.path.dirname(os.path.dirname(q))
     if os.path.basename(build) == "build":
         bb = du_lines(subprocess.run(["du", "-sk", build], capture_output=True, text=True).stdout)
@@ -464,8 +531,7 @@ def sizes(q):
     warnings = []
     for p in places:
         if p.get("over"):
-            big = ", ".join("%s %.1f GB" % (x["path"], x["bytes"] / 1e9) for x in p["parts"][:3])
-            warnings.append("%s: %s holds %.1f GB, over the %.0f GB limit%s" % (p["place"], p["where"], p["bytes"] / 1e9, limit, (": " + big) if big else ""))
+            warnings.append(warning_of(p, limit))
     return {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "limit_gb": limit, "places": places, "warnings": warnings}
 
 
@@ -480,11 +546,15 @@ def raise_flags(q, sz):
         if not p.get("over"):
             continue
         band = int(p["bytes"] / 1e9 // 10 * 10)
-        key = "size:%s:%s:%d" % (p["place"], p["where"], band)
+        # The archive's flag is one a disc, named for the disc's last pack; a place's, one a ten gigabytes.
+        key = "size:%s:%s:%s" % (p["place"], p["where"], p["burn"][1] if p.get("burn") else band)
         if key in keys:
             continue
         fid = "%d-size" % int(time.time() * 1000)
-        text = "%s: %s holds %.1f GB, over the %.0f GB limit; the Growth page lists what a purge would free" % (p["place"], p["where"], p["bytes"] / 1e9, sz["limit_gb"])
+        if p.get("burn"):
+            text = warning_of(p, sz["limit_gb"])
+        else:
+            text = "%s: %s holds %.1f GB, over the %.0f GB limit; the Growth page lists what a purge would free" % (p["place"], p["where"], p["bytes"] / 1e9, p.get("limit_gb", sz["limit_gb"]))
         save(os.path.join(d, fid + ".json"), {"id": fid, "t": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "size", "text": text, "key": key, "ack": None, "progress": False})
         time.sleep(0.002)
 
@@ -533,16 +603,59 @@ REMOTE_LIST = (
 )
 
 
+def made_at(q, hid):
+    """When a held-out read in pieces was made one census: the time of its newest pooled.txt that
+    stands beside a run.env saying HOST=pieces (the planner's merge writes both), or None."""
+    at = None
+    for p in glob.glob(os.path.join(q, "results", hid, "*", "*", "out", hid, "*", "pooled.txt")):
+        try:
+            with open(os.path.join(os.path.dirname(p), "run.env")) as f:
+                if not re.search(r"^HOST='?pieces'?$", f.read(), re.M):
+                    continue
+            # The trade rule judges a candidate by what these logs say of building, road and kills, and
+            # the planner keeps that beside the reading as sides.json. No sides.json, no pack.
+            if not os.path.exists(os.path.join(os.path.dirname(p), "sides.json")):
+                return None
+            at = max(at or 0, os.path.getmtime(p))
+        except OSError:
+            continue
+    return at
+
+
 def plan_purge(q, keep_days, kinds=None):
     keep_c = named_commits(q)
     done = finished(q)
+    state = load(os.path.join(q, "plan", "state.json"), {}) or {}
+    waiting = set(state.get("held_split") or {})
+    proof = state.get("proof") or {}
+    pooled = set(proof.get("jobs") or []) | set((proof.get("pooled") or {}).get("jobs") or [])
+    made = {}
+
+    def made_before(hid, cutoff):
+        if hid in waiting:
+            return False
+        if hid not in made:
+            made[hid] = made_at(q, hid)
+        return made[hid] is not None and made[hid] <= cutoff
     items, kept = [], []
     kinds = kinds or {"logs", "builds", "outs"}
     # The Mac's census logs: finished reads older than the keep.
     cutoff = time.time() - keep_days * 86400
     logs, lbytes = [], 0
     for jid in (os.listdir(os.path.join(q, "results")) if "logs" in kinds else []):
-        if not CENSUS.match(jid) or jid not in done:
+        piece = PIECE.match(jid)
+        if piece:
+            # A piece's logs go once its read is made and a day old; a piece of a read never made keeps them.
+            if jid not in done or not made_before(piece.group(1), cutoff):
+                continue
+        elif ALSO.match(jid):
+            # A proof read the proof still pools keeps its logs: the trade rule reads them.
+            if jid not in done or jid in pooled:
+                continue
+        elif not CENSUS.match(jid):
+            continue
+        elif jid not in done and not (jid[0] == "h" and made_before(jid, cutoff)):
+            # A read made of pieces has no finished job of its own: its made census stands in.
             continue
         d = os.path.join(q, "results", jid)
         try:
@@ -556,7 +669,7 @@ def plan_purge(q, keep_days, kinds=None):
             except OSError:
                 continue
             logs.append(os.path.relpath(f, q))
-    items.append({"place": "mac", "kind": "logs", "what": "game logs of finished census reads older than %d days, packed first; the readings stay" % keep_days,
+    items.append({"place": "mac", "kind": "logs", "what": "game logs of finished reads (census, proof, yardstick, bridge) older than %d days, packed first; the readings stay" % keep_days,
                   "count": len(logs), "bytes": lbytes, "paths": logs})
     # The machines' builds and outputs, and the Mac's own lane.
     targets = [("mac", None)] + machines(q)
@@ -649,6 +762,9 @@ def pack_logs(q, rels):
     home = os.path.join(q, "archive", "packs")
     os.makedirs(home, exist_ok=True)
     limit = fa.DISC_BYTES["bd25"]
+    # What is packed is counted as it goes (fleet-archive.py, WHAT WAS PLAYED): bytes an earlier log had are a copy.
+    counting = hasattr(fa, "count_log")
+    seen = {k[1] for k in have.values()} if counting else set()
     i = 0
     while i < len(todo):
         nums = [int(f[5:8]) for f in os.listdir(home) if f.startswith("PACK-") and f.endswith(".tar.xz")]
@@ -656,6 +772,7 @@ def pack_logs(q, rels):
         path = os.path.join(home, name)
         tmp = path + ".part"
         rows = {}
+        tally = {}
         with lzma.open(tmp, "wb", preset=1) as xz, tarfile.open(fileobj=xz, mode="w") as tar:
             while i < len(todo) and os.path.getsize(tmp) < limit * 0.95:
                 rel = todo[i]
@@ -670,6 +787,16 @@ def pack_logs(q, rels):
                 ti.size = len(data)
                 rows[rel] = (hashlib.sha256(data).hexdigest(), len(data))
                 tar.addfile(ti, io.BytesIO(data))
+                if counting and fa.is_game_log(rel.replace(os.sep, "/")):
+                    t = tally.setdefault(fa.count_kind(rel), [0] * 6)
+                    if rows[rel][0] in seen:
+                        t[5] += 1
+                    else:
+                        seen.add(rows[rel][0])
+                        got = fa.count_log(data)
+                        t[0] += 1
+                        for k in range(4):
+                            t[1 + k] += got[k]
         # READ BACK BEFORE ANYTHING IS REMOVED: every member's bytes against the row written for it.
         ok = set()
         with tarfile.open(tmp, "r:xz") as tar:
@@ -684,8 +811,16 @@ def pack_logs(q, rels):
         os.replace(tmp, path)
         with open(mpath, "a") as m:
             m.writelines("%s\t%s\t%d\t%s\n" % (name, rows[rel][0], rows[rel][1], rel) for rel in rows)
+        if counting:
+            fa.write_counts(q, name, tally)
         held += sorted(ok)
         print("%s: %d logs, %.0f MB on disc, %d read back whole" % (name, len(rows), os.path.getsize(path) / 1e6, len(ok)))
+    # The folder stays ready to burn: its documentation, PACKS.sha256 and CONTENTS.txt (fleet-archive.py kit).
+    if todo and hasattr(fa, "kit"):
+        try:
+            fa.kit(q, quiet=True)
+        except (OSError, SystemExit) as e:
+            print("the archive's kit was not refreshed: %s" % e)
     return held
 
 

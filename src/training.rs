@@ -1168,6 +1168,25 @@ pub fn machine_buttons(ui: &mut Ui, right: i32, y: i32, r: &Roster, armed: &mut 
         if button(ui, 70, "Add") {
             ask = Some(format!("machine {} add", r.name));
         }
+        // FORGET (Paul, 14 December: "I need a way to unenroll a machine from the fleet and the
+        // machines page"). A removed machine stays on the bench so that Add brings it back, and a
+        // name that was never a machine stayed there for good: xianjiang and pukuki, two
+        // misspellings, each with a build queued for it that could never run. Forget takes a
+        // benched name off every record (the bench, its probe, its storage and its lanes) and stops
+        // what is queued for it alone. Asked twice, as every press that cannot be undone from here.
+        if r.bench {
+            let key = format!("forget {}", r.name);
+            let is_armed = armed.as_deref() == Some(key.as_str());
+            let label = if is_armed { "Press: off every record" } else { "Forget" };
+            if button(ui, (F8X13.measure(label) as i32 + 20).max(70), label) {
+                if is_armed {
+                    ask = Some(format!("forget {}", r.name));
+                    *armed = None;
+                } else {
+                    *armed = Some(key);
+                }
+            }
+        }
     } else {
         // Its own key in `armed`, so a Remove pressed once is not a Stop now pressed once.
         let remove_key = format!("remove {}", r.name);
@@ -1293,7 +1312,7 @@ pub fn roster_line(r: &Roster) -> String {
         "idle" => "Idle: nothing queued it can start".to_string(),
         "cannot be reached" => "Cannot be reached: its lane waits, and takes work when it answers".to_string(),
         "no keeper" => "Ready: waits for Resume the queue".to_string(),
-        _ if r.bench => "Removed: Add brings it back with its old settings".to_string(),
+        _ if r.bench => "Removed: Add brings it back with its old settings; Forget takes it off every record".to_string(),
         _ => "Not in the queue: Add gives it a lane".to_string(),
     }
 }
@@ -3131,11 +3150,56 @@ mod tests {
         assert!(roster_line(&after).starts_with("Restarting after its job in hand: weights: read on"));
         assert!(roster_line(&r("no keeper", false)).contains("Resume the queue"));
         assert!(roster_line(&r("not in the queue", true)).contains("Add"));
+        assert!(roster_line(&r("not in the queue", true)).contains("Forget"));
         assert!(roster_line(&r("not in the queue", false)).contains("Add"));
+        assert!(!roster_line(&r("not in the queue", false)).contains("Forget"));
         assert_eq!(display("mac"), "This Mac");
     }
 
     use super::*;
+
+    /// One click, pressed and let go in a frame, on a machine's buttons drawn right to left from x 600.
+    fn click_buttons(r: &Roster, armed: &mut Option<String>, x: i32, y: i32) -> (i32, Option<String>) {
+        use crate::surface::{Button, Input};
+        let events = [Input::Button { x, y, button: Button::Left, down: true }, Input::Button { x, y, button: Button::Left, down: false }];
+        let mut px = vec![0u8; 700 * 60 * 4];
+        let mut c = crate::draw::Canvas::new(&mut px, 700, 60);
+        let mut us = crate::ui::UiState::default();
+        let mut ui = Ui::begin(&mut c, crate::draw::LIGHT, &events, &mut us);
+        machine_buttons(&mut ui, 600, 10, r, armed)
+    }
+
+    /// 14 December: xianjiang and pukuki, two misspelled names, stood on the bench with no way off it.
+    #[test]
+    fn a_benched_machine_can_be_forgotten_and_it_is_asked_twice() {
+        let bench = Roster { name: "pukuki".to_string(), state: "not in the queue".to_string(), bench: true, ..Roster::default() };
+        let mut armed = None;
+        // Add is the first button from the right, 70 wide; Forget is the next, past the gap.
+        let (_, ask) = click_buttons(&bench, &mut armed, 600 - 35, 20);
+        assert_eq!(ask.as_deref(), Some("machine pukuki add"));
+        let forget_x = 600 - 70 - 6 - 20;
+        let (_, ask) = click_buttons(&bench, &mut armed, forget_x, 20);
+        assert_eq!(ask, None, "the first press only arms it");
+        assert_eq!(armed.as_deref(), Some("forget pukuki"));
+        let (_, ask) = click_buttons(&bench, &mut armed, forget_x, 20);
+        assert_eq!(ask.as_deref(), Some("forget pukuki"), "the second press asks the queue to forget it");
+        assert_eq!(armed, None);
+        // A press elsewhere between the two is not a second press of Forget.
+        let (_, _) = click_buttons(&bench, &mut armed, forget_x, 20);
+        let (_, ask) = click_buttons(&bench, &mut armed, 600 - 35, 20);
+        assert_eq!(ask.as_deref(), Some("machine pukuki add"));
+        // A name that is not on the bench has Add alone; a machine in the queue has neither Add nor Forget.
+        let never = Roster { name: "new".to_string(), state: "not in the queue".to_string(), ..Roster::default() };
+        let (left, _) = click_buttons(&never, &mut None, 0, 0);
+        assert_eq!(left, 600 - 70 - 6, "Add alone");
+        let (left_bench, _) = click_buttons(&bench, &mut None, 0, 0);
+        assert!(left_bench < left, "Forget stands to the left of Add");
+        let joined = Roster { name: "onega".to_string(), state: "idle".to_string(), joined: true, bench: true, ..Roster::default() };
+        for x in (0..600).step_by(4) {
+            let (_, ask) = click_buttons(&joined, &mut Some("forget onega".to_string()), x, 20);
+            assert!(!ask.as_deref().unwrap_or("").starts_with("forget"), "a machine in the queue is never forgotten from here");
+        }
+    }
 
     const DOC: &str = r#"{"fleet":"grove","project":"treadcore",
       "machines":[{"name":"calber","address":"192.168.8.181","roles":["trains on the GPU"],"up":true,"cores":8,"load":4.1,

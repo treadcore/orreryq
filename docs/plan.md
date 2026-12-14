@@ -277,6 +277,15 @@ The card answers, copal-tm is the screen's view, and SK2 is done (4 December).
 - **Q9. crucible's plain `make` fails on every card** at treadcore f45bf75: `PILLBOXES` is used outside the `WORLD` build (`crucible.cu`:1797). No island builds it that way, but `make` with no flags should build or say why. A treadcore pull request.
 - **Q8. treadcore-33's relay:** G37's nightly read (gauntlet-1204-0734) is kept for that session. Give it when that session or Paul asks.
 
+- **14 December: the step-through (the Mac's 63 GB, the flags, the proof, main).** Built, checked and live; every item was Paul's answer to one question. What is still open from it:
+  - **Q10. Paul's commands, not yet confirmed run.** The second pack, for the proof, yardstick and bridge logs (about 8 GB; it clears the "working store over 20 GB" flag): `python3 -I tools/growth.py ~/code/treadcore/build/queue/grove pack-logs`. The misspelled names: `fleet-queue.py QUEUE machine xianjiang remove`, then `forget xianjiang` and `forget pukuki` (or the Forget button, once the app is installed). The archive's kit and its counts: `fleet-archive.py QUEUE kit`, then `fleet-archive.py QUEUE counts` (about a quarter of an hour, four packs at a time). The app, for the Forget button and the Growth page's limits: `make install`, then open Orrery again. Orrery at login, so the keeper starts after a reboot: System Settings, General, Login Items.
+  - **Q11. A disc to burn.** `fleet-archive.py QUEUE disc` says when a disc of packs is full (23 GB) and which packs go on it; burn them with every other file in `archive/packs`, then `fleet-archive.py QUEUE burned FIRST LAST LABEL`. Nothing is removed from the Mac by either.
+  - **Q12. yellowstone runs at 102 s a seed, its twins at 41, and sits at its 85 C limit.** Its fans and heat sink want a look. Until then a read of 240 seeds or more can take it past six hours (a read's limit is twelve since 14 December).
+  - **Q13. macmini's dropped jobs** (five in five days, ssh exit 255, about three minutes lost a day). The cause is not known. The keeper now writes "at the drop:" into the job's log and its `requeued` event; read the next one.
+  - **Q14. What counts as room in the queue.** The planner's `want` counts background reads and builds pinned to machines that cannot run them, so with six machines rested it read "no room" for four days. The families read has its own floor now (`FAMILY_MIN_JOBS`); the count itself is unchanged.
+  - **Q15. The hard-coded `("jaguaribe",)` exception** in the planner's build gate, left as found.
+  - **Q16. The first cause of the six failed "To main" presses of 13 December** is taken to be the six planners removing one another's worktree (the check reproduces it: six askers at once, none lands on the old planner). It was not seen directly: the old `approve` kept no reason. The next failure keeps its own.
+
 ### 3E. calber
 
 - **CB1. After K5:** write the SMART and NVMe readings into `docs/calber-bios-recovery-lab-report.md`.
@@ -312,6 +321,13 @@ The house fit is done (27 November, `tools/hearth-fit.py`: C 6.25 MJ/°C, UA 63 
   - the hearth film leaves out finding counters across the fleet (its report's §III.C);
   - the regulation film predates its report's last corrections (that report's §XIX says so).
 - **HT8. Full tilt's account leaves out the machines it adds.** On 4 December it put saskatchewan, bosporus and xinanjiang in the queue at 20:08, and its printed account and `plan.json`'s `full.did` named only the two lanes it resumed, so it read as if it had done nothing for them. List every add and wake in `did`.
+- **HT9. The hold's heat capacity for the hours: DECIDED (Paul, 6 December: "yes. move hp.", on option (b)): `hearth.py QUEUE set c 10`, set that evening.** The budget's slope term uses 10 MJ/°C; the rise's bound against a warming probe keeps the fit's C; `set c unknown` returns to the fit's. Proved in `tools/hearth-hold-check.py` (three new claims, 67 in all). Watch the next days for overshoot: a larger C answers the room's slope harder. *The Soak* (6 December, `docs/hearth-soak-lab-report.md`) read full tilt's hot night, last night's cut to 360 W and this morning's climb.
+  - The daily fit's C, 6.85 MJ/°C, is scored ten minutes ahead. Scored 1 to 12 hours ahead, with UA, P0 and the sun kept, one store gives 12.3 MJ/°C (13.2 on the whole record); last night by hand gives 11.6 to 12.2 (τ 50.5 h).
+  - Two stores (the room 11.3, the walls 59 to 163 MJ/°C, H 336 W/°C; τ 7.5 h and 15 to 37 days) predict the held-out night and morning to 0.13 °C rms, against 0.87.
+  - The choices (report §VIII): (a) keep 6.85; (b) the slope term's C about 10, the best at one to three hours; (c) 12.3 to 13.2; or two stores in the hold, claims first (HT5). Also a morning P0: the morning needed about 270 W more than the balance counts.
+  - Still open: two stores in the hold (claims first, HT5), the weather lag's τ, and a morning P0.
+- **HT11. `tools/hearth-check.sh` fails on the committed code:** `KeyError: 'outside.ksea.c'` at its line 228. The ladder's proof still expects SeaTac's probe; the default station has been Boeing Field (KBFI) since 27 November. Found 6 December; not caused by `set c`.
+- **HT10. Indented equations run together on the pages.** `tools/report/md.py` keeps fenced blocks only, so the 4-space blocks of `docs/hearth-house-lab-report.md` (sections II and XII) render as one paragraph each. Fence them, as *The Soak* does, and rebuild.
 - **HT7. saskatchewan's radbeeper:** built with the minus-nought fix on 17 November; whether the service was restarted is not confirmed. Not urgent: `hearth-house.py` discards those readings.
 - **Known limit, not a task:** the fleet cannot hold 80 °F below about 6 °C outside.
 
@@ -381,6 +397,7 @@ When Sections 3A and 3B are done, or at G1, whichever comes first:
 - **D4:** the heads' temperatures 1 to 16, from 4; E2's ranges moderate.
 - **D5:** boburner for the ATTEND trial, and "Start now".
 - **The ATTEND trial stays on boburner** ("Keep it on boburner"). The saskatchewan lane is added on top of calber and boburner, never in their place ("Add it, keep calber + boburner").
+- **14 December, the archive and the queue (each asked once):** pieces of held-out reads, proof, yardstick and bridge logs are all packed after a day; every pack is kept, on Blu-ray discs of 25 GB, in a folder that describes itself (`tools/archive-kit`); two limits, 20 GB on the queue's working store and a disc on the archive; `forget NAME` unenrolls a machine; Add refuses a name that never answered, with `add anyway`; a flag when no proof is asked for 6 hours; a failed "To main" keeps its reason and raises a flag; the merge of pieces moves their logs; what was played is tallied as it is packed; a rest by the heat hold raises no stranded flag; a read's limit is 12 hours; Orrery opens at login.
 - **Alpine CUDA mode:** glibc is allowed, the screen is text only while the mode is on (said loudly everywhere), and Ubuntu is the fallback.
 
 ## 8. Not known

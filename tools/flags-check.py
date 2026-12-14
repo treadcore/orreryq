@@ -175,6 +175,28 @@ claim([c[0] for c in ch] == ["boot_entries"], "grown by two with one removable d
 ch, said = boots.changes(old, dict(old, boot_entries="2"))
 claim([c[0] for c in ch] == ["boot_entries"], "two count-only records (an old efibootmgr): the count is all there is, and it is flagged")
 
+# A promotion's values (14 December): closed by the planner's own record of the promotion, and by nothing else.
+q3 = tempfile.mkdtemp(prefix="flags-check-")
+os.makedirs(os.path.join(q3, "plan"))
+write(os.path.join(q3, "config.json"), {"hosts": [{"name": "macmini"}]})
+with open(os.path.join(q3, "keeper.beat"), "w") as f:
+    f.write("x")
+for rid, st in (("r0371", {"status": "self-modified", "confirmed": "2026-12-14T06:00:00", "hosts": {"macmini": "confirmed at d584315"}}),
+                ("r0372", {"status": "self-modified", "hosts": {"macmini": "confirmed at 250a025", "onega": "building 3055f51"}}),
+                ("r0373", {"status": "self-modified", "hosts": {"macmini": "confirmed at 3055f51", "onega": "differs at 3055f51: beta"}})):
+    write(os.path.join(q3, "plan", "runs", rid, "state.json"), st)
+for i, rid in enumerate(("r0371", "r0372", "r0373", "r0399")):
+    write(os.path.join(q3, "flags", "%d-propagated.json" % i), {"id": "%d-propagated" % i, "t": "2026-12-13T12:46:52", "kind": "propagated",
+          "text": "promotion %s: not every machine has its values" % rid, "key": "propagation:%s:on the line at d584315; values confirmed on 2 of 11 machines" % rid,
+          "ack": None, "progress": False})
+doc3 = flags.sweep(q3, do=True)
+over3 = {r["id"]: r["why"] for r in doc3["over"]}
+stand3 = {r["id"]: r["decide"] for r in doc3["standing"]}
+claim("0-propagated" in over3 and "confirmed" in over3["0-propagated"], "a promotion the planner has confirmed: its flag is over, and says when")
+claim("1-propagated" in over3, "a promotion with a machine still building and none at fault: over")
+claim("2-propagated" in stand3 and "onega" in stand3["2-propagated"], "a promotion with a machine that differs stands, and names the machine")
+claim("3-propagated" in stand3, "a promotion with no record stands")
+
 q2, want2 = queue(beating=False)
 doc2 = flags.sweep(q2, do=True)
 claim(not doc2["over"] and not any(acks(q2)[f] for f in want2), "with the keeper's heartbeat an hour old, the sweep closes nothing")

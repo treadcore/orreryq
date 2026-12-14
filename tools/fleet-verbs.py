@@ -255,6 +255,10 @@ def forget(q, argv):
     # ONLY FROM THE BENCH: a machine still in the queue is removed first, so that its job in hand finishes and
     # nothing pinned to it is stranded (Paul, 6 November, of nasser and xinanjiang: "Forget them"). A return is
     # a fresh Join on the Machines screen.
+    # ITS QUEUED JOBS GO WITH IT (14 December). A job that only this machine may take -- its own build,
+    # needs "host:NAME" -- stayed in the queue for a machine that no longer existed, and stood on the
+    # Flags page as stranded: prep-pukuki-3055f51, for a misspelling of pukaki forgotten by nobody
+    # because full tilt kept putting it back. Such jobs go to stopped/, and the answer says how many.
     import json
     name = argv[2] if len(argv) > 2 else ""
     if not name:
@@ -266,6 +270,7 @@ def forget(q, argv):
         print("%s is in the queue: remove it first, then forget it" % name)
         sys.exit(1)
     gone = []
+    lanes = {name} | {h["name"] for h in cfg.get("bench", []) if h.get("lane_of") == name}
 
     def rewrite(file, change):
         f = os.path.join(q.d, file)
@@ -299,11 +304,28 @@ def forget(q, argv):
     rewrite("machines.json", by_key)
     rewrite("storage.json", by_key)
     rewrite("orchestrate.json", fleet)
-    if not gone:
+    stopped = []
+    qd = os.path.join(q.d, "queue")
+    for fn in sorted(os.listdir(qd)) if os.path.isdir(qd) else []:
+        if not fn.endswith(".json"):
+            continue
+        try:
+            j = json.load(open(os.path.join(qd, fn)))
+        except (OSError, ValueError):
+            continue
+        if j.get("needs") in {"host:" + n for n in lanes} or j.get("host") in lanes:
+            os.makedirs(os.path.join(q.d, "stopped"), exist_ok=True)
+            try:
+                os.rename(os.path.join(qd, fn), os.path.join(q.d, "stopped", fn))
+            except OSError:
+                continue
+            stopped.append(j.get("id") or fn)
+    if not gone and not stopped:
         print("%s is in none of the fleet's records" % name)
         sys.exit(1)
-    q.event("machine forgotten", host=name)
-    print("%s forgotten: %s; a return is a fresh Join" % (name, ", ".join(gone)))
+    q.event("machine forgotten", host=name, stopped=stopped)
+    print("%s forgotten: %s%s; a return is a fresh Join" % (name, ", ".join(gone) or "no record held it",
+          "; %d queued job(s) only it could take are stopped (%s)" % (len(stopped), ", ".join(stopped)) if stopped else ""))
     sys.exit(0)
 
 

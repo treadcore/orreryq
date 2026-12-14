@@ -32,6 +32,14 @@ plan/growth.json, plan/boots.json, keeper.json, queue/):
               over when H answers again: a lane of it in the queue written since, in any state but
               "unreachable", or a later packet answered. Out of the queue is NOT over here: a
               machine powered off has left the queue, and that is the flag's own condition;
+  tomain RID  ("To main" failed, with the planner's reason) over when that run is on main; else it
+              stands with the reason
+  proof       over when a proof of that line has been asked or read since, the line no longer stands, or
+              auto mode is off; else it stands with what holds the proof
+  propagated  (a promotion's values not on every machine, tools/plans/treadcore.py) over when the
+              planner's record of that promotion, plan/runs/RID/state.json, says it is confirmed, or
+              names no machine that differs or whose build failed. On 14 December 36 of the 40 open
+              flags were this one, of four promotions, and no rule here could close them;
   watch       over when the keeper asked the planner within the last ten minutes;
   stranded J  STANDS: Resume or Add its machine, cancel it, or acknowledge it on the Flags page
               (which unpins it, Queue.unpin, unless it can run nowhere else: fleet-queue.py's
@@ -170,12 +178,17 @@ def judge(flag, fleet, newest_size):
         return False, "", "island %s is still failing: read its segment logs (logs/x-%s-*.log)" % (subject, subject)
 
     if kind == "size":
-        where = subject
-        still = [w for w in fleet.size_warnings if w.startswith(where + ":")]
+        # A PLACE AND ITS WHERE (14 December). The Mac's queue is two places with a limit each, the
+        # working store and the archive (growth.py): judged by the machine's name alone, the newer of
+        # the two flags closed the other as "superseded", and one warning answered for both.
+        where = "%s: %s" % (subject, parts[2]) if len(parts) > 2 else subject
+        still = [w for w in fleet.size_warnings if w.startswith(where + " ")] if len(parts) > 2 else [w for w in fleet.size_warnings if w.startswith(where + ":")]
         if not still:
             return True, "%s is back under its limit" % where, ""
         if newest_size.get(where) != flag.get("id"):
             return True, "superseded by the newer flag for %s" % where, ""
+        if " burn PACK-" in still[0]:
+            return False, "", "%s (it removes nothing)" % still[0]
         return False, "", "%s -- purge on Results, Growth (two presses), or raise the limit" % still[0]
 
     if kind == "boot":
@@ -209,6 +222,49 @@ def judge(flag, fleet, newest_size):
             return True, "%s answered a later packet" % subject, ""
         return False, "", ("%s was powered off and has not answered since: look at it. A screen standing at the power-off line is a machine that never went down: "
                            "hold its button until it does, then press it (docs/calber-poweroff.md)" % subject)
+
+    if kind == "propagated":
+        st = load(os.path.join(fleet.q, "plan", "runs", subject, "state.json"), None) if subject else None
+        if st is None:
+            return False, "", "promotion %s has no record to read: look at Queue, Runs" % (subject or "?")
+        if st.get("confirmed"):
+            return True, "%s's values were confirmed on every machine that answers, %s" % (subject, st["confirmed"]), ""
+        bad = sorted(n for n, v in (st.get("hosts") or {}).items() if str(v).startswith("differs") or "failed" in str(v))
+        if st.get("hosts") and not bad:
+            return True, "no machine differs from %s now, and no build of it has failed" % subject, ""
+        return False, "", "%s: %s -- a machine that differs has built something else: read its build log (logs/prep-MACHINE-*.log)" % (
+            subject, ", ".join(bad) or "not read yet")
+
+    if kind == "tomain" and subject == "line":
+        # The planner's own "proved past main and did NOT go to main" (14 December): over once that head
+        # is no longer the line's -- it went to main, or the line moved on and waits for its own proof.
+        line = (load(os.path.join(fleet.q, "plan", "state.json"), {}) or {}).get("local_line") or {}
+        head = parts[2] if len(parts) > 2 else ""
+        if not line.get("promotions") or not str(line.get("commit", "")).startswith(head):
+            return True, "the line %s no longer stands: it went to main or was replaced" % head[:7], ""
+        return False, "", "%s -- mend what it names; the planner tries again at the next proof (or: fleet-queue.py QUEUE resolve)" % flag.get("text", "")
+
+    if kind == "tomain":
+        # "To main for RID failed: WHY" (fleet-queue.py approve, 14 December): over once that run is on main.
+        st = load(os.path.join(fleet.q, "plan", "runs", subject, "state.json"), {}) or {}
+        if st.get("status") == "approved":
+            return True, "%s is on main now" % subject, ""
+        return False, "", "%s -- mend what it names, then press To main again (or: fleet-queue.py QUEUE approve %s)" % (flag.get("text", ""), subject)
+
+    if kind == "proof":
+        # The planner's "no proof has been asked" (14 December): over once a proof is asked or read after the
+        # flag, the line it names has gone to main or been replaced, or auto mode is off (a person's choice).
+        st = load(os.path.join(fleet.q, "plan", "state.json"), {}) or {}
+        pf, line = st.get("proof") or {}, st.get("local_line") or {}
+        age = fleet.stamp_age(flag.get("t"))
+        newest = max(pf.get("last_at") or 0, pf.get("asked_at") or 0)
+        if not (load(os.path.join(fleet.q, "config.json"), {}) or {}).get("auto"):
+            return True, "auto mode is off: no proof is asked until a person turns it on", ""
+        if not line.get("promotions") or (subject and not str(line.get("commit", "")).startswith(subject)):
+            return True, "the line %s no longer stands: it went to main or was replaced" % (subject[:7] or "?"), ""
+        if age is not None and newest and fleet.now - newest < age:
+            return True, "a proof of the line %s has been asked since" % subject[:7], ""
+        return False, "", "%s" % flag.get("text", "").split(": ", 1)[-1]
 
     if kind == "watch":
         age = fleet.stamp_age(fleet.keeper.get("last_plan"))
@@ -250,7 +306,8 @@ def sweep(qdir, do=False, now=None):
     newest_size = {}
     for j in open_flags:
         if j.get("kind") == "size":
-            newest_size[j.get("key", "").split(":")[1]] = j.get("id")
+            kp = j.get("key", "").split(":")
+            newest_size["%s: %s" % (kp[1], kp[2]) if len(kp) > 2 else (kp[1] if len(kp) > 1 else "")] = j.get("id")
     over, standing = [], []
     stamp = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(fleet.now))
     for j in open_flags:

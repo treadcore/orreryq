@@ -423,8 +423,14 @@ fn draw_sizes(ui: &mut Ui, at: Rect, doc: &Value, st: &mut State, operator: bool
     ui.c.hline(at.x, at.y - 4, at.w, t.line);
     let sz = doc.get("sizes").filter(|x| !matches!(x, Value::Null));
     let limit = sz.map(|x| n(x, "limit_gb")).filter(|v| *v > 0.0).unwrap_or(20.0);
+    // EACH PLACE HAS ITS OWN LIMIT (14 December). One number was drawn for every place, 40 GB, and it was
+    // a machine's: the Mac's working store is held to 20 GB, and its archive only grows, so its
+    // limit is a disc of packs waiting to be burned. A place that carries a limit is drawn by it.
+    let own: Vec<String> = sz.map(|x| arr(x, "places").iter().filter(|p| n(p, "limit_gb") > 0.0)
+        .map(|p| format!("{} {:.0} GB", s(p, "where"), n(p, "limit_gb"))).collect()).unwrap_or_default();
     let head = match sz {
-        Some(x) => format!("Sizes, measured {}: a place over {:.0} GB is red and raises a flag (Settings, Long run moves the limit)", s(x, "at").replace('T', " "), limit),
+        Some(x) => format!("Sizes, measured {}. Red over its limit, with a flag: a machine {:.0} GB{}",
+                           s(x, "at").replace('T', " "), limit, own.iter().map(|o| format!(", {}", o)).collect::<String>()),
         None => "Sizes: not measured yet (Measure asks every machine over ssh, a minute)".to_string(),
     };
     // The verbs, operators only.
@@ -493,6 +499,8 @@ fn draw_sizes(ui: &mut Ui, at: Rect, doc: &Value, st: &mut State, operator: bool
         let bytes = p.get("bytes").and_then(|b| b.as_num());
         let over = p.get("over").and_then(|o| o.as_bool()).unwrap_or(false);
         let ink = if over { t.alarm } else { t.ink };
+        // The place's own limit where it has one (the header's note).
+        let limit = Some(n(p, "limit_gb")).filter(|v| *v > 0.0).unwrap_or(limit);
         ui.label_in(left.x, y, name_w - 6, &s(p, "place"), &F8X13, ink);
         ui.label_in(left.x + name_w, y, where_w - 6, &s(p, "where"), &F8X13, t.dim);
         let bar = rect(bar_x, y + 2, bar_w, row_h - 5);

@@ -14,7 +14,7 @@ a keeper that keeps it all running, and two ways to stop.
     tools/fleet-queue.py DIR resume          THE QUEUE GOES AGAIN, whatever stopped it: adding is
                                              on, a shutdown's and a stop's switches are off, and
                                              the keeper starts unless it is running
-    tools/fleet-queue.py DIR machine NAME pause|finish|stop|resume|remove|add|restart [now]
+    tools/fleet-queue.py DIR machine NAME pause|finish|stop|resume|remove|add [anyway]|restart [now]
                                              one machine, all its lanes. pause: the job in hand
                                              finishes, nothing new starts. finish: the same, and
                                              when its jobs in hand end it leaves the queue for the
@@ -23,7 +23,9 @@ a keeper that keeps it all running, and two ways to stop.
                                              nothing new starts. resume: it takes work again.
                                              remove: the job in hand goes back on the queue now
                                              and it leaves the queue at once, kept on the bench.
-                                             add: from the bench, or from machines.json
+                                             add: from the bench, or from machines.json; refused
+                                             for a name that has never answered a probe and does
+                                             not answer now (`add anyway` adds it all the same)
     tools/fleet-queue.py DIR assign NAME PROJECT on|off
                                              one machine takes that project's jobs, or does not
     tools/fleet-queue.py DIR project NAME pause|stop|resume
@@ -297,12 +299,14 @@ class Queue:
                 return True
         return False
 
-    def notice(self, kind, text, key=None, progress=False):
+    def notice(self, kind, text, key=None, progress=False, again=False):
         """Raise a flag: something a person (or the agent working with them)
         should look at. One a key: a key already flagged is not raised again.
         flags/SEQ-KIND.json, until acknowledged (ack). A progress record
         (progress=True: a candidate found, say) is news, not a question: it
-        is shown (progress()) and never waits for anyone."""
+        is shown (progress()) and never waits for anyone.
+        again=True: a flag the KEEPER closed by itself (its cause went away) does not hold the key;
+        the same cause come back is flagged again. A person's acknowledgement holds it for good."""
         d = self.p("flags")
         os.makedirs(d, exist_ok=True)
         key = key or "%s:%s" % (kind, text)
@@ -319,7 +323,8 @@ class Queue:
         with self.flag_lock:
             for f in os.listdir(d):
                 try:
-                    if json.load(open(os.path.join(d, f))).get("key") == key:
+                    old = json.load(open(os.path.join(d, f)))
+                    if old.get("key") == key and not (again and str((old.get("ack") or {}).get("by", "")).startswith("the keeper")):
                         return False
                 except (OSError, ValueError):
                     pass
@@ -580,6 +585,37 @@ HEAT_SSH = SSH + ["-o", "ControlMaster=no", "-o", "ControlPath=none"]
 
 def machine_of(host):
     return host.get("lane_of", host["name"])
+
+
+def drop_note(host):
+    """What was true of the connection at the moment a job's ssh ended by itself (exit 255), in words.
+
+    THE DROP SAID NOTHING (14 December). macmini dropped a running job five times in five days, a
+    minute and a half to five minutes into it; ssh printed nothing, the machine never sleeps, its
+    link showed no error, and the job ran again each time, so there was nothing to read afterward.
+    The jobs of a machine ride one shared connection (~/.ssh/config, ControlMaster), and a job's ssh
+    ends this way when that one dies; it ends the same way when the machine is gone. Two questions
+    tell them apart, asked at once and kept with the job: is the shared connection still up
+    (`ssh -O check`), and does the machine answer a connection of its own. Neither may hold the
+    lane: eight seconds each at most."""
+    out = []
+    try:
+        r = subprocess.run(SSH[:1] + ["-O", "check", host["target"]], capture_output=True, text=True, timeout=8, stdin=subprocess.DEVNULL)
+        word = (r.stderr or r.stdout).strip().splitlines()[-1:] or [""]
+        out.append("the shared connection was up (%s)" % word[0][:80] if r.returncode == 0 else "the shared connection was gone (%s)" % (word[0][:120] or "no word"))
+    except (OSError, subprocess.TimeoutExpired) as e:
+        out.append("the shared connection could not be asked (%s)" % type(e).__name__)
+    t = time.time()
+    try:
+        r = subprocess.run(HEAT_SSH + ["-o", "ConnectTimeout=5", host["target"], "true"], capture_output=True, text=True, timeout=8, stdin=subprocess.DEVNULL)
+        if r.returncode == 0:
+            out.append("the machine answered a connection of its own in %.1f s" % (time.time() - t))
+        else:
+            word = r.stderr.strip().splitlines()[-1:] or [""]
+            out.append("the machine did not answer a connection of its own (%s)" % (word[0][:120] or "exit %d" % r.returncode))
+    except (OSError, subprocess.TimeoutExpired) as e:
+        out.append("the machine did not answer a connection of its own in 8 s (%s)" % type(e).__name__)
+    return "; ".join(out)
 
 
 def read_heat(cfg, host):
@@ -857,6 +893,43 @@ def stays(cfg, j):
     return ""
 
 
+HOLD_FRESH_S = 1800
+
+
+def hold_rests(q, cfg):
+    """The lanes the heat hold rests at this moment, by its own record (hearth/hold.json).
+
+    A REST BY THE HOLD IS NOT A STRANDING (Paul, 14 December: "No flag for a hold's rest"). At the
+    room's ceiling the hold pauses a card's lane, or has a machine finish its job and switches it
+    off, and brings each back when the room cools: calber eight times in the day before. Each rest
+    raised a flag for every island segment queued for the lane, five at a time, and each flag said
+    Resume or Add the machine -- against the hold, which would rest it again. On the morning of 14
+    December ten such flags stood, and nothing in them was a person's to do.
+    A lane rests by the hold when the hold is acting and beat within the half hour, and the lane is
+    in its `held`, or the lane's machine is in its `offed`. NOT when the hold has tried to wake the
+    machine and it did not answer (hearth/power.json: asked on, not ok): then it waits for a
+    person -- calber's button, that same morning -- and its jobs are stranded as before."""
+    try:
+        h = json.load(open(q.p("hearth", "hold.json")))
+    except (OSError, ValueError):
+        return set()
+    if not isinstance(h, dict) or not h.get("auto") or now() - (h.get("beat") or 0) > HOLD_FRESH_S:
+        return set()
+    try:
+        power = json.load(open(q.p("hearth", "power.json")))
+    except (OSError, ValueError):
+        power = {}
+    failed = {m for m, p_ in (power.items() if isinstance(power, dict) else []) if isinstance(p_, dict) and p_.get("what") == "on" and p_.get("ok") is False}
+    held, off = set(h.get("held") or []), set(h.get("offed") or []) - failed
+    out = set()
+    for l in list(cfg.get("hosts", [])) + list(cfg.get("bench", [])):
+        name = l.get("name", "")
+        m = l.get("lane_of") or (name[:-5] if name.endswith("-cuda") else name)
+        if name in held or m in off:
+            out.add(name)
+    return out
+
+
 def rehome(q, cfg):
     """A queued job pinned to a machine (needs host:X) that is paused or no longer in the queue
     waits for nothing that will come. Paul, 3 November: "when a machine is paused or removed the
@@ -865,8 +938,9 @@ def rehome(q, cfg):
     lane that fits; one that cannot move (a promotion wants the Mac's checkout and its push) is
     flagged once, with the way out. Nothing running is touched: that is the lane's job in hand."""
     active = {h["name"] for h in cfg["hosts"] if not h.get("paused")}
+    resting = hold_rests(q, cfg)
     moved = 0
-    stranded = set()
+    stranded, rested = set(), set()
     for j in q.jobs_in("queue"):
         need = j.get("needs", "cpu")
         if not need.startswith("host:") or need[5:] in active:
@@ -882,6 +956,8 @@ def rehome(q, cfg):
             os.replace(tmp, path)
             q.event("job moved", job=j["id"], was=host, needs=j["needs"])
             moved += 1
+        elif host in resting:
+            rested.add(j["id"])   # it waits out the hold's rest: no flag (hold_rests)
         else:
             stranded.add(j["id"])
             is_ = "paused" if any(h["name"] == host for h in cfg["hosts"]) else "not in the queue"
@@ -892,7 +968,7 @@ def rehome(q, cfg):
             else:
                 text = "%s waits for %s, which is %s: Resume or Add it on the Queue's Fleet page; acknowledge this to let any machine take it; or cancel the job" % (
                     j["id"], host, is_)
-            q.notice("stranded", text, key="stranded:" + j["id"])
+            q.notice("stranded", text, key="stranded:" + j["id"], again=True)
     # A stranded flag answers itself once the job is no longer stranded (its machine is back, it
     # moved, it ran, or it was cancelled): a flag that outlives its cause is what Paul saw on 3
     # November after Add, Resume and Stop, and it said nothing true any more.
@@ -903,7 +979,7 @@ def rehome(q, cfg):
             continue
         jid = (fl.get("key") or "")[len("stranded:"):]
         if not fl.get("ack") and jid and jid not in stranded:
-            q.ack(fl["id"], "the keeper: no longer stranded")
+            q.ack(fl["id"], "the keeper: its machine rests by the heat hold, which brings it back" if jid in rested else "the keeper: no longer stranded")
     return moved
 
 
@@ -1270,6 +1346,7 @@ def work(q, host, j, say, adopted=None):
             # later. It goes back on the queue for any host, its log kept, three times at most.
             # STOPPED WHERE IT RAN, FIRST: the connection closed, the job did not. Put back without
             # this, its first copy ran on beside the second (14 November, docs/orange-queue-lab-report.md).
+            said = drop_note(host) if host["target"] != "-" else ""
             stopped = host["target"] == "-" or stop_remote(host, j["id"])
             if not stopped:
                 os.makedirs(q.p("leftover"), exist_ok=True)
@@ -1277,12 +1354,14 @@ def work(q, host, j, say, adopted=None):
             with open(log, "a") as out:
                 out.write("ssh failed (255): the job goes back on the queue; its copy on %s %s\n" % (
                     name, "is stopped" if stopped else "could not be stopped yet: the lane stops it when the machine answers"))
+                if said:
+                    out.write("at the drop: %s\n" % said)
             j2 = {k: v for k, v in j.items() if k != "_file"}
             j2["ssh_tries"] = j.get("ssh_tries", 0) + 1
             with open(j["_file"], "w") as f:
                 json.dump(j2, f, indent=1)
             os.rename(j["_file"], q.p("queue", os.path.basename(j["_file"])))
-            q.event("requeued", job=j["id"], host=name, why="host unreachable")
+            q.event("requeued", job=j["id"], host=name, why="host unreachable", **({"at_the_drop": said} if said else {}))
             # A COOL-OFF (Paul, 15 November): every lane of this machine takes nothing new for
             # cool_off_s (60) from the drop, and its temperature is read now, over a connection of its
             # own: a machine found hot stays held until it reads cool (take_heat).
@@ -2600,10 +2679,45 @@ def resume(q):
     ensure(q)
 
 
+def never_answered(q, name, ls):
+    """Why NAME is not added, or None if it may be. A NAME THAT HAS NEVER ANSWERED IS NOT A MACHINE YET
+    (Paul, 14 December: "Refuse, with an override"). On 5 December `xianjiang` was added, a misspelling of
+    xinanjiang whose probe had already said "Could not resolve hostname"; it took a lane, never answered,
+    and for nine days the planner waited on it for the line's build, so no proof was asked and nothing
+    reached main. `pukuki`, for pukaki, came in the same way three times. A machine is known by its
+    address: if any record at that address holds a probe's facts it has answered once, and it is added
+    as before, switched off or not. If none does, it is asked now, and added only if it answers."""
+    try:
+        reg = json.load(open(q.p("machines.json")))
+    except (OSError, ValueError):
+        reg = {}
+    targets = {h.get("target") for h in ls if h.get("target")}
+    if (reg.get(name) or {}).get("target"):
+        targets.add(reg[name]["target"])
+    if not targets or "-" in targets or any(m.get("facts") for m in reg.values() if isinstance(m, dict) and m.get("target") in targets):
+        return None
+    heard = ""
+    for t in sorted(targets):
+        try:
+            r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", t, "true"], capture_output=True, text=True, timeout=20)
+        except (OSError, subprocess.TimeoutExpired):
+            heard = "no answer in 20 seconds"
+            continue
+        if r.returncode == 0:
+            return None
+        heard = (r.stderr.strip().splitlines() or ["no answer"])[-1]
+    return ("%s is NOT added: no machine at %s has ever answered a probe, and none answers now (%s). If the name is misspelled, forget it: "
+            "fleet-queue.py QUEUE forget %s. To add it all the same: fleet-queue.py QUEUE machine %s add anyway" % (
+                name, ", ".join(sorted(targets)), heard, name, name))
+
+
 def machine(q, name, how, at_once=False):
     cfg = q.config()
     mine = lambda h: name in (h["name"], h.get("lane_of"))
     ls = [h for h in cfg["hosts"] if mine(h)]
+    anyway = how == "add anyway"
+    if anyway:
+        how = "add"
     if how == "add":
         if ls:
             sys.exit("%s is already in the queue" % name)
@@ -2620,11 +2734,15 @@ def machine(q, name, how, at_once=False):
             if facts.get("poweroff"):
                 h["poweroff"] = facts["poweroff"]
             ls = [h]
+        why = None if anyway else never_answered(q, name, ls)
+        if why:
+            q.event("machine not added", host=name, why=why)
+            sys.exit(why)
         for h in ls:
             h.pop("paused", None)
         cfg["hosts"] += ls
         save_config(q, cfg)
-        q.event("machine added", host=name)
+        q.event("machine added", host=name, **({"anyway": True} if anyway else {}))
         print("%s is in the queue; its lane starts at the keeper's next beat" % name)
         return
     if not ls:
@@ -2792,8 +2910,8 @@ def main(argv):
         resume(q)
     elif cmd == "machine":
         if len(argv) < 4:
-            sys.exit("machine NAME pause|finish|stop|resume|remove|add|restart [now]|cpus N")
-        machine(q, argv[2], " ".join(argv[3:5]) if argv[3] == "cpus" else argv[3], at_once=argv[4:5] == ["now"] and argv[3] == "restart")
+            sys.exit("machine NAME pause|finish|stop|resume|remove|add [anyway]|restart [now]|cpus N")
+        machine(q, argv[2], " ".join(argv[3:5]) if argv[3] == "cpus" or argv[3:5] == ["add", "anyway"] else argv[3], at_once=argv[4:5] == ["now"] and argv[3] == "restart")
     elif cmd == "assign":
         if len(argv) < 5:
             sys.exit("assign NAME PROJECT on|off")
@@ -2906,8 +3024,21 @@ def main(argv):
         sys.exit(r.returncode)
     elif cmd == "approve":
         # Paul's word on a prepared promotion: the planner moves main to it.
-        r = subprocess.run(["bash", "-c", "%s approve %s" % (q.config()["planner"], shlex.quote(argv[2]))], text=True)
-        q.event("approved" if r.returncode == 0 else "approve failed", run=argv[2])
+        # WHY IT FAILED IS KEPT (Paul, 14 December: "Event and a flag"). On 13 December "To main" was pressed
+        # for six promotions in four seconds and failed six times; the planner's words went to a pipe
+        # nobody read, the record said "approve failed" six times, and the cause was never found. What
+        # the planner says is passed on as before, and its last line is kept in the event and raised as
+        # one flag a run and a reason.
+        r = subprocess.run(["bash", "-c", "%s approve %s" % (q.config()["planner"], shlex.quote(argv[2]))], text=True, capture_output=True)
+        sys.stdout.write(r.stdout)
+        sys.stderr.write(r.stderr)
+        if r.returncode == 0:
+            q.event("approved", run=argv[2])
+        else:
+            said = [l.strip() for l in r.stderr.splitlines() if l.strip()] or [l.strip() for l in r.stdout.splitlines() if l.strip()]
+            why = said[-1][:300] if said else "the planner ended with status %d and said nothing" % r.returncode
+            q.event("approve failed", run=argv[2], why=why, status=r.returncode)
+            q.notice("tomain", "To main for %s failed: %s" % (argv[2], why), key="tomain:%s:%s" % (argv[2], why[:80]))
         sys.exit(r.returncode)
     elif cmd == "flags":
         fl = q.flags(every="--all" in argv)
