@@ -6971,8 +6971,7 @@ class Plan:
         # max(n, ...) answered each time: with the GPU islands off their lanes starved for two
         # days and the queue reached 1,915 jobs, seven hours deep, a held-out read at its back.
         # The queue's order is first come, so depth is how long a finding waits.
-        cpu_queued = len([j for j in self.ids("queue") if not j.startswith("x-")])
-        want = max(0, self.QUEUE_PER_MACHINE * len(self.hosts) - cpu_queued)
+        want = max(0, self.QUEUE_PER_MACHINE * len(self.hosts) - self.in_hand())
         # WHAT ONLY A FAST MACHINE CAN TAKE IS NO WORK FOR THE OTHERS (13 November). The count above is of
         # every queued job. At 13:07 it was 26 of 26: fifteen pieces of held-out reads and a proof for the
         # four fast lanes, two bridge censuses pinned to boburner, two stale pieces, and nothing a plain
@@ -7068,6 +7067,29 @@ class Plan:
     # was asked on the old generation's defaults is no use on the new one.
     PROOF_EVERY_MIN = 60
     QUEUE_PER_MACHINE = 4
+
+    # WHAT THE QUEUE HOLDS FOR ITS WORKING MACHINES, AND NOTHING ELSE (Paul, 14 December: "Count the
+    # queue's room truly"). The room was four jobs a working machine less every queued job that was
+    # not a GPU lane's. On 10 to 14 December that count was 37 against a share of 22: 19 of the 37
+    # were the background job's pieces, which a machine takes only when it has nothing else, and
+    # three were builds pinned to xianjiang and pukuki, two names no machine ever had. Fifteen jobs
+    # were work; the planner read "full" for four days, asked for no families read, and no
+    # generation was promoted. The keeper has counted its low water by this rule since 5 November
+    # (fleet-queue.py: priority not low, and some working CPU machine fits the job); now the two
+    # agree on what the queue holds. The depth is still bounded: the background job queues at most
+    # a piece a lane, and a build is one a machine a commit.
+    def in_hand(self):
+        """The queued jobs a working CPU machine could take: what the queue's room is counted against."""
+        n = 0
+        for j in self.queue_jobs():
+            if j.get("id", "").startswith("x-") or j.get("background") or j.get("priority") == "low":
+                continue
+            need = j.get("needs", "cpu")
+            if need.startswith("host:"):
+                n += any(h.get("name") == need[5:] for h in self.hosts)
+            else:
+                n += any(need in h.get("caps", ["cpu"]) for h in self.hosts)
+        return n
 
     def retire_stale(self):
         """Queued searches built for defaults that are no longer today's go to stopped/."""

@@ -77,6 +77,7 @@ pub const MENU: &[(&str, &str, &str, Cmd)] = &[
     ("View", "Projects: Projects", "", Cmd::Page(View::Projects, 0)),
     ("View", "-", "", Cmd::Separator),
     ("View", "Queue: Fleet", "", Cmd::Page(View::Queue, 0)),
+    ("View", "Queue: Dashboard", "", Cmd::Page(View::Queue, 21)),
     ("View", "Queue: Runs", "", Cmd::Page(View::Queue, 1)),
     ("View", "Queue: Board", "", Cmd::Page(View::Pipeline, 0)),
     ("View", "Queue: Flow", "", Cmd::Page(View::Pipeline, 1)),

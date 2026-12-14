@@ -254,7 +254,7 @@ The card answers, copal-tm is the screen's view, and SK2 is done (4 December).
 
 ### 3D. The fleet and the queue
 
-- **Q1. `tools/plans/board-check.py` fails at line 954.** `chores()` also returns telemetry and flags now, so its timeline and blame claims are never reached. Fix the check, then run it.
+- **Q1, done 14 December** (see the step-through below): `tools/plans/board-check.py` runs to its end.
 - **Q2. "host unreachable" requeues, the second cause.** The Mac closes the jobs' `cm-` masters itself. Check whether that survives a reboot (`tools/mac-ssh-watch.py`).
 - **Q3. The timeline: "sent back" drawn apart from "failed".** Give it its own colour, with the reason in the tooltip ("sent back: host unreachable"), so a power cut no longer reads as a crash (`src/pipeline.rs` draws both red today). Then the tooltip's clock: keep the planner's seconds and round, so 07:13:08 reads 07:13.
 - **Q4. Machines: probe on a schedule,** so firmware, kernels and drivers are read without a press.
@@ -282,9 +282,14 @@ The card answers, copal-tm is the screen's view, and SK2 is done (4 December).
   - **Q11. A disc to burn.** `fleet-archive.py QUEUE disc` says when a disc of packs is full (23 GB) and which packs go on it; burn them with every other file in `archive/packs`, then `fleet-archive.py QUEUE burned FIRST LAST LABEL`. Nothing is removed from the Mac by either.
   - **Q12. yellowstone runs at 102 s a seed, its twins at 41, and sits at its 85 C limit.** Its fans and heat sink want a look. Until then a read of 240 seeds or more can take it past six hours (a read's limit is twelve since 14 December).
   - **Q13. macmini's dropped jobs** (five in five days, ssh exit 255, about three minutes lost a day). The cause is not known. The keeper now writes "at the drop:" into the job's log and its `requeued` event; read the next one.
-  - **Q14. What counts as room in the queue.** The planner's `want` counts background reads and builds pinned to machines that cannot run them, so with six machines rested it read "no room" for four days. The families read has its own floor now (`FAMILY_MIN_JOBS`); the count itself is unchanged.
+  - **Q14, done (14 December, 12:07).** The planner's room is counted as the keeper counts its low water: what a working CPU machine could take (`in_hand()` in `tools/plans/treadcore.py`; `tools/plans/room-check.py`, 12 claims). On the live queue the old count read 47 against a share of 40 (room 0), the new 27 (room 13).
   - **Q15. The hard-coded `("jaguaribe",)` exception** in the planner's build gate, left as found.
   - **Q16. The first cause of the six failed "To main" presses of 13 December** is taken to be the six planners removing one another's worktree (the check reproduces it: six askers at once, none lands on the old planner). It was not seen directly: the old `approve` kept no reason. The next failure keeps its own.
+
+  - **Q17. Switched by hand (built 14 December, live).** `hearth.py QUEUE machine NAME switch hand|never|packet`. calber, boburner and whitewolf are `hand`: no power-off is ordered, no packet is sent, and the hold asks a person ("Please switch off", "Please switch on"), each ask a `hands` flag that the hold ends itself. The five Raspberry Pis (ijssel, pukaki, skagerrak, yellowstone, zambezi) and columbia are `never`. `tools/hands-check.py`, 43 claims. Open: onega and nasser are not marked (they have a power-off rule and no proof of waking, so the hold only pauses them, as before); an ask has no "not now"; copal's own fleet shutdown is not taught the marks.
+  - **Q18. The Dashboard (built 14 December, installed).** Queue, Dashboard (page 21, under Fleet): what wants a hand, and the last 24 hours a strip a machine. `tools/dashboard.py` writes its document (`dashboard-check.py`, 17 claims); the keeper's roster says `rest`, `switch` and `ask` (`roster-rest-check.py`, 12 claims); the Fleet page says "Rested by the heat hold" and offers Forget only on a machine a person removed. Open: whether the Queue should open on it (it opens on Fleet, as it has); the Timeline itself still draws a hold's rest like any pause.
+  - **Q19. The planner's words are kept** (`QUEUE/plan/planner.log`; `multi.py QUEUE said [N]`; `tools/plans/said-check.py`, 16 claims). Open: the flags do not quote the log yet.
+  - **Q1, done (14 December).** `board-check.py` runs to its end again: it did not know the telemetry and flags chores, and two of its dates had passed out of the 14 days the fine bins are kept.
 
 ### 3E. calber
 
@@ -397,7 +402,7 @@ When Sections 3A and 3B are done, or at G1, whichever comes first:
 - **D4:** the heads' temperatures 1 to 16, from 4; E2's ranges moderate.
 - **D5:** boburner for the ATTEND trial, and "Start now".
 - **The ATTEND trial stays on boburner** ("Keep it on boburner"). The saskatchewan lane is added on top of calber and boburner, never in their place ("Add it, keep calber + boburner").
-- **14 December, the archive and the queue (each asked once):** pieces of held-out reads, proof, yardstick and bridge logs are all packed after a day; every pack is kept, on Blu-ray discs of 25 GB, in a folder that describes itself (`tools/archive-kit`); two limits, 20 GB on the queue's working store and a disc on the archive; `forget NAME` unenrolls a machine; Add refuses a name that never answered, with `add anyway`; a flag when no proof is asked for 6 hours; a failed "To main" keeps its reason and raises a flag; the merge of pieces moves their logs; what was played is tallied as it is packed; a rest by the heat hold raises no stranded flag; a read's limit is 12 hours; Orrery opens at login.
+- **14 December, the archive and the queue (each asked once):** pieces of held-out reads, proof, yardstick and bridge logs are all packed after a day; every pack is kept, on Blu-ray discs of 25 GB, in a folder that describes itself (`tools/archive-kit`); two limits, 20 GB on the queue's working store and a disc on the archive; `forget NAME` unenrolls a machine; Add refuses a name that never answered, with `add anyway`; a flag when no proof is asked for 6 hours; a failed "To main" keeps its reason and raises a flag; the merge of pieces moves their logs; what was played is tallied as it is packed; a rest by the heat hold raises no stranded flag; a read's limit is 12 hours; Orrery opens at login. Later the same day: the queue's room counted as the keeper counts it; calber, boburner and whitewolf switched by hand, with asks ("Ask for calber too"); the Raspberry Pis and columbia never switched; the planner's words kept; a hold's rest shown as the hold's; a Dashboard.
 - **Alpine CUDA mode:** glibc is allowed, the screen is text only while the mode is on (said loudly everywhere), and Ubuntu is the fallback.
 
 ## 8. Not known

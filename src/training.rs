@@ -223,6 +223,15 @@ pub struct Roster {
     /// CPU's (reading, limit), the card's. None where a machine has no sensor or was not read.
     pub cpu_temp: Option<(f64, f64)>,
     pub gpu_temp: Option<(f64, f64)>,
+    /// Whose rest it is (14 December): `hold` when the heat hold rests its lanes or switched it
+    /// off, `deaf` when the hold switched it off and it did not answer its packet, empty when a
+    /// person paused or removed it.
+    pub rest: String,
+    /// How it is switched: `hand` (no power-off, no packet; the hold asks a person), `never` (nor
+    /// is anyone asked), or empty: by the packet where it is known to wake.
+    pub switch: String,
+    /// What the hold asks a person to do with it now: `off`, `on`, or nothing.
+    pub ask: String,
 }
 
 /// The fleet-queue (orrery's tools/fleet-queue.py) as its status said.
@@ -392,6 +401,8 @@ pub struct Model {
     pub lineage: Option<json::Value>,
     /// The planner's bridge: the Gladiator shipped and the reads of the world milestones (growth.rs).
     pub bridge: Option<json::Value>,
+    /// tools/dashboard.py's document: what wants a hand, and the day in a strip a machine (dashboard.rs).
+    pub dashboard: Option<json::Value>,
     pub quality: Option<Quality>,
     pub queue: Option<Queue>,
     /// When treadcore-view.py wrote the answer ("10:42:13"), and why it has no queue when it has
@@ -671,6 +682,7 @@ impl Model {
         m.gauntlet = v.get("gauntlet").cloned();
         m.nets = v.get("nets").cloned();
         m.growth = v.get("growth").cloned();
+        m.dashboard = v.get("dashboard").cloned();
         m.thermal = v.get("thermal").cloned().filter(|b| !matches!(b, json::Value::Null));
         m.boots = v.get("boots").cloned().filter(|b| !matches!(b, json::Value::Null));
         m.recordings = v.get("recordings").cloned();
@@ -784,7 +796,8 @@ fn bar(ui: &mut Ui, r: Rect, frac: f64, c: Rgb) {
 /// (page number, name, what it shows). Candidates came after the rest and
 /// keeps the number 5, so ORRERY_FRAME_PAGE and a saved page mean what they
 /// meant. Personas (10), Ranges (11) and Gauntlet (12) came on 2 November.
-const PAGES: [(usize, &str, &str); 21] = [
+const PAGES: [(usize, &str, &str); 22] = [
+    (21, "Dashboard", "what wants a hand: a machine to switch off or on, a flag to read; and the last 24 hours, a strip a machine"),
     (20, "Lineage", "every project's generations drawn the same way: the timeline of verdicts, the colour chart of what changed, the net and its activations, the games on a board, the known tree, the films"),
     (19, "After a cut", "after a power cut: when the fleet went quiet and came back, each machine's boot against the one before, the islands' saves, the jobs it cut"),
     (18, "Generations", "the lab report Outgrowing Yourself, live, a tab a figure: the roads to main, the days, every generation's turnaround, what a generation claims and keeps, the GPU's ladder and its elections on the CUDA gauntlet, the hours and what they bought"),
@@ -847,6 +860,8 @@ pub fn draw(ui: &mut Ui, m: &Model, st: &mut State, view: nav::View) -> Option<n
             let name = page.key;
             let (label, lamp) = match name {
                 "Flags" if flags > 0 => (format!("Flags {}", flags), Some(t.alarm)),
+                // What wants a hand: the heat hold's asks and the flags to read (dashboard.rs).
+                "Dashboard" if crate::dashboard::wanting(m.dashboard.as_ref()) > 0 => (format!("Dashboard {}", crate::dashboard::wanting(m.dashboard.as_ref())), Some(t.warn)),
                 "Candidates" if found > 0 => (format!("Candidates {}", found), Some(t.up)),
                 "After a cut" => (name.to_string(), match m.boots.as_ref().map(crate::boots::level).unwrap_or(0) { 2 => Some(t.alarm), 1 => Some(t.warn), _ => None }),
                 "Keeper" if worst == 2 => (name.to_string(), Some(t.alarm)),
@@ -956,7 +971,7 @@ pub fn draw(ui: &mut Ui, m: &Model, st: &mut State, view: nav::View) -> Option<n
 }
 
 /// Pages that read the keeper's status: drawn only with a queue.
-pub const NEEDS_QUEUE: [usize; 7] = [0, 1, 2, 4, 5, 6, 7];
+pub const NEEDS_QUEUE: [usize; 8] = [0, 1, 2, 4, 5, 6, 7, 21];
 
 /// The page the column chose.
 fn draw_page(ui: &mut Ui, page: Rect, m: &Model, st: &mut State) {
@@ -979,6 +994,10 @@ fn draw_page(ui: &mut Ui, page: Rect, m: &Model, st: &mut State) {
         6 => draw_keeper_page(ui, page, q, st),
         7 => draw_commits_page(ui, page, q, st),
         0 => draw_fleet_rows(ui, page, m, st),
+        21 => {
+            let operator = st.operator;
+            crate::dashboard::draw(ui, page, m.dashboard.as_ref(), &q.roster, operator, &mut st.ctl)
+        }
         _ => draw_unqueued(ui, page, m, st),
     }
 }
@@ -1174,7 +1193,10 @@ pub fn machine_buttons(ui: &mut Ui, right: i32, y: i32, r: &Roster, armed: &mut 
         // misspellings, each with a build queued for it that could never run. Forget takes a
         // benched name off every record (the bench, its probe, its storage and its lanes) and stops
         // what is queued for it alone. Asked twice, as every press that cannot be undone from here.
-        if r.bench {
+        // NOT ON A MACHINE THE HEAT HOLD SWITCHED OFF: calber, bosporus and jaguaribe are on the bench
+        // because the hold put them there for the room, and it brings them back; Forget beside
+        // them was an invitation to take a working machine off every record.
+        if r.bench && r.rest.is_empty() {
             let key = format!("forget {}", r.name);
             let is_armed = armed.as_deref() == Some(key.as_str());
             let label = if is_armed { "Press: off every record" } else { "Forget" };
@@ -1298,6 +1320,23 @@ pub fn temps_line(r: &Roster) -> Option<String> {
 /// What a machine is doing, in a sentence that can be acted on.
 pub fn roster_line(r: &Roster) -> String {
     let doing = r.jobs.iter().map(|(k, title, age)| format!("{}: {}, for {}", k, title, ago(*age))).collect::<Vec<_>>().join("; ");
+    // WHOSE REST IT IS (Paul, 14 December: "Show a hold's rest as the hold's"). "Paused: takes
+    // nothing until Resume" was said of a machine the heat hold had rested at the room's ceiling,
+    // and "Removed" of one it had switched off: both read as a person's doing, and a Resume pressed
+    // against the hold is undone at its next look. The keeper's roster says `rest`; the sentence
+    // says it, and says what a hand is asked to do where the machine is switched by hand.
+    match (r.rest.as_str(), r.state.as_str(), r.ask.as_str()) {
+        ("hold", "stopping", _) => return format!("Rested by the heat hold, finishing: {}", doing),
+        ("hold", "paused", "off") => return "Rested by the heat hold. PLEASE SWITCH IT OFF (by hand; it is asked for when heat is wanted)".to_string(),
+        ("hold", "paused", "on") => return "Off. PLEASE SWITCH IT ON: the heat hold wants its heat, and it is switched by hand".to_string(),
+        ("hold", "paused", _) => return "Rested by the heat hold: it takes work again when the room wants its heat".to_string(),
+        ("hold", _, "on") if !r.joined => return "Off. PLEASE SWITCH IT ON: the heat hold wants its heat, and it is switched by hand".to_string(),
+        ("hold", _, _) if !r.joined && r.switch == "hand" => return "Off, by hand: the heat hold asks for it when the room wants its heat".to_string(),
+        ("hold", _, _) if !r.joined => return "Switched off by the heat hold: it wakes it when the room wants its heat".to_string(),
+        ("deaf", _, "on") => return "Off. PLEASE SWITCH IT ON: the heat hold wants its heat, and it is switched by hand".to_string(),
+        ("deaf", _, _) => return "Switched off by the heat hold, and it did not answer its packet: it wants its button".to_string(),
+        _ => {}
+    }
     match r.state.as_str() {
         "running" => doing,
         "stopping" => format!("Paused, finishing: {}", doing),
@@ -2387,6 +2426,9 @@ fn parse_roster(r: &json::Value) -> Roster {
         cores: r.get("cores").and_then(|x| x.as_num()).map(|x| x as i64),
         cpu_temp: temp("cpu"),
         gpu_temp: temp("gpu"),
+        rest: s(r, "rest"),
+        switch: s(r, "switch"),
+        ask: s(r, "ask"),
     }
 }
 
@@ -3199,6 +3241,39 @@ mod tests {
             let (_, ask) = click_buttons(&joined, &mut Some("forget onega".to_string()), x, 20);
             assert!(!ask.as_deref().unwrap_or("").starts_with("forget"), "a machine in the queue is never forgotten from here");
         }
+        // A machine the heat hold switched off is on the bench by the hold's doing: Add alone.
+        for rest in ["hold", "deaf"] {
+            let off = Roster { name: "bosporus".to_string(), state: "not in the queue".to_string(), bench: true, rest: rest.to_string(), ..Roster::default() };
+            let (left_off, _) = click_buttons(&off, &mut None, 0, 0);
+            assert_eq!(left_off, left, "Forget is not offered on a machine the hold switched off ({})", rest);
+        }
+    }
+
+    #[test]
+    fn a_rest_by_the_heat_hold_is_said_as_the_holds() {
+        let r = |state: &str, rest: &str, ask: &str, joined: bool, switch: &str| Roster {
+            state: state.to_string(), rest: rest.to_string(), ask: ask.to_string(), joined, bench: !joined, paused: state == "paused", switch: switch.to_string(), ..Roster::default()
+        };
+        // A person's pause reads as it did.
+        assert!(roster_line(&r("paused", "", "", true, "")).contains("Resume"));
+        // The hold's rest says whose it is, and offers no Resume in words.
+        let held = roster_line(&r("paused", "hold", "", true, "never"));
+        assert!(held.starts_with("Rested by the heat hold") && !held.contains("Resume"), "{}", held);
+        // By hand, with the ask standing: which way, in capitals.
+        assert!(roster_line(&r("paused", "hold", "off", true, "hand")).contains("PLEASE SWITCH IT OFF"));
+        assert!(roster_line(&r("paused", "hold", "on", true, "hand")).contains("PLEASE SWITCH IT ON"));
+        assert!(roster_line(&r("not in the queue", "hold", "on", false, "hand")).contains("PLEASE SWITCH IT ON"));
+        // Off by the hold, and waking by the packet: not "Removed".
+        let off = roster_line(&r("not in the queue", "hold", "", false, ""));
+        assert!(off.starts_with("Switched off by the heat hold") && !off.contains("Removed"), "{}", off);
+        // Off by the hold and deaf to its packet: its button.
+        assert!(roster_line(&r("not in the queue", "deaf", "", false, "")).contains("wants its button"));
+        // A machine a person removed is still "Removed", with Forget named.
+        assert!(roster_line(&r("not in the queue", "", "", false, "")).contains("Forget"));
+        // A lane still ending its job says so, and whose rest it is.
+        let mut busy = r("stopping", "hold", "", true, "hand");
+        busy.jobs = vec![("crucible".to_string(), "island".to_string(), 600)];
+        assert!(roster_line(&busy).starts_with("Rested by the heat hold, finishing: crucible"));
     }
 
     const DOC: &str = r#"{"fleet":"grove","project":"treadcore",

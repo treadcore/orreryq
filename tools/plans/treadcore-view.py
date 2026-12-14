@@ -365,6 +365,23 @@ def growth():
         return None
 
 
+def dashboard(qd):
+    """dashboard.py's document for the Queue's Dashboard: what wants a hand (the heat hold's asks, the
+    flags to read) and each machine's last 24 hours from the Timeline's day (14 December). It is
+    built from the keeper's status already in hand, so it asks the keeper nothing again; a fault in
+    it leaves the page saying its document has not come, never the answer without a queue."""
+    if not QDIR or not qd:
+        return None
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("orrery_dashboard", os.path.join(os.path.dirname(QUEUE_PY), "dashboard.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.build(QDIR, qd)
+    except Exception:
+        return None
+
+
 def thermal():
     """thermal.py's document: the fleet's heat, each machine's temperatures and what its steps say
     of each part (written after each pull of the telemetry)."""
@@ -721,6 +738,6 @@ if __name__ == "__main__":
     qd = queue()
     doc = {"fleet": FLEET, "queue": qd, "queue_why": QUEUE_WHY, "project": "treadcore", "at": time.strftime("%H:%M:%S"),
            "machines": machines(run, qd), "run": run, "loop": loop(), "net": net(), "algorhythm": algorhythm(), "analysis": analysis(), "long_run": long_run(), "quality": quality(),
-           "ranges": ranges(), "personas": personas(), "gauntlet": gauntlet(), "nets": nets(), "growth": growth(), "thermal": thermal(), "recordings": recordings(), "montage": montage(), "videos": videos(), "generations": generations(), "lineage": lineage(), "bridge": bridge(), "boots": boots(),
+           "ranges": ranges(), "personas": personas(), "gauntlet": gauntlet(), "nets": nets(), "growth": growth(), "dashboard": dashboard(qd), "thermal": thermal(), "recordings": recordings(), "montage": montage(), "videos": videos(), "generations": generations(), "lineage": lineage(), "bridge": bridge(), "boots": boots(),
            "held": (lambda p: (lambda t: json.loads(t) if t.strip() else {})(read(p)))(os.path.join(QDIR, "hold.json")) if QDIR else {}}
     print(json.dumps(doc))

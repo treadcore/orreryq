@@ -930,6 +930,33 @@ def hold_rests(q, cfg):
     return out
 
 
+def hold_says(q, cfg):
+    """What the heat hold has to do with each machine, for the roster: the lanes it rests
+    (hold_rests), the machines it switched off, each machine's mark (`hand`, `never`) and what it
+    asks a person to do (hearth/machines.json and hold.json's `hands`, tools/hearth_regulator.py).
+
+    WHOSE REST IT IS, SAID WHERE THE MACHINE IS SHOWN (Paul, 14 December: "Show a hold's rest as the
+    hold's"). The roster's word for a lane taking nothing was "paused", whoever paused it, and the
+    Fleet page said "takes nothing until Resume": on 26 November whitewolf, rested by the hold since
+    the morning, read as a machine a person had set aside, and a Resume pressed against the hold was
+    undone at its next look. A machine the hold had switched off read "Removed", with Forget offered
+    beside Add."""
+    rests = hold_rests(q, cfg)
+    try:
+        h = json.load(open(q.p("hearth", "hold.json")))
+    except (OSError, ValueError):
+        h = {}
+    try:
+        mine = json.load(open(q.p("hearth", "machines.json")))
+    except (OSError, ValueError):
+        mine = {}
+    h = h if isinstance(h, dict) else {}
+    fresh = bool(h.get("auto")) and now() - (h.get("beat") or 0) <= HOLD_FRESH_S
+    return {"rests": rests, "offed": set(h.get("offed") or []) if fresh else set(),
+            "marks": {n: m.get("switch") for n, m in (mine.items() if isinstance(mine, dict) else []) if isinstance(m, dict) and m.get("switch")},
+            "asks": {n: a.get("what") for n, a in ((h.get("hands") or {}).items() if fresh else []) if isinstance(a, dict)}}
+
+
 def rehome(q, cfg):
     """A queued job pinned to a machine (needs host:X) that is paused or no longer in the queue
     waits for nothing that will come. Paul, 3 November: "when a machine is paused or removed the
@@ -2261,6 +2288,7 @@ def roster(q, cfg, pid):
         reg = {}
     ps = projects_of(cfg)
     temps = load_json(q.p("temps.json")) or {}
+    hold = hold_says(q, cfg)
     rows, seen = [], set()
     for h in cfg["hosts"] + cfg.get("bench", []) + [{"name": n, "target": m.get("target", "")} for n, m in reg.items()]:
         name = h.get("lane_of", h["name"])
@@ -2294,8 +2322,19 @@ def roster(q, cfg, pid):
             on[p] = None if not able else not all(p in x.get("off", ()) for x in able)
         benched = any(name in (b["name"], b.get("lane_of")) for b in cfg.get("bench", []))
         cpu_lanes = [x for x in ls if "cuda" not in x.get("caps", [])]
+        # Whose rest: `hold` when every lane that takes nothing is one the hold rests (or the hold
+        # switched the machine off and it is on the bench); `deaf` when the hold switched it off and
+        # it did not answer its packet, which is a person's to mend; nothing when a person paused it.
+        resting = [x["name"] for x in ls if x.get("paused")]
+        rest = ("hold" if resting and all(l in hold["rests"] for l in resting) else
+                "hold" if not ls and name in hold["offed"] and name in hold["rests"] else
+                "deaf" if not ls and name in hold["offed"] else "")
         rows.append({"name": name, "target": h.get("target", ""), "state": word, "joined": bool(ls), "bench": benched,
                      "paused": paused, "leaving": leaving, "restarting": bool(restarting),
+                     "rest": rest, "rested": [l for l in resting if l in hold["rests"]],
+                     # How it is switched (`hand`, `never`, or nothing: by the packet where that is proved),
+                     # and what the hold asks a person to do with it now (`off`, `on`).
+                     "switch": hold["marks"].get(name) or "", "ask": hold["asks"].get(name) or "",
                      # Whether Restart can reboot it: its restart rule, copied from the probe.
                      "can_restart": any(x.get("reboot") for x in ls if not x.get("lane_of")),
                      "jobs": jobs, "on": on,

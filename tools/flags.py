@@ -223,6 +223,22 @@ def judge(flag, fleet, newest_size):
         return False, "", ("%s was powered off and has not answered since: look at it. A screen standing at the power-off line is a machine that never went down: "
                            "hold its button until it does, then press it (docs/calber-poweroff.md)" % subject)
 
+    if kind == "hands":
+        # AN ASK OF THE HEAT HOLD'S TO A PERSON (14 December; tools/hearth_regulator.py, "what only a hand
+        # can do"): switch a machine off, or on, that the queue is not allowed to switch. It stands while
+        # the hold still asks, and the hold ends it: the machine seen off, or answering again, or the
+        # room no longer wanting it. Its last word is the hold's own.
+        hold = load(os.path.join(fleet.q, "hearth", "hold.json"), {}) or {}
+        what, when = (parts + ["", ""])[2:4]
+        a = (hold.get("hands") or {}).get(subject) or {}
+        if a.get("what") == what and str(a.get("t")) == when:
+            return False, "", ("switch %s %s by hand: the heat hold asks, and closes this itself when it sees the machine %s. To stop being asked about it: "
+                               "hearth.py QUEUE machine %s switch never" % (subject, what, "gone" if what == "off" else "answer", subject))
+        d = (hold.get("hands_done") or {}).get(subject) or {}
+        if d.get("what") == what and str(d.get("t")) == when and d.get("how"):
+            return True, "the heat hold: %s" % d["how"], ""
+        return True, "the heat hold no longer asks for it", ""
+
     if kind == "propagated":
         st = load(os.path.join(fleet.q, "plan", "runs", subject, "state.json"), None) if subject else None
         if st is None:

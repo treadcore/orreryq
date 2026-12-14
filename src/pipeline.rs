@@ -3074,13 +3074,13 @@ mod tests {
 
     #[test]
     fn the_columns_keys_are_the_queues_then_the_lines_and_one_is_lit() {
-        // The pages of the line after the Queue's own two, in one column: order, data, time, why,
-        // how hard (route.rs's table holds the words now).
+        // The pages of the line after the Queue's own three (Fleet, Dashboard, Runs), in one column:
+        // order, data, time, why, how hard (route.rs's table holds the words now).
         let k = column_keys(2);
-        assert_eq!(k.len(), 10);
+        assert_eq!(k.len(), 11);
         assert_eq!(k.iter().filter(|x| x.on).count(), 1);
-        assert_eq!(k[2 + 2].label, "Timeline");
-        assert!(k[4].on);
+        assert_eq!(k[3 + 2].label, "Timeline");
+        assert!(k[5].on);
     }
 
     #[test]

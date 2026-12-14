@@ -74,6 +74,7 @@ mod sftp;
 mod analysis;
 mod nets;
 mod boots;
+mod dashboard;
 mod growth;
 mod heat;
 mod montage;

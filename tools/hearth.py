@@ -17,7 +17,7 @@ temperature'."
     hearth.py QUEUE set KEY VALUE                  a gain or a rule (`set` alone lists them, with units)
     hearth.py QUEUE station KBFI                   which weather station's observation is the outside
     hearth.py QUEUE machine NAME keep on|off | mac AA:BB:.. | broadcast ADDR | port N
-                                  | busy_w W | idle_w W | order N | wol on|off   (QUEUE/hearth/machines.json)
+                                  | busy_w W | idle_w W | order N | wol on|off | switch hand|never|packet   (QUEUE/hearth/machines.json)
     hearth.py QUEUE outside                        fetch the outside temperature now (the airport's observation)
     hearth.py QUEUE fit-ua                         estimate the house's watts a degree from the record; adopts nothing
     hearth.py QUEUE step                           one pass of the controller: QUEUE/hearth/plan.json
@@ -132,6 +132,8 @@ SETTINGS = {
     "power": ("off", "on|off", "whether act may power a machine off and wake it"),
     "law": ("ladder", "ladder|hold", "which law acts: the ladder (a slow PI over lanes, then power) or the hold (tools/hearth_regulator.py)"),
     "ceiling": (None, "C", "the hold's ceiling: the room is not to stand above it (unset: half a degree over the target)"),
+    "c": (None, "MJ/C", "the room's heat capacity in the hold's budget, megajoules a degree (unset: the week's fit)"),
+    "ask_floor": (15.0, "W", "a machine switched by hand is asked to be switched off only when it draws this much doing nothing"),
 }
 
 
@@ -500,6 +502,7 @@ def ladder(q, st, t, cfg, ms, ps):
             r = {"id": name + ":off", "side": "add", "kind": "wake", "machine": name, "what": "it is woken (wake-on-LAN)",
                  "watts": o.get("w"), "from": "what it drew idle when it was powered off", "at": o["t"]}
             r["state"] = (no or ("not allowed: power is off (`set power on`)" if not power else "")
+                          or ("absent: it is %s" % ("switched by hand" if m["mine"]["switch"] == "hand" else "never switched") if m["mine"].get("switch") else "")
                           or ("absent: no address recorded" if not m["mine"].get("mac") else "")
                           or ("wait: woken %s ago, not yet answering" % ago(t - o["woke"]) if o.get("woke") else "")
                           or dwelling(m) or "open")
@@ -510,6 +513,7 @@ def ladder(q, st, t, cfg, ms, ps):
             r["state"] = (no or ("keep: it carries a room probe" if name in probe_hosts else "")
                           or ("absent: no power-off rule in config.json" if not m["poweroff"] else "")
                           or ("absent: no address recorded, so nothing could wake it (learn-macs)" if not m["mine"].get("mac") else "")
+                          or ("absent: it is %s" % ("switched by hand" if m["mine"]["switch"] == "hand" else "never switched") if m["mine"].get("switch") else "")
                           or ("absent: it is not known to wake by the packet (try it, then `machine %s wol on`)" % name if m["mine"].get("wol") is not True else "")
                           or ("absent: %s" % src if w is None else "")
                           or ("not allowed: power is off (`set power on`)" if not power else "")
@@ -860,12 +864,54 @@ def where(q, name):
     return (m.get("target"), (m.get("facts") or {}).get("poweroff")) if m else (None, None)
 
 
+# HOW A MACHINE IS SWITCHED (Paul, 14 December: "The Raspberry Pis, a series of computers, don't support
+# power off and on and wake-on-LAN. Add a way to disallow wake-on-LAN and powering off; instead show an
+# icon asking the user to please turn off or on certain devices"). A machine's record in
+# hearth/machines.json may say `switch`: `hand` or `never`. Either way no power-off is ordered and no
+# packet is sent, by the hold, by full tilt or by a person's button: a board with no clock to wake by
+# stays down until its plug is pulled and put back, and calber hung at its power-off for the sixth
+# time in 47 that morning and waited for a finger. `hand` also makes the hold ASK: "please switch off"
+# when it has rested the machine whole and it still draws ask_floor watts, "please switch on" when the
+# room wants the heat back (tools/hearth_regulator.py). `never` asks nothing; its lanes pause, as before.
+SWITCHED = {"hand": "switched by hand: no power-off is ordered and no packet is sent; the hold asks a person to switch it off when it is rested and on when its heat is wanted",
+            "never": "never switched: no power-off is ordered, no packet is sent and nobody is asked; its lanes pause",
+            "packet": "switched by the queue where it is known to wake by the packet (the mark is taken off)"}
+
+
+def hands_flag(q, name, what, t, text):
+    """AN ASK TO A PERSON, AS A FLAG, once an ask (its key is the machine, what is asked and when). In the
+    keeper's form, as power_flag writes its own; tools/flags.py closes it when the hold's ask is gone."""
+    key = "hands:%s:%s:%d" % (name, what, t)
+    d = os.path.join(q, "flags")
+    os.makedirs(d, exist_ok=True)
+    for f in os.listdir(d):
+        if f.endswith("-hands.json") and (load(os.path.join(d, f), {}) or {}).get("key") == key:
+            return False
+    seq = int(time.time() * 1000)
+    while os.path.exists(os.path.join(d, "%d-hands.json" % seq)):
+        seq += 1
+    fid = "%d-hands" % seq
+    tmp = os.path.join(d, ".%s.%d.tmp" % (fid, os.getpid()))
+    with open(tmp, "w") as f:
+        json.dump({"id": fid, "t": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "hands", "text": text, "key": key, "ack": None, "progress": False}, f)
+    os.rename(tmp, os.path.join(d, fid + ".json"))
+    try:
+        with open(os.path.join(q, "events.jsonl"), "a") as f:
+            f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "event": "flag", "kind": "hands", "text": text}) + "\n")
+    except OSError:
+        pass
+    return True
+
+
 def power_order(q, name, what):
     target, rule = where(q, name)
     st = state(q)
     if not target or target == "-":
         sys.exit("%s is not a machine of this queue that can be switched (this Mac is not)" % name)
     rec = (load(hp(q, "machines.json"), {}) or {}).get(name, {})
+    if rec.get("switch") in ("hand", "never"):
+        sys.exit("%s is %s: nothing is sent to it (`machine %s switch packet` takes the mark off)" % (
+            name, "switched by hand" if rec["switch"] == "hand" else "never switched", name))
     if what == "off":
         if any(p.get("machine") == name and p["role"] == "room" for p in probes(q, st, now(), write=False)):
             sys.exit("%s carries a room probe: it is not powered off" % name)
@@ -945,7 +991,8 @@ def power_list(q, ms, ps):
         queued = bool(m.get("cpu") or m.get("card"))
         out.append({"name": name, "state": "in the queue" if queued else "on, not in the queue" if m.get("fresh") else "off, or not read",
                     "on": bool(queued or m.get("fresh")), "mac": bool(rec.get("mac")), "wol": rec.get("wol"), "boot_s": rec.get("boot_s"),
-                    "carries_probe": name in carriers, "can_off": bool(where(q, name)[1]) and name not in carriers, "order": orders.get(name),
+                    "switch": rec.get("switch"),
+                    "carries_probe": name in carriers, "can_off": bool(where(q, name)[1]) and name not in carriers and not rec.get("switch"), "order": orders.get(name),
                     "offs": power_tally(hist.get(name, []))})
     return out
 
@@ -1034,7 +1081,7 @@ def full_tilt(q, st, t, ms, plan, said, dry):
             waking.append("%s: its packet went %s ago; it is put to work when it answers" % (name, ago(t - o["t"])))
         elif o.get("what") == "on" and o.get("ok") is False and o.get("t", 0) >= since and t - o.get("t", 0) < FULL_WAKE_AGAIN_S:
             left.append("%s did not answer its packet: %s; another is sent %s from the first" % (name, o.get("state", ""), ago(FULL_WAKE_AGAIN_S)))
-        elif rec.get("wol") is True and rec.get("mac"):
+        elif rec.get("wol") is True and rec.get("mac") and not rec.get("switch"):
             def wake(name=name):
                 buf = io.StringIO()
                 try:
@@ -1469,14 +1516,25 @@ def main(argv):
                 sys.exit("%s is a number of %s" % (a[0], SETTINGS[a[0]][1]))
             if v < 0:
                 sys.exit("%s is not negative" % a[0])
+            if a[0] == "c" and not 1.0 <= v <= 40.0:
+                sys.exit("c is a room's heat capacity, 1 to 40 MJ/C")   # the bounds the hold puts on the week's fit
         st["set"][a[0]] = v
         if a[0] == "ua":
             st.update(bias_w=None, integral_w=0.0)  # the law begins again where the fleet is
         save(q, "state.json", st)
         print("%s is %s %s: %s" % (a[0], v, SETTINGS[a[0]][1], SETTINGS[a[0]][2]))
-    elif cmd == "machine" and len(a) == 3 and a[1] in ("keep", "mac", "broadcast", "port", "busy_w", "idle_w", "order", "wol"):
+    elif cmd == "machine" and len(a) == 3 and a[1] in ("keep", "mac", "broadcast", "port", "busy_w", "idle_w", "order", "wol", "switch"):
         mine = load(hp(q, "machines.json"), {}) or {}
         rec = mine.setdefault(a[0], {})
+        if a[1] == "switch":
+            if a[2] not in SWITCHED:
+                sys.exit("switch is hand, never or packet")
+            rec.pop("switch", None)
+            if a[2] != "packet":
+                rec["switch"] = a[2]
+            save(q, "machines.json", mine)
+            print("%s: %s" % (a[0], SWITCHED[a[2]]))
+            return 0
         if a[1] in ("keep", "wol"):
             if a[2] not in ("on", "off"):
                 sys.exit("%s is on or off" % a[1])
@@ -1490,6 +1548,10 @@ def main(argv):
             rec[a[1]] = float(a[2]) if a[1] != "port" else int(a[2])
         save(q, "machines.json", mine)
         print("%s: %s" % (a[0], json.dumps(rec)))
+    elif cmd == "set" and a == ["c", "unknown"]:
+        st["set"].pop("c", None)
+        save(q, "state.json", st)
+        print("c is the week's fit's again")
     elif cmd == "set" and a == ["ua", "unknown"]:
         st["set"].pop("ua", None)
         st.update(bias_w=None, integral_w=0.0)
