@@ -17,7 +17,7 @@ temperature'."
     hearth.py QUEUE set KEY VALUE                  a gain or a rule (`set` alone lists them, with units)
     hearth.py QUEUE station KBFI                   which weather station's observation is the outside
     hearth.py QUEUE machine NAME keep on|off | mac AA:BB:.. | broadcast ADDR | port N
-                                  | busy_w W | idle_w W | order N | wol on|off | switch hand|never|packet   (QUEUE/hearth/machines.json)
+                                  | busy_w W | idle_w W | order N | wol on|off | switch hand|hand-on|never|packet   (QUEUE/hearth/machines.json)
     hearth.py QUEUE outside                        fetch the outside temperature now (the airport's observation)
     hearth.py QUEUE fit-ua                         estimate the house's watts a degree from the record; adopts nothing
     hearth.py QUEUE step                           one pass of the controller: QUEUE/hearth/plan.json
@@ -502,7 +502,7 @@ def ladder(q, st, t, cfg, ms, ps):
             r = {"id": name + ":off", "side": "add", "kind": "wake", "machine": name, "what": "it is woken (wake-on-LAN)",
                  "watts": o.get("w"), "from": "what it drew idle when it was powered off", "at": o["t"]}
             r["state"] = (no or ("not allowed: power is off (`set power on`)" if not power else "")
-                          or ("absent: it is %s" % ("switched by hand" if m["mine"]["switch"] == "hand" else "never switched") if m["mine"].get("switch") else "")
+                          or ("absent: it is %s" % MARKED[m["mine"]["switch"]] if m["mine"].get("switch") in MARKED else "")
                           or ("absent: no address recorded" if not m["mine"].get("mac") else "")
                           or ("wait: woken %s ago, not yet answering" % ago(t - o["woke"]) if o.get("woke") else "")
                           or dwelling(m) or "open")
@@ -512,9 +512,10 @@ def ladder(q, st, t, cfg, ms, ps):
             r = {"id": name + ":off", "side": "shed", "kind": "off", "machine": name, "what": "it is powered off", "watts": w, "from": src}
             r["state"] = (no or ("keep: it carries a room probe" if name in probe_hosts else "")
                           or ("absent: no power-off rule in config.json" if not m["poweroff"] else "")
-                          or ("absent: no address recorded, so nothing could wake it (learn-macs)" if not m["mine"].get("mac") else "")
-                          or ("absent: it is %s" % ("switched by hand" if m["mine"]["switch"] == "hand" else "never switched") if m["mine"].get("switch") else "")
-                          or ("absent: it is not known to wake by the packet (try it, then `machine %s wol on`)" % name if m["mine"].get("wol") is not True else "")
+                          or ("absent: no address recorded, so nothing could wake it (learn-macs)" if not (m["mine"].get("mac") or m["mine"].get("switch") == "hand-on") else "")
+                          or ("absent: it is %s" % MARKED[m["mine"]["switch"]] if m["mine"].get("switch") in ("hand", "never") else "")
+                          or ("absent: it is not known to wake by the packet (try it, then `machine %s wol on`)" % name
+                              if m["mine"].get("wol") is not True and m["mine"].get("switch") != "hand-on" else "")
                           or ("absent: %s" % src if w is None else "")
                           or ("not allowed: power is off (`set power on`)" if not power else "")
                           or ("wait: its lanes go first" if not all_held else "")
@@ -873,7 +874,14 @@ def where(q, name):
 # time in 47 that morning and waited for a finger. `hand` also makes the hold ASK: "please switch off"
 # when it has rested the machine whole and it still draws ask_floor watts, "please switch on" when the
 # room wants the heat back (tools/hearth_regulator.py). `never` asks nothing; its lanes pause, as before.
-SWITCHED = {"hand": "switched by hand: no power-off is ordered and no packet is sent; the hold asks a person to switch it off when it is rested and on when its heat is wanted",
+# 14 December, the same afternoon. Paul: "whitewolf can switch itself off." It can: it has a power-off
+# rule, and it was down twenty seconds after the order when tried. What it did not do is wake: its
+# packet, sent to the address on record at 13:14:50, was not answered in twenty minutes. So a third mark,
+# `hand-on`: the queue switches it off as it does a machine that wakes, sends it no packet, and the
+# hold asks a person only for the half a hand must do: "please switch on".
+MARKED = {"hand": "switched by hand", "never": "never switched", "hand-on": "switched on by hand"}
+SWITCHED = {"hand-on": "switched off by the queue and on by hand: its power-off is ordered as a waking machine's is, no packet is sent, and the hold asks a person to switch it on when its heat is wanted",
+            "hand": "switched by hand: no power-off is ordered and no packet is sent; the hold asks a person to switch it off when it is rested and on when its heat is wanted",
             "never": "never switched: no power-off is ordered, no packet is sent and nobody is asked; its lanes pause",
             "packet": "switched by the queue where it is known to wake by the packet (the mark is taken off)"}
 
@@ -910,8 +918,10 @@ def power_order(q, name, what):
         sys.exit("%s is not a machine of this queue that can be switched (this Mac is not)" % name)
     rec = (load(hp(q, "machines.json"), {}) or {}).get(name, {})
     if rec.get("switch") in ("hand", "never"):
-        sys.exit("%s is %s: nothing is sent to it (`machine %s switch packet` takes the mark off)" % (
-            name, "switched by hand" if rec["switch"] == "hand" else "never switched", name))
+        sys.exit("%s is %s: nothing is sent to it (`machine %s switch packet` takes the mark off)" % (name, MARKED[rec["switch"]], name))
+    if rec.get("switch") == "hand-on" and what == "on":
+        sys.exit("%s is switched on by hand: no packet is sent to it; press its button, and it is put to work when it answers "
+                 "(`machine %s switch packet` takes the mark off)" % (name, name))
     if what == "off":
         if any(p.get("machine") == name and p["role"] == "room" for p in probes(q, st, now(), write=False)):
             sys.exit("%s carries a room probe: it is not powered off" % name)
@@ -923,7 +933,8 @@ def power_order(q, name, what):
                 sys.exit("the queue would not finish %s: %s" % (name, said))
         power_note(q, name, what="off", t=now(), state="its jobs in hand are finishing", ok=None)
         print("%s takes nothing new; when its jobs in hand end it leaves the queue and is powered off%s" % (
-            name, "" if rec.get("wol") is True else ". IT IS NOT KNOWN TO WAKE BY THE PACKET: someone may have to press its button to bring it back"))
+            name, "" if rec.get("wol") is True else ". It is switched on by hand: its button brings it back" if rec.get("switch") == "hand-on"
+            else ". IT IS NOT KNOWN TO WAKE BY THE PACKET: someone may have to press its button to bring it back"))
     else:
         if not rec.get("mac"):
             sys.exit("%s has no address recorded: learn-macs while it is on, or machine %s mac AA:BB:CC:DD:EE:FF" % (name, name))
@@ -992,7 +1003,7 @@ def power_list(q, ms, ps):
         out.append({"name": name, "state": "in the queue" if queued else "on, not in the queue" if m.get("fresh") else "off, or not read",
                     "on": bool(queued or m.get("fresh")), "mac": bool(rec.get("mac")), "wol": rec.get("wol"), "boot_s": rec.get("boot_s"),
                     "switch": rec.get("switch"),
-                    "carries_probe": name in carriers, "can_off": bool(where(q, name)[1]) and name not in carriers and not rec.get("switch"), "order": orders.get(name),
+                    "carries_probe": name in carriers, "can_off": bool(where(q, name)[1]) and name not in carriers and rec.get("switch") in (None, "hand-on"), "order": orders.get(name),
                     "offs": power_tally(hist.get(name, []))})
     return out
 
@@ -1528,7 +1539,7 @@ def main(argv):
         rec = mine.setdefault(a[0], {})
         if a[1] == "switch":
             if a[2] not in SWITCHED:
-                sys.exit("switch is hand, never or packet")
+                sys.exit("switch is hand, hand-on, never or packet")
             rec.pop("switch", None)
             if a[2] != "packet":
                 rec["switch"] = a[2]

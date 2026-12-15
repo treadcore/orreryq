@@ -1440,5 +1440,29 @@
   "page": "orrery/docs/howto-lab-report.html",
   "url": "https://orreryq.com/docs/howto-lab-report.html",
   "iso": "2026-12-07"
+ },
+ {
+  "name": "unattended",
+  "repo": "orrery",
+  "path": "orrery/docs/unattended-lab-report.md",
+  "title": "Nine Days Unattended: A Misspelled Machine, a Folder in the Way, a Queue That Read Full, and a Hand Asked for What Only a Hand Can Do",
+  "date": "14 December 2026",
+  "words": 4303,
+  "dir": "unattended",
+  "page": "orrery/docs/unattended-lab-report.html",
+  "url": "https://orreryq.com/docs/unattended-lab-report.html",
+  "iso": "2026-12-14"
+ },
+ {
+  "name": "unattended-overview",
+  "repo": "orrery",
+  "path": "orrery/docs/unattended-overview-lab-report.md",
+  "title": "When Nothing Fails and Nothing Happens: Four Quiet Faults in a Fleet's Queue, the One Fix They Share, and a Machine That Asks for a Hand",
+  "date": "14 December 2026",
+  "words": 3953,
+  "dir": "unattended-overview",
+  "page": "orrery/docs/unattended-overview-lab-report.html",
+  "url": "https://orreryq.com/docs/unattended-overview-lab-report.html",
+  "iso": "2026-12-14"
  }
 ]

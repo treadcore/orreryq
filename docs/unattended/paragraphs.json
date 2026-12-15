@@ -1,0 +1,1160 @@
+[
+ {
+  "after": "Paul, 14 December 2026: \"Look at the results for the flags.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What Paul asked",
+    "caption": "Paul asked for the flags to be acknowledged, a diagram and a story, and what needs to change.",
+    "panels": [
+     {
+      "icon": "flag",
+      "label": "Acknowledge the flags"
+     },
+     {
+      "icon": "map",
+      "label": "A diagram, a story"
+     },
+     {
+      "icon": "wrench",
+      "label": "Make it run consistently"
+     },
+     {
+      "icon": "search",
+      "label": "What needs to change?"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The question of this report is narrower",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "A pass that ended well",
+    "caption": "A planner that asks nothing, because a gate is closed, has not failed.",
+    "states": [
+     {
+      "id": "a",
+      "label": "a pass starts",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "its gate is closed"
+     },
+     {
+      "id": "c",
+      "label": "it asks nothing"
+     },
+     {
+      "id": "d",
+      "label": "it ends well",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Then, in the afternoon, Paul asked for more",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The afternoon's asks",
+    "caption": "In the afternoon Paul asked for machines the queue does not switch, an icon that asks, and a dashboard.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "Record every improvement"
+     },
+     {
+      "icon": "cross",
+      "label": "No wake-on-LAN for some"
+     },
+     {
+      "icon": "power",
+      "label": "An icon asks the user"
+     },
+     {
+      "icon": "chart",
+      "label": "A dashboard, with asks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Paul set the method in two sentences.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A question before each change",
+    "caption": "Every change began as one question with two to four answers, one of them recommended.",
+    "panels": [
+     {
+      "icon": "search",
+      "label": "One question"
+     },
+     {
+      "icon": "list",
+      "label": "Two to four answers"
+     },
+     {
+      "icon": "star",
+      "label": "One recommended"
+     },
+     {
+      "icon": "person",
+      "label": "Paul chooses"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Each change was then made in a copy",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Never in the live tool",
+    "caption": "Each change was made in a copy, with a check that fails on the old tool and passes on the new.",
+    "panels": [
+     {
+      "icon": "code",
+      "label": "Made in a copy"
+     },
+     {
+      "icon": "cross",
+      "label": "Check fails on old"
+     },
+     {
+      "icon": "check",
+      "label": "Passes on new"
+     },
+     {
+      "icon": "arrow",
+      "label": "Copied into place"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "At first anything that acted on the live queue",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Who acts on the queue",
+    "caption": "At first Paul ran each command; by midday he gave them back, each by its own question.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "A command for Paul"
+     },
+     {
+      "icon": "person",
+      "label": "Paul runs it"
+     },
+     {
+      "icon": "key",
+      "label": "\"You install it now\""
+     },
+     {
+      "icon": "document",
+      "label": "Acted, then reported"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "On 5 December at 13:34 a machine named",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "A name that resolves to nothing",
+    "caption": "On 5 December at 13:34 the name xianjiang was added; it never answered, so the gate never opened.",
+    "states": [
+     {
+      "id": "a",
+      "label": "xianjiang added",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "never answers"
+     },
+     {
+      "id": "c",
+      "label": "the gate never opens"
+     },
+     {
+      "id": "d",
+      "label": "six generations wait"
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Nothing failed. The planner's pass ended well each time",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Forty flags that morning",
+    "caption": "Of forty flags, thirty-six were one false sentence, and none said the proof had not been asked.",
+    "unit": "flags",
+    "bars": [
+     {
+      "label": "one false sentence",
+      "value": 36
+     },
+     {
+      "label": "four others",
+      "value": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The change: a machine that has not answered",
+  "diagrams": [
+   {
+    "kind": "usecase",
+    "title": "New at the gate",
+    "caption": "A silent machine no longer holds the gate, a new flag watches the proof, and a deaf name is refused or forgotten.",
+    "system": "the queue's list",
+    "actors": [
+     {
+      "id": "per",
+      "label": "a person",
+      "side": "left"
+     },
+     {
+      "id": "plan",
+      "label": "the planner",
+      "side": "right"
+     }
+    ],
+    "cases": [
+     {
+      "id": "add",
+      "label": "add anyway"
+     },
+     {
+      "id": "forget",
+      "label": "forget NAME"
+     },
+     {
+      "id": "skip",
+      "label": "Pass a silent name"
+     },
+     {
+      "id": "flag",
+      "label": "Flag an unasked proof"
+     }
+    ],
+    "links": [
+     [
+      "per",
+      "add"
+     ],
+     [
+      "per",
+      "forget"
+     ],
+     [
+      "plan",
+      "skip"
+     ],
+     [
+      "plan",
+      "flag"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "after": "With the gate open, the proof was read",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Five rounds, pooled",
+    "caption": "Five rounds of 800 seeds, pooled, read +1.10 ± 0.20 a seat over 4,000 seeds.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Five rounds, 800 seeds"
+     },
+     {
+      "icon": "scale",
+      "label": "+1.10 ± 0.20 a seat"
+     },
+     {
+      "icon": "check",
+      "label": "It earned main"
+     },
+     {
+      "icon": "cross",
+      "label": "It did not go"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "The line's z against the bar",
+    "caption": "The proof read z = 5.57 against a bar of 3.0.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "the line's z",
+      "value": 5.57
+     }
+    ],
+    "ref": {
+     "value": 3.0,
+     "label": "the bar: 3.0"
+    }
+   }
+  ]
+ },
+ {
+  "after": "To put a line on main the planner replays",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "plan/line-replay, 13 December",
+    "caption": "Six planners ran at once, each removed the others' worktree, and one left a plain folder of two files.",
+    "states": [
+     {
+      "id": "a",
+      "label": "a git worktree",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "removed by another"
+     },
+     {
+      "id": "c",
+      "label": "a plain folder"
+     },
+     {
+      "id": "d",
+      "label": "fatal: already exists",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "A sentence nobody read",
+    "caption": "The keeper kept a pass's words only when the pass failed, so the explanation was read by nobody.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "\"The line does not replay\""
+     },
+     {
+      "icon": "check",
+      "label": "The pass ends well"
+     },
+     {
+      "icon": "cross",
+      "label": "Kept only on failure"
+     },
+     {
+      "icon": "eye",
+      "label": "Read by nobody"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The change: a replay has a worktree of its own",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What changed at the replay",
+    "caption": "A replay has a worktree of its own, clears old debris, and a line that does not land raises a flag that says why.",
+    "panels": [
+     {
+      "icon": "box",
+      "label": "A worktree a process"
+     },
+     {
+      "icon": "clock",
+      "label": "Old debris cleared"
+     },
+     {
+      "icon": "flag",
+      "label": "A flag says why"
+     },
+     {
+      "icon": "document",
+      "label": "The reason is kept"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "No generation had been promoted since r0373",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Thirty-six waited on one job",
+    "caption": "Thirty-six of thirty-eight candidates waited on the families read, a minute of one machine for eight candidates.",
+    "panels": [
+     {
+      "icon": "check",
+      "label": "38 passed their reads"
+     },
+     {
+      "icon": "queue",
+      "label": "36 wait on one job"
+     },
+     {
+      "icon": "people",
+      "label": "The families read"
+     },
+     {
+      "icon": "clock",
+      "label": "Unasked since 10 December"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The planner gives the families read half",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Thirty-seven counted, fifteen were work",
+    "caption": "Of the 37 jobs the old rule counted, 19 were background pieces, 3 were pinned builds, and 15 were work.",
+    "unit": "jobs",
+    "bars": [
+     {
+      "label": "counted",
+      "value": 37
+     },
+     {
+      "label": "background pieces",
+      "value": 19
+     },
+     {
+      "label": "pinned builds",
+      "value": 3
+     },
+     {
+      "label": "work",
+      "value": 15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The first change was a floor",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A floor under the families read",
+    "caption": "With a floor of two jobs a pass, five families jobs went out at 11:31 and were back by 11:42.",
+    "panels": [
+     {
+      "icon": "scale",
+      "label": "Two jobs a pass"
+     },
+     {
+      "icon": "arrow",
+      "label": "Five jobs out, 11:31"
+     },
+     {
+      "icon": "clock",
+      "label": "All back by 11:42"
+     },
+     {
+      "icon": "check",
+      "label": "640 verdicts on record"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The Mac's queue held 63 GB against a limit of 40.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A piece is not a read",
+    "caption": "The pack knew a read by its job's name, and a piece's name is not a read's name.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "63 GB, limit 40"
+     },
+     {
+      "icon": "box",
+      "label": "Packed by job name"
+     },
+     {
+      "icon": "list",
+      "label": "A read in pieces"
+     },
+     {
+      "icon": "eye",
+      "label": "Unseen for five weeks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The change: pieces and the reads made of them",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "A log, from store to archive",
+    "caption": "A log is packed, the pack is read back and proved, and only then is the original removed.",
+    "states": [
+     {
+      "id": "a",
+      "label": "on the working store",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "packed"
+     },
+     {
+      "id": "c",
+      "label": "read back, proved"
+     },
+     {
+      "id": "d",
+      "label": "original removed",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Logs taken by each pack",
+    "caption": "The first pack took 345,269 logs and freed 24.7 GB; the second took 46,457 and freed 8.5 GB.",
+    "unit": "logs",
+    "bars": [
+     {
+      "label": "the first pack",
+      "value": 345269,
+      "note": "freed 24.7 GB"
+     },
+     {
+      "label": "the second pack",
+      "value": 46457,
+      "note": "freed 8.5 GB"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Two reads had died at the six-hour limit",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Slow, not hung",
+    "caption": "Two reads died at the six-hour limit though neither was hung; a read's limit is now twelve hours.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Two reads cut off"
+     },
+     {
+      "icon": "check",
+      "label": "Neither was hung"
+     },
+     {
+      "icon": "thermometer",
+      "label": "yellowstone at 85 °C"
+     },
+     {
+      "icon": "clock",
+      "label": "The limit: twelve hours"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "macmini dropped five jobs in five days",
+  "diagrams": [
+   {
+    "kind": "sequence",
+    "title": "macmini's silent drops",
+    "caption": "macmini dropped five jobs in five days with exit 255; the keeper now notes the connection in the job's log.",
+    "lifelines": [
+     {
+      "id": "keep",
+      "label": "the keeper"
+     },
+     {
+      "id": "mm",
+      "label": "macmini"
+     },
+     {
+      "id": "log",
+      "label": "the job's log"
+     }
+    ],
+    "messages": [
+     {
+      "from": "keep",
+      "to": "mm",
+      "label": "a job, over ssh"
+     },
+     {
+      "from": "mm",
+      "to": "keep",
+      "label": "exit 255",
+      "reply": true
+     },
+     {
+      "from": "keep",
+      "to": "log",
+      "label": "what the connection was"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Ten flags said a job was stranded",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "calber's power-offs on record",
+    "caption": "calber hung at its power-off for the sixth time in 47 power-offs on record.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "power-offs",
+      "value": 47
+     },
+     {
+      "label": "hung at power-off",
+      "value": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "That is the case Paul's sentence about the Raspberry Pis",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Machines the queue cannot switch",
+    "caption": "Some machines cannot be switched by the queue, and the hold had no way to say never or to ask.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "No clock to wake by"
+     },
+     {
+      "icon": "dice",
+      "label": "calber: one in eight"
+     },
+     {
+      "icon": "shield",
+      "label": "Off only if it wakes"
+     },
+     {
+      "icon": "cross",
+      "label": "No way to ask"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Each machine now may carry a mark.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "When the hold asks",
+    "caption": "The hold asks a person when a machine marked hand is rested whole, idle, still answers and draws fifteen watts or more.",
+    "panels": [
+     {
+      "icon": "snow",
+      "label": "Rested whole"
+     },
+     {
+      "icon": "queue",
+      "label": "No job in hand"
+     },
+     {
+      "icon": "network",
+      "label": "Still answers"
+     },
+     {
+      "icon": "lightning",
+      "label": "Draws 15 W or more"
+     },
+     {
+      "icon": "power",
+      "label": "Please switch off"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "That list was corrected within the hour.",
+  "diagrams": [
+   {
+    "kind": "timing",
+    "title": "whitewolf's test, from 13:13",
+    "caption": "Ordered off at 13:13:20, whitewolf was sent a wake packet at 13:14:50 and had not answered twenty minutes later.",
+    "lanes": [
+     {
+      "label": "whitewolf",
+      "spans": [
+       {
+        "from": 13.0,
+        "to": 13.67,
+        "state": "",
+        "tone": "good"
+       },
+       {
+        "from": 13.67,
+        "to": 34.83,
+        "state": "does not answer",
+        "tone": "bad"
+       }
+      ]
+     },
+     {
+      "label": "the hold",
+      "spans": [
+       {
+        "from": 13.33,
+        "to": 14.83,
+        "state": "",
+        "tone": "info"
+       },
+       {
+        "from": 14.83,
+        "to": 34.83,
+        "state": "packet sent: waits",
+        "tone": "warn"
+       }
+      ]
+     }
+    ],
+    "ticks": [
+     {
+      "at": 13,
+      "label": "13:13"
+     },
+     {
+      "at": 20,
+      "label": "13:20"
+     },
+     {
+      "at": 27,
+      "label": "13:27"
+     },
+     {
+      "at": 34,
+      "label": "13:34"
+     }
+    ],
+    "marks": [
+     {
+      "at": 14.83,
+      "label": "13:14:50, the wake packet"
+     }
+    ]
+   },
+   {
+    "kind": "state",
+    "title": "whitewolf's third mark",
+    "caption": "whitewolf switches itself off but did not wake by the packet, so it carries a third mark, hand-on.",
+    "states": [
+     {
+      "id": "a",
+      "label": "marked hand",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "tried at 13:13:20"
+     },
+     {
+      "id": "c",
+      "label": "did not wake"
+     },
+     {
+      "id": "d",
+      "label": "marked hand-on",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "An ask is confirmed by the machine and not by a button.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why there is no done button",
+    "caption": "A done button would be a second account of the same fact; the machine itself confirms an ask.",
+    "panels": [
+     {
+      "icon": "pin",
+      "label": "A done button"
+     },
+     {
+      "icon": "cross",
+      "label": "Pressed without the switch"
+     },
+     {
+      "icon": "document",
+      "label": "The page says off"
+     },
+     {
+      "icon": "lightning",
+      "label": "Still draws sixty watts"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The first ask ever raised was wrong",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "The first ask, withdrawn",
+    "caption": "At 12:17:35 the hold asked for boburner to be switched off while its card was ending a segment; it withdrew the ask at 12:22:55.",
+    "states": [
+     {
+      "id": "a",
+      "label": "marks set",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "asks: switch off boburner"
+     },
+     {
+      "id": "c",
+      "label": "a job was in hand"
+     },
+     {
+      "id": "d",
+      "label": "withdrawn, 12:22:55",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The Dashboard is a new page of the Queue",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The power mark",
+    "caption": "An ask is drawn as a picture before it is a sentence: amber for switch it off, green for switch it on.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "A ring and a bar"
+     },
+     {
+      "icon": "power",
+      "label": "Amber: switch it off"
+     },
+     {
+      "icon": "power",
+      "label": "Green: switch it on"
+     },
+     {
+      "icon": "list",
+      "label": "Like flags: one row"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Below that is the day: each machine's last 24 hours",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A machine's day, in cells",
+    "caption": "Each machine's last 24 hours are 24 cells, greener the more of the hour it worked.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "24 cells a machine"
+     },
+     {
+      "icon": "chart",
+      "label": "Greener: more work"
+     },
+     {
+      "icon": "power",
+      "label": "A rule: switched off"
+     },
+     {
+      "icon": "document",
+      "label": "From the planner's bins"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The planner's words are kept now as well.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The planner's words, kept",
+    "caption": "Every planner's stderr goes to plan/planner.log, and each pass leaves a line with its seconds and its jobs.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Every planner's stderr"
+     },
+     {
+      "icon": "document",
+      "label": "plan/planner.log"
+     },
+     {
+      "icon": "list",
+      "label": "A line every pass"
+     },
+     {
+      "icon": "check",
+      "label": "Silence is on record"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "| `proof-held-check` |",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A check, seen to fail first",
+    "caption": "A check states its claims in sentences; nineteen were written this day and two were mended.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "Claims in sentences"
+     },
+     {
+      "icon": "cross",
+      "label": "Fails on old tool"
+     },
+     {
+      "icon": "check",
+      "label": "Passes on the new"
+     },
+     {
+      "icon": "wrench",
+      "label": "19 written, 2 mended"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Two of these found faults in themselves.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two checks that were wrong",
+    "caption": "board-check had stopped at one line since 15 November, and the count's own check failed three claims on its first run.",
+    "panels": [
+     {
+      "icon": "bug",
+      "label": "board-check stopped early"
+     },
+     {
+      "icon": "clock",
+      "label": "Since 15 November"
+     },
+     {
+      "icon": "wrench",
+      "label": "Mended, then two dates"
+     },
+     {
+      "icon": "cross",
+      "label": "Scratch reads too new"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The archive's tally gives a number",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Where the games are",
+    "caption": "Of 27,176,579 games, 26,187,623 are in 40 packs of the archive and 988,956 are still on the disk.",
+    "unit": "games",
+    "bars": [
+     {
+      "label": "in 40 packs",
+      "value": 26187623
+     },
+     {
+      "label": "still on the disk",
+      "value": 988956
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Reading the packs back",
+    "caption": "Reading the 39 older packs back took 1,858 seconds, four at a time; one pack alone had taken 631 seconds on one core.",
+    "unit": "s",
+    "bars": [
+     {
+      "label": "39 packs, four at a time",
+      "value": 1858
+     },
+     {
+      "label": "one pack, one core",
+      "value": 631
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "calber wants its button, and a look at its screen first.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Open in the tools",
+    "caption": "An ask has no \"not now\", the Timeline still draws a hold's rest like any pause, and the Queue still opens on Fleet.",
+    "panels": [
+     {
+      "icon": "clock",
+      "label": "No \"not now\" yet"
+     },
+     {
+      "icon": "chart",
+      "label": "Timeline: rest as pause"
+     },
+     {
+      "icon": "flag",
+      "label": "Flags quote no words"
+     },
+     {
+      "icon": "pin",
+      "label": "Queue opens on Fleet"
+     }
+    ]
+   }
+  ]
+ }
+]

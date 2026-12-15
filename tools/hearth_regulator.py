@@ -60,7 +60,10 @@ answering, still drawing `ask_floor` watts (15) and the room not wanting heat: "
 (The first ask ever raised, 12:17 on 14 December, was for boburner at 178 W "doing nothing": its
 card was finishing the segment it had in hand. A paused lane ends its job first, and the watts of a
 job are not idle watts.) Off, its lanes still this
-law's or the machine a spare, and the law adding heat: "please switch on". An ask is a line in
+law's or the machine a spare, and the law adding heat: "please switch on". A machine marked
+`switch hand-on` (whitewolf, the same afternoon: "whitewolf can switch itself off", and its packet,
+tried, was not answered) is the half of that a hand must do: this law switches it off whole as it
+does a machine that wakes, sends it no packet, and asks only "please switch on". An ask is a line in
 hearth/hold.json (`hands`), a flag for the Flags page, and a row on the plan for the screen. It is no
 change of the law's own: no dwell is spent on it, and the watts are counted when the wall reads them.
 It closes itself: the machine is not read at two looks running (it is off), or it answers again (it
@@ -406,8 +409,13 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
     carriers = {p.get("machine") for p in ps if p["role"] == "room"}
     energy = (H.load(H.hp(q, "energy.json"), {}) or {}).get("wh_a_job", {})
     boxes = (H.load(os.path.join(HERE, "plans", "power.json"), {}) or {}).get("boxes", {})
-    switch = lambda n: mine.get(n, {}).get("switch")       # `hand`, `never`, or nothing: by the packet where that is proved
+    switch = lambda n: mine.get(n, {}).get("switch")       # `hand`, `hand-on`, `never`, or nothing: by the packet where that is proved
     wakes = lambda n: mine.get(n, {}).get("wol") is True and not switch(n)
+    # A machine marked `hand-on` switches itself off and is switched on by a hand (whitewolf, 14 December:
+    # its packet was tried and not answered). The hold may switch it off whole, as it does a machine that
+    # wakes; it never sends it a packet, and asks a person when the room wants its heat back.
+    offs = lambda n: (wakes(n) and bool(mine.get(n, {}).get("mac"))) or switch(n) == "hand-on"
+    back = lambda n: "a hand switches it back on" if switch(n) == "hand-on" else "it wakes by the packet"
     has_card = lambda n: bool((ms.get(n) or {}).get("card")) or "gpu" in boxes.get(n, {})
     # The energy a job costs there; a machine with no record is taken as its box's rating for each thread, which keeps the order of ages.
     spend = lambda n: energy.get(n) or (boxes.get(n, {}).get("cpu_full_w", 100) / 3.0)
@@ -428,12 +436,17 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
         lanes = m["cpu"] + m["card"]
         if name in NEVER or m["target"] == "-" or m["special"] or name in flying:
             continue
-        whole = wakes(name) and power and name not in carriers and m["poweroff"] and mine.get(name, {}).get("mac")
+        whole = offs(name) and power and name not in carriers and m["poweroff"]
         if lanes and not m["bench"]:
             running = [h for h in lanes if not h.get("paused")]
             if whole and running and m["fresh"] and m["wall_w"] is not None and not any(h.get("paused") and h["name"] not in hs["held"] for h in lanes):
                 shed.append({"do": "off", "name": name, "w": m["wall_w"], "key": (has_card(name), False, -spend(name)),
-                             "what": "%s finishes its task and is switched off (it wakes by the packet)" % name})
+                             "what": "%s finishes its task and is switched off (%s)" % (name, back(name))})
+            # Rested whole already, lane by lane, before it could be switched off (a mark changed, or its wake
+            # proved since): it draws its idle watts for nothing, and is switched off as an idle spare is.
+            elif whole and not running and m["fresh"] and m["wall_w"] is not None and not m.get("in_hand") and all(h["name"] in hs["held"] for h in lanes):
+                shed.append({"do": "off", "name": name, "w": m["wall_w"], "key": (False, False, -1e9),      # first of what is shed: it stops no work
+                             "what": "%s is rested and idle: it is switched off (%s)" % (name, back(name))})
             # THE MACHINE THAT CARRIES THE PROBES IS LEFT WORKING. Its own heat is part of what the probes
             # read: paused, its corner cools, the probes read low, and heat is added somewhere the probes
             # are not (the evening of 17 November: saskatchewan paused, two machines woken elsewhere, the
@@ -447,18 +460,27 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
                                      "what": "%s takes nothing new" % h["name"]})
             for h in lanes:
                 # A machine a hand switched off is not there to take work: its lanes wait for it.
-                if h.get("paused") and h["name"] in hs["held"] and (m["fresh"] or switch(name) != "hand"):
+                if h.get("paused") and h["name"] in hs["held"] and (m["fresh"] or switch(name) not in ("hand", "hand-on")):
                     card = "cuda" in h.get("caps", [])
                     add.append({"do": "resume", "name": h["name"], "w": lane_w(m, h), "key": (not has_card(name), not card, spend(name)),
                                 "what": "%s takes work again" % h["name"]})
         elif name in spares():
-            if m["fresh"]:
+            if m["fresh"] and switch(name) == "hand-on":
+                # A HAND SWITCHED IT ON, AND THAT IS A PERSON'S WORD (14 December). whitewolf, switched on by hand
+                # and asked for by nobody, answered at 15:20 and stood out of the queue for 22 minutes: the
+                # law was inside its wait after a change, and past that wait its rule for a machine on and
+                # idle switches it off when the room is 100 W over, minutes after a person walked to its button. Only a hand brings
+                # such a machine back, so when it answers it is put to work at this look, whatever the
+                # wait and whatever the budget; if the room is then too warm, lanes rest as they always do.
+                add.append({"do": "add", "name": name, "w": max(20.0, full(name) - (m["wall_w"] or 0)), "key": (not has_card(name), False, spend(name)), "hand": True,
+                            "what": "%s was switched on by a hand: it is put in the queue" % name})
+            elif m["fresh"]:
                 # On, and not computing.
                 add.append({"do": "add", "name": name, "w": max(20.0, full(name) - (m["wall_w"] or 0)), "key": (not has_card(name), False, spend(name)), "idle": True,
                             "what": "%s is on and not in the queue; a machine that is on computes: it is put in the queue" % name})
                 if whole:
                     shed.append({"do": "off", "name": name, "w": m["wall_w"] or 100.0, "key": (False, False, -1e9), "idle": True,
-                                 "what": "%s is on and idle: it is switched off (it wakes by the packet)" % name})
+                                 "what": "%s is on and idle: it is switched off (%s)" % (name, back(name))})
             elif wakes(name) and power and mine.get(name, {}).get("mac") and unanswered(name):
                 deaf.append(name)
             elif wakes(name) and power and mine.get(name, {}).get("mac"):
@@ -494,8 +516,11 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
     urgent = max(room, plain) >= ceiling - CEILING_NEAR_C and slope > -0.05
     choice, why = None, ""
     idle = [o for o in add + shed if o.get("idle")]
+    by_hand = [o for o in add if o.get("hand")]
     if urgent and since >= URGENT_GAP_S:
         choice, why = pick(shed, max(-need, 250.0), biggest=True), "AT THE CEILING and not falling"
+    elif by_hand:
+        choice, why = by_hand[0], "a person switched it on"
     elif since < (HASTE_S if abs(need) >= HASTE_W else DWELL_S):
         note("%d min since the last change; it waits %d more%s" % (since / 60, ((HASTE_S if abs(need) >= HASTE_W else DWELL_S) - since) / 60, " (AT THE CEILING: it waits %d min only)" % ((URGENT_GAP_S - since) / 60) if urgent else ""))
     elif idle and (need > -100 or any(o["do"] == "off" for o in idle)):
@@ -541,10 +566,13 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
 
     for name in sorted(set(ms) | set(hands)):
         m, a = ms.get(name), hands.get(name)
-        if m is None or switch(name) != "hand" or name in NEVER or name in carriers or m["target"] == "-":
+        if m is None or switch(name) not in ("hand", "hand-on") or name in NEVER or name in carriers or m["target"] == "-":
             if a:
                 close(name, "no longer asked: %s is not a machine switched by hand" % name)
             continue
+        if a and a["what"] == "off" and switch(name) == "hand-on":
+            close(name, "no longer asked: %s switches itself off" % name)
+            a = None
         lanes = m["cpu"] + m["card"]
         rested = bool(lanes) and all(h.get("paused") and h["name"] in hs["held"] for h in lanes)
         away = not lanes and name in spares()
@@ -558,7 +586,7 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
                     close(name, "no longer asked: %s still has a job in hand (%s); it is asked about when that ends" % (name, ", ".join(m["in_hand"])))
                 elif not rested or adding or need > ASK_KEEP_W:
                     close(name, "no longer asked: %s stays on (%s)" % (name, "the room wants %.0f W back" % need if rested else "it is at work again"))
-            elif rested and not m.get("in_hand") and need < 1.0 and idle_w >= floor and name not in flying:      # under a watt is the arithmetic, not a want
+            elif switch(name) == "hand" and rested and not m.get("in_hand") and need < 1.0 and idle_w >= floor and name not in flying:      # under a watt is the arithmetic, not a want
                 ask(name, "off", idle_w, "Please switch off %s: the heat hold has rested it and it still draws about %.0f W doing nothing. It is switched by hand, so the queue "
                     "sends it no power-off. Its lanes stay paused and nothing is lost; you will be asked to switch it on when the room wants its heat" % (name, idle_w))
         else:
@@ -571,7 +599,7 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
                     close(name, "no longer asked: the room does not want %s's heat now; it may stay off" % name)
             elif (rested or away) and adding:
                 ask(name, "on", full(name), "Please switch on %s: the room is at %.1f F, under its %.1f F, and wants about %.0f W; %s gives about %.0f W at work. It is "
-                    "switched by hand, so no packet is sent. It takes work as soon as it answers" % (name, f_of(room), f_of(tgt), need, name, full(name)))
+                    "switched on by hand, so no packet is sent. It takes work as soon as it answers" % (name, f_of(room), f_of(tgt), need, name, full(name)))
     plan["asks"] = [dict(a, name=n) for n, a in sorted(hands.items())]
 
     plan["would"] = None

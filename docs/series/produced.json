@@ -3701,6 +3701,60 @@
   "page_built": "2026-12-10 01:19",
   "ready": true
  },
+ "unattended": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/unattended/unattended-sheet.png",
+   "text": "unattended-read-along.mp4: ok\n        38:31, 1280x720 at 15 frames a second, h264 yuv420p, 108.6 MB, 376 kbit/s\n        contact sheet, a frame every 77.1 s: /Users/user/code/orrery/output/youtube/unattended/unattended-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-14 14:37",
+   "mb": 108.6,
+   "path": "output/youtube/unattended/unattended-read-along.mp4",
+   "seconds": 2311.8
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 6,
+   "text": "voice: heard 127 lines, 5.3% of words wrong overall; 6 lines over 25%\n   57.1% at   33.8s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   50.0% at 2009.2s  said: the principle\n                       heard: the principal\n   40.0% at   37.7s  said: the von glurt seal of approval von glurt approved fourteen december two thousand twenty six\n                       heard: vonglurtc of approval vonglurtc approved fourteen december two thousand twenty six\n   35.7% at 2294.6s  said: seven git project git worktree one manage multiple working trees git reference manual online\n                       heard: seven get project get worked tree one manage multiple working trees get reference manual online\n   33.3% at  928.0s  said: c a queue that read full\n                       heard: see a cue that read full\n   30.0% at  816.7s  said: b a proof that passed a folder in the way\n                       heard: be approved that passed a folder in the way",
+   "wrong_pct": 5.3
+  },
+  "lines": {
+   "blocks": 77,
+   "films": 30,
+   "spoken": 76,
+   "words": 5550
+  },
+  "page": "orrery/docs/unattended-lab-report.html",
+  "page_built": "2026-12-14 14:19"
+ },
+ "unattended-overview": {
+  "check": {
+   "ok": true,
+   "sheet": "output/youtube/unattended-overview/unattended-overview-sheet.png",
+   "text": "unattended-overview-read-along.mp4: ok\n        20:36, 1280x720 at 15 frames a second, h264 yuv420p, 57.4 MB, 371 kbit/s\n        contact sheet, a frame every 41.2 s: /Users/user/code/orrery/output/youtube/unattended-overview/unattended-overview-sheet.png"
+  },
+  "film": {
+   "made": "2026-12-14 14:11",
+   "mb": 57.4,
+   "path": "output/youtube/unattended-overview/unattended-overview-read-along.mp4",
+   "seconds": 1236.8
+  },
+  "film_error": null,
+  "hear": {
+   "lines_over": 3,
+   "text": "voice: heard 86 lines, 3.4% of words wrong overall; 3 lines over 25%\n   57.1% at   35.1s  said: abstract t l d r question summary\n                       heard: abstract tldr question summary\n   33.3% at 1119.6s  said: test data simulations\n                       heard: test data simulation\n   33.3% at   39.2s  said: the von glurt seal of approval von glurt approved fourteen december two thousand twenty six\n                       heard: the vongl yortisseal of approval vongl yortisse approved fourteen december two thousand twenty six",
+   "wrong_pct": 3.4
+  },
+  "lines": {
+   "blocks": 59,
+   "films": 18,
+   "spoken": 58,
+   "words": 2917
+  },
+  "page": "orrery/docs/unattended-overview-lab-report.html",
+  "page_built": "2026-12-14 14:00"
+ },
  "visual": {
   "check": {
    "ok": true,

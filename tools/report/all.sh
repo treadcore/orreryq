@@ -82,5 +82,7 @@ ready|Ready before the Fight|Orreryq · treadcore and crucible · home to mend a
 attention|Where the Tank Looks|Orreryq · treadcore and crucible · attention for a tank's senses, a generation locked, and a world for every tank
 the-net|The Net, Explained|Orreryq · the brain · the neural net that plays treadcore, from the outside in
 howto|How to Use Orrery|Orreryq · start here · the app, the fleet and the reports, from the logs and the live screens
+unattended|Nine Days Unattended|Orreryq · the fleet · four faults that ended well, the checks that prove their mending, and machines switched by hand
+unattended-overview|When Nothing Fails and Nothing Happens|Orreryq · the fleet · the overview: quiet faults, the one fix they share, and a machine that asks for a hand
 LIST
 python3 ../tools/report/collect.py

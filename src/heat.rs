@@ -52,6 +52,19 @@ fn arr<'a>(v: &'a Value, k: &str) -> &'a [Value] {
     v.get(k).and_then(|x| x.as_array()).unwrap_or(&[])
 }
 
+/// Where the outside reading comes from, as the probe registry names it: the hold reads Boeing Field since
+/// 27 November. ONE PLACE SAYS IT FOR BOTH PANELS: the Diagram had its own words, "SeaTac airport", and
+/// went on saying them for nine days after the station moved (seen in the soak report's picture, 6 December).
+fn outside_place(plan: &Value) -> &str {
+    let from = arr(plan, "outside_from").first().and_then(|k| k.as_str()).unwrap_or("");
+    let place = arr(plan, "probes").iter().find(|p| s(p, "key") == from).map(|p| s(p, "place")).filter(|w| !w.is_empty());
+    match place {
+        Some(w) => w,
+        None if from.is_empty() => "the outside",
+        None => from,
+    }
+}
+
 /// A line, one pixel wide (Bresenham's), as growth.rs draws its charts.
 fn seg(ui: &mut Ui, (x0, y0): (i32, i32), (x1, y1): (i32, i32), c: Rgb) {
     let (dx, dy) = ((x1 - x0).abs(), -(y1 - y0).abs());
@@ -1005,6 +1018,7 @@ pub fn c_source(b: Option<&Value>) -> &'static str {
     match b.map(|b| s(b, "c_from")).unwrap_or("") {
         w if w.starts_with("the week's fit") => "the week's fit",
         w if w.starts_with("the fit of") => "fit of 27 Nov",
+        w if w.starts_with("set by a person") => "set by a person",
         _ => "measured",
     }
 }
@@ -1345,7 +1359,7 @@ fn diagram(ui: &mut Ui, at: Rect, doc: Option<&Value>) {
     }
     let wx = tx(ui, main.x + 10 * k, main.y + 7 * k, "THE WEATHER", &F8X13, k, SKY) + 10 * k;
     let weather = match out {
-        Some(c) => format!("SeaTac airport, {}, observed {} ago", both(c), took(n(plan, "outside_age_s").unwrap_or(0.0))),
+        Some(c) => format!("{}, {}, observed {} ago", outside_place(plan), both(c), took(n(plan, "outside_age_s").unwrap_or(0.0))),
         None => "no outside reading".to_string(),
     };
     let old = format!("the plan is {} old", took(age));
@@ -1913,9 +1927,7 @@ fn hearth_panel(ui: &mut Ui, at: Rect, st: &mut St, operator: bool, said: &str, 
     ly += 4;
     let outside = match n(plan, "outside_c") {
         Some(c) => {
-            let from = arr(plan, "outside_from").first().and_then(|k| k.as_str()).unwrap_or("");
-            let place = arr(plan, "probes").iter().find(|p| s(p, "key") == from).map(|p| s(p, "place")).filter(|w| !w.is_empty()).unwrap_or(from);
-            format!("Outside: {}, {}, observed {} ago", both(c), place, took(n(plan, "outside_age_s").unwrap_or(0.0)))
+            format!("Outside: {}, {}, observed {} ago", both(c), outside_place(plan), took(n(plan, "outside_age_s").unwrap_or(0.0)))
         }
         None => "Outside: not known (no fresh outside probe; `hearth.py QUEUE outside` fetches the airport's)".to_string(),
     };
@@ -2140,10 +2152,16 @@ mod tests {
         let f = flows(&json::parse(r#"{"outside_c": 6.0, "now_w": 1400, "budget": {"room_c": 26.0, "ua_w_c": 120, "c_mj_c": 3.6, "slope_c_h": 0.1}}"#).unwrap()).unwrap();
         assert_eq!(f, Flows { fleet_w: 1400.0, walls_w: 2400.0, soak_w: 100.0, other_w: 1100.0, over_c: 20.0 });
         assert_eq!((thick(30.0), thick(700.0), thick(9000.0)), (2, 10, 26));
+        // The weather's place is the registry's, in both panels; a key without a place is said as itself.
+        let p = json::parse(r#"{"outside_from": ["outside.kbfi.c"], "probes": [{"key": "outside.kbfi.c", "place": "Boeing Field (KBFI)"}]}"#).unwrap();
+        assert_eq!(outside_place(&p), "Boeing Field (KBFI)");
+        assert_eq!(outside_place(&json::parse(r#"{"outside_from": ["outside.ksea.c"]}"#).unwrap()), "outside.ksea.c");
+        assert_eq!(outside_place(&json::parse("{}").unwrap()), "the outside");
         // Where C is from, and zone 2's words, with the week's fit taken and without.
         let fitted = json::parse(r#"{"c_from": "the week's fit of 2026-11-27", "house": {"p0_w": 154, "sun_w": 1462}}"#).unwrap();
         assert_eq!(c_source(Some(&fitted)), "the week's fit");
         assert_eq!(c_source(Some(&json::parse(r#"{"c_from": "the fit of 27 November, in the code"}"#).unwrap())), "fit of 27 Nov");
+        assert_eq!(c_source(Some(&json::parse(r#"{"c_from": "set by a person (the week's fit says 6.85; the rise's bound keeps it)"}"#).unwrap())), "set by a person");
         assert_eq!(c_source(None), "measured");
         assert_eq!(other_words(Some(&fitted))[1], "The week's fit: 154 W");
         assert_eq!(other_words(Some(&fitted))[2], "+ the sun (541 W a clear noon)");

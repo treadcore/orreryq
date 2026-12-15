@@ -176,6 +176,25 @@ def facts_of(hd, island, gen):
     return best or {}
 
 
+def newest_champion(hd):
+    """The champion written last in this home, by any island, with its row in the growth record; or None."""
+    best = max(glob.glob(os.path.join(hd, "latest", "*.bin")), key=os.path.getmtime, default=None)
+    if not best:
+        return None
+    island = os.path.basename(best)[:-4]
+    facts = facts_of(hd, island, 1e12)
+    g = int(float(facts.get("gen") or 0))
+    return {"name": "now", "island": island, "gen": g, "path": best, "label": "%s-g%d" % (island, g), "facts": facts} if g else None
+
+
+def net_dims(facts, tr):
+    """The net's layers in words. The growth record writes "-" where it holds no dims: the trace's own then."""
+    d = (facts or {}).get("dims") or ""
+    if not re.match(r"\d+-\d", d):
+        d = "%d-%d-%d-%d" % (tr.nin, tr.nh, tr.nh, tr.nout)
+    return d.replace("-", " > ")
+
+
 def choose(q, hd, last, most):
     ms = milestones(hd)
     names = [m["label"] for m in ms]
@@ -1185,12 +1204,12 @@ def num(v, k=2):
 
 # ---- the corners' words, the generation, the title sequence ------------------------------------------
 
-def hud_labels(work):
+def hud_labels(work, tr):
     """The corners' labels, once a film: a transparent frame laid over every clip."""
     out = os.path.join(work, "hud-labels.png")
     args = ["-size", "%dx%d" % (W, H), "xc:none", "-font", MONO, "-pointsize", "13", "-fill", "#9effa8"]
-    args += ["-annotate", "+%d+%d" % (P_IN[0] + 12, P_IN[1] + 20), "INPUTS  the 55 numbers it senses"]
-    args += ["-annotate", "+%d+%d" % (P_TX[0] + 12, P_TX[1] + 20), "TRANSFORM  55 > 48 > 48 > 4: a wire wears its node's colour, dotted inhibits"]
+    args += ["-annotate", "+%d+%d" % (P_IN[0] + 12, P_IN[1] + 20), "INPUTS  the %d numbers it senses" % tr.nin]
+    args += ["-annotate", "+%d+%d" % (P_TX[0] + 12, P_TX[1] + 20), "TRANSFORM  %s: a wire wears its node's color, dotted inhibits" % net_dims(None, tr)]
     args += ["-annotate", "+%d+%d" % (P_DE[0] + 12, P_DE[1] + 20), "DECISIONS  the last 8 s, newest at the right"]
     bx, by = P_TX[0] + 12, P_TX[1] + 34
     for k, word in enumerate(("turn", "speed", "fire", "gate")):
@@ -1292,7 +1311,7 @@ HOW_TO_READ_SAID = ("How to read the film. In the corners, the champion's net, t
                     "same moment. The lavender ones are the champions before it.")
 
 
-def how_to_read(work, frame_png):
+def how_to_read(work, frame_png, nin):
     """A card that names the four corners on a real frame of the film."""
     out = os.path.join(work, "how.png")
     magick(["-size", "%dx%d" % (W, H), "xc:#0b100d", "(", frame_png, "-resize", "760x428", ")", "-geometry", "+30+150", "-composite",
@@ -1300,10 +1319,10 @@ def how_to_read(work, frame_png):
             "-font", FONT, "-pointsize", "26", "-fill", "#9fd4ff", "-annotate", "+40+124", "The champion's net, thinking, in the four corners",
             "-font", FONT, "-pointsize", "24", "-fill", "#e8e8e8",
             "-annotate", "+820+190", "Top left: what it senses,",
-            "-annotate", "+820+220", "55 numbers a step.",
+            "-annotate", "+820+220", "%d numbers a step." % nin,
             "-annotate", "+820+275", "Bottom left: the transform,",
             "-annotate", "+820+305", "two layers of 48; a wire",
-            "-annotate", "+820+335", "wears its node's colour.",
+            "-annotate", "+820+335", "wears its node's color.",
             "-annotate", "+820+390", "Bottom right: its decisions,",
             "-annotate", "+820+420", "8 s of turn, speed, fire.",
             "-annotate", "+820+475", "Top right: the generation,",
@@ -1392,7 +1411,10 @@ def line_story(q, most=LINE_GENS):
     if not pick:
         return None
     cand_of = lambda r: st_of[r["id"]].get("candidate") or (r.get("params") or {}).get("candidate", "")
-    t_min = min(epoch(r.get("asked", "")) or time.time() for r in pick) - 86400
+    # From the trial's FIRST read: a generation may wait days to be asked for (r0374 was first read on 11
+    # December and asked on the 14th), and a day before the asking lost its reads and its held-out figure.
+    first = {g.get("run"): g.get("first") for g in (load(os.path.join(q, "plan", "generations.json"), {}) or {}).get("gens") or []}
+    t_min = min(min(epoch(first.get(r["id"]) or "") or time.time(), epoch(r.get("asked", "")) or time.time()) for r in pick) - 86400
     jobs = {}
     for sub in ("done", "failed", "failed-retried"):
         for f in glob.glob(os.path.join(q, sub, "*.json")):
@@ -2033,7 +2055,7 @@ def _make(q, most, duels, host, seed, work, since=None):
     tseg, tsec = title_sequence(work, n, chapters, tr, homename, field, seg_path())
     add(tseg, tsec, "Title", say="Crucible, montage %d. Generations %s to %s." % (n, format(chapters[0]["gen"], ","), format(chapters[-1]["gen"], ",")))
     title = os.path.join(work, "t-%02d.png" % 35)
-    labels = hud_labels(work)
+    labels = hud_labels(work, tr)
     if nets[0] is not None:
         shown = os.path.join(work, "shown.ppm")
         with open(shown, "wb") as f:
@@ -2042,7 +2064,7 @@ def _make(q, most, duels, host, seed, work, since=None):
         magick([shown, labels, "-composite", shown_png])
         said = HOW_TO_READ_SAID
         hold = nar.hold(said, 6.0)
-        add(still(how_to_read(work, shown_png), hold, seg_path()), hold, "How to read the film", say=said)
+        add(still(how_to_read(work, shown_png, tr.nin), hold, seg_path()), hold, "How to read the film", say=said)
     story = [("pipeline", "pipeline", {"ORRERY_FRAME_PAGE": "1"}, "The flowchart: where a generation goes"),
              ("growth", "results", {"ORRERY_FRAME_PAGE": "14"}, "The history: every island's generations (Growth)"),
              ("terrain", "results", {"ORRERY_FRAME_PAGE": "8", "ORRERY_FRAME_TAB": "1"}, "The terrain: the census reads as a landscape over two dials"),
@@ -2302,8 +2324,11 @@ def _trailer(q, gens, duels, host, seed, work):
     tr = ch = tracer = None
     if ms:
         try:
-            chapters, opps, _ = choose(q, hd, ms[-1]["label"], 1)
-            chapters = chapters or [dict(ms[-1], facts=facts_of(hd, ms[-1]["island"], ms[-1]["gen"]))]
+            _, opps, _ = choose(q, hd, ms[-1]["label"], 1)
+            # THE NEWEST, whichever island left it: choose() follows the island of the latest milestone, and
+            # boburner, M0083's, has bred in another home since 4 December, so trailers 16 to 21 called its
+            # generation 188,300 the newest (15 December).
+            chapters = [c for c in [newest_champion(hd)] if c] or [dict(ms[-1], facts=facts_of(hd, ms[-1]["island"], ms[-1]["gen"]))]
             state(q, state="tracing", progress=0.05, said="the newest champion, %d duels, on a GPU island" % duels)
             tpath, tracer, _ = trace(q, chapters[:1], opps, cfg, duels, seed, host, work)
             tr, ch = Trace(tpath), chapters[0]
@@ -2345,11 +2370,11 @@ def _trailer(q, gens, duels, host, seed, work):
         add(still(card(work, "duel", None, "Meanwhile, on the GPU islands",
                        "%s, %s generation %s" % (name, ch["island"].replace("-cuda", ""), format(ch["gen"], ",")),
                        ["%d won · %d lost · %d drawn, %d duels from one start" % (w_, l_, d_, tr.nd),
-                        "a net of %s, grown by neuroevolution in crucible" % (fx.get("dims") or "%d > %d > %d > %d" % (tr.nin, tr.nh, tr.nh, tr.nout)).replace("-", " > "),
+                        "a net of %s, grown by neuroevolution in crucible" % net_dims(fx, tr),
                         "not the line's brain: the line moves the game's own rules",
                         "the newest milestone it must beat: %s" % ms[-1]["name"]]), 3.0, seg_path()), 3.0, "Meanwhile, on the GPU islands")
         net = Net(ch["path"], tr.nin, tr.nh, tr.nout) if tr.version >= 2 else None
-        labels, gen = hud_labels(work), gen_png(work, 0, ch, 1)
+        labels, gen = hud_labels(work, tr), gen_png(work, 0, ch, 1)
         ttl = os.path.join(work, "ttl.png")
         label_png(ttl, "Generation %s · %s" % (format(ch["gen"], ","), ch["name"] if ch["name"] != "now" else "now"), 48)
         d = follow(tr, 0)

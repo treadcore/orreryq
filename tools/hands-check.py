@@ -167,7 +167,45 @@ claim("the room warm again before anyone came: the ask is withdrawn", "calber" n
 told, plan, said, hs, asked = look(26.0, fleet(paused=both, off=("calber",)), {}, held=both, hands=on_ask)
 claim("the mark taken off: its ask goes with it", "calber" not in hs["hands"], hs.get("hands"))
 
-# ---- the tool: the mark, and the orders it refuses
+# ---- off by itself, on by hand (the same afternoon: "whitewolf can switch itself off"; its packet was tried and not answered)
+ON = {"whitewolf": "hand-on"}
+alone = ("bosporus", "jaguaribe", "columbia", "calber", "boburner")
+wolf = ("whitewolf", "whitewolf-cuda")
+told, plan, said, hs, asked = look(27.2, fleet(bench=alone), {})
+claim("before the mark: too warm, whitewolf is not known to wake, so a lane of its takes nothing new and it stays on",
+      len(told) == 1 and told[0][:2] == ("queue", "machine") and told[0][2] in wolf and told[0][3] == "pause", told)
+told, plan, said, hs, asked = look(27.2, fleet(bench=alone), ON)
+claim("marked hand-on: too warm, it is switched off whole, though no packet could wake it", told == [("power", "whitewolf", "off")] and "whitewolf" in hs["offed"], (told, hs.get("offed")))
+claim("and the hold says who brings it back", any("a hand switches it back on" in x for x in said), said[-2:])
+told, plan, said, hs, asked = look(27.2, fleet(paused=wolf, bench=alone, watts={"whitewolf": 67}), ON, held=wolf)
+claim("rested lane by lane already and drawing 67 W: it is switched off, and nobody is asked to do it", told == [("power", "whitewolf", "off")] and asked == [], (told, asked))
+ending = fleet(paused=wolf, bench=alone, watts={"whitewolf": 180})
+ending["whitewolf"]["in_hand"] = ["whitewolf-cuda"]
+told, plan, said, hs, asked = look(27.2, ending, ON, held=wolf)
+claim("with a job still in hand it is not switched off yet", not any(x[0] == "power" for x in told), told)
+told, plan, said, hs, asked = look(26.7, fleet(paused=wolf, bench=alone, watts={"whitewolf": 67}), ON, held=wolf,
+                                   hands={"whitewolf": {"what": "off", "w": 67, "text": "Please switch off whitewolf", "ago": 3000}})
+claim("an ask to switch it off, raised while it was marked hand, is withdrawn: it switches itself off",
+      "whitewolf" not in hs["hands"] and "switches itself off" in hs["hands_done"]["whitewolf"]["how"], hs.get("hands_done"))
+told, plan, said, hs, asked = look(26.0, fleet(bench=alone + ("whitewolf",)), ON, offed=("whitewolf",))
+claim("too cold with whitewolf off by this law: no packet is sent to it", ("power", "whitewolf", "on") not in told, told)
+claim("and a person is asked to switch it on", [a[:2] for a in asked] == [("whitewolf", "on")] and "switched on by hand" in asked[0][2] and "no packet is sent" in asked[0][2], asked)
+back = fleet(bench=alone + ("whitewolf",))
+back["whitewolf"].update(fresh=True, wall_w=60)
+told, plan, said, hs, asked = look(26.0, back, ON, offed=("whitewolf",), hands={"whitewolf": {"what": "on", "w": 300, "text": "Please switch on whitewolf", "ago": 900}})
+claim("switched on by a hand, it answers: the ask ends with thanks, and it is put in the queue",
+      "whitewolf" not in hs["hands"] and "thank you" in hs["hands_done"]["whitewolf"]["how"] and ("queue", "machine", "whitewolf", "add") in told, (hs.get("hands_done"), told))
+
+# ---- a hand switches it on unasked (15:20 the same day: it answered, and stood out of the queue for 22 minutes)
+told, plan, said, hs, asked = look(26.7, back, ON, offed=("whitewolf",), since=300.0)
+claim("switched on by a hand and asked for by nobody, five minutes after the law's last change: it is put in the queue at this look",
+      told == [("queue", "machine", "whitewolf", "add")] and any("switched on by a hand" in x for x in said), (told, said[-2:]))
+told, plan, said, hs, asked = look(27.1, back, ON, offed=("whitewolf",))
+claim("with the room too warm: it is still put in the queue, and not switched off again", told == [("queue", "machine", "whitewolf", "add")], told)
+waker = fleet(bench=alone + ("whitewolf",))
+waker["bosporus"].update(fresh=True, wall_w=60)
+told, plan, said, hs, asked = look(26.7, waker, ON, offed=("whitewolf",), since=300.0)
+claim("a machine that wakes by the packet, on and idle inside the law's wait, is left as it is, as before", told == [], told)
 q = tempfile.mkdtemp(prefix="hands-check-q-")
 os.makedirs(os.path.join(q, "hearth"))
 json.dump({"hosts": [{"name": "calber", "target": "user@calber.invalid", "poweroff": "doas -n /sbin/poweroff"},
@@ -187,7 +225,7 @@ claim("`machine calber switch hand` marks it, keeps what was known of it, and sa
 rc, out = tool("machine", "onega", "switch", "never")
 claim("`machine onega switch never` marks a machine with no record yet", rc == 0 and json.load(open(H.hp(q, "machines.json")))["onega"] == {"switch": "never"}, (rc, out))
 rc, out = tool("machine", "onega", "switch", "sometimes")
-claim("any other word is refused", rc != 0 and "hand, never or packet" in out, (rc, out))
+claim("any other word is refused", rc != 0 and "hand, hand-on, never or packet" in out, (rc, out))
 for name, words in (("calber", "switched by hand"), ("onega", "never switched")):
     for what in ("off", "on"):
         try:
@@ -197,6 +235,26 @@ for name, words in (("calber", "switched by hand"), ("onega", "never switched"))
             got = str(e)
         claim("a person's power-%s of %s is refused: it is %s" % (what, name, words), words in got and "nothing is sent" in got, got)
 claim("and no order was written down for either", not os.path.exists(H.hp(q, "power.json")), os.listdir(os.path.join(q, "hearth")))
+rc, out = tool("machine", "onega", "switch", "hand-on")
+claim("`machine onega switch hand-on` marks it, and says the queue switches it off and a hand switches it on",
+      rc == 0 and json.load(open(H.hp(q, "machines.json")))["onega"] == {"switch": "hand-on"} and "on by hand" in out and "no packet is sent" in out, (rc, out))
+try:
+    real_order(q, "onega", "on")
+    got = "it went on"
+except SystemExit as e:
+    got = str(e)
+claim("a person's power-on of a hand-on machine is refused: no packet is sent, its button is wanted", "switched on by hand" in got and "no packet is sent" in got, got)
+os.environ["HEARTH_NO_WAIT"] = "1"
+try:
+    rc0, got = real_order(q, "onega", "off"), "ordered"
+except SystemExit as e:
+    rc0, got = None, str(e)
+os.environ.pop("HEARTH_NO_WAIT", None)
+order = (json.load(open(H.hp(q, "power.json"))) if os.path.exists(H.hp(q, "power.json")) else {}).get("onega", {})
+claim("and its power-off is taken as any machine's", rc0 == 0 and order.get("what") == "off", (rc0, got, order))
+if os.path.exists(H.hp(q, "power.json")):
+    os.remove(H.hp(q, "power.json"))
+tool("machine", "onega", "switch", "never")
 rc, out = tool("machine", "calber", "switch", "packet")
 claim("`machine calber switch packet` takes the mark off, and what it was known to do is as it was",
       rc == 0 and json.load(open(H.hp(q, "machines.json")))["calber"] == {"mac": "02:00:00:00:00:01", "wol": True}, (rc, out))

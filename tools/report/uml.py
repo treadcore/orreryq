@@ -17,6 +17,13 @@ THE KINDS, outside in, and the level each sits at (the map of four nested frames
   state      4 time     UML state machine: states, the transitions between them, the current state moving
   bars       data       measured numbers as bars that grow; an optional reference line
   line       data       measured series drawn left to right
+ and five more, of software architecture (Paul, 14 December 2026: "Keep the diagrams, and increase variety of UML and
+ software architecture"):
+  swimlane   2 flow     UML activity in lanes: the same road, with who walks each step
+  layers     3 parts    a layered architecture: bands from the outside in, a call going down and its answer coming up
+  deployment 3 parts    UML deployment: the machines as nodes, what runs on each, the wires between them
+  class      3 parts    UML classes: what a thing holds and does, and how it stands to the others
+  timing     4 time     UML timing: each lifeline's state along one clock, a cursor crossing it
 
 A SPEC is one diagram, or {"diagrams": [...]} for several; every diagram has "id", "kind", "title", "caption" and
 optionally "kicker", "level", "note" (one line on a plate at the foot) and "formulas" ([[formula, what it means], ...],
@@ -31,6 +38,15 @@ on a plate at the foot: the engineer's pass writes its formulas into its diagram
   state:     {"states": [{"id", "label", "initial"?: true, "final"?: true}], "transitions": [{"from", "to", "label"?}]}
   bars:      {"unit": "s", "bars": [{"label", "value", "note"?}], "ref"?: {"value", "label"}}          up to 8
   line:      {"x_label", "y_label", "series": [{"label", "points": [[x, y], ...]}]}                     up to 3
+  swimlane:  {"lanes": [{"id", "label"}], "steps": [{"id", "lane", "label", "kind"?: "start"|"decision"|"end"}],
+              "edges": [{"from", "to", "label"?}]}                              up to 4 lanes, 8 steps, left to right
+  layers:    {"layers": [{"label", "sub"?, "parts": ["...", ...]}]}                        up to 5 layers of 5 parts
+  deployment:{"nodes": [{"id", "label", "sub"?, "stereo"?: "device", "holds": ["an artifact", ...]}],
+              "links": [{"from", "to", "label"?}]}                              up to 5 nodes of 4 artifacts
+  class:     {"classes": [{"id", "label", "stereo"?, "attrs": ["..."], "ops": ["..."]}],
+              "relations": [{"from", "to", "kind": "inherits"|"has"|"owns"|"uses"|"calls", "label"?}]}   up to 6
+  timing:    {"lanes": [{"label", "spans": [{"from": x, "to": x, "state": "...", "tone": "good"|"bad"|"warn"|"idle"|"info"}]}],
+              "ticks": [{"at": x, "label"}], "marks"?: [{"at": x, "label"}]}     up to 5 lanes; x in any one unit
 
 THE RULES OF ITS MOTION (film.py's method): every frame is a function of its time; things appear one at a time in
 the order the spec gives them; a line is drawn, not shown; once all is drawn, the diagram LIVES for its last seconds
@@ -56,10 +72,14 @@ BG, PLATE, INK, DIM, FAINT = "#111318", "#1a1d24", "#ece9e1", "#8f8c84", "#3a3d4
 BLUE, GREEN, YEL, RED, LAV = "#58c4dd", "#83c167", "#f4d35e", "#fc6255", "#b9a8e8"
 SANS, MONO = "Helvetica Neue, Helvetica, Arial, sans-serif", "Menlo, monospace"
 LEVELS = ("context", "flow", "parts", "time")
-KIND_LEVEL = {"story": 1, "usecase": 1, "activity": 2, "component": 3, "sequence": 4, "state": 4, "bars": 0, "line": 0}
+KIND_LEVEL = {"story": 1, "usecase": 1, "activity": 2, "component": 3, "sequence": 4, "state": 4, "bars": 0, "line": 0,
+              "swimlane": 2, "layers": 3, "deployment": 3, "class": 3, "timing": 4}
 KIND_NAME = {"story": "the big picture", "usecase": "UML use cases: the outside", "activity": "UML activity: one level in",
              "component": "UML components: two levels in", "sequence": "UML sequence: the innermost level",
-             "state": "UML states: the innermost level", "bars": "test data", "line": "test data"}
+             "state": "UML states: the innermost level", "bars": "test data", "line": "test data",
+             "swimlane": "UML activity in lanes: who does each step", "layers": "Architecture in layers: two levels in",
+             "deployment": "UML deployment: where it runs", "class": "UML classes: what each thing holds",
+             "timing": "UML timing: states along one clock"}
 PASS_NAME = {1: "Pass 1 · like you are five", 2: "Pass 2 · for everyone", 3: "Pass 3 · for the engineer"}
 PALETTE = [BLUE, GREEN, LAV, YEL, RED]
 REST = 0.5    # the last half second: everything comes to rest, so the poster is still
@@ -883,9 +903,381 @@ def line(d, t):
     return b
 
 
+
+# ---- five more kinds, of software architecture (14 December 2026) -------------------------------------------------
+# Paul, 14 December 2026: "Keep the diagrams, and increase variety of UML and software architecture." A report of a
+# fleet's faults wants to say WHERE a program runs (deployment), WHO walks each step (lanes), WHAT a record holds
+# (classes), how the programs stand on one another (layers), and what each part was doing on each day (timing).
+# They are drawn by the rules of the eight before them: things appear in the spec's order, lines are drawn, the
+# diagram lives, and it rests in its last half second.
+
+TONES = {"good": GREEN, "bad": RED, "warn": YEL, "idle": DIM, "info": BLUE, "other": LAV}
+
+
+def place_columns(ids, edges, box, want):
+    """Columns left to right as place_layers makes them, for boxes taller than a node: want(id, max_w) -> (w, h).
+    A column too tall for the box has its boxes shortened alike."""
+    layer, order, back, groups = layered(ids, edges)
+    nL = (max(layer.values()) + 1) if layer else 1
+    bx, by, bw, bh = box
+    colw = bw / float(nL)
+    pos, size = {}, {}
+    for L, g in groups.items():
+        cx = bx + colw * (L + 0.5)
+        sizes = [want(i, min(310, colw - 44)) for i in g]
+        total = sum(h for _, h in sizes)
+        gap = (bh - total) / (len(g) + 1.0)
+        if gap < 14:
+            k = (bh - 14.0 * (len(g) + 1)) / total
+            sizes, gap = [(w, h * k) for w, h in sizes], 14.0
+        y = by + gap
+        for i, (w, h) in zip(g, sizes):
+            size[i], pos[i] = (w, h), (cx, y + h / 2)
+            y += h + gap
+    return pos, size, back
+
+
+def box_links(pos, size, E, back, appear_at, t0=3.0):
+    """Every link between two placed boxes, edge of box to edge of box: (path, length, at, when, the link, its middle)."""
+    pairs = [(e["from"], e["to"]) for e in E]
+    out = []
+    for k, (e, (a, c)) in enumerate(zip(E, pairs)):
+        (x1, y1), (x2, y2) = pos[a], pos[c]
+        bend = 0.0
+        if k in back:
+            bend = 70.0 if x2 <= x1 else -70.0
+        elif any((pc, pa) == (a, c) for pa, pc in pairs):
+            bend = 26.0
+        mx, my, dx, dy = (x1 + x2) / 2, (y1 + y2) / 2, x2 - x1, y2 - y1
+        L0 = math.hypot(dx, dy) or 1
+        ctl = (mx - dy / L0 * bend, my + dx / L0 * bend)
+        p1 = clip_to_box(x1, y1, size[a][0] / 2 + 3, size[a][1] / 2 + 3, *(ctl if abs(bend) >= 1 else (x2, y2)))
+        p2 = clip_to_box(x2, y2, size[c][0] / 2 + 5, size[c][1] / 2 + 5, *(ctl if abs(bend) >= 1 else (x1, y1)))
+        path, L, at = edge_path(p1, p2, bend)
+        out.append((path, L, at, max(max(appear_at[a], appear_at[c]) + 0.4, t0 + k * 0.12), e, at(0.5)))
+    return out
+
+
+def end_shape(kind, at, end, op, color):
+    """A UML relation's end, drawn over the line: a hollow triangle (inherits), a diamond hollow (has) or filled (owns)."""
+    if op <= 0:
+        return ""
+    (x, y), (x0, y0) = at(1.0 if end else 0.0), at(0.94 if end else 0.06)
+    L = math.hypot(x - x0, y - y0) or 1
+    ux, uy = (x - x0) / L, (y - y0) / L
+    px, py = -uy, ux
+    if kind == "triangle":
+        pts, fill = [(x, y), (x - ux * 17 + px * 9.5, y - uy * 17 + py * 9.5), (x - ux * 17 - px * 9.5, y - uy * 17 - py * 9.5)], BG
+    else:
+        pts = [(x, y), (x - ux * 11 + px * 7, y - uy * 11 + py * 7), (x - ux * 22, y - uy * 22), (x - ux * 11 - px * 7, y - uy * 11 - py * 7)]
+        fill = BG if kind == "diamond" else color
+    return '<path d="M%s z" fill="%s" stroke="%s" stroke-width="1.8" opacity="%.3f"/>' % (" L".join("%.1f,%.1f" % q for q in pts), fill, color, op)
+
+
+def swimlane(d, t):
+    """UML activity in lanes: the steps left to right in the order given, each in the lane of who does it."""
+    bx, by, bw, bh = body_box(d)
+    Ls = d.get("lanes", [])[:4]
+    lane_of = {l["id"]: k for k, l in enumerate(Ls)}
+    N = [n for n in d.get("steps", [])[:8] if n.get("lane") in lane_of]
+    nodes = {n["id"]: n for n in N}
+    E = [e for e in d.get("edges", []) if e.get("from") in nodes and e.get("to") in nodes]
+    head = 172
+    laneh = bh / float(max(1, len(Ls)))
+    colw = (bw - head - 10) / float(max(1, len(N)))
+    b = ""
+    for k, l in enumerate(Ls):
+        op = seg(t, 0.3 + k * 0.2, 0.8 + k * 0.2)
+        col = PALETTE[k % len(PALETTE)]
+        y = by + laneh * k
+        b += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="8" fill="%s" fill-opacity="0.45" stroke="%s" stroke-width="1.3" opacity="%.3f"/>' % (
+            bx, y + 3, bw, laneh - 6, PLATE, FAINT, op)
+        b += '<rect x="%.1f" y="%.1f" width="6" height="%.1f" rx="3" fill="%s" opacity="%.3f"/>' % (bx, y + 3, laneh - 6, col, op)
+        fs, fl = fit(l.get("label", ""), head - 30, 18, 12, 3, True)
+        b += lines_at(bx + 14 + (head - 20) / 2, y + laneh / 2, fl, fs, col, op)
+    pos, size, shape = {}, {}, {}
+    for k, n in enumerate(N):
+        kind = n.get("kind", "action")
+        shape[n["id"]] = "circle" if kind in ("start", "end") else ("diamond" if kind == "decision" else "rect")
+        pos[n["id"]] = (bx + head + colw * (k + 0.5), by + laneh * (lane_of[n["lane"]] + 0.5))
+        size[n["id"]] = (34, 34) if kind in ("start", "end") else (min(colw - 12, 176), min(laneh - 22, 84 if kind == "decision" else 70))
+    appear = {n["id"]: 1.0 + k * (2.4 / max(1, len(N))) for k, n in enumerate(N)}
+    paths = []
+    for k, e in enumerate(E):
+        a, c = e["from"], e["to"]
+        (x1, y1), (x2, y2) = pos[a], pos[c]
+        p1 = clip_to_box(x1, y1, size[a][0] / 2 + 3, size[a][1] / 2 + 3, x2, y2, shape=shape[a])
+        p2 = clip_to_box(x2, y2, size[c][0] / 2 + 5, size[c][1] / 2 + 5, x1, y1, shape=shape[c])
+        path, L, at = edge_path(p1, p2, 0.0)
+        paths.append((path, L, at, max(appear[a], appear[c]) + 0.35, e))
+    alive, lifeT = live(t), t - 4.4
+    cur, cur_p = -1, 0.0
+    if paths and lifeT >= 0:
+        per = max(0.4, min(0.9, 3.1 / len(paths)))
+        k = int(lifeT / per)
+        cur, cur_p = k % len(paths), (lifeT - k * per) / per
+    for k, (path, L, at, a0, e) in enumerate(paths):
+        lit = alive if k == cur else 0
+        b += draw_edge(path, L, seg(t, a0, a0 + 0.5), YEL if lit > 0.5 else DIM, width=2.2 + lit)
+    lit_node = None
+    if cur >= 0:
+        lit_node = E[cur]["to"] if cur_p > 0.85 else E[cur]["from"]
+    for n in N:
+        i = n["id"]
+        (x, y), (w, h) = pos[i], size[i]
+        op = seg(t, appear[i], appear[i] + 0.45)
+        lit = alive if i == lit_node else 0
+        col = PALETTE[lane_of[n["lane"]] % len(PALETTE)]
+        if n.get("kind") == "start":
+            b += '<circle cx="%.1f" cy="%.1f" r="15" fill="%s" opacity="%.3f"/>' % (x, y, YEL if lit > 0.5 else INK, op)
+        elif n.get("kind") == "end":
+            b += '<circle cx="%.1f" cy="%.1f" r="17" fill="none" stroke="%s" stroke-width="3" opacity="%.3f"/><circle cx="%.1f" cy="%.1f" r="9" fill="%s" opacity="%.3f"/>' % (
+                x, y, INK, op, x, y, YEL if lit > 0.5 else INK, op)
+        elif n.get("kind") == "decision":
+            c = YEL if lit > 0.5 else col
+            b += '<path d="M%.1f,%.1f L%.1f,%.1f L%.1f,%.1f L%.1f,%.1f z" fill="%s" stroke="%s" stroke-width="2.2" opacity="%.3f"/>' % (
+                x, y - h / 2, x + w / 2, y, x, y + h / 2, x - w / 2, y, PLATE, c, op)
+            fs, fl = fit(n.get("label", ""), w * 0.6, 14, 9.5, 2, True)
+            b += lines_at(x, y, fl, fs, c, op)
+        else:
+            b += rbox(x - w / 2, y - h / 2, w, h, n.get("label", ""), op, col, n.get("sub", ""), lit, rx=14, size=16)
+    for k, (path, L, at, a0, e) in enumerate(paths):      # a road's word, over the boxes: a short road is all box
+        if e.get("label"):
+            lx, ly = at(0.5)
+            b += label_plate(lx, ly - 15, e["label"], seg(t, a0 + 0.3, a0 + 0.7), 12.5, YEL if (alive and k == cur) else DIM)
+    if cur >= 0:
+        x, y = paths[cur][2](clamp(cur_p))
+        b += token(x, y, alive)
+    return b
+
+
+def layers(d, t):
+    """An architecture in layers, the outermost on top: a call goes down through them and its answer comes back up."""
+    bx, by, bw, bh = body_box(d)
+    Ls = d.get("layers", [])[:5]
+    n = max(1, len(Ls))
+    gap = 12.0
+    h = (bh - gap * (n - 1)) / n
+    head = 250
+    alive, lifeT = live(t), t - 4.4
+    road = list(range(n)) + list(range(n - 2, -1, -1)) if n > 1 else [0]
+    per = max(0.35, min(0.7, 3.1 / len(road)))
+    cur = road[int(lifeT / per) % len(road)] if lifeT >= 0 else -1
+    b = ""
+    for k, l in enumerate(Ls):
+        y = by + (h + gap) * k
+        op = seg(t, 0.4 + k * 0.45, 1.0 + k * 0.45)
+        col = PALETTE[k % len(PALETTE)]
+        lit = alive if k == cur else 0
+        b += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="10" fill="%s" stroke="%s" stroke-width="%.1f" opacity="%.3f"/>' % (
+            bx, y, bw, h, PLATE, YEL if lit > 0.5 else col, 2.0 + 2 * lit, op)
+        if lit > 0:
+            b += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="10" fill="%s" fill-opacity="%.3f"/>' % (bx, y, bw, h, YEL, 0.08 * lit)
+        fs, fl = fit(l.get("label", ""), head - 36, 19, 12, 2, True)
+        b += lines_at(bx + 18 + (head - 36) / 2, y + h / 2 - (9 if l.get("sub") else 0), fl, fs, col, op)
+        if l.get("sub"):
+            ss, sl = fit(l["sub"], head - 30, 13, 9.5, 1, False)
+            b += text(bx + 18 + (head - 36) / 2, y + h / 2 + len(fl) * fs * 0.61 + 6, sl[0], ss, DIM, op, "middle", 400, MONO)
+        parts = l.get("parts", [])[:5]
+        pw = (bw - head - 16) / float(max(1, len(parts)))
+        for j, part in enumerate(parts):
+            pop = seg(t, 1.2 + k * 0.45 + j * 0.12, 1.6 + k * 0.45 + j * 0.12)
+            b += rbox(bx + head + pw * j + 6, y + 9, pw - 12, h - 18, part, pop, FAINT, rx=7, size=16, fill=BG)
+        if k < n - 1:
+            ax = bx + head - 12
+            b += draw_edge("M%.1f,%.1f L%.1f,%.1f" % (ax, y + h - 1, ax, y + h + gap + 1), gap + 2, seg(t, 1.3 + k * 0.45, 1.7 + k * 0.45), DIM, head=False)
+    if cur >= 0 and n > 1:
+        step = int(lifeT / per) % len(road)
+        q = (lifeT - int(lifeT / per) * per) / per
+        nxt = road[(step + 1) % len(road)]
+        ya, yb = by + (h + gap) * cur + h / 2, by + (h + gap) * nxt + h / 2
+        b += token(bx + head - 12, lerp(ya, yb, smooth_step(q)), alive, 7)
+    return b
+
+
+def smooth_step(p):
+    p = clamp(p)
+    return p * p * (3 - 2 * p)
+
+
+def deployment(d, t):
+    """UML deployment: each machine a node (a box with depth), what it holds inside it, the wires between the nodes."""
+    bx, by, bw, bh = body_box(d)
+    N = d.get("nodes", [])[:5]
+    nodes = {n["id"]: n for n in N}
+    ids = [n["id"] for n in N]
+    E = [e for e in d.get("links", []) if e.get("from") in nodes and e.get("to") in nodes]
+
+    def want(i, maxw):
+        holds = nodes[i].get("holds", [])[:4]
+        widest = max([width_of(nodes[i].get("label", ""), 18, True) + 44] + [width_of(a, 13.5) + 64 for a in holds])
+        return (min(maxw, max(200, widest)), 66 + (16 if nodes[i].get("sub") else 0) + 34 * len(holds) + (8 if holds else 0))
+    pos, size, back = place_columns(ids, [(e["from"], e["to"]) for e in E], (bx, by + 10, bw, bh - 10), want)
+    appear = {i: 0.5 + k * (2.2 / max(1, len(ids))) for k, i in enumerate(ids)}
+    links = box_links(pos, size, E, back, appear)
+    alive, lifeT = live(t), t - 4.4
+    b = ""
+    for path, L, at, a0, e, (lx, ly) in links:
+        b += draw_edge(path, L, seg(t, a0, a0 + 0.6), DIM, head=bool(e.get("arrow", True)))
+        b += label_plate(lx, ly, e.get("label", ""), seg(t, a0 + 0.4, a0 + 0.8), 13)
+    for k, i in enumerate(ids):
+        (cx, cy), (w, h) = pos[i], size[i]
+        x, y, dp = cx - w / 2, cy - h / 2, 11
+        op = seg(t, appear[i], appear[i] + 0.5)
+        if op <= 0:
+            continue
+        col = PALETTE[k % len(PALETTE)]
+        nd = nodes[i]
+        b += '<g opacity="%.3f">' % op
+        b += '<path d="M%.1f,%.1f l%d,-%d h%.1f l-%d,%d z" fill="%s" stroke="%s" stroke-width="1.8"/>' % (x, y, dp, dp, w, dp, dp, BG, col)
+        b += '<path d="M%.1f,%.1f l%d,-%d v%.1f l-%d,%d z" fill="%s" stroke="%s" stroke-width="1.8"/>' % (x + w, y, dp, dp, h, dp, dp, BG, col)
+        b += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" stroke="%s" stroke-width="2.2"/>' % (x, y, w, h, PLATE, col)
+        b += text(cx, y + 18, "«%s»" % nd.get("stereo", "device"), 11.5, DIM, 1, "middle", 400, MONO)
+        fs, fl = fit(nd.get("label", ""), w - 20, 18, 12, 1, True)
+        b += text(cx, y + 41, fl[0] if fl else "", fs, INK, 1, "middle", 600)
+        top = y + 54
+        if nd.get("sub"):
+            ss, sl = fit(nd["sub"], w - 18, 12.5, 9.5, 1, False)
+            b += text(cx, y + 58, sl[0], ss, DIM, 1, "middle", 400, MONO)
+            top += 16
+        b += "</g>"
+        for j, art in enumerate(nd.get("holds", [])[:4]):
+            aop = seg(t, appear[i] + 0.5 + j * 0.15, appear[i] + 0.9 + j * 0.15)
+            if aop <= 0:
+                continue
+            ay = top + j * (h - (top - y) - 8) / max(1, len(nd.get("holds", [])[:4]))
+            ah = min(28.0, (h - (top - y) - 8) / max(1, len(nd.get("holds", [])[:4])) - 5)
+            b += '<g opacity="%.3f"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="4" fill="%s" stroke="%s" stroke-width="1.3"/>' % (aop, x + 10, ay, w - 20, ah, BG, FAINT)
+            b += '<path d="M%.1f,%.1f h8 l4,4 v10 h-12 z" fill="none" stroke="%s" stroke-width="1.2"/>' % (x + 17, ay + ah / 2 - 7, DIM)
+            fs, fl = fit(art, w - 62, 13.5, 9.5, 1, False)
+            b += text(x + 38, ay + ah / 2 + fs * 0.35, fl[0] if fl else "", fs, INK, 1, "start", 400, MONO) + "</g>"
+    if lifeT >= 0:
+        for k, (path, L, at, a0, e, _) in enumerate(links):
+            x, y = at((lifeT * 0.6 + k * 0.27) % 1.0)
+            b += '<circle cx="%.1f" cy="%.1f" r="5.5" fill="%s" opacity="%.3f"/>' % (x, y, YEL, alive)
+    return b
+
+
+def classes(d, t):
+    """UML classes: a name, what it holds, what it does; a relation's end says how two stand (inherits, has, owns, uses)."""
+    bx, by, bw, bh = body_box(d)
+    N = d.get("classes", [])[:6]
+    nodes = {n["id"]: n for n in N}
+    ids = [n["id"] for n in N]
+    E = [e for e in d.get("relations", []) if e.get("from") in nodes and e.get("to") in nodes]
+    rowh = 20.0
+
+    def want(i, maxw):
+        nd = nodes[i]
+        rows = nd.get("attrs", [])[:5] + nd.get("ops", [])[:4]
+        widest = max([width_of(nd.get("label", ""), 18, True) + 36] + [width_of(r, 13) * 1.12 + 30 for r in rows])
+        return (min(maxw, max(180, widest)), 40 + (15 if nd.get("stereo") else 0) + 10 + rowh * len(nd.get("attrs", [])[:5]) + 10 + rowh * len(nd.get("ops", [])[:4]) + 4)
+    pos, size, back = place_columns(ids, [(e["from"], e["to"]) for e in E], (bx, by, bw, bh), want)
+    appear = {i: 0.5 + k * (2.3 / max(1, len(ids))) for k, i in enumerate(ids)}
+    links = box_links(pos, size, E, back, appear)
+    alive, lifeT = live(t), t - 4.4
+    cur = int(lifeT / 0.6) % len(links) if (links and lifeT >= 0) else -1
+    b = ""
+    for k, (path, L, at, a0, e, (lx, ly)) in enumerate(links):
+        kind = e.get("kind", "calls")
+        p = seg(t, a0, a0 + 0.6)
+        lit = alive if k == cur else 0
+        col = YEL if lit > 0.5 else DIM
+        b += draw_edge(path, L, p, col, dashed=kind == "uses", head=kind in ("uses", "calls"), width=2.0 + lit, open_head=kind == "uses")
+        if kind == "inherits":
+            b += end_shape("triangle", at, True, seg(t, a0 + 0.5, a0 + 0.7), col)
+        elif kind in ("has", "owns"):
+            b += end_shape("diamond" if kind == "has" else "filled", at, False, seg(t, a0 + 0.1, a0 + 0.3), col)
+        b += label_plate(lx, ly, e.get("label", kind if kind in ("inherits", "has", "owns", "uses") else ""), seg(t, a0 + 0.4, a0 + 0.8), 12.5, col)
+    lit_nodes = (E[cur]["from"], E[cur]["to"]) if cur >= 0 else ()
+    for k, i in enumerate(ids):
+        (cx, cy), (w, h) = pos[i], size[i]
+        x, y = cx - w / 2, cy - h / 2
+        op = seg(t, appear[i], appear[i] + 0.5)
+        if op <= 0:
+            continue
+        nd = nodes[i]
+        attrs, ops = nd.get("attrs", [])[:5], nd.get("ops", [])[:4]
+        lit = alive if i in lit_nodes else 0
+        col = YEL if lit > 0.5 else PALETTE[k % len(PALETTE)]
+        k_h = h / float(40 + (15 if nd.get("stereo") else 0) + 10 + rowh * len(attrs) + 10 + rowh * len(ops) + 4)   # a shortened column
+        rh = rowh * k_h
+        b += '<g opacity="%.3f"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="4" fill="%s" stroke="%s" stroke-width="%.1f"/>' % (op, x, y, w, h, PLATE, col, 2.2 + lit)
+        ty = y + 8
+        if nd.get("stereo"):
+            b += text(cx, ty + 10, "«%s»" % nd["stereo"], 11.5, DIM, 1, "middle", 400, MONO)
+            ty += 15 * k_h
+        fs, fl = fit(nd.get("label", ""), w - 18, 18, 12, 1, True)
+        b += text(cx, ty + 20 * k_h, fl[0] if fl else "", fs, INK, 1, "middle", 600)
+        ty += 32 * k_h
+        for rows, pop0 in ((attrs, 0.5), (ops, 0.8)):
+            b += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1.4"/>' % (x, ty, x + w, ty, col)
+            ty += 5 * k_h
+            for j, r in enumerate(rows):
+                rs, rl = fit(r, w - 22, 13, 9, 1, False)
+                rop = seg(t, appear[i] + pop0 + j * 0.1, appear[i] + pop0 + 0.3 + j * 0.1)
+                b += text(x + 11, ty + rh * (j + 0.72), rl[0] if rl else "", rs, INK if rows is attrs else BLUE, rop, "start", 400, MONO)
+            ty += rh * len(rows) + 5 * k_h
+        b += "</g>"
+    return b
+
+
+def timing(d, t):
+    """UML timing: each lane's state along one clock, drawn as a cursor crosses it; marks are the moments named."""
+    bx, by, bw, bh = body_box(d)
+    Ls = d.get("lanes", [])[:5]
+    xs = [v for l in Ls for sp in l.get("spans", []) for v in (sp["from"], sp["to"])] + [k["at"] for k in d.get("ticks", [])]
+    x0, x1 = (min(xs), max(xs)) if xs else (0.0, 1.0)
+    head, foot, top = 200, 34, 30 if d.get("marks") else 6
+    px = lambda v: bx + head + (bw - head - 14) * (v - x0) / float((x1 - x0) or 1)   # noqa: E731
+    n = max(1, len(Ls))
+    laneh = (bh - foot - top) / float(n)
+    sweep = seg(t, 1.0, 4.3, ease=lambda p: clamp(p))
+    alive, lifeT = live(t), t - 4.6
+    span_len = LEN - REST - 0.3 - 4.6
+    cursor = px(x1) if lifeT < 0 else lerp(px(x0), px(x1), clamp(lifeT / span_len))
+    edge = lerp(px(x0), px(x1), sweep)
+    b = ""
+    for k in d.get("ticks", []):
+        op = seg(t, 0.4, 0.9)
+        b += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1" opacity="%.3f"/>' % (px(k["at"]), by + top, px(k["at"]), by + bh - foot + 6, FAINT, op)
+        b += text(px(k["at"]), by + bh - 8, k.get("label", ""), 13.5, DIM, op, "middle", 400, MONO)
+    for i, l in enumerate(Ls):
+        y = by + top + laneh * i
+        op = seg(t, 0.3 + i * 0.15, 0.8 + i * 0.15)
+        fs, fl = fit(l.get("label", ""), head - 20, 17, 11, 2, True)
+        b += lines_at(bx + (head - 10) / 2, y + laneh / 2, fl, fs, INK, op)
+        b += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1" opacity="%.3f"/>' % (bx + head, y + laneh - 1, bx + bw - 14, y + laneh - 1, FAINT, op)
+        for sp in l.get("spans", []):
+            a, c = px(sp["from"]), min(px(sp["to"]), edge)
+            if c <= a + 0.5:
+                continue
+            col = TONES.get(sp.get("tone", "info"), BLUE)
+            full = px(sp["to"]) - a
+            now = alive if (lifeT >= 0 and a <= cursor <= px(sp["to"])) else 0
+            b += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="6" fill="%s" fill-opacity="%.2f" stroke="%s" stroke-width="%.1f"/>' % (
+                a + 1.5, y + 8, c - a - 3, laneh - 18, col, 0.22 + 0.2 * now, col, 1.8 + 1.4 * now)
+            if c - a > full * 0.6 and sp.get("state"):
+                ss, sl = fit(sp["state"], full - 14, 15, 9.5, 2, False)
+                if sl and max(width_of(x, ss) for x in sl) <= full - 8:
+                    b += lines_at(a + full / 2, y + laneh / 2 - 1, sl, ss, INK, seg(c - a, full * 0.6, full), 600 if now > 0.5 else 400)
+    for m in d.get("marks", []):
+        x = px(m["at"])
+        op = seg(edge, x - 2, x + 30)
+        if op > 0:
+            b += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1.6" stroke-dasharray="5 5" opacity="%.3f"/>' % (x, by + 22, x, by + bh - foot, YEL, op)
+            anchor = "end" if x > bx + bw - 180 else ("start" if x < bx + head + 120 else "middle")
+            b += text(x + (-4 if anchor == "end" else 4 if anchor == "start" else 0), by + 14, m.get("label", ""), 13.5, YEL, op, anchor, 600)
+    if 0 < sweep < 1 or (lifeT >= 0 and alive > 0):
+        cx = edge if sweep < 1 else cursor
+        b += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2.4" opacity="%.3f"/>' % (cx, by + top - 4, cx, by + bh - foot + 4, YEL, 1 if sweep < 1 else alive)
+    return b
+
+
 DRAW = {"story": story, "usecase": usecase, "activity": lambda d, t: graph(d, t, "activity"),
         "component": lambda d, t: graph(d, t, "component"), "state": lambda d, t: graph(d, t, "state"),
-        "sequence": sequence, "bars": bars, "line": line}
+        "sequence": sequence, "bars": bars, "line": line,
+        "swimlane": swimlane, "layers": layers, "deployment": deployment, "class": classes, "timing": timing}
 
 
 def normalized(d, pass_no=0):

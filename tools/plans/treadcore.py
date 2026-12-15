@@ -2487,8 +2487,9 @@ class Plan:
 
     # THE FAMILIES READ IS NEVER LEFT WITH NO ROOM (14 December). Its share was half of what the queue
     # had room for, and a queue with no room gave it none. From 10 December at 21:29 the queue never had
-    # room: the heat hold had rested six machines, so eleven lanes at two jobs each made room for 22,
-    # and 37 stood queued -- 19 background reads, three builds for machines that do not exist, and the
+    # room, or next to none: the cap is four jobs a lane (44 for the eleven lanes of the morning's look,
+    # 40 at 12:07), and 37 to 47 stood queued -- 19 background reads, three builds for machines that do
+    # not exist, and the
     # plain lanes' own share, topped up every pass whatever the count. No families read was asked for
     # four days, 36 candidates that had passed their held-out reads stood at "families: not read", and
     # no generation could be promoted; the line stood at r0373. A families read is a minute of one
@@ -7070,7 +7071,9 @@ class Plan:
 
     # WHAT THE QUEUE HOLDS FOR ITS WORKING MACHINES, AND NOTHING ELSE (Paul, 14 December: "Count the
     # queue's room truly"). The room was four jobs a working machine less every queued job that was
-    # not a GPU lane's. On 10 to 14 December that count was 37 against a share of 22: 19 of the 37
+    # not a GPU lane's. On 14 December that count was 37 in the morning, against a cap of 44, and
+    # 47 at 12:07, against a cap of 40 (an earlier note here said "a share of 22": that was two a lane,
+    # a miscount; the cap is QUEUE_PER_MACHINE, four). 19 of the 37
     # were the background job's pieces, which a machine takes only when it has nothing else, and
     # three were builds pinned to xianjiang and pukuki, two names no machine ever had. Fifteen jobs
     # were work; the planner read "full" for four days, asked for no families read, and no

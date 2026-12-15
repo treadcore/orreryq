@@ -160,10 +160,24 @@ def timeline(page, w, h, wpm, dark, reads=False):
 # speed, Tiny Voca about 126, Kokoro about 160; the films ran 58 to 99 a minute in Kitten and Tiny Voca's turns, and an
 # hour for a report of 4,900 words. A read-along is said at about 140: Kitten at 1.25, Tiny Voca at 1.1, Kokoro as is.
 PACE = {"kitten": 1.25, "tinyvoca": 1.1, "kokoro": 1.0}
+# A FILM'S OWN PACE. Paul, 14 December 2026: "Let's sample a good voice rather than random. I want to hear a few
+# samples and try to find one with high wpm." He heard every voice at three speeds and chose two at 1.3 (233 and 248
+# words a minute, no word heard wrong). A film whose entry in the ledger (docs/voices.json) carries "pace" is read at
+# that speed in every voice; a film without one is read at its engines' paces, as before.
+FILM_PACE = [None]
+
+
+def film_pace(name):
+    """The pace the ledger gives this film, or None: {"voices": [...], "pace": 1.3}."""
+    try:
+        v = json.load(open(os.path.join(ROOT, "docs", "voices.json")))["films"].get(name, {}).get("pace")
+        return float(v) if v else None
+    except (OSError, ValueError, KeyError):
+        return None
 
 
 def pace(vid):
-    return PACE.get((vid or "").split(":")[0], 1.0)
+    return FILM_PACE[0] or PACE.get((vid or "").split(":")[0], 1.0)
 
 
 LEAD, TAIL = 0.25, 0.5          # a block has arrived at the reading line before it is read; a breath after it
@@ -733,6 +747,10 @@ def main(a):
     page, out = a[0], a[1]
     w, h = (int(x) for x in opt("--size", "1280x720").split("x"))
     fps, wpm, dark, av1 = int(opt("--fps", 15)), int(opt("--wpm", 180)), "--dark" in a, "--av1" in a
+    # A film read fast must not wait on the page: the page's own pace is the least time a block is given, and at 180
+    # words a minute it would hold each block past a voice that reads at 240 (14 December 2026).
+    if film_pace(page_name(page)) and not opt("--wpm"):
+        wpm = int(wpm * film_pace(page_name(page)) * 1.4)
     if out == "--lines":
         tl = timeline(page, w, h, wpm, dark, reads=True)
         reads = aligned(tl)
@@ -757,6 +775,7 @@ def main(a):
     tl = timeline(page, w, h, wpm, dark, reads=spoken)
     work = tempfile.mkdtemp(prefix="tele-voice-")
     rows, name = [], page_name(page)
+    FILM_PACE[0] = film_pace(name)
     if spoken:
         vid, vtab, vfig = (voicing.voices(name, 3) + [None, None])[:3]
         reads = aligned(tl)

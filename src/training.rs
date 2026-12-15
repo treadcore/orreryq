@@ -1332,6 +1332,8 @@ pub fn roster_line(r: &Roster) -> String {
         ("hold", "paused", _) => return "Rested by the heat hold: it takes work again when the room wants its heat".to_string(),
         ("hold", _, "on") if !r.joined => return "Off. PLEASE SWITCH IT ON: the heat hold wants its heat, and it is switched by hand".to_string(),
         ("hold", _, _) if !r.joined && r.switch == "hand" => return "Off, by hand: the heat hold asks for it when the room wants its heat".to_string(),
+        // Off by itself, on by a hand (whitewolf, 14 December: its wake packet was tried and not answered).
+        ("hold", _, _) if !r.joined && r.switch == "hand-on" => return "Switched off by the heat hold: it asks for a hand to switch it on when the room wants its heat".to_string(),
         ("hold", _, _) if !r.joined => return "Switched off by the heat hold: it wakes it when the room wants its heat".to_string(),
         ("deaf", _, "on") => return "Off. PLEASE SWITCH IT ON: the heat hold wants its heat, and it is switched by hand".to_string(),
         ("deaf", _, _) => return "Switched off by the heat hold, and it did not answer its packet: it wants its button".to_string(),
@@ -3266,6 +3268,9 @@ mod tests {
         // Off by the hold, and waking by the packet: not "Removed".
         let off = roster_line(&r("not in the queue", "hold", "", false, ""));
         assert!(off.starts_with("Switched off by the heat hold") && !off.contains("Removed"), "{}", off);
+        // Off by the hold, and on by a hand: it says a hand is asked, and promises no waking.
+        let by_hand = roster_line(&r("not in the queue", "hold", "", false, "hand-on"));
+        assert!(by_hand.starts_with("Switched off by the heat hold") && by_hand.contains("a hand") && !by_hand.contains("wakes it"), "{}", by_hand);
         // Off by the hold and deaf to its packet: its button.
         assert!(roster_line(&r("not in the queue", "deaf", "", false, "")).contains("wants its button"));
         // A machine a person removed is still "Removed", with Forget named.
