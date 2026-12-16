@@ -1,0 +1,211 @@
+THE DATA, BLOCK BY BLOCK
+========================
+
+Written 14 December 2026. This describes every kind of file in the archive, from the outside in:
+the folder, the packs, the manifest, a path, and then a game log line by line.
+
+
+1. THE FOLDER
+-------------
+
+    PACK-001.tar.xz ... PACK-NNN.tar.xz     the packs, numbered in the order they were made
+    MANIFEST.tsv                            one row for every file in every pack
+    PACKS.sha256                            one row for every pack
+    CONTENTS.txt                            one line for every pack, for a person to read
+    BURNED.tsv                              one row for every pack that has gone to a disc
+    COUNTS.tsv                              how much play each pack holds, by kind of read
+    README.txt, DATA.txt, retrieve.py       the documentation and the script
+
+All text files are UTF-8 with Unix line ends. Sizes are in bytes.
+
+
+2. A PACK
+---------
+
+A pack is a tar archive compressed with xz (`tar -tJf PACK-039.tar.xz` lists it). Each member is
+one file, stored under the path it had in the working queue, for example:
+
+    results/h3000/fleet/q-grove/out/h3000/20261207-200050/g-660000020.log
+
+Nothing is in two packs: a pack holds what no earlier pack held. Packs made once a night hold one
+day's logs (0.2 to 0.5 GB); a pack made after a backlog is larger.
+
+PACK-001 was made on 1 November 2026 by a first snapshot of the whole queue, so besides game logs
+it holds about 90,000 small files of other kinds (weights, settings, ledgers, job records). Every
+later pack holds game logs only.
+
+
+3. MANIFEST.tsv
+---------------
+
+Four columns, separated by tabs, no header row:
+
+    column 1    the pack that holds the file          PACK-039.tar.xz
+    column 2    the sha256 of the file's bytes        64 hexadecimal digits
+    column 3    the file's size in bytes
+    column 4    the file's path inside the pack       results/h3000/.../g-660000020.log
+
+The rows are in the order the files were packed. The manifest is complete on every disc: it lists
+the files of every pack, including those on other discs.
+
+
+4. PACKS.sha256, CONTENTS.txt, BURNED.tsv
+-----------------------------------------
+
+PACKS.sha256 is in the form `shasum -a 256 -c` and `sha256sum -c` read: the sha256, two spaces,
+the pack's name.
+
+CONTENTS.txt has one line a pack: its name, its size on the disc, how many files and how many
+bytes it holds unpacked, how many jobs, and the first and last day of the reads in it (from the
+folder each read was written to, named YYYYMMDD-HHMMSS).
+
+BURNED.tsv has five columns separated by tabs: the pack, its sha256, its size, the day it was
+marked burned (YYYY-MM-DD), and the label written on the disc.
+
+COUNTS.tsv has a header row and eight columns separated by tabs, one row for each pack and kind of
+read in it: the pack; the kind (weight trial, read on, held-out read, proof read, yardstick read,
+bridge census, other); the game logs counted; the games in them (a "seed ..." line each); the
+seat-ticks, thinks and moves of their meter lines; and the copies -- logs whose bytes an earlier
+log already had, which are in the pack and are not counted as play.
+
+
+5. A PATH
+---------
+
+    results / JOB / fleet / q-grove / out / JOB / STAMP / g-SEED.log
+
+    JOB      the job that played these games (see the table below)
+    STAMP    when the job's results were written, YYYYMMDD-HHMMSS, by the clock of the machine
+             that played it (US Pacific time)
+    SEED     the first starting world (seed) in the file, a decimal number. A file holds a batch
+             of consecutive seeds, twelve or so, or a single probe seed (see section 7).
+
+The kinds of JOB, by the beginning of the name:
+
+    w36441          a FIRST READ of a trial: new values for the tank's brain, about 113 seeds
+    e40511          a READ-ON: more seeds for a trial whose first read looked promising
+    h3000           a HELD-OUT READ: about 400 fresh seeds for a trial that passed; a candidate needs two
+    h3000-p2        one PIECE of a held-out read (a quarter of its seeds, played on one machine);
+                    h3000 itself holds the same games gathered into one folder
+    h3000-p2r1      a piece that was asked a second time
+    pv0799          a PROOF read: the working line of accepted changes against the published game
+    rt0101          a YARDSTICK read: an old published brain against today's, the same seeds each day
+    bridge-012-c    a BRIDGE census: a champion net played as the game's "Gladiator" bot
+    bridge-012-s    the same seeds played by the Gladiator already shipped, to compare
+
+In a trial's log the "trial" is the changed brain and the "baseline" is the brain as it stood. In
+a proof read the roles are turned round: the published game's values are the trial and the
+working line is the baseline, so a negative difference means the line is ahead.
+
+
+6. A GAME LOG, LINE BY LINE
+---------------------------
+
+One file is one batch of seeds: a read's seeds are dealt in batches to the cores of the machine
+that plays them, and each batch writes one file. The game has three teams; each seed is played
+three times, with the trial brain driving team 0, then team 1, then team 2, and the baseline
+brain driving the other two. That rotation takes the advantage of a starting position out of the
+comparison. A file of twelve seeds is 36 games, about 600 lines and 165 KB; a file of one probe
+seed is 3 games, 60 lines and 16 KB. Lines that begin "brain_census:" are about the whole file;
+indented lines belong to the game named by the "seed" line above them.
+
+THE HEAD (once):
+
+    running 1 test
+    brain_census: rewards on
+    brain_census: trial caps [kite, dodge, ...], 4 weights changed ["w_near=1", "w_smooth=0.88125",
+        "w_pos_economy=2", "ore_reach=20"]; baseline caps [...], 0 weights changed []
+
+        caps      the behaviors switched on for that brain
+        weights   the values that differ from the game's defaults: this is what the trial tried
+
+A GAME (three for each seed, one for each seat the trial takes):
+
+    seed dee3da7d046165ac on naval: trial team 0, over false at 900 s, won by None
+
+        seed      the starting world, in hexadecimal, as the game's own generator names it
+        on        the map
+        trial team   which team the trial brain drives in this game
+        over ... at  whether the game ended before its time limit, and the seconds played
+        won by    the winning team, or None
+
+    rewards of team 0 (trial): advanced 493, towed 10, forward built 0, stages 4, sorties 3,
+        low returns 13, rotations 0, entries 28, raids 0, mine hits 0, castle 0
+    base of team 0 (trial): built 16, repairs 0, wood near 0, pillbox life 0.06,
+        longest turret 0.06, turret kills 0, turret rate 0.00, guns ready 0.07
+    team 0 (trial): score 45.29, kills 20, deaths 18, revives 0, built 16, road 5, bridge 3,
+        ore 0, smelted 0, oil 0, supply 953, workers lost 1 taken 0, held 2.9, rewards 37.43
+        (direct hits 8, pillbox damage 3.5, pillboxes taken 0 neutral 0 hostile, defends 0,
+        all neutral no)
+
+        These three lines come once for each team; "(trial)" marks the team the trial drives.
+        score     what the read compares: the mean score of the team's seats in this game
+        kills, deaths, revives      summed over the team's seats
+        built, road, bridge         structures built, road laid, bridges built, summed likewise
+        ore, smelted, oil, supply   the economy: ore, shells smelted, oil, supply, summed likewise
+        held, rewards               parts of the score, the mean over the team's seats; the deeds
+                                    counted toward rewards follow in the parentheses
+        The exact meaning of each name is the game's own, in source/treadcore-brain/src/fleet.rs
+        and ledger.rs of the treadcore repository at the commit the read names.
+
+    trial team, seat-seconds: base cycle 75, relieving 0, relieved 0, cheaper by boat 0, ...
+    trial team, seat-seconds a rung: defend base 1, fortify 0, turrets 0, hunt 0, expand 62, guard 0
+
+        How the trial team's tanks spent their time: seconds a seat in each activity, and in
+        each rung of the brain's ladder of goals.
+
+    bio folded wave 0: secs 322,336,...; fight 10,9,...; mass 2,1,...; engage 2,2,...;
+        press 6,6,...; shells 16,12,...; kills 1,1,...; deaths 3,1,...
+
+        One line for each wave of the trial team's fight, in reads whose trial switches this
+        count on. Each wave is cut into eight parts along its course, and each list has one
+        number a part: seconds alive, seconds in a fight, seconds in each stance (mass, engage,
+        press), shells fired, kills and deaths.
+
+THE FOOT (once):
+
+    brain_census: trial 55.44, baseline 36.95 (mean score a seat, 1 seeds, every team in the
+        trial seat); meter: 864000 seat-ticks, 96341 thinks, 13522 moves, ...
+    brain_census: trial team, seat-seconds a rung: defend base 31, fortify 21, ...
+    brain_census: difference -1.12 a seat, standard error 4.26 over 12 seeds (inside the noise);
+        a seed: +7.36 +9.68 -2.09 -12.01 -25.08 +3.37 -1.50 +7.19 +4.40 -24.02 +27.45 -8.18
+    brain_census: on naval: difference -25.08 a seat, standard error 0.00 over 1 seeds (inside
+        the noise); a seed: -25.08
+    (one "on MAP:" line for each map the file's seeds were played on)
+    test fleet::tests::brain_census ... ok
+    test result: ok. 1 passed; 0 failed; ...
+
+        trial, baseline   the mean score a seat of each brain over all of this file's games
+        meter             how much computing the games took (ticks of the simulation a seat,
+                          decisions thought, moves made, and timing)
+        difference        trial less baseline, a seat, over this file's seeds. THE NUMBERS
+                          AFTER "a seed:" ARE THE RESULT OF EACH SEED, in the order played, and
+                          they are all a read is made of.
+        on MAP            the same, for the seeds of this file played on that map
+
+
+7. FROM LOGS TO A READ'S RESULT
+-------------------------------
+
+A read's result is the mean of the "a seed:" numbers of all its logs taken together, and the
+standard error of that mean:
+
+    mean = (x1 + x2 + ... + xn) / n
+    error = sqrt( sum of (xi - mean)^2 / (n - 1) ) / sqrt(n)
+
+where xi is seed i's difference and n the number of seeds. A result more than two errors from
+zero was called "outside the noise". Each map's result is the same sum over the logs whose
+"on MAP:" line names it. `python3 retrieve.py margin JOB` does the first; the lines are plain
+enough for any tool to do the second.
+
+Some seeds are numbered from 13000000000. A read's settings list them as PROBES: fixed worlds
+that many reads play besides their own seeds.
+
+
+8. WHAT IS NOT HERE
+-------------------
+
+Kept with the working queue, not in this archive: each read's pooled result (pooled.txt), the
+values it tried (trial.weights, base.weights), its settings (run.env: seeds, first seed, seconds,
+maps, commit, machine), the ledgers of every trial, the accepted generations and the learned
+nets. The game itself, at the commit each read names, is in the treadcore repository.

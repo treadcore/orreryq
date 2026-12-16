@@ -1,0 +1,1302 @@
+{
+ "name": "unattended-overview",
+ "category": "the-fleet",
+ "series_title": "When Nothing Fails and Nothing Happens",
+ "one_line": "How a fleet's queue went nine days without moving forward while every program ended well, and the one kind of fix that cures it.",
+ "prereqs": [
+  "orreryq",
+  "hearth-regulation"
+ ],
+ "keywords": [
+  "silent failure",
+  "observability",
+  "software architecture",
+  "fleet queue",
+  "watchdog",
+  "human in the loop",
+  "dashboard",
+  "UML"
+ ],
+ "tldr": "For nine days a fleet's queue kept every machine busy and moved nothing forward, and no program failed: four quiet faults stood one behind another. One kind of fix cures them all: keep every program's reasons, give every wait a clock, measure a thing in one place, and where only a hand can act, ask for the hand.",
+ "question": "How does a system that watches itself for failure go nine days without doing its main work, and what must change so that it says so?",
+ "summary": "Forty flags stood on the fleet's queue on 14 December, and thirty-six were one false sentence. Behind them the line's proof had not been asked for in nine days, because a machine's name was spelled wrong. Once read, it passed at z = 5.57 against a bar of 3, and a broken scratch folder kept it from being published. A queue that counted work no machine could take had read full for four days. Each fault was a pass that ended well, and each was mended with a check first seen to fail on the old tool. The afternoon added machines switched by hand, and an ask that the machine itself confirms.",
+ "passes": [
+  {
+   "text": "Imagine a room full of toy robots that play a game all day, so they can get better at it. A helper gives each robot its next turn. One day the helper is told to wait for a robot that is not there, because someone wrote its name wrong. So the helper waits and waits. It is not broken, so nobody notices. We taught the helper to say out loud, \"I am waiting, and here is why.\" And when a robot needs its switch pressed, the helper now asks a person nicely, with a picture, and then looks to see that it was done.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A helper that waited and said nothing",
+     "caption": "Robots play a game, a helper gives the turns, one name is wrong, and the helper waits without a word.",
+     "panels": [
+      {
+       "icon": "robot",
+       "label": "Robots play a game"
+      },
+      {
+       "icon": "queue",
+       "label": "A helper gives turns"
+      },
+      {
+       "icon": "cross",
+       "label": "One name is wrong"
+      },
+      {
+       "icon": "clock",
+       "label": "The helper waits"
+      },
+      {
+       "icon": "speaker",
+       "label": "Now it says why"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Before and after",
+     "caption": "Before, silence. Now the helper says why, asks a person with a picture, and sees that it was done.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Before: silent waiting"
+      },
+      {
+       "icon": "speaker",
+       "label": "Now: says why"
+      },
+      {
+       "icon": "power",
+       "label": "Asks for a switch"
+      },
+      {
+       "icon": "person",
+       "label": "A person presses it"
+      },
+      {
+       "icon": "eye",
+       "label": "The helper sees it"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A fleet of seventeen computers plays a game against itself to improve the game's brain. Two programs run it: a keeper that hands out jobs, and a planner that decides what the jobs are. For nine days the planner decided, correctly by its own rules, to ask for nothing important. It waited on a machine whose name was misspelled; then a leftover folder blocked the result, and a wrong count made the queue look full. Every step ended well, so no alarm rang. The fixes all make a program say why it is doing nothing. And for machines the queue cannot switch on or off, it now asks a person, and believes the machine, not a button.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the fleet's queue, and for what",
+     "caption": "UML use cases: Paul, the planner, the keeper and the heat hold, and what each does.",
+     "system": "the fleet's queue",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "keep",
+       "label": "the keeper",
+       "side": "right"
+      },
+      {
+       "id": "hold",
+       "label": "the heat hold",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "flags",
+       "label": "Read the flags"
+      },
+      {
+       "id": "switch",
+       "label": "Switch a machine by hand"
+      },
+      {
+       "id": "decide",
+       "label": "Decide and prove the jobs"
+      },
+      {
+       "id": "hand",
+       "label": "Hand out the jobs"
+      },
+      {
+       "id": "warm",
+       "label": "Keep the room warm"
+      },
+      {
+       "id": "ask",
+       "label": "Ask for a hand"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "flags"
+      ],
+      [
+       "paul",
+       "switch"
+      ],
+      [
+       "plan",
+       "decide"
+      ],
+      [
+       "keep",
+       "hand"
+      ],
+      [
+       "hold",
+       "warm"
+      ],
+      [
+       "hold",
+       "ask"
+      ]
+     ]
+    },
+    {
+     "kind": "swimlane",
+     "title": "A gate that is shut: who does what now",
+     "caption": "UML activity in lanes: when the gate stays shut, the keeper raises a flag and a person reads why.",
+     "lanes": [
+      {
+       "id": "pl",
+       "label": "The planner"
+      },
+      {
+       "id": "kp",
+       "label": "The keeper"
+      },
+      {
+       "id": "fl",
+       "label": "The machines"
+      },
+      {
+       "id": "pe",
+       "label": "A person"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s",
+       "lane": "pl",
+       "kind": "start",
+       "label": ""
+      },
+      {
+       "id": "a",
+       "lane": "pl",
+       "label": "checks its gate"
+      },
+      {
+       "id": "d",
+       "lane": "pl",
+       "kind": "decision",
+       "label": "open?"
+      },
+      {
+       "id": "f",
+       "lane": "kp",
+       "label": "raises a flag with the reason"
+      },
+      {
+       "id": "g",
+       "lane": "pe",
+       "label": "reads why"
+      },
+      {
+       "id": "b",
+       "lane": "kp",
+       "label": "hands out the proof"
+      },
+      {
+       "id": "c",
+       "lane": "fl",
+       "label": "play the games"
+      },
+      {
+       "id": "e",
+       "lane": "pl",
+       "label": "publishes the line"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "b",
+       "label": "yes"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      },
+      {
+       "from": "d",
+       "to": "f",
+       "label": "no, for hours"
+      },
+      {
+       "from": "f",
+       "to": "g"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The planner is a stateless pass. Every few minutes it reads the state S from files, writes the jobs J = f(S), and exits. A quiet fault is a pass with exit code 0 and no jobs, for a reason that is not in S. A flag is now raised when a line stands and t − t₀ ≥ 6 hours, where t₀ is when the proof was last asked for. The room was room = max(0, 4n − q), where n is the working machines and q the queued jobs; q now counts only jobs a working machine fits. The proof is a z test, z = μ ÷ se, the mean gain a seat over its standard error, published when z ≥ 3.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The stateless pass, and where its words now go",
+     "caption": "UML components: the planner reads the state, writes the jobs, and now logs its words every pass.",
+     "system": "orrery's queue",
+     "parts": [
+      {
+       "id": "state",
+       "label": "the state",
+       "sub": "files"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "runs, then exits"
+      },
+      {
+       "id": "log",
+       "label": "planner.log",
+       "sub": "every pass"
+      },
+      {
+       "id": "keep",
+       "label": "the keeper",
+       "sub": "long-lived"
+      },
+      {
+       "id": "fleet",
+       "label": "the machines",
+       "sub": "seventeen"
+      },
+      {
+       "id": "flags",
+       "label": "flags",
+       "sub": "for a person"
+      }
+     ],
+     "links": [
+      {
+       "from": "state",
+       "to": "plan",
+       "label": "S"
+      },
+      {
+       "from": "plan",
+       "to": "keep",
+       "label": "J = f(S)"
+      },
+      {
+       "from": "plan",
+       "to": "log",
+       "label": "why"
+      },
+      {
+       "from": "keep",
+       "to": "fleet",
+       "label": "jobs"
+      },
+      {
+       "from": "keep",
+       "to": "flags",
+       "label": "what waits"
+      }
+     ],
+     "formulas": [
+      [
+       "exit 0 and J = ∅, reason not in S",
+       "a quiet fault: nothing asked, nothing said"
+      ],
+      [
+       "room = max(0, 4n − q)",
+       "n working machines, q jobs they could take"
+      ],
+      [
+       "z = μ ÷ se, publish when z ≥ 3",
+       "the proof: mean gain over its standard error"
+      ]
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "One quiet pass, and the two lines added to it",
+     "caption": "UML sequence: a pass finds its gate shut and exits well; now it logs why, and the wait is flagged.",
+     "lifelines": [
+      {
+       "id": "keep",
+       "label": "the keeper"
+      },
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "gate",
+       "label": "the gate"
+      },
+      {
+       "id": "log",
+       "label": "planner.log"
+      },
+      {
+       "id": "flag",
+       "label": "flags"
+      }
+     ],
+     "messages": [
+      {
+       "from": "keep",
+       "to": "plan",
+       "label": "run a pass"
+      },
+      {
+       "from": "plan",
+       "to": "gate",
+       "label": "built on every host?"
+      },
+      {
+       "from": "gate",
+       "to": "plan",
+       "label": "no: one never answers",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "log",
+       "label": "nothing asked, and why"
+      },
+      {
+       "from": "plan",
+       "to": "keep",
+       "label": "exit 0, no jobs",
+       "reply": true
+      },
+      {
+       "from": "keep",
+       "to": "flag",
+       "label": "no proof for six hours"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything here is read from the queue's own records of 14 December. Each check states its claims as sentences and proves them on a made-up queue; each was run against the old tool, to see it fail there, and then against the new.",
+  "table": {
+   "head": [
+    "What was measured",
+    "What it read"
+   ],
+   "rows": [
+    [
+     "How long the proof went unasked",
+     "nine days"
+    ],
+    [
+     "Flags standing that morning",
+     "40, of which 36 were one false sentence"
+    ],
+    [
+     "The line's proof, once read",
+     "passed: z = 5.57 against a bar of 3"
+    ],
+    [
+     "Generations published the same day",
+     "six"
+    ],
+    [
+     "Jobs lost in the keeper's two restarts",
+     "none"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "How long each quiet fault stood before it was found",
+    "caption": "Test data: the days each of the four quiet faults stood.",
+    "unit": "days",
+    "bars": [
+     {
+      "label": "the gate",
+      "value": 9,
+      "note": "since 5 December"
+     },
+     {
+      "label": "the folder",
+      "value": 0.65,
+      "note": "overnight"
+     },
+     {
+      "label": "the full queue",
+      "value": 4,
+      "note": "since 10 December"
+     },
+     {
+      "label": "the pack",
+      "value": 39,
+      "note": "since 5 November"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "The queue's room as machines rest, by the old count and the new",
+    "caption": "A simulation by the room's own formula, as the working machines fall.",
+    "x_label": "working machines",
+    "y_label": "room, in jobs",
+    "series": [
+     {
+      "label": "old count, q = 47",
+      "points": [
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        11,
+        0
+       ],
+       [
+        12,
+        1
+       ],
+       [
+        13,
+        5
+       ],
+       [
+        14,
+        9
+       ]
+      ]
+     },
+     {
+      "label": "new count, q = 27",
+      "points": [
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        8,
+        5
+       ],
+       [
+        10,
+        13
+       ],
+       [
+        11,
+        17
+       ],
+       [
+        12,
+        21
+       ],
+       [
+        13,
+        25
+       ],
+       [
+        14,
+        29
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "The first chart is a replay of the measured dates, not a simulation. The second is a simulation: it runs the room's formula, room = max(0, 4n − q), over the number of working machines n, with q held at 47 by the old rule and 27 by the new. At the ten machines then working, the old count gives no room and the new gives thirteen jobs."
+ },
+ "sections": [
+  {
+   "heading": "I. The system, from the outside in",
+   "after": "Seventeen computers in one house",
+   "diagrams": [
+    {
+     "kind": "deployment",
+     "title": "Where each program runs",
+     "caption": "UML deployment: the Mac holds the app, the keeper and the planner; each worker holds a lane.",
+     "nodes": [
+      {
+       "id": "mac",
+       "label": "The Mac",
+       "sub": "the console",
+       "holds": [
+        "the app",
+        "the keeper",
+        "the planner",
+        "the archive"
+       ]
+      },
+      {
+       "id": "big",
+       "label": "Fast machines",
+       "sub": "a CPU and a card each",
+       "holds": [
+        "a CPU lane",
+        "a card lane"
+       ]
+      },
+      {
+       "id": "pi",
+       "label": "Five Raspberry Pis",
+       "sub": "small boards",
+       "holds": [
+        "a CPU lane"
+       ]
+      },
+      {
+       "id": "gh",
+       "label": "The published game",
+       "stereo": "service",
+       "holds": [
+        "the main branch"
+       ]
+      }
+     ],
+     "links": [
+      {
+       "from": "mac",
+       "to": "big",
+       "label": "jobs"
+      },
+      {
+       "from": "mac",
+       "to": "pi",
+       "label": "jobs"
+      },
+      {
+       "from": "mac",
+       "to": "gh",
+       "label": "a proved line"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "I. The system, from the outside in",
+   "after": "Beside those two stand three smaller deciders",
+   "diagrams": [
+    {
+     "kind": "layers",
+     "title": "The programs, from the screen down to the machines",
+     "caption": "The architecture in layers: the app, the short-lived deciders, the long-lived keeper, the machines.",
+     "layers": [
+      {
+       "label": "The app",
+       "sub": "what a person sees",
+       "parts": [
+        "Dashboard",
+        "Fleet",
+        "Timeline"
+       ]
+      },
+      {
+       "label": "The deciders",
+       "sub": "short passes",
+       "parts": [
+        "the planner",
+        "the heat hold",
+        "the pack",
+        "the sweep"
+       ]
+      },
+      {
+       "label": "The keeper",
+       "sub": "long-lived",
+       "parts": [
+        "holds the queue",
+        "hands out jobs",
+        "raises flags"
+       ]
+      },
+      {
+       "label": "The machines",
+       "sub": "seventeen",
+       "parts": [
+        "CPU lanes",
+        "card lanes"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. A quiet fault",
+   "after": "What nothing watched for was success",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The ends a pass can come to",
+     "caption": "UML states: a failed pass is reported; one that ends well may have worked, waited, skipped or caught a failure.",
+     "states": [
+      {
+       "id": "run",
+       "label": "running",
+       "initial": true
+      },
+      {
+       "id": "fail",
+       "label": "failed: reported",
+       "color": "red"
+      },
+      {
+       "id": "work",
+       "label": "ended well: did work"
+      },
+      {
+       "id": "wait",
+       "label": "ended well: waited",
+       "color": "yellow"
+      },
+      {
+       "id": "skip",
+       "label": "ended well: skipped",
+       "color": "yellow"
+      },
+      {
+       "id": "caught",
+       "label": "ended well: caught a failure",
+       "color": "yellow"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "run",
+       "to": "fail",
+       "label": "exit 1"
+      },
+      {
+       "from": "run",
+       "to": "work",
+       "label": "exit 0"
+      },
+      {
+       "from": "run",
+       "to": "wait",
+       "label": "exit 0"
+      },
+      {
+       "from": "run",
+       "to": "skip",
+       "label": "exit 0"
+      },
+      {
+       "from": "run",
+       "to": "caught",
+       "label": "exit 0"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "Three ways to do nothing, and one look",
+     "caption": "A wait, a skip and a caught failure all look like a pass with nothing to do.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "A wait"
+      },
+      {
+       "icon": "arrow",
+       "label": "A skip"
+      },
+      {
+       "icon": "shield",
+       "label": "A caught failure"
+      },
+      {
+       "icon": "check",
+       "label": "All end well"
+      },
+      {
+       "icon": "eye",
+       "label": "Nobody sees"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Four of them, one behind another",
+   "after": "**A gate that waited for a name.**",
+   "diagrams": [
+    {
+     "kind": "timing",
+     "title": "Nine days: what each part was doing",
+     "caption": "UML timing: the proof, the main branch, the promotions and the disk, along the days of December.",
+     "lanes": [
+      {
+       "label": "The proof",
+       "spans": [
+        {
+         "from": 4,
+         "to": 5.56,
+         "state": "asked",
+         "tone": "good"
+        },
+        {
+         "from": 5.56,
+         "to": 14.2,
+         "state": "never asked",
+         "tone": "bad"
+        },
+        {
+         "from": 14.2,
+         "to": 14.6,
+         "state": "",
+         "tone": "good"
+        }
+       ]
+      },
+      {
+       "label": "The main branch",
+       "spans": [
+        {
+         "from": 4,
+         "to": 14.5,
+         "state": "did not move",
+         "tone": "idle"
+        },
+        {
+         "from": 14.5,
+         "to": 14.6,
+         "state": "",
+         "tone": "good"
+        }
+       ]
+      },
+      {
+       "label": "Promotions",
+       "spans": [
+        {
+         "from": 4,
+         "to": 10.86,
+         "state": "six onto the line",
+         "tone": "good"
+        },
+        {
+         "from": 10.86,
+         "to": 14.48,
+         "state": "none",
+         "tone": "bad"
+        },
+        {
+         "from": 14.48,
+         "to": 14.6,
+         "state": "",
+         "tone": "good"
+        }
+       ]
+      },
+      {
+       "label": "The Mac's disk",
+       "spans": [
+        {
+         "from": 4,
+         "to": 14.5,
+         "state": "filling, over its limit",
+         "tone": "warn"
+        },
+        {
+         "from": 14.5,
+         "to": 14.6,
+         "state": "",
+         "tone": "good"
+        }
+       ]
+      }
+     ],
+     "ticks": [
+      {
+       "at": 4,
+       "label": "4 Dec"
+      },
+      {
+       "at": 6,
+       "label": "6"
+      },
+      {
+       "at": 8,
+       "label": "8"
+      },
+      {
+       "at": 10,
+       "label": "10"
+      },
+      {
+       "at": 12,
+       "label": "12"
+      },
+      {
+       "at": 14,
+       "label": "14 Dec"
+      }
+     ],
+     "marks": [
+      {
+       "at": 5.56,
+       "label": "a name is misspelled"
+      },
+      {
+       "at": 13.84,
+       "label": "six presses"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. One fix, four times",
+   "after": "**Watch for what should have happened.**",
+   "diagrams": [
+    {
+     "kind": "class",
+     "title": "A flag, and the three kinds added this day",
+     "caption": "UML classes: three new kinds of flag inherit from one, and the sweep judges each.",
+     "classes": [
+      {
+       "id": "sweep",
+       "label": "Sweep",
+       "stereo": "pass",
+       "attrs": [],
+       "ops": [
+        "judge(flag)",
+        "close(flag, why)"
+       ]
+      },
+      {
+       "id": "flag",
+       "label": "Flag",
+       "attrs": [
+        "kind",
+        "key",
+        "text",
+        "since"
+       ],
+       "ops": [
+        "raise()",
+        "acknowledge()"
+       ]
+      },
+      {
+       "id": "held",
+       "label": "ProofHeld",
+       "attrs": [
+        "hours unasked"
+       ],
+       "ops": []
+      },
+      {
+       "id": "land",
+       "label": "LineNotLanded",
+       "attrs": [
+        "reason"
+       ],
+       "ops": []
+      },
+      {
+       "id": "hands",
+       "label": "HandsAsk",
+       "attrs": [
+        "machine",
+        "off or on"
+       ],
+       "ops": []
+      }
+     ],
+     "relations": [
+      {
+       "from": "sweep",
+       "to": "flag",
+       "kind": "uses",
+       "label": "judges"
+      },
+      {
+       "from": "held",
+       "to": "flag",
+       "kind": "inherits"
+      },
+      {
+       "from": "land",
+       "to": "flag",
+       "kind": "inherits"
+      },
+      {
+       "from": "hands",
+       "to": "flag",
+       "kind": "inherits"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. What only a hand can do",
+   "after": "The new design adds a third.",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "The life of an ask",
+     "caption": "UML states: an ask stands until the machine is seen gone twice, or the reason passes.",
+     "states": [
+      {
+       "id": "none",
+       "label": "no ask",
+       "initial": true
+      },
+      {
+       "id": "asked",
+       "label": "asked: switch off",
+       "color": "yellow"
+      },
+      {
+       "id": "once",
+       "label": "not read, once"
+      },
+      {
+       "id": "done",
+       "label": "ended: thank you",
+       "final": true
+      },
+      {
+       "id": "with",
+       "label": "withdrawn",
+       "color": "lavender"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "none",
+       "to": "asked",
+       "label": "rested, idle"
+      },
+      {
+       "from": "asked",
+       "to": "once",
+       "label": "no reading"
+      },
+      {
+       "from": "once",
+       "to": "done",
+       "label": "no reading again"
+      },
+      {
+       "from": "asked",
+       "to": "with",
+       "label": "a job, or heat wanted"
+      },
+      {
+       "from": "once",
+       "to": "asked",
+       "label": "it answers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. What only a hand can do",
+   "after": "How an ask ends is the design's one firm rule",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The machine confirms, not the person",
+     "caption": "UML sequence: the hold asks, a person presses the switch, and the hold's own looks end the ask.",
+     "lifelines": [
+      {
+       "id": "hold",
+       "label": "the heat hold"
+      },
+      {
+       "id": "dash",
+       "label": "the Dashboard"
+      },
+      {
+       "id": "paul",
+       "label": "a person"
+      },
+      {
+       "id": "m",
+       "label": "the machine"
+      }
+     ],
+     "messages": [
+      {
+       "from": "hold",
+       "to": "m",
+       "label": "a look: rested, still on"
+      },
+      {
+       "from": "hold",
+       "to": "dash",
+       "label": "please switch off"
+      },
+      {
+       "from": "dash",
+       "to": "paul",
+       "label": "the power mark"
+      },
+      {
+       "from": "paul",
+       "to": "m",
+       "label": "presses its switch"
+      },
+      {
+       "from": "hold",
+       "to": "m",
+       "label": "a look: no reading"
+      },
+      {
+       "from": "hold",
+       "to": "m",
+       "label": "a look: no reading again"
+      },
+      {
+       "from": "hold",
+       "to": "dash",
+       "label": "ended: thank you"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The Dashboard",
+   "after": "Its architecture is one rule",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Every figure has one owner",
+     "caption": "UML components: four programs each keep a file, and the Dashboard only reads them.",
+     "system": "the Dashboard's sources",
+     "parts": [
+      {
+       "id": "hold",
+       "label": "the heat hold",
+       "sub": "the asks"
+      },
+      {
+       "id": "sweep",
+       "label": "the sweep",
+       "sub": "the flags"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "the day's strips"
+      },
+      {
+       "id": "keep",
+       "label": "the keeper",
+       "sub": "the roster"
+      },
+      {
+       "id": "doc",
+       "label": "dashboard.py",
+       "sub": "reads only"
+      },
+      {
+       "id": "page",
+       "label": "the page",
+       "sub": "one button"
+      }
+     ],
+     "links": [
+      {
+       "from": "hold",
+       "to": "doc"
+      },
+      {
+       "from": "sweep",
+       "to": "doc"
+      },
+      {
+       "from": "plan",
+       "to": "doc"
+      },
+      {
+       "from": "keep",
+       "to": "doc"
+      },
+      {
+       "from": "doc",
+       "to": "page",
+       "label": "one document"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. One fix, four times",
+   "after": "Each change began as one question",
+   "diagrams": [
+    {
+     "kind": "swimlane",
+     "title": "One change, from a question to the live queue",
+     "caption": "UML activity in lanes: a question, Paul's choice, a copy, a check, and the change in place.",
+     "lanes": [
+      {
+       "id": "c",
+       "label": "Claude Code"
+      },
+      {
+       "id": "p",
+       "label": "Paul"
+      },
+      {
+       "id": "k",
+       "label": "The check"
+      },
+      {
+       "id": "q",
+       "label": "The live queue"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s",
+       "lane": "c",
+       "kind": "start",
+       "label": ""
+      },
+      {
+       "id": "ask",
+       "lane": "c",
+       "label": "asks one question"
+      },
+      {
+       "id": "ch",
+       "lane": "p",
+       "label": "chooses"
+      },
+      {
+       "id": "ed",
+       "lane": "c",
+       "label": "changes a copy"
+      },
+      {
+       "id": "f",
+       "lane": "k",
+       "label": "fails on the old tool"
+      },
+      {
+       "id": "ps",
+       "lane": "k",
+       "label": "passes on the new"
+      },
+      {
+       "id": "in",
+       "lane": "q",
+       "label": "the change is put in place"
+      },
+      {
+       "id": "rp",
+       "lane": "c",
+       "label": "reports what it said"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "ask"
+      },
+      {
+       "from": "ask",
+       "to": "ch"
+      },
+      {
+       "from": "ch",
+       "to": "ed"
+      },
+      {
+       "from": "ed",
+       "to": "f"
+      },
+      {
+       "from": "f",
+       "to": "ps"
+      },
+      {
+       "from": "ps",
+       "to": "in"
+      },
+      {
+       "from": "in",
+       "to": "rp"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "They hid one another",
+   "done": "four quiet faults, one behind another",
+   "next": "the one kind of fix they share",
+   "icon": "wrench"
+  },
+  {
+   "after": "Each change began as one question",
+   "done": "four moves, each with its check",
+   "next": "machines only a hand can switch",
+   "icon": "power"
+  }
+ ]
+}

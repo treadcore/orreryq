@@ -461,6 +461,15 @@ class Plan:
     # crucible/ is the cards' program, sent to them as source with each segment: no census binary holds it.
     NOT_BUILT = ("reports", "docs", "scripts/suggest.py", "scripts/ledger.py", "crucible")
 
+    # A READ'S LIMIT IS TWELVE HOURS (Paul, 14 December: "Raise the limit to 12 hours"). It was six, and two
+    # read-ons were stopped at it with nothing wrong but the machine's pace: e38926, 240 seeds on yellowstone
+    # (102 s a seed at its 85 C limit: 210 seeds fit in six hours), and e39188, 390 seeds on skagerrak (41 s a
+    # seed: four and a half hours on a good night, and that night was not one). Twelve machine-hours of games
+    # thrown away, and neither read asked again. A read still goes to any machine; a four-core machine may
+    # hold one for half a day. Every census read has it: first reads, read-ons, held-out reads and their
+    # pieces, anchors, the proof and the yardstick.
+    READ_TIMEOUT_S = 12 * 3600
+
     def build_tip(self, tip):
         """The newest commit at or under tip that something a machine builds has changed in."""
         r = run(["git", "-C", self.tc, "log", "-1", "--format=%H", tip, "--", "."]
@@ -468,19 +477,42 @@ class Plan:
         return r.stdout.strip() or tip
 
     def replay(self, own, onto):
-        """Commits cherry-picked in order onto a commit, in a worktree: the new head, or "" if they do not apply."""
-        w = os.path.join(self.pd, "line-replay")
-        run(["git", "-C", self.tc, "worktree", "remove", "--force", w])
+        """Commits cherry-picked in order onto a commit, in a worktree: the new head, or "" if they do not apply.
+
+        A WORKTREE OF ITS OWN, AND NOTHING LEFT IN ITS WAY (14 December). The worktree was one folder,
+        plan/line-replay, for every asker. On 13 December at 20:14 To main was pressed for six runs in
+        three seconds: six planners, each removing the folder under the one before it, and what was left
+        was a plain folder of two files (weights.rs and a gauntlet's toml, half of a pick), no worktree
+        of anything. `git worktree add` refuses a folder that exists, so every replay after that failed
+        before its first pick: all six presses, and then the planner's own, when the line's proof read
+        +1.10 +/- 0.20 over 4,000 seeds the next morning -- "the line does not replay", of commits that
+        replay cleanly. So: the folder is this process's own (its pid in the name); and before one is
+        made, what an earlier asker left is cleared -- a registered worktree by git, a plain folder by
+        removing it -- once it is ten minutes old, which no replay is."""
+        for old in glob.glob(os.path.join(self.pd, "line-replay*")):
+            try:
+                if time.time() - os.path.getmtime(old) < 600:
+                    continue
+            except OSError:
+                continue
+            run(["git", "-C", self.tc, "worktree", "remove", "--force", old])
+            shutil.rmtree(old, ignore_errors=True)
         run(["git", "-C", self.tc, "worktree", "prune"])
+        w = os.path.join(self.pd, "line-replay-%d" % os.getpid())
         r = run(["git", "-C", self.tc, "worktree", "add", "-q", "--detach", w, onto])
+        made = r.returncode == 0
         for c in own:
             if r.returncode:
                 break
             r = run(["git", "-C", w, "cherry-pick", "--allow-empty", c])
         new = run(["git", "-C", w, "rev-parse", "HEAD"]).stdout.strip() if r.returncode == 0 else ""
-        if r.returncode:
+        # Only in a worktree that was made: with none, git -C would find the checkout above the folder.
+        if r.returncode and made:
             run(["git", "-C", w, "cherry-pick", "--abort"])
+        said = (r.stderr or r.stdout or "").strip().splitlines()
+        self._replay_said = "" if new or not said else said[-1][:200]
         run(["git", "-C", self.tc, "worktree", "remove", "--force", w])
+        shutil.rmtree(w, ignore_errors=True)
         return new
 
     def land(self, commit):
@@ -497,7 +529,8 @@ class Plan:
             own = run(["git", "-C", self.tc, "rev-list", "--reverse", "%s..%s" % (tip, commit)]).stdout.split()
             commit = self.replay(own, tip)
             if not commit:
-                raise SystemExit("main moved by documents, and the line does not replay on it")
+                raise SystemExit("main moved by documents, and the line does not replay on it%s" % (
+                    " (git: %s)" % self._replay_said if getattr(self, "_replay_said", "") else ""))
         r = run(["git", "-C", self.tc, "push", remote, "%s:refs/heads/%s" % (commit, branch)])
         if r.returncode != 0:
             raise SystemExit("the push failed: " + r.stderr[-300:])
@@ -1121,7 +1154,7 @@ class Plan:
                 moved = short_moved(text)
                 jobs.append({"id": jid, "kind": "weights", "title": "%s: %s" % (what, moved or "the defaults"),
                              "needs": "cpu", "after_host": self.after_host(), "cmd": self.census_cmd(text, w["seeds"], seed0, jid),
-                             "fetch": "%s/out/%s" % (self.home, jid), "timeout_s": 6 * 3600})
+                             "fetch": "%s/out/%s" % (self.home, jid), "timeout_s": self.READ_TIMEOUT_S})
         return jobs
 
     # ---- the search's own memory -------------------------------------------------------
@@ -2075,7 +2108,7 @@ class Plan:
                          "title": "read on %d of %s (%d seeds more, z %+.2f on %d)" % (v["stage"] + 2, jid, more, v["z"], v["seeds"]),
                          "needs": "cpu", "after_host": self.after_host(), "priority": "high",
                          "cmd": self.census_cmd(v["text"], more, 300000000 + 1000 * k, eid),
-                         "fetch": "%s/out/%s" % (self.home, eid), "timeout_s": 6 * 3600})
+                         "fetch": "%s/out/%s" % (self.home, eid), "timeout_s": self.READ_TIMEOUT_S})
         return jobs
 
     @staticmethod
@@ -2127,7 +2160,7 @@ class Plan:
         n = self.HELD_PIECES if self.HELD_PIECES > 1 and w["held_seeds"] % self.HELD_PIECES == 0 else 1
         if n == 1:
             job = {"id": hid, "kind": "weights", "title": title, "needs": self.long_needs(), "after_host": self.after_host(),
-                   "cmd": self.census_cmd(text, w["held_seeds"], seed0, hid), "fetch": "%s/out/%s" % (self.home, hid), "timeout_s": 6 * 3600}
+                   "cmd": self.census_cmd(text, w["held_seeds"], seed0, hid), "fetch": "%s/out/%s" % (self.home, hid), "timeout_s": self.READ_TIMEOUT_S}
             if high:
                 job["priority"] = "high"
             return [job]
@@ -2158,7 +2191,7 @@ class Plan:
         job = {"id": pid, "kind": "weights", "needs": "cpu" if background else self.long_needs(), "after_host": self.after_host(),
                "title": "held-out piece %d of %d of read %d of %s (%d seeds)" % (i, rec["n"], rec["k"], rec["trial"], rec["per"]),
                "cmd": self.census_cmd(rec["text"], rec["per"], rec["seed0"] + (i - 1) * rec["per"], pid),
-               "fetch": "%s/out/%s" % (self.home, pid), "timeout_s": 6 * 3600}
+               "fetch": "%s/out/%s" % (self.home, pid), "timeout_s": self.READ_TIMEOUT_S}
         if background:
             # The background job's: last in the queue, taken only by a machine with nothing else.
             job["priority"], job["background"] = "low", True
@@ -2254,12 +2287,31 @@ class Plan:
 
     def merge_pieces(self, hid, rec, dirs):
         """The pieces' per-seed logs in one folder under the read's id, run.env saying the whole read,
-        and pool.sh's pooled.txt over all of them."""
+        and pool.sh's pooled.txt over all of them.
+
+        THE LOGS MOVE; THEY ARE NOT COPIED (Paul, 14 December: "Change the merge to move"). Every log was
+        kept twice, in its piece and in the read made of the pieces, and packed twice: 12.3 GB of the
+        24.7 GB the pack took that day was the second copy. A log now goes to the read and leaves its
+        piece; the piece keeps its own reading (pooled.txt, the weights, run.env). Done in two steps so
+        that a merge which fails loses nothing: each log is first LINKED into the read's folder (the same
+        bytes under a second name, or a copy where a link cannot be made), the reading is pooled and
+        written, and only then, with pooled.txt whole, does the log's first name leave the piece. Until
+        that moment the pieces are whole and the merge can be made again from them.
+        A NAME TWO PIECES SHARE (the probe seeds every piece plays) is the LAST piece's in the read, as
+        the copy's overwrite had it, so the read is the same to the digit; the other pieces keep theirs."""
         out = os.path.join(self.q, "results", hid, self.home, "out", hid, time.strftime("%Y%m%d-%H%M%S"))
         os.makedirs(out, exist_ok=True)
-        for d in dirs:
-            for f in glob.glob(os.path.join(d, "g-*.log")):
-                shutil.copy2(f, out)
+        placed = []
+        for d in reversed(dirs):
+            for f in sorted(glob.glob(os.path.join(d, "g-*.log"))):
+                to = os.path.join(out, os.path.basename(f))
+                if os.path.exists(to):
+                    continue
+                try:
+                    os.link(f, to)
+                except OSError:
+                    shutil.copy2(f, to)
+                placed.append(f)
         first = dirs[0]
         for f in glob.glob(os.path.join(first, "*.weights")) + glob.glob(os.path.join(first, "*.env")):
             shutil.copy2(f, out)
@@ -2271,6 +2323,18 @@ class Plan:
         r = run(["bash", os.path.join(self.tc, "scripts", "pool.sh"), out])
         with open(os.path.join(out, "pooled.txt"), "w") as f:
             f.write(r.stdout)
+        # The side read with the reading, while every log is here (side_of, 14 December).
+        sides = self.side_read(out)
+        if sides:
+            save(os.path.join(out, "sides.json"), sides)
+        # The reading is whole: the logs it was made of leave their pieces. A pool that failed or read
+        # no seed leaves every piece as it was.
+        if r.returncode == 0 and re.search(r"^every map .* over +\d+ seeds", r.stdout, re.M):
+            for f in placed:
+                try:
+                    os.remove(f)
+                except OSError:
+                    pass
 
     # THE BACKGROUND JOB (the duty-cycle report's section VII; Paul, 5 November: "then the background
     # job"). Held-out reads asked ahead of time, a piece at a time, at the lowest priority: a trial still
@@ -2420,6 +2484,22 @@ class Plan:
                 text = open(os.path.join(run_dir, name + ".weights")).read()
                 out.append(("%s/%s" % (os.path.basename(run_dir.rstrip("/")), name), self.weights_set(text)))
         return out
+
+    # THE FAMILIES READ IS NEVER LEFT WITH NO ROOM (14 December). Its share was half of what the queue
+    # had room for, and a queue with no room gave it none. From 10 December at 21:29 the queue never had
+    # room, or next to none: the cap is four jobs a lane (44 for the eleven lanes of the morning's look,
+    # 40 at 12:07), and 37 to 47 stood queued -- 19 background reads, three builds for machines that do
+    # not exist, and the
+    # plain lanes' own share, topped up every pass whatever the count. No families read was asked for
+    # four days, 36 candidates that had passed their held-out reads stood at "families: not read", and
+    # no generation could be promoted; the line stood at r0373. A families read is a minute of one
+    # machine for eight candidates, and it is the one thing between a passed candidate and a
+    # generation: it has FAMILY_MIN_JOBS a pass whatever the queue holds.
+    FAMILY_MIN_JOBS = 2
+
+    def family_share(self, want, planned):
+        """How many families jobs this pass may add: half of the room left, and never fewer than the floor."""
+        return max(self.FAMILY_MIN_JOBS, (want - planned + 1) // 2)
 
     def family_jobs(self, n):
         f = self.cfg.get("families")
@@ -2844,7 +2924,7 @@ class Plan:
             seed0 = w["seed0"] + 10000 * int(jid[1:])
             jobs.append({"id": jid, "kind": "weights", "title": "%s: %s" % (a["what"], short_moved(a["text"])),
                          "needs": "cpu", "after_host": self.after_host(), "cmd": self.census_cmd(a["text"], w["seeds"], seed0, jid),
-                         "fetch": "%s/out/%s" % (self.home, jid), "timeout_s": 6 * 3600})
+                         "fetch": "%s/out/%s" % (self.home, jid), "timeout_s": self.READ_TIMEOUT_S})
             # Its held-out reads at once, not after its own census passes:
             # a run's result was already chosen by a search.
             # A carried pass goes first, and takes the one read a generation takes.
@@ -3090,6 +3170,23 @@ class Plan:
                 out[k + "_of"] = sum(lv) / len(lv)
         return out
 
+    def side_of(self, d):
+        """A read's side read, KEPT BESIDE THE READING (14 December). It was read from the game logs each
+        time this pass's memory of it had gone (side_reads holds 300), and the nightly pack takes a read's
+        logs after a day: a candidate the trade rule had refused, judged again with its logs packed, would
+        have read as giving up nothing, and gone to the line. No candidate did -- the pack never took a
+        read made of pieces until this day, which is why the 63 GB stood. Now the side read is written
+        once as sides.json beside pooled.txt, by the merge or by the first judging, and read from there
+        after; the pack takes a made read's logs only where that file stands (growth.py)."""
+        f = os.path.join(d, "sides.json")
+        kept = load(f, None)
+        if isinstance(kept, dict) and kept:
+            return kept
+        out = self.side_read(d)
+        if out and self.writer:
+            save(f, out)
+        return out
+
     def gives_up(self, dirs, sign=1, detail=False):
         """What these reads, pooled, give up past noise and past a floor, in words. sign -1: the
         trial is what would be left behind, as in the proof, where main is the trial."""
@@ -3098,7 +3195,7 @@ class Plan:
         for d in dirs or []:
             key = os.sep.join(d.rstrip(os.sep).split(os.sep)[-2:])
             if (key not in cache or "built_of" not in (cache.get(key) or {})) and os.path.exists(os.path.join(d, "pooled.txt")):
-                cache[key] = self.side_read(d)
+                cache[key] = self.side_of(d)
             reads.append(cache.get(key) or {})
         while len(cache) > 300:
             del cache[next(iter(cache))]
@@ -3427,6 +3524,7 @@ class Plan:
         """For each approved promotion: has each machine built a commit whose
         defaults carry the promoted values? Read from the defaults.toml each
         machine's build brought back; confirmed on all, it is progress."""
+        later = None
         for r in self.runs():
             rid = r["id"]
             if r["kind"] != "promote":
@@ -3435,6 +3533,18 @@ class Plan:
             if st.get("status") not in ("approved", "self-modified") or st.get("confirmed"):
                 continue
             want = {k: v["value"] for k, v in changed_vars(st.get("changed", [])).items()}
+            # A VALUE A LATER GENERATION MOVED AGAIN IS NOT ASKED OF A MACHINE (14 December). r0371 set
+            # confirm_turret 1.5, connect_tiles 12.4507 and margin 0.075; r0372 and r0373 moved all three
+            # again, and a machine that joined after them built only the later commits: "differs at
+            # 250a025: confirm_turret, connect_tiles", said of seven machines that held exactly what the
+            # line holds. The note below always said "unless a later promotion moved them"; the code
+            # had not.
+            if later is None:
+                later = [(s2.get("approved", ""), set(changed_vars(s2.get("changed", []))))
+                         for s2 in (self.rstate(r2["id"]) for r2 in self.runs() if r2["kind"] == "promote")
+                         if s2.get("status") in ("approved", "self-modified")]
+            moved = set().union(*[keys for at, keys in later if at > st.get("approved", "")])
+            want = {k: v for k, v in want.items() if k not in moved}
             # Every commit main has been at since the promotion (each carries
             # its values, unless a later promotion moved them): a machine is
             # confirmed by any finished build of one of them whose defaults
@@ -3448,8 +3558,11 @@ class Plan:
             hosts = {}
             for h in self.hosts:
                 name, ok, differs, building, failed = h["name"], None, None, None, None
+                # A second lane on a machine has no build of its own (prep_id): saskatchewan-2 read "waiting
+                # for its build" from the day it was added, 4 December, and no promotion since was confirmed.
+                built_by = h.get("build_of") or name
                 for short in shorts:
-                    jid = "prep-%s-%s" % (name, short)
+                    jid = "prep-%s-%s" % (built_by, short)
                     if jid in done:
                         f = glob.glob(os.path.join(self.q, "results", jid, self.home, "c", short, "defaults.toml"))
                         if not f:
@@ -3464,22 +3577,32 @@ class Plan:
                         building = building or short
                     elif jid in gone:
                         failed = failed or short
-                hosts[name] = ("confirmed at %s" % ok if ok else differs if differs else "building %s" % building if building
-                               else "build of %s failed" % failed if failed else "waiting for its build")
+                hosts[name] = ("confirmed at %s" % ok if ok else "cannot be reached" if self.unreachable(name) else differs if differs
+                               else "building %s" % building if building else "build of %s failed" % failed if failed else "waiting for its build")
             st["hosts"] = hosts
             ok = [n for n, v in hosts.items() if v.startswith("confirmed")]
+            # Counted over the machines that answer (_built_everywhere): one that cannot be reached is named
+            # and not waited for.
+            asked = [n for n, v in hosts.items() if v != "cannot be reached"]
             # "Self-modified" is a commit on the LOCAL LINE, not on main: main moves only when the line's
             # proof reads it past main (5 November: r0196, r0199 and r0201 said "on main at" while
             # origin/main still stood at r0186, and a person asked whether they were pushed).
             st["detail"] = "on %s at %s; values confirmed on %d of %d machines%s" % (
-                "the line" if st.get("status") == "self-modified" else "main", st.get("commit", "")[:7], len(ok), len(hosts),
+                "the line" if st.get("status") == "self-modified" else "main", st.get("commit", "")[:7], len(ok), len(asked),
                 "" if len(ok) == len(hosts) else " (" + "; ".join("%s: %s" % (n, v) for n, v in hosts.items() if n not in ok) + ")")
-            if hosts and len(ok) == len(hosts):
+            # ONE FLAG A FAULT, NOT ONE A SENTENCE (14 December). The key was the whole sentence, and the
+            # sentence counts the machines: the hold adds and removes calber every two hours, so one
+            # promotion raised 33 flags in three days, each "3 of 9", "6 of 15", "2 of 11". The key is now
+            # the promotion and the machines at fault, and a machine still building is not a fault.
+            bad = sorted("%s %s" % (n, "differs" if v.startswith("differs") else "failed") for n, v in hosts.items()
+                         if v.startswith("differs") or "failed" in v)
+            if asked and len(ok) == len(asked):
                 st["confirmed"] = time.strftime("%Y-%m-%dT%H:%M:%S")
                 self.flag("propagated", "promotion %s: %s's values confirmed on all %d machines (%s)" % (
-                    rid, st.get("candidate"), len(hosts), ", ".join(sorted(hosts))), key="propagated:%s" % rid, progress=True)
-            elif any(v.startswith("differs") or "failed" in v for v in hosts.values()):
-                self.flag("propagated", "promotion %s: not every machine has its values: %s" % (rid, st["detail"]), key="propagation:%s:%s" % (rid, st["detail"]))
+                    rid, st.get("candidate"), len(asked), ", ".join(sorted(asked))), key="propagated:%s" % rid, progress=True)
+            elif bad:
+                self.flag("propagated", "promotion %s: not every machine has its values: %s" % (rid, st["detail"]),
+                          key="propagation:%s:%s" % (rid, ", ".join(bad)))
             self.rsave(rid, st)
 
     def text(self, v):
@@ -6849,8 +6972,7 @@ class Plan:
         # max(n, ...) answered each time: with the GPU islands off their lanes starved for two
         # days and the queue reached 1,915 jobs, seven hours deep, a held-out read at its back.
         # The queue's order is first come, so depth is how long a finding waits.
-        cpu_queued = len([j for j in self.ids("queue") if not j.startswith("x-")])
-        want = max(0, self.QUEUE_PER_MACHINE * len(self.hosts) - cpu_queued)
+        want = max(0, self.QUEUE_PER_MACHINE * len(self.hosts) - self.in_hand())
         # WHAT ONLY A FAST MACHINE CAN TAKE IS NO WORK FOR THE OTHERS (13 November). The count above is of
         # every queued job. At 13:07 it was 26 of 26: fifteen pieces of held-out reads and a proof for the
         # four fast lanes, two bridge censuses pinned to boburner, two stale pieces, and nothing a plain
@@ -6863,7 +6985,7 @@ class Plan:
                   and (not j.get("after_host") or j["after_host"].endswith(self.short()))]
         plain_want = max(0, self.QUEUE_PER_MACHINE * len(plain) - len(theirs))
         # The families first, a share of the queue: a candidate waits on them.
-        jobs += self.family_jobs(max(0, (want - len(jobs) + 1) // 2))
+        jobs += self.family_jobs(self.family_share(want, len(jobs)))
         try:
             jobs += self.guard_jobs(2)
         except Exception as e:  # a read missed is asked again at the next plan
@@ -6947,6 +7069,31 @@ class Plan:
     PROOF_EVERY_MIN = 60
     QUEUE_PER_MACHINE = 4
 
+    # WHAT THE QUEUE HOLDS FOR ITS WORKING MACHINES, AND NOTHING ELSE (Paul, 14 December: "Count the
+    # queue's room truly"). The room was four jobs a working machine less every queued job that was
+    # not a GPU lane's. On 14 December that count was 37 in the morning, against a cap of 44, and
+    # 47 at 12:07, against a cap of 40 (an earlier note here said "a share of 22": that was two a lane,
+    # a miscount; the cap is QUEUE_PER_MACHINE, four). 19 of the 37
+    # were the background job's pieces, which a machine takes only when it has nothing else, and
+    # three were builds pinned to xianjiang and pukuki, two names no machine ever had. Fifteen jobs
+    # were work; the planner read "full" for four days, asked for no families read, and no
+    # generation was promoted. The keeper has counted its low water by this rule since 5 November
+    # (fleet-queue.py: priority not low, and some working CPU machine fits the job); now the two
+    # agree on what the queue holds. The depth is still bounded: the background job queues at most
+    # a piece a lane, and a build is one a machine a commit.
+    def in_hand(self):
+        """The queued jobs a working CPU machine could take: what the queue's room is counted against."""
+        n = 0
+        for j in self.queue_jobs():
+            if j.get("id", "").startswith("x-") or j.get("background") or j.get("priority") == "low":
+                continue
+            need = j.get("needs", "cpu")
+            if need.startswith("host:"):
+                n += any(h.get("name") == need[5:] for h in self.hosts)
+            else:
+                n += any(need in h.get("caps", ["cpu"]) for h in self.hosts)
+        return n
+
     def retire_stale(self):
         """Queued searches built for defaults that are no longer today's go to stopped/."""
         here = "/c/%s;" % self.short()
@@ -6962,11 +7109,52 @@ class Plan:
                 except OSError:
                     pass
 
+    # A GATE THAT HOLDS IS SAID (Paul, 14 December: "6 hours"). From 4 to 14 December six generations stood
+    # on the line and the proof was never asked: it waits for the line's build on every machine, one name in
+    # the queue was a misspelling that could never build, and line_proof returned early at every pass for
+    # nine days without a word; the Pipeline page read "proof: ready". The proof is asked every hour. When
+    # generations stand on the line, auto mode is on, and PROOF_HELD_H hours have passed since a proof was
+    # last asked or read, one flag says so and names what holds it: once a line and a reason.
+    PROOF_HELD_H = 6
+
+    def proof_held(self):
+        """The flag of a proof held back, or nothing. Returns the reason's words (for the checks)."""
+        line = self.state.get("local_line") or {}
+        if not line.get("promotions") or not line.get("commit") or not self.auto():
+            return None
+        pf = self.state.get("proof") or {}
+        try:
+            stood = time.mktime(time.strptime(line.get("since", ""), "%Y-%m-%dT%H:%M:%S"))
+        except (TypeError, ValueError):
+            stood = 0
+        since = max(pf.get("last_at") or 0, pf.get("asked_at") or 0) or stood
+        if not since or time.time() - since < self.PROOF_HELD_H * 3600:
+            return None
+        asked = [h["name"] for h in self.hosts if h["name"] not in ("jaguaribe",) and not self.unreachable(h["name"])]
+        missing = [n for n in asked if not self.prepared(n)]
+        known = self.ids("done", "failed", "stopped")
+        out = [j for j in pf.get("jobs") or [] if j not in known]
+        if out:
+            word, why = "reads", "its reads %s were asked and have not come back: look at Queue, Queued and Running" % ", ".join(out)
+        elif not self.cpu_ready():
+            word, why = "no-build", "no CPU machine in the queue has the build of the line (%s): look at the build jobs (prep-MACHINE-%s) on Queue" % (self.short(), self.short())
+        elif missing:
+            word, why = "build:" + ",".join(sorted(missing)), "%s %s no build of the line (%s), and the proof waits for every machine that answers: read logs/prep-MACHINE-%s.log, or Remove the machine" % (
+                ", ".join(sorted(missing)), "has" if len(missing) == 1 else "have", self.short(), self.short())
+        else:
+            return None   # nothing known holds it: this pass asks it
+        n = len(line["promotions"])
+        self.flag("proof", "%d generation%s stand%s on the line %s and no proof has been asked since %s (%d hours): %s" % (
+            n, "" if n == 1 else "s", "s" if n == 1 else "", line["commit"][:7], time.strftime("%d %B, %H:%M", time.localtime(since)).lstrip("0"),
+            (time.time() - since) // 3600, why), key="proof-held:%s:%s" % (line["commit"][:12], word))
+        return why
+
     def line_proof(self):
         """Main's values read as a trial against the line, 800 seeds a read, every read of one line
         against one main pooled. The line past main by HELD_Z, and no map to main's side by two
         errors: the line goes to main. A generation's noise is in that read and cannot pass it by
         luck, one time in 750."""
+        self.proof_held()
         line = self.state.get("local_line")
         w = self.cfg.get("weights")
         if not line or not w or not self.auto() or not self.cpu_ready():
@@ -7030,7 +7218,12 @@ class Plan:
                         self.flag("promote", "the line %s proved past main: %+.2f +/- %.2f over %d seeds; it is main now" % (head[:7], -d, se, n_),
                                   key="proved:%s" % head[:12], progress=True)
                     except SystemExit as e:
+                        # SAID, NOT ONLY PRINTED (14 December): the keeper keeps a planner's stderr only when the
+                        # planner fails, so this line went nowhere, and a line proved past main stood off it with
+                        # no word why. One flag a head and a reason.
                         print("resolve: %s" % e, file=sys.stderr)
+                        self.flag("tomain", "the line %s is proved past main (%+.2f +/- %.2f over %d seeds) and did NOT go to main: %s" % (head[:7], -d, se, n_, e),
+                                  key="tomain:line:%s:%s" % (head[:12], str(e)[:60]))
                     return []
                 # HELD BY A MAP, AND SAID (13 November). A line past main on every map together and two errors
                 # under it on one does not land, and nothing said so: w_smooth 0.525 read +3.91 +/- 0.11 over
@@ -7075,8 +7268,8 @@ class Plan:
             jobs.append({"id": jid, "kind": "weights", "title": "proof %d of the line %s against main (%d seeds%s)" % (
                          k + 1, line["commit"][:7], w["held_seeds"], ", read %d, pooled" % nth if nth > 1 else ""),
                          "needs": self.long_needs(), "after_host": self.after_host(), "cmd": self.census_cmd(text, w["held_seeds"], 700000000 + 200000 * n_, jid),
-                         "fetch": "%s/out/%s" % (self.home, jid), "timeout_s": 6 * 3600, "priority": "high"})
-        pf.update({"jobs": [j["id"] for j in jobs], "head": line["commit"], "main": main, "key": key, "n": len(line.get("promotions", []))})
+                         "fetch": "%s/out/%s" % (self.home, jid), "timeout_s": self.READ_TIMEOUT_S, "priority": "high"})
+        pf.update({"jobs": [j["id"] for j in jobs], "head": line["commit"], "main": main, "key": key, "n": len(line.get("promotions", [])), "asked_at": time.time()})
         return jobs
 
     # THE FIXED YARDSTICK (Paul, 13 November: "The fixed yardstick"; Always Forward, step 4). Every read the
@@ -7142,7 +7335,7 @@ class Plan:
                 # The same seeds each day, each brain and piece its own block of them.
                 jobs.append({"id": jid, "kind": "weights", "title": "the yardstick: main of %s (%s) against today's %s, piece %d (%d seeds)" % (label, old[:7], today[:7], i + 1, per),
                              "needs": self.long_needs(), "after_host": self.after_host(), "cmd": self.census_cmd(text, per, 800000000 + 1000000 * bi + 10000 * i, jid),
-                             "fetch": "%s/out/%s" % (self.home, jid), "timeout_s": 6 * 3600})
+                             "fetch": "%s/out/%s" % (self.home, jid), "timeout_s": self.READ_TIMEOUT_S})
                 ids.append(jid)
             brains.append({"label": label, "sha": old, "jobs": ids, "dials": len(vals)})
         if brains:
@@ -8364,8 +8557,30 @@ class Plan:
             return "search"
         return None
 
+    # A MACHINE THAT DOES NOT ANSWER IS NOT WAITED FOR (14 December). The line's proof and the yardstick
+    # wait until the commit is built everywhere, so that a read is not dealt to a machine still building.
+    # "Everywhere" was every machine in config.json: xianjiang, a name that resolves to nothing (the
+    # machine is xinanjiang), was added on 5 December at 13:34 and never answered, its build stood queued,
+    # and the proof was not asked once in nine days. Six generations (r0367, r0369 to r0373) stood on the
+    # line and none reached main, last moved on 4 December; "To main", pressed six times on 13 December,
+    # failed six times. A machine the keeper has not reached for UNREACHED_MIN minutes is passed over,
+    # here and in the count of machines a promotion's values have reached; it is asked again the moment
+    # it answers, since a proof's jobs run only where the build is (after_host).
+    UNREACHED_MIN = 30
+
+    def unreachable(self, host):
+        """Has the keeper failed to reach this machine's lane for UNREACHED_MIN minutes? A lane's file is
+        written when its state changes, so its age is how long it has said so."""
+        f = os.path.join(self.q, "lanes", host + ".json")
+        lane = load(f, {}) or {}
+        try:
+            return lane.get("state") == "unreachable" and time.time() - os.path.getmtime(f) > self.UNREACHED_MIN * 60
+        except OSError:
+            return False
+
     def _built_everywhere(self):
-        return all(self.prepared(h["name"]) for h in self.hosts if h["name"] not in ("jaguaribe",)) if self.hosts else False
+        asked = [h["name"] for h in self.hosts if h["name"] not in ("jaguaribe",) and not self.unreachable(h["name"])]
+        return bool(asked) and all(self.prepared(n) for n in asked)
 
     def collect(self):
         rows = []

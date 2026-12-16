@@ -8,7 +8,7 @@ Companions: orrery `tools/report/series.py` (this index), `docs/series/catalog.j
 
 ## Abstract
 
-Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 118 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 650,966 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 118 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 118 read-alongs are made, 140.1 hours of them.
+Paul, 7 December 2026: "Make it a coherent video series showing a dependency order and watch order if you want to know certain topics, create that index, and a general categorization system for all these reports and videos." This is that index. It lists 120 lab reports from four projects (orrery, treadcore, Copal and Parliament Chess), 659,222 words in all, each with its page and its video. Every page reads itself aloud: press **Read aloud** in its bar, and the page scrolls as it is read, the report in one voice, its tables in a second and its figures in a third, each film and diagram played as it is reached. Every video is that reading, filmed: the read-along, made for YouTube. As of this index, 120 reports have their form (the summary up front, three passes from a five-year-old to the engineer, two animated diagrams to each paragraph, the test data) and 120 read-alongs are made, 141.1 hours of them.
 
 **How to use it.** To find a report by its project and its date, read Section I. To learn one topic, take its path in Section IV, top to bottom: each report there comes after the ones it builds on. To see everything, follow Section V from number 1. A report's *Watch first* names the reports that make it easier to follow. On any page, press **Read aloud** to hear it; Shift-click it to scroll without the voice.
 
@@ -18,10 +18,12 @@ Newest first in each project. *Form* says whether the report has been given the 
 
 ### Orreryq
 
-74 reports, 74 in the form, 74 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
+76 reports, 76 in the form, 76 read-alongs made; orreryq.com: the console, the fleet, the brain's measurements, the house.
 
 | Date | Report | Topic | Form | Read-along | Voices |
 |---|---|---|---|---|---|
+| 2026-12-14 | [When Nothing Fails and Nothing Happens](unattended-overview-lab-report.html) | The fleet | given | 20:36 | am_michael; tables af_heart; figures af_heart |
+| 2026-12-14 | [Nine Days Unattended, Fault by Fault](unattended-lab-report.html) | The fleet | given | 38:31 | af_heart; tables am_michael; figures am_michael |
 | 2026-12-07 | [The Net, Explained](the-net-lab-report.html) | The brain | given | 51:46 | af_heart; tables nm2; figures bf_emma |
 | 2026-12-07 | [How to Use Orrery](howto-lab-report.html) | Start here | given | 1:13:57 | expr-voice-5-m; tables sf1; figures am_michael |
 | 2026-12-06 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | given | 44:24 | af_heart; tables nm2; figures bf_emma |
@@ -171,7 +173,7 @@ Every report is in exactly one topic, the one it is mostly about.
 | Start here | What Orreryq is, how to use it, and how the whole system fits together: the reports to see first. | 2 | 4:18:06 |
 | The brain | The neural nets that play treadcore: how they are built, trained, measured, compared and promoted. | 37 | 49:17:50 |
 | The game | treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set. | 8 | 6:47:41 |
-| The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 13 | 15:41:29 |
+| The fleet | The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong. | 15 | 16:40:37 |
 | The machines | The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power. | 14 | 13:42:35 |
 | The app | Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames. | 5 | 4:32:59 |
 | The house | The fleet as the house's heater: the hearth controller, the room's model and the long soaks. | 6 | 7:35:52 |
@@ -276,6 +278,8 @@ The queue, the keeper and the planner: how a room of machines is kept busy, and 
 11. [Shared Storage, Reconsidered: Nothing Decided Yet](storage-options-lab-report.html). Why the fleet's full disks were already answered by recipes, prunes and a 20 GB flag, and what Ceph at three copies on NVMe would cost. Watch first: [Shared Storage for the Fleet](storage-lab-report.html). Video: 34:18.
 12. [The Share and the Wire](network-lab-report.html). What calber's six-SSD array gives each machine over NFS, why small files crawl on a sync share, and what the home network between the machines is made of. Watch first: [Six Cheap SSDs, Thirteen Ways](calber-ssd-lab-report.html), [Shared Storage for the Fleet](storage-lab-report.html). Video: 1:10:10.
 13. [Reading the Fleet for Another Session](placement-fleet-lab-report.html). How a treadcore session with no fleet of its own had fifteen placement reads, three censuses and six families reads run on the grove queue, and what a margin of nothing can and cannot say. Watch first: [The Whole Line: What Reaches the Game](whole-line-lab-report.html), [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html), [Winning Scalars and the Swept Island](scalars-lab-report.html). Video: 1:20:36.
+14. [Nine Days Unattended, Fault by Fault](unattended-lab-report.html). How a misspelled machine name, a leftover folder, a wrong count and a pack that skipped stopped a fleet's main work for nine days without one failure, and how each was mended and proved. Watch first: [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html), [Where the Fleet's Waiting Goes](duty-cycle-lab-report.html), [How Orrery Keeps the Room Warm](hearth-regulation-lab-report.html). Video: 38:31.
+15. [When Nothing Fails and Nothing Happens](unattended-overview-lab-report.html). How a fleet's queue went nine days without moving forward while every program ended well, and the one kind of fix that cures it. Watch first: [The Orrery Q Process, Traced Outside In](orreryq-lab-report.html), [How Orrery Keeps the Room Warm](hearth-regulation-lab-report.html). Video: 20:36.
 
 ### The machines
 
@@ -461,34 +465,36 @@ Each report comes after every report it names as *watch first*; among those free
 | 88 | [Winning Scalars and the Swept Island](scalars-lab-report.html) | The brain | orrery | 2026-11-20 | 47, 57, 86 | 1:27:21 |
 | 89 | [The Net, Explained](the-net-lab-report.html) | The brain | orrery | 2026-12-07 | 86 | 51:46 |
 | 90 | [Reading the Fleet for Another Session](placement-fleet-lab-report.html) | The fleet | orrery | 2026-12-03 | 44, 53, 88 | 1:20:36 |
-| 91 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | orrery | 2026-11-24 | 61, 81, 86 | 1:25:15 |
-| 92 | [The House, Measured: Ten Days of Heat](hearth-house-lab-report.html) | The house | orrery | 2026-11-27 | 83, 84, 85 | 1:11:46 |
-| 93 | [The Soak: Heat Capacity for the Hours](hearth-soak-lab-report.html) | The house | orrery | 2026-12-06 | 84, 85, 92 | 1:50:18 |
-| 94 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | orrery | 2026-11-04 | 41, 44, 37 | 1:54:11 |
-| 95 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | orrery | 2026-11-05 | 44, 94, 53 | 1:04:29 |
-| 96 | [Round the Corner: Passing a Maze](round-corner-lab-report.html) | The brain | orrery | 2026-11-06 | 60, 95 | 1:17:17 |
-| 97 | [Every Generation on Film](full-card-lab-report.html) | The films and the reports | orrery | 2026-11-06 | 95, 60, 96 | 1:15:23 |
-| 98 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | orrery | 2026-12-03 | 97, 96, 48 | 53:10 |
-| 99 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | orrery | 2026-12-03 | 96, 98 | 55:56 |
-| 100 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | orrery | 2026-12-03 | 99, 48 | 33:23 |
-| 101 | [Ready before the Fight: the House Taken](ready-lab-report.html) | The brain | orrery | 2026-12-03 | 99, 100, 98 | 44:50 |
-| 102 | [Where the Tank Looks](attention-lab-report.html) | The brain | orrery | 2026-12-04 | 98, 99, 101 | 3:56:00 |
-| 103 | [Twelve Tests: the Card and the Nets](tests-lab-report.html) | The brain | orrery | 2026-12-04 | 102, 78 | 1:19:12 |
-| 104 | [The Brain, Part 12: One Set of Rules](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-12.md) | The brain | treadcore | 2026-12-04 | 50, 51, 102 | 1:42:38 |
-| 105 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 95, 47, 58 | 54:13 |
-| 106 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | orrery | 2026-12-06 | 105, 95 | 44:24 |
-| 107 | [Everything Read: The Page as Its Video](everything-read-lab-report.html) | The films and the reports | orrery | 2026-12-06 | 105, 106, 100 | 44:51 |
-| 108 | [The Console on a Screen Not There](https://github.com/copallinux/copal/blob/report-forms/docs/console-wrong-screen-lab-report.md) | Copal Linux | copal | 2026-10-27 | 26, 28 | 38:43 |
-| 109 | [Renaming a Copal Machine over SSH](https://github.com/copallinux/copal/blob/report-forms/docs/renaming-a-machine-lab-report.md) | Copal Linux | copal | 2026-10-27 | 28 | 22:19 |
-| 110 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/report-forms/docs/display-refresh-lab-report.md) | Copal Linux | copal | 2026-11-30 | 15 | 55:37 |
-| 111 | [Giving Hyprland the Host's GPU](https://github.com/copallinux/copal/blob/report-forms/docs/virgl-hyprland-lab-report.md) | Copal Linux | copal | 2026-11-30 | 15, 110 | 44:58 |
-| 112 | [Putting virgl Into the Installer](https://github.com/copallinux/copal/blob/report-forms/docs/virgl-installer-lab-report.md) | Copal Linux | copal | 2026-12-01 | 110, 111 | 42:47 |
-| 113 | [A Late Desktop With No Keyboard](https://github.com/copallinux/copal/blob/report-forms/docs/udev-boot-lab-report.md) | Copal Linux | copal | 2026-12-01 | 111, 112 | 42:45 |
-| 114 | [Typing That Runs Backwards on a Server](https://github.com/copallinux/copal/blob/report-forms/docs/bosporus-display-lab-report.md) | Copal Linux | copal | 2026-12-05 | 70, 110, 111 | 1:02:36 |
-| 115 | [The Ping-Pong: Typing That Ran Backwards](https://github.com/copallinux/copal/blob/main/docs/ping-pong-postmortem-lab-report.md) | Copal Linux | copal | 2026-12-05 | 110, 111, 114 | 1:01:30 |
-| 116 | [Parliament Chess: the Crown by Vote](https://github.com/vonglurt/parliamentchess/blob/report-forms/docs/parliament-chess-lab-report.md) | Parliament Chess | chess | 2026-11-20 | 86 | 2:57:19 |
-| 117 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | orrery | 2026-11-26 | 59, 86, 116 | 1:38:28 |
-| 118 | [The Known Tree of Parliament Chess](known-tree-lab-report.html) | Parliament Chess | orrery | 2026-11-26 | 116 | 1:41:39 |
+| 91 | [Nine Days Unattended, Fault by Fault](unattended-lab-report.html) | The fleet | orrery | 2026-12-14 | 86, 53, 85 | 38:31 |
+| 92 | [When Nothing Fails and Nothing Happens](unattended-overview-lab-report.html) | The fleet | orrery | 2026-12-14 | 86, 85 | 20:36 |
+| 93 | [Why Orrery's Screen Flipped by Itself](navigation-lab-report.html) | The app | orrery | 2026-11-24 | 61, 81, 86 | 1:25:15 |
+| 94 | [The House, Measured: Ten Days of Heat](hearth-house-lab-report.html) | The house | orrery | 2026-11-27 | 83, 84, 85 | 1:11:46 |
+| 95 | [The Soak: Heat Capacity for the Hours](hearth-soak-lab-report.html) | The house | orrery | 2026-12-06 | 84, 85, 94 | 1:50:18 |
+| 96 | [Seeing the Brain Grow: the First Montage](visual-lab-report.html) | The films and the reports | orrery | 2026-11-04 | 41, 44, 37 | 1:54:11 |
+| 97 | [Three Generations of the Line, Filmed](line-film-lab-report.html) | The films and the reports | orrery | 2026-11-05 | 44, 96, 53 | 1:04:29 |
+| 98 | [Round the Corner: Passing a Maze](round-corner-lab-report.html) | The brain | orrery | 2026-11-06 | 60, 97 | 1:17:17 |
+| 99 | [Every Generation on Film](full-card-lab-report.html) | The films and the reports | orrery | 2026-11-06 | 97, 60, 98 | 1:15:23 |
+| 100 | [Halfway to One Net: Walls and Parity](one-net-mid-lab-report.html) | The brain | orrery | 2026-12-03 | 99, 98, 48 | 53:10 |
+| 101 | [Taking the House: Shells and a Watchdog](house-lab-report.html) | The brain | orrery | 2026-12-03 | 98, 100 | 55:56 |
+| 102 | [The Endless Siege, and Crates in the Game](endless-lab-report.html) | The game | orrery | 2026-12-03 | 101, 48 | 33:23 |
+| 103 | [Ready before the Fight: the House Taken](ready-lab-report.html) | The brain | orrery | 2026-12-03 | 101, 102, 100 | 44:50 |
+| 104 | [Where the Tank Looks](attention-lab-report.html) | The brain | orrery | 2026-12-04 | 100, 101, 103 | 3:56:00 |
+| 105 | [Twelve Tests: the Card and the Nets](tests-lab-report.html) | The brain | orrery | 2026-12-04 | 104, 78 | 1:19:12 |
+| 106 | [The Brain, Part 12: One Set of Rules](https://github.com/treadcore/treadcore/blob/report-forms/documentation/LAB-REPORT-BRAIN-PART-12.md) | The brain | treadcore | 2026-12-04 | 50, 51, 104 | 1:42:38 |
+| 107 | [A Film Beside Every Report](film-lab-report.html) | The films and the reports | orrery | 2026-11-13 | 97, 47, 58 | 54:13 |
+| 108 | [A Voice for Every Film](voice-lab-report.html) | The films and the reports | orrery | 2026-12-06 | 107, 97 | 44:24 |
+| 109 | [Everything Read: The Page as Its Video](everything-read-lab-report.html) | The films and the reports | orrery | 2026-12-06 | 107, 108, 102 | 44:51 |
+| 110 | [The Console on a Screen Not There](https://github.com/copallinux/copal/blob/report-forms/docs/console-wrong-screen-lab-report.md) | Copal Linux | copal | 2026-10-27 | 26, 28 | 38:43 |
+| 111 | [Renaming a Copal Machine over SSH](https://github.com/copallinux/copal/blob/report-forms/docs/renaming-a-machine-lab-report.md) | Copal Linux | copal | 2026-10-27 | 28 | 22:19 |
+| 112 | [The Display That Does Not Finish Drawing](https://github.com/copallinux/copal/blob/report-forms/docs/display-refresh-lab-report.md) | Copal Linux | copal | 2026-11-30 | 15 | 55:37 |
+| 113 | [Giving Hyprland the Host's GPU](https://github.com/copallinux/copal/blob/report-forms/docs/virgl-hyprland-lab-report.md) | Copal Linux | copal | 2026-11-30 | 15, 112 | 44:58 |
+| 114 | [Putting virgl Into the Installer](https://github.com/copallinux/copal/blob/report-forms/docs/virgl-installer-lab-report.md) | Copal Linux | copal | 2026-12-01 | 112, 113 | 42:47 |
+| 115 | [A Late Desktop With No Keyboard](https://github.com/copallinux/copal/blob/report-forms/docs/udev-boot-lab-report.md) | Copal Linux | copal | 2026-12-01 | 113, 114 | 42:45 |
+| 116 | [Typing That Runs Backwards on a Server](https://github.com/copallinux/copal/blob/report-forms/docs/bosporus-display-lab-report.md) | Copal Linux | copal | 2026-12-05 | 70, 112, 113 | 1:02:36 |
+| 117 | [The Ping-Pong: Typing That Ran Backwards](https://github.com/copallinux/copal/blob/main/docs/ping-pong-postmortem-lab-report.md) | Copal Linux | copal | 2026-12-05 | 112, 113, 116 | 1:01:30 |
+| 118 | [Parliament Chess: the Crown by Vote](https://github.com/vonglurt/parliamentchess/blob/report-forms/docs/parliament-chess-lab-report.md) | Parliament Chess | chess | 2026-11-20 | 86 | 2:57:19 |
+| 119 | [Three Lineages, One Page](demonstrations-lab-report.html) | The films and the reports | orrery | 2026-11-26 | 59, 86, 118 | 1:38:28 |
+| 120 | [The Known Tree of Parliament Chess](known-tree-lab-report.html) | Parliament Chess | orrery | 2026-11-26 | 118 | 1:41:39 |
 
 ## VI. How each report and video is made
 

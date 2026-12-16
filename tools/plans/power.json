@@ -89,6 +89,42 @@
    "threads": 8,
    "busy_util": 0.25,
    "why": "Apple publishes the 24-inch iMac (M1) at the wall: about 10 W idle with its display on, and about 85 W at its most, display bright and GPU loaded; its eight CPU cores near 28 W all busy. Its lane is held to 2 CPUs of 8 at the background policy, so a job of it is a quarter of its cores. Estimates: no counter a user may read."
+  },
+  "onega": {
+   "cpu": "Raspberry Pi CM4 (BCM2711, 4x Cortex-A72, 1.5 GHz), assumed",
+   "cpu_idle_w": 0.6,
+   "cpu_full_w": 4.5,
+   "rest_w": 2.5,
+   "eff": 0.85,
+   "threads": 4,
+   "why": "Assumed a Raspberry Pi CM4 (BCM2711, four Cortex-A72 at 1.5 GHz), on Paul's word, 10 December: \"I want to assume they are running the wattage efficiency of a Raspberry Pi CM4.\" Raspberry Pi gives the module about 1.4 W idle and 5-7 W under stress; the rest is the carrier, Ethernet and an NVMe (1-2 W), through a 5 V supply. About 3.6 W at the wall idle and 8.2 W at full tilt. Estimates until a meter says otherwise."
+  },
+  "zambezi": {
+   "cpu": "Raspberry Pi CM4 (BCM2711, 4x Cortex-A72, 1.5 GHz), assumed",
+   "cpu_idle_w": 0.6,
+   "cpu_full_w": 4.5,
+   "rest_w": 2.5,
+   "eff": 0.85,
+   "threads": 4,
+   "why": "Assumed a Raspberry Pi CM4 (BCM2711, four Cortex-A72 at 1.5 GHz), on Paul's word, 10 December: \"I want to assume they are running the wattage efficiency of a Raspberry Pi CM4.\" Raspberry Pi gives the module about 1.4 W idle and 5-7 W under stress; the rest is the carrier, Ethernet and an NVMe (1-2 W), through a 5 V supply. About 3.6 W at the wall idle and 8.2 W at full tilt. Estimates until a meter says otherwise."
+  },
+  "skagerrak": {
+   "cpu": "Raspberry Pi CM4 (BCM2711, 4x Cortex-A72, 1.5 GHz), assumed",
+   "cpu_idle_w": 0.6,
+   "cpu_full_w": 4.5,
+   "rest_w": 2.5,
+   "eff": 0.85,
+   "threads": 4,
+   "why": "Assumed a Raspberry Pi CM4 (BCM2711, four Cortex-A72 at 1.5 GHz), on Paul's word, 10 December: \"I want to assume they are running the wattage efficiency of a Raspberry Pi CM4.\" Raspberry Pi gives the module about 1.4 W idle and 5-7 W under stress; the rest is the carrier, Ethernet and an NVMe (1-2 W), through a 5 V supply. About 3.6 W at the wall idle and 8.2 W at full tilt. Estimates until a meter says otherwise."
+  },
+  "ijssel": {
+   "cpu": "Raspberry Pi CM4 (BCM2711, 4x Cortex-A72, 1.5 GHz), assumed",
+   "cpu_idle_w": 0.6,
+   "cpu_full_w": 4.5,
+   "rest_w": 2.5,
+   "eff": 0.85,
+   "threads": 4,
+   "why": "Assumed a Raspberry Pi CM4 (BCM2711, four Cortex-A72 at 1.5 GHz), on Paul's word, 10 December: \"I want to assume they are running the wattage efficiency of a Raspberry Pi CM4.\" Raspberry Pi gives the module about 1.4 W idle and 5-7 W under stress; the rest is the carrier, Ethernet and an NVMe (1-2 W), through a 5 V supply. About 3.6 W at the wall idle and 8.2 W at full tilt. Estimates until a meter says otherwise."
   }
  },
  "lanes": {

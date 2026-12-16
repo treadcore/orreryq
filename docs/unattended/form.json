@@ -1,0 +1,2001 @@
+{
+ "name": "unattended",
+ "category": "the-fleet",
+ "series_title": "Nine Days Unattended, Fault by Fault",
+ "one_line": "How a misspelled machine name, a leftover folder, a wrong count and a pack that skipped stopped a fleet's main work for nine days without one failure, and how each was mended and proved.",
+ "prereqs": [
+  "orreryq",
+  "duty-cycle",
+  "hearth-regulation"
+ ],
+ "keywords": [
+  "fleet queue",
+  "silent failure",
+  "proof of a line",
+  "git worktree",
+  "backlog accounting",
+  "archive",
+  "wake-on-LAN",
+  "dashboard"
+ ],
+ "tldr": "Four faults that each ended well kept the fleet's queue from its main work for nine days without a word: a misspelled machine name, a leftover folder, a queue that read full, and a pack that skipped the largest logs. On 14 December 2026 each was mended with a check, the line's proof read z = 5.57 against a bar of 3.0, six generations reached main, and machines the queue cannot switch are now asked for by hand.",
+ "question": "Why did a system that raises flags, keeps health checks and restarts itself go nine days without its main work, and say so little?",
+ "summary": "Forty flags stood on the fleet's queue on the morning of 14 December 2026, and thirty-six of them were one false sentence. A machine name spelled wrong, xianjiang, had held the line's proof since 5 December. Once the gate opened, the proof read +1.10 ± 0.20 a seat over 4,000 seeds, z = 5.57 against a bar of 3.0, and a plain folder left at plan/line-replay kept six generations off main until the planner's resolve landed them on treadcore's main, commit 32556a2, in twenty-six seconds. The queue had counted 37 jobs when only fifteen were work, so no generation had been promoted since 10 December. The Mac held 63 GB of logs against a limit of 40; the first pack took 345,269 logs and freed 24.7 GB. Every fault was a pass that ended well. Nineteen checks were written and two were mended. In the afternoon calber and boburner were marked as switched by hand, whitewolf as switched on by hand, and the five Raspberry Pis and columbia as never switched; the heat hold now asks a person, and a Dashboard shows the asks.",
+ "passes": [
+  {
+   "text": "Many computers in one house play a game, over and over, to learn which ideas win. A helper program hands out the turns, and it keeps a list of the computers' names. One day a name was written wrong. The helper waited for that computer to say it was ready, and it never did, because it was not there. Then a box was left in a doorway, a to-do list looked full when it was not, and the tidy-up at night skipped the biggest boxes. Nothing broke, so nobody was told. We mended each one, and we taught the helper to say why it is waiting. Some computers cannot switch themselves on. For those the helper now shows a person a picture of a power button, and says please.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "A name written wrong, and a helper that waited",
+     "caption": "The big picture: computers play a game, one name on the list is wrong, the helper waits, and nothing tells anyone.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Computers play a game"
+      },
+      {
+       "icon": "list",
+       "label": "One name is written wrong"
+      },
+      {
+       "icon": "clock",
+       "label": "The helper waits for it"
+      },
+      {
+       "icon": "check",
+       "label": "Nothing breaks, nobody is told"
+      },
+      {
+       "icon": "speaker",
+       "label": "Now it says why"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What only a hand can do",
+     "caption": "A second picture: when a computer cannot switch itself, the helper asks a person, and believes the computer about the result.",
+     "panels": [
+      {
+       "icon": "power",
+       "label": "It cannot switch itself on"
+      },
+      {
+       "icon": "eye",
+       "label": "The helper shows a picture"
+      },
+      {
+       "icon": "person",
+       "label": "A person presses the button"
+      },
+      {
+       "icon": "check",
+       "label": "The computer itself says done"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Seventeen computers play the game treadcore against itself, and each change that proves better is carried forward as a generation. A keeper hands out the jobs, and a planner decides what the jobs are. For nine days the main work stopped and nothing said so. The planner waited for a machine whose name, xianjiang, was a misspelling. When the proof was read at last it passed, but a folder left behind by six presses of one button kept the result off main. A queue that counted work no machine could take read full for four days. And the nightly pack skipped the largest logs for five weeks. Each fault was a pass that ended well, and each was mended with a check that fails on the old tool. In the afternoon the machines that the queue cannot switch were marked, and the heat hold now asks a person, on a new Dashboard, to switch them.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "The queue on 14 December: four actors, six uses",
+     "caption": "UML use cases, the outside: Paul, the planner, the keeper and the heat hold, and what each does with the fleet's queue.",
+     "system": "the fleet's queue",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "plan",
+       "label": "the planner",
+       "side": "left"
+      },
+      {
+       "id": "keep",
+       "label": "the keeper",
+       "side": "right"
+      },
+      {
+       "id": "hold",
+       "label": "the heat hold",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "read",
+       "label": "Read the flags and the asks"
+      },
+      {
+       "id": "proof",
+       "label": "Ask for the line's proof"
+      },
+      {
+       "id": "land",
+       "label": "Put the line on main"
+      },
+      {
+       "id": "jobs",
+       "label": "Hand out the jobs"
+      },
+      {
+       "id": "flag",
+       "label": "Raise a flag"
+      },
+      {
+       "id": "ask",
+       "label": "Ask a person to switch"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "read"
+      ],
+      [
+       "plan",
+       "proof"
+      ],
+      [
+       "plan",
+       "land"
+      ],
+      [
+       "keep",
+       "jobs"
+      ],
+      [
+       "keep",
+       "flag"
+      ],
+      [
+       "hold",
+       "ask"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "From a candidate to main: the road that stopped",
+     "caption": "UML activity, one level in: a candidate wins its reads, is promoted to the line, the line is proved, and it is replayed onto main.",
+     "steps": [
+      {
+       "id": "s",
+       "kind": "start",
+       "label": ""
+      },
+      {
+       "id": "d1",
+       "kind": "decision",
+       "label": "wins its reads?"
+      },
+      {
+       "id": "a",
+       "kind": "action",
+       "label": "promoted to the line",
+       "sub": "last: r0373"
+      },
+      {
+       "id": "d2",
+       "kind": "decision",
+       "label": "proof passes?"
+      },
+      {
+       "id": "b",
+       "kind": "action",
+       "label": "replayed onto main",
+       "sub": "plan/line-replay"
+      },
+      {
+       "id": "e",
+       "kind": "end",
+       "label": "main moves"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "d1"
+      },
+      {
+       "from": "d1",
+       "to": "a",
+       "label": "yes"
+      },
+      {
+       "from": "a",
+       "to": "d2"
+      },
+      {
+       "from": "d2",
+       "to": "b",
+       "label": "yes"
+      },
+      {
+       "from": "b",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The planner's gate was a conjunction: ask for the proof only when the line is built on every name h in the queue's list. One name that never answered, xianjiang, kept it false for nine days. Now h counts only if it answered within 30 minutes, and a flag is raised when t − t₀ ≥ 6 hours, where t is now and t₀ is when a proof was last asked. The proof is z = μ ÷ se, where μ is the mean gain a seat and se is its standard error: +1.10 ± 0.20 over 4,000 seeds gave z = 5.57 against a bar of 3.0. The queue's room is room = max(0, 4n − q), where n is the working machines and q the queued jobs a working machine could take: 27, where the old count read 47. An ask to switch off needs every clause: marked hand, rested whole, no job in hand, still answering, and its draw P ≥ 15 watts.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The programs and files of one landing",
+     "caption": "UML components, two levels in: the planner hands the keeper the proof's jobs, replays the line in its own worktree, and keeps its words.",
+     "parts": [
+      {
+       "id": "plan",
+       "label": "the planner",
+       "sub": "treadcore.py"
+      },
+      {
+       "id": "keep",
+       "label": "the keeper",
+       "sub": "fleet-queue.py"
+      },
+      {
+       "id": "wt",
+       "label": "a worktree",
+       "sub": "one a process"
+      },
+      {
+       "id": "log",
+       "label": "planner.log",
+       "sub": "every pass"
+      },
+      {
+       "id": "fleet",
+       "label": "the machines",
+       "sub": "seventeen"
+      },
+      {
+       "id": "main",
+       "label": "treadcore main",
+       "sub": "32556a2"
+      }
+     ],
+     "links": [
+      {
+       "from": "plan",
+       "to": "keep",
+       "label": "the proof's jobs"
+      },
+      {
+       "from": "plan",
+       "to": "wt",
+       "label": "replays the line"
+      },
+      {
+       "from": "plan",
+       "to": "log",
+       "label": "its words"
+      },
+      {
+       "from": "keep",
+       "to": "fleet",
+       "label": "4,000 seeds"
+      },
+      {
+       "from": "wt",
+       "to": "main",
+       "label": "six promotions"
+      }
+     ],
+     "system": "orrery's queue",
+     "formulas": [
+      [
+       "gate: built(h) for every h heard in 30 min",
+       "h is a machine in the queue's list"
+      ],
+      [
+       "z = μ ÷ se = 5.57, against a bar of 3.0",
+       "μ the mean gain a seat, se its standard error"
+      ],
+      [
+       "room = max(0, 4n − q)",
+       "n working machines, q jobs they could take"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "An ask's life, from raised to over",
+     "caption": "UML state machine, the innermost level: the hold raises an ask or withdraws it, and the machine itself ends it.",
+     "states": [
+      {
+       "id": "r",
+       "label": "rested whole",
+       "initial": true
+      },
+      {
+       "id": "a",
+       "label": "asked: please switch off"
+      },
+      {
+       "id": "u",
+       "label": "not read once"
+      },
+      {
+       "id": "w",
+       "label": "withdrawn"
+      },
+      {
+       "id": "o",
+       "label": "over: thank you",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "r",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "u",
+       "label": "not read"
+      },
+      {
+       "from": "a",
+       "to": "w",
+       "label": "room changes"
+      },
+      {
+       "from": "u",
+       "to": "o",
+       "label": "not read again"
+      }
+     ],
+     "formulas": [
+      [
+       "ask off: hand, rested, no job, answers, P ≥ 15 W",
+       "every clause must hold; P is the idle draw"
+      ],
+      [
+       "over: not read at 2 looks, 5 minutes apart",
+       "the machine ends the ask, not a button"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Everything here is the report's own record of 14 December 2026: the queue's flags and events, the planner's files, and the keeper's and the heat hold's logs, with the times as the report gives them. The proof was read in five rounds of 800 seeds, pooled. Each check is a short program that states its claims in sentences; each was run against the tool of before, to see it fail there, and then against the new one. The archive's tally counted the games in its 40 packs and on the disk.",
+  "table": {
+   "head": [
+    "What was measured",
+    "What it read"
+   ],
+   "rows": [
+    [
+     "Flags standing that morning",
+     "40, of which 36 were one false sentence"
+    ],
+    [
+     "The line's proof, once asked",
+     "+1.10 ± 0.20 a seat over 4,000 seeds; z = 5.57 against a bar of 3.0"
+    ],
+    [
+     "treadcore's main, at 11:56:29",
+     "six promotions in 26 seconds, to commit 32556a2"
+    ],
+    [
+     "The families read",
+     "five jobs out at 11:31 for 39 candidates, back by 11:42; 640 verdicts"
+    ],
+    [
+     "The queue's count at 12:07",
+     "old: 47 against a share of 40, room for none; new: 27, room for 13"
+    ],
+    [
+     "The two packs",
+     "345,269 logs and 24.7 GB; 46,457 logs and 8.5 GB"
+    ],
+    [
+     "The keeper's two restarts",
+     "11:51:37 with eleven jobs, 12:33:50 with twelve; no job lost"
+    ],
+    [
+     "What the fleet has played",
+     "27,176,579 games in 106,783 jobs, 28 October to 14 December"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "The Mac's queue: what it held, and what two packs freed",
+    "caption": "Test data: the 63 gigabytes the Mac's queue held against its limit of 40, and what the first two packs freed.",
+    "unit": "GB",
+    "bars": [
+     {
+      "label": "held that morning",
+      "value": 63
+     },
+     {
+      "label": "freed by the first pack",
+      "value": 24.7,
+      "note": "345,269 logs"
+     },
+     {
+      "label": "freed by the second pack",
+      "value": 8.5,
+      "note": "46,457 logs"
+     },
+     {
+      "label": "the new working limit",
+      "value": 20
+     }
+    ],
+    "ref": {
+     "value": 40,
+     "label": "the old limit: 40 GB"
+    }
+   },
+   {
+    "kind": "line",
+    "title": "A read's hours on yellowstone, against the two limits",
+    "caption": "A simulation by the report's rate: a read's hours on yellowstone at 102 seconds a seed, against the limits of six hours and twelve.",
+    "x_label": "seeds in the read",
+    "y_label": "hours",
+    "series": [
+     {
+      "label": "yellowstone, 102 s a seed",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        100,
+        2.83
+       ],
+       [
+        200,
+        5.67
+       ],
+       [
+        240,
+        6.8
+       ],
+       [
+        300,
+        8.5
+       ],
+       [
+        390,
+        11.05
+       ],
+       [
+        400,
+        11.33
+       ]
+      ]
+     },
+     {
+      "label": "the old limit, 6 hours",
+      "points": [
+       [
+        0,
+        6
+       ],
+       [
+        400,
+        6
+       ]
+      ]
+     },
+     {
+      "label": "the new limit, 12 hours",
+      "points": [
+       [
+        0,
+        12
+       ],
+       [
+        400,
+        12
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "The first chart is a replay of the measured numbers of Section III.D, not a simulation. The second is a simulation: it runs one relation forward, hours = seeds × seconds a seed ÷ 3,600, at yellowstone's measured 102 seconds a seed, and draws the old limit of six hours and the new limit of twelve beside it. The read e38926, of 240 seeds on yellowstone, comes to 6.8 hours by that relation: past the old limit, as the report found, and inside the new one. A read of 390 seeds, the size of e39188, would come to about 11 hours at yellowstone's rate, still inside twelve."
+ },
+ "sections": [
+  {
+   "heading": "I. The question",
+   "after": "Paul, 14 December 2026: \"Look at the results for the flags.",
+   "diagrams": [
+    {
+     "kind": "deployment",
+     "title": "Where the programs run: seventeen machines",
+     "caption": "UML deployment of Section I: the Mac holds the keeper, the planner and the flags; the other machines play; a proved line goes to main.",
+     "nodes": [
+      {
+       "id": "mac",
+       "label": "This Mac",
+       "sub": "one of the seventeen",
+       "holds": [
+        "the keeper",
+        "the planner",
+        "the queue's flags",
+        "the archive"
+       ]
+      },
+      {
+       "id": "fleet",
+       "label": "The other machines",
+       "sub": "play treadcore",
+       "holds": [
+        "games of treadcore",
+        "held-out reads",
+        "builds of the line"
+       ]
+      },
+      {
+       "id": "main",
+       "label": "treadcore main",
+       "sub": "the proved line",
+       "holds": [
+        "the generations"
+       ],
+       "stereo": "repository"
+      }
+     ],
+     "links": [
+      {
+       "from": "mac",
+       "to": "fleet",
+       "label": "jobs"
+      },
+      {
+       "from": "mac",
+       "to": "main",
+       "label": "a proved line"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "I. The question",
+   "after": "The question of this report is narrower",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four passes that ended well",
+     "caption": "Section I's answer as a picture: four passes, each of which ended well and so reported nothing.",
+     "panels": [
+      {
+       "icon": "lock",
+       "label": "A gate closed: nothing to ask"
+      },
+      {
+       "icon": "document",
+       "label": "A reason printed, not kept"
+      },
+      {
+       "icon": "queue",
+       "label": "A queue that reads full"
+      },
+      {
+       "icon": "box",
+       "label": "A pack skips what it does not know"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. How the work was done: one question at a time",
+   "after": "Paul set the method in two sentences.",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "One change, from a question to the live queue",
+     "caption": "UML activity of Section II: one question, a change made in a copy, a check seen to fail on the old tool, then live.",
+     "steps": [
+      {
+       "id": "s",
+       "kind": "start",
+       "label": ""
+      },
+      {
+       "id": "q",
+       "kind": "action",
+       "label": "a question to Paul",
+       "sub": "2 to 4 answers"
+      },
+      {
+       "id": "m",
+       "kind": "action",
+       "label": "the change, in a copy",
+       "sub": "his choice"
+      },
+      {
+       "id": "d",
+       "kind": "decision",
+       "label": "check fails on old?"
+      },
+      {
+       "id": "p",
+       "kind": "action",
+       "label": "copied into place",
+       "sub": "passes on new"
+      },
+      {
+       "id": "e",
+       "kind": "end",
+       "label": "live"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "p",
+       "label": "yes"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. How the work was done: one question at a time",
+   "after": "Each change was then made in a copy",
+   "diagrams": [
+    {
+     "kind": "timing",
+     "title": "14 December, 11:20 to 12:40: what went live when",
+     "caption": "UML timing of Section II: the minutes of 14 December in which the changes went live, with the keeper's two restarts marked.",
+     "lanes": [
+      {
+       "label": "The keeper",
+       "spans": [
+        {
+         "from": 20,
+         "to": 51.6,
+         "state": "one long process",
+         "tone": "info"
+        },
+        {
+         "from": 51.6,
+         "to": 93.8,
+         "state": "restarted: eleven jobs handed over",
+         "tone": "good"
+        },
+        {
+         "from": 93.8,
+         "to": 100,
+         "state": "",
+         "tone": "info"
+        }
+       ]
+      },
+      {
+       "label": "The families read",
+       "spans": [
+        {
+         "from": 20,
+         "to": 31,
+         "state": "unasked",
+         "tone": "bad"
+        },
+        {
+         "from": 31,
+         "to": 42,
+         "state": "five jobs",
+         "tone": "good"
+        },
+        {
+         "from": 42,
+         "to": 100,
+         "state": "640 verdicts on record",
+         "tone": "info"
+        }
+       ]
+      },
+      {
+       "label": "treadcore main",
+       "spans": [
+        {
+         "from": 20,
+         "to": 56.5,
+         "state": "2dcff0b",
+         "tone": "idle"
+        },
+        {
+         "from": 56.5,
+         "to": 100,
+         "state": "32556a2: six promotions",
+         "tone": "good"
+        }
+       ]
+      },
+      {
+       "label": "Misspelled names",
+       "spans": [
+        {
+         "from": 20,
+         "to": 60,
+         "state": "xianjiang, pukuki",
+         "tone": "bad"
+        },
+        {
+         "from": 60,
+         "to": 100,
+         "state": "forgotten",
+         "tone": "good"
+        }
+       ]
+      }
+     ],
+     "ticks": [
+      {
+       "at": 30,
+       "label": "11:30"
+      },
+      {
+       "at": 45,
+       "label": "11:45"
+      },
+      {
+       "at": 60,
+       "label": "12:00"
+      },
+      {
+       "at": 75,
+       "label": "12:15"
+      },
+      {
+       "at": 90,
+       "label": "12:30"
+      }
+     ],
+     "marks": [
+      {
+       "at": 51.6,
+       "label": "11:51:37, a restart"
+      },
+      {
+       "at": 93.8,
+       "label": "12:33:50, twelve jobs"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. Four faults that ended well",
+   "diagrams": [
+    {
+     "kind": "timing",
+     "title": "Nine days, 4 to 14 December, fault by fault",
+     "caption": "UML timing of Section III: the proof's gate, the families read, the replay folder and main, along the days from 4 to 14 December.",
+     "lanes": [
+      {
+       "label": "The line's proof",
+       "spans": [
+        {
+         "from": 4.0,
+         "to": 4.86,
+         "state": "read",
+         "tone": "good"
+        },
+        {
+         "from": 4.86,
+         "to": 5.57,
+         "state": "",
+         "tone": "idle"
+        },
+        {
+         "from": 5.57,
+         "to": 14.3,
+         "state": "not asked",
+         "tone": "bad"
+        },
+        {
+         "from": 14.3,
+         "to": 14.6,
+         "state": "",
+         "tone": "good"
+        }
+       ]
+      },
+      {
+       "label": "The families read",
+       "spans": [
+        {
+         "from": 4.0,
+         "to": 10.9,
+         "state": "asked",
+         "tone": "good"
+        },
+        {
+         "from": 10.9,
+         "to": 14.48,
+         "state": "not asked: no room",
+         "tone": "bad"
+        },
+        {
+         "from": 14.48,
+         "to": 14.6,
+         "state": "",
+         "tone": "good"
+        }
+       ]
+      },
+      {
+       "label": "plan/line-replay",
+       "spans": [
+        {
+         "from": 4.0,
+         "to": 13.84,
+         "state": "a scratch worktree",
+         "tone": "good"
+        },
+        {
+         "from": 13.84,
+         "to": 14.5,
+         "state": "",
+         "tone": "bad"
+        },
+        {
+         "from": 14.5,
+         "to": 14.6,
+         "state": "",
+         "tone": "good"
+        }
+       ]
+      },
+      {
+       "label": "treadcore main",
+       "spans": [
+        {
+         "from": 4.0,
+         "to": 14.5,
+         "state": "at commit 2dcff0b",
+         "tone": "idle"
+        },
+        {
+         "from": 14.5,
+         "to": 14.6,
+         "state": "",
+         "tone": "good"
+        }
+       ]
+      }
+     ],
+     "ticks": [
+      {
+       "at": 4,
+       "label": "4 Dec"
+      },
+      {
+       "at": 6,
+       "label": "6"
+      },
+      {
+       "at": 8,
+       "label": "8"
+      },
+      {
+       "at": 10,
+       "label": "10"
+      },
+      {
+       "at": 12,
+       "label": "12"
+      },
+      {
+       "at": 14,
+       "label": "14 Dec"
+      }
+     ],
+     "marks": [
+      {
+       "at": 5.57,
+       "label": "xianjiang added"
+      },
+      {
+       "at": 10.86,
+       "label": "r0373, the last"
+      },
+      {
+       "at": 13.84,
+       "label": "six presses"
+      }
+     ]
+    },
+    {
+     "kind": "component",
+     "title": "The road to main, and where each fault stood",
+     "caption": "UML components of Section III: three faults stood on the one road from a passed candidate to main; the fourth was in the nightly pack.",
+     "parts": [
+      {
+       "id": "fam",
+       "label": "the families read",
+       "sub": "C: no room"
+      },
+      {
+       "id": "pack",
+       "label": "the nightly pack",
+       "sub": "D: skips pieces"
+      },
+      {
+       "id": "pro",
+       "label": "a promotion",
+       "sub": "last: r0373"
+      },
+      {
+       "id": "proof",
+       "label": "the line's proof",
+       "sub": "A: gate shut"
+      },
+      {
+       "id": "rep",
+       "label": "the replay",
+       "sub": "B: a plain folder"
+      },
+      {
+       "id": "main",
+       "label": "treadcore main",
+       "sub": "at 2dcff0b"
+      }
+     ],
+     "links": [
+      {
+       "from": "fam",
+       "to": "pro"
+      },
+      {
+       "from": "pro",
+       "to": "proof"
+      },
+      {
+       "from": "proof",
+       "to": "rep"
+      },
+      {
+       "from": "rep",
+       "to": "main"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A. A gate that waited for a name",
+   "after": "The change: a machine that has not answered",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The gate, as it now opens",
+     "caption": "UML activity of Section III.A: a name silent for thirty minutes no longer holds the gate, so the proof is asked.",
+     "steps": [
+      {
+       "id": "s",
+       "kind": "start",
+       "label": ""
+      },
+      {
+       "id": "n",
+       "kind": "action",
+       "label": "each name in the list"
+      },
+      {
+       "id": "d",
+       "kind": "decision",
+       "label": "answered in 30 min?"
+      },
+      {
+       "id": "w",
+       "kind": "action",
+       "label": "its build must stand"
+      },
+      {
+       "id": "x",
+       "kind": "action",
+       "label": "does not hold the gate",
+       "sub": "unreachable"
+      },
+      {
+       "id": "p",
+       "kind": "action",
+       "label": "ask for the proof"
+      },
+      {
+       "id": "e",
+       "kind": "end",
+       "label": ""
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "w",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "x",
+       "label": "no"
+      },
+      {
+       "from": "w",
+       "to": "p"
+      },
+      {
+       "from": "x",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "e"
+      }
+     ],
+     "note": "A line that stands six hours with no proof asked now raises a flag."
+    }
+   ]
+  },
+  {
+   "heading": "B. A proof that passed, and a folder in the way",
+   "after": "The change: a replay has a worktree of its own",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "11:56:29: the line lands in twenty-six seconds",
+     "caption": "UML sequence of Section III.B: on Paul's word the planner replays the line in its own worktree, and six promotions land on main.",
+     "lifelines": [
+      {
+       "id": "paul",
+       "label": "Paul"
+      },
+      {
+       "id": "plan",
+       "label": "the planner"
+      },
+      {
+       "id": "wt",
+       "label": "its own worktree"
+      },
+      {
+       "id": "main",
+       "label": "treadcore main"
+      }
+     ],
+     "messages": [
+      {
+       "from": "paul",
+       "to": "plan",
+       "label": "run resolve"
+      },
+      {
+       "from": "plan",
+       "to": "wt",
+       "label": "clear old debris"
+      },
+      {
+       "from": "plan",
+       "to": "wt",
+       "label": "replay the line"
+      },
+      {
+       "from": "wt",
+       "to": "main",
+       "label": "six promotions"
+      },
+      {
+       "from": "main",
+       "to": "plan",
+       "label": "2dcff0b to 32556a2",
+       "reply": true
+      },
+      {
+       "from": "plan",
+       "to": "paul",
+       "label": "tree 962807ecaf30",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "C. A queue that read full",
+   "after": "The first change was a floor",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "12:07 on the live queue: the old count and the new",
+     "caption": "The numbers of Section III.C: against a cap of 40 the old count read 47, and the new count read 27, room for 13.",
+     "unit": "jobs",
+     "bars": [
+      {
+       "label": "the old count",
+       "value": 47,
+       "note": "room for none"
+      },
+      {
+       "label": "the new count",
+       "value": 27,
+       "note": "room for 13"
+      }
+     ],
+     "ref": {
+      "value": 40,
+      "label": "the cap: 40"
+     }
+    }
+   ]
+  },
+  {
+   "heading": "D. A pack that did not know a piece",
+   "after": "The archive was also made to stand alone",
+   "diagrams": [
+    {
+     "kind": "deployment",
+     "title": "Where the logs go: machines, the Mac, a disc",
+     "caption": "UML deployment of Section III.D: the pieces' logs reach the Mac, the pack archives them, and a disc carries its own retrieval script.",
+     "nodes": [
+      {
+       "id": "fl",
+       "label": "Four machines",
+       "sub": "share one read",
+       "holds": [
+        "a piece each"
+       ]
+      },
+      {
+       "id": "mac",
+       "label": "The Mac",
+       "sub": "the queue's disk",
+       "holds": [
+        "working store",
+        "the nightly pack",
+        "archive: 40 packs"
+       ]
+      },
+      {
+       "id": "disc",
+       "label": "A Blu-ray disc",
+       "sub": "23 GB",
+       "holds": [
+        "README",
+        "a log's fields",
+        "checksums",
+        "retrieve.py"
+       ],
+       "stereo": "disc"
+      }
+     ],
+     "links": [
+      {
+       "from": "fl",
+       "to": "mac",
+       "label": "logs"
+      },
+      {
+       "from": "mac",
+       "to": "disc",
+       "label": "when full"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. Two smaller findings, and one that was not a fault",
+   "after": "Two reads had died at the six-hour limit",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Seconds a seed, machine by machine",
+     "caption": "The numbers of Section IV: eight of the nine rates the report gives, from macmini's 1.3 seconds a seed to yellowstone's 102.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "macmini",
+       "value": 1.3
+      },
+      {
+       "label": "boburner",
+       "value": 2.2
+      },
+      {
+       "label": "whitewolf",
+       "value": 5.2
+      },
+      {
+       "label": "columbia",
+       "value": 6.2
+      },
+      {
+       "label": "onega",
+       "value": 23
+      },
+      {
+       "label": "the four-core boards",
+       "value": 41,
+       "note": "about"
+      },
+      {
+       "label": "nasser",
+       "value": 56
+      },
+      {
+       "label": "yellowstone",
+       "value": 102,
+       "note": "at its 85 °C limit"
+      }
+     ],
+     "note": "saskatchewan, at 3.0 seconds a seed, is left out for room."
+    }
+   ]
+  },
+  {
+   "heading": "IV. Two smaller findings, and one that was not a fault",
+   "after": "Ten flags said a job was stranded",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "calber: a packet cannot wake a machine that hung",
+     "caption": "UML sequence of Section IV: the hold switched calber off at 07:47, sent its wake packet at 10:49:42, and got no answer.",
+     "lifelines": [
+      {
+       "id": "hold",
+       "label": "the heat hold"
+      },
+      {
+       "id": "cal",
+       "label": "calber"
+      },
+      {
+       "id": "per",
+       "label": "a person"
+      }
+     ],
+     "messages": [
+      {
+       "from": "hold",
+       "to": "cal",
+       "label": "power off, 07:47"
+      },
+      {
+       "from": "hold",
+       "to": "cal",
+       "label": "wake packet, 10:49:42"
+      },
+      {
+       "from": "cal",
+       "to": "hold",
+       "label": "no answer: it had hung",
+       "reply": true
+      },
+      {
+       "from": "hold",
+       "to": "per",
+       "label": "it wants its button"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. What only a hand can do",
+   "after": "Each machine now may carry a mark.",
+   "diagrams": [
+    {
+     "kind": "class",
+     "title": "A machine's record, an ask and a flag",
+     "caption": "UML classes of Section V: a machine's record carries its switch mark; the hold raises an ask that names a machine; the keeper raises flags.",
+     "classes": [
+      {
+       "id": "hold",
+       "label": "Heat hold",
+       "attrs": [
+        "looks every 5 min"
+       ],
+       "ops": [
+        "rest(machine)",
+        "switch_off(machine)",
+        "ask(machine)"
+       ]
+      },
+      {
+       "id": "keep",
+       "label": "Keeper",
+       "attrs": [
+        "roster: whose rest"
+       ],
+       "ops": [
+        "raise(flag)",
+        "forget(name)"
+       ]
+      },
+      {
+       "id": "ask",
+       "label": "Ask",
+       "attrs": [
+        "machine",
+        "switch it off | on",
+        "the hold's sentence"
+       ],
+       "ops": [
+        "withdraw(reason)",
+        "over(): thank you"
+       ]
+      },
+      {
+       "id": "flag",
+       "label": "Flag",
+       "attrs": [
+        "sentence",
+        "cause"
+       ],
+       "ops": [
+        "close(): cause ended"
+       ]
+      },
+      {
+       "id": "mach",
+       "label": "Machine",
+       "attrs": [
+        "name",
+        "switch mark",
+        "job in hand",
+        "answers",
+        "watts"
+       ],
+       "ops": []
+      }
+     ],
+     "relations": [
+      {
+       "from": "hold",
+       "to": "ask",
+       "kind": "owns",
+       "label": "raises"
+      },
+      {
+       "from": "keep",
+       "to": "flag",
+       "kind": "owns",
+       "label": "raises"
+      },
+      {
+       "from": "ask",
+       "to": "mach",
+       "kind": "uses",
+       "label": "names"
+      },
+      {
+       "from": "flag",
+       "to": "mach",
+       "kind": "uses",
+       "label": "names"
+      }
+     ],
+     "note": "A machine's switch mark is hand, hand-on or never; with none, the hold decides by proof of waking."
+    }
+   ]
+  },
+  {
+   "heading": "V. What only a hand can do",
+   "after": "An ask is confirmed by the machine and not by a button.",
+   "diagrams": [
+    {
+     "kind": "swimlane",
+     "title": "An ask to switch off: who does each step",
+     "caption": "UML activity in lanes for Section V: the hold asks, a person switches the machine off, and the machine's own silence ends the ask.",
+     "lanes": [
+      {
+       "id": "hold",
+       "label": "The heat hold"
+      },
+      {
+       "id": "per",
+       "label": "A person"
+      },
+      {
+       "id": "mach",
+       "label": "The machine"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s",
+       "lane": "hold",
+       "label": "",
+       "kind": "start"
+      },
+      {
+       "id": "a",
+       "lane": "hold",
+       "label": "rests it whole"
+      },
+      {
+       "id": "d",
+       "lane": "hold",
+       "label": "hand, idle, 15 W?",
+       "kind": "decision"
+      },
+      {
+       "id": "b",
+       "lane": "hold",
+       "label": "asks: please switch off"
+      },
+      {
+       "id": "c",
+       "lane": "per",
+       "label": "switches it off"
+      },
+      {
+       "id": "m",
+       "lane": "mach",
+       "label": "not read at two looks"
+      },
+      {
+       "id": "t",
+       "lane": "hold",
+       "label": "writes thank you"
+      },
+      {
+       "id": "e",
+       "lane": "hold",
+       "label": "",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "t"
+      },
+      {
+       "from": "t",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The Dashboard",
+   "after": "Below that is the day: each machine's last 24 hours",
+   "diagrams": [
+    {
+     "kind": "layers",
+     "title": "The Dashboard measures nothing: what it reads",
+     "caption": "The architecture in layers for Section VI: the Dashboard reads the files that the hold, the keeper and the planner keep, and decides nothing.",
+     "layers": [
+      {
+       "label": "The Dashboard",
+       "sub": "under Fleet",
+       "parts": [
+        "the asks",
+        "the flags, in rows",
+        "the day: 24 cells"
+       ]
+      },
+      {
+       "label": "The files",
+       "sub": "a tool keeps each",
+       "parts": [
+        "the hold's asks",
+        "the queue's flags",
+        "the planner's bins"
+       ]
+      },
+      {
+       "label": "The tools",
+       "sub": "they decide",
+       "parts": [
+        "the heat hold",
+        "the keeper",
+        "the planner"
+       ]
+      },
+      {
+       "label": "The machines",
+       "sub": "seventeen",
+       "parts": [
+        "working",
+        "rested",
+        "switched off"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The Dashboard",
+   "after": "The Fleet page changed with it.",
+   "diagrams": [
+    {
+     "kind": "state",
+     "title": "What the Fleet page says of a machine now",
+     "caption": "UML state machine of Section VI: the page says whose rest it is, and offers Forget only after a person's removal.",
+     "states": [
+      {
+       "id": "w",
+       "label": "working",
+       "initial": true
+      },
+      {
+       "id": "r",
+       "label": "rested by the heat hold"
+      },
+      {
+       "id": "x",
+       "label": "removed by a person"
+      },
+      {
+       "id": "o",
+       "label": "switched off by the hold"
+      },
+      {
+       "id": "f",
+       "label": "forgotten",
+       "final": true
+      },
+      {
+       "id": "b",
+       "label": "it wants its button"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "w",
+       "to": "r",
+       "label": "room at ceiling"
+      },
+      {
+       "from": "w",
+       "to": "x",
+       "label": "a person"
+      },
+      {
+       "from": "r",
+       "to": "o"
+      },
+      {
+       "from": "x",
+       "to": "f",
+       "label": "Forget"
+      },
+      {
+       "from": "o",
+       "to": "b",
+       "label": "no answer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. The checks, and what the fleet has played",
+   "after": "| `cargo test` | the app | 466 |",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Claims proved, by check: the eight largest",
+     "caption": "The numbers of Table I: the eight checks with the most claims, from flags-check with 85 to said-check with 16.",
+     "unit": "claims",
+     "bars": [
+      {
+       "label": "flags-check",
+       "value": 85
+      },
+      {
+       "label": "hands-check",
+       "value": 55
+      },
+      {
+       "label": "growth-pack-check",
+       "value": 22
+      },
+      {
+       "label": "growth-limits-check",
+       "value": 19
+      },
+      {
+       "label": "proof-held-check",
+       "value": 17
+      },
+      {
+       "label": "archive-kit-check",
+       "value": 17
+      },
+      {
+       "label": "dashboard-check",
+       "value": 17
+      },
+      {
+       "label": "said-check",
+       "value": 16
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. The checks, and what the fleet has played",
+   "after": "The archive's tally gives a number",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What the fleet has played, counted from the packs",
+     "caption": "Section VII's tally as a picture: 106,783 jobs, 27,176,579 games, and about 775 years of play in 47 days.",
+     "panels": [
+      {
+       "icon": "list",
+       "label": "106,783 jobs"
+      },
+      {
+       "icon": "tank",
+       "label": "27,176,579 games"
+      },
+      {
+       "icon": "clock",
+       "label": "6,794,145 hours of play"
+      },
+      {
+       "icon": "star",
+       "label": "About 775 years in 47 days"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What is open",
+   "after": "calber wants its button, and a look at its screen first.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "What is open, and who holds it",
+     "caption": "UML use cases of Section VIII: what still wants Paul's hand, and what the keeper, the archive tool and the hold do meanwhile.",
+     "system": "what is open",
+     "actors": [
+      {
+       "id": "paul",
+       "label": "Paul's hand",
+       "side": "left"
+      },
+      {
+       "id": "keep",
+       "label": "the keeper",
+       "side": "right"
+      },
+      {
+       "id": "arch",
+       "label": "fleet-archive.py",
+       "side": "right"
+      },
+      {
+       "id": "hold",
+       "label": "the heat hold",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "cal",
+       "label": "Press calber's button"
+      },
+      {
+       "id": "ww",
+       "label": "Press whitewolf's button, once"
+      },
+      {
+       "id": "ys",
+       "label": "Look at yellowstone's cooling"
+      },
+      {
+       "id": "mm",
+       "label": "Note macmini's next drop"
+      },
+      {
+       "id": "disc",
+       "label": "Say when a disc is full"
+      },
+      {
+       "id": "on",
+       "label": "Only pause onega and nasser"
+      }
+     ],
+     "links": [
+      [
+       "paul",
+       "cal"
+      ],
+      [
+       "paul",
+       "ww"
+      ],
+      [
+       "paul",
+       "ys"
+      ],
+      [
+       "keep",
+       "mm"
+      ],
+      [
+       "arch",
+       "disc"
+      ],
+      [
+       "hold",
+       "on"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What is open",
+   "after": "One thing is not known.",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "What the check reproduces, and what was not seen",
+     "caption": "UML sequence of Section VIII: the check sends six askers at once; none lands on the old planner, and the line lands on the new.",
+     "lifelines": [
+      {
+       "id": "chk",
+       "label": "land-check"
+      },
+      {
+       "id": "old",
+       "label": "the old planner"
+      },
+      {
+       "id": "new",
+       "label": "the new planner"
+      }
+     ],
+     "messages": [
+      {
+       "from": "chk",
+       "to": "old",
+       "label": "six askers at once"
+      },
+      {
+       "from": "old",
+       "to": "chk",
+       "label": "none lands; no reason kept",
+       "reply": true
+      },
+      {
+       "from": "chk",
+       "to": "new",
+       "label": "six askers at once"
+      },
+      {
+       "from": "new",
+       "to": "chk",
+       "label": "the line lands",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. The principle",
+   "after": "A fault that crashes is found in a minute.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Four changes of one kind",
+     "caption": "Section IX as a picture: say why, count what is true, raise a flag when the thing is overdue, and ask a hand.",
+     "panels": [
+      {
+       "icon": "document",
+       "label": "Say why, where it is read"
+      },
+      {
+       "icon": "scale",
+       "label": "Count what is true"
+      },
+      {
+       "icon": "flag",
+       "label": "A flag when it is overdue"
+      },
+      {
+       "icon": "power",
+       "label": "Ask a hand, in a picture"
+      }
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "Two kinds of fault, and how each is found",
+     "caption": "UML state machine of Section IX: a fault that crashes is found in a minute; one that ends well waits until someone asks why.",
+     "states": [
+      {
+       "id": "f",
+       "label": "a fault",
+       "initial": true
+      },
+      {
+       "id": "c",
+       "label": "it crashes"
+      },
+      {
+       "id": "q",
+       "label": "it ends well"
+      },
+      {
+       "id": "n",
+       "label": "nothing happens, for days"
+      },
+      {
+       "id": "a",
+       "label": "someone asks why"
+      },
+      {
+       "id": "d",
+       "label": "found",
+       "final": true
+      }
+     ],
+     "transitions": [
+      {
+       "from": "f",
+       "to": "c"
+      },
+      {
+       "from": "f",
+       "to": "q"
+      },
+      {
+       "from": "q",
+       "to": "n"
+      },
+      {
+       "from": "n",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "d"
+      },
+      {
+       "from": "c",
+       "to": "d",
+       "label": "in a minute"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "The question of this report is narrower",
+   "done": "the morning's question, why so quiet",
+   "next": "what Paul asked in the afternoon",
+   "icon": "sun"
+  },
+  {
+   "after": "Each change was then made in a copy",
+   "done": "a copy, a check, then into place",
+   "next": "who acts on the live queue",
+   "icon": "key"
+  },
+  {
+   "after": "Nothing failed. The planner's pass ended well each time",
+   "done": "a gate held by a misspelled name",
+   "next": "what was changed at the gate",
+   "icon": "wrench"
+  },
+  {
+   "after": "With the gate open, the proof was read",
+   "done": "the proof passed, at z = 5.57",
+   "next": "why the line did not reach main",
+   "icon": "box"
+  },
+  {
+   "after": "The planner gives the families read half",
+   "done": "why the queue read full",
+   "next": "a floor, then a true count",
+   "icon": "scale"
+  },
+  {
+   "after": "The change: pieces and the reads made of them",
+   "done": "the pack now knows a piece",
+   "next": "an archive that stands alone",
+   "icon": "disk"
+  },
+  {
+   "after": "macmini dropped five jobs in five days",
+   "done": "slow reads and silent drops",
+   "next": "ten flags that were the hold's own",
+   "icon": "flag"
+  },
+  {
+   "after": "That list was corrected within the hour.",
+   "done": "three marks: hand, hand-on and never",
+   "next": "how an ask ends",
+   "icon": "power"
+  },
+  {
+   "after": "Below that is the day: each machine's last 24 hours",
+   "done": "the Dashboard: asks, flags and the day",
+   "next": "the Fleet page says whose rest",
+   "icon": "eye"
+  },
+  {
+   "after": "Two of these found faults in themselves.",
+   "done": "the checks, and two that were mended",
+   "next": "what the fleet has played",
+   "icon": "tank"
+  },
+  {
+   "after": "calber wants its button, and a look at its screen first.",
+   "done": "what still wants a hand",
+   "next": "the one thing not known",
+   "icon": "search"
+  }
+ ]
+}

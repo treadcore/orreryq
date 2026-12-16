@@ -69,6 +69,9 @@ pub const PAGES: &[Page] = &[
     p(Chapter::Machines, "Heat", View::Heat, 0),
     p(Chapter::Projects, "Projects", View::Projects, 0),
     p(Chapter::Queue, "Fleet", View::Queue, 0),
+    // Under Fleet, not over it: the Queue still opens on Fleet, as it has, and the Dashboard's key
+    // carries its count and an amber lamp wherever in the chapter a person is (14 December).
+    p(Chapter::Queue, "Dashboard", View::Queue, 21),
     p(Chapter::Queue, "Runs", View::Queue, 1),
     p(Chapter::Queue, "Board", View::Pipeline, 0),
     p(Chapter::Queue, "Flow", View::Pipeline, 1),
@@ -387,7 +390,7 @@ mod tests {
         // The fault of 24 November: Fleet, Runs, Heat and eight on the Queue, Fleet, Runs and eight
         // on the Pipeline, so Board sat a row lower on one than the other.
         let keys: Vec<&str> = column(Chapter::Queue).iter().map(|p| p.key).collect();
-        assert_eq!(keys, ["Fleet", "Runs", "Board", "Flow", "Timeline", "Queued", "Values", "Blame", "Lineup", "Hit Parade"]);
+        assert_eq!(keys, ["Fleet", "Dashboard", "Runs", "Board", "Flow", "Timeline", "Queued", "Values", "Blame", "Lineup", "Hit Parade"]);
         assert!(!keys.contains(&"Heat"), "Heat lives in Machines; a page in two chapters is a column that changes shape");
     }
 

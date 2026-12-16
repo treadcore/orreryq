@@ -20,8 +20,18 @@ and "planner" becomes this file. Each verb then goes where it belongs:
                     is reported on stderr and leaves its jobs out, so it can never stop the primary's.
     collect, sync [HOST], chores
                     every planner in order; the output joined; the exit status is the primary's.
+    said [N]        the last N lines (40) of what the planners said, from QUEUE/plan/planner.log.
     anything else   (now, resolve, runs, approve, push-check, new, cancel ...) the primary only:
                     those are its verbs.
+
+WHAT A PLANNER SAYS IS KEPT (Paul, 14 December 2026: "Keep the planner's own words"). The keeper reads a
+pass's stderr only when the pass fails. A pass that ends well may still have said why something did
+not happen: on 13 and 14 December the planner printed "the line does not replay" at every proof, ended
+well each time, and for a day nobody could read why a line proved over 4,000 seeds was not on main.
+So every shared verb's stderr goes to QUEUE/plan/planner.log as well as to the keeper, a line a line,
+each with its time, verb and planner; and every `plan` leaves one line of its own, with its seconds
+and how many jobs it gave, so a silent pass is on the record as silent. The log is cut to its newer
+half when it passes two megabytes. Writing it can never fail a pass.
 
 With no "planners" in config.json it is a pass-through to "planner_primary" (or fails loudly).
 """
@@ -29,8 +39,41 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 FAN_OUT = {"plan", "collect", "sync", "chores"}
+SAID_MAX = 2 * 1024 * 1024
+
+
+def said_path(qdir):
+    return os.path.join(qdir, "plan", "planner.log")
+
+
+def keep(qdir, verb, name, text, tail=""):
+    """What a planner said on stderr, into the log: a line a line, and `tail` as a line of the pass's own."""
+    lines = [l.rstrip() for l in (text or "").splitlines() if l.strip()]
+    if tail:
+        lines.append(tail)
+    if not lines:
+        return
+    try:
+        path = said_path(qdir)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        stamp = time.strftime("%Y-%m-%dT%H:%M:%S")
+        with open(path, "a") as f:
+            for l in lines:
+                f.write("%s  %s %s: %s\n" % (stamp, verb, name, l))
+        if os.path.getsize(path) > SAID_MAX:
+            with open(path, "rb") as f:
+                f.seek(-SAID_MAX // 2, os.SEEK_END)
+                newer = f.read()
+            newer = newer[newer.find(b"\n") + 1:]
+            tmp = "%s.%d.tmp" % (path, os.getpid())
+            with open(tmp, "wb") as f:
+                f.write(newer)
+            os.rename(tmp, path)
+    except OSError:
+        pass          # the log is for reading; the pass goes on
 
 
 def planners(qdir):
@@ -50,6 +93,14 @@ def main():
     if len(sys.argv) < 3:
         sys.exit("usage: multi.py DIR VERB [ARGS ...]")
     qdir, verb, args = sys.argv[1], sys.argv[2], sys.argv[2:]
+    if verb == "said":
+        try:
+            n = int(args[1]) if len(args) > 1 else 40
+            with open(said_path(qdir)) as f:
+                sys.stdout.write("".join(f.readlines()[-n:]))
+        except (OSError, ValueError):
+            print("nothing kept yet (%s)" % said_path(qdir))
+        return
     ps = planners(qdir)
     primary = ps[0]
     if verb not in FAN_OUT:
@@ -59,14 +110,17 @@ def main():
     if verb == "plan":
         jobs = []
         for i, p in enumerate(ps):
+            began = time.time()
             try:
                 r = run(p["cmd"], args, timeout=p.get("timeout_s", 1800))
             except subprocess.TimeoutExpired:
+                keep(qdir, verb, p["name"], "", "TIMED OUT after %.0f s" % (time.time() - began))
                 if i == 0:
                     sys.exit("multi.py: %s's plan timed out" % p["name"])
                 sys.stderr.write("multi.py: %s's plan timed out; its jobs are left out\n" % p["name"])
                 continue
             if r.returncode != 0:
+                keep(qdir, verb, p["name"], r.stderr or r.stdout, "FAILED (exit %d) after %.1f s" % (r.returncode, time.time() - began))
                 if i == 0:
                     sys.stderr.write(r.stderr or r.stdout)
                     sys.exit(r.returncode)
@@ -75,11 +129,13 @@ def main():
             try:
                 got = json.loads(r.stdout or "[]")
             except ValueError:
+                keep(qdir, verb, p["name"], r.stderr, "printed no JSON list after %.1f s" % (time.time() - began))
                 if i == 0:
                     sys.stderr.write(r.stdout[-400:])
                     sys.exit(1)
                 sys.stderr.write("multi.py: %s's plan printed no JSON list\n" % p["name"])
                 continue
+            keep(qdir, verb, p["name"], r.stderr, "%s; %d job(s) in %.1f s" % ("it said the above" if (r.stderr or "").strip() else "it said nothing", len(got), time.time() - began))
             if i == 0 and r.stderr:
                 sys.stderr.write(r.stderr)
             jobs.extend(got)
@@ -91,10 +147,12 @@ def main():
         try:
             r = run(p["cmd"], args, timeout=p.get("timeout_s", 3600))
         except subprocess.TimeoutExpired:
+            keep(qdir, verb, p["name"], "", "TIMED OUT")
             said.append("%s: timed out" % p["name"])
             if i == 0:
                 status = 1
             continue
+        keep(qdir, verb, p["name"], r.stderr, "FAILED (exit %d)" % r.returncode if r.returncode else "")
         text = (r.stdout or "").strip()
         if i == 0:
             status = r.returncode

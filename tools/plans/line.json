@@ -498,9 +498,37 @@
    "step": 5,
    "unit": "GB",
    "long": true,
-   "what": "A place is the queue on the Mac, treadcore's build/ outside it, or one machine's ~/fleet. Over this, the Growth page says so in red and a flag goes up, again at each ten gigabytes more (Paul, 3 November: \"give warnings when sizes get above 20GB\").",
+   "what": "A place is treadcore's build/ outside the queue, or one machine's ~/fleet. Over this, the Growth page says so in red and a flag goes up, again at each ten gigabytes more (Paul, 3 November: \"give warnings when sizes get above 20GB\"). The Mac's queue has its own two limits, below.",
    "up": "fewer warnings, a fuller disk before one",
    "down": "earlier warnings"
+  },
+  {
+   "key": "work_warn_gb",
+   "attr": null,
+   "label": "Warn when the Mac's working store holds more than",
+   "default": 20,
+   "min": 5,
+   "max": 500,
+   "step": 5,
+   "unit": "GB",
+   "long": true,
+   "what": "The working store is the Mac's queue less its archive. The nightly pack keeps it level, so over this the pack has stopped working: on 14 December it held 46 GB, 32 GB of it game logs the pack had skipped (Paul, 14 December: \"Yes, both limits\").",
+   "up": "a stopped pack is noticed later",
+   "down": "it is noticed sooner; under about 15 it warns on an ordinary day"
+  },
+  {
+   "key": "disc_gb",
+   "attr": null,
+   "label": "A disc of the archive holds",
+   "default": 23,
+   "min": 4,
+   "max": 100,
+   "step": 1,
+   "unit": "GB",
+   "long": true,
+   "what": "The archive's packs leave the Mac a disc at a time. When the packs not yet burned no longer fit one disc with their manifest, the Growth page and a flag name the packs to burn. 23 is a 25 GB Blu-ray with room left for its file system; 46 a 50 GB one (Paul, 14 December: \"the destination media is compressed onto a Blu-ray 25 GB\").",
+   "up": "fewer, larger discs",
+   "down": "more, smaller discs"
   },
   {
    "key": "purge_keep_days",

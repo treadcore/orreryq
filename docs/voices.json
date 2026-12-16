@@ -1,6 +1,6 @@
 {
  "about": "Which voice reads which film's YouTube kit. tools/voice/voice.py keeps it; see docs/film-directive.md, 'The voice'. A film keeps its voices once given; the next film takes the next in the rotation.",
- "next": 7,
+ "next": 1,
  "films": {
   "endless": {
    "voices": [
@@ -957,6 +957,50 @@
     "kitten:expr-voice-2-f"
    ],
    "given": "2026-12-10"
+  },
+  "treadcore-trailer-0019": {
+   "voices": [
+    "kokoro:bm_george"
+   ],
+   "given": "2026-12-10"
+  },
+  "treadcore-trailer-0020": {
+   "voices": [
+    "kokoro:af_bella"
+   ],
+   "given": "2026-12-14"
+  },
+  "unattended-overview": {
+   "voices": [
+    "kokoro:am_michael",
+    "kokoro:af_heart",
+    "kokoro:af_heart"
+   ],
+   "pace": 1.3,
+   "given": "2026-12-14",
+   "chosen": "by ear, from samples (Paul, 14 December 2026)"
+  },
+  "unattended": {
+   "voices": [
+    "kokoro:af_heart",
+    "kokoro:am_michael",
+    "kokoro:am_michael"
+   ],
+   "pace": 1.3,
+   "given": "2026-12-14",
+   "chosen": "by ear, from samples (Paul, 14 December 2026)"
+  },
+  "treadcore-trailer-0021": {
+   "voices": [
+    "tinyvoca:sm3"
+   ],
+   "given": "2026-12-15"
+  },
+  "treadcore-trailer-0022": {
+   "voices": [
+    "kokoro:af_heart"
+   ],
+   "given": "2026-12-15"
   }
  }
 }

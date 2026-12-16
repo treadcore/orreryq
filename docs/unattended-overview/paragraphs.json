@@ -1,0 +1,934 @@
+[
+ {
+  "after": "Two programs on the Mac share the work",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "The planner's short life",
+    "caption": "The planner starts, reads the state from files, writes the jobs and exits, keeping nothing in memory.",
+    "states": [
+     {
+      "id": "a",
+      "label": "starts",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "reads the files"
+     },
+     {
+      "id": "c",
+      "label": "writes the jobs"
+     },
+     {
+      "id": "d",
+      "label": "exits",
+      "final": true
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The purpose of all of it is one slow loop.",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "One slow loop",
+    "caption": "A change is tried in thousands of games; a winner is promoted to the line; the line is proved and published.",
+    "steps": [
+     {
+      "id": "s",
+      "kind": "start",
+      "label": ""
+     },
+     {
+      "id": "a",
+      "kind": "action",
+      "label": "try a change"
+     },
+     {
+      "id": "d",
+      "kind": "decision",
+      "label": "wins?"
+     },
+     {
+      "id": "b",
+      "kind": "action",
+      "label": "promote it"
+     },
+     {
+      "id": "c",
+      "kind": "action",
+      "label": "prove the line"
+     },
+     {
+      "id": "e",
+      "kind": "end",
+      "label": "published"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "a"
+     },
+     {
+      "from": "a",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "b",
+      "label": "yes"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Every program in this system is watched for failure.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Every failure is heard",
+    "caption": "A job that crashes is requeued, a silent machine raises a flag, and a failed pass has its words kept.",
+    "panels": [
+     {
+      "icon": "bug",
+      "label": "A job crashes"
+     },
+     {
+      "icon": "loop",
+      "label": "It is requeued"
+     },
+     {
+      "icon": "server",
+      "label": "A machine goes silent"
+     },
+     {
+      "icon": "flag",
+      "label": "A flag is raised"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A quiet fault has one more property",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A quiet fault does not grow",
+    "caption": "A crash repeats and piles up evidence; a quiet fault gives the same calm pass until someone asks.",
+    "panels": [
+     {
+      "icon": "bug",
+      "label": "A crash piles up"
+     },
+     {
+      "icon": "check",
+      "label": "A quiet pass, again"
+     },
+     {
+      "icon": "clock",
+      "label": "For days"
+     },
+     {
+      "icon": "search",
+      "label": "Until someone asks"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A proof that passed, and a folder in its way.**",
+  "diagrams": [
+   {
+    "kind": "sequence",
+    "title": "Six presses, one scratch folder",
+    "caption": "Six presses started six planners at once, and they left the one scratch folder broken.",
+    "lifelines": [
+     {
+      "id": "p",
+      "label": "a person"
+     },
+     {
+      "id": "pl",
+      "label": "six planners"
+     },
+     {
+      "id": "f",
+      "label": "the scratch folder"
+     }
+    ],
+    "messages": [
+     {
+      "from": "p",
+      "to": "pl",
+      "label": "six presses"
+     },
+     {
+      "from": "pl",
+      "to": "f",
+      "label": "each clears it"
+     },
+     {
+      "from": "pl",
+      "to": "f",
+      "label": "each makes it"
+     },
+     {
+      "from": "f",
+      "to": "pl",
+      "label": "left broken",
+      "reply": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A queue that read full.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "What the old count counted",
+    "caption": "Of the jobs the old count took for a full queue, fewer than half were work a machine could take.",
+    "unit": "jobs",
+    "bars": [
+     {
+      "label": "counted",
+      "value": 37
+     },
+     {
+      "label": "background",
+      "value": 19
+     },
+     {
+      "label": "to no machine",
+      "value": 3
+     },
+     {
+      "label": "real work",
+      "value": 15
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A pack that did not know a piece.**",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "The pack meets a piece",
+    "caption": "The pack archives a log whose name it knows and passes over one it does not, every night.",
+    "steps": [
+     {
+      "id": "s",
+      "kind": "start",
+      "label": ""
+     },
+     {
+      "id": "d",
+      "kind": "decision",
+      "label": "name known?"
+     },
+     {
+      "id": "a",
+      "kind": "action",
+      "label": "archive it"
+     },
+     {
+      "id": "b",
+      "kind": "action",
+      "label": "pass over it",
+      "color": "red"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "a",
+      "label": "yes"
+     },
+     {
+      "from": "d",
+      "to": "b",
+      "label": "no"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "They hid one another",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "Two questions, two quiet exits",
+    "caption": "The line is published only past two questions, and each no ended well.",
+    "steps": [
+     {
+      "id": "s",
+      "kind": "start",
+      "label": ""
+     },
+     {
+      "id": "d1",
+      "kind": "decision",
+      "label": "all built?"
+     },
+     {
+      "id": "a1",
+      "kind": "action",
+      "label": "read the proof"
+     },
+     {
+      "id": "q1",
+      "kind": "action",
+      "label": "wait, in silence",
+      "color": "red"
+     },
+     {
+      "id": "a2",
+      "kind": "action",
+      "label": "replay onto main"
+     },
+     {
+      "id": "d3",
+      "kind": "decision",
+      "label": "landed?"
+     },
+     {
+      "id": "e",
+      "kind": "end",
+      "label": "published"
+     },
+     {
+      "id": "q2",
+      "kind": "action",
+      "label": "fail, in silence",
+      "color": "red"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "d1"
+     },
+     {
+      "from": "d1",
+      "to": "a1",
+      "label": "yes"
+     },
+     {
+      "from": "d1",
+      "to": "q1",
+      "label": "no"
+     },
+     {
+      "from": "a1",
+      "to": "a2",
+      "label": "passed"
+     },
+     {
+      "from": "a2",
+      "to": "d3"
+     },
+     {
+      "from": "d3",
+      "to": "e",
+      "label": "yes"
+     },
+     {
+      "from": "d3",
+      "to": "q2",
+      "label": "no"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The changes differ in their code",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four moves",
+    "caption": "Say why, watch for what should have happened, count what is true, and refuse at the door.",
+    "panels": [
+     {
+      "icon": "speaker",
+      "label": "Say why"
+     },
+     {
+      "icon": "clock",
+      "label": "Watch for absence"
+     },
+     {
+      "icon": "scale",
+      "label": "Count what is true"
+     },
+     {
+      "icon": "lock",
+      "label": "Refuse at the door"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Say why, where it will be read.**",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "Where the reasons go now",
+    "caption": "The planner's words go to a log on every pass, and a line that does not publish raises a flag with the reason.",
+    "parts": [
+     {
+      "id": "p",
+      "label": "the planner"
+     },
+     {
+      "id": "l",
+      "label": "its log"
+     },
+     {
+      "id": "f",
+      "label": "a flag"
+     },
+     {
+      "id": "h",
+      "label": "a person"
+     }
+    ],
+    "links": [
+     {
+      "from": "p",
+      "to": "l",
+      "label": "every pass"
+     },
+     {
+      "from": "p",
+      "to": "f",
+      "label": "the reason"
+     },
+     {
+      "from": "f",
+      "to": "h"
+     },
+     {
+      "from": "l",
+      "to": "h"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Count what is true.**",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "Two counters, one rule",
+    "caption": "The planner and the keeper now count the queue's room by the same rule: jobs a working machine could take.",
+    "parts": [
+     {
+      "id": "p",
+      "label": "the planner"
+     },
+     {
+      "id": "k",
+      "label": "the keeper"
+     },
+     {
+      "id": "r",
+      "label": "one rule",
+      "sub": "a machine fits a job"
+     }
+    ],
+    "links": [
+     {
+      "from": "p",
+      "to": "r"
+     },
+     {
+      "from": "k",
+      "to": "r"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Refuse at the door.**",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "Adding a machine",
+    "caption": "The keeper adds a machine whose name has answered, and refuses one that never has, unless told to add it anyway.",
+    "steps": [
+     {
+      "id": "s",
+      "kind": "start",
+      "label": ""
+     },
+     {
+      "id": "d",
+      "kind": "decision",
+      "label": "ever answered?"
+     },
+     {
+      "id": "a",
+      "kind": "action",
+      "label": "add it"
+     },
+     {
+      "id": "b",
+      "kind": "action",
+      "label": "refuse it",
+      "color": "red"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "d"
+     },
+     {
+      "from": "d",
+      "to": "a",
+      "label": "yes"
+     },
+     {
+      "from": "d",
+      "to": "b",
+      "label": "no"
+     }
+    ]
+   },
+   {
+    "kind": "activity",
+    "title": "A check is proved first",
+    "caption": "A check must fail on the old tool and pass on the new.",
+    "steps": [
+     {
+      "id": "s",
+      "kind": "start",
+      "label": ""
+     },
+     {
+      "id": "o",
+      "kind": "action",
+      "label": "old tool"
+     },
+     {
+      "id": "d1",
+      "kind": "decision",
+      "label": "fails?"
+     },
+     {
+      "id": "n",
+      "kind": "action",
+      "label": "new tool"
+     },
+     {
+      "id": "d2",
+      "kind": "decision",
+      "label": "passes?"
+     },
+     {
+      "id": "e",
+      "kind": "end",
+      "label": "in place"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "o"
+     },
+     {
+      "from": "o",
+      "to": "d1"
+     },
+     {
+      "from": "d1",
+      "to": "n",
+      "label": "yes"
+     },
+     {
+      "from": "n",
+      "to": "d2"
+     },
+     {
+      "from": "d2",
+      "to": "e",
+      "label": "yes"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The afternoon's question came from Paul",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What Paul asked",
+    "caption": "No power-off and no wake packet for such machines; show an icon and ask a person instead.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "No power-off sent"
+     },
+     {
+      "icon": "cross",
+      "label": "No wake packet"
+     },
+     {
+      "icon": "power",
+      "label": "Show an icon"
+     },
+     {
+      "icon": "person",
+      "label": "Ask a person"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The heat hold saves power by switching",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "A machine that can wake",
+    "caption": "A machine that wakes by the packet is rested, switched off, and woken again by the hold itself.",
+    "states": [
+     {
+      "id": "a",
+      "label": "working",
+      "initial": true
+     },
+     {
+      "id": "b",
+      "label": "rested"
+     },
+     {
+      "id": "c",
+      "label": "switched off"
+     },
+     {
+      "id": "d",
+      "label": "woken"
+     }
+    ],
+    "transitions": [
+     {
+      "from": "a",
+      "to": "b",
+      "label": "room warm"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "d",
+      "label": "a packet"
+     },
+     {
+      "from": "d",
+      "to": "a"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The first ask the system ever raised was wrong.",
+  "diagrams": [
+   {
+    "kind": "timing",
+    "title": "The first ask, minute by minute",
+    "caption": "The first ask was raised wrongly, the rule gained its clause two minutes later, and the hold withdrew the ask itself.",
+    "lanes": [
+     {
+      "label": "The rule",
+      "spans": [
+       {
+        "from": 17,
+        "to": 19.5,
+        "state": "a clause short",
+        "tone": "bad"
+       },
+       {
+        "from": 19.5,
+        "to": 25,
+        "state": "waits for the job",
+        "tone": "good"
+       }
+      ]
+     },
+     {
+      "label": "The ask",
+      "spans": [
+       {
+        "from": 17.6,
+        "to": 22.9,
+        "state": "raised, wrongly",
+        "tone": "warn"
+       },
+       {
+        "from": 22.9,
+        "to": 25,
+        "state": "withdrawn",
+        "tone": "good"
+       }
+      ]
+     }
+    ],
+    "ticks": [
+     {
+      "at": 17,
+      "label": "12:17"
+     },
+     {
+      "at": 19,
+      "label": "12:19"
+     },
+     {
+      "at": 21,
+      "label": "12:21"
+     },
+     {
+      "at": 23,
+      "label": "12:23"
+     },
+     {
+      "at": 25,
+      "label": "12:25"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The marks were tested the same way.",
+  "diagrams": [
+   {
+    "kind": "sequence",
+    "title": "A wake, tried",
+    "caption": "The machine was switched off, sent its wake packet, and waited for; it did not come back.",
+    "lifelines": [
+     {
+      "id": "q",
+      "label": "the queue"
+     },
+     {
+      "id": "m",
+      "label": "whitewolf"
+     },
+     {
+      "id": "p",
+      "label": "a person"
+     }
+    ],
+    "messages": [
+     {
+      "from": "q",
+      "to": "m",
+      "label": "power off"
+     },
+     {
+      "from": "q",
+      "to": "m",
+      "label": "wake packet"
+     },
+     {
+      "from": "m",
+      "to": "q",
+      "label": "no answer",
+      "reply": true
+     },
+     {
+      "from": "q",
+      "to": "p",
+      "label": "please switch on"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Paul's sentence went on",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The page, top to bottom",
+    "caption": "The Dashboard shows what wants a hand, then the flags to read, then each machine's day.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "What wants a hand"
+     },
+     {
+      "icon": "flag",
+      "label": "Flags to read"
+     },
+     {
+      "icon": "chart",
+      "label": "Each machine's day"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The same rule mended an older page.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Whose rest it is",
+    "caption": "A rest by the heat hold is no longer shown as a person's pause or removal.",
+    "panels": [
+     {
+      "icon": "cross",
+      "label": "Before: Paused"
+     },
+     {
+      "icon": "thermometer",
+      "label": "Now: rested by the hold"
+     },
+     {
+      "icon": "cross",
+      "label": "Before: Removed"
+     },
+     {
+      "icon": "power",
+      "label": "Now: off, by the hold"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The machine that hangs on its way down",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What is open",
+    "caption": "A button to press, a hot board, a job dropped now and then, and an ask with no not-now.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "A button to press"
+     },
+     {
+      "icon": "flame",
+      "label": "A hot board"
+     },
+     {
+      "icon": "plug",
+      "label": "A dropped job"
+     },
+     {
+      "icon": "clock",
+      "label": "No not-now yet"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "One thing is inferred and not seen",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Inferred, not seen",
+    "caption": "Six presses, a check that reproduces the break, and no record from when it happened.",
+    "panels": [
+     {
+      "icon": "person",
+      "label": "Six presses"
+     },
+     {
+      "icon": "check",
+      "label": "A check reproduces it"
+     },
+     {
+      "icon": "search",
+      "label": "No record kept"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A fault that crashes is found in a minute.",
+  "diagrams": [
+   {
+    "kind": "layers",
+    "title": "Four rules for running unattended",
+    "caption": "Keep every program's reasons, give every wait a clock, measure a thing in one place, and ask for the hand.",
+    "layers": [
+     {
+      "label": "Keep reasons",
+      "parts": [
+       "every pass"
+      ]
+     },
+     {
+      "label": "Clock every wait",
+      "parts": [
+       "a flag"
+      ]
+     },
+     {
+      "label": "Measure once",
+      "parts": [
+       "one owner"
+      ]
+     },
+     {
+      "label": "Ask the hand",
+      "parts": [
+       "believe the machine"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

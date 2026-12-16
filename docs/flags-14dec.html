@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forty Flags and One Misspelled Machine</title>
+<style>
+/* A diagram and a story on orrery's paper: the palette is draw.rs LIGHT and DARK. */
+:root {
+  --base: #fce2ab; --panel: #f7d79a; --tile: #fff2d4; --ink: #121212; --dim: #6b5836;
+  --line: #c4a870; --up: #4a7c4e; --alarm: #a8402c; --warn: #b07a1e;
+  --serif: Georgia, "Times New Roman", serif; --mono: ui-monospace, Menlo, Consolas, monospace;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --base: #181818; --panel: #121212; --tile: #1f1f1f; --ink: #d0daed; --dim: #a08a66;
+          --line: #3a3a3a; --up: #8fbf7a; --alarm: #e0705a; --warn: #fccf8a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--base); color: var(--ink); font: 1.05rem/1.6 var(--serif); }
+main { max-width: 1040px; margin: 0 auto; padding: 2.2rem 1.2rem 4rem; }
+h1 { font: 700 clamp(1.7rem, 1.2rem + 2vw, 2.6rem)/1.12 var(--sans); margin: 0 0 .4rem; text-wrap: balance; }
+h2 { font: 700 1.25rem/1.2 var(--sans); margin: 2.4rem 0 .6rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.by { color: var(--dim); font: .9rem var(--sans); margin: 0 0 1.4rem; }
+p, li { max-width: 68ch; }
+.lead { font-size: 1.18rem; }
+code { font: .88em var(--mono); background: var(--tile); padding: .05em .3em; border-radius: 3px; }
+figure { margin: 1.4rem 0; background: var(--tile); border: 1px solid var(--line); border-radius: 6px; padding: .8rem; overflow-x: auto; }
+figcaption { font: .86rem/1.45 var(--sans); color: var(--dim); margin-top: .5rem; max-width: 80ch; }
+svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--sans); }
+.box { fill: var(--base); stroke: var(--ink); stroke-width: 1.4; }
+.off { fill: var(--tile); stroke: var(--dim); stroke-dasharray: 5 4; }
+.t { fill: var(--ink); font-size: 14px; font-weight: 700; text-anchor: middle; }
+.s { fill: var(--dim); font-size: 11.5px; text-anchor: middle; }
+.l { fill: var(--dim); font-size: 12px; }
+.h { fill: var(--ink); font-size: 15px; font-weight: 700; }
+.arrow { stroke: var(--ink); stroke-width: 1.4; fill: none; marker-end: url(#a); }
+.arrowoff { stroke: var(--dim); stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; marker-end: url(#ad); }
+.good { fill: var(--up); } .bad { fill: var(--alarm); } .stroke-bad { stroke: var(--alarm); } .stroke-good { stroke: var(--up); }
+.flag { fill: var(--alarm); }
+table { border-collapse: collapse; font: .92rem/1.4 var(--sans); margin: 1rem 0; width: 100%; max-width: 860px; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--dim); font-weight: 600; }
+td.n { font-family: var(--mono); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { svg animate, svg animateMotion { display: none; } }
+</style>
+<main>
+<h1>Forty Flags and One Misspelled Machine</h1>
+<p class="by">Paul Richeson · orrery · 14 December 2026 · written with Claude Code (Claude Fable 5.2)</p>
+
+<p class="lead">Forty flags stood open this morning. Thirty-six of them were one sentence said thirty-six ways, and it was not true. Behind them was a real fault that raised no flag at all: for nine days nothing the fleet learned could reach main, because the planner was waiting for a machine named <code>xianjiang</code>, and there is no such machine.</p>
+
+<h2>The diagram</h2>
+<figure>
+<svg viewBox="0 0 980 600" role="img" aria-label="Before and after: generations stop at the built-everywhere gate while one misspelled machine never answers; after the fix the gate passes over it and the proof is asked.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
+    <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--dim)"/></marker>
+  </defs>
+
+  <!-- BEFORE -->
+  <text x="14" y="24" class="h">Before: 5 to 14 December</text>
+  <rect x="14" y="46" width="130" height="56" rx="5" class="box"/><text x="79" y="70" class="t">Search</text><text x="79" y="88" class="s">trials, all day</text>
+  <rect x="180" y="46" width="140" height="56" rx="5" class="box"/><text x="250" y="70" class="t">A generation</text><text x="250" y="88" class="s">a trial that passed</text>
+  <rect x="356" y="46" width="150" height="56" rx="5" class="box"/><text x="431" y="70" class="t">The line</text><text x="431" y="88" class="s">6 carried, head 3055f51</text>
+  <path d="M600 34 L650 74 L600 114 L550 74 z" class="box stroke-bad" style="stroke-width:2.4"/><text x="600" y="71" class="t" style="font-size:11px">Built</text><text x="600" y="85" class="t" style="font-size:11px">everywhere?</text>
+  <rect x="700" y="46" width="120" height="56" rx="5" class="off"/><text x="760" y="70" class="t">The proof</text><text x="760" y="88" class="s">not asked, 9 days</text>
+  <rect x="852" y="46" width="114" height="56" rx="5" class="off"/><text x="909" y="70" class="t">Main</text><text x="909" y="88" class="s">2dcff0b, 4 Dec</text>
+  <path d="M144 74 H178" class="arrow"/><path d="M320 74 H354" class="arrow"/><path d="M506 74 H548" class="arrow"/>
+  <path d="M650 74 H698" class="arrowoff"/><path d="M820 74 H850" class="arrowoff"/>
+  <text x="674" y="64" class="s bad" style="font-weight:700">NO</text>
+  <!-- generations arriving and stopping at the gate -->
+  <circle r="5" class="bad"><animateMotion dur="4s" repeatCount="indefinite" path="M79 74 H545" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.7;1" dur="4s" repeatCount="indefinite"/></circle>
+  <circle r="5" class="bad"><animateMotion dur="4s" begin="-2s" repeatCount="indefinite" path="M79 74 H545" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.7;1" dur="4s" begin="-2s" repeatCount="indefinite"/></circle>
+  <!-- the machines the gate asks -->
+  <path d="M600 114 V150" class="arrow"/>
+  <text x="590" y="140" class="l" text-anchor="end">13 machines asked</text>
+  <g>
+    <circle cx="560" cy="168" r="7" class="good"/><circle cx="580" cy="168" r="7" class="good"/><circle cx="600" cy="168" r="7" class="good"/><circle cx="620" cy="168" r="7" class="good"/>
+    <circle cx="640" cy="168" r="7" class="good"/><circle cx="660" cy="168" r="7" class="good"/><circle cx="680" cy="168" r="7" class="good"/><circle cx="700" cy="168" r="7" class="good"/>
+    <circle cx="720" cy="168" r="7" class="good"/><circle cx="740" cy="168" r="7" class="good"/><circle cx="760" cy="168" r="7" class="good"/><circle cx="780" cy="168" r="7" class="good"/>
+    <circle cx="806" cy="168" r="7" class="bad"/>
+    <circle cx="806" cy="168" r="7" fill="none" class="stroke-bad" stroke-width="2"><animate attributeName="r" values="7;16;7" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1.8s" repeatCount="indefinite"/></circle>
+  </g>
+  <text x="560" y="196" class="l">12 built 3055f51</text>
+  <text x="826" y="164" class="l bad" style="font-weight:700">xianjiang</text><text x="826" y="179" class="l">no such name;</text><text x="826" y="193" class="l">the machine is xinanjiang</text>
+  <!-- the flags -->
+  <path d="M431 102 V214" class="arrow"/>
+  <rect x="356" y="216" width="150" height="50" rx="5" class="box"/><text x="431" y="238" class="t" style="font-size:13px">Values on every</text><text x="431" y="254" class="t" style="font-size:13px">machine?</text>
+  <path d="M356 241 H300" class="arrow"/>
+  <text x="14" y="216" class="l">Three wrong questions, so one promotion (r0371)</text>
+  <text x="14" y="232" class="l">raised a new flag each time the fleet changed:</text>
+  <g>
+    <rect x="14"  y="244" width="14" height="10" class="flag"><animate attributeName="opacity" values="0;1;1" keyTimes="0;.05;1" dur="6s" repeatCount="indefinite"/></rect>
+    <rect x="34"  y="244" width="14" height="10" class="flag"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.1;.15;1" dur="6s" repeatCount="indefinite"/></rect>
+    <rect x="54"  y="244" width="14" height="10" class="flag"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.2;.25;1" dur="6s" repeatCount="indefinite"/></rect>
+    <rect x="74"  y="244" width="14" height="10" class="flag"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.3;.35;1" dur="6s" repeatCount="indefinite"/></rect>
+    <rect x="94"  y="244" width="14" height="10" class="flag"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.4;.45;1" dur="6s" repeatCount="indefinite"/></rect>
+    <rect x="114" y="244" width="14" height="10" class="flag"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.5;.55;1" dur="6s" repeatCount="indefinite"/></rect>
+    <rect x="134" y="244" width="14" height="10" class="flag"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.6;.65;1" dur="6s" repeatCount="indefinite"/></rect>
+    <rect x="154" y="244" width="14" height="10" class="flag"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.7;.75;1" dur="6s" repeatCount="indefinite"/></rect>
+    <rect x="174" y="244" width="14" height="10" class="flag"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.8;.85;1" dur="6s" repeatCount="indefinite"/></rect>
+    <text x="198" y="254" class="l bad" style="font-weight:700">… 36 open</text>
+  </g>
+  <text x="14" y="276" class="l">“3 of 9 machines” · “6 of 15” · “2 of 11”</text>
+
+  <line x1="14" y1="302" x2="966" y2="302" stroke="var(--line)"/>
+
+  <!-- AFTER -->
+  <text x="14" y="332" class="h">After: 14 December, 05:12</text>
+  <rect x="14" y="354" width="130" height="56" rx="5" class="box"/><text x="79" y="378" class="t">Search</text><text x="79" y="396" class="s">trials, all day</text>
+  <rect x="180" y="354" width="140" height="56" rx="5" class="box"/><text x="250" y="378" class="t">A generation</text><text x="250" y="396" class="s">a trial that passed</text>
+  <rect x="356" y="354" width="150" height="56" rx="5" class="box"/><text x="431" y="378" class="t">The line</text><text x="431" y="396" class="s">6 carried, head 3055f51</text>
+  <path d="M600 342 L650 382 L600 422 L550 382 z" class="box stroke-good" style="stroke-width:2.4"/><text x="600" y="379" class="t" style="font-size:11px">Built where</text><text x="600" y="393" class="t" style="font-size:11px">it answers?</text>
+  <rect x="700" y="354" width="120" height="56" rx="5" class="box"/><text x="760" y="378" class="t">The proof</text><text x="760" y="396" class="s">asked at 05:12:28</text>
+  <rect x="852" y="354" width="114" height="56" rx="5" class="off"/><text x="909" y="378" class="t">Main</text><text x="909" y="396" class="s">if 3 errors past it</text>
+  <path d="M144 382 H178" class="arrow"/><path d="M320 382 H354" class="arrow"/><path d="M506 382 H548" class="arrow"/>
+  <path d="M650 382 H698" class="arrow"/><path d="M820 382 H850" class="arrowoff"/>
+  <text x="674" y="372" class="s good" style="font-weight:700">YES</text>
+  <circle r="5" class="good"><animateMotion dur="4s" repeatCount="indefinite" path="M79 382 H760"/></circle>
+  <circle r="5" class="good"><animateMotion dur="4s" begin="-2s" repeatCount="indefinite" path="M79 382 H760"/></circle>
+  <path d="M600 422 V458" class="arrow"/>
+  <text x="590" y="448" class="l" text-anchor="end">12 that answer</text>
+  <g>
+    <circle cx="560" cy="476" r="7" class="good"/><circle cx="580" cy="476" r="7" class="good"/><circle cx="600" cy="476" r="7" class="good"/><circle cx="620" cy="476" r="7" class="good"/>
+    <circle cx="640" cy="476" r="7" class="good"/><circle cx="660" cy="476" r="7" class="good"/><circle cx="680" cy="476" r="7" class="good"/><circle cx="700" cy="476" r="7" class="good"/>
+    <circle cx="720" cy="476" r="7" class="good"/><circle cx="740" cy="476" r="7" class="good"/><circle cx="760" cy="476" r="7" class="good"/><circle cx="780" cy="476" r="7" class="good"/>
+    <circle cx="806" cy="476" r="7" fill="none" stroke="var(--dim)" stroke-dasharray="3 3" stroke-width="1.6"/>
+  </g>
+  <text x="560" y="504" class="l">12 of 12 built</text>
+  <text x="826" y="472" class="l" style="font-weight:700">xianjiang</text><text x="826" y="487" class="l">out of reach over 30 min:</text><text x="826" y="501" class="l">named, and passed over</text>
+  <path d="M431 410 V522" class="arrow"/>
+  <rect x="356" y="524" width="150" height="50" rx="5" class="box"/><text x="431" y="546" class="t" style="font-size:13px">Values on every</text><text x="431" y="562" class="t" style="font-size:13px">machine?</text>
+  <path d="M356 549 H300" class="arrow"/>
+  <text x="14" y="532" class="l">r0369 to r0373: confirmed on 12 of 12.</text>
+  <text x="14" y="550" class="l good" style="font-weight:700">0 flags open.</text>
+  <text x="14" y="568" class="l">A real fault is now one flag: the promotion and the machine.</text>
+</svg>
+<figcaption>Top: generations joined the line and stopped at the gate, which asked all 13 machines in the queue for the build; one could never give it. The values check beside it raised a new flag every time the count of machines changed. Bottom: the gate asks the machines that answer, the proof was asked at 05:12:28 for the first time since 4 December, and the five unconfirmed generations were confirmed at 05:12:01.</figcaption>
+</figure>
+
+<h2>The story</h2>
+<p><strong>For a five-year-old.</strong> Twelve children finished their homework and one desk was empty, because the name on it was spelled wrong and no child has that name. The teacher said, “Nobody goes out to play until every desk hands in homework,” and waited nine days at the empty desk. Meanwhile a helper kept shouting, “Somebody has the wrong homework!” It was the right homework. The helper was reading last week's answer sheet.</p>
+
+<p><strong>For anyone.</strong> The fleet tries small changes to the game's brain all day. One that passes becomes a <em>generation</em> and joins <em>the line</em>, the fleet's working copy. The line reaches <em>main</em>, the copy everyone else gets, only after a <em>proof</em>: main and the line play thousands of games and the line must win clearly. On 5 December at 13:34 a machine was added to the queue as <code>xianjiang</code>. The real machine is <code>xinanjiang</code>. The misspelled name resolves to nothing, so it never answered and never built anything. The planner had a rule: ask for the proof only when the newest build is on <em>every</em> machine. From that minute the proof was never asked. Six generations (r0367, r0369, r0370, r0371, r0372, r0373) piled up on the line, and main stayed where it was on 4 December.</p>
+
+<p>Nothing said so. The Pipeline page read “proof: ready.” What did speak was a different check, the one that asks whether a promotion's values have reached every machine, and it was wrong three ways at once, so it filled the Flags page with one false sentence. On 13 December at 20:14, “To main” was pressed for six promotions in three seconds, and all six failed; the record keeps only the words “approve failed,” with no reason.</p>
+
+<p><strong>For the engineer.</strong> In <code>tools/plans/treadcore.py</code>:</p>
+<ul>
+<li><code>_built_everywhere()</code> was <code>all(prepared(h) for h in hosts)</code> over <code>config.json</code>, with one machine's name written into the code as an exception. <code>line_proof()</code> and the yardstick both return early while it is false. With <code>prep-xianjiang-3055f51</code> queued forever, it was false forever. The last proof is stamped 4 December 20:32 (the line 0.64 ± 0.17 past main, z = 0.64 / 0.17 = 3.86, over 4,800 seeds); the last yardstick, 4 December 21:48.</li>
+<li><code>propagation()</code> compared each machine's built <code>defaults.toml</code> with the values the promotion set. r0371 set <code>confirm_turret</code> 1.5, <code>connect_tiles</code> 12.4507 and <code>margin</code> 0.075; r0372 and r0373 moved all three again. A machine that joined afterward built only the later commits, so it “differed.” Seven machines were accused; all seven held exactly the line's values.</li>
+<li>The same loop asked <code>saskatchewan-2</code> for a build named after itself. A second lane has none (<code>build_of</code>), so it read “waiting for its build” from 4 December and no promotion since could be confirmed.</li>
+<li>The flag's key was the whole sentence, and the sentence counts machines. The hold adds and removes calber about every two hours (seven times on 13 December), so the count changed, the key changed, and a new flag was raised: 33 for r0371 alone, plus one each for r0369, r0370 and r0372.</li>
+</ul>
+
+<h2>The forty flags</h2>
+<table>
+<tr><th>Flags</th><th>What they said</th><th>What was true</th><th>Done</th></tr>
+<tr><td class="n">36 propagated</td><td>“Not every machine has its values” (r0371 × 33, r0369, r0370, r0372)</td><td>False. Every machine that answers has the line's values.</td><td>Acknowledged. The planner confirmed all five generations on 12 of 12 at 05:12:01.</td></tr>
+<tr><td class="n">1 host</td><td>xianjiang cannot be reached</td><td>True, and the root of it: a misspelled name, in the queue since 5 December.</td><td>Acknowledged. It no longer holds anything. Removing it is yours (Queue, Fleet).</td></tr>
+<tr><td class="n">2 stranded</td><td>Builds wait for pukuki and xinanjiang, which are not in the queue</td><td>True. <code>pukuki</code> is a misspelling of pukaki; xinanjiang does not resolve by name from the Mac today.</td><td>Acknowledged. Both keep their pin and wait.</td></tr>
+<tr><td class="n">1 size</td><td>The Mac's queue holds 60.0 GB, over the 40 GB limit</td><td>True; 62.9 GB now: held-out reads 25.6 GB, archive 17.2 GB, builds and promotions 5.6 GB.</td><td>Acknowledged, not purged. The purge is your two presses on Results, Growth.</td></tr>
+</table>
+
+<h2>What was changed</h2>
+<ul>
+<li><strong>A machine that does not answer is not waited for.</strong> One the keeper has not reached for 30 minutes is passed over by the gate and by the values count, and named in the sentence. It is asked again the moment it answers.</li>
+<li><strong>A value a later generation moved again is not asked of a machine.</strong></li>
+<li><strong>A second lane is confirmed by its machine's build.</strong></li>
+<li><strong>One fault, one flag.</strong> The key is the promotion and the machines at fault, not the sentence.</li>
+<li><strong>The sweep can close these flags itself</strong> (<code>tools/flags.py</code>, a rule for “propagated,” four new claims in <code>tools/flags-check.py</code>: 85, all true).</li>
+<li><strong>A check that fails on the old planner</strong>: <code>tools/plans/propagation-check.py</code>, 12 claims; the fixed planner passes all 12, the planner of before fails 8.</li>
+</ul>
+<p>Nothing is committed. The planner runs from the working tree, so the change was live at the next pass.</p>
+
+<h2>What still needs to change</h2>
+<ol>
+<li><strong>Remove <code>xianjiang</code> and take <code>pukuki</code> off the bench.</strong> Full tilt put <code>pukuki</code> back in the queue from the bench list on 11 December at 06:19, the third time that name was added.</li>
+<li><strong>Refuse a machine that does not answer when it is added.</strong> Both misspellings were “unreachable” within 40 seconds of being added. Add should probe first and say “no such machine” instead of taking the name.</li>
+<li><strong>A flag for a gate that holds too long.</strong> This is the one that would have saved nine days: when generations stand on the line and the proof has not been asked for, say, six hours, raise one flag that names what holds it. Silence was the fault, more than the gate.</li>
+<li><strong>Say why “To main” failed.</strong> The event keeps “approve failed” and drops the planner's words. Keep them and show them in the header. Why those six failed is not on record; that is the one thing here not explained.</li>
+<li><strong>Start the keeper when the Mac starts, not when the console opens.</strong> The Mac restarted on 11 December at 14:41; the keeper came back at 18:39, when the console was opened, and 18 jobs were sent back.</li>
+<li><strong>The Mac's 62.9 GB.</strong> The nightly pack removes game logs only. Either let it age out held-out reads as well, or raise the 40 GB limit to what the Mac is meant to hold.</li>
+<li><strong>Still seen, not yet looked into:</strong> macmini was “unreachable” mid-job four times in four days (10, 13, 13 and 14 December); two reads ran into the six-hour limit on yellowstone and skagerrak; no generation has joined the line since 10 December at 20:41.</li>
+</ol>
+</main>
+</html>

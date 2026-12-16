@@ -940,27 +940,29 @@ print("a promotion on the line from any machine, its verdict read, a fault tried
 
 # THE HOUSEKEEPING IS THE KEEPER'S (change C): what is stale is begun, each behind its lock, and a
 # minute later nothing is begun twice; the recordings' list and sweep one at a time, the sweep each
-# six hours. The tools here are stand-ins that write what they were asked.
+# six hours. The tools here are stand-ins that write what they were asked. The telemetry's pull
+# (15 November) and the flags' sweep (24 November) are chores too: this check did not know them
+# and stopped here from the day they were added until 14 December, so nothing below it was run.
 cq = tempfile.mkdtemp()
 ct = os.path.join(cq, "tools")
 os.makedirs(os.path.join(cq, "plan"))
 os.makedirs(ct)
-for t in ("analysis.py", "nets.py", "growth.py", "recordings.py", "power.py"):
+for t in ("analysis.py", "nets.py", "growth.py", "recordings.py", "power.py", "telemetry.py", "flags.py"):
     open(os.path.join(ct, t), "w").write("import sys, time\ntime.sleep(0.5)\nopen(sys.argv[1] + '/asked', 'a').write(' '.join(['%s'] + sys.argv[2:]) + '\\n')\n" % t[:-3])
 asked = lambda: sorted(open(os.path.join(cq, "asked")).read().splitlines()) if os.path.exists(os.path.join(cq, "asked")) else []
 wait = lambda n: [time.sleep(0.05) for _ in range(100) if len(asked()) < n]
 # A queue with no pack on record has missed its night (7 November: the logs packed once a night, a
 # missed night made up after 36 hours), so the pack begins with the rest.
-assert m.chores(cq, ct) == ["analysis", "nets", "growth", "power", "recordings list", "pack-logs"]
+assert m.chores(cq, ct) == ["analysis", "nets", "growth", "power", "telemetry", "flags", "recordings list", "pack-logs"]
 assert m.chores(cq, ct) == [], "behind their locks: nothing begun twice, the list's while it runs"
-wait(6)
-assert asked() == ["analysis", "growth pack-logs", "growth refresh", "nets refresh", "power sample", "recordings list"], asked()
-for doc in ("analysis.json", "nets.json", "growth.json", "recordings.json", "power-samples.jsonl"):
+wait(8)
+assert asked() == ["analysis", "flags sweep --do", "growth pack-logs", "growth refresh", "nets refresh", "power sample", "recordings list", "telemetry pull"], asked()
+for doc in ("analysis.json", "nets.json", "growth.json", "recordings.json", "power-samples.jsonl", "telemetry.json", "flags.json"):
     open(os.path.join(cq, "plan", doc), "w").write("{}")
 time.sleep(0.3)
 assert not os.path.exists(os.path.join(cq, "plan", "recordings.json.lock.run")), "the list's mark goes when it ends"
 assert m.chores(cq, ct) == ["recordings sweep"], "fresh documents; the sweep's turn"
-wait(7)
+wait(9)
 assert "recordings sweep --do" in asked() and os.path.exists(os.path.join(cq, "plan", "recordings.json.sweep"))
 time.sleep(0.3)
 assert m.chores(cq, ct) == [], "the sweep, once in six hours"
@@ -1206,7 +1208,9 @@ class Bins(P):
 
 bq = tempfile.mkdtemp()
 bp = Bins(bq)
-base = time.mktime((2026, 11, 5, 10, 0, 0, 0, 0, -1))
+# Yesterday at ten, not a date written down: the fine bins are kept fourteen days, and the day this
+# was written (5 November) left them on the 19th, so the claim below read a bin that had been pruned.
+base = time.mktime(time.localtime(time.time() - 86400)[:3] + (10, 0, 0, 0, 0, -1))
 stamp_ = lambda t: time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t))
 ev = [{"t": stamp_(base), "event": "started", "job": "w1", "host": "a"},
       {"t": stamp_(base + 450), "event": "done", "job": "w1", "host": "a"},
@@ -1283,7 +1287,7 @@ assert cb["busy_util"] == 0.19 and cb["gpu_busy_w"] == 70.0, cb
 assert round(PW.lane_watts(pm, cb and {"boburner": cb}, "boburner-cuda", 1.0), 1) == round(70.0 / 0.88, 1), "a GPU lane is its card"
 pq = tempfile.mkdtemp()
 pp = Bins(pq)
-b0 = time.mktime((2026, 11, 5, 10, 0, 0, 0, 0, -1))
+b0 = base      # yesterday at ten, for the same reason: fine bins fourteen days old are pruned
 ev = [{"t": stamp_(b0), "event": "started", "job": "w1", "host": "macmini"},
       {"t": stamp_(b0 + 600), "event": "done", "job": "w1", "host": "macmini"},
       {"t": stamp_(b0 + 600), "event": "powered off", "host": "boburner"},
@@ -1291,7 +1295,7 @@ ev = [{"t": stamp_(b0), "event": "started", "job": "w1", "host": "macmini"},
 with open(os.path.join(pq, "events.jsonl"), "w") as f:
     f.write("\n".join(json.dumps(e) for e in ev) + "\n")
 bb = pp.timeline_bins()
-day = bb["energy"]["2026-11-05"]["macmini"]
+day = bb["energy"][time.strftime("%Y-%m-%d", time.localtime(b0))]["macmini"]
 assert day[0] == 1 and abs(day[1] - (3 + 1 + 0.9 * 34) / 1.0 / 6) < 0.05, day  # ten minutes of macmini busy
 assert sum(v.get("~off", 0) for v in bb["fine"]["boburner"].values()) == 1200, bb["fine"]["boburner"]
 zp = pp.zoom_view(bb, ["boburner", "boburner-cuda", "macmini"], b0 + 3600, (PW, pm, PW.calib(pm, [])))[0]

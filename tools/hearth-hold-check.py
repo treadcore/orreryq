@@ -193,13 +193,15 @@ told, plan, said = look(27.4, 26.8, fleet(), slope=0.69, since=100.0)
 claim(plan["budget"]["w"] == -600, "the budget of 18:37 on 17 November (room 27.10, rising 0.69) is -853 W, held at -600: %d" % plan["budget"]["w"])
 
 # ---- the week's fit (tools/hearth-fit.py, 27 November): believed and fresh, it is the budget's C and UA
-def look_with_fit(doc, person_ua=None, slope=-0.07):
+def look_with_fit(doc, person_ua=None, slope=-0.07, person_c=None):
     del TOLD[:]
     q, st, t = scratch(room=26.0, slope=slope)
     if doc is not None:
         json.dump(dict(doc, t=t - doc.get("age", 3600)), open(H.hp(q, "fit.json"), "w"))
     if person_ua:
         st["set"]["ua"] = person_ua
+    if person_c:
+        st["set"]["c"] = person_c
     ps = [{"key": "room.a.c", "role": "room", "ok": True, "c": 26.3, "machine": "saskatchewan"},
           {"key": "room.b.c", "role": "room", "ok": True, "c": 25.7, "machine": "saskatchewan"}]
     plan = {"outside_c": 8.0, "now_w": float(sum(WATTS.values()))}
@@ -223,6 +225,16 @@ b = look_with_fit(dict(WEEK, c_mj_c=0.2))
 claim(b["c_mj_c"] == R.C_MJ_C, "nor one whose C is not a room's (0.2 MJ/C)", b)
 b = look_with_fit(WEEK, person_ua=75.0)
 claim(b["ua_w_c"] == 75.0 and b["ua_from"] == "set by a person" and b["c_mj_c"] == 8.0, "a person's `set ua` comes before the fit's UA; the fit's C stands", b)
+b = look_with_fit(WEEK, person_c=10.0)
+claim(b["c_mj_c"] == 10.0 and b["c_fit_mj_c"] == 8.0 and b["c_from"].startswith("set by a person") and b["ua_w_c"] == 90.0,
+      "a person's `set c` is the budget's C (6 December: the hours', not the fit's ten minutes); the fit's UA stands", b)
+claim(abs(b["w"] - (-(90.0 * (26.0 - 26.7) + 10.0e6 * -0.07 / 3600))) <= 1, "and the budget is worked from it: %d W" % b["w"])
+fast = (float(sum(WATTS.values())) + R.OTHER_HEAT_W) / 8.0e6 * 3600
+b = look_with_fit(WEEK, person_c=10.0, slope=fast + 1.0)
+claim(abs(b["slope_c_h"] - round(fast, 3)) <= 0.002, "but a rise is bounded by the fit's C, the air's: %.3f C an hour, not the %.3f a 10 MJ/C room allows" % (
+    b["slope_c_h"], fast * 8.0 / 10.0), b)
+b = look_with_fit(None, person_c=10.0)
+claim(b["c_mj_c"] == 10.0 and b["c_fit_mj_c"] == R.C_MJ_C, "with no fit, a person's C still stands, and the code's bounds the rise", b)
 b = look_with_fit(None)
 claim(b["c_mj_c"] == 6.25 and b["ua_w_c"] == 63.0 and b["ua_measured"], "with no fit at all the figures are 27 November's, 6.25 MJ/C and 63 W/C, and are a measurement", b)
 
