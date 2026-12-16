@@ -1,0 +1,1289 @@
+{
+ "name": "pi-rack",
+ "category": "the-machines",
+ "series_title": "One Switch, Eight Slots: the Pi Rack",
+ "one_line": "How sixteen unlabeled computers were named by their cables, what a fan did to a rack of Raspberry Pis, and why a shared switch means rest, not power-off.",
+ "prereqs": [
+  "unattended-overview",
+  "hearth-regulation"
+ ],
+ "keywords": [
+  "Raspberry Pi",
+  "fleet",
+  "labeling",
+  "cooling",
+  "thermal time constant",
+  "telemetry",
+  "shared power",
+  "nouveau"
+ ],
+ "tldr": "Sixteen computers are on, and the look-alike boards among them were named by pulling one network cable at a time. A 90 mm fan cooled every Raspberry Pi in the rack by 23 to 33 °C at the same work, but whether its air reaches every slot still needs a test.",
+ "question": "Which computer is which, does the new fan cool every board in the rack, and how should a rack be rested when only a hand can switch it?",
+ "summary": "Four of sixteen computers were off the network at eight in the morning, and all sixteen answered by 08:15. Two boards were first named too soon, from the first sign seen, and at least one of the names was wrong; pulling one network cable at a time then named the four look-alikes, in the order they stand. With the fan, the five boards' median processor temperatures fell from between 65.7 and 80.5 °C to between 34.5 and 49.3 °C, at the same load. Four of the boards share one power strip, and the whole rack is to have one switch, so a single board that shuts itself down can come back only by cutting power to the rest: Paul chose that a hot board rests and nothing powers off by itself, which is how the fleet already stands. Three more boards are still to be installed.",
+ "passes": [
+  {
+   "text": "Imagine eight little shelves with five tiny computers on them, and nobody wrote their names down. So we play a game. We unplug one string and ask, \"Who went quiet?\" Only one computer stops talking, and now we know its name! We stick the name on. The little computers were also hot, like a car in the sun, so Paul gave them a fan. Now they are much cooler. And they all share one light switch. If we turn off one, we turn off everybody. So when they get too hot, we let them take a nap first.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "Who went quiet?",
+     "caption": "Unplug one string, hear who goes quiet, and stick the name on.",
+     "panels": [
+      {
+       "icon": "computer",
+       "label": "Five tiny computers"
+      },
+      {
+       "icon": "plug",
+       "label": "Unplug one string"
+      },
+      {
+       "icon": "speaker",
+       "label": "One goes quiet"
+      },
+      {
+       "icon": "star",
+       "label": "Now it has a name"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "A fan, and one shared switch",
+     "caption": "The fan cools them all, and one switch turns them all off, so a hot computer naps first.",
+     "panels": [
+      {
+       "icon": "flame",
+       "label": "They were hot"
+      },
+      {
+       "icon": "fan",
+       "label": "A fan blows"
+      },
+      {
+       "icon": "snow",
+       "label": "Now they are cool"
+      },
+      {
+       "icon": "power",
+       "label": "One switch for all"
+      },
+      {
+       "icon": "clock",
+       "label": "Too hot? A nap first"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A house runs sixteen computers that play a game against themselves all day. Four had dropped off the network, and four of the smallest look alike. A program on the Mac called to all sixteen every second while Paul pulled one network cable at a time, and the one that stopped answering was the one in hand. The same small boards write down their own temperature every five seconds. Those notes show that when the new fan started, every board cooled by 23 to 33 degrees for the same work. But the rack is to have one switch, worked by hand, and a board that shuts itself down cannot wake up alone. So the safe answer to heat is rest, and the switch is the last step, by hand.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses the rack, and for what",
+     "caption": "UML use cases: Paul labels, installs and switches; the keeper gives work and rests a hot board; the Mac watches.",
+     "system": "The Pi rack",
+     "actors": [
+      {
+       "id": "p",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "w",
+       "label": "The watcher",
+       "side": "right"
+      },
+      {
+       "id": "k",
+       "label": "The keeper",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "a",
+       "label": "label a board"
+      },
+      {
+       "id": "b",
+       "label": "install a new board"
+      },
+      {
+       "id": "c",
+       "label": "switch the strip"
+      },
+      {
+       "id": "d",
+       "label": "see who went quiet"
+      },
+      {
+       "id": "e",
+       "label": "rest a hot board"
+      }
+     ],
+     "links": [
+      [
+       "p",
+       "a"
+      ],
+      [
+       "p",
+       "b"
+      ],
+      [
+       "p",
+       "c"
+      ],
+      [
+       "w",
+       "d"
+      ],
+      [
+       "k",
+       "e"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "Naming one board",
+     "caption": "UML activity, one level in: pull one cable, and name the board only if one computer alone went silent.",
+     "steps": [
+      {
+       "id": "s",
+       "kind": "start",
+       "label": ""
+      },
+      {
+       "id": "a",
+       "kind": "action",
+       "label": "pull one network cable"
+      },
+      {
+       "id": "b",
+       "kind": "action",
+       "label": "call all sixteen"
+      },
+      {
+       "id": "d",
+       "kind": "decision",
+       "label": "one silent?"
+      },
+      {
+       "id": "c",
+       "kind": "action",
+       "label": "stick the label on"
+      },
+      {
+       "id": "r",
+       "kind": "action",
+       "label": "no name yet: look again"
+      },
+      {
+       "id": "e",
+       "kind": "end",
+       "label": "done"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "a"
+      },
+      {
+       "from": "a",
+       "to": "b"
+      },
+      {
+       "from": "b",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "c",
+       "label": "yes"
+      },
+      {
+       "from": "d",
+       "to": "r",
+       "label": "no"
+      },
+      {
+       "from": "c",
+       "to": "e"
+      },
+      {
+       "from": "r",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Treat a board as one store of heat. Its steady rise over the air is ΔT = P × R, where P is the power it turns to heat and R is its thermal resistance to the air. After a change it nears its new level T₁ as T(t) = T₁ + (T₀ − T₁) × e^(−t ÷ τ), where T₀ is the old level, t the time since the change, and τ = R × C, with C the board's heat capacity [6]. At equal load P is nearly equal, so the ratio of rises, after over before, is the ratio of the resistances. Over the room's probe it is 0.43 for yellowstone, 0.42 for ijssel, 0.36 for skagerrak, 0.42 for pukaki and 0.21 for zambezi. The measured τ with the fan is 91, 141 and 117 seconds for the first three. The air at the rack was not measured, so the ratios are provisional.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "From a chip's sensor to a decision",
+     "caption": "UML components, two levels in: each board writes its temperature, the Mac pulls it, and the keeper compares it with the limit.",
+     "parts": [
+      {
+       "id": "f",
+       "label": "the fan",
+       "sub": "90 mm"
+      },
+      {
+       "id": "b",
+       "label": "a board",
+       "sub": "chip and heat sink"
+      },
+      {
+       "id": "c",
+       "label": "the collector",
+       "sub": "a line every 5 s"
+      },
+      {
+       "id": "t",
+       "label": "the telemetry",
+       "sub": "on the Mac"
+      },
+      {
+       "id": "k",
+       "label": "the keeper",
+       "sub": "limit 85 °C"
+      }
+     ],
+     "links": [
+      {
+       "from": "f",
+       "to": "b",
+       "label": "air"
+      },
+      {
+       "from": "b",
+       "to": "c",
+       "label": "°C"
+      },
+      {
+       "from": "c",
+       "to": "t",
+       "label": "pulled"
+      },
+      {
+       "from": "b",
+       "to": "k",
+       "label": "°C"
+      },
+      {
+       "from": "k",
+       "to": "b",
+       "label": "rest, or work"
+      }
+     ],
+     "formulas": [
+      [
+       "ΔT = P × R",
+       "the rise over the air: power times thermal resistance"
+      ],
+      [
+       "τ = R × C",
+       "the time constant: resistance times heat capacity"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "One board, by its temperature",
+     "caption": "UML states, the innermost level: a board works, rests at 85 degrees, and works again at 77.",
+     "states": [
+      {
+       "id": "w",
+       "label": "working",
+       "initial": true
+      },
+      {
+       "id": "h",
+       "label": "finishing its job"
+      },
+      {
+       "id": "r",
+       "label": "resting"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "w",
+       "to": "h",
+       "label": "85 °C"
+      },
+      {
+       "from": "h",
+       "to": "r",
+       "label": "job ends"
+      },
+      {
+       "from": "r",
+       "to": "w",
+       "label": "77 °C"
+      }
+     ],
+     "formulas": [
+      [
+       "T(t) = T₁ + (T₀ − T₁) × e^(−t ÷ τ)",
+       "the temperature after a change of airflow"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Each board writes its processor's temperature, its load and its clock every five seconds, and the Mac gathers the lines. The table's fan rows are medians at equal load, from 05:00 to 07:45 before and 08:15 to 08:52 after; pukaki's before is from the day before. The time to cool is how long a board took to finish 63 percent of its fall, read from a running median of five readings.",
+  "table": {
+   "head": [
+    "What was measured",
+    "What it read"
+   ],
+   "rows": [
+    [
+     "Computers answering at 07:59, and at 08:15",
+     "12 of 16, then 16 of 16"
+    ],
+    [
+     "Boards named by one network cable",
+     "4 of 4"
+    ],
+    [
+     "Largest fall with the fan",
+     "skagerrak, 32.7 °C"
+    ],
+    [
+     "Smallest fall with the fan",
+     "pukaki, 23.4 °C"
+    ],
+    [
+     "Time to cool, 63 percent of the fall",
+     "yellowstone 91 s, skagerrak 117 s, ijssel 141 s"
+    ],
+    [
+     "The room's probe, before and after",
+     "26.35 °C, then 26.1 °C"
+    ],
+    [
+     "Jobs given out again, 08:13 to 08:42",
+     "10"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "bars",
+    "title": "How far each board cooled at the same load",
+    "caption": "Test data: each board's fall in degrees, from its median before the fan to its median after.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "yellowstone, 1D",
+      "value": 31.2,
+      "note": "80.5 to 49.3"
+     },
+     {
+      "label": "ijssel, 2A",
+      "value": 26.3,
+      "note": "71.0 to 44.7"
+     },
+     {
+      "label": "zambezi, 2B",
+      "value": 32.2,
+      "note": "66.7 to 34.5"
+     },
+     {
+      "label": "skagerrak, 2C",
+      "value": 32.7,
+      "note": "77.4 to 44.7"
+     },
+     {
+      "label": "pukaki, 2D",
+      "value": 23.4,
+      "note": "65.7 to 42.3"
+     }
+    ]
+   },
+   {
+    "kind": "line",
+    "title": "If the fan stopped at half load",
+    "caption": "A simulation: the fan stops at minute zero, and each board warms toward its old level.",
+    "x_label": "minutes after the fan stops",
+    "y_label": "processor, °C",
+    "series": [
+     {
+      "label": "yellowstone",
+      "points": [
+       [
+        0,
+        49.3
+       ],
+       [
+        1,
+        56.9
+       ],
+       [
+        2,
+        62.7
+       ],
+       [
+        3,
+        67.0
+       ],
+       [
+        4,
+        70.3
+       ],
+       [
+        5,
+        72.8
+       ],
+       [
+        6,
+        74.7
+       ],
+       [
+        7,
+        76.1
+       ],
+       [
+        8,
+        77.2
+       ],
+       [
+        9,
+        78.0
+       ],
+       [
+        10,
+        78.6
+       ],
+       [
+        11,
+        79.1
+       ],
+       [
+        12,
+        79.4
+       ],
+       [
+        13,
+        79.7
+       ],
+       [
+        14,
+        79.9
+       ],
+       [
+        15,
+        80.0
+       ],
+       [
+        16,
+        80.1
+       ],
+       [
+        17,
+        80.2
+       ],
+       [
+        18,
+        80.3
+       ],
+       [
+        19,
+        80.3
+       ],
+       [
+        20,
+        80.4
+       ]
+      ]
+     },
+     {
+      "label": "skagerrak",
+      "points": [
+       [
+        0,
+        44.7
+       ],
+       [
+        1,
+        50.2
+       ],
+       [
+        2,
+        54.8
+       ],
+       [
+        3,
+        58.6
+       ],
+       [
+        4,
+        61.8
+       ],
+       [
+        5,
+        64.4
+       ],
+       [
+        6,
+        66.6
+       ],
+       [
+        7,
+        68.4
+       ],
+       [
+        8,
+        69.9
+       ],
+       [
+        9,
+        71.2
+       ],
+       [
+        10,
+        72.2
+       ],
+       [
+        11,
+        73.1
+       ],
+       [
+        12,
+        73.8
+       ],
+       [
+        13,
+        74.4
+       ],
+       [
+        14,
+        74.9
+       ],
+       [
+        15,
+        75.3
+       ],
+       [
+        16,
+        75.7
+       ],
+       [
+        17,
+        76.0
+       ],
+       [
+        18,
+        76.2
+       ],
+       [
+        19,
+        76.4
+       ],
+       [
+        20,
+        76.6
+       ]
+      ]
+     },
+     {
+      "label": "ijssel",
+      "points": [
+       [
+        0,
+        44.7
+       ],
+       [
+        1,
+        48.9
+       ],
+       [
+        2,
+        52.5
+       ],
+       [
+        3,
+        55.4
+       ],
+       [
+        4,
+        57.9
+       ],
+       [
+        5,
+        60.0
+       ],
+       [
+        6,
+        61.8
+       ],
+       [
+        7,
+        63.3
+       ],
+       [
+        8,
+        64.5
+       ],
+       [
+        9,
+        65.5
+       ],
+       [
+        10,
+        66.4
+       ],
+       [
+        11,
+        67.2
+       ],
+       [
+        12,
+        67.8
+       ],
+       [
+        13,
+        68.3
+       ],
+       [
+        14,
+        68.7
+       ],
+       [
+        15,
+        69.1
+       ],
+       [
+        16,
+        69.4
+       ],
+       [
+        17,
+        69.7
+       ],
+       [
+        18,
+        69.9
+       ],
+       [
+        19,
+        70.1
+       ],
+       [
+        20,
+        70.2
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "The first chart is a replay of the measured numbers in the fan's table, not a simulation. The second is a simulation. It runs T(t) forward from the fan's level back to the old one, with each board's measured time to cool made longer by the ratio of its rises, because a board without moving air has more thermal resistance and so a longer τ: 215 seconds for yellowstone, 325 for skagerrak and 343 for ijssel. It assumes one store of heat and half load. In it, yellowstone is at 73 °C after five minutes and 79 after ten. So a fan that fails would show within minutes, and at half load no board would reach 85 °C."
+ },
+ "sections": [
+  {
+   "heading": "I. The fleet and the rack",
+   "diagrams": [
+    {
+     "kind": "deployment",
+     "title": "The Mac, the rack, and the rest of the fleet",
+     "caption": "UML deployment: the Mac gives jobs to five boards in one rack and to eleven other computers.",
+     "nodes": [
+      {
+       "id": "m",
+       "label": "The Mac",
+       "sub": "the console",
+       "holds": [
+        "the queue",
+        "the watcher"
+       ]
+      },
+      {
+       "id": "r",
+       "label": "The Pi rack",
+       "sub": "8 slots, 5 filled",
+       "holds": [
+        "yellowstone",
+        "ijssel, zambezi",
+        "skagerrak, pukaki"
+       ]
+      },
+      {
+       "id": "o",
+       "label": "Eleven others",
+       "sub": "PCs, servers, laptops",
+       "holds": [
+        "CPU lanes",
+        "card lanes"
+       ]
+      }
+     ],
+     "links": [
+      {
+       "from": "m",
+       "to": "r",
+       "label": "jobs"
+      },
+      {
+       "from": "m",
+       "to": "o",
+       "label": "jobs"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Sixteen computers, found and named",
+   "diagrams": [
+    {
+     "kind": "timing",
+     "title": "Four silent computers come back",
+     "caption": "UML timing: the four silent computers, from before eight until all sixteen answer.",
+     "lanes": [
+      {
+       "label": "nasser",
+       "spans": [
+        {
+         "from": 0,
+         "to": 25,
+         "state": "off",
+         "tone": "bad"
+        },
+        {
+         "from": 25,
+         "to": 40,
+         "state": "on",
+         "tone": "good"
+        }
+       ]
+      },
+      {
+       "label": "xinanjiang",
+       "spans": [
+        {
+         "from": 0,
+         "to": 31,
+         "state": "off or stuck",
+         "tone": "bad"
+        },
+        {
+         "from": 31,
+         "to": 40,
+         "state": "on",
+         "tone": "good"
+        }
+       ]
+      },
+      {
+       "label": "zambezi",
+       "spans": [
+        {
+         "from": 0,
+         "to": 11,
+         "state": "on",
+         "tone": "good"
+        },
+        {
+         "from": 11,
+         "to": 34,
+         "state": "off",
+         "tone": "bad"
+        },
+        {
+         "from": 34,
+         "to": 40,
+         "state": "on",
+         "tone": "good"
+        }
+       ]
+      },
+      {
+       "label": "pukaki",
+       "spans": [
+        {
+         "from": 0,
+         "to": 34,
+         "state": "off",
+         "tone": "bad"
+        },
+        {
+         "from": 34,
+         "to": 40,
+         "state": "on",
+         "tone": "good"
+        }
+       ]
+      }
+     ],
+     "ticks": [
+      {
+       "at": 0,
+       "label": "07:40"
+      },
+      {
+       "at": 10,
+       "label": "07:50"
+      },
+      {
+       "at": 20,
+       "label": "08:00"
+      },
+      {
+       "at": 30,
+       "label": "08:10"
+      },
+      {
+       "at": 40,
+       "label": "08:20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. Sixteen computers, found and named",
+   "after": "**The test that settled it",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "One cable out, one name silent",
+     "caption": "UML sequence: Paul pulls pukaki's cable, the watcher calls all sixteen, and only pukaki does not answer.",
+     "lifelines": [
+      {
+       "id": "p",
+       "label": "Paul"
+      },
+      {
+       "id": "w",
+       "label": "the watcher"
+      },
+      {
+       "id": "u",
+       "label": "pukaki"
+      },
+      {
+       "id": "o",
+       "label": "fifteen others"
+      }
+     ],
+     "messages": [
+      {
+       "from": "p",
+       "to": "u",
+       "label": "pulls its network cable"
+      },
+      {
+       "from": "w",
+       "to": "u",
+       "label": "are you there?"
+      },
+      {
+       "from": "w",
+       "to": "o",
+       "label": "are you there?"
+      },
+      {
+       "from": "o",
+       "to": "w",
+       "label": "yes",
+       "reply": true
+      },
+      {
+       "from": "w",
+       "to": "p",
+       "label": "it is pukaki"
+      },
+      {
+       "from": "p",
+       "to": "u",
+       "label": "label on, cable back"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The fan",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Processor temperature before the fan",
+     "caption": "Measured: each board's median before the fan, at half load, against the limit of 85 degrees.",
+     "unit": "°C",
+     "bars": [
+      {
+       "label": "yellowstone",
+       "value": 80.5
+      },
+      {
+       "label": "ijssel",
+       "value": 71.0
+      },
+      {
+       "label": "zambezi",
+       "value": 66.7
+      },
+      {
+       "label": "skagerrak",
+       "value": 77.4
+      },
+      {
+       "label": "pukaki",
+       "value": 65.7
+      },
+      {
+       "label": "the limit",
+       "value": 85,
+       "note": "a board rests"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Processor temperature with the fan",
+     "caption": "Measured: the same boards at the same load with the fan, against the same limit.",
+     "unit": "°C",
+     "bars": [
+      {
+       "label": "yellowstone",
+       "value": 49.3
+      },
+      {
+       "label": "ijssel",
+       "value": 44.7
+      },
+      {
+       "label": "zambezi",
+       "value": 34.5
+      },
+      {
+       "label": "skagerrak",
+       "value": 44.7
+      },
+      {
+       "label": "pukaki",
+       "value": 42.3
+      },
+      {
+       "label": "the limit",
+       "value": 85,
+       "note": "a board rests"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. The fan",
+   "after": "**The test that would answer",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The airflow test, proposed",
+     "caption": "A proposal: the same load, the fan on, off and on, then again with the top row full.",
+     "steps": [
+      {
+       "id": "s",
+       "kind": "start",
+       "label": ""
+      },
+      {
+       "id": "n0",
+       "kind": "action",
+       "label": "same load on every board"
+      },
+      {
+       "id": "n1",
+       "kind": "action",
+       "label": "fan on",
+       "sub": "30 minutes"
+      },
+      {
+       "id": "n2",
+       "kind": "action",
+       "label": "fan off",
+       "sub": "30 minutes"
+      },
+      {
+       "id": "n3",
+       "kind": "action",
+       "label": "fan on",
+       "sub": "30 minutes"
+      },
+      {
+       "id": "n4",
+       "kind": "action",
+       "label": "compare rise over inlet air"
+      },
+      {
+       "id": "n5",
+       "kind": "action",
+       "label": "fill the top row, repeat"
+      },
+      {
+       "id": "e",
+       "kind": "end",
+       "label": "answered"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "n0"
+      },
+      {
+       "from": "n0",
+       "to": "n1"
+      },
+      {
+       "from": "n1",
+       "to": "n2"
+      },
+      {
+       "from": "n2",
+       "to": "n3"
+      },
+      {
+       "from": "n3",
+       "to": "n4"
+      },
+      {
+       "from": "n4",
+       "to": "n5"
+      },
+      {
+       "from": "n5",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IV. One switch for the rack",
+   "after": "**Paul chose rest only.",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "The rack in heat: the plan not chosen",
+     "caption": "The plan not chosen: one hot board rests, two rest the rack, and only a rack still warming is shut down. Paul chose the first step alone.",
+     "steps": [
+      {
+       "id": "s",
+       "kind": "start",
+       "label": ""
+      },
+      {
+       "id": "n0",
+       "kind": "action",
+       "label": "one board hot: it rests"
+      },
+      {
+       "id": "n1",
+       "kind": "action",
+       "label": "two hot: the rack rests"
+      },
+      {
+       "id": "n2",
+       "kind": "action",
+       "label": "still warming: save, shut down"
+      },
+      {
+       "id": "n3",
+       "kind": "action",
+       "label": "ask a person"
+      },
+      {
+       "id": "e",
+       "kind": "end",
+       "label": "strip off"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "n0"
+      },
+      {
+       "from": "n0",
+       "to": "n1"
+      },
+      {
+       "from": "n1",
+       "to": "n2"
+      },
+      {
+       "from": "n2",
+       "to": "n3"
+      },
+      {
+       "from": "n3",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The laptop that would not start",
+   "after": "**One line of the boot menu",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Getting past the hang",
+     "caption": "UML activity: the usual line hangs; the line that keeps the NVIDIA driver out starts the laptop.",
+     "steps": [
+      {
+       "id": "s",
+       "kind": "start",
+       "label": ""
+      },
+      {
+       "id": "n0",
+       "kind": "action",
+       "label": "power on"
+      },
+      {
+       "id": "n1",
+       "kind": "decision",
+       "label": "which menu line?"
+      },
+      {
+       "id": "n2",
+       "kind": "action",
+       "label": "usual line: hangs"
+      },
+      {
+       "id": "n3",
+       "kind": "action",
+       "label": "Intel graphics only: starts"
+      },
+      {
+       "id": "e",
+       "kind": "end",
+       "label": "it answers"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "n0"
+      },
+      {
+       "from": "n0",
+       "to": "n1"
+      },
+      {
+       "from": "n1",
+       "to": "n2",
+       "label": "usual"
+      },
+      {
+       "from": "n1",
+       "to": "n3",
+       "label": "Intel only"
+      },
+      {
+       "from": "n2",
+       "to": "n0"
+      },
+      {
+       "from": "n3",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. The installs to come",
+   "after": "**One of the three starts",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "Writing a board's own memory: to come",
+     "caption": "What is known of the eMMC board's steps, from Copal's report; none has been done yet.",
+     "lifelines": [
+      {
+       "id": "p",
+       "label": "Paul"
+      },
+      {
+       "id": "b",
+       "label": "the board"
+      },
+      {
+       "id": "m",
+       "label": "the Mac"
+      }
+     ],
+     "messages": [
+      {
+       "from": "p",
+       "to": "b",
+       "label": "sets the boot jumper"
+      },
+      {
+       "from": "p",
+       "to": "m",
+       "label": "joins them by USB"
+      },
+      {
+       "from": "m",
+       "to": "b",
+       "label": "runs rpiboot"
+      },
+      {
+       "from": "b",
+       "to": "m",
+       "label": "appears as a disk",
+       "reply": true
+      },
+      {
+       "from": "m",
+       "to": "b",
+       "label": "writes the system"
+      },
+      {
+       "from": "p",
+       "to": "b",
+       "label": "takes the jumper off"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "after": "The four names came out in the order",
+   "done": "four boards named, each by one cable",
+   "next": "what the test cost",
+   "icon": "scale"
+  },
+  {
+   "after": "**It ends a real problem.**",
+   "done": "every board cooled, and none is near its limit",
+   "next": "what a chip's sensor cannot say",
+   "icon": "thermometer"
+  },
+  {
+   "after": "**What is true today.**",
+   "done": "a hot board already rests by itself",
+   "next": "what Paul chose for the rack",
+   "icon": "power"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "about": "Which voice reads which film's YouTube kit. tools/voice/voice.py keeps it; see docs/film-directive.md, 'The voice'. A film keeps its voices once given; the next film takes the next in the rotation.",
- "next": 1,
+ "next": 3,
  "films": {
   "endless": {
    "voices": [
@@ -1001,6 +1001,358 @@
     "kokoro:af_heart"
    ],
    "given": "2026-12-15"
+  },
+  "god-mode-01-shared-harvest": {
+   "voices": [
+    "tinyvoca:nm2",
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-02-thirsty-goat": {
+   "voices": [
+    "tinyvoca:sf1",
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-22-pear-to-plate": {
+   "voices": [
+    "kokoro:bm_george",
+    "kokoro:af_bella",
+    "tinyvoca:sm3"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-51-stair-foundations": {
+   "voices": [
+    "kokoro:af_heart",
+    "tinyvoca:nm2",
+    "kokoro:bf_emma"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-48-eastern-route": {
+   "voices": [
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1",
+    "kokoro:am_michael"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-36-shared-lane": {
+   "voices": [
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george",
+    "kokoro:af_bella"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-39-linked-tanks": {
+   "voices": [
+    "tinyvoca:sm3",
+    "kokoro:af_heart",
+    "tinyvoca:nm2"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-37-clustered-rain": {
+   "voices": [
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-21-furrow": {
+   "voices": [
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-24-free-lesson": {
+   "voices": [
+    "kokoro:af_bella",
+    "tinyvoca:sm3",
+    "kokoro:af_heart"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-23-skill-four": {
+   "voices": [
+    "tinyvoca:nm2",
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-25-second-missed-meal": {
+   "voices": [
+    "tinyvoca:sf1",
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-44-mountain-carts": {
+   "voices": [
+    "kokoro:bm_george",
+    "kokoro:af_bella",
+    "tinyvoca:sm3"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-47-road-on-a-copy": {
+   "voices": [
+    "kokoro:af_heart",
+    "tinyvoca:nm2",
+    "kokoro:bf_emma"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-46-loaded-cart": {
+   "voices": [
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1",
+    "kokoro:am_michael"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-49-contour-path": {
+   "voices": [
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george",
+    "kokoro:af_bella"
+   ],
+   "given": "2026-12-15"
+  },
+  "god-mode-50-quartz-ledge": {
+   "voices": [
+    "tinyvoca:sm3",
+    "kokoro:af_heart",
+    "tinyvoca:nm2"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-45-wider-turns": {
+   "voices": [
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-07-one-elevation-model": {
+   "voices": [
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-19-resting-grass": {
+   "voices": [
+    "kokoro:af_bella",
+    "tinyvoca:sm3",
+    "kokoro:af_heart"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-38-passing-bay": {
+   "voices": [
+    "tinyvoca:nm2",
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-41-crater-overflow": {
+   "voices": [
+    "tinyvoca:sf1",
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-31-rain-on-the-divide": {
+   "voices": [
+    "kokoro:bm_george",
+    "kokoro:af_bella",
+    "tinyvoca:sm3"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-32-western-runoff": {
+   "voices": [
+    "kokoro:af_heart",
+    "tinyvoca:nm2",
+    "kokoro:bf_emma"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-43-covered-outlet": {
+   "voices": [
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1",
+    "kokoro:am_michael"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-28-blocked-gate": {
+   "voices": [
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george",
+    "kokoro:af_bella"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-42-lake-level": {
+   "voices": [
+    "tinyvoca:sm3",
+    "kokoro:af_heart",
+    "tinyvoca:nm2"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-27-three-ores": {
+   "voices": [
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-35-complete-repair": {
+   "voices": [
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-34-western-rim": {
+   "voices": [
+    "kokoro:af_bella",
+    "tinyvoca:sm3",
+    "kokoro:af_heart"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-20-where-to-sprint": {
+   "voices": [
+    "tinyvoca:nm2",
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-18-racing-decision": {
+   "voices": [
+    "tinyvoca:sf1",
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-17-blocked-well": {
+   "voices": [
+    "kokoro:bm_george",
+    "kokoro:af_bella",
+    "tinyvoca:sm3"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-16-path-or-relief": {
+   "voices": [
+    "kokoro:af_heart",
+    "tinyvoca:nm2",
+    "kokoro:bf_emma"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-30-three-districts": {
+   "voices": [
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1",
+    "kokoro:am_michael"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-29-larger-range": {
+   "voices": [
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george",
+    "kokoro:af_bella"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-33-curved-roads": {
+   "voices": [
+    "tinyvoca:sm3",
+    "kokoro:af_heart",
+    "tinyvoca:nm2"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-26-island-trails": {
+   "voices": [
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m",
+    "tinyvoca:sf1"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-06-farm-deliveries": {
+   "voices": [
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f",
+    "kokoro:bm_george"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-03-connected-island": {
+   "voices": [
+    "kokoro:af_bella",
+    "tinyvoca:sm3",
+    "kokoro:af_heart"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-13-skipped-checkpoint": {
+   "voices": [
+    "tinyvoca:nm2",
+    "kokoro:bf_emma",
+    "kitten:expr-voice-5-m"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-14-reversed-course": {
+   "voices": [
+    "tinyvoca:sf1",
+    "kokoro:am_michael",
+    "kitten:expr-voice-2-f"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-15-into-the-saddle": {
+   "voices": [
+    "kokoro:bm_george",
+    "kokoro:af_bella",
+    "tinyvoca:sm3"
+   ],
+   "given": "2026-12-16"
+  },
+  "god-mode-10-fern-returns": {
+   "voices": [
+    "kokoro:af_heart",
+    "tinyvoca:nm2",
+    "kokoro:bf_emma"
+   ],
+   "given": "2026-12-16"
   }
  }
 }

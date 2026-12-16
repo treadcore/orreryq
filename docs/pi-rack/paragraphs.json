@@ -1,0 +1,669 @@
+[
+ {
+  "after": "Paul, 16 December: \"Can you place them",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What Paul asked for",
+    "caption": "One switch, rest when hot, three more boards, and a measure of the air.",
+    "panels": [
+     {
+      "icon": "power",
+      "label": "One switch"
+     },
+     {
+      "icon": "clock",
+      "label": "Rest when hot"
+     },
+     {
+      "icon": "box",
+      "label": "Three more boards"
+     },
+     {
+      "icon": "fan",
+      "label": "Measure the air"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Two names were given too soon.**",
+  "diagrams": [
+   {
+    "kind": "timing",
+    "title": "All four started together",
+    "caption": "Four boards started between 08:13:44 and 08:14:01, so the first to answer proved nothing.",
+    "lanes": [
+     {
+      "label": "ijssel",
+      "spans": [
+       {
+        "from": 0,
+        "to": 14,
+        "state": "off",
+        "tone": "bad"
+       },
+       {
+        "from": 14,
+        "to": 40,
+        "state": "starting",
+        "tone": "good"
+       }
+      ]
+     },
+     {
+      "label": "zambezi",
+      "spans": [
+       {
+        "from": 0,
+        "to": 18,
+        "state": "off",
+        "tone": "bad"
+       },
+       {
+        "from": 18,
+        "to": 40,
+        "state": "starting",
+        "tone": "good"
+       }
+      ]
+     },
+     {
+      "label": "skagerrak",
+      "spans": [
+       {
+        "from": 0,
+        "to": 22,
+        "state": "off",
+        "tone": "bad"
+       },
+       {
+        "from": 22,
+        "to": 40,
+        "state": "starting",
+        "tone": "good"
+       }
+      ]
+     },
+     {
+      "label": "pukaki",
+      "spans": [
+       {
+        "from": 0,
+        "to": 31,
+        "state": "off",
+        "tone": "bad"
+       },
+       {
+        "from": 31,
+        "to": 40,
+        "state": "starting",
+        "tone": "good"
+       }
+      ]
+     }
+    ],
+    "ticks": [
+     {
+      "at": 0,
+      "label": "08:13:30"
+     },
+     {
+      "at": 20,
+      "label": "08:13:50"
+     },
+     {
+      "at": 40,
+      "label": "08:14:10"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The four names came out in the order",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Right to left",
+    "caption": "The names came out in the order the boards stand, from right to left.",
+    "panels": [
+     {
+      "icon": "computer",
+      "label": "2D pukaki"
+     },
+     {
+      "icon": "computer",
+      "label": "2C skagerrak"
+     },
+     {
+      "icon": "computer",
+      "label": "2B zambezi"
+     },
+     {
+      "icon": "computer",
+      "label": "2A ijssel"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What it cost.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Jobs given out again",
+    "caption": "Ten jobs were taken back and given out again: six after lost power, four after a pulled cable.",
+    "unit": "jobs",
+    "bars": [
+     {
+      "label": "lost power",
+      "value": 6
+     },
+     {
+      "label": "cable pulled",
+      "value": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The boards write their temperature",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "It was already recorded",
+    "caption": "Each board writes its temperature every five seconds, so the fan's start is in the record.",
+    "panels": [
+     {
+      "icon": "thermometer",
+      "label": "A reading"
+     },
+     {
+      "icon": "clock",
+      "label": "Every five seconds"
+     },
+     {
+      "icon": "document",
+      "label": "A file"
+     },
+     {
+      "icon": "search",
+      "label": "07:51, found later"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Each number is a median",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "What was compared",
+    "caption": "Only readings with the board half busy and up five minutes are compared.",
+    "steps": [
+     {
+      "id": "s",
+      "kind": "start",
+      "label": ""
+     },
+     {
+      "id": "n0",
+      "kind": "action",
+      "label": "take every reading"
+     },
+     {
+      "id": "n1",
+      "kind": "action",
+      "label": "keep half-busy ones"
+     },
+     {
+      "id": "n2",
+      "kind": "action",
+      "label": "take the median"
+     },
+     {
+      "id": "n3",
+      "kind": "action",
+      "label": "before minus after"
+     },
+     {
+      "id": "e",
+      "kind": "end",
+      "label": "the fall"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "n0"
+     },
+     {
+      "from": "n0",
+      "to": "n1"
+     },
+     {
+      "from": "n1",
+      "to": "n2"
+     },
+     {
+      "from": "n2",
+      "to": "n3"
+     },
+     {
+      "from": "n3",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Every board cooled, by 23",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "How far each cooled",
+    "caption": "Skagerrak cooled most and pukaki least.",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "1D yellowstone",
+      "value": 31.2
+     },
+     {
+      "label": "2A ijssel",
+      "value": 26.3
+     },
+     {
+      "label": "2B zambezi",
+      "value": 32.2
+     },
+     {
+      "label": "2C skagerrak",
+      "value": 32.7
+     },
+     {
+      "label": "2D pukaki",
+      "value": 23.4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**It ends a real problem.**",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Times at the limit, 10 to 16 December",
+    "caption": "Skagerrak reached 85 degrees sixteen times and yellowstone six.",
+    "unit": "times",
+    "bars": [
+     {
+      "label": "skagerrak",
+      "value": 16
+     },
+     {
+      "label": "yellowstone",
+      "value": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**A chip's temperature is not airflow.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What moves a sensor",
+    "caption": "A chip's reading depends on its work, its heat sink, the air's temperature and the air's speed.",
+    "panels": [
+     {
+      "icon": "cpu",
+      "label": "Its work"
+     },
+     {
+      "icon": "ram",
+      "label": "Its heat sink"
+     },
+     {
+      "icon": "thermometer",
+      "label": "The air's warmth"
+     },
+     {
+      "icon": "wave",
+      "label": "The air's speed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A Raspberry Pi that has shut itself down",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "One strip, every board",
+    "caption": "One hand switch feeds every board, so bringing back one cuts them all.",
+    "parts": [
+     {
+      "id": "h",
+      "label": "a hand"
+     },
+     {
+      "id": "s",
+      "label": "the strip"
+     },
+     {
+      "id": "a",
+      "label": "one board"
+     },
+     {
+      "id": "b",
+      "label": "all the others"
+     }
+    ],
+    "links": [
+     {
+      "from": "h",
+      "to": "s"
+     },
+     {
+      "from": "s",
+      "to": "a"
+     },
+     {
+      "from": "s",
+      "to": "b"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What is true today.**",
+  "diagrams": [
+   {
+    "kind": "state",
+    "title": "Rest needs no hand",
+    "caption": "A board rests at 85 degrees and returns at 77, with nobody at the switch.",
+    "states": [
+     {
+      "id": "w",
+      "label": "working",
+      "initial": true
+     },
+     {
+      "id": "r",
+      "label": "resting"
+     }
+    ],
+    "transitions": [
+     {
+      "from": "w",
+      "to": "r",
+      "label": "85 °C"
+     },
+     {
+      "from": "r",
+      "to": "w",
+      "label": "77 °C"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Two things need no program.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "The safe order",
+    "caption": "Shut the boards down, see them go quiet, and only then switch the strip off.",
+    "panels": [
+     {
+      "icon": "terminal",
+      "label": "Shut down"
+     },
+     {
+      "icon": "eye",
+      "label": "All quiet?"
+     },
+     {
+      "icon": "power",
+      "label": "Strip off"
+     },
+     {
+      "icon": "check",
+      "label": "Files kept"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Xinanjiang, an Acer Aspire",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What the laptop does",
+    "caption": "It turns itself off, wants its power pulled, and hangs while starting.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "Turns itself off"
+     },
+     {
+      "icon": "plug",
+      "label": "Pull its power"
+     },
+     {
+      "icon": "power",
+      "label": "Start again"
+     },
+     {
+      "icon": "cross",
+      "label": "Hangs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Why it turns off is not known",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Why no log remains",
+    "caption": "The log is kept in memory, so a loss of power erases what led to it.",
+    "panels": [
+     {
+      "icon": "document",
+      "label": "A log"
+     },
+     {
+      "icon": "ram",
+      "label": "Kept in memory"
+     },
+     {
+      "icon": "lightning",
+      "label": "Power lost"
+     },
+     {
+      "icon": "cross",
+      "label": "The log is gone"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Nasser is paused as well.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Two laptops, both paused",
+    "caption": "Nasser waits for a clean fan; xinanjiang is watched, idle, to see if it turns off.",
+    "panels": [
+     {
+      "icon": "laptop",
+      "label": "nasser"
+     },
+     {
+      "icon": "fan",
+      "label": "Clean its fan"
+     },
+     {
+      "icon": "laptop",
+      "label": "xinanjiang"
+     },
+     {
+      "icon": "eye",
+      "label": "Watched, idle"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Three more boards will fill the top row",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Each new board",
+    "caption": "A card is made, the console level is installed, and the board joins the fleet.",
+    "panels": [
+     {
+      "icon": "disk",
+      "label": "Make a card"
+     },
+     {
+      "icon": "terminal",
+      "label": "Console level"
+     },
+     {
+      "icon": "computer",
+      "label": "Slot 1A, 1B, 1C"
+     },
+     {
+      "icon": "queue",
+      "label": "Joins the queue"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**Hands first.**",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "Before a hand goes in",
+    "caption": "Boards down, strip off, plug out, and only then hands between the boards.",
+    "steps": [
+     {
+      "id": "s",
+      "kind": "start",
+      "label": ""
+     },
+     {
+      "id": "n0",
+      "kind": "action",
+      "label": "shut the boards down"
+     },
+     {
+      "id": "n1",
+      "kind": "action",
+      "label": "switch the strip off"
+     },
+     {
+      "id": "n2",
+      "kind": "action",
+      "label": "pull its plug"
+     },
+     {
+      "id": "e",
+      "kind": "end",
+      "label": "hands in"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "n0"
+     },
+     {
+      "from": "n0",
+      "to": "n1"
+     },
+     {
+      "from": "n1",
+      "to": "n2"
+     },
+     {
+      "from": "n2",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Five things are open.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "What waits",
+    "caption": "A test, two causes, a place for logs, and three installs.",
+    "panels": [
+     {
+      "icon": "fan",
+      "label": "The airflow test"
+     },
+     {
+      "icon": "search",
+      "label": "Why they turn off"
+     },
+     {
+      "icon": "box",
+      "label": "Three installs"
+     },
+     {
+      "icon": "clock",
+      "label": "Logs that last"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The morning's lesson is about evidence.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Move one thing",
+    "caption": "Move one thing, see that everything else stays still, and only then give it a name.",
+    "panels": [
+     {
+      "icon": "plug",
+      "label": "Move one thing"
+     },
+     {
+      "icon": "eye",
+      "label": "The rest is still"
+     },
+     {
+      "icon": "check",
+      "label": "Then name it"
+     }
+    ]
+   }
+  ]
+ }
+]
