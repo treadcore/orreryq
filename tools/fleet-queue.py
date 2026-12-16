@@ -1219,13 +1219,13 @@ def lane(q, host, alive):
             say("unreachable")
             def waiting():
                 r = next((h for h in q.config()["hosts"] if h["name"] == name), None)
-                return r is not None and not r.get("paused")
+                return not q.flag("SHUTDOWN") and r is not None and not r.get("paused")
             while alive.is_set() and not q.flag("STOP_NOW") and waiting() and not reachable(host):
                 for _ in range(20):
                     if not alive.is_set() or q.flag("STOP_NOW") or not waiting():
                         break
                     time.sleep(3)
-            if waiting():
+            if alive.is_set() and not q.flag("STOP_NOW") and waiting():
                 q.event("host back", host=name)
                 # A machine back from dark may be back from a boot: read it soon.
                 q.boots_at = q.boots_at or now() + 20
@@ -1294,6 +1294,10 @@ def power_off(q, host, say):
     if not reachable(host):
         q.event("powered off", host=name, detail="already unreachable")
         say("off")
+        return
+    # A report may take half an hour. Resume can cancel shutdown during it.
+    if not q.flag("SHUTDOWN"):
+        q.event("poweroff cancelled", host=name)
         return
     # The connection drops as the machine goes down: ssh's 255 is expected.
     try:
@@ -2728,6 +2732,11 @@ def restart_when_done(q):
             q.event("files kept", host=name, files=sorted(got["kept"]), copied=got["copied"])
             boot = boot_id(main)
             if boot is None:
+                # No reboot sent. Do not repeat the backup forever while every
+                # other machine in restart-all is paused behind this one.
+                end_restart(q, name)
+                q.event("machine not restarted", host=name, why="boot id unavailable")
+                wrong(name, r, "%s was not restarted: could not read its boot id" % name)
                 continue
             if not mark_restart(q, name, stage="sent", boot=boot, sent=now(), kept=got["kept"]):
                 continue
@@ -2943,11 +2952,20 @@ def autostart(q):
     ensure(q)
 
 
+def check_restart(q):
+    if q.flag("SHUTDOWN") or q.flag("STOP_NOW"):
+        sys.exit("Restart blocked while stopping or shutting down. Press Resume first.")
+
+
 def resume(q):
-    for f in ("STOP_ADDING",) + (() if keeper_alive(q) else ("STOP_NOW", "SHUTDOWN")):
+    # A live keeper can be draining for hours. Its main loop recreates
+    # exited lanes once SHUTDOWN clears. STOP_NOW, however, ends the keeper.
+    if keeper_alive(q) and q.flag("STOP_NOW"):
+        sys.exit("The keeper is stopping. Press Resume when it has exited.")
+    for f in ("STOP_ADDING", "SHUTDOWN", "STOP_NOW"):
         try:
             os.remove(q.p(f))
-        except OSError:
+        except FileNotFoundError:
             pass
     q.event("resume")
     ensure(q)
@@ -3084,6 +3102,7 @@ def machine(q, name, how, at_once=False, every=False):
             "; %d queued job(s) pinned to it moved" % n if n else ""))
         return
     if how == "restart":
+        check_restart(q)
         main = next((h for h in ls if h["name"] == name), None)
         if not main or not main.get("reboot"):
             sys.exit("%s has no restart rule: apply \"Let the fleet power it off and restart it\" on Machines, "
@@ -3326,6 +3345,7 @@ def main(argv):
             for f in fl:
                 print("%s %s %-10s %s%s" % (f["id"], f["t"], f["kind"], f["text"], "  (acknowledged by %s)" % f["ack"]["by"] if f.get("ack") else ""))
     elif cmd == "restart-all":
+        check_restart(q)
         # FINISH ALL, THEN REBOOT (Paul, 15 November: "lets organize future finish all then reboot. or
         # finish all then shutdown"): Restart pressed for every machine that has the rule, all at once;
         # each reboots after its own jobs in hand, one machine away at a time, and is as it was when it

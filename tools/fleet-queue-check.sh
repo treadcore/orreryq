@@ -39,6 +39,21 @@ q resume >/dev/null
 wait_for idle lane a
 [ ! -e "$Q/STOP_ADDING" ] && echo "ok  resume takes the drain off, or the keeper would end at once"
 
+# Hold shutdown open with one real job. No restart may silently pause
+# the fleet while the keeper ignores restart requests.
+job drain k1 "sleep 60"
+wait_for running where drain
+q shutdown-now
+if q restart-all; then exit 1; fi
+if q machine a restart; then exit 1; fi
+HEARTH_OUTSIDE_URL="file://$Q/config.json" python3 "$T/hearth.py" "$Q" mode full
+test ! -e "$Q/SHUTDOWN"
+test ! -e "$Q/STOP_ADDING"
+q stop-job drain
+wait_for stopped where drain
+wait_for idle lane a
+wait_for idle lane b
+
 q machine a pause >/dev/null; wait_for paused lane a
 job j1 k1 "sleep 60"
 wait_for running where j1

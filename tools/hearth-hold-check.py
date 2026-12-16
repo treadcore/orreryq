@@ -267,7 +267,7 @@ def full(ms, lanes, orders=None, dry=False, wol=WOL):
     os.makedirs(os.path.join(q, "lanes"))
     json.dump({"hosts": [{"name": n, "target": "user@" + n} for n in WATTS]}, open(os.path.join(q, "config.json"), "w"))
     for lane, before in lanes.items():
-        json.dump({"host": lane, "state": "paused", "since": t - 600 - before}, open(os.path.join(q, "lanes", lane + ".json"), "w"))
+        json.dump({"host": lane, "state": "unreachable" if before is None else "paused", "since": t - 600 - (before or 0)}, open(os.path.join(q, "lanes", lane + ".json"), "w"))
     if orders:
         json.dump({n: dict(o, t=t - o.pop("ago")) for n, o in orders.items()}, open(H.hp(q, "power.json"), "w"))
     plan, said = {"temp_c": 25.5}, []
@@ -276,6 +276,10 @@ def full(ms, lanes, orders=None, dry=False, wol=WOL):
     shutil.rmtree(q)
     return told, plan, said
 
+
+told, plan, said = full(fleet(), {"bosporus": None})
+claim(("power", "bosporus", "on") in told and "bosporus" not in plan["full"]["running"],
+      "an unreachable machine still in the queue needs a wake and does not count as working", told)
 
 ms = fleet(paused=("columbia", "whitewolf-cuda", "boburner"), bench=("calber",), off=("bosporus", "jaguaribe"))
 ms["mac"] = {"name": "mac", "cpu": [{"name": "mac", "caps": ["own"], "paused": True}], "card": [], "bench": False, "target": "-", "special": "",
@@ -296,7 +300,7 @@ claim(told == [("queue", "machine", "whitewolf", "resume"), ("queue", "machine",
       "the queue's resume of a machine resumes its card too: a card lane a person paused after full tilt began is paused again", told)
 
 told, plan, said = full(fleet(), {})
-claim(told == [] and any("everything that can compute is computing" in w for w in said), "with everything working, a pass does nothing", (told, said))
+claim(told == [] and not plan["full"]["running"], "idle lanes need no changes and do not count as computing", (told, said))
 
 told, plan, said = full(fleet(off=("bosporus",), bench=()), {}, orders={"bosporus": {"what": "on", "ago": 120}})
 claim(told == [], "a machine whose packet went two minutes ago is not sent another", told)

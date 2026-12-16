@@ -1052,7 +1052,11 @@ def full_tilt(q, st, t, ms, plan, said, dry):
         if name == "mac" or m["target"] == "-":
             continue
         lanes = m["cpu"] + m["card"]
-        if not m["bench"]:
+        # Queue membership survives shutdown. An unreachable lane still needs a wake.
+        offline = (not m["bench"] and not m["in_hand"] and not m["special"]
+                   and not any(h.get("paused") or h.get("leaving") for h in lanes)
+                   and lane_since(q, name)[1] in ("unreachable", "off"))
+        if not m["bench"] and not offline:
             if m["special"] == "restarting":
                 left.append("%s is restarting: left to finish that" % name)
                 continue
@@ -1062,7 +1066,8 @@ def full_tilt(q, st, t, ms, plan, said, dry):
             for lane in sorted(later):
                 left.append("%s was paused by a person after full tilt began: left paused" % lane)
             if not back:
-                running.append(name)
+                if m["in_hand"]:
+                    running.append(name)
                 continue
             # The queue's resume of a machine's first lane resumes all its lanes (and takes back a Finish
             # that would have powered it off): a lane paused after full tilt began is paused again after it.
@@ -1074,7 +1079,8 @@ def full_tilt(q, st, t, ms, plan, said, dry):
             else:
                 for lane in back:
                     act("%s works again" % lane, lambda lane=lane: run_queue(q, "machine", lane, "resume"))
-            running.append(name)
+            if m["in_hand"]:
+                running.append(name)
             continue
         # On the bench, or read and not in the queue.
         since_l, state_l = lane_since(q, name)
@@ -1083,9 +1089,8 @@ def full_tilt(q, st, t, ms, plan, said, dry):
             continue
         if not where(q, name)[0]:
             continue                      # read by the telemetry, and no machine of this queue
-        if m["fresh"]:
+        if not offline and m["fresh"]:
             act("%s is on and was not in the queue: it is put in it" % name, lambda: run_queue(q, "machine", name, "add"))
-            running.append(name)
             continue
         rec, o = mine.get(name) or {}, orders.get(name) or {}
         if o.get("what") == "on" and not o.get("done") and t - o.get("t", 0) < setting(st, "wake_wait"):
@@ -1104,18 +1109,18 @@ def full_tilt(q, st, t, ms, plan, said, dry):
             act("%s is woken, and computes when it answers%s" % (name, " (it took %s last time)" % ago(rec["boot_s"]) if rec.get("boot_s") else ""), wake)
             waking.append(name)
         else:
-            left.append("%s is off and not known to wake by the packet: SWITCH IT ON, and full tilt puts it to work" % name)
+            left.append("%s is unreachable and has no enabled packet wake. Check its connection or SWITCH IT ON if off" % name)
 
     plan["full"] = {"from": since, "did": done, "left": left, "running": running, "waking": waking, "before": st.get("before_full")}
     plan["why_not"] = ""
-    head = "FULL TILT since %s: every machine computes and the room is not held (it reads %s); %d machine(s) in the queue and working%s" % (
+    head = "FULL TILT since %s: the room is not held (it reads %s); %d machine(s) with jobs in hand%s" % (
         time.strftime("%H:%M", time.localtime(since)),
         "%.1f C, %.1f F" % (plan["temp_c"], f_of(plan["temp_c"])) if plan.get("temp_c") is not None else "nothing fresh",
         len(running), ", %d being woken" % len(waking) if waking else "")
     said.append(head)
     said.extend("    " + w for w in done + left)
     if not done:
-        said.append("    nothing to do this pass: everything that can compute is computing")
+        said.append("    no changes this pass")
     if not dry:
         stamp = time.strftime("%H:%M:%S", time.localtime(t))
         with open(hp(q, "hold.log"), "a") as f:
@@ -1480,6 +1485,11 @@ def main(argv):
         save(q, "state.json", st)
         print("the target is %.1f C (%.1f F)" % (c, f_of(c)))
     elif cmd == "mode" and len(a) == 1 and a[0] in MODES:
+        # Only an explicit button press may reverse a shutdown, never a scheduled step.
+        if a[0] == "full" and any(os.path.exists(os.path.join(q, f)) for f in ("SHUTDOWN", "STOP_NOW", "STOP_ADDING")):
+            ok, msg = run_queue(q, "resume")
+            if not ok:
+                sys.exit("Full tilt could not resume the queue: " + msg)
         if a[0] != st["mode"]:
             # A change of mode begins the law again where the fleet is: no integral carried from a
             # time nothing was done on it.
@@ -1501,7 +1511,7 @@ def main(argv):
                 print(w)
         print({"off": "off: step reads nothing and does nothing",
                "advise": "advise: step computes and says, and changes nothing",
-               "full": "full: full tilt. Every machine computes: lanes paused before now work again, machines on the bench that answer "
+               "full": "full: full tilt. Lanes paused before now work again, machines on the bench that answer "
                        "are put in the queue, and the ones known to wake by the packet are woken. Nothing is shed and the room is not "
                        "held; each machine's own CPU and card limits still stand. Leave it with the mode it came from: %s" % st.get("before_full", "act"),
                "act": "act: step does at most one rung a pass, through the queue's own commands%s" % (
