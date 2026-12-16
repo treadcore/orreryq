@@ -143,6 +143,8 @@ pub struct State {
     /// Restart the keeper was pressed once: the next press does it (it runs
     /// the running jobs again).
     pub arm_restart: bool,
+    /// Restart every machine was pressed once: the next press does it.
+    pub arm_restart_all: bool,
     /// A page to open in the browser: a commit, clicked on the Commits page.
     pub open: Option<String>,
     /// The Commits page's first row.
@@ -1302,7 +1304,7 @@ pub fn roster_lamp(ui: &Ui, r: &Roster) -> (Rgb, Light) {
     let t = ui.t;
     match r.state.as_str() {
         "running" => (t.up, Light::Full),
-        "stopping" | "leaving" | "restarting" | "restarting after its job" => (t.warn, Light::Half),
+        "stopping" | "leaving" | "restarting" | "restarting after its job" | "saving before its restart" | "back, waiting for its card" => (t.warn, Light::Half),
         "paused" => (t.warn, Light::Hollow),
         "cooling" => (t.warn, Light::Half),
         "cannot be reached" => (t.alarm, Light::Hollow),
@@ -1344,9 +1346,12 @@ pub fn roster_line(r: &Roster) -> String {
         "stopping" => format!("Paused, finishing: {}", doing),
         "leaving" if r.jobs.is_empty() => "Leaving: out of the queue at the keeper's next beat".to_string(),
         "leaving" => format!("Finishing, then out of the queue: {}", doing),
-        "restarting after its job" if r.jobs.is_empty() => "Restarting: the reboot goes at the keeper's next beat".to_string(),
+        "restarting after its job" if r.jobs.is_empty() => "Restarting: its turn is next, one machine away at a time".to_string(),
+        "saving before its restart" => "Restarting: the files it alone holds are copied here and compared first".to_string(),
+        "back, waiting for its card" if r.jobs.is_empty() => "Back from its restart: its card's lane waits until the card answers".to_string(),
+        "back, waiting for its card" => format!("Back from its restart, its card waited for: {}", doing),
         "restarting after its job" => format!("Restarting after its job in hand: {}", doing),
-        "restarting" => "Restarting: rebooted; takes work again when it answers".to_string(),
+        "restarting" => "Restarting: rebooted; as it was when it answers".to_string(),
         "paused" => "Paused: takes nothing until Resume".to_string(),
         "cooling" if r.jobs.is_empty() => format!("Cooling: takes nothing new until it reads cool{}", temps_line(r).map(|s| format!(" ({})", s)).unwrap_or_default()),
         "cooling" => format!("Cooling, finishing: {}", doing),
@@ -1438,7 +1443,7 @@ fn draw_roster(ui: &mut Ui, at: Rect, q: &Queue, m: &Model, st: &mut State) {
     }
     if y + 3 * lh < at.bottom() {
         ui.label_in(at.x, y + 4, at.w, "Pause: the job in hand finishes, nothing new starts. Finish, then out: the same, then it leaves the queue (an island keeps its segment).", &F8X13, t.dim);
-        ui.label_in(at.x, y + 6 + lh, at.w, "Restart: the same, then it reboots and takes work again when it answers; on a machine with the restart rule (Machines: Let the fleet power it off and restart it).", &F8X13, t.dim);
+        ui.label_in(at.x, y + 6 + lh, at.w, "Restart: the same, then the files it alone holds are saved here, it reboots, and is as it was when it answers; on a machine with the restart rule (Machines: Let the fleet power it off and restart it).", &F8X13, t.dim);
         ui.label_in(at.x, y + 8 + 2 * lh, at.w, "Stop now: the job goes back on the queue, its progress thrown away. Remove: the same, and out at once. Projects: chapter 2.", &F8X13, t.dim);
     }
 }
@@ -2060,6 +2065,20 @@ fn draw_keeper_page(ui: &mut Ui, at: Rect, q: &Queue, st: &mut State) {
     by += 32;
     let cost = if oldest.is_empty() { String::new() } else { format!(" The oldest is {}.", oldest) };
     note(ui, &mut by, &format!("Restart on the code on disk: the jobs running carry on, handed over to the new keeper; a lane still delivering or fetching after 90 seconds is cut off, and its job runs again.{} On new code it restarts by itself once no lane is delivering or fetching.", cost));
+    // RESTART EVERY MACHINE (Paul, 15 December: "can we program that into orrery, and the fleet
+    // manager, restart after job done"): asked twice, as each machine's own Restart is.
+    let able = q.roster.iter().filter(|r| r.joined && r.can_restart && !r.restarting).count();
+    if able > 0 {
+        let label = if st.arm_restart_all { format!("Press again: restart {} machines", able) } else { "Restart every machine".into() };
+        if ui.button(rect(bx, by, bw, 26), &label, true) {
+            if st.arm_restart_all {
+                st.ctl = Some("restart-all".into());
+            }
+            st.arm_restart_all = !st.arm_restart_all;
+        }
+        by += 32;
+        note(ui, &mut by, "Each after its jobs in hand, one machine away at a time. What a machine alone holds is copied here and compared first, so no progress is lost; if one does not come back right, the rest are not sent.");
+    }
 }
 
 /// The Commits page: the line the fleet builds, newest first -- when, which,
@@ -3189,7 +3208,11 @@ mod tests {
         let busy = Roster { state: "leaving".to_string(), leaving: true, jobs: vec![("crucible".to_string(), "segment 3342".to_string(), 60)], ..Roster::default() };
         assert!(roster_line(&busy).starts_with("Finishing, then out"));
         let rebooting = Roster { state: "restarting".to_string(), restarting: true, can_restart: true, ..Roster::default() };
-        assert_eq!(roster_line(&rebooting), "Restarting: rebooted; takes work again when it answers");
+        assert_eq!(roster_line(&rebooting), "Restarting: rebooted; as it was when it answers");
+        let saving = Roster { state: "saving before its restart".to_string(), restarting: true, ..Roster::default() };
+        assert!(roster_line(&saving).contains("copied here and compared first"));
+        let card = Roster { state: "back, waiting for its card".to_string(), restarting: true, ..Roster::default() };
+        assert!(roster_line(&card).contains("waits until the card answers"));
         let after = Roster { state: "restarting after its job".to_string(), restarting: true, jobs: vec![("weights".to_string(), "read on".to_string(), 30)], ..Roster::default() };
         assert!(roster_line(&after).starts_with("Restarting after its job in hand: weights: read on"));
         assert!(roster_line(&r("no keeper", false)).contains("Resume the queue"));

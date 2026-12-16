@@ -64,8 +64,9 @@ a keeper that keeps it all running, and two ways to stop.
     tools/fleet-queue.py DIR health         is it running as it should: the keeper, its code,
                                              its planning and syncing, the lanes, the jobs waiting
     tools/fleet-queue.py DIR restart-all     finish all, then reboot: every machine with the restart
-                                             rule restarts after its jobs in hand and takes work again
-                                             when it is back; the queue runs throughout
+                                             rule restarts after its jobs in hand, one away at a time,
+                                             the files it alone holds copied here first ("keep"), and
+                                             is as it was when it is back; the queue runs throughout
     tools/fleet-queue.py DIR auto-restart on|off
                                              a machine whose update waits for a boot is restarted by
                                              the keeper after its job in hand, one machine at a time
@@ -82,6 +83,9 @@ DIR/config.json says who works and who plans:
                {"name": "mac", "target": "-", "caps": ["cpu"], "nice": 19}],
      "planner": "python3 -I /path/to/project/scripts/fleet-plan.py DIR",
      "low_water": 6, "poll_s": 10, "max_failures_in_a_row": 5, "sync_s": 1800}
+
+"keep" names files a machine alone holds, as patterns from its $HOME ("fleet/q/*/island.state"): before
+a restart they are copied to DIR/keep/MACHINE/ and compared, and after it read again (save_files).
 
 A host may also say how it powers off for shutdown-now ("poweroff": "doas -n
 /sbin/poweroff"); one that does not is left running and the report says so.
@@ -965,7 +969,9 @@ def rehome(q, cfg):
     lane that fits; one that cannot move (a promotion wants the Mac's checkout and its push) is
     flagged once, with the way out. Nothing running is touched: that is the lane's job in hand."""
     active = {h["name"] for h in cfg["hosts"] if not h.get("paused")}
-    resting = hold_rests(q, cfg)
+    # And one restarting comes back: its jobs wait for it, unflagged (15 December, ten flags in a minute).
+    resting = set(hold_rests(q, cfg)) | {l["name"] for h in cfg["hosts"] if h.get("restarting") and not h["restarting"].get("flagged")
+                                         for l in lanes_of(cfg, h["name"])}
     moved = 0
     stranded, rested = set(), set()
     for j in q.jobs_in("queue"):
@@ -2308,7 +2314,8 @@ def roster(q, cfg, pid):
         restarting = next((x["restarting"] for x in ls if x.get("restarting")), None)
         word = ("not in the queue" if not ls else
                 "leaving" if leaving else
-                ("restarting" if restarting.get("stage") == "sent" else "restarting after its job") if restarting else
+                {"finishing": "restarting after its job", "saving": "saving before its restart",
+                 "card": "back, waiting for its card"}.get(restarting.get("stage"), "restarting") if restarting else
                 "stopping" if paused and jobs else
                 "paused" if paused else
                 "no keeper" if not pid else
@@ -2499,26 +2506,232 @@ def boot_id(host):
     return out if r.returncode == 0 and out else None
 
 
+def lanes_of(cfg, name):
+    return [h for h in cfg["hosts"] if name in (h["name"], h.get("lane_of"))]
+
+
+def press_restart(cfg, name, **more):
+    """Restart's mark on a machine: its lanes take nothing new. The lanes paused already are written
+    down ("was"), and are paused still when it is back: a lane the heat hold or a person had resting
+    is not set to work by a restart."""
+    ls = lanes_of(cfg, name)
+    main = next(h for h in ls if h["name"] == name)
+    before = main.get("restarting") or {}
+    was = before["was"] if "was" in before else [h["name"] for h in ls if h.get("paused")]
+    for h in ls:
+        h["paused"] = True
+        h.pop("leaving", None)
+    main["restarting"] = dict({"stage": "finishing", "since": time.strftime("%Y-%m-%dT%H:%M:%S"), "was": was}, **more)
+
+
+def mark_restart(q, name, **kw):
+    """The restart's stage, written on the config as it is now: a button pressed while a machine was
+    being read is not written over. False if the restart was called off meanwhile."""
+    cfg = q.config()
+    main = next((h for h in cfg["hosts"] if h["name"] == name), None)
+    if not main or not main.get("restarting"):
+        return False
+    main["restarting"].update(kw)
+    save_config(q, cfg)
+    return True
+
+
+def end_restart(q, name, hold=(), done=True):
+    """Its lanes take work again, but those paused before the restart and those in `hold`; and the
+    restart is over, unless `done` is False (the CPU lanes working while the card is waited for)."""
+    cfg = q.config()
+    ls = lanes_of(cfg, name)
+    main = next((h for h in ls if h["name"] == name), None)
+    if not main or not main.get("restarting"):
+        return
+    for h in ls:
+        if h["name"] not in main["restarting"].get("was", ()) and h["name"] not in hold:
+            h.pop("paused", None)
+    if done:
+        main.pop("restarting", None)
+    save_config(q, cfg)
+
+
+def call_off_restarts(q, name):
+    """A machine of a `restart-all` did not come back right: those not sent yet go back to work, so
+    one bad kernel does not take the fleet with it. Their names."""
+    off = [h["name"] for h in q.config()["hosts"] if h["name"] != name
+           and (h.get("restarting") or {}).get("all") and h["restarting"].get("stage") == "finishing"]
+    for n in off:
+        end_restart(q, n)
+        q.event("restart called off", host=n, why="%s did not come back right" % name)
+    return off
+
+
+# THE FILES A MACHINE ALONE HOLDS (Paul, 15 December: "is there a way to ensure that even if it does
+# not come back up, the files are synced?"). A job's results come home as it ends, but a GPU island's
+# progress (island.state, 150 to 200 MB) is on its own machine and nowhere else. "keep" in config.json,
+# or in a host, names such files as patterns from the machine's $HOME. Before its reboot a machine's
+# disks are flushed (sync), each file is copied to QUEUE/keep/MACHINE/ and the two sha256 compared; a
+# copy that fails stops the reboot. After it they are read again, and one that changed while nothing
+# ran is put back from the copy, the changed one kept beside it as .bad-TIME.
+KEEP_OK = re.compile(r"[\w*?][\w./*?-]*")
+_aside = {}
+
+
+def aside(key, work):
+    """`work` in a thread of its own, once a key: the keeper's beat does not wait on a copy. None
+    while it runs, then what it gave; what it raised is its failure, in words."""
+    if key not in _aside:
+        _aside[key] = box = {}
+
+        def run():
+            try:
+                box["out"] = work()
+            except Exception as e:  # a copy that failed is an answer, not the keeper's end
+                box["out"] = {"why": (str(e) or repr(e))[:300]}
+        threading.Thread(target=run, daemon=True).start()
+    if "out" not in _aside[key]:
+        return None
+    return _aside.pop(key)["out"]
+
+
+def on_machine(host, script, timeout):
+    """One short script on the machine, over a connection of its own."""
+    argv = ["bash", "-c", script] if host["target"] == "-" else HEAT_SSH + ["-n", host["target"], "bash -c " + shlex.quote(script)]
+    return subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+
+
+def sha_here(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def sums_there(host, pats):
+    """{path: sha256} of the files `pats` name on the machine, its disks flushed first."""
+    for p in pats:
+        if not KEEP_OK.fullmatch(p) or ".." in p:
+            raise RuntimeError("keep: %r is not a pattern from $HOME" % p)
+    r = on_machine(host, 'cd && sync || exit 1; for f in %s; do if [ -f "$f" ]; then '
+                         '{ sha256sum "$f" 2>/dev/null || shasum -a 256 "$f"; } || exit 1; fi; done; echo flushed' % (" ".join(pats) or '""'), 900)
+    lines = r.stdout.splitlines()
+    if r.returncode or not lines or lines[-1] != "flushed":
+        raise RuntimeError("its files could not be read: %s" % ((r.stderr.strip().splitlines() or ["no answer"])[-1]))
+    sums = {}
+    for line in lines[:-1]:
+        sha, path = line.split(None, 1)
+        path = path.lstrip("*")
+        if path.startswith("/") or ".." in path.split("/"):
+            raise RuntimeError("keep: it named %r, which is not under $HOME" % path)
+        sums[path] = sha
+    return sums
+
+
+def carry(host, there, here, home):
+    """One file between the machine and here: home when `home`, else back to the machine."""
+    if host["target"] == "-":
+        far = os.path.join(os.path.expanduser("~"), there)
+        argv = ["cp", far, here] if home else ["cp", here, far]
+    else:
+        far = "%s:%s" % (host["target"], there)
+        argv = ["scp", "-q"] + HEAT_SSH[1:] + ([far, here] if home else [here, far])
+    r = subprocess.run(argv, capture_output=True, text=True, timeout=1800)
+    if r.returncode:
+        raise RuntimeError("%s was not copied: %s" % (there, (r.stderr.strip().splitlines() or ["no reason given"])[-1]))
+
+
+def save_files(q, main, pats):
+    """The machine's own files brought home, each compared; {"kept": {path: sha}, "copied": n}."""
+    sums, copied = sums_there(main, pats), 0
+    for path, sha in sums.items():
+        dst = q.p("keep", main["name"], path)
+        if os.path.exists(dst) and sha_here(dst) == sha:
+            continue
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        carry(main, path, dst + ".new", True)
+        if sha_here(dst + ".new") != sha:
+            raise RuntimeError("%s came home different from the machine's" % path)
+        fd = os.open(dst + ".new", os.O_RDONLY)
+        os.fsync(fd)
+        os.close(fd)
+        os.replace(dst + ".new", dst)
+        copied += 1
+    return {"kept": sums, "copied": copied}
+
+
+def check_files(q, main, kept):
+    """After the boot: each kept file as it was, or put back from its copy; {"restored": [path]}."""
+    if not kept:
+        return {"restored": []}
+    sums, restored = sums_there(main, sorted(kept)), []
+    for path, sha in kept.items():
+        if sums.get(path) == sha:
+            continue
+        carry(main, path + ".back", q.p("keep", main["name"], path), False)
+        f = shlex.quote(path)
+        r = on_machine(main, "cd && { sha256sum %s.back 2>/dev/null || shasum -a 256 %s.back; } | grep -q ^%s && "
+                             "{ [ ! -e %s ] || mv %s %s.bad-%s; } && mv %s.back %s && sync"
+                       % (f, f, sha, f, f, f, time.strftime("%Y%m%d-%H%M%S"), f, f), 900)
+        if r.returncode:
+            raise RuntimeError("%s changed over the restart, and its copy could not be put back" % path)
+        restored.append(path)
+    return {"restored": restored}
+
+
+def card_answers(host):
+    """Whether the machine's card takes work: its driver loaded, and the same as its tools'."""
+    try:
+        r = on_machine(host, host.get("card_cmd") or "nvidia-smi -L", 20)
+    except (subprocess.TimeoutExpired, OSError):
+        return False
+    return r.returncode == 0 and "GPU" in r.stdout
+
+
 def restart_when_done(q):
-    """Each restarting machine, a step at each beat (at most one ssh a machine a half minute)."""
+    """Each restarting machine, a step at each beat (at most one ssh a machine a half minute):
+      finishing  its jobs in hand end; then it waits for the machine before it, if one is away
+      saving     its disks flushed, the files it alone holds copied home and compared (save_files)
+      sent       the reboot sent; another boot id is waited for
+      checking   those files read again, and put back if one changed (check_files)
+      card       its CPU lanes work; its card's lanes wait until the card answers, because a new
+                 kernel may build the driver first (saskatchewan) and a segment would fail meanwhile
+    ONE MACHINE IS AWAY AT A TIME. One that does not come back right is flagged, and stops those of
+    a `restart-all` that were not sent yet."""
     cfg = q.config()
     mains = [h for h in cfg["hosts"] if h.get("restarting") and not h.get("lane_of")]
     if not mains:
         return
     busy = {os.path.basename(os.path.dirname(j["_file"])) for j in q.jobs_in("running")}
-    changed = False
+    wait_s = cfg.get("restart_wait_s", RESTART_WAIT_S)
+    away = any(h["restarting"].get("stage") != "finishing" and not h["restarting"].get("flagged") for h in mains)
+
+    def wrong(name, r, text):
+        off = call_off_restarts(q, name) if r.get("all") else []
+        q.notice("restart", text + ("; not restarted after it: %s" % ", ".join(off) if off else ""),
+                 key="restart:%s:%s:%s" % (name, r.get("since"), r.get("stage")))
+
     for main in mains:
         name, r = main["name"], main["restarting"]
-        ls = [h for h in cfg["hosts"] if name in (h["name"], h.get("lane_of"))]
-        if now() - _restart_read.get(name, 0) < cfg.get("restart_poll_s", 30):
-            continue
-        if r.get("stage") == "finishing":
-            if any(h["name"] in busy for h in ls):
+        ls = lanes_of(cfg, name)
+        stage, key = r.get("stage"), (name, r.get("stage"), r.get("since"))
+        if stage == "finishing":
+            if not away and not any(h["name"] in busy for h in ls):
+                away = mark_restart(q, name, stage="saving")
+        elif stage == "saving":
+            got = aside(key, lambda m=main: save_files(q, m, m.get("keep", cfg.get("keep", []))))
+            if got is None:
                 continue
-            _restart_read[name] = now()
+            if got.get("why"):
+                end_restart(q, name)
+                q.event("machine not restarted", host=name, why=got["why"])
+                q.notice("restart", "%s was NOT restarted, and works on: what it alone holds could not be saved first (%s)"
+                         % (name, got["why"]), key="restart:%s:%s" % (name, r.get("since")))
+                continue
+            q.event("files kept", host=name, files=sorted(got["kept"]), copied=got["copied"])
             boot = boot_id(main)
             if boot is None:
                 continue
+            if not mark_restart(q, name, stage="sent", boot=boot, sent=now(), kept=got["kept"]):
+                continue
+            _restart_read[name] = now()
             cmd = main.get("reboot")
             if main["target"] == "-":
                 argv = ["bash", "-c", "nohup sh -c 'sleep 2; %s' >/dev/null 2>&1 &" % cmd]
@@ -2528,26 +2741,50 @@ def restart_when_done(q):
                 subprocess.run(argv, capture_output=True, text=True, timeout=30)
             except (subprocess.TimeoutExpired, OSError):
                 pass  # the connection may hang as it goes down; the boot id says whether it went
-            r.update(stage="sent", boot=boot, sent=now())
-            changed = True
             q.event("machine rebooting", host=name)
-        elif r.get("stage") == "sent":
+        elif stage == "sent":
+            if now() - _restart_read.get(name, 0) < cfg.get("restart_poll_s", 30):
+                continue
             _restart_read[name] = now()
             boot = boot_id(main)
             if boot and boot != r.get("boot"):
-                for h in ls:
-                    h.pop("paused", None)
-                main.pop("restarting", None)
-                changed = True
-                q.event("machine back from restart", host=name, seconds=int(now() - r.get("sent", now())))
-                q.boots_at = q.boots_at or now() + 20
-            elif now() - r.get("sent", now()) > RESTART_WAIT_S and not r.get("flagged"):
-                r["flagged"] = True
-                changed = True
-                q.notice("restart", "%s did not come back from its restart in %d minutes: it stays paused; Resume takes it back"
-                         % (name, RESTART_WAIT_S // 60), key="restart:%s:%s" % (name, r.get("sent")))
-    if changed:
-        save_config(q, cfg)
+                if mark_restart(q, name, stage="checking", back=now(), flagged=False):
+                    q.event("machine back from restart", host=name, seconds=int(now() - r.get("sent", now())))
+                    q.boots_at = q.boots_at or now() + 20
+            elif now() - r.get("sent", now()) > wait_s and not r.get("flagged"):
+                mark_restart(q, name, flagged=True)
+                wrong(name, r, "%s did not come back from its restart in %d minutes: it stays paused; Resume takes it back. "
+                      "What it alone held is in %s" % (name, wait_s // 60, q.p("keep", name)))
+        elif stage == "checking":
+            got = aside(key, lambda m=main, k=r.get("kept"): check_files(q, m, k))
+            if got is None:
+                continue
+            cards = [h["name"] for h in ls if "cuda" in h.get("caps", [])]
+            if got.get("why"):
+                end_restart(q, name, hold=cards)
+                wrong(name, r, "%s is back, but its files are not as they were (%s): its card's lane stays paused. The copies are in %s"
+                      % (name, got["why"], q.p("keep", name)))
+                continue
+            if got["restored"]:
+                q.event("files put back", host=name, files=got["restored"])
+                q.notice("restart", "%s lost %s over its restart; put back from the copy made before it"
+                         % (name, ", ".join(got["restored"])), key="restored:%s:%s" % (name, r.get("since")))
+            waits = [c for c in cards if c not in r.get("was", ())]
+            end_restart(q, name, hold=waits, done=not waits)
+            if waits:
+                mark_restart(q, name, stage="card")
+        elif stage == "card":
+            if now() - _restart_read.get(name, 0) < cfg.get("restart_poll_s", 30):
+                continue
+            _restart_read[name] = now()
+            if card_answers(main):
+                q.event("card answers", host=name, seconds=int(now() - r.get("back", now())))
+                end_restart(q, name)
+            elif now() - r.get("back", now()) > wait_s:
+                cards = [h["name"] for h in ls if "cuda" in h.get("caps", [])]
+                end_restart(q, name, hold=cards)
+                wrong(name, r, "%s is back, but its card has not answered in %d minutes: its CPU lanes work and its card's lane stays paused"
+                      % (name, wait_s // 60))
 
 
 def auto_restart(q):
@@ -2641,9 +2878,7 @@ def auto_restart(q):
                  and now() - lane_file(q, h["name"]).get("since", now()) < cfg.get("auto_restart_cuda_s", 1500)]
         if young:
             continue
-        for h in ls:
-            h["paused"] = True
-        main["restarting"] = {"stage": "finishing", "since": time.strftime("%Y-%m-%dT%H:%M:%S"), "auto": why}
+        press_restart(cfg, m, auto=why)
         save_config(q, cfg)
         record[m] = {"why": why, "t": now(), "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
         record["_last"] = m
@@ -2750,7 +2985,7 @@ def never_answered(q, name, ls):
                 name, ", ".join(sorted(targets)), heard, name, name))
 
 
-def machine(q, name, how, at_once=False):
+def machine(q, name, how, at_once=False, every=False):
     cfg = q.config()
     mine = lambda h: name in (h["name"], h.get("lane_of"))
     ls = [h for h in cfg["hosts"] if mine(h)]
@@ -2854,15 +3089,14 @@ def machine(q, name, how, at_once=False):
             sys.exit("%s has no restart rule: apply \"Let the fleet power it off and restart it\" on Machines, "
                      "then Probe it" % name)
         names = {h["name"] for h in ls}
-        for h in ls:
-            h["paused"] = True
-            h.pop("leaving", None)
-        main["restarting"] = {"stage": "finishing", "since": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        if (main.get("restarting") or {}).get("stage", "finishing") != "finishing":
+            sys.exit("%s is restarting already" % name)
+        press_restart(cfg, name, **({"all": True} if every else {}))
         save_config(q, cfg)
         q.event("machine restarting", host=name, now=bool(at_once))
         back = send_back(q, cfg, lambda j, lane: lane in names) if at_once else 0
         busy = [j for j in q.jobs_in("running") if os.path.basename(os.path.dirname(j["_file"])) in names]
-        print("%s takes nothing new; %s it restarts, and takes work again when it is back%s" % (
+        print("%s takes nothing new; %s its files are saved here and it restarts, and is as it was when it is back%s" % (
             name, "with its jobs sent back," if at_once else ("after its %d job(s) in hand" % len(busy) if busy else "at the keeper's next beat"),
             " (%d back on the queue)" % back if back else ""))
         return
@@ -3093,17 +3327,20 @@ def main(argv):
                 print("%s %s %-10s %s%s" % (f["id"], f["t"], f["kind"], f["text"], "  (acknowledged by %s)" % f["ack"]["by"] if f.get("ack") else ""))
     elif cmd == "restart-all":
         # FINISH ALL, THEN REBOOT (Paul, 15 November: "lets organize future finish all then reboot. or
-        # finish all then shutdown"): Restart pressed for every machine that has the rule and is not set
-        # aside, all at once; each reboots after its own jobs in hand and takes work again when it is
-        # back, the queue and the keeper running throughout. Finish all, then shut down, is `shutdown`.
+        # finish all then shutdown"): Restart pressed for every machine that has the rule, all at once;
+        # each reboots after its own jobs in hand, one machine away at a time, and is as it was when it
+        # is back, the queue and the keeper running throughout. A machine resting or set aside restarts
+        # too, and rests on (15 December: "lets restart all of the fleet if we can"). Finish all, then
+        # shut down, is `shutdown`.
         cfg = q.config()
-        names = [h["name"] for h in cfg["hosts"] if not h.get("lane_of") and h.get("reboot") and h.get("target") != "-"
-                 and not any(x.get("paused") for x in cfg["hosts"] if h["name"] in (x["name"], x.get("lane_of")))]
-        for n in names:
-            machine(q, n, "restart")
-        left = [h["name"] for h in cfg["hosts"] if not h.get("lane_of") and h["name"] not in names]
+        mains = [h for h in cfg["hosts"] if not h.get("lane_of")]
+        names = [h["name"] for h in mains if h.get("reboot") and (h.get("target") != "-" or h.get("boot_id_cmd"))]
+        for h in mains:
+            if h["name"] in names and (h.get("restarting") or {}).get("stage", "finishing") == "finishing":
+                machine(q, h["name"], "restart", every=True)
+        left = [h["name"] for h in mains if h["name"] not in names]
         if left:
-            print("not restarted (no restart rule, this Mac, or set aside): %s" % ", ".join(left))
+            print("not restarted (no restart rule, or this Mac): %s" % ", ".join(left))
     elif cmd == "auto-restart":
         # auto-restart on|off: whether a machine with a boot waiting is restarted by the keeper, after
         # its job in hand, one machine at a time (auto_restart). Off unless set.
