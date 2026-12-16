@@ -20,6 +20,10 @@ that make it a node. orrery's Machines view reads and drives it.
                             nodes list (orrery's Sessions)
     pull NAME|all           every git checkout in the machine's home pulled,
                             fast-forward only, as the user (fleet-pull.sh)
+    everything NAME [--with ID]... [--dry]
+                            every setup for it that is not there yet, and its
+                            update, as one command under one password: staged,
+                            and the command printed last (tools/fleet-round.sh)
     php-lane NAME           its CPU lane takes Parliament Chess jobs: the
                             queue's "php" capability, once a probe has read
                             PHP 8.2+ with SQLite there (the php-node recipe)
@@ -181,6 +185,14 @@ RECIPES = [
               "the last message at every login",
               "--undo takes it all away"]},
 ]
+
+# EVERYTHING AT ONCE (Paul, 15 December: "run all scripts available to that fleet member ... entering the
+# password only once ... running only the ones that will be successful and apply"). The order they run in:
+# the update first, so each setup installs from fresh indexes. COVERS: a setup that does another's work.
+ORDER = ["update", "poweroff", "fleet-node", "copal-node", "cuda-node", "alpine-cuda", "php-node", "fleet-login",
+         "auto-update", "microcode", "sensors", "listener"]
+COVERS = {"fleet-node": ["cuda-node", "fleet-login", "poweroff"], "copal-node": ["poweroff"]}
+BY_NAME = {"alpine-cuda": "the screen would become text only", "listener": "it changes how the machine is logged in to"}
 
 # Read on the machine as the user: plain sh (busybox on Alpine), key=value.
 PROBE = r'''
@@ -728,10 +740,46 @@ class Machines:
                 "does": r["does"], "warning": r.get("warning", ""), "files": files, "to": "~/orrery-recipes/",
                 "command": self.command(r, name), "root": self.root_cmd(f)}
 
+    def everything(self, name, also=()):
+        """(the recipes to run, in order; [(id, why not)]) for this machine, as its last probe read it."""
+        f = self.reg[name].get("facts") or {}
+        for a in also:
+            self.recipe(a)
+        run, no = [], []
+        for rid in ORDER:
+            r = self.recipe(rid)
+            ok, why = self.applies(r, f)
+            if not ok:
+                no.append((rid, why))
+            elif rid != "update" and self.applied(rid, f):
+                no.append((rid, "there already"))
+            elif rid in BY_NAME and rid not in also:
+                no.append((rid, "only by name, --with %s: %s" % (rid, BY_NAME[rid])))
+            else:
+                run.append(r)
+        ids = [r["id"] for r in run]
+        for big in COVERS:
+            if big in ids:
+                for small in COVERS[big]:
+                    if small in ids:
+                        no.append((small, "%s does it" % big))
+                        run = [r for r in run if r["id"] != small]
+        return run, no
+
+    def everything_command(self, name, run):
+        f = self.reg[name].get("facts") or {}
+        role = "cuda" if f.get("nvidia_pci") else "cpu"
+        steps = " ".join(shlex.quote("%s=%s" % (r["id"], r["run"].format(role=role))) for r in run)
+        return "cd ~/orrery-recipes && %s sh fleet-everything.sh --detach %s" % (self.root_cmd(f), steps)
+
     def stage(self, rid, name):
         d = self.details(rid, name)
         if not d["applies"]:
             raise SystemExit("%s is not for %s: %s" % (rid, name, d["why"]))
+        return self.put(rid, name, d, bool(self.recipe(rid).get("signed")))
+
+    def put(self, rid, name, d, signed):
+        """`d`'s files on the machine, their sums read back there."""
         t = self.reg[name]["target"]
         r = subprocess.run(SSH + [t, "mkdir -p ~/orrery-recipes"], capture_output=True, text=True, timeout=30)
         if r.returncode != 0:
@@ -740,7 +788,7 @@ class Machines:
                            + ["%s:orrery-recipes/" % t], capture_output=True, text=True, timeout=120)
         if r.returncode != 0:
             raise SystemExit("copying to %s failed: %s" % (t, r.stderr.strip()[-200:]))
-        if self.recipe(rid).get("signed"):
+        if signed:
             self.sign_for(name, t)
         # What arrived is what was shown: the sums read back on the machine.
         names = " ".join(shlex.quote(f["name"]) for f in d["files"])
@@ -972,6 +1020,31 @@ def main(argv):
         print(json.dumps(ms.stage(argv[3], argv[4])))
     elif cmd == "join":
         print(json.dumps(ms.join(argv[3])))
+    elif cmd == "target":
+        print(ms.reg[argv[3]]["target"])
+    elif cmd == "everything-names":
+        # The machines of the queue whose system the update is for: not this Mac, not macmini.
+        print("\n".join(h["name"] for h in ms.cfg.get("hosts", []) if not h.get("lane_of") and h["name"] in ms.reg
+                        and ms.applies(ms.recipe("update"), ms.reg[h["name"]].get("facts") or {})[0]))
+    elif cmd == "everything":
+        name = argv[3]
+        if name not in ms.reg:
+            sys.exit("no machine %s" % name)
+        if ms.reg[name].get("probe_error"):
+            sys.exit("   %s does not answer: %s" % (name, ms.reg[name]["probe_error"]))
+        run, no = ms.everything(name, [argv[i + 1] for i, a in enumerate(argv[:-1]) if a == "--with"])
+        if not any(r["id"] == "update" for r in run):
+            sys.exit("   nothing here is for %s: %s" % (name, dict(no).get("update", "")))
+        for r in run:
+            print("   runs  %-12s %s" % (r["id"], r["title"]))
+        for rid, why in no:
+            print("   not   %-12s %s" % (rid, why))
+        if "--dry" not in argv:
+            files = sorted({fn for r in run for fn in r["files"]} | {"fleet-everything.sh"})
+            command = ms.everything_command(name, run)
+            ms.put("everything", name, {"files": [{"name": fn, "sha256": ms.sha(fn)} for fn in files], "command": command},
+                   any(r.get("signed") for r in run))
+            print(command)
     elif cmd == "php-lane":
         print(json.dumps(ms.php_lane(argv[3])))
     elif cmd == "pull":
