@@ -53,7 +53,9 @@ if command -v apk >/dev/null; then
 elif command -v apt-get >/dev/null; then
     export DEBIAN_FRONTEND=noninteractive
     # apt's own daily job may hold the lock: wait for it rather than fail.
-    APT="apt-get -o DPkg::Lock::Timeout=900"
+    # A settings file changed here and in the package keeps this machine's: asked, with no one at the
+    # terminal, dpkg reads the end of its input as an answer and leaves the package half installed.
+    APT="apt-get -o DPkg::Lock::Timeout=900 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
     $APT update
     if [ $AUTO = 1 ]; then
         # Held for this run only; one held already stays held.
