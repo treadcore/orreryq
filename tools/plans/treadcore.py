@@ -4022,6 +4022,9 @@ class Plan:
         if str(p.get("follow", "")) in ("1", "yes", "true"):
             q = dict(p)
             q["inflight"] = q.pop("follow_inflight", q.get("inflight", 16))  # the standing share of CPU lanes
+            # Stages: a run with then=all asks the next for every weight, once its own stage (out) is done.
+            if q.get("then"):
+                q["layers"] = q.pop("then")
             q["start"] = os.path.join(self.rdir(rid), "center-%03d.bin" % st["v"]) if credited else "@gpu"
             st["next_run"] = self.new_run("es", q, "loop")
 
@@ -4042,21 +4045,37 @@ class Plan:
                 return []
             head, w = self.es_read(start)
             scale = []
-            for a, b in self.es_blocks(head, len(w)):
+            blocks = self.es_blocks(head, len(w))
+            for a, b in blocks:
                 s = st_pstdev(w[a:b]) if b - a > 1 else abs(w[a])
                 scale.append([a, b, max(s, 0.1)])
+            # WHICH WEIGHTS VARY (Paul, 17 December, "work on next"): layers=out is the output layer alone, w3 and b3
+            # (294 of a 71-48-48-6 net's 6,102, the gate's row among them); all is every weight. Evolution's step
+            # grows noisier with the weights it varies, and the duel-gate censuses said the gap is WHEN the net
+            # acts, which the output layer holds. A block not varied keeps its weights exactly.
+            layers = p.get("layers", "all")
+            if layers not in ("all", "out"):
+                st.update({"status": "failed", "why": "layers= is all or out, not %s" % layers})
+                self.rsave(rid, st)
+                return []
+            vary = [list(b) for b in (blocks[4:] if layers == "out" else blocks)]
             self.es_write(os.path.join(d, "center-000.bin"), head, w)
             st = {"status": "running", "v": 0, "next": 0, "inflight": {}, "got": [], "steps": [], "scale": scale,
                   "head": base64.b64encode(head).decode(), "start": start, "began": time.time(), "commit": self.short(),
-                  "stale_dropped": 0}
+                  "stale_dropped": 0, "layers": layers, "vary": vary}
         head = base64.b64decode(st["head"])
         nw = st["scale"][-1][1]
+        vary = st.get("vary") or [[a, b] for a, b, _ in st["scale"]]
+        free = [False] * nw
+        for a, b in vary:
+            for j in range(a, b):
+                free[j] = True
 
         def noise(key):
             e = self.es_noise(key, nw)
             for a, b, s in st["scale"]:
                 for j in range(a, b):
-                    e[j] *= s
+                    e[j] = e[j] * s if free[j] else 0.0
             return e
 
         if st["status"] == "running":
@@ -4085,11 +4104,13 @@ class Plan:
                         e = self.es_noise(gi["key"], nw)
                         for j in range(nw):
                             g[j] += ui * e[j]
-                rms = math.sqrt(sum(x * x for x in g) / nw) or 1.0
+                nfree = sum(free) or 1
+                rms = math.sqrt(sum(x * x for j, x in enumerate(g) if free[j]) / nfree) or 1.0
                 _, w = self.es_read(os.path.join(d, "center-%03d.bin" % st["v"]))
                 for a, b, s in st["scale"]:
                     for j in range(a, b):
-                        w[j] += lr * s * g[j] / rms
+                        if free[j]:
+                            w[j] += lr * s * g[j] / rms
                 mid = [(x["plus"] + x["minus"]) / 2 for x in got]
                 row = {"v": st["v"] + 1, "pairs": len(got), "f_mean": round(sum(mid) / len(mid), 3),
                        "f_se": round(st_pstdev(mid) / math.sqrt(len(mid)), 3) if len(mid) > 1 else 0,
