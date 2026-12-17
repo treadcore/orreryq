@@ -5802,14 +5802,26 @@ class Plan:
     def bridge_ready(self):
         """Does the fleet's commit play a Gladiator that GLADIATOR can swap -- and, for the maze's 64-input
         nets, one that computes the maze's senses (the route, the arcs, the memory) as the card does?"""
-        src = run(["git", "-C", self.tc, "show", "%s:source/treadcore-brain/src/styles.rs" % self.sha()]).stdout
-        if self.crucible_home().endswith("-nav") and "fn nav_senses" not in src:
-            return False
-        # A NEAR net (71 inputs) needs its seven senses in the game's Gladiator too; until styles.rs computes them
-        # the bridge waits (treadcore-brain's OneNetBrain plays one, but is not the Gladiator).
-        if self.crucible_home().endswith("-near") and "fn near_senses" not in src:
-            return False
-        return "fn gladiator_file" in src
+        return self.bridge_waits() is None
+
+    def bridge_waits(self):
+        """Why the bridge cannot read the islands' nets in the game at the fleet's commit, or None when it can.
+        ONE SHAPE (Paul, 17 December: "Crucible and treadcore sensors and input data should be the same size and
+        shape"): since treadcore's one-shape change the Gladiator plays a world champion through onenet (styles.rs
+        uses OneNetBrain), whose senses are crucible's written once in Rust -- the world's 55, the maze's 9 and
+        NEAR's 7 (onenet_route.rs `near_senses`). Before it, styles.rs computed its own 55 and 64 and no 71, and a
+        NEAR home's milestones waited here from 3 to 17 December under a note that blamed LR 138."""
+        show = lambda f: run(["git", "-C", self.tc, "show", "%s:source/treadcore-brain/src/%s" % (self.sha(), f)]).stdout
+        src = show("styles.rs")
+        if "fn gladiator_file" not in src:
+            return "the fleet's commit has no Gladiator to swap: treadcore's LR 138 is not on main"
+        one = "OneNetBrain" in src
+        home = self.crucible_home()
+        if home.endswith("-nav") and "fn nav_senses" not in src and not one:
+            return "the fleet's commit has no maze senses in its Gladiator: a 64-input net would play blind"
+        if home.endswith("-near") and "fn near_senses" not in src and not (one and "fn near_senses" in show("onenet_route.rs")):
+            return "the fleet's commit has no NEAR senses in its Gladiator: a 71-input net would play with seven at zero (treadcore's one-shape change brings them)"
+        return None
 
     def shipped_gladiator(self, home):
         """The milestone the fleet's commit ships as the Gladiator, found by its bytes."""
@@ -5830,7 +5842,7 @@ class Plan:
         if "world" not in home:
             br["note"] = "the islands are not world islands: nothing to read as the Gladiator"
         elif not self.bridge_ready():
-            br["note"] = "the fleet's commit has no Gladiator to swap: treadcore's LR 138 is not on main"
+            br["note"] = self.bridge_waits()
         else:
             br["shipped"] = self.shipped_gladiator(home)
             if not br.get("said") and br.get("reads"):
