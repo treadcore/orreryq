@@ -4005,6 +4005,17 @@ class Plan:
             gain, se = last[0] - first[0], math.sqrt(last[1] ** 2 + first[1] ** 2)
         credited = gain is not None and gain > se and st["v"] > 0
         st["credited"] = credited
+        # THE LEDGER (Paul, 17 December: "keep results"): every judged run a line, kept for good, the lab report's table.
+        led = os.path.join(self.pd, "es-ledger.tsv")
+        fresh = not os.path.exists(led)
+        with open(led, "a") as f:
+            if fresh:
+                f.write("run\tended\tstart\tlayers\tcenters\tpairs\tfirst\tlast\tgain\tse\tseeds\tpaired\tcredited\n")
+            f.write("\t".join(str(x) for x in (
+                rid, time.strftime("%Y-%m-%dT%H:%M:%S"), os.path.basename(st.get("start", "")), st.get("layers", "all"), st["v"],
+                sum(r["pairs"] for r in st.get("steps", [])), "%.2f" % first[0] if first else "", "%.2f" % last[0] if last else "",
+                "%.3f" % gain if gain is not None else "", "%.3f" % se if se is not None else "", pr[2] if pr else "",
+                "yes" if pr else "no", "yes" if credited else "no")) + "\n")
         if credited:
             d = self.crucible_dir("es")
             os.makedirs(d, exist_ok=True)
