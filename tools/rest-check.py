@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rest-check.py [TOOLS] -- a machine rested by the heat hold strands nothing; a person's pause still does.
+"""rest-check.py [TOOLS] -- a machine rested by the heat hold strands nothing, nor does a paused machine's own build; a person's pause still strands the rest.
 
     python3 -I tools/rest-check.py          the tools beside this file
     python3 -I tools/rest-check.py DIR      fleet-queue.py of another folder
@@ -125,6 +125,20 @@ claim("the hold beats again and they close", not {"x-warm-1", "x-warm-2", "x-war
 hold(["warm-cuda"], [], auto=False)
 pass_()
 claim("a hold that is not acting rests nothing either", {"x-warm-1", "x-warm-4"} <= set(standing()))
+
+# 16 December: a machine a person paused, and its own build waiting for it (prep-xinanjiang-e118b97).
+cfg3 = json.loads(json.dumps(cfg2))
+cfg3["hosts"].append({"name": "nap", "target": "u@nap.invalid", "caps": ["cpu"], "paused": True})
+w("config.json", cfg3)
+q = fq.Queue(d)
+q.notice("stranded", "prep-nap-1 waits for nap, which is paused", key="stranded:prep-nap-1", again=True)
+job("prep-nap-1", "nap", kind="prepare")
+job("prep-gone-1", "gone", kind="prepare")
+pass_()
+claim("a paused machine's own build raises no flag, and one standing before is closed with the reason",
+      "prep-nap-1" not in standing() and "own build waits for its Resume" in flags()["prep-nap-1"][0]["ack"]["by"])
+claim("it stays queued and pinned to its machine", any(json.load(open(f))["needs"] == "host:nap" for f in glob.glob(os.path.join(d, "queue", "*prep-nap-1.json"))))
+claim("a build for a machine that is not in the queue at all is still flagged", "prep-gone-1" in standing())
 shutil.rmtree(d, ignore_errors=True)
 bad = claims.count(False)
 print("%d claims, %s" % (len(claims), "all true" if not bad else "%d FALSE" % bad))

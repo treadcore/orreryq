@@ -973,7 +973,7 @@ def rehome(q, cfg):
     resting = set(hold_rests(q, cfg)) | {l["name"] for h in cfg["hosts"] if h.get("restarting") and not h["restarting"].get("flagged")
                                          for l in lanes_of(cfg, h["name"])}
     moved = 0
-    stranded, rested = set(), set()
+    stranded, rested, own = set(), set(), set()
     for j in q.jobs_in("queue"):
         need = j.get("needs", "cpu")
         if not need.startswith("host:") or need[5:] in active:
@@ -991,6 +991,13 @@ def rehome(q, cfg):
             moved += 1
         elif host in resting:
             rested.add(j["id"])   # it waits out the hold's rest: no flag (hold_rests)
+        elif j.get("kind") == "prepare" and any(h["name"] == host for h in cfg["hosts"]):
+            # A PAUSED MACHINE'S OWN BUILD WAITS FOR IT, UNFLAGGED (Paul, 16 December: "fix the stranded
+            # warning"). prep-xinanjiang-e118b97 was flagged stranded from 08:05 while xinanjiang stood
+            # paused by a person: the flag asked for the Resume a person had chosen not to give, and no
+            # other machine can build for it (stays). What waits on a build is that machine's own work,
+            # so nothing else is held. It runs when the machine is resumed; removed, it is flagged as before.
+            own.add(j["id"])
         else:
             stranded.add(j["id"])
             is_ = "paused" if any(h["name"] == host for h in cfg["hosts"]) else "not in the queue"
@@ -1012,7 +1019,8 @@ def rehome(q, cfg):
             continue
         jid = (fl.get("key") or "")[len("stranded:"):]
         if not fl.get("ack") and jid and jid not in stranded:
-            q.ack(fl["id"], "the keeper: its machine rests by the heat hold, which brings it back" if jid in rested else "the keeper: no longer stranded")
+            q.ack(fl["id"], "the keeper: its machine rests by the heat hold, which brings it back" if jid in rested else
+                  "the keeper: a paused machine's own build waits for its Resume" if jid in own else "the keeper: no longer stranded")
     return moved
 
 
