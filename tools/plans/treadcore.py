@@ -5558,6 +5558,11 @@ class Plan:
     # file differing from the pin is said once a sha (news), so a merge that is waiting for a version change is seen.
     # With no pin key, nothing here runs and the planner ships the live files as before.
     PIN_FILES = ("src/crucible.cu", "Makefile")
+    # THE GAME'S GROUND (17 December; Paul: "we do need them to represent the same world"): windows.bin, 256 windows
+    # of 64 x 64 tiles cut from treadcore's maps, under every training duel. Pinned beside the source when the checkout
+    # has it, and sent into each island's folder, where crucible looks for it; a pin made before it ships none, and
+    # crucible then plays its old arena ("ground: none").
+    PIN_EXTRA = ("windows.bin",)
 
     def crucible_pin(self, name=None, src=None, slot="_pin"):
         """The pin: {name, commit, sha: {file: sha}, dir}, made on first sight of a pin key; None when unpinned.
@@ -5575,7 +5580,7 @@ class Plan:
         if not os.path.exists(meta):
             os.makedirs(os.path.join(d, "src"), exist_ok=True)
             shas = {}
-            for f in self.PIN_FILES:
+            for f in self.PIN_FILES + tuple(x for x in self.PIN_EXTRA if os.path.exists(os.path.join(src, x))):
                 shutil.copyfile(os.path.join(src, f), os.path.join(d, f) + ".tmp")
                 os.replace(os.path.join(d, f) + ".tmp", os.path.join(d, f))
                 shas[f] = sha(os.path.join(d, f))
@@ -5587,7 +5592,7 @@ class Plan:
                       "these until a version change moves the pin" % (name, shas["src/crucible.cu"], shas["Makefile"], commit), key="pin:%s" % name)
         pin = json.load(open(meta))
         pin["dir"] = d
-        for f in self.PIN_FILES:
+        for f in [x for x in self.PIN_FILES + self.PIN_EXTRA if x in pin["sha"]]:
             if not os.path.exists(os.path.join(d, f)) or sha(os.path.join(d, f)) != pin["sha"][f]:
                 # A broken pin ships nothing: no segment, no build, until it is mended. A raise here would end the
                 # whole pass and plan nothing for any machine (8 November); a flag and an empty island plan do not.
@@ -5600,6 +5605,14 @@ class Plan:
                       "with pin=NAME ships the new source" % (live, name, pin["sha"]["src/crucible.cu"]), key="pin-differs:%s:%s" % (name, live))
         setattr(self, slot, pin)
         return pin
+
+    def crucible_ground(self):
+        """The pin's windows.bin to send with a segment, or None (a pin made without it, or no pin and no file)."""
+        pin = self.crucible_pin()
+        if pin:
+            return os.path.join(pin["dir"], "windows.bin") if "windows.bin" in pin["sha"] else None
+        f = os.path.join(self.crucible_src(), "windows.bin")
+        return f if os.path.exists(f) else None
 
     def crucible_ship(self, f):
         """Where a segment's or a build's copy of crucible's file F comes from: the pin's copy, or the live checkout.
@@ -7139,6 +7152,9 @@ class Plan:
                 # The trial's island begins from its own NEAR state, read and expanded by the ATTEND build.
                 parent = kind if att else self.crucible_parent(kind)
                 send = [{"src": os.path.join(apin["dir"], f) if att else self.crucible_ship(f), "dst": "~/%s/%s" % (home, f)} for f in ("src/crucible.cu", "Makefile")]
+                ground = None if att else self.crucible_ground()
+                if ground:
+                    send.append({"src": ground, "dst": "~/%s/windows.bin" % home})
                 # Read when the keeper dispatches it: the other islands'
                 # newest champions, and the ladder as it is then.
                 imports, senders = [], []
