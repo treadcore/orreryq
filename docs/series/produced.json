@@ -1214,13 +1214,13 @@
  },
  "cpu-evolution": {
   "lines": {
-   "blocks": 79,
-   "films": 30,
-   "spoken": 78,
-   "words": 3988
+   "blocks": 89,
+   "films": 32,
+   "spoken": 88,
+   "words": 4974
   },
   "page": "orrery/docs/cpu-evolution-lab-report.html",
-  "page_built": "2026-12-17 11:01"
+  "page_built": "2026-12-17 12:49"
  },
  "cuda-hybrid": {
   "check": {

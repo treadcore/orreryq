@@ -16,7 +16,7 @@ Companions: *Halfway to One Net* [1], which brought crucible's net into treadcor
 
 **Question.** How can the CPUs, which alone can run the real game, improve the net the cards evolve, and send back only a net that is truly better?
 
-**Summary.** By 17 December the rules search had found nothing for 51 hours, and crucible's nets had not been played in the real game since 3 December. Treadcore read the nets' senses in three layouts, and the newest net played with seven of its 71 senses at zero; they are now computed once, in crucible's shape, and a 48-seed census reads −0.93 ± 0.69 new against −1.21 ± 0.85 old, inside the noise. A sweep of the duel gate rose from −2.18 ± 1.18 at the trained gate to −0.63 ± 1.37 when the net took only the fights it was surest of: the net loses most fights it takes, so it must learn. The CPUs now evolve it by antithetic pairs on the same seeds, σ = 0.05, η = 0.02, 16 pairs a center; a pair took 25 s on macmini and about six minutes on a Pi, and the fleet finished 210 pairs in an hour. Runs are judged seed by seed on 384 held-out seeds, and a credited net goes to every island as a migrant. The first judgment, and the CPU's speed, are still to come; nothing yet has shown a net better than the rules.
+**Summary.** By 17 December the rules search had found nothing for 51 hours, and crucible's nets had not been played in the real game since 3 December. Treadcore read the nets' senses in three layouts, and the newest net played with seven of its 71 senses at zero; they are now computed once, in crucible's shape, and a 48-seed census reads −0.93 ± 0.69 new against −1.21 ± 0.85 old, inside the noise. A sweep of the duel gate rose from −2.18 ± 1.18 at the trained gate to −0.63 ± 1.37 when the net took only the fights it was surest of: the net loses most fights it takes, so it must learn. The CPUs now evolve it by antithetic pairs on the same seeds, σ = 0.05, η = 0.02, 16 pairs a center; a pair took 25 s on macmini and about six minutes on a Pi, and the fleet finished 210 pairs in an hour. Runs are judged seed by seed on 384 held-out seeds, and a credited net goes to every island as a migrant. The first judgment, and the CPU's speed, are still to come; nothing yet has shown a net better than the rules. The first run, 29 centers in three hours, gained +0.76 against a paired error of 0.91 on 384 held-out seeds: not credited, and the loop began again from the cards.
 
 !html(cpu-evolution/form/films.html)
 
@@ -404,11 +404,13 @@ Paul, 17 December: "Keep results." Every judged run writes a line to `plan/es-le
 
 | Run | Started from | Layers | Centers | First | Last | Gain (paired) | Error | Seeds | Credited |
 |---|---|---|---|---|---|---|---|---|---|
-| r0381 | crucible challenger calber-4348 (71 inputs) | all | — | — | — | — | — | 384 | judged at about 12:30 |
+| r0381 | crucible challenger calber-4348 (71 inputs) | all | 29 | −1.28 ± 0.64 | −0.52 ± 0.64 | +0.76 | 0.91 | 384 | no |
 
-Table VI. The ledger of judged runs.
+Table VI. The ledger of judged runs. First and Last are each center's seat score against the rules on the same 384 held-out seeds; the gain and its error are taken seed by seed.
 
-## X. CPU speed: open
+**The first judgment, 17 December, 12:45.** In three hours the trial made 29 centers from 533 pairs. On 384 held-out seeds its last center scored −0.52 ± 0.64 against the rules, and its first −1.28 ± 0.64: a gain of +0.76, against a paired error of 0.91. That is less than one error, so it was not credited, and the cards were not sent it. Two things in it are worth keeping. The direction agrees with the trial's slope (Section VIII). And pairing bought nothing this time (0.91 paired, 0.905 unpaired): after 29 centers the two nets play different games from the same seeds, as Table IV foretold for nets far apart. The loop then began again from the cards' newest champion (saskatchewan's island), with the output layer alone: run r0383.
+
+## X. CPU speed: where the time goes
 
 <!-- form:map10 -->
 
@@ -416,7 +418,7 @@ Table VI. The ledger of judged runs.
 
 <!-- /form:map10 -->
 
-Paul, 17 December: "Continue to inspect the execution speed on CPU: is there any RAM trick, or shared memory, or threading trick, to increase speed? Like a profiler, and removing routines that are unnecessary and slow." A profile of one game, the build's settings, the cost of starting each game, the allocator on the Pis, and work done twice (every pair replays the same rules games) are being measured. This section is filled when the measurements are in.
+Paul, 17 December: "Continue to inspect the execution speed on CPU: is there any RAM trick, or shared memory, or threading trick, to increase speed? Like a profiler, and removing routines that are unnecessary and slow." A sampling profiler on one game found where the time goes. Running the bots takes 82% and stepping the world 17%. Within that, building each seat's observation takes 43%: every tank of a side worked out what its side can see, every tick, though the answer is the same for all of them. A tile search through a slowly hashed set took 8.7%, a weight's description was parsed again on every call 5.5%, and route finding 6 to 8%. The census's own bookkeeping and logging, the routines Paul asked about, cost under 1%: removing them would gain nothing.
 
 <!-- form:s11 -->
 
@@ -424,7 +426,50 @@ Paul, 17 December: "Continue to inspect the execution speed on CPU: is there any
 
 <!-- /form:s11 -->
 
-## XI. Limits
+| Change, same seeds | Instructions | Scores |
+|---|---|---|
+| Today's game (426c227) | 622.4 G | reference |
+| Settings counted once; the tile search on a reused grid | 536.5 G (−14%) | identical |
+| One sight a side a tick, each tank's own units added back | 461.4 G (−26%) | identical |
+| Terrain and shore reads kept until the map changes | 421.2 G (−32%) | identical |
+| Link-time optimization, one code unit | 623.6 G (0%) | identical |
+| jemalloc in place of musl's allocator, on yarra (a Pi 4) | 25.3–26.3 s → 22.6 s (−12%) | identical |
+
+Table VII. What the profile led to. Instructions are counted, not timed, because the Mac was loaded during the runs.
+
+Memory and threading tricks offered nothing: a census process peaks at 14 to 26 MB and starts in 0.1 s, so the work is all computation, and sharing memory between games or running more games than cores cannot help. Before the changes went to the fleet, the old game and the new played 96 Gladiator seeds and 48 seeds of a weights trial, and all 183 score lines matched, with no differences. Two faults were fixed with them: the census started its eight probe seeds at once even on a machine set to one or two cores, and one log figure (`pillbox_life`) summed in an order that changed from run to run. They are treadcore d604282, with jemalloc installed on every Alpine machine.
+
+## XI. One world: the senses and the arena
+
+Paul, 17 December: "The computation in the GPU and CPU should be of the same sensors, nets, and inputs. How much do they differ?"
+
+<!-- form:s12 -->
+
+!html(cpu-evolution/form/s12.html)
+
+<!-- /form:s12 -->
+
+The net was proven the same on 3 December: crucible's forward pass and treadcore's agree to 2.83 × 10⁻⁷. The senses are computed twice, in CUDA and in Rust, and were now checked the same way: treadcore writes situations, a new crucible mode computes the 71 senses for each on a card, and the two are compared input by input. On 620 situations both worlds describe exactly, all 71 agree to 2.2 × 10⁻⁶, after two fixes on treadcore's side: it measured the room around a wall as a circle where crucible grows a square (up to 0.41 tile more room on the diagonals, which explained all 60 whisker and arc differences), and it kept tanks 1.4 tiles from the map's edge where crucible keeps 1.0. What is left is four route ties on a tile's edge (CUDA's fast math), the bearing to a dead enemy, and one shot over water. These are treadcore 3fb5a3d.
+
+| Input | Overlap | Arena | Game |
+|---|---|---|---|
+| shells | 0.11 | mean 0.997 | mean 0.72 |
+| ready | 0.17 | 0.98 | 0.15 |
+| reload | 0.19 | 0.01 | 1.30; 57% above 1 |
+| pillbox health | 0.23 | 1.00 | 0.43 |
+| pillbox near | 0.23 | never zero | zero 69% of the time |
+
+Table VIII. The world gap: the same net's inputs in 2,048 arena duels and in 12 seeds of the game. Overlap is the histogram overlap, 1 for the same spread, 0 for none.
+
+The code is one; the worlds are not. In the arena the tank is fully loaded, in the open, one against one; in the game it is half empty, walled in, and fires a mortar whose 12 s reload reaches the net through the gun's input. Whiskers touch a wall in about 1% of arena steps and 35% of game steps; there is no way to the enemy in 0.5% of arena steps and 34% of game steps. In its own arena the champion stands still 91% of the time. Paul, 17 December: "Uniformity, unity, perhaps even something like scrolling terrain for the windows. I don't want to slow down the computation, but we do need them to represent the same world." So the arena is being changed, on its own branch and against a budget of 5% of its speed: duel starts drawn like the game's, 64 × 64 windows cut from the game's real maps, the game's true hull of 0.75 tile on both sides, and the reload meaning what it means in the game.
+
+## XII. Limits
+
+<!-- form:map12 -->
+
+!html(cpu-evolution/form/map12.html)
+
+<!-- /form:map12 -->
 
 <!-- form:map11 -->
 
@@ -432,13 +477,13 @@ Paul, 17 December: "Continue to inspect the execution speed on CPU: is there any
 
 <!-- /form:map11 -->
 
-Table I's censuses used 300 s games and Tables II to IV used 900 s games, so their numbers are not on one scale. The pairs' mean score is a mean of perturbed nets and is worse than the center by an unknown amount. The trial's two-hour limit was raised to three because the lanes were busy when it was asked for. One pair arrived too late to count. Nothing in this report has yet shown a net better than the rules.
+Table I's censuses used 300 s games and Tables II to IV used 900 s games, so their numbers are not on one scale. The pairs' mean score is a mean of perturbed nets and is worse than the center by an unknown amount. The trial's two-hour limit was raised to three because the lanes were busy when it was asked for. One pair arrived too late to count. Nothing in this report has yet shown a net better than the rules. The first judgment's center was trained before the whisker fix of Section XI, so it learned on walls read a little wrong.
 
-<!-- form:s12 -->
+<!-- form:s13 -->
 
-!html(cpu-evolution/form/s12.html)
+!html(cpu-evolution/form/s13.html)
 
-<!-- /form:s12 -->
+<!-- /form:s13 -->
 
 <!-- form:data -->
 

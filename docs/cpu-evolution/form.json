@@ -20,7 +20,7 @@
  ],
  "tldr": "The net's senses are now computed once, in crucible's 71-input shape, at no measurable cost, and the fleet's CPUs now evolve the net in the real game: the first trial made 11 new nets in 70 minutes on 20 machines. A net goes back to the cards only when 384 held-out seeds credit it.",
  "question": "How can the CPUs, which alone can run the real game, improve the net the cards evolve, and send back only a net that is truly better?",
- "summary": "By 17 December the rules search had found nothing for 51 hours, and crucible's nets had not been played in the real game since 3 December. Treadcore read the nets' senses in three layouts, and the newest net played with seven of its 71 senses at zero; they are now computed once, in crucible's shape, and a 48-seed census reads −0.93 ± 0.69 new against −1.21 ± 0.85 old, inside the noise. A sweep of the duel gate rose from −2.18 ± 1.18 at the trained gate to −0.63 ± 1.37 when the net took only the fights it was surest of: the net loses most fights it takes, so it must learn. The CPUs now evolve it by antithetic pairs on the same seeds, σ = 0.05, η = 0.02, 16 pairs a center; a pair took 25 s on macmini and about six minutes on a Pi, and the fleet finished 210 pairs in an hour. Runs are judged seed by seed on 384 held-out seeds, and a credited net goes to every island as a migrant. The first judgment, and the CPU's speed, are still to come; nothing yet has shown a net better than the rules.",
+ "summary": "By 17 December the rules search had found nothing for 51 hours, and crucible's nets had not been played in the real game since 3 December. Treadcore read the nets' senses in three layouts, and the newest net played with seven of its 71 senses at zero; they are now computed once, in crucible's shape, and a 48-seed census reads −0.93 ± 0.69 new against −1.21 ± 0.85 old, inside the noise. A sweep of the duel gate rose from −2.18 ± 1.18 at the trained gate to −0.63 ± 1.37 when the net took only the fights it was surest of: the net loses most fights it takes, so it must learn. The CPUs now evolve it by antithetic pairs on the same seeds, σ = 0.05, η = 0.02, 16 pairs a center; a pair took 25 s on macmini and about six minutes on a Pi, and the fleet finished 210 pairs in an hour. Runs are judged seed by seed on 384 held-out seeds, and a credited net goes to every island as a migrant. The first judgment, and the CPU's speed, are still to come; nothing yet has shown a net better than the rules. The first run, 29 centers in three hours, gained +0.76 against a paired error of 0.91 on 384 held-out seeds: not credited, and the loop began again from the cards.",
  "passes": [
   {
    "text": "Our computers teach a toy tank how to fight. The fast picture cards train little tank brains in a practice arena of their own. But for two weeks nobody tried those brains in the real game, and the real game counted the brain's senses a different way, so some of its senses were blank. We fixed that, so the brain now sees the same world in both places. Then we taught the ordinary computers, even the tiny ones in the rack, to make the brain better inside the real game: they nudge it a little one way and a little the other way, play the same games with each, and lean toward the side that did better. A brain goes back to the cards only after a fair test says it really got better.",
@@ -1370,80 +1370,147 @@
    ]
   },
   {
-   "heading": "X. CPU speed: open",
+   "heading": "X. CPU speed: where the time goes",
    "diagrams": [
     {
      "kind": "story",
-     "title": "What is being measured",
-     "caption": "Five things are being measured: a game's profile, the build, each game's start, the Pi allocator, and work done twice.",
+     "title": "Where a game's time goes",
+     "caption": "A profiler found most time in building each tank's view, and under one percent in the bookkeeping.",
      "panels": [
       {
        "icon": "search",
        "label": "Profile one game"
       },
       {
-       "icon": "gear",
-       "label": "The build's settings"
+       "icon": "eye",
+       "label": "Views: 43%"
       },
       {
-       "icon": "clock",
-       "label": "Starting each game"
+       "icon": "map",
+       "label": "Tile search: 8.7%"
       },
       {
-       "icon": "ram",
-       "label": "The Pi's allocator"
-      },
-      {
-       "icon": "loop",
-       "label": "Work done twice"
+       "icon": "list",
+       "label": "Bookkeeping: under 1%"
       }
      ]
     },
     {
-     "kind": "sequence",
-     "title": "The work done twice",
-     "caption": "UML sequence: every pair plays the Gladiator and the rules on its seeds, and the rules games are the same each pair.",
-     "lifelines": [
+     "kind": "bars",
+     "title": "Instructions per census, same seeds",
+     "caption": "Each change cut the work, from 622 to 421 billion instructions, with every score identical.",
+     "unit": "G",
+     "bars": [
       {
-       "id": "a",
-       "label": "pair 1"
+       "label": "today",
+       "value": 622.4
       },
       {
-       "id": "t",
-       "label": "treadcore"
+       "label": "+ settings, grid",
+       "value": 536.5
       },
       {
-       "id": "b",
-       "label": "pair 2"
-      }
-     ],
-     "messages": [
-      {
-       "from": "a",
-       "to": "t",
-       "label": "Gladiator games"
+       "label": "+ one sight",
+       "value": 461.4
       },
       {
-       "from": "a",
-       "to": "t",
-       "label": "the rules' games"
-      },
-      {
-       "from": "b",
-       "to": "t",
-       "label": "Gladiator games"
-      },
-      {
-       "from": "b",
-       "to": "t",
-       "label": "the same rules' games"
+       "label": "+ terrain kept",
+       "value": 421.2
       }
      ]
     }
    ]
   },
   {
-   "heading": "XI. Limits",
+   "heading": "XI. One world: the senses and the arena",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One sense test, two machines",
+     "caption": "UML components: treadcore writes situations, crucible computes their senses on a card, and treadcore compares the two.",
+     "parts": [
+      {
+       "id": "r",
+       "label": "treadcore",
+       "sub": "Rust"
+      },
+      {
+       "id": "f",
+       "label": "fixture",
+       "sub": "situations"
+      },
+      {
+       "id": "c",
+       "label": "crucible",
+       "sub": "CUDA"
+      },
+      {
+       "id": "o",
+       "label": "71 senses each",
+       "sub": "from the card"
+      }
+     ],
+     "links": [
+      {
+       "from": "r",
+       "to": "f",
+       "label": "writes"
+      },
+      {
+       "from": "f",
+       "to": "c",
+       "label": "reads"
+      },
+      {
+       "from": "c",
+       "to": "o",
+       "label": "writes"
+      },
+      {
+       "from": "o",
+       "to": "r",
+       "label": "compared"
+      }
+     ],
+     "formulas": [
+      [
+       "|card − CPU| ≤ 2.2 × 10⁻⁶",
+       "all 71 inputs, 620 situations"
+      ]
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Five inputs the arena never shows",
+     "caption": "Overlap of the same net's inputs in the arena and the game: one is the same world, zero is none.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "shells",
+       "value": 0.11
+      },
+      {
+       "label": "ready",
+       "value": 0.17
+      },
+      {
+       "label": "reload",
+       "value": 0.19
+      },
+      {
+       "label": "pillbox health",
+       "value": 0.23
+      },
+      {
+       "label": "pillbox near",
+       "value": 0.23
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XII. Limits",
    "diagrams": [
     {
      "kind": "bars",
