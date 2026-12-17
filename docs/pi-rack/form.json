@@ -1285,5 +1285,6 @@
    "next": "what Paul chose for the rack",
    "icon": "power"
   }
- ]
+ ],
+ "update": "The top row is being filled, one hands-free SD card at a time, with no screen and no keyboard (how-to: copal docs/headless-card.md). Yarra installed itself and finished at 15:37; it takes slot 1C. Danube started at 16:24 and installs now; it goes to 1B when it has finished. A third card goes straight into the board in 1A. Paul: \"I'll plug that one in, cowboy, right into the rack at 1A. So the one we are working on (danube) will go to 1B, and this next new SD card will go to 1A.\" Yellowstone, in 1D, skipped 168 packages at its install on 11 December, because the console level left Alpine's community collection off; new cards turn it on in stage 1, and yellowstone waits for its three stages to run again."
 }

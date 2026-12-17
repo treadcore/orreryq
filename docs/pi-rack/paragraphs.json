@@ -556,6 +556,57 @@
       "label": "Joins the queue"
      }
     ]
+   },
+   {
+    "id": "rack-now",
+    "kind": "deployment",
+    "title": "The rack now, 16 December evening",
+    "caption": "The top row fills from the right: yarra installed in 1C, danube installing for 1B, the next card for 1A.",
+    "nodes": [
+     {
+      "id": "mac",
+      "label": "The Mac",
+      "sub": "writes each card",
+      "holds": [
+       "make sd-pi4-auto",
+       "--watch NAME"
+      ]
+     },
+     {
+      "id": "r1",
+      "label": "Row 1, top",
+      "stereo": "device",
+      "holds": [
+       "1A: next card",
+       "1B: danube",
+       "1C: yarra",
+       "1D: yellowstone"
+      ]
+     },
+     {
+      "id": "r2",
+      "label": "Row 2, bottom",
+      "stereo": "device",
+      "holds": [
+       "2A: ijssel",
+       "2B: zambezi",
+       "2C: skagerrak",
+       "2D: pukaki"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "mac",
+      "to": "r1",
+      "label": "a card"
+     },
+     {
+      "from": "r1",
+      "to": "r2",
+      "label": "one switch"
+     }
+    ]
    }
   ]
  },

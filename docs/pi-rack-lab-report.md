@@ -22,6 +22,12 @@ Companions: *When Nothing Fails and Nothing Happens* [1], which first asked a pe
 
 <!-- /form:front -->
 
+<!-- form:update -->
+
+**Update, 16 December 2026.** The top row is being filled, one hands-free SD card at a time, with no screen and no keyboard (how-to: copal docs/headless-card.md). Yarra installed itself and finished at 15:37; it takes slot 1C. Danube started at 16:24 and installs now; it goes to 1B when it has finished. A third card goes straight into the board in 1A. Paul: "I'll plug that one in, cowboy, right into the rack at 1A. So the one we are working on (danube) will go to 1B, and this next new SD card will go to 1A." Yellowstone, in 1D, skipped 168 packages at its install on 11 December, because the console level left Alpine's community collection off; new cards turn it on in stage 1, and yellowstone waits for its three stages to run again.
+
+<!-- /form:update -->
+
 **Abstract.** On the morning of 16 December, four of a home fleet's sixteen computers were off the network, and the computers wore no labels. The four were brought back and the five Raspberry Pis named, the look-alike boards by pulling one network cable at a time. A 90 mm fan had gone into the rack that holds the Raspberry Pis, and the boards' own sensors show what it did. Four of the boards share a power strip that only a hand can switch, and the whole rack is to have one switch, which sets how a hot rack must be rested. This report gives the method, the measurements and their limits, the rule Paul chose for the shared switch, and open sections for three boards still to be installed.
 
 *Index Terms*: Raspberry Pi, fleet, labeling, cooling, thermal time constant, telemetry, shared power, nouveau, Copal.
