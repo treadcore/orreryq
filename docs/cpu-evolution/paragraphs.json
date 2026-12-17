@@ -1,0 +1,619 @@
+[
+ {
+  "after": "The second learner is crucible: four graphics cards",
+  "diagrams": [
+   {
+    "kind": "deployment",
+    "title": "Four cards, four islands",
+    "caption": "Each card is an island of 2,048 nets, about 19 segments a day of about 74 minutes.",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "A card",
+      "stereo": "device",
+      "holds": [
+       "2,048 nets",
+       "hall of fame"
+      ]
+     },
+     {
+      "id": "b",
+      "label": "Three more",
+      "stereo": "device",
+      "holds": [
+       "an island each"
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "a",
+      "to": "b",
+      "label": "migrants"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The bridge waited for a function, `near_senses`",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Seven senses never computed",
+    "caption": "The newest nets' seven NEAR senses, five whiskers and the route's bend, were never computed in the game.",
+    "panels": [
+     {
+      "icon": "brain",
+      "label": "71 senses wanted"
+     },
+     {
+      "icon": "search",
+      "label": "near_senses missing"
+     },
+     {
+      "icon": "cross",
+      "label": "Seven read zero"
+     }
+    ]
+   },
+   {
+    "kind": "bars",
+    "title": "Two copies disagreed",
+    "caption": "Two copies of the same senses disagreed on 6,218 of 35,292 ray readings.",
+    "unit": "",
+    "bars": [
+     {
+      "label": "ray readings",
+      "value": 35292
+     },
+     {
+      "label": "disagreed",
+      "value": 6218,
+      "note": "96% over water"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The change, treadcore commit 426c227",
+  "diagrams": [
+   {
+    "kind": "component",
+    "title": "One place for the senses",
+    "caption": "Commit 426c227 computes the 71 senses in one file and plays every crucible net through one loader.",
+    "parts": [
+     {
+      "id": "o",
+      "label": "onenet_route.rs",
+      "sub": "71 senses"
+     },
+     {
+      "id": "l",
+      "label": "One loader"
+     },
+     {
+      "id": "g",
+      "label": "Every crucible net"
+     }
+    ],
+    "links": [
+     {
+      "from": "o",
+      "to": "l",
+      "label": "senses"
+     },
+     {
+      "from": "l",
+      "to": "g",
+      "label": "plays"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Table I. The one-shape change, read in the game.",
+  "diagrams": [
+   {
+    "kind": "class",
+    "title": "The change costs nothing measurable",
+    "caption": "Table I: the three seats lie inside one another's noise, 48 seeds of 300-second games.",
+    "classes": [
+     {
+      "id": "a",
+      "label": "A: 71 inputs",
+      "stereo": "new code",
+      "attrs": [
+       "−0.93 ± 0.69"
+      ],
+      "ops": []
+     },
+     {
+      "id": "b",
+      "label": "B: shipped",
+      "stereo": "new code",
+      "attrs": [
+       "−1.00 ± 0.94"
+      ],
+      "ops": []
+     },
+     {
+      "id": "c",
+      "label": "C: shipped",
+      "stereo": "old code",
+      "attrs": [
+       "−1.21 ± 0.85"
+      ],
+      "ops": []
+     }
+    ],
+    "relations": []
+   }
+  ]
+ },
+ {
+  "after": "The score rises steadily as the net",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "No dial will win",
+    "caption": "The net loses most fights it takes, so it must learn in the game it is judged in.",
+    "panels": [
+     {
+      "icon": "chart",
+      "label": "Fewer fights, better"
+     },
+     {
+      "icon": "cross",
+      "label": "Loses most fights"
+     },
+     {
+      "icon": "gear",
+      "label": "No dial wins"
+     },
+     {
+      "icon": "tank",
+      "label": "Learn in the game"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Only the CPUs can run treadcore, and the net",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Plus and minus the same noise",
+    "caption": "Both sides meet the same maps and luck, so their difference is mostly the net's.",
+    "panels": [
+     {
+      "icon": "net",
+      "label": "The center θ"
+     },
+     {
+      "icon": "dice",
+      "label": "θ plus noise"
+     },
+     {
+      "icon": "dice",
+      "label": "θ minus noise"
+     },
+     {
+      "icon": "scale",
+      "label": "Same seeds, compared"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "For each pair, with noise ε drawn from a seed",
+  "diagrams": [
+   {
+    "kind": "class",
+    "title": "A pair and its center",
+    "caption": "A pair holds its noise and two scores; the center holds θ, σ and η; 16 pairs make a step.",
+    "classes": [
+     {
+      "id": "p",
+      "label": "Pair i",
+      "attrs": [
+       "ε from a seed",
+       "P, M"
+      ],
+      "ops": []
+     },
+     {
+      "id": "c",
+      "label": "Center",
+      "attrs": [
+       "θ, 6,102 weights",
+       "σ 0.05, η 0.02"
+      ],
+      "ops": [
+       "step"
+      ]
+     }
+    ],
+    "relations": [
+     {
+      "from": "c",
+      "to": "p",
+      "kind": "has",
+      "label": "16"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "where u is a pair's centered rank",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "From sixteen pairs to a step",
+    "caption": "Rank the differences, weight each noise by its rank, normalize, and step.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "16 pairs in",
+      "kind": "start"
+     },
+     {
+      "id": "r",
+      "label": "Rank each dᵢ",
+      "kind": "action"
+     },
+     {
+      "id": "g",
+      "label": "g = Σ u × ε",
+      "kind": "action"
+     },
+     {
+      "id": "n",
+      "label": "Step the center",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "New center",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "r"
+     },
+     {
+      "from": "r",
+      "to": "g"
+     },
+     {
+      "from": "g",
+      "to": "n"
+     },
+     {
+      "from": "n",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "A job plays its games on `$(nproc)` threads",
+  "diagrams": [
+   {
+    "kind": "timing",
+    "title": "A slow pair still counts",
+    "caption": "A slow machine's pair counts if its center is at most one behind, so no step waits for it.",
+    "lanes": [
+     {
+      "label": "centers",
+      "spans": [
+       {
+        "from": 0,
+        "to": 5,
+        "state": "c1",
+        "tone": "info"
+       },
+       {
+        "from": 5,
+        "to": 10,
+        "state": "c2",
+        "tone": "info"
+       },
+       {
+        "from": 10,
+        "to": 15,
+        "state": "c3",
+        "tone": "info"
+       }
+      ]
+     },
+     {
+      "label": "fast lane",
+      "spans": [
+       {
+        "from": 0,
+        "to": 3,
+        "state": "pair",
+        "tone": "good"
+       },
+       {
+        "from": 3,
+        "to": 6,
+        "state": "pair",
+        "tone": "good"
+       },
+       {
+        "from": 6,
+        "to": 9,
+        "state": "pair",
+        "tone": "good"
+       },
+       {
+        "from": 9,
+        "to": 12,
+        "state": "pair",
+        "tone": "good"
+       }
+      ]
+     },
+     {
+      "label": "a Pi",
+      "spans": [
+       {
+        "from": 1,
+        "to": 8,
+        "state": "one pair, counts",
+        "tone": "warn"
+       }
+      ]
+     }
+    ],
+    "ticks": [
+     {
+      "at": 0,
+      "label": "c1"
+     },
+     {
+      "at": 5,
+      "label": "c2"
+     },
+     {
+      "at": 10,
+      "label": "c3"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The fleet finished 210 pairs in that hour",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One hour of the fleet",
+    "caption": "210 pairs in the hour, 3.4 a minute with 16 in flight: a new center about every five minutes.",
+    "panels": [
+     {
+      "icon": "list",
+      "label": "210 pairs an hour"
+     },
+     {
+      "icon": "queue",
+      "label": "16 in flight"
+     },
+     {
+      "icon": "clock",
+      "label": "A center in 5 min"
+     }
+    ]
+   },
+   {
+    "kind": "story",
+    "title": "Noise changes how it plays",
+    "caption": "Before the trial, one pair's two sides scored +0.81 and −4.97 on this Mac.",
+    "panels": [
+     {
+      "icon": "dice",
+      "label": "Plus noise: +0.81"
+     },
+     {
+      "icon": "dice",
+      "label": "Minus noise: −4.97"
+     },
+     {
+      "icon": "eye",
+      "label": "Enough to measure"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "Pairing cut the error by 42%",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Four times the seeds",
+    "caption": "The judges play 384 seeds, not 96: about eight minutes on a fast machine, and half the error.",
+    "panels": [
+     {
+      "icon": "map",
+      "label": "96 seeds"
+     },
+     {
+      "icon": "map",
+      "label": "384 seeds"
+     },
+     {
+      "icon": "target",
+      "label": "Half the error"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The two learners now form one loop.",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "One copy, not many",
+    "caption": "In November a migrant sent in many copies took a whole island; now one copy goes each segment.",
+    "panels": [
+     {
+      "icon": "people",
+      "label": "Many copies"
+     },
+     {
+      "icon": "cross",
+      "label": "An island lost a skill"
+     },
+     {
+      "icon": "check",
+      "label": "One copy a segment"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "The runs come in stages.",
+  "diagrams": [
+   {
+    "kind": "bars",
+    "title": "Weights each stage varies",
+    "caption": "layers=out varies the output layer, 294 weights; then=all frees all 6,102.",
+    "unit": "weights",
+    "bars": [
+     {
+      "label": "layers=out",
+      "value": 294
+     },
+     {
+      "label": "then=all",
+      "value": 6102
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What we expect.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "A day at 8 lanes",
+    "caption": "About 140 centers and 8 judgments a day; each center moves a weight about 2% of its layer's spread.",
+    "panels": [
+     {
+      "icon": "loop",
+      "label": "About 140 centers"
+     },
+     {
+      "icon": "scale",
+      "label": "8 judgments"
+     },
+     {
+      "icon": "dice",
+      "label": "Small, noisy steps"
+     },
+     {
+      "icon": "check",
+      "label": "A judgment decides"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What would count as success.**",
+  "diagrams": [
+   {
+    "kind": "story",
+    "title": "Today and a draw",
+    "caption": "Success is a credited run and a later bridge read of 0 or more, against −0.93 today.",
+    "panels": [
+     {
+      "icon": "tank",
+      "label": "Today: −0.93"
+     },
+     {
+      "icon": "check",
+      "label": "A run credited"
+     },
+     {
+      "icon": "loop",
+      "label": "Carried to the cards"
+     },
+     {
+      "icon": "trophy",
+      "label": "A draw or better"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "after": "**What would make us change course.**",
+  "diagrams": [
+   {
+    "kind": "activity",
+    "title": "If three runs fail",
+    "caption": "Three runs not credited: more seeds a pair, then the output-layer stage, then a smaller σ.",
+    "steps": [
+     {
+      "id": "s",
+      "label": "Three not credited",
+      "kind": "start"
+     },
+     {
+      "id": "a",
+      "label": "More seeds a pair",
+      "kind": "action"
+     },
+     {
+      "id": "b",
+      "label": "Output layer only",
+      "kind": "action"
+     },
+     {
+      "id": "c",
+      "label": "A smaller σ",
+      "kind": "action"
+     },
+     {
+      "id": "e",
+      "label": "Next run",
+      "kind": "end"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s",
+      "to": "a"
+     },
+     {
+      "from": "a",
+      "to": "b"
+     },
+     {
+      "from": "b",
+      "to": "c"
+     },
+     {
+      "from": "c",
+      "to": "e"
+     }
+    ]
+   }
+  ]
+ }
+]

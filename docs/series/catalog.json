@@ -1464,5 +1464,17 @@
   "page": "orrery/docs/unattended-overview-lab-report.html",
   "url": "https://orreryq.com/docs/unattended-overview-lab-report.html",
   "iso": "2026-12-14"
+ },
+ {
+  "name": "cpu-evolution",
+  "repo": "orrery",
+  "path": "orrery/docs/cpu-evolution-lab-report.md",
+  "title": "The Cards Search, the CPUs Learn: One Shape for the Senses, Evolution in the Real Game, and Only a Credited Net Goes Back",
+  "date": "17 December 2026",
+  "words": 2913,
+  "dir": "cpu-evolution",
+  "page": "orrery/docs/cpu-evolution-lab-report.html",
+  "url": "https://orreryq.com/docs/cpu-evolution-lab-report.html",
+  "iso": "2026-12-17"
  }
 ]

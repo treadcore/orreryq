@@ -1,0 +1,1527 @@
+{
+ "name": "cpu-evolution",
+ "category": "the-brain",
+ "series_title": "The Cards Search, the CPUs Learn",
+ "one_line": "How the fleet's CPUs, down to the Raspberry Pis, now evolve the cards' net inside the real game, and send back only a net the held-out games credit.",
+ "prereqs": [
+  "difficulty",
+  "bot-styles",
+  "one-net-mid"
+ ],
+ "keywords": [
+  "evolution strategies",
+  "antithetic sampling",
+  "common random numbers",
+  "paired judgment",
+  "duel gate",
+  "Raspberry Pi",
+  "crucible",
+  "treadcore"
+ ],
+ "tldr": "The net's senses are now computed once, in crucible's 71-input shape, at no measurable cost, and the fleet's CPUs now evolve the net in the real game: the first trial made 11 new nets in 70 minutes on 20 machines. A net goes back to the cards only when 384 held-out seeds credit it.",
+ "question": "How can the CPUs, which alone can run the real game, improve the net the cards evolve, and send back only a net that is truly better?",
+ "summary": "By 17 December the rules search had found nothing for 51 hours, and crucible's nets had not been played in the real game since 3 December. Treadcore read the nets' senses in three layouts, and the newest net played with seven of its 71 senses at zero; they are now computed once, in crucible's shape, and a 48-seed census reads −0.93 ± 0.69 new against −1.21 ± 0.85 old, inside the noise. A sweep of the duel gate rose from −2.18 ± 1.18 at the trained gate to −0.63 ± 1.37 when the net took only the fights it was surest of: the net loses most fights it takes, so it must learn. The CPUs now evolve it by antithetic pairs on the same seeds, σ = 0.05, η = 0.02, 16 pairs a center; a pair took 25 s on macmini and about six minutes on a Pi, and the fleet finished 210 pairs in an hour. Runs are judged seed by seed on 384 held-out seeds, and a credited net goes to every island as a migrant. The first judgment, and the CPU's speed, are still to come; nothing yet has shown a net better than the rules.",
+ "passes": [
+  {
+   "text": "Our computers teach a toy tank how to fight. The fast picture cards train little tank brains in a practice arena of their own. But for two weeks nobody tried those brains in the real game, and the real game counted the brain's senses a different way, so some of its senses were blank. We fixed that, so the brain now sees the same world in both places. Then we taught the ordinary computers, even the tiny ones in the rack, to make the brain better inside the real game: they nudge it a little one way and a little the other way, play the same games with each, and lean toward the side that did better. A brain goes back to the cards only after a fair test says it really got better.",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "The cards search, the CPUs learn",
+     "caption": "The whole story: cards train small nets, the senses are made one shape, CPUs improve the net, and a credited net goes back.",
+     "panels": [
+      {
+       "icon": "gpu",
+       "label": "Cards train small nets"
+      },
+      {
+       "icon": "cross",
+       "label": "Bridge dark two weeks"
+      },
+      {
+       "icon": "eye",
+       "label": "Senses made one shape"
+      },
+      {
+       "icon": "cpu",
+       "label": "CPUs evolve in the game"
+      },
+      {
+       "icon": "loop",
+       "label": "A credited net goes back"
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What goes in, and what comes out",
+     "caption": "One net goes in, is nudged both ways, plays the same games each way, and the better side shows the way.",
+     "panels": [
+      {
+       "icon": "net",
+       "label": "One net, the center"
+      },
+      {
+       "icon": "dice",
+       "label": "Plus and minus noise"
+      },
+      {
+       "icon": "tank",
+       "label": "Same seeds, real game"
+      },
+      {
+       "icon": "scale",
+       "label": "Lean toward the winner"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The fleet trains treadcore's brain in two ways. Its CPUs search the numbers of a hand-written rules brain, and that search had found nothing for 51 hours. Its four graphics cards evolve small nets in crucible, a simpler arena, and the bridge that plays those nets in the real game had been dark since 3 December. Treadcore read the nets' senses in three layouts, so the newest net played with seven of its 71 senses at zero; the senses are now computed once, in crucible's shape, at no measurable cost. A sweep of the net's confidence gate shows it loses most fights it takes, so it must learn, not be tuned. So the CPUs, which alone run the real game, now evolve the net there, in jobs that fit a Raspberry Pi, and a net goes back to the cards only when held-out games credit it.",
+   "diagrams": [
+    {
+     "kind": "usecase",
+     "title": "Who uses evolution in the real game",
+     "caption": "UML use cases, the big picture: Paul, the queue, the CPU lanes and crucible's islands, and what each uses the loop for.",
+     "system": "Evolution in the real game",
+     "actors": [
+      {
+       "id": "p",
+       "label": "Paul",
+       "side": "left"
+      },
+      {
+       "id": "q",
+       "label": "orrery queue",
+       "side": "left"
+      },
+      {
+       "id": "l",
+       "label": "CPU lanes",
+       "side": "right"
+      },
+      {
+       "id": "i",
+       "label": "crucible islands",
+       "side": "right"
+      }
+     ],
+     "cases": [
+      {
+       "id": "a",
+       "label": "Ask for a run"
+      },
+      {
+       "id": "b",
+       "label": "Play a pair"
+      },
+      {
+       "id": "c",
+       "label": "Make a new center"
+      },
+      {
+       "id": "d",
+       "label": "Judge on held-out seeds"
+      },
+      {
+       "id": "e",
+       "label": "Send a migrant"
+      },
+      {
+       "id": "f",
+       "label": "Give the newest champion"
+      }
+     ],
+     "links": [
+      [
+       "p",
+       "a"
+      ],
+      [
+       "q",
+       "b"
+      ],
+      [
+       "q",
+       "c"
+      ],
+      [
+       "l",
+       "b"
+      ],
+      [
+       "l",
+       "d"
+      ],
+      [
+       "i",
+       "e"
+      ],
+      [
+       "i",
+       "f"
+      ]
+     ]
+    },
+    {
+     "kind": "activity",
+     "title": "One run, start to end",
+     "caption": "UML activity, one level in: a run plays pairs, steps its center, is judged, and only a credited net becomes a migrant.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Run starts",
+       "kind": "start",
+       "sub": "from a champion"
+      },
+      {
+       "id": "p",
+       "label": "Play pairs",
+       "kind": "action",
+       "sub": "16 a center"
+      },
+      {
+       "id": "c",
+       "label": "New center",
+       "kind": "action"
+      },
+      {
+       "id": "o",
+       "label": "Run over?",
+       "kind": "decision"
+      },
+      {
+       "id": "j",
+       "label": "Judge first vs last",
+       "kind": "action",
+       "sub": "384 seeds"
+      },
+      {
+       "id": "k",
+       "label": "Credited?",
+       "kind": "decision"
+      },
+      {
+       "id": "m",
+       "label": "Migrant to islands",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Next run",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "c"
+      },
+      {
+       "from": "c",
+       "to": "o"
+      },
+      {
+       "from": "o",
+       "to": "p",
+       "label": "no"
+      },
+      {
+       "from": "o",
+       "to": "j",
+       "label": "yes"
+      },
+      {
+       "from": "j",
+       "to": "k"
+      },
+      {
+       "from": "k",
+       "to": "m",
+       "label": "yes"
+      },
+      {
+       "from": "k",
+       "to": "e",
+       "label": "no"
+      },
+      {
+       "from": "m",
+       "to": "e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "text": "A job is an antithetic pair: with noise ε drawn from a seed, it plays θ + σ × s × ε and θ − σ × s × ε, on the same seeds, and returns the Gladiator's two seat scores, F plus and F minus. The center θ is the net's 6,102 weights, σ = 0.05 is the noise size, and s holds each layer's spread of weights, multiplied weight by weight. Every n = 16 pairs, the center moves: θ becomes θ + η·s·g ÷ rms(g), with g = Σ uᵢ·ε, where u is a pair's centered rank, F plus minus F minus, from −0.5 to +0.5, rms(g) is the root mean square of g, and η = 0.02 is the step. A run is judged seed by seed: for each held-out seed, δ is the last center's score minus the first's; the gain is the mean of δ, its error is se = sd(d) ÷ √N over N = 384 seeds, where sd is the standard deviation, and a net is credited when the gain is more than se.",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "The parts of the loop",
+     "caption": "UML components, the parts: the islands, the run, the CPU lanes, treadcore, the judges and the ledger, and what each hands the next.",
+     "parts": [
+      {
+       "id": "i",
+       "label": "crucible islands",
+       "sub": "4 cards"
+      },
+      {
+       "id": "r",
+       "label": "ES run",
+       "sub": "the center θ"
+      },
+      {
+       "id": "l",
+       "label": "CPU lanes",
+       "sub": "$(nproc) threads"
+      },
+      {
+       "id": "t",
+       "label": "treadcore",
+       "sub": "style 17"
+      },
+      {
+       "id": "j",
+       "label": "Judges",
+       "sub": "384 held-out seeds"
+      },
+      {
+       "id": "g",
+       "label": "Ledger",
+       "sub": "plan/es-ledger.tsv"
+      }
+     ],
+     "links": [
+      {
+       "from": "i",
+       "to": "r",
+       "label": "champion"
+      },
+      {
+       "from": "r",
+       "to": "l",
+       "label": "a pair"
+      },
+      {
+       "from": "l",
+       "to": "t",
+       "label": "32 games"
+      },
+      {
+       "from": "t",
+       "to": "r",
+       "label": "P, M"
+      },
+      {
+       "from": "r",
+       "to": "j",
+       "label": "first, last"
+      },
+      {
+       "from": "j",
+       "to": "g",
+       "label": "gain"
+      },
+      {
+       "from": "j",
+       "to": "i",
+       "label": "migrant"
+      }
+     ],
+     "formulas": [
+      [
+       "P, M = F(θ ± σ × s × ε)",
+       "a pair's two seat scores, on the same seeds"
+      ],
+      [
+       "new θ = θ + η × s × g ÷ rms(g)",
+       "every 16 pairs, a new center"
+      ],
+      [
+       "g = Σᵢ uᵢε",
+       "each noise weighted by its centered rank"
+      ]
+     ]
+    },
+    {
+     "kind": "state",
+     "title": "The states of a run",
+     "caption": "UML state machine, the innermost level: a run steps its center, is judged, and starts the next run from what it earned.",
+     "states": [
+      {
+       "id": "c",
+       "label": "From the champion",
+       "initial": true
+      },
+      {
+       "id": "p",
+       "label": "Pairs in flight"
+      },
+      {
+       "id": "s",
+       "label": "Center stepped"
+      },
+      {
+       "id": "j",
+       "label": "Judged"
+      },
+      {
+       "id": "y",
+       "label": "Credited"
+      },
+      {
+       "id": "n",
+       "label": "Not credited"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "c",
+       "to": "p",
+       "label": "queued"
+      },
+      {
+       "from": "p",
+       "to": "s",
+       "label": "16 pairs"
+      },
+      {
+       "from": "s",
+       "to": "p",
+       "label": "next center"
+      },
+      {
+       "from": "s",
+       "to": "j",
+       "label": "run ends"
+      },
+      {
+       "from": "j",
+       "to": "y",
+       "label": "mean d > se"
+      },
+      {
+       "from": "j",
+       "to": "n",
+       "label": "mean d ≤ se"
+      },
+      {
+       "from": "y",
+       "to": "p",
+       "label": "next run"
+      },
+      {
+       "from": "n",
+       "to": "c",
+       "label": "next run"
+      }
+     ],
+     "formulas": [
+      [
+       "d = L − F",
+       "last minus first, on held-out seed j"
+      ],
+      [
+       "se = sd(d) ÷ √N",
+       "the paired error over N seeds"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "data": {
+  "text": "Each pair is 32 games of 900 seconds of play: two censuses of 8 seeds, each seed a game for the Gladiator and one for the rules. The queue recorded every pair's machine and time from 09:34 to 10:37 on 17 December, while 210 pairs finished; Table III gives each machine's median time for one pair. The duel gate was read by five censuses of 96 seeds each, one at each setting, and the one-shape change by three censuses of 48 seeds.",
+  "table": {
+   "head": [
+    "Machine",
+    "Threads",
+    "Pairs",
+    "Median time for one pair"
+   ],
+   "rows": [
+    [
+     "macmini",
+     "10",
+     "99",
+     "25 s"
+    ],
+    [
+     "boburner",
+     "16",
+     "25",
+     "58 s"
+    ],
+    [
+     "saskatchewan (2 lanes)",
+     "—",
+     "38",
+     "66–68 s"
+    ],
+    [
+     "calber",
+     "—",
+     "18",
+     "70 s"
+    ],
+    [
+     "whitewolf",
+     "—",
+     "11",
+     "93 s"
+    ],
+    [
+     "jaguaribe",
+     "—",
+     "7",
+     "122 s"
+    ],
+    [
+     "columbia",
+     "—",
+     "1",
+     "108 s"
+    ],
+    [
+     "xinanjiang",
+     "2",
+     "1",
+     "205 s"
+    ],
+    [
+     "amazon, yarra, pukaki, skagerrak, danube (Pi 4 class)",
+     "2",
+     "10",
+     "353–370 s"
+    ]
+   ]
+  },
+  "charts": [
+   {
+    "kind": "line",
+    "x_label": "duel_gate",
+    "y_label": "seat score",
+    "series": [
+     {
+      "label": "the shipped Gladiator",
+      "points": [
+       [
+        -0.5,
+        -2.14
+       ],
+       [
+        0,
+        -2.18
+       ],
+       [
+        0.25,
+        -1.55
+       ],
+       [
+        0.5,
+        -1.33
+       ],
+       [
+        0.75,
+        -0.63
+       ]
+      ]
+     }
+    ],
+    "title": "The duel-gate sweep: seat score by gate",
+    "caption": "Test data: the shipped Gladiator's seat score at five settings of the duel gate, 96 seeds each, from Table II."
+   },
+   {
+    "kind": "line",
+    "title": "The paired error as the seeds grow",
+    "caption": "A simulation: the paired errors of Table IV carried from 96 to 384 seeds by se falling as one over the root of N.",
+    "x_label": "held-out seeds, N",
+    "y_label": "paired error, se",
+    "series": [
+     {
+      "label": "gate 0 → 0.75",
+      "points": [
+       [
+        96,
+        1.65
+       ],
+       [
+        144,
+        1.35
+       ],
+       [
+        192,
+        1.17
+       ],
+       [
+        240,
+        1.04
+       ],
+       [
+        288,
+        0.95
+       ],
+       [
+        336,
+        0.88
+       ],
+       [
+        384,
+        0.83
+       ]
+      ]
+     },
+     {
+      "label": "gate −0.5 → 0",
+      "points": [
+       [
+        96,
+        0.95
+       ],
+       [
+        144,
+        0.78
+       ],
+       [
+        192,
+        0.67
+       ],
+       [
+        240,
+        0.6
+       ],
+       [
+        288,
+        0.55
+       ],
+       [
+        336,
+        0.51
+       ],
+       [
+        384,
+        0.48
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "simulation": "The first chart is a replay of the measured numbers in Table II. The second is a simulation: it carries two paired errors of Table IV, 1.65 and 0.95 at 96 seeds, forward to 384 seeds by the report's own rule that se falls as 1 ÷ √N, so se(N) = se(96) × √(96 ÷ N). At 384 seeds each error is half what it was at 96, which is why the judges play 384."
+ },
+ "sections": [
+  {
+   "heading": "I. Two learners, and why neither was moving",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "Two learners and the bridge between them",
+     "caption": "UML components: the rules search on the CPUs, crucible on the cards, and the dark bridge into treadcore.",
+     "parts": [
+      {
+       "id": "r",
+       "label": "Rules search",
+       "sub": "weights jobs, CPUs"
+      },
+      {
+       "id": "c",
+       "label": "crucible",
+       "sub": "4 cards, islands"
+      },
+      {
+       "id": "b",
+       "label": "The bridge",
+       "sub": "dark since 3 Dec"
+      },
+      {
+       "id": "t",
+       "label": "treadcore",
+       "sub": "the real game"
+      }
+     ],
+     "links": [
+      {
+       "from": "r",
+       "to": "t",
+       "label": "a generation"
+      },
+      {
+       "from": "c",
+       "to": "b",
+       "label": "champion"
+      },
+      {
+       "from": "b",
+       "to": "t",
+       "label": "Gladiator"
+      }
+     ]
+    },
+    {
+     "kind": "layers",
+     "title": "A crucible champion, layer by layer",
+     "caption": "The net's layers: 71 inputs, two hidden layers of 48, and 6 outputs, 6,102 weights in all.",
+     "layers": [
+      {
+       "label": "Inputs",
+       "sub": "71 senses",
+       "parts": [
+        "rays",
+        "route",
+        "NEAR"
+       ]
+      },
+      {
+       "label": "Hidden 1",
+       "sub": "48",
+       "parts": [
+        "48 units"
+       ]
+      },
+      {
+       "label": "Hidden 2",
+       "sub": "48",
+       "parts": [
+        "48 units"
+       ]
+      },
+      {
+       "label": "Outputs",
+       "sub": "6",
+       "parts": [
+        "moves",
+        "the gate"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. One shape for the senses",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Three layouts of the same senses",
+     "caption": "Treadcore's own nets read 160 senses, the bridge 35, 55 or 64, and crucible's nets 71.",
+     "unit": "senses",
+     "bars": [
+      {
+       "label": "treadcore's own nets",
+       "value": 160
+      },
+      {
+       "label": "the bridge",
+       "value": 64,
+       "note": "35, 55 or 64"
+      },
+      {
+       "label": "crucible",
+       "value": 71
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "II. One shape for the senses",
+   "after": "The planner's bridge check now looks",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "The bridge check finds the senses",
+     "caption": "UML sequence: the planner's bridge check looks where the senses live, and the first bridge read is queued.",
+     "lifelines": [
+      {
+       "id": "p",
+       "label": "planner"
+      },
+      {
+       "id": "t",
+       "label": "treadcore"
+      },
+      {
+       "id": "q",
+       "label": "queue"
+      }
+     ],
+     "messages": [
+      {
+       "from": "p",
+       "to": "t",
+       "label": "where are the senses?"
+      },
+      {
+       "from": "t",
+       "to": "p",
+       "label": "onenet_route.rs",
+       "reply": true
+      },
+      {
+       "from": "p",
+       "to": "q",
+       "label": "queue a bridge read"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "III. When the net acts: the duel gate",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Who takes the fight",
+     "caption": "UML activity: the Gladiator takes a fight only when its gate output exceeds the dial; otherwise the rules take it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A fight comes",
+       "kind": "start"
+      },
+      {
+       "id": "g",
+       "label": "Gate > duel_gate?",
+       "kind": "decision"
+      },
+      {
+       "id": "n",
+       "label": "The net fights",
+       "kind": "action"
+      },
+      {
+       "id": "r",
+       "label": "The rules fight",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Fight ends",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "g"
+      },
+      {
+       "from": "g",
+       "to": "n",
+       "label": "yes"
+      },
+      {
+       "from": "g",
+       "to": "r",
+       "label": "no"
+      },
+      {
+       "from": "n",
+       "to": "e"
+      },
+      {
+       "from": "r",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "line",
+     "x_label": "duel_gate",
+     "y_label": "seat score",
+     "series": [
+      {
+       "label": "the shipped Gladiator",
+       "points": [
+        [
+         -0.5,
+         -2.14
+        ],
+        [
+         0,
+         -2.18
+        ],
+        [
+         0.25,
+         -1.55
+        ],
+        [
+         0.5,
+         -1.33
+        ],
+        [
+         0.75,
+         -0.63
+        ]
+       ]
+      }
+     ],
+     "title": "Fewer fights, a better score",
+     "caption": "Table II: the seat score rises as the gate is raised and the net takes fewer fights, 96 seeds each."
+    }
+   ]
+  },
+  {
+   "heading": "IV. Evolution in the real game",
+   "diagrams": [
+    {
+     "kind": "sequence",
+     "title": "One pair, played",
+     "caption": "UML sequence: a lane draws the noise from a seed, plays both sides on the same seeds, and returns two scores.",
+     "lifelines": [
+      {
+       "id": "q",
+       "label": "queue"
+      },
+      {
+       "id": "l",
+       "label": "CPU lane"
+      },
+      {
+       "id": "t",
+       "label": "treadcore"
+      }
+     ],
+     "messages": [
+      {
+       "from": "q",
+       "to": "l",
+       "label": "pair i, center θ"
+      },
+      {
+       "from": "l",
+       "to": "t",
+       "label": "play θ plus noise"
+      },
+      {
+       "from": "t",
+       "to": "l",
+       "label": "P",
+       "reply": true
+      },
+      {
+       "from": "l",
+       "to": "t",
+       "label": "play θ minus noise"
+      },
+      {
+       "from": "t",
+       "to": "l",
+       "label": "M",
+       "reply": true
+      },
+      {
+       "from": "l",
+       "to": "q",
+       "label": "P, M",
+       "reply": true
+      }
+     ]
+    },
+    {
+     "kind": "deployment",
+     "title": "The same job on a Pi and on a big machine",
+     "caption": "UML deployment: the queue sets the job's threads to each machine's cpus, so one job fits a Pi or a machine of 16.",
+     "nodes": [
+      {
+       "id": "q",
+       "label": "orrery queue",
+       "sub": "the Mac",
+       "holds": [
+        "nproc = cpus"
+       ]
+      },
+      {
+       "id": "p",
+       "label": "Raspberry Pi 4",
+       "stereo": "device",
+       "holds": [
+        "1, 2 or 4 cores",
+        "114 MB of 7.8 GB"
+       ]
+      },
+      {
+       "id": "b",
+       "label": "A large machine",
+       "stereo": "device",
+       "holds": [
+        "16 cores",
+        "the same job"
+       ]
+      }
+     ],
+     "links": [
+      {
+       "from": "q",
+       "to": "p",
+       "label": "a pair"
+      },
+      {
+       "from": "q",
+       "to": "b",
+       "label": "a pair"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "V. The fleet's speed",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "One pair is 32 games",
+     "caption": "Two censuses of 8 seeds, each seed a game for the Gladiator and one for the rules: 32 games of 900 seconds.",
+     "panels": [
+      {
+       "icon": "dice",
+       "label": "Two censuses"
+      },
+      {
+       "icon": "map",
+       "label": "8 seeds each"
+      },
+      {
+       "icon": "tank",
+       "label": "Gladiator and rules"
+      },
+      {
+       "icon": "clock",
+       "label": "32 games, 900 s"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Median time for one pair",
+     "caption": "Table III: each machine's median time for one pair, from 25 seconds on macmini to about six minutes on a Pi.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "macmini",
+       "value": 25
+      },
+      {
+       "label": "boburner",
+       "value": 58
+      },
+      {
+       "label": "saskatchewan",
+       "value": 68,
+       "note": "66–68 s"
+      },
+      {
+       "label": "calber",
+       "value": 70
+      },
+      {
+       "label": "whitewolf",
+       "value": 93
+      },
+      {
+       "label": "jaguaribe",
+       "value": 122
+      },
+      {
+       "label": "xinanjiang",
+       "value": 205
+      },
+      {
+       "label": "Pi 4 class",
+       "value": 370,
+       "note": "353–370 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VI. Judging: paired seeds, and enough of them",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "Judging a run, seed by seed",
+     "caption": "UML activity: the first and last centers play the same held-out seeds, and the gain must beat its error.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "Run ends",
+       "kind": "start"
+      },
+      {
+       "id": "p",
+       "label": "Both play each seed",
+       "kind": "action",
+       "sub": "384 held out"
+      },
+      {
+       "id": "d",
+       "label": "d = L − F",
+       "kind": "action"
+      },
+      {
+       "id": "m",
+       "label": "Mean and error",
+       "kind": "action",
+       "sub": "mean d, se"
+      },
+      {
+       "id": "k",
+       "label": "mean d > se?",
+       "kind": "decision"
+      },
+      {
+       "id": "e",
+       "label": "Verdict flagged",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "p"
+      },
+      {
+       "from": "p",
+       "to": "d"
+      },
+      {
+       "from": "d",
+       "to": "m"
+      },
+      {
+       "from": "m",
+       "to": "k"
+      },
+      {
+       "from": "k",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "What pairing buys",
+     "caption": "Table IV: the error paired and unpaired, for three comparisons on 96 seeds.",
+     "unit": "",
+     "bars": [
+      {
+       "label": "0 → 0.75, paired",
+       "value": 1.65
+      },
+      {
+       "label": "0 → 0.75, unpaired",
+       "value": 1.81
+      },
+      {
+       "label": "0.5 → 0.75, paired",
+       "value": 1.69
+      },
+      {
+       "label": "0.5 → 0.75, unpaired",
+       "value": 1.82
+      },
+      {
+       "label": "−0.5 → 0, paired",
+       "value": 0.95
+      },
+      {
+       "label": "−0.5 → 0, unpaired",
+       "value": 1.64
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VII. The loop with the cards",
+   "diagrams": [
+    {
+     "kind": "component",
+     "title": "One loop between the cards and the CPUs",
+     "caption": "UML components: a credited center goes to every island as a migrant, and the next run starts from the cards.",
+     "parts": [
+      {
+       "id": "i",
+       "label": "crucible islands",
+       "sub": "the cards"
+      },
+      {
+       "id": "r",
+       "label": "Evolution run",
+       "sub": "the CPUs"
+      },
+      {
+       "id": "j",
+       "label": "Judgment",
+       "sub": "a flag"
+      }
+     ],
+     "links": [
+      {
+       "from": "i",
+       "to": "r",
+       "label": "newest champion"
+      },
+      {
+       "from": "r",
+       "to": "j",
+       "label": "last center"
+      },
+      {
+       "from": "j",
+       "to": "i",
+       "label": "migrant"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "A migrant, one copy a segment",
+     "caption": "UML sequence: the credited center is copied beside the islands, one copy each segment, and the next run starts from it.",
+     "lifelines": [
+      {
+       "id": "j",
+       "label": "judgment"
+      },
+      {
+       "id": "c",
+       "label": "crucible"
+      },
+      {
+       "id": "i",
+       "label": "an island"
+      },
+      {
+       "id": "r",
+       "label": "next run"
+      }
+     ],
+     "messages": [
+      {
+       "from": "j",
+       "to": "c",
+       "label": "credited center"
+      },
+      {
+       "from": "c",
+       "to": "i",
+       "label": "one migrant a segment"
+      },
+      {
+       "from": "j",
+       "to": "r",
+       "label": "start from the center"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "VIII. What to expect from generations",
+   "diagrams": [
+    {
+     "kind": "class",
+     "title": "Three paces of generation",
+     "caption": "UML classes: what a generation is for each learner, and what decides it, from Table V.",
+     "classes": [
+      {
+       "id": "r",
+       "label": "Rules search",
+       "stereo": "CPUs",
+       "attrs": [
+        "a promotion",
+        "none in 51 h"
+       ],
+       "ops": [
+        "z ≥ 2.50"
+       ]
+      },
+      {
+       "id": "c",
+       "label": "crucible",
+       "stereo": "GPUs",
+       "attrs": [
+        "a segment's champion",
+        "76 segments a day"
+       ],
+       "ops": [
+        "exam and gauntlet"
+       ]
+      },
+      {
+       "id": "e",
+       "label": "Evolution",
+       "stereo": "CPUs",
+       "attrs": [
+        "a center; a run",
+        "judged every 3 h"
+       ],
+       "ops": [
+        "gain > error"
+       ]
+      }
+     ],
+     "relations": [
+      {
+       "from": "c",
+       "to": "e",
+       "kind": "uses",
+       "label": "champion"
+      },
+      {
+       "from": "e",
+       "to": "c",
+       "kind": "uses",
+       "label": "migrant"
+      }
+     ]
+    },
+    {
+     "kind": "bars",
+     "title": "Minutes for one center",
+     "caption": "A center comes about every 5 minutes at 16 lanes and about every 10 at 8, from Table V.",
+     "unit": "min",
+     "bars": [
+      {
+       "label": "16 lanes",
+       "value": 5
+      },
+      {
+       "label": "8 lanes",
+       "value": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "IX. Results, kept",
+   "diagrams": [
+    {
+     "kind": "activity",
+     "title": "How a result is kept",
+     "caption": "UML activity: every judged run writes one line to the ledger, and this section is rebuilt from it.",
+     "steps": [
+      {
+       "id": "s",
+       "label": "A run is judged",
+       "kind": "start"
+      },
+      {
+       "id": "w",
+       "label": "Write one line",
+       "kind": "action",
+       "sub": "plan/es-ledger.tsv"
+      },
+      {
+       "id": "r",
+       "label": "Rebuild Section IX",
+       "kind": "action"
+      },
+      {
+       "id": "e",
+       "label": "Kept for good",
+       "kind": "end"
+      }
+     ],
+     "edges": [
+      {
+       "from": "s",
+       "to": "w"
+      },
+      {
+       "from": "w",
+       "to": "r"
+      },
+      {
+       "from": "r",
+       "to": "e"
+      }
+     ]
+    },
+    {
+     "kind": "class",
+     "title": "One line of the ledger",
+     "caption": "UML class: what each ledger line holds, the columns of Table VI.",
+     "classes": [
+      {
+       "id": "l",
+       "label": "Ledger line",
+       "stereo": "es-ledger.tsv",
+       "attrs": [
+        "run, started from",
+        "layers, centers",
+        "first, last",
+        "gain, error, seeds",
+        "credited"
+       ],
+       "ops": []
+      }
+     ],
+     "relations": []
+    }
+   ]
+  },
+  {
+   "heading": "X. CPU speed: open",
+   "diagrams": [
+    {
+     "kind": "story",
+     "title": "What is being measured",
+     "caption": "Five things are being measured: a game's profile, the build, each game's start, the Pi allocator, and work done twice.",
+     "panels": [
+      {
+       "icon": "search",
+       "label": "Profile one game"
+      },
+      {
+       "icon": "gear",
+       "label": "The build's settings"
+      },
+      {
+       "icon": "clock",
+       "label": "Starting each game"
+      },
+      {
+       "icon": "ram",
+       "label": "The Pi's allocator"
+      },
+      {
+       "icon": "loop",
+       "label": "Work done twice"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "title": "The work done twice",
+     "caption": "UML sequence: every pair plays the Gladiator and the rules on its seeds, and the rules games are the same each pair.",
+     "lifelines": [
+      {
+       "id": "a",
+       "label": "pair 1"
+      },
+      {
+       "id": "t",
+       "label": "treadcore"
+      },
+      {
+       "id": "b",
+       "label": "pair 2"
+      }
+     ],
+     "messages": [
+      {
+       "from": "a",
+       "to": "t",
+       "label": "Gladiator games"
+      },
+      {
+       "from": "a",
+       "to": "t",
+       "label": "the rules' games"
+      },
+      {
+       "from": "b",
+       "to": "t",
+       "label": "Gladiator games"
+      },
+      {
+       "from": "b",
+       "to": "t",
+       "label": "the same rules' games"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "XI. Limits",
+   "diagrams": [
+    {
+     "kind": "bars",
+     "title": "Two game lengths, two scales",
+     "caption": "Table I used 300-second games and Tables II to IV used 900-second games, so their scores are not on one scale.",
+     "unit": "s",
+     "bars": [
+      {
+       "label": "Table I",
+       "value": 300
+      },
+      {
+       "label": "Tables II to IV",
+       "value": 900
+      }
+     ]
+    },
+    {
+     "kind": "story",
+     "title": "What the report has not shown",
+     "caption": "The limits: two game lengths, a mean of perturbed nets, a raised time limit, a late pair, and no net yet above the rules.",
+     "panels": [
+      {
+       "icon": "clock",
+       "label": "Two game lengths"
+      },
+      {
+       "icon": "dice",
+       "label": "Pairs are perturbed nets"
+      },
+      {
+       "icon": "clock",
+       "label": "Two hours became three"
+      },
+      {
+       "icon": "cross",
+       "label": "One pair too late"
+      },
+      {
+       "icon": "scale",
+       "label": "None above the rules yet"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "corrections": [],
+ "bridges": [
+  {
+   "after": "The fleet has two learners.",
+   "done": "the rules search, still for 51 hours",
+   "next": "the second learner, on the cards",
+   "icon": "gpu"
+  },
+  {
+   "after": "The change, treadcore commit 426c227",
+   "done": "one shape for the senses, built and tested",
+   "next": "what the change costs in the game",
+   "icon": "check"
+  },
+  {
+   "after": "For each pair, with noise",
+   "done": "what one pair returns",
+   "next": "how sixteen pairs make a center",
+   "icon": "dice"
+  },
+  {
+   "after": "The two learners now form one loop.",
+   "done": "a credited net goes to every island",
+   "next": "the runs come in stages",
+   "icon": "loop"
+  },
+  {
+   "after": "**What we expect.**",
+   "done": "the pace we expect",
+   "next": "what counts as success, and as failure",
+   "icon": "target"
+  }
+ ]
+}
