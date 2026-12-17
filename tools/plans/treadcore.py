@@ -3909,8 +3909,17 @@ class Plan:
                 return float(m.group(1))
         return None
 
-    def es_job(self, jid, title, plus, minus, seeds, seed0, secs, mp):
-        trial = base64.b64encode(b"bot_style = 17\n").decode()
+    @staticmethod
+    def es_trial(style):
+        """The seat the evolved net plays (`style=`): 17 the Gladiator, the rules with the net in its fights; 18 the
+        Pilot, the net alone at the wheel with no rules brain behind it (Paul, 17 December 2026: "The goal is to save
+        computation by being able to turn off much of the brains and to rely on the neural net"). `style=18:2` puts
+        it on the team's last two seats (bot_mix), the leader and guard that build staying the rules."""
+        st, _, mix = str(style).partition(":")
+        return "bot_style = %d\n" % int(st) + ("bot_mix = %d\n" % int(mix) if mix else "")
+
+    def es_job(self, jid, title, plus, minus, seeds, seed0, secs, mp, style="17"):
+        trial = base64.b64encode(self.es_trial(style).encode()).decode()
         sides = ""
         for side in ("plus", "minus"):
             sides += (
@@ -4146,7 +4155,7 @@ class Plan:
                     jid = "%s-j%s" % (rid, tag)
                     src = os.path.join(d, "center-%03d.bin" % v)
                     st["judge"][tag] = {"job": jid, "v": v}
-                    out.append(self.census_job(jid, "es %s: the %s center (v%d) against the rules, held out" % (rid, tag, v), "bot_style = 17\n", "",
+                    out.append(self.census_job(jid, "es %s: the %s center (v%d) against the rules, held out" % (rid, tag, v), self.es_trial(p.get("style", "17")), "",
                                                jseeds, self.ES_JUDGE0, secs, mp, host=fast[i % len(fast)],
                                                env="GLADIATOR=$Q/trials/%s.champ " % jid,
                                                also=[{"src": src, "dst": "~/%s/trials/%s.champ" % (self.home, jid)}]))
@@ -4165,7 +4174,7 @@ class Plan:
                 self.es_write(minus, head, [x - sigma * y for x, y in zip(w, e)])
                 st["inflight"][jid] = {"v": st["v"], "key": key}
                 out.append(self.es_job(jid, "es %s: pair %d on center v%d" % (rid, i, st["v"]), plus, minus,
-                                       seeds, self.ES_SEED0 + i * seeds, secs, mp))
+                                       seeds, self.ES_SEED0 + i * seeds, secs, mp, style=p.get("style", "17")))
             # Pair files of jobs long gone are not kept: a pair is its key, and its noise is made again from it.
             for f in glob.glob(os.path.join(d, "pairs", "*.bin")):
                 if os.path.basename(f).rsplit("-", 1)[0] not in st["inflight"]:
