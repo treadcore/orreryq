@@ -3858,8 +3858,12 @@ class Plan:
     # counts toward the next center if it is at most `stale` centers old, and nothing waits for the
     # slowest lane. The step: centered ranks of the pairs' differences, the noise weighted by them,
     # normalized, times lr and each block's spread (a net's blocks differ in scale). At the end the
-    # first and the last center are each read against the rules on the same 96 held-out seeds.
+    # first and the last center are each read against the rules on the same held-out seeds (ES_JUDGE_SEEDS), and
+    # their difference is taken seed by seed (es_paired).
     ES_SEED0, ES_JUDGE0 = 950000000, 960000000
+    # The judges play 384 seeds (17 December): on a fast machine 96 seeds of both sides take about two minutes,
+    # and the paired error at 96 (about 1 to 1.7 a seat) would credit nothing a step of evolution can gain.
+    ES_JUDGE_SEEDS = 384
 
     @staticmethod
     def es_read(path):
@@ -3943,8 +3947,8 @@ class Plan:
     # search fast in crucible's arena; the CPUs improve a net in the real game. GPU -> CPU: a run asked with
     # start=@gpu begins from the newest champion of the islands (crucible's latest/, not an ATTEND trial's,
     # not one the game refused). CPU -> GPU: a run's last center goes to the cards only when the game
-    # credited it -- its held-out read beats its first center's on the same 96 seeds by more than the two
-    # reads' combined error -- and then as the shipped net goes: one copy a segment to every island, a
+    # credited it -- its held-out read beats its first center's on the same held-out seeds, taken seed by seed,
+    # by more than that difference's standard error -- and then as the shipped net goes: one copy a segment to every island, a
     # migrant that is a parent only if it ranks (20 November: a migrant's line once took a whole island and
     # its C7; one copy, credited by the game, is the rule the shipped net already keeps). follow=1: a run
     # that ends asks the next, from its last center if credited, else from the cards' newest champion.
@@ -3965,10 +3969,39 @@ class Plan:
         f = c.get("file")
         return f if f and os.path.exists(f) and c.get("home") == self.crucible_home() else None
 
+    def es_per_seed(self, jid):
+        """{seed: the trial's difference a seat} of a fetched census, from its game logs' "a seed:" lists: a log
+        g-N.log plays the seeds from N in order (census.sh's play), as pool.sh reads them."""
+        out = {}
+        for f in glob.glob(os.path.join(self.q, "results", jid, self.home, "out", jid, "*", "g-*.log")):
+            m = re.search(r"g-(\d+)\.log$", f)
+            for l in open(f, errors="replace"):
+                if m and l.startswith("brain_census: difference") and "a seed:" in l:
+                    for i, x in enumerate(l.split("a seed:")[1].split()):
+                        out[int(m.group(1)) + i] = float(x)
+        return out
+
+    def es_paired(self, ja, jb):
+        """(gain, se, seeds) of census jb over census ja, seed by seed on the seeds both played, or None.
+        PAIRED (Paul, 17 December: "yes. please. implement"): the rules' games are the same in both and
+        cancel; on the gate censuses the error fell 10 to 42% from the two reads' combined one."""
+        a, b = self.es_per_seed(ja), self.es_per_seed(jb)
+        k = sorted(set(a) & set(b))
+        if len(k) < 2:
+            return None
+        x = [b[s] - a[s] for s in k]
+        m = sum(x) / len(x)
+        return m, math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1) / len(x)), len(k)
+
     def es_credit(self, rid, p, st, res):
         first, last = res.get("first"), res.get("last")
         gain = se = None
-        if first and last:
+        pr = self.es_paired(st["judge"]["first"]["job"], st["judge"]["last"]["job"]) if first and last else None
+        if pr:
+            gain, se = pr[0], pr[1]
+            st["paired"] = {"gain": round(pr[0], 3), "se": round(pr[1], 3), "seeds": pr[2],
+                            "unpaired_se": round(math.sqrt(last[1] ** 2 + first[1] ** 2), 3)}
+        elif first and last:
             gain, se = last[0] - first[0], math.sqrt(last[1] ** 2 + first[1] ** 2)
         credited = gain is not None and gain > se and st["v"] > 0
         st["credited"] = credited
@@ -3981,9 +4014,10 @@ class Plan:
                                          "read": last[:2], "first": first[:2], "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
         self.flag("es", "evolution %s: the last center (v%d) read %s against the rules, the first %s, on the same %s held-out seeds: %s" % (
             rid, st["v"], "%+.2f +/- %.2f" % tuple(last[:2]) if last else "nothing", "%+.2f +/- %.2f" % tuple(first[:2]) if first else "nothing",
-            p.get("judge_seeds", 96), "credited, so the cards are sent it as a migrant" if credited else
-            "not credited (a gain of %s against an error of %s), so the cards are not sent it" % (
-                "%+.2f" % gain if gain is not None else "?", "%.2f" % se if se is not None else "?")),
+            pr[2] if pr else p.get("judge_seeds", self.ES_JUDGE_SEEDS), "credited, so the cards are sent it as a migrant" if credited else
+            "not credited (a gain of %s against an error of %s%s), so the cards are not sent it" % (
+                "%+.2f" % gain if gain is not None else "?", "%.2f" % se if se is not None else "?", ", seed by seed" if pr else "")) +
+            (" (seed by seed over %d seeds: a gain of %+.2f +/- %.2f)" % (pr[2], pr[0], pr[1]) if pr and credited else ""),
             key="es-done:%s" % rid, progress=True)
         if str(p.get("follow", "")) in ("1", "yes", "true"):
             q = dict(p)
@@ -4072,7 +4106,7 @@ class Plan:
             if over:
                 st["dropped"] = self.es_drop_queued(rid)
                 st["status"] = "judging"
-                jseeds = int(p.get("judge_seeds", 96))
+                jseeds = int(p.get("judge_seeds", self.ES_JUDGE_SEEDS))
                 fast = [h["name"] for h in self.hosts if "fast" in h.get("caps", [])] or [None]
                 st["judge"] = {}
                 out = []
