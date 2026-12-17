@@ -3939,6 +3939,58 @@ class Plan:
                 pass  # a lane took it this moment: it runs, and is not read
         return n
 
+    # THE LOOP BETWEEN THE CARDS AND THE CPUS (Paul, 17 December: "build the GPU migrant loop next"). The cards
+    # search fast in crucible's arena; the CPUs improve a net in the real game. GPU -> CPU: a run asked with
+    # start=@gpu begins from the newest champion of the islands (crucible's latest/, not an ATTEND trial's,
+    # not one the game refused). CPU -> GPU: a run's last center goes to the cards only when the game
+    # credited it -- its held-out read beats its first center's on the same 96 seeds by more than the two
+    # reads' combined error -- and then as the shipped net goes: one copy a segment to every island, a
+    # migrant that is a parent only if it ranks (20 November: a migrant's line once took a whole island and
+    # its C7; one copy, credited by the game, is the rule the shipped net already keeps). follow=1: a run
+    # that ends asks the next, from its last center if credited, else from the cards' newest champion.
+    def es_gpu_start(self):
+        kind = self.crucible_home()
+        best = None
+        for f in glob.glob(self.crucible_dir("latest", "*.bin")):
+            o = os.path.basename(f)[:-4]
+            if self.island_refused(o, kind) or self.attend_island(o):
+                continue
+            if best is None or os.path.getmtime(f) > os.path.getmtime(best):
+                best = f
+        return best
+
+    def es_migrant(self):
+        """The credited net the cards are sent, or None: the newest credited center, of this home's shape."""
+        c = self.state.get("es_credited") or {}
+        f = c.get("file")
+        return f if f and os.path.exists(f) and c.get("home") == self.crucible_home() else None
+
+    def es_credit(self, rid, p, st, res):
+        first, last = res.get("first"), res.get("last")
+        gain = se = None
+        if first and last:
+            gain, se = last[0] - first[0], math.sqrt(last[1] ** 2 + first[1] ** 2)
+        credited = gain is not None and gain > se and st["v"] > 0
+        st["credited"] = credited
+        if credited:
+            d = self.crucible_dir("es")
+            os.makedirs(d, exist_ok=True)
+            f = os.path.join(d, "%s-v%03d.bin" % (rid, st["v"]))
+            shutil.copyfile(os.path.join(self.rdir(rid), "center-%03d.bin" % st["v"]), f)
+            self.state["es_credited"] = {"run": rid, "v": st["v"], "file": f, "home": self.crucible_home(),
+                                         "read": last[:2], "first": first[:2], "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        self.flag("es", "evolution %s: the last center (v%d) read %s against the rules, the first %s, on the same %s held-out seeds: %s" % (
+            rid, st["v"], "%+.2f +/- %.2f" % tuple(last[:2]) if last else "nothing", "%+.2f +/- %.2f" % tuple(first[:2]) if first else "nothing",
+            p.get("judge_seeds", 96), "credited, so the cards are sent it as a migrant" if credited else
+            "not credited (a gain of %s against an error of %s), so the cards are not sent it" % (
+                "%+.2f" % gain if gain is not None else "?", "%.2f" % se if se is not None else "?")),
+            key="es-done:%s" % rid, progress=True)
+        if str(p.get("follow", "")) in ("1", "yes", "true"):
+            q = dict(p)
+            q["inflight"] = q.pop("follow_inflight", q.get("inflight", 16))  # the standing share of CPU lanes
+            q["start"] = os.path.join(self.rdir(rid), "center-%03d.bin" % st["v"]) if credited else "@gpu"
+            st["next_run"] = self.new_run("es", q, "loop")
+
     def es_run(self, rid, p, st):
         n, inflight, stale = int(p.get("pairs", 16)), int(p.get("inflight", 16)), int(p.get("stale", 1))
         sigma, lr, seeds = float(p.get("sigma", 0.05)), float(p.get("lr", 0.02)), int(p.get("seeds", 8))
@@ -3946,6 +3998,10 @@ class Plan:
         d = self.rdir(rid)
         if st["status"] == "new":
             start = p.get("start", "")
+            if start == "@gpu":
+                start = self.es_gpu_start() or ""
+                if not start:
+                    return []  # no island has a champion yet: asked again next pass
             if not start or not os.path.isfile(start):
                 st.update({"status": "failed", "why": "start= must name a net file (a crucible champion)"})
                 self.rsave(rid, st)
@@ -4068,6 +4124,7 @@ class Plan:
                         f.write("%-6s v%-4d %s\n" % (tag, st["judge"][tag]["v"], "%+.2f +/- %.2f  %s  %s" % c if c else "failed"))
                 st["status"] = "done"
                 st["result"] = {t: (c[:2] if c else None) for t, c in res.items()}
+                self.es_credit(rid, p, st, res)
                 st["detail"] = "first %s, last %s, against the rules" % tuple(
                     ("%+.2f +/- %.2f" % tuple(res[t][:2])) if res.get(t) else "failed" for t in ("first", "last"))
                 self.rsave(rid, st)
@@ -7029,6 +7086,11 @@ class Plan:
                     imports.append("$H/in/game.bin")
                     migrants.append("$H/in/game.bin")
                     sent_game = shipped
+                # The CPUs' credited net (es_credit), one copy, as the shipped net is: not to an ATTEND trial.
+                es_net = self.es_migrant()
+                if es_net and not att:
+                    send.append({"src": es_net, "dst": "~/%s/in/es.bin" % home})
+                    migrants.append("$H/in/es.bin")
                 send += [{"src": self.crucible_dir("ladder", f), "dst": "~/%s/ladder/%s" % (home, f)}
                          for f in ["slot-%d.bin" % i for i in range(self.LADDER_SLOTS)] + ["ladder.txt"]]
                 forest = bool(c.get("world") and c.get("forest"))
