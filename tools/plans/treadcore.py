@@ -244,6 +244,11 @@ def github_web(url):
     return "https://github.com/%s/%s" % m.groups() if m else ""
 
 
+def st_pstdev(xs):
+    """statistics.pstdev, for methods whose `st` is a run's state."""
+    return st.pstdev(xs)
+
+
 def write_tsv(path, rows):
     if not rows:
         return False
@@ -3695,6 +3700,8 @@ class Plan:
                 jobs += self.census_run(rid, kind, p, st)
             elif kind == "spsa":
                 jobs += self.spsa_run(rid, p, st)
+            elif kind == "es":
+                jobs += self.es_run(rid, p, st)
             elif kind == "tune":
                 jobs += self.tune_run(rid, p, st)
             elif kind == "patch":
@@ -3835,6 +3842,236 @@ class Plan:
         self.rsave(rid, st)
         return [self.census_job(jid, "spsa %s: step %d of %d" % (rid, k, steps), base_extra + plus, base_extra + minus,
                                 seeds, seed0 + (k - 1) * seeds, p.get("secs", 900), p.get("map", "maps/naval.map"))]
+
+    # ---- evolution in the real game: a net improved by the CPU lanes -------------------------
+    # Paul, 17 December: "Is there a way to get GPU style net improvements on the CPU ... improve
+    # the neural net using the Raspberry Pis ... scales for a process and RAM on the Pi"; "We like to
+    # be able to use orrery to use 1, 2, or 4 cores on its power scaling. Please build it."
+    #
+    # Evolution strategies (Salimans et al., 2017), with the cards' own seed trick: the run keeps one
+    # net, the center. A job is a pair: the center plus a little noise and the center minus the same
+    # noise, each played as the Gladiator (bot_style 17) against the rules on the SAME game seeds,
+    # so the luck of a seed falls on both sides and their difference is the net's. A job is two
+    # censuses on $(nproc) threads, so it fits whatever lane takes it (a Pi at 1, 2 or 4 CPUs, or a
+    # large machine), and its RAM is one game's (yarra: 114 MB, the whole Pi, under a weights job).
+    # A NEW CENTER EVERY n PAIRS, WHOEVER SENT THEM: the pairs stay in flight, a slow machine's pair
+    # counts toward the next center if it is at most `stale` centers old, and nothing waits for the
+    # slowest lane. The step: centered ranks of the pairs' differences, the noise weighted by them,
+    # normalized, times lr and each block's spread (a net's blocks differ in scale). At the end the
+    # first and the last center are each read against the rules on the same 96 held-out seeds.
+    ES_SEED0, ES_JUDGE0 = 950000000, 960000000
+
+    @staticmethod
+    def es_read(path):
+        b = open(path, "rb").read()
+        if b[:8] == b"TCNET2\0\0":
+            return b[:24], list(struct.unpack("<%df" % ((len(b) - 24) // 4), b[24:]))
+        return b"", list(struct.unpack("<%df" % (len(b) // 4), b))
+
+    @staticmethod
+    def es_write(path, head, w):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path + ".part", "wb") as f:
+            f.write(head + struct.pack("<%df" % len(w), *w))
+        os.rename(path + ".part", path)
+
+    @staticmethod
+    def es_blocks(head, n):
+        """Each block's (start, end): w1, b1, w2, b2, w3, b3, as onenet.rs lays them out."""
+        if head:
+            nin, h, nout = struct.unpack("<III", head[12:24])
+        else:
+            nin, h, nout = next((a, hh, c) for a, c in ((71, 6), (64, 6), (55, 4), (35, 4))
+                                for hh in range(1, 513) if a * hh + hh + hh * hh + hh + hh * c + c == n)
+        sizes, out, at = [nin * h, h, h * h, h, h * nout, nout], [], 0
+        for s in sizes:
+            out.append((at, at + s))
+            at += s
+        return out
+
+    @staticmethod
+    def es_noise(key, n):
+        r = random.Random(key)
+        return [r.gauss(0.0, 1.0) for _ in range(n)]
+
+    def es_side(self, jid, side):
+        """A side's seat difference against the rules, or None."""
+        ds = glob.glob(os.path.join(self.q, "results", jid, self.home, "out", jid, side, "pooled.txt"))
+        if not ds:
+            return None
+        for l in open(ds[0]).read().splitlines():
+            m = re.match(r"^every map\s+([-+][\d.]+) \+/- ([\d.]+) over\s+(\d+) seeds", l)
+            if m:
+                return float(m.group(1))
+        return None
+
+    def es_job(self, jid, title, plus, minus, seeds, seed0, secs, mp):
+        trial = base64.b64encode(b"bot_style = 17\n").decode()
+        sides = ""
+        for side in ("plus", "minus"):
+            sides += (
+                "B=build/j/%s-%s; rm -rf $B\n"
+                "BUILDDIR=$B GLADIATOR=$Q/trials/%s-%s.bin TRIAL=$Q/trials/%s.trial SEEDS=%d SEED0=%d SECS=%s MAP=%s RESPAWNS=3 "
+                "JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu) CENSUS_BIN=$C/census-bin scripts/census.sh 2>&1 | tail -2\n"
+                "d=$(ls -td $B/census/*/ | head -1); mkdir -p $Q/out/%s/%s; cp $d/pooled.txt $d/run.env $Q/out/%s/%s/; rm -rf $B\n"
+            ) % (jid, side, jid, side, jid, int(seeds), int(seed0), secs, mp, jid, side, jid, side)
+        cmd = (
+            "set -e; [ -f ~/.cargo/env ] && . ~/.cargo/env; export PATH=$HOME/.cargo/bin:$PATH\n"
+            "paste() { command paste \"$@\" -; }; export -f paste\n"
+            "Q=~/%s; C=%s; mkdir -p $Q/trials; rm -rf $Q/out/%s\n"
+            "echo %s | base64 -d > $Q/trials/%s.trial\n"
+            "cd $C/wt && export CARGO_TARGET_DIR=$HOME/fleet/target\n%s"
+            "rm -f $Q/trials/%s-plus.bin $Q/trials/%s-minus.bin\n"
+        ) % (self.home, self.cdir(), jid, trial, jid, sides, jid, jid)
+        return {"id": jid, "kind": "census", "title": title, "needs": "cpu", "after_host": self.after_host(), "cmd": cmd,
+                "fetch": "%s/out/%s" % (self.home, jid), "timeout_s": 6 * 3600,
+                "send": [{"src": plus, "dst": "~/%s/trials/%s-plus.bin" % (self.home, jid)},
+                         {"src": minus, "dst": "~/%s/trials/%s-minus.bin" % (self.home, jid)}]}
+
+    def es_drop_queued(self, rid):
+        """A finished run's pairs still waiting leave the queue (as `cancel` moves them)."""
+        n = 0
+        for f in glob.glob(os.path.join(self.q, "queue", "*-%s-p*.json" % rid)):
+            try:
+                os.rename(f, os.path.join(self.q, "stopped", os.path.basename(f)))
+                n += 1
+            except OSError:
+                pass  # a lane took it this moment: it runs, and is not read
+        return n
+
+    def es_run(self, rid, p, st):
+        n, inflight, stale = int(p.get("pairs", 16)), int(p.get("inflight", 16)), int(p.get("stale", 1))
+        sigma, lr, seeds = float(p.get("sigma", 0.05)), float(p.get("lr", 0.02)), int(p.get("seeds", 8))
+        secs, mp, steps, hours = p.get("secs", 900), p.get("map", "all"), int(p.get("steps", 1000)), float(p.get("hours", 0))
+        d = self.rdir(rid)
+        if st["status"] == "new":
+            start = p.get("start", "")
+            if not start or not os.path.isfile(start):
+                st.update({"status": "failed", "why": "start= must name a net file (a crucible champion)"})
+                self.rsave(rid, st)
+                return []
+            head, w = self.es_read(start)
+            scale = []
+            for a, b in self.es_blocks(head, len(w)):
+                s = st_pstdev(w[a:b]) if b - a > 1 else abs(w[a])
+                scale.append([a, b, max(s, 0.1)])
+            self.es_write(os.path.join(d, "center-000.bin"), head, w)
+            st = {"status": "running", "v": 0, "next": 0, "inflight": {}, "got": [], "steps": [], "scale": scale,
+                  "head": base64.b64encode(head).decode(), "start": start, "began": time.time(), "commit": self.short(),
+                  "stale_dropped": 0}
+        head = base64.b64decode(st["head"])
+        nw = st["scale"][-1][1]
+
+        def noise(key):
+            e = self.es_noise(key, nw)
+            for a, b, s in st["scale"]:
+                for j in range(a, b):
+                    e[j] *= s
+            return e
+
+        if st["status"] == "running":
+            done, gone = self.ids("done"), self.ids("failed", "stopped")
+            for jid, pr in list(st["inflight"].items()):
+                if jid in done:
+                    fp, fm = self.es_side(jid, "plus"), self.es_side(jid, "minus")
+                    if fp is not None and fm is not None:
+                        if pr["v"] >= st["v"] - stale:
+                            st["got"].append({"job": jid, "v": pr["v"], "key": pr["key"], "plus": fp, "minus": fm})
+                        else:
+                            st["stale_dropped"] += 1
+                    del st["inflight"][jid]
+                elif jid in gone:
+                    del st["inflight"][jid]
+            if len(st["got"]) >= n:
+                got = st["got"]
+                diffs = [g["plus"] - g["minus"] for g in got]
+                order = sorted(range(len(got)), key=lambda i: diffs[i])
+                u = [0.0] * len(got)
+                for r, i in enumerate(order):
+                    u[i] = r / (len(got) - 1) - 0.5 if len(got) > 1 else 0.0
+                g = [0.0] * nw
+                for gi, ui in zip(got, u):
+                    if ui:
+                        e = self.es_noise(gi["key"], nw)
+                        for j in range(nw):
+                            g[j] += ui * e[j]
+                rms = math.sqrt(sum(x * x for x in g) / nw) or 1.0
+                _, w = self.es_read(os.path.join(d, "center-%03d.bin" % st["v"]))
+                for a, b, s in st["scale"]:
+                    for j in range(a, b):
+                        w[j] += lr * s * g[j] / rms
+                mid = [(x["plus"] + x["minus"]) / 2 for x in got]
+                row = {"v": st["v"] + 1, "pairs": len(got), "f_mean": round(sum(mid) / len(mid), 3),
+                       "f_se": round(st_pstdev(mid) / math.sqrt(len(mid)), 3) if len(mid) > 1 else 0,
+                       "moved": sum(1 for x in diffs if x), "diff_mean_abs": round(sum(abs(x) for x in diffs) / len(diffs), 3),
+                       "from_v": ",".join(str(v) for v in sorted({x["v"] for x in got})), "stale_dropped": st["stale_dropped"],
+                       "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+                st["v"] += 1
+                self.es_write(os.path.join(d, "center-%03d.bin" % st["v"]), head, w)
+                st["steps"].append(row)
+                st["got"] = []
+                write_tsv(os.path.join(d, "steps.tsv"), st["steps"])
+                self.tick({"kind": "es", "run": rid, "step": st["v"], "d": row["f_mean"], "se": row["f_se"], "host": "", "vars": {}, "improved": False})
+            over = st["v"] >= steps or (hours and time.time() - st["began"] > hours * 3600)
+            if over:
+                st["dropped"] = self.es_drop_queued(rid)
+                st["status"] = "judging"
+                jseeds = int(p.get("judge_seeds", 96))
+                fast = [h["name"] for h in self.hosts if "fast" in h.get("caps", [])] or [None]
+                st["judge"] = {}
+                out = []
+                for i, (tag, v) in enumerate((("first", 0), ("last", st["v"]))):
+                    jid = "%s-j%s" % (rid, tag)
+                    src = os.path.join(d, "center-%03d.bin" % v)
+                    st["judge"][tag] = {"job": jid, "v": v}
+                    out.append(self.census_job(jid, "es %s: the %s center (v%d) against the rules, held out" % (rid, tag, v), "bot_style = 17\n", "",
+                                               jseeds, self.ES_JUDGE0, secs, mp, host=fast[i % len(fast)],
+                                               env="GLADIATOR=$Q/trials/%s.champ " % jid,
+                                               also=[{"src": src, "dst": "~/%s/trials/%s.champ" % (self.home, jid)}]))
+                st["detail"] = "center v%d after %d pairs; judging the first and last" % (st["v"], sum(r["pairs"] for r in st["steps"]))
+                self.rsave(rid, st)
+                return out
+            out = []
+            while len(st["inflight"]) < inflight and len(out) < inflight:
+                i = st["next"]
+                st["next"] += 1
+                jid, key = "%s-p%05d" % (rid, i), "%s-%d" % (rid, i)
+                _, w = self.es_read(os.path.join(d, "center-%03d.bin" % st["v"]))
+                e = noise(key)
+                plus, minus = os.path.join(d, "pairs", jid + "-plus.bin"), os.path.join(d, "pairs", jid + "-minus.bin")
+                self.es_write(plus, head, [x + sigma * y for x, y in zip(w, e)])
+                self.es_write(minus, head, [x - sigma * y for x, y in zip(w, e)])
+                st["inflight"][jid] = {"v": st["v"], "key": key}
+                out.append(self.es_job(jid, "es %s: pair %d on center v%d" % (rid, i, st["v"]), plus, minus,
+                                       seeds, self.ES_SEED0 + i * seeds, secs, mp))
+            # Pair files of jobs long gone are not kept: a pair is its key, and its noise is made again from it.
+            for f in glob.glob(os.path.join(d, "pairs", "*.bin")):
+                if os.path.basename(f).rsplit("-", 1)[0] not in st["inflight"]:
+                    os.remove(f)
+            st["detail"] = "center v%d; %d pairs in flight, %d toward the next center" % (st["v"], len(st["inflight"]), len(st["got"]))
+            self.rsave(rid, st)
+            return out
+        if st["status"] == "judging":
+            done, gone = self.ids("done"), self.ids("failed", "stopped")
+            res = {}
+            for tag, jd in st["judge"].items():
+                if jd["job"] in gone:
+                    res[tag] = None
+                elif jd["job"] in done:
+                    c = self.job_census(jd["job"])
+                    res[tag] = c
+            if len(res) == len(st["judge"]):
+                with open(os.path.join(d, "table.txt"), "w") as f:
+                    f.write("es %s at %s: %d centers from %s\n" % (rid, st.get("commit"), st["v"], st["start"]))
+                    for tag in ("first", "last"):
+                        c = res.get(tag)
+                        f.write("%-6s v%-4d %s\n" % (tag, st["judge"][tag]["v"], "%+.2f +/- %.2f  %s  %s" % c if c else "failed"))
+                st["status"] = "done"
+                st["result"] = {t: (c[:2] if c else None) for t, c in res.items()}
+                st["detail"] = "first %s, last %s, against the rules" % tuple(
+                    ("%+.2f +/- %.2f" % tuple(res[t][:2])) if res.get(t) else "failed" for t in ("first", "last"))
+                self.rsave(rid, st)
+        return []
 
     # ---- the transform: Algorhythm's last stage (treadcore patch.rs) ----------------------
     # SPSA, because a step costs two sides of one census however many numbers there are:
@@ -4772,7 +5009,8 @@ class Plan:
         for r in self.runs():
             st = self.rstate(r["id"])
             what = {"census": lambda: "%d censuses" % len(st.get("items", [])),
-                    "spsa": lambda: "step %s" % st.get("k"), "tune": lambda: "generation %s, fitness %s" % (st.get("g"), st.get("fit")),
+                    "spsa": lambda: "step %s" % st.get("k"),
+                    "es": lambda: "center v%s" % st.get("v"), "tune": lambda: "generation %s, fitness %s" % (st.get("g"), st.get("fit")),
                     "record": lambda: "next seed %s of %s" % (st.get("next"), st.get("end"))}
             k = r["kind"] if r["kind"] in what else "census" if r["kind"] in self.CENSUS_KINDS else None
             detail = st.get("detail") or (what[k]() if k and st.get("status") != "new" else "")
