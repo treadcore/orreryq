@@ -1307,7 +1307,7 @@ fn timeline(ui: &mut Ui, at: Rect, m: &Model, st: &mut State) {
     // The key: every colour named, and what a line means.
     let mut x = at.x + 4;
     let y = at.bottom() - foot + 8;
-    for k in ["first", "read", "held", "families", "build", "proof", "transform", "islands", "plan", "other"] {
+    for k in ["first", "read", "held", "families", "build", "proof", "transform", "islands", "evolve", "census", "bridge", "chess", "plan", "other"] {
         ui.c.rect(x, y + 2, 10, 10, line::colour(k));
         x = ui.label(x + 13, y, line::short(k), &F8X13, t.dim) + 10;
     }
@@ -2749,7 +2749,7 @@ fn hour_ticks(ui: &mut Ui, plot: Rect, h: i32, past_min: f64, ahead_min: f64, z:
 /// The Hit Parade's windows.
 pub const PARADE_WINDOWS: [&str; 3] = ["today", "week", "all"];
 /// The kinds of job, the columns of the wall, in the line's order.
-const PARADE_KINDS: [&str; 11] = ["first", "read", "held", "families", "promote", "build", "proof", "transform", "islands", "plan", "other"];
+const PARADE_KINDS: [&str; 15] = ["first", "read", "held", "families", "promote", "build", "proof", "transform", "islands", "evolve", "census", "bridge", "chess", "plan", "other"];
 
 /// THE HIT PARADE (Paul, 5 November: "generate a graph, a rate of type per machine, and keep the
 /// statistic in a chart: a new screen, it's like a success counter matrix, a wall of success.

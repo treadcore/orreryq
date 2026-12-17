@@ -7930,6 +7930,17 @@ class Plan:
             return "read"
         if re.match(r"w\d+$", i):
             return "anchor" if title.startswith("anchor") else "first"
+        # Named, not grey (Paul, 17 December: "why we are seeing explosions of 'Asked for' grey in the timeline"):
+        # an evolution run's pairs and judges, a census run a person or the loop asked for, the bridge's reads.
+        if re.match(r"r\d+-(p\d+|j(first|last))$", i):
+            return "evolve"
+        if re.match(r"r\d+-\d+$", i):
+            return "census"
+        if i.startswith("bridge-"):
+            return "bridge"
+        # The other project on the fleet: Parliament Chess's jobs (pc-g110-label-026), its own colour.
+        if i.startswith("pc-"):
+            return "chess"
         return "other"
 
     def archive_generations(self):

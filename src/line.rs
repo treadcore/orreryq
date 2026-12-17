@@ -125,6 +125,11 @@ pub fn colour(stage: &str) -> Rgb {
         "islands" => 0xc0c0c0,
         // The Orchestrator's planner passes: Orrery's own work, in the seal's gold.
         "plan" => 0xc9952f,
+        // Evolution in the real game, a census asked for, the bridge's reads (17 December): named, not grey.
+        "evolve" => 0xb04fd0,
+        "census" => 0x9c6b3e,
+        "bridge" => 0x4f9a94,
+        "chess" => 0x8a8f3c,
         _ => 0x707070,
     }
 }
@@ -143,6 +148,10 @@ pub fn short(stage: &str) -> &'static str {
         "transform" => "Transform",
         "islands" => "GPU island",
         "plan" => "Planning",
+        "evolve" => "Evolution",
+        "census" => "Census run",
+        "bridge" => "Bridge read",
+        "chess" => "Chess",
         _ => "Asked for",
     }
 }
