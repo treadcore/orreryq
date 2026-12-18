@@ -5625,6 +5625,16 @@ class Plan:
         pin = self.crucible_pin()
         return os.path.join(pin["dir"], f) if pin else os.path.join(self.crucible_src(), f)
 
+    def crucible_knows(self, option):
+        """Whether the crucible the islands are sent takes OPTION (its source parses it), read once a pass."""
+        known = self.__dict__.setdefault("_crucible_knows", {})
+        if option not in known:
+            try:
+                known[option] = ('a == "%s"' % option) in open(self.crucible_ship("src/crucible.cu"), errors="replace").read()
+            except OSError:
+                known[option] = False
+        return known[option]
+
     # ---- A7: THE ATTEND TRIAL'S ISLAND -------------------------------------------------------------------------------
     # Paul, 4 December (D5: "boburner"; *Where the Tank Looks*, the plan's A7 and T1). crucible.attend =
     # {"islands": ["boburner-cuda"], "pin": "attend-1", "src": "~/code/treadcore-attend/crucible"} trains those islands
@@ -7231,6 +7241,11 @@ class Plan:
                 cmd = cmd.replace("GAUNTLET_NOW", (
                     "--tasks $H/tasks --task-p %s --gauntlet $H/gauntlet --gauntlet-runs %d --gauntlet-out $O/gauntlet.tsv ${R:+--gauntlet-ref ${R##*,}} " % (
                         opt.get("task_p", 0.25), int(opt.get("gauntlet_runs", 256)))) if forest else "")
+                # FAR STARTS (Paul, 18 December: the world gap, "1"): crucible "far" is the share of duels begun far
+                # apart. Only a pin whose crucible knows --far is given it (an older binary stops at the option), and
+                # never the ATTEND trial, which keeps its own pin.
+                if forest and not att and c.get("far") and self.crucible_knows("--far"):
+                    cmd = cmd.replace("--save $H/island.state ", "--far %g --save $H/island.state " % float(c["far"]), 1)
                 cmd = cmd.replace("TOP_NOW", self.TOP_SH.replace("SHIPPED_NOW", sent_game)).replace("TASKS_NOW", self.TASKS_SH if forest else "")
                 cmd = cmd.replace("FLAGS_NOW ", flag).replace("'FLAGS_NOW'", "'%s'" % flag.strip())
                 cmd = cmd.replace("PARENT_NOW", "%s/%s" % (self.home, parent) if parent else "")
