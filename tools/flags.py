@@ -50,6 +50,11 @@ plan/growth.json, plan/boots.json, keeper.json, queue/):
               given again, a person's word (fleet-queue.py), and is then over, its decision made; a
               machine still asking for a boot after one (key auto-restart:) always stands: a person
               reads its update log;
+  breaker     over when the breaker's stop is down: STOP_ADDING gone, or a person's own (17 December:
+              two flags of the 13:26 trip stood four days after it reset itself at 13:56); one that
+              says it stays off stands while the stop is up;
+  version pin:NAME  (the brain's source pinned) over when the pin has moved to another name, or when
+              the version change to NAME is done (plan/version-change.json); Results keeps the pin;
   any other   stands.
 
 An over flag is acknowledged as a person's Ack would be, `ack: {t, by}`, with `by` saying why --
@@ -114,6 +119,13 @@ class Fleet:
         self.size_warnings = ((growth.get("sizes") or {}).get("warnings")) or []
         self.boots = load(os.path.join(qdir, "plan", "boots.json"), {}) or {}
         self.keeper = load(os.path.join(qdir, "keeper.json"), {}) or {}
+        try:
+            with open(os.path.join(qdir, "STOP_ADDING")) as f:
+                self.stop = "breaker" if f.read().startswith("breaker") else "person"
+        except OSError:
+            self.stop = None
+        self.pin = ((load(os.path.join(qdir, "plan.json"), {}) or {}).get("crucible") or {}).get("pin")
+        self.change = load(os.path.join(qdir, "plan", "version-change.json"), {}) or {}
         self.power = load(os.path.join(qdir, "hearth", "power.json"), {}) or {}
         # The keeper's heartbeat: its files are the present only while it beats.
         beat = os.path.join(qdir, "keeper.beat")
@@ -304,6 +316,19 @@ def judge(flag, fleet, newest_size):
                 return True, "automatic restarts are on again", ""
             return False, "", "automatic restarts are off until a person says `auto-restart on`; read why the job failed first"
         return False, "", "%s still asks for a boot after one: read /var/log/fleet-update.log there" % (subject or "a machine")
+
+    if kind == "breaker":
+        if fleet.stop != "breaker":
+            return True, "the breaker has reset: the queue adds again" if fleet.stop is None else "the breaker's stop is gone (a person's stop is up)", ""
+        return False, "", "the breaker holds the queue: read logs/ for the failures, then Resume adding on the Queue page"
+
+    if kind == "version" and key.startswith("pin:"):
+        name = key[4:]
+        if fleet.pin and fleet.pin != name:
+            return True, "the pin has moved to %s" % fleet.pin, ""
+        if fleet.change.get("name") == name and fleet.change.get("stage") == "done":
+            return True, "version %s is done: %s" % (name, fleet.change.get("now", "built")), ""
+        return False, "", "version %s is under way: it closes when every island has built it" % name
 
     return False, "", "a person's to read"
 
