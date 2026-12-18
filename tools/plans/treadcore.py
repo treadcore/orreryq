@@ -4046,6 +4046,11 @@ class Plan:
             if q.get("then"):
                 q["layers"] = q.pop("then")
             q["start"] = os.path.join(self.rdir(rid), "center-%03d.bin" % st["v"]) if credited else "@gpu"
+            # FRESH (Paul, 18 December: "stop the follow-on runs and evolve the output layer"): overnight,
+            # every run from a new champion of the cards was credited (+1.1 to +5.3) and every run from a
+            # credited center was not (5 of 5), so with fresh=1 the next run always begins from the cards.
+            if str(p.get("fresh", "")) in ("1", "yes", "true"):
+                q["start"] = "@gpu"
             st["next_run"] = self.new_run("es", q, "loop")
 
     def es_run(self, rid, p, st):
