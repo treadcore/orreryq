@@ -33,6 +33,12 @@ each with its time, verb and planner; and every `plan` leaves one line of its ow
 and how many jobs it gave, so a silent pass is on the record as silent. The log is cut to its newer
 half when it passes two megabytes. Writing it can never fail a pass.
 
+A PLANNER THAT ASKS FOR NOTHING IS A FLAG (the plan's Q20; Parliament Chess stood at the end of its list
+from 27 November to 14 December, and again from 17 December 19:14, saying "0 job(s)" at every pass and
+nothing else). A planner that has given no job for IDLE_S is flagged once (kind "idle", for a person),
+with when it last gave one; the flag is closed here when it gives work again. The time of each
+planner's last job is kept in QUEUE/plan/planners-asked.json, first read from the log.
+
 With no "planners" in config.json it is a pass-through to "planner_primary" (or fails loudly).
 """
 import json
@@ -43,6 +49,7 @@ import time
 
 FAN_OUT = {"plan", "collect", "sync", "chores"}
 SAID_MAX = 2 * 1024 * 1024
+IDLE_S = 6 * 3600
 
 
 def said_path(qdir):
@@ -74,6 +81,66 @@ def keep(qdir, verb, name, text, tail=""):
             os.rename(tmp, path)
     except OSError:
         pass          # the log is for reading; the pass goes on
+
+
+def last_jobs_in_log(qdir, name):
+    """When the log last has NAME's plan giving a job, in seconds, or None."""
+    try:
+        with open(said_path(qdir)) as f:
+            for l in reversed(f.readlines()):
+                if (" plan %s: " % name) in l and " job(s) in " in l and "; 0 job(s)" not in l:
+                    return time.mktime(time.strptime(l[:19], "%Y-%m-%dT%H:%M:%S"))
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def watch_idle(qdir, name, jobs, now=None):
+    """The idle flag for planner NAME, after a pass that gave JOBS jobs: raised once after IDLE_S without
+    one, closed when it gives work again. Never fails a pass."""
+    now = time.time() if now is None else now
+    try:
+        path = os.path.join(qdir, "plan", "planners-asked.json")
+        try:
+            with open(path) as f:
+                st = json.load(f)
+        except (OSError, ValueError):
+            st = {}
+        me = st.setdefault(name, {})
+        if "last" not in me:
+            me["last"] = last_jobs_in_log(qdir, name) or now
+        stamp = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(now))
+        if jobs > 0:
+            me["last"] = now
+            f = me.pop("flag", None)
+            if f and os.path.exists(f):
+                with open(f) as fh:
+                    j = json.load(fh)
+                if not j.get("ack"):
+                    j["ack"] = {"t": stamp, "by": "multi.py: %s asked for work again" % name}
+                    with open(f + ".tmp", "w") as out:
+                        json.dump(j, out)
+                    os.replace(f + ".tmp", f)
+        elif now - me["last"] > IDLE_S and not me.get("flag"):
+            d = os.path.join(qdir, "flags")
+            os.makedirs(d, exist_ok=True)
+            fid = "%d-idle" % int(now * 1000)
+            f = os.path.join(d, fid + ".json")
+            last = time.strftime("%Y-%m-%d %H:%M", time.localtime(me["last"]))
+            text = ("%s has asked for no work since %s (%.0f hours): a planner at the end of its list, or one that "
+                    "cannot plan, says only \"0 job(s)\" at every pass. `multi.py QUEUE said` has its passes" % (
+                        name, last, (now - me["last"]) / 3600))
+            with open(f + ".tmp", "w") as out:
+                json.dump({"id": fid, "t": stamp, "kind": "idle", "text": text, "key": "idle:%s:%s" % (name, last),
+                           "ack": None, "progress": False}, out)
+            os.replace(f + ".tmp", f)
+            me["flag"] = f
+        tmp = path + ".%d.tmp" % os.getpid()
+        with open(tmp, "w") as out:
+            json.dump(st, out, indent=1)
+        os.replace(tmp, path)
+    except (OSError, ValueError):
+        pass          # the flag is for reading; the pass goes on
 
 
 def planners(qdir):
@@ -138,6 +205,7 @@ def main():
             keep(qdir, verb, p["name"], r.stderr, "%s; %d job(s) in %.1f s" % ("it said the above" if (r.stderr or "").strip() else "it said nothing", len(got), time.time() - began))
             if i == 0 and r.stderr:
                 sys.stderr.write(r.stderr)
+            watch_idle(qdir, p["name"], len(got))
             jobs.extend(got)
         print(json.dumps(jobs, indent=1))
         return
