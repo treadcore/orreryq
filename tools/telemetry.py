@@ -220,13 +220,15 @@ def main(argv):
         # most every twenty minutes, reads the room and writes the plan Orrery's Hearth panel draws.
         # In advise it changes no machine. In act it does, one step a pass: that is what act is, and
         # since 17 November ("stop using the script. switch to orrery controlling") this pass is what
-        # holds the room. In full (full tilt) it puts back to work whatever is not working. Off is passed over.
+        # holds the room. In full (full tilt) it puts back to work whatever is not working. In off the pass looks
+        # at the room for the SCRAM at 90 F and at nothing else.
         try:
             import json
             import subprocess
-            if json.load(open(os.path.join(q, "hearth", "state.json"))).get("mode") in ("advise", "act", "full"):
-                subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hearth.py"), q, "step"],
-                               capture_output=True, timeout=90)
+            mode = json.load(open(os.path.join(q, "hearth", "state.json"))).get("mode")
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "hearth.py"), q, "step"],
+                           capture_output=True, timeout=90)
+            if mode in ("advise", "act", "full"):
                 # THE WEEK'S FIT, ONCE A DAY (Paul, 27 November: "Now that we have more longer data, calculate new
                 # updated values, adjust, implement"): the house's figures made again from every hour kept, in the
                 # background so the pull is not held (it reads the whole record: about twenty seconds). The hold

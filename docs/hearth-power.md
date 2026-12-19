@@ -67,7 +67,7 @@ What the law does at each pass:
 
 | | |
 |---|---|
-| **Target and ceiling** | The target is the panel's: 26.7 °C (80 °F). The ceiling is 27.2 °C (81 °F, `set ceiling`). Inside 0.25 °C of the target nothing is changed. Within 0.15 °C of the ceiling and not falling, heat is shed at once, without waiting out the pace. |
+| **Target and ceiling** | The target is the panel's: 26.7 °C (80 °F). The ceiling is always one degree Fahrenheit over the target (since 19 December). Inside 0.25 °C of the target nothing is changed. Within 0.15 °C of the ceiling and not falling, heat is shed at once, without waiting out the pace. |
 | **The budget** | An energy calculation: watts to move = −(UA × (room − target) + C × the room's slope). C is 4.2 MJ/°C, measured by the step of the 17th. UA is 120 W/°C, the middle of what that record allows and not a measurement (`set ua`). The slope is a line through the last hour. Held within 600 W either way. |
 | **On means computing** | A spare machine that answers and is not in the queue is put in it; if the room wants watts taken away, it is switched off instead. |
 | **GPU machines are kept** | Heat is shed from a machine without a card before one with, and from a CPU lane before a card's lane. Heat is added the other way about. |

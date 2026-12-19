@@ -8,7 +8,7 @@ The script was tools/hearth-hold.py, a morning's work in a terminal; what it lea
 and the script is gone.
 
 WHAT IT HOLDS. The target is the controller's (the Hearth panel's). Inside a band of 0.25 C either side
-nothing is changed. THE CEILING (`set ceiling C`, half a degree over the target unless set: 80 F and
+nothing is changed. THE CEILING (always one degree Fahrenheit over the target, since 19 December; 80 F and
 81 F) is not to be stood above: within 0.05 C of it and not falling, heat is shed at once, without
 waiting out the dwell, and the largest step is taken.
 
@@ -345,7 +345,7 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
     plain = sum(vals.values()) / len(vals)
     room = without_spikes(hs, t, vals, plain, note)
     out_c, watts, tgt = plan.get("outside_c"), plan["now_w"], st["target_c"]
-    ceiling = H.setting(st, "ceiling") or tgt + 0.5
+    ceiling = tgt + H.CEILING_OVER_C
     hs["rows"].append([t, round(room, 3)])
     hs["rows"] = [r for r in hs["rows"] if t - r[0] < 3 * 3600]
     hour = [r for r in hs["rows"] if t - r[0] <= 3900]

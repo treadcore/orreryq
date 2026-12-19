@@ -239,9 +239,16 @@ inside the same `try`, so a pass that fails costs the pull nothing. **It is not 
 The controller's own power-off rung is closed for a machine not marked `wol on`. Since 17 November the pass runs after every telemetry pull in advise and in act (`tools/telemetry.py`).
 
     hearth.py QUEUE set law hold|ladder        which law acts
-    hearth.py QUEUE set ceiling 27.2           the hold's ceiling, degrees C
 
 Since 17 November the live controller is in act with the law `hold` (`tools/hearth_regulator.py`), the power switch on, and the pass run by the keeper after every telemetry pull. Section 5 of `docs/hearth-power.md` says what that law does. The ladder described above still proves and still shows on the panel; it does not act while the law is hold.
+
+## The ceiling and the SCRAM (19 December)
+
+**The ceiling follows the target:** it is always one degree Fahrenheit over it, and is no longer a setting.
+
+**SCRAM:** when the room (the mean of the fresh room probes) reads 90 °F (32.2 °C), every machine with a power-off rule is powered off at once, in every mode, off and full tilt included. Jobs in hand are cut and go back on the queue. The queue shuts down, act and full tilt become advise, and a flag is raised. The Mac mini and this Mac have no power-off rule and stay on without work. To come back: cool the room, switch the machines on, then Resume and set the mode.
+
+The pass that looks runs after each telemetry pull, about every five minutes, while the keeper runs. With no keeper, or no fresh room probe, there is no SCRAM. `tools/scram-check.py` proves it on a made-up fleet.
 
 ## The Diagram panel (18 November)
 

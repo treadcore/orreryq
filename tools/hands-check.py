@@ -75,7 +75,7 @@ def look(room, ms, marks, wol=("calber", "bosporus"), held=(), offed=(), hands=N
     if hands:
         hs["hands"] = {n: dict(a, t=int(t - a.get("ago", 600)), unseen=a.get("unseen", 0)) for n, a in hands.items()}
     json.dump(hs, open(H.hp(q, "hold.json"), "w"))
-    st = {"mode": "act", "target_c": target, "set": dict({"power": "on", "ceiling": 27.2}, **(settings or {})), "held": {}}
+    st = {"mode": "act", "target_c": target, "set": dict({"power": "on"}, **(settings or {})), "held": {}}
     ps = [{"key": "room.a.c", "role": "room", "ok": True, "c": room + 0.3, "machine": "saskatchewan"},
           {"key": "room.b.c", "role": "room", "ok": True, "c": room - 0.3, "machine": "saskatchewan"}]
     plan = {"outside_c": 8.0, "now_w": float(sum(m["wall_w"] or 0 for m in ms.values()))}

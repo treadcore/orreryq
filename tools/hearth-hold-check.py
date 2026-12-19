@@ -67,7 +67,7 @@ def scratch(target=26.7, held=(), offed=(), spare=("bosporus", "jaguaribe"), sin
     hist = [[t - 3600 + i * 300, {"room.a.c": rows[i][1] + 0.3, "room.b.c": rows[i][1] - 0.3}] for i in range(12)]
     json.dump({"held": list(held), "offed": list(offed), "spare": list(spare), "last_change_t": t - since, "rows": rows, "pdevs": devs, "phist": hist},
               open(H.hp(q, "hold.json"), "w"))
-    st = {"mode": "act", "target_c": target, "set": {"power": "on", "ceiling": 27.2}, "held": {}}
+    st = {"mode": "act", "target_c": target, "set": {"power": "on"}, "held": {}}
     return q, st, t
 
 
@@ -137,11 +137,11 @@ told, plan, said = look(27.3, 26.7, fleet(), since=1200.0, slope=0.5)
 claim(len(told) == 1, "the same with the room rising half a degree an hour (a budget over 400 W): fifteen minutes is enough", (told, plan.get("budget")))
 
 # ---- the ceiling
-told, plan, said = look(27.5, 26.9, fleet(), since=700.0, slope=0.6)
-claim(told == [("power", "bosporus", "off")], "at the ceiling (27.2) and rising, twelve minutes after a change: the largest step among the machines without a card, bosporus whole", told)
-told, plan, said = look(27.5, 26.9, fleet(off=("bosporus", "jaguaribe")), since=700.0, slope=0.6, offed=("bosporus",))
+told, plan, said = look(27.6, 27.0, fleet(), since=700.0, slope=0.6)
+claim(told == [("power", "bosporus", "off")], "at the ceiling (a degree F over the target) and rising, twelve minutes after a change: the largest step among the machines without a card, bosporus whole", told)
+told, plan, said = look(27.6, 27.0, fleet(off=("bosporus", "jaguaribe")), since=700.0, slope=0.6, offed=("bosporus",))
 claim(told == [("power", "calber", "off")], "the same with both Supermicros already off: calber whole, though it has a card", told)
-told, plan, said = look(27.5, 26.9, fleet(), since=300.0, slope=0.6)
+told, plan, said = look(27.6, 27.0, fleet(), since=300.0, slope=0.6)
 claim(told == [], "at the ceiling five minutes after a change: it waits out ten", told)
 
 # ---- one probe's spike

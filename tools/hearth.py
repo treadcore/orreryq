@@ -72,6 +72,9 @@ powered off is woken last. A rung is priced in watts from what the machine draws
 (plan/thermal.json) against its idle (tools/plans/power.json, an estimate, or this file's override),
 and is taken only when taking it leaves the fleet nearer what is wanted than leaving it.
 
+SCRAM. At 90 F (32.2 C) every machine is powered off at once, in every mode and whatever is marked keep,
+paused or carrying the probes (`scram`). The NEVER below is the ladder's, not the SCRAM's.
+
 NEVER: a machine marked keep; this Mac; a machine any of whose lanes a person paused, or that is
 restarting or leaving; a machine on the bench; more than one machine in a pass. A machine that
 carries a room probe is never powered off. A machine with no address recorded is never powered off,
@@ -104,6 +107,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -131,10 +135,17 @@ SETTINGS = {
     "floor": (0.0, "W", "the fleet's watts are never asked below this"),
     "power": ("off", "on|off", "whether act may power a machine off and wake it"),
     "law": ("ladder", "ladder|hold", "which law acts: the ladder (a slow PI over lanes, then power) or the hold (tools/hearth_regulator.py)"),
-    "ceiling": (None, "C", "the hold's ceiling: the room is not to stand above it (unset: half a degree over the target)"),
     "c": (None, "MJ/C", "the room's heat capacity in the hold's budget, megajoules a degree (unset: the week's fit)"),
     "ask_floor": (15.0, "W", "a machine switched by hand is asked to be switched off only when it draws this much doing nothing"),
 }
+
+
+# THE CEILING FOLLOWS THE TARGET (Paul, 19 December: "make the ceiling always 1 degree above target"), and is
+# no setting: set by hand at 27.2 C, it stood under a target later moved to 27.7. One degree Fahrenheit.
+CEILING_OVER_C = 5 / 9
+# SCRAM (Paul, 19 December: "if the room hits 90. SCRAM shutdown to all"). 90 F is 32.22 C, and the probes
+# read in tenths.
+SCRAM_C = 32.2
 
 
 def now():
@@ -166,6 +177,7 @@ def state(q):
     st.setdefault("target_c", None)
     st.setdefault("outside_station", "KBFI")   # Boeing Field, the nearest ASOS (Paul, 27 November); it was SeaTac
     st.setdefault("set", {})
+    st["set"].pop("ceiling", None)   # no setting since 19 December: CEILING_OVER_C
     st.setdefault("held", {})      # machine -> {"cpu"|"card"|"off": {"t", "w"}}: what this controller did
     st.setdefault("added", {})     # machine -> {"t", "w"}: a resume not yet in the watts read
     st.setdefault("changed", {})   # machine -> when it was last changed (the dwell)
@@ -823,28 +835,33 @@ def power_flag(q, name, off_t, tally):
     for thirty with nobody asked to press its button. In the keeper's form, as tools/boots.py writes its own;
     tools/flags.py closes it when the machine answers again."""
     key = "power:%s:%s" % (name, time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(off_t)))
-    d = os.path.join(q, "flags")
-    os.makedirs(d, exist_ok=True)
-    for f in os.listdir(d):
-        if f.endswith("-power.json") and (load(os.path.join(d, f), {}) or {}).get("key") == key:
-            return False
     n = len(tally["stranded"])
     text = ("%s was powered off at %s and did not answer its wake packet: it wants its button. A machine that hangs at its power-off never reaches "
             "the state a packet wakes it from, so look at its screen first%s" % (
                 name, time.strftime("%m-%d %H:%M", time.localtime(off_t)),
                 "" if n < 2 else "; this is the %s of its %d power-offs on record to end so (docs/calber-poweroff.md has what is known and the kit that catches why)" % (
                     {2: "second", 3: "third", 4: "fourth"}.get(n, "%dth" % n), tally["offs"])))
+    return raise_flag(q, "power", key, text)
+
+
+def raise_flag(q, kind, key, text):
+    """A flag in the keeper's form, once a key."""
+    d = os.path.join(q, "flags")
+    os.makedirs(d, exist_ok=True)
+    for f in os.listdir(d):
+        if f.endswith("-%s.json" % kind) and (load(os.path.join(d, f), {}) or {}).get("key") == key:
+            return False
     seq = int(time.time() * 1000)
-    while os.path.exists(os.path.join(d, "%d-power.json" % seq)):
+    while os.path.exists(os.path.join(d, "%d-%s.json" % (seq, kind))):
         seq += 1
-    fid = "%d-power" % seq
+    fid = "%d-%s" % (seq, kind)
     tmp = os.path.join(d, ".%s.%d.tmp" % (fid, os.getpid()))
     with open(tmp, "w") as f:
-        json.dump({"id": fid, "t": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "power", "text": text, "key": key, "ack": None, "progress": False}, f)
+        json.dump({"id": fid, "t": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": kind, "text": text, "key": key, "ack": None, "progress": False}, f)
     os.rename(tmp, os.path.join(d, fid + ".json"))
     try:
         with open(os.path.join(q, "events.jsonl"), "a") as f:
-            f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "event": "flag", "kind": "power", "text": text}) + "\n")
+            f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "event": "flag", "kind": kind, "text": text}) + "\n")
     except OSError:
         pass
     return True
@@ -1014,6 +1031,72 @@ def lane_since(q, name):
     return d.get("since") or 0.0, d.get("state") or ""
 
 
+def scram(q, st, t, temp, plan, said, dry):
+    """THE ROOM IS AT 90 F: EVERYTHING OFF, NOW. True while it is. In every mode, off and full tilt included.
+
+    Nobody finishes a job. The queue is told to shut down, so nothing starts; every job in hand is marked to
+    go back on the queue (an island loses the segment it was in); and every machine with a power-off rule,
+    the bench's too, is sent it at once, side by side. The two Macs have no rule: they stay on with no work.
+    Act and full tilt become advise, so nothing is woken as the room cools: coming back is a person's doing
+    (Resume, then the mode). Carried out again at each pass that still reads 90.
+
+    It goes by the room as the panel shows it, the mean of the fresh room probes, each the median of five
+    minutes. WITH NO FRESH ROOM PROBE THERE IS NO SCRAM: nothing then says what the room is."""
+    if temp is None:
+        return False
+    if temp < SCRAM_C:
+        st.pop("scram", None)
+        return False
+    head = "SCRAM: the room is %.1f C (%.1f F), at or over 90 F" % (temp, f_of(temp))
+    plan["stopped"] = head
+    if dry:
+        said.append(head + ": the next pass powers every machine off")
+        return True
+    first = not st.get("scram")
+    if first:
+        st["scram"] = {"t": t, "c": round(temp, 2), "mode": st["mode"]}
+    if st["mode"] in ("act", "full"):
+        st.update(mode="advise", integral_w=0.0, bias_w=None)
+        st.pop("full_from", None)
+        plan["mode"] = "advise"
+    save(q, "state.json", st)   # before any order: a pass cut short has still let go of the fleet
+    ok, heard = run_queue(q, "shutdown-now")
+    os.makedirs(os.path.join(q, "send-back"), exist_ok=True)
+    running = os.path.join(q, "running")
+    for f in os.listdir(running) if os.path.isdir(running) else []:
+        jid = (load(os.path.join(running, f), {}) or {}).get("id")
+        if jid:
+            open(os.path.join(q, "send-back", jid), "w").close()
+    cfg = load(os.path.join(q, "config.json"), {}) or {}
+    rules, none = {}, []
+    for h in cfg.get("hosts", []) + cfg.get("bench", []):
+        if h.get("lane_of"):
+            continue
+        if h.get("poweroff") and h.get("target", "-") != "-":
+            rules[h["name"]] = h
+        else:
+            none.append(h["name"])
+    with ThreadPoolExecutor(max_workers=max(1, len(rules))) as ex:
+        heard_by = list(ex.map(lambda h: run_ssh(h["target"], "nohup sh -c 'sleep 2; %s' >/dev/null 2>&1 &" % h["poweroff"], timeout=30), rules.values()))
+    sent, silent = [], []
+    for name, (rc, out) in zip(rules, heard_by):
+        (sent if rc == 0 else silent).append(name)
+        if rc == 0:
+            power_note(q, name, what="off", t=t, state="SCRAM: its power-off was sent", ok=True, done=now())
+            power_say(q, "%s %s off: rc 0 SCRAM" % (time.strftime("%Y-%m-%dT%H:%M:%S"), name))
+    text = "%s. Powered off: %s%s%s%s. Nothing comes back by itself: cool the room, switch the machines on, then Resume and the mode" % (
+        head, ", ".join(sent) or "none", "; DID NOT TAKE IT (off already, or look at them): " + ", ".join(silent) if silent else "",
+        "; left on without work: " + ", ".join(none) if none else "", "" if ok else "; THE QUEUE WOULD NOT SHUT DOWN: " + heard)
+    said.append(text)
+    plan["did"] = {"rung": "scram", "what": text, "ok": ok and not silent, "t": t}
+    with open(hp(q, "hold.log"), "a") as f:
+        f.write("%s  %s\n" % (time.strftime("%H:%M:%S", time.localtime(t)), text))
+    if first:
+        raise_flag(q, "scram", "scram:%d" % t, text)
+    save(q, "plan.json", plan)
+    return True
+
+
 def full_tilt(q, st, t, ms, plan, said, dry):
     """FULL TILT. Paul, 18 November: "can we have each computer go full tilt, in fact code a button for the
     heat that goes full tilt. essentially setting temp to max. Yes modes."
@@ -1148,7 +1231,9 @@ def step(q, dry=False):
     plan["budget"] = None
     said = plan["said"] = []
     if st["mode"] == "off":
-        said.append("off: nothing is read, planned or done")
+        # OFF IS OFF BUT FOR THE SCRAM: the room is looked at, and nothing is written unless it is at 90 F.
+        if not scram(q, st, t, controlled(probes(q, st, t, write=False))[0], plan, said, dry):
+            said.append("off: nothing is planned or done; the room is looked at for the SCRAM alone")
         return plan
     if not dry and t - st.get("outside_tried_t", 0) >= setting(st, "outside_every"):
         st["outside_tried_t"] = t
@@ -1161,6 +1246,13 @@ def step(q, dry=False):
     # too: one that stays where it jumped to is taken at the next pass.
     st["probe_last"] = {p["key"]: {"t": t, "c": p["c"]} for p in ps if p.get("source") != "nws" and p["c"] is not None
                         and (p["ok"] or p["why"].startswith("suspect"))}
+    if scram(q, st, t, temp, plan, said, dry):
+        plan["temp_c"], plan["temp_from"] = round(temp, 2), [p["key"] for p in used]
+        plan["probes"] = [{k: p.get(k) for k in ("key", "role", "machine", "place", "c", "age_s", "ok", "why")} for p in ps]
+        if not dry:
+            save(q, "plan.json", plan)
+            save(q, "state.json", st)
+        return plan
     out_c, out_used, out_why = outside_of(ps)
     plan["outside_c"] = round(out_c, 1) if out_c is not None else None
     plan["outside_age_s"] = max(p["age_s"] for p in out_used) if out_used else None
@@ -1354,7 +1446,7 @@ def status(q):
     print("probes:")
     print_probes(probes(q, st, t, write=False))
     if st["mode"] == "off":
-        print("off: nothing is read, planned or done")
+        print("off: nothing is planned or done; the room is looked at for the SCRAM at 90 F alone")
     else:
         plan = step(q, dry=True)
         for line in plan["said"]:
@@ -1509,7 +1601,7 @@ def main(argv):
             # Its account first: the console keeps a verb's last line, and that is the mode's.
             for w in step(q)["said"]:
                 print(w)
-        print({"off": "off: step reads nothing and does nothing",
+        print({"off": "off: step does nothing, but for the SCRAM at 90 F",
                "advise": "advise: step computes and says, and changes nothing",
                "full": "full: full tilt. Lanes paused before now work again, machines on the bench that answer "
                        "are put in the queue, and the ones known to wake by the packet are woken. Nothing is shed and the room is not "
