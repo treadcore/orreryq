@@ -3941,6 +3941,42 @@ class Plan:
         r = random.Random(key)
         return [r.gauss(0.0, 1.0) for _ in range(n)]
 
+    # WHAT A RUN IS PAID (fit=, 20 December 2026). `team`, as every run before: the trial team's mean seat less the
+    # other teams'. `seat`: the score of the net's own seats and no other's. With style=18:2 the net holds two seats
+    # of a team's five, so the team's number is mostly the luck of the rest: over the 13 judged Pilot runs, r0400 to
+    # r0424, the same seeds' difference of two centers spread 13 a seed by the team and 4.4 by the net's seats, so
+    # a seat read needs about a ninth of the games. It says nothing of what the net costs its mates: that is the
+    # census's to say, and every run's table keeps the team's read beside the seat's.
+    def es_fit(self, p):
+        return "seat" if str(p.get("fit", "team")) == "seat" else "team"
+
+    @staticmethod
+    def es_seats(files):
+        """{game: the mean score of the net's seats} from game logs, or the seat lines cut from them: a game is
+        its seed and its trial team, and a seat the rules play is named so."""
+        got, game = {}, None
+        for f in files:
+            game = None
+            for l in open(f, errors="replace"):
+                m = re.match(r"seed (\S+) on \S+: trial team (\d+)", l)
+                if m:
+                    game = m.groups()
+                    continue
+                m = re.match(r"\s+seat \d+ \((\w+)\): score (-?[\d.]+)", l)
+                if m and game and m.group(1) != "rules":
+                    got.setdefault(game, []).append(float(m.group(2)))
+        return {g: sum(v) / len(v) for g, v in got.items()}
+
+    def es_pair(self, jid, fit):
+        """(plus, minus) of a finished pair by the run's fitness; a side that did not come home is None."""
+        if fit != "seat":
+            return self.es_side(jid, "plus"), self.es_side(jid, "minus")
+        a, b = (self.es_seats(glob.glob(os.path.join(self.q, "results", jid, self.home, "out", jid, s, "seats.txt"))) for s in ("plus", "minus"))
+        both = sorted(set(a) & set(b))  # the same games on both sides, or the difference is of seeds and not of nets
+        if not both:
+            return None, None
+        return sum(a[g] for g in both) / len(both), sum(b[g] for g in both) / len(both)
+
     def es_side(self, jid, side):
         """A side's seat difference against the rules, or None."""
         ds = glob.glob(os.path.join(self.q, "results", jid, self.home, "out", jid, side, "pooled.txt"))
@@ -3969,8 +4005,9 @@ class Plan:
                 "B=build/j/%s-%s; rm -rf $B\n"
                 "BUILDDIR=$B GLADIATOR=$Q/trials/%s-%s.bin TRIAL=$Q/trials/%s.trial SEEDS=%d SEED0=%d SECS=%s MAP=%s RESPAWNS=3 "
                 "JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu) CENSUS_BIN=$C/census-bin scripts/census.sh 2>&1 | tail -2\n"
-                "d=$(ls -td $B/census/*/ | head -1); mkdir -p $Q/out/%s/%s; cp $d/pooled.txt $d/run.env $Q/out/%s/%s/; rm -rf $B\n"
-            ) % (jid, side, jid, side, jid, int(seeds), int(seed0), secs, mp, jid, side, jid, side)
+                "d=$(ls -td $B/census/*/ | head -1); mkdir -p $Q/out/%s/%s; cp $d/pooled.txt $d/run.env $Q/out/%s/%s/; "
+                "grep -hE '^seed |^ +seat [0-9]+ ' $d/g-*.log | grep -v '(rules)' > $Q/out/%s/%s/seats.txt || true; rm -rf $B\n"
+            ) % (jid, side, jid, side, jid, int(seeds), int(seed0), secs, mp, jid, side, jid, side, jid, side)
         cmd = (
             "set -e; [ -f ~/.cargo/env ] && . ~/.cargo/env; export PATH=$HOME/.cargo/bin:$PATH\n"
             "paste() { command paste \"$@\" -; }; export -f paste\n"
@@ -4033,11 +4070,18 @@ class Plan:
                         out[int(m.group(1)) + i] = float(x)
         return out
 
-    def es_paired(self, ja, jb):
+    def es_seat_seeds(self, jid):
+        """{seed: the net's seats' mean score} of a fetched census, over the games of the seed."""
+        by = {}
+        for (seed, _), v in self.es_seats(glob.glob(os.path.join(self.q, "results", jid, self.home, "out", jid, "*", "g-*.log"))).items():
+            by.setdefault(seed, []).append(v)
+        return {s: sum(v) / len(v) for s, v in by.items()}
+
+    def es_paired(self, ja, jb, fit="team"):
         """(gain, se, seeds) of census jb over census ja, seed by seed on the seeds both played, or None.
         PAIRED (Paul, 17 December: "yes. please. implement"): the rules' games are the same in both and
         cancel; on the gate censuses the error fell 10 to 42% from the two reads' combined one."""
-        a, b = self.es_per_seed(ja), self.es_per_seed(jb)
+        a, b = (self.es_seat_seeds(ja), self.es_seat_seeds(jb)) if fit == "seat" else (self.es_per_seed(ja), self.es_per_seed(jb))
         k = sorted(set(a) & set(b))
         if len(k) < 2:
             return None
@@ -4048,12 +4092,20 @@ class Plan:
     def es_credit(self, rid, p, st, res):
         first, last = res.get("first"), res.get("last")
         gain = se = None
-        pr = self.es_paired(st["judge"]["first"]["job"], st["judge"]["last"]["job"]) if first and last else None
+        # A run paid by the seat is credited by the seat: the team's read beside it is too coarse to see its gains.
+        fit = st.get("fit", "team")
+        jobs = (st["judge"]["first"]["job"], st["judge"]["last"]["job"])
+        pr = self.es_paired(*jobs, fit) if first and last else None
         if pr:
             gain, se = pr[0], pr[1]
             st["paired"] = {"gain": round(pr[0], 3), "se": round(pr[1], 3), "seeds": pr[2],
                             "unpaired_se": round(math.sqrt(last[1] ** 2 + first[1] ** 2), 3)}
-        elif first and last:
+            st["paired"]["fit"] = fit
+            if fit == "seat":
+                tm = self.es_paired(*jobs)
+                if tm:
+                    st["paired_team"] = {"gain": round(tm[0], 3), "se": round(tm[1], 3)}
+        elif first and last and fit != "seat":
             gain, se = last[0] - first[0], math.sqrt(last[1] ** 2 + first[1] ** 2)
         credited = gain is not None and gain > se and st["v"] > 0
         st["credited"] = credited
@@ -4067,7 +4119,7 @@ class Plan:
                 rid, time.strftime("%Y-%m-%dT%H:%M:%S"), os.path.basename(st.get("start", "")), st.get("layers", "all"), st["v"],
                 sum(r["pairs"] for r in st.get("steps", [])), "%.2f" % first[0] if first else "", "%.2f" % last[0] if last else "",
                 "%.3f" % gain if gain is not None else "", "%.3f" % se if se is not None else "", pr[2] if pr else "",
-                "yes" if pr else "no", "yes" if credited else "no")) + "\n")
+                ("seat" if fit == "seat" else "yes") if pr else "no", "yes" if credited else "no")) + "\n")
         if credited:
             d = self.crucible_dir("es")
             os.makedirs(d, exist_ok=True)
@@ -4080,6 +4132,7 @@ class Plan:
             pr[2] if pr else p.get("judge_seeds", self.ES_JUDGE_SEEDS), "credited, so the cards are sent it as a migrant" if credited else
             "not credited (a gain of %s against an error of %s%s), so the cards are not sent it" % (
                 "%+.2f" % gain if gain is not None else "?", "%.2f" % se if se is not None else "?", ", seed by seed" if pr else "")) +
+            (" (paid and judged by the net's own seats)" if fit == "seat" else "") +
             (" (seed by seed over %d seeds: a gain of %+.2f +/- %.2f)" % (pr[2], pr[0], pr[1]) if pr and credited else ""),
             key="es-done:%s" % rid, progress=True)
         if str(p.get("follow", "")) in ("1", "yes", "true"):
@@ -4094,6 +4147,10 @@ class Plan:
             # credited center was not (5 of 5), so with fresh=1 the next run always begins from the cards.
             if str(p.get("fresh", "")) in ("1", "yes", "true"):
                 q["start"] = "@gpu"
+            # A run paid by the seat that gained nothing goes again from the net it began with: the chain keeps what
+            # its credited runs won, where the cards' newest champion would throw it away.
+            elif fit == "seat" and not credited and st.get("start"):
+                q["start"] = st["start"]
             st["next_run"] = self.new_run("es", q, "loop")
 
     def es_run(self, rid, p, st):
@@ -4130,7 +4187,7 @@ class Plan:
             self.es_write(os.path.join(d, "center-000.bin"), head, w)
             st = {"status": "running", "v": 0, "next": 0, "inflight": {}, "got": [], "steps": [], "scale": scale,
                   "head": base64.b64encode(head).decode(), "start": start, "began": time.time(), "commit": self.short(),
-                  "stale_dropped": 0, "layers": layers, "vary": vary}
+                  "stale_dropped": 0, "layers": layers, "vary": vary, "fit": self.es_fit(p)}
         head = base64.b64decode(st["head"])
         nw = st["scale"][-1][1]
         vary = st.get("vary") or [[a, b] for a, b, _ in st["scale"]]
@@ -4150,7 +4207,7 @@ class Plan:
             done, gone = self.ids("done"), self.ids("failed", "stopped")
             for jid, pr in list(st["inflight"].items()):
                 if jid in done:
-                    fp, fm = self.es_side(jid, "plus"), self.es_side(jid, "minus")
+                    fp, fm = self.es_pair(jid, st.get("fit", "team"))
                     if fp is not None and fm is not None:
                         if pr["v"] >= st["v"] - stale:
                             st["got"].append({"job": jid, "v": pr["v"], "key": pr["key"], "plus": fp, "minus": fm})
@@ -4204,7 +4261,7 @@ class Plan:
                     src = os.path.join(d, "center-%03d.bin" % v)
                     st["judge"][tag] = {"job": jid, "v": v}
                     out.append(self.census_job(jid, "es %s: the %s center (v%d) against the rules, held out" % (rid, tag, v), self.es_trial(p.get("style", "17")), "",
-                                               jseeds, self.ES_JUDGE0, secs, mp, host=fast[i % len(fast)],
+                                               jseeds, self.ES_JUDGE0, p.get("judge_secs", secs), mp, host=fast[i % len(fast)],
                                                env="GLADIATOR=$Q/trials/%s.champ " % jid,
                                                also=[{"src": src, "dst": "~/%s/trials/%s.champ" % (self.home, jid)}]))
                 st["detail"] = "center v%d after %d pairs; judging the first and last" % (st["v"], sum(r["pairs"] for r in st["steps"]))
