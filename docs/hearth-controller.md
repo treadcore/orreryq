@@ -248,7 +248,15 @@ Since 17 November the live controller is in act with the law `hold` (`tools/hear
 
 **SCRAM:** when the room (the mean of the fresh room probes) reads 90 °F (32.2 °C), every machine with a power-off rule is powered off at once, in every mode, off and full tilt included. Jobs in hand are cut and go back on the queue. The queue shuts down, act and full tilt become advise, and a flag is raised. The Mac mini and this Mac have no power-off rule and stay on without work. To come back: cool the room, switch the machines on, then Resume and set the mode.
 
-The pass that looks runs after each telemetry pull, about every five minutes, while the keeper runs. With no keeper, or no fresh room probe, there is no SCRAM. `tools/scram-check.py` proves it on a made-up fleet.
+The pass that looks runs after each telemetry pull, about every five minutes, while the keeper runs. With no keeper, or no fresh room probe, there is no SCRAM.
+
+**Around it:**
+- At 87 °F (30.5 °C) a flag warns that the SCRAM is near.
+- After fifteen minutes with no fresh room probe, a flag says that the SCRAM cannot trip.
+- After a SCRAM, any machine that still answers is sent its power-off again, three times, and is then a flag.
+- A target too near 90 °F is refused; the most is 29.9 °C (85.8 °F).
+
+`tools/scram-check.py` proves it on a made-up fleet.
 
 ## The Diagram panel (18 November)
 

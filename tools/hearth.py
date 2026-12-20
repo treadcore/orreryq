@@ -146,6 +146,9 @@ CEILING_OVER_C = 5 / 9
 # SCRAM (Paul, 19 December: "if the room hits 90. SCRAM shutdown to all"). 90 F is 32.22 C, and the probes
 # read in tenths.
 SCRAM_C = 32.2
+NEAR_C = 30.5        # 87 F: a person is told before the SCRAM, not by it
+BLIND_S = 900.0      # no fresh room probe for this long: a person is told that nothing guards the room
+SCRAM_LOOKS = 3      # how often, a minute and a half apart, a machine that still answers is sent its power-off again
 
 
 def now():
@@ -1093,8 +1096,55 @@ def scram(q, st, t, temp, plan, said, dry):
         f.write("%s  %s\n" % (time.strftime("%H:%M:%S", time.localtime(t)), text))
     if first:
         raise_flag(q, "scram", "scram:%d" % t, text)
+        # A MACHINE THAT TOOK THE ORDER MAY STILL BE ON, and the probes may be off with the machine that carries
+        # them, so that no later pass reads 90: a process of its own looks again.
+        if not os.environ.get("HEARTH_NO_WAIT"):
+            subprocess.Popen([sys.executable, os.path.abspath(__file__), q, "scram-look"], stdin=subprocess.DEVNULL,
+                             stdout=open(hp(q, "power.log"), "a"), stderr=subprocess.STDOUT, start_new_session=True)
     save(q, "plan.json", plan)
     return True
+
+
+def scram_look(q, wait_s=90.0):
+    """After a SCRAM: whoever still answers is sent its power-off again, SCRAM_LOOKS times, and is then a flag.
+    It ends at once if a person has resumed the queue: the machines are theirs again. A machine that HUNG at its
+    power-off answers nobody and looks the same as one that is off: only an eye on it can tell."""
+    cfg = load(os.path.join(q, "config.json"), {}) or {}
+    on = [h for h in cfg.get("hosts", []) + cfg.get("bench", []) if h.get("poweroff") and h.get("target", "-") != "-" and not h.get("lane_of")]
+    for n in range(SCRAM_LOOKS + 1):
+        time.sleep(wait_s)
+        if not os.path.exists(os.path.join(q, "SHUTDOWN")):
+            return 0
+        with ThreadPoolExecutor(max_workers=max(1, len(on))) as ex:
+            up = list(ex.map(lambda h: run_ssh(h["target"], "true", timeout=30)[0] == 0, on))
+        on = [h for h, u in zip(on, up) if u]
+        if not on:
+            return 0
+        # Looked at again: a person may have pressed Resume while the machines were asked.
+        if not os.path.exists(os.path.join(q, "SHUTDOWN")):
+            return 0
+        if n < SCRAM_LOOKS:
+            for h in on:
+                run_ssh(h["target"], "nohup sh -c 'sleep 2; %s' >/dev/null 2>&1 &" % h["poweroff"], timeout=30)
+    names = ", ".join(h["name"] for h in on)
+    raise_flag(q, "scram", "scram-on:%d" % now(), "SCRAM: STILL ON after %d power-offs: %s. Switch them off by hand" % (SCRAM_LOOKS + 1, names))
+    return 1
+
+
+def watch(q, st, t, temp, ps):
+    """Two things a person is told before there is a SCRAM, once each time they begin; tools/flags.py closes
+    them when they end. The room nearing 90 F; and no fresh room probe, which leaves nothing to trip it."""
+    if temp is None:
+        since = st.setdefault("blind_from", t)
+        if t - since >= BLIND_S:
+            raise_flag(q, "scram", "scram-blind:%d" % since, "no room probe has been fresh for %s: the heat hold changes nothing and the SCRAM at 90 F cannot trip, while the fleet may still be heating the room (%s)" % (
+                ago(t - since), "; ".join("%s %s" % (p["key"], p["why"]) for p in ps if p["role"] == "room") or "no room probe is known"))
+        return
+    st.pop("blind_from", None)
+    if temp >= NEAR_C:
+        raise_flag(q, "scram", "scram-near:%d" % st.setdefault("near_from", t), "the room is %.1f C (%.1f F): at 90 F every machine is powered off at once. Open a window, or pause some lanes" % (temp, f_of(temp)))
+    elif temp < NEAR_C - 0.5:
+        st.pop("near_from", None)
 
 
 def full_tilt(q, st, t, ms, plan, said, dry):
@@ -1253,6 +1303,8 @@ def step(q, dry=False):
             save(q, "plan.json", plan)
             save(q, "state.json", st)
         return plan
+    if not dry:
+        watch(q, st, t, temp, ps)
     out_c, out_used, out_why = outside_of(ps)
     plan["outside_c"] = round(out_c, 1) if out_c is not None else None
     plan["outside_age_s"] = max(p["age_s"] for p in out_used) if out_used else None
@@ -1492,6 +1544,9 @@ def learn_macs(q):
             print("%-14s not read: %s" % (name, (out.splitlines() or ["rc %d" % rc])[-1][:120]))
             continue
         rec = mine.setdefault(name, {})
+        if rec.get("mac_by") == "hand":
+            print("%-14s %s, set by hand: left as it is (its traffic uses %s)" % (name, rec["mac"], got["mac"].lower()))
+            continue
         rec.update(mac=got["mac"].lower(), dev=got.get("dev", ""))
         if "brd" in got:
             rec["broadcast"] = got["brd"]
@@ -1573,6 +1628,8 @@ def main(argv):
             sys.exit("target is degrees C: target 21.0")
         if not 5 <= c <= 35:
             sys.exit("a target is between 5 and 35 C; %.1f was taken for a slip (or for Fahrenheit: %.1f F is %.1f C)" % (c, c, (c - 32) * 5 / 9))
+        if c + CEILING_OVER_C >= NEAR_C:
+            sys.exit("a target of %.1f C (%.1f F) stands too near the SCRAM at 90 F: the most is %.1f C" % (c, f_of(c), int((NEAR_C - CEILING_OVER_C) * 10) / 10))
         st["target_c"] = c
         save(q, "state.json", st)
         print("the target is %.1f C (%.1f F)" % (c, f_of(c)))
@@ -1655,6 +1712,8 @@ def main(argv):
         elif a[1] == "mac":
             magic_packet(a[2])
             rec["mac"] = a[2].lower()
+            rec["mac_by"] = "hand"      # learn-macs leaves it: the port that wakes need not be the one traffic uses
+            rec.pop("dev", None)
         elif a[1] == "broadcast":
             rec["broadcast"] = a[2]
         else:
@@ -1724,6 +1783,8 @@ def main(argv):
             print("%d steady stretches: a line wants three, with 2 C between the lowest and the highest height over the weather" % len(rows))
     elif cmd in ("power-on", "power-off") and len(a) == 1:
         return power_order(q, a[0], cmd[6:])
+    elif cmd == "scram-look" and not a:
+        return scram_look(q)
     elif cmd == "power-wait" and len(a) == 2 and a[1] in ("on", "off"):
         return power_wait(q, a[0], a[1])
     else:

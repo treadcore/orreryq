@@ -18,6 +18,7 @@ sys.path.insert(0, HERE)
 import hearth as H  # noqa: E402
 
 FAILED, SSH = [], []
+os.environ["HEARTH_NO_WAIT"] = "1"   # the look after a SCRAM is called here by hand
 DEAF = set()
 
 
@@ -94,6 +95,71 @@ claim(not SSH, "a reading an hour old is not a temperature: no SCRAM on it", SSH
 room(85.0, 85.0)
 H.step(Q)
 claim(not SSH, "85.0, a counter with no reading, is no SCRAM", SSH)
+# ---- the look after
+def keys():
+    d = os.path.join(Q, "flags")
+    return sorted(json.load(open(os.path.join(d, f)))["key"].split(":")[0] for f in os.listdir(d)) if os.path.isdir(d) else []
+
+
+new("act")
+DEAF.clear()
+H.scram_look(Q, 0)
+claim(not SSH, "the look after ends at once when the queue is not shut down: a person has resumed it", SSH)
+open(os.path.join(Q, "SHUTDOWN"), "w").close()
+DEAF.update(("u@warm", "u@card", "u@spare"))
+claim(H.scram_look(Q, 0) == 0 and not any("poweroff" in s[1] for s in SSH) and not keys(), "every machine gone: nothing is sent again", SSH)
+DEAF.discard("u@card")
+SSH.clear()
+claim(H.scram_look(Q, 0) == 1 and [s[0] for s in SSH if "poweroff" in s[1]] == ["u@card"] * H.SCRAM_LOOKS and keys() == ["scram-on"],
+      "a machine that still answers is sent it again, and is a flag when it never goes", (SSH, keys()))
+
+# ---- told beforehand
+import flags as F  # noqa: E402
+
+
+def verdicts():
+    d = os.path.join(Q, "flags")
+    fl = type("Fleet", (), {"q": Q})()
+    return [F.judge(json.load(open(os.path.join(d, f))), fl, 0)[0] for f in sorted(os.listdir(d))]
+
+
+new("advise")
+room(30.6, 30.6)
+H.step(Q)
+H.step(Q)
+claim(keys() == ["scram-near"] and not SSH, "at 87 F a person is told, once, and nothing is shut down", keys())
+claim(verdicts() == [False], "the warning stands while the room is there")
+room(29.5, 29.5)
+H.step(Q)
+claim(verdicts() == [True], "and is closed when the room has cooled")
+new("advise")
+room(27.0, 27.0, age=3600)
+H.step(Q)
+claim(not keys(), "probes just gone stale: not told yet")
+st = json.load(open(H.hp(Q, "state.json")))
+st["blind_from"] -= 1000
+json.dump(st, open(H.hp(Q, "state.json"), "w"))
+H.step(Q)
+claim(keys() == ["scram-blind"] and verdicts() == [False], "a quarter of an hour without a room probe: a person is told the SCRAM is blind", keys())
+room(27.0, 27.0)
+H.step(Q)
+claim(verdicts() == [True], "and it is closed when a probe is fresh again")
+
+# ---- what a person may set
+def refused(*a):
+    try:
+        H.main(["hearth.py", Q] + list(a))
+    except SystemExit as e:
+        return str(e.code)
+
+
+claim("SCRAM" in (refused("target", "31") or "") and not refused("target", "29"), "a target that would stand against the SCRAM is refused")
+H.main(["hearth.py", Q, "machine", "warm", "mac", "02:00:00:00:00:01"])
+H.run_ssh = lambda target, script, timeout=60: (0, "dev eth0\nmac 02:00:00:00:00:99\nbrd 10.0.0.255")
+H.learn_macs(Q)
+mine = json.load(open(H.hp(Q, "machines.json")))
+claim(mine["warm"]["mac"].endswith(":01") and mine["card"]["mac"].endswith(":99"), "learn-macs leaves an address a person set, and learns the rest", mine)
+
 claim("ceiling" not in H.state(Q)["set"], "a ceiling set by hand before is let go of: it follows the target")
 shutil.rmtree(Q)
 print("\n%s" % ("PASSED" if not FAILED else "FAILED: %d claim(s)" % len(FAILED)))

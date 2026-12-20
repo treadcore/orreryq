@@ -222,6 +222,14 @@ def judge(flag, fleet, newest_size):
             return True, "%s's boot is explained: %s" % (subject, "; ".join(said)), ""
         return False, "", "%s came back different: read Settings, After a cut, and say whether the change was meant" % subject
 
+    if kind == "scram" and parts[0] in ("scram-near", "scram-blind"):
+        # The heat controller's two warnings (tools/hearth.py, `watch`): each stands while its state does.
+        st = load(os.path.join(fleet.q, "hearth", "state.json"), None)
+        near = parts[0] == "scram-near"
+        if st is not None and str(int(st.get("near_from" if near else "blind_from") or 0)) != subject:
+            return True, "the room is cooler again" if near else "a room probe is fresh again", ""
+        return False, "", "cool the room: at 90 F every machine is powered off" if near else "look at the room's probes (hearth.py QUEUE probes) and the machine that carries them"
+
     if kind == "power":
         raised = fleet.stamp_age(flag.get("t"))
         for h in sorted(fleet.hosts):

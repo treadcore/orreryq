@@ -27,8 +27,11 @@
 #
 # NOT TRIED ON ANY MACHINE OF THE FLEET (17 November). Checked for syntax only.
 set -eu
-DEV=$(ip -o route get 1.1.1.1 2>/dev/null | sed -n 's/.* dev \([^ ]*\).*/\1/p')
+# A second word names the card, where the one that wakes is not the one on the default route (whitewolf:
+# `on enp0s31f6`, its onboard port; its traffic uses the 10 Gb card, which cannot wake it).
+DEV=${2:-$(ip -o route get 1.1.1.1 2>/dev/null | sed -n 's/.* dev \([^ ]*\).*/\1/p')}
 [ -n "$DEV" ] || { echo "no default route: which card to arm is not known"; exit 1; }
+[ -e "/sys/class/net/$DEV" ] || { echo "no card named $DEV here"; exit 1; }
 
 have() { command -v "$1" >/dev/null 2>&1; }
 

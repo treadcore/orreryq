@@ -267,7 +267,7 @@ NOW[0] += 1500
 observe(10.0)
 rc, out = cli("outside")
 reg = json.load(open(os.path.join(Q, "hearth", "probes.json")))
-claim(rc == 0 and reg["outside.ksea.c"]["role"] == "outside" and reg["outside.ksea.c"]["place"] == "SeaTac airport (KSEA)"
+claim(rc == 0 and reg["outside.kbfi.c"]["role"] == "outside" and reg["outside.kbfi.c"]["place"] == "Boeing Field (KBFI)"
       and open(os.path.join(Q, "hearth", "outside.tsv")).read().count("\n") == 1,
       "`outside` fetches the station's observation, logs it to outside.tsv and makes it a probe of role outside", out)
 plan = tick(21.0)
