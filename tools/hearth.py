@@ -146,6 +146,7 @@ CEILING_OVER_C = 5 / 9
 # SCRAM (Paul, 19 December: "if the room hits 90. SCRAM shutdown to all"). 90 F is 32.22 C, and the probes
 # read in tenths.
 SCRAM_C = 32.2
+GOING_DOWN_S = 90.0  # how long a machine may go on being read after its power-off was sent
 NEAR_C = 30.5        # 87 F: a person is told before the SCRAM, not by it
 BLIND_S = 900.0      # no fresh room probe for this long: a person is told that nothing guards the room
 SCRAM_LOOKS = 3      # how often, a minute and a half apart, a machine that still answers is sent its power-off again
@@ -388,6 +389,7 @@ def fleet(q, st, t):
     th = load(os.path.join(q, "plan", "thermal.json"), {}) or {}
     boxes = (load(os.path.join(HERE, "plans", "power.json"), {}) or {}).get("boxes", {})
     mine = load(hp(q, "machines.json"), {}) or {}
+    orders = load(hp(q, "power.json"), {}) or {}
     th_age = t - th.get("t", 0)
     ms = {}
 
@@ -414,6 +416,13 @@ def fleet(q, st, t):
         m = row(x["name"])
         if not m["cpu"] and not m["card"] and not m["bench"]:
             m["bench"] = True  # read, and not in the queue: it heats the room all the same
+        # A READING FROM BEFORE ITS POWER-OFF IS NOT THE MACHINE ANSWERING. whitewolf was switched off seven
+        # times from 14 to 19 December, and within minutes its last reading, still under ten minutes old, was
+        # taken for a person having switched it on: it was put in the queue while off, and nobody was asked
+        # to press its button. GOING_DOWN_S is for the readings it still takes on its way down.
+        o = orders.get(x["name"]) or {}
+        if o.get("what") == "off" and o.get("ok") and o.get("done") and t - th_age - (x.get("age_s") or 0) < o["done"] + GOING_DOWN_S:
+            continue
         # Fresh as thermal.py counts it: read within ten minutes of the model being made.
         if x.get("wall_w") is not None and (x.get("age_s") or 0) < 600 and th_age <= setting(st, "watts_stale"):
             m.update(fresh=True, wall_w=x["wall_w"], cpu_w=x.get("cpu_w"), gpu_w=x.get("gpu_w"), age_s=round(th_age + (x.get("age_s") or 0)))

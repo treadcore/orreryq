@@ -277,6 +277,51 @@ over, why, decide = F.judge(flag, F.Fleet(q), {})
 claim("a later ask for the same machine does not hold an old flag open", over is True, (over, why))
 shutil.rmtree(q)
 
+# ---- a reading from before the power-off is not the machine answering (whitewolf, seven times to 19 December)
+q = tempfile.mkdtemp(prefix="hands-check-f-")
+for d in ("hearth", "plan"):
+    os.makedirs(os.path.join(q, d))
+t = time.time()
+json.dump({"hosts": [], "bench": [{"name": "whitewolf", "target": "user@whitewolf.invalid"}]}, open(os.path.join(q, "config.json"), "w"))
+
+
+def read_at(age, off_ago, **order):
+    """Whether whitewolf counts as on, last read `age` s ago and sent its power-off `off_ago` s ago."""
+    json.dump({"t": t, "machines": [{"name": "whitewolf", "wall_w": 120, "age_s": age}]}, open(os.path.join(q, "plan", "thermal.json"), "w"))
+    json.dump({"whitewolf": dict({"what": "off", "ok": True, "t": t - off_ago - 900, "done": t - off_ago}, **order)}, open(H.hp(q, "power.json"), "w"))
+    return H.fleet(q, H.state(q), t)[1]["whitewolf"]["fresh"]
+
+
+claim("read two minutes ago and switched off a minute ago: it is off", read_at(120, 73) is False)
+claim("read on its way down, half a minute after the order: it is off", read_at(43, 73) is False)
+claim("read ten minutes after its power-off: it is on, a hand has been at its button", read_at(5, 600) is True)
+claim("a power-off that was refused leaves it on", read_at(120, 73, ok=False) is True)
+shutil.rmtree(q)
+
+# ---- the packet at an address a person set
+SENT = []
+H.send_wake = lambda rec: SENT.append(rec["mac"])
+cold = fleet(bench=alone + ("whitewolf",))
+look(26.0, cold, ON, offed=("whitewolf",))
+claim("switched on by hand, its address only learned: no packet is sent", SENT == [], SENT)
+real_load = H.load
+
+
+def with_hand_mac(p, default=None):
+    doc = real_load(p, default)
+    if os.path.basename(p) == "machines.json" and os.path.basename(os.path.dirname(p)) == "hearth":
+        doc["whitewolf"]["mac_by"] = "hand"
+    return doc
+
+
+H.load = with_hand_mac
+told, plan, said, hs, asked = look(26.0, cold, ON, offed=("whitewolf",))
+claim("its address set by a person: the packet is tried, and the person is asked all the same",
+      len(SENT) == 1 and len(asked) == 1 and asked[0][:2] == ("whitewolf", "on"), (SENT, asked, said))
+look(26.0, cold, ON, offed=("whitewolf",), act=False)
+claim("not in act: no packet", len(SENT) == 1, SENT)
+H.load = real_load
+
 bad = claims.count(False)
 print("%d claims, %s" % (len(claims), "all true" if not bad else "%d FALSE" % bad))
 sys.exit(1 if bad else 0)

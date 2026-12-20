@@ -427,6 +427,9 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
             return (b.get("gpu_limit_w", 0) * 0.6) / b.get("eff", 0.88)
         return (b.get("cpu_full_w", 0) - b.get("cpu_idle_w", 0)) * 0.9 / max(1, len(m["cpu"])) / b.get("eff", 0.88)
 
+    def by_hand_mac(n):
+        return switch(n) == "hand-on" and mine.get(n, {}).get("mac_by") == "hand" and bool(mine[n].get("mac"))
+
     def unanswered(n):
         o = orders.get(n) or {}
         return o.get("what") == "on" and o.get("ok") is False and t - (o.get("done") or o.get("t", 0)) < WAKE_FAILED_S
@@ -599,7 +602,15 @@ def look(H, q, st, t, cfg, ms, ps, plan, said, act):
                     close(name, "no longer asked: the room does not want %s's heat now; it may stay off" % name)
             elif (rested or away) and adding:
                 ask(name, "on", full(name), "Please switch on %s: the room is at %.1f F, under its %.1f F, and wants about %.0f W; %s gives about %.0f W at work. It is "
-                    "switched on by hand, so no packet is sent. It takes work as soon as it answers" % (name, f_of(room), f_of(tgt), need, name, full(name)))
+                    "switched on by hand, so no packet is %s. It takes work as soon as it answers" % (name, f_of(room), f_of(tgt), need, name, full(name), "counted on" if by_hand_mac(name) else "sent"))
+                # AN ADDRESS A PERSON SET IS TRIED, beside the asking (19 December: whitewolf's first packets
+                # went to its 10 Gb card, which cannot wake it; its onboard port was plugged in and named since).
+                if act and by_hand_mac(name):
+                    try:
+                        H.send_wake(mine[name])
+                        note("a wake packet was sent to %s as well, at the address a person set. If it comes on with nobody at its button, the packet works: hearth.py QUEUE machine %s switch packet, then wol on" % (name, name))
+                    except (OSError, ValueError) as e:
+                        note("the wake packet for %s could not be sent: %s" % (name, e))
     plan["asks"] = [dict(a, name=n) for n, a in sorted(hands.items())]
 
     plan["would"] = None
