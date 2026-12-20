@@ -230,6 +230,11 @@ def judge(flag, fleet, newest_size):
             return True, "the room is cooler again" if near else "a room probe is fresh again", ""
         return False, "", "cool the room: at 90 F every machine is powered off" if near else "look at the room's probes (hearth.py QUEUE probes) and the machine that carries them"
 
+    if kind == "drill":
+        # ONE DRILL HOLDING CANDIDATE AFTER CANDIDATE (20 December). The planner closes it (watch_drills) when a candidate passes.
+        return False, "", ("look at the drill %s: if it pins a distance or a number the search is tuning, fix the drill, not its floor; if what it asks is "
+                           "wanted, leave it, and a candidate that passes closes this" % (parts[2] if len(parts) > 2 else "named"))
+
     if kind == "power":
         raised = fleet.stamp_age(flag.get("t"))
         for h in sorted(fleet.hosts):

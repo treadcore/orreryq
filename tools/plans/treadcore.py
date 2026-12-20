@@ -5229,6 +5229,64 @@ class Plan:
                 self.flag("families", "%s is refused, as it should be: %s" % (name, "; ".join(low) or "a family under its floor"), key="under:%s" % name, progress=True)
             elif v.get("verdict") == "ERROR":
                 self.flag("families", "%s: its families could not run; read again on the next commit" % name, key="error:%s:%s" % (name, self.short()))
+        self.watch_drills(fam)
+
+    # THE SAME DRILL, CANDIDATE AFTER CANDIDATE (20 December). From 16 to 20 December every candidate that
+    # carried ore_reach 20 (+0.9 a seat held out) was held, each on the same two gauntlet files, and each was
+    # said once, as news nobody had to read: the line stood four days and nothing waited on a person. One
+    # candidate held is the rule at work; DRILL_STREAK in a row on one drill is a question for a person,
+    # because the drill may pin a number the search is tuning, as G17's deposit did.
+    DRILL_STREAK = 3
+
+    def drill_streaks(self, fam):
+        """{(suite, drill): [candidates, newest first]}: the unbroken run of candidates each drill holds now,
+        in the order their reads were asked. A drill the newest candidate passed has no run."""
+        def order(job):
+            n = re.sub(r"\D", "", str(job or ""))
+            return int(n) if n else -1
+        reads = {"gauntlet": [], "families": []}
+        for name, r in ((self.state.get("guard") or {}).get("reads") or {}).items():
+            if r.get("verdict") in ("holds", "under"):
+                reads["gauntlet"].append((order(r.get("job")), name, {u.split(" ")[0] for u in r.get("under") or []}))
+        for name, v in fam.items():
+            # The candidates alone: the defaults' own reads and the old converge runs are no promotion held.
+            if name.startswith(self.name + "/") and v.get("verdict") in ("holds", "UNDER"):
+                reads["families"].append((order(v.get("job")), name, {x["family"].replace("-", " ") for x in v.get("families", []) if x.get("verdict") == "UNDER"}))
+        out = {}
+        for suite, rows in reads.items():
+            rows.sort(key=lambda r: r[0], reverse=True)
+            for drill in (rows[0][2] if rows else ()):
+                run_ = []
+                for _, name, under in rows:
+                    if drill not in under:
+                        break
+                    run_.append(name)
+                out[(suite, drill)] = run_
+        return out
+
+    def watch_drills(self, fam):
+        """One flag for a person while one drill holds DRILL_STREAK candidates or more in a row, closed by
+        the next candidate that passes it."""
+        runs = {k: v for k, v in self.drill_streaks(fam).items() if len(v) >= self.DRILL_STREAK}
+        open_ = self.state.setdefault("drill_flags", {})
+        for (suite, drill), names in sorted(runs.items()):
+            if "%s:%s" % (suite, drill) in open_:
+                continue
+            ev = self.evidence()
+            best = max(((ev[n]["held_mean"], n) for n in names if n in ev and ev[n].get("held_mean") is not None), default=None)
+            key = "drill:%s:%s:%s" % (suite, drill, names[0])
+            self.flag("drill", "%d candidates in a row are held by one drill, %s (%s)%s: no generation lands while it goes on. Either the drill "
+                      "pins a number the search is tuning, and needs a look, or it is right and the search keeps finding what it forbids" % (
+                          len(names), drill, "the gauntlet" if suite == "gauntlet" else "the families",
+                          "; the best of them, %s, reads %+.2f a seat held out" % (best[1], best[0]) if best else ""), key=key)
+            open_["%s:%s" % (suite, drill)] = key
+        for k in [k for k in open_ if tuple(k.split(":", 1)) not in runs]:
+            key = open_.pop(k)
+            f = self.flag_keys().get(key)
+            j = (load(f, {}) or {}) if f else {}
+            if j.get("key") == key and not j.get("ack"):
+                j["ack"] = {"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "by": "the planner: a candidate passed %s" % k.split(":", 1)[1]}
+                save(f, j)
 
     # ---- crucible: the second job, on the GPU lanes ----------------------------------------
     # Paul, 28 October: "i want to see a button to add more gpu CUDA to the
