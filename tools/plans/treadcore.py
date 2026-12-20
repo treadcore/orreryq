@@ -1047,6 +1047,9 @@ class Plan:
         for jid, v in sorted(seq.items()):
             if v["status"] != "passed" or jid in self.state["held_read"]:
                 continue
+            # THE DRILLS FIRST (20 December): minutes, where this read and those after it are up to 2,400 seeds.
+            if not self.drills_say(jid):
+                continue
             trial = v["text"]
             # A GENERATION TAKES ONE READ (Paul, 1 November: pass about every half hour,
             # carry what is not proven). Proof is the line's own read against main
@@ -1833,6 +1836,40 @@ class Plan:
         return jobs
 
 
+    # THE DRILLS BEFORE THE HELD-OUT READS (20 December, on Paul's word). The families and the gauntlet's
+    # floors were read last, of a candidate that had passed its held-out reads: from 15 to 20 December 104 of
+    # 292 held-out reads were of trials G37 was always going to refuse. The drills are minutes of one machine
+    # and their answer does not move with the seeds, so a trial past its sequential read takes them first, both
+    # at once, and its held-out reads only if they hold. The families and the guard stand where they
+    # stood, so nothing lands that could not before.
+    DRILL_WAIT_S = 3 * 3600   # a drill that has not answered by then holds nobody: the reads go as they did
+
+    def drill_trials(self):
+        """{jid: weights} of the trials past their sequential read whose held-out reads are not asked yet."""
+        asked = set(self.state.get("held_read", []))
+        return {jid: v["text"] for jid, v in self.sequential().items() if v["status"] == "passed" and jid not in asked}
+
+    def drills_say(self, jid):
+        """True: its held-out reads may be asked. False: a drill refuses it. None: a drill has yet to answer."""
+        name = "%s/%s" % (self.name, jid)
+        fcfg = self.cfg.get("families")
+        fam = ((load(os.path.join(self.pd, "families.json"), {}) or {}).get(name) or {}).get("verdict") if fcfg and fcfg.get("queue", True) else "off"
+        if not getattr(self, "_guard_ready", None):
+            self._guard_ready = (self.guard_ready(),)
+        r = (self.state.get("guard") or {}).get("reads", {}).get(name) or {}
+        gate = "off" if not self._guard_ready[0] else r.get("verdict") if r.get("commit") == self.short() else None
+        if fam == "UNDER" or gate == "under":
+            return False
+        # A drill that broke (ERROR, failed) has said nothing of the trial: it is read again as a candidate.
+        if fam in ("holds", "ERROR", "off") and gate in ("holds", "failed", "off"):
+            return True
+        since = self.state.setdefault("drill_asked", {})
+        if (since.get(jid) or [None])[0] != self.short():
+            since[jid] = [self.short(), time.time()]      # a new commit reads the gauntlet again: the wait begins again
+            for old in list(since)[:-400]:
+                del since[old]
+        return True if time.time() - since[jid][1] > self.DRILL_WAIT_S else None
+
     def held_pass(self, ds):
         """True when a trial's held-out reads, pooled, pass: one is enough for a generation."""
         p = self.pool(ds) if ds else None
@@ -2474,6 +2511,8 @@ class Plan:
                     trial = glob.glob(os.path.join(self.q, "results", jid, self.home, "out", jid, "*", "trial.weights"))
                     if trial:
                         out.append(("%s/%s" % (self.name, jid), self.weights_set(open(trial[0]).read())))
+            # And the trials whose held-out reads wait on this (drills_say).
+            out += [("%s/%s" % (self.name, jid), self.weights_set(text)) for jid, text in sorted(self.drill_trials().items())]
         for run_dir in f.get("converge", []) if f.get("converge_each") else []:
             run_dir = os.path.join(self.tc, run_dir) if not os.path.isabs(run_dir) else run_dir
             rows = []
@@ -5826,11 +5865,19 @@ class Plan:
         ev = self.evidence()
         todo = sorted((k for k, v in ev.items() if v.get("current") and v.get("families") == "holds" and v.get("held_mean") is not None
                        and (g["reads"].get(k) or {}).get("commit") != self.short()), key=lambda k: -ev[k]["held_mean"])
+        texts = {k: ev[k]["weights"] for k in todo}
+        # After the candidates, the trials whose held-out reads wait on this (drills_say), but for those a family refused.
+        fam = load(os.path.join(self.pd, "families.json"), {}) or {}
+        for jid, text in sorted(self.drill_trials().items()):
+            k = "%s/%s" % (self.name, jid)
+            if k not in texts and (g["reads"].get(k) or {}).get("commit") != self.short() and (fam.get(k) or {}).get("verdict") != "UNDER":
+                todo.append(k)
+                texts[k] = text
         jobs = []
         for k in todo[:max(0, n - len(pending))]:
             g["n"] += 1
             jid = "gx%04d" % g["n"]
-            b = base64.b64encode(ev[k]["weights"].encode()).decode()
+            b = base64.b64encode(texts[k].encode()).decode()
             cmd = (
                 "set -o pipefail; Q=~/%s; C=%s; O=$Q/out/%s; rm -rf $O; mkdir -p $O; echo %s | base64 -d > $O/trial.weights\n"
                 "cd $C/wt && GAUNTLET=1 GAUNTLET_RUNS=%d GAUNTLET_BRAINS=scripted GAUNTLET_WEIGHTS=$O/trial.weights OUT=$O "
