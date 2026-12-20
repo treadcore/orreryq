@@ -2854,7 +2854,11 @@ class Plan:
                 # passed, so its held-out reads follow.
                 items = st.get("items", [])
                 ds = glob.glob(os.path.join(self.q, "results", items[0]["job"], self.home, "out", items[0]["job"], "*", "")) if len(items) == 1 else []
-                if not ds or not self.passes(ds[0]) or not os.path.exists(os.path.join(ds[0], "trial.weights")):
+                # ENROLLED BY A PERSON (20 December, on Paul's word): `adopt=yes` sends the trial
+                # to its held-out reads whatever its own short census read, which a trial truly +1.0 misses
+                # more often than not at 55 seeds. The held-out reads, the families and the guard decide as ever.
+                enrolled = (r.get("params") or {}).get("adopt") == "yes"
+                if not ds or not (enrolled or self.passes(ds[0])) or not os.path.exists(os.path.join(ds[0], "trial.weights")):
                     done[rid] = None
                     continue
                 text = open(os.path.join(ds[0], "trial.weights")).read()
