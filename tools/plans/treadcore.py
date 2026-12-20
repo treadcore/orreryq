@@ -5275,7 +5275,7 @@ class Plan:
             ev = self.evidence()
             best = max(((ev[n]["held_mean"], n) for n in names if n in ev and ev[n].get("held_mean") is not None), default=None)
             key = "drill:%s:%s:%s" % (suite, drill, names[0])
-            self.flag("drill", "%d candidates in a row are held by one drill, %s (%s)%s: no generation lands while it goes on. Either the drill "
+            self.flag("drill", "%d candidates in a row are held by one drill, %s (%s)%s: none of them can land. Either the drill "
                       "pins a number the search is tuning, and needs a look, or it is right and the search keeps finding what it forbids" % (
                           len(names), drill, "the gauntlet" if suite == "gauntlet" else "the families",
                           "; the best of them, %s, reads %+.2f a seat held out" % (best[1], best[0]) if best else ""), key=key)
