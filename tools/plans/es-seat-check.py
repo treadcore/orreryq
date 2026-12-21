@@ -100,5 +100,12 @@ with tempfile.TemporaryDirectory() as q:
         p.es_credit("r1", {"follow": "1", "fresh": fresh}, {"v": 3, "fit": "seat", "start": "S.bin", "judge": {"first": {"job": "a"}, "last": {"job": "b"}}, "steps": []}, res)
     claim([os.path.basename(x) for x in asked] == ["center-003.bin", "S.bin", "@gpu"], "a chain keeps what it won: from the last center, or from where the run began", asked)
 
+    # The judge's seeds: a seat run's own, a team run's as ever.
+    a, b, c = p.es_judge0("r0438", {"fit": "seat"}, 384), p.es_judge0("r0439", {"fit": "seat"}, 384), p.es_judge0("r0439", {}, 384)
+    claim(b - a >= 384 and a > p.ES_JUDGE0 + 384 and c == p.ES_JUDGE0, "each seat run is judged on seeds no other run was", (a, b, c))
+    s1, s2 = p.es_seed0("r0438", {"fit": "seat"}), p.es_seed0("r0439", {"fit": "seat"})
+    claim(s2 - s1 >= 8 * 5000 and p.es_seed0("r0439", {}) == p.ES_SEED0, "each seat run's pairs train on seeds of their own", (s1, s2))
+    claim(max(p.es_seed0("r%04d" % n, {"fit": "seat"}) for n in range(10000)) + 8 * 5000 <= p.ES_JUDGE0, "and never on the judges' seeds")
+
 print("PASSED" if not FAILED else "%d FAILED" % len(FAILED))
 sys.exit(1 if FAILED else 0)

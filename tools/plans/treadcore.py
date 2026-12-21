@@ -3947,6 +3947,27 @@ class Plan:
     # r0424, the same seeds' difference of two centers spread 13 a seed by the team and 4.4 by the net's seats, so
     # a seat read needs about a ninth of the games. It says nothing of what the net costs its mates: that is the
     # census's to say, and every run's table keeps the team's read beside the seat's.
+    # EACH RUN JUDGED ON ITS OWN SEEDS (21 December 2026). Every run was judged on the same 384 seeds from ES_JUDGE0, and
+    # a run that follows a credited one starts from the net those seeds chose: r0438's last center was credited at
+    # +0.34 +/- 0.20 on them, and the four runs from it read -0.11, -0.28, -0.56 and -0.35 against it there, the
+    # lucky seeds' due coming back. A run paid by the seat reads its first and last on seeds of its own, a block
+    # past every other run's; one paid by the team keeps the seeds it always had.
+    # AND TRAINED ON SEEDS OF ITS OWN: pair i of every run played seeds from ES_SEED0 + 8i, so every run's steps
+    # climbed alike, 22.2 to 22.7 over r0439 to r0442, the seeds' order and not the nets (on fresh seeds the
+    # last center of r0442 read -0.23 +/- 0.38 a seat against the center it began from). A seat run's pairs play
+    # from a block of its own, under the judges' seeds.
+    def es_seed0(self, rid, p):
+        m = re.search(r"(\d+)$", rid)
+        if self.es_fit(p) != "seat" or not m:
+            return self.ES_SEED0
+        return self.ES_SEED0 + (int(m.group(1)) % 99) * 100000
+
+    def es_judge0(self, rid, p, n):
+        if self.es_fit(p) != "seat":
+            return self.ES_JUDGE0
+        m = re.search(r"(\d+)$", rid)
+        return self.ES_JUDGE0 + 1000 + int(m.group(1)) * max(1000, int(n)) if m else self.ES_JUDGE0
+
     def es_fit(self, p):
         return "seat" if str(p.get("fit", "team")) == "seat" else "team"
 
@@ -4261,7 +4282,7 @@ class Plan:
                     src = os.path.join(d, "center-%03d.bin" % v)
                     st["judge"][tag] = {"job": jid, "v": v}
                     out.append(self.census_job(jid, "es %s: the %s center (v%d) against the rules, held out" % (rid, tag, v), self.es_trial(p.get("style", "17")), "",
-                                               jseeds, self.ES_JUDGE0, p.get("judge_secs", secs), mp, host=fast[i % len(fast)],
+                                               jseeds, self.es_judge0(rid, p, jseeds), p.get("judge_secs", secs), mp, host=fast[i % len(fast)],
                                                env="GLADIATOR=$Q/trials/%s.champ " % jid,
                                                also=[{"src": src, "dst": "~/%s/trials/%s.champ" % (self.home, jid)}]))
                 st["detail"] = "center v%d after %d pairs; judging the first and last" % (st["v"], sum(r["pairs"] for r in st["steps"]))
@@ -4279,7 +4300,7 @@ class Plan:
                 self.es_write(minus, head, [x - sigma * y for x, y in zip(w, e)])
                 st["inflight"][jid] = {"v": st["v"], "key": key}
                 out.append(self.es_job(jid, "es %s: pair %d on center v%d" % (rid, i, st["v"]), plus, minus,
-                                       seeds, self.ES_SEED0 + i * seeds, secs, mp, style=p.get("style", "17")))
+                                       seeds, self.es_seed0(rid, p) + i * seeds, secs, mp, style=p.get("style", "17")))
             # Pair files of jobs long gone are not kept: a pair is its key, and its noise is made again from it.
             for f in glob.glob(os.path.join(d, "pairs", "*.bin")):
                 if os.path.basename(f).rsplit("-", 1)[0] not in st["inflight"]:
