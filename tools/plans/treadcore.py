@@ -284,6 +284,10 @@ class Plan:
         self.cuda = [h for h in every if "cuda" in h.get("caps", []) and not h.get("paused")
                      and "crucible" not in stopped | set(h.get("off", []))]
         self.tc = os.path.expanduser(self.cfg.get("project", "~/code/treadcore"))
+        if isinstance(self.cfg.get("maps_devalued"), dict):
+            Plan.MAPS_DEVALUED = {k: float(v) for k, v in self.cfg["maps_devalued"].items()}
+        if isinstance(self.cfg.get("catch_up"), dict):
+            Plan.CATCH_UP = {k: float(v) for k, v in self.cfg["catch_up"].items()}
         self.pd = os.path.join(self.q, "plan")
         os.makedirs(self.pd, exist_ok=True)
         self.state = load(os.path.join(self.pd, "state.json"), {})
@@ -1013,7 +1017,7 @@ class Plan:
             dd, se = float(m.group(2)), float(m.group(3))
             if m.group(1) == "every map":
                 ok = se > 0 and dd > 2 * se
-            elif se > 0 and dd < -2 * se:
+            elif Plan.map_holds(m.group(1), dd, se):
                 below = True
         return ok and not below
 
@@ -2023,6 +2027,37 @@ class Plan:
         iw = sum(1 / h[1] ** 2 for h in held if h[1] > 0)
         return not iw or sum(h[0] / h[1] ** 2 for h in held if h[1] > 0) / math.sqrt(iw) < self.HELD_Z
 
+    # TWO MAPS DEVALUED, AND A REWARD TO WIN THEM BACK (Paul, 21 December: "devalue industry and island. Make
+    # some sort of reward such that the new island generation can keep up. Take this from both angles:
+    # merging and adapting to the new strengths."). The line 2b1da4b (ore_reach 17.28) read +0.38 +/- 0.05
+    # past main over 21,600 seeds, ahead on nine maps of thirteen (fortressislesx +2.06, fortressisles2 +1.21,
+    # naval +1.14), and stood off main from 20 December because two maps read under: industry -1.16 +/- 0.21
+    # and island -0.68 +/- 0.17. Any one map two errors under held a line, a held-out read and a short read.
+    # Now a map in MAPS_DEVALUED holds nothing unless it falls more than its floor under, a seat (a collapse
+    # still holds); it is read and said as ever. And CATCH_UP is the reward: where candidates are ranked, a
+    # candidate's held-out gain on each map named counts that much again on top of its mean over every map
+    # (a map is about a thirteenth of the mean, so 0.25 counts it about four times over). A generation that
+    # wins industry or island back ranks above one that gains the same and does not. plan.json may set
+    # either ("maps_devalued": {"industry": 3.0}, "catch_up": {"island": 0.25}); {} turns one off.
+    MAPS_DEVALUED = {"industry": 3.0, "island": 3.0}
+    CATCH_UP = {"industry": 0.25, "island": 0.25}
+
+    @staticmethod
+    def map_holds(name, dd, se):
+        """A map under by two errors, and not a devalued one inside its floor: True when it holds."""
+        if not se > 0 or dd >= -2 * se:
+            return False
+        floor = Plan.MAPS_DEVALUED.get(name)
+        return floor is None or dd < -floor
+
+    def catch_up(self, v):
+        """The reward on top of a candidate's held-out mean: CATCH_UP's maps, by their gains in its held-out reads."""
+        if not self.CATCH_UP or not v.get("held_dirs"):
+            return 0.0
+        p = self.pool(v["held_dirs"])
+        maps = (p or {}).get("maps") or {}
+        return sum(w * maps[k][0] for k, w in self.CATCH_UP.items() if k in maps)
+
     @staticmethod
     def pool(dirs):
         """The censuses of one trial pooled, by inverse variance: {"every":
@@ -2056,7 +2091,8 @@ class Plan:
         if not every:
             return None
         rows = {k: comb(r) for k, r in maps.items()}
-        return {"every": comb(every), "below": any(dd < -2 * se for dd, se, _ in rows.values()), "above": any(dd > 2 * se for dd, se, _ in rows.values()),
+        return {"every": comb(every), "below": any(Plan.map_holds(k, dd, se) for k, (dd, se, _) in rows.items()),
+                "above": any(Plan.map_holds(k, -dd, se) for k, (dd, se, _) in rows.items()),
                 "maps": {k: (round(dd, 2), round(se, 2)) for k, (dd, se, _) in rows.items()}}
 
     @staticmethod
@@ -3330,7 +3366,7 @@ class Plan:
             return {l.split("=")[0].strip() for l in rest} | {c.lstrip("+-") for c in caps}
         rest, caps = parts(ev[name]["weights"])
         held, also = moves(rest, caps), []
-        for k in sorted((k for k in ev if k != name), key=lambda k: -ev[k]["held_mean"]):
+        for k in sorted((k for k in ev if k != name), key=lambda k: -ev[k]["rank"]):
             r, c = parts(ev[k]["weights"])
             if moves(r, c) & held or not moves(r, c):
                 continue
@@ -3420,7 +3456,7 @@ class Plan:
               and self.guard_holds(k)}
         if not ev:
             return
-        name = max(ev, key=lambda k: ev[k]["held_mean"])
+        name = max(ev, key=lambda k: ev[k]["rank"])
         tried.append(name)
         # Only the strongest counts as tried. Those riding with it, if the batch fails its tests, come
         # up again alone: and if it lands, the defaults have moved and they are not current any more.
@@ -3558,7 +3594,7 @@ class Plan:
                 return
         ev = {k: v for k, v in self.evidence().items() if v.get("current") and v["families"] == "holds" and v["held_mean"] is not None and "patch" not in parse_weights(v["weights"])}
         if ev:
-            name = max(ev, key=lambda k: ev[k]["held_mean"])
+            name = max(ev, key=lambda k: ev[k]["rank"])
             rid = self.new_run("promote", {"candidate": name}, "now")
             self.keep()
             print("%s: promoting %s (held out %s); in auto mode it is pushed to main when its tests and families pass"
@@ -4664,11 +4700,12 @@ class Plan:
             f = fam.get(k)
             v["families"] = f["verdict"] if f else "not read"
             v["held_mean"] = sum(h[0] for h in v["held"]) / len(v["held"]) if v["held"] else None
+            v["rank"] = None if v["held_mean"] is None else v["held_mean"] + self.catch_up(v)
         return out
 
     def strongest(self):
         ev = {k: v for k, v in self.evidence().items() if v["families"] == "holds" and v["held_mean"] is not None}
-        return max(ev.items(), key=lambda kv: kv[1]["held_mean"]) if ev else (None, None)
+        return max(ev.items(), key=lambda kv: kv[1]["rank"]) if ev else (None, None)
 
     def promote_run(self, rid, p, st):
         # ORPHANED IS AN END (13 November, 09:27). The first line to come off was back within a minute: its ten
@@ -7842,7 +7879,7 @@ class Plan:
                 # a real loss there, not the chance it guards against at 400. Whether the whole is worth
                 # the one map is a person's call: the flag stays up until it is acknowledged or the line lands.
                 if -d / se >= self.HELD_Z and p["above"] and on_line and n_ >= (self.SETTLE_SEEDS or 0):
-                    under = sorted((k, -dd, e) for k, (dd, e) in p["maps"].items() if dd > 2 * e)
+                    under = sorted((k, -dd, e) for k, (dd, e) in p["maps"].items() if self.map_holds(k, -dd, e))
                     self.flag("line", "the line %s is proved past main on every map together (%+.2f +/- %.2f over %d seeds) and HELD OFF MAIN by %d map(s) of %d where it reads under: %s. "
                               "It stays the fleet's working line. To send it to main as it is: fleet-queue.py %s resolve" % (
                                   head[:7], -d, se, n_, len(under), len(p["maps"]), "; ".join("%s %+.2f +/- %.2f" % u for u in under), self.q),
