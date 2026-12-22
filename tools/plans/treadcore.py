@@ -80,6 +80,11 @@ _COMMITS, _ONE_MAP = {}, {}
 # Read once a process too: a census pooled (its files are fetched once and kept), and weights.rs's blob
 # at a commit named by its hash (a commit is what it is; a branch's name is not memoised).
 _POOLS, _BLOBS = {}, {}
+
+
+def rank(v):
+    """A candidate's place where candidates are ranked: its held-out mean with the CATCH_UP reward, or the bare mean."""
+    return v["rank"] if v.get("rank") is not None else v["held_mean"]
 # Whether a census dir holds trial.weights, for the dirs census-dirs.json keeps (a finished job's).
 _TRIAL_W = {}
 
@@ -692,17 +697,84 @@ class Plan:
         return "prep-{host}-%s" % self.short()
 
     # ---- the weights -----------------------------------------------------------------
-    def census_cmd(self, trial_text, seeds, seed0, out_id):
+    # THE DRILLS BEFORE THE CENSUS (21 December). From 14 to 21 December 337 of the 2,044 machine-hours of
+    # trial censuses (16%, 489 trials) went to trials whose base alarm is answered under 22 tiles
+    # (answer_base x ping_defend_reach), and the gauntlet's G37 refused every one that got so far: 76 of 78
+    # under 22 held, 217 of 219 at 22 or more through. The guard reads a trial's dials on the rules in 3 to 5
+    # seconds; its census takes 6 minutes and its reads on more. So a new trial's census job reads the
+    # gauntlet first, on the drills today's rules already hold (a read at today's commit held them), and
+    # stops there when one falls more than FLOOR_GIVE under: it leaves out/ID/drill-under.txt and no census.
+    # The guard still reads every candidate as before; this only keeps the census from trials it would refuse.
+    PREDRILL = True
+
+    def predrill_floors(self):
+        """{drill: floor} for the gauntlet files a guard read at today's commit held, or {} (none yet, or off)."""
+        if "_predrill" in self.__dict__:
+            return self._predrill
+        out = {}
+        if self.PREDRILL and self.guard_ready():
+            reads = [r for r in ((self.state.get("guard") or {}).get("reads") or {}).values()
+                     if r.get("commit") == self.short() and r.get("verdict") in ("holds", "under")]
+            if any(r["verdict"] == "holds" for r in reads):
+                under = {u.split(" ")[0] for r in reads if r["verdict"] == "holds" for u in r.get("under") or []}
+                out = {k: v for k, v in self.gauntlet_floors().items() if k.split(" ")[0] not in under}
+        self._predrill = out
+        return out
+
+    def predrill_cmd(self, out_id):
+        """The shell lines that read the gauntlet on $Q/trials/ID.weights and end the job when a drill is under."""
+        floors = self.predrill_floors()
+        if not floors:
+            return ""
+        f = base64.b64encode("".join("%s\t%.4f\n" % (k, v - self.FLOOR_GIVE) for k, v in sorted(floors.items())).encode()).decode()
+        return (
+            "G=$Q/trials/%s.drill; rm -rf $G; mkdir -p $G; echo %s | base64 -d > $G/floors.tsv\n"
+            "(cd $C/wt && GAUNTLET=1 GAUNTLET_RUNS=%d GAUNTLET_BRAINS=scripted GAUNTLET_WEIGHTS=$Q/trials/%s.weights OUT=$G "
+            "THREADS=${THREADS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu)} $C/census-bin --ignored learn::harness::train --nocapture > $G/harness.log 2>&1) || true\n"
+            "if [ -f $G/gauntlet.tsv ]; then awk -F'\\t' 'NR==FNR{f[$1]=$2;next} FNR>1 && $2==\"scripted\" && ($1 in f) && $5+0<f[$1]+0 "
+            "{printf \"%%s %%.0f%%%% under %%.0f%%%%\\n\", $1, 100*$5, 100*(f[$1]+%.4f)}' $G/floors.tsv $G/gauntlet.tsv > $G/under.txt; fi\n"
+            "if [ -s $G/under.txt ]; then rm -rf $Q/out/%s; mkdir -p $Q/out/%s; cp $G/under.txt $Q/out/%s/drill-under.txt; rm -rf $G; "
+            "echo \"drill: under, no census: $(head -c 300 $Q/out/%s/drill-under.txt | tr '\\n' ';')\"; exit 0; fi; rm -rf $G\n"
+        ) % (out_id, f, self.GUARD_RUNS, out_id, self.FLOOR_GIVE, out_id, out_id, out_id, out_id)
+
+    def predrill_scan(self):
+        """The trials the drills kept from their census, counted once each, by drill; a line of news a day."""
+        pd = self.state.setdefault("predrill", {"seen": [], "by": {}, "day": "", "today": 0})
+        day = time.strftime("%Y-%m-%d")
+        if pd.get("day") != day:
+            if pd.get("day") and pd.get("today"):
+                self.flag("drill", "the drills kept %d trial%s from a census on %s (%s since it began: %s)" % (
+                    pd["today"], "" if pd["today"] == 1 else "s", pd["day"], len(pd["seen"]),
+                    ", ".join("%s %d" % kv for kv in sorted(pd["by"].items(), key=lambda kv: -kv[1])[:6])),
+                    key="predrill:%s" % pd["day"], progress=True)
+            pd["day"], pd["today"] = day, 0
+        seen = set(pd["seen"])
+        for f in glob.glob(os.path.join(self.q, "results", "w*", self.home, "out", "w*", "drill-under.txt")):
+            jid = f.split(os.sep)[-2]
+            if jid in seen:
+                continue
+            seen.add(jid)
+            pd["seen"].append(jid)
+            pd["today"] = pd.get("today", 0) + 1
+            for l in open(f).read().splitlines():
+                if l.strip():
+                    k = l.split(" ")[0]
+                    pd["by"][k] = pd["by"].get(k, 0) + 1
+        pd["seen"] = pd["seen"][-5000:]
+
+    def census_cmd(self, trial_text, seeds, seed0, out_id, drill=False):
         w = self.cfg["weights"]
         trial_text = self.ranged(trial_text)
         b = base64.b64encode(trial_text.encode()).decode()
-        return (
+        head = (
             "set -e; [ -f ~/.cargo/env ] && . ~/.cargo/env; export PATH=$HOME/.cargo/bin:$PATH\n"
             # BSD paste will not read stdin unnamed: `paste -sd,` fails on a Mac, census_maps
             # keeps only `gen`, and MAP=all reads ONE map of eleven. macmini read so from the
             # day it joined, 470 first reads pooled as if they were the whole game (1 November).
             "paste() { command paste \"$@\" -; }; export -f paste\n"
             "Q=~/%s; C=%s; mkdir -p $Q/trials; echo %s | base64 -d > $Q/trials/%s.weights\n"
+        ) % (self.home, self.cdir(), b, out_id)
+        return head + (self.predrill_cmd(out_id) if drill else "") + (
             # A FOLDER OF ITS OWN (24 November, docs/navigation-lab-report.md VII-B). Two lanes on one
             # machine share its checkout, and every census went to build/census/STAMP and was read back
             # as the NEWEST folder there: one lane took and deleted the other's running census ("every
@@ -713,7 +785,7 @@ class Plan:
             "BUILDDIR=$B TRIAL=$Q/trials/%s.weights CENSUS_MODELS=$Q/models CENSUS_PATCHES=$Q/patches SEEDS=%d SEED0=%d SECS=%d MAP=%s RESPAWNS=3 JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu) CENSUS_BIN=$C/census-bin scripts/census.sh 2>&1 | tail -3\n"
             "d=$(ls -td $B/census/*/ | head -1); s=$(basename $d)\n"
             "rm -rf $Q/out/%s; mkdir -p $Q/out/%s/$s; cp $d/*.txt $d/*.env $d/*.weights $d/g-*.log $Q/out/%s/$s/; rm -rf $B\n"
-        ) % (self.home, self.cdir(), b, out_id, out_id, out_id, seeds, seed0, w["secs"], w["map"], out_id, out_id, out_id)
+        ) % (out_id, out_id, seeds, seed0, w["secs"], w["map"], out_id, out_id, out_id)
 
     def census_dirs(self):
         """Every fetched census of the queue: results/ID/fleet/q-NAME/out/ID/STAMP.
@@ -1165,7 +1237,7 @@ class Plan:
                     self.state.setdefault("regions", {}).setdefault(what.split("-")[1], {}).setdefault("jobs", {})[jid] = int(what.split("-")[2])
                 moved = short_moved(text)
                 jobs.append({"id": jid, "kind": "weights", "title": "%s: %s" % (what, moved or "the defaults"),
-                             "needs": "cpu", "after_host": self.after_host(), "cmd": self.census_cmd(text, w["seeds"], seed0, jid),
+                             "needs": "cpu", "after_host": self.after_host(), "cmd": self.census_cmd(text, w["seeds"], seed0, jid, drill=True),
                              "fetch": "%s/out/%s" % (self.home, jid), "timeout_s": self.READ_TIMEOUT_S})
         return jobs
 
@@ -3366,7 +3438,7 @@ class Plan:
             return {l.split("=")[0].strip() for l in rest} | {c.lstrip("+-") for c in caps}
         rest, caps = parts(ev[name]["weights"])
         held, also = moves(rest, caps), []
-        for k in sorted((k for k in ev if k != name), key=lambda k: -ev[k]["rank"]):
+        for k in sorted((k for k in ev if k != name), key=lambda k: -rank(ev[k])):
             r, c = parts(ev[k]["weights"])
             if moves(r, c) & held or not moves(r, c):
                 continue
@@ -3456,7 +3528,7 @@ class Plan:
               and self.guard_holds(k)}
         if not ev:
             return
-        name = max(ev, key=lambda k: ev[k]["rank"])
+        name = max(ev, key=lambda k: rank(ev[k]))
         tried.append(name)
         # Only the strongest counts as tried. Those riding with it, if the batch fails its tests, come
         # up again alone: and if it lands, the defaults have moved and they are not current any more.
@@ -3594,7 +3666,7 @@ class Plan:
                 return
         ev = {k: v for k, v in self.evidence().items() if v.get("current") and v["families"] == "holds" and v["held_mean"] is not None and "patch" not in parse_weights(v["weights"])}
         if ev:
-            name = max(ev, key=lambda k: ev[k]["rank"])
+            name = max(ev, key=lambda k: rank(ev[k]))
             rid = self.new_run("promote", {"candidate": name}, "now")
             self.keep()
             print("%s: promoting %s (held out %s); in auto mode it is pushed to main when its tests and families pass"
@@ -4705,7 +4777,7 @@ class Plan:
 
     def strongest(self):
         ev = {k: v for k, v in self.evidence().items() if v["families"] == "holds" and v["held_mean"] is not None}
-        return max(ev.items(), key=lambda kv: kv[1]["rank"]) if ev else (None, None)
+        return max(ev.items(), key=lambda kv: rank(kv[1])) if ev else (None, None)
 
     def promote_run(self, rid, p, st):
         # ORPHANED IS AN END (13 November, 09:27). The first line to come off was back within a minute: its ten
@@ -7603,6 +7675,7 @@ class Plan:
         jobs += self.width_watch()
         jobs += self.gauntlet_watch()
         self.ticker_scan()
+        self.predrill_scan()
         try:
             self.commits_log()
         except Exception as e:  # the log is for reading; planning goes on

@@ -87,10 +87,14 @@ with tempfile.TemporaryDirectory() as q:
     fresh()
     claim(pl.catch_up(a) == 0.0, "and the reward is gone")
 
+    # A candidate with no rank of its own (built by another check, or before the reward) ranks by its mean.
+    claim(tc.rank({"held_mean": 0.7}) == 0.7 and tc.rank({"held_mean": 0.7, "rank": None}) == 0.7 and tc.rank({"held_mean": 0.7, "rank": 0.9}) == 0.9,
+          "rank() falls back to the held-out mean")
+
     # The ranking calls use the reward.
     src = open(SRC).read()
-    claim(src.count('ev[k]["rank"]') >= 3 and 'kv[1]["rank"]' in src, "auto_promote, now, the batch and strongest rank by the reward",
-          src.count('ev[k]["rank"]'))
+    claim(src.count("rank(ev[k])") >= 3 and "rank(kv[1])" in src, "auto_promote, now, the batch and strongest rank by the reward",
+          src.count("rank(ev[k])"))
 
 print("PASSED" if not FAILED else "FAILED: %d claim(s)" % len(FAILED))
 sys.exit(1 if FAILED else 0)
