@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hearth — Orreryq</title>
+<meta name="description" content="The fleet as the house&#x27;s heater.">
+<link rel="canonical" href="https://orreryq.com/docs/projects/hearth.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hearth — Orreryq">
+<meta property="og:description" content="The fleet as the house&#x27;s heater.">
+<meta property="og:image" content="https://orreryq.com/docs/site/card.png">
+<link rel="stylesheet" href="../../docs/site/assets/site.css">
+<style>
+.now{font:500 .86rem/1.55 var(--mono);margin:1.4rem 0 0}
+.now li{list-style:none;padding:.1rem 0}
+.now .amber{color:#ffbf4d}
+.now small{opacity:.7}
+.shelf{margin:0 0 1.8rem}
+.shelf>p{background:rgba(0,18,22,.6);display:inline-block;padding:.2rem .6rem;border-radius:8px}
+.shelf h3{font:800 1.05rem/1.3 var(--sans);margin:0 0 .4rem;display:inline-block;padding:.25rem .7rem;border-radius:8px;background:rgba(0,18,22,.72);color:#e8f4f0}
+.shelf h3 small{font:500 .78rem var(--mono);opacity:.75;margin-left:.6rem}
+.rows{list-style:none;margin:0;padding:.2rem .9rem;background:rgba(0,18,22,.72);border-radius:12px}
+.rows li{padding:.55rem .2rem;border-bottom:1px solid rgba(255,255,255,.08);line-height:1.45}
+.rows .d{font:500 .74rem var(--mono);opacity:.75;margin-right:.6rem;white-space:nowrap}
+.rows .p{font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-right:.5rem}
+.rows a.t{font-weight:700}
+.rows .s{display:block;font-size:.92rem;opacity:.9}
+.rows .l a{font:500 .75rem var(--mono);margin-right:.7rem}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.2rem}
+.filters select,.filters input{font:500 .9rem var(--mono);padding:.45rem .6rem;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:inherit}
+.filters input{flex:1;min-width:14rem}
+.count{font:500 .8rem var(--mono);opacity:.75;margin:0 0 .6rem}
+.others{columns:2 22rem;margin:0;padding:.6rem 1rem;list-style:none;background:rgba(0,18,22,.72);border-radius:12px}
+.others li{break-inside:avoid;padding:.3rem 0}
+details.ci summary{cursor:pointer;font-weight:700;margin:.6rem 0}
+.prose3{max-width:46rem;font-size:1.02rem;line-height:1.6}
+</style>
+<script src="../../docs/site/assets/site.js" defer></script>
+<script src="../../docs/site/assets/field.js" defer></script>
+</head>
+<body>
+<!-- Written by tools/report/front.py: edit that, not this page. -->
+<a class="skip" href="#main">Skip to the page</a>
+<canvas class="field" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div>
+<nav class="nav" aria-label="Site"><div class="wrap"><div class="bar metal">
+<a class="brand etched" href="../../index.html">Orreryq</a>
+<ul><li><a class="btn lit" href="../../index.html#projects">Projects</a></li><li><a class="btn lit" href="../../docs/reports.html">Lab reports</a></li><li><a class="btn" href="../../docs/series.html">The series</a></li><li><a class="btn" href="../../docs/about.html">About</a></li><li><a class="btn" href="https://treadcore.org/">treadcore.org</a></li><li><a class="btn" href="https://github.com/treadcore/orreryq">GitHub</a></li></ul>
+</div></div></nav>
+<header class="hero"><div class="wrap"><div class="plate metal screws"><span class="foot"></span>
+<p class="eyebrow label etched">Orreryq &middot; projects</p><h1 class="etched">Hearth</h1>
+<p class="lcd screen scan phos">The fleet as the house&#x27;s heater.</p><div class="cta"><a class="btn lit" href="../about.html">About Orreryq</a><a class="btn" href="../reports.html#p=hearth">In the library</a></div></div></div></header>
+<main id="main"><section class="sec"><div class="wrap">
+<div class="head metal"><p class="prose3">The fleet burns about a kilowatt, so it heats the house. Orrery reads the room&#x27;s thermometers and the outside air, and sets how many watts the fleet should burn to hold a target. The reports measure the house itself: its heat capacity, its losses, and how fast it answers.</p></div>
+<div class="shelf"><h3 class="etched">The house<small>6</small></h3><ul class="rows"><li data-p="hearth" data-t="the-house" data-m="2026-12"><span class="d">6 Dec 2026</span><a class="t" href="../hearth-soak-lab-report.html">The Soak</a><span class="s">For the hours that matter, the house holds twice the heat Orrery assumed: 12.3 MJ per degree, not 6.85.</span><span class="l"><a href="../hearth-soak-film.html">film</a><a href="../hearth-soak-lab-report.md">Markdown</a></span></li><li data-p="hearth" data-t="the-house" data-m="2026-11"><span class="d">27 Nov 2026</span><a class="t" href="../hearth-house-lab-report.html">The House, Measured</a><span class="s">Ten days of the fleet&#x27;s heat measured the house: 6.25 MJ per degree, 63 W lost per degree, a 27.5-hour time constant.</span><span class="l"><a href="../hearth-house-film.html">film</a><a href="../hearth-house-lab-report.md">Markdown</a></span></li><li data-p="hearth" data-t="the-house" data-m="2026-11"><span class="d">18 Nov 2026</span><a class="t" href="../hearth-regulation-lab-report.html">How Orrery Keeps the Room Warm</a><span class="s">For fifteen hours Orrery held the room between 78.1 and 81.3 °F by itself; one excursion needed a person.</span><span class="l"><a href="../hearth-regulation-film.html">film</a><a href="../hearth-regulation-lab-report.md">Markdown</a></span></li><li data-p="hearth" data-t="the-house" data-m="2026-11"><span class="d">17 Nov 2026</span><a class="t" href="../hearth-response-lab-report.html">The Room Turns</a><span class="s">After a 428 W step at 06:00, the room bottomed out at 07:15 and then rose 0.34 °C an hour.</span><span class="l"><a href="../hearth-response-lab-report.md">Markdown</a></span></li><li data-p="hearth" data-t="the-house" data-m="2026-11"><span class="d">16 Nov 2026</span><a class="t" href="../hearth-auto-lab-report.html">Holding the Room with the Fleet&#x27;s Watts</a><span class="s">A controller now sets the fleet&#x27;s watts from the room&#x27;s thermometers, a target and the outside air.</span><span class="l"><a href="../hearth-auto-film.html">film</a><a href="../hearth-auto-lab-report.md">Markdown</a></span></li><li data-p="hearth" data-t="the-house" data-m="2026-11"><span class="d">15 Nov 2026</span><a class="t" href="../hearth-lab-report.html">The Fleet as the Hearth</a><span class="s">None of the three mesh radios could read the house&#x27;s air; the Geiger counters&#x27; own thermometers could.</span><span class="l"><a href="../hearth-film.html">film</a><a href="../hearth-lab-report.md">Markdown</a></span></li></ul></div></div></section></main>
+<footer><div class="wrap"><div class="bar metal">
+<ul><li><a href="../../index.html">Orreryq</a></li><li><a href="../../docs/reports.html">Lab reports</a></li><li><a href="../../docs/series.html">The series</a></li><li><a href="../../docs/about.html">About</a></li><li><a href="https://github.com/treadcore/orreryq">GitHub</a></li></ul>
+<p>Orreryq, the Orrery Queue &mdash; MIT. Copyright &copy; 2026 Paul Richeson. The style is treadcore.org's, with its stylesheet.</p>
+</div></div></footer>
+</body>
+</html>

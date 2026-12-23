@@ -430,7 +430,9 @@ Paul, 22 December: "Can we get a high-level review of things linkable from the o
   `all.sh` runs it after `collect.py`.
 - **SW8. Publishing:** commit to orrery main, and GitHub Pages serves it at orreryq.com. Paul is asked before the push.
 
-**For Paul:** which public repositories go under Projects, and which only under Other projects. (By default all 14 are listed and the private ones never are.)
+**Built 22 December (SW1-SW5, SW7):** `tools/report/front.py` writes `docs/catalog.json` (113 reports: orrery 78, treadcore 8, Copal 26, Parliament Chess 1, with treadcore's 118 check-ins and 36 treadcore.org posts listed beside them), the landing page (`index.html`, a Now strip from the queue and the line), the library (`docs/reports.html`, filter and search, the state kept in the link) and seven project pages (`docs/projects/`). Every snippet is written by hand in `tools/report/snippets.json`, 25 words at most. The old landing page is kept whole as `docs/about.html`. `collect.py` runs `front.py`; `all.sh` runs `tools/report/site-check.py` (12 claims) after it. The series' 23 Copal links into the deleted `report-forms` branch were dead because Copal\'s clone had not been pruned; it was, and `series.py --build` now links them to copallinux.org. *Open:* SW6 (the topic overviews); the Now strip is only as fresh as the last push.
+
+**For Paul:** which public repositories go under Projects, and which only under Other projects. (Now: seven project pages; the other 11 public repositories a line each; private ones never.)
 
 ---
 

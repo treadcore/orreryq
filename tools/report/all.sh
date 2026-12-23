@@ -86,3 +86,4 @@ unattended|Nine Days Unattended|Orreryq · the fleet · four faults that ended w
 unattended-overview|When Nothing Fails and Nothing Happens|Orreryq · the fleet · the overview: quiet faults, the one fix they share, and a machine that asks for a hand
 LIST
 python3 ../tools/report/collect.py
+python3 ../tools/report/site-check.py

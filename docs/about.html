@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Orreryq — the Orrery Queue</title>
+<meta name="description" content="Orreryq, the Orrery Queue, is the console and the fleet that train treadcore's bots: one queue across a room of machines, a planner that decides what to read next, and a line from a guessed number to a commit in the game. Rust with no crates, a brushed-metal console on macOS, Linux nodes, CUDA islands.">
+<link rel="canonical" href="https://orreryq.com/docs/about.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orreryq — the Orrery Queue">
+<meta property="og:description" content="A room of ordinary machines, one queue, and the console that runs them: the planner, the keeper and the islands behind treadcore's generations.">
+<meta property="og:url" content="https://orreryq.com/">
+<meta property="og:image" content="https://orreryq.com/docs/site/card.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site/assets/site.css">
+<style>
+/* Orreryq's own few lines over treadcore.org's stylesheet: the numbers table, the readme list, and the guide. */
+.facts{width:100%;border-collapse:collapse;font:500 .92rem/1.4 var(--mono)}
+.facts th,.facts td{padding:.55rem .8rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+.facts th{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+.facts td.n{text-align:right;white-space:nowrap}
+.tiles .screen{height:11rem}
+.readmes code{font-size:.8em}
+.guide-fig{margin:0 auto 1.6rem;max-width:62rem}
+.guide-fig .monitor img{image-rendering:auto;display:block}
+.guide-fig figcaption{margin:.7rem .4rem 0;font:.82rem/1.5 var(--mono);color:var(--ink);text-shadow:0 1px 3px #000}
+.pieces{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin:0 0 2.4rem}
+.pieces>div{padding:1rem 1.15rem;border-radius:12px;color:var(--etch);min-width:0}
+.pieces .label{margin:0 0 .4rem}
+.pieces b{display:block;font:800 1.12rem/1.25 var(--sans);margin-bottom:.35rem}
+.pieces span{display:block;font-size:.9rem;color:var(--etch-soft)}
+.pieces code{font-size:.82em;background:rgba(0,0,0,.12);padding:.05em .3em;border-radius:4px;overflow-wrap:anywhere}
+</style>
+<script src="site/assets/site.js" defer></script>
+<script src="site/assets/field.js" defer></script>
+</head>
+<body>
+<!-- The landing page that stood at orreryq.com until 22 December 2026, kept whole as About; index.html is now written by tools/report/front.py. -->
+<a class="skip" href="#main">Skip to the page</a>
+<canvas class="field" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Site"><div class="wrap"><div class="bar metal">
+<a class="brand etched" href="../index.html"><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="5" y="5" width="3" height="3" fill="#ffbf4d"/><rect x="1" y="6" width="2" height="1" fill="#111"/><rect x="10" y="6" width="2" height="1" fill="#111"/><rect x="6" y="1" width="1" height="2" fill="#111"/><rect x="6" y="10" width="1" height="2" fill="#111"/><rect x="2" y="2" width="2" height="2" fill="#73c7ff"/><rect x="9" y="9" width="2" height="2" fill="#bfa070"/><rect x="10" y="2" width="1" height="1" fill="#805e40"/></svg>ORRERYQ</a>
+<ul>
+<li><a class="btn lit" href="reports.html">Lab reports</a></li>
+<li><a class="btn lit" href="series.html">The series</a></li>
+<li class="wide"><a class="btn" href="#guide">The guide</a></li>
+<li class="wide"><a class="btn" href="#tour">The console</a></li>
+<li class="wide"><a class="btn" href="index.html">The design set</a></li>
+<li class="wide"><a class="btn" href="#source">READMEs</a></li>
+<li class="wide"><a class="btn" href="https://treadcore.org/">treadcore.org</a></li>
+<li class="wide"><a class="btn" href="https://github.com/treadcore/orreryq">GitHub</a></li>
+</ul>
+</div></div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="plate metal screws"><span class="foot"></span>
+<p class="eyebrow label etched">The Orrery Queue &middot; nine machines &middot; one brain</p>
+<h1 class="etched">Orreryq</h1>
+<p class="lcd screen scan phos">A room of ordinary machines, one queue, and the console that runs them: the fleet that trains <a href="https://treadcore.org/">treadcore</a>'s bots. <b>A planner guesses a number, the machines read it, and what holds goes into the game.</b></p>
+<div class="cta">
+<a class="btn lit" href="reports.html">Lab reports</a>
+<a class="btn lit" href="series.html">The series: watch in order</a>
+<a class="btn" href="#guide">What it is</a>
+<a class="btn" href="#tour">The console</a>
+<a class="btn" href="https://github.com/treadcore/orreryq">Source</a>
+</div>
+<p class="meta etched">MIT &middot; Rust, no crates &middot; a brushed-metal console on macOS &middot; Linux and Copal nodes &middot; CUDA islands</p>
+</div>
+<figure class="monitor metal" style="margin-top:2.2rem;margin-left:auto;margin-right:auto;max-width:60rem">
+<div class="screen"><img src="site/shots/pipe-board.png" width="1400" height="860" alt="Orrery's Pipeline Board at 10:05 on 5 November: the line from the next trial to the game's brain as a Gantt chart with its machines and expected times, and below it the tasks as a kanban of waiting, running and done"><span class="sheen"></span></div>
+</figure>
+<div class="wire screen scan" aria-label="Lines from the fleet's event log, 6 November"><div class="run phos">
+<span>15:55 the maze home goes live on the three cards: crucible-world-hybrid-forest-nav</span><span class="red">17:55 x-calber-cuda-3310 refused: +12.97 z on the gauntlet, but M0 and T2 under their floors</span><span class="amber">18:14 M0020 elected on boburner: the gauntlet +25.92 z</span><span>20:05 r0220: grove/w12958 promoted onto the line, landfall_memory 30 to 120</span><span>20:43 nasser and xinanjiang forgotten: a return is a fresh Join</span><span class="sky">20:45 busy, last 24 h: CPUs 98.0%, GPUs 97.5%</span><span>a day's funnel: 1,543 first reads, 658 read on, 79 held out, 2 generations</span>
+</div></div>
+</div></header>
+
+<main id="main">
+<section class="sec" id="guide"><div class="wrap">
+<div class="head metal reveal"><h2 class="etched">What Orreryq is</h2><p>The Orrery Queue. Every job the fleet runs is a file in one folder, and every answer comes back as one: no server, no database, no message bus. A folder, ssh, and a program that reads both.</p></div>
+<figure class="guide-fig reveal"><div class="monitor metal"><div class="screen"><img src="site/guide/guide-loop.svg" width="960" height="600" alt="The Orrery Queue in one picture: the planner writes jobs into one queue on the Mac; the keeper hands each free lane its next job over ssh; nine CPU lanes play the game's census and three GPU lanes evolve crucible's nets; every job comes back as a file the planner reads; what holds goes onto the line and then treadcore's main, and an elected net ships to nets/"><span class="sheen"></span></div></div>
+<figcaption>The loop: the planner writes, the keeper hands out, the lanes play, a file comes back, the planner reads. What held goes to the game.</figcaption></figure>
+<div class="pieces">
+<div class="metal reveal"><p class="label etched">1 &middot; the planner</p><b class="etched">Guesses, reads, promotes.</b><span>Reads every result each pass and writes the next jobs: what to try, what to read on, what to hold out. Read fresh each pass, so a change to it needs no restart. <code>tools/plans/treadcore.py</code></span></div>
+<div class="metal reveal"><p class="label etched">2 &middot; the queue</p><b class="etched">A folder, and nothing more.</b><span><code>plan.json</code>, a job a file, <code>results/</code> and <code>events.jsonl</code>. It is the only state there is, and a person can read all of it.</span></div>
+<div class="metal reveal"><p class="label etched">3 &middot; the keeper</p><b class="etched">A free lane, a next job.</b><span>Hands it over ssh with the code it needs, copies the answer back, and keeps its running jobs across its own restart. <code>tools/fleet-queue.py</code></span></div>
+<div class="metal reveal"><p class="label etched">4 &middot; the lanes</p><b class="etched">Nine machines, twelve lanes.</b><span>Nine CPU lanes play treadcore's census, the game itself with no screen. Three CUDA cards, in three of the same machines, run crucible's islands.</span></div>
+<div class="metal reveal"><p class="label etched">5 &middot; the line</p><b class="etched">What held, committed.</b><span><code>orrery/accepted</code> in treadcore, built on every machine. It goes to <code>main</code> when main's own values fall three standard errors behind it.</span></div>
+<div class="metal reveal"><p class="label etched">6 &middot; the console</p><b class="etched">One window, every file drawn.</b><span>Seven chapters, a button for each thing a person may do and none for anything else. Rust with an empty <code>[dependencies]</code>.</span></div>
+</div>
+<figure class="guide-fig reveal"><div class="monitor metal"><div class="screen"><img src="site/guide/guide-roads.svg" width="960" height="640" alt="Two roads into the game. On CPUs the census reads a trial of the brain's dials on 55 seeds, reads on, holds it out on 400 new seeds, puts it through 9 families, 22 gauntlets and 168 tests, and onto the line and main. On CUDA a population evolves a segment of 100 generations, is weighed on crucible's gauntlet against the bar, is elected a milestone, filmed on 12 tests, read by the census as the Gladiator and shipped as a net file" loading="lazy"><span class="sheen"></span></div></div>
+<figcaption>Two roads into the game. The census tunes the hand-written brain's dials; the islands evolve the learned net. No GPU number reaches the dials: the one bridge is the census, which plays an elected net as a style, the Gladiator, and ships it when it holds.</figcaption></figure>
+</div></section>
+
+<section class="sec" id="tour"><div class="wrap">
+
+<article class="show">
+<div class="text metal reveal">
+<p class="label etched">The line</p>
+<h3 class="etched">From a guess <span class="dim">to a commit.</span></h3>
+<ul class="beats">
+<li class="screen"><b>A first read</b> plays a trial against the game's defaults on 55 seeds, and drops the hopeless for the price.</li>
+<li class="screen"><b>Read on, then held out.</b> More seeds until it is decided; then 400 no search has seen, the only fair read of a winner.</li>
+<li class="screen"><b>Families, gauntlet, tests,</b> and onto the line; the line goes to main when it reads past it.</li>
+</ul>
+<p class="deck">Auto mode promotes by itself. A person can hold any dial.</p>
+</div>
+<figure class="shot"><div class="monitor metal"><div class="screen"><img src="site/shots/pipe-flow.png" width="1400" height="860" alt="The Flow page: every stage of the line as a box with what it takes and gives, and one real trial's reads traced through" loading="lazy"><span class="sheen"></span></div></div>
+<figcaption>The Flow: each stage, what it takes and gives, and one trial's numbers as they moved.</figcaption></figure>
+</article>
+
+<article class="show flip">
+<div class="text metal reveal">
+<p class="label etched">The machines</p>
+<h3 class="etched">Twelve lanes, <span class="dim">ninety-eight percent busy.</span></h3>
+<ul class="beats">
+<li class="screen"><b>Nine CPU lanes</b> play the census, four thousand jobs a day, the search's first reads and read-ons most of it.</li>
+<li class="screen"><b>Three GPU cards</b> evolve crucible's islands, a population per card, a segment at a time.</li>
+<li class="screen"><b>The keeper</b> hands each free lane its next job, and keeps its running jobs across its own restart.</li>
+</ul>
+<p class="deck">Left of now is measured; right of now is a forecast, and says so.</p>
+</div>
+<figure class="shot" style="--glow:rgba(115,199,255,.3)"><div class="monitor metal"><div class="screen"><img src="site/shots/pipe-timeline.png" width="1400" height="860" alt="The Timeline: six hours of each machine, measured, then the forecast from medians" loading="lazy"><span class="sheen"></span></div></div>
+<figcaption>Six hours of each machine: the search in blue and green, held-out reads in orange, the GPU rows one unbroken bar.</figcaption></figure>
+</article>
+
+<article class="show">
+<div class="text metal reveal">
+<p class="label etched">The round table</p>
+<h3 class="etched">Who waits on whom. <span class="dim">And who helps.</span></h3>
+<ul class="beats">
+<li class="screen"><b>Red</b> between two machines: work standing while another finishes. Today there is none.</li>
+<li class="screen"><b>Amber</b> to the table: a run handed back to the planner, until its next pass.</li>
+<li class="screen"><b>Green</b> back to the queue: the small returnable reads each machine takes when its own line waits.</li>
+</ul>
+<p class="deck">The machines do not wait. The work does, and the page says where.</p>
+</div>
+<figure class="shot" style="--glow:rgba(255,191,77,.3)"><div class="monitor metal"><div class="screen"><img src="site/shots/pipe-blame.png" width="1400" height="860" alt="The Blame page: eleven machines round a table, the queue in the middle, green arrows of help, an amber hand-back, loops of GPU segments waiting their turn" loading="lazy"><span class="sheen"></span></div></div>
+<figcaption>The Blame page, live: no machine waits on another; r0187 is handed back to the planner.</figcaption></figure>
+</article>
+
+<article class="show flip">
+<div class="text metal reveal">
+<p class="label etched">The brain, read</p>
+<h3 class="etched">What the generations <span class="dim">found.</span></h3>
+<ul class="beats">
+<li class="screen"><b>Terrain:</b> every dataset's surface and its local maxima, the dials the search climbs.</li>
+<li class="screen"><b>Matrices and spectrum</b> of every learned net, generation by generation.</li>
+<li class="screen"><b>Candidates, nets, recordings, films:</b> every result has a page and a source.</li>
+</ul>
+<p class="deck">Hover almost anything: the inspector says what it is and where it came from.</p>
+</div>
+<figure class="shot" style="--glow:rgba(242,51,38,.25)"><div class="monitor metal"><div class="screen"><img src="site/shots/algo-terrain.png" width="1400" height="860" alt="Results, Algorhythm, Terrain: a dataset's surface with its local maxima marked" loading="lazy"><span class="sheen"></span></div></div>
+<figcaption>Results, Algorhythm: the terrain the search climbs, and where its maxima are.</figcaption></figure>
+</article>
+
+<article class="show">
+<div class="text metal reveal">
+<p class="label etched">The islands</p>
+<h3 class="etched">Three cards, <span class="dim">one net.</span></h3>
+<ul class="beats">
+<li class="screen"><b>A segment</b> is 100 generations of a population on one card: trees, walls, takeovers, mazes and reward camps.</li>
+<li class="screen"><b>Elected on the gauntlet:</b> 24 files weighed by how hard each is, every floor held, the bar cleared or the champion beaten head to head.</li>
+<li class="screen"><b>Read in the game:</b> the census plays the newest as the Gladiator, and it ships when it holds.</li>
+</ul>
+<p class="deck">The bar eases while the islands are dry and tightens after each election.</p>
+</div>
+<figure class="shot" style="--glow:rgba(115,199,255,.3)"><div class="monitor metal"><div class="screen"><img src="site/shots/res-gen-gauntlet.png" width="1400" height="860" alt="Results, Generations, Gauntlet: each GPU segment's weighed step on the gauntlet against the bar, and a table of the last four segments with their verdicts" loading="lazy"><span class="sheen"></span></div></div>
+<figcaption>Generations, Gauntlet: each segment's step against the bar. M0020 was elected at +25.92 z; the other three segments were read and not elected.</figcaption></figure>
+</article>
+
+<article class="show flip">
+<div class="text metal reveal">
+<p class="label etched">On film</p>
+<h3 class="etched">Every new generation, <span class="dim">twelve tests.</span></h3>
+<ul class="beats">
+<li class="screen"><b>Traced on a card:</b> each new milestone plays 12 tests, 8 runs each: mazes, walls, camps.</li>
+<li class="screen"><b>Filmed on the Mac:</b> a sheet four by three, and a reel that grows a generation at a time.</li>
+<li class="screen"><b>A card beside it:</b> the forebear, the election, the flags, the seed, the crucible commit, the tasks it trained on.</li>
+</ul>
+<p class="deck">Only the newly trained are filmed; each tile names its test and how many of its runs passed.</p>
+</div>
+<figure class="shot" style="--glow:rgba(51,242,77,.3)"><div class="monitor metal"><div class="screen"><img src="site/shots/footage-sheet-m0022.png" width="1280" height="588" alt="Footage sheet of milestone M0022 on twelve tests: four mazes, the routes, the walled base, two takeovers and three camps, each a small film of the net driving with its pass count; 95 of 96 runs passed" loading="lazy"><span class="sheen"></span></div></div>
+<figcaption>M0022, the maze home's second generation, on all twelve tests: 95 of 96 runs passed. The forest home's last, M0020 (g112500), passed none of 72 on the first nine.</figcaption></figure>
+</article>
+
+</div></section>
+
+<section class="sec" id="screens"><div class="wrap">
+<div class="head metal reveal"><h2 class="etched">Every screen</h2><p>Captured from the running fleet on 5 and 6 November by the console's own <code>--frame</code> renderer. Seven chapters, one header: Machines, Projects, Queue, Results, Watch, Fleet, Settings.</p></div>
+<div class="tiles">
+<a class="metal reveal" href="site/shots/pipe-queued.png"><div class="screen"><img src="site/shots/pipe-queued.png" alt="Queued" loading="lazy"></div><div class="cap"><b>Queued</b><span>What runs and waits, each saying why it is there.</span></div></a>
+<a class="metal reveal" href="site/shots/pipe-values.png"><div class="screen"><img src="site/shots/pipe-values.png" alt="Values" loading="lazy"></div><div class="cap"><b>Values</b><span>The numbers that set how hard a generation is.</span></div></a>
+<a class="metal reveal" href="site/shots/queue-fleet-6nov.png"><div class="screen"><img src="site/shots/queue-fleet-6nov.png" alt="Queue, Fleet" loading="lazy"></div><div class="cap"><b>Fleet</b><span>Each machine and its job, with the buttons.</span></div></a>
+<a class="metal reveal" href="site/shots/machines.png"><div class="screen"><img src="site/shots/machines.png" alt="Machines" loading="lazy"></div><div class="cap"><b>Machines</b><span>Probe, recipes, join: a fresh node from the console.</span></div></a>
+<a class="metal reveal" href="site/shots/projects.png"><div class="screen"><img src="site/shots/projects.png" alt="Projects" loading="lazy"></div><div class="cap"><b>Projects</b><span>treadcore and crucible, and which machine runs which.</span></div></a>
+<a class="metal reveal" href="site/shots/res-gen-roads.png"><div class="screen"><img src="site/shots/res-gen-roads.png" alt="Results, Generations, Roads" loading="lazy"></div><div class="cap"><b>Generations</b><span>The two roads to main, live, a box a stage.</span></div></a>
+<a class="metal reveal" href="site/shots/res-nets.png"><div class="screen"><img src="site/shots/res-nets.png" alt="Results, Nets" loading="lazy"></div><div class="cap"><b>Nets</b><span>Every learned net: its journey, its reads, its weights.</span></div></a>
+<a class="metal reveal" href="site/shots/res-gauntlet.png"><div class="screen"><img src="site/shots/res-gauntlet.png" alt="Results, Gauntlet" loading="lazy"></div><div class="cap"><b>Gauntlet</b><span>A row a test, a column a brain, red under the floor.</span></div></a>
+<a class="metal reveal" href="site/shots/res-growth.png"><div class="screen"><img src="site/shots/res-growth.png" alt="Results, Growth" loading="lazy"></div><div class="cap"><b>Growth</b><span>The islands as they grow, and the disks they fill.</span></div></a>
+<a class="metal reveal" href="site/shots/res-personas.png"><div class="screen"><img src="site/shots/res-personas.png" alt="Results, Personas" loading="lazy"></div><div class="cap"><b>Personas</b><span>The styles the census plays, the Gladiator among them.</span></div></a>
+<a class="metal reveal" href="site/shots/res-videos.png"><div class="screen"><img src="site/shots/res-videos.png" alt="Results, Videos" loading="lazy"></div><div class="cap"><b>Videos</b><span>The films the fleet made, with their data.</span></div></a>
+<a class="metal reveal" href="site/shots/res-candidates.png"><div class="screen"><img src="site/shots/res-candidates.png" alt="Candidates" loading="lazy"></div><div class="cap"><b>Candidates</b><span>Trials past both held-out reads.</span></div></a>
+<a class="metal reveal" href="site/shots/algo-matrices.png"><div class="screen"><img src="site/shots/algo-matrices.png" alt="Matrices" loading="lazy"></div><div class="cap"><b>Matrices</b><span>A champion's layers, a cell a weight.</span></div></a>
+<a class="metal reveal" href="site/shots/set-keeper.png"><div class="screen"><img src="site/shots/set-keeper.png" alt="Settings, Keeper" loading="lazy"></div><div class="cap"><b>Keeper</b><span>Is it running as it should: every check, a line each.</span></div></a>
+<a class="metal reveal" href="site/shots/set-commits.png"><div class="screen"><img src="site/shots/set-commits.png" alt="Settings, Commits" loading="lazy"></div><div class="cap"><b>Commits</b><span>The line the fleet builds, and the defaults each moved.</span></div></a>
+<a class="metal reveal" href="site/shots/orchestrate.png"><div class="screen"><img src="site/shots/orchestrate.png" alt="Fleet commanders" loading="lazy"></div><div class="cap"><b>Commanders</b><span>The fleet as agents, with a chat.</span></div></a>
+<a class="metal reveal" href="site/shots/storage.png"><div class="screen"><img src="site/shots/storage.png" alt="Storage" loading="lazy"></div><div class="cap"><b>Storage</b><span>The disks, the shares, and what lives where.</span></div></a>
+<a class="metal reveal" href="visual-lab-report.html"><div class="screen"><img src="visual/montage-title.png" alt="The montage" loading="lazy"></div><div class="cap"><b>The montage</b><span>The generations as a film, and every other screen.</span></div></a>
+</div>
+</div></section>
+
+<section class="sec" id="numbers"><div class="wrap">
+<div class="head metal reveal"><h2 class="etched">Tonight</h2><p>Read from the queue's own records at 20:45 on 6 November, the last 24 hours unless a row says otherwise; the method is in <a href="duty-cycle-lab-report.html">The Duty Cycle</a>.</p></div>
+<div class="gridwrap screen scan reveal">
+<table class="facts">
+<thead><tr><th>Measure</th><th>Value</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>CPU lanes busy</td><td class="n">98.0%</td><td>nine lanes, a job in hand 98 minutes in every hundred; 97.8% over the last 12 h</td></tr>
+<tr><td>GPU lanes busy</td><td class="n">97.5%</td><td>three cards, crucible's islands; 95.3% over 12 h, after fifteen queued segments were stopped and planned again for the maze home</td></tr>
+<tr><td>Jobs</td><td class="n">4,569</td><td>1,543 first reads, 1,820 read-ons, 304 held-out reads, 444 run steps, 300 GPU segments, 158 others</td></tr>
+<tr><td>Generations, last 7 days</td><td class="n">28</td><td>commits on the line, a median 2.2 hours apart; the newest, w12958, at 20:05 tonight</td></tr>
+<tr><td>The search's funnel</td><td class="n">1,543 &rarr; 2</td><td>658 trials read on, 79 held out, 2 generations</td></tr>
+<tr><td>Jobs run again since the handover</td><td class="n">0</td><td>on 5 November: the keeper keeps its jobs across its own restart</td></tr>
+<tr><td>A transform step, end to end</td><td class="n">2.3 min</td><td>on 5 November, was 7.6: the keeper asks the planner when a chain's step returns, and a pass takes 43 s, was 105</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section class="sec" id="reports"><div class="wrap">
+<div class="head metal reveal"><h2 class="etched">Lab reports</h2><p>One report a question, IEEE in form, Markdown with the code and a page here. Every one of orrery's and treadcore's is on <a href="reports.html">one page</a>; the game's are also on <a href="https://treadcore.org/reports/">treadcore.org</a>.</p></div>
+<div class="chan">
+<a class="metal reveal" href="duty-cycle-lab-report.html"><p class="label etched">5 November 2026 &middot; the fleet</p><b class="etched">The Duty Cycle</b><span>Ninety-eight percent busy: where the fleet's waiting goes, a round table to see it, four changes with their estimates, and a background job that asks for nothing.</span></a>
+<a class="metal reveal" href="idle-fleet-lab-report.html"><p class="label etched">4 November 2026 &middot; the fleet</p><b class="etched">Fifty-Four Idle Minutes</b><span>The line replayed twice, three guards, and restarting Orrery without losing work: the keeper's handover, idle lanes flagged, the housekeeping in the keeper.</span></a>
+<a class="metal reveal" href="visual-lab-report.html"><p class="label etched">4 November 2026 &middot; the montage</p><b class="etched">Seeing the Brain Grow</b><span>The film of the generations, the champion thinking, a Mind explorer to play in the page, and every screen pictured.</span></a>
+<a class="metal reveal" href="whole-line-lab-report.html"><p class="label etched">1 November 2026 &middot; the line</p><b class="etched">The Whole Line</b><span>Each training method, what each stage takes and gives, what stops a candidate.</span></a>
+<a class="metal reveal" href="fleet-orchestration-lab-report.html"><p class="label etched">30 October 2026 &middot; the fleet</p><b class="etched">Commanding the Fleet</b><span>The fleet as commanders and agents, and the console that orders them.</span></a>
+<a class="metal reveal" href="series.html"><p class="label etched">7 December 2026 &middot; the index</p><b class="etched">The Series</b><span>Every report and its video by topic, in watch order, with what to see first; every page reads itself aloud.</span></a>
+<a class="metal reveal" href="reports.html"><p class="label etched">Collected</p><b class="etched">Every lab report</b><span>orrery's, treadcore's brain report a section a step, and every check-in, newest first.</span></a>
+</div>
+</div></section>
+
+<section class="sec" id="source"><div class="wrap">
+<div class="head metal reveal"><h2 class="etched">READMEs and source</h2><p>Everything is MIT, with the code. Start with a README.</p></div>
+<div class="chan readmes">
+<a class="metal reveal" href="https://github.com/treadcore/orreryq/blob/main/README.md"><p class="label etched">Orreryq</p><b class="etched">README</b><span>What Orreryq is: the pieces, the two roads into the game, the words, what the console shows and what the fleet makes; then the console underneath.</span><code class="screen phos">github.com/treadcore/orreryq</code></a>
+<a class="metal reveal" href="https://github.com/treadcore/orreryq/blob/main/docs/README.md"><p class="label etched">Orreryq &middot; docs/</p><b class="etched">The documents' README</b><span>The design set, the guides and the lab reports, and how each is built.</span><code class="screen phos">docs/README.md</code></a>
+<a class="metal reveal" href="index.html"><p class="label etched">Orreryq &middot; the design set</p><b class="etched">Orreryq Documents</b><span>The museum interface, the verbs, the credential rule, the twelve phases and what can go wrong.</span><code class="screen phos">docs/index.html</code></a>
+<a class="metal reveal" href="https://github.com/treadcore/treadcore/blob/main/README.md"><p class="label etched">treadcore</p><b class="etched">The game's README</b><span>The tank game the fleet trains: build it, play it, and where its brain lives.</span><code class="screen phos">github.com/treadcore/treadcore</code></a>
+<a class="metal reveal" href="https://github.com/treadcore/treadcore/blob/main/documentation/LAB-REPORT-BRAIN.md"><p class="label etched">treadcore &middot; the brain</p><b class="etched">LAB-REPORT-BRAIN.md</b><span>A numbered section a step, 148 of them: every rule, dial and test of the bots.</span><code class="screen phos">documentation/LAB-REPORT-BRAIN.md</code></a>
+<a class="metal reveal" href="https://treadcore.org/"><p class="label etched">treadcore.org</p><b class="etched">The game's site</b><span>Download, how to play, the paper, and the lab reports posted there.</span><code class="screen phos">treadcore.org</code></a>
+</div>
+<ul class="links">
+<li><a class="btn lit" href="https://github.com/treadcore/orreryq">Orreryq on GitHub</a></li>
+<li><a class="btn" href="https://github.com/treadcore/treadcore">treadcore on GitHub</a></li>
+<li><a class="btn" href="https://github.com/treadcore/orreryq/tree/main/tools/plans">The planner</a></li>
+<li><a class="btn" href="https://github.com/treadcore/orreryq/blob/main/tools/fleet-queue.py">The keeper</a></li>
+<li><a class="btn" href="https://github.com/treadcore/orreryq/tree/main/src">The console</a></li>
+<li><a class="btn" href="https://github.com/copallinux/copal">Copal Linux</a></li>
+</ul>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="bar metal">
+<ul><li><a href="reports.html">Lab reports</a></li><li><a href="series.html">The series</a></li><li><a href="index.html">The design set</a></li><li><a href="https://treadcore.org/">treadcore.org</a></li><li><a href="https://github.com/treadcore/orreryq">GitHub</a></li></ul>
+<p>Orreryq, the Orrery Queue &mdash; MIT. Copyright &copy; 2026 Paul Richeson. The style is treadcore.org's, with its stylesheet. Every screen on this page is a frame the console drew of the running fleet; the films are crucible's own traces, drawn by orrery's report tools.</p>
+</div></div></footer>
+</body>
+</html>

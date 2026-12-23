@@ -12,7 +12,8 @@ check-in reports (documentation/checkins/CI-*.md) to docs/treadcore/checkins/, e
 form as orrery's reports (page.html and md.py: the masthead, the contents, numbered sections, images
 embedded). A page is built again only when its Markdown, md.py, page.html or this file is newer.
 
-WHAT IT LISTS. docs/reports.html: orrery's lab reports (docs/*-lab-report.md), treadcore's lab reports,
+WHAT IT LISTS (since 22 December through front.py, which writes docs/reports.html, index.html, docs/catalog.json
+and docs/projects/; see its docstring). Before that, docs/reports.html: orrery's lab reports (docs/*-lab-report.md), treadcore's lab reports,
 its check-ins and the reports posted on treadcore.org (treadcore's reports/*.html), newest first. And in
 docs/index.html, between the collect.py markers in the Lab reports section, a card each for the newest
 orrery report, the list, treadcore's brain report and the newest check-in; the count in the masthead.
@@ -300,8 +301,11 @@ def collect(force=False):
         t = re.search(r"<title>(.*?)</title>", open(os.path.join(rdir, name), errors="replace").read(20000), re.S)
         posts.append({"date": m.group(1), "title": html.unescape(t.group(1)).strip() if t else m.group(2).replace("-", " "), "href": SITE + name})
     posts.sort(key=lambda p: p["date"], reverse=True)
-    write_list(orrery, tc_reports, checkins, posts)
+    # The library (docs/reports.html), the landing page and the project pages are front.py's since 22 December;
+    # write_list stays for a person who wants the old four tables (python3 -c "import collect; ...").
     write_cards(orrery, tc_reports, checkins, posts)
+    import front
+    front.main([])
     print("collect: %d pages built; listed %d orrery reports, %d treadcore reports, %d check-ins, %d posted on treadcore.org"
           % (built, len(orrery), len(tc_reports), len(checkins), len(posts)))
 

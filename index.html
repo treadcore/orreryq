@@ -4,268 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orreryq — the Orrery Queue</title>
-<meta name="description" content="Orreryq, the Orrery Queue, is the console and the fleet that train treadcore's bots: one queue across a room of machines, a planner that decides what to read next, and a line from a guessed number to a commit in the game. Rust with no crates, a brushed-metal console on macOS, Linux nodes, CUDA islands.">
+<meta name="description" content="A room of ordinary machines, one queue, and the lab reports of every project around it: treadcore, Copal, Parliament Chess, Hearth and the machines.">
 <link rel="canonical" href="https://orreryq.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Orreryq — the Orrery Queue">
-<meta property="og:description" content="A room of ordinary machines, one queue, and the console that runs them: the planner, the keeper and the islands behind treadcore's generations.">
-<meta property="og:url" content="https://orreryq.com/">
+<meta property="og:description" content="A room of ordinary machines, one queue, and the lab reports of every project around it: treadcore, Copal, Parliament Chess, Hearth and the machines.">
 <meta property="og:image" content="https://orreryq.com/docs/site/card.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="docs/site/assets/site.css">
 <style>
-/* Orreryq's own few lines over treadcore.org's stylesheet: the numbers table, the readme list, and the guide. */
-.facts{width:100%;border-collapse:collapse;font:500 .92rem/1.4 var(--mono)}
-.facts th,.facts td{padding:.55rem .8rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
-.facts th{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
-.facts td.n{text-align:right;white-space:nowrap}
-.tiles .screen{height:11rem}
-.readmes code{font-size:.8em}
-.guide-fig{margin:0 auto 1.6rem;max-width:62rem}
-.guide-fig .monitor img{image-rendering:auto;display:block}
-.guide-fig figcaption{margin:.7rem .4rem 0;font:.82rem/1.5 var(--mono);color:var(--ink);text-shadow:0 1px 3px #000}
-.pieces{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin:0 0 2.4rem}
-.pieces>div{padding:1rem 1.15rem;border-radius:12px;color:var(--etch);min-width:0}
-.pieces .label{margin:0 0 .4rem}
-.pieces b{display:block;font:800 1.12rem/1.25 var(--sans);margin-bottom:.35rem}
-.pieces span{display:block;font-size:.9rem;color:var(--etch-soft)}
-.pieces code{font-size:.82em;background:rgba(0,0,0,.12);padding:.05em .3em;border-radius:4px;overflow-wrap:anywhere}
+.now{font:500 .86rem/1.55 var(--mono);margin:1.4rem 0 0}
+.now li{list-style:none;padding:.1rem 0}
+.now .amber{color:#ffbf4d}
+.now small{opacity:.7}
+.shelf{margin:0 0 1.8rem}
+.shelf>p{background:rgba(0,18,22,.6);display:inline-block;padding:.2rem .6rem;border-radius:8px}
+.shelf h3{font:800 1.05rem/1.3 var(--sans);margin:0 0 .4rem;display:inline-block;padding:.25rem .7rem;border-radius:8px;background:rgba(0,18,22,.72);color:#e8f4f0}
+.shelf h3 small{font:500 .78rem var(--mono);opacity:.75;margin-left:.6rem}
+.rows{list-style:none;margin:0;padding:.2rem .9rem;background:rgba(0,18,22,.72);border-radius:12px}
+.rows li{padding:.55rem .2rem;border-bottom:1px solid rgba(255,255,255,.08);line-height:1.45}
+.rows .d{font:500 .74rem var(--mono);opacity:.75;margin-right:.6rem;white-space:nowrap}
+.rows .p{font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-right:.5rem}
+.rows a.t{font-weight:700}
+.rows .s{display:block;font-size:.92rem;opacity:.9}
+.rows .l a{font:500 .75rem var(--mono);margin-right:.7rem}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.2rem}
+.filters select,.filters input{font:500 .9rem var(--mono);padding:.45rem .6rem;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:inherit}
+.filters input{flex:1;min-width:14rem}
+.count{font:500 .8rem var(--mono);opacity:.75;margin:0 0 .6rem}
+.others{columns:2 22rem;margin:0;padding:.6rem 1rem;list-style:none;background:rgba(0,18,22,.72);border-radius:12px}
+.others li{break-inside:avoid;padding:.3rem 0}
+details.ci summary{cursor:pointer;font-weight:700;margin:.6rem 0}
+.prose3{max-width:46rem;font-size:1.02rem;line-height:1.6}
 </style>
 <script src="docs/site/assets/site.js" defer></script>
 <script src="docs/site/assets/field.js" defer></script>
 </head>
 <body>
+<!-- Written by tools/report/front.py: edit that, not this page. -->
 <a class="skip" href="#main">Skip to the page</a>
 <canvas class="field" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div>
-
 <nav class="nav" aria-label="Site"><div class="wrap"><div class="bar metal">
-<a class="brand etched" href="index.html"><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="5" y="5" width="3" height="3" fill="#ffbf4d"/><rect x="1" y="6" width="2" height="1" fill="#111"/><rect x="10" y="6" width="2" height="1" fill="#111"/><rect x="6" y="1" width="1" height="2" fill="#111"/><rect x="6" y="10" width="1" height="2" fill="#111"/><rect x="2" y="2" width="2" height="2" fill="#73c7ff"/><rect x="9" y="9" width="2" height="2" fill="#bfa070"/><rect x="10" y="2" width="1" height="1" fill="#805e40"/></svg>ORRERYQ</a>
-<ul>
-<li><a class="btn lit" href="docs/reports.html">Lab reports</a></li>
-<li><a class="btn lit" href="docs/series.html">The series</a></li>
-<li class="wide"><a class="btn" href="#guide">The guide</a></li>
-<li class="wide"><a class="btn" href="#tour">The console</a></li>
-<li class="wide"><a class="btn" href="docs/index.html">The design set</a></li>
-<li class="wide"><a class="btn" href="#source">READMEs</a></li>
-<li class="wide"><a class="btn" href="https://treadcore.org/">treadcore.org</a></li>
-<li class="wide"><a class="btn" href="https://github.com/treadcore/orreryq">GitHub</a></li>
-</ul>
+<a class="brand etched" href="index.html">Orreryq</a>
+<ul><li><a class="btn lit" href="#projects">Projects</a></li><li><a class="btn lit" href="docs/reports.html">Lab reports</a></li><li><a class="btn" href="docs/series.html">The series</a></li><li><a class="btn" href="docs/about.html">About</a></li><li><a class="btn" href="https://treadcore.org/">treadcore.org</a></li><li><a class="btn" href="https://github.com/treadcore/orreryq">GitHub</a></li></ul>
 </div></div></nav>
-
 <header class="hero"><div class="wrap">
 <div class="plate metal screws"><span class="foot"></span>
-<p class="eyebrow label etched">The Orrery Queue &middot; nine machines &middot; one brain</p>
+<p class="eyebrow label etched">The Orrery Queue &middot; a fleet, its lab reports, and the projects around it</p>
 <h1 class="etched">Orreryq</h1>
-<p class="lcd screen scan phos">A room of ordinary machines, one queue, and the console that runs them: the fleet that trains <a href="https://treadcore.org/">treadcore</a>'s bots. <b>A planner guesses a number, the machines read it, and what holds goes into the game.</b></p>
-<div class="cta">
-<a class="btn lit" href="docs/reports.html">Lab reports</a>
-<a class="btn lit" href="docs/series.html">The series: watch in order</a>
-<a class="btn" href="#guide">What it is</a>
-<a class="btn" href="#tour">The console</a>
-<a class="btn" href="https://github.com/treadcore/orreryq">Source</a>
-</div>
-<p class="meta etched">MIT &middot; Rust, no crates &middot; a brushed-metal console on macOS &middot; Linux and Copal nodes &middot; CUDA islands</p>
-</div>
-<figure class="monitor metal" style="margin-top:2.2rem;margin-left:auto;margin-right:auto;max-width:60rem">
-<div class="screen"><img src="docs/site/shots/pipe-board.png" width="1400" height="860" alt="Orrery's Pipeline Board at 10:05 on 5 November: the line from the next trial to the game's brain as a Gantt chart with its machines and expected times, and below it the tasks as a kanban of waiting, running and done"><span class="sheen"></span></div>
-</figure>
-<div class="wire screen scan" aria-label="Lines from the fleet's event log, 6 November"><div class="run phos">
-<span>15:55 the maze home goes live on the three cards: crucible-world-hybrid-forest-nav</span><span class="red">17:55 x-calber-cuda-3310 refused: +12.97 z on the gauntlet, but M0 and T2 under their floors</span><span class="amber">18:14 M0020 elected on boburner: the gauntlet +25.92 z</span><span>20:05 r0220: grove/w12958 promoted onto the line, landfall_memory 30 to 120</span><span>20:43 nasser and xinanjiang forgotten: a return is a fresh Join</span><span class="sky">20:45 busy, last 24 h: CPUs 98.0%, GPUs 97.5%</span><span>a day's funnel: 1,543 first reads, 658 read on, 79 held out, 2 generations</span>
-</div></div>
-</div></header>
-
+<p class="lcd screen scan phos">A room of ordinary machines and one queue, training <a href="https://treadcore.org/">treadcore</a>'s bots. <b>A planner guesses, the machines read, and what holds goes into the game.</b> Every step is written up as a lab report.</p>
+<div class="cta"><a class="btn lit" href="docs/reports.html">All 113 reports</a><a class="btn lit" href="#projects">Projects</a><a class="btn" href="docs/series.html">Watch in order</a><a class="btn" href="docs/about.html">About Orreryq</a></div>
+<ul class="now etched" aria-label="The fleet now"><li class="">last 24 h: 4,227 jobs on 23 lanes; 2,691 game reads, 1,363 Parliament Chess, 48 GPU segments</li><li class="amber">line: grove/w41649 promoted (c_boat, called_for, kite_in_alone, w_threat), c3c00db</li><li class="">main: 2b1da4b, since 2026-12-20 (grove/w37457)</li><li><small>as of 22 Dec 2026, 19:20 PST; written by tools/report/front.py</small></li></ul>
+</div></div></header>
 <main id="main">
-<section class="sec" id="guide"><div class="wrap">
-<div class="head metal reveal"><h2 class="etched">What Orreryq is</h2><p>The Orrery Queue. Every job the fleet runs is a file in one folder, and every answer comes back as one: no server, no database, no message bus. A folder, ssh, and a program that reads both.</p></div>
-<figure class="guide-fig reveal"><div class="monitor metal"><div class="screen"><img src="docs/site/guide/guide-loop.svg" width="960" height="600" alt="The Orrery Queue in one picture: the planner writes jobs into one queue on the Mac; the keeper hands each free lane its next job over ssh; nine CPU lanes play the game's census and three GPU lanes evolve crucible's nets; every job comes back as a file the planner reads; what holds goes onto the line and then treadcore's main, and an elected net ships to nets/"><span class="sheen"></span></div></div>
-<figcaption>The loop: the planner writes, the keeper hands out, the lanes play, a file comes back, the planner reads. What held goes to the game.</figcaption></figure>
-<div class="pieces">
-<div class="metal reveal"><p class="label etched">1 &middot; the planner</p><b class="etched">Guesses, reads, promotes.</b><span>Reads every result each pass and writes the next jobs: what to try, what to read on, what to hold out. Read fresh each pass, so a change to it needs no restart. <code>tools/plans/treadcore.py</code></span></div>
-<div class="metal reveal"><p class="label etched">2 &middot; the queue</p><b class="etched">A folder, and nothing more.</b><span><code>plan.json</code>, a job a file, <code>results/</code> and <code>events.jsonl</code>. It is the only state there is, and a person can read all of it.</span></div>
-<div class="metal reveal"><p class="label etched">3 &middot; the keeper</p><b class="etched">A free lane, a next job.</b><span>Hands it over ssh with the code it needs, copies the answer back, and keeps its running jobs across its own restart. <code>tools/fleet-queue.py</code></span></div>
-<div class="metal reveal"><p class="label etched">4 &middot; the lanes</p><b class="etched">Nine machines, twelve lanes.</b><span>Nine CPU lanes play treadcore's census, the game itself with no screen. Three CUDA cards, in three of the same machines, run crucible's islands.</span></div>
-<div class="metal reveal"><p class="label etched">5 &middot; the line</p><b class="etched">What held, committed.</b><span><code>orrery/accepted</code> in treadcore, built on every machine. It goes to <code>main</code> when main's own values fall three standard errors behind it.</span></div>
-<div class="metal reveal"><p class="label etched">6 &middot; the console</p><b class="etched">One window, every file drawn.</b><span>Seven chapters, a button for each thing a person may do and none for anything else. Rust with an empty <code>[dependencies]</code>.</span></div>
-</div>
-<figure class="guide-fig reveal"><div class="monitor metal"><div class="screen"><img src="docs/site/guide/guide-roads.svg" width="960" height="640" alt="Two roads into the game. On CPUs the census reads a trial of the brain's dials on 55 seeds, reads on, holds it out on 400 new seeds, puts it through 9 families, 22 gauntlets and 168 tests, and onto the line and main. On CUDA a population evolves a segment of 100 generations, is weighed on crucible's gauntlet against the bar, is elected a milestone, filmed on 12 tests, read by the census as the Gladiator and shipped as a net file" loading="lazy"><span class="sheen"></span></div></div>
-<figcaption>Two roads into the game. The census tunes the hand-written brain's dials; the islands evolve the learned net. No GPU number reaches the dials: the one bridge is the census, which plays an elected net as a style, the Gladiator, and ships it when it holds.</figcaption></figure>
-</div></section>
-
-<section class="sec" id="tour"><div class="wrap">
-
-<article class="show">
-<div class="text metal reveal">
-<p class="label etched">The line</p>
-<h3 class="etched">From a guess <span class="dim">to a commit.</span></h3>
-<ul class="beats">
-<li class="screen"><b>A first read</b> plays a trial against the game's defaults on 55 seeds, and drops the hopeless for the price.</li>
-<li class="screen"><b>Read on, then held out.</b> More seeds until it is decided; then 400 no search has seen, the only fair read of a winner.</li>
-<li class="screen"><b>Families, gauntlet, tests,</b> and onto the line; the line goes to main when it reads past it.</li>
-</ul>
-<p class="deck">Auto mode promotes by itself. A person can hold any dial.</p>
-</div>
-<figure class="shot"><div class="monitor metal"><div class="screen"><img src="docs/site/shots/pipe-flow.png" width="1400" height="860" alt="The Flow page: every stage of the line as a box with what it takes and gives, and one real trial's reads traced through" loading="lazy"><span class="sheen"></span></div></div>
-<figcaption>The Flow: each stage, what it takes and gives, and one trial's numbers as they moved.</figcaption></figure>
-</article>
-
-<article class="show flip">
-<div class="text metal reveal">
-<p class="label etched">The machines</p>
-<h3 class="etched">Twelve lanes, <span class="dim">ninety-eight percent busy.</span></h3>
-<ul class="beats">
-<li class="screen"><b>Nine CPU lanes</b> play the census, four thousand jobs a day, the search's first reads and read-ons most of it.</li>
-<li class="screen"><b>Three GPU cards</b> evolve crucible's islands, a population per card, a segment at a time.</li>
-<li class="screen"><b>The keeper</b> hands each free lane its next job, and keeps its running jobs across its own restart.</li>
-</ul>
-<p class="deck">Left of now is measured; right of now is a forecast, and says so.</p>
-</div>
-<figure class="shot" style="--glow:rgba(115,199,255,.3)"><div class="monitor metal"><div class="screen"><img src="docs/site/shots/pipe-timeline.png" width="1400" height="860" alt="The Timeline: six hours of each machine, measured, then the forecast from medians" loading="lazy"><span class="sheen"></span></div></div>
-<figcaption>Six hours of each machine: the search in blue and green, held-out reads in orange, the GPU rows one unbroken bar.</figcaption></figure>
-</article>
-
-<article class="show">
-<div class="text metal reveal">
-<p class="label etched">The round table</p>
-<h3 class="etched">Who waits on whom. <span class="dim">And who helps.</span></h3>
-<ul class="beats">
-<li class="screen"><b>Red</b> between two machines: work standing while another finishes. Today there is none.</li>
-<li class="screen"><b>Amber</b> to the table: a run handed back to the planner, until its next pass.</li>
-<li class="screen"><b>Green</b> back to the queue: the small returnable reads each machine takes when its own line waits.</li>
-</ul>
-<p class="deck">The machines do not wait. The work does, and the page says where.</p>
-</div>
-<figure class="shot" style="--glow:rgba(255,191,77,.3)"><div class="monitor metal"><div class="screen"><img src="docs/site/shots/pipe-blame.png" width="1400" height="860" alt="The Blame page: eleven machines round a table, the queue in the middle, green arrows of help, an amber hand-back, loops of GPU segments waiting their turn" loading="lazy"><span class="sheen"></span></div></div>
-<figcaption>The Blame page, live: no machine waits on another; r0187 is handed back to the planner.</figcaption></figure>
-</article>
-
-<article class="show flip">
-<div class="text metal reveal">
-<p class="label etched">The brain, read</p>
-<h3 class="etched">What the generations <span class="dim">found.</span></h3>
-<ul class="beats">
-<li class="screen"><b>Terrain:</b> every dataset's surface and its local maxima, the dials the search climbs.</li>
-<li class="screen"><b>Matrices and spectrum</b> of every learned net, generation by generation.</li>
-<li class="screen"><b>Candidates, nets, recordings, films:</b> every result has a page and a source.</li>
-</ul>
-<p class="deck">Hover almost anything: the inspector says what it is and where it came from.</p>
-</div>
-<figure class="shot" style="--glow:rgba(242,51,38,.25)"><div class="monitor metal"><div class="screen"><img src="docs/site/shots/algo-terrain.png" width="1400" height="860" alt="Results, Algorhythm, Terrain: a dataset's surface with its local maxima marked" loading="lazy"><span class="sheen"></span></div></div>
-<figcaption>Results, Algorhythm: the terrain the search climbs, and where its maxima are.</figcaption></figure>
-</article>
-
-<article class="show">
-<div class="text metal reveal">
-<p class="label etched">The islands</p>
-<h3 class="etched">Three cards, <span class="dim">one net.</span></h3>
-<ul class="beats">
-<li class="screen"><b>A segment</b> is 100 generations of a population on one card: trees, walls, takeovers, mazes and reward camps.</li>
-<li class="screen"><b>Elected on the gauntlet:</b> 24 files weighed by how hard each is, every floor held, the bar cleared or the champion beaten head to head.</li>
-<li class="screen"><b>Read in the game:</b> the census plays the newest as the Gladiator, and it ships when it holds.</li>
-</ul>
-<p class="deck">The bar eases while the islands are dry and tightens after each election.</p>
-</div>
-<figure class="shot" style="--glow:rgba(115,199,255,.3)"><div class="monitor metal"><div class="screen"><img src="docs/site/shots/res-gen-gauntlet.png" width="1400" height="860" alt="Results, Generations, Gauntlet: each GPU segment's weighed step on the gauntlet against the bar, and a table of the last four segments with their verdicts" loading="lazy"><span class="sheen"></span></div></div>
-<figcaption>Generations, Gauntlet: each segment's step against the bar. M0020 was elected at +25.92 z; the other three segments were read and not elected.</figcaption></figure>
-</article>
-
-<article class="show flip">
-<div class="text metal reveal">
-<p class="label etched">On film</p>
-<h3 class="etched">Every new generation, <span class="dim">twelve tests.</span></h3>
-<ul class="beats">
-<li class="screen"><b>Traced on a card:</b> each new milestone plays 12 tests, 8 runs each: mazes, walls, camps.</li>
-<li class="screen"><b>Filmed on the Mac:</b> a sheet four by three, and a reel that grows a generation at a time.</li>
-<li class="screen"><b>A card beside it:</b> the forebear, the election, the flags, the seed, the crucible commit, the tasks it trained on.</li>
-</ul>
-<p class="deck">Only the newly trained are filmed; each tile names its test and how many of its runs passed.</p>
-</div>
-<figure class="shot" style="--glow:rgba(51,242,77,.3)"><div class="monitor metal"><div class="screen"><img src="docs/site/shots/footage-sheet-m0022.png" width="1280" height="588" alt="Footage sheet of milestone M0022 on twelve tests: four mazes, the routes, the walled base, two takeovers and three camps, each a small film of the net driving with its pass count; 95 of 96 runs passed" loading="lazy"><span class="sheen"></span></div></div>
-<figcaption>M0022, the maze home's second generation, on all twelve tests: 95 of 96 runs passed. The forest home's last, M0020 (g112500), passed none of 72 on the first nine.</figcaption></figure>
-</article>
-
-</div></section>
-
-<section class="sec" id="screens"><div class="wrap">
-<div class="head metal reveal"><h2 class="etched">Every screen</h2><p>Captured from the running fleet on 5 and 6 November by the console's own <code>--frame</code> renderer. Seven chapters, one header: Machines, Projects, Queue, Results, Watch, Fleet, Settings.</p></div>
-<div class="tiles">
-<a class="metal reveal" href="docs/site/shots/pipe-queued.png"><div class="screen"><img src="docs/site/shots/pipe-queued.png" alt="Queued" loading="lazy"></div><div class="cap"><b>Queued</b><span>What runs and waits, each saying why it is there.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/pipe-values.png"><div class="screen"><img src="docs/site/shots/pipe-values.png" alt="Values" loading="lazy"></div><div class="cap"><b>Values</b><span>The numbers that set how hard a generation is.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/queue-fleet-6nov.png"><div class="screen"><img src="docs/site/shots/queue-fleet-6nov.png" alt="Queue, Fleet" loading="lazy"></div><div class="cap"><b>Fleet</b><span>Each machine and its job, with the buttons.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/machines.png"><div class="screen"><img src="docs/site/shots/machines.png" alt="Machines" loading="lazy"></div><div class="cap"><b>Machines</b><span>Probe, recipes, join: a fresh node from the console.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/projects.png"><div class="screen"><img src="docs/site/shots/projects.png" alt="Projects" loading="lazy"></div><div class="cap"><b>Projects</b><span>treadcore and crucible, and which machine runs which.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/res-gen-roads.png"><div class="screen"><img src="docs/site/shots/res-gen-roads.png" alt="Results, Generations, Roads" loading="lazy"></div><div class="cap"><b>Generations</b><span>The two roads to main, live, a box a stage.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/res-nets.png"><div class="screen"><img src="docs/site/shots/res-nets.png" alt="Results, Nets" loading="lazy"></div><div class="cap"><b>Nets</b><span>Every learned net: its journey, its reads, its weights.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/res-gauntlet.png"><div class="screen"><img src="docs/site/shots/res-gauntlet.png" alt="Results, Gauntlet" loading="lazy"></div><div class="cap"><b>Gauntlet</b><span>A row a test, a column a brain, red under the floor.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/res-growth.png"><div class="screen"><img src="docs/site/shots/res-growth.png" alt="Results, Growth" loading="lazy"></div><div class="cap"><b>Growth</b><span>The islands as they grow, and the disks they fill.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/res-personas.png"><div class="screen"><img src="docs/site/shots/res-personas.png" alt="Results, Personas" loading="lazy"></div><div class="cap"><b>Personas</b><span>The styles the census plays, the Gladiator among them.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/res-videos.png"><div class="screen"><img src="docs/site/shots/res-videos.png" alt="Results, Videos" loading="lazy"></div><div class="cap"><b>Videos</b><span>The films the fleet made, with their data.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/res-candidates.png"><div class="screen"><img src="docs/site/shots/res-candidates.png" alt="Candidates" loading="lazy"></div><div class="cap"><b>Candidates</b><span>Trials past both held-out reads.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/algo-matrices.png"><div class="screen"><img src="docs/site/shots/algo-matrices.png" alt="Matrices" loading="lazy"></div><div class="cap"><b>Matrices</b><span>A champion's layers, a cell a weight.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/set-keeper.png"><div class="screen"><img src="docs/site/shots/set-keeper.png" alt="Settings, Keeper" loading="lazy"></div><div class="cap"><b>Keeper</b><span>Is it running as it should: every check, a line each.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/set-commits.png"><div class="screen"><img src="docs/site/shots/set-commits.png" alt="Settings, Commits" loading="lazy"></div><div class="cap"><b>Commits</b><span>The line the fleet builds, and the defaults each moved.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/orchestrate.png"><div class="screen"><img src="docs/site/shots/orchestrate.png" alt="Fleet commanders" loading="lazy"></div><div class="cap"><b>Commanders</b><span>The fleet as agents, with a chat.</span></div></a>
-<a class="metal reveal" href="docs/site/shots/storage.png"><div class="screen"><img src="docs/site/shots/storage.png" alt="Storage" loading="lazy"></div><div class="cap"><b>Storage</b><span>The disks, the shares, and what lives where.</span></div></a>
-<a class="metal reveal" href="docs/visual-lab-report.html"><div class="screen"><img src="docs/visual/montage-title.png" alt="The montage" loading="lazy"></div><div class="cap"><b>The montage</b><span>The generations as a film, and every other screen.</span></div></a>
-</div>
-</div></section>
-
-<section class="sec" id="numbers"><div class="wrap">
-<div class="head metal reveal"><h2 class="etched">Tonight</h2><p>Read from the queue's own records at 20:45 on 6 November, the last 24 hours unless a row says otherwise; the method is in <a href="docs/duty-cycle-lab-report.html">The Duty Cycle</a>.</p></div>
-<div class="gridwrap screen scan reveal">
-<table class="facts">
-<thead><tr><th>Measure</th><th>Value</th><th>Note</th></tr></thead>
-<tbody>
-<tr><td>CPU lanes busy</td><td class="n">98.0%</td><td>nine lanes, a job in hand 98 minutes in every hundred; 97.8% over the last 12 h</td></tr>
-<tr><td>GPU lanes busy</td><td class="n">97.5%</td><td>three cards, crucible's islands; 95.3% over 12 h, after fifteen queued segments were stopped and planned again for the maze home</td></tr>
-<tr><td>Jobs</td><td class="n">4,569</td><td>1,543 first reads, 1,820 read-ons, 304 held-out reads, 444 run steps, 300 GPU segments, 158 others</td></tr>
-<tr><td>Generations, last 7 days</td><td class="n">28</td><td>commits on the line, a median 2.2 hours apart; the newest, w12958, at 20:05 tonight</td></tr>
-<tr><td>The search's funnel</td><td class="n">1,543 &rarr; 2</td><td>658 trials read on, 79 held out, 2 generations</td></tr>
-<tr><td>Jobs run again since the handover</td><td class="n">0</td><td>on 5 November: the keeper keeps its jobs across its own restart</td></tr>
-<tr><td>A transform step, end to end</td><td class="n">2.3 min</td><td>on 5 November, was 7.6: the keeper asks the planner when a chain's step returns, and a pass takes 43 s, was 105</td></tr>
-</tbody>
-</table>
-</div>
-</div></section>
-
-<section class="sec" id="reports"><div class="wrap">
-<div class="head metal reveal"><h2 class="etched">Lab reports</h2><p>One report a question, IEEE in form, Markdown with the code and a page here. Every one of orrery's and treadcore's is on <a href="docs/reports.html">one page</a>; the game's are also on <a href="https://treadcore.org/reports/">treadcore.org</a>.</p></div>
-<div class="chan">
-<a class="metal reveal" href="docs/duty-cycle-lab-report.html"><p class="label etched">5 November 2026 &middot; the fleet</p><b class="etched">The Duty Cycle</b><span>Ninety-eight percent busy: where the fleet's waiting goes, a round table to see it, four changes with their estimates, and a background job that asks for nothing.</span></a>
-<a class="metal reveal" href="docs/idle-fleet-lab-report.html"><p class="label etched">4 November 2026 &middot; the fleet</p><b class="etched">Fifty-Four Idle Minutes</b><span>The line replayed twice, three guards, and restarting Orrery without losing work: the keeper's handover, idle lanes flagged, the housekeeping in the keeper.</span></a>
-<a class="metal reveal" href="docs/visual-lab-report.html"><p class="label etched">4 November 2026 &middot; the montage</p><b class="etched">Seeing the Brain Grow</b><span>The film of the generations, the champion thinking, a Mind explorer to play in the page, and every screen pictured.</span></a>
-<a class="metal reveal" href="docs/whole-line-lab-report.html"><p class="label etched">1 November 2026 &middot; the line</p><b class="etched">The Whole Line</b><span>Each training method, what each stage takes and gives, what stops a candidate.</span></a>
-<a class="metal reveal" href="docs/fleet-orchestration-lab-report.html"><p class="label etched">30 October 2026 &middot; the fleet</p><b class="etched">Commanding the Fleet</b><span>The fleet as commanders and agents, and the console that orders them.</span></a>
-<a class="metal reveal" href="docs/series.html"><p class="label etched">7 December 2026 &middot; the index</p><b class="etched">The Series</b><span>Every report and its video by topic, in watch order, with what to see first; every page reads itself aloud.</span></a>
-<a class="metal reveal" href="docs/reports.html"><p class="label etched">Collected</p><b class="etched">Every lab report</b><span>orrery's, treadcore's brain report a section a step, and every check-in, newest first.</span></a>
-</div>
-</div></section>
-
-<section class="sec" id="source"><div class="wrap">
-<div class="head metal reveal"><h2 class="etched">READMEs and source</h2><p>Everything is MIT, with the code. Start with a README.</p></div>
-<div class="chan readmes">
-<a class="metal reveal" href="https://github.com/treadcore/orreryq/blob/main/README.md"><p class="label etched">Orreryq</p><b class="etched">README</b><span>What Orreryq is: the pieces, the two roads into the game, the words, what the console shows and what the fleet makes; then the console underneath.</span><code class="screen phos">github.com/treadcore/orreryq</code></a>
-<a class="metal reveal" href="https://github.com/treadcore/orreryq/blob/main/docs/README.md"><p class="label etched">Orreryq &middot; docs/</p><b class="etched">The documents' README</b><span>The design set, the guides and the lab reports, and how each is built.</span><code class="screen phos">docs/README.md</code></a>
-<a class="metal reveal" href="docs/index.html"><p class="label etched">Orreryq &middot; the design set</p><b class="etched">Orreryq Documents</b><span>The museum interface, the verbs, the credential rule, the twelve phases and what can go wrong.</span><code class="screen phos">docs/index.html</code></a>
-<a class="metal reveal" href="https://github.com/treadcore/treadcore/blob/main/README.md"><p class="label etched">treadcore</p><b class="etched">The game's README</b><span>The tank game the fleet trains: build it, play it, and where its brain lives.</span><code class="screen phos">github.com/treadcore/treadcore</code></a>
-<a class="metal reveal" href="https://github.com/treadcore/treadcore/blob/main/documentation/LAB-REPORT-BRAIN.md"><p class="label etched">treadcore &middot; the brain</p><b class="etched">LAB-REPORT-BRAIN.md</b><span>A numbered section a step, 148 of them: every rule, dial and test of the bots.</span><code class="screen phos">documentation/LAB-REPORT-BRAIN.md</code></a>
-<a class="metal reveal" href="https://treadcore.org/"><p class="label etched">treadcore.org</p><b class="etched">The game's site</b><span>Download, how to play, the paper, and the lab reports posted there.</span><code class="screen phos">treadcore.org</code></a>
-</div>
-<ul class="links">
-<li><a class="btn lit" href="https://github.com/treadcore/orreryq">Orreryq on GitHub</a></li>
-<li><a class="btn" href="https://github.com/treadcore/treadcore">treadcore on GitHub</a></li>
-<li><a class="btn" href="https://github.com/treadcore/orreryq/tree/main/tools/plans">The planner</a></li>
-<li><a class="btn" href="https://github.com/treadcore/orreryq/blob/main/tools/fleet-queue.py">The keeper</a></li>
-<li><a class="btn" href="https://github.com/treadcore/orreryq/tree/main/src">The console</a></li>
-<li><a class="btn" href="https://github.com/copallinux/copal">Copal Linux</a></li>
-</ul>
-</div></section>
+<section class="sec" id="projects"><div class="wrap">
+<div class="head metal reveal"><h2 class="etched">Projects</h2><p>What the fleet works on, and what it runs on. Each page has the project in three sentences and its reports, newest first.</p></div>
+<div class="chan"><a class="metal reveal" href="docs/projects/orreryq.html"><p class="label etched">28 reports</p><b class="etched">Orreryq</b><span>The queue and the console that run a room of machines.</span></a><a class="metal reveal" href="docs/projects/treadcore.html"><p class="label etched">36 reports</p><b class="etched">treadcore</b><span>The tank game, and the brain the fleet trains to play it.</span></a><a class="metal reveal" href="docs/projects/hearth.html"><p class="label etched">6 reports</p><b class="etched">Hearth</b><span>The fleet as the house&#x27;s heater.</span></a><a class="metal reveal" href="docs/projects/machines.html"><p class="label etched">15 reports</p><b class="etched">The machines</b><span>The hardware under the fleet: CUDA, firmware, disks, networks, power.</span></a><a class="metal reveal" href="docs/projects/parliament-chess.html"><p class="label etched">2 reports</p><b class="etched">Parliament Chess</b><span>A chess variant where the king is voted in.</span></a><a class="metal reveal" href="docs/projects/copal.html"><p class="label etched">26 reports</p><b class="etched">Copal Linux</b><span>The Linux the fleet&#x27;s machines run.</span></a><a class="metal reveal" href="docs/projects/radbeeper.html"><p class="label etched">project</p><b class="etched">radbeeper</b><span>A Geiger counter on Linux or a Mac, and the room&#x27;s thermometer.</span></a></div></div></section>
+<section class="sec" id="start"><div class="wrap">
+<div class="head metal reveal"><h2 class="etched">Start here</h2><p>Three reports that explain the rest.</p></div>
+<div class="chan"><a class="metal reveal" href="docs/howto-lab-report.html"><p class="label etched">Start here</p><b class="etched">How to Use Orrery</b><span>How to use Orrery: one window onto one queue, which ran 98,302 jobs in 41 days, nearly all unattended.</span></a><a class="metal reveal" href="docs/orreryq-lab-report.html"><p class="label etched">Start here</p><b class="etched">The Orrery Q Process, Traced Outside In</b><span>The whole process, outside in: one CPU generation went from first question to main in 3 hours, +0.59 a seat.</span></a><a class="metal reveal" href="docs/unattended-overview-lab-report.html"><p class="label etched">The fleet</p><b class="etched">When Nothing Fails and Nothing Happens</b><span>The short version: nine days of busy machines and no progress, four quiet faults, and the one fix they share.</span></a></div></div></section>
+<section class="sec" id="newest"><div class="wrap">
+<div class="head metal reveal"><h2 class="etched">Newest</h2><p>The latest reports from every project. <a href="docs/reports.html">The library</a> has all 113, with a filter and a search.</p></div>
+<ul class="rows"><li data-p="treadcore" data-t="the-brain" data-m="2026-12"><span class="d">20 Dec 2026</span><span class="p">treadcore</span><a class="t" href="docs/treadcore/lab-report-brain.html">The brain</a><span class="s">The brain&#x27;s whole book: the bot AI as it stood in October, the research it was checked against, and every step since.</span><span class="l"></span></li><li data-p="treadcore" data-t="the-brain" data-m="2026-12"><span class="d">17 Dec 2026</span><span class="p">treadcore</span><a class="t" href="docs/cpu-evolution-lab-report.html">The Cards Search, the CPUs Learn</a><span class="s">The net&#x27;s 71 senses are computed once, at no cost, and the CPUs now evolve the net: 11 nets in 70 minutes.</span><span class="l"><a href="docs/cpu-evolution-lab-report.md">Markdown</a></span></li><li data-p="machines" data-t="the-machines" data-m="2026-12"><span class="d">16 Dec 2026</span><span class="p">The machines</span><a class="t" href="docs/pi-rack-lab-report.html">One Switch, Eight Slots</a><span class="s">Sixteen computers named by pulling one cable at a time, and a fan that cooled every Raspberry Pi by 23 to 33 °C.</span><span class="l"><a href="docs/pi-rack-lab-report.md">Markdown</a></span></li><li data-p="orreryq" data-t="the-fleet" data-m="2026-12"><span class="d">14 Dec 2026</span><span class="p">Orreryq</span><a class="t" href="docs/unattended-overview-lab-report.html">When Nothing Fails and Nothing Happens</a><span class="s">The short version: nine days of busy machines and no progress, four quiet faults, and the one fix they share.</span><span class="l"><a href="docs/unattended-overview-lab-report.md">Markdown</a></span></li><li data-p="orreryq" data-t="the-fleet" data-m="2026-12"><span class="d">14 Dec 2026</span><span class="p">Orreryq</span><a class="t" href="docs/unattended-lab-report.html">Nine Days Unattended, Fault by Fault</a><span class="s">Four quiet faults kept the queue from its main work for nine days without a word, and the checks that prove each mended.</span><span class="l"><a href="docs/unattended-lab-report.md">Markdown</a></span></li><li data-p="copal" data-t="copal" data-m="2026-12"><span class="d">11 Dec 2026</span><span class="p">Copal Linux</span><a class="t" href="https://github.com/copallinux/copal/blob/main/docs/card-space-lab-report.md">A 32 GB Card Cannot Hold the Full Monty</a><span class="s">The full Copal install does not fit a 32 GB card: where the space went, and what a small card can hold.</span><span class="l"></span></li><li data-p="copal" data-t="copal" data-m="2026-12"><span class="d">9 Dec 2026</span><span class="p">Copal Linux</span><a class="t" href="https://github.com/copallinux/copal/blob/main/docs/cm4-boot-lab-report.md">Where a CM4 Boots From</a><span class="s">Where a CM4 boots from: the card starts it, the NVMe runs it, and only pulling the power wakes a stuck drive.</span><span class="l"></span></li><li data-p="treadcore" data-t="the-brain" data-m="2026-12"><span class="d">7 Dec 2026</span><span class="p">treadcore</span><a class="t" href="docs/the-net-lab-report.html">The Net, Explained</a><span class="s">The net that plays treadcore, explained: 71 senses, two layers of 48, six outputs, bred on graphics cards.</span><span class="l"><a href="docs/the-net-lab-report.md">Markdown</a></span></li></ul></div></section>
+<section class="sec" id="topics"><div class="wrap">
+<div class="head metal reveal"><h2 class="etched">By topic</h2><p>Every report sits under one topic. The three newest of each:</p></div>
+<div class="shelf"><h3 class="etched">Start here<small>2 &middot; <a href="docs/reports.html#t=start-here">all</a></small></h3><p>What Orreryq is, how to use it, and how the whole system fits together: the reports to see first.</p><ul class="rows"><li data-p="orreryq" data-t="start-here" data-m="2026-12"><span class="d">7 Dec 2026</span><span class="p">Orreryq</span><a class="t" href="docs/howto-lab-report.html">How to Use Orrery</a><span class="s">How to use Orrery: one window onto one queue, which ran 98,302 jobs in 41 days, nearly all unattended.</span><span class="l"><a href="docs/howto-lab-report.md">Markdown</a></span></li><li data-p="orreryq" data-t="start-here" data-m="2026-11"><span class="d">19 Nov 2026</span><span class="p">Orreryq</span><a class="t" href="docs/orreryq-lab-report.html">The Orrery Q Process, Traced Outside In</a><span class="s">The whole process, outside in: one CPU generation went from first question to main in 3 hours, +0.59 a seat.</span><span class="l"><a href="docs/orreryq-film.html">film</a><a href="docs/orreryq-lab-report.md">Markdown</a></span></li></ul></div><div class="shelf"><h3 class="etched">The brain<small>27 &middot; <a href="docs/reports.html#t=the-brain">all</a></small></h3><p>The neural nets that play treadcore: how they are built, trained, measured, compared and promoted.</p><ul class="rows"><li data-p="treadcore" data-t="the-brain" data-m="2026-12"><span class="d">20 Dec 2026</span><span class="p">treadcore</span><a class="t" href="docs/treadcore/lab-report-brain.html">The brain</a><span class="s">The brain&#x27;s whole book: the bot AI as it stood in October, the research it was checked against, and every step since.</span><span class="l"></span></li><li data-p="treadcore" data-t="the-brain" data-m="2026-12"><span class="d">17 Dec 2026</span><span class="p">treadcore</span><a class="t" href="docs/cpu-evolution-lab-report.html">The Cards Search, the CPUs Learn</a><span class="s">The net&#x27;s 71 senses are computed once, at no cost, and the CPUs now evolve the net: 11 nets in 70 minutes.</span><span class="l"><a href="docs/cpu-evolution-lab-report.md">Markdown</a></span></li><li data-p="treadcore" data-t="the-brain" data-m="2026-12"><span class="d">7 Dec 2026</span><span class="p">treadcore</span><a class="t" href="docs/the-net-lab-report.html">The Net, Explained</a><span class="s">The net that plays treadcore, explained: 71 senses, two layers of 48, six outputs, bred on graphics cards.</span><span class="l"><a href="docs/the-net-lab-report.md">Markdown</a></span></li></ul></div><div class="shelf"><h3 class="etched">The game<small>8 &middot; <a href="docs/reports.html#t=the-game">all</a></small></h3><p>treadcore itself: its rules, its balance, its economy, its maps and the tasks the tanks are set.</p><ul class="rows"><li data-p="treadcore" data-t="the-game" data-m="2026-12"><span class="d">3 Dec 2026</span><span class="p">treadcore</span><a class="t" href="docs/endless-lab-report.html">The Endless Siege, and Crates in the Game</a><span class="s">A learner that rises again at its depot took 32 pillboxes in 96 runs, against 15 before.</span><span class="l"><a href="docs/endless-film.html">film</a><a href="docs/endless-lab-report.md">Markdown</a></span></li><li data-p="treadcore" data-t="the-game" data-m="2026-12"><span class="d">2 Dec 2026</span><span class="p">treadcore</span><a class="t" href="docs/treadcore/lab-report-deployables.html">Deployables, Settlements and Loadouts, in Phases</a><span class="s">A ten-phase plan for pillboxes, bounties, base calls, carriers and settlements, each phase judged by a rule written first.</span><span class="l"></span></li><li data-p="treadcore" data-t="the-game" data-m="2026-11"><span class="d">2 Nov 2026</span><span class="p">treadcore</span><a class="t" href="docs/economy-lab-report.html">The Zero-Sum Economy, Built in an Evening</a><span class="s">In one evening treadcore became a zero-sum economy: ore makes every shell, then oil, workers, supply and trade.</span><span class="l"><a href="docs/economy-lab-report.md">Markdown</a></span></li></ul></div><div class="shelf"><h3 class="etched">The fleet<small>15 &middot; <a href="docs/reports.html#t=the-fleet">all</a></small></h3><p>The queue, the keeper and the planner: how a room of machines is kept busy, and what goes wrong.</p><ul class="rows"><li data-p="orreryq" data-t="the-fleet" data-m="2026-12"><span class="d">14 Dec 2026</span><span class="p">Orreryq</span><a class="t" href="docs/unattended-overview-lab-report.html">When Nothing Fails and Nothing Happens</a><span class="s">The short version: nine days of busy machines and no progress, four quiet faults, and the one fix they share.</span><span class="l"><a href="docs/unattended-overview-lab-report.md">Markdown</a></span></li><li data-p="orreryq" data-t="the-fleet" data-m="2026-12"><span class="d">14 Dec 2026</span><span class="p">Orreryq</span><a class="t" href="docs/unattended-lab-report.html">Nine Days Unattended, Fault by Fault</a><span class="s">Four quiet faults kept the queue from its main work for nine days without a word, and the checks that prove each mended.</span><span class="l"><a href="docs/unattended-lab-report.md">Markdown</a></span></li><li data-p="orreryq" data-t="the-fleet" data-m="2026-12"><span class="d">3 Dec 2026</span><span class="p">Orreryq</span><a class="t" href="docs/placement-fleet-lab-report.html">Reading the Fleet for Another Session</a><span class="s">Fifteen placement reads run for another session in minutes, and a check caught two weight fits tuning a planner that did not exist.</span><span class="l"><a href="docs/placement-fleet-film.html">film</a><a href="docs/placement-fleet-lab-report.md">Markdown</a></span></li></ul></div><div class="shelf"><h3 class="etched">The machines<small>15 &middot; <a href="docs/reports.html#t=the-machines">all</a></small></h3><p>The hardware and the systems under it: CUDA, firmware, disks, memory, networks, clocks and power.</p><ul class="rows"><li data-p="machines" data-t="the-machines" data-m="2026-12"><span class="d">16 Dec 2026</span><span class="p">The machines</span><a class="t" href="docs/pi-rack-lab-report.html">One Switch, Eight Slots</a><span class="s">Sixteen computers named by pulling one cable at a time, and a fan that cooled every Raspberry Pi by 23 to 33 °C.</span><span class="l"><a href="docs/pi-rack-lab-report.md">Markdown</a></span></li><li data-p="machines" data-t="the-machines" data-m="2026-12"><span class="d">4 Dec 2026</span><span class="p">The machines</span><a class="t" href="docs/cuda-shim-lab-report.html">Two Worlds on One Kernel</a><span class="s">CUDA 12.9 on Alpine through an Ubuntu glibc folder in bubblewrap: 2.6 ms a program start, nothing after.</span><span class="l"><a href="docs/cuda-shim-film.html">film</a><a href="docs/cuda-shim-lab-report.md">Markdown</a></span></li><li data-p="machines" data-t="the-machines" data-m="2026-12"><span class="d">4 Dec 2026</span><span class="p">The machines</span><a class="t" href="docs/alpine-cuda-lab-report.html">An RTX 4060 Ti under Copal&#x27;s Alpine</a><span class="s">saskatchewan&#x27;s RTX 4060 Ti runs CUDA under Copal&#x27;s Alpine: 15 GiB written and checked 473 times in a minute, not one word wrong.</span><span class="l"><a href="docs/alpine-cuda-lab-report.md">Markdown</a></span></li></ul></div><div class="shelf"><h3 class="etched">The app<small>5 &middot; <a href="docs/reports.html#t=the-app">all</a></small></h3><p>Orrery.app on the Mac: the AppKit program without crates, its pages, its signing and its frames.</p><ul class="rows"><li data-p="orreryq" data-t="the-app" data-m="2026-11"><span class="d">24 Nov 2026</span><span class="p">Orreryq</span><a class="t" href="docs/navigation-lab-report.html">Why Orrery&#x27;s Screen Flipped by Itself</a><span class="s">The screens flipped because a status call took up to 35 s against a 20 s timeout; now only a hand moves the page.</span><span class="l"><a href="docs/navigation-film.html">film</a><a href="docs/navigation-lab-report.md">Markdown</a></span></li><li data-p="orreryq" data-t="the-app" data-m="2026-11"><span class="d">18 Nov 2026</span><span class="p">Orreryq</span><a class="t" href="docs/local-signing-lab-report.html">Why macOS Refused Every Machine</a><span class="s">macOS refused 333 of 349 ssh connections because Orrery.app was signed ad hoc; a signing identity of its own fixed it.</span><span class="l"><a href="docs/local-signing-lab-report.md">Markdown</a></span></li><li data-p="orreryq" data-t="the-app" data-m="2026-11"><span class="d">3 Nov 2026</span><span class="p">Orreryq</span><a class="t" href="docs/nets-lab-report.html">The Nets Explorer and Its Vault</a><span class="s">One register records every learned net the fleet made, and a vault keeps a copy only when asked.</span><span class="l"><a href="docs/nets-lab-report.md">Markdown</a></span></li></ul></div><div class="shelf"><h3 class="etched">The house<small>6 &middot; <a href="docs/reports.html#t=the-house">all</a></small></h3><p>The fleet as the house&#x27;s heater: the hearth controller, the room&#x27;s model and the long soaks.</p><ul class="rows"><li data-p="hearth" data-t="the-house" data-m="2026-12"><span class="d">6 Dec 2026</span><span class="p">Hearth</span><a class="t" href="docs/hearth-soak-lab-report.html">The Soak</a><span class="s">For the hours that matter, the house holds twice the heat Orrery assumed: 12.3 MJ per degree, not 6.85.</span><span class="l"><a href="docs/hearth-soak-film.html">film</a><a href="docs/hearth-soak-lab-report.md">Markdown</a></span></li><li data-p="hearth" data-t="the-house" data-m="2026-11"><span class="d">27 Nov 2026</span><span class="p">Hearth</span><a class="t" href="docs/hearth-house-lab-report.html">The House, Measured</a><span class="s">Ten days of the fleet&#x27;s heat measured the house: 6.25 MJ per degree, 63 W lost per degree, a 27.5-hour time constant.</span><span class="l"><a href="docs/hearth-house-film.html">film</a><a href="docs/hearth-house-lab-report.md">Markdown</a></span></li><li data-p="hearth" data-t="the-house" data-m="2026-11"><span class="d">18 Nov 2026</span><span class="p">Hearth</span><a class="t" href="docs/hearth-regulation-lab-report.html">How Orrery Keeps the Room Warm</a><span class="s">For fifteen hours Orrery held the room between 78.1 and 81.3 °F by itself; one excursion needed a person.</span><span class="l"><a href="docs/hearth-regulation-film.html">film</a><a href="docs/hearth-regulation-lab-report.md">Markdown</a></span></li></ul></div><div class="shelf"><h3 class="etched">The films and the reports<small>7 &middot; <a href="docs/reports.html#t=the-films">all</a></small></h3><p>How every report becomes a film and a read-along: the drawings, the voices, the form.</p><ul class="rows"><li data-p="orreryq" data-t="the-films" data-m="2026-12"><span class="d">6 Dec 2026</span><span class="p">Orreryq</span><a class="t" href="docs/voice-lab-report.html">A Voice for Every Film</a><span class="s">Three small speech engines narrate the films on an M1, at 8 to 55 times real time.</span><span class="l"><a href="docs/voice-lab-report.md">Markdown</a></span></li><li data-p="orreryq" data-t="the-films" data-m="2026-12"><span class="d">6 Dec 2026</span><span class="p">Orreryq</span><a class="t" href="docs/everything-read-lab-report.html">Everything Read</a><span class="s">A report&#x27;s page is now its own video: read aloud as it scrolls, every film zoomed and played in its own voice.</span><span class="l"><a href="docs/everything-read-lab-report.md">Markdown</a></span></li><li data-p="orreryq" data-t="the-films" data-m="2026-11"><span class="d">26 Nov 2026</span><span class="p">Orreryq</span><a class="t" href="docs/demonstrations-lab-report.html">Three Lineages, One Page</a><span class="s">One page, Results &gt; Lineage, now draws every project&#x27;s generations from one shape of document.</span><span class="l"><a href="docs/demonstrations-film.html">film</a><a href="docs/demonstrations-lab-report.md">Markdown</a></span></li></ul></div><div class="shelf"><h3 class="etched">Copal Linux<small>26 &middot; <a href="docs/reports.html#t=copal">all</a></small></h3><p>Copal, the Linux the fleet&#x27;s machines run: its desktop, its installer, its console and its tools.</p><ul class="rows"><li data-p="copal" data-t="copal" data-m="2026-12"><span class="d">11 Dec 2026</span><span class="p">Copal Linux</span><a class="t" href="https://github.com/copallinux/copal/blob/main/docs/card-space-lab-report.md">A 32 GB Card Cannot Hold the Full Monty</a><span class="s">The full Copal install does not fit a 32 GB card: where the space went, and what a small card can hold.</span><span class="l"></span></li><li data-p="copal" data-t="copal" data-m="2026-12"><span class="d">9 Dec 2026</span><span class="p">Copal Linux</span><a class="t" href="https://github.com/copallinux/copal/blob/main/docs/cm4-boot-lab-report.md">Where a CM4 Boots From</a><span class="s">Where a CM4 boots from: the card starts it, the NVMe runs it, and only pulling the power wakes a stuck drive.</span><span class="l"></span></li><li data-p="copal" data-t="copal" data-m="2026-12"><span class="d">5 Dec 2026</span><span class="p">Copal Linux</span><a class="t" href="https://copallinux.org/ping-pong-postmortem-lab-report.html">The Ping-Pong</a><span class="s">Typing ran backwards because Hyprland flushed where it meant to finish; a 30-line library fixed it at no cost.</span><span class="l"></span></li></ul></div><div class="shelf"><h3 class="etched">Parliament Chess<small>2 &middot; <a href="docs/reports.html#t=parliament-chess">all</a></small></h3><p>Parliament Chess (Vote King): the game, its nets and how they are elected.</p><ul class="rows"><li data-p="parliament-chess" data-t="parliament-chess" data-m="2026-11"><span class="d">26 Nov 2026</span><span class="p">Parliament Chess</span><a class="t" href="docs/known-tree-lab-report.html">The Known Tree of Parliament Chess</a><span class="s">Parliament Chess&#x27;s whole gauntlet fits in 1,003 B-tree pages, but by the sixth move most games stand alone, so a book adds nothing.</span><span class="l"><a href="docs/known-tree-lab-report.md">Markdown</a></span></li><li data-p="parliament-chess" data-t="parliament-chess" data-m="2026-11"><span class="d">20 Nov 2026</span><span class="p">Parliament Chess</span><a class="t" href="https://github.com/vonglurt/parliamentchess/blob/main/docs/parliament-chess-lab-report.md">Parliament Chess</a><span class="s">Chess with a crown that passes by vote: the game kept its shape over 1,400 games, and two of sixteen net generations were elected.</span><span class="l"></span></li></ul></div></div></section>
+<section class="sec" id="others"><div class="wrap">
+<div class="head metal reveal"><h2 class="etched">Other projects</h2><p>Paul's other open-source work, MIT unless it says otherwise.</p></div>
+<ul class="others"><li><a href="https://github.com/vonglurt/chancerycursive"><b>chancerycursive</b></a> &mdash; Handwriting practice worksheets and an installable font for the italic hand.</li><li><a href="https://github.com/vonglurt/mailhop"><b>mailhop</b></a> &mdash; Read mail from a Unix shell account on a Mac as plain text, over SSH.</li><li><a href="https://github.com/vonglurt/codexofconquest"><b>codexofconquest</b></a> &mdash; A single-file, quest-driven fighter RPG played with tabletop dice.</li><li><a href="https://github.com/vonglurt/birdshot"><b>birdshot</b></a> &mdash; Bird and sky capture for the Raspberry Pi HQ Camera, with metered auto-exposure.</li><li><a href="https://github.com/vonglurt/staticstream"><b>staticstream</b></a> &mdash; A stream stopped in a file, and let go again: recorded like tape, played like a broadcast.</li><li><a href="https://github.com/vonglurt/quadrf"><b>quadrf</b></a> &mdash; LoRa on a 5 GHz phased array: a gated investigation and a Rust design on Copal.</li><li><a href="https://github.com/vonglurt/articlesalad"><b>articlesalad</b></a> &mdash; A recipe box and kitchen dashboard built from plain text files.</li><li><a href="https://github.com/vonglurt/urfinkel"><b>urfinkel</b></a> &mdash; The Royal Game of Ur for the Commodore Plus/4.</li><li><a href="https://github.com/vonglurt/ascitty"><b>ascitty</b></a> &mdash; A raytraced ASCII city, for color terminals and the Commodore Plus/4.</li><li><a href="https://github.com/vonglurt/linux-antiquity"><b>linux-antiquity</b></a> &mdash; A Linux theme in the manner of art nouveau and old drawings.</li><li><a href="https://github.com/vonglurt/leanengineer"><b>leanengineer</b></a> &mdash; Class notes and future projections.</li></ul></div></section>
 </main>
-
 <footer><div class="wrap"><div class="bar metal">
-<ul><li><a href="docs/reports.html">Lab reports</a></li><li><a href="docs/series.html">The series</a></li><li><a href="docs/index.html">The design set</a></li><li><a href="https://treadcore.org/">treadcore.org</a></li><li><a href="https://github.com/treadcore/orreryq">GitHub</a></li></ul>
-<p>Orreryq, the Orrery Queue &mdash; MIT. Copyright &copy; 2026 Paul Richeson. The style is treadcore.org's, with its stylesheet. Every screen on this page is a frame the console drew of the running fleet; the films are crucible's own traces, drawn by orrery's report tools.</p>
+<ul><li><a href="index.html">Orreryq</a></li><li><a href="docs/reports.html">Lab reports</a></li><li><a href="docs/series.html">The series</a></li><li><a href="docs/about.html">About</a></li><li><a href="https://github.com/treadcore/orreryq">GitHub</a></li></ul>
+<p>Orreryq, the Orrery Queue &mdash; MIT. Copyright &copy; 2026 Paul Richeson. The style is treadcore.org's, with its stylesheet.</p>
 </div></div></footer>
 </body>
 </html>
