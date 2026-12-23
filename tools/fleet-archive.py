@@ -56,6 +56,7 @@ import lzma
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tarfile
 import time
@@ -93,21 +94,42 @@ def snapshot(q):
     home = os.path.join(q, "archive", "generations")
     os.makedirs(home, exist_ok=True)
     families = load(os.path.join(q, "plan", "families.json"), {}) or {}
+    # A GENERATION'S NUMBER IS KEPT ONCE WRITTEN (23 December). It was counted afresh at each snapshot
+    # over the promotions still standing, so when the proof took r0445 off the line (orphaned) the next,
+    # r0446, was written as 0050 beside it, and r0447 would have been a third. Now a run already recorded
+    # keeps its folder and number, a new one takes the next number after the highest, and a recorded
+    # generation the proof took off keeps its folder with its status brought up to date: a generation
+    # that fell is half of what a record is for.
+    have = {}
+    for fn in os.listdir(home):
+        m = re.match(r"^(\d{4})-(r\d+)$", fn)
+        if m:
+            have[m.group(2)] = (int(m.group(1)), os.path.join(home, fn))
+    top = max([k for k, _ in have.values()] or [0])
     n, wrote = 0, 0
     rows = []
     for rid, r, st in promotions(q):
         ok = st.get("status") in ("approved", "self-modified")
         name = (r.get("params") or {}).get("candidate", "")
         rows.append({"run": rid, "asked": r.get("asked"), "candidate": name, "status": st.get("status"), "why": st.get("why", ""), "commit": st.get("commit", ""), "changed": st.get("changed", [])})
+        if rid in have:
+            g = os.path.join(have[rid][1], "generation.json")
+            rec = load(g, None)
+            if rec is not None and rec.get("status") != st.get("status"):
+                rec["status"], rec["status_was"], rec["status_changed"] = st.get("status"), rec.get("status"), time.strftime("%Y-%m-%dT%H:%M:%S")
+                with open(g, "w") as f:
+                    json.dump(rec, f, indent=1, sort_keys=True)
+                    f.write("\n")
+            n += ok
+            continue
         if not ok:
             continue
         n += 1
-        d = os.path.join(home, "%04d-%s" % (n, rid))
-        if os.path.isdir(d):
-            continue
+        top += 1
+        d = os.path.join(home, "%04d-%s" % (top, rid))
         os.makedirs(d)
         wrote += 1
-        rec = {"generation": n, "run": rid, "candidate": name, "asked": r.get("asked"), "by": r.get("by"), "approved": st.get("approved"),
+        rec = {"generation": top, "run": rid, "candidate": name, "asked": r.get("asked"), "by": r.get("by"), "approved": st.get("approved"),
                "confirmed": st.get("confirmed"), "status": st.get("status"), "commit": st.get("commit"), "changed": st.get("changed", []),
                "evidence": st.get("evidence"), "families": (families.get(name) or {}).get("families", []), "written": time.strftime("%Y-%m-%dT%H:%M:%S")}
         with open(os.path.join(d, "generation.json"), "w") as f:
@@ -431,6 +453,29 @@ def manifest(q):
     return p, out
 
 
+def xz_writer(path):
+    """A file to write a pack's .xz through: the system's xz on every core when it is here, else
+    Python's lzma. ON EVERY CORE (23 December): Python's lzma is one core, about 120 KB/s of pack on
+    the Mac, so a disc's 4.5 GB was ten hours; xz -T0 is the same format at the same preset, written
+    in blocks that any xz, Python's lzma and retrieve.py read."""
+    exe = shutil.which("xz") or next((x for x in ("/opt/homebrew/bin/xz", "/usr/local/bin/xz", "/usr/bin/xz") if os.access(x, os.X_OK)), None)
+    if not exe:
+        return lzma.open(path, "wb", preset=6), None
+    out = open(path, "wb")
+    p = subprocess.Popen([exe, "-6", "-T0", "-c"], stdin=subprocess.PIPE, stdout=out)
+    return p.stdin, (p, out)
+
+
+def xz_close(xz, proc, path):
+    """Close what xz_writer gave; a pack xz did not finish is an error, never a pack."""
+    xz.close()
+    if proc:
+        rc = proc[0].wait()
+        proc[1].close()
+        if rc:
+            sys.exit("xz stopped with %d writing %s: the pack was not kept" % (rc, path))
+
+
 def pack(q, disc="bd25", limit_files=None):
     """What has changed since the last pack, into new packs that each fit one disc. Compressed
     size is unknown until written, so a pack closes at the disc's size of compressed output as
@@ -464,7 +509,8 @@ def pack(q, disc="bd25", limit_files=None):
         path = os.path.join(home, name)
         tmp = path + ".part"
         rows = []
-        with lzma.open(tmp, "wb", preset=6) as xz, tarfile.open(fileobj=xz, mode="w") as tar:
+        xz, proc = xz_writer(tmp)
+        with tarfile.open(fileobj=xz, mode="w|") as tar:
             while i < len(todo) and os.path.getsize(tmp) < limit * 0.95:
                 rel = todo[i]
                 i += 1
@@ -482,6 +528,7 @@ def pack(q, disc="bd25", limit_files=None):
                 tar.addfile(ti, io.BytesIO(data))
                 rows.append("%s\t%s\t%d\t%s\n" % (name, digest, size, rel))
                 raw += size
+        xz_close(xz, proc, tmp)
         os.replace(tmp, path)
         with open(mpath, "a") as m:
             m.writelines(rows)
