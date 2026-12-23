@@ -292,6 +292,7 @@ The card answers, copal-tm is the screen's view, and SK2 is done (4 December).
   - **Q17d. The Pilot keeps its bubble up; evolution paid by its own seats (20 December, live).** `tools/pilot-terms.py` found the Pilot out of lives by 300 s in 97% of games, 84% of deaths by strike drones: it never launched an interceptor. treadcore LR 172 (fdd9a0b) gives it the RuleBot's reflex: +5.31 +/- 0.65 a seat. Evolution runs with `fit=seat` are paid and judged by the net's own seats (spread 4.4 a seed against the team's 13), train at `secs=450` and are judged at `judge_secs=900`; an uncredited seat run goes again from its own start, so gains chain. r0435's follow run is the first. **Stopped 21 December, on Paul's yes:** seat evolution of the output layer did not learn. r0438 was credited +0.34 +/- 0.20, and the four runs from it read -0.11, -0.28, -0.56, -0.35 on the same judge seeds; on 64 fresh seeds r0442's net less center-038 read -0.23 +/- 0.38 at 450 s and -0.45 +/- 0.40 at 900 s. The judge and the training seeds had been the same in every run (the training read climbed 22.2 to 22.7 in each); now each seat run has its own (`es_seed0`, `es_judge0`; es-seat-check.py, 18 claims). r0443 read -0.32 +/- 0.18; r0444 was cancelled. The Pilot's gains came from what it can do (the air guard), not from training. *Open:* advance (-14 a seat), enemy pillboxes (-5.4), stages (-4.2) and building (-3.2), which the net cannot do.
   - **Q17e. Industry and island devalued; the reward to win them back (21 December, live).** Paul: "Devalue industry and island. Make some sort of reward such that the new island generation can keep up. Take this from both angles: merging and adapting to the new strengths." *Merging:* the line 2b1da4b (`ore_reach` 40 -> 17.28) read +0.38 +/- 0.05 past main over 21,600 seeds, ahead on nine maps of thirteen (fortressislesx +2.06, fortressisles2 +1.21, naval +1.14), and under on industry (-1.16 +/- 0.21) and island (-0.68 +/- 0.17); it was sent with `resolve` and is treadcore main. *The gate:* a map in `MAPS_DEVALUED` (industry, island: 3.0 a seat) no longer holds a line, a held-out read or a short read unless it falls more than its floor under. *Adapting:* `CATCH_UP` (industry, island: 0.25) adds a candidate's held-out gain on each map to its mean where candidates are ranked (auto promotion, `now`, the batch, `strongest`), about four times a map's own share. Both are set in plan.json (`maps_devalued`, `catch_up`; `{}` turns one off). `tools/plans/catch-up-check.py`, 13 claims. *Open:* whether the GPU islands' nets need their own reward for the new game.
   - **Q17f. The drills before the census (21 December, live).** From 14 to 21 December trial censuses took 2,044 machine-hours, 61% of the fleet's work; 337 of them (16%, 489 trials) went to trials whose base alarm is answered under 22 tiles (`answer_base` x `ping_defend_reach`), which the gauntlet's G37 refused every time one got that far (76 of 78 under 22 held; 217 of 219 at 22 or more through). A drill read takes 3 to 17 seconds; a trial's first census 6 minutes, and its reads on more. Now a new trial's census job reads the gauntlet first on its own dials, on the drills a guard read held at today's commit, and ends with `out/ID/drill-under.txt` and no census when one falls more than `FLOOR_GIVE` under; a gauntlet that fails to run stops nothing. Read-ons, held-out reads, the proof and a person's trials are as they were. One line of news a day says how many trials the drills kept from a census, by drill (`predrill_scan`). `PREDRILL = False` turns it off. `tools/plans/drill-census-check.py`, 15 claims. Found with it: `ore_reach` 12 fails G13, G14 and G17, so trials low on `ore_reach` are kept back too. Also: `rank()` falls back to the held-out mean, where `batch` had read `rank` straight (board-check).
+  - **Q17g. A stack of small finds (21 December, live).** On 2b1da4b's first day 30 trials passed their sequential read and none their held-out reads: the sequential reads said about +1.1, the held-out reads (one of 376 seeds, +/- 0.58) +0.35, +0.32, +0.46, +0.29, +0.24, +0.36. Finds of +0.2 to +0.4 are what the dials hold now; one alone needs some 12,000 seeds to reach the held-out bar (z 2.5), and six reads are good to +0.6. Now the trials past their sequential read whose drills hold at today's commit, whose held-out reads pooled read over +0.1 with no map under, and that move no dial a stronger one moves, are put together (up to six, at least three) and adopted as one trial: its census and held-out reads at once, read on and judged like any. One stack each three hours, never the same twice, never a stack inside another; `STACK_MAX = 0` turns it off. `tools/plans/stack-check.py`, 12 claims. The first, w40992 (17:03): w40768 +0.93, w40624 +0.46, w40247 +0.35, w40694 +0.29, w40362 +0.11. *Read (22 December):* they did not add up. w40992's two held-out reads pooled read -0.22 +/- 0.44 over 800 seeds, where the five alone read +0.11 to +0.93. Overnight the line took three generations by the ordinary road: w40768 alone (r0445, b1714be), w41323 (r0446, e29680c) and w41649 (r0447, c3c00db). *Open:* whether one stack is bad luck or the dials work against each other; a second stack on today's line will say. If it reads under its parts too, set `STACK_MAX = 0`.
   - **Q18. The Dashboard (built 14 December, installed).** Queue, Dashboard (page 21, under Fleet): what wants a hand, and the last 24 hours a strip a machine. `tools/dashboard.py` writes its document (`dashboard-check.py`, 17 claims); the keeper's roster says `rest`, `switch` and `ask` (`roster-rest-check.py`, 12 claims); the Fleet page says "Rested by the heat hold" and offers Forget only on a machine a person removed. Open: whether the Queue should open on it (it opens on Fleet, as it has); the Timeline itself still draws a hold's rest like any pause.
   - **Q19. The planner's words are kept** (`QUEUE/plan/planner.log`; `multi.py QUEUE said [N]`; `tools/plans/said-check.py`, 16 claims). Open: the flags do not quote the log yet.
   - **Q20. Parliament Chess had stopped, and said nothing (found and started again 14 December, 14:13).** Paul asked: "Do we still have Parliament Chess simulations happening?" No: its last job ended on 27 November at 04:02. `QUEUE/parliament/plan.json` said `"continue": {"max": 40}` and forty generations were listed (g002 to g041), so `orrery-gen.php` had nothing it might ask for, and logged "it said nothing; 0 job(s)" at every pass for 17 days. Two generations were ever elected, g005 and g015. On Paul's word ("Let's double the generations") the limit is 80 (copy: `plan.json.bak-before-max80-20261214`); on 15 December, with g060 listed and about eighteen generations a day, it was raised to 120 on Paul's yes (copy: `plan.json.bak-before-max120-20261215`); g042 was listed at the next pass and its label jobs ran on calber. **Done 18 December:** `multi.py` flags a planner that gives no job for six hours (kind `idle`) and closes the flag when it asks again (`tools/plans/idle-check.py`, 10 claims); its first flag was Parliament Chess, at g121 against `max` 120 since 17 December 19:14. *Was open:* a planner at the end of its list should say so (the chess checkout is never edited in place: a flag from orrery's side, "a project that is on has asked for nothing in N days", would cover every planner); three jobs of November still stand in `QUEUE/running` (two `pc-prep2` and `pc-g012-gauntlet-008`).
@@ -364,6 +365,72 @@ Three that look like refactors and are not, kept so nobody does them:
 - `lab.rs`'s 1,300 lines: the layout is the argument. Only the parse, about 90 lines, could leave.
 - `crypto.rs`'s 3,000 lines: one subject, and the profile test must see all of it.
 - The two certificate readers: they share an idea, not code.
+
+### 3H. orreryq.com: shorter, more projects, the reports organized (planned 22 December)
+
+Paul, 22 December: "Can we get a high-level review of things linkable from the orreryq.com web page, and update it? By that I mean: create shorter snippets with links, shorter explanations, more projects, more collection and organization of the lab reports. Plan the work."
+
+**The review (22 December).**
+- **The landing page (`index.html`)** last changed 7 December and is 1,869 words long. Its "Tonight" strip dates from early November (r0220, M0020 elected, "nine machines, twelve lanes"), so it no longer describes the fleet. Its five report cards date from 30 October to 5 November.
+- **The list (`docs/reports.html`, 102 KB)** is one long page, grouped only by which repository a report came from (orrery 78, treadcore 9, check-ins 116, treadcore.org). It has no topics, no filter and no search, and the summaries vary from one line to a paragraph.
+- **Missing from the list:** four December reports, because `collect.py` has not run since 15 December: Nine Days Unattended, its overview, the Pi rack and CPU evolution.
+- **The series (`docs/series.html`, 175 KB)** groups reports by topic in watch order. It is good, but heavy as a first page.
+- **Links:** none of the 458 local links on the four pages is dead.
+- **Projects:** only Orreryq, treadcore and Copal are linked. Paul has 14 other public repositories, none mentioned: parliamentchess, radbeeper, copal-tm, chancerycursive, mailhop, codexofconquest, birdshot, urfinkel, ascitty, linux-antiquity, leanengineer, staticstream, articlesalad and quadrf. Private repositories (bluray, trendcatcher, paulricheson) are never listed.
+
+**The work, in order.**
+- **SW1. One catalog** (`docs/catalog.json`), written by `collect.py`. Each report gets an entry with:
+  - its title, short title, date, project and shelf;
+  - a snippet of 25 words or fewer, taken from its TL;DR or written in `CARDS`;
+  - links to its page, Markdown, film, read-along and YouTube kit, where each exists.
+
+  Every page below is drawn from this catalog, so a report is written once and shows up everywhere.
+- **SW2. Shelves:** about ten topics, with every report assigned to one:
+  - the queue and the planner;
+  - the brain and the nets (treadcore, crucible, attention, one net);
+  - game design;
+  - Parliament Chess;
+  - the machines (calber, CUDA, Alpine, the Pi rack, firmware, storage, network);
+  - incidents (power cuts, the orange queue, the unattended days);
+  - Hearth;
+  - the console;
+  - films and voices.
+
+  A report with no shelf is a check failure.
+- **SW3. A short landing page** of 600 words at most:
+  - two lines on what Orreryq is;
+  - a **Now** strip, written from the queue each time `collect.py` runs: the last 24 hours' generations, how busy the fleet was, and what is on main and on the line;
+  - a **Projects** grid: one card each, with a line and its links;
+  - **Start here:** three reports;
+  - **The shelves:** each shelf's three newest reports, then "all N".
+
+  The long explanation moves to the guide (`docs/index.html`), which the page links.
+- **SW4. The library** (`docs/reports.html`, rebuilt):
+  - each entry on one line: the date, the title, the snippet, then links to read, watch, listen and the Markdown;
+  - a filter by project, shelf and month, and a search box over the catalog in plain JavaScript (no libraries);
+  - treadcore's check-ins folded into one section.
+- **SW5. A page per project** (`docs/projects/NAME.html`): what the project is in three sentences, where it stands, its repositories, and its reports and films on a timeline. The first set:
+  - Orreryq;
+  - treadcore, with crucible;
+  - Parliament Chess;
+  - Copal, with copal-tm;
+  - Hearth;
+  - radbeeper;
+  - the machines and the Pi rack.
+
+  An **Other projects** list gives each other public repository its GitHub description and a link.
+- **SW6. A short overview a shelf:** about 300 words per shelf, linking to its reports, as the Nine Days Unattended overview does for its report. This comes after SW1 to SW5.
+- **SW7. `tools/report/site-check.py`** fails on any of these:
+  - a dead local link;
+  - a report with no snippet or no shelf;
+  - a snippet over 25 words;
+  - a Now strip older than two days;
+  - a lab report missing from the catalog.
+
+  `all.sh` runs it after `collect.py`.
+- **SW8. Publishing:** commit to orrery main, and GitHub Pages serves it at orreryq.com. Paul is asked before the push.
+
+**For Paul:** which public repositories go under Projects, and which only under Other projects. (By default all 14 are listed and the private ones never are.)
 
 ---
 

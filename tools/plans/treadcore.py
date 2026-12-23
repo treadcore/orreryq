@@ -2982,6 +2982,93 @@ class Plan:
         self.state.setdefault("adopt", []).append({"text": text, "what": what})
         return "w%04d" % (self.state["weights_n"] + len(self.state["adopt"]) - 1)
 
+    # A STACK OF SMALL FINDS (21 December). On 2b1da4b's first day 30 trials passed their sequential read and
+    # none their held-out reads: those read came in at +0.35, +0.32, +0.46, +0.29, +0.24, +0.36 (one read of
+    # 376 seeds each, +/- 0.58), where the sequential reads had said +1.1. Finds of +0.2 to +0.4 are what the
+    # dials hold now, and one of them needs some 12,000 seeds to reach the held-out bar (z 2.5) alone; six reads,
+    # the most a trial is given, are good to +0.6. Most of them move different dials. So the trials past their
+    # sequential read whose drills hold (families and guard, at today's commit) and whose held-out reads pooled
+    # read over STACK_FLOOR are put together, strongest first, each moving nothing one before it moves, up to
+    # STACK_MAX, and the whole is adopted as one trial: its census and its held-out reads at once, read on like
+    # any, a candidate like any if it passes, the families and the guard deciding as ever. Five finds of +0.25
+    # that add up read +1.25, which two reads see. One stack each STACK_EVERY_H, never the same twice; a stack is
+    # never a part of another. STACK_MAX 0 turns it off.
+    STACK_MAX = 6
+    STACK_MIN = 3
+    STACK_FLOOR = 0.1
+    STACK_EVERY_H = 3
+
+    @staticmethod
+    def stack_moves(text):
+        """The dials (and caps) a trial's text moves, and its lines without comments."""
+        lines, moves = [], set()
+        for l in text.splitlines():
+            bare = l.split("#")[0].strip()
+            if not bare or "=" not in bare:
+                continue
+            k, v = [x.strip() for x in bare.split("=", 1)]
+            lines.append("%s = %s" % (k, v))
+            moves |= {"caps:" + c.strip().lstrip("+-") for c in v.split(",") if c.strip() and c.strip() != "baseline"} if k == "caps" else {k}
+        return lines, moves
+
+    def stack_parts(self, seq=None):
+        """[(jid, held-out mean, text)] that may go into a stack, strongest first."""
+        seq = self.sequential() if seq is None else seq
+        st = self.state.setdefault("stack", {"asked": {}, "jobs": []})
+        fam = load(os.path.join(self.pd, "families.json"), {}) or {}
+        guard = (self.state.get("guard") or {}).get("reads") or {}
+        pairs = self.held_pairs()
+        out = []
+        for jid, v in seq.items():
+            k = "%s/%s" % (self.name, jid)
+            if v["status"] != "passed" or jid in st["jobs"] or not pairs.get(jid):
+                continue
+            if (fam.get(k) or {}).get("verdict") != "holds":
+                continue
+            g = guard.get(k) or {}
+            if g.get("commit") != self.short() or g.get("verdict") != "holds":
+                continue
+            w_ = parse_weights(v["text"])
+            if "patch" in w_ or "bot_style" in w_ or "caps" in v["text"]:
+                continue
+            p_ = self.pool(pairs[jid])
+            if not p_ or p_["every"][1] <= 0 or p_["below"] or p_["every"][0] < self.STACK_FLOOR:
+                continue
+            out.append((jid, p_["every"][0], v["text"]))
+        return sorted(out, key=lambda x: (-x[1], x[0]))
+
+    def stack(self, seq=None):
+        """A stack of the small finds adopted as one trial, when there is a new one to ask. Returns its id or None."""
+        if not self.STACK_MAX or not self.auto() or not self.defaults():
+            return None
+        st = self.state.setdefault("stack", {"asked": {}, "jobs": []})
+        if time.time() - st.get("last_at", 0) < self.STACK_EVERY_H * 3600:
+            return None
+        taken, lines, names = set(), [], []
+        for jid, mean, text in self.stack_parts(seq):
+            ls, mv = self.stack_moves(text)
+            if not mv or mv & taken:
+                continue
+            taken |= mv
+            lines += ls
+            names.append("%s %+.2f" % (jid, mean))
+            if len(names) >= self.STACK_MAX:
+                break
+        if len(names) < self.STACK_MIN:
+            return None
+        key = "%s:%s" % (self.short(), ",".join(sorted(n.split(" ")[0] for n in names)))
+        if key in st["asked"]:
+            return None
+        text = "# orrery: a stack of %d finds, each past its sequential read and its drills, held out: %s\n%s\n" % (
+            len(names), ", ".join(names), "\n".join(lines))
+        jid = self.adopt(text, "stack of %d" % len(names))
+        st["asked"][key] = jid
+        st["jobs"].append(jid)
+        st["last_at"] = time.time()
+        self.flag("stack", "%s: a stack of %d finds read as one trial (%s), its census and held-out reads asked" % (jid, len(names), ", ".join(names)),
+                  key="stack:%s" % jid, progress=True)
+        return jid
+
     def adopt_runs(self):
         """Each finished spsa or tune run's result, adopted once (auto mode)."""
         if not self.auto() or not self.defaults():
@@ -7646,6 +7733,10 @@ class Plan:
         # prepared promotion approved (inside run_jobs). A promotion moves
         # main, so the builds are asked for after it.
         self.adopt_runs()
+        try:
+            self.stack()
+        except Exception as e:  # a stack is one more trial: planning goes on without it
+            print("stack: %s" % e, file=sys.stderr)
         self.models_update()
         self.candidate_states()
         self.auto_promote()
