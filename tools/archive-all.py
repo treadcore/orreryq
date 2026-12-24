@@ -580,7 +580,8 @@ def sums():
                 fh.write(r.stdout)
         r = run(["hdiutil", "makehybrid", "-print-size", "-hfs", "-udf", "-o", "/dev/null", d])
         try:
-            sectors = int(r.stdout.split()[0])
+            # hdiutil prints the count to stderr, not stdout ("10589781 (0x...) sectors").
+            sectors = int((r.stdout + " " + r.stderr).split()[0])
             b = sectors * 2048
             say("  burned size %s of %s: %s" % (gb(b), gb(BD25), "fits" if b <= BD25 else "OVER: will not fit"))
         except (ValueError, IndexError):
