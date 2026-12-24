@@ -33,6 +33,10 @@ THREE DISCS, A FOLDER EACH IN ~/Downloads, burned with the Blu-ray Archiver ("Ot
         radbeeper/   the counters' logs from saskatchewan, treadcore-vm and this Mac, and a reading.
         pictures/    the fleet as it ran (Paul's screenshots, from ~/Downloads/Orrery-Archive-pictures).
         screen/      the screen recordings: real captures, not reproducible.
+        copal/       a working Copal, ready to write to a card or a disk: the PC image (x86_64 UEFI) and
+                     the Pi 4 image as .img.xz, the Alpine payloads they are built from, and the netboot
+                     server's files (Paul, 23 December: "the netboot, the output of make image ... the PC
+                     is an important target ... a working copy burned").
     Orrery-Films     disc 3, the films: ~/code/orrery/output without the narration recordings and the
                      rendered frames (both remade by the scripts) and without the screen recordings.
 
@@ -47,7 +51,7 @@ changed, moved or deleted. A section run again is made again from nothing.
     archive-all.py sums               SHA256SUMS and README.txt in each disc folder, and each disc's
                                       burned size measured (hdiutil) against a BD-25
 
-Sections: github local folders mac queue training radbeeper pictures screen films.
+Sections: github local folders mac queue training radbeeper pictures screen copal films.
 """
 import datetime
 import glob
@@ -75,7 +79,8 @@ QUEUE_SKIP = ("results", "logs", "done", "failed", "stopped", "crucible", "cruci
               "patches", "plan", "flags", "runs", "running", "queue", "archive", "leftover", "orphan-rebuilt")
 RADBEEPER = [("saskatchewan", "user@saskatchewan", "/var/lib/radbeeper"),
              ("treadcore-vm", "user@192.168.64.39", ".local/share/radbeeper")]
-SECTIONS = ("github", "local", "folders", "mac", "queue", "training", "radbeeper", "pictures", "screen", "films")
+SECTIONS = ("github", "local", "folders", "mac", "queue", "training", "radbeeper", "pictures", "screen", "copal", "films")
+COPAL = os.path.join(CODE, "copal", "build")
 
 
 def say(*a):
@@ -377,7 +382,17 @@ def s_training():
         say("  the pack stopped: %d" % r.returncode)
     subprocess.run([sys.executable, os.path.join(ORRERY, "tools", "fleet-archive.py"), Q, "kit"], stdout=subprocess.DEVNULL)
     packs = os.path.join(Q, "archive", "packs")
-    on_disc1 = set(os.listdir(DISC1)) if os.path.isdir(DISC1) else set()
+    # Disc 1's packs wherever the Blu-ray Archiver has them: still staged, moved into its dated disc folder,
+    # or burned (Burned/); and any pack fleet-archive.py has been told was burned.
+    on_disc1 = set()
+    for d in [DISC1] + glob.glob(DISC1 + "-*") + glob.glob(os.path.join(DL, "Burned", os.path.basename(DISC1) + "*")):
+        if os.path.isdir(d):
+            on_disc1 |= set(os.listdir(d))
+    try:
+        with open(os.path.join(Q, "archive", "packs", "BURNED.tsv")) as f:
+            on_disc1 |= {l.split("\t")[0] for l in f if l.startswith("PACK-")}
+    except OSError:
+        pass
     n = 0
     for f in sorted(os.listdir(packs)):
         p = os.path.join(packs, f)
@@ -434,6 +449,49 @@ def s_screen():
     say("  %s" % gb(size_of(home)))
 
 
+def s_copal():
+    home = fresh(os.path.join(DISC2, "copal"))
+    images = sorted(glob.glob(os.path.join(COPAL, "copal-*.img.xz")))
+    for p in images:
+        link(p, os.path.join(home, "images", os.path.basename(p)))
+        if os.path.exists(p + ".sha256"):
+            shutil.copy2(p + ".sha256", os.path.join(home, "images", os.path.basename(p) + ".sha256"))
+    for p in sorted(glob.glob(os.path.join(COPAL, "copal-*-build-times.tsv"))):
+        shutil.copy2(p, os.path.join(home, "images", os.path.basename(p)))
+    cache = os.path.join(COPAL, "cache")
+    n = 0
+    for f in sorted(os.listdir(cache)) if os.path.isdir(cache) else []:
+        p = os.path.join(cache, f)
+        if os.path.isfile(p):
+            link(p, os.path.join(home, "payloads", f))
+            n += 1
+        elif os.path.isdir(p) and not any(os.path.exists(p + x) for x in (".tar.gz", ".tar.xz", ".zip")):
+            tar_dir(p, os.path.join(home, "payloads", f + ".tar"))  # a payload kept only unpacked
+            n += 1
+    nb = os.path.join(COPAL, "netboot")
+    if os.path.isdir(nb):
+        tar_dir(nb, os.path.join(home, "netboot.tar"))
+    head = run(["git", "-C", os.path.dirname(COPAL), "describe", "--always", "--tags"]).stdout.strip()
+    with open(os.path.join(home, "README.txt"), "w") as f:
+        f.write("""A working Copal Linux, as of %s (copal %s; its source is github/copallinux--copal.bundle).
+
+images/copal-pc.img.xz    PC, laptop, Intel Mac: x86_64, UEFI. 8 GB when unpacked.
+images/copal-pi4.img.xz   Raspberry Pi 4 / 400 / CM4: aarch64. 8 GB when unpacked.
+  Each was built unattended (IMAGE_SIZE=8g ./copal build BOARD --auto), passed tools/verify-build.sh
+  (VERIFIED: image, source and checkout agree), and the PC image was booted in QEMU (x86_64, UEFI) to
+  its login prompt: Linux 6.18 LTS, every service ok, "Copal Linux on Alpine ... Not set up yet".
+  To write one: Raspberry Pi Imager or balenaEtcher take the .img.xz as it is; or
+      xz -dc copal-pc.img.xz | sudo dd of=/dev/rdiskN bs=4m     (macOS; check N with diskutil list)
+      xz -dc copal-pc.img.xz | sudo dd of=/dev/sdX bs=4M status=progress   (Linux)
+  The first boot sets it up. Log in as root, with no password until setup. Check: shasum -a 256 -c *.sha256
+payloads/   the Alpine releases (and netboot.xyz, Ubuntu netboot) the images are made from, as downloaded,
+            each with its .sha256; a payload kept only unpacked is a .tar.
+netboot.tar the network boot server's files (build/netboot: the card a listed Pi fills itself from);
+            docs/netboot.md in the source says how to serve them.
+""" % (datetime.date.today(), head))
+    say("  %d image(s), %d payload(s), netboot %s" % (len(images), n, "yes" if os.path.isdir(nb) else "no"))
+
+
 def s_films():
     home = fresh(DISC3)
     for p, rel in films():
@@ -468,7 +526,7 @@ RESTORE = """This Mac's configuration, as of the archive. To build and check the
 """
 
 RUNNERS = {"github": s_github, "local": s_local, "folders": s_folders, "mac": s_mac, "queue": s_queue, "training": s_training,
-           "radbeeper": s_radbeeper, "pictures": s_pictures, "screen": s_screen, "films": s_films}
+           "radbeeper": s_radbeeper, "pictures": s_pictures, "screen": s_screen, "copal": s_copal, "films": s_films}
 
 
 # ---- plan and sums ------------------------------------------------------------------------------
