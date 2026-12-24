@@ -22,6 +22,7 @@ BLURAY="$HOME/code/bluray/bluray.py"
 ARCHIVE="$HOME/code/orrery/tools/fleet-archive.py"
 QUEUE="$HOME/code/treadcore/build/queue/grove"
 DAY=${DAY:-$(date +%Y-%m-%d)}   # DAY=2026-12-23 keeps a set's labels alike across midnight
+ISO=${ISO:-}                     # ISO=1 builds a UDF image first and burns that with hdiutil
 SPEED=${SPEED:-4}                # SPEED=2 is slower and kinder to a slim drive
 
 folder() { case "$1" in 1) echo "$HOME/Downloads/Orrery-Archive" ;; 2) echo "$HOME/Downloads/Orrery-Code" ;; 3) echo "$HOME/Downloads/Orrery-Films" ;; esac; }
@@ -49,7 +50,7 @@ case "$1" in
         until blank; do sleep 5; done
       fi
       OUT=$(mktemp -t burn-disc)
-      { python3 "$BLURAY" burn --yes --speed "$SPEED" "$F"; echo $? > "$OUT.rc"; } 2>&1 | tee "$OUT"; rc=$(cat "$OUT.rc"); rm -f "$OUT.rc"
+      { python3 "$BLURAY" burn --yes --speed "$SPEED" ${ISO:+--iso} "$F"; echo $? > "$OUT.rc"; } 2>&1 | tee "$OUT"; rc=$(cat "$OUT.rc"); rm -f "$OUT.rc"
       # drutil can say "Burn failed" and still exit 0 (23 Dec 2026), so its words count too
       if [ $rc -ne 0 ] || grep -qi 'burn failed' "$OUT"; then
         B="$(dirname "$F")/Burned/$(basename "$F")"
