@@ -134,7 +134,7 @@ Each says what is recommended. Until Paul answers, the work goes ahead on the re
   - the spec's base: the union of both sense sets, then the effective ones;
   - the hybrid gate everywhere: yes;
   - the decision rate: 0.1 s.
-- **D12. G1, 22 December:** continue or stop ATTEND, on T2's table.
+- **D12. G1, DECIDED (25 December): stop ATTEND.** Paul: "yes". The trial's setting was moved from the queue's `plan.json` `crucible.attend` to `crucible.ended.attend` (backup `plan.json.bak-20261225-before-attend-end`); boburner-cuda returns to the NEAR home after segment 2510. Gauntlet on its last three segments 0.819, 0.820, 0.818 against the NEAR islands' 0.822 to 0.841 (M0091 0.845); 0.811 on 5 December. Its island `crucible-world-hybrid-forest-nav-near-attend` is kept. To restart it, move the setting back.
 - **D13. calber's CPU power limit** (CB2), once K5 has read its watts. *Recommended: about 95 W, the middle between Intel's 65 W and today's unlimited setting.*
 
 ---
@@ -151,7 +151,7 @@ The pair's work, in the order it should be taken. IDs from *Where the Tank Looks
 - **T1. The trial.** Read `plan/attend-trial.json` each day: a row a segment, with its generation, its yardstick and the gauntlet's mean. ATTEND makes about three quarters of NEAR's generations in the same time (1.36x).
   - **Morning of 5 December: four segments (2337 to 2340, 400 generations, 2.5 h each).** The champion's gauntlet 0.811, 0.805, 0.809, 0.802 and its yardstick 0.660, 0.657, 0.647, 0.624: flat to falling, under M0083's 0.843 (paired about −0.03 to −0.04, se 0.003). **The record was wrong until 06:25:** `attend_keep` took the first share by sorted name, and "M0083-..." sorts before "champion", so every row said 0.843, the reference's mean. Fixed in `tools/plans/treadcore.py` (copy, tested on the four gauntlets, copied in; the 06:30 pass ran clean), and the four rows corrected with a `corrected` note (backup `plan/attend-trial.json.bak-20261205-reference-mean`).
 - **T2. The read at equal generations**, about 21 December: the gauntlet, the yardstick, E3, and the seconds a generation, each ± se.
-- **G1.** Paul's, on T2 (D12).
+- **G1.** Decided 25 December: ATTEND stopped (D12). W1 to W6 are not built.
 - **R1. The trial's lab report and its film.**
 - **M6.** On D8: rebase `rescore` onto `census-switches`, open its pull request, then run common random numbers on one island for a week against the other two.
 - **N2. C7 and T3 won back in the NEAR home,** by task weights or a curriculum, not by taking senses away (N1). E2 adds that the anchor holds those two files only while its senses are exact.

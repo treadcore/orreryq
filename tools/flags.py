@@ -285,6 +285,16 @@ def judge(flag, fleet, newest_size):
             return True, "the line %s no longer stands: it went to main or was replaced" % head[:7], ""
         return False, "", "%s -- mend what it names; the planner tries again at the next proof (or: fleet-queue.py QUEUE resolve)" % flag.get("text", "")
 
+    if kind == "line" and parts[0] in ("map-held", "line-under"):
+        # "HELD OFF MAIN by a map" and "reads under main" (24 December): the flag of 2b1da4b held by industry
+        # and island stood four days after 2b1da4b went to main, because nothing closed a line flag. Over once
+        # that head is no longer the line's: it went to main, or the line was undone or replaced.
+        line = (load(os.path.join(fleet.q, "plan", "state.json"), {}) or {}).get("local_line") or {}
+        head = subject
+        if not line.get("promotions") or not str(line.get("commit", "")).startswith(head):
+            return True, "the line %s no longer stands: it went to main or was replaced" % head[:7], ""
+        return False, "", "%s -- a person's call: acknowledge it to keep the line off main, or send it (fleet-queue.py QUEUE resolve)" % flag.get("text", "")
+
     if kind == "tomain":
         # "To main for RID failed: WHY" (fleet-queue.py approve, 14 December): over once that run is on main.
         st = load(os.path.join(fleet.q, "plan", "runs", subject, "state.json"), {}) or {}

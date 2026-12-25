@@ -749,7 +749,7 @@ class Plan:
                     key="predrill:%s" % pd["day"], progress=True)
             pd["day"], pd["today"] = day, 0
         seen = set(pd["seen"])
-        for f in glob.glob(os.path.join(self.q, "results", "w*", self.home, "out", "w*", "drill-under.txt")):
+        for f in self.drill_unders():
             jid = f.split(os.sep)[-2]
             if jid in seen:
                 continue
@@ -761,6 +761,51 @@ class Plan:
                     k = l.split(" ")[0]
                     pd["by"][k] = pd["by"].get(k, 0) + 1
         pd["seen"] = pd["seen"][-5000:]
+
+    def drill_unders(self):
+        """Every results/wID/HOME/out/wID/drill-under.txt, as the glob found them, but each job's folder looked into
+        once: plan/drill-checked.json keeps the jobs already looked into, once their folder is an hour old (a fetch has
+        finished by then). The glob walked all 164,000 results a pass, 14 of its 105 seconds (25 December)."""
+        path = os.path.join(self.pd, "drill-checked.json")
+        checked = set(load(path, []) or [])
+        res = os.path.join(self.q, "results")
+        found, now = [], time.time()
+        try:
+            names = [n for n in os.listdir(res) if n.startswith("w") and n not in checked]
+        except OSError:
+            return []
+        for n in names:
+            found += glob.glob(os.path.join(res, n, self.home, "out", "w*", "drill-under.txt"))
+            try:
+                if now - os.path.getmtime(os.path.join(res, n)) > 3600:
+                    checked.add(n)
+            except OSError:
+                pass
+        save(path, sorted(checked), compact=True)
+        return found
+
+    def done_since(self, since):
+        """The done/*.json files changed since the time since, as the glob and getmtime found them, without a stat of
+        each: plan/done-old.json keeps the names already found older than a day, and a finished job's file is not
+        written again. It stat'd all 161,000 a pass, 16 of its 105 seconds (25 December)."""
+        path = os.path.join(self.pd, "done-old.json")
+        old = set(load(path, []) or [])
+        d = os.path.join(self.q, "done")
+        out, names = [], os.listdir(d)
+        old &= set(names)
+        for n in names:
+            if n in old or n.startswith(".") or not n.endswith(".json"):
+                continue
+            try:
+                m = os.path.getmtime(os.path.join(d, n))
+            except OSError:
+                continue
+            if m < since:
+                old.add(n)
+            else:
+                out.append(os.path.join(d, n))
+        save(path, sorted(old), compact=True)
+        return out
 
     def census_cmd(self, trial_text, seeds, seed0, out_id, drill=False):
         w = self.cfg["weights"]
@@ -941,7 +986,7 @@ class Plan:
         root = os.path.join(self.pd, "census-memory")
         shutil.rmtree(root, ignore_errors=True)
         os.makedirs(root)
-        mem = {}
+        mem, links = {}, {}
         for d in self.census_dirs():
             c = self.census_commit(d)
             if self.same_defaults(c) or self.one_map(d):
@@ -950,15 +995,43 @@ class Plan:
             if m:
                 mem[c] = m
                 jid = d.rstrip("/").split(os.sep)[-2]
-                os.symlink(d, os.path.join(root, "%s-%s" % (os.path.basename(d.rstrip("/")), jid)))
+                links["%s-%s" % (os.path.basename(d.rstrip("/")), jid)] = d
         out = os.path.join(self.pd, "ledger-memory.tsv")
-        older = run([sys.executable, "-I", os.path.join(self.tc, "scripts", "ledger.py"), root]).stdout.splitlines()
+        older = self.memory_rows(root, links)
         with open(out, "w") as f:
             f.write(open(ledger).read())
             f.write("".join(l + "\n" for l in older[1:]))
         save(os.path.join(self.pd, "memory.json"), mem)
         self.state["memory"] = {"commits": len(mem), "rows": max(0, len(older) - 1)}
         return out
+
+    def memory_rows(self, root, links):
+        """ledger.py's table of the census directories in links ({name: directory}), its header first.
+
+        A finished census never changes, so each row is kept in plan/ledger-memory-rows.json and
+        ledger.py reads only the directories not yet kept. On 25 December it read all 16,537 a
+        pass (and hashed each one's census binary): 25 of the pass's 105 seconds, and more with
+        every census. ledger.py sorts its rows by (stamp, host), stamp being the link's name, and
+        so does this; a directory with no row yet (no pooled.txt) is asked again next pass."""
+        path = os.path.join(self.pd, "ledger-memory-rows.json")
+        cache = load(path, {}) or {}
+        rows = cache.get("rows") or {}
+        header = cache.get("header")
+        fresh = {n: d for n, d in links.items() if (rows.get(n) or {}).get("d") != d}
+        if fresh or not header:
+            for n, d in (fresh or links).items():
+                os.symlink(d, os.path.join(root, n))
+            said = run([sys.executable, "-I", os.path.join(self.tc, "scripts", "ledger.py"), root]).stdout.splitlines()
+            if said:
+                header = said[0]
+                for line in said[1:]:
+                    f = line.split("\t")
+                    if len(f) > 1 and f[1] in links:
+                        rows[f[1]] = {"d": links[f[1]], "row": line}
+        rows = {n: r for n, r in rows.items() if n in links and r.get("d") == links[n]}
+        save(path, {"header": header, "rows": rows}, compact=True)
+        kept = sorted((r["row"] for r in rows.values()), key=lambda l: (l.split("\t")[1], l.split("\t")[0]))
+        return ([header] if header else []) + kept
 
     def memory_args(self):
         try:
@@ -8238,9 +8311,7 @@ class Plan:
     def pipeline_view(self, new_jobs=()):
         since = time.time() - 86400
         secs, last, recent = {}, {}, []
-        for f in glob.glob(os.path.join(self.q, "done", "*.json")):
-            if os.path.getmtime(f) < since:
-                continue
+        for f in self.done_since(since):
             j = load(f, {}) or {}
             recent.append(j)
             k = self.task_of(j)
@@ -9535,6 +9606,8 @@ if __name__ == "__main__":
             prof.runcall(p.plan, int(sys.argv[3]) if len(sys.argv) > 3 else 4)
             out = io.StringIO()
             pstats.Stats(prof, stream=out).sort_stats("cumulative").print_stats(45)
+            # Who calls the slow leaves: subprocesses and globs (25 December, a pass at 105 s).
+            pstats.Stats(prof, stream=out).sort_stats("cumulative").print_callers(r"subprocess.py.*\(run\)|glob.py.*\(glob\)|getmtime")
             open(os.path.join(p.pd, "profile.txt"), "w").write(out.getvalue())
         else:
             p.plan(int(sys.argv[3]) if len(sys.argv) > 3 else 4)
