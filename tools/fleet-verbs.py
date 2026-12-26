@@ -329,6 +329,18 @@ def forget(q, argv):
     sys.exit(0)
 
 
+def setup(q, argv):
+    # Settings, Setup (src/setup.rs): the getting-started list (check), and a queue made from
+    # examples/queue/ (init). tools/queue-setup.py holds both.
+    delegate(q, "queue-setup.py", argv[2:] or ["check"])
+
+
+def chess(q, argv):
+    # Parliament Chess's generation limit: `chess` says where it stands, `chess max N|+N` sets it
+    # (Paul, 26 December: "Parliament Chess should continue, perhaps 1000 generations").
+    delegate(q, "queue-setup.py", ["chess"] + argv[2:])
+
+
 def boots(q, argv):
     # After a power cut (tools/boots.py): check [--force] [--host NAME], accept NAME, show. The keeper
     # asks for a check by itself; Check now and Accept on Settings, After a cut, are these.
@@ -360,4 +372,4 @@ def hearth(q, argv):
     sys.exit(r.returncode)
 
 
-VERBS = {"hearth": hearth, "boots": boots, "nets": nets, "growth": growth, "recordings": recordings, "bridge": bridge, "montage": montage, "videos": videos, "crucible": crucible, "forget": forget, "lineage": lineage}
+VERBS = {"setup": setup, "chess": chess, "hearth": hearth, "boots": boots, "nets": nets, "growth": growth, "recordings": recordings, "bridge": bridge, "montage": montage, "videos": videos, "crucible": crucible, "forget": forget, "lineage": lineage}

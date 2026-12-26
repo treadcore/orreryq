@@ -110,6 +110,7 @@ pub const MENU: &[(&str, &str, &str, Cmd)] = &[
     ("View", "Fleet: Orchestrate", "", Cmd::Page(View::Fleet, 0)),
     ("View", "Fleet: Chat", "", Cmd::Page(View::Chat, 0)),
     ("View", "-", "", Cmd::Separator),
+    ("View", "Settings: Setup", "", Cmd::Page(View::Settings, 22)),
     ("View", "Settings: Keeper", "", Cmd::Page(View::Settings, 6)),
     ("View", "Settings: After a cut", "", Cmd::Page(View::Settings, 19)),
     ("View", "Settings: Long run", "", Cmd::Page(View::Settings, 9)),
@@ -183,6 +184,7 @@ pub const MENU: &[(&str, &str, &str, Cmd)] = &[
     // ---- the documents
     ("Help", "The Double Report: the Whole Line, and the Guide", "", Cmd::Doc("docs/double-lab-report.html")),
     ("Help", "Orrery User Guide", "", Cmd::Doc("docs/user-guide.html")),
+    ("Help", "Getting Started", "", Cmd::Doc("docs/getting-started.md")),
     ("Help", "Fleet Training", "", Cmd::Doc("docs/fleet-train.md")),
     ("Help", "Mac Applications (lab report)", "", Cmd::Doc("docs/mac-app-lab-report.md")),
     ("Help", "From Cargo to AppKit (lab report)", "", Cmd::Doc("docs/appkit-gui-lab-report.md")),

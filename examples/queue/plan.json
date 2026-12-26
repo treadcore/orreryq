@@ -1,0 +1,13 @@
+{
+ "note": "What treadcore trains: the census settings, the seeds, where promotions go. Made from examples/queue/plan.json; the settings are the grove fleet's of December 2026. Described in docs/getting-started.md, section 4.",
+ "project": "{{TREADCORE}}",
+ "commit": "origin/main",
+ "census_host": "mac",
+ "history": "build/ledger/fleet.tsv",
+ "weights": {"seeds": 150, "secs": 900, "map": "all", "seed0": 20000000, "held_seeds": 400, "held_seed0": 60000000, "promote_every_min": 75},
+ "push": {"remote": "origin", "branch": "main"},
+ "crucible": {"gens": 100, "pop": 2048, "eps": 256, "yard": 10, "hybrid": true, "world": true, "forest": true, "task_p": 0.5,
+              "gauntlet_runs": 256, "nav": true, "near": true, "far": 0.5},
+ "rotation": false,
+ "models": false
+}

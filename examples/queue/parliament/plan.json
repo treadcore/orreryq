@@ -1,0 +1,17 @@
+{
+ "about": "Parliament Chess net generations: labeled on PHP lanes, trained on a CUDA lane, played against the champion on PHP lanes. A generation is elected only if it scores z > 2 against the champion and holds at least one election in its gauntlet. Until a generation is elected, 'champion' means the hand-written Medium player. Made from examples/queue/parliament/plan.json; the generation is the grove fleet's of December 2026 (g243).",
+ "throttle": {"queued": 8},
+ "priority": "high",
+ "continue": {"max": 40},
+ "git": {"commit": false, "push": false, "branch": "main"},
+ "generations": [
+  {
+   "name": "g001",
+   "label": {"jobs": 30, "games": 8, "workers": 8, "depth": 4, "player": "champion", "every": 3, "book": false, "engine": "rust"},
+   "train": {"needs": "gpu", "epochs": 16, "mode": "residual", "lam": 0.1, "warm": true, "h1": 160, "h2": 40, "window": 3, "reinforce": 0.1,
+             "cookies": {"writ": 50, "promo": 60, "weight": 2, "decay": 0.6}},
+   "gauntlet": {"jobs": 25, "games": 1, "workers": 8, "challenger": "medium+net2", "champion": "champion"},
+   "bar": {"z": 2, "elections": 1}
+  }
+ ]
+}

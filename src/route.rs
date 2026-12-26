@@ -99,6 +99,9 @@ pub const PAGES: &[Page] = &[
     p(Chapter::Watch, "Sessions", View::Sessions, 0),
     p(Chapter::Fleet, "Orchestrate", View::Fleet, 0),
     p(Chapter::Fleet, "Chat", View::Chat, 0),
+    // First in Settings (26 December): the getting-started list and the settings changed by hand, which
+    // reads with no queue at all (setup.rs).
+    p(Chapter::Settings, "Setup", View::Settings, 22),
     p(Chapter::Settings, "Keeper", View::Settings, 6),
     p(Chapter::Settings, "After a cut", View::Settings, 19),
     p(Chapter::Settings, "Long run", View::Settings, 9),

@@ -1,0 +1,31 @@
+{
+ "note": "Who works, and how the keeper runs. Made from examples/queue/config.json by tools/queue-setup.py init; the words in double braces are filled in for this computer. Every key is described in docs/getting-started.md, section 3.",
+ "hosts": [
+  {"name": "mac", "target": "-", "caps": ["cpu", "php"], "nice": 19}
+ ],
+ "bench": [
+  {"name": "worker-1", "target": "user@worker-1", "caps": ["cpu", "php"], "nice": 10,
+   "poweroff": "sudo -n /usr/bin/systemctl poweroff", "reboot": "sudo -n /usr/bin/systemctl reboot", "paused": true},
+  {"name": "worker-2", "target": "user@worker-2", "caps": ["cpu", "gpu", "php"], "nice": 10, "paused": true},
+  {"name": "worker-2-cuda", "target": "user@worker-2", "caps": ["cuda"], "nice": 10, "lane_of": "worker-2", "paused": true}
+ ],
+ "aliases": {"{{HOSTNAME}}": "mac"},
+ "planner": "python3 -I {{ORRERY}}/tools/plans/multi.py {{QUEUE}}",
+ "planners": [
+  {"name": "treadcore", "cmd": "python3 -I {{ORRERY}}/tools/plans/treadcore.py {{QUEUE}}"},
+  {"name": "parliament-chess", "cmd": "{{PHP}} {{CHESS}}/bin/orrery-gen.php {{QUEUE}}"}
+ ],
+ "projects": {
+  "treadcore": {"caps": "cpu"},
+  "crucible": {"caps": "cuda", "kinds": ["crucible"]},
+  "parliament-chess": {"caps": "php", "kinds": ["pc-prep", "pc-label", "pc-train", "pc-gauntlet"]}
+ },
+ "low_water": 7,
+ "poll_s": 10,
+ "sync_s": 300,
+ "auto": false,
+ "rotation": false,
+ "auto_restart": false,
+ "keep": ["fleet/q-{{NAME}}/crucible*/island.state"],
+ "paused_projects": []
+}

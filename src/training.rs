@@ -391,6 +391,8 @@ pub struct Model {
     pub thermal: Option<json::Value>,
     /// boots.py's record (QUEUE/plan/boots.json): the last cut and each machine's boot (boots.rs).
     pub boots: Option<json::Value>,
+    /// queue-setup.py's check: the getting-started list and the hand settings (setup.rs).
+    pub setup: Option<json::Value>,
     /// tools/recordings.py's list, with the last seed read (recordings.rs).
     pub recordings: Option<json::Value>,
     /// tools/montage.py's state and the films in the archive (montage.rs).
@@ -687,6 +689,7 @@ impl Model {
         m.dashboard = v.get("dashboard").cloned();
         m.thermal = v.get("thermal").cloned().filter(|b| !matches!(b, json::Value::Null));
         m.boots = v.get("boots").cloned().filter(|b| !matches!(b, json::Value::Null));
+        m.setup = v.get("setup").cloned().filter(|b| !matches!(b, json::Value::Null));
         m.recordings = v.get("recordings").cloned();
         m.montage = v.get("montage").cloned();
         m.videos = v.get("videos").cloned();
@@ -798,7 +801,8 @@ fn bar(ui: &mut Ui, r: Rect, frac: f64, c: Rgb) {
 /// (page number, name, what it shows). Candidates came after the rest and
 /// keeps the number 5, so ORRERY_FRAME_PAGE and a saved page mean what they
 /// meant. Personas (10), Ranges (11) and Gauntlet (12) came on 2 November.
-const PAGES: [(usize, &str, &str); 22] = [
+const PAGES: [(usize, &str, &str); 23] = [
+    (22, "Setup", "getting started: each step of a working queue, done or not, and what to do; Parliament Chess's limit and the keeper's switches"),
     (21, "Dashboard", "what wants a hand: a machine to switch off or on, a flag to read; and the last 24 hours, a strip a machine"),
     (20, "Lineage", "every project's generations drawn the same way: the timeline of verdicts, the colour chart of what changed, the net and its activations, the games on a board, the known tree, the films"),
     (19, "After a cut", "after a power cut: when the fleet went quiet and came back, each machine's boot against the one before, the islands' saves, the jobs it cut"),
@@ -865,6 +869,7 @@ pub fn draw(ui: &mut Ui, m: &Model, st: &mut State, view: nav::View) -> Option<n
                 // What wants a hand: the heat hold's asks and the flags to read (dashboard.rs).
                 "Dashboard" if crate::dashboard::wanting(m.dashboard.as_ref()) > 0 => (format!("Dashboard {}", crate::dashboard::wanting(m.dashboard.as_ref())), Some(t.warn)),
                 "Candidates" if found > 0 => (format!("Candidates {}", found), Some(t.up)),
+                "Setup" => (name.to_string(), match crate::setup::level(m.setup.as_ref()) { 2 => Some(t.alarm), 1 => Some(t.warn), _ => None }),
                 "After a cut" => (name.to_string(), match m.boots.as_ref().map(crate::boots::level).unwrap_or(0) { 2 => Some(t.alarm), 1 => Some(t.warn), _ => None }),
                 "Keeper" if worst == 2 => (name.to_string(), Some(t.alarm)),
                 "Keeper" if worst == 1 => (name.to_string(), Some(t.warn)),
@@ -1033,6 +1038,10 @@ fn draw_unqueued(ui: &mut Ui, page: Rect, m: &Model, st: &mut State) {
         19 => {
             let (operator, said) = (st.operator, st.said.clone());
             crate::boots::draw(ui, page, m.boots.as_ref(), operator, &said, &mut st.ctl)
+        }
+        22 => {
+            let (operator, said) = (st.operator, st.said.clone());
+            crate::setup::draw(ui, page, m.setup.as_ref(), operator, &said, &mut st.ctl)
         }
         3 => {
             if let Some(i) = draw_net(ui, page, m) {

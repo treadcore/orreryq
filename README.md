@@ -19,6 +19,7 @@ reads both.**
 The program is still called `orrery`. Orreryq is the project, its site and its
 repository.
 
+- [Getting started](docs/getting-started.md): a queue from the examples in seven steps, with Settings → Setup in the console
 - [A guide to Orreryq](#a-guide-to-orreryq): the idea, the pieces, the two roads into the game, a day of it, the words
 - [What you see](#what-you-see): the console, a picture a page
 - [What it makes](#what-it-makes): every new generation on film, a card beside every net, a lab report a question

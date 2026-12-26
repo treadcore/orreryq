@@ -159,6 +159,8 @@ QUEUE_WHY = ""
 def queue():
     global QUEUE_WHY
     if not QDIR or not os.path.exists(os.path.join(QDIR, "config.json")):
+        if QDIR:
+            QUEUE_WHY = "%s has no config.json yet: Settings, Setup makes the queue from the examples" % QDIR
         return None
     t0 = time.time()
     try:
@@ -404,6 +406,21 @@ def boots():
         return None
 
 
+def setup():
+    """Settings, Setup (src/setup.rs): the getting-started list, read from files only (tools/queue-setup.py
+    check, about a fifth of a second). Asked when there is no queue yet too: it says how to make one."""
+    if not QDIR:
+        return None
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("queue_setup", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "queue-setup.py"))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        return m.check(os.path.abspath(QDIR))
+    except Exception as e:
+        return {"error": "queue-setup.py check: %s" % e}
+
+
 def load_json(p):
     try:
         with open(p) as f:
@@ -447,8 +464,8 @@ def generations():
     """Results, Generations: the numbers of the lab report Outgrowing Yourself, live (tools/report/
     outgrowing.py --view writes plan/generations.json). Reading the coordinator's push history takes a few
     seconds, so the view hands over what is there and asks for a fresh copy in the background when it is
-    ten minutes old; the page says when it was read."""
-    if not QDIR:
+    ten minutes old; the page says when it was read. A queue not made yet has none, and asks for none."""
+    if not QDIR or not os.path.isdir(os.path.join(QDIR, "plan")):
         return None
     p = os.path.join(QDIR, "plan", "generations.json")
     doc = load_json(p)
@@ -468,8 +485,9 @@ def lineage():
     """Results, Lineage: where the projects' lineage documents are and how old (tools/report/lineage.py
     writes QUEUE/plan/lineage/PROJECT.json; the page reads the files itself, each tens of thousands of
     numbers, so this hands over only the folder and the ages). A document missing or ten minutes old is
-    asked for again in the background, at most once in five minutes, as generations() asks for its own."""
-    if not QDIR:
+    asked for again in the background, at most once in five minutes, as generations() asks for its own.
+    Nothing is asked for a queue not made yet (Settings, Setup makes it): the folder is not this view's to make."""
+    if not QDIR or not os.path.isdir(os.path.join(QDIR, "queue")):
         return None
     d = os.path.join(QDIR, "plan", "lineage")
     ages = {}
@@ -738,6 +756,6 @@ if __name__ == "__main__":
     qd = queue()
     doc = {"fleet": FLEET, "queue": qd, "queue_why": QUEUE_WHY, "project": "treadcore", "at": time.strftime("%H:%M:%S"),
            "machines": machines(run, qd), "run": run, "loop": loop(), "net": net(), "algorhythm": algorhythm(), "analysis": analysis(), "long_run": long_run(), "quality": quality(),
-           "ranges": ranges(), "personas": personas(), "gauntlet": gauntlet(), "nets": nets(), "growth": growth(), "dashboard": dashboard(qd), "thermal": thermal(), "recordings": recordings(), "montage": montage(), "videos": videos(), "generations": generations(), "lineage": lineage(), "bridge": bridge(), "boots": boots(),
+           "ranges": ranges(), "personas": personas(), "gauntlet": gauntlet(), "nets": nets(), "growth": growth(), "dashboard": dashboard(qd), "thermal": thermal(), "recordings": recordings(), "montage": montage(), "videos": videos(), "generations": generations(), "lineage": lineage(), "bridge": bridge(), "boots": boots(), "setup": setup(),
            "held": (lambda p: (lambda t: json.loads(t) if t.strip() else {})(read(p)))(os.path.join(QDIR, "hold.json")) if QDIR else {}}
     print(json.dumps(doc))

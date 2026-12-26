@@ -73,6 +73,8 @@ treadcore keeps only the work itself: how one census plays
 
 ### 1. The standing queue, grove
 
+> **A new queue:** [getting-started.md](getting-started.md) makes one from `examples/queue/` (`tools/queue-setup.py QUEUE init`) and describes every key of today's files; the two below are as they were in October.
+
 `~/code/treadcore/build/queue/grove/` is the fleet's queue. It holds two
 files.
 
