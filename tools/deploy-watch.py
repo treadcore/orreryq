@@ -40,10 +40,17 @@ def watch(q, since=SINCE):
     say = lambda level, name, words, **more: out.append(dict({"level": level, "name": name, "words": words}, **more))
     st = load(os.path.join(q, "plan", "state.json"), {})
     now = time.time()
+    # ONLY THE EVENTS A CHECK READS (25 December): all 391,000 since 13 November were parsed, and their times
+    # converted 162,000 times, 14 of a planner pass's seconds with check 10 below. A "done" is read only from
+    # the last hour, the one check that asks for it, and times are compared as the strings they are.
+    hour = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(now - 3600))
+    wanted = ('"event": "planned"', '"event": "planner failed"', '"event": "failed"')
     events = []
     with open(os.path.join(q, "events.jsonl")) as f:
         for line in f:
             if line[7:26] < since:  # {"t": "2026-..." : the stamp begins at the eighth character
+                continue
+            if not any(w in line for w in wanted) and not ('"event": "done"' in line and line[7:26] >= hour):
                 continue
             try:
                 events.append(json.loads(line))
@@ -52,7 +59,8 @@ def watch(q, since=SINCE):
     # 1. the planner's passes: how long, how far apart, any failed
     plans = [e for e in events if e["event"] == "planned"]
     fails = [e for e in events if e["event"] == "planner failed"]
-    recent = [e for e in plans if now - ep(e["t"]) < 1800]
+    half = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(now - 1800))
+    recent = [e for e in plans if e["t"][:19] > half]
     gaps = [ep(b["t"]) - ep(a["t"]) for a, b in zip(recent, recent[1:])]
     if fails:
         say("BAD", "planner", "%d pass(es) failed since %s; the last at %s" % (len(fails), since[11:16], fails[-1]["t"][11:16]))
@@ -138,13 +146,19 @@ def watch(q, since=SINCE):
         ", ".join("%d %s run(s) by %s" % (v, k[0], k[1]) for k, v in again.items()) + (" %d anchor read(s)" % anchors if anchors else "") if again or anchors else "no rotation run, no clone round, no anchor read"))
     # 10. the split, read
     titles = collections.Counter()
-    for d in ("queue", "done"):
-        for f in glob.glob(os.path.join(q, d, "*-w*.json")):
-            if os.path.getmtime(f) >= ep(since):
-                t = (load(f, {}) or {}).get("title", "")
-                m = re.search(r"smooth_(turret|stance|supply|rung)", t)
-                if m:
-                    titles[(m.group(1), d)] += 1
+    # The finished ones' titles from the planner's plan/done-titles.json ({file: [id, title]}), kept pass by pass,
+    # where each of 27,000 files was opened (25 December); a part's trial was first asked on 13 November, so no
+    # older title names one. The queue's few are read as before.
+    asked = [(f, "queue") for f in glob.glob(os.path.join(q, "queue", "*-w*.json")) if os.path.getmtime(f) >= ep(since)]
+    named = load(os.path.join(q, "plan", "done-titles.json"), None)
+    if named is None:
+        asked += [(f, "done") for f in glob.glob(os.path.join(q, "done", "*-w*.json")) if os.path.getmtime(f) >= ep(since)]
+    every = [((load(f, {}) or {}).get("title", ""), d) for f, d in asked]
+    every += [(v[1], "done") for n, v in (named or {}).items() if "-w" in n and isinstance(v, list) and len(v) > 1]
+    for t, d in every:
+        m = re.search(r"smooth_(turret|stance|supply|rung)", t or "")
+        if m:
+            titles[(m.group(1), d)] += 1
     parts = sorted({k[0] for k in titles})
     say("ok" if len(parts) == 4 else "LOOK", "w_smooth's parts", ("asked: %s (%d read)" % (", ".join(parts), sum(v for k, v in titles.items() if k[1] == "done")) if parts else "no trial of a part asked yet: the A/B trials reach them in their turn"))
     # 12. the cards' ladder: what the game refused, the one to beat, which islands send no migrants
@@ -166,7 +180,7 @@ def watch(q, since=SINCE):
             moved += re.findall(r"^(?:family|gauntlet) (\S+): .* its floor moves to ([\d.]+)$", open(f, errors="replace").read(), re.M)
     say("LOOK" if moved else "ok", "floors", "%d floor(s) moved down by a small drop since %s%s" % (len(moved), since[11:16], ": " + ", ".join("%s to %s" % m for m in moved[-4:]) if moved else ""))
     # 11. the fleet's pace: census jobs finished in the last hour
-    last_h = len([e for e in events if e["event"] == "done" and e.get("kind") in ("weights", "census") and now - ep(e["t"]) < 3600])
+    last_h = len([e for e in events if e["event"] == "done" and e.get("kind") in ("weights", "census") and e["t"][:19] > hour])
     say("ok" if last_h else "BAD", "pace", "%d census jobs finished in the last hour (each is larger than before: a first read is %s seeds)" % (last_h, want))
     return {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "since": since, "checks": out,
             "worst": "BAD" if any(c["level"] == "BAD" for c in out) else "LOOK" if any(c["level"] == "LOOK" for c in out) else "ok"}

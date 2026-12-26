@@ -413,13 +413,19 @@ class Plan:
     def weights_rs(self, commit):
         # Asked 300 times a pass, a git process each (8 November): a commit named by its hash, short
         # (run.env's seven) or whole, has one blob; a branch's name moves and is asked each time.
+        # AND FROM PASS TO PASS (25 December): _BLOBS is one process's, and each pass is a new process, so 85
+        # were still asked a pass; plan/state.json's "blobs" keeps them, as "games" keeps game_at's.
         whole = isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{7,40}", commit)
+        kept = self.state.setdefault("blobs", {}) if whole else {}
         if whole and commit in _BLOBS:
             return _BLOBS[commit]
+        if commit in kept:
+            _BLOBS[commit] = kept[commit]
+            return kept[commit]
         r = run(["git", "-C", self.tc, "rev-parse", "%s:source/treadcore-brain/src/weights.rs" % commit])
         blob = r.stdout.strip() if r.returncode == 0 else ""
         if whole and r.returncode == 0:
-            _BLOBS[commit] = blob
+            _BLOBS[commit] = kept[commit] = blob
         return blob
 
     def defaults_at(self, commit):
@@ -1089,7 +1095,10 @@ class Plan:
         # score is no evidence about the new one, as a read of the old game is not.
         sv = run(["git", "-C", self.tc, "show", "%s:source/treadcore-brain/SCORE_VERSION" % commit])
         out = game + ("+score%s" % sv.stdout.strip() if sv.returncode == 0 and sv.stdout.strip() else "")
-        if commit and re.fullmatch(r"[0-9a-f]{7,40}", commit) and r.returncode == 0:
+        # A commit from before GAME_VERSION was written is known, and the file not in it, for good: 25 such were
+        # asked twice a pass (25 December). git says so in those words; an unknown commit is asked again.
+        absent = "exists on disk, but not in" in r.stderr or "does not exist in" in r.stderr
+        if commit and re.fullmatch(r"[0-9a-f]{7,40}", commit) and (r.returncode == 0 or absent):
             games[commit] = out
         return out
 
@@ -2258,23 +2267,29 @@ class Plan:
         today's defaults: reading (a read of it queued or running), read on
         (its stage says more), passed, or dropped. Its reads are its own
         census and the jobs titled "read on N of TRIAL"."""
-        title, inflight = {}, set()
-        for i, t in self.done_titles().items():
-            m = re.match(r"read on \d+ of (w\d+)", t)
-            if m:
-                title[i] = m.group(1)
-        for f in glob.glob(os.path.join(self.q, "queue", "*.json")) + glob.glob(os.path.join(self.q, "running", "*", "*.json")):
-            j = load(f, {})
-            m = re.match(r"read on \d+ of (w\d+)", j.get("title", ""))
-            if m or re.match(r"w\d+$", j.get("id", "")):
-                inflight.add(m.group(1) if m else j["id"])
-        reads = {}
-        for d in self.census_dirs():
-            jid = d.rstrip("/").split(os.sep)[-2]
-            if re.match(r"w\d+$", jid):
-                reads.setdefault(jid, []).insert(0, d)
-            elif jid in title:
-                reads.setdefault(title[jid], []).append(d)
+        # THE READS ARE GATHERED ONCE A PASS (25 December): asked eight times a pass, each matched all
+        # 161,000 finished titles and sorted every census again, 8 of the pass's 54 seconds. What is
+        # done, queued and fetched does not move within a pass; the statuses below are worked out each time.
+        if self.__dict__.get("_seq_reads") is None:
+            title, inflight = {}, set()
+            for i, t in self.done_titles().items():
+                m = re.match(r"read on \d+ of (w\d+)", t)
+                if m:
+                    title[i] = m.group(1)
+            for f in glob.glob(os.path.join(self.q, "queue", "*.json")) + glob.glob(os.path.join(self.q, "running", "*", "*.json")):
+                j = load(f, {})
+                m = re.match(r"read on \d+ of (w\d+)", j.get("title", ""))
+                if m or re.match(r"w\d+$", j.get("id", "")):
+                    inflight.add(m.group(1) if m else j["id"])
+            reads = {}
+            for d in self.census_dirs():
+                jid = d.rstrip("/").split(os.sep)[-2]
+                if re.match(r"w\d+$", jid):
+                    reads.setdefault(jid, []).insert(0, d)
+                elif jid in title:
+                    reads.setdefault(title[jid], []).append(d)
+            self._seq_reads = (reads, inflight, {})
+        reads, inflight, texts = self._seq_reads
         base = self.cfg["weights"]["seeds"]
         out = {}
         for jid, ds in reads.items():
@@ -2301,7 +2316,9 @@ class Plan:
                 status = "dropped"
             else:
                 status = "read on"
-            text = open(os.path.join(ds[0], "trial.weights")).read()
+            if ds[0] not in texts:
+                texts[ds[0]] = open(os.path.join(ds[0], "trial.weights")).read()
+            text = texts[ds[0]]
             if self.model_stale(text):
                 continue
             out[jid] = {"status": status, "d": d, "se": se, "seeds": n, "z": z, "stage": stage, "text": text}
@@ -2668,8 +2685,16 @@ class Plan:
 
     def held_pairs(self):
         """Each trial's held-out reads: {trial: [census dir, ...]}, from the jobs' titles."""
-        title = {}
-        for i, t in list(self.done_titles().items()) + list(self.state.get("held_merged", {}).items()):
+        # The finished titles matched once a pass (25 December: nine calls, each over 161,000 titles, 7 s);
+        # held_merged, which a pass can add to, each time.
+        if self.__dict__.get("_held_titles") is None:
+            self._held_titles = {}
+            for i, t in self.done_titles().items():
+                m = re.match(r"held-out read \d of (w\d+)", t)
+                if m:
+                    self._held_titles[i] = m.group(1)
+        title = dict(self._held_titles)
+        for i, t in self.state.get("held_merged", {}).items():
             m = re.match(r"held-out read \d of (w\d+)", t)
             if m:
                 title[i] = m.group(1)
@@ -9607,7 +9632,7 @@ if __name__ == "__main__":
             out = io.StringIO()
             pstats.Stats(prof, stream=out).sort_stats("cumulative").print_stats(45)
             # Who calls the slow leaves: subprocesses and globs (25 December, a pass at 105 s).
-            pstats.Stats(prof, stream=out).sort_stats("cumulative").print_callers(r"subprocess.py.*\(run\)|glob.py.*\(glob\)|getmtime")
+            pstats.Stats(prof, stream=out).sort_stats("cumulative").print_callers(r"subprocess.py.*\(run\)|treadcore.py:\d+\(run\)|glob.py.*\(glob\)|getmtime")
             open(os.path.join(p.pd, "profile.txt"), "w").write(out.getvalue())
         else:
             p.plan(int(sys.argv[3]) if len(sys.argv) > 3 else 4)
