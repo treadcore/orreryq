@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""rest-check.py [TOOLS] -- a machine rested by the heat hold strands nothing, nor does a paused machine's own build; a person's pause still strands the rest.
+"""rest-check.py [TOOLS] -- a machine rested by the heat hold strands nothing, nor does a paused machine's own build, nor a pause of two minutes; a person's pause still strands the rest.
 
     python3 -I tools/rest-check.py          the tools beside this file
     python3 -I tools/rest-check.py DIR      fleet-queue.py of another folder
@@ -34,7 +34,9 @@ CFG = {"hosts": [{"name": "here", "target": "u@here.invalid", "caps": ["cpu"]},
                  {"name": "warm-cuda", "target": "u@warm.invalid", "caps": ["cuda"], "lane_of": "warm", "paused": True},
                  {"name": "hand-cuda", "target": "u@hand.invalid", "caps": ["cuda"], "lane_of": "hand", "paused": True}],
        "bench": [{"name": "box", "target": "u@box.invalid", "caps": ["cpu"]},
-                 {"name": "box-cuda", "target": "u@box.invalid", "caps": ["cuda"], "lane_of": "box"}]}
+                 {"name": "box-cuda", "target": "u@box.invalid", "caps": ["cuda"], "lane_of": "box"}],
+       # The claims below are about what is flagged, so at once; the grace has its own claims at the end.
+       "stranded_grace_s": 0}
 w("config.json", CFG)
 n = [0]
 
@@ -139,6 +141,41 @@ claim("a paused machine's own build raises no flag, and one standing before is c
       "prep-nap-1" not in standing() and "own build waits for its Resume" in flags()["prep-nap-1"][0]["ack"]["by"])
 claim("it stays queued and pinned to its machine", any(json.load(open(f))["needs"] == "host:nap" for f in glob.glob(os.path.join(d, "queue", "*prep-nap-1.json"))))
 claim("a build for a machine that is not in the queue at all is still flagged", "prep-gone-1" in standing())
+# 25 December: a job is stranded after two minutes, not at once. The hold's pause of a machine's first lane pauses
+# its card's lane for two seconds, and the hold writes its `held` after it pauses: forty flags in four days, each
+# closed by the keeper within seconds.
+cfg4 = json.loads(json.dumps(cfg3))
+cfg4.pop("stranded_grace_s")
+cfg4["hosts"].append({"name": "blip-cuda", "target": "u@blip.invalid", "caps": ["cuda"], "lane_of": "blip", "paused": True})
+w("config.json", cfg4)
+job("x-blip-1", "blip-cuda")
+
+
+def seen_now():
+    try:
+        return json.load(open(os.path.join(d, "stranded-seen.json")))
+    except (OSError, ValueError):
+        return {}
+
+
+pass_()
+seen = seen_now()
+claim("a segment whose lane has just been paused is not flagged, and when it was first seen so is kept",
+      "x-blip-1" not in flags() and abs(seen.get("x-blip-1", 0) - time.time()) < 60)
+pass_()
+claim("nor at the next beat, inside the two minutes", "x-blip-1" not in flags())
+cfg4["hosts"][-1].pop("paused")
+w("config.json", cfg4)
+pass_()
+claim("the lane is back within them: no flag was ever raised, and the job is forgotten",
+      "x-blip-1" not in flags() and "x-blip-1" not in seen_now())
+cfg4["hosts"][-1]["paused"] = True
+w("config.json", cfg4)
+pass_()
+w("stranded-seen.json", dict(seen_now(), **{"x-blip-1": time.time() - 121}))
+pass_()
+claim("paused again and still waiting past two minutes: it is flagged, as a person's pause always was", "x-blip-1" in standing())
+claim("and the jobs flagged before the grace was set are not flagged twice", len(flags()["x-hand-1"]) == 1)
 shutil.rmtree(d, ignore_errors=True)
 bad = claims.count(False)
 print("%d claims, %s" % (len(claims), "all true" if not bad else "%d FALSE" % bad))

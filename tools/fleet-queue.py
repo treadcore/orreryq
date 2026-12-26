@@ -898,6 +898,13 @@ def stays(cfg, j):
 
 
 HOLD_FRESH_S = 1800
+# A JOB IS STRANDED AFTER TWO MINUTES, NOT AT ONCE (25 December). Of the 55 flags raised from 22 to 25
+# December, 40 were stranded flags the keeper closed itself within seconds: the hold pausing a machine's first
+# lane pauses its card's lane with it for the two seconds before it puts that back (carry()), and the hold
+# writes its `held` after the pause, at the end of its look. Each raised five flags for boburner's segments.
+# A job is flagged once it has waited on a paused or absent machine this long (config "stranded_grace_s");
+# its first sight is kept in QUEUE/stranded-seen.json, as `machine X pause` runs this in a process of its own.
+STRANDED_GRACE_S = 120
 
 
 def hold_rests(q, cfg):
@@ -974,6 +981,14 @@ def rehome(q, cfg):
                                          for l in lanes_of(cfg, h["name"])}
     moved = 0
     stranded, rested, own = set(), set(), set()
+    grace = cfg.get("stranded_grace_s", STRANDED_GRACE_S)
+    seen_p = q.p("stranded-seen.json")
+    try:
+        seen = json.load(open(seen_p))
+    except (OSError, ValueError):
+        seen = {}
+    seen = seen if isinstance(seen, dict) else {}
+    was, t = dict(seen), now()
     for j in q.jobs_in("queue"):
         need = j.get("needs", "cpu")
         if not need.startswith("host:") or need[5:] in active:
@@ -1000,6 +1015,8 @@ def rehome(q, cfg):
             own.add(j["id"])
         else:
             stranded.add(j["id"])
+            if t - seen.setdefault(j["id"], t) < grace:
+                continue
             is_ = "paused" if any(h["name"] == host for h in cfg["hosts"]) else "not in the queue"
             why = stays(cfg, j)
             if why:
@@ -1009,6 +1026,15 @@ def rehome(q, cfg):
                 text = "%s waits for %s, which is %s: Resume or Add it on the Queue's Fleet page; acknowledge this to let any machine take it; or cancel the job" % (
                     j["id"], host, is_)
             q.notice("stranded", text, key="stranded:" + j["id"], again=True)
+    seen = {k: v for k, v in seen.items() if k in stranded}
+    if seen != was:
+        try:
+            tmp = "%s.%d.tmp" % (seen_p, os.getpid())
+            with open(tmp, "w") as f:
+                json.dump(seen, f)
+            os.replace(tmp, seen_p)
+        except OSError:
+            pass
     # A stranded flag answers itself once the job is no longer stranded (its machine is back, it
     # moved, it ran, or it was cancelled): a flag that outlives its cause is what Paul saw on 3
     # November after Add, Resume and Stop, and it said nothing true any more.
