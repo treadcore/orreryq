@@ -775,7 +775,7 @@ class Plan:
         path = os.path.join(self.pd, "drill-checked.json")
         checked = set(load(path, []) or [])
         res = os.path.join(self.q, "results")
-        found, now = [], time.time()
+        found, now, had = [], time.time(), len(checked)
         try:
             names = [n for n in os.listdir(res) if n.startswith("w") and n not in checked]
         except OSError:
@@ -787,7 +787,8 @@ class Plan:
                     checked.add(n)
             except OSError:
                 pass
-        save(path, sorted(checked), compact=True)
+        if len(checked) != had:
+            save(path, sorted(checked), compact=True)
         return found
 
     def done_since(self, since):
@@ -798,7 +799,9 @@ class Plan:
         old = set(load(path, []) or [])
         d = os.path.join(self.q, "done")
         out, names = [], os.listdir(d)
+        before = len(old)
         old &= set(names)
+        gone = len(old) != before
         for n in names:
             if n in old or n.startswith(".") or not n.endswith(".json"):
                 continue
@@ -808,9 +811,11 @@ class Plan:
                 continue
             if m < since:
                 old.add(n)
+                gone = True
             else:
                 out.append(os.path.join(d, n))
-        save(path, sorted(old), compact=True)
+        if gone:   # 5 MB, written only when a name came or went
+            save(path, sorted(old), compact=True)
         return out
 
     def census_cmd(self, trial_text, seeds, seed0, out_id, drill=False):
@@ -1034,8 +1039,11 @@ class Plan:
                     f = line.split("\t")
                     if len(f) > 1 and f[1] in links:
                         rows[f[1]] = {"d": links[f[1]], "row": line}
+        kept_n = len(rows)
         rows = {n: r for n, r in rows.items() if n in links and r.get("d") == links[n]}
-        save(path, {"header": header, "rows": rows}, compact=True)
+        # Written only when it changed: 10 MB a pass otherwise, for nothing (25 December).
+        if fresh or not cache.get("header") or len(rows) != kept_n:
+            save(path, {"header": header, "rows": rows}, compact=True)
         kept = sorted((r["row"] for r in rows.values()), key=lambda l: (l.split("\t")[1], l.split("\t")[0]))
         return ([header] if header else []) + kept
 
