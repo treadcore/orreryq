@@ -46,6 +46,8 @@ THE PURGE. `purge` LISTS; `purge --do` REMOVES. Three things go, and only these:
         stays, so the terrain, the temperament matrix and the planner read exactly what they did.
 THE NIGHTLY PACK. `pack-logs` is the purge's third item alone, done without a press: the game logs of
 finished census reads past PACK_KEEP_DAYS (1; tuning.json pack_keep_days), packed and proved as above.
+Since 28 December it takes the second item too, the machines' out directories already fetched and past
+the same keep, so they no longer gather until a flag (tuning.json pack_outs, 1; 0 for the logs alone).
 The planner's chores begin it once a night (Paul, 6 November, of 17.65 GB of game logs in a 20.6 GB
 queue: "the queue is too big ... is it all needed right now?"; then "Pack all but 1 day" and "Nightly,
 by the keeper"). Nothing reads a game log past a day: the ledger, the terrain, the temperament and the
@@ -939,7 +941,13 @@ def main(a):
         keep = int(tuning(q, "pack_keep_days", PACK_KEEP_DAYS))
         if "--keep-days" in rest:
             keep = int(rest[rest.index("--keep-days") + 1])
-        purge(q, max(1, keep), True, kinds={"logs"}, by="the nightly pack: game logs past %d day%s" % (max(1, keep), "" if keep <= 1 else "s"))
+        # The machines' outputs go the same night (Paul, 28 December, of 114 GB of them on 17 machines,
+        # 33 on macmini over its limit: "we need to stop collecting these unnecessary by default"). The
+        # purge's own test stands: a finished job's, past the keep, its results already on the Mac.
+        # tuning.json `pack_outs`: 0 leaves them to the Purge button, as before.
+        kinds = {"logs", "outs"} if int(tuning(q, "pack_outs", 1)) else {"logs"}
+        purge(q, max(1, keep), True, kinds=kinds, by="the nightly pack: game logs%s past %d day%s" % (
+            " and the machines' fetched outputs" if "outs" in kinds else "", max(1, keep), "" if keep <= 1 else "s"))
     elif cmd == "prune-builds":
         # The planner's, each time main moves: old commit builds alone, no press.
         purge(q, int(tuning(q, "purge_keep_days", KEEP_DAYS)), True, kinds={"builds"}, by="main moved: builds pruned")

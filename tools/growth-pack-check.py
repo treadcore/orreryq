@@ -159,6 +159,28 @@ claim("every log not listed is still in its place", len(left) == 15)
 plan2 = g.plan_purge(q, 1, {"logs"})
 claim("a second pack finds nothing to do", not [i for i in plan2["items"] if i["kind"] == "logs"])
 
+# The machines' outputs, taken the same night (28 December). A machine answers with three: one of a
+# finished job the Mac holds, one of a job not finished, one the Mac never fetched.
+class Said:
+    returncode = 0
+    stdout = "".join("O 1000 /home/user/fleet/q-check/out/%s\n" % j for j in ("w0001", "h0006", "never-fetched"))
+
+
+g.machines = lambda q: [("box", "user@box")]
+g.remote = lambda target, cmd, timeout, stdin=None: Said
+outs = [i for i in g.plan_purge(q, 1, {"outs"})["items"] if i["kind"] == "outs" and i["place"] == "box"]
+claim("of a machine's outputs past the keep, only a finished job's whose results the Mac holds is listed",
+      len(outs) == 1 and outs[0]["paths"] == ["/home/user/fleet/q-check/out/w0001"])
+asked = []
+g.purge = lambda q, keep, do, kinds=None, by=None: asked.append((keep, do, kinds, by))
+g.main([q, "pack-logs"])
+claim("the nightly pack asks for the logs and the machines' outputs, past a day, and says so",
+      asked[-1][:3] == (1, True, {"logs", "outs"}) and "fetched outputs" in asked[-1][3])
+with open(os.path.join(q, "tuning.json"), "w") as f:
+    json.dump({"pack_outs": 0}, f)
+g.main([q, "pack-logs"])
+claim("pack_outs 0 in tuning.json: the logs alone, as before", asked[-1][2] == {"logs"} and "outputs" not in asked[-1][3])
+
 shutil.rmtree(q, ignore_errors=True)
 bad = claims.count(False)
 print("%d claims, %s" % (len(claims), "all true" if not bad else "%d FALSE" % bad))

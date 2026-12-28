@@ -8044,7 +8044,10 @@ class Plan:
             stood = time.mktime(time.strptime(line.get("since", ""), "%Y-%m-%dT%H:%M:%S"))
         except (TypeError, ValueError):
             stood = 0
-        since = max(pf.get("last_at") or 0, pf.get("asked_at") or 0) or stood
+        # The clock starts no earlier than the line: on 28 December a line 90 minutes old was flagged twelve
+        # times as "56 hours" held, the hours since the last proof of the line before it (off on 25 December),
+        # while its machines were still building it. No proof of a line can be owed from before it stood.
+        since = max(pf.get("last_at") or 0, pf.get("asked_at") or 0, stood)
         if not since or time.time() - since < self.PROOF_HELD_H * 3600:
             return None
         asked = [h["name"] for h in self.hosts if h["name"] not in ("jaguaribe",) and not self.unreachable(h["name"])]

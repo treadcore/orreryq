@@ -111,6 +111,11 @@ claim("every machine built and nothing out: this pass asks the proof, and no fla
 p = case("never", ["mac", "slow"], built=["mac"], proof=None, stood_h=7)
 p.proof_held()
 claim("a line that has stood seven hours with no proof ever asked: the clock is when it began to stand", len(p.raised) == 1 and "(7 hours)" in p.raised[0]["text"])
+p = case("newline", ["mac", "slow"], built=["mac"], proof={"last_at": now - 56 * H}, stood_h=1.5, promotions=1)
+claim("a line ninety minutes old, the last proof (of the line before it) 56 hours back: the clock is the line's, and nothing is flagged", p.proof_held() is None and not p.raised)
+p = case("newline-held", ["mac", "slow"], built=["mac"], proof={"last_at": now - 56 * H}, stood_h=7, promotions=1)
+p.proof_held()
+claim("the same line seven hours on and still not built: flagged, and as 7 hours, not 56", len(p.raised) == 1 and "(7 hours)" in p.raised[0]["text"])
 
 # 7. The sweep: the flag stands while held, and is over once a proof is asked, the line goes, or auto is off.
 def sweep(state, auto=True, flag_age_h=2.0):
