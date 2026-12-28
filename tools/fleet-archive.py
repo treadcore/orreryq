@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fleet-archive.py QUEUE snapshot|list|verify|pack|disc|kit|counts|burned FIRST [LAST] [LABEL] -- the training record, kept.
+"""fleet-archive.py QUEUE snapshot|list|verify|pack|disc|kit|counts|burned FIRST [LAST] [LABEL]|offload DISC [--do] -- the training record, kept.
 
 Paul, 1 November: "I want to store all this training information. Github or maybe burned
 compressed media. I want snapshots and generations."
@@ -29,6 +29,12 @@ after burning: it writes a row a pack in archive/packs/BURNED.tsv -- the pack, i
 the day, the disc's label -- so the disc can be checked alone (shasum -a 256 PACK-NNN.tar.xz), and the
 count begins again at the next pack. It removes nothing: a burned pack stays on the Mac until a person
 takes it off.
+
+OFF THE MAC, AGAINST THE DISC (28 December: 50 burned packs, 26.9 GB, still stood on the Mac, and to
+remove them by hand is to trust a disc nobody has read). `offload /Volumes/DISC` lists the burned packs
+that disc holds whole -- its copy the size and the sha256 written at the burn, read now from end to
+end -- and `offload /Volumes/DISC --do` takes those, and only those, off the Mac. A pack keeps its
+number for good: the next pack is numbered past every one the manifest or BURNED.tsv names.
 
 THE FOLDER STANDS ON ITS OWN (Paul, 14 December: "it needs to be file-based ... with maybe a data block
 description and a retrieval script. In this folder, place its own documentation, because we will be
@@ -157,6 +163,61 @@ def disc_bytes(q):
         return int(float((load(os.path.join(q, "tuning.json"), {}) or {}).get("disc_gb")) * 10 ** 9)
     except (TypeError, ValueError):
         return DISC_BYTES["bd25"]
+
+
+def next_pack_number(q):
+    """One past the highest pack ever written: those on the Mac, those the manifest names and those
+    burned. A pack taken off the Mac after its disc was read (`offload`) keeps its number for good."""
+    home = os.path.join(q, "archive", "packs")
+    names = set(f for f in (os.listdir(home) if os.path.isdir(home) else []) if f.startswith("PACK-") and f.endswith(".tar.xz"))
+    names |= set(burned_rows(q))
+    names |= {v[0] for v in manifest(q)[1].values()}
+    nums = [int(f[5:8]) for f in names if f.startswith("PACK-") and f[5:8].isdigit()]
+    return max(nums, default=0) + 1
+
+
+def offload(q, where, do=False):
+    """The burned packs that the disc at WHERE holds whole are taken off the Mac. A pack goes only when
+    BURNED.tsv names it, the disc's copy has its size, and the disc's copy, read now from end to end,
+    has the sha256 written when it was burned. Without --do it lists and removes nothing."""
+    home = os.path.join(q, "archive", "packs")
+    done = burned_rows(q)
+    here = sorted(f for f in (os.listdir(home) if os.path.isdir(home) else []) if f in done)
+    if os.path.realpath(where) == os.path.realpath(home):
+        sys.exit("offload: %s is the Mac's own folder, not a disc" % where)
+    go, freed, said = [], 0, []
+    for f in here:
+        p = os.path.join(where, f)
+        digest, size = done[f][0], done[f][1]
+        if not os.path.isfile(p):
+            continue
+        if os.path.getsize(p) != size or os.path.getsize(os.path.join(home, f)) != size:
+            said.append("%s: the size differs from the burn's record; kept" % f)
+            continue
+        h = hashlib.sha256()
+        try:
+            with open(p, "rb") as fh:
+                for b in iter(lambda: fh.read(1 << 20), b""):
+                    h.update(b)
+        except OSError as e:
+            said.append("%s: the disc could not be read (%s); kept" % (f, e))
+            continue
+        if h.hexdigest() != digest:
+            said.append("%s: the disc's copy does not hash to the burn's record; kept" % f)
+            continue
+        go.append(f)
+        freed += size
+    for f in go if do else []:
+        os.remove(os.path.join(home, f))
+    for l in said:
+        print(l)
+    print("%d burned packs on the Mac; %d read whole on %s, %.1f GB: %s" % (
+        len(here), len(go), where, freed / 1e9, "taken off the Mac" if do and go else "nothing removed (say --do)" if go else "nothing to take off"))
+    if do and go:
+        with open(os.path.join(q, "events.jsonl"), "a") as fh:
+            fh.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "event": "offload", "packs": go, "freed": freed, "disc": where}) + "\n")
+        kit(q, quiet=True)
+    return go
 
 
 def burned_rows(q):
@@ -500,8 +561,7 @@ def pack(q, disc="bd25", limit_files=None):
     if not todo:
         print("nothing new to pack")
         return
-    nums = [int(f[5:8]) for f in os.listdir(home) if f.startswith("PACK-") and f.endswith(".tar.xz")]
-    n = max(nums, default=0) + 1
+    n = next_pack_number(q)
     limit, i, raw = DISC_BYTES[disc], 0, 0
     t0 = time.time()
     while i < len(todo):
@@ -545,8 +605,12 @@ def verify(q):
     for rel, (pk, digest, size) in have.items():
         by.setdefault(pk, {})[rel] = digest
     bad = 0
+    done = burned_rows(q)
     for pk in sorted(by):
         seen = 0
+        if pk in done and not os.path.exists(os.path.join(home, pk)):
+            print("%s: on its disc (%s), not on the Mac: not read" % (pk, done[pk][3] or "burned " + done[pk][2]))
+            continue
         with tarfile.open(os.path.join(home, pk), "r:xz") as tar:
             for m in tar:
                 if not m.isfile() or m.name not in by[pk]:
@@ -592,6 +656,8 @@ def main(a):
         kit(q)
     elif cmd == "counts":
         counts(q)
+    elif cmd == "offload" and len(a) > 2:
+        offload(q, a[2], "--do" in a[3:])
     elif cmd == "burned" and len(a) > 2:
         last = a[3] if len(a) > 3 and a[3].startswith("PACK-") else None
         mark_burned(q, a[2], last, " ".join(a[(4 if last else 3):]))

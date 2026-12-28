@@ -172,14 +172,58 @@ outs = [i for i in g.plan_purge(q, 1, {"outs"})["items"] if i["kind"] == "outs" 
 claim("of a machine's outputs past the keep, only a finished job's whose results the Mac holds is listed",
       len(outs) == 1 and outs[0]["paths"] == ["/home/user/fleet/q-check/out/w0001"])
 asked = []
+purge_real = g.purge
 g.purge = lambda q, keep, do, kinds=None, by=None: asked.append((keep, do, kinds, by))
 g.main([q, "pack-logs"])
 claim("the nightly pack asks for the logs and the machines' outputs, past a day, and says so",
-      asked[-1][:3] == (1, True, {"logs", "outs"}) and "fetched outputs" in asked[-1][3])
+      asked[-1][:3] == (1, True, {"logs", "outs", "chess"}) and "fetched outputs" in asked[-1][3])
 with open(os.path.join(q, "tuning.json"), "w") as f:
     json.dump({"pack_outs": 0}, f)
 g.main([q, "pack-logs"])
-claim("pack_outs 0 in tuning.json: the logs alone, as before", asked[-1][2] == {"logs"} and "outputs" not in asked[-1][3])
+claim("pack_outs 0 in tuning.json: no machine's outputs", asked[-1][2] == {"logs", "chess"} and "outputs" not in asked[-1][3])
+with open(os.path.join(q, "tuning.json"), "w") as f:
+    json.dump({"pack_outs": 0, "pack_chess": 0}, f)
+g.main([q, "pack-logs"])
+claim("and pack_chess 0 with it: the logs alone, as before", asked[-1][2] == {"logs"})
+os.remove(os.path.join(q, "tuning.json"))
+
+# Parliament Chess's label shards (28 December): forty generations decided, the window's reach kept.
+os.makedirs(os.path.join(q, "parliament"))
+with open(os.path.join(q, "parliament", "generations.json"), "w") as f:
+    json.dump([{"name": "g%03d" % i} for i in range(1, 41)], f)
+
+
+def chess(jid, files, done=True):
+    d = os.path.join(q, "results", jid, "pc-out", jid)
+    os.makedirs(d)
+    for name in files:
+        with open(os.path.join(d, name), "w") as f:
+            f.write("x" * 500)
+    if done:
+        open(os.path.join(q, "done", "9-%s.json" % jid), "w").close()
+
+
+chess("pc-g005-label-001", ["shard.jsonl.gz", "summary.json"])
+chess("pc-g005-label-002", ["shard.jsonl.gz", "summary.json"], done=False)
+chess("pc-g005-gauntlet-001", ["pc-g005-gauntlet-001-g01-s1.json", "summary.json"])
+chess("pc-g005-train", ["net2.json"])
+chess("pc-g008-label-001", ["shard.jsonl.gz", "summary.json"])
+chess("pc-g009-label-001", ["shard.jsonl.gz", "summary.json"])
+item = [i for i in g.plan_purge(q, 1, {"chess"})["items"] if i["kind"] == "chess"]
+paths = item[0]["paths"] if item else []
+claim("a finished label job's shard, more than 32 generations behind the newest decided, is listed: g005 and g008 of forty",
+      sorted(paths) == [os.path.join("results", j, "pc-out", j, "shard.jsonl.gz") for j in ("pc-g005-label-001", "pc-g008-label-001")])
+claim("a shard inside the window's reach, a job not finished, the games, the nets and the summaries are not",
+      not any(x in p for p in paths for x in ("g009", "label-002", "gauntlet", "train", "summary")))
+import io, contextlib
+with contextlib.redirect_stdout(io.StringIO()):
+    purge_real(q, 1, True, kinds={"chess"}, by="growth-pack-check")
+rows = {l.rstrip("\n").split("\t")[3] for l in open(os.path.join(q, "archive", "packs", "MANIFEST.tsv")) if "\t" in l}
+claim("the shards listed are in a pack's manifest and gone from the queue, and what was not listed stands",
+      all(p in rows and not os.path.exists(os.path.join(q, p)) for p in paths) and bool(paths)
+      and all(os.path.exists(os.path.join(q, "results", j, "pc-out", j, n)) for j, n in (
+          ("pc-g005-label-001", "summary.json"), ("pc-g005-label-002", "shard.jsonl.gz"), ("pc-g009-label-001", "shard.jsonl.gz"),
+          ("pc-g005-gauntlet-001", "pc-g005-gauntlet-001-g01-s1.json"), ("pc-g005-train", "net2.json"))))
 
 shutil.rmtree(q, ignore_errors=True)
 bad = claims.count(False)

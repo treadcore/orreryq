@@ -93,6 +93,7 @@ LIMIT_GB = 20.0
 WORK_GB = 20.0
 KEEP_DAYS = 3
 PACK_KEEP_DAYS = 1
+CHESS_KEEP_GENS = 32   # a trainer's window is 24 generations at most (plan.json variants); eight to spare
 KEEP_NEWEST_BUILDS = 2
 # The net kinds crucible builds, as (inputs, outputs): plain, hybrid (the rules' three answers in,
 # a confidence out), and each with the world's twenty senses. A champion file is NW floats with no
@@ -640,7 +641,7 @@ def plan_purge(q, keep_days, kinds=None):
             made[hid] = made_at(q, hid)
         return made[hid] is not None and made[hid] <= cutoff
     items, kept = [], []
-    kinds = kinds or {"logs", "builds", "outs"}
+    kinds = kinds or {"logs", "builds", "outs", "chess"}
     # The Mac's census logs: finished reads older than the keep.
     cutoff = time.time() - keep_days * 86400
     logs, lbytes = [], 0
@@ -673,8 +674,30 @@ def plan_purge(q, keep_days, kinds=None):
             logs.append(os.path.relpath(f, q))
     items.append({"place": "mac", "kind": "logs", "what": "game logs of finished reads (census, proof, yardstick, bridge) older than %d days, packed first; the readings stay" % keep_days,
                   "count": len(logs), "bytes": lbytes, "paths": logs})
+    # PARLIAMENT CHESS'S OLD LABELS (28 December: its results were 9.9 GB of a 28.2 GB working store, and no
+    # pack knew them). Only the label shards go, and only those of generations more than CHESS_KEEP_GENS
+    # behind the newest decided: a trainer's window reaches 24 generations back, and nothing else reads a
+    # shard. The games (known_tree.py, parliament_film.py, the Lineage page, orrery-gen-check's replay) and
+    # the nets (lineage_pc.py) are read for every generation, so they stay, with each job's summary.json.
+    if "chess" in kinds:
+        decided = [int(m.group(1)) for r in (load(os.path.join(q, "parliament", "generations.json"), []) or [])
+                   for m in [re.match(r"g(\d+)$", str(r.get("name", "")))] if m]
+        last = max(decided, default=0) - int(tuning(q, "chess_keep_gens", CHESS_KEEP_GENS))
+        shards, sbytes = [], 0
+        for jid in os.listdir(os.path.join(q, "results")):
+            m = re.match(r"pc-g(\d+)-label-\d+$", jid)
+            if not m or int(m.group(1)) > last or jid not in done:
+                continue
+            p = os.path.join(q, "results", jid, "pc-out", jid, "shard.jsonl.gz")
+            try:
+                sbytes += os.path.getsize(p)
+            except OSError:
+                continue
+            shards.append(os.path.relpath(p, q))
+        items.append({"place": "mac", "kind": "chess", "what": "Parliament Chess label shards of generations g%03d and older (past every trainer's window), packed first; the games, the nets and the summaries stay" % max(last, 0),
+                      "count": len(shards), "bytes": sbytes, "paths": shards})
     # The machines' builds and outputs, and the Mac's own lane.
-    targets = [("mac", None)] + machines(q)
+    targets = [("mac", None)] + (machines(q) if kinds & {"builds", "outs"} else [])
     got = {}
 
     def one(name, target):
@@ -769,8 +792,8 @@ def pack_logs(q, rels):
     seen = {k[1] for k in have.values()} if counting else set()
     i = 0
     while i < len(todo):
-        nums = [int(f[5:8]) for f in os.listdir(home) if f.startswith("PACK-") and f.endswith(".tar.xz")]
-        name = "PACK-%03d.tar.xz" % (max(nums, default=0) + 1)
+        name = "PACK-%03d.tar.xz" % (fa.next_pack_number(q) if hasattr(fa, "next_pack_number") else
+                                    max([int(f[5:8]) for f in os.listdir(home) if f.startswith("PACK-") and f.endswith(".tar.xz")], default=0) + 1)
         path = os.path.join(home, name)
         tmp = path + ".part"
         rows = {}
@@ -839,7 +862,7 @@ def purge(q, keep_days, do, kinds=None, by=None):
         return
     freed, said = 0, []
     for it in plan["items"]:
-        if it["kind"] == "logs":
+        if it["kind"] in ("logs", "chess"):
             held = set(pack_logs(q, it["paths"]))
             n = b = 0
             for rel in it["paths"]:
@@ -853,7 +876,7 @@ def purge(q, keep_days, do, kinds=None, by=None):
                 except OSError:
                     pass
             freed += b
-            said.append("mac: %d logs packed and removed, %.1f GB" % (n, b / 1e9))
+            said.append("mac: %d %s packed and removed, %.1f GB" % (n, "logs" if it["kind"] == "logs" else "chess label shards", b / 1e9))
             continue
         paths = [p for p in it["paths"] if re.search(r"/fleet/q-[\w-]+/(c/[0-9a-f]{7}|out/[\w.-]+)$", p)]
         if not paths:
@@ -946,6 +969,8 @@ def main(a):
         # purge's own test stands: a finished job's, past the keep, its results already on the Mac.
         # tuning.json `pack_outs`: 0 leaves them to the Purge button, as before.
         kinds = {"logs", "outs"} if int(tuning(q, "pack_outs", 1)) else {"logs"}
+        if int(tuning(q, "pack_chess", 1)):
+            kinds.add("chess")   # Parliament Chess's label shards past every trainer's window (plan_purge)
         purge(q, max(1, keep), True, kinds=kinds, by="the nightly pack: game logs%s past %d day%s" % (
             " and the machines' fetched outputs" if "outs" in kinds else "", max(1, keep), "" if keep <= 1 else "s"))
     elif cmd == "prune-builds":
