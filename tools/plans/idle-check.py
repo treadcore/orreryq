@@ -69,6 +69,16 @@ with tempfile.TemporaryDirectory() as q:
     st = json.load(open(os.path.join(q, "plan", "planners-asked.json")))
     claim(flags(q) == [] and abs(st["treadcore"]["last"] - now) < 1, "a planner the log never shows begins its clock now")
 
+# Parliament Chess, 28 to 31 December: every pass failed, and a failed pass is a pass without a job.
+with tempfile.TemporaryDirectory() as q:
+    now = time.time()
+    log_line(q, now - 7 * 3600, "chess", 2)
+    multi.watch_idle(q, "chess", 0, now, why="FAILED (exit 255): PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted")
+    fl = flags(q)
+    claim(len(fl) == 1 and fl[0]["kind"] == "idle" and "Allowed memory size" in fl[0]["text"], "a planner that fails every pass is flagged, with what it said")
+    multi.watch_idle(q, "chess", 1, now + 300)
+    claim(flags(q)[0]["ack"], "and its flag closes when it gives work again")
+
 with tempfile.TemporaryDirectory() as q:
     open(os.path.join(q, "flags"), "w").close()  # a file where the folder should be
     try:

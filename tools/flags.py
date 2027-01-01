@@ -53,6 +53,8 @@ plan/growth.json, plan/boots.json, keeper.json, queue/):
   breaker     over when the breaker's stop is down: STOP_ADDING gone, or a person's own (17 December:
               two flags of the 13:26 trip stood four days after it reset itself at 13:56); one that
               says it stays off stands while the stop is up;
+  push        (the planner's dry-run push failed) over when a later check, plan/push.json, passed; else
+              it stands with what the last check said;
   version pin:NAME  (the brain's source pinned) over when the pin has moved to another name, or when
               the version change to NAME is done (plan/version-change.json); Results keeps the pin;
   any other   stands.
@@ -352,6 +354,17 @@ def judge(flag, fleet, newest_size):
         if fleet.change.get("name") == name and fleet.change.get("stage") == "done":
             return True, "version %s is done: %s" % (name, fleet.change.get("now", "built")), ""
         return False, "", "version %s is under way: it closes when every island has built it" % name
+
+    if kind == "push":
+        # "no push permission to URL BRANCH" (the planner's push_check, a dry run each pass): over when a
+        # later check passed. The flag of 30 December was raised 79 seconds after the Mac's boot, before the
+        # network answered, and stood two days beside a push.json that said ok at every pass since.
+        st = load(os.path.join(fleet.q, "plan", "push.json"), {}) or {}
+        if st.get("ok") and str(st.get("checked", "")) > str(flag.get("t", "")):
+            return True, "a later check could push (%s)" % st.get("checked"), ""
+        return False, "", ("%s -- the last check (%s) says: %s. From this Mac: ssh -T -p 443 git@ssh.github.com must greet an account with "
+                           "write access to the repository; until then promotions stay on the line") % (
+                               flag.get("text", ""), st.get("checked", "never"), st.get("detail", "nothing"))
 
     return False, "", "a person's to read"
 

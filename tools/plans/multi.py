@@ -95,9 +95,12 @@ def last_jobs_in_log(qdir, name):
     return None
 
 
-def watch_idle(qdir, name, jobs, now=None):
+def watch_idle(qdir, name, jobs, now=None, why=""):
     """The idle flag for planner NAME, after a pass that gave JOBS jobs: raised once after IDLE_S without
-    one, closed when it gives work again. Never fails a pass."""
+    one, closed when it gives work again. Never fails a pass. WHY is what a pass that failed said: a
+    failed pass is a pass without a job (31 December: Parliament Chess's planner ran out of PHP's memory
+    at every pass from 28 December 17:14, 1,642 passes, and no flag said so, because only a pass that
+    ended well was counted here)."""
     now = time.time() if now is None else now
     try:
         path = os.path.join(qdir, "plan", "planners-asked.json")
@@ -130,6 +133,8 @@ def watch_idle(qdir, name, jobs, now=None):
             text = ("%s has asked for no work since %s (%.0f hours): a planner at the end of its list, or one that "
                     "cannot plan, says only \"0 job(s)\" at every pass. `multi.py QUEUE said` has its passes" % (
                         name, last, (now - me["last"]) / 3600))
+            if why:
+                text += ". Its last pass: %s" % why
             with open(f + ".tmp", "w") as out:
                 json.dump({"id": fid, "t": stamp, "kind": "idle", "text": text, "key": "idle:%s:%s" % (name, last),
                            "ack": None, "progress": False}, out)
@@ -184,6 +189,7 @@ def main():
                 keep(qdir, verb, p["name"], "", "TIMED OUT after %.0f s" % (time.time() - began))
                 if i == 0:
                     sys.exit("multi.py: %s's plan timed out" % p["name"])
+                watch_idle(qdir, p["name"], 0, why="TIMED OUT after %.0f s" % (time.time() - began))
                 sys.stderr.write("multi.py: %s's plan timed out; its jobs are left out\n" % p["name"])
                 continue
             if r.returncode != 0:
@@ -192,6 +198,8 @@ def main():
                     sys.stderr.write(r.stderr or r.stdout)
                     sys.exit(r.returncode)
                 sys.stderr.write("multi.py: %s's plan failed (%d): %s\n" % (p["name"], r.returncode, (r.stderr or r.stdout).strip()[-300:]))
+                said = [l.strip() for l in (r.stderr or r.stdout).splitlines() if l.strip()]
+                watch_idle(qdir, p["name"], 0, why="FAILED (exit %d): %s" % (r.returncode, (said or ["it said nothing"])[0][:240]))
                 continue
             try:
                 got = json.loads(r.stdout or "[]")
@@ -201,6 +209,7 @@ def main():
                     sys.stderr.write(r.stdout[-400:])
                     sys.exit(1)
                 sys.stderr.write("multi.py: %s's plan printed no JSON list\n" % p["name"])
+                watch_idle(qdir, p["name"], 0, why="it printed no JSON list")
                 continue
             keep(qdir, verb, p["name"], r.stderr, "%s; %d job(s) in %.1f s" % ("it said the above" if (r.stderr or "").strip() else "it said nothing", len(got), time.time() - began))
             if i == 0 and r.stderr:

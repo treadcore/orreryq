@@ -197,6 +197,21 @@ claim("1-propagated" in over3, "a promotion with a machine still building and no
 claim("2-propagated" in stand3 and "onega" in stand3["2-propagated"], "a promotion with a machine that differs stands, and names the machine")
 claim("3-propagated" in stand3, "a promotion with no record stands")
 
+# The push flag of 30 December: raised 79 seconds after the Mac's boot, and every check since said ok.
+q4, _ = queue()
+for f in os.listdir(os.path.join(q4, "flags")):
+    os.remove(os.path.join(q4, "flags", f))
+for n, t in enumerate(("2026-12-30T07:43:57", "2026-12-31T19:00:00")):
+    write(os.path.join(q4, "flags", "%d-push.json" % n), {"id": "%d-push" % n, "t": t, "kind": "push", "key": "push:%s" % t[:10], "ack": None,
+          "text": "no push permission to ssh://git@ssh.github.com:443/treadcore/treadcore.git main: and the repository exists."})
+write(os.path.join(q4, "plan", "push.json"), {"ok": True, "detail": "ok", "checked": "2026-12-31T18:20:15"})
+doc4 = flags.sweep(q4, do=True)
+claim([r["id"] for r in doc4["over"]] == ["0-push"] and "2026-12-31T18:20:15" in doc4["over"][0]["why"], "a push flag is over when a later check could push, and says which")
+claim([r["id"] for r in doc4["standing"]] == ["1-push"], "a push flag raised after the last good check stands")
+write(os.path.join(q4, "plan", "push.json"), {"ok": False, "detail": "ssh: Could not resolve hostname ssh.github.com", "checked": "2026-12-31T19:05:00"})
+doc4 = flags.sweep(q4, do=True)
+claim(len(doc4["standing"]) == 1 and "Could not resolve hostname" in doc4["standing"][0]["decide"], "while the check fails it stands, with the check's own cause")
+
 q2, want2 = queue(beating=False)
 doc2 = flags.sweep(q2, do=True)
 claim(not doc2["over"] and not any(acks(q2)[f] for f in want2), "with the keeper's heartbeat an hour old, the sweep closes nothing")

@@ -4883,7 +4883,10 @@ class Plan:
         else:
             r = run(["git", "-C", self.tc, "push", "--dry-run", "--porcelain", remote, "%s:refs/heads/%s" % (head, branch)], timeout=120)
             ok = r.returncode == 0
-            detail = "ok" if ok else (r.stderr.strip().splitlines() or ["refused"])[-1][:200]
+            # The first line is the cause ("ssh: Could not resolve hostname", "Permission denied (publickey)",
+            # "ERROR: Permission to R denied to U"); the last is git's "and the repository exists." whatever
+            # went wrong, and was all the flag of 30 December kept.
+            detail = "ok" if ok else ([l.strip() for l in r.stderr.splitlines() if l.strip()] or ["refused"])[0][:200]
         st = {"ok": ok, "remote": remote, "url": url, "branch": branch, "detail": detail, "checked": time.strftime("%Y-%m-%dT%H:%M:%S")}
         save(os.path.join(self.pd, "push.json"), st)
         if not ok:
@@ -4968,8 +4971,25 @@ class Plan:
             v["rank"] = None if v["held_mean"] is None else v["held_mean"] + self.catch_up(v)
         return out
 
+    def out_of_range(self, text):
+        """The names a weights text sets outside today's RANGES."""
+        out = []
+        for line in text.splitlines():
+            k, eq, v = line.partition("=")
+            r = self.ranges().get(k.strip())
+            try:
+                if eq and r and not line.lstrip().startswith("#") and not r[0] <= float(v.split("#")[0]) <= r[1]:
+                    out.append(k.strip())
+            except ValueError:
+                pass
+        return out
+
     def strongest(self):
-        ev = {k: v for k, v in self.evidence().items() if v["families"] == "holds" and v["held_mean"] is not None}
+        # A candidate read before a range moved is not today's brain (31 December): r0451 and r0453 put
+        # w_defend_ground 0.1875 as the default under the floor of 28 December, 0.75, and the brain's own
+        # tests refused each after a build. Its reads were of a value the brain no longer takes.
+        ev = {k: v for k, v in self.evidence().items() if v["families"] == "holds" and v["held_mean"] is not None
+              and not self.out_of_range(v.get("weights") or "")}
         return max(ev.items(), key=lambda kv: rank(kv[1])) if ev else (None, None)
 
     def promote_run(self, rid, p, st):
